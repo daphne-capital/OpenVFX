@@ -1,0 +1,12 @@
+/target/
+/.local/
+/dist/
+/node_modules/
+/.preview/
+**/.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.pdb
+*.tmp
