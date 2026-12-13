@@ -6,12 +6,12 @@
 
 | Consumer | Connection today | First useful test |
 | --- | --- | --- |
-| [OpenGames](https://github.com/daphne-capital/OpenGames) | [Companion checkout guide](https://github.com/daphne-capital/OpenGames/blob/main/docs/OPENVFX.md) | Draw a sampled effect through an existing browser stage |
+| [OpenGames](https://opengames.antgames.ai/) | [Companion checkout guide](https://github.com/daphne-capital/OpenGames/blob/main/docs/OPENVFX.md) | Draw a sampled effect through an existing browser stage |
 | GameFactory | Private workspace with a local OpenVFX guide | Try the same visual cue in a real scene while preserving its art direction |
 
 Checkouts can be siblings. OpenVFX needs no credentials or files from a consumer to build. The links are documentation only. Neither game's build loads this project. Keep unpublished material in its original workspace.
 
-For models, images or audio to use in a host scene, browse [OpenAssets](https://github.com/daphne-capital/OpenAssets) or its [visual library](https://antgames.ai/assets/). Keep downloaded files in the host project and check the [asset license](https://github.com/daphne-capital/OpenAssets/blob/main/LICENSE.txt). OpenVFX has no build dependency on the catalog.
+For models, images or audio to use in a host scene, browse [OpenAssets](https://github.com/daphne-capital/OpenAssets) or its [visual library](https://openassets.antgames.ai/). Keep downloaded files in the host project and check the [asset license](https://github.com/daphne-capital/OpenAssets/blob/main/LICENSE.txt). OpenVFX has no build dependency on the catalog.
 
 ## Target surfaces
 
