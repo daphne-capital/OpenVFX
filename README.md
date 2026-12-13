@@ -33,6 +33,7 @@ cargo test --workspace --locked
 ## Related projects
 
 - [OpenGames](https://github.com/daphne-capital/OpenGames) is a public browser game engine. Its [OpenVFX notes](https://github.com/daphne-capital/OpenGames/blob/main/docs/OPENVFX.md) describe the optional companion checkout.
+- [OpenAssets](https://github.com/daphne-capital/OpenAssets) provides art, models and audio for game scenes. [Preview files on Ant Games](https://antgames.ai/assets/) or search the catalog offline and download individual files with verified checksums.
 - GameFactory is the separate production workspace behind [Ant Games](https://antgames.ai/). The catalogue and Rust workspace are independent of private game files.
 
 [Roadmap and handoff](HANDOFF.md) · [Issue tracker](https://github.com/daphne-capital/OpenVFX/issues)

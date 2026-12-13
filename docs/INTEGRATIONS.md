@@ -11,6 +11,8 @@
 
 Checkouts can be siblings. OpenVFX needs no credentials or files from a consumer to build. The links are documentation only. Neither game's build loads this project. Keep unpublished material in its original workspace.
 
+For models, images or audio to use in a host scene, browse [OpenAssets](https://github.com/daphne-capital/OpenAssets) or its [visual library](https://antgames.ai/assets/). Keep downloaded files in the host project and check the [asset license](https://github.com/daphne-capital/OpenAssets/blob/main/LICENSE.txt). OpenVFX has no build dependency on the catalog.
+
 ## Target surfaces
 
 | Target | Proposed delivery | Main question to verify |
