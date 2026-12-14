@@ -43,7 +43,7 @@ impl Color {
     }
     /// Component-wise interpolation with a clamped factor.
     pub fn mix(self, b: Self, t: f32) -> Self {
-        let t = t.clamp(0., 1.);
+        let t = if t.is_nan() { 0. } else { t.clamp(0., 1.) };
         Self {
             r: self.r + (b.r - self.r) * t,
             g: self.g + (b.g - self.g) * t,
@@ -54,6 +54,16 @@ impl Color {
         [self.r, self.g, self.b]
             .iter()
             .all(|v| (0.0..=1.0).contains(v))
+    }
+    fn is_finite(self) -> bool {
+        self.r.is_finite() && self.g.is_finite() && self.b.is_finite()
+    }
+    fn clamped(self) -> Self {
+        Self {
+            r: self.r.clamp(0., 1.),
+            g: self.g.clamp(0., 1.),
+            b: self.b.clamp(0., 1.),
+        }
     }
     fn tint(self, b: Self) -> Self {
         Self {
@@ -106,7 +116,7 @@ pub(crate) fn fade(t: f32) -> f32 {
     (t * PI).sin().max(0.)
 }
 pub(crate) fn smooth(t: f32) -> f32 {
-    let t = t.clamp(0., 1.);
+    let t = if t.is_nan() { 0. } else { t.clamp(0., 1.) };
     t * t * (3. - 2. * t)
 }
 pub(crate) fn hash(mut v: u32) -> u32 {
@@ -161,23 +171,50 @@ impl<'a> Scene<'a> {
         detail: f32,
         z: f32,
     ) {
-        if opacity <= 0.0001 || size.0 <= 0. || size.1 <= 0. {
+        if !opacity.is_finite()
+            || opacity <= 0.0001
+            || !size.0.is_finite()
+            || !size.1.is_finite()
+            || size.0 <= 0.
+            || size.1 <= 0.
+            || !p.0.is_finite()
+            || !p.1.is_finite()
+            || !angle.is_finite()
+            || !detail.is_finite()
+            || !z.is_finite()
+            || !color.is_finite()
+        {
+            return;
+        }
+        let l = self.layer;
+        let x = l.offset[0] + l.scale * (p.0 * self.rot.0 - p.1 * self.rot.1);
+        let y = l.offset[1] + l.scale * (p.0 * self.rot.1 + p.1 * self.rot.0);
+        let z = z * l.scale;
+        let rx = size.0 * l.scale;
+        let ry = size.1 * l.scale;
+        let angle = angle + l.rotation;
+        let opacity = opacity.min(1.) * l.opacity;
+        if ![x, y, z, rx, ry, angle, opacity]
+            .iter()
+            .all(|v| v.is_finite())
+            || rx <= 0.
+            || ry <= 0.
+        {
             return;
         }
         if self.marks.len() >= MAX_MARKS {
             self.exhausted = true;
             return;
         }
-        let l = self.layer;
         self.marks.push(Mark {
-            x: l.offset[0] + l.scale * (p.0 * self.rot.0 - p.1 * self.rot.1),
-            y: l.offset[1] + l.scale * (p.0 * self.rot.1 + p.1 * self.rot.0),
-            z: z * l.scale,
-            rx: size.0 * l.scale,
-            ry: size.1 * l.scale,
-            angle: angle + l.rotation,
-            color: color.tint(l.tint),
-            opacity: opacity.min(1.) * l.opacity,
+            x,
+            y,
+            z,
+            rx,
+            ry,
+            angle,
+            color: color.clamped().tint(l.tint),
+            opacity,
             shape,
             detail,
         });
@@ -196,7 +233,7 @@ impl<'a> Scene<'a> {
         self.mark(
             Shape::Stroke,
             ((p.0 + q.0) * 0.5, (p.1 + q.1) * 0.5),
-            ((dx * dx + dy * dy).sqrt() * 0.5 + w * 0.22, w * 0.5),
+            (dx.hypot(dy) * 0.5 + w * 0.22, w * 0.5),
             dy.atan2(dx),
             c,
             a,
