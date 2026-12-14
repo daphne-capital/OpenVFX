@@ -1,0 +1,15 @@
+{
+  "id": "poison.cloud",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/poison/cloud.ts": "e3d06b23f7f890052884ec7ea1d7ea702969d59ac57070e9407d8176ad5e67c5",
+    "shapes/poison-cloud.ts": "c6c34736800909f63ed15d2967dd7281155d230d968abcbd5f3d25e817a12976"
+  },
+  "sheet": "8f8a2e9ca774bfdf30d37d38ff5c84adc3f79da1f4bf31efaf6605e81fc2e30f",
+  "at": "2026-12-14T09:05:18.390Z",
+  "history": []
+}

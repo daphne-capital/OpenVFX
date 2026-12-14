@@ -1,0 +1,58 @@
+{
+  "id": "light.spotlight",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/light/spotlight.ts": "21cceba2a5f1196b0fe532110e912f895c236a7ab89be214cdd4dc36a0e27510",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/spotlight.ts": "37146bac43baca4ccafaad855dabcb69c506107d03776fe9ba1f1da73a87f4db"
+  },
+  "warned": [
+    "has-event"
+  ],
+  "numbers": {
+    "particles": 24,
+    "particlesAtMax": 70,
+    "ribbonVertices": 0,
+    "drawCalls": 4,
+    "reachMax": 4.25,
+    "layers": 7,
+    "kinds": [
+      "post",
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "pop",
+      "sweep"
+    ],
+    "parts": [
+      "cone",
+      "dust",
+      "light",
+      "pool",
+      "stage"
+    ],
+    "variants": [
+      "interrogation",
+      "concert",
+      "boss",
+      "clean",
+      "ice"
+    ],
+    "variantReach": {
+      "interrogation": 2.596,
+      "concert": 4.061,
+      "boss": 3.616,
+      "clean": 2.813,
+      "ice": 3.718
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.423
+    }
+  },
+  "signature": "v2:PDs7Ozs7Ozs7Ojk9PDk6OTs3MnZzMjc6OC8onZooMDc0KFvS0k4oNDIkkcrKiiQxMyVvvb1nJjI2KyFYVCErNTw7Ozs7Ozs7Ozo5PT05Ojk7NzJ5dTI3OjgvKKOeKDA3NChc1tZPKDQyJJTOzowkMTMlccHBaSYyNishWVUhKzU8Ozs7Ozs7Ozs6OT08OTo5Ozcyd3MyNzo4LyifmygwNzQoW9PTTyg0MiSRysqKJDEzJW+9vWcmMjYrIVhUISs1PDs7Ozs7Ozs7Ojk9PDk6OTs3Mnd0Mjc6OC8onJsoMDc0KFrS0E4oNDIkkMjIiSQxMyVuu7tmJjI2KyFXVCErNTw7Ozs7Ozs7Ozo5PT05Ojk7NzJ6dTI3OjgvKJ+eKDA3NChc1tVPKDQyJJPMzYskMTMlcMDAaCYyNishWFUhKzU8Ozs7Ozs7Ozs6OT09OTo5OzcyeXQyNzo4LyignCgwNzQoXNbVTyg0MiSTzc6LJDEzJXDAwGkmMjYrIVhVISs1PDs7Ozs7Ozs7Ojk9PDk6OTs3MnVyMjc6OC8onpkoMDc0KFrS0k4oNDIkkMjJiSQxMyVuvLtmJjI2KyFXVCErNS8uLi4uLi4uLi0sLy4sLS0uKidXUycqLSskHnNuHiUrKB4Xh4IXHygnHBKzrhQcJigcFHhzFB0nKiEaFRUaISkAAAAAAAAAAAAAAAQEAAAAAAAADA0AAAAAAAAREgAAAAAACBQVCwAAAAAOFRURAAAAAAsTEw0AAAAAAAkKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAACwoAAAAAAAAGCwAAAAAAAwUHAwAAAAADAwMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwMAAAAAAAAJBgAAAAAAAA0MAAAAAAAEDQ4EAAAAAAcMDAcAAAAABgsLBgAAAAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAgAAAAAAAAIDAAAAAAABAwIAwAAAAAFCAgEAAAAAAQICAQAAAAAAAMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoIAAAAAAAACg4AAAAAAAQNDAQAAAAABwoMBgAAAAAGCwsFAAAAAAAEBAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAIBQAAAAAAAAoJAAAAAAAEDwwDAAAAAAcKCwYAAAAABQkKBAAAAAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgUAAAAAAAALCwAAAAAABA0OAwAAAAAGCgsGAAAAAAUJCQQAAAAAAAQDAAAAAAAAAwMAAAAACQ0QEA0JAAwODh4eDg4LDg4OJycODg4ODgw3NgwODg4OEEBBDQ4ODg4NPTwMDg0ODg0MDA0ODg=="
+}

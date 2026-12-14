@@ -1,0 +1,15 @@
+{
+  "id": "debuff.poisoned",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/poisoned.ts": "ce41f9ccf10c8c7a6627893a876bd631b6e7ccc24015902a10c1a00d24d6aba9",
+    "shapes/poison.ts": "f21855ea8ed38823267f448439222f901d87335d1f7d3a00ebfc683f688b9f38"
+  },
+  "sheet": "74ae100f9bd6f06abde8ad00175cd28065b55dc400d060f906514705f316e325",
+  "at": "2026-12-14T06:39:34.344Z",
+  "history": []
+}

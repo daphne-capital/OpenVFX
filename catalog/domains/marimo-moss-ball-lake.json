@@ -1,0 +1,703 @@
+{
+  "id": "marimo-moss-ball-lake",
+  "title": "Marimo Moss Ball Lake",
+  "summary": "Green velvet moss balls that roll, drift and rest on a cold lake floor in shallow pale water, shown through wind, ice, light and the slow turn of the seasons.",
+  "families": [
+    {
+      "id": "marimo-velvet-rolling",
+      "title": "Velvet Rolling",
+      "summary": "Moss balls turn over, roll and nudge one another across the sand, each movement leaving its own trace.",
+      "ideas": [
+        {
+          "id": "marimo-slow-quarter-turn",
+          "title": "Marimo Slow Quarter Turn",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "shadows", "texture"],
+          "controls": ["turn-period", "nap-depth", "shadow-length"],
+          "cue": "A green velvet ball sits on the lake floor and slowly rolls a quarter turn, its fibres shifting from light to dark as the top side changes. It pauses, then rolls again, and its shadow stretches across the sand with each move."
+        },
+        {
+          "id": "marimo-gust-tumble",
+          "title": "Marimo Gust Tumble Downslope",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "particles", "fluids"],
+          "controls": ["tumble-force", "debris-count", "ripple-spread"],
+          "cue": "When a gust pushes across the shallows, a moss ball tips over and rolls down the slope toward deeper water. A small ring of ripples and loose flecks of silt spread out behind it as it goes."
+        },
+        {
+          "id": "marimo-spiral-drift-trail",
+          "title": "Marimo Spiral Drift Trail",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "motion", "geometry"],
+          "controls": ["spiral-tightness", "trail-fade", "ball-count"],
+          "cue": "Several moss balls roll in slow, interlocking spirals across a sheet of pale sand, leaving faint furrows behind them. The furrows soften over time until the bed looks smooth again."
+        },
+        {
+          "id": "marimo-pebble-nudge",
+          "title": "Marimo Pebble Nudge",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["displacement", "motion", "texture"],
+          "controls": ["nudge-distance", "fibre-stretch", "sand-grain"],
+          "cue": "A moss ball rolls against a small pebble and the fibres on that side bunch up and then spring flat. The ball pushes the pebble a finger's width before the movement stops."
+        },
+        {
+          "id": "marimo-stacked-pair-roll",
+          "title": "Marimo Stacked Pair Roll",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "shadows", "lighting"],
+          "controls": ["pair-gap", "shadow-depth", "roll-count"],
+          "cue": "Two moss balls touch on the lake floor, then roll slowly apart in opposite directions as if pushed by a hidden hand. Their shadows separate across the sand, and each ball settles into a new hollow."
+        },
+        {
+          "id": "marimo-ring-dance-sweep",
+          "title": "Marimo Ring Dance Sweep",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["geometry", "motion", "time"],
+          "controls": ["ring-radius", "sweep-speed", "ball-spacing"],
+          "cue": "A ring of moss balls rolls in a slow circle around an empty patch of sand, each one a few steps behind the one ahead. The circle turns once every few breaths and then hands its motion to a second, outer ring."
+        },
+        {
+          "id": "marimo-seam-glide-echo",
+          "title": "Marimo Seam Glide Echo",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["trails", "depth", "noise"],
+          "controls": ["echo-count", "glide-length", "fibre-noise"],
+          "cue": "A moss ball leaves a brief record of its path in the silt, and a faint echo of that path repeats a moment later in the same spot. Each echo is lighter than the one before until the sand is clean."
+        },
+        {
+          "id": "marimo-velvet-dent-rebound",
+          "title": "Marimo Velvet Dent Rebound",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "texture", "shadows"],
+          "controls": ["dent-depth", "recover-speed", "felt-grain"],
+          "cue": "A passing shadow presses a soft dent into one side of a moss ball, and the fibres bunch inward for a moment. The dent then fills from its edges and the ball settles back into a perfect round shape."
+        }
+      ]
+    },
+    {
+      "id": "marimo-shore-wind",
+      "title": "Shore Wind and Shallows",
+      "summary": "Wind, small waves and a falling breeze move the moss balls along the shallows and up the sloping sand.",
+      "ideas": [
+        {
+          "id": "marimo-shallow-wash-ashore",
+          "title": "Marimo Shallow Wash Ashore",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "motion", "noise"],
+          "controls": ["wash-depth", "foam-thin", "wave-rate"],
+          "cue": "Small waves wash over a line of moss balls in the shallows and roll them a short way up the sloping sand. When the water drains back, they settle again with a soft wet sheen."
+        },
+        {
+          "id": "marimo-wind-lane-herd",
+          "title": "Marimo Wind Lane Herd",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "motion", "particles"],
+          "controls": ["herd-width", "drift-speed", "litter-count"],
+          "cue": "A steady breeze along the shore pushes a loose herd of moss balls in one direction, much as leaves gather in a gutter. Wind lanes show as faint darker patches on the surface of the shallow water."
+        },
+        {
+          "id": "marimo-gusty-afternoon-scatter",
+          "title": "Marimo Gusty Afternoon Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "fluids"],
+          "controls": ["gust-strength", "scatter-radius", "splash-count"],
+          "cue": "A sudden gust blows across the lake and scatters moss balls out from a tight cluster into the open shallows. Each one leaves a tiny splash where it hits the water and rolls to a stop."
+        },
+        {
+          "id": "marimo-breeze-ripple-lattice",
+          "title": "Marimo Breeze Ripple Lattice",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["geometry", "depth", "color"],
+          "controls": ["lattice-cell", "ripple-speed", "tint-shift"],
+          "cue": "A regular lattice of small ripples spreads over the shallow water, with a moss ball resting at each crossing point. The ripples drift with the breeze and the shadows of the balls tilt slightly with each pass."
+        },
+        {
+          "id": "marimo-cold-mist-shore-veil",
+          "title": "Marimo Cold Mist Shore Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "scattering", "lighting"],
+          "controls": ["mist-density", "cool-tint", "mist-height"],
+          "cue": "Cold morning mist lies low over the shore and softens the green of the moss balls to a pale sage. As the sun clears the ridge line, the mist thins and the balls take on their full velvet colour."
+        },
+        {
+          "id": "marimo-sand-lip-pileup",
+          "title": "Marimo Sand Lip Pileup",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "fluids", "texture"],
+          "controls": ["pile-height", "sand-spill", "lip-curl"],
+          "cue": "Moss balls pushed by a wave pile against a small lip of sand and sink slightly into it. Sand spills over their sides in tiny streams and stops as the water pulls back."
+        },
+        {
+          "id": "marimo-bobbing-crest-buoy",
+          "title": "Marimo Bobbing Crest Buoy",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "fluids", "lighting"],
+          "controls": ["bob-height", "crest-length", "glow-pulse"],
+          "cue": "Each moss ball on a crest of shallow water rises a little and then sinks, like a buoy with no line. An imagined glow crosses the water with every crest and lights the top of each ball in turn."
+        },
+        {
+          "id": "marimo-evening-breeze-calm",
+          "title": "Marimo Evening Breeze Calm",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["time", "color", "lighting"],
+          "controls": ["calm-rate", "dusk-tint", "wind-fade"],
+          "cue": "As evening arrives the breeze drops and the moss balls slow to a stop across the shallows. The green of each ball deepens to dark olive as the light fades from gold to blue."
+        }
+      ]
+    },
+    {
+      "id": "marimo-cold-floor",
+      "title": "Cold Lake Floor",
+      "summary": "Ice, silt, cold currents and stone shelves give the moss balls their quiet life on the bottom of a winter lake.",
+      "ideas": [
+        {
+          "id": "marimo-frost-crust-cover",
+          "title": "Marimo Frost Crust Cover",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["texture", "refraction", "growth"],
+          "controls": ["crust-thickness", "crystal-spread", "cold-tint"],
+          "cue": "A thin skin of ice forms over the shallows and the moss balls sit beneath it like green beads under glass. As the cold deepens, pale crystals creep across the ice from the shore toward the balls."
+        },
+        {
+          "id": "marimo-under-ice-refraction",
+          "title": "Marimo Under Ice Refraction",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "scattering"],
+          "controls": ["refraction-bend", "sky-glow", "ice-clarity"],
+          "cue": "Light from the surface bends through the ice and falls on the moss balls in soft wavering patches. The patches drift as the sun moves, and the green inside each ball seems to glow from below."
+        },
+        {
+          "id": "marimo-silt-settling-haze",
+          "title": "Marimo Silt Settling Haze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fluids", "depth"],
+          "controls": ["silt-amount", "settle-time", "haze-spread"],
+          "cue": "A cloud of fine silt drifts down over a bed of moss balls and settles into the hollows between them. Over several minutes the cloud thins to a faint haze and the balls look dusted with pale grey."
+        },
+        {
+          "id": "marimo-winter-ember-speck",
+          "title": "Marimo Winter Ember Speck",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites", "time"],
+          "controls": ["ember-count", "glow-period", "floor-dim"],
+          "cue": "A moss ball gives off a slow, faint warmth that shows as a rust-coloured glow in the cold water. Small glowing specks rise from its fibres, then sink back down as the glow dims and returns."
+        },
+        {
+          "id": "marimo-cold-current-breath",
+          "title": "Marimo Cold Current Breath",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "noise", "distortion"],
+          "controls": ["current-slow", "breath-depth", "wobble-size"],
+          "cue": "A slow cold current runs along the lake floor and makes the moss balls sway in unison. The sway rises and falls like a long exhale, and the sand beneath shifts in small ripples."
+        },
+        {
+          "id": "marimo-stone-shelf-shade",
+          "title": "Marimo Stone Shelf Shade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["shadows", "masking", "texture"],
+          "controls": ["shelf-height", "shade-width", "stone-grain"],
+          "cue": "A flat stone shelf on the lake floor shelters a cluster of moss balls from the light above. A soft shadow falls across them and shows the grain of the stone beneath."
+        },
+        {
+          "id": "marimo-pale-sand-ripple-trace",
+          "title": "Marimo Pale Sand Ripple Trace",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "displacement", "texture"],
+          "controls": ["ripple-length", "ridge-sharpness", "sand-tone"],
+          "cue": "Pale sand on the lake floor is pushed into fine ripples that run between the moss balls. Each ridge is sharp at the top and fades softly into the hollow beside it."
+        },
+        {
+          "id": "marimo-dormant-bed-greying",
+          "title": "Marimo Dormant Bed Greying",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "color", "fields"],
+          "controls": ["stillness-time", "bed-greying", "cold-spread"],
+          "cue": "The whole moss bed goes still and its colour fades slowly toward grey over many days. The field of balls looks like a sleeping meadow, and then the colour returns in a slow wave from the edges."
+        }
+      ]
+    },
+    {
+      "id": "marimo-pale-water",
+      "title": "Pale Water Light",
+      "summary": "Milky water, caustic light and sheens on the surface turn the moss balls into shifting green shapes seen through haze.",
+      "ideas": [
+        {
+          "id": "marimo-pale-water-caustics",
+          "title": "Marimo Pale Water Caustics",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "refraction", "shadows"],
+          "controls": ["caustic-scale", "shimmer-speed", "shadow-softness"],
+          "cue": "Bright ripples of light dance across the pale water and onto the moss balls below. Each ball catches a small bright net of light that slides over its fibres and fades at the edges."
+        },
+        {
+          "id": "marimo-milky-water-veil",
+          "title": "Marimo Milky Water Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "depth", "fields"],
+          "controls": ["haze-density", "veil-tint", "depth-fall"],
+          "cue": "Pale, milky water softens the view of the shore, so the moss balls look like green shapes seen through frosted glass. The farther a ball sits from the surface, the softer and bluer its outline becomes."
+        },
+        {
+          "id": "marimo-surface-glint-sweep",
+          "title": "Marimo Surface Glint Sweep",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection", "motion"],
+          "controls": ["glint-size", "sweep-speed", "water-clarity"],
+          "cue": "A sweep of sunlight glints across the surface of the water and flashes a row of moss balls briefly into view. The glints fade in order as the light moves on along the shoreline."
+        },
+        {
+          "id": "marimo-opal-water-sheen",
+          "title": "Marimo Opal Water Sheen",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "shadows", "procedural"],
+          "controls": ["sheen-hue", "sheen-speed", "sheen-width"],
+          "cue": "A slow opal sheen runs over the pale water and turns each moss ball's edge through pink, teal and pearl. The colours drift across the surface in bands and then slip below to light the balls from underneath."
+        },
+        {
+          "id": "marimo-clear-window-opening",
+          "title": "Marimo Clear Window Opening",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "depth", "compositing"],
+          "controls": ["window-radius", "clarity-fade", "edge-softness"],
+          "cue": "A round window of clear water opens over the moss balls and the pale haze pulls back from its edges. The window slowly closes again and the balls disappear into the milky water."
+        },
+        {
+          "id": "marimo-sun-bar-through-water",
+          "title": "Marimo Sun Bar Through Water",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "texture"],
+          "controls": ["bar-width", "bar-angle", "fibre-sparkle"],
+          "cue": "A thin bar of sunlight slants down through the water onto one moss ball and sets its fibres sparkling. The bar shifts slowly as the sun moves across the sky above."
+        },
+        {
+          "id": "marimo-wavelet-lens-stretch",
+          "title": "Marimo Wavelet Lens Stretch",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["refraction", "distortion", "geometry"],
+          "controls": ["lens-curve", "wobble-rate", "lens-count"],
+          "cue": "Passing wavelets bend the light above a moss ball so that its outline looks briefly stretched and then squeezed. Each wavelet acts like a small lens that bends the edge of the ball."
+        },
+        {
+          "id": "marimo-murk-clearing-bloom",
+          "title": "Marimo Murk Clearing Bloom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "color", "growth"],
+          "controls": ["bloom-spread", "clearing-rate", "murk-tint"],
+          "cue": "A cloud of murk spreads through the pale water and dims the moss balls until only their shapes show. The murk then clears from the bottom up, and the green of each ball bursts back into view."
+        }
+      ]
+    },
+    {
+      "id": "marimo-seasonal-cycle",
+      "title": "Seasonal Cycle",
+      "summary": "Thaw, summer warmth, falling leaves and winter stillness mark the slow yearly life of the moss balls.",
+      "ideas": [
+        {
+          "id": "marimo-spring-thaw-stir",
+          "title": "Marimo Spring Thaw Stir",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["time", "fluids", "color"],
+          "controls": ["thaw-rate", "stir-strength", "green-gain"],
+          "cue": "The ice over the lake breaks up in spring and the moss balls begin to stir in the newly open water. Their green deepens in a slow wave that spreads outward from the warmest shallows."
+        },
+        {
+          "id": "marimo-summer-warm-bloom",
+          "title": "Marimo Summer Warm Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["growth", "color", "lighting"],
+          "controls": ["warmth-gain", "bloom-size", "light-hours"],
+          "cue": "In long summer days the moss balls slowly grow thicker and brighter as their fibres fill out. The surface of each ball takes on a warm yellow-green in the afternoon light."
+        },
+        {
+          "id": "marimo-autumn-leaf-settle",
+          "title": "Marimo Autumn Leaf Settle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["leaf-count", "settle-speed", "leaf-tint"],
+          "cue": "Fallen leaves drift down onto the lake and settle on the moss balls, dimming their green in patches. As the leaves break down, the moss underneath brightens again in small steps."
+        },
+        {
+          "id": "marimo-winter-dormancy-curl",
+          "title": "Marimo Winter Dormancy Curl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "time", "texture"],
+          "controls": ["curl-depth", "pulse-slow", "fibre-tightness"],
+          "cue": "In winter each moss ball packs its fibres into a denser, darker shell. Every few weeks a slow pulse runs through the shell and loosens it a little before it tightens again."
+        },
+        {
+          "id": "marimo-layer-section-view",
+          "title": "Marimo Layer Section View",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "texture", "depth"],
+          "controls": ["ring-count", "ring-tint", "core-reveal"],
+          "cue": "A moss ball is shown cut open and its layers appear as pale rings of different greens. Each ring is thin at the outer edge and grows thicker toward the centre."
+        },
+        {
+          "id": "marimo-fragment-drift-seeding",
+          "title": "Marimo Fragment Drift Seeding",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "growth", "trails"],
+          "controls": ["fragment-count", "drift-length", "landing-spread"],
+          "cue": "Tiny green fragments break away from a moss ball and drift off in the current. Each fragment settles on the sand and begins to roll into a new small ball."
+        },
+        {
+          "id": "marimo-ice-crack-shear",
+          "title": "Marimo Ice Crack Shear",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fracture", "displacement", "lighting"],
+          "controls": ["crack-count", "shear-speed", "glow-through"],
+          "cue": "A crack runs across the ice above a patch of moss balls and widens slowly, letting light fall down in a thin bright line. The crack opens far enough for the balls to be seen clearly through the gap."
+        },
+        {
+          "id": "marimo-yearly-colour-dial",
+          "title": "Marimo Yearly Colour Dial",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["time", "color", "geometry"],
+          "controls": ["dial-speed", "season-span", "palette-bias"],
+          "cue": "A circular dial traces one year around the screen, with a moss ball drawn at its centre in the colour of the current season. As the dial turns, the ball's green shifts through spring, summer, autumn and winter."
+        }
+      ]
+    },
+    {
+      "id": "marimo-gathering-clusters",
+      "title": "Gathering and Clusters",
+      "summary": "Loose moss balls collect into heaps, rings, lines and drifting groups on the lake bed.",
+      "ideas": [
+        {
+          "id": "marimo-heap-assembly",
+          "title": "Marimo Heap Assembly",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "geometry", "depth"],
+          "controls": ["heap-height", "pack-density", "gather-rate"],
+          "cue": "Loose moss balls gather over days into a low heap on the shallow bed, each one nudging its neighbours into place. The heap's outline becomes a smooth dome as the balls press together."
+        },
+        {
+          "id": "marimo-hollow-nest-ring",
+          "title": "Marimo Hollow Nest Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "shadows", "texture"],
+          "controls": ["ring-width", "nest-depth", "rim-soften"],
+          "cue": "Moss balls press together and leave a hollow in the middle of the group, like a ring of stones around a small dish. Shadows fall into the hollow and show its round shape clearly."
+        },
+        {
+          "id": "marimo-shore-line-stack",
+          "title": "Marimo Shore Line Stack",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["geometry", "displacement", "time"],
+          "controls": ["line-length", "stack-height", "settle-time"],
+          "cue": "Moss balls wash up along the shoreline and pile into a thin line that runs parallel to the water. The line lengthens a little with each wave until the newest balls push the oldest ones up the sand."
+        },
+        {
+          "id": "marimo-drift-tally-screen",
+          "title": "Marimo Drift Tally Screen",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "typography", "instancing"],
+          "controls": ["count-label", "tally-speed", "marker-size"],
+          "cue": "A running count of moss balls appears beside a shallow bay as the balls drift into view one by one. Each new ball lands with a small tick and the tally updates in a clean sans-serif."
+        },
+        {
+          "id": "marimo-colony-halo-bloom",
+          "title": "Marimo Colony Halo Bloom",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["instancing", "lighting", "color"],
+          "controls": ["halo-size", "colony-count", "halo-tint"],
+          "cue": "A colony of moss balls sits in a wide circle and gives off a faint halo of green light that shows their boundary. The halo pulses gently, and each ball's glow rises and falls out of step with its neighbours."
+        },
+        {
+          "id": "marimo-split-seam-halves",
+          "title": "Marimo Split Seam Halves",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "motion", "particles"],
+          "controls": ["split-speed", "fragment-count", "chip-size"],
+          "cue": "A moss ball breaks along a soft seam into two rounded halves that roll slowly apart. Small chips of fibre fall away from the split and drift down into the sand."
+        },
+        {
+          "id": "marimo-mass-migration-trough",
+          "title": "Marimo Mass Migration Trough",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "motion", "trails"],
+          "controls": ["sweep-speed", "trail-length", "mass-size"],
+          "cue": "A large group of moss balls rolls together across the lake floor, leaving a shallow trough in the sand behind it. The trough fills in slowly as the group moves on and the balls come to rest one by one."
+        },
+        {
+          "id": "marimo-grouping-pull-field",
+          "title": "Marimo Grouping Pull Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "instancing", "depth"],
+          "controls": ["pull-range", "pull-strength", "field-tint"],
+          "cue": "A faint field of attraction draws scattered moss balls gently toward the centre of a patch of sand. Once the balls arrive they form a loose group that holds for a few breaths before drifting back out."
+        }
+      ]
+    },
+    {
+      "id": "marimo-fibre-growth",
+      "title": "Fibre and Growth",
+      "summary": "Close up on the fine green fibres that thicken, fray, lean, fade and regrow across the surface of each ball.",
+      "ideas": [
+        {
+          "id": "marimo-fibre-thickening-pulse",
+          "title": "Marimo Fibre Thickening Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "animation", "texture"],
+          "controls": ["growth-rate", "fibre-length", "pulse-period"],
+          "cue": "Fine green fibres on a moss ball thicken slowly, filling the gaps between them until the surface looks smooth and dense. A faint pulse runs around the ball each time a fibre finishes growing."
+        },
+        {
+          "id": "marimo-frayed-edge-unravel",
+          "title": "Marimo Frayed Edge Unravel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "particles", "noise"],
+          "controls": ["fray-amount", "strand-length", "unravel-speed"],
+          "cue": "A worn spot on a moss ball starts to fray and its fibres lift and separate. The loose strands sway in the current and then slowly curl back toward the ball."
+        },
+        {
+          "id": "marimo-fibre-comb-shadow",
+          "title": "Marimo Fibre Comb Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "geometry", "texture"],
+          "controls": ["comb-spacing", "shadow-depth", "fibre-curl"],
+          "cue": "The fibres of a moss ball are combed into straight rows that catch the light and throw small shadows. The rows slowly curl around the surface of the ball and the shadows slide with them."
+        },
+        {
+          "id": "marimo-core-thread-glow",
+          "title": "Marimo Core Thread Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sdf", "lighting", "time"],
+          "controls": ["thread-width", "glow-spread", "flicker-rate"],
+          "cue": "A thin thread of light runs through the centre of a moss ball and makes its fibres glow from within. The thread flickers slowly and the glow spreads out to the outer fibres before fading."
+        },
+        {
+          "id": "marimo-nap-lean-flow",
+          "title": "Marimo Nap Lean Flow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "fluids"],
+          "controls": ["lean-angle", "flow-period", "nap-length"],
+          "cue": "Each fibre on a moss ball leans the same way in a steady current, giving the ball a soft brushed look. When the current turns, the lean flips and the fibres sweep back to the other side."
+        },
+        {
+          "id": "marimo-fibre-sway-fan",
+          "title": "Marimo Fibre Sway Fan",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "motion", "ribbons"],
+          "controls": ["sway-period", "fan-width", "tip-lag"],
+          "cue": "Long fibres at the outer edge of a moss ball fan out and sway together in the slow current. The tips lag slightly behind the base, so each fibre seems to follow the one before it."
+        },
+        {
+          "id": "marimo-old-fibre-fade",
+          "title": "Marimo Old Fibre Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "time", "texture"],
+          "controls": ["fade-rate", "tip-tint", "age-band"],
+          "cue": "Older fibres on the lower side of a moss ball slowly lose their green and turn a dull olive. Over several seasons the dull band thickens and the ball looks as if it has a worn side."
+        },
+        {
+          "id": "marimo-regrowth-ring-stitch",
+          "title": "Marimo Regrowth Ring Stitch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["growth", "procedural", "sdf"],
+          "controls": ["ring-width", "stitch-speed", "patch-size"],
+          "cue": "A bare patch on a moss ball fills back in with short new fibres, stitched in a ring around the gap. The ring tightens each day until the patch disappears under fresh green."
+        }
+      ]
+    },
+    {
+      "id": "marimo-quiet-night",
+      "title": "Quiet Night",
+      "summary": "Moonlight, lamplight, bubbles and stillness make the lake bed a calm place after dark and at first light.",
+      "ideas": [
+        {
+          "id": "marimo-moonlit-shallows",
+          "title": "Marimo Moonlit Shallows",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "scattering"],
+          "controls": ["moon-glow", "shadow-depth", "water-tint"],
+          "cue": "Moonlight falls on the shallows and lights each moss ball with a cool, even silver. Their shadows are soft and stretch faintly across the pale sand."
+        },
+        {
+          "id": "marimo-night-drift-hush",
+          "title": "Marimo Night Drift Hush",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "fields", "noise"],
+          "controls": ["hum-level", "roll-rate", "hush-depth"],
+          "cue": "A low hum of water fills the air while the moss balls sit still on the lake floor. Every so often a single ball rolls a short way, and the hum rises a little with the movement."
+        },
+        {
+          "id": "marimo-daylight-bubble-trickle",
+          "title": "Marimo Daylight Bubble Trickle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["bubble-rate", "bubble-size", "rise-speed"],
+          "cue": "Tiny bubbles rise slowly from a moss ball in daylight, catching the light as they climb. The stream thins out toward dusk and stops entirely after dark."
+        },
+        {
+          "id": "marimo-pier-lamp-pool",
+          "title": "Marimo Pier Lamp Pool",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking", "depth"],
+          "controls": ["pool-radius", "pool-falloff", "pool-pulse"],
+          "cue": "A pier lamp throws a soft pool of light across the shallows, and the moss balls inside it look brighter than the rest. The pool breathes slowly in and out as a cloud drifts across the lamp."
+        },
+        {
+          "id": "marimo-starlit-surface-map",
+          "title": "Marimo Starlit Surface Map",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "geometry"],
+          "controls": ["star-count", "reflection-blur", "surface-ripple"],
+          "cue": "The night sky is reflected in the still surface, and the moss balls below show as dark green shapes against a field of soft pinpoints. The reflection quivers whenever a gust touches the water."
+        },
+        {
+          "id": "marimo-fog-bank-crossing",
+          "title": "Marimo Fog Bank Crossing",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fields", "scattering", "compositing"],
+          "controls": ["fog-thickness", "crossing-speed", "ball-visibility"],
+          "cue": "A low bank of fog drifts across the shallows and hides the moss balls one by one. When the fog passes, the balls reappear in the same order they vanished."
+        },
+        {
+          "id": "marimo-dawn-waking-flush",
+          "title": "Marimo Dawn Waking Flush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "time", "lighting"],
+          "controls": ["flush-hue", "wake-speed", "sun-angle"],
+          "cue": "The first light of dawn turns the shallows from blue-grey to a warm pale gold. Each moss ball lifts out of its shadow and its green returns as the sun clears the far shore."
+        },
+        {
+          "id": "marimo-still-bed-hush",
+          "title": "Marimo Still Bed Hush",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["time", "noise", "feedback"],
+          "controls": ["hush-depth", "drift-rate", "memory-fade"],
+          "cue": "A hush falls over the bed of moss balls and the whole scene slows to half speed. Faint echoes of earlier movements linger in the water and fade one at a time."
+        }
+      ]
+    }
+  ]
+}

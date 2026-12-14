@@ -1,0 +1,17 @@
+{
+  "id": "fire.fuse",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/fuse.ts": "357def199263b19f1772fc202179987d4d1128c86a3e7896040c2477154bc95c",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/fuse-spark.ts": "f3386deec07f078a41ce5583ff6ce0b807929f41b5bff3b0e3f54a141b496d98",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "f073b1db8ca0d94a61a84eed5599a0aa6316d6cae7f2a8e12e31de9fd00dd0a2",
+  "at": "2026-12-14T14:36:30.001Z",
+  "history": []
+}

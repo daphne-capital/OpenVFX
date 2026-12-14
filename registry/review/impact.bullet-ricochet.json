@@ -1,0 +1,15 @@
+{
+  "id": "impact.bullet-ricochet",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/bullet-ricochet.ts": "5ea98f6e546142714b7bc77d47bbf190088b1c819c0433db12eed6c438f84211",
+    "shapes/ricochet.ts": "0b31fc279ad7d8470994e5dd4f64b9552f725cca1b746db0793e66b974e52703"
+  },
+  "sheet": "53f2015308ea4401c640f6c74e6d2c27635723a2b9dcf19fd4ce7aaf21755d86",
+  "at": "2026-12-14T07:52:11.262Z",
+  "history": []
+}

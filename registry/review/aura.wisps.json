@@ -1,0 +1,16 @@
+{
+  "id": "aura.wisps",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/wisps.ts": "8368bed2b41e702fd7bae7a07376e7a2eff88932eac3374f33d02e58b23bd325",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/wisp.ts": "24b9bfec0e46286940cb07be2392abc1e423ab2c96eac23aa5628fc5946f273e"
+  },
+  "sheet": "4b49b6a1f0eccf0b90627579ed0dce46b12aeb9507de39a049d4bc20401919dc",
+  "at": "2026-12-14T14:18:14.387Z",
+  "history": []
+}

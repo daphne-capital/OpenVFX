@@ -1,0 +1,15 @@
+{
+  "id": "fire.burning-ground",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/burning-ground.ts": "aa718cadd1e6474debd5cbe88ba6de87ca16710fb22006bfaaef52f064603edd",
+    "shapes/burning-ground.ts": "806bbf2aba39eb57712316f4fb285a55247f57bea78778b76de5028da799e81a"
+  },
+  "sheet": "681133b1dbb20eae6520ab7bfe59b1fd57d28b3b960c8b0d34905db74fa209b1",
+  "at": "2026-12-14T07:36:20.002Z",
+  "history": []
+}

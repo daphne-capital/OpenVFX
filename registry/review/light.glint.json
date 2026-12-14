@@ -1,0 +1,15 @@
+{
+  "id": "light.glint",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/glint.ts": "793248141d0d7b62011a022157872b4f50436ee244fc4fe0acb79d6bb8446e5e",
+    "shapes/glint.ts": "5118b2b68a78f2758d49a9b1853ab0d593bb766c16d295c8ce210f0ecc0f6ee0"
+  },
+  "sheet": "7ee61ba9df167897fc51171d4b5fd637e855b021ab213f3e40669db75601b571",
+  "at": "2026-12-14T14:45:05.981Z",
+  "history": []
+}

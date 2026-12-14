@@ -1,0 +1,17 @@
+{
+  "id": "shadow.void-orb",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/void-orb.ts": "1f1b137f0041f149d797fa1ca65af85db3106b3645ee3f261eef6f78907e506f",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/void-orb.ts": "7893440f050f195d9893945d34e79efbf539c00257f2c9a73a42d98e9c51ee8f"
+  },
+  "sheet": "a95f838fbbaa4335d476c4ff605f5eee616e41382f7f288c562ef7ff1f8c05a6",
+  "at": "2026-12-14T12:55:59.282Z",
+  "history": []
+}

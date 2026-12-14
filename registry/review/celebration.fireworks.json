@@ -1,0 +1,15 @@
+{
+  "id": "celebration.fireworks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/fireworks.ts": "7867929273d0fa9fcf15150f0dc6234170f5b67601d2a5e85ff5e5a5faa12574",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "101c5d189e5fc1e001ba6de4e961cb336fcbf5f3c60b91e9cfc5c5fa6bcf31ad",
+  "at": "2026-12-14T06:47:43.760Z",
+  "history": []
+}

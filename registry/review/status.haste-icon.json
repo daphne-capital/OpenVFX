@@ -1,0 +1,15 @@
+{
+  "id": "status.haste-icon",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/status/haste-icon.ts": "d29b3fd5cc7d2ba71f408d861903809646139565a55ab2b65a29a88751d5c4a0",
+    "shapes/status-haste-icon.ts": "c5fd1d25508e7fae6efb1ec9d50177171954a01b0ad4b82a9b35dac730959b61"
+  },
+  "sheet": "312e66f8b78a6c1b75854b03aeb9e91f7c2328b6cf264713019297b222140c2a",
+  "at": "2026-12-14T22:27:45.279Z",
+  "history": []
+}

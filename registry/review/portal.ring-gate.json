@@ -1,0 +1,15 @@
+{
+  "id": "portal.ring-gate",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/portal/ring-gate.ts": "f25a14fbeac894566bbe2e30b3a9de128989cc71457eacb379bfee98e9ca26e6",
+    "shapes/ring-gate.ts": "24e9dd6d0728d2424d38bad80d7ff694b461ac0e35ef124f504fd1c54b32cf4d"
+  },
+  "sheet": "ad8cd61e3501cacc514a18c47d49b7d4dec7126354a5c9ea28b4fb6f70a77ba4",
+  "at": "2026-12-14T09:32:13.300Z",
+  "history": []
+}

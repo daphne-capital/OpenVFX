@@ -1,0 +1,703 @@
+{
+  "id": "parabolic-solar-cooker-field",
+  "title": "Parabolic Solar Cooker Field",
+  "summary": "A field of many bowl-shaped sun cookers, from the first turn at dawn through focal spots, rising steam, reflector care, village kitchens, passing weather and the quiet of evening.",
+  "families": [
+    {
+      "id": "dawn-turn",
+      "title": "Dawn Turn",
+      "summary": "The bowls wake before sunrise and swing in turn to face the first light across the rows.",
+      "ideas": [
+        {
+          "id": "bowl-row-dawn-turn",
+          "title": "Bowl Row Dawn Turn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["animation", "lighting", "geometry"],
+          "controls": ["turn-speed", "rim-glint", "row-spacing"],
+          "cue": "Before sunrise the bowls in a long field sit dull and dark under the dew. As the first light touches their rims, each bowl swings on its stand toward the sun and flashes a bright ring across the furrows."
+        },
+        {
+          "id": "tracking-hinge-chirp",
+          "title": "Tracking Hinge Chirp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "audio", "motion"],
+          "controls": ["hinge-tension", "chirp-pitch", "track-interval"],
+          "cue": "A cooker's pivot arm steps forward to follow the sun across the sky, and each small step is marked by a tiny metal chirp. The motion is slow and even, and the chirp repeats until the arm reaches its stop at the end of the morning arc."
+        },
+        {
+          "id": "dew-shake-off-the-rim",
+          "title": "Dew Shake Off the Rim",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["drop-count", "drop-speed", "rim-width"],
+          "cue": "Dew beads along the curved rim of a bowl and trembles as the bowl begins to turn. The beads roll off in a short scattered burst, each one catching the low sun as it falls to the soil."
+        },
+        {
+          "id": "mirror-stack-unfolding",
+          "title": "Mirror Stack Unfolding",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["geometry", "depth", "animation"],
+          "controls": ["unfold-speed", "fold-gap", "stack-height"],
+          "cue": "A stack of folded reflector bowls opens one petal at a time, like a field of metal flowers waking at dawn. Each bowl unfolds with a soft clack and locks into a wide round face that looks east."
+        },
+        {
+          "id": "east-facing-field-wave",
+          "title": "East Facing Field Wave",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "animation", "time"],
+          "controls": ["wave-speed", "turn-gap", "glint-length"],
+          "cue": "When the first sun crosses the horizon, the turning starts at the eastern edge of the field and runs across the rows like a wave. Every bowl that catches the beam flashes once and leaves a warm afterimage that fades before the next row turns."
+        },
+        {
+          "id": "rim-crescent-shadow-at-six",
+          "title": "Rim Crescent Shadow at Six",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "geometry", "lighting"],
+          "controls": ["rim-shadow-length", "sun-angle", "shadow-softness"],
+          "cue": "Early in the morning, the rim of each bowl casts a long crescent shadow across the dust behind it. As the sun climbs, the crescents shorten and slide under their own bowls, leaving only a thin dark line along each edge."
+        },
+        {
+          "id": "hinge-reset-at-noon",
+          "title": "Hinge Reset at Noon",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "motion"],
+          "controls": ["reset-speed", "hinge-stiffness", "swing-arc"],
+          "cue": "At midday a cooker swings back from its sun-facing pose to a parked position for the heat of the day. The bowl sweeps through a wide slow arc, and its bright face dims from white to a dull grey as it settles."
+        },
+        {
+          "id": "dawn-bell-of-tin-bowls",
+          "title": "Dawn Bell of Tin Bowls",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "lighting", "particles"],
+          "controls": ["bell-count", "ring-tail", "glint-size"],
+          "cue": "Tin bowls in a field each ring a single soft note as the first sun hits them, and every ring sends a small spray of golden glints into the air. The notes overlap into a shimmering chord before the field goes quiet."
+        }
+      ]
+    },
+    {
+      "id": "focal-spot",
+      "title": "Focal Spot",
+      "summary": "The bright point where the bowls gather sunlight, and what happens to the pots that sit inside it.",
+      "ideas": [
+        {
+          "id": "focal-spot-on-clay-pot",
+          "title": "Focal Spot on Clay Pot",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["spot-size", "spot-heat", "pot-glaze"],
+          "cue": "A tight bright spot of concentrated sunlight rests on the black base of a clay pot in the middle of the field. The spot slowly turns from white to pale gold as the pot absorbs its heat, and the glaze gleams wherever the light lands."
+        },
+        {
+          "id": "spot-wander-across-kettle-lid",
+          "title": "Spot Wander Across Kettle Lid",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "motion", "depth"],
+          "controls": ["wander-rate", "lid-curve", "spot-brightness"],
+          "cue": "The focal spot slips off the pot and creeps across the curved lid of a kettle as the sun shifts. Each step leaves a small dim patch behind it, so the lid looks as though it is being slowly painted with light."
+        },
+        {
+          "id": "overheat-spot-flare",
+          "title": "Overheat Spot Flare",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "distortion", "color"],
+          "controls": ["flare-strength", "shimmer-rate", "cooldown-time"],
+          "cue": "When a pot is left in the spot too long, its focal light flares into a hard white blaze and the air above it shimmers like heated glass. A few seconds later a cooling pass lets the glow soften back to a warm spot."
+        },
+        {
+          "id": "stew-pot-streak-under-ladle",
+          "title": "Stew Pot Streak Under Ladle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture", "time"],
+          "controls": ["loop-length", "stir-glint", "pot-depth"],
+          "cue": "A ladle stirs a stew pot placed in the focus, and each stroke drags the bright spot into a short streak across the liquid. The streak shimmers and then settles back into a round patch when the ladle lifts out."
+        },
+        {
+          "id": "tin-pan-spot-cascade",
+          "title": "Tin Pan Spot Cascade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["spark-count", "cascade-speed", "pan-spacing"],
+          "cue": "Across a row of pans, the focal spots light one after another like a string of lanterns being lit in sequence. Each pan throws a small cascade of golden motes upward before its spot grows steady."
+        },
+        {
+          "id": "focus-ring-measure",
+          "title": "Focus Ring Measure",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "depth", "texture"],
+          "controls": ["ring-count", "ring-width", "pulse-rate"],
+          "cue": "Concentric pale rings sit on the ground around a focal point, marking the zone where the light is most intense. The rings pulse outward slowly, each one fainter than the last, and reset at the centre."
+        },
+        {
+          "id": "pot-base-hot-ring",
+          "title": "Pot Base Hot Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "distortion", "texture"],
+          "controls": ["ring-heat", "rim-darkening", "distortion-strength"],
+          "cue": "A dark ring of heat shows on the base of a pot where the focal spot lands, and the metal above it bends the light into faint wavy stripes. The stripes drift upward as the pot warms, then slowly flatten to a steady gleam."
+        },
+        {
+          "id": "flatbread-skillet-spot-browning",
+          "title": "Flatbread Skillet Spot Browning",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["browning-speed", "spot-width", "bread-puff"],
+          "cue": "A flatbread on a flat iron skillet sits inside the focal spot and begins to brown in a bright round patch. Bubbles puff across the dough as the spot widens, and the browned edge turns from pale to deep gold."
+        }
+      ]
+    },
+    {
+      "id": "steam-rising",
+      "title": "Steam Rising",
+      "summary": "Pale plumes lift from covered pots, gather over the rows and bend with the wind.",
+      "ideas": [
+        {
+          "id": "lid-vent-steam-plume",
+          "title": "Lid Vent Steam Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "depth"],
+          "controls": ["plume-height", "steam-density", "wisp-drift"],
+          "cue": "A thin white plume lifts from the vent of a covered pot and curls upward into the still noon air. The plume thickens as the water boils, then thins again when the lid is lifted for a moment."
+        },
+        {
+          "id": "row-steam-lattice",
+          "title": "Row Steam Lattice",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "noise"],
+          "controls": ["lattice-spacing", "column-sway", "steam-tint"],
+          "cue": "Steam from every pot in the field rises together and forms a shimmering lattice that hangs above the rows. The columns sway gently as a breeze passes, and the pale threads blur where they meet."
+        },
+        {
+          "id": "glass-lid-condensation-drip",
+          "title": "Glass Lid Condensation Drip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "lighting"],
+          "controls": ["drip-rate", "bead-size", "lid-tilt"],
+          "cue": "Water beads gather under the glass lid of a sun oven pot and roll down the curve in slow drops. Each drop catches the light as it falls onto the rim and splashes into a tiny ring."
+        },
+        {
+          "id": "steam-curtain-at-pan-edge",
+          "title": "Steam Curtain at Pan Edge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["distortion", "particles", "lighting"],
+          "controls": ["curtain-width", "billow-rate", "glow-tint"],
+          "cue": "A curtain of steam pours over the edge of a wide pan and billows sideways in a rolling sheet. The sheet bends the light behind it into soft wavy bands that slide along the rim."
+        },
+        {
+          "id": "kettle-whistle-plume",
+          "title": "Kettle Whistle Plume",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "particles", "motion"],
+          "controls": ["whistle-pitch", "plume-speed", "plume-curl"],
+          "cue": "A kettle set in the focus begins to sing, and a tall plume shoots from its spout in a single brisk rush. The plume curls into a spiral that unwinds slowly as the whistle fades."
+        },
+        {
+          "id": "steam-sheet-over-millet",
+          "title": "Steam Sheet Over Millet",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "depth", "fields"],
+          "controls": ["sheet-thickness", "fade-height", "grain-glow"],
+          "cue": "A pot of millet simmers in the field and releases a low sheet of steam that spreads across the ground between the bowls. The sheet thins into a fine haze as it climbs above the rows, and the millet grains beneath it show through."
+        },
+        {
+          "id": "boiling-bubble-crown",
+          "title": "Boiling Bubble Crown",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "fluids"],
+          "controls": ["bubble-rate", "bubble-size", "crown-glow"],
+          "cue": "A ring of tiny bubbles breaks at the surface of a simmering pot and forms a bright crown around the centre. Each bubble bursts and sends a small flicker of light across the lid, and the crown repeats as long as the pot boils."
+        },
+        {
+          "id": "steam-banners-chase-the-sun",
+          "title": "Steam Banners Chase the Sun",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "fields", "compositing"],
+          "controls": ["chase-speed", "trail-length", "trail-tint"],
+          "cue": "Steam plumes lean toward the moving sun and trail behind the pots like long grey banners. When the sun shifts, the banners swing round in a slow arc and stream toward the new focus point."
+        }
+      ]
+    },
+    {
+      "id": "field-rows",
+      "title": "Field Rows",
+      "summary": "The layout of many cookers across open ground, seen as a grid, a pulse, a shadow and a stack.",
+      "ideas": [
+        {
+          "id": "row-after-row-of-bowls",
+          "title": "Row After Row of Bowls",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["geometry", "depth", "instancing"],
+          "controls": ["row-count", "bowl-gap", "row-tilt"],
+          "cue": "Dozens of shallow bowls sit in neat rows across a dry field, each on its own short stand. A slow camera pass reveals the grid stretching to a far hedge, with every bowl facing the same bright disc."
+        },
+        {
+          "id": "bowl-field-grid-pulse",
+          "title": "Bowl Field Grid Pulse",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["instancing", "lighting", "animation"],
+          "controls": ["pulse-stride", "grid-spacing", "pulse-glow"],
+          "cue": "A bright pulse travels through the grid of bowls one stand at a time, lighting each rim in turn. The pulse crosses the field and then circles back to the start, so the whole grid seems to breathe."
+        },
+        {
+          "id": "hedge-shadow-stripe-on-rows",
+          "title": "Hedge Shadow Stripe on Rows",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "geometry", "masking"],
+          "controls": ["stripe-angle", "stripe-length", "edge-blur"],
+          "cue": "A long dark stripe falls across the rows where a tall hedge casts its shadow over the field. Every bowl inside the stripe drops to a dull grey, and the stripe slides slowly across the grid through the afternoon."
+        },
+        {
+          "id": "linkage-rod-mesh",
+          "title": "Linkage Rod Mesh",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry", "texture"],
+          "controls": ["rod-glow", "mesh-density", "ground-tint"],
+          "cue": "Thin pale linkage rods run between the stands in a loose mesh, and each rod carries a faint warm glow from the bowl above it. The mesh tightens as more bowls are added, and the glow runs in a slow current along the rods."
+        },
+        {
+          "id": "stand-stack-lane-lift",
+          "title": "Stand Stack Lane Lift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["geometry", "animation", "compositing"],
+          "controls": ["lane-count", "stack-height", "lane-fade"],
+          "cue": "The bowls in each lane lift in turn and stack upright into tall towers, then lower back to the ground when the lane is done. The lanes rise and fall like a slow wave passing across the field."
+        },
+        {
+          "id": "cooker-field-dust-haze",
+          "title": "Cooker Field Dust Haze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "scattering", "depth"],
+          "controls": ["haze-density", "sun-glow", "dust-drift"],
+          "cue": "A fine dust haze hangs over the field, scattering the noon light so the rows look soft at their far end. The haze thickens toward the horizon and thins over the near bowls, letting their rims show clearly."
+        },
+        {
+          "id": "hedge-gap-gust-through-bowls",
+          "title": "Hedge Gap Gust Through Bowls",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "motion", "masking"],
+          "controls": ["gap-width", "gust-strength", "hedge-sway"],
+          "cue": "A gust blows through a gap in a tall hedge and bends the rows of bowls in a line toward the wind. As the gust passes, the bowls spring back to face the sun with a small ripple of light across the field."
+        },
+        {
+          "id": "parking-lane-at-dusk",
+          "title": "Parking Lane at Dusk",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "time"],
+          "controls": ["park-speed", "lane-width", "dusk-tint"],
+          "cue": "At dusk every bowl in a lane swings to its parked position facing the ground, and the lane dims row by row. The last bowl locks with a click, leaving the field a dark grid of rims under a deep orange sky."
+        }
+      ]
+    },
+    {
+      "id": "reflector-care",
+      "title": "Reflector Care",
+      "summary": "Polishing, scouring and wearing down the bright faces of the bowls, and the signs of their upkeep.",
+      "ideas": [
+        {
+          "id": "rag-polish-on-tin-face",
+          "title": "Rag Polish on Tin Face",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting", "animation"],
+          "controls": ["polish-speed", "streak-count", "glint-bloom"],
+          "cue": "A cloth wipes slowly across a dull tin bowl, and where it passes the metal flashes into a bright mirror band. Thin grey streaks trail behind the cloth and fade as the bowl gathers its shine."
+        },
+        {
+          "id": "sand-scour-on-foil-face",
+          "title": "Sand Scour on Foil Face",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["grit-count", "scour-depth", "foil-sheen"],
+          "cue": "A gust drives fine sand across a shiny foil face and scratches a pale web of lines into the surface. The lines catch the light, and the bowl dulls in patches where the grit has been thickest."
+        },
+        {
+          "id": "mirror-film-peel",
+          "title": "Mirror Film Peel",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "geometry", "lighting"],
+          "controls": ["peel-speed", "film-curl", "sheen-tint"],
+          "cue": "A thin reflective film peels from the edge of a worn bowl and curls back on itself in a slow spiral. Underneath, a fresh bright layer shows and catches the sun with a sharp silver flash."
+        },
+        {
+          "id": "dust-veil-on-the-face",
+          "title": "Dust Veil on the Face",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "masking"],
+          "controls": ["veil-thickness", "dust-tint", "wipe-sweep"],
+          "cue": "A grey film of dust settles over the curved face of a bowl and dims its reflection to a soft, muddy disc. A puff of breeze lifts part of the veil away, leaving a clear bright crescent behind."
+        },
+        {
+          "id": "rim-tracer-clean-lap",
+          "title": "Rim Tracer Clean Lap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "trails", "geometry"],
+          "controls": ["tracer-speed", "rim-width", "trace-fade"],
+          "cue": "A thin bright tracer runs around the rim of a bowl in a steady loop, marking where the metal is cleanest. Each lap leaves a faint trail that fades before the next one passes."
+        },
+        {
+          "id": "scratch-map-on-the-dish-face",
+          "title": "Scratch Map on the Dish Face",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "depth"],
+          "controls": ["scratch-count", "scratch-glow", "map-depth"],
+          "cue": "Fine scratches across the bowl's face glow like a map of old wear lines as the light moves over them. Each scratch sparkles for a moment and then fades back into the dull metal."
+        },
+        {
+          "id": "foil-liner-crinkle",
+          "title": "Foil Liner Crinkle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "lighting", "animation"],
+          "controls": ["crinkle-depth", "fold-count", "crinkle-speed"],
+          "cue": "A sheet of foil lining a bowl crinkles under a warm breath of air and breaks into a web of small facets. Each facet catches the light separately, and the whole face shimmers as the foil settles."
+        },
+        {
+          "id": "rust-bloom-at-the-hinge",
+          "title": "Rust Bloom at the Hinge",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["color", "texture", "depth"],
+          "controls": ["bloom-spread", "rust-tint", "hinge-dull"],
+          "cue": "A reddish bloom creeps out from the hinge of a neglected stand and spreads over the dull metal around it. The bloom stops at the edge of the bowl, leaving a dark rim that reflects less light than the cleaned parts."
+        }
+      ]
+    },
+    {
+      "id": "village-kitchens",
+      "title": "Village Kitchens",
+      "summary": "People cooking beside the bowls: carrying pots, sharing bread, teaching and trading the bright spot between them.",
+      "ideas": [
+        {
+          "id": "shawl-turn-to-the-bowl",
+          "title": "Shawl Turn to the Bowl",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "lighting", "motion"],
+          "controls": ["turn-speed", "shawl-glow", "bowl-pause"],
+          "cue": "A cook pauses in the doorway, pulls her shawl up against the glare, and turns to check the bowl where the focal spot is brightest. The reflected light sweeps across her hands and the clay pot on the stool beside her."
+        },
+        {
+          "id": "child-carries-the-clay-pot",
+          "title": "Child Carries the Clay Pot",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "depth", "lighting"],
+          "controls": ["carry-speed", "pot-sway", "glow-warmth"],
+          "cue": "A child walks along a row holding a clay pot with both hands while the pot's rim catches a bright reflection from the bowls behind. The reflected glints wobble with each step and settle once the pot is set down."
+        },
+        {
+          "id": "ladle-stir-steam-glint",
+          "title": "Ladle Stir Steam Glint",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "lighting", "particles"],
+          "controls": ["stir-rate", "steam-glint", "ladle-gleam"],
+          "cue": "A ladle stirs a pot resting in the focal spot, and each stroke lifts a small spray of steam that catches the light. The spray swirls in a loop as long as the stirring continues, leaving a warm haze at the rim."
+        },
+        {
+          "id": "neighbours-trade-the-spot",
+          "title": "Neighbours Trade the Spot",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "compositing"],
+          "controls": ["trade-speed", "handoff-glow", "queue-length"],
+          "cue": "Neighbours carry pots to the focus in turn, passing one bright spot from hand to hand along a line of cooks. Each handoff sends a small golden flash down the row, and the spot lights a new pot as the last one leaves."
+        },
+        {
+          "id": "market-morning-bowl-coins",
+          "title": "Market Morning Bowl Coins",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["bowl-count", "lantern-glow", "stall-spacing"],
+          "cue": "On market morning a row of stalls sets out polished bowls that catch the sun and throw bright coins of light across the stall cloths. The coins slide off the cloths as the buyers gather."
+        },
+        {
+          "id": "smokeless-field-kitchen",
+          "title": "Smokeless Field Kitchen",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "depth"],
+          "controls": ["kitchen-glow", "smoke-absence", "air-clear"],
+          "cue": "Cooking in the field produces no smoke, so the air above the pots stays clear and the bowls show every rim sharply. A faint warm shimmer above the pots is the only sign of heat."
+        },
+        {
+          "id": "noon-flatbread-hand-line",
+          "title": "Noon Flatbread Hand Line",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "lighting", "time"],
+          "controls": ["line-length", "bread-glow", "queue-speed"],
+          "cue": "A line of cooks passes flatbread from one pot to the next, and each loaf briefly glows gold in the focal light before it leaves. The line repeats in a steady rhythm until the last loaf is handed over."
+        },
+        {
+          "id": "fire-free-cooking-lesson",
+          "title": "Fire Free Cooking Lesson",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["animation", "depth", "lighting"],
+          "controls": ["lesson-glow", "demo-pace", "pot-count"],
+          "cue": "A teacher shows a group how to set a pot in the focal spot and move it by hand until the light lands on the base. Each student's pot lights up in turn, and the lit pots form a neat ring around the teacher."
+        }
+      ]
+    },
+    {
+      "id": "weather-and-shade",
+      "title": "Weather and Shade",
+      "summary": "Clouds, wind, dust, rain, frost and distant storms change how the bright bowls look from one hour to the next.",
+      "ideas": [
+        {
+          "id": "cloud-shadow-sweep-on-rows",
+          "title": "Cloud Shadow Sweep on Rows",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["cloud-size", "sweep-speed", "shadow-depth"],
+          "cue": "A cloud's shadow drifts across the field and dims the bowls it passes over in a soft dark wave. Each bowl brightens again as the shadow moves on, so the glow of the field seems to ripple."
+        },
+        {
+          "id": "thin-cloud-focal-dimming",
+          "title": "Thin Cloud Focal Dimming",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "color", "fields"],
+          "controls": ["dim-level", "cloud-thickness", "recover-speed"],
+          "cue": "A thin cloud crosses the sun and the focal spot on a pot fades from white to a dull amber. When the cloud passes, the spot flares back to full brightness with a quick warm rise."
+        },
+        {
+          "id": "dust-devil-on-the-sand-field",
+          "title": "Dust Devil on the Sand Field",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["devil-height", "spin-speed", "grit-load"],
+          "cue": "A small whirlwind spins across the open ground between the rows and lifts a column of dust that glints in the sunlight. The column tilts and drifts toward the far fence, leaving the bowls it passes dusted with a thin grey film."
+        },
+        {
+          "id": "rain-shower-on-hot-rims",
+          "title": "Rain Shower on Hot Rims",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["drop-density", "hiss-level", "rim-steam"],
+          "cue": "A brief shower falls on the hot bowls, and each drop hisses into a tiny puff of steam on the metal. The puffs rise together and form a soft white veil that fades as the rain stops."
+        },
+        {
+          "id": "heat-shimmer-over-the-focus",
+          "title": "Heat Shimmer Over the Focus",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "lighting", "time"],
+          "controls": ["shimmer-amplitude", "focus-height", "air-wobble"],
+          "cue": "The air above the focal spot wobbles in a steady heat shimmer that bends the view of the pot behind it. The wobble rises in slow waves and breaks into a thin mirage when the wind moves across the field."
+        },
+        {
+          "id": "night-frost-on-the-bowls",
+          "title": "Night Frost on the Bowls",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["frost-cover", "glint-count", "thaw-speed"],
+          "cue": "Frost forms in a thin white film on the cold bowls before dawn, and each rim sparkles faintly under the first starlight. The frost melts in patches as the sun reaches the field, leaving dark wet arcs on the metal."
+        },
+        {
+          "id": "gust-rattle-of-the-stands",
+          "title": "Gust Rattle of the Stands",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "displacement", "audio"],
+          "controls": ["shake-strength", "rattle-rate", "settle-time"],
+          "cue": "A strong gust rattles the stand of a single bowl and sends it swinging on its hinge with a dull metallic rattle. The bowl shakes for a few seconds and then settles back to face the sun."
+        },
+        {
+          "id": "distant-storm-field-flash",
+          "title": "Distant Storm Field Flash",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["flash-brightness", "delay-time", "afterglow"],
+          "cue": "A distant storm flashes on the horizon, and every bowl in the field lights up at once with a cold white glare. The glare fades in a few seconds, leaving a ghostly after-image on each rim."
+        }
+      ]
+    },
+    {
+      "id": "evening-cooling",
+      "title": "Evening Cooling",
+      "summary": "The field winds down at sunset: stored warmth fades, the bowls turn to the horizon and the night holds them still.",
+      "ideas": [
+        {
+          "id": "stored-heat-in-the-dark-pot",
+          "title": "Stored Heat in the Dark Pot",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["glow-decay", "heat-warmth", "pot-shadow"],
+          "cue": "A pot that has been in the focus all day gives off a faint orange warmth after the sun has gone. The warmth fades slowly from the base upward until only the rim is still faintly lit."
+        },
+        {
+          "id": "sunset-sweep-of-the-bowls",
+          "title": "Sunset Sweep of the Bowls",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "color"],
+          "controls": ["sweep-speed", "sunset-hue", "bowl-count"],
+          "cue": "As the sun sinks, every bowl turns on its stand toward the horizon and takes on the red and orange of the sky. The field slowly turns from bright gold to deep rose as the last bowl catches the final light."
+        },
+        {
+          "id": "cricket-chirp-over-cooling-rows",
+          "title": "Cricket Chirp Over Cooling Rows",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "particles", "lighting"],
+          "controls": ["chirp-rate", "firefly-count", "cricket-pitch"],
+          "cue": "Crickets chirp across the field as the light fades, and small pale insects drift above the bowls in slow arcs. Each chirp matches a faint pulse of light off a rim, so the field seems to sing softly through the night."
+        },
+        {
+          "id": "last-steam-of-the-evening",
+          "title": "Last Steam of the Evening",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "time"],
+          "controls": ["steam-fade", "plume-count", "cool-speed"],
+          "cue": "The last few plumes of steam from the pots thin out and drift apart as the air cools. Each plume shrinks to a faint wisp and vanishes into the dark sky one at a time."
+        },
+        {
+          "id": "moon-on-a-still-bowl",
+          "title": "Moon on a Still Bowl",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["moon-size", "ripple-rate", "bowl-tilt"],
+          "cue": "A pale moon sits in the face of a still bowl like a coin at the bottom of a dish of water. A faint breeze wobbles the reflection into slow ripples that smooth out again as the air settles."
+        },
+        {
+          "id": "night-stand-stillness",
+          "title": "Night Stand Stillness",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["stillness-depth", "rim-glow", "field-darkness"],
+          "cue": "All the bowls face the dark sky and hold their positions in a quiet grid. A faint starlight glint traces each rim in turn, and the field stays dark except for the thin silver lines along the edges."
+        },
+        {
+          "id": "owl-over-the-empty-stands",
+          "title": "Owl Over the Empty Stands",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["owl-wingbeat", "glide-speed", "perch-glow"],
+          "cue": "An owl glides low over the dark field, and its shadow crosses the bowls one after another. Each shadow briefly blots out the rim light before the bowls shine back once it has passed."
+        },
+        {
+          "id": "dawn-reset-of-the-field",
+          "title": "Dawn Reset of the Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["animation", "time", "lighting"],
+          "controls": ["reset-speed", "first-light-gain", "row-lag"],
+          "cue": "When the first pale light returns, the parked bowls lift their faces toward the east, starting from the eastern edge of the field. Each row lights up in turn as the sun rises, and the grid comes back to life."
+        }
+      ]
+    }
+  ]
+}

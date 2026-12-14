@@ -1,9 +1,0 @@
-[package]
-name = "openvfx"
-description = "Seekable, renderer-independent effects for games and video"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-rust-version.workspace = true
-repository.workspace = true
-publish = false

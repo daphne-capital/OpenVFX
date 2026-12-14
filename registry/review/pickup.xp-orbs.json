@@ -1,0 +1,16 @@
+{
+  "id": "pickup.xp-orbs",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/pickup/xp-orbs.ts": "2ecd7bfc55547f133d0e0f5f2a26cbdcd1820c772a3d98ebef3c0a279794e488",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "516189f14fa54f5de5ea0186d57c4ce43a81f94d83f3845160da074b45ba98c1",
+  "at": "2026-12-14T08:52:49.493Z",
+  "history": []
+}

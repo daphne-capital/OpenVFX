@@ -1,0 +1,16 @@
+{
+  "id": "arcane.cast-circle",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/cast-circle.ts": "0e11884d3a4dda33350f843b32fedee9c08acf0fd7f77a51a4c0d4ec306191ea",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/cast-circle.ts": "86fa054a5e7d4205520f83d8e05a539a92e0c6bd55fa11e06a41c825dbd3b9f8"
+  },
+  "sheet": "d8799b5e7a255beb48ffd96561a26771043a71a8b9c18ff6725bb5248eb96452",
+  "at": "2026-12-14T06:23:30.273Z",
+  "history": []
+}

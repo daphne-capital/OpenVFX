@@ -1,0 +1,17 @@
+{
+  "id": "dash.shoulder-charge",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/shoulder-charge.ts": "656e52902931142068f4e3f446a61ca55efe72e9cbc08b70737920e30f37ea7f",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/charge-cone.ts": "32586f5a9e9cf24e45c7f8e0c77f884eaccce7c7af0e1125d126e02c1752b917",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "04cf04dd0909f47c5a225b34c772a8f2c16409001d31858218d85c42b5db4ec6",
+  "at": "2026-12-14T14:32:15.734Z",
+  "history": []
+}

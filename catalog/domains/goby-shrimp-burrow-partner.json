@@ -1,0 +1,703 @@
+{
+  "id": "goby-shrimp-burrow-partner",
+  "title": "Goby and Shrimp Burrow Partner",
+  "summary": "Partnership moments between a goby fish and a burrowing shrimp on the sea floor: tail touch signals, sand digging, burrow doorways, mound watch posts, soft floor light and quiet shared chambers.",
+  "families": [
+    {
+      "id": "tail-touch-signals",
+      "title": "Tail Touch Signals",
+      "summary": "The goby lays its tail against a shrimp's feeler to show it is safe, and each touch sends small visible replies back and forth.",
+      "ideas": [
+        {
+          "id": "tail-touch-feeler-spark",
+          "title": "Tail Touch Feeler Spark",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["spark-size", "touch-hold", "fade-speed"],
+          "cue": "A goby's tail tip brushes the long feeler of a shrimp in shallow sand. A small pale spark runs along the feeler from the contact point and winks out before it reaches the shrimp's head."
+        },
+        {
+          "id": "partner-answer-ring-pulse",
+          "title": "Partner Answer Ring Pulse",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "trails"],
+          "controls": ["ring-count", "answer-delay", "ring-width"],
+          "cue": "After one tail touch, a faint ring of ripples leaves the shrimp's feeler and travels toward the goby. The goby sends back a smaller ring a moment later, and the two rings cross over the sand before they fade."
+        },
+        {
+          "id": "goby-tail-greeting-glow",
+          "title": "Goby Tail Greeting Glow",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["color", "lighting"],
+          "controls": ["glow-tint", "glow-spread", "hold-time"],
+          "cue": "When the goby lays its tail over the shrimp's back, both bodies take on a warm tint along the place where they meet. The tint spreads out for a moment and then slides back to the pale shade of the sand."
+        },
+        {
+          "id": "feeler-tap-tempo-beat",
+          "title": "Feeler Tap Tempo Beat",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "time"],
+          "controls": ["tap-rate", "tap-strength", "rest-gap"],
+          "cue": "A shrimp's feeler taps against a goby's tail in a steady short beat that repeats while both fish rest on the sand. Each tap sends a faint flash along the tail fin, and the flashes slow into a calm pattern when the tapping pauses."
+        },
+        {
+          "id": "tail-wrap-shimmer-loop",
+          "title": "Tail Wrap Shimmer Loop",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["wrap-width", "shimmer-speed", "ribbon-thickness"],
+          "cue": "A thin ribbon of light curls once around the shrimp's body where the goby's tail rests, like a loose wrap of thread. The ribbon shimmers in slow waves that run from the tail to the shrimp's head and back again."
+        },
+        {
+          "id": "touch-question-flick-trail",
+          "title": "Touch Question Flick Trail",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "motion"],
+          "controls": ["trail-length", "flick-speed", "trail-curl"],
+          "cue": "A goby taps a shrimp twice, and a little question-shaped trail of pale grains curls up from the tap. The trail bends once in the water, lengthens, and then breaks apart into dust as the fish swims on."
+        },
+        {
+          "id": "partner-sway-contact-line",
+          "title": "Partner Sway Contact Line",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "depth"],
+          "controls": ["line-slack", "sway-period", "depth-blur"],
+          "cue": "A pale line of light stretches between the goby's tail and the shrimp's feeler while the current pushes both fish gently. The line sags and lifts with each sway and stays on for as long as the two keep in contact."
+        },
+        {
+          "id": "tail-touch-retreat-fade",
+          "title": "Tail Touch Retreat Fade",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["masking", "fields"],
+          "controls": ["fade-width", "retreat-speed", "edge-softness"],
+          "cue": "When the goby pulls its tail away from the shrimp, the glow along the touch point fades from the middle outward like a closing ring. The last trace of light stays on the feeler tip for a breath before it is gone."
+        }
+      ]
+    },
+    {
+      "id": "shrimp-sand-digging",
+      "title": "Shrimp Sand Digging",
+      "summary": "The shrimp works the sand with its claws and sweeps grains out of the tunnel, and the sand that rises shows the shape of the digging.",
+      "ideas": [
+        {
+          "id": "shrimp-claw-sand-puff",
+          "title": "Shrimp Claw Sand Puff",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["puff-count", "puff-height", "grain-fall"],
+          "cue": "A shrimp's claw scrapes the sand floor and a small puff of pale grains lifts into the water. The grains hang briefly in a soft cloud before sinking back in a loose fan."
+        },
+        {
+          "id": "tunnel-first-scoop-trail",
+          "title": "Tunnel First Scoop Trail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "particles"],
+          "controls": ["scoop-length", "trail-count", "settle-speed"],
+          "cue": "At the start of a new tunnel the shrimp pushes a long curved scoop of sand backward, leaving a visible trail along the seabed. The trail spreads into a low bank, and the faint line where the scoop began fades last."
+        },
+        {
+          "id": "digging-rhythm-sand-pulse",
+          "title": "Digging Rhythm Sand Pulse",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "displacement"],
+          "controls": ["dig-rate", "pulse-depth", "sand-lift"],
+          "cue": "The shrimp's digging comes in a steady rhythm, and each stroke lifts a fine pulse of sand that ripples out across the top of the mound. The pulses quicken during busy digging and then slow down as the tunnel is cleared."
+        },
+        {
+          "id": "burrow-spoil-ring-growth",
+          "title": "Burrow Spoil Ring Growth",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["growth", "particles"],
+          "controls": ["spoil-rate", "ring-height", "settle-speed"],
+          "cue": "Sand carried out of the tunnel piles up around the entrance a little at a time, building a small ring of grains. Over several minutes the ring grows taller and wider until the current starts to smooth its edge."
+        },
+        {
+          "id": "claw-scrape-sparkle-grain",
+          "title": "Claw Scrape Sparkle Grain",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["lighting", "texture"],
+          "controls": ["glint-size", "grain-turn", "flash-fade"],
+          "cue": "A claw drags across a grain of sand and a small tick of light flashes off the flat face of the grain. The flash fades as the grain tumbles to a new place in the heap."
+        },
+        {
+          "id": "sand-chute-collapse-slope",
+          "title": "Sand Chute Collapse Slope",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fracture", "depth"],
+          "controls": ["chute-width", "slide-speed", "slope-settle"],
+          "cue": "When the shrimp cuts too far into the side of its tunnel, a thin chute of sand runs down the wall and slips into the open. The chute stops in a tidy slope, and the shrimp's antennae come out to test its edge."
+        },
+        {
+          "id": "antenna-sweep-clearing-arc",
+          "title": "Antenna Sweep Clearing Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["motion", "trails"],
+          "controls": ["arc-span", "sweep-period", "grain-drop"],
+          "cue": "The shrimp swings its long antennae in a slow arc across the tunnel mouth, brushing loose grains out in a curved wave. The wave of grains travels outward and drops onto the sand in a thin pale arc."
+        },
+        {
+          "id": "sea-floor-dust-crown-digger",
+          "title": "Sea Floor Dust Crown Digger",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["crown-size", "crown-speed", "dust-glow"],
+          "cue": "A shrimp digging under a mound throws up a dust crown that glows faintly in the dark water. The crown turns slowly while it digs and dissolves into the water each time the shrimp rests."
+        }
+      ]
+    },
+    {
+      "id": "burrow-mouth-threshold",
+      "title": "Burrow Mouth Threshold",
+      "summary": "The burrow mouth is the shared doorway, where the goby and shrimp take turns watching, swapping places and keeping the way clear.",
+      "ideas": [
+        {
+          "id": "doorway-swap-crossing-wake",
+          "title": "Doorway Swap Crossing Wake",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["trails", "masking"],
+          "controls": ["wake-length", "swap-speed", "wake-fade"],
+          "cue": "At the lip of the shared burrow, one fish slips out as the other slides in through the same opening. Their outlines cross for an instant, and a thin wake of fine grains marks the exchange before it settles."
+        },
+        {
+          "id": "entrance-guard-lamp",
+          "title": "Entrance Guard Lamp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["lamp-glow", "shadow-depth", "guard-sway"],
+          "cue": "A pale glow sits on the lip of the burrow and rises a little each time one of the pair turns to face outward. The glow dims back toward the sand when both fish settle inside, leaving a dark round opening."
+        },
+        {
+          "id": "antenna-gate-frame",
+          "title": "Antenna Gate Frame",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["masking", "geometry"],
+          "controls": ["frame-tension", "gate-width", "sway-lag"],
+          "cue": "Long antennae reach across the burrow mouth and make a loose frame of thin lines around the doorway. The frame tightens when a fish moves near it and loosens again once the way is clear."
+        },
+        {
+          "id": "burrow-lip-dim-fall",
+          "title": "Burrow Lip Dim Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "lighting"],
+          "controls": ["fall-steps", "lip-glow", "fade-band"],
+          "cue": "As the sun drops below the reef edge, the light on the burrow lip falls away in steps, first on the top and then on the sides. The fish inside vanish into the dark one band at a time until only the rim is left."
+        },
+        {
+          "id": "doorway-sentry-blink",
+          "title": "Doorway Sentry Blink",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "lighting"],
+          "controls": ["blink-period", "blink-width", "sentry-count"],
+          "cue": "A small pale flicker blinks on each time one fish looks out of the burrow mouth, and it stays on while the look lasts. Between looks the doorway falls quiet and the dark opening breathes in slow beats."
+        },
+        {
+          "id": "hollow-door-ripple-chime",
+          "title": "Hollow Door Ripple Chime",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "distortion"],
+          "controls": ["chime-pitch", "ripple-count", "ring-fade"],
+          "cue": "A soft ring of visible ripple leaves the burrow mouth each time the pair change places, as though the doorway itself were humming. Each ring is pale and short, and it dissolves before it reaches the edge of the sand."
+        },
+        {
+          "id": "threshold-swap-tally-mark",
+          "title": "Threshold Swap Tally Mark",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["depth", "color"],
+          "controls": ["mark-tint", "mark-spacing", "tally-fade"],
+          "cue": "Each time the pair trade places at the doorway, a tiny tinted mark appears on the sand beside the opening, one mark for every swap. The marks gather in a short row and fade away together after several minutes."
+        },
+        {
+          "id": "burrow-lip-tail-handover",
+          "title": "Burrow Lip Tail Handover",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "shadows"],
+          "controls": ["lift-height", "shadow-hold", "handover-speed"],
+          "cue": "The goby lifts its tail over the lip of the burrow and the shrimp takes the fish's place in the doorway. The tail shadow stays on the sand for a moment and then pulls back into the fish's body."
+        }
+      ]
+    },
+    {
+      "id": "mound-watch-posts",
+      "title": "Mound Watch Posts",
+      "summary": "The goby keeps watch from the top of the sand mound while the shrimp works below, turning its head to follow shadows that pass overhead.",
+      "ideas": [
+        {
+          "id": "watch-post-breath-halo",
+          "title": "Watch Post Breath Halo",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "distortion"],
+          "controls": ["halo-size", "breath-rate", "halo-soften"],
+          "cue": "A goby sits on the crest of the mound with its gills working in slow breaths. Each breath bends the water a little around its head in a faint halo that thins toward the edges."
+        },
+        {
+          "id": "turning-gaze-beam",
+          "title": "Turning Gaze Beam",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "motion"],
+          "controls": ["beam-width", "turn-speed", "beam-fade"],
+          "cue": "When a shadow crosses the water above, the goby turns its eyes and a thin beam of pale light follows the direction of its gaze. The beam sweeps across the mound and goes out once the shadow has passed."
+        },
+        {
+          "id": "mound-crest-pale-rim",
+          "title": "Mound Crest Pale Rim",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry"],
+          "controls": ["rim-width", "rim-tint", "crest-height"],
+          "cue": "A pale rim of light traces the top of the mound where the goby rests and the grains catch the morning light. The rim thickens as the sun rises and thins again when clouds slide overhead."
+        },
+        {
+          "id": "lookout-sweep-dust-fan",
+          "title": "Lookout Sweep Dust Fan",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["fan-width", "dust-count", "fan-settle"],
+          "cue": "A goby flicks its head from side to side and sends a fan of fine grains across the crest of the mound. The fan swings in the same direction as the head and settles in a thin arc."
+        },
+        {
+          "id": "passing-shadow-tally",
+          "title": "Passing Shadow Tally",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "animation"],
+          "controls": ["mark-depth", "tally-count", "fade-order"],
+          "cue": "Each shadow that passes over the mound leaves a thin dark mark on the sand, one mark for each pass. The marks fade in the order they were made, as if the mound were slowly forgetting the count."
+        },
+        {
+          "id": "dusk-watch-silhouette",
+          "title": "Dusk Watch Silhouette",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "masking"],
+          "controls": ["outline-sharpness", "band-brightness", "silhouette-hold"],
+          "cue": "At dusk the goby's shape stands out as a dark outline against the last pale band of water above the mound. The outline holds for a moment and then fades as the light drains from the surface."
+        },
+        {
+          "id": "mound-keeper-sentinel-glow",
+          "title": "Mound Keeper Sentinel Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["sentinel-glow", "pulse-rate", "depth-lift"],
+          "cue": "A faint blue-green glow sits on the goby's back like a small keeper's lamp, pulsing slowly while the fish stays on its post. The glow brightens and dims with the fish's breathing and drops out when it swims away."
+        },
+        {
+          "id": "watch-post-release-scatter",
+          "title": "Watch Post Release Scatter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "motion"],
+          "controls": ["scatter-spread", "release-speed", "scatter-count"],
+          "cue": "When the goby lifts off the crest, a loose scatter of grains rolls off the top of the mound in every direction. The grains land on the slope and spread into a fan that thins until only the bare crest is left."
+        }
+      ]
+    },
+    {
+      "id": "sea-floor-soft-light",
+      "title": "Sea Floor Soft Light",
+      "summary": "Light reaches the sand in soft, shifting patches, and the pair move through them, bending, dimming and brightening the patches they pass.",
+      "ideas": [
+        {
+          "id": "caustic-patch-drift-floor",
+          "title": "Caustic Patch Drift Floor",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "distortion"],
+          "controls": ["patch-size", "drift-speed", "wave-depth"],
+          "cue": "Rippling patches of light drift over the sea floor and wash across the goby and the shrimp's burrow in turn. The patches move slowly with the surface waves and dim gently wherever they fall into shadow."
+        },
+        {
+          "id": "slanted-sunbeam-motes-column",
+          "title": "Slanted Sunbeam Motes Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting"],
+          "controls": ["beam-width", "beam-tilt", "mote-glow"],
+          "cue": "A slanted column of sunlight enters the water above the mound and lights a column of drifting motes. The column brightens and narrows over the goby and the burrow, then softens as the sun moves."
+        },
+        {
+          "id": "under-mound-lamp-pulse",
+          "title": "Under Mound Lamp Pulse",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["lamp-hue", "lamp-pulse", "lamp-radius"],
+          "cue": "A pale green lamp glows deep inside the burrow and shines out through the opening over the sand. The lamp pulses at its own slow rate, and the shine breathes with it."
+        },
+        {
+          "id": "soft-shadow-wash-sand",
+          "title": "Soft Shadow Wash Sand",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "fields"],
+          "controls": ["wash-width", "wash-softness", "shadow-speed"],
+          "cue": "A wide shadow passes over the sand, and the soft light falling on the mound dims into a pale wash. The wash softens the goby's outline and the burrow mouth until the shadow has gone past."
+        },
+        {
+          "id": "surface-mirror-flicker-sand",
+          "title": "Surface Mirror Flicker Sand",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting"],
+          "controls": ["mirror-clarity", "flicker-rate", "reflection-tint"],
+          "cue": "The surface above lies flat, and the sea floor sees a clear reflection of the bright sky. Small ripples from the pair break the reflection into moving streaks that settle back into a mirror."
+        },
+        {
+          "id": "dawn-floor-warm-wash",
+          "title": "Dawn Floor Warm Wash",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["warm-tint", "wash-speed", "floor-brightness"],
+          "cue": "At dawn the soft light on the sea floor turns from grey to warm gold in a long slow wash. The wash reaches the burrow mouth last and lights the pair as they come out to start the day."
+        },
+        {
+          "id": "caustic-net-fracture-light",
+          "title": "Caustic Net Fracture Light",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fracture", "texture"],
+          "controls": ["net-density", "join-glow", "break-rate"],
+          "cue": "A fine net of light lines is drawn over the sand, with bright joins that break and mend in a slow cycle. Each join is brightest where the goby sits, and it dims where the shrimp digs below."
+        },
+        {
+          "id": "silt-glint-fog",
+          "title": "Silt Glint Fog",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["glint-count", "glint-speed", "glint-size"],
+          "cue": "Tiny grains of silt hang in the light above the sea floor, and each one catches a glint as it turns. The glints drift together into a sparkling fog around the pair and drop away slowly."
+        }
+      ]
+    },
+    {
+      "id": "shared-chamber-hush",
+      "title": "Shared Chamber Hush",
+      "summary": "Inside the burrow the goby and shrimp share a quiet room, where light, water and sound soften into a slow, still rhythm.",
+      "ideas": [
+        {
+          "id": "chamber-water-bend-spiral",
+          "title": "Chamber Water Bend Spiral",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["bend-strength", "spiral-turn", "wall-waver"],
+          "cue": "Light from the doorway falls into the tunnel and bends at the water line, painting a loose spiral on the inner wall. The spiral turns slowly and loosens when the pair come near the wall."
+        },
+        {
+          "id": "hush-breath-ripple",
+          "title": "Hush Breath Ripple",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "animation"],
+          "controls": ["breath-depth", "breath-rate", "ripple-spread"],
+          "cue": "Each breath of the goby sends a faint ripple through the still water of the chamber, and the ripple presses gently against the shrimp's antennae. The ripples shrink to nothing before they reach the walls."
+        },
+        {
+          "id": "chamber-dust-settle-haze",
+          "title": "Chamber Dust Settle Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["settle-time", "dust-density", "drift-angle"],
+          "cue": "A slow haze of fine dust hangs inside the chamber after a day of digging, and it sinks to the floor in a long dim drift. The haze thins out evenly until the water looks clear again."
+        },
+        {
+          "id": "tunnel-hum-wave-bands",
+          "title": "Tunnel Hum Wave Bands",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "ribbons"],
+          "controls": ["hum-pitch", "band-count", "band-widen"],
+          "cue": "A low hum seems to rise out of the tunnel walls, drawn as pale wavy bands that run along the curved ceiling. The bands widen with the hum and flatten back into the wall when it stops."
+        },
+        {
+          "id": "chamber-sleep-pair-haze",
+          "title": "Chamber Sleep Pair Haze",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["haze-depth", "sleep-glow", "stir-sharpen"],
+          "cue": "While the goby and shrimp sleep in the same chamber, their outlines soften into a shared dim haze. The haze holds steady through the night and sharpens again when one of them stirs."
+        },
+        {
+          "id": "chamber-dew-bead-lamps",
+          "title": "Chamber Dew Bead Lamps",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["depth", "lighting"],
+          "controls": ["bead-count", "bead-glow", "drip-rate"],
+          "cue": "Small beads of water cling to the ceiling of the chamber, and each one holds a tiny light. One bead lets go now and then and falls in a slow thread of light, while the rest keep glowing in place."
+        },
+        {
+          "id": "shared-room-warm-tint",
+          "title": "Shared Room Warm Tint",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["tint-hue", "tint-depth", "edge-fade"],
+          "cue": "A soft warm tint fills the chamber and grows strongest near the two fish, leaving the outer walls cool and grey. The tint shifts toward cool blue when the two drift apart and returns when they draw close."
+        },
+        {
+          "id": "chamber-doorway-slit-close",
+          "title": "Chamber Doorway Slit Close",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "fields"],
+          "controls": ["slit-width", "close-speed", "calm-dim"],
+          "cue": "The burrow mouth slowly narrows to a thin bright slit as the sand above settles over it. The slit closes last and leaves the chamber in a plain, dim calm."
+        }
+      ]
+    },
+    {
+      "id": "alarm-and-retreat",
+      "title": "Alarm and Retreat",
+      "summary": "A shadow or a sudden movement sends the pair into the burrow, and the sand and water settle again after the scare.",
+      "ideas": [
+        {
+          "id": "predator-shadow-grain-scatter",
+          "title": "Predator Shadow Grain Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "particles"],
+          "controls": ["shadow-speed", "scatter-count", "scatter-spread"],
+          "cue": "A large shadow slides over the sand, and the goby drops flat while the shrimp pulls its feelers in. A shower of loose grains jumps off the mound as the shadow passes overhead."
+        },
+        {
+          "id": "goby-dart-dust-plume",
+          "title": "Goby Dart Dust Plume",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "trails"],
+          "controls": ["dart-length", "dust-kick", "trail-fade"],
+          "cue": "Up from the crest, the goby shoots away in one fast jerk, and a little curved plume of dust spins out behind its tail. The plume unwinds and dissolves in the dark water."
+        },
+        {
+          "id": "burrow-slam-shake-ripple",
+          "title": "Burrow Slam Shake Ripple",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fracture", "displacement"],
+          "controls": ["slam-force", "ripple-count", "crack-spread"],
+          "cue": "The shrimp backs into the burrow and shoves the entrance shut with a quick push of sand. A shallow ripple of displacement runs out from the lip and dies down among the grains."
+        },
+        {
+          "id": "alarm-fin-flush-colour",
+          "title": "Alarm Fin Flush Colour",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["color", "lighting"],
+          "controls": ["flush-tint", "flush-strength", "flush-duration"],
+          "cue": "When danger shows, the goby's fins flush a bright warning colour for an instant, and the shrimp's antennae light up with the same tint. The colour drains away over a short count, and both return to the sand's pale shade."
+        },
+        {
+          "id": "sand-drop-cover-pair",
+          "title": "Sand Drop Cover Pair",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "shadows"],
+          "controls": ["cover-density", "drop-speed", "haze-sink"],
+          "cue": "A drop of sand is pushed over the pair from above, and they vanish under a cover of falling grains. The cover thins into a light haze and then sinks, leaving the sand empty."
+        },
+        {
+          "id": "relief-tremor-rings",
+          "title": "Relief Tremor Rings",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "time"],
+          "controls": ["tremor-count", "ring-size", "calm-speed"],
+          "cue": "After the danger passes, a faint tremor passes through the sand in a set of quiet rings. Each ring grows wider and fainter until the surface is smooth again."
+        },
+        {
+          "id": "storm-shadow-pulse-sky",
+          "title": "Storm Shadow Pulse Sky",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["cloud-dark", "pulse-count", "storm-spread"],
+          "cue": "A dark shadow shaped like a storm cloud rolls across the surface, and the sea floor dims for a moment. The shadow passes slowly while the light on the pair flickers at each edge."
+        },
+        {
+          "id": "post-scare-grain-sift",
+          "title": "Post Scare Grain Sift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "lighting"],
+          "controls": ["sift-speed", "bed-level", "emerge-delay"],
+          "cue": "Grains sift down through the clearing water, and the scattered sand returns to a level bed. Something small pokes out from the burrow first, and a second shape follows it into the open."
+        }
+      ]
+    },
+    {
+      "id": "tide-and-current-moods",
+      "title": "Tide and Current Moods",
+      "summary": "Tides and currents change the feel of the pair's home, moving sand, bringing food and shifting the light.",
+      "ideas": [
+        {
+          "id": "tide-line-ripple-smoothing",
+          "title": "Tide Line Ripple Smoothing",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "displacement"],
+          "controls": ["tide-level", "smoothing-speed", "ripple-scale"],
+          "cue": "As the tide climbs, the ripples on the sand flatten and the mound's top is smoothed by the water. The smoothing reverses as the tide falls, and tiny ridges come back in lines across the slope."
+        },
+        {
+          "id": "current-grain-spray-streak",
+          "title": "Current Grain Spray Streak",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["current-speed", "grain-count", "spray-arc"],
+          "cue": "A stronger current pushes across the mound and lifts a spray of fine grains into the water. The spray bends with the flow and lands in a long streak on the far side of the mound."
+        },
+        {
+          "id": "slack-water-motes-stillness",
+          "title": "Slack Water Motes Stillness",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["depth", "fields"],
+          "controls": ["stillness-hold", "drift-speed", "grain-rest"],
+          "cue": "When the tide turns, the water above the mound goes still for a few minutes and the drifting motes hang in place. The motes start to move again slowly as the new current picks up."
+        },
+        {
+          "id": "moon-tide-pull-ribbon",
+          "title": "Moon Tide Pull Ribbon",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "time"],
+          "controls": ["pull-strength", "ribbon-count", "moon-phase"],
+          "cue": "A slow ribbon of pale light is drawn from the far horizon toward the mound at each high tide. The ribbon curls over the burrow and unwinds away again as the water falls."
+        },
+        {
+          "id": "rain-fresh-water-plume",
+          "title": "Rain Fresh Water Plume",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "color"],
+          "controls": ["plume-colour", "plume-spread", "plume-life"],
+          "cue": "A thin band of fresher, cooler water spills into the bay after rain and sinks over the sand in a murky plume. The plume tints the water a muted grey, then thins and clears from the top down."
+        },
+        {
+          "id": "current-fan-fold-motes",
+          "title": "Current Fan Fold Motes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "geometry"],
+          "controls": ["fold-count", "fan-width", "fold-speed"],
+          "cue": "A set of thin fans folds open and closed over the mound, following the current like the pages of a slow book. Each fold brings a fresh curve of motes, and then the fan slides back to flat."
+        },
+        {
+          "id": "dawn-food-drift-glint",
+          "title": "Dawn Food Drift Glint",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["glint-count", "drift-speed", "glint-warmth"],
+          "cue": "Scraps of food drift in from the reef with the morning current, and each one catches a small warm glint in the light. The glints gather over the burrow, and the goby turns toward them before they fade."
+        },
+        {
+          "id": "ebb-tide-drain-trail",
+          "title": "Ebb Tide Drain Trail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "fields"],
+          "controls": ["drain-speed", "trail-count", "trail-curl"],
+          "cue": "As the tide drains away, thin trails of water pour off the mound in long lines toward the open sea. The lines thin and vanish one by one until only the bare sand is left."
+        }
+      ]
+    }
+  ]
+}

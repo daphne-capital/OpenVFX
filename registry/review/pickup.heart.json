@@ -1,0 +1,17 @@
+{
+  "id": "pickup.heart",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/pickup/heart.ts": "ba6ca3d20284fecea50c2a7998be12eab88acbd8ea36eb2579e1f7e5cfcb79e6",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/heart.ts": "6990409f6d2f950b3b89c3c500face1784e219ccaba71dbd0f499167d798b527",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "8656108eee4337931ede444635d8bacde4e739cf57d2c4daeb2477744fa26b0d",
+  "at": "2026-12-14T09:00:38.537Z",
+  "history": []
+}

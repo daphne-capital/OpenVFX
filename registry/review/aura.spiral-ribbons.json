@@ -1,0 +1,17 @@
+{
+  "id": "aura.spiral-ribbons",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/spiral-ribbons.ts": "da88f3e564d2b07ba35d37f5c2f854b0add88b7ea2d35c52e68560a06353ab0f",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/light-flower.ts": "611b1cde30eea0b520a36b99ac68c43d6084bae0e0e5f760a5ab32256143da61",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "d2dfa03df2b3118531ce759f64b2201c533f3547e76e50bc351fe652d211f047",
+  "at": "2026-12-14T14:13:57.035Z",
+  "history": []
+}

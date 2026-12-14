@@ -1,0 +1,17 @@
+{
+  "id": "buff.stat-up",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/stat-up.ts": "da96444597bc46e47cb88cf64118bc93a2c8a9250ae217f3a15e83feb78df4d3",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/chevron.ts": "b6fa50a04c675dc6390762bad48bd2326ba83e24195367f0ae74c9d49ee3946e",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "f9f277c3d37c34d01c17a6545f5703ea09b70968dc3219e3f434aaf0c5096067",
+  "at": "2026-12-14T06:42:10.398Z",
+  "history": []
+}

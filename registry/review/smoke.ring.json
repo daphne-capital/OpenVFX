@@ -1,0 +1,15 @@
+{
+  "id": "smoke.ring",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/ring.ts": "c32ad947106d926fa639caac89e8def163d7f9fcc97e78169e1cf6c86da5d32e",
+    "shapes/smoke-ring.ts": "40d25f5d72c8d565e6ea4298b4f7b7d4e9dfa53579b492279f7958145e255e56"
+  },
+  "sheet": "1a237bf6f233cd6f20f45894dd4b27a108c572446b5b76a4220c854ff68d914e",
+  "at": "2026-12-14T21:14:54.408Z",
+  "history": []
+}

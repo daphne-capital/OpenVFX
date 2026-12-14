@@ -1,0 +1,15 @@
+{
+  "id": "screen.damage-vignette",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/damage-vignette.ts": "774513d7a090d7255b8c6805ca575e5d3aadc056979a354fea7ad776dd95630e",
+    "shapes/vignette.ts": "3a0f6a7c33b3bf543485b3919a592a838592395de79b8bada2ed2af138f831ef"
+  },
+  "sheet": "f7c6ff327004c83d79a598aaa3e1bbbb9741e553bb7c463887045124064c2cc3",
+  "at": "2026-12-14T09:23:45.847Z",
+  "history": []
+}

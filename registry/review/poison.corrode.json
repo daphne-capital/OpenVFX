@@ -1,0 +1,15 @@
+{
+  "id": "poison.corrode",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/poison/corrode.ts": "d87add638552120f364e92738a657cb046616029a7a32eb2259c35213631b118",
+    "shapes/corrode.ts": "3636529db6453800a806267c474c7abe0f8475f774039db4b88e2e285d270370"
+  },
+  "sheet": "379dfacdc3e602cbab3f2d916087b9aab2dff9ba1d9442b144fed4cf92ac1aaf",
+  "at": "2026-12-14T20:55:07.796Z",
+  "history": []
+}

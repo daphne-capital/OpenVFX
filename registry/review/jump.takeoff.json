@@ -1,0 +1,16 @@
+{
+  "id": "jump.takeoff",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/jump/takeoff.ts": "90f34b55bd5377a37f273f4bcb5c63e0694e6ef31c22675f80015cce3fd40e1a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "0b8b5a6aa0a2f169129557b39aff361eedd705079807f21d5531ce679a370e11",
+  "at": "2026-12-14T08:10:05.435Z",
+  "history": []
+}

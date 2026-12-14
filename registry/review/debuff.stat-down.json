@@ -1,0 +1,17 @@
+{
+  "id": "debuff.stat-down",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/stat-down.ts": "e01c1db4d4126a882f91121bebafada204a9bda50a947c8fd0816075fcb1ec51",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/debuff.ts": "f332429c35641e88d2fc8945cccde0981c32033fd4bcff9d2954b183298e4a93",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "57a1b103c83ca2f33e65829599e997e6dc49b0350d9c686167170f0d18bfa8c2",
+  "at": "2026-12-14T06:17:22.968Z",
+  "history": []
+}

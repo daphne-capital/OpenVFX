@@ -1,0 +1,703 @@
+{
+  "id": "pogo-stick-bounce-lane",
+  "title": "Pogo Stick Bounce Lane",
+  "summary": "A safe, sunny playground lane where a child hops on a spring-loaded pogo stick, shown through coil squash, hop arcs, chalk squares, scuffed pavement, a bouncing ponytail, weather and quiet evenings.",
+  "families": [
+    {
+      "id": "spring-pole-compression",
+      "title": "Spring Pole Compression",
+      "summary": "The coiled spring inside a pogo pole squeezes under a rider's weight and snaps back, shown as light, dust and metal glints.",
+      "ideas": [
+        {
+          "id": "pogo-coil-squash",
+          "title": "Pogo Coil Squash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "distortion", "lighting"],
+          "controls": ["coil-compression", "rebound-speed", "glint-count"],
+          "cue": "A steel coil inside the pogo pole shortens with a visible ripple as the rider's weight presses down. When the weight lifts, the coil springs back and throws a brief bright glint along its length."
+        },
+        {
+          "id": "spring-pole-rust-bloom",
+          "title": "Spring Pole Rust Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "growth", "texture"],
+          "controls": ["rust-spread", "dew-sheen", "bloom-rate"],
+          "cue": "Faint orange rust spreads in slow blooms across the coil of an old spring pole left out in the rain. Each wet morning the bloom darkens a little, then dries to a flaky crust along the windings."
+        },
+        {
+          "id": "rubber-foot-cap-puff",
+          "title": "Rubber Foot Cap Puff",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "sprites", "noise"],
+          "controls": ["puff-count", "cap-wear", "grip-spread"],
+          "cue": "A rubber foot cap pressed onto dry concrete lets out a small puff of grey dust with each landing. The puffs drift sideways and fade within a few frames, leaving a faint mark where the cap pressed."
+        },
+        {
+          "id": "handlebar-grip-hum",
+          "title": "Handlebar Grip Hum",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "lighting"],
+          "controls": ["hum-pitch", "grip-glow", "hum-gain"],
+          "cue": "The rubber handgrips of a pogo pole give off a soft amber glow that pulses in step with each compression. A low warm hum rises with the glow and fades away when the rider stops bouncing."
+        },
+        {
+          "id": "pogo-coil-heat-shimmer",
+          "title": "Pogo Coil Heat Shimmer",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-height", "heat-haze", "coil-gap"],
+          "cue": "After a long run of hops the steel coil of a pogo pole warms, and the air above it wobbles in a thin heat shimmer. The shimmer rises straight up and thins out above the handlebars within a second."
+        },
+        {
+          "id": "pogo-set-ring-click",
+          "title": "Pogo Set Ring Click",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "animation"],
+          "controls": ["click-count", "fleck-size", "set-delay"],
+          "cue": "A rider presses the pole down once and the stop ring clicks into its locked notch. A ring of tiny metal flecks flares outward and drops to the pavement in a single quick burst."
+        },
+        {
+          "id": "coil-lock-brass-halo",
+          "title": "Coil Lock Brass Halo",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "depth"],
+          "controls": ["halo-width", "brass-tint", "halo-hold"],
+          "cue": "A stop ring on the pole glows warm gold when the rider's weight drops onto it and the coil is fully squeezed. The gold becomes a thin brass halo that shrinks back to nothing as the spring starts to lift."
+        },
+        {
+          "id": "dampener-washer-ripple",
+          "title": "Dampener Washer Ripple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["displacement", "fields"],
+          "controls": ["ripple-ring", "washer-size", "damp-decay"],
+          "cue": "A felt washer inside the pole is squashed on each bounce and pushes out a faint ring of ripples through the metal. The rings keep shrinking and fading until the next compression sends another one out."
+        }
+      ]
+    },
+    {
+      "id": "hop-arc-heights",
+      "title": "Hop Arc Heights",
+      "summary": "The arcs a pogo rider's hops trace through the air, from low bunny hops to tall sky-high leaps.",
+      "ideas": [
+        {
+          "id": "pogo-low-hop-arc",
+          "title": "Pogo Low Hop Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "motion"],
+          "controls": ["arc-height", "arc-width", "trail-fade"],
+          "cue": "A small hop lifts the rider only a finger's width above the pavement, and a thin pale trail traces the short curve. The trail fades as the rider lands and the next hop starts a fresh arc."
+        },
+        {
+          "id": "pogo-sky-leap-ribbon",
+          "title": "Pogo Sky Leap Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "lighting", "depth"],
+          "controls": ["peak-height", "ribbon-length", "sky-tint"],
+          "cue": "A rider launches into a high leap and a long ribbon of soft blue light unrolls behind them across the evening sky. At the peak the ribbon hangs in a wide curve, then folds down and vanishes at the landing spot."
+        },
+        {
+          "id": "hop-height-pip-tally",
+          "title": "Hop Height Pip Tally",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "data"],
+          "controls": ["pip-count", "pip-glow", "tally-size"],
+          "cue": "A small on-screen tally counts each hop with a row of tiny pips that light up one by one. Taller hops light a brighter pip, and each new pip slides into the row with a short bounce."
+        },
+        {
+          "id": "tarmac-landing-dust-ring",
+          "title": "Tarmac Landing Dust Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "decals", "fields"],
+          "controls": ["ring-radius", "dust-puff", "ring-fade"],
+          "cue": "Each landing presses a faint pale ring of dust out across the chalky tarmac. The ring spreads outward in a flat circle, thins into a dusty haze and soaks back into the surface."
+        },
+        {
+          "id": "chalk-dot-hop-curve",
+          "title": "Chalk Dot Hop Curve",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["curve-steepness", "dot-spacing", "lamp-tint"],
+          "cue": "Faint dotted lines show the hop curve the rider is about to fly, a row of small chalky dots tracing an arc above the lane. The dots brighten in order from the takeoff point and dim again once the rider lands."
+        },
+        {
+          "id": "hop-streak-motion-lines",
+          "title": "Hop Streak Motion Lines",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["streak-length", "smear-amount", "streak-fade"],
+          "cue": "A rider's quick hop smears into a streak of sharp motion lines that trail behind the handlebars. The streaks shorten as the rider slows, then snap back to a single clear figure on landing."
+        },
+        {
+          "id": "pogo-shadow-stretch-noon",
+          "title": "Pogo Shadow Stretch at Noon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "depth", "displacement"],
+          "controls": ["shadow-length", "sun-angle", "shadow-edge"],
+          "cue": "The long shadow of a pogo rider stretches across the lane and shortens as the rider rises toward the sun. At the top of the hop the shadow shrinks to a small dark dot on the pavement, then stretches again as they come down."
+        },
+        {
+          "id": "pogo-glow-fading-bounce",
+          "title": "Pogo Glow Fading Bounce",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["glow-peak", "bounce-rate", "fade-step"],
+          "cue": "A pogo pole glows softly at the foot of each hop, and the glow dims as the bounces grow lower over successive hops. Each landing is marked by a faint pulse of light on the rubber pad."
+        }
+      ]
+    },
+    {
+      "id": "scuffed-pavement-marks",
+      "title": "Scuffed Pavement Marks",
+      "summary": "Scuffs, cracks and worn patches on the playground concrete that each pogo landing leaves behind.",
+      "ideas": [
+        {
+          "id": "scuffed-kerb-paint-scrape",
+          "title": "Scuffed Kerb Paint Scrape",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "texture", "color"],
+          "controls": ["scuff-depth", "paint-wear", "scrape-length"],
+          "cue": "A pogo foot drags along the edge of a painted kerb and leaves a pale scrape through the faded yellow paint. The scrape widens a little with each pass and settles into a dull grey line along the stone."
+        },
+        {
+          "id": "asphalt-crack-hop-shade",
+          "title": "Asphalt Crack Hop Shade",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "texture", "displacement"],
+          "controls": ["crack-width", "sun-tilt", "shade-softness"],
+          "cue": "A hairline crack runs across the old asphalt of a lane, its edges darkened by years of sun. As the afternoon light moves, the crack casts a thin shadow line that lengthens and fades along the tarmac."
+        },
+        {
+          "id": "chalk-stripe-worn-lane",
+          "title": "Chalk Stripe Worn Lane",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["decals", "masking", "texture"],
+          "controls": ["wear-patch", "chalk-tint", "stripe-length"],
+          "cue": "A bright chalk stripe down the middle of a play lane wears away under the rubber feet of a pogo rider. The stripe breaks into patches of bare grey concrete that grow and join until the line is faint."
+        },
+        {
+          "id": "polished-slab-hop-path",
+          "title": "Polished Slab Hop Path",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "texture"],
+          "controls": ["polish-sheen", "path-width", "slab-gap"],
+          "cue": "Pale paving slabs along a lane shine smooth where pogo sticks land again and again, and the sheen spreads into a soft lighter path. The shine catches the sky and returns a faint reflection of the passing rider."
+        },
+        {
+          "id": "pebble-scatter-pogo-landing",
+          "title": "Pebble Scatter Pogo Landing",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["pebble-count", "scatter-spread", "pebble-skip"],
+          "cue": "Small grey pebbles scatter off the path when a pogo rider lands hard on loose gravel. They skip, bounce once or twice in low arcs and roll to a stop against the grass edge."
+        },
+        {
+          "id": "puddle-crown-hop-splash",
+          "title": "Puddle Crown Hop Splash",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "refraction"],
+          "controls": ["crown-height", "ripple-spread", "puddle-depth"],
+          "cue": "A landing in a shallow puddle throws up a crown of water that hangs for a moment in a clear ring. The ring collapses back into the puddle as ripples roll outward and the surface settles to glass."
+        },
+        {
+          "id": "chalk-heel-print-smudge",
+          "title": "Chalk Heel Print Smudge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "color", "fields"],
+          "controls": ["print-count", "smudge-spread", "chalk-grey"],
+          "cue": "The sole of a pogo rider's shoe leaves a faint chalk print on the lane, edged with a soft smudge. Each new print appears a moment after the last, and the smudges gradually blend into a pale dusty track."
+        },
+        {
+          "id": "curb-edge-grit-rounding",
+          "title": "Curb Edge Grit Rounding",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["displacement", "texture", "animation"],
+          "controls": ["rounding-radius", "chip-count", "grit-glint"],
+          "cue": "Tiny chips of grit flick off the sharp corner of a curb with each landing and leave the edge a little rounder. Flecks of pale grit catch the light for a moment before settling into the gutter."
+        }
+      ]
+    },
+    {
+      "id": "bouncing-ponytail",
+      "title": "Bouncing Ponytail",
+      "summary": "A rider's ponytail, ribbons and hair ties swing and sparkle with each hop, keeping time with the bounce.",
+      "ideas": [
+        {
+          "id": "ponytail-hop-swing",
+          "title": "Ponytail Hop Swing",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "animation"],
+          "controls": ["swing-arc", "hair-drag", "bounce-lag"],
+          "cue": "A ponytail swings up and out with each hop, its tip trailing a beat behind the head. As the rider lands the strands settle back down with a small springing wobble before the next swing."
+        },
+        {
+          "id": "ponytail-ribbon-flutter",
+          "title": "Ponytail Ribbon Flutter",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["ribbon-length", "flutter-rate", "ribbon-tint"],
+          "cue": "A bright ribbon tied to the ponytail streams out behind it, shifting from blue to pink as it flutters. The ribbon's tail lifts higher with each hop and drops back to a loose curl when the rider slows down."
+        },
+        {
+          "id": "elastic-hair-tie-glint",
+          "title": "Elastic Hair Tie Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["glint-size", "sparkle-rate", "tie-colour"],
+          "cue": "A small elastic hair tie catches the sun and throws a quick glint each time it bounces on the crown of the ponytail. The glints flick across the hair in a steady rhythm that matches the bounce."
+        },
+        {
+          "id": "hairline-sweat-bead-drip",
+          "title": "Hairline Sweat Bead Drip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["bead-count", "drip-rate", "shine-glow"],
+          "cue": "After a long run of hops a few beads of sweat gather at the hairline and catch the light. Each landing shakes one loose, and the drop falls past the ear in a short bright streak."
+        },
+        {
+          "id": "fringe-flick-on-landing",
+          "title": "Fringe Flick on Landing",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "displacement"],
+          "controls": ["fringe-lift", "flick-speed", "settle-time"],
+          "cue": "A fringe of hair lifts and flicks sideways when the rider lands, then settles back over the forehead in a slow fall. The flick grows stronger with the hop height, and the hair eases to rest between bounces."
+        },
+        {
+          "id": "ponytail-static-strand-lift",
+          "title": "Ponytail Static Strand Lift",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "displacement"],
+          "controls": ["static-lift", "strand-count", "strand-fade"],
+          "cue": "On a dry, cold afternoon loose strands of a ponytail lift away from the head and stand out in a fine fan. The strands drop back within a few seconds as the rider's hair warms and the static fades."
+        },
+        {
+          "id": "ponytail-wall-shadow-sway",
+          "title": "Ponytail Wall Shadow Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "motion"],
+          "controls": ["sway-width", "shadow-softness", "sun-angle"],
+          "cue": "The shadow of a bouncing ponytail sways across the wall behind the rider in step with each hop. Its soft edge blurs when the sun is low and sharpens when it climbs overhead."
+        },
+        {
+          "id": "braid-curl-unwind-hop",
+          "title": "Braid Curl Unwind Hop",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["geometry", "depth"],
+          "controls": ["braid-thickness", "twist-count", "unwind-speed"],
+          "cue": "A long braid at the back of a rider bounces up once and flares out into a curl of loose strands. The curl unwinds at a steady pace, and the braid returns to its neat shape as the rider lands."
+        }
+      ]
+    },
+    {
+      "id": "chalk-lane-markings",
+      "title": "Chalk Lane Markings",
+      "summary": "Chalk numbers, lines and boxes drawn on the pavement for hopping games, and how they fill, fade and wash away.",
+      "ideas": [
+        {
+          "id": "chalk-numeral-trace-draw",
+          "title": "Chalk Numeral Trace Draw",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "typography"],
+          "controls": ["numeral-size", "chalk-tint", "draw-speed"],
+          "cue": "A chalk number is drawn on the pavement, its strokes appearing one after another as if traced by a hand. Each finished numeral is brushed with a faint dust that settles across the lane."
+        },
+        {
+          "id": "chalk-lane-rain-smear",
+          "title": "Chalk Lane Rain Smear",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["decals", "fields", "fluids"],
+          "controls": ["rain-erase-rate", "chalk-tint", "puddle-spread"],
+          "cue": "Rain falls on a long chalk lane and slowly washes the pale lines into a soft smear. Drops that land in the chalk leave tiny pale rings that spread and blend into the wet concrete."
+        },
+        {
+          "id": "chalk-square-lantern-chase",
+          "title": "Chalk Square Lantern Chase",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["glow-tint", "square-count", "pulse-rate"],
+          "cue": "A grid of chalk squares along a lane begins to glow one square at a time, like a line of lanterns. The glow passes across the grid and loops back to the first square."
+        },
+        {
+          "id": "chalk-rainbow-band-fill",
+          "title": "Chalk Rainbow Band Fill",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["band-count", "band-width", "fill-saturation"],
+          "cue": "Each band of a chalk rainbow fills in from one end of the lane with a soft wash of colour. When the last band is filled, the whole lane shimmers gently and holds its colours."
+        },
+        {
+          "id": "chalk-dust-square-cloud",
+          "title": "Chalk Dust Square Cloud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-cloud-size", "dust-lift", "settle-rate"],
+          "cue": "A cloud of pale chalk dust lifts from the lane each time a foot lands in a chalked square. The cloud drifts upward and sideways in the breeze, then sinks back onto the stones."
+        },
+        {
+          "id": "chalk-measure-line-stroke",
+          "title": "Chalk Measure Line Stroke",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "animation"],
+          "controls": ["line-length", "stroke-width", "draw-pause"],
+          "cue": "A straight chalk line is drawn with a stick along the path, measuring out a set distance for the hop run. The line lays itself down in one steady stroke and stops at a small tick mark where the lane ends."
+        },
+        {
+          "id": "chalk-outline-grain-fade",
+          "title": "Chalk Outline Grain Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "texture", "depth"],
+          "controls": ["fade-rate", "edge-softness", "chalk-grain"],
+          "cue": "A faded chalk outline on a lane grows less visible as rain and feet wear it down. Its edges blur and the grainy fill breaks up until only a few pale flecks mark where the figure once was."
+        },
+        {
+          "id": "chalk-box-ripple-skip",
+          "title": "Chalk Box Ripple Skip",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["displacement", "color", "time"],
+          "controls": ["ripple-speed", "box-tint", "ripple-count"],
+          "cue": "Coloured chalk boxes on the lane ripple outward one after another like rings on a pond whenever someone hops through. The rings fade as they reach the lane's edge and the boxes return to their resting colour."
+        }
+      ]
+    },
+    {
+      "id": "lane-dusk-ambience",
+      "title": "Lane Dusk Ambience",
+      "summary": "Quiet evening scenes over the pogo lane after the children have gone home, with moths, mist, lamps and passing birds.",
+      "ideas": [
+        {
+          "id": "dusk-lamp-moth-circle",
+          "title": "Dusk Lamp Moth Circle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["moth-count", "lamp-warmth", "flutter-speed"],
+          "cue": "Moths gather around a lone street lamp above the pogo lane as the evening darkens. They circle the warm light in loose loops and scatter when a gust blows through."
+        },
+        {
+          "id": "empty-swing-lane-sway",
+          "title": "Empty Swing Lane Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["motion", "animation", "shadows"],
+          "controls": ["swing-arc", "sway-period", "wind-gain"],
+          "cue": "An empty swing beside the lane moves slowly back and forth in the evening breeze. Its shadow sweeps across the chalk squares in a long soft arc that slows as the wind falls."
+        },
+        {
+          "id": "garden-sprinkler-dusk-mist",
+          "title": "Garden Sprinkler Dusk Mist",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["spray-arc", "mist-density", "sunset-tint"],
+          "cue": "A garden sprinkler waters the grass beside the lane and throws a fan of fine mist into the low orange light. The mist hangs in the air, catching colour from the sunset before it falls back onto the grass."
+        },
+        {
+          "id": "lane-streetlight-fog-halo",
+          "title": "Lane Streetlight Fog Halo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "refraction"],
+          "controls": ["halo-radius", "halo-tint", "fog-density"],
+          "cue": "A streetlight above the pogo lane gives off a wide halo that softens into the fog. The halo shifts from gold to a cool blue as the sky darkens."
+        },
+        {
+          "id": "dew-on-leaning-pogo-pole",
+          "title": "Dew on Leaning Pogo Pole",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "refraction", "texture"],
+          "controls": ["dew-bead-count", "dew-sheen", "bead-drip"],
+          "cue": "Morning dew gathers on a pogo pole left leaning against the fence, forming beads along the handlebars. Each bead holds a tiny bent picture of the lane and slowly runs down the steel."
+        },
+        {
+          "id": "sparrow-flock-lane-crossing",
+          "title": "Sparrow Flock Lane Crossing",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "trails", "motion"],
+          "controls": ["flock-size", "flock-speed", "sky-tint"],
+          "cue": "A small flock of sparrows crosses the lane sky at sunset in a loose wave. They pass over the rooftops, leaving a faint scatter of dark specks that fade into the purple dusk."
+        },
+        {
+          "id": "puddle-dusk-sky-mirror",
+          "title": "Puddle Dusk Sky Mirror",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "refraction", "color"],
+          "controls": ["reflect-depth", "sky-hue", "ripple-calm"],
+          "cue": "A puddle in the lane mirrors the evening sky, sharp at first and softer as the surface starts to ripple. As the ripples calm, the reflected colours sink into a deep violet."
+        },
+        {
+          "id": "pogo-lane-lantern-garland-sway",
+          "title": "Pogo Lane Lantern Garland Sway",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "motion", "shadows"],
+          "controls": ["bulb-count", "sway-amount", "bulb-warmth"],
+          "cue": "A string of paper lanterns hangs across the lane and sways gently in the breeze. Each bulb throws a warm pool of light onto the chalk squares, and the pools shift with the sway."
+        }
+      ]
+    },
+    {
+      "id": "sidewalk-weather",
+      "title": "Sidewalk Weather",
+      "summary": "Frost, showers, heat, leaves, gusts, storms, snow and fog, and how each one changes the pogo lane.",
+      "ideas": [
+        {
+          "id": "frost-feathers-lane-morning",
+          "title": "Frost Feathers on Lane",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["frost-spread", "crystal-size", "sun-melt"],
+          "cue": "Frost creeps over a dim pogo lane in the early morning and grows into fine white feathers on the concrete. As the sun climbs, the feathers melt into thin beads that run into the gutter."
+        },
+        {
+          "id": "sudden-shower-chalk-beads",
+          "title": "Sudden Shower Chalk Beads",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "audio"],
+          "controls": ["drop-density", "storm-speed", "drop-size"],
+          "cue": "A short sudden shower falls across the lane and the drops bounce on the chalk squares like tiny beads. The drops thicken, then thin out, and the lane dries in patches behind the rain."
+        },
+        {
+          "id": "summer-heat-lane-shimmer",
+          "title": "Summer Heat Lane Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-height", "heat-level", "haze-tint"],
+          "cue": "Heat rising off the warm concrete makes the far end of the lane wobble in a glassy shimmer. The shimmer climbs in slow waves and eases off as the afternoon cools."
+        },
+        {
+          "id": "autumn-leaves-curb-drift",
+          "title": "Autumn Leaves Curb Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "motion", "noise"],
+          "controls": ["leaf-count", "drift-wind", "leaf-colour"],
+          "cue": "Brown and yellow leaves blow across the lane and catch against the chalk lines, piling along one edge. Each gust lifts a few leaves and tumbles them forward until they settle again."
+        },
+        {
+          "id": "gust-grit-lane-swirl",
+          "title": "Gust Grit Lane Swirl",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "noise", "motion"],
+          "controls": ["gust-strength", "gust-count", "gust-curl"],
+          "cue": "A gust of wind rolls down the lane and sets loose grit and paper scraps swirling in a short line. The swirl dies away as the gust passes, and the debris drops back to the ground."
+        },
+        {
+          "id": "storm-flash-puddle-mirror",
+          "title": "Storm Flash Puddle Mirror",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "reflection", "fluids"],
+          "controls": ["flash-brightness", "puddle-count", "rumble-delay"],
+          "cue": "A distant flash lights the lane for a moment, and the puddles along the kerb mirror a brief white sheet. The light fades back to grey and the puddles ripple with a slow shiver."
+        },
+        {
+          "id": "snow-dust-chalk-squares",
+          "title": "Snow Dust Chalk Squares",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["flake-count", "snow-depth", "lamp-glow"],
+          "cue": "A light snowfall covers the chalk squares and the pogo pole in a thin white dusting. Flakes settle on each square and soften the outlines until the lane is smooth under the lamp."
+        },
+        {
+          "id": "fog-bank-hop-course",
+          "title": "Fog Bank Hop Course",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "lighting", "depth"],
+          "controls": ["fog-thickness", "roll-speed", "lamp-halo"],
+          "cue": "A low bank of fog drifts along the lane and swallows the far end of the pogo course. The fog rolls back and forth with a slow rhythm, thinning where the lamps shine through."
+        }
+      ]
+    },
+    {
+      "id": "wobble-and-steady-landing",
+      "title": "Wobble and Steady Landing",
+      "summary": "The small wobbles, balances and careful landings of a young rider learning to keep the pogo stick upright, with safe gear.",
+      "ideas": [
+        {
+          "id": "learner-pogo-wobble-tilt",
+          "title": "Learner Pogo Wobble Tilt",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "displacement"],
+          "controls": ["tilt-angle", "wobble-rate", "correction-speed"],
+          "cue": "A learner rider tips a little to one side and the pogo stick leans with them in a slow, uneasy sway. The stick straightens up over a few bounces as the rider shifts their weight back to the middle."
+        },
+        {
+          "id": "balance-ring-steady-glow",
+          "title": "Balance Ring Steady Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["ring-steadiness", "ring-glow", "wobble-tolerance"],
+          "cue": "A soft pale ring of light glows under the feet of a rider who is balancing well on the pogo stick. The ring pulses a little whenever the stick wobbles and steadies again when the rider finds the centre."
+        },
+        {
+          "id": "first-clean-landing-puff",
+          "title": "First Clean Landing Puff",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["puff-count", "landing-softness", "puff-tint"],
+          "cue": "A first clean landing of the day sends a small puff of pale dust out from the rider's feet. The puff drifts upward in a soft curl and fades before the next hop begins."
+        },
+        {
+          "id": "stumble-recovery-arm-arcs",
+          "title": "Stumble Recovery Arm Arcs",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["animation", "trails", "motion"],
+          "controls": ["arm-swing", "recovery-time", "stumble-tilt"],
+          "cue": "A rider stumbles forward and both arms flail out in quick arcs. The arcs slow down and tighten as the rider catches the handlebars and the body comes back to upright."
+        },
+        {
+          "id": "velcro-knee-guard-snap",
+          "title": "Velcro Knee Guard Snap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "color"],
+          "controls": ["strap-tension", "snap-glow", "buckle-speed"],
+          "cue": "A bright padded knee guard is fastened with a velcro strap that flashes a short tick of light. The strap snugs against the leg and the guard's colour settles into a steady tone."
+        },
+        {
+          "id": "helmet-visor-sun-sweep",
+          "title": "Helmet Visor Sun Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection"],
+          "controls": ["visor-tint", "sweep-width", "sweep-speed"],
+          "cue": "A rider's helmet visor catches the sun as the chin strap is pulled tight, and a thin reflection sweeps across the glass. The sweep finishes and the visor settles to a clear, even tint."
+        },
+        {
+          "id": "spirit-level-bubble-pogo",
+          "title": "Spirit Level Bubble Pogo",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["geometry", "lighting", "color"],
+          "controls": ["bubble-travel", "level-tolerance", "tint-shift"],
+          "cue": "A small spirit level is taped to the pogo handlebar, and its bubble drifts to the centre whenever the stick is upright. Tilting the stick sends the bubble sliding toward the edge, and it glides back once the stick is level again."
+        },
+        {
+          "id": "pogo-stop-settle-dust",
+          "title": "Pogo Stop Settle Dust",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["settle-time", "dust-cloud", "drop-rate"],
+          "cue": "When a rider stops hopping and plants both feet, a last cloud of dust drifts off the pole and settles to the ground. The cloud thins out and the pole stands still on the pavement."
+        }
+      ]
+    }
+  ]
+}

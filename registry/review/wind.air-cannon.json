@@ -1,0 +1,16 @@
+{
+  "id": "wind.air-cannon",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/air-cannon.ts": "1a5d00894db75b2b2700e73e36732ab9bae45108905cff257cf94c0a2efa0a42",
+    "shapes/air-cannon.ts": "dffe913e5d824b9abf76dd670d90749e967dd52b9bc0e5c83f3278e32e93ef20",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "a5c471721dabaea3b7b72dc78944e70b22412969e1c0fb5ee471cc49bef9e369",
+  "at": "2026-12-14T21:40:45.217Z",
+  "history": []
+}

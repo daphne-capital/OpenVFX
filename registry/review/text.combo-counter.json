@@ -1,0 +1,17 @@
+{
+  "id": "text.combo-counter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/text/combo-counter.ts": "1f221e57e3b8ebc6a041f32adae197e0697e9e5610a8bb5ac1648a0c406a3f10",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/combo-plate.ts": "668010d9b8241c4568c9d53db0813f211ac01d4f3bdbf89f7ed765fd9ec47087",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "8f16c0176ceaf3129226888c0d9dee3f88c30c7dc412d6d6495dfa06771378a2",
+  "at": "2026-12-14T13:57:51.040Z",
+  "history": []
+}

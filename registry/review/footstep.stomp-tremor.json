@@ -1,0 +1,16 @@
+{
+  "id": "footstep.stomp-tremor",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/stomp-tremor.ts": "55fa6e522604fd77e7f254c544630c3e34dabcf55bb8170d750a259205ea66f1",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/stomp-tremor.ts": "8d24c597bd5d469f5e806f2f21ba4c4a2ade521e26b5209ad04a5cec035efca7"
+  },
+  "sheet": "6dc63e879461bfbfe8bb5d854487837aef73b7adca67355beca6e44b8804e1a1",
+  "at": "2026-12-14T14:48:40.151Z",
+  "history": []
+}

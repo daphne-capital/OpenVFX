@@ -1,0 +1,15 @@
+{
+  "id": "smoke.steam-vent",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/steam-vent.ts": "9f7ba0acc44be521af326fc6a182610c58bdc95735022c0377bd24674d94d6b5",
+    "shapes/steam.ts": "9995d96036e59e2e24209407fc0ce290acceec5375a9009f346cf594cae384a8"
+  },
+  "sheet": "47e4d91182384f32913f187b32de8bdc819a9c54366ec24aa178adc7b0b0b8e1",
+  "at": "2026-12-14T12:38:17.510Z",
+  "history": []
+}

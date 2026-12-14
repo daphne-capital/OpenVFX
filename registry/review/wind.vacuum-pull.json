@@ -1,0 +1,15 @@
+{
+  "id": "wind.vacuum-pull",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/vacuum-pull.ts": "0434e7d7ed1e22d6162fece1d246a5135eccc0761dc9592125a907a6f15258f5",
+    "shapes/vacuum-pull.ts": "66917c0a91eabe706b4289cdab7605ddc955a94ea7ecc361c36decdda04e450b"
+  },
+  "sheet": "8acddbc25df46fe7ce902d9a2bd711e7595c02a685586501afd37507bde57dd4",
+  "at": "2026-12-14T21:43:52.150Z",
+  "history": []
+}

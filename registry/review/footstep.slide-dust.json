@@ -1,0 +1,15 @@
+{
+  "id": "footstep.slide-dust",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/slide-dust.ts": "e45751255abf3faddf22362b070f8ffcd135a4baa40d498cad3b35d3e68d8da8",
+    "shapes/slide-dust.ts": "84e933043f977203733ae2c22933d607c2bb99c5eda0faa8821cea280c909971"
+  },
+  "sheet": "d938373b7a87fb06af3d35a5d980edf4938afdf9ef560b6a154fb6690a756041",
+  "at": "2026-12-14T07:52:40.697Z",
+  "history": []
+}

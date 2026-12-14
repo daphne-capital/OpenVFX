@@ -1,0 +1,15 @@
+{
+  "id": "earth.quicksand",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/quicksand.ts": "425034841dfed5bcc2ac43c9abb8fb1a02d7e6f7c96657553a428054c7198a78",
+    "shapes/quicksand.ts": "a2190a8ce8b69866f677bfa4781e58d1db74b41ece5a180d08920abd9e21958d"
+  },
+  "sheet": "cbdcb5fef29ef5f3c30627f19eaf50fc0be36b260550b7e096ee92a17a564a7b",
+  "at": "2026-12-14T14:35:49.111Z",
+  "history": []
+}

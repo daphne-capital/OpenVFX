@@ -1,0 +1,15 @@
+{
+  "id": "ice.frost-spread",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/frost-spread.ts": "3c913775f7deb0a724753362218e5d6f6c05509be7b33d9d48bfc46b32d7acb7",
+    "shapes/frost-spread.ts": "5e6b5b2ec8f80b253da2085008cd23ac0101dcbd68fe8aaec239a7de09ace623"
+  },
+  "sheet": "b00cd75d0f620565fbc0f37058f07af78e36f1a4dcc9655320442132ab6db9c0",
+  "at": "2026-12-14T07:59:37.306Z",
+  "history": []
+}

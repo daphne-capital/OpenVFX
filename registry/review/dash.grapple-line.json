@@ -1,0 +1,16 @@
+{
+  "id": "dash.grapple-line",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/grapple-line.ts": "00b6bff09942001fbddcd75d63a4e392691a6cbfb8e45822832744173fb4ff6e",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/grapple-hook.ts": "7d0020f76fd06be4fed123ae0d8d889743cd9a61c817a7317b65656787a8eb6e"
+  },
+  "sheet": "35934470267b4ea2ae3d08079076d84e67622e03ec4fd615e5bdec5dc8e70db8",
+  "at": "2026-12-14T14:27:45.780Z",
+  "history": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ambient.falling-leaves",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/falling-leaves.ts": "fdfa4acc5339f7e51b2f2d8fe50757d46ded4f49de45bc09e699cdc7f75932d3"
+  },
+  "sheet": "24fe5c4919d8e9cd87d03ada58be7972d697da82d2b06f64d9175aa2962ba25b",
+  "at": "2026-12-14T06:46:43.248Z",
+  "history": []
+}

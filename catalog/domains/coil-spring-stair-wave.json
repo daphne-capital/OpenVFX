@@ -1,0 +1,1215 @@
+{
+  "id": "coil-spring-stair-wave",
+  "title": "Coil Spring Stair Waves",
+  "summary": "Wave physics shown on a coil spring as it tumbles, stretches, rings and settles down a flight of stairs, with pulses, standing loops and echoes made visible.",
+  "families": [
+    {
+      "id": "tumbling-coil-descent",
+      "title": "Tumbling Coil Descent",
+      "summary": "A coil spring drops off a landing and falls down a staircase, catching on each step edge as its turns swing and roll.",
+      "ideas": [
+        {
+          "id": "coil-spring-first-step-drop",
+          "title": "Coil Spring First Step Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "motion",
+            "animation",
+            "depth"
+          ],
+          "controls": [
+            "drop-height",
+            "bounce-damping",
+            "spin-rate"
+          ],
+          "cue": "A coil spring slides off the top step of a wooden staircase and hangs for a moment over the edge. Its front turn tips forward and it falls onto the tread below with a soft clack."
+        },
+        {
+          "id": "stair-edge-hop-helix",
+          "title": "Stair Edge Hop Helix",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "motion",
+            "trails",
+            "lighting"
+          ],
+          "controls": [
+            "hop-height",
+            "trail-length",
+            "rim-glint"
+          ],
+          "cue": "Each time a coil spring bounces off a stair nose it leaves a short helix of motion trails behind it. The trails fade quickly along the metal rings and leave a small bright gleam where the wire struck the wood."
+        },
+        {
+          "id": "coil-spring-end-over-end",
+          "title": "Coil Spring End Over End",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "animation",
+            "geometry",
+            "motion"
+          ],
+          "controls": [
+            "spin-speed",
+            "tumble-arc",
+            "coil-turns"
+          ],
+          "cue": "A coil spring rolls end over end down the length of a staircase, and each revolution shows its rings at a new angle. Its outline tilts with every turn so the coil seems to open and fold back up again."
+        },
+        {
+          "id": "tumbling-ring-cascade",
+          "title": "Tumbling Ring Cascade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": [
+            "particles",
+            "motion",
+            "lighting"
+          ],
+          "controls": [
+            "ring-count",
+            "cascade-spread",
+            "glint-strength"
+          ],
+          "cue": "A cascade of small metal rings peels off a falling coil spring and drops in a chain down the stairs. Each ring spins for a short while and catches the light before it settles on a landing."
+        },
+        {
+          "id": "landing-rest-shadow",
+          "title": "Landing Rest Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "shadows",
+            "lighting",
+            "texture"
+          ],
+          "controls": [
+            "shadow-length",
+            "settle-time",
+            "floor-tone"
+          ],
+          "cue": "When a coil spring comes to rest on a landing its long shadow stretches across the boards and then shortens as the light moves. The shadow stays crisp at the tips of the coil and softens along the middle turns."
+        },
+        {
+          "id": "coil-spring-slide-brake",
+          "title": "Coil Spring Slide Brake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "motion",
+            "fields",
+            "texture"
+          ],
+          "controls": [
+            "friction-grip",
+            "slide-length",
+            "dust-puff"
+          ],
+          "cue": "A coil spring skids along a dusty banister and its front turns drag until it slows to a halt. Small puffs of dust rise from each contact point, drift sideways and fade."
+        },
+        {
+          "id": "stair-drop-rhythm-loop",
+          "title": "Stair Drop Rhythm Loop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "time",
+            "animation",
+            "audio"
+          ],
+          "controls": [
+            "step-tempo",
+            "drop-volume",
+            "bounce-count"
+          ],
+          "cue": "A coil spring bounces down a flight of steps at a steady beat, and each landing gives a soft metallic tap. The bounces slow gradually as the spring loses energy and the taps grow quieter."
+        },
+        {
+          "id": "coil-spring-stair-run-out",
+          "title": "Coil Spring Stair Run-Out",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "motion",
+            "depth",
+            "compositing"
+          ],
+          "controls": [
+            "run-length",
+            "stair-count",
+            "fade-out"
+          ],
+          "cue": "A coil spring runs out of energy halfway down a long stair and comes to rest on an edge. The lower staircase stays in clear light while the spring fades into the dusk."
+        }
+      ]
+    },
+    {
+      "id": "pulse-crests-on-the-wire",
+      "title": "Pulse Crests on the Wire",
+      "summary": "A single bump or a train of bumps runs along the turns of a coil spring, showing how a disturbance travels through the wire.",
+      "ideas": [
+        {
+          "id": "pulse-crest-runs-the-wire",
+          "title": "Pulse Crest Runs the Wire",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "motion",
+            "lighting"
+          ],
+          "controls": [
+            "pulse-width",
+            "pulse-speed",
+            "crest-height"
+          ],
+          "cue": "A single bump is pushed into one end of a coil spring and runs along its turns toward the other end. The crest lifts each ring as it passes and leaves the coil flat again behind it."
+        },
+        {
+          "id": "longitudinal-squeeze-pulse",
+          "title": "Longitudinal Squeeze Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "shadows",
+            "color"
+          ],
+          "controls": [
+            "squeeze-depth",
+            "pulse-speed",
+            "compression-tint"
+          ],
+          "cue": "A compression pulse squeezes the turns of a coil spring together and travels along its length like a wave. Each compressed patch glows a little darker before the turns spring back apart."
+        },
+        {
+          "id": "transverse-ripple-cross",
+          "title": "Transverse Ripple Cross",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "displacement",
+            "geometry",
+            "lighting"
+          ],
+          "controls": [
+            "ripple-amplitude",
+            "ripple-count",
+            "wire-thickness"
+          ],
+          "cue": "Side to side ripples move along a stretched coil spring, each turn swinging across the line of the wire. The ripples cross one another without merging and leave bright crossing lines on the rings."
+        },
+        {
+          "id": "pulse-reflection-at-the-stair-end",
+          "title": "Pulse Reflection at the Stair End",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "trails",
+            "lighting"
+          ],
+          "controls": [
+            "reflect-phase",
+            "pulse-speed",
+            "end-stiffness"
+          ],
+          "cue": "A pulse reaches the fixed bottom end of a coil spring tied to a stair rail and bounces back up the wire. The returning pulse is flipped upside down, and its colour dims as it climbs back toward the top."
+        },
+        {
+          "id": "free-end-reflection-flip",
+          "title": "Free End Reflection Flip",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "animation",
+            "color"
+          ],
+          "controls": [
+            "end-swing",
+            "return-speed",
+            "return-tint"
+          ],
+          "cue": "A pulse rides to a free end of a coil spring where nothing holds it, and it comes back upright instead of flipped. The end turns swing wider for a moment and then settle as the crest slides away."
+        },
+        {
+          "id": "dispersion-tail-coil",
+          "title": "Dispersion Tail Coil",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "fields",
+            "trails",
+            "color"
+          ],
+          "controls": [
+            "tail-length",
+            "frequency-split",
+            "colour-spread"
+          ],
+          "cue": "Quick pulses in a long coil spring leave a trailing tail of slower ripples that lag behind the main crest. The tail takes on a cooler colour as its ripples spread out along the stairs."
+        },
+        {
+          "id": "pulse-amplitude-decay",
+          "title": "Pulse Amplitude Decay",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "displacement",
+            "lighting",
+            "time"
+          ],
+          "controls": [
+            "damping-rate",
+            "crest-height",
+            "fade-length"
+          ],
+          "cue": "A crest travelling along a coil spring shrinks steadily as friction takes energy from the wire. Its glow dims with each turn until the pulse dies out at the far end."
+        },
+        {
+          "id": "pulse-train-stream",
+          "title": "Pulse Train Stream",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "displacement",
+            "instancing",
+            "color"
+          ],
+          "controls": [
+            "pulse-gap",
+            "train-length",
+            "pulse-tint"
+          ],
+          "cue": "A steady train of evenly spaced pulses runs down a coil spring, each one a brief bright band across the rings. The train repeats without end and every gap between pulses stays the same size."
+        }
+      ]
+    },
+    {
+      "id": "bright-ring-flicker",
+      "title": "Bright Ring Flicker",
+      "summary": "The metal rings of a coil spring catch light, flicker, reflect and throw off glints as the spring moves.",
+      "ideas": [
+        {
+          "id": "ring-glint-flicker",
+          "title": "Ring Glint Flicker",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "sprites",
+            "color"
+          ],
+          "controls": [
+            "glint-rate",
+            "glint-size",
+            "ring-tint"
+          ],
+          "cue": "Each bright metal ring on a coil spring catches a flash of light as it turns in the stairwell. The glints flicker at slightly different rates, so the coil looks alive with tiny sparks along its length."
+        },
+        {
+          "id": "ring-moire-shimmer",
+          "title": "Ring Moire Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "texture",
+            "lighting",
+            "depth"
+          ],
+          "controls": [
+            "stripe-pitch",
+            "shimmer-speed",
+            "metal-sheen"
+          ],
+          "cue": "Fine highlights along a coil spring beat against the window light and form a moving pattern like a moire. The pattern slides along the wire as the spring sways and fades when the sun goes behind a cloud."
+        },
+        {
+          "id": "ring-heat-flash",
+          "title": "Ring Heat Flash",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "lighting",
+            "color",
+            "time"
+          ],
+          "controls": [
+            "flash-hue",
+            "flash-duration",
+            "cooling-speed"
+          ],
+          "cue": "When the coil spring is struck its rings flash to a hot orange and then cool back to dull steel over a second or two. Each ring cools a fraction later than the one before, so the colour runs along the coil."
+        },
+        {
+          "id": "ring-chrome-reflection",
+          "title": "Ring Chrome Reflection",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "reflection",
+            "lighting",
+            "geometry"
+          ],
+          "controls": [
+            "reflect-sharpness",
+            "env-tint",
+            "ring-spacing"
+          ],
+          "cue": "Every ring of a coil spring mirrors the stair lamp above it in a bright chrome band. The reflection bends slightly as the spring turns, so each band seems to slide around the wire."
+        },
+        {
+          "id": "ring-dust-glimmer",
+          "title": "Ring Dust Glimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": [
+            "particles",
+            "lighting",
+            "texture"
+          ],
+          "controls": [
+            "dust-density",
+            "glimmer-count",
+            "dust-fall"
+          ],
+          "cue": "Fine dust settles across the rings of a coil spring in an attic and catches the light. Each speck glimmers when a draught passes, and the glimmer slowly dies down as the dust comes to rest."
+        },
+        {
+          "id": "ring-sparkle-trail",
+          "title": "Ring Sparkle Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "trails",
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "trail-length",
+            "sparkle-count",
+            "fade-speed"
+          ],
+          "cue": "A coil spring leaves a thin sparkle trail behind it as it drops onto a stair. The trail grows from each ring's contact point and then fades over the next few steps."
+        },
+        {
+          "id": "ring-tarnish-fade",
+          "title": "Ring Tarnish Fade",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "color",
+            "texture",
+            "time"
+          ],
+          "controls": [
+            "tarnish-amount",
+            "fade-time",
+            "polish-glow"
+          ],
+          "cue": "Old copper rings on a coil spring slowly tarnish to green and then brighten again when the spring is brushed. The change ripples out from the touched ring toward both ends of the coil."
+        },
+        {
+          "id": "ring-star-scatter",
+          "title": "Ring Star Scatter",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "sprites",
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "star-count",
+            "scatter-radius",
+            "twinkle-speed"
+          ],
+          "cue": "When a coil spring hits the bottom step its rings throw out a scatter of tiny star-shaped glints. The stars drift outward for a few seconds and then blink out one by one."
+        }
+      ]
+    },
+    {
+      "id": "stretch-and-fold",
+      "title": "Stretch and Fold",
+      "summary": "A coil spring is pulled open, folded over, bunched into compression and twisted, showing how its turns respond to force.",
+      "ideas": [
+        {
+          "id": "coil-stretch-open",
+          "title": "Coil Stretch Open",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "displacement",
+            "geometry",
+            "animation"
+          ],
+          "controls": [
+            "stretch-length",
+            "pull-speed",
+            "turn-spacing"
+          ],
+          "cue": "A hand pulls the two ends of a coil spring apart and the turns open into long even gaps. When the hand lets go the spacing snaps back and the coil bounces twice before it settles."
+        },
+        {
+          "id": "coil-fold-over",
+          "title": "Coil Fold Over",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "geometry",
+            "animation",
+            "depth"
+          ],
+          "controls": [
+            "fold-angle",
+            "fold-speed",
+            "coil-turns"
+          ],
+          "cue": "A coil spring folds over itself on the stairs as its top end is pushed down, and the turns bunch into a tight stack. The stack unfolds slowly as the spring straightens along the steps."
+        },
+        {
+          "id": "stair-stretch-zigzag",
+          "title": "Stair Stretch Zigzag",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "geometry",
+            "displacement",
+            "motion"
+          ],
+          "controls": [
+            "zigzag-amplitude",
+            "step-count",
+            "stretch-rate"
+          ],
+          "cue": "A coil spring stretched across a flight of stairs forms a zigzag that bobs with each step. The zigzag loops steadily, each peak landing on a step edge before sliding on to the next one."
+        },
+        {
+          "id": "compression-ring-wave",
+          "title": "Compression Ring Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "displacement",
+            "lighting",
+            "color"
+          ],
+          "controls": [
+            "wave-length",
+            "squeeze-ratio",
+            "glow-tint"
+          ],
+          "cue": "Turns of a coil spring bunch together in repeating squeezed patches that travel down the wire. Each squeezed patch glows a little brighter, then the wire relaxes back into an even spacing."
+        },
+        {
+          "id": "helix-unwind-rewind",
+          "title": "Helix Unwind Rewind",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": [
+            "animation",
+            "geometry",
+            "time"
+          ],
+          "controls": [
+            "unwind-speed",
+            "rewind-speed",
+            "turn-count"
+          ],
+          "cue": "A coil spring unwinds into a single straight wire and then winds back up in reverse. The rewind plays faster than the unwind, so the coil seems to gather itself in a hurry."
+        },
+        {
+          "id": "spring-bulge-bounce",
+          "title": "Spring Bulge Bounce",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "displacement",
+            "animation",
+            "depth"
+          ],
+          "controls": [
+            "bulge-size",
+            "bounce-count",
+            "return-speed"
+          ],
+          "cue": "Pressing the middle of a coil spring pushes out a round bulge that bounces back into shape. Each bounce is smaller than the one before, and the bulge settles back to the line of the wire."
+        },
+        {
+          "id": "twisted-coil-kink",
+          "title": "Twisted Coil Kink",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "geometry",
+            "displacement",
+            "lighting"
+          ],
+          "controls": [
+            "twist-count",
+            "kink-depth",
+            "release-speed"
+          ],
+          "cue": "A twist travels along a coil spring and pulls its turns into a kink at one point. The kink slides along the wire and undoes itself when it reaches the far end."
+        },
+        {
+          "id": "stretch-tension-shimmer",
+          "title": "Stretch Tension Shimmer",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "lighting",
+            "distortion",
+            "color"
+          ],
+          "controls": [
+            "tension-level",
+            "shimmer-rate",
+            "heat-tint"
+          ],
+          "cue": "A stretched coil spring gives off a faint shimmer that shows the tension in its wire. The shimmer brightens along the most stretched turns and dims wherever the wire is relaxed."
+        }
+      ]
+    },
+    {
+      "id": "standing-wave-nodes",
+      "title": "Standing Wave Nodes",
+      "summary": "A coil spring settles into standing waves with fixed nodes and swinging loops, and shifts between harmonics as its drive changes.",
+      "ideas": [
+        {
+          "id": "standing-wave-nodes-loop",
+          "title": "Standing Wave Nodes Loop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "displacement",
+            "lighting",
+            "geometry"
+          ],
+          "controls": [
+            "loop-frequency",
+            "node-count",
+            "swing-amplitude"
+          ],
+          "cue": "A coil spring shakes at one frequency and settles into a standing wave with still points called nodes. The nodes stay fixed in place while the loops between them swing in and out."
+        },
+        {
+          "id": "node-marker-glow",
+          "title": "Node Marker Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "sprites",
+            "masking"
+          ],
+          "controls": [
+            "marker-size",
+            "glow-strength",
+            "node-pulse"
+          ],
+          "cue": "Small points of light sit on the still nodes of a standing coil spring and stay put while the loops swing. Each light grows slightly brighter at its node and dims as the wire moves past it."
+        },
+        {
+          "id": "antinode-swing-arc",
+          "title": "Antinode Swing Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "trails",
+            "displacement",
+            "depth"
+          ],
+          "controls": [
+            "arc-width",
+            "swing-rate",
+            "trail-fade"
+          ],
+          "cue": "The widest swing points of a standing coil spring leave soft arcs that hang in the air for a moment. Each arc fades as the wire swings back, so the loops seem to draw their own shapes."
+        },
+        {
+          "id": "harmonic-ladder-coil",
+          "title": "Harmonic Ladder Coil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "displacement",
+            "color",
+            "geometry"
+          ],
+          "controls": [
+            "harmonic-count",
+            "ladder-spacing",
+            "tone-tint"
+          ],
+          "cue": "A coil spring steps through its harmonics, going from one loop to two loops to three along its length. Each new harmonic appears in a different tint so the change is easy to follow."
+        },
+        {
+          "id": "resonance-buildup-coil",
+          "title": "Resonance Buildup Coil",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": [
+            "displacement",
+            "time",
+            "audio"
+          ],
+          "controls": [
+            "drive-strength",
+            "buildup-time",
+            "hum-pitch"
+          ],
+          "cue": "A small push at the right rate makes a coil spring hanging from a stair rail swing with growing strength. The motion builds over several seconds until the hum rises and the loops grow wide."
+        },
+        {
+          "id": "node-hop-shift",
+          "title": "Node Hop Shift",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "displacement",
+            "color",
+            "animation"
+          ],
+          "controls": [
+            "hop-speed",
+            "node-spacing",
+            "shift-tint"
+          ],
+          "cue": "When the drive frequency shifts, the nodes of a coil spring hop to new positions along the wire. Each hop flashes a short colour change where the old node used to be."
+        },
+        {
+          "id": "standing-ring-beat",
+          "title": "Standing Ring Beat",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "audio",
+            "lighting",
+            "time"
+          ],
+          "controls": [
+            "beat-rate",
+            "ring-flash",
+            "beat-depth"
+          ],
+          "cue": "Two nearly matched frequencies make a coil spring beat, so its loops swell and fade in a slow cycle. Each swell brightens the rings and each fade lets them dim back to a soft grey."
+        },
+        {
+          "id": "hanging-coil-sway",
+          "title": "Hanging Coil Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "displacement",
+            "animation",
+            "shadows"
+          ],
+          "controls": [
+            "sway-amplitude",
+            "sway-period",
+            "shadow-depth"
+          ],
+          "cue": "A coil spring hangs from a hook and sways gently in a draught. Its shadow on the wall sways with it and shows the curve of each swing."
+        }
+      ]
+    },
+    {
+      "id": "stair-reflections-and-edges",
+      "title": "Stair Reflections and Edges",
+      "summary": "Pulses meet rails, nosings, walls and felt treads, and come back as echoes, bends, bursts or absorbed energy.",
+      "ideas": [
+        {
+          "id": "stair-rail-echo",
+          "title": "Stair Rail Echo",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "trails",
+            "color"
+          ],
+          "controls": [
+            "echo-count",
+            "echo-spacing",
+            "echo-fade"
+          ],
+          "cue": "A pulse sent along a coil spring bounces off a stair rail and returns as a faint echo. Each echo comes back weaker and a little bluer than the one before."
+        },
+        {
+          "id": "step-edge-refraction-coil",
+          "title": "Step Edge Refraction Coil",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "refraction",
+            "lighting",
+            "depth"
+          ],
+          "controls": [
+            "bend-angle",
+            "bend-width",
+            "edge-soften"
+          ],
+          "cue": "A coil spring crosses the nosing of a stair at an angle, and its wave speed changes over the tread. The part of the wire over the edge bends slightly, like light passing through glass."
+        },
+        {
+          "id": "nosing-impact-burst",
+          "title": "Nosing Impact Burst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "particles",
+            "lighting",
+            "displacement"
+          ],
+          "controls": [
+            "burst-count",
+            "burst-speed",
+            "impact-tint"
+          ],
+          "cue": "When a coil spring knocks against a stair nosing a small burst of fine grit sparks outward from the contact point. The grit falls back within a second and the wire ripples away in both directions."
+        },
+        {
+          "id": "handrail-anchor-hold",
+          "title": "Handrail Anchor Hold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "displacement",
+            "masking",
+            "shadows"
+          ],
+          "controls": [
+            "anchor-strength",
+            "hold-width",
+            "shadow-tone"
+          ],
+          "cue": "A coil spring tied to a handrail stays anchored at that point while its free end flutters. The anchor stays dark and firm, and the wire close to it moves only a little."
+        },
+        {
+          "id": "wall-bounce-tiling",
+          "title": "Wall Bounce Tiling",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "distortion",
+            "depth",
+            "texture"
+          ],
+          "controls": [
+            "mirror-count",
+            "tile-offset",
+            "wall-tint"
+          ],
+          "cue": "A coil spring bouncing against a wall at the top of the stairs repeats its image in mirrored copies along the banister. Each copy is slightly offset, so the coil seems to repeat all the way down the steps."
+        },
+        {
+          "id": "landing-reflection-flash",
+          "title": "Landing Reflection Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "reflection",
+            "lighting",
+            "time"
+          ],
+          "controls": [
+            "flash-brightness",
+            "flash-length",
+            "reflect-tint"
+          ],
+          "cue": "A pulse coming back from a landing flashes off the wet floor and brightens the nearest turns. The flash lasts a moment and then fades as the pulse moves back toward the top of the staircase."
+        },
+        {
+          "id": "damper-stair-tread",
+          "title": "Damper Stair Tread",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "displacement",
+            "fields",
+            "color"
+          ],
+          "controls": [
+            "damper-grip",
+            "absorb-amount",
+            "grip-tint"
+          ],
+          "cue": "A tread covered in soft felt absorbs most of a pulse arriving at the bottom of a coil spring. The rest of the pulse shrinks as it is taken up, and the felt warms to a faint red where it was struck."
+        },
+        {
+          "id": "open-stairwell-echo-fan",
+          "title": "Open Stairwell Echo Fan",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": [
+            "trails",
+            "lighting",
+            "depth"
+          ],
+          "controls": [
+            "fan-spread",
+            "echo-decay",
+            "fan-glow"
+          ],
+          "cue": "Pulses from a coil spring rising up an open stairwell fan out into faint echoes at each floor. The fan spreads widely on the upper floors and narrows back to a single line near the ground."
+        }
+      ]
+    },
+    {
+      "id": "wave-speed-and-tension",
+      "title": "Wave Speed and Tension",
+      "summary": "How tension, slack, weight and stiffness change the speed and shape of a pulse running along a coil spring.",
+      "ideas": [
+        {
+          "id": "tension-speed-ramp",
+          "title": "Tension Speed Ramp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "time",
+            "motion",
+            "color"
+          ],
+          "controls": [
+            "tension-level",
+            "pulse-rate",
+            "speed-tint"
+          ],
+          "cue": "Stretching a coil spring makes each pulse run faster along its turns. The pulse picks up speed as the tension rises and slows again when the spring is let loose."
+        },
+        {
+          "id": "light-coil-slow-wave",
+          "title": "Light Coil Slow Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "time",
+            "lighting"
+          ],
+          "controls": [
+            "slack-level",
+            "wave-speed",
+            "pulse-width"
+          ],
+          "cue": "A loose coil spring carries a pulse much more slowly than a taut one, so the crest seems to crawl. Its turns sag and the pulse stretches out into a long soft hump."
+        },
+        {
+          "id": "pulse-race-two-coils",
+          "title": "Pulse Race Two Coils",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "compositing",
+            "color"
+          ],
+          "controls": [
+            "lane-gap",
+            "race-speed",
+            "lane-tint"
+          ],
+          "cue": "Two coil springs of different tension race a pulse side by side down the stairs. The faster spring pulls ahead in a bright lane while the slower one stays a shade behind."
+        },
+        {
+          "id": "wave-speed-colour-map",
+          "title": "Wave Speed Colour Map",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "color",
+            "data",
+            "lighting"
+          ],
+          "controls": [
+            "map-scale",
+            "colour-range",
+            "pulse-trail"
+          ],
+          "cue": "A coil spring carries a moving colour map in which cool colours mark slow sections and warm colours mark fast ones. The map shifts each time a pulse passes and cools back to a steady blend."
+        },
+        {
+          "id": "dispersive-chirp-coil",
+          "title": "Dispersive Chirp Coil",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "fields",
+            "color",
+            "animation"
+          ],
+          "controls": [
+            "chirp-rate",
+            "dispersion-spread",
+            "chirp-tint"
+          ],
+          "cue": "A pulse on a stiff coil spring spreads into a chirp in which high frequencies run ahead and low ones lag. The chirp sweeps from one hue to another as it travels down the wire."
+        },
+        {
+          "id": "coil-speed-limit-line",
+          "title": "Coil Speed Limit Line",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "depth",
+            "masking"
+          ],
+          "controls": [
+            "limit-glow",
+            "line-width",
+            "limit-pulse"
+          ],
+          "cue": "A bright line marks the fastest speed a pulse can reach along a coil spring. Pulses that try to pass it are cut back to the line and wink out against it."
+        },
+        {
+          "id": "heavy-coil-lag",
+          "title": "Heavy Coil Lag",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "shadows",
+            "time"
+          ],
+          "controls": [
+            "mass-weight",
+            "lag-length",
+            "shadow-soft"
+          ],
+          "cue": "Small weights clipped to a coil spring make each pulse arrive late and lag behind its neighbours. The shadow of each weight drags a little behind the wire as it moves."
+        },
+        {
+          "id": "wave-speed-clock",
+          "title": "Wave Speed Clock",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": [
+            "time",
+            "data",
+            "typography"
+          ],
+          "controls": [
+            "dial-size",
+            "tick-count",
+            "clock-tint"
+          ],
+          "cue": "A small on-screen dial reads the speed of pulses running along a coil spring. Each pulse ticks the needle forward, and the number above it updates just as the wave reaches the bottom step."
+        }
+      ]
+    },
+    {
+      "id": "quiet-coil-ambience",
+      "title": "Quiet Coil Ambience",
+      "summary": "A coil spring at rest on the stairs, with faint sway, damped ringing, drifting dust and the slow fade into stillness.",
+      "ideas": [
+        {
+          "id": "coil-rest-sway-ambience",
+          "title": "Coil Rest Sway Ambience",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "displacement",
+            "lighting",
+            "depth"
+          ],
+          "controls": [
+            "sway-level",
+            "ambient-light",
+            "rest-depth"
+          ],
+          "cue": "A coil spring rests quietly at the foot of a staircase with only a tiny sway in the still air. The light in the room drifts slowly, and the rings catch a faint glow as the sway passes."
+        },
+        {
+          "id": "damped-ring-tail-quiet",
+          "title": "Damped Ring Tail Quiet",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "displacement",
+            "time",
+            "color"
+          ],
+          "controls": [
+            "decay-time",
+            "tail-length",
+            "quiet-tint"
+          ],
+          "cue": "After a coil spring is tapped, its ringing wire dies down over several seconds and the small waves grow fainter. The last faint ripple lingers in the bottom turns a little longer before the spring goes still."
+        },
+        {
+          "id": "dust-rest-stair-dusk",
+          "title": "Dust Rest Stair Dusk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": [
+            "particles",
+            "lighting",
+            "fields"
+          ],
+          "controls": [
+            "dust-amount",
+            "dusk-warmth",
+            "drift-speed"
+          ],
+          "cue": "Dusk light falls through a window onto a coil spring resting on the stairs, and motes of dust drift slowly across it. The motes thicken near the turns and thin out where the wire is bare."
+        },
+        {
+          "id": "old-attic-coil-stillness",
+          "title": "Old Attic Coil Stillness",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": [
+            "lighting",
+            "texture",
+            "depth"
+          ],
+          "controls": [
+            "stillness-tone",
+            "sheen-level",
+            "attic-warmth"
+          ],
+          "cue": "An old coil spring hangs motionless in an attic, its rings catching lamplight through the rafters. The shine dims very slowly as the lamp is turned down and a cool blue settles on the wire."
+        },
+        {
+          "id": "coil-breathing-glow",
+          "title": "Coil Breathing Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "animation",
+            "color"
+          ],
+          "controls": [
+            "breath-period",
+            "glow-depth",
+            "breath-tint"
+          ],
+          "cue": "A coil spring seems to breathe, its rings swelling and easing back in a slow rhythm. The light on the wire rises with each breath and falls away as the coil relaxes."
+        },
+        {
+          "id": "stair-lamp-moth-coil",
+          "title": "Stair Lamp Moth Coil",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "particles",
+            "lighting",
+            "sprites"
+          ],
+          "controls": [
+            "moth-count",
+            "orbit-radius",
+            "lamp-glow"
+          ],
+          "cue": "Moths circle a lamp above a coil spring on the stairs, and their wings brush the rings as they pass. Each brush gives a soft flicker along the wire before the moths drift back into the light."
+        },
+        {
+          "id": "coil-spring-lullaby-motion",
+          "title": "Coil Spring Lullaby Motion",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "animation",
+            "time",
+            "audio"
+          ],
+          "controls": [
+            "rock-speed",
+            "rock-depth",
+            "hum-level"
+          ],
+          "cue": "A coil spring rocks gently from side to side while a low hum rises and falls with it. Each rock eases the hum a little, so the sound and the motion settle together."
+        },
+        {
+          "id": "last-ripple-to-sleep",
+          "title": "Last Ripple to Sleep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "lighting",
+            "compositing"
+          ],
+          "controls": [
+            "ripple-count",
+            "sleep-time",
+            "fade-level"
+          ],
+          "cue": "The final ripple travels down a coil spring on the stairs and the whole coil slowly goes dark. The stair lights go out one by one as the spring comes to rest."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "cosmic.supernova",
+  "gate": 5,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/cosmic/supernova.ts": "991ca2607a38cb7707c89c547a512ccd1ed734f855879cfdb0fdba5753e4f68d",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/supernova.ts": "a9d0573282f0696a4c31653f5e57beabc79db31f5dbd0ab3629765c6c2ed05c3"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 40,
+    "particlesAtMax": 119,
+    "ribbonVertices": 0,
+    "drawCalls": 6,
+    "reachMax": 6.998,
+    "layers": 14,
+    "kinds": [
+      "shape",
+      "sprites",
+      "post",
+      "light"
+    ],
+    "sounds": [
+      "charge",
+      "explosion",
+      "thunder",
+      "sparkle"
+    ],
+    "parts": [
+      "collapse",
+      "ejecta",
+      "flash",
+      "light",
+      "remnant",
+      "shell",
+      "shock",
+      "sphere"
+    ],
+    "variants": [
+      "hypernova",
+      "crimsonGiant",
+      "pulsar",
+      "quietNebula"
+    ],
+    "variantReach": {
+      "hypernova": 6.755,
+      "crimsonGiant": 3.888,
+      "pulsar": 2.753,
+      "quietNebula": 3.888
+    },
+    "closest": {
+      "id": "lightning.strike",
+      "similarity": 0.449
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIAAAAAAhVYmJTCAAAVWSMmFhRAAhkodnWiWEICGSP09OVZwAAU1uVe2hPAAAIUmJhTwAAAAAACAAAAAAAAAAICAAAAAAIEhg9EggAABWFrMFdEAAII8etsKsYAAgarqanvCAAABBkvaFyEgAACBAwFRAIAAAAAAAAAAAAAAAAAAAAAAAAAB5CfR8AAAA3r63BiA4AAGDGjY+qLgAASaqHiLFSAAAQj7qrni0AAAAOajsIAAAAAAAAAAAAAAAAAAALAAAAAAA1WJgvAAAATaiElYklAABznoF9f0YAAGF/fXuGbAAAJIqKhZhBAAAAJIJaFwAAAAAAAAAAAAAAAAAAEAAAAAAOLkl1LQgAAENfREdWKAAIWk5wbUg7AABNQm1qQlYAAChUQ0ZXOAAACCdgTB0AAAAAAAsIAAAAAAAAAAgAAAAACBQbHRUIAAAVGiIhHRIACBshR0UiGAAAGyJFQyAbAAAVHCAhHBUAAAgUGxwQAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCQAAAAAAAAoHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAy41NiwDAAAuKx4gLiwAADcnMS8iNQAANyAvLiM3AAAsKyIbMioAAAMsNzYqAAAAAAAAAAAAAAAAAAgIAAAAAAkQDhcQCAAAERsdIBUQAAgRIhYXHhMGCA8eFhYiFQYAEBUeHxcRAAAIEBQQEAcAAAAABgYAAAAAAAAAAAAAAAAACA8WCAAAAA0bGhwZBAAAFBwPECMNAAAPHQ4QGxMAAAYYGxwaDwAAAAYTDwMAAAAAAAAAAAAAAAAAAAQAAAAAAwgOFgkAAAALGhgbGAwAABEcDg4WEAAAEBgODRkTAAAJFhoYGAwAAAAIEhAGAAAAAAADAAAAAAAAAAMEAAAAAAMKEBoJAwAADxgSEhUJAAMWEw8PEg0AABEREA8RFAMACBUSEhYMAAADCBYRBgAAAAAAAwAAAAAAAAADBAAAAAADCQwNCgMAAAoKCwsMCAADDAsTEgsKAAMLCxISCgwDAAkLCgsLCgAABAgMDAcAAAAAAAQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

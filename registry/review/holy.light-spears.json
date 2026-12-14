@@ -1,0 +1,15 @@
+{
+  "id": "holy.light-spears",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/holy/light-spears.ts": "6d38ba7d302fca85ebbb0c4cec53048ae3e248e7adbdab029d0d1f9683796f0c",
+    "shapes/holy-area.ts": "36725416a598edda9dd604b07ab9e41a458dfce0e46ab3c8dd2bb6bd3bb242d9"
+  },
+  "sheet": "662f5ff0447bebd68018788ffc1b991be6d180432bf410359353174186a80b1f",
+  "at": "2026-12-14T14:56:25.401Z",
+  "history": []
+}

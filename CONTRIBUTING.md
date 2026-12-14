@@ -1,26 +1,104 @@
 # Contributing to OpenVFX
 
-The most useful contribution right now is a distinct effect that someone could recognize from a short description. Start with the [catalogue](catalog/README.md). Search related domains before proposing a new idea.
+Read [AGENTS.md](AGENTS.md) first. It holds the rules every contributor follows, person or agent. This page says
+how a change gets in.
 
-## Suggest a scene
+## Three kinds of contribution
 
-Open an [issue](https://github.com/daphne-capital/OpenVFX/issues/new) with a short title, the moment that triggers the effect, what changes on screen and how it ends or repeats. Tell us which controls an artist would reach for first. A person reading the description should be able to sketch two different frames.
+| Kind | How it gets in | Read |
+| --- | --- | --- |
+| A new effect | Through the work queue and the author skill: claim one item, write one file, pass the gate, request a review. | `.agents/skills/openvfx-author/SKILL.md`, then [docs/AUTHORING.md](docs/AUTHORING.md) |
+| A review | Judge an effect someone else wrote with the critic skill, and record the verdict with `tools/review.mjs`. | `.agents/skills/openvfx-critic/SKILL.md` |
+| A change to the core contract | A written proposal first, as AGENTS.md describes. No change until the owner agrees. | [AGENTS.md](AGENTS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 
-For an invented phenomenon, explain the unfamiliar rule and give the viewer a familiar point of reference. For an observation, state what can actually be seen. Use the inferred label for an illustrative model of a hidden process.
+The core contract covers `core/`, `render/`, `hosts/`, `themes/`, `elements/`, `events/`, the shared shapes and
+the library tools in `tools/`. Site templates, the website build and its tests are outside the contract.
+Maintain the website separately in its private repository.
 
-## Edit an existing domain
+A new option every effect takes is such a change, and it is not finished until a game can find it: place it in a
+group of `OPTION_GROUPS` in `tools/lib/registry.mjs` (`tools/registry.test.mjs` fails on an option in no group),
+give it an example in the "Customise any effect" section that file writes, copy the regenerated `registry/llms.txt`
+examples into docs/INTEGRATIONS.md and the use skill, and say in docs/AUTHORING.md how an effect file could defeat
+it. `tools/vfx.test.mjs` runs every example and checks that each option in it changes the effect.
 
-1. Edit the matching [domain JSON](catalog/domains/) using the [schema](schema/domain.schema.json). Keep existing IDs stable. Use a unique lowercase hyphenated ID for a new idea.
-2. Give it one realm, one scale, one time behavior, one to three method tags and two to four proposed controls.
-3. Update the matching [guide](catalog/guide/), catalogue counts and affected links in the same change. Use original writing and material you can contribute under [the zlib license](LICENSE).
-4. Run the checks below. Mention what you checked in your pull request.
+### A new effect
 
 ```sh
-cargo fmt --all -- --check
-cargo test --workspace --locked
-cargo clippy --workspace --all-targets --locked -- -D warnings
+node tools/queue.mjs next                  # the first open items
+node tools/queue.mjs claim <id>            # creates the branch effect/<id>; fails if someone else has it
+node tools/new.mjs <id>                    # an effect file that already renders
+node tools/render.mjs <id> --matrix        # prints the path of a PNG contact sheet: open it and look
+node tools/check.mjs <id>                  # the gate: pass or fail, with the reason for each failure
+node tools/review.mjs request <id> --author <name>
 ```
 
-The Rust tests cover catalogue parsing, required vocabulary, uniqueness and search behavior. Check the prose pages and links separately. Keep credentials, local toolchains, build products and private project files out of commits.
+Look at the contact sheet and fix the worst thing at least three times before you run the gate. A pass writes
+`registry/gate/<id>.json`. Editing the effect afterwards voids that record.
 
-For larger changes to the runtime, propose the intended scene, host and acceptance test first. Avoid implying an effect is implemented until it can be played.
+**Commit when it lands** (the owner's standing rule in CLAUDE.md). As soon as the gate passes and the review is
+requested, commit on the `effect/<id>` branch: your effect file, your new shape file if any, the gate and review
+records and the queue item. Nothing else: no other agent's files, no generated file. Commit again after each later
+change that passes the gate. Do not push until the owner says so.
+
+### A review
+
+```sh
+node tools/review.mjs verdict <id> --by <name> --approve|--reject --scores reads=4,timing=4,style=4,distinct=4,complete=4,customisable=4 --notes "..."
+```
+
+The record is `registry/review/<id>.json`. It holds the sha256 of the source that was judged. `tools/review.mjs`
+refuses an approval by the author, an approval with any score under 3, and a verdict on source that changed since
+the review was requested. A new verdict or request keeps the old verdicts in the record's `history`;
+`node tools/review.mjs log <id>` prints them, oldest first.
+
+How customisable the effect is (the owner's standing rule in AGENTS.md) is the sixth score, `customisable`: an
+effect that scores under 3 on it is rejected, however good it looks (the critic skill explains how to judge it).
+
+**An author never approves their own effect.** A different person, or a fresh agent that did not write it, does.
+
+## Before you propose a change
+
+Run these from the repository root. They are the steps of the CI workflow (`.github/workflows/gate.yml`) and the
+scripts in `package.json`. You need Node 22.18 or newer. The gate's picture checks also need Chrome or Edge.
+
+```sh
+npm install                                     # dependencies; its prepare step runs node tools/registry.mjs
+npx tsc --noEmit -p tsconfig.json               # types; prints nothing when there are no errors
+npm test                                        # unit tests and the tests that prove the gate rejects bad effects
+node tools/queue.mjs verify                     # prints "<n> queue item(s), all well formed."
+node tools/check.mjs --all --software --verify  # the gate on every effect, as CI runs it
+node tools/review.mjs verify                    # exits 1 unless every effect is approved as it stands
+node tools/site.mjs                             # builds the gallery and the published registry into dist/site
+```
+
+- `npm test` also renders the picture-check fixtures in headless Chrome or Edge when one is installed. Set
+  `OPENVFX_NO_BROWSER=1` to skip that group; it is then reported as skipped.
+- `npm run typecheck` runs `node tools/registry.mjs` and then the type check.
+- `node tools/check.mjs --all --no-look` runs the gate without a browser: the source and behaviour checks only.
+  It prints one `PASS` or `FAIL` line per effect.
+- `node tools/registry.mjs --verify` writes nothing. It exits 1 and lists every generated file that is stale.
+- When `node tools/vfx.mjs` reports a checksum mismatch in a checkout, the generated registry is older than the
+  files: run `node tools/registry.mjs`, then the command again.
+- CI also installs two effects from the built registry into an empty folder, then checks them:
+
+```sh
+node tools/vfx.mjs add impact.hit-spark pickup.coin --to <empty folder> --from dist/site/registry --host canvas --theme neon --events
+node tools/vfx.mjs verify --to <empty folder>
+```
+
+- A change to the idea catalogue in `catalog/` is checked by `node tools/catalog.mjs verify`. It exits 1 and lists
+  every problem.
+
+In the pull request, say which commands you ran and what they printed. A step you skipped or that failed is
+reported as skipped or failed.
+
+## Generated files
+
+Generated files are never edited by hand and never committed. `npm install` and `node tools/registry.mjs` write
+them, and `.gitignore` lists them. AGENTS.md rule 6 names each one. If a generated file is wrong, fix the source it
+is generated from.
+
+## Everything else
+
+Original work only, nothing private, and tools that never open a window: AGENTS.md rules 7 to 9 say exactly what
+that means.

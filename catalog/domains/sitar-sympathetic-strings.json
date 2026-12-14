@@ -1,0 +1,703 @@
+{
+  "id": "sitar-sympathetic-strings",
+  "title": "Sitar Sympathetic Strings",
+  "summary": "A plucked sitar and its hidden sympathetic wires, shown through a hollow tumba gourd, arched frets, a drone bank, a luthier's bench, a quiet practice room and a monsoon recital.",
+  "families": [
+    {
+      "id": "tumba-gourd-resonance",
+      "title": "Tumba Gourd Resonance",
+      "summary": "The hollow gourd under the neck gives the sitar its warm body, and every note swells, echoes and glows inside it.",
+      "ideas": [
+        {
+          "id": "sitar-tumba-warm-swell",
+          "title": "Sitar Tumba Warm Swell",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "distortion"],
+          "controls": ["gourd-glow", "air-shimmer", "swell-depth"],
+          "cue": "Under a low lamp the hollow tumba gourd at the base of a sitar seems to breathe as its air column fills with sound. Warm light gathers in the curved belly and a faint heat shimmer ripples across the bark-brown wood with each long pluck."
+        },
+        {
+          "id": "tumba-gourd-hollow-echo",
+          "title": "Tumba Gourd Hollow Echo",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["audio", "fields", "depth"],
+          "controls": ["echo-spacing", "gourd-depth"],
+          "cue": "Each pluck sends a soft ring into the hollow tumba gourd, and the ring returns as a fainter copy that fills the room. The echoes arrive at evenly spaced intervals and fade one step at a time, like footsteps in an empty well."
+        },
+        {
+          "id": "sitar-gourd-ember-rim",
+          "title": "Sitar Gourd Ember Rim",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["rim-width", "ember-count"],
+          "cue": "A thin rim of amber light traces the edge of the tumba gourd whenever a string is struck hard. Tiny embers lift off the rim and drift upward, fading out before they reach the neck."
+        },
+        {
+          "id": "sitar-tumba-lacquer-sheen-sweep",
+          "title": "Sitar Tumba Lacquer Sheen Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["reflection", "lighting", "masking"],
+          "controls": ["sheen-speed", "lacquer-gloss"],
+          "cue": "A slow band of light sweeps across the lacquered tumba gourd as a player turns the instrument toward a window. The highlight slides off the far edge and leaves the wood dull again."
+        },
+        {
+          "id": "tumba-gourd-pulse-rings",
+          "title": "Tumba Gourd Pulse Rings",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "distortion", "time"],
+          "controls": ["ring-count", "pulse-rate"],
+          "cue": "Pale rings expand outward from the sitar gourd in time with a steady drone, like ripples on still water. Each ring grows wider and dimmer until it dissolves into the surrounding air."
+        },
+        {
+          "id": "sitar-tumba-dust-motes",
+          "title": "Sitar Tumba Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-density", "drift-speed"],
+          "cue": "Dust motes hang in a shaft of light beside the sitar gourd, drifting slowly and catching the glow whenever the strings sound. Without music they settle back into still air and vanish against the dark wall."
+        },
+        {
+          "id": "tumba-gourd-resonant-bloom",
+          "title": "Tumba Gourd Resonant Bloom",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "lighting", "color"],
+          "controls": ["bloom-size", "bloom-hue"],
+          "cue": "When a sitar gourd first sounds after silence, a warm bloom of colour opens from its belly and spreads outward across the floor. The bloom reaches its widest, holds for a breath, then closes back into the wood."
+        },
+        {
+          "id": "tumba-gourd-floor-tremor",
+          "title": "Tumba Gourd Floor Tremor",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "fields", "audio"],
+          "controls": ["tremor-range", "floor-decay"],
+          "cue": "A deep sitar note from the gourd sends a faint tremor across a stone floor, lifting the dust in a wide ring. The ripple fades as it travels to the walls, and the dust settles in lines like sand after a boat wake."
+        }
+      ]
+    },
+    {
+      "id": "jawari-bridge-buzz",
+      "title": "Jawari Bridge Buzz",
+      "summary": "The curved bridge of thread and bone that gives the sitar its buzzing sheen, seen as sparks, threads and small vibrations.",
+      "ideas": [
+        {
+          "id": "jawari-bridge-buzz-sparks",
+          "title": "Jawari Bridge Buzz Sparks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "noise"],
+          "controls": ["spark-rate", "buzz-hum"],
+          "cue": "A string rattles against the curved jawari bridge and sparks of light jump along the thread where it touches the ivory-bone surface. The sparks come faster as the buzz deepens, then thin out as the string settles."
+        },
+        {
+          "id": "jawari-thread-shimmer-line",
+          "title": "Jawari Thread Shimmer Line",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "color", "motion"],
+          "controls": ["shimmer-width", "line-hue"],
+          "cue": "A bright thread of light runs from the peg to the jawari bridge and shivers along its whole length while the string buzzes. The shimmer moves in waves that grow brighter toward the bridge and dim toward the tuning peg."
+        },
+        {
+          "id": "jawari-bridge-ivory-glint",
+          "title": "Jawari Bridge Ivory Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["glint-count", "bridge-sheen"],
+          "cue": "A curved bridge catches a flash of light as a player lifts a finger away from the string. The glint slides off the ivory face and the bridge returns to a soft matte glow."
+        },
+        {
+          "id": "jawari-buzz-ripple-field",
+          "title": "Jawari Buzz Ripple Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "distortion", "time"],
+          "controls": ["ripple-range", "buzz-speed"],
+          "cue": "The air around a sitar bridge ripples in fine rings whenever the buzzing string is struck. The rings spread gently across the room and fade before reaching the far edge."
+        },
+        {
+          "id": "jawari-bridge-dust-shake",
+          "title": "Jawari Bridge Dust Shake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles", "camera"],
+          "controls": ["shake-force", "dust-puff"],
+          "cue": "A hard strike sets the jawari bridge jumping on its base and shakes a puff of fine dust off the wood. The dust hangs for a moment in the lamp light before settling in a thin pale layer."
+        },
+        {
+          "id": "jawari-bone-crackle-glow",
+          "title": "Jawari Bone Crackle Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "instancing"],
+          "controls": ["crackle-density", "bone-glow"],
+          "cue": "Tiny crackles of blue light run across the bone bridge like frost forming on glass, growing thicker with each plucked string. As the note holds, the crackles slowly melt back into the grain."
+        },
+        {
+          "id": "jawari-bridge-shadow-comb",
+          "title": "Jawari Bridge Shadow Comb",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["comb-spacing", "shadow-depth"],
+          "cue": "Under a candle the strings of a sitar throw a row of thin shadows across the curved bridge, each one dark and sharp. The shadows wobble and blur as the strings vibrate, then sharpen again when the sound fades."
+        },
+        {
+          "id": "jawari-bridge-balance-sway",
+          "title": "Jawari Bridge Balance Sway",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "depth", "time"],
+          "controls": ["sway-angle", "recovery-time"],
+          "cue": "A tall sitar bridge leans a little when a string is pulled too hard, then rocks back upright with a soft wobble. Each swing is smaller than the last, and the bridge settles with a quiet click of light."
+        }
+      ]
+    },
+    {
+      "id": "taraf-sympathetic-wires",
+      "title": "Taraf Sympathetic Wires",
+      "summary": "The unplucked sympathetic wires beneath the frets, which wake and hum whenever a matching note sounds above them.",
+      "ideas": [
+        {
+          "id": "taraf-wire-glow-answer",
+          "title": "Taraf Wire Glow Answer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "color", "motion"],
+          "controls": ["answer-delay", "wire-glow"],
+          "cue": "A set of thin taraf wires under the frets stays dark until a played note reaches them, then each one lights faintly in turn. The glow runs along the wires in the order of the notes and fades a little after the sound stops."
+        },
+        {
+          "id": "taraf-hum-ribbon-drift",
+          "title": "Taraf Hum Ribbon Drift",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["ribbon-length", "hum-wobble"],
+          "cue": "Long thin ribbons of pale light drift off the taraf wires and hang in the air as a soft humming veil. The ribbons sway with the drone and slowly break apart at their tips."
+        },
+        {
+          "id": "taraf-wire-frost-trace",
+          "title": "Taraf Wire Frost Trace",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "lighting", "texture"],
+          "controls": ["frost-spread", "wire-chill"],
+          "cue": "Fine white frost grows along a taraf wire in branching lines whenever the drone is held. When the note stops, the frost retreats from the tips inward until the wire is bare again."
+        },
+        {
+          "id": "taraf-wire-refraction-lens",
+          "title": "Taraf Wire Refraction Lens",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["refraction", "lighting", "depth"],
+          "controls": ["lens-bend", "wire-thickness"],
+          "cue": "Light passing through a taraf wire bends into a thin prism that splits into soft colours along its length. The colours slide along the wire and vanish when the wire stops humming."
+        },
+        {
+          "id": "taraf-wires-resonance-map",
+          "title": "Taraf Wires Resonance Map",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["data", "geometry", "color"],
+          "controls": ["map-scale", "pulse-speed"],
+          "cue": "A map of glowing lines appears beneath the fretboard, each line tracing a taraf wire to the note that wakes it. Pulses of colour travel along the lines at a speed set by the tempo and fade as the phrase ends."
+        },
+        {
+          "id": "taraf-wire-feedback-echo",
+          "title": "Taraf Wire Feedback Echo",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["feedback", "trails", "audio"],
+          "controls": ["echo-count", "trail-length"],
+          "cue": "A sounding string sets a taraf wire glowing, and that glow sends a faint copy back into the air that returns to the same wire. Each return is dimmer, so the wire seems to hum after the sound has left the room."
+        },
+        {
+          "id": "taraf-wire-spark-timing",
+          "title": "Taraf Wire Spark Timing",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "time", "lighting"],
+          "controls": ["spark-burst", "time-skip"],
+          "cue": "A short burst of sparks races down a taraf wire just before a played note is heard. The sparks reach the bridge a moment early and light the wire ahead of the sound."
+        },
+        {
+          "id": "taraf-wire-dew-beads",
+          "title": "Taraf Wire Dew Beads",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction", "texture"],
+          "controls": ["bead-count", "dew-clarity"],
+          "cue": "Beads of morning dew sit along a taraf wire and tremble whenever the drone sounds below them. Each bead shakes a little, catches the light, and goes still when the room falls quiet."
+        }
+      ]
+    },
+    {
+      "id": "chikari-drone-strings",
+      "title": "Chikari Drone Strings",
+      "summary": "The bank of short drone strings that a player strikes for rhythm and a steady low hum beneath the melody.",
+      "ideas": [
+        {
+          "id": "chikari-drone-pulse-bars",
+          "title": "Chikari Drone Pulse Bars",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["animation", "lighting", "geometry"],
+          "controls": ["pulse-width", "pulse-rate"],
+          "cue": "A row of short bright bars flashes in time with the chikari strings, marking the steady drone beneath the melody. The bars widen on the strong beat and shrink to dots on the weak one."
+        },
+        {
+          "id": "chikari-strings-brass-shine",
+          "title": "Chikari Strings Brass Shine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["shine-speed", "metal-tint"],
+          "cue": "Small metal chikari strings catch the lamp light as a thumb strokes them in a steady rhythm. Each stroke sends a short glint along the metal, and the glints line up like beads on a thread."
+        },
+        {
+          "id": "chikari-drone-heat-haze",
+          "title": "Chikari Drone Heat Haze",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "noise"],
+          "controls": ["haze-thickness", "heat-wobble"],
+          "cue": "A faint heat haze rises above the drone strings as they hum low and steady in a warm room. The haze wobbles slowly and thins toward the ceiling, where it breaks into lines of soft light."
+        },
+        {
+          "id": "chikari-strum-wave-spread",
+          "title": "Chikari Strum Wave Spread",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "trails"],
+          "controls": ["wave-length", "strum-speed"],
+          "cue": "A quick downward strum sends a wave of light rolling across the bank of chikari strings from one end to the other. The wave leaves a short trail of colour behind it and dies out at the far peg."
+        },
+        {
+          "id": "chikari-drone-blink-count",
+          "title": "Chikari Drone Blink Count",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["time", "lighting", "data"],
+          "controls": ["blink-count", "beat-gap"],
+          "cue": "A small lamp above the chikari strings blinks once for each strum, counting the beat in a soft and steady way. The lamp goes dark for a breath between groups of beats, then starts again."
+        },
+        {
+          "id": "chikari-strings-dust-coat",
+          "title": "Chikari Strings Dust Coat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "texture", "shadows"],
+          "controls": ["coat-density", "dust-fade"],
+          "cue": "A fine layer of dust settles across a row of chikari strings over a long, quiet evening. When a player strums again, the dust lifts off in a soft cloud and drifts back down slowly."
+        },
+        {
+          "id": "chikari-drone-pulse-trails",
+          "title": "Chikari Drone Pulse Trails",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["trails", "color", "motion"],
+          "controls": ["trail-hue", "trail-length"],
+          "cue": "Each chikari drone string leaves a slim coloured trail behind it as it vibrates, forming a fan of soft parallel lines. The trails fade gradually, and the newest one stays brightest where the string was struck."
+        },
+        {
+          "id": "chikari-drone-stone-rumble",
+          "title": "Chikari Drone Stone Rumble",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "audio", "noise"],
+          "controls": ["rumble-depth", "stone-dust"],
+          "cue": "A deep drone note from the chikari strings makes the stone floor under a sitar bridge hum and tremble. Small grains of dust slide off the stones in slow arcs and settle again when the note ends."
+        }
+      ]
+    },
+    {
+      "id": "arched-frets-meend",
+      "title": "Arched Frets and Meend Slides",
+      "summary": "The curved frets of the neck, where a finger bends a note sideways in a long, sliding meend.",
+      "ideas": [
+        {
+          "id": "arched-fret-meend-slide",
+          "title": "Arched Fret Meend Slide",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "trails", "geometry"],
+          "controls": ["slide-length", "trail-fade"],
+          "cue": "A finger slides along an arched fret and a thin line of light follows the finger, swelling as the pitch rises. When the finger lifts, the line stretches out and dissolves into the dark wood."
+        },
+        {
+          "id": "arched-frets-glowing-ridge",
+          "title": "Arched Frets Glowing Ridge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["ridge-glow", "arch-height"],
+          "cue": "Each curved fret on a sitar neck glows as a thin ridge of pale light, so the whole neck looks like a row of arches. The glow brightens toward the note being pressed and dims across the rest."
+        },
+        {
+          "id": "arched-fret-bend-ribbon",
+          "title": "Arched Fret Bend Ribbon",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["ribbons", "distortion", "motion"],
+          "controls": ["bend-arc", "ribbon-width"],
+          "cue": "A ribbon of soft colour bends over the arched fret as the player pushes the string sideways. The bend grows deeper with a slow, wavy motion and then snaps straight when the string is released."
+        },
+        {
+          "id": "arched-fret-pitch-ladder",
+          "title": "Arched Fret Pitch Ladder",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "data", "depth"],
+          "controls": ["rung-spacing", "rung-glow"],
+          "cue": "A ladder of glowing rungs appears above the fret board, one rung for each arched fret. A pressed fret lights its rung, and the light moves up or down the ladder with the pitch."
+        },
+        {
+          "id": "arched-fret-wood-grain-flow",
+          "title": "Arched Fret Wood Grain Flow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "motion", "distortion"],
+          "controls": ["grain-flow", "grain-tint"],
+          "cue": "The grain of the wood beneath an arched fret seems to flow as a player slides a finger along the neck. Dark lines bend and ripple toward the pressed spot and smooth out once the finger is still."
+        },
+        {
+          "id": "arched-fret-pressure-sparks",
+          "title": "Arched Fret Pressure Sparks",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["spark-force", "spark-life"],
+          "cue": "Pressing hard on an arched fret sends a thin spray of sparks outward from under the finger. The sparks fly in a short arc, sink below the fret edge, and leave a faint warm mark on the wood."
+        },
+        {
+          "id": "arched-fret-sheen-repeat",
+          "title": "Arched Fret Sheen Repeat",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "time", "color"],
+          "controls": ["repeat-rate", "sheen-hue"],
+          "cue": "A bright sheen runs back and forth along the arched frets in a regular rhythm, like a finger repeatedly tapping a sustained meend. Each pass is a little slower and softer than the one before it."
+        },
+        {
+          "id": "arched-fret-silence-veil",
+          "title": "Arched Fret Silence Veil",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["masking", "lighting", "time"],
+          "controls": ["gap-width", "reveal-speed"],
+          "cue": "The arched frets stay hidden under a dark veil until the first note is struck, and the veil parts like a curtain along the neck. When the phrase ends, the veil closes again from the lower frets upward."
+        }
+      ]
+    },
+    {
+      "id": "tuning-peg-workshop",
+      "title": "Tuning Peg Workshop",
+      "summary": "A luthier's bench where pegs are turned, gourds are carved and strings are wound and tuned before a sitar is played.",
+      "ideas": [
+        {
+          "id": "tuning-peg-lathe-spin",
+          "title": "Tuning Peg Lathe Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "lighting"],
+          "controls": ["spin-speed", "peg-shine"],
+          "cue": "A carved tuning peg turns on a lathe in a small workshop, its surface catching the lamp light as it spins. Fine curls of shaving fall away from the tool and drift to the floor in a quick spiral."
+        },
+        {
+          "id": "tuning-peg-winding-glint",
+          "title": "Tuning Peg Winding Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "animation", "time"],
+          "controls": ["glint-count", "turn-speed"],
+          "cue": "As a player winds a peg to tighten a sitar string, a small glint slides around the peg collar in the direction of the turn. The glint stops when the string reaches pitch and gleams once more."
+        },
+        {
+          "id": "sitar-workshop-varnish-haze",
+          "title": "Sitar Workshop Varnish Haze",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "refraction"],
+          "controls": ["varnish-thickness", "haze-glow"],
+          "cue": "A thin wet varnish spreads over a freshly carved sitar neck and leaves a glassy haze that bends the light beneath it. The haze dries from the edges inward, leaving a hard amber shine behind."
+        },
+        {
+          "id": "sitar-maker-chisel-sparks",
+          "title": "Sitar Maker Chisel Sparks",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting", "displacement"],
+          "controls": ["spark-count", "chisel-force"],
+          "cue": "A chisel bites into the wood of a sitar gourd and throws out a few bright specks of heat. The specks fall in a short arc and go out before they touch the bench."
+        },
+        {
+          "id": "tuning-peg-glue-bloom",
+          "title": "Tuning Peg Glue Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "color", "fluids"],
+          "controls": ["bloom-spread", "glue-tint"],
+          "cue": "A drop of glue spreads over a sitar tuning peg hole in a slow, pale bloom that grows and then sinks into the grain. The bloom turns clear as it sets and then stops spreading."
+        },
+        {
+          "id": "sitar-string-reel-coil",
+          "title": "Sitar String Reel Coil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "lighting", "geometry"],
+          "controls": ["coil-tightness", "reel-speed"],
+          "cue": "New sitar strings unwind slowly from a wooden reel in a long and steady coil. Each loop leaves a thin bright trace behind it, and the traces stack into a neat spiral on the bench."
+        },
+        {
+          "id": "sitar-tuning-fork-ping",
+          "title": "Sitar Tuning Fork Ping",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "ribbons", "lighting"],
+          "controls": ["ping-volume", "ring-decay"],
+          "cue": "A tuning fork is struck against the bench and a clean ring of pale light opens from its tines. The ring shrinks back into the fork and fades out as the sound dies away."
+        },
+        {
+          "id": "peg-bench-lantern-dusk",
+          "title": "Peg Bench Lantern Dusk",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["lantern-warmth", "shadow-length"],
+          "cue": "A lantern on a luthier bench throws long shadows of sitar necks and pegs across the walls. As the lantern flickers, the shadows stretch and shrink in a slow pulse until the room looks like a gentle dusk."
+        }
+      ]
+    },
+    {
+      "id": "practice-room-dusk",
+      "title": "Practice Room at Dusk",
+      "summary": "A quiet room where a player sits with a sitar in the last light of the day, practising slowly and listening to the sound fade.",
+      "ideas": [
+        {
+          "id": "practice-room-sitar-dusk-light",
+          "title": "Practice Room Sitar Dusk Light",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["dusk-warmth", "room-depth"],
+          "cue": "A practice room turns amber as evening light fades through a single window across a sitar resting on a cushion. The warm colour deepens slowly across the floor and walls until the room is lit only by a candle."
+        },
+        {
+          "id": "practice-room-cushion-dust",
+          "title": "Practice Room Cushion Dust",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "shadows"],
+          "controls": ["mote-count", "shaft-width"],
+          "cue": "Motes drift in a narrow shaft of light above a folded cushion where a sitar is laid. The motes slowly settle onto the strings and the wood and stop moving when the room grows still."
+        },
+        {
+          "id": "practice-breath-veil",
+          "title": "Practice Breath Veil",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fields", "noise", "color"],
+          "controls": ["veil-density", "breath-rate"],
+          "cue": "A faint veil of warm air rises and falls over a player shoulder as they breathe slowly before a long sitar phrase. The veil glows softly with each exhale and thins out until the next breath."
+        },
+        {
+          "id": "practice-metronome-lamp",
+          "title": "Practice Metronome Lamp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["time", "lighting", "animation"],
+          "controls": ["tick-rate", "lamp-warmth"],
+          "cue": "A small brass lamp blinks in time with a metronome placed beside a sitar, marking the slow tempo of a practice. The light softens on each tick and returns to a dim glow between ticks."
+        },
+        {
+          "id": "practice-paper-screen-shadow",
+          "title": "Practice Paper Screen Shadow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "masking", "depth"],
+          "controls": ["screen-sway", "shadow-softness"],
+          "cue": "A paper screen across a practice room casts a soft shadow of a seated player holding a sitar. A breeze makes the screen sway, and the shadow wobbles gently before settling back into shape."
+        },
+        {
+          "id": "practice-tiled-wall-mirror",
+          "title": "Practice Tiled Wall Mirror",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "geometry", "color"],
+          "controls": ["mirror-tilt", "tile-hue"],
+          "cue": "A tiled wall behind the practice cushion reflects a faint copy of a sitar gourd and neck. The reflection tilts as the player shifts, then fades back into the glaze of the tiles."
+        },
+        {
+          "id": "practice-last-note-decay",
+          "title": "Practice Last Note Decay",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["time", "depth", "lighting"],
+          "controls": ["decay-length", "last-glow"],
+          "cue": "After the last note of a long practice, the sitar sound seems to hang in the room as a slow fade of gold light. The glow drifts across the floor and walls and finally rests on the cushion, where the instrument lies quiet."
+        },
+        {
+          "id": "practice-notebook-note-lines",
+          "title": "Practice Notebook Note Lines",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["data", "texture", "typography"],
+          "controls": ["line-count", "ink-fade"],
+          "cue": "A notebook page beside the sitar fills with thin lines of ink that trace the sequence of notes as they are played. The ink dims as each line is finished and the page returns to plain paper."
+        }
+      ]
+    },
+    {
+      "id": "monsoon-courtyard-recital",
+      "title": "Monsoon Courtyard Recital",
+      "summary": "A rain-soaked courtyard and a stage under a storm, where the sitar's last phrase rises, glows and fades into the night.",
+      "ideas": [
+        {
+          "id": "monsoon-courtyard-drizzle-strings",
+          "title": "Monsoon Courtyard Drizzle Strings",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["rain-density", "string-glint"],
+          "cue": "Fine rain falls across a courtyard where a player sits with a sitar, and each drop glints as it strikes the strings. The drops slide down the wires in beads and drip off the gourd into small rings on the stones."
+        },
+        {
+          "id": "sitar-stage-spotlight-swell",
+          "title": "Sitar Stage Spotlight Swell",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "camera", "color"],
+          "controls": ["spot-width", "swell-intensity"],
+          "cue": "A single spotlight widens slowly over a sitar player as the melody builds through a long, slow section. The light turns from white to amber at the edges and holds steady until the final note."
+        },
+        {
+          "id": "sitar-recital-dusk-crescendo",
+          "title": "Sitar Recital Dusk Crescendo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["camera", "lighting", "audio"],
+          "controls": ["zoom-depth", "crescendo-glow"],
+          "cue": "As a sitar phrase rises to its loudest point, the camera pulls slightly closer and the room flashes warm. The flash fades quickly and leaves a soft afterglow on the player hands."
+        },
+        {
+          "id": "monsoon-sitar-lightning-strike",
+          "title": "Monsoon Sitar Lightning Strike",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "shadows", "camera"],
+          "controls": ["flash-count", "sky-brightness"],
+          "cue": "Lightning flashes over a sitar player rooftop and throws the shape of the instrument onto the wall for an instant. The thunder rolls away and the shadow vanishes into the dark."
+        },
+        {
+          "id": "sitar-stage-haze-veil",
+          "title": "Sitar Stage Haze Veil",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["volumes", "lighting", "masking"],
+          "controls": ["haze-density", "veil-hue"],
+          "cue": "A thin veil of stage haze drifts across a concert stage and softens the lights around the sitar player. The veil thickens during a slow passage and clears away when the music reaches its end."
+        },
+        {
+          "id": "monsoon-courtyard-puddle-mirror",
+          "title": "Monsoon Courtyard Puddle Mirror",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["reflection", "distortion", "fields"],
+          "controls": ["puddle-size", "ripple-gain"],
+          "cue": "A courtyard puddle mirrors a sitar player shape under a dark sky. Each plucked string sends rings across the water that bend the reflection until the surface settles again."
+        },
+        {
+          "id": "monsoon-courtyard-last-drops",
+          "title": "Monsoon Courtyard Last Drops",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["drop-taper", "rain-fade"],
+          "cue": "As a monsoon shower ends, the last drops fall slowly from the eaves onto the courtyard stones. Each drop makes a small ring of light that spreads and fades as the rain stops."
+        },
+        {
+          "id": "sitar-recital-applause-shimmer",
+          "title": "Sitar Recital Applause Shimmer",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["audio", "lighting", "particles"],
+          "controls": ["shimmer-count", "clap-gain"],
+          "cue": "After a long sitar recital, soft specks of gold light rise through the hall like a shimmer of applause. The specks drift toward the ceiling and vanish one by one."
+        }
+      ]
+    }
+  ]
+}

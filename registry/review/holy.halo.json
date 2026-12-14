@@ -1,0 +1,16 @@
+{
+  "id": "holy.halo",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/holy/halo.ts": "44b1dcab4bb855daf14878b2e94670ff1c92c4bc25627b277c92a106b5aae0ad",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/halo-ring.ts": "adef5e2bbaf383a0bb246c1825d08ef8cf510315a2616a330bd7ae46c1596410"
+  },
+  "sheet": "7c053e777204ada8e002ec9a688f702ba2c157035ad230c11ae59b87676a2538",
+  "at": "2026-12-14T07:51:07.040Z",
+  "history": []
+}

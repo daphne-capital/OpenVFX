@@ -1,0 +1,16 @@
+{
+  "id": "holy.blessing",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/holy/blessing.ts": "66994216fb12cc56e234612b06945cd83beec35b618c46e3b4541c9acbec5315",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/blessing-cone.ts": "04791a54e4c84e7a7dc083d5f4f6f1ac17fa566cabf09d57835caa044217ea28"
+  },
+  "sheet": "61dc68bba4c5dc1be3ddd242cc2b75c9608eee611f1bfbf1ebc76a177879eb9e",
+  "at": "2026-12-14T07:38:03.011Z",
+  "history": []
+}

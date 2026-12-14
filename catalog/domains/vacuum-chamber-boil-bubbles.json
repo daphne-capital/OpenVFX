@@ -1,0 +1,703 @@
+{
+  "id": "vacuum-chamber-boil-bubbles",
+  "title": "Vacuum Chamber Boil",
+  "summary": "Water boiling at room temperature under a glass bell jar, with the foam, bubble seeds, gauges, pumps, surface bursts, quiet lab moments and dramatic turning points of a vacuum chamber.",
+  "families": [
+    {
+      "id": "glass-bell-chamber",
+      "title": "Glass Bell Chamber",
+      "summary": "The clear dome over the water, where light, condensation and the first hint of motion are seen through the glass.",
+      "ideas": [
+        {
+          "id": "bell-jar-flash-boil",
+          "title": "Bell Jar Flash Boil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["flash-strength", "bubble-count", "dome-glow"],
+          "cue": "Water in a glass dome at room temperature begins to churn as the air is drawn out, and a sudden burst of vapour fills the whole dome. The churning slows as the pressure settles, and the bubbles drift up to the surface and vanish."
+        },
+        {
+          "id": "glass-bell-fog-ring",
+          "title": "Glass Bell Fog Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["fog-density", "ring-width", "glass-tint"],
+          "cue": "A thin ring of white mist forms just inside the inner wall of the dome, where the air cools fastest. The ring holds steady for as long as the pump runs, then thins to a faint halo."
+        },
+        {
+          "id": "bell-jar-gasket-sheen",
+          "title": "Bell Jar Gasket Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["gasket-gloss", "sheen-speed", "rim-width"],
+          "cue": "A rubber seal around the base of the dome catches a moving highlight as the glass shifts slightly. The highlight travels around the rim in a slow loop, dimming wherever the seal sits flat against the metal plate."
+        },
+        {
+          "id": "vacuum-dome-reflection-pool",
+          "title": "Vacuum Dome Reflection Pool",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["reflect-strength", "pool-depth", "wall-tint"],
+          "cue": "The curved wall of the bell mirrors the bench lamp onto the steel plate beneath, forming a bright pool that wobbles with every tiny ripple in the water. The pool steadies when the surface goes still and leaves a crisp outline of the dome."
+        },
+        {
+          "id": "pump-down-haze",
+          "title": "Pump Down Haze",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "time", "fields"],
+          "controls": ["haze-thickness", "pump-rate", "clear-delay"],
+          "cue": "As the pump draws the air out, a faint haze gathers inside the dome and thickens into a cloud. The haze lifts and clears again after the pump stops, leaving the water visible once more."
+        },
+        {
+          "id": "moonlit-glass-bell-bloom",
+          "title": "Moonlit Glass Bell Bloom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["bloom-hue", "pulse-period", "rim-brightness"],
+          "cue": "A glass bell sits on a moonlit terrace and the water inside begins to glow a cool silver as bubbles lift from the bottom. The glow pulses slowly, each pulse brightening the rim of the dome before fading back to moonlight."
+        },
+        {
+          "id": "bell-jar-rim-frost",
+          "title": "Bell Jar Rim Frost",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "growth"],
+          "controls": ["frost-cover", "rim-reach", "cold-tint"],
+          "cue": "Frost creeps in from the cold metal baseplate and grows a white lace up the inside of the glass wall. The lace stops at the water line, where the warmer liquid keeps the glass clear."
+        },
+        {
+          "id": "dome-stroke-light-sweep",
+          "title": "Dome Stroke Light Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "motion", "distortion"],
+          "controls": ["sweep-speed", "lens-bend", "sweep-width"],
+          "cue": "A bright line of light sweeps across the curved glass whenever the chamber is disturbed, bending through the water as it moves. The sweep fades after one pass and resets, ready for the next disturbance."
+        }
+      ]
+    },
+    {
+      "id": "foam-column-rise",
+      "title": "Foam Column Rise",
+      "summary": "Froth that climbs out of the boiling liquid, swells, and collapses into a slow white crown.",
+      "ideas": [
+        {
+          "id": "foam-column-crown-rise",
+          "title": "Foam Column Crown Rise",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["foam-height", "bubble-size", "crown-spread"],
+          "cue": "A column of white foam climbs out of the boiling water, swelling taller as more vapour pushes up from below. At the top it spreads into a crown that slowly sags and collapses back into the liquid."
+        },
+        {
+          "id": "vacuum-foam-lace-sheet",
+          "title": "Vacuum Foam Lace Sheet",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["lace-density", "sheet-speed", "light-through"],
+          "cue": "A thin sheet of foam spreads across the surface like lace, its holes opening and closing as the liquid breathes. Light passes through the gaps and sends bright spots across the bench below."
+        },
+        {
+          "id": "foam-head-stack-tower",
+          "title": "Foam Head Stack Tower",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "depth", "animation"],
+          "controls": ["stack-height", "layer-count", "settle-rate"],
+          "cue": "Layers of foam stack one on top of another, each a little whiter than the one beneath. When the pressure is restored, the stack settles layer by layer until it sits flat."
+        },
+        {
+          "id": "white-foam-blister-cap",
+          "title": "White Foam Blister Cap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "texture", "displacement"],
+          "controls": ["blister-size", "cap-wobble", "blister-rate"],
+          "cue": "Small domed blisters swell on top of the foam and expand until their walls grow thin. Each one pops quietly and is replaced by a fresh blister in the same spot."
+        },
+        {
+          "id": "dish-foam-cloud-puff",
+          "title": "Dish Foam Cloud Puff",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fluids", "animation"],
+          "controls": ["puff-count", "cloud-size", "dissolve-speed"],
+          "cue": "A soft puff of foam leaves the dish all at once and swells into a cloud that hangs above the glassware. The cloud thins and dissolves into the air over a few seconds."
+        },
+        {
+          "id": "silver-froth-spill-edge",
+          "title": "Silver Froth Spill Edge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "reflection", "lighting"],
+          "controls": ["froth-spill", "edge-shine", "spill-speed"],
+          "cue": "Froth creeps over the rim of the beaker when the pump pulls harder, each bubble catching a sliver of light. The spill stops at the edge and sinks back into the liquid when the pull eases."
+        },
+        {
+          "id": "foam-collapse-ripples",
+          "title": "Foam Collapse Ripples",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "distortion", "animation"],
+          "controls": ["collapse-speed", "ripple-count", "ripple-spread"],
+          "cue": "A tall foam column falls in on itself and sends a fan of ripples outward across the surface. The ripples meet, cross and fade until the water is still once more."
+        },
+        {
+          "id": "chamber-foam-dream-glow",
+          "title": "Chamber Foam Dream Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "color"],
+          "controls": ["glow-hue", "foam-drift", "glow-depth"],
+          "cue": "Foam inside the chamber takes on a soft lilac glow as if lit from within, drifting slowly like a dream. The glow deepens toward the bottom of the column and flickers out when the chamber vents."
+        }
+      ]
+    },
+    {
+      "id": "nucleation-sites",
+      "title": "Nucleation Sites",
+      "summary": "How bubbles begin on tiny scratches and grains at the bottom of the vessel, then rise, grow and join.",
+      "ideas": [
+        {
+          "id": "nucleation-scratch-seeds",
+          "title": "Nucleation Scratch Seeds",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["seed-density", "seed-rate", "glint-size"],
+          "cue": "Tiny bubbles start from scratches and specks on the bottom of the flask, each one a fleck of light. New seeds appear at the same spots again and again, so the floor of the flask looks like it is breathing."
+        },
+        {
+          "id": "glass-grain-bubble-birth",
+          "title": "Glass Grain Bubble Birth",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "growth", "lighting"],
+          "controls": ["birth-count", "grain-size", "growth-speed"],
+          "cue": "A bubble blooms from a single grain of glass on the flask floor and swells as it climbs. It peels away from the grain once it is large enough and lifts into the water."
+        },
+        {
+          "id": "bubble-stream-rising-thread",
+          "title": "Bubble Stream Rising Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "trails", "fluids"],
+          "controls": ["thread-count", "bubble-gap", "rise-speed"],
+          "cue": "A steady thread of bubbles climbs from one site, each bubble chasing the one ahead. The thread bends slightly as the liquid warms and sways back when the flow evens out."
+        },
+        {
+          "id": "amber-seed-core-glow",
+          "title": "Amber Seed Core Glow",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["core-glow", "seed-spark", "glow-decay"],
+          "cue": "Each nucleation point glows a faint amber when a bubble is about to form there. The glow flares as the bubble breaks free and dims back to nothing in a fraction of a second."
+        },
+        {
+          "id": "bubble-merge-coalescence",
+          "title": "Bubble Merge Coalescence",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "growth", "depth"],
+          "controls": ["merge-radius", "merge-speed", "wobble-amount"],
+          "cue": "Two neighbouring bubbles drift together and fuse into one larger bubble with a short wobble. The merged bubble settles into a round shape and rises faster than either one did alone."
+        },
+        {
+          "id": "sleeping-seed-sparks",
+          "title": "Sleeping Seed Sparks",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "time", "lighting"],
+          "controls": ["spark-timing", "seed-fade", "warmup-time"],
+          "cue": "Seed sites on the flask floor lie dark until the liquid warms enough, then flicker on one after another. A sweep of sparks spreads across the bottom as the whole floor wakes up."
+        },
+        {
+          "id": "degassed-seed-pause",
+          "title": "Degassed Seed Pause",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "time", "fields"],
+          "controls": ["pause-length", "seed-quiet", "restart-speed"],
+          "cue": "After the water is degassed, the seed sites go quiet and no new bubbles appear for a long beat. When the chamber refills with air, the sites begin to fire again, slowly at first and then faster."
+        },
+        {
+          "id": "bubble-wake-spiral-trail",
+          "title": "Bubble Wake Spiral Trail",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "motion", "fields"],
+          "controls": ["spiral-tightness", "wake-length", "spin-speed"],
+          "cue": "Each rising bubble leaves a faint spiral wake of silver specks behind it, like a thread wound around a spool. The wakes curl and fade as the bubble climbs out of sight toward the surface."
+        }
+      ]
+    },
+    {
+      "id": "gauge-and-needle",
+      "title": "Gauge and Needle",
+      "summary": "Dials, needles and valve handles that show the vacuum level and the rise and fall of pressure.",
+      "ideas": [
+        {
+          "id": "vacuum-bell-gauge-needle-sweep",
+          "title": "Vacuum Bell Gauge Needle Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "texture"],
+          "controls": ["needle-speed", "dial-glow", "sweep-range"],
+          "cue": "The needle of a vacuum gauge swings from the atmospheric mark toward the low end of the dial. It settles on a steady value and trembles slightly while the pump pulls."
+        },
+        {
+          "id": "brass-gauge-glass-face",
+          "title": "Brass Gauge Glass Face",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "texture", "lighting"],
+          "controls": ["face-sheen", "bezel-tint", "glass-scratch"],
+          "cue": "A round brass bezel frames a glass face that catches the lamp and softens the needle beneath. Faint scratches on the glass shift their glint as the viewer moves around the gauge."
+        },
+        {
+          "id": "vacuum-dial-tick-marks",
+          "title": "Vacuum Dial Tick Marks",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "animation", "geometry"],
+          "controls": ["tick-glow", "mark-spacing", "label-fade"],
+          "cue": "The tick marks along the dial light up in turn as the needle passes over each one. Their brightness fades behind the needle, leaving a short bright arc that follows its movement."
+        },
+        {
+          "id": "valve-handle-turn-light",
+          "title": "Valve Handle Turn Light",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["turn-speed", "handle-glint", "shadow-length"],
+          "cue": "A brass valve handle turns a quarter circle and throws a long shadow across the bench. A small flash of light runs along the handle as it stops at the open position."
+        },
+        {
+          "id": "gauge-needle-chatter",
+          "title": "Gauge Needle Chatter",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "noise", "motion"],
+          "controls": ["chatter-amplitude", "chatter-rate", "damping"],
+          "cue": "A gauge needle jitters around its resting mark as the pump's stroke shakes the table. The jitter softens over time and the needle settles into a quieter, steady swing."
+        },
+        {
+          "id": "mercury-column-rise-fall",
+          "title": "Mercury Column Rise Fall",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["column-height", "silver-sheen", "rise-speed"],
+          "cue": "A thin silver column rises and falls inside a sealed tube as the pressure changes. A bright meniscus sits at its top and drops as the vacuum deepens."
+        },
+        {
+          "id": "pressure-tick-counter-dial",
+          "title": "Pressure Tick Counter Dial",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "animation", "data"],
+          "controls": ["digit-speed", "counter-glow", "digit-count"],
+          "cue": "A small digital readout counts the pressure down toward zero in steps of a few millibar. Each change flashes briefly and then holds steady until the next step."
+        },
+        {
+          "id": "chamber-dial-needle-overshoot-bounce",
+          "title": "Chamber Dial Needle Overshoot Bounce",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "motion", "lighting"],
+          "controls": ["overshoot-depth", "bounce-count", "settle-time"],
+          "cue": "The needle overshoots its target on a sudden pull of the pump, then bounces back twice before holding still. A thin glow lingers on the edge of the dial for a moment after the needle settles."
+        }
+      ]
+    },
+    {
+      "id": "pump-and-vent",
+      "title": "Pump Strokes and Vent",
+      "summary": "The machinery that draws the air out and lets it back in: vanes, oil, hoses and the short hiss of a vent.",
+      "ideas": [
+        {
+          "id": "rotary-pump-vane-spin",
+          "title": "Rotary Pump Vane Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["vane-speed", "housing-glint", "vane-count"],
+          "cue": "The rotor of an oil pump turns inside its housing, its vanes sliding in and out of view. A bright oil film glints along the housing wall on each pass."
+        },
+        {
+          "id": "oil-seal-sheen-pump",
+          "title": "Oil Seal Sheen Pump",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "texture", "lighting"],
+          "controls": ["oil-sheen", "seal-tint", "sheen-speed"],
+          "cue": "A thin film of pump oil coats the metal around the shaft and reflects the workshop lights in streaks. The streaks slide slowly along the housing as the shaft turns."
+        },
+        {
+          "id": "hose-suction-curl",
+          "title": "Hose Suction Curl",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["distortion", "motion", "fields"],
+          "controls": ["curl-tightness", "hose-slack", "pull-speed"],
+          "cue": "A clear hose lying slack on the bench straightens and curls toward the pump as the suction starts. The curve tightens along the hose and slackens again when the pump is switched off."
+        },
+        {
+          "id": "vent-valve-hiss-plume",
+          "title": "Vent Valve Hiss Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "particles", "fields"],
+          "controls": ["plume-density", "hiss-rate", "plume-drift"],
+          "cue": "When the chamber is vented, a short white plume of cooled vapour jets from the valve and drifts away. The plume thins quickly as the air rushes in and the glass clears."
+        },
+        {
+          "id": "piston-stroke-sync-pulse",
+          "title": "Piston Stroke Sync Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "animation", "lighting"],
+          "controls": ["stroke-length", "pulse-glow", "cadence"],
+          "cue": "A piston slides up and down in a short steady stroke, and a faint pulse of light travels with each downward push. The pulse dims at the top of the stroke and is ready again on the next beat."
+        },
+        {
+          "id": "pump-exhaust-oil-mist",
+          "title": "Pump Exhaust Oil Mist",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "scattering"],
+          "controls": ["mist-thickness", "exhaust-rate", "mist-tint"],
+          "cue": "A fine oily mist leaves the exhaust port of the pump and hangs in a faint haze over the bench. The haze catches the light as it drifts and slowly settles onto the nearby metal."
+        },
+        {
+          "id": "vacuum-line-cable-tension",
+          "title": "Vacuum Line Cable Tension",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "lighting", "shadows"],
+          "controls": ["tension-wobble", "cable-glint", "shadow-stretch"],
+          "cue": "A coiled vacuum line straightens and tightens as the pressure drops, its shadow stretching along the bench. Each tug on the line sends a short ripple down its length that fades as it reaches the fitting."
+        },
+        {
+          "id": "pump-cycle-warm-hum",
+          "title": "Pump Cycle Warm Hum",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "particles"],
+          "controls": ["hum-pitch", "warm-glow", "dust-rate"],
+          "cue": "A pump motor hums in a warm amber glow that brightens with each cycle, as if the machine is breathing. Dust motes hang in the light around it and drift slowly with the rhythm of the hum."
+        }
+      ]
+    },
+    {
+      "id": "surface-bursts",
+      "title": "Surface Bursts",
+      "summary": "Bubbles reaching the top and bursting into fine spray, rings and tiny droplets.",
+      "ideas": [
+        {
+          "id": "surface-burst-spray-crown",
+          "title": "Surface Burst Spray Crown",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["spray-count", "crown-height", "droplet-speed"],
+          "cue": "A bubble reaches the surface and bursts, throwing a crown of tiny droplets into the air. The droplets arc outward and fall back into the water in a few quick beats."
+        },
+        {
+          "id": "burst-ring-ripple-halo",
+          "title": "Burst Ring Ripple Halo",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "distortion", "lighting"],
+          "controls": ["ring-width", "halo-brightness", "ripple-speed"],
+          "cue": "The thin skin of a burst bubble leaves a bright ring that spreads across the surface. The halo expands and thins until it vanishes at the edge of the water."
+        },
+        {
+          "id": "bubble-skin-film-snap-back",
+          "title": "Bubble Skin Film Snap Back",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "fluids", "animation"],
+          "controls": ["snap-speed", "film-thickness", "recoil-count"],
+          "cue": "The thin film of a bubble snaps shut in a split second, pulling its rim back into a tight curl. The curl wobbles twice and disappears into the surface."
+        },
+        {
+          "id": "rising-bubble-pop-chain",
+          "title": "Rising Bubble Pop Chain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "time", "audio"],
+          "controls": ["pop-rate", "chain-length", "pop-pitch"],
+          "cue": "A string of bubbles climbs to the surface and pops one after another, each pop a little higher in pitch. The chain thins as the bubbles run out and the surface settles."
+        },
+        {
+          "id": "meniscus-pop-glint",
+          "title": "Meniscus Pop Glint",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "particles", "sdf"],
+          "controls": ["glint-size", "pop-period", "meniscus-shine"],
+          "cue": "A bright glint sits on the curved edge of the water at the surface, and each bubble that pops there sends it into a brief sparkle. The glint dims back to the meniscus line between pops."
+        },
+        {
+          "id": "burst-foam-scatter-plate",
+          "title": "Burst Foam Scatter Plate",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["scatter-spread", "plate-tilt", "foam-life"],
+          "cue": "A cluster of foam flecks scatters across the glass plate when a bubble breaks nearby. The flecks slide down the tilt of the plate and vanish at its lower edge."
+        },
+        {
+          "id": "surface-tension-dimple-hold",
+          "title": "Surface Tension Dimple Hold",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting", "fluids"],
+          "controls": ["dimple-depth", "hold-time", "dimple-shine"],
+          "cue": "A bubble pressing up under the surface pushes a small dimple into the film, which holds for a moment before it gives way. The dimple's edge catches the light and fades as the film relaxes."
+        },
+        {
+          "id": "violet-spray-bloom",
+          "title": "Violet Spray Bloom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "color", "lighting"],
+          "controls": ["bloom-hue", "spray-height", "bloom-fade"],
+          "cue": "A bubble bursting at the surface releases a bloom of violet spray that rises higher than the glass. The bloom hangs in the air like a small cloud of light and then dissolves softly."
+        }
+      ]
+    },
+    {
+      "id": "quiet-lab-ambience",
+      "title": "Quiet Lab Ambience",
+      "summary": "Slow, still moments on the bench: the glass glowing in lamplight, the dust settling, the water at rest.",
+      "ideas": [
+        {
+          "id": "lab-bench-dust-settle",
+          "title": "Lab Bench Dust Settle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["dust-density", "drift-speed", "lamp-beam"],
+          "cue": "Dust motes hang in the beam of the bench lamp and drift lazily around the dome. They settle onto the baseplate one by one until the air above it is clear."
+        },
+        {
+          "id": "still-water-mirror-dawn",
+          "title": "Still Water Mirror Dawn",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "color"],
+          "controls": ["mirror-clarity", "dawn-warmth", "surface-calm"],
+          "cue": "The water in the chamber lies flat as the first daylight comes through the window. Its surface mirrors a pale warm band of light that sharpens as the room brightens."
+        },
+        {
+          "id": "condensation-drip-bead",
+          "title": "Condensation Drip Bead",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "reflection"],
+          "controls": ["bead-size", "drip-interval", "bead-shine"],
+          "cue": "A bead of water gathers on the underside of the dome, grows heavy, and drops in a slow, silent fall. Each bead catches the lamp on its way down and splashes into a small ring."
+        },
+        {
+          "id": "cold-glass-window-fog",
+          "title": "Cold Glass Window Fog",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["fog-cover", "clear-speed", "fog-softness"],
+          "cue": "A fog of breath-like mist spreads across the cold glass and gradually clears from the centre outward. The clear patch reveals the water and the bubbles beneath."
+        },
+        {
+          "id": "quiet-meniscus-level-line",
+          "title": "Quiet Meniscus Level Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "geometry"],
+          "controls": ["line-width", "line-glow", "tilt-angle"],
+          "cue": "A thin bright line marks the water level on the inside of the glass and stays perfectly straight. The line shifts slightly when the bench is nudged and then holds steady again."
+        },
+        {
+          "id": "night-chamber-lamp-glow",
+          "title": "Night Chamber Lamp Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["lamp-warmth", "glow-pulse", "shadow-soft"],
+          "cue": "A small lamp inside the chamber glows softly at night and casts a warm circle onto the bench. The circle breathes slowly, brightening and dimming over a long, steady rhythm."
+        },
+        {
+          "id": "vapour-lamp-halo",
+          "title": "Vapour Lamp Halo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "refraction"],
+          "controls": ["halo-ring", "vapour-soft", "halo-tint"],
+          "cue": "A pale halo wraps around the lamp where warm vapour bends the light, like frost on a window. The halo's edges shimmer slowly and dim when the vapour thins."
+        },
+        {
+          "id": "dormant-chamber-shimmer",
+          "title": "Dormant Chamber Shimmer",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "noise", "lighting"],
+          "controls": ["shimmer-amplitude", "shimmer-speed", "heat-haze"],
+          "cue": "Warm air rising from a heated flask bends the view of the bench behind it into a slow wavering shimmer. The shimmer rises and fades in soft cycles that never quite stop."
+        }
+      ]
+    },
+    {
+      "id": "dramatic-boil-moments",
+      "title": "Dramatic Boil Moments",
+      "summary": "Sudden turning points: a flash boil, an overflow, a jar lifting, a vent that shakes the bench.",
+      "ideas": [
+        {
+          "id": "flash-boil-eruption-burst",
+          "title": "Flash Boil Eruption Burst",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "particles", "camera"],
+          "controls": ["burst-power", "shake-strength", "flash-glow"],
+          "cue": "The liquid suddenly lurches upward in a burst of vapour when the pressure drops past its boiling point. The burst strikes the inside of the dome and falls back, and the glass shakes briefly before stillness returns."
+        },
+        {
+          "id": "overflow-tide-wave",
+          "title": "Overflow Tide Wave",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "motion", "lighting"],
+          "controls": ["tide-height", "wave-speed", "spill-sheen"],
+          "cue": "A wave of foam rolls over the rim of the vessel and spills across the bench in a sheet. The sheet slides outward, thins, and stops short of the edge of the work surface."
+        },
+        {
+          "id": "bell-jar-lift-reveal",
+          "title": "Bell Jar Lift Reveal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["lift-speed", "reveal-width", "shadow-sweep"],
+          "cue": "The bell jar is lifted off the baseplate and a wedge of light slides across the bench as the gap opens. The shadow of the dome shrinks and vanishes once the glass is clear of the plate."
+        },
+        {
+          "id": "vent-shock-bench-tremor",
+          "title": "Vent Shock Bench Tremor",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["distortion", "camera", "particles"],
+          "controls": ["tremor-strength", "dust-kick", "tremor-length"],
+          "cue": "When the chamber opens to the air, a sharp rush of air shakes the bench and kicks loose dust into the light. The tremor fades over about a second and the dust drifts down to the surface."
+        },
+        {
+          "id": "hairline-glass-crack-ring",
+          "title": "Hairline Glass Crack Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting", "texture"],
+          "controls": ["crack-spread", "glint-count", "crack-speed"],
+          "cue": "A hairline crack runs out from a scratch on the glass and spreads in a thin, bright ring. The crack stops growing where it meets the seal, and the glint along it slowly dims."
+        },
+        {
+          "id": "boiling-storm-whirl",
+          "title": "Boiling Storm Whirl",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["whirl-speed", "storm-height", "spray-count"],
+          "cue": "The liquid spins into a small storm of foam and vapour that churns inside the glass like weather. The whirl slows as the pressure stabilises and settles into a lazy turn."
+        },
+        {
+          "id": "lamp-flash-on-burst",
+          "title": "Lamp Flash on Burst",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["flash-hue", "flash-reach", "flash-decay"],
+          "cue": "A single large bubble bursting at the surface sends a brief white flash through the whole dome. The flash reaches the walls, lights the baseplate and fades in a fraction of a second."
+        },
+        {
+          "id": "chamber-calm-after-boil",
+          "title": "Chamber Calm After Boil",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "time", "lighting"],
+          "controls": ["calm-time", "fade-warmth", "ripple-decay"],
+          "cue": "After a violent boil the water slowly calms, and the last ripples travel to the glass and die away. The room seems to exhale, and the surface lies flat again under the warm lamp."
+        }
+      ]
+    }
+  ]
+}

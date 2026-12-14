@@ -1,0 +1,703 @@
+{
+  "id": "laser-speckle-grain-glitter",
+  "title": "Laser Speckle Grain and Glitter",
+  "summary": "How coherent light turns a rough surface into a field of bright and dark grain, how that grain boils as the viewer moves, and how glitter and shimmering dots carry the same look into paint, dust and everyday objects.",
+  "families": [
+    {
+      "id": "matte-wall-grain",
+      "title": "Matte Wall Grain",
+      "summary": "Bright and dark grain that a coherent beam lays over a flat painted wall, fixed to the surface it lands on.",
+      "ideas": [
+        {
+          "id": "matte-plaster-grain-field",
+          "title": "Matte Plaster Grain Field",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["noise", "lighting", "texture"],
+          "controls": ["grain-coarseness", "grain-contrast", "wall-tint"],
+          "cue": "A red beam lands on a flat plaster wall and the spot fills with a fine mesh of bright and dark grains. Each grain is a small point of light that does not sit still, and the field holds its overall shape while the beam stays steady."
+        },
+        {
+          "id": "eggshell-paint-speckle-spot",
+          "title": "Eggshell Paint Speckle Spot",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "lighting"],
+          "controls": ["spot-radius", "speckle-size", "fade-time"],
+          "cue": "A green pointer dot sweeps across eggshell paint and leaves a round patch of speckled light behind it. The patch brightens for a moment, then fades grain by grain from its edges toward the centre."
+        },
+        {
+          "id": "chalkboard-speckle-ripple",
+          "title": "Chalkboard Speckle Ripple",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["noise", "distortion"],
+          "controls": ["ripple-speed", "grain-density", "chalk-tint"],
+          "cue": "A slow ripple moves across a dark chalkboard and lights each dusty grain it passes. The ripple repeats in a loop, and every pass leaves the grains slightly reshuffled."
+        },
+        {
+          "id": "pumice-wall-grain-shift",
+          "title": "Pumice Wall Grain Shift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["noise", "lighting"],
+          "controls": ["shift-amount", "light-angle", "grain-depth"],
+          "cue": "A pumice block under a studio lamp shows a bright and dark grain that changes whenever the lamp is nudged. The grains slide across the porous face as the light angle tilts and settle again once the lamp stops."
+        },
+        {
+          "id": "limewash-dark-grain-patch",
+          "title": "Limewash Dark Grain Patch",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["texture", "lighting"],
+          "controls": ["patch-size", "grain-ratio", "fade-speed"],
+          "cue": "A laser spot falls on a limewashed wall and a patch of dark and bright grain fills the circle within a second. When the beam is switched off, the grain drains away from the outer ring toward the centre."
+        },
+        {
+          "id": "sprayed-stucco-grain-bloom",
+          "title": "Sprayed Stucco Grain Bloom",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["noise", "post"],
+          "controls": ["bloom-strength", "grain-scale", "wall-matte"],
+          "cue": "Sprayed stucco on a corridor wall takes a coherent glow and blooms into a dense field of grain that brightens in soft pulses. The pulses come slowly enough to count, and the grain softens between them."
+        },
+        {
+          "id": "felt-board-grain-stripe",
+          "title": "Felt Board Grain Stripe",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["noise", "lighting"],
+          "controls": ["stripe-width", "grain-gain", "stripe-speed"],
+          "cue": "A thin stripe of coherent light crosses a grey felt board and lays down a line of mottled grain. The stripe scrolls off the far edge and the grain sinks back into the felt in the same order it appeared."
+        },
+        {
+          "id": "canvas-tooth-grain-mesh",
+          "title": "Canvas Tooth Grain Mesh",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["texture", "procedural"],
+          "controls": ["mesh-tooth", "grain-density", "tone-shift"],
+          "cue": "The weave of a bare canvas glows with a fine mesh of bright and dark grain that looks like the tooth of paint. The mesh tightens and loosens in a loop, so the canvas seems to breathe in slow tones."
+        }
+      ]
+    },
+    {
+      "id": "viewer-walk-boil",
+      "title": "Viewer Walk Boil",
+      "summary": "Speckle that shifts and seethes as the viewer moves, because each viewing angle sees a different random grain.",
+      "ideas": [
+        {
+          "id": "speckle-boil-on-sidestep",
+          "title": "Speckle Boil on Sidestep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["noise", "camera"],
+          "controls": ["boil-rate", "sidestep-gain", "grain-life"],
+          "cue": "A camera slides sideways past a matte wall and the speckle across the wall boils into a new pattern at each step. Each grain flickers out as the view moves and a fresh grain rises beside it."
+        },
+        {
+          "id": "parallax-grain-curtain-walk",
+          "title": "Parallax Grain Curtain Walk",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["depth", "noise"],
+          "controls": ["layer-gap", "curtain-depth", "boil-speed"],
+          "cue": "Two layers of grain sit at different depths on a wall and slide over each other as the viewer walks. The top layer boils faster than the bottom, so the speckle looks like a crowd shifting its weight."
+        },
+        {
+          "id": "boiling-grain-head-turn",
+          "title": "Boiling Grain Head Turn",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["noise", "motion"],
+          "controls": ["turn-threshold", "boil-life", "grain-count"],
+          "cue": "A player turns their head and the bright grain on the nearby wall seethes in a quick wave. The wave settles once the head stops, and the dark grains return to their places one by one."
+        },
+        {
+          "id": "grain-pattern-reset-doorway",
+          "title": "Grain Pattern Reset Doorway",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["noise", "time"],
+          "controls": ["reset-speed", "doorway-width", "grain-palette"],
+          "cue": "Passing through a doorway resets the speckle on the far wall into an entirely new pattern. The old grains fold away like a shutter and the new ones unfold in a fast swirl."
+        },
+        {
+          "id": "painted-floor-grain-seethe",
+          "title": "Painted Floor Grain Seethe",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["noise", "displacement"],
+          "controls": ["stride-rate", "seethe-amount", "dot-size"],
+          "cue": "Each footstep of a walker shakes the speckle on a painted floor into a small seethe. The seethe spreads outward in a circle and leaves the dots slightly rearranged after it passes."
+        },
+        {
+          "id": "orbit-camera-grain-shimmer",
+          "title": "Orbit Camera Grain Shimmer",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["camera", "noise", "lighting"],
+          "controls": ["orbit-radius", "shimmer-amount", "grain-tint"],
+          "cue": "A camera circles a wall of matte speckle and the grain shimmers in a band that follows the viewpoint around. The band is brightest in front of the lens and dims to a thin line at the sides."
+        },
+        {
+          "id": "wall-speckle-ghost-turn",
+          "title": "Wall Speckle Ghost Turn",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["feedback", "noise"],
+          "controls": ["ghost-count", "ghost-fade", "turn-speed"],
+          "cue": "When the view swings away from a speckled wall, faint copies of the grain linger for a few frames and then vanish. The copies line up with the old viewpoint and dissolve as the new one settles."
+        },
+        {
+          "id": "stairwell-grain-rush",
+          "title": "Stairwell Grain Rush",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["noise", "motion"],
+          "controls": ["rush-speed", "stair-count", "grain-spread"],
+          "cue": "A runner races up a stairwell lined with grainy painted panels and each panel boils as the runner passes. The boil trails behind the runner in a short, fading train of dots."
+        }
+      ]
+    },
+    {
+      "id": "coherent-beam-spot",
+      "title": "Coherent Beam Spot",
+      "summary": "The narrow, single-colour beam itself and the bright spot it makes where it lands, from the pencil of light in haze to the split beam.",
+      "ideas": [
+        {
+          "id": "coherent-beam-pencil-line",
+          "title": "Coherent Beam Pencil Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering"],
+          "controls": ["beam-width", "beam-tint", "haze-amount"],
+          "cue": "A thin coherent beam runs through clear haze and shows as a crisp pencil of light with no wobble along its length. The beam keeps its narrowness until it hits a surface, where it opens into a small bright spot."
+        },
+        {
+          "id": "beam-waist-pulse-focus",
+          "title": "Beam Waist Pulse Focus",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["waist-depth", "focus-pulse", "halo-size"],
+          "cue": "A beam narrows to a waist at its focus and then widens again on the far side. The waist pulses in a slow loop, and each pulse sends a faint halo outward along the beam."
+        },
+        {
+          "id": "laser-spot-dance-on-stone",
+          "title": "Laser Spot Dance on Stone",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "texture"],
+          "controls": ["dance-range", "spot-size", "stone-grit"],
+          "cue": "A beam spot slides across a rough stone wall and its edges break into fine grains as it moves. The grains thicken at the trailing edge, then clear away behind the spot."
+        },
+        {
+          "id": "beam-fan-splitter-row",
+          "title": "Beam Fan Splitter Row",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "geometry"],
+          "controls": ["split-count", "fan-angle", "beam-brightness"],
+          "cue": "A single beam hits a splitter and fans into a row of identical narrow beams. Each one lands on the wall as its own small spot, and the row holds still until the splitter is removed."
+        },
+        {
+          "id": "wire-mesh-beam-glint",
+          "title": "Wire Mesh Beam Glint",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "noise"],
+          "controls": ["mesh-pitch", "glint-count", "wire-tint"],
+          "cue": "A coherent beam skims across a fine wire mesh and throws a row of hard glints onto the wall behind. The glints shift in step with the mesh as the beam sweeps, then go out one at a time."
+        },
+        {
+          "id": "tilting-beam-spot-smear",
+          "title": "Tilting Beam Spot Smear",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["tilt-speed", "smear-length", "spot-fade"],
+          "cue": "A beam is tilted steadily and its spot smears into a long streak across a painted wall. The streak thins as the tilt slows, leaving one clean spot where the beam finally rests."
+        },
+        {
+          "id": "beam-gate-switch-flash",
+          "title": "Beam Gate Switch Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "post"],
+          "controls": ["gate-width", "flash-amount", "bloom-spread"],
+          "cue": "The beam is switched on at a gate and a bright flash runs down its length in one stroke. The flash settles into a steady line with a faint bloom around the spot."
+        },
+        {
+          "id": "desert-beam-column-brace",
+          "title": "Desert Beam Column Brace",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "volumes"],
+          "controls": ["column-height", "brace-width", "pulse-rate"],
+          "cue": "A column of coherent light rises from a flat desert plate and braces itself against the sky in a slow pulse. Its edges fray into grainy fringes as the column climbs and smooth out near the top."
+        }
+      ]
+    },
+    {
+      "id": "shimmer-dot-field",
+      "title": "Shimmering Dot Field",
+      "summary": "Fields of small points that flicker and shimmer, from scattered speckle and heat haze to drifting dots over a dark surface.",
+      "ideas": [
+        {
+          "id": "shimmer-dot-lattice-drift",
+          "title": "Shimmer Dot Lattice Drift",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "instancing"],
+          "controls": ["dot-pitch", "shimmer-rate", "dot-brightness"],
+          "cue": "A regular lattice of tiny dots lies over a dark wall and each dot shimmers at its own rate. The lattice drifts slowly sideways so the shimmer ripples across the whole field."
+        },
+        {
+          "id": "grain-dot-wave-curtain",
+          "title": "Grain Dot Wave Curtain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["wave-length", "dot-size", "curtain-speed"],
+          "cue": "A wave of tiny bright dots runs across a dark curtain of grain and lifts each dot as it passes. The wave returns to its start in a loop, and each dot goes dark again as the wave leaves it."
+        },
+        {
+          "id": "beam-dust-dot-bloom",
+          "title": "Beam Dust Dot Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting"],
+          "controls": ["bloom-size", "dot-count", "flicker-speed"],
+          "cue": "A puff of fine dust in a beam scatters the light into a bloom of shimmering dots. The dots flicker as the dust drifts and die back when the puff thins out."
+        },
+        {
+          "id": "speckle-frost-rim-dots",
+          "title": "Speckle Frost Rim Dots",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "texture"],
+          "controls": ["rim-width", "frost-amount", "dot-shine"],
+          "cue": "Frost forms in tiny speckled dots along the rim of a glass bowl and each dot shines in the light. The dots thicken at the rim and thin toward the centre, so the edge seems to glitter."
+        },
+        {
+          "id": "heat-haze-grain-shimmer",
+          "title": "Heat Haze Grain Shimmer",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "particles"],
+          "controls": ["shimmer-depth", "dot-spacing", "heat-rise"],
+          "cue": "Heat rising off a dark road makes the grain on the far wall shimmer into a field of wobbling dots. The dots lean with the rising air and shimmer hardest where the heat is strongest."
+        },
+        {
+          "id": "ballroom-dot-glitter-sweep",
+          "title": "Ballroom Dot Glitter Sweep",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["sweep-count", "dot-sparkle", "sweep-speed"],
+          "cue": "Sparkling dots sweep across a ballroom floor in a bright arc from a spinning light. Each sweep leaves a trail of dots that fade in the order they were lit."
+        },
+        {
+          "id": "micro-speckle-scatter-burst",
+          "title": "Micro Speckle Scatter Burst",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "scattering"],
+          "controls": ["scatter-radius", "speckle-count", "flicker-gain"],
+          "cue": "A tight cluster of micro dots scatters bright speckle across the screen and then regroups into a single point. The cluster repeats in a loop, and each scatter reaches a little wider than the last."
+        },
+        {
+          "id": "projector-dot-dither-wash",
+          "title": "Projector Dot Dither Wash",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["post", "texture"],
+          "controls": ["dither-scale", "wash-speed", "dot-contrast"],
+          "cue": "A flat wash of colour is broken into a fine dither of bright and dark dots as it fades in on the screen. The dots thin out row by row until the plain colour remains."
+        }
+      ]
+    },
+    {
+      "id": "rough-surface-grain",
+      "title": "Rough Surface Grain",
+      "summary": "Blasted metal, stone, cloth and paper that scatter coherent light into a speckle which sharpens and softens with the angle of the light.",
+      "ideas": [
+        {
+          "id": "sandblasted-steel-grain-sheen",
+          "title": "Sandblasted Steel Grain Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["grit-size", "sheen-tilt", "grain-contrast"],
+          "cue": "Sandblasted steel takes a laser line and throws a fine grain of bright and dark specks across its matte face. The grain sharpens as the steel turns and softens when the light is tilted away."
+        },
+        {
+          "id": "sandstone-ridge-speckle-glow",
+          "title": "Sandstone Ridge Speckle Glow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "noise"],
+          "controls": ["ridge-height", "speckle-life", "sand-tint"],
+          "cue": "A beam crosses a sandstone ridge and every grain of the rock sends back a small speckle of light. The speckle drifts up the slope as the sun moves and fades into the shadowed hollows."
+        },
+        {
+          "id": "granite-counter-grain-flicker",
+          "title": "Granite Counter Grain Flicker",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["noise", "lighting"],
+          "controls": ["flicker-rate", "grain-mix", "counter-gloss"],
+          "cue": "A granite counter takes a coherent line of light and its grain flickers in patches wherever a hand passes. The flicker spreads from the hand outward and settles back into a steady speckle once the hand moves away."
+        },
+        {
+          "id": "brushed-brass-grain-streak",
+          "title": "Brushed Brass Grain Streak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "lighting", "motion"],
+          "controls": ["brush-direction", "streak-length", "grain-spread"],
+          "cue": "A bright beam drags across brushed brass and the grain stretches into fine streaks along the brush lines. The streaks shorten and fade when the beam lifts off, leaving the metal flat again."
+        },
+        {
+          "id": "velvet-pile-speckle-shade",
+          "title": "Velvet Pile Speckle Shade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "shadows"],
+          "controls": ["pile-length", "speckle-gloss", "shade-tilt"],
+          "cue": "A coherent glow falls across velvet and the short pile breaks the light into a speckled shade. The shade shifts as the pile lies one way or the other, and the dark grains deepen where the nap leans away."
+        },
+        {
+          "id": "paper-fibre-grain-settle",
+          "title": "Paper Fibre Grain Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "noise"],
+          "controls": ["fibre-count", "speckle-density", "paper-tone"],
+          "cue": "A beam hits a sheet of rough paper and the fibres break the light into a fine speckle of grain. The speckle settles into a stable pattern within a few seconds and stays put until the beam is cut."
+        },
+        {
+          "id": "courtyard-tile-grain-pool",
+          "title": "Courtyard Tile Grain Pool",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["texture", "lighting", "shadows"],
+          "controls": ["pool-depth", "tile-gap", "tile-gloss"],
+          "cue": "Weathered terracotta tiles in a courtyard hold pools of coherent light, and each pool breaks into a grain of bright and dark points. The pools swell as the sun climbs and ebb back in a slow loop."
+        },
+        {
+          "id": "frost-crust-speckle-crack",
+          "title": "Frost Crust Speckle Crack",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "texture", "lighting"],
+          "controls": ["crack-count", "speckle-spread", "ice-clarity"],
+          "cue": "A coherent beam hits a frost crust on a lake and the ice breaks into a speckled pattern of cracks. Each crack glints in turn, and the grain spreads across the crust until the whole surface sparkles."
+        }
+      ]
+    },
+    {
+      "id": "glitter-flake-material",
+      "title": "Glitter Flake Material",
+      "summary": "Glitter as a physical material: flakes, sequins, gel and dust that each flash as they turn to catch the light.",
+      "ideas": [
+        {
+          "id": "speckle-flake-snow-globe-settle",
+          "title": "Speckle Flake Snow Globe Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "refraction"],
+          "controls": ["flake-count", "settle-speed", "globe-clarity"],
+          "cue": "A snow globe is turned upright and its glitter swirls up in a bright cloud before settling. Each flake flashes as it turns, and the cloud thins to a few glints on the base."
+        },
+        {
+          "id": "nail-polish-glitter-fleck",
+          "title": "Nail Polish Glitter Fleck",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "reflection"],
+          "controls": ["fleck-size", "fleck-density", "polish-gloss"],
+          "cue": "Holographic glitter flecks sit in clear nail polish and each fleck catches the light at its own angle. The flecks sparkle more as the finger turns and rest dull when the hand is still."
+        },
+        {
+          "id": "sequin-drape-glitter-wave",
+          "title": "Sequin Drape Glitter Wave",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "reflection", "motion"],
+          "controls": ["drape-length", "sequin-size", "wave-speed"],
+          "cue": "A drape of sequins hangs from a stage rail and a wave rolls down it, lighting each sequin as it passes. The wave repeats in a loop and the sequins darken again in its wake."
+        },
+        {
+          "id": "glitter-gel-dab-smear",
+          "title": "Glitter Gel Dab Smear",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["smear-length", "flake-spread", "gel-thickness"],
+          "cue": "A dab of glitter gel is smeared across a card and the flakes drag into bright streaks. The streaks slow and stop as the gel thickens, leaving a glinting trail behind."
+        },
+        {
+          "id": "mylar-shard-glitter-fall",
+          "title": "Mylar Shard Glitter Fall",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["shard-count", "fall-speed", "glint-rate"],
+          "cue": "Mylar foil shards drop from a rafter in a slow spiral and each shard flashes as it turns over. The shards settle on the floor in a glinting heap, and the glints die out one by one."
+        },
+        {
+          "id": "glitter-ink-letter-shimmer",
+          "title": "Glitter Ink Letter Shimmer",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "particles", "lighting"],
+          "controls": ["letter-size", "shimmer-gain", "ink-tint"],
+          "cue": "Glitter ink fills the strokes of a printed title and each stroke flashes as the page tilts. The flashes run along the letters from left to right and die out in the corners."
+        },
+        {
+          "id": "sugar-glitter-dust-dome",
+          "title": "Sugar Glitter Dust Dome",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["dust-amount", "dome-height", "sparkle-tint"],
+          "cue": "Sugar glitter dust is shaken over a cake dome and the crystals catch the lamp as they fall. The dome glitters in a thin cloud and then clears to a clean glaze."
+        },
+        {
+          "id": "mirror-shard-glitter-rain",
+          "title": "Mirror Shard Glitter Rain",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "particles"],
+          "controls": ["shard-tilt", "rain-density", "mirror-gloss"],
+          "cue": "Small mirror shards fall through a dim hall in a steady rain and each one throws a flash onto the walls as it tilts. The rain starts again in a loop, and the flashes fade as each shard lands."
+        }
+      ]
+    },
+    {
+      "id": "optics-bench-tools",
+      "title": "Optics Bench Tools",
+      "summary": "Everyday instruments and workshop tools that carry, shape or reveal coherent light and the speckle it makes.",
+      "ideas": [
+        {
+          "id": "handheld-pointer-speckle-dot",
+          "title": "Handheld Pointer Speckle Dot",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "noise"],
+          "controls": ["dot-size", "hand-jitter", "speckle-count"],
+          "cue": "A handheld pointer throws a small red spot onto a painted wall and the spot is filled with grain. The grain shifts with each tremor of the hand, and the spot resettles when the hand steadies."
+        },
+        {
+          "id": "fibre-bundle-speckle-lamp",
+          "title": "Fibre Bundle Speckle Lamp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["fibre-count", "lamp-tint", "tip-glow"],
+          "cue": "The cut end of a bundle of optical fibres glows with a cluster of bright specks that stay in place. Each speck fades and returns as the bundle is bent, and the cluster brightens toward the middle."
+        },
+        {
+          "id": "rangefinder-dot-ladder",
+          "title": "Rangefinder Dot Ladder",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["rung-count", "dot-spacing", "scan-rate"],
+          "cue": "A rangefinder sends a ladder of dots up a wall one rung at a time, and each rung holds a grain of bright and dark points. The ladder climbs in a loop, and the rungs drop away after each scan."
+        },
+        {
+          "id": "barcode-scanner-grain-sweep",
+          "title": "Barcode Scanner Grain Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["sweep-width", "grain-noise", "scan-speed"],
+          "cue": "A barcode scanner sweeps a red line across a label and picks up a rough grain from the paper. The grain drops out of the line in a fading band, and the band rises again on the next sweep."
+        },
+        {
+          "id": "projector-speckle-throw-frame",
+          "title": "Projector Speckle Throw Frame",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["post", "noise"],
+          "controls": ["frame-count", "speckle-gain", "throw-angle"],
+          "cue": "A projector lights up a plain wall with a coherent frame, and the frame sprouts a speckle grain in its corners. The grain spreads toward the centre until the whole frame is covered and then fades back."
+        },
+        {
+          "id": "interferometer-fringe-brace",
+          "title": "Interferometer Fringe Brace",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry"],
+          "controls": ["fringe-count", "fringe-spacing", "arm-tilt"],
+          "cue": "Two beam arms on a small bench meet and lay bright and dark bands across a shared plate. The bands slide when an arm is tapped and settle into a fixed pattern when the bench is still."
+        },
+        {
+          "id": "pinhole-spatial-filter-halo",
+          "title": "Pinhole Spatial Filter Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "masking"],
+          "controls": ["pinhole-size", "halo-ring", "fade-rate"],
+          "cue": "A pinhole placed in a focused beam cleans the spot into a smooth bright disc with a faint ring around it. The ring thins and blurs as the pinhole is moved off the focus."
+        },
+        {
+          "id": "survey-level-dot-crosshair",
+          "title": "Survey Level Dot Crosshair",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "geometry"],
+          "controls": ["crosshair-length", "dot-steady", "level-tilt"],
+          "cue": "A surveying level projects a crosshair onto a far wall and the centre dot shimmers with its own grain. The dot steadies as the level is set true, and the grain thins out to a clean cross."
+        }
+      ]
+    },
+    {
+      "id": "grain-ambience-moments",
+      "title": "Grain Ambience Moments",
+      "summary": "Quiet and dramatic scene moments in which a matte wall or a plain surface wakes into grain with the light of dawn, rain, storms and candles.",
+      "ideas": [
+        {
+          "id": "dawn-wall-grain-wake",
+          "title": "Dawn Wall Grain Wake",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "noise"],
+          "controls": ["wake-speed", "grain-gold", "wall-tint"],
+          "cue": "At dawn a coherent sunbeam finds a plain wall and the grain wakes from dark to bright in a slow sweep. The sweep stops at the window edge, and the grain settles into a soft, steady pattern."
+        },
+        {
+          "id": "night-rain-grain-glow",
+          "title": "Night Rain Grain Glow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["rain-count", "glow-depth", "grain-cool"],
+          "cue": "Rain falls past a streetlamp and the wet wall behind it breaks into a bright and dark grain. Each drop thins the grain into a glittering ripple that runs down the wall and fades near the gutter."
+        },
+        {
+          "id": "mesa-dusk-grain-horizon",
+          "title": "Mesa Dusk Grain Horizon",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["noise", "color"],
+          "controls": ["horizon-tilt", "grain-warmth", "sky-fade"],
+          "cue": "At dusk the flat face of a desert mesa catches a laser glow and shows a bright and dark grain across its rock. The grain warms from white to amber as the sun drops, and it goes out at the same moment the sky does."
+        },
+        {
+          "id": "power-cut-grain-sag",
+          "title": "Power Cut Grain Sag",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["noise", "time"],
+          "controls": ["sag-speed", "grain-loss", "light-hold"],
+          "cue": "The lights go out and only a coherent lamp is left on a painted wall, its grain sagging slowly toward the floor. The grain thins row by row until the last speck winks off with the lamp."
+        },
+        {
+          "id": "storm-flash-grain-burst",
+          "title": "Storm Flash Grain Burst",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "post"],
+          "controls": ["flash-gain", "burst-count", "grain-spread"],
+          "cue": "A lightning flash lights a rough wall and the grain flares into a burst of bright speckle for a fraction of a second. The burst fades back to the dark wall and leaves a faint afterimage of dots."
+        },
+        {
+          "id": "museum-panel-grain-tour",
+          "title": "Museum Panel Grain Tour",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "camera"],
+          "controls": ["exhibit-count", "spot-sweep", "grain-hush"],
+          "cue": "A guide lamp sweeps across a row of matte panels and each panel's grain lights up in turn. The sweep repeats in a loop, and the panel the lamp leaves goes quietly dark."
+        },
+        {
+          "id": "quiet-studio-grain-hum",
+          "title": "Quiet Studio Grain Hum",
+          "realm": "inferred",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["audio", "noise"],
+          "controls": ["hum-pitch", "grain-level", "hush-depth"],
+          "cue": "A quiet studio lamp hums and the grain on the matte wall pulses in step with the hum. Each pulse is faint, and the grain returns to a still speckle when the hum drops out."
+        },
+        {
+          "id": "candlelit-chapel-grain-flicker",
+          "title": "Candlelit Chapel Grain Flicker",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "particles"],
+          "controls": ["candle-count", "grain-warmth", "flicker-depth"],
+          "cue": "Candlelight on a whitewashed chapel wall lifts a fine grain from the plaster and its dots drift with each flame. The grain is brightest near the front and thins toward the back as the candles burn down."
+        }
+      ]
+    }
+  ]
+}

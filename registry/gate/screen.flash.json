@@ -1,0 +1,49 @@
+{
+  "id": "screen.flash",
+  "gate": 4,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/screen/flash.ts": "47f6e7a3fa5bf6f508cba52528cdbec9962edf6eb670479122a4c350beaec4c1",
+    "shapes/flash.ts": "dd9a76265a55144dae5221e129c8fb5569535d52336168b6df8fc5e6094a8861"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 0,
+    "particlesAtMax": 0,
+    "ribbonVertices": 0,
+    "drawCalls": 3,
+    "reachMax": 0,
+    "layers": 3,
+    "kinds": [
+      "post"
+    ],
+    "sounds": [
+      "heavy"
+    ],
+    "parts": [
+      "bloom",
+      "edge",
+      "wash"
+    ],
+    "variants": [
+      "camera",
+      "explosion",
+      "crit",
+      "subtle",
+      "arcane"
+    ],
+    "variantReach": {
+      "camera": 0,
+      "explosion": 0,
+      "crit": 0,
+      "subtle": 0,
+      "arcane": 0
+    },
+    "closest": {
+      "id": "impact.hit-spark",
+      "similarity": 0.296
+    }
+  },
+  "signature": "v2:mJaXmJmXlJGXnJ+goJ+dk5mgoaKioaCWmqGjqKiioZiboaOop6Khl5mgoaKioaCWlp2foKCfm5SRkZSVlZOTkomFgoGBgICAhoSGh4eGg3+Eh4iJioiHgISIio6OioiBhIiKjo6JiIGCh4iKiYiHgYKDhoeHhoOEgH5+fn9/goRzbWlnZ2ZoaW5oaWlpaWdnamlqamtqaWZpaWttbWtpZmlpa21ta2lnaGlqa2pqaWlpZ2hpaWhobGlmZGVlZ2xvVU9KSEdHSk1QR0ZGRUVFSUtGRkZGRkZHSUVFR0dFRUdIRUZHR0VFSEhGRkZGRkZJSkVFRUZGR09NSEZGR0lPUigiHBgXFxwfIhQLCAgIEBscCwAAAAAIFxgIAAAAAAgXFwgAAAAACBgXCAAAAAALHBwQCAgICxUiHxsXFxgcIigXFBIQDhAQEBQOCAAAAAsQEggAAAAAABAQAAAAAAAADg4AAAAAAAAQEAAAAAAACBIQCwAAAAgOFBAQEA4QEhQVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeGhcUExQWGRsREBMUEhAVFhAZGx4cERMTFBoZGRsUExMUHBoYGhQTExEcHRsYEBYWEBITExARGxkWFBMUFxodODo7PD08Ozk6PT8/Pz49Ojw+Pj8/Pj07PT4/QUE/Pjw9Pj9BQT8+Ozw9Pj4+Pj47Oz0+Pz8/PDk5Ojs7Ozo5Njg3Nzc4NzY1Nzk7PDs7OTY4Ozw9PTw7Nzg8PEBAPDw4OTw8QEA8Ozc4Ozw9PTw7Nzc5Ozs7Ozk2NTU2NjY2NTU2NDQ0NDQzMTU1NjY2NTUyNTY2ODg3NTM1Nzg6Ojk3NDU3OTo6ODc0NDU3ODg2NjQzNTU2NjY1NDIyMzMzMzM0IB0bGhkZGhsdGRcXFxcXGhsXFxcXFxcZGhcXFxcXFxkZFxcXFxcXGRkXFxcXFxcaGhcXFxcXGR0bGhkZGRsdHxYTEA8ODxAUEg0IBgQIDQ8PCAAAAAAIDg4FAAAAAAYODgQAAAAABg4PBwAAAAAIDxANCAYGCA0SFBAODg4PEhUQEAwKCgoNEBAFAAAAAAANDAAAAAAAAAoKAAAAAAAACQkAAAAAAAAKCgAAAAAAAAwNAAAAAAAGDxANCgoKDA8QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

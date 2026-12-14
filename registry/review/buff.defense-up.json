@@ -1,0 +1,15 @@
+{
+  "id": "buff.defense-up",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/defense-up.ts": "1817d6055be03e56780a3d7beb989714471d9382953debc407d65dce4b1eedfe",
+    "shapes/armour.ts": "395d007ae16dfe382b4ccabfcb5001be10b5744d4738b2b187cb787a7888c919"
+  },
+  "sheet": "db72c77f83db8830ba6b450c02071b43887931bc93f7f300feb800a1e2294ffa",
+  "at": "2026-12-14T06:50:49.648Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "snow-cornice-overhang",
+  "title": "Snow Cornice Overhang",
+  "summary": "Wind-sculpted snow lips that curl over a ridge, the hairline cracks that run through them, the plumes that blow off the crest and the quiet moods of the high ridge.",
+  "families": [
+    {
+      "id": "windlip-sculpting",
+      "title": "Windlip Sculpting",
+      "summary": "Wind carries snow up the windward face and builds the lip out over the drop, one thin layer at a time.",
+      "ideas": [
+        {
+          "id": "windlip-bank-build",
+          "title": "Windlip Bank Build",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "displacement"],
+          "controls": ["build-rate", "lip-reach"],
+          "cue": "Fine snow is carried up the windward face and dropped over the crest in a steady flow. Each pass adds a thin layer to the lip, so the white edge grows slowly out over the ridge."
+        },
+        {
+          "id": "windlip-grain-pulse",
+          "title": "Windlip Grain Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "depth"],
+          "controls": ["pulse-strength", "grain-size", "lip-hold"],
+          "cue": "Each gust drives a short burst of grains against the underside of the lip, where they stick in a fresh pale ring. Between bursts the ring hardens and darkens at its rim."
+        },
+        {
+          "id": "windlip-lattice-sketch",
+          "title": "Windlip Lattice Sketch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "masking"],
+          "controls": ["line-count", "fill-speed"],
+          "cue": "Thin guide lines draw the outline of a wind-shaped lip from the ridge out over the drop. The lines fill with white from the crest outward, then the guides fade and leave only the curled edge."
+        },
+        {
+          "id": "windlip-slab-wind-carve",
+          "title": "Windlip Slab Wind Carve",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "fields"],
+          "controls": ["carve-depth", "wind-speed"],
+          "cue": "A wind field runs across the ridge and scoops smooth grooves into the windward face of the lip, one after another. The grooves widen and curve around the edge, like a hand smoothing wet clay."
+        },
+        {
+          "id": "windlip-feather-fringe",
+          "title": "Windlip Feather Fringe",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "shadows"],
+          "controls": ["feather-count", "edge-soft"],
+          "cue": "A feathery fringe of snow grows along the underside of the lip, each frond tilting into the wind. The fronds sway together, then settle back into their first shape before the loop starts again."
+        },
+        {
+          "id": "windlip-ghost-drift",
+          "title": "Windlip Ghost Drift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "trails"],
+          "controls": ["ghost-count", "drift-speed"],
+          "cue": "Pale copies of the lip drift off the ridge and dissolve into the air one after another. Each copy stretches a little longer, leaving a fading trail of powder behind it."
+        },
+        {
+          "id": "windlip-wind-spirit-sculptor",
+          "title": "Windlip Wind Spirit Sculptor",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["spirit-size", "sculpt-tempo"],
+          "cue": "A wind spirit appears over the ridge as a bright swirl and presses its breath onto the lip. The lip bends toward the valley in one sweep, and the swirl fades into the snow."
+        },
+        {
+          "id": "windlip-growth-rings",
+          "title": "Windlip Growth Rings",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["procedural", "texture"],
+          "controls": ["ring-spacing", "ring-tint"],
+          "cue": "Each season leaves a thin ring of darker snow across the face of the lip. The rings spread outward as the lip grows, like the growth rings on a cut log."
+        }
+      ]
+    },
+    {
+      "id": "hairline-fissure-moments",
+      "title": "Hairline Fissure Moments",
+      "summary": "Thin cracks open in the lip, from a single hairline to a widening split that changes the shape of the overhang.",
+      "ideas": [
+        {
+          "id": "fissure-hairline-flash",
+          "title": "Hairline Fissure Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-length", "flash-strength"],
+          "cue": "A hairline crack runs across the underside of the lip from one end to the other in a fraction of a second. A pale flash lights the fracture line as it passes."
+        },
+        {
+          "id": "fissure-tick-creep",
+          "title": "Fissure Tick Creep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fracture", "time"],
+          "controls": ["tick-rate", "crack-depth"],
+          "cue": "A tiny crack in the lip lengthens by a hair's width at each steady tick, every step a little slower than the one before. A thin dark line of shadow follows the tip and marks exactly where the fissure is growing."
+        },
+        {
+          "id": "fissure-tension-web",
+          "title": "Fissure Tension Web",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "fracture"],
+          "controls": ["web-spread", "line-weight"],
+          "cue": "A web of fine lines spreads across the face of the lip from the first crack, branching at each joint. The web glows faintly at the joints and dims along the lines between them."
+        },
+        {
+          "id": "fissure-split-sequence",
+          "title": "Fissure Split Sequence",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["split-speed", "chip-count"],
+          "cue": "The lip splits along a clean seam and the two halves begin to part. Small chips of snow peel off the crack edges and drop in a short spray."
+        },
+        {
+          "id": "fissure-crack-echo-ring",
+          "title": "Fissure Crack Echo Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "distortion"],
+          "controls": ["echo-delay", "crack-pitch"],
+          "cue": "A sharp tick sounds from the lip, and a faint ripple travels outward through the air over the slope. The ripple bends the view slightly and then flattens as the sound fades."
+        },
+        {
+          "id": "fissure-mended-seam-glow",
+          "title": "Fissure Mended Seam Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "compositing"],
+          "controls": ["seal-speed", "light-tint"],
+          "cue": "A crack in the lip slowly seals as fine snow fills it from the inside. The seam glows bright for a moment, then fades to the same white as the surrounding surface."
+        },
+        {
+          "id": "fissure-tap-ring-trail",
+          "title": "Fissure Tap Ring Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion"],
+          "controls": ["tap-force", "ring-length"],
+          "cue": "A tap on the lip sends a short ring of motion through the crust, shown as a thin wave of light along the crack. The ring travels outward, bends at the fissure and dies away at the surface."
+        },
+        {
+          "id": "fissure-chain-fracture-cascade",
+          "title": "Fissure Chain Fracture Cascade",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "particles", "depth"],
+          "controls": ["cascade-count", "fall-spacing"],
+          "cue": "Cracks run in a chain along the lip, each new fracture opening a beat after the one before. The chain ends in a row of small fresh gaps that line the crest like stitches."
+        }
+      ]
+    },
+    {
+      "id": "crestplume-drift",
+      "title": "Crestplume Drift",
+      "summary": "A plume of powder leaves the crest and drifts downwind, rising, bending and thinning as it travels.",
+      "ideas": [
+        {
+          "id": "crestplume-ribbon-lift",
+          "title": "Crestplume Ribbon Lift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "fields"],
+          "controls": ["plume-length", "lift-height"],
+          "cue": "Powder lifts from the crest in a long ribbon and streams downwind over the drop. The ribbon thins as it climbs and bends with each change in the wind."
+        },
+        {
+          "id": "crestplume-breath-puff",
+          "title": "Crestplume Breath Puff",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "distortion"],
+          "controls": ["puff-size", "breath-rate"],
+          "cue": "Each gust puffs a soft cloud of snow off the crest, and the cloud bends the air above it into faint ripples. The cloud spreads and fades within a few seconds."
+        },
+        {
+          "id": "crestplume-veil-spread",
+          "title": "Crestplume Veil Spread",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "scattering"],
+          "controls": ["veil-density", "spread-speed"],
+          "cue": "A thin veil of powder hangs off the crest and spreads across the sky like a sheer scarf. Light scatters through it, leaving the middle dim and the edges bright."
+        },
+        {
+          "id": "crestplume-spiral-curl",
+          "title": "Crestplume Spiral Curl",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "motion"],
+          "controls": ["curl-tightness", "trail-fade"],
+          "cue": "The plume winds into a loose spiral as it leaves the crest, and each turn fades before the next one forms. The spiral keeps reforming, so the curl never fully settles."
+        },
+        {
+          "id": "crestplume-skyline-banner",
+          "title": "Crestplume Skyline Banner",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["sprites", "compositing"],
+          "controls": ["banner-length", "banner-opacity"],
+          "cue": "A long pale banner of snow streams from the ridge line across the sky. Its edge is soft and sprinkled with flecks that catch the sun as they drift."
+        },
+        {
+          "id": "crestplume-grain-scatter-fan",
+          "title": "Crestplume Grain Scatter Fan",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["instancing", "depth"],
+          "controls": ["grain-count", "scatter-spread"],
+          "cue": "Thousands of fine grains peel off the crest and scatter outward in a fan. Each grain shrinks with distance until the fan becomes a pale haze over the drop."
+        },
+        {
+          "id": "crestplume-puff-chain",
+          "title": "Crestplume Puff Chain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "time"],
+          "controls": ["puff-gap", "chain-length"],
+          "cue": "Puffs leave the crest one after another in a steady chain, each one a little higher than the one before. The chain ends in a fine mist that drifts slowly out of frame."
+        },
+        {
+          "id": "crestplume-wind-sigil",
+          "title": "Crestplume Wind Sigil",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["sigil-scale", "stroke-width"],
+          "cue": "A sigil made of powder is drawn in the air above the crest in one long stroke. The strokes hold for a moment and then blow apart into the sky."
+        }
+      ]
+    },
+    {
+      "id": "overhang-pocket-shadows",
+      "title": "Overhang Pocket Shadows",
+      "summary": "The cool shade beneath the lip, its pockets of reflected light and the way they shift as the sun moves across the ridge.",
+      "ideas": [
+        {
+          "id": "overhang-pocket-blue",
+          "title": "Overhang Pocket Blue",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["pocket-tint", "pocket-depth"],
+          "cue": "A cool blue pocket of shade forms under the lip, where reflected light from the snow above is weakest. The pocket deepens slowly as the sun moves across the ridge."
+        },
+        {
+          "id": "overhang-shadow-sweep",
+          "title": "Overhang Shadow Sweep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "lighting"],
+          "controls": ["sweep-speed", "edge-softness"],
+          "cue": "A sharp shadow edge sweeps down the face as the sun slides behind the lip. Behind the edge the snow shifts from warm white to a cool steel blue."
+        },
+        {
+          "id": "overhang-thin-tip-glow",
+          "title": "Overhang Thin Tip Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["glow-tint", "tip-thinness"],
+          "cue": "Sunlight passes through the thin tip of the lip and glows a soft green-blue from inside. The glow is brightest where the snow is thinnest and fades toward the thick roots."
+        },
+        {
+          "id": "overhang-undertow-ripple",
+          "title": "Overhang Undertow Ripple",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "lighting"],
+          "controls": ["ripple-period", "undertow-depth"],
+          "cue": "Moonlight behind the lip makes a deep undertow of blue light that rises and falls in slow waves. The waves never quite reach the ground and stay trapped beneath the overhang."
+        },
+        {
+          "id": "overhang-pocket-dust-shadow",
+          "title": "Overhang Pocket Dust Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "particles"],
+          "controls": ["dust-density", "shadow-sharpness"],
+          "cue": "Fine dust hangs in the pocket of shade under the lip and turns slowly in the still air. Its shadows spread and gather across the snow as the particles drift."
+        },
+        {
+          "id": "overhang-slant-ray-stripes",
+          "title": "Overhang Slant Ray Stripes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "lighting"],
+          "controls": ["ray-count", "slant-angle"],
+          "cue": "Sun rays slant through gaps in the lip and paint stripes across the snow beneath it. Each stripe brightens when a gust opens a gap and dims when the gap closes."
+        },
+        {
+          "id": "overhang-dusk-indigo-tide",
+          "title": "Overhang Dusk Indigo Tide",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["tide-speed", "warm-residue"],
+          "cue": "As evening arrives, the colour under the lip drains from warm gold to indigo, rising from the base of the slope. The tip keeps a warm edge a few seconds longer before it too turns violet."
+        },
+        {
+          "id": "overhang-pocket-reflection-pool",
+          "title": "Overhang Pocket Reflection Pool",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "depth"],
+          "controls": ["pool-shimmer", "reflect-strength"],
+          "cue": "A still pool of light forms in the shadow beneath the lip, reflecting the bright snow on the far side. The pool shimmers faintly whenever the wind moves the air above it."
+        }
+      ]
+    },
+    {
+      "id": "ridgeline-sheen-crystals",
+      "title": "Ridgeline Sheen and Crystals",
+      "summary": "The glossy surface, frost feathers and ice crystals that form on the lip and along the ridge.",
+      "ideas": [
+        {
+          "id": "ridgeline-polish-stripe",
+          "title": "Ridgeline Polish Stripe",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "color"],
+          "controls": ["sheen-gain", "stripe-width"],
+          "cue": "Constant wind polishes the top of the lip into a glossy sheen that mirrors the sky in a long soft stripe. The stripe shifts as the viewer moves, and its edges fade gently into the matte snow."
+        },
+        {
+          "id": "ridgeline-frost-feather",
+          "title": "Ridgeline Frost Feather",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["sprites", "growth"],
+          "controls": ["feather-length", "feather-count"],
+          "cue": "Feathers of hoar frost sprout from the windward lip, each one pointing into the wind. They lengthen slowly in the still air and catch the light as they grow."
+        },
+        {
+          "id": "ridgeline-crystal-flash",
+          "title": "Ridgeline Crystal Flash",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["flash-rate", "flash-size"],
+          "cue": "Small ice crystals on the lip flash and fade in a slow, random pattern. The flashes never appear in the same place twice, so the surface seems to breathe out sparks."
+        },
+        {
+          "id": "ridgeline-facet-tint",
+          "title": "Ridgeline Facet Tint",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "color"],
+          "controls": ["facet-count", "tint-blue"],
+          "cue": "Flat facets of clear ice form across the face of the lip and act like tiny panes of glass. Each facet tints a slightly different blue and shimmers as the light moves over it."
+        },
+        {
+          "id": "ridgeline-wind-groove-ridges",
+          "title": "Ridgeline Wind Groove Ridges",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "lighting"],
+          "controls": ["groove-spacing", "groove-height"],
+          "cue": "Long wind-carved grooves run across the top of the ridge, each lit on one side and shadowed on the other. The grooves sharpen as the sun rises and soften when it climbs higher."
+        },
+        {
+          "id": "ridgeline-icicle-hair-strands",
+          "title": "Ridgeline Icicle Hair Strands",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["strand-sway", "strand-length"],
+          "cue": "Long hair-thin strands of ice dangle from the underside of the lip and tremble when a gust passes below them. A ripple runs from each tip back toward its root, then the strands go still until the next gust."
+        },
+        {
+          "id": "ridgeline-grain-static-field",
+          "title": "Ridgeline Grain Static Field",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["noise", "texture"],
+          "controls": ["grain-scale", "contrast-shift"],
+          "cue": "A procedural grain field drifts across the lip like soft static made of snow crystals. Its contrast changes with the light, so the grains stand out in the shade and blur into the sun."
+        },
+        {
+          "id": "ridgeline-core-glacier-light",
+          "title": "Ridgeline Core Glacier Light",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["core-glow", "shard-count"],
+          "cue": "Blue-white light seeps out of a hidden crack deep inside the lip and fills the surrounding ice with a slow glow. The glow thickens at the centre and feathers out toward the surface."
+        }
+      ]
+    },
+    {
+      "id": "lip-creep-and-sag",
+      "title": "Lip Creep and Sag",
+      "summary": "The slow movement of the lip as it creeps outward over the drop, sags under its own weight and settles into a new shape.",
+      "ideas": [
+        {
+          "id": "lipcreep-outward-reach",
+          "title": "Lip Creep Outward Reach",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["growth", "time"],
+          "controls": ["growth-rate", "reach-length"],
+          "cue": "Across hours of stillness the overhang inches forward over the drop, its root staying put while its tip edges farther out. Each inch leaves a faint seam in the surface that smooths over before the next one forms."
+        },
+        {
+          "id": "lipcreep-bow-droop-shift",
+          "title": "Lip Bow Droop Shift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "shadows"],
+          "controls": ["droop-depth", "shadow-stretch"],
+          "cue": "The lip droops by a hand's breadth, its underside rounding into a long shallow arc over the slope. The shadow beneath stretches along the snow and then shortens again as the overhang rests."
+        },
+        {
+          "id": "lipcreep-stress-fringes",
+          "title": "Lip Creep Stress Fringes",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "shadows"],
+          "controls": ["fringe-count", "stress-tint"],
+          "cue": "Coloured bands spread through the lip like stress fringes seen through a polarising sheet. The bands drift and shift in hue slowly as the load on the overhang changes."
+        },
+        {
+          "id": "lipcreep-tension-hum-rise",
+          "title": "Lip Creep Tension Hum Rise",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "displacement"],
+          "controls": ["hum-pitch", "tremble-depth"],
+          "cue": "The lip gives a low hum as its weight shifts, and a faint tremble runs along its edge. The hum rises in pitch as the tremble quickens, then dies away once the edge is still."
+        },
+        {
+          "id": "lipcreep-guide-line-stretch",
+          "title": "Lip Creep Guide Line Stretch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "animation"],
+          "controls": ["stretch-amount", "pulse-length"],
+          "cue": "A set of thin guide lines stretches from the ridge into the lip and tightens as the lip leans outward. Each line relaxes back to its start when the lip rests, so the lines pulse in a slow loop."
+        },
+        {
+          "id": "lipcreep-tip-drop-tick",
+          "title": "Lip Creep Tip Drop Tick",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "particles"],
+          "controls": ["tip-drop", "flake-count"],
+          "cue": "The tip of the lip dips a few finger widths in a sudden tick and sends flakes skittering down the face. The rest of the lip holds still while the flakes settle below it."
+        },
+        {
+          "id": "lipcreep-hollow-widen",
+          "title": "Lip Creep Hollow Widen",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["masking", "shadows"],
+          "controls": ["hollow-width", "edge-sharpness"],
+          "cue": "A hollow opens in the underside of the lip and widens slowly as the lip creeps outward. The hollow keeps a sharp shadow edge while the snow around it softens."
+        },
+        {
+          "id": "lipcreep-settle-step-sequence",
+          "title": "Lip Creep Settle Step Sequence",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "depth"],
+          "controls": ["settle-length", "drift-step"],
+          "cue": "Time runs in steps, showing the lip settle from its first bulge into its final rounded shape. Each step leaves the lower layers a little darker as the snow packs down."
+        }
+      ]
+    },
+    {
+      "id": "liplight-day-moods",
+      "title": "Liplight Day Moods",
+      "summary": "Light moving over the lip through the day, from the first gold of dawn to the blue of dusk and the cold glow of the moon.",
+      "ideas": [
+        {
+          "id": "liplight-dawn-ascent",
+          "title": "Liplight Dawn Ascent",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "shadows"],
+          "controls": ["climb-speed", "warmth"],
+          "cue": "The first rays strike the crest and a thin gold line runs down the lip toward the drop. Behind the line the underside of the overhang keeps its cold grey until the sun has fully cleared the ridge."
+        },
+        {
+          "id": "liplight-sparkle-ribbon",
+          "title": "Liplight Sparkle Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["sprites", "lighting"],
+          "controls": ["sparkle-rate", "ribbon-spread"],
+          "cue": "A row of bright sparks runs along the lip's edge, each one stepping ahead of the last as the sun moves. The row stretches and contracts with the rhythm of the wind."
+        },
+        {
+          "id": "liplight-thin-rim-glass",
+          "title": "Liplight Thin Rim Glass",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["rim-thinness", "glass-tint"],
+          "cue": "The tip of the lip becomes a thin rim of clear ice that bends the sky behind it. Light running along the rim makes it look almost like a sheet of glass."
+        },
+        {
+          "id": "liplight-moon-silver-wash",
+          "title": "Liplight Moon Silver Wash",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["moon-brightness", "wash-tint"],
+          "cue": "A cold moon washes the lip in pale silver, hiding its texture and leaving only the outline. The silver breathes slowly as clouds drift across the moon."
+        },
+        {
+          "id": "liplight-northern-veil-spill",
+          "title": "Liplight Northern Veil Spill",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["veil-band", "fold-rate"],
+          "cue": "A soft curtain of green-white light hangs beyond the ridge and drapes its colour over the crest of the lip. The curtain folds and unfolds, and each fold passes a faint shimmer across the snow."
+        },
+        {
+          "id": "liplight-noon-glare-bloom",
+          "title": "Liplight Noon Glare Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "post"],
+          "controls": ["glare-strength", "bloom-radius"],
+          "cue": "At midday the sun glares off the white face of the lip and a bloom spreads out into the sky. The bloom softens the edge of the overhang and drops away from the crest as the sun slides west."
+        },
+        {
+          "id": "liplight-dusk-indigo-tide",
+          "title": "Liplight Dusk Indigo Tide",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["tide-speed", "warm-residue"],
+          "cue": "As evening settles, the warm colour of the lip drains to indigo from the base of the slope upward. The tip keeps a last warm edge for a few seconds before it turns violet and then dark."
+        },
+        {
+          "id": "liplight-pale-pink-breath",
+          "title": "Liplight Pale Pink Breath",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["color", "time"],
+          "controls": ["pink-spread", "hold-time"],
+          "cue": "The snow beneath the lip warms from grey to a faint pale pink as the first light reaches the top of the ridge. The pink holds for a moment and then bleaches back to white in the day's light."
+        }
+      ]
+    },
+    {
+      "id": "ridgequiet-ambience",
+      "title": "Ridgequiet Ambience",
+      "summary": "Calm moments on the high ridge: the hush of the wind, the drip of melt, starlight and the distant sounds of settling snow.",
+      "ideas": [
+        {
+          "id": "ridgequiet-night-hush-tone",
+          "title": "Ridgequiet Night Hush Tone",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "noise"],
+          "controls": ["hush-depth", "gust-period"],
+          "cue": "At night the wind across the ridge drops to a low hush that wraps around the lip. A soft breathy tone rises and falls with each gust and fades to near silence between them."
+        },
+        {
+          "id": "ridgequiet-melt-plink-chain",
+          "title": "Ridgequiet Melt Plink Chain",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "time"],
+          "controls": ["echo-count", "echo-decay"],
+          "cue": "A melt drop plinks off the tip of the lip and its small ring spreads over a pool of meltwater below. The ring grows wider, flattens and disappears, and then the next drop falls."
+        },
+        {
+          "id": "ridgequiet-starfield-outline",
+          "title": "Ridgequiet Starfield Outline",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["sprites", "shadows"],
+          "controls": ["star-count", "rim-brightness"],
+          "cue": "A field of faint stars lights up behind the ridge and outlines the lip in a thin silver rim. The stars shift one by one as the night turns, and the outline shifts with them."
+        },
+        {
+          "id": "ridgequiet-flake-muffle",
+          "title": "Ridgequiet Flake Muffle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "audio"],
+          "controls": ["flake-rate", "hush-volume"],
+          "cue": "Flakes come down slowly past the overhang, and each landing softens the sound of the wind a little more. The muffling builds as the flakes thicken and eases when the fall lightens."
+        },
+        {
+          "id": "ridgequiet-settling-rumble-rings",
+          "title": "Ridgequiet Settling Rumble Rings",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["distortion", "audio"],
+          "controls": ["rumble-length", "ring-spread"],
+          "cue": "Far below the lip a long low rumble passes through the snow, shaking the air in faint wavy rings. The rings thin out as the rumble spreads, leaving the slope as still as before."
+        },
+        {
+          "id": "ridgequiet-shelter-lamp-pool",
+          "title": "Ridgequiet Shelter Lamp Pool",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["lamp-warmth", "pool-wander"],
+          "cue": "A warm lamp in a shelter far below the lip gives off a soft yellow pool. The pool wavers faintly, and its light reaches up only as far as the shadow line under the overhang."
+        },
+        {
+          "id": "ridgequiet-sunrise-hum-lift",
+          "title": "Ridgequiet Sunrise Hum Lift",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["audio", "color"],
+          "controls": ["lift-speed", "hum-tone"],
+          "cue": "A low hum from the still air rises in pitch as the sun clears the far ridge. The hum swells in steps and thins out as the first warm light reaches the tip of the lip."
+        },
+        {
+          "id": "ridgequiet-spirit-breath-sigh",
+          "title": "Ridgequiet Spirit Breath Sigh",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "fields"],
+          "controls": ["breath-volume", "spirit-reach"],
+          "cue": "A spirit of the ridge breathes out over the lip in a slow, long sigh. The sigh gives off a low hum and a faint drift of powder that fades as the breath ends."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ambient.dust-motes",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/dust-motes.ts": "7df4fb1677119bbd910e028c0e500bb39183ce3bda36f62e0d56e5cbbc236d55"
+  },
+  "sheet": "f0083f7264ce18dd0020845bd6df1ca287eaa296860b266897356d19f3e73a81",
+  "at": "2026-12-14T06:46:40.747Z",
+  "history": []
+}

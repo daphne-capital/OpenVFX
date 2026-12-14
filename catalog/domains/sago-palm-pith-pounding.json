@@ -1,0 +1,703 @@
+{
+  "id": "sago-palm-pith-pounding",
+  "title": "Sago Palm Pith Pounding",
+  "summary": "Sago palm pith is opened, pounded, rinsed, settled and dried in a peaceful forest season, shown through falling light, slow water and village evenings.",
+  "families": [
+    {
+      "id": "palm-trunk-opening",
+      "title": "Opening the Palm Trunk",
+      "summary": "The sago palm trunk is opened along its length so the soft pith inside can be reached.",
+      "ideas": [
+        {
+          "id": "sago-trunk-adze-split",
+          "title": "Sago Trunk Adze Split",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["split-length", "chip-count"],
+          "cue": "An adze bites into the grey bark of a felled sago palm and a long crack runs down the trunk. Pale wood chips fly out and settle on the leaf litter while the two halves of the trunk part like a book."
+        },
+        {
+          "id": "sago-bark-peel-curl",
+          "title": "Sago Bark Peel Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "texture"],
+          "controls": ["curl-amount", "peel-speed"],
+          "cue": "A strip of rough grey bark lifts away from a sago trunk as the cutter works along the grain. The loosened edge curls back slowly, showing the damp pale fibre beneath."
+        },
+        {
+          "id": "sago-trunk-dew-glisten",
+          "title": "Sago Trunk Dew Glisten",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["wet-sheen", "drip-rate"],
+          "cue": "Morning dew beads along the cut edge of an opened sago trunk and catches the low sun. Each bead slides a little and drops, leaving a thin bright line on the wood."
+        },
+        {
+          "id": "sago-stump-sucker-growth",
+          "title": "Sago Stump Sucker Growth",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["growth", "animation"],
+          "controls": ["sucker-count", "grow-speed"],
+          "cue": "Young shoots push up from the base of a cut sago palm over several weeks. Each sucker unfurls a pale green spear that grows into a new frond and fills the gap left by the old trunk."
+        },
+        {
+          "id": "sago-trunk-cross-cut-rings",
+          "title": "Sago Trunk Cross-Cut Rings",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "depth"],
+          "controls": ["ring-count", "line-width"],
+          "cue": "A thin pale line is drawn across the cut face of a sago trunk and a set of rings glows briefly along it. The rings settle into fine concentric lines like the grain of an old clock face."
+        },
+        {
+          "id": "sago-trunk-ant-trails",
+          "title": "Sago Trunk Ant Trails",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["ant-count", "trail-fade"],
+          "cue": "Small black ants walk in a thin line along the bark of a sago trunk, each leaving a faint trail that catches the damp light. The trails fade and refresh as the ants circle the cut and head back down."
+        },
+        {
+          "id": "sago-trunk-moss-bloom",
+          "title": "Sago Trunk Moss Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "color"],
+          "controls": ["moss-spread", "green-tone"],
+          "cue": "Pale green moss spreads slowly across the bark of a sago trunk left lying in the shade. Over the afternoon the patches join into a soft carpet that softens the sharp edges of the cut."
+        },
+        {
+          "id": "sago-pith-core-reveal",
+          "title": "Sago Pith Core Reveal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "reflection"],
+          "controls": ["reveal-width", "core-glow"],
+          "cue": "A mask slides across the opened trunk and peels back the outer fibre to reveal a soft white core. The core catches the light for a moment before the wet dark shadow of the trunk wall covers it again."
+        }
+      ]
+    },
+    {
+      "id": "pith-pounding",
+      "title": "Pounding the Pith",
+      "summary": "Wooden beaters break down the soft pith in a steady rhythm while fibres, dust and crumbs fly around the work station.",
+      "ideas": [
+        {
+          "id": "sago-beater-rhythm-thud",
+          "title": "Sago Beater Rhythm Thud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "audio"],
+          "controls": ["beat-tempo", "beater-count"],
+          "cue": "Two long wooden beaters rise and fall in turn on a split trunk, each strike sending a soft dull thud through the air. The pale pith under them flattens and its fibres spread out as the rhythm carries on."
+        },
+        {
+          "id": "sago-pith-fibre-spray",
+          "title": "Sago Pith Fibre Spray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["spray-count", "fibre-length"],
+          "cue": "Each blow of a beater throws a fine spray of wet pale fibres that spin off and fall back onto the trunk. The spray grows denser as the pounding speeds up and thins out when the rhythm slows."
+        },
+        {
+          "id": "sago-beater-ripple-shock",
+          "title": "Sago Beater Ripple Shock",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "displacement"],
+          "controls": ["ripple-spread", "ripple-decay"],
+          "cue": "When a sago beater lands, a faint ripple runs out across the soft pith like a wave across wet sand. The ripple fades within a few heartbeats and leaves the surface dimpled for the next blow."
+        },
+        {
+          "id": "sago-pith-pulp-squash",
+          "title": "Sago Pith Pulp Squash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "displacement"],
+          "controls": ["pulp-thickness", "squash-amount"],
+          "cue": "Under the beaters the moist pith collapses into a pale mush that oozes slowly toward the edges of the trough. The colour darkens a little where the pulp is thickest and the squash spreads wider with every blow."
+        },
+        {
+          "id": "sago-pounding-dust-haze",
+          "title": "Sago Pounding Dust Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["haze-density", "sunbeam-angle"],
+          "cue": "Fine white dust from the pounded pith hangs in the air above the work station, caught by shafts of late sunlight through the palms. The haze drifts sideways in the breeze and thins slowly over the path."
+        },
+        {
+          "id": "sago-beater-handle-glint",
+          "title": "Sago Beater Handle Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "texture"],
+          "controls": ["polish-level", "glint-speed"],
+          "cue": "A wooden sago beater handle has been worn smooth by many years of hands, and its polished grain catches the light each time it is lifted. A soft highlight slides along the handle as the beater rises and dims as it comes down."
+        },
+        {
+          "id": "sago-pith-crumb-scatter",
+          "title": "Sago Pith Crumb Scatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["crumb-count", "scatter-spread"],
+          "cue": "Loose lumps of pith fall from the trough onto the packed earth and scatter in every direction. They roll to a stop in a loose pale ring around the pounding stone."
+        },
+        {
+          "id": "sago-trough-tremor-shiver",
+          "title": "Sago Trough Tremor Shiver",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "audio"],
+          "controls": ["tremor-strength", "hum-pitch"],
+          "cue": "Every sago beater strike sends a small tremor through the wooden trough, making its surface shiver and the pith inside jump in place. The shiver dies away between blows and the trough settles quietly again."
+        }
+      ]
+    },
+    {
+      "id": "starch-washing",
+      "title": "Washing the Starch",
+      "summary": "Pounded pith is rinsed and squeezed so the fine white starch runs out into the water and the coarse fibre is left behind.",
+      "ideas": [
+        {
+          "id": "sago-milk-sieve-drip",
+          "title": "Sago Milk Sieve Drip",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "particles"],
+          "controls": ["drip-rate", "milk-opacity"],
+          "cue": "Water poured over a woven sieve of pounded sago pith runs through as cloudy white milk that drips into a trough below. The milk thins as the pith is rinsed and runs clearer each time fresh water is poured."
+        },
+        {
+          "id": "sago-starch-rivulet-braid",
+          "title": "Sago Starch Rivulet Braid",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "trails"],
+          "controls": ["rivulet-count", "flow-speed"],
+          "cue": "Several streams of white sago starch milk braid together on a sloping plank before splitting apart again. Each stream joins and parts at different points, so the pattern keeps changing as the flow rises and falls."
+        },
+        {
+          "id": "sago-fibre-squeeze-bag",
+          "title": "Sago Fibre Squeeze Bag",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["distortion", "fluids"],
+          "controls": ["squeeze-force", "drip-count"],
+          "cue": "A pair of hands twists a wet cloth bag of pounded sago pith over a basin, and milky water wrings out in thin threads. The bag slowly flattens and the drips slow to a few final drops."
+        },
+        {
+          "id": "sago-sieve-mesh-shimmer",
+          "title": "Sago Sieve Mesh Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["mesh-density", "shimmer-speed"],
+          "cue": "Light passing through the wet mesh of a sago sieve breaks into a fine grid of shifting specks on the water below. The grid shimmers each time the flow pulses through the holes."
+        },
+        {
+          "id": "sago-basin-starch-swirl",
+          "title": "Sago Basin Starch Swirl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "motion"],
+          "controls": ["stir-strength", "swirl-fade"],
+          "cue": "A stick stirs the basin of sago starch milk and a slow pale vortex forms in the water. When the stick stops, the swirl drifts and dies away across the surface."
+        },
+        {
+          "id": "sago-rinse-water-clear-line",
+          "title": "Sago Rinse Water Clear Line",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["refraction", "color"],
+          "controls": ["clarity-line", "tint-strength"],
+          "cue": "The grey tint of the sago rinse water fades as fresh water is poured, leaving a clear line that rises up the side of the trough. Above that line the water shows the wood grain through it."
+        },
+        {
+          "id": "sago-rinse-bucket-pour",
+          "title": "Sago Rinse Bucket Pour",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "motion"],
+          "controls": ["pour-speed", "splash-count"],
+          "cue": "A bucket tips and a sheet of clean water pours over a mound of wet sago pith, carrying loose starch into the trough. Small splashes bounce off the wood and fall back into the stream."
+        },
+        {
+          "id": "sago-residue-fibre-strands",
+          "title": "Sago Residue Fibre Strands",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "displacement"],
+          "controls": ["strand-length", "residue-tint"],
+          "cue": "Coarse brown fibre stays behind on the sieve as the sago starch passes through, forming stringy strands across the mesh. The strands lie in a tangled mat that is lifted out and tossed onto the discard heap."
+        }
+      ]
+    },
+    {
+      "id": "starch-settling-drying",
+      "title": "Settling and Drying the Starch",
+      "summary": "The starch sinks out of the water, is cut and set out in the sun, and dries into pale flakes, beads and cakes.",
+      "ideas": [
+        {
+          "id": "sago-starch-layer-settle",
+          "title": "Sago Starch Layer Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "depth"],
+          "controls": ["settle-speed", "layer-gap"],
+          "cue": "Over a day the milky sago starch sinks into a thick white layer at the bottom of the trough while the water above drains away. A faint line forms between the two layers and sharpens as the sediment packs down."
+        },
+        {
+          "id": "sago-starch-cake-drying",
+          "title": "Sago Starch Cake Drying",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["dry-speed", "crack-count"],
+          "cue": "A wet white sago starch cake lies in the sun and slowly loses its shine as the surface dries to a chalky matte. Hairline cracks spread outward from the centre as the cake hardens."
+        },
+        {
+          "id": "sago-flake-dry-curl",
+          "title": "Sago Flake Dry Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["curl-amount", "flake-count"],
+          "cue": "Thin pale flakes of dried sago starch lift at their edges on a mat in the sun and slowly curl upward. Each flake curls a little further until a passing cloud shades them and they stop."
+        },
+        {
+          "id": "sago-mat-sun-glare",
+          "title": "Sago Mat Sun Glare",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["glare-strength", "mat-width"],
+          "cue": "The sun reflects off the wide woven mats laid out to dry sago starch, each one a bright white square on the packed earth. The glare softens to warm colour as the afternoon wears on."
+        },
+        {
+          "id": "sago-starch-dust-puff",
+          "title": "Sago Starch Dust Puff",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles"],
+          "controls": ["puff-size", "breeze-speed"],
+          "cue": "A breeze lifts a fine dusting of dry sago starch off a drying mat and sends it floating in a soft white cloud. The cloud settles slowly onto the leaves and the ground around the mat."
+        },
+        {
+          "id": "sago-starch-bead-forming",
+          "title": "Sago Starch Bead Forming",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["sprites", "growth"],
+          "controls": ["bead-count", "bead-size"],
+          "cue": "Wet sago starch is rolled between palms into small pale beads that sit on a flat tray. Each bead grows round and firm, tightening and glinting faintly as it dries."
+        },
+        {
+          "id": "sago-cake-moisture-fade",
+          "title": "Sago Cake Moisture Fade",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "shadows"],
+          "controls": ["wet-darkness", "fade-time"],
+          "cue": "The dark damp patches on a drying sago starch cake fade to a pale even white as moisture leaves the surface. The patches shrink to small spots and then vanish."
+        },
+        {
+          "id": "sago-drying-rack-shadow-stripes",
+          "title": "Sago Drying Rack Shadow Stripes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "masking"],
+          "controls": ["stripe-width", "sway-speed"],
+          "cue": "The shadows of a bamboo drying rack lay stripes across the sago starch cakes laid on it. A breeze makes the stripes sway slowly back and forth across the pale surfaces."
+        }
+      ]
+    },
+    {
+      "id": "grove-forest-light",
+      "title": "Sago Grove Light",
+      "summary": "Light, leaves, water and small creatures move through the quiet sago groves where the work takes place.",
+      "ideas": [
+        {
+          "id": "sago-frond-light-shafts",
+          "title": "Sago Frond Light Shafts",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes"],
+          "controls": ["shaft-count", "dust-density"],
+          "cue": "Shafts of green-gold light slant through the gaps in a sago grove and pick out drifting dust. The shafts widen and warm as the sun climbs and narrow again toward evening."
+        },
+        {
+          "id": "sago-frond-rustle",
+          "title": "Sago Frond Rustle",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["animation", "motion"],
+          "controls": ["frond-count", "sway-amplitude"],
+          "cue": "Long sago fronds rustle and sway in a gentle breeze, their leaflets flashing silver on the underside. The motion travels from one palm to the next across the grove."
+        },
+        {
+          "id": "sago-swamp-water-mirror",
+          "title": "Sago Swamp Water Mirror",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "distortion"],
+          "controls": ["ripple-size", "mirror-clarity"],
+          "cue": "Still dark water in a sago swamp mirrors the tall palm crowns above it. A single ripple breaks the reflection and spreads outward, bending the fronds into wavy shapes."
+        },
+        {
+          "id": "sago-leaf-gap-dapple",
+          "title": "Sago Leaf Gap Dapple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["dapple-size", "dapple-speed"],
+          "cue": "Round patches of light dapple the forest floor where sago leaves part overhead. The patches drift as the leaves move and slide across the roots and fallen fronds."
+        },
+        {
+          "id": "sago-grove-morning-mist",
+          "title": "Sago Grove Morning Mist",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "fields"],
+          "controls": ["mist-density", "mist-lift"],
+          "cue": "Morning mist lies low between the sago trunks and thins as warm light reaches it. Pockets of mist lift into the canopy and vanish, leaving the trunks clear."
+        },
+        {
+          "id": "sago-grove-firefly-drift",
+          "title": "Sago Grove Firefly Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["firefly-count", "glow-rate"],
+          "cue": "Small fireflies blink on and off among the sago trunks after dusk, each light flaring and dying in its own time. Their pale green flashes drift slowly between the trunks and leave faint after-images."
+        },
+        {
+          "id": "sago-trunk-leaf-scar-sheen",
+          "title": "Sago Trunk Leaf Scar Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["ridge-depth", "sheen-strength"],
+          "cue": "Raised leaf-scar ridges run in rings up the grey trunk of a sago palm and catch the light along their tops. The sheen shifts as the viewer moves along the trunk."
+        },
+        {
+          "id": "sago-grove-bird-flutter",
+          "title": "Sago Grove Bird Flutter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["animation", "trails"],
+          "controls": ["flock-size", "call-volume"],
+          "cue": "A small flock of birds flutters up from the sago fronds when a footstep sounds on the path, then settles back again. Their wings leave brief streaks of motion before they come to rest."
+        }
+      ]
+    },
+    {
+      "id": "river-canoe-passage",
+      "title": "River Channels and Canoes",
+      "summary": "Canoes, rafts and bundles of pith move along the slow brown channels that link the sago groves to the village.",
+      "ideas": [
+        {
+          "id": "sago-canoe-pole-ripples",
+          "title": "Sago Canoe Pole Ripples",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "displacement"],
+          "controls": ["ripple-count", "pole-speed"],
+          "cue": "A long pole pushes a narrow canoe along a brown river and the blade leaves a line of rippling rings in the water. The rings spread out, bend around the reeds and fade."
+        },
+        {
+          "id": "sago-pith-raft-bob",
+          "title": "Sago Pith Raft Bob",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "reflection"],
+          "controls": ["bob-height", "raft-load"],
+          "cue": "A raft of sago pith bundles bobs on the river as small waves lap against its logs. Its reflection wobbles and settles each time the current pushes it sideways."
+        },
+        {
+          "id": "sago-bundle-lashing-tie",
+          "title": "Sago Bundle Lashing Tie",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "geometry"],
+          "controls": ["rope-count", "tie-tightness"],
+          "cue": "Pale bundles of sago pith are lashed together with cord into a flat load, each loop pulled tight with a sharp tug. The cords tighten and settle into the damp shape of the bundle."
+        },
+        {
+          "id": "sago-channel-current-lanes",
+          "title": "Sago Channel Current Lanes",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "trails"],
+          "controls": ["current-speed", "lane-count"],
+          "cue": "A narrow brown channel carries drifting leaves and bits of sago pith steadily toward the sea. Thin pale lanes form in the flow where the current runs fastest."
+        },
+        {
+          "id": "sago-kingfisher-perch-flash",
+          "title": "Sago Kingfisher Perch Flash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["animation", "lighting"],
+          "controls": ["perch-time", "wing-flash"],
+          "cue": "A kingfisher perches on a canoe pole, its blue back flashing in the sun. It bobs its head once, then turns and flies low over the water to another perch."
+        },
+        {
+          "id": "sago-shoal-silver-turn",
+          "title": "Sago Shoal Silver Turn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["shoal-size", "school-speed"],
+          "cue": "A shoal of small silver fish turns together in the shallow water, flashing as they change direction. The shoal stretches and folds as the group sweeps past the reed edge and then spreads out again."
+        },
+        {
+          "id": "sago-canoe-wake-vee",
+          "title": "Sago Canoe Wake Vee",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "fluids"],
+          "controls": ["wake-spread", "wake-fade"],
+          "cue": "A canoe glides across a still lagoon and leaves a widening V of waves behind it. The wake fades as the water flattens and the sheen of the surface returns."
+        },
+        {
+          "id": "sago-landing-mud-prints",
+          "title": "Sago Landing Mud Prints",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "texture"],
+          "controls": ["print-depth", "print-count"],
+          "cue": "Bare footprints press into the wet mud at the edge of the sago landing and slowly fill with dark water. The prints shine as the water seeps in, then dull as the mud dries."
+        }
+      ]
+    },
+    {
+      "id": "village-hearth-meal",
+      "title": "Village Hearth and Shared Food",
+      "summary": "Sago is cooked on hearths and in pots, then shared on leaves and cups inside the stilt houses of the village.",
+      "ideas": [
+        {
+          "id": "sago-griddle-flat-cake",
+          "title": "Sago Griddle Flat Cake",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["flame-height", "cake-size"],
+          "cue": "A thin batter of sago starch spreads over a hot clay griddle and sets into a flat, translucent cake. The edges turn golden brown first and the cake lifts off the surface when it is ready."
+        },
+        {
+          "id": "sago-stilt-house-smoke",
+          "title": "Sago Stilt House Smoke",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "fields"],
+          "controls": ["smoke-height", "plume-drift"],
+          "cue": "Thin grey smoke rises from a cooking fire in the middle of a stilt house and bends toward the open window. The plume thins out into the warm evening air."
+        },
+        {
+          "id": "sago-porridge-pot-bubbles",
+          "title": "Sago Porridge Pot Bubbles",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "lighting"],
+          "controls": ["bubble-rate", "steam-density"],
+          "cue": "Thick pale sago porridge simmers in a blackened clay pot, and slow bubbles break through its glossy surface. Each bubble releases a little steam that curls up and vanishes."
+        },
+        {
+          "id": "sago-banana-leaf-shared-plate",
+          "title": "Sago Banana Leaf Shared Plate",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "color"],
+          "controls": ["leaf-wilt", "plate-count"],
+          "cue": "Cooked sweet potato and fresh greens are laid out on a banana leaf and shared among family members. The leaf glows green in the light and wilts a little at its edges as the meal goes on."
+        },
+        {
+          "id": "sago-stilt-house-lamp-shadows",
+          "title": "Sago Stilt House Lamp Shadows",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["lamp-warmth", "flicker-depth"],
+          "cue": "A small oil lamp glows inside a stilt house and throws long shadows of the posts across the floor. The flame flickers softly, and the shadows lengthen and shorten with each flicker."
+        },
+        {
+          "id": "sago-paddle-stir-rhythm",
+          "title": "Sago Paddle Stir Rhythm",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "animation"],
+          "controls": ["stir-pace", "arm-span"],
+          "cue": "A cook stirs a pot of sago porridge with a long wooden paddle in a slow, even rhythm. The paddle's track leaves a faint curving line in the thick surface that smooths over again."
+        },
+        {
+          "id": "sago-hearth-ember-ash",
+          "title": "Sago Hearth Ember Ash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["ember-count", "ash-cover"],
+          "cue": "Embers glow orange under a grey crust of ash at the edge of a cooking hearth. Their light pulses faintly as small draughts pass over the coals."
+        },
+        {
+          "id": "sago-coconut-cup-steam",
+          "title": "Sago Coconut Cup Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["steam-strength", "cup-count"],
+          "cue": "Warm drinks are poured into halved coconut shell cups and a thin curl of steam rises from each one. The steam leans toward the nearest cup and then drifts up into the rafters."
+        }
+      ]
+    },
+    {
+      "id": "evening-celebration",
+      "title": "Quiet Evenings and Celebration",
+      "summary": "After the day's work, the village settles into evening sounds, lanterns, drums and stories by the fire.",
+      "ideas": [
+        {
+          "id": "sago-swamp-frog-pulses",
+          "title": "Sago Swamp Frog Pulses",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "lighting"],
+          "controls": ["chorus-density", "pulse-period"],
+          "cue": "Frogs in the swamp start a chorus as the light fades, and small green pulses of light along the water edge keep time with their calls. The pulses drift apart and come back together over the evening."
+        },
+        {
+          "id": "sago-evening-rain-patter",
+          "title": "Sago Evening Rain Patter",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["rain-density", "drip-count"],
+          "cue": "Light rain begins to patter on broad sago fronds and runs in small streams down the trunks. The drips fall in a steady rhythm onto the wet ground and thicken as the shower grows."
+        },
+        {
+          "id": "sago-harvest-lantern-float",
+          "title": "Sago Harvest Lantern Float",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "motion"],
+          "controls": ["lantern-count", "float-speed"],
+          "cue": "Small paper lanterns are set afloat on a still river during a village evening of thanks, each lighting the water around it. Their reflections spread into long gold streaks as they drift slowly toward the bend."
+        },
+        {
+          "id": "sago-village-drum-ripples",
+          "title": "Sago Village Drum Ripples",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "displacement"],
+          "controls": ["drum-tempo", "skin-ripple"],
+          "cue": "A large wooden drum sounds across the village and the air around it ripples with each beat. The ripples spread over the water and fade as the drumming slows at nightfall."
+        },
+        {
+          "id": "sago-child-firefly-jar",
+          "title": "Sago Child Firefly Jar",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["sprites", "lighting"],
+          "controls": ["jar-glow", "release-count"],
+          "cue": "A child holds a clear jar in which a few fireflies blink slowly, and the jar glows green in the evening. The child opens the lid and the fireflies drift out one by one into the dark."
+        },
+        {
+          "id": "sago-story-circle-firelight",
+          "title": "Sago Story Circle Firelight",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["circle-radius", "ember-warmth"],
+          "cue": "People sit in a loose circle around a small fire while an elder tells a story, and the firelight warms their faces in turn. Their shadows stretch across the ground and shift each time someone moves closer to the flames."
+        },
+        {
+          "id": "sago-lagoon-sunset-gold",
+          "title": "Sago Lagoon Sunset Gold",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "color"],
+          "controls": ["gold-tint", "wave-count"],
+          "cue": "The setting sun turns the still lagoon the colour of warm honey, and reflected palm crowns stand in the gold. A few small waves cross the water and break the mirror into shining strips."
+        },
+        {
+          "id": "sago-lamp-moth-ring",
+          "title": "Sago Lamp Moth Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["moth-count", "lamp-halo"],
+          "cue": "Moths gather in a slow ring around a hanging lamp at the edge of a village path. Each moth's wings catch the lamplight as it circles, and the ring wobbles when one moth leaves."
+        }
+      ]
+    }
+  ]
+}

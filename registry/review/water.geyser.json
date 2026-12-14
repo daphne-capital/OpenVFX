@@ -1,0 +1,16 @@
+{
+  "id": "water.geyser",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/geyser.ts": "360423daa6911fa63fb0f6199ec12e597b983cbc26d43b6ca5eb6c13fe3ea327",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/geyser.ts": "3f87699997a8321eee59588f3801f37356edae8755c9cf1cd26df6133dfdc832"
+  },
+  "sheet": "02d695af75ff30f3c8823be905537a3b6c39eac5b75c88ba4c8f3dd35e9bfdd4",
+  "at": "2026-12-14T14:05:39.638Z",
+  "history": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "weather.snow",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/snow.ts": "c5055e41c4b61a591cb618205de3b2b085e515b47bbe74ed4f38b3baf265f40c"
+  },
+  "sheet": "eef71693ff2954e9b7fb4c73998160baded93dda163af3d2165d4d3bdfe4c675",
+  "at": "2026-12-14T14:11:16.866Z",
+  "history": []
+}

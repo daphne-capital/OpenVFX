@@ -1,0 +1,15 @@
+{
+  "id": "cosmic.nebula",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/nebula.ts": "42823b0979eb9f7ec2425590cccbc9abf4c223aae3a427dd83a7df377cd1239b",
+    "shapes/nebula.ts": "a11b5a92686f8edcb084b72f312362275e44ef550abe6e6af0c25981e6c31a49"
+  },
+  "sheet": "0589bef18018a59473c769a3d114f0799c9f81223632184cd61d0d5d1836c84b",
+  "at": "2026-12-14T14:37:41.247Z",
+  "history": []
+}

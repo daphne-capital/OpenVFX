@@ -1,0 +1,14 @@
+{
+  "id": "ambient.fireflies",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/fireflies.ts": "3c88284d696b8b5322a39a82538538890c6d39c9cc3397ac20bc729d944e8089"
+  },
+  "sheet": "0416f60bacac9eede6c5bc95044af1a30da0669743799166f1fdf7a56197af7c",
+  "at": "2026-12-14T06:52:01.913Z",
+  "history": []
+}

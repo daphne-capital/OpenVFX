@@ -1,0 +1,703 @@
+{
+  "id": "salve-tin-lid-swirl",
+  "title": "Salve Tin Lid Finger Swirl",
+  "summary": "Apothecary balm moments: a tin lid lifted off a glossy salve, a finger-drawn swirl left in its surface, calendula oil steeping, pouring, paper labels, lamplit shop quiet, small balm spirits and the odd spill.",
+  "families": [
+    {
+      "id": "finger-swirl-surface",
+      "title": "Finger Swirl Surface",
+      "summary": "The first touch on a fresh balm, where a finger drags a loop through the glossy top and the ribbon of wax stays behind.",
+      "ideas": [
+        {
+          "id": "salve-tin-lid-lift",
+          "title": "Salve Tin Lid Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "lighting", "depth"],
+          "controls": ["lid-speed", "lamp-warmth", "seal-hiss"],
+          "cue": "A round tin lid rises a few millimetres off a glossy salve and the seal lets go with a faint hiss. Warm lamplight slides across the freshly opened surface and picks out a thin ridge of wax along the rim."
+        },
+        {
+          "id": "balm-finger-loop-trace",
+          "title": "Balm Finger Loop Trace",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["meshes", "displacement", "lighting"],
+          "controls": ["loop-depth", "ridge-height", "gloss-level"],
+          "cue": "A fingertip presses into the top of a balm and drags a slow loop, pushing the wax into a raised ridge on either side. The ridge catches the light as it forms and softens to a matte trail once the finger lifts away."
+        },
+        {
+          "id": "beeswax-swirl-settle",
+          "title": "Beeswax Swirl Settle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "displacement"],
+          "controls": ["settle-rate", "swirl-tightness"],
+          "cue": "A swirl cut into warm beeswax slowly sinks back as the surface softens and rounds its sharp edges. Tiny bubbles rise through the groove and pop one by one until the loop is almost smooth again."
+        },
+        {
+          "id": "calendula-ribbon-stroke",
+          "title": "Calendula Ribbon Stroke",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "color", "lighting"],
+          "controls": ["ribbon-width", "petal-tint"],
+          "cue": "A ribbon of gold-orange colour is drawn across the balm in one stroke and stays suspended in the wax like a trapped petal. As the lamp dims, the ribbon glows faintly from within and fades to a dull amber."
+        },
+        {
+          "id": "rosemary-balm-sheen-ring",
+          "title": "Rosemary Balm Sheen Ring",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "shadows"],
+          "controls": ["sheen-speed", "ring-count", "rim-dark"],
+          "cue": "A slow sheen moves in rings across a rosemary-scented balm, each ring a little wider than the last. Where a ring crosses the swirl the light dips and brightens again, so the shape seems to breathe."
+        },
+        {
+          "id": "lanolin-finger-ripple-shadow",
+          "title": "Lanolin Finger Ripple Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["shadows", "fields", "depth"],
+          "controls": ["ripple-spread", "shadow-length", "hand-distance"],
+          "cue": "A hand passing above a lanolin tin throws a long soft shadow over the swirl, and the groove beneath lifts in a slight ripple. The ripple travels to the edge and dies away as the hand moves off."
+        },
+        {
+          "id": "tallow-smear-trail-memory",
+          "title": "Tallow Smear Trail Memory",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "lighting", "texture"],
+          "controls": ["trail-fade", "stain-tint"],
+          "cue": "A smear left by an earlier finger lingers in old tallow, its faint trail still visible under the new swirl. Over the hours the light sinks into the trail until the old loop has become a pale stain."
+        },
+        {
+          "id": "marigold-oil-swirl-bloom",
+          "title": "Marigold Oil Swirl Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "color", "masking"],
+          "controls": ["bloom-speed", "petal-count", "swirl-radius"],
+          "cue": "A drop of marigold oil spreads from the centre of a swirl and blooms outward into a spiral of gold petals. The petals stop at the edge of the tin, hold their shape, and the glow fades slowly."
+        }
+      ]
+    },
+    {
+      "id": "calendula-steeping-crocks",
+      "title": "Calendula Steeping Crocks",
+      "summary": "Herbs and petals sitting in warm oil over a long day, shown through colour leaching, drips, shimmer and slow puffs of scent.",
+      "ideas": [
+        {
+          "id": "calendula-jar-sun-steep",
+          "title": "Calendula Jar Sun Steep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "fluids"],
+          "controls": ["steep-depth", "sun-glow", "jar-gap"],
+          "cue": "Dried calendula petals drift down into a jar of pale oil on a sunny sill. The oil slowly turns from clear to a warm gold, with a faint plume of colour rising from each petal as it sinks."
+        },
+        {
+          "id": "comfrey-root-slice-sink",
+          "title": "Comfrey Root Slice Sink",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["slice-count", "sink-speed"],
+          "cue": "Thin comfrey root slices are dropped into warm oil and sink in uneven spirals. Each slice leaves a pale cloudy tail that unfurls and disperses through the oil as it falls."
+        },
+        {
+          "id": "steeping-crock-heat-shimmer",
+          "title": "Steeping Crock Heat Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-rate", "heat-haze", "jar-dim"],
+          "cue": "Warm air rising off a steeping crock bends the light behind it into wobbling waves. The shimmer climbs in a steady column and settles into a faint haze at the top of the shelf."
+        },
+        {
+          "id": "bronze-pan-oil-simmer",
+          "title": "Bronze Pan Oil Simmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["bubble-rate", "pan-heat"],
+          "cue": "A shallow bronze pan of oil simmers over a low flame and small bubbles break at the surface with soft pops. Each bubble releases a thin wisp of scented vapour that curls upward and thins to nothing."
+        },
+        {
+          "id": "muslin-filter-oil-drip",
+          "title": "Muslin Filter Oil Drip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "trails"],
+          "controls": ["drip-rate", "filter-weave"],
+          "cue": "Warm infused oil drips slowly through a muslin cloth into a clear glass bowl. Each drop carries a faint green thread that stretches down and breaks into a fresh bead."
+        },
+        {
+          "id": "glass-rod-oil-vortex",
+          "title": "Glass Rod Oil Vortex",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "motion"],
+          "controls": ["stir-speed", "vortex-depth"],
+          "cue": "A glass rod stirs the steeping oil and draws a vortex that swells a gold ribbon around its shaft. When the rod stops, the vortex unwinds slowly into a gentle flat swirl."
+        },
+        {
+          "id": "moonlit-calendula-crock-row",
+          "title": "Moonlit Calendula Crock Row",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "fields"],
+          "controls": ["moon-glow", "crock-count"],
+          "cue": "A row of clay crocks steeps under pale moonlight, each giving off a different thin glow through its glaze. The glows fade in turn until the last crock shines alone on the windowsill."
+        },
+        {
+          "id": "sealed-crock-scent-puff",
+          "title": "Sealed Crock Scent Puff",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "displacement"],
+          "controls": ["puff-size", "lid-tension"],
+          "cue": "A lid pressed onto a steeping crock is pushed upward by a slow puff of trapped air. The lid lifts a finger's width, releases a soft cloud of scent motes, and settles back into the seal."
+        }
+      ]
+    },
+    {
+      "id": "beeswax-pouring-room",
+      "title": "Beeswax Pouring Room",
+      "summary": "The warm work of melting, pouring and cooling wax, where ribbons, drips and frost mark each stage of the make.",
+      "ideas": [
+        {
+          "id": "beeswax-pour-ribbon",
+          "title": "Beeswax Pour Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "trails", "lighting"],
+          "controls": ["pour-rate", "ribbon-thickness", "wax-tint"],
+          "cue": "Molten beeswax runs from a copper ladle in a thin golden ribbon and lands in a waiting tin. The ribbon stiffens into a pale ridge as it touches the cool base and light slides along its gloss."
+        },
+        {
+          "id": "tallow-candle-dip-wheel",
+          "title": "Tallow Candle Dip Wheel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "lighting"],
+          "controls": ["dip-count", "wick-glow"],
+          "cue": "A wick is dipped in tallow and lifted out, and a thin layer of wax clings to it before it cools. The dips repeat on a turning wheel and the candles thicken slowly into pale, heavy columns."
+        },
+        {
+          "id": "sealing-wax-stamp-press",
+          "title": "Sealing Wax Stamp Press",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "lighting", "shadows"],
+          "controls": ["press-depth", "seal-rim", "wax-heat"],
+          "cue": "A brass stamp presses into a dab of red sealing wax and leaves a crisp emblem in the surface. The wax glows faintly at the edges as it cools and the shadow inside the emblem deepens."
+        },
+        {
+          "id": "lanolin-cream-whisk-spiral",
+          "title": "Lanolin Cream Whisk Spiral",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "motion"],
+          "controls": ["whisk-speed", "cream-stiffness"],
+          "cue": "A wooden whisk folds softened lanolin into a pale cream and draws a rising spiral through the bowl. The spiral thickens into a soft peak and then smooths flat when the whisk stops."
+        },
+        {
+          "id": "cooling-balm-mould-frost",
+          "title": "Cooling Balm Mould Frost",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "growth", "lighting"],
+          "controls": ["frost-spread", "mould-gloss"],
+          "cue": "As a warm balm cools in its mould, a fine frost of white crystals creeps out from the edges. The frost covers the top in feathery ferns before the surface goes matte and still."
+        },
+        {
+          "id": "melting-pot-steam-dome",
+          "title": "Melting Pot Steam Dome",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "scattering"],
+          "controls": ["steam-volume", "pot-heat"],
+          "cue": "A small pot of beeswax on a low stove gives off thin steam that gathers into a dome above its rim. The dome sways slightly in the warm draught and thins out as the wax fully melts."
+        },
+        {
+          "id": "dripping-wax-pearl-roll",
+          "title": "Dripping Wax Pearl Roll",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["drip-interval", "pearl-size"],
+          "cue": "Wax drips from the edge of a warm tin and forms round pearls that roll down the side and drop. Each pearl hangs for a moment before it falls, bright at the tip and dark at its base."
+        },
+        {
+          "id": "oiled-tin-glaze-sweep",
+          "title": "Oiled Tin Glaze Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "lighting", "shadows"],
+          "controls": ["glaze-sheen", "tin-tilt"],
+          "cue": "A tilted tin is brushed with a thin film of oil that spreads across its surface and catches the lamp in a bright band. The band slides toward the rim as the tin is levelled and fades into an even sheen."
+        }
+      ]
+    },
+    {
+      "id": "apothecary-counter-rituals",
+      "title": "Apothecary Counter Rituals",
+      "summary": "The small routines of a dispensing counter: weighing, grinding, labelling and the bell over the door.",
+      "ideas": [
+        {
+          "id": "apothecary-brass-scale-sway",
+          "title": "Apothecary Brass Scale Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "shadows", "lighting"],
+          "controls": ["scale-swing", "pan-load"],
+          "cue": "A brass counter scale rocks when a measured pinch of dried herb lands in one pan. The beam sways back and forth and its shadow slides along the drawer labels until it settles level."
+        },
+        {
+          "id": "salve-mortar-gritty-circle",
+          "title": "Salve Mortar Gritty Circle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "particles", "lighting"],
+          "controls": ["grind-speed", "grit-count"],
+          "cue": "A pestle circles inside a stone mortar and grinds leaves into a soft green paste. Tiny specks rise on each stroke and drift back down into the bowl."
+        },
+        {
+          "id": "ceramic-jar-label-flip",
+          "title": "Ceramic Jar Label Flip",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["typography", "motion"],
+          "controls": ["flip-speed", "ink-fade"],
+          "cue": "A small ceramic jar turns so its paper label flips from one face to the other. The ink fades slightly as it turns and sharpens again once the new face is in full light."
+        },
+        {
+          "id": "apothecary-drawer-dust-sweep",
+          "title": "Apothecary Drawer Dust Sweep",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["drawer-count", "plume-size"],
+          "cue": "A row of small wooden drawers is pulled open one after another, and a soft plume of dust lifts from each one. The plumes catch the light from a high window and drift toward the floor in slow arcs."
+        },
+        {
+          "id": "tincture-dropper-amber-fall",
+          "title": "Tincture Dropper Amber Fall",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "particles", "refraction"],
+          "controls": ["drop-size", "bottle-tint"],
+          "cue": "A dropper releases a single amber drop into a clear bottle and the drop falls through the glass with a small splash. Its path bends the light into a faint bright line that vanishes as the drop joins the liquid."
+        },
+        {
+          "id": "shop-door-bell-chime-ring",
+          "title": "Shop Door Bell Chime Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "distortion"],
+          "controls": ["chime-size", "ring-speed"],
+          "cue": "A small bell above the apothecary door rings as someone steps in, sending a faint ring of light outward. The ring moves across the shelves of jars, bending their glass, and fades near the back wall."
+        },
+        {
+          "id": "labelled-bottle-counter-glint",
+          "title": "Labelled Bottle Counter Glint",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "geometry"],
+          "controls": ["glint-rate", "row-length"],
+          "cue": "Rows of labelled glass bottles on a long counter take turns catching a glint of light. The glints run along the shelf from left to right and repeat quietly while the shop stays open."
+        },
+        {
+          "id": "dried-sprig-bundle-sway",
+          "title": "Dried Sprig Bundle Sway",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "shadows", "texture"],
+          "controls": ["sway-amplitude", "bundle-count"],
+          "cue": "Bundles of dried sprigs hang from a wooden rail and sway gently in the draught from the open door. Their soft shadows slip back and forth across the ceiling and stop when the door closes."
+        }
+      ]
+    },
+    {
+      "id": "paper-scrap-labels",
+      "title": "Paper Scrap Labels",
+      "summary": "Paper in the balm shop: torn scraps, pasted labels, ink seeping into fibres and folded notes tucked under lids.",
+      "ideas": [
+        {
+          "id": "paper-scrap-label-lift",
+          "title": "Paper Scrap Label Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "shadows", "depth"],
+          "controls": ["curl-amount", "lift-height"],
+          "cue": "A torn scrap of paper that was pressed onto a jar lid lifts at one corner and curls back in the air. Its shadow falls on the tin beneath, and the curl unrolls slowly as the paper settles onto the counter."
+        },
+        {
+          "id": "recipe-scrap-flutter-down",
+          "title": "Recipe Scrap Flutter Down",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "typography"],
+          "controls": ["flutter-width", "ink-glow"],
+          "cue": "A page torn from a handwritten recipe book flutters down from a shelf and lands face up beside a balm tin. Faint ink lines glow briefly where the lamplight touches them and fade back into plain paper."
+        },
+        {
+          "id": "ink-blot-seep-scrap",
+          "title": "Ink Blot Seep Scrap",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "texture", "color"],
+          "controls": ["seep-spread", "ink-tone"],
+          "cue": "A drop of brown ink lands on a paper scrap and seeps outward in a soft-edged blot. The blot spreads through the paper fibres and stops where the grain of the paper turns hard."
+        },
+        {
+          "id": "paste-pot-label-sheen",
+          "title": "Paste Pot Label Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["paste-sheen", "dry-speed"],
+          "cue": "A brush loaded with thin paste is dragged across the back of a paper label and leaves a wet, glossy film. The label is pressed onto a jar and the sheen dries to a matte finish within a few seconds."
+        },
+        {
+          "id": "date-stamp-salve-label",
+          "title": "Date Stamp Salve Label",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["typography", "depth", "lighting"],
+          "controls": ["stamp-depth", "ink-darkness"],
+          "cue": "A rubber date stamp strikes a small paper label and leaves a sharp dark mark. The ink settles into the grain of the paper and gleams wetly for a moment before it dries."
+        },
+        {
+          "id": "folded-salve-note-unfolding",
+          "title": "Folded Salve Note Unfolding",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows", "depth"],
+          "controls": ["crease-count", "unfold-speed"],
+          "cue": "A small folded note tucked under a tin lid opens by itself, its creases lifting one by one. Light slips into each crease as the paper flattens into a clean page."
+        },
+        {
+          "id": "scrap-paper-curl-drift",
+          "title": "Scrap Paper Curl Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "shadows", "texture"],
+          "controls": ["curl-count", "drift-speed"],
+          "cue": "Small curls of waste paper drift down from a bench where labels were cut and gather in a loose heap. Each curl turns slowly as it falls and throws a tiny shadow onto the wood below."
+        },
+        {
+          "id": "waxed-paper-balm-crinkle",
+          "title": "Waxed Paper Balm Crinkle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["texture", "lighting", "displacement"],
+          "controls": ["crinkle-depth", "shine-level"],
+          "cue": "A square of waxed paper wraps a warm balm and crinkles under a finger's pressure. The crinkles catch the light in fine bright lines that sink back flat once the pressure is released."
+        }
+      ]
+    },
+    {
+      "id": "lamplit-shop-quiet",
+      "title": "Lamplit Shop Quiet",
+      "summary": "The ambience of a small balm shop after dark: lamp breath, cellar cold, window light and rain on old bottle glass.",
+      "ideas": [
+        {
+          "id": "lamplit-salve-shelf-motes",
+          "title": "Lamplit Salve Shelf Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "drift-speed"],
+          "cue": "Warm lamplight falls across a shelf of balm tins and lights up dust motes drifting in the air around them. The motes move in slow, uneven paths and vanish into the dark corners of the room."
+        },
+        {
+          "id": "oil-lamp-wick-breath",
+          "title": "Oil Lamp Wick Breath",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "noise", "shadows"],
+          "controls": ["flame-flicker", "wick-height"],
+          "cue": "A small oil lamp flickers as the wick draws up fresh oil, and its warm glow breathes in and out across the wall. The shadows of the jars on the shelves stretch and shrink in step with the flame."
+        },
+        {
+          "id": "cellar-crock-cold-mist",
+          "title": "Cellar Crock Cold Mist",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering", "lighting"],
+          "controls": ["mist-density", "cellar-chill"],
+          "cue": "Cold air creeps up from a cellar and forms a faint mist over the open crocks. The mist hangs low over the tins and clings to their rims until the room warms and it slowly clears."
+        },
+        {
+          "id": "window-beam-over-herb-dust",
+          "title": "Window Beam Over Herb Dust",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "particles"],
+          "controls": ["beam-width", "dust-density"],
+          "cue": "A thin beam of afternoon sun falls through a high window onto the workbench and shows a haze of fine herb dust. The beam moves slowly across the bench as the afternoon wears on and the haze fades with it."
+        },
+        {
+          "id": "jar-caustic-counter-ripple",
+          "title": "Jar Caustic Counter Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting"],
+          "controls": ["ripple-scale", "jar-sway"],
+          "cue": "Light passes through a row of glass jars and throws wavering bright patterns across the counter. The patterns ripple and drift as the jars sway a little, then settle into still rings."
+        },
+        {
+          "id": "balm-shop-night-window-glow",
+          "title": "Balm Shop Night Window Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["glow-spread", "door-outline"],
+          "cue": "After closing time a single lamp in the shop window casts a warm rectangle onto the cobbled street. The glow spreads slowly, then pulls back until only the dark outline of the door is left."
+        },
+        {
+          "id": "balm-shop-rain-window",
+          "title": "Balm Shop Rain Window",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "distortion"],
+          "controls": ["rain-rate", "pane-blur"],
+          "cue": "Rain runs down the bottle-glass window of a balm shop in wandering streaks. Each streak bends the lamplight inside into a smear of colour that trembles as the water slides down."
+        },
+        {
+          "id": "salve-shop-tallow-smoke-thread",
+          "title": "Salve Shop Tallow Smoke Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "distortion", "fields"],
+          "controls": ["smoke-thread", "draught-pull"],
+          "cue": "A thread of dark smoke rises from a tallow lamp and bends toward an open shutter. The thread wavers in the draught and breaks into soft grey wisps that disappear above the rafters."
+        }
+      ]
+    },
+    {
+      "id": "balm-spirit-companions",
+      "title": "Balm Spirit Companions",
+      "summary": "Imagined little spirits and creatures that live among the tins, each one a fantasy cousin of the balm shop.",
+      "ideas": [
+        {
+          "id": "balm-wisp-hovering-tin",
+          "title": "Balm Wisp Hovering Tin",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["wisp-count", "glow-strength"],
+          "cue": "A small glowing wisp hovers above an open balm tin and dips down to skim the surface. Each pass leaves a thin trail of amber light that sinks into the wax and fades."
+        },
+        {
+          "id": "salve-beetle-glint-walk",
+          "title": "Salve Beetle Glint Walk",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["meshes", "lighting", "reflection"],
+          "controls": ["shell-sheen", "step-rate"],
+          "cue": "A beetle with a shell like polished tin walks slowly across a shelf of salve tins and leaves a glimmer on each lid. Its glints move in its wake and dim one at a time as it climbs the wall."
+        },
+        {
+          "id": "hearth-ointment-sprite-dance",
+          "title": "Hearth Ointment Sprite Dance",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting", "motion"],
+          "controls": ["dance-tempo", "ribbon-length"],
+          "cue": "A tiny sprite dances above a kettle of warm ointment, its arms trailing ribbons of pale light. Each turn of the dance draws a loop in the air that hangs for a breath before it fades."
+        },
+        {
+          "id": "comfrey-root-spirit-stretch",
+          "title": "Comfrey Root Spirit Stretch",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["meshes", "distortion", "noise"],
+          "controls": ["stretch-length", "root-tangle"],
+          "cue": "A root spirit bends low over a comfrey bed and its long limbs unfold slowly into soft green light. The stretch lingers as the spirit rises, then breaks into motes that drift toward the shelf."
+        },
+        {
+          "id": "tin-lid-mirror-imp",
+          "title": "Tin Lid Mirror Imp",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "motion", "depth"],
+          "controls": ["imp-peek", "lid-turn"],
+          "cue": "A small imp peers out from behind a tin lid and its face shows in the shiny surface for a moment. When the lid turns, the imp slips back inside and the reflection ripples into empty metal."
+        },
+        {
+          "id": "lanolin-cloud-serpent",
+          "title": "Lanolin Cloud Serpent",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "ribbons", "noise"],
+          "controls": ["serpent-length", "cloud-thickness"],
+          "cue": "A long serpent made of soft lanolin cloud coils around a rafter and slides slowly along the beam. Each coil leaves a pale residue that thins to a light mist before the serpent reaches the end of the shelf."
+        },
+        {
+          "id": "marigold-oil-ember-hen",
+          "title": "Marigold Oil Ember Hen",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "lighting", "growth"],
+          "controls": ["spark-count", "ember-glow"],
+          "cue": "A hen-shaped ember made of marigold oil rises from a warm dish and shakes out a shower of golden sparks. The sparks fall onto the tins below and each one goes dark as it touches the wax."
+        },
+        {
+          "id": "salve-keeper-lantern-guard",
+          "title": "Salve Keeper Lantern Guard",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "masking", "shadows"],
+          "controls": ["lantern-glow", "guard-height"],
+          "cue": "A lantern-headed keeper stands guard at the end of the shelf and its glow lights the tins one by one. When the keeper turns, the shadows of the tins slide across the floor and then settle back into place."
+        }
+      ]
+    },
+    {
+      "id": "spilled-balm-mishaps",
+      "title": "Spilled Balm Mishaps",
+      "summary": "Accidents at the counter: a tipped tin, a cracked lid, a scorched pan and a jar that breaks on the flags.",
+      "ideas": [
+        {
+          "id": "spilled-salve-puddle-creep",
+          "title": "Spilled Salve Puddle Creep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "shadows", "refraction"],
+          "controls": ["spill-spread", "puddle-sheen"],
+          "cue": "A tin tips over and a thick puddle of salve creeps across the wooden counter. Its edge glows faintly where the lamp shines through, and the puddle stops at a crack in the wood."
+        },
+        {
+          "id": "tin-lid-slip-clatter",
+          "title": "Tin Lid Slip Clatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "shadows", "lighting"],
+          "controls": ["bounce-count", "clatter-loudness"],
+          "cue": "A tin lid slips from a sticky hand and rings as it bounces across the floor. The lid spins once more and lies still, casting a long flat shadow over a dropped sprig of herb."
+        },
+        {
+          "id": "overheated-balm-crust-smoke",
+          "title": "Overheated Balm Crust Smoke",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "particles", "color"],
+          "controls": ["crust-spread", "smoke-amount"],
+          "cue": "A pan of balm left too long on the heat forms a dark crust at its edge and a thin smoke begins to rise. The crust darkens in a spreading ring and the smoke thins as the pan is pulled off the fire."
+        },
+        {
+          "id": "broken-jar-shard-glints",
+          "title": "Broken Jar Shard Glints",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "reflection", "lighting"],
+          "controls": ["shard-count", "glint-spread"],
+          "cue": "A glass jar cracks on the stone floor and breaks into bright shards that skitter across the tiles. Each shard flashes once as it lands and then settles into a dull, scattered glitter."
+        },
+        {
+          "id": "sleeve-balm-smudge-sheen",
+          "title": "Sleeve Balm Smudge Sheen",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "texture"],
+          "controls": ["smudge-size", "sheen-fade"],
+          "cue": "A smudge of pale balm rubs off onto a sleeve and spreads into a faint, oily sheen. The sheen fades slowly as the fabric dries, leaving only a ghost of its shape behind."
+        },
+        {
+          "id": "tipped-mortar-herb-scatter",
+          "title": "Tipped Mortar Herb Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "shadows"],
+          "controls": ["scatter-spread", "herb-count"],
+          "cue": "A heavy mortar tips and spills a fan of dried herb across the floor in a rough arc. The leaves spin and settle one by one, each throwing a tiny shadow onto the flagstones."
+        },
+        {
+          "id": "citrus-oil-balm-sputter",
+          "title": "Citrus Oil Balm Sputter",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["burst-rate", "foam-height"],
+          "cue": "A few drops of citrus oil land in warm balm and set it sputtering in small foamy bursts. Each burst throws a fine spray that glitters for a moment before falling back into the wax."
+        },
+        {
+          "id": "cracked-balm-lid-hairline",
+          "title": "Cracked Balm Lid Hairline",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-speed", "light-leak"],
+          "cue": "A hairline crack creeps across the lid of a balm tin when a tap lands on its rim. Light leaks through the line in a thin bright seam that widens slowly and then stops."
+        }
+      ]
+    }
+  ]
+}

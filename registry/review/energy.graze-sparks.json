@@ -1,0 +1,15 @@
+{
+  "id": "energy.graze-sparks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/graze-sparks.ts": "2e7a6ab91a0893cf9e1981aaa8f045a6f03ed142862a9a421509c2d712d83309",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "d330ac3dfc84024cf7f6480e133bf022bbb8fcd350ca5e54808eee6aefddd826",
+  "at": "2026-12-14T07:27:26.733Z",
+  "history": []
+}

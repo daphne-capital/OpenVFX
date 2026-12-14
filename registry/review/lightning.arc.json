@@ -1,0 +1,16 @@
+{
+  "id": "lightning.arc",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/arc.ts": "3ffce3b6436c1518060a59b842f6a56ad0c1bb691b5c6abf44c831f744b24f8e",
+    "shapes/arc.ts": "18d731e42ce61aec2ae9abc7bba11aa4fc4b015c3875d3a06365502370782c0f",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "7ea51a756e5652337c249dbb862ca290c5e2dbd62fe1b774307bd81e91081880",
+  "at": "2026-12-14T09:03:42.700Z",
+  "history": []
+}

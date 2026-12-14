@@ -1,0 +1,703 @@
+{
+  "id": "shadow-puppet-theatre",
+  "title": "Shadow Puppet Theatre",
+  "summary": "The backstage and lamp side of a shadow puppet show: the lamp-tender's wick, the operators' hands behind the lit cloth, the figure rack, smoke through the beam, the audience's heads on the screen and a lone rehearsal at night.",
+  "families": [
+    {
+      "id": "lamp-tending-and-wicks",
+      "title": "Lamp Tending and Wicks",
+      "summary": "The lamp-tender's work of trimming wicks, topping up oil and stoking the flame so the screen stays evenly lit through the whole performance.",
+      "ideas": [
+        {
+          "id": "wick-trimmer-flame-lift",
+          "title": "Wick Trimmer Flame Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "particles", "motion"],
+          "controls": ["flame-height", "snip-count", "glow-settle"],
+          "cue": "A tender snips a crust of char from a cotton wick with small brass scissors and the flame jumps up, bright and yellow. The blade of light on the screen swells, then settles to an even glow as the wick takes its new edge."
+        },
+        {
+          "id": "oil-drip-lamp-bowl",
+          "title": "Oil Drip Lamp Bowl",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["fluids", "lighting", "reflection"],
+          "controls": ["drip-rate", "oil-level", "bowl-sheen"],
+          "cue": "A single drop of lamp oil falls from a spout into a shallow brass bowl and spreads into a thin skin that catches the flame. Each drop makes a small ring of light that widens, fades, and is followed by the next drop after a steady pause."
+        },
+        {
+          "id": "stoked-flame-draft-lean",
+          "title": "Stoked Flame Draft Lean",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["noise", "lighting", "distortion"],
+          "controls": ["draft-strength", "flicker-rate", "tongue-count"],
+          "cue": "When a draft slips under the lamp hood, the flame leans and its tongues stretch toward the gap. The light on the screen flutters for a moment, then the flame stands upright again and the glow steadies."
+        },
+        {
+          "id": "char-crust-falling",
+          "title": "Char Crust Falling",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fracture", "lighting"],
+          "controls": ["crust-size", "fall-speed", "ember-glow"],
+          "cue": "A black curl of charred cotton breaks off the wick and drops past the flame, glowing red at its edges. It lands on the brass lip of the lamp, cools to grey and crumbles into dust that lifts on the heat."
+        },
+        {
+          "id": "lamp-hood-warm-glass",
+          "title": "Lamp Hood Warm Glass",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "color"],
+          "controls": ["glass-warmth", "tint-shift", "halo-width"],
+          "cue": "The glass chimney above the flame warms from the outside in, and a faint amber haze gathers on its inner face. The haze drifts up the glass in slow bands and thins near the top where the heat escapes."
+        },
+        {
+          "id": "wick-spool-supply-reel",
+          "title": "Wick Spool Supply Reel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion", "texture"],
+          "controls": ["spool-turns", "thread-length", "reel-speed"],
+          "cue": "A reel of fresh wick unwinds across the lamp table, the thread lying in a straight line on the wood. The new length is pinned in its clip and the spool stops with a small click."
+        },
+        {
+          "id": "brass-cap-flame-dim",
+          "title": "Brass Cap Flame Dim",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["masking", "lighting", "time"],
+          "controls": ["cover-speed", "dim-depth", "breath-period"],
+          "cue": "A brass cap slides over the lamp and cuts the flame down to a low blue bead. The screen dims to an ember red, then the cap lifts, the flame wakes and the cloth lights up again in one slow breath."
+        },
+        {
+          "id": "oil-level-gauge-tick",
+          "title": "Oil Level Gauge Tick",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["data", "geometry", "color"],
+          "controls": ["tick-count", "gauge-tint", "level-shift"],
+          "cue": "A glass gauge tube on the side of the lamp shows the oil level as a thin amber column that shrinks by a hair with each minute. The tick marks along the tube flicker in the light, and the column goes pale as it nears the bottom."
+        }
+      ]
+    },
+    {
+      "id": "hands-behind-the-screen",
+      "title": "Hands Behind the Screen",
+      "summary": "The operators' hands, sleeves and rods behind the backlit cloth, shown as the shadow of a working body at the moment a figure is lifted into view.",
+      "ideas": [
+        {
+          "id": "sleeve-shadow-on-the-cloth",
+          "title": "Sleeve Shadow on the Cloth",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "fields", "motion"],
+          "controls": ["sleeve-width", "arm-angle", "edge-soft"],
+          "cue": "A forearm moves behind the white cloth, its sleeve throwing a broad grey shadow that spreads over the lit screen. As the arm lowers, the sleeve's edge folds inward and the shadow narrows down to the wrist."
+        },
+        {
+          "id": "finger-split-control-rod",
+          "title": "Finger Split Control Rod",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["shadows", "geometry", "motion"],
+          "controls": ["finger-gap", "rod-tilt", "joint-snap"],
+          "cue": "Two fingers pinch a control rod and pull it a hairline apart, so the figure's arm swings out on the screen. The shadow of the rod's tip ticks sideways and stops exactly where the fingers hold it."
+        },
+        {
+          "id": "thumb-hinge-jaw-chatter",
+          "title": "Thumb Hinge Jaw Chatter",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "masking"],
+          "controls": ["jaw-gap", "hinge-speed", "chatter-count"],
+          "cue": "A thumb works the hinged jaw of a cut figure, opening and closing it in quick chatter against the backlight. Each close leaves a faint doubled edge on the screen where the paper bounces back."
+        },
+        {
+          "id": "palm-grip-hold-still",
+          "title": "Palm Grip Hold Still",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "time", "masking"],
+          "controls": ["hold-length", "tremor-amount", "grip-shadow"],
+          "cue": "A palm presses the figure's stick flat against the screen so it stops dead, and only a faint tremor shows along its edges. After a count the hand lifts and the figure slides free in one clean line."
+        },
+        {
+          "id": "two-hands-crossing-figure",
+          "title": "Two Hands Crossing Figure",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["shadows", "compositing", "depth"],
+          "controls": ["cross-speed", "depth-gap", "overlap-tint"],
+          "cue": "Two operators pass a figure between them at the screen's edge, their hands crossing and the paper turning over in the light. Where the two shadows overlap, the cloth turns a deeper grey than either shadow alone."
+        },
+        {
+          "id": "rod-tapping-count-ripple",
+          "title": "Rod Tapping Count Ripple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "time", "depth"],
+          "controls": ["tap-rate", "tap-depth", "tap-radius"],
+          "cue": "A wooden stick taps the bottom edge of the frame in a steady beat, and each tap sends a small ripple up through the lit cloth. The ripple weakens as it climbs and fades before it reaches the top of the frame."
+        },
+        {
+          "id": "glove-slip-off-puppet",
+          "title": "Glove Slip Off Puppet",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["shadows", "displacement", "fields"],
+          "controls": ["glove-slack", "slip-speed", "edge-drag"],
+          "cue": "A gloved hand slides out from under a puppet's cloth body, leaving the outline of the figure sagging on the screen. The empty glove swings a little and the figure's outline drops into a limp fold."
+        },
+        {
+          "id": "operator-breath-on-cloth",
+          "title": "Operator Breath on Cloth",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "displacement", "noise"],
+          "controls": ["breath-warmth", "cloth-sag", "sway-period"],
+          "cue": "A held breath from behind the screen pushes the thin cloth outward, and the lit surface bulges toward the audience for a second. The bulge sags back and the figures settle into their first pose again."
+        }
+      ]
+    },
+    {
+      "id": "figure-rack-between-scenes",
+      "title": "Figure Rack Between Scenes",
+      "summary": "The rack of hanging cut figures behind the screen, sorted by role, taken down, swapped and hung again while the next scene is set.",
+      "ideas": [
+        {
+          "id": "rack-hook-swing",
+          "title": "Rack Hook Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "shadows", "geometry"],
+          "controls": ["swing-arc", "hook-count", "settle-time"],
+          "cue": "A cut figure is lifted off a brass hook on the rack and swings out on its loop of cord. Its shadow sweeps across the back of the screen and steadies as the cord goes still."
+        },
+        {
+          "id": "figure-stacks-by-role",
+          "title": "Figure Stacks by Role",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["instancing", "geometry", "depth"],
+          "controls": ["stack-height", "role-count", "sort-speed"],
+          "cue": "Figures sorted into their role stacks are pulled from the rack in order, one after another. Each stack shows its edge as a neat row of paper profiles along the rack until the sorting ends."
+        },
+        {
+          "id": "paper-dust-from-rack",
+          "title": "Paper Dust from Rack",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["dust-density", "drift-rate", "rack-shake"],
+          "cue": "Years of handling shake loose a fine grey dust from the cut edges of the hanging figures. The dust drifts down through the lamp beam and settles on the rack's wooden rails in a soft film."
+        },
+        {
+          "id": "missing-figure-hook-gap",
+          "title": "Missing Figure Hook Gap",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "data", "color"],
+          "controls": ["gap-width", "empty-hook-glow", "search-speed"],
+          "cue": "When a figure is missing from its hook, the rack shows a bare gap that glows faintly in the light from the lamp. The gap pulses until the figure is found and hung back, then the glow fades to the colour of the wood."
+        },
+        {
+          "id": "rack-hinge-fold-panels",
+          "title": "Rack Hinge Fold Panels",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "motion", "depth"],
+          "controls": ["fold-angle", "hinge-stiffness", "rack-width"],
+          "cue": "The rack folds in on its hinges like a tall paper screen, bringing the hanging figures together into a shallow stack. Each panel meets the next with a soft click of wood, and the rack closes into a narrow box."
+        },
+        {
+          "id": "figure-wrapped-in-tissue",
+          "title": "Figure Wrapped in Tissue",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["texture", "depth", "lighting"],
+          "controls": ["tissue-layers", "wrap-tightness", "sheen-level"],
+          "cue": "A cut figure is wrapped in thin tissue paper and folded flat before it goes into the box. The tissue shows the figure's outline through its layers as a faint, glowing ghost."
+        },
+        {
+          "id": "cord-knot-sorting-tangle",
+          "title": "Cord Knot Sorting Tangle",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "geometry"],
+          "controls": ["knot-tightness", "cord-count", "loop-length"],
+          "cue": "Loose cords from each figure are gathered and tied into a knot at the rack's base. The cords sway slowly as each knot closes, and the tangle reads as a pattern of dark threads against the light."
+        },
+        {
+          "id": "rack-chalk-tally-marks",
+          "title": "Rack Chalk Tally Marks",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["data", "typography", "color"],
+          "controls": ["count-size", "tally-gap", "count-tint"],
+          "cue": "A small chalk tally on the rack's edge records each figure taken down and put back. The marks gather into bundles of five and show a clear count in the lamp's light."
+        }
+      ]
+    },
+    {
+      "id": "audience-silhouettes-on-the-cloth",
+      "title": "Audience Silhouettes on the Cloth",
+      "summary": "Heads, hats and raised hands of the audience cutting into the lit screen when someone stands, leans or lifts a child into view.",
+      "ideas": [
+        {
+          "id": "aisle-head-shadow-stand",
+          "title": "Aisle Head Shadow Stand",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["shadows", "masking", "compositing"],
+          "controls": ["head-size", "shadow-softness", "stand-speed"],
+          "cue": "A spectator in the aisle stands up and the lamp throws the top of their head onto the screen. The dark shape grows across the bottom corner of the cloth, then sinks as they sit down again."
+        },
+        {
+          "id": "child-on-shoulders-merge",
+          "title": "Child on Shoulders Merge",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["shadows", "depth", "motion"],
+          "controls": ["lift-height", "child-size", "shadow-blur"],
+          "cue": "A parent lifts a small child onto their shoulders and two heads rise together above the front row. On the lit cloth their outlines merge into one tall shape that narrows and separates when the child is set down."
+        },
+        {
+          "id": "raised-hands-cheer-flower",
+          "title": "Raised Hands Cheer Flower",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["shadows", "animation", "noise"],
+          "controls": ["hand-count", "wave-rate", "hand-spread"],
+          "cue": "Hands rise in the front rows at the end of a scene and their shadows jump onto the screen like spiky flowers. The hands wave for a moment and drop, leaving the cloth to darken with the next scene's light."
+        },
+        {
+          "id": "hat-brim-edge-cut",
+          "title": "Hat Brim Edge Cut",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "geometry", "shadows"],
+          "controls": ["brim-width", "hat-tilt", "edge-crispness"],
+          "cue": "The broad brim of a hat passes across the top corner of the lit screen and cuts off a clean curved edge of light. The brim turns slightly and the edge slides off the frame."
+        },
+        {
+          "id": "queue-line-silhouette-sway",
+          "title": "Queue Line Silhouette Sway",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "instancing", "depth"],
+          "controls": ["queue-length", "figure-spacing", "sway-speed"],
+          "cue": "A line of people waiting at the back of the hall shows as a row of small dark heads against the screen's glow. They sway gently in turn, so their shadows rock like a row of reeds."
+        },
+        {
+          "id": "whispering-heads-blur",
+          "title": "Whispering Heads Blur",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "depth", "noise"],
+          "controls": ["blur-amount", "whisper-density", "head-tilt"],
+          "cue": "Two heads lean close near the front, and their outlines blur into a single soft smudge on the cloth. The smudge breathes slowly as they whisper, stretching and shrinking with each pause."
+        },
+        {
+          "id": "front-seat-edge-shift",
+          "title": "Front Seat Edge Shift",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "lighting", "geometry"],
+          "controls": ["edge-sharpness", "seat-count", "light-spill"],
+          "cue": "The first row of seats throws a hard black edge of shadow along the floor of the lit screen whenever a spectator shifts. Each shift moves the edge a little, and the light spills over the backs of the seats."
+        },
+        {
+          "id": "shadow-latecomer-door-slit",
+          "title": "Shadow Latecomer Door Slit",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["shadows", "lighting", "motion"],
+          "controls": ["door-width", "slit-glow", "latecomer-count"],
+          "cue": "A late arrival opens the hall door and a slit of bright corridor light falls across the floor before the screen. Their silhouette steps through the gap and goes dark on the cloth as the door closes."
+        }
+      ]
+    },
+    {
+      "id": "smoke-through-the-beam",
+      "title": "Smoke Through the Beam",
+      "summary": "Lamp smoke, soot and haze drifting through the light cone between lamp and screen, thickening the beam and softening the figures' edges.",
+      "ideas": [
+        {
+          "id": "soot-smoke-thread-climb",
+          "title": "Soot Smoke Thread Climb",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "scattering"],
+          "controls": ["smoke-density", "thread-count", "rise-speed"],
+          "cue": "A thin thread of grey smoke climbs from the lamp chimney into the beam and curls where warm air meets cool. The thread spreads into a fine haze that lightly blurs every figure it crosses."
+        },
+        {
+          "id": "beam-haze-volume-cone",
+          "title": "Beam Haze Volume Cone",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "scattering"],
+          "controls": ["haze-density", "beam-width", "haze-tint"],
+          "cue": "The cone of lamp light between the lamp and the screen fills with a visible haze that is brighter near the flame and dimmer near the cloth. When a figure crosses the cone, its silhouette cuts through the haze with a sharp dark edge."
+        },
+        {
+          "id": "soot-film-glass-wipe",
+          "title": "Soot Film Glass Wipe",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["decals", "lighting", "texture"],
+          "controls": ["film-thickness", "wipe-speed", "soot-tint"],
+          "cue": "A film of black soot builds up on the inside of the lamp glass and dulls the flame's light. A thumb wipes a clear arc through it, and the glow spreads out brighter across the cloth."
+        },
+        {
+          "id": "smoke-ring-breath-puff",
+          "title": "Smoke Ring Breath Puff",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "displacement", "feedback"],
+          "controls": ["ring-size", "puff-force", "ring-decay"],
+          "cue": "A puff of breath from the lamp-tender sends a smoke ring curling up through the beam, rolling over itself as it rises. The ring stretches, thins and dissolves before it reaches the top of the screen."
+        },
+        {
+          "id": "ash-fleck-haze-drift",
+          "title": "Ash Fleck Haze Drift",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["fleck-count", "flicker-rate", "fleck-size"],
+          "cue": "Small red specks of ash ride up inside the haze and flicker in and out of the beam. Each fleck dims as it cools and is lost in the smoke above."
+        },
+        {
+          "id": "curling-smoke-draft-scroll",
+          "title": "Curling Smoke Draft Scroll",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "fields", "noise"],
+          "controls": ["curl-tightness", "draft-strength", "scroll-speed"],
+          "cue": "When a door opens, the smoke in the beam curls sideways in a slow scroll and bends the light on the screen. The scroll bends the shadows of nearby figures with it and settles when the draft fades."
+        },
+        {
+          "id": "haze-thinning-clear-beam",
+          "title": "Haze Thinning Clear Beam",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fields", "lighting", "color"],
+          "controls": ["clear-speed", "haze-start", "residual-tint"],
+          "cue": "The haze in the beam thins over about a minute until the cone is almost clear and the lamp shines straight through. The screen gains crisp edges and a cooler tint as the last of the smoke drains out through the roof vent."
+        },
+        {
+          "id": "lamp-fog-sheet-layers",
+          "title": "Lamp Fog Sheet Layers",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "depth", "scattering"],
+          "controls": ["fog-layers", "layer-drift", "fog-opacity"],
+          "cue": "Heavy hall air hangs in a low sheet just above the audience's heads and catches the beam from the lamp. The sheet drifts in slow layers, each lit at a different depth, so the figures on the screen look as if they stand behind it."
+        }
+      ]
+    },
+    {
+      "id": "lamp-rail-and-distance",
+      "title": "Lamp Rail and Distance",
+      "summary": "The lamp wheeled along its rail toward or away from the screen, changing the size of every figure and the width of the cone of light.",
+      "ideas": [
+        {
+          "id": "rail-carriage-roll-toward",
+          "title": "Rail Carriage Roll Toward",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "shadows", "geometry"],
+          "controls": ["roll-speed", "rail-length", "carriage-glow"],
+          "cue": "A lamp carriage rolls along a brass rail toward the screen, and the lamp's light grows brighter across the cloth. Each figure swells toward the viewer as the lamp moves closer and shrinks again when it rolls back."
+        },
+        {
+          "id": "figure-scale-by-lamp-distance",
+          "title": "Figure Scale by Lamp Distance",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["depth", "geometry", "shadows"],
+          "controls": ["scale-range", "distance-step", "edge-softness"],
+          "cue": "As the lamp moves nearer the screen, a paper figure grows until its outline fills the frame. Pulled back, the same figure shrinks to a small dark shape in the middle of a wide empty cloth."
+        },
+        {
+          "id": "beam-cone-widen-spill",
+          "title": "Beam Cone Widen Spill",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "volumes", "geometry"],
+          "controls": ["cone-angle", "beam-edge", "spill-glow"],
+          "cue": "Lamp light spreads out in a cone from the flame, and its edge sharpens or softens with distance. A wider cone lights more of the cloth, while a narrow one leaves the figures sitting in a pool of light."
+        },
+        {
+          "id": "rail-track-scratch-glint",
+          "title": "Rail Track Scratch Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["texture", "lighting", "depth"],
+          "controls": ["scratch-depth", "track-glint", "scratch-count"],
+          "cue": "Fine scratches along the brass rail catch the lamp's glow and form a long bright line that shifts as the carriage rolls. Each scratch flickers and goes dark as it passes under the wheels."
+        },
+        {
+          "id": "distance-depth-layer-split",
+          "title": "Distance Depth Layer Split",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["depth", "compositing", "masking"],
+          "controls": ["layer-gap", "layer-count", "parallax-shift"],
+          "cue": "Two cut figures in different layers slide apart as the lamp moves, because the nearer one grows faster than the farther one. The gap between their outlines opens into a clear band of screen where they seem to step away from each other."
+        },
+        {
+          "id": "carriage-wheel-lock-click",
+          "title": "Carriage Wheel Lock Click",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion", "time"],
+          "controls": ["lock-click", "stop-speed", "wheel-tilt"],
+          "cue": "A wheel on the carriage is pressed down with a foot and locks the lamp in place with a sharp click. The beam holds its position on the screen, and the figures stop moving toward or away from the viewer."
+        },
+        {
+          "id": "shadow-stretch-low-rail-edge",
+          "title": "Shadow Stretch Low Rail Edge",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "distortion", "depth"],
+          "controls": ["stretch-amount", "edge-angle", "cycle-length"],
+          "cue": "When the lamp sits low at the end of the rail, every figure's shadow stretches far to one side of the screen. The stretch shortens and lengthens in a slow loop as the carriage rocks on its wheels."
+        },
+        {
+          "id": "rail-wheel-grit-dust",
+          "title": "Rail Wheel Grit Dust",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["dust-count", "wheel-wear", "dust-drop"],
+          "cue": "Grit under the carriage wheels lifts as small pale specks that drift up into the lamp's glow. The specks fall back to the rail in a steady rain and sparkle as they land."
+        }
+      ]
+    },
+    {
+      "id": "rehearsal-alone-at-night",
+      "title": "Rehearsal Alone at Night",
+      "summary": "One operator in an empty hall, lamp lit, working a single figure against the bare screen again and again until a movement is right.",
+      "ideas": [
+        {
+          "id": "empty-hall-single-lamp-pool",
+          "title": "Empty Hall Single Lamp Pool",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["hall-dark", "lamp-warmth", "pool-radius"],
+          "cue": "In an empty hall one lamp lights a small round pool on the bare screen, and the rest of the hall falls away into black. The pool's edge is soft and warm, and the dark seats beyond it hold no movement at all."
+        },
+        {
+          "id": "repeat-pass-ghost-trail",
+          "title": "Repeat Pass Ghost Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "time", "feedback"],
+          "controls": ["trail-length", "pass-count", "fade-rate"],
+          "cue": "A figure is walked across the screen again and again, and each pass leaves a fading trail of its outline behind. The trails gather into a faint ghost stack that thins out as the operator starts again."
+        },
+        {
+          "id": "chalk-arm-stop-mark",
+          "title": "Chalk Arm Stop Mark",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "geometry", "data"],
+          "controls": ["mark-count", "chalk-line-width", "mark-fade"],
+          "cue": "A chalk line on the screen's frame marks where a figure's arm should stop, and it is wiped and drawn again after each try. The white marks pile up at the edge and show how far each attempt got."
+        },
+        {
+          "id": "stopwatch-move-pulse",
+          "title": "Stopwatch Move Pulse",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["time", "typography", "color"],
+          "controls": ["beat-rate", "pulse-size", "count-tint"],
+          "cue": "A small stopwatch dial beside the screen ticks round, and a faint pulse of warm light beats with each second. The pulse fades as the dial returns to zero and starts again, marking the length of the move."
+        },
+        {
+          "id": "operator-mirror-practice",
+          "title": "Operator Mirror Practice",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["reflection", "shadows", "compositing"],
+          "controls": ["mirror-tilt", "shadow-offset", "practice-speed"],
+          "cue": "A tall mirror set beside the screen shows the operator's hands and the figure's shadow at the same time. When the hands drift out of line, the mirror image shifts and the operator corrects with a small twitch of the wrist."
+        },
+        {
+          "id": "figure-drop-hook-tension",
+          "title": "Figure Drop Hook Tension",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["shadows", "animation", "motion"],
+          "controls": ["drop-drag", "tension-level", "fall-length"],
+          "cue": "A figure is dropped from its stick to the cloth and catches on a hidden hook. The fall is slowed by a faint drag, so the figure lands in a tight, clean stop before the operator tries again."
+        },
+        {
+          "id": "night-cloth-wipe-streak",
+          "title": "Night Cloth Wipe Streak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "lighting", "depth"],
+          "controls": ["cloth-dust", "wipe-speed", "cloth-sheen"],
+          "cue": "The operator wipes the screen with a soft cloth to clear the dust of the day, and the lit surface is clean and even again. Streaks left by the wipe catch the lamp's glow for a few seconds before they fade."
+        },
+        {
+          "id": "last-run-lamp-dim-down",
+          "title": "Last Run Lamp Dim Down",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time", "color"],
+          "controls": ["dim-speed", "warm-tint", "last-run-count"],
+          "cue": "After the last run, the lamp is turned down a notch at a time and the pool of light shrinks toward the figure's centre. The screen cools from yellow to grey until the rehearsal ends in darkness."
+        }
+      ]
+    },
+    {
+      "id": "imagined-screen-beasts",
+      "title": "Imagined Screen Beasts",
+      "summary": "Invented creatures, drawn in cut paper or smoke, that move across the lit cloth and are not tied to any sacred figure or tale.",
+      "ideas": [
+        {
+          "id": "lamp-moth-wing-flutter",
+          "title": "Lamp Moth Wing Flutter",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "shadows", "motion"],
+          "controls": ["wing-flap", "moth-count", "flutter-speed"],
+          "cue": "A cut-paper moth flutters around the lamp's glow, and its wings beat in quick pairs against the cloth. Its shadow flickers over the screen as the wings close and opens into a wide dark shape when they fan out."
+        },
+        {
+          "id": "smoke-stag-antler-column",
+          "title": "Smoke Stag Antler Column",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["fluids", "displacement", "lighting"],
+          "controls": ["antler-branch", "smoke-stiffness", "antler-fade"],
+          "cue": "A thin column of lamp smoke bends itself into a pair of branched antlers that hang over the screen. The antlers hold their shape for a beat, then lose their tines one by one and blur back into haze."
+        },
+        {
+          "id": "paper-snake-river-glide",
+          "title": "Paper Snake River Glide",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["ribbons", "shadows", "motion"],
+          "controls": ["snake-length", "body-segments", "glide-speed"],
+          "cue": "A long cut-paper snake glides across the screen from one edge, its segments sliding over each other with a soft shush. Its shadow winds in a slow curve behind it, and the tail vanishes off the far side."
+        },
+        {
+          "id": "soot-bird-chimney-climb",
+          "title": "Soot Bird Chimney Climb",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "shadows", "scattering"],
+          "controls": ["wingspan", "soot-trail", "lift-speed"],
+          "cue": "A dark bird made of soot rises from the lamp chimney and opens its wings across the beam. Soot falls from its feathers in a faint dust as it climbs toward the top of the screen and breaks apart in the air."
+        },
+        {
+          "id": "paper-fish-light-bend",
+          "title": "Paper Fish Light Bend",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["refraction", "displacement", "lighting"],
+          "controls": ["ripple-scale", "fish-gap", "glow-tint"],
+          "cue": "A paper fish swims through the lit cloth and bends the glow around its body, as light bends through water. The bend follows the fish's motion and tapers into a faint wake of dimmer light behind its tail."
+        },
+        {
+          "id": "pinprick-lizard-hide-crawl",
+          "title": "Pinprick Lizard Hide Crawl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["shadows", "geometry", "masking"],
+          "controls": ["limb-count", "scale-pattern", "tail-swish"],
+          "cue": "A cut lizard figure crawls up the screen, with each limb marked by a row of pinprick holes that show as bright points in the light. Its tail swishes once at the top, and the figure slides off the frame in a single curl."
+        },
+        {
+          "id": "cloud-beast-many-heads",
+          "title": "Cloud Beast Many Heads",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "depth"],
+          "controls": ["head-count", "cloud-drift", "head-size"],
+          "cue": "A tall cloud creature rises from the smoke with several soft heads that turn toward one another. The heads slowly drift apart, then fold back into a single mass as the smoke thins."
+        },
+        {
+          "id": "paper-crane-fold-flight",
+          "title": "Paper Crane Fold Flight",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion", "shadows"],
+          "controls": ["fold-count", "wing-span", "glide-curve"],
+          "cue": "A folded paper crane unfolds itself in mid-air across the screen, and its wings open with a sharp crease. The crane glides in a long arc and lands on the lower edge, leaving a neat dark outline on the cloth."
+        }
+      ]
+    }
+  ]
+}

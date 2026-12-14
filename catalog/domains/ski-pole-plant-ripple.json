@@ -1,0 +1,1095 @@
+{
+  "id": "ski-pole-plant-ripple",
+  "title": "Ski Pole Plant Ripple",
+  "summary": "Each ski pole planting pushes into snow and leaves a tip hole, rings, puffs and a rhythm that effects can show from the first touch to the quiet snowfield afterwards.",
+  "families": [
+    {
+      "id": "pole-tip-plants",
+      "title": "Pole Tip Plants",
+      "summary": "The instant a carbide or tungsten tip meets snow, sinks through it and leaves a clean hole behind.",
+      "ideas": [
+        {
+          "id": "carbide-tip-first-bite",
+          "title": "Carbide Tip First Bite",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "tip-spray-count",
+            "bite-depth",
+            "flash-warmth"
+          ],
+          "cue": "A carbide tip strikes firm granular snow at a shallow angle and throws a small fan of crystals outward. The fan falls back within a fraction of a second, leaving a clean dark hole with a sharp rim."
+        },
+        {
+          "id": "tungsten-tip-sink-column",
+          "title": "Tungsten Tip Sink Column",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "volumes",
+            "fields"
+          ],
+          "controls": [
+            "sink-speed",
+            "column-width",
+            "settle-depth"
+          ],
+          "cue": "The pole tip pushes down through a soft snow layer and leaves a narrowing column of compacted white behind it. The column settles over a few seconds, its walls slumping slightly inward until the hole is a smooth funnel."
+        },
+        {
+          "id": "pole-plant-snow-dimple",
+          "title": "Pole Plant Snow Dimple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "depth",
+            "displacement"
+          ],
+          "controls": [
+            "dimple-size",
+            "rebound-rate"
+          ],
+          "cue": "Snow under the pole tip bows downward in a soft dimple, its surface crumbling at the lip. A thin ridge of displaced snow rises around the edge and then slumps back down."
+        },
+        {
+          "id": "planted-tip-wobble",
+          "title": "Planted Tip Wobble",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "displacement",
+            "motion"
+          ],
+          "controls": [
+            "wobble-amplitude",
+            "damping-rate"
+          ],
+          "cue": "A planted pole keeps a faint wobble after the push, its shaft swinging a few degrees around the tip. The swing dies away over a couple of seconds as the snow locks the shaft in place."
+        },
+        {
+          "id": "carbide-tip-sparks-on-ice",
+          "title": "Carbide Tip Sparks on Ice",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "spark-count",
+            "ice-hardness",
+            "spark-life"
+          ],
+          "cue": "The carbide tip grazes a hard icy patch and throws a short string of bright orange sparks. The sparks cool from white to red and fall away within half a second."
+        },
+        {
+          "id": "pole-tip-grip-ring",
+          "title": "Pole Tip Grip Ring",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": [
+            "geometry",
+            "color"
+          ],
+          "controls": [
+            "ring-width",
+            "tint-shift"
+          ],
+          "cue": "A plastic basket spins around the shaft just above the tip, tracing a flat disc in the air. The disc flattens into a thin line as it reaches the snow and then fades away."
+        },
+        {
+          "id": "dimpled-tip-echo",
+          "title": "Dimpled Tip Echo",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": [
+            "sdf",
+            "lighting"
+          ],
+          "controls": [
+            "echo-glow",
+            "echo-gap",
+            "echo-decay"
+          ],
+          "cue": "Each planting leaves a dimple that glows faintly for a moment, as if the snow remembers the shape of the tip. The dimples repeat in a line down the track, each one fading a little slower than the last."
+        },
+        {
+          "id": "snow-cone-tip-hollow",
+          "title": "Snow Cone Tip Hollow",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": [
+            "volumes",
+            "shadows"
+          ],
+          "controls": [
+            "hollow-depth",
+            "cone-taper"
+          ],
+          "cue": "The hollow left by a tip is shaped like a tiny cone, with a smooth taper from rim to point. Its shadow shrinks as the sun climbs and the hollow fills with light."
+        }
+      ]
+    },
+    {
+      "id": "snow-ring-ripples",
+      "title": "Snow Ring Ripples",
+      "summary": "Rings that spread outward from each plant across the powder, the crust and the slope below.",
+      "ideas": [
+        {
+          "id": "concentric-powder-rings",
+          "title": "Concentric Powder Rings",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "fields",
+            "displacement"
+          ],
+          "controls": [
+            "ring-count",
+            "ring-speed",
+            "ring-fade"
+          ],
+          "cue": "A plant sends out concentric rings of loose powder across a flat patch of snow. Each ring travels a little farther than the last and thins to nothing at its edge."
+        },
+        {
+          "id": "hardpack-ripple-shelf",
+          "title": "Hardpack Ripple Shelf",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": [
+            "distortion",
+            "lighting"
+          ],
+          "controls": [
+            "crest-height",
+            "shadow-depth"
+          ],
+          "cue": "A ridge of packed snow lifts as a wave passes through the hardpack beneath a trail. Low sun catches the crest and throws a thin shadow that slides across the surface until the wave flattens."
+        },
+        {
+          "id": "snow-ring-under-glare",
+          "title": "Snow Ring Under Glare",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "refraction",
+            "lighting"
+          ],
+          "controls": [
+            "glare-strength",
+            "ring-tint"
+          ],
+          "cue": "Light bends through the fringe of a fresh snow ring and throws a faint rainbow edge onto the crust. The edge shifts colour slowly as the ring spreads, and then the glare fades into plain white."
+        },
+        {
+          "id": "ring-breaking-on-crust",
+          "title": "Ring Breaking on Crust",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "fracture",
+            "particles"
+          ],
+          "controls": [
+            "crack-count",
+            "crack-speed",
+            "chip-size"
+          ],
+          "cue": "A snow ring reaches a thin crust and fine cracks race outward from the impact in a spider-web pattern. Small chips of crust lift from the cracks and settle back down onto the surface."
+        },
+        {
+          "id": "valley-ring-echo",
+          "title": "Valley Ring Echo",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": [
+            "audio",
+            "fields"
+          ],
+          "controls": [
+            "echo-count",
+            "echo-decay"
+          ],
+          "cue": "A dull thump from a planted pole sends a ring of visible vibration across the snow, and a faint echo returns from the far slope as a softer ring. Each echo is smaller and arrives later, until the surface is calm again."
+        },
+        {
+          "id": "ring-bloom-frost-feathers",
+          "title": "Ring Bloom Frost Feathers",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": [
+            "color",
+            "growth"
+          ],
+          "controls": [
+            "bloom-hue",
+            "ring-growth"
+          ],
+          "cue": "Frost forms in a ring around the plant hole and grows outward in fine feathers. The feathers take on a cool blue tint and stop growing when they meet the next ring."
+        },
+        {
+          "id": "ring-stitch-seams",
+          "title": "Ring Stitch Seams",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": [
+            "masking",
+            "compositing"
+          ],
+          "controls": [
+            "stitch-gap",
+            "mask-width"
+          ],
+          "cue": "Rings from a line of planted poles overlap each other across the snow. Where two rings meet they blend into one bright seam, and the seam holds for a moment before it dissolves."
+        },
+        {
+          "id": "dissolving-ring-wake",
+          "title": "Dissolving Ring Wake",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": [
+            "particles",
+            "trails"
+          ],
+          "controls": [
+            "wake-length",
+            "drift-rate",
+            "flake-count"
+          ],
+          "cue": "A ring of snow dust hangs for a moment after the plant, then drifts sideways in the breeze. Its trail stretches downhill and breaks into loose flakes that settle on the snow."
+        }
+      ]
+    },
+    {
+      "id": "basket-powder-puffs",
+      "title": "Basket and Powder Puffs",
+      "summary": "The plastic baskets near each tip, and the soft clouds of powder they throw up when they touch the snow.",
+      "ideas": [
+        {
+          "id": "basket-powder-puff-burst",
+          "title": "Basket Powder Puff Burst",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "particles",
+            "depth"
+          ],
+          "controls": [
+            "puff-volume",
+            "puff-speed",
+            "puff-lift"
+          ],
+          "cue": "The plastic basket hits the snow and a soft puff of powder bursts out and up. The puff spreads into a loose cloud, loses its edges and drifts off before it settles."
+        },
+        {
+          "id": "basket-snow-collar",
+          "title": "Basket Snow Collar",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": [
+            "depth",
+            "masking"
+          ],
+          "controls": [
+            "collar-thickness",
+            "collar-sag"
+          ],
+          "cue": "A thin collar of wet snow clings to the rim of the basket as the pole is pulled out. The collar sags slowly and drips a few crystals onto the boot before it slides off."
+        },
+        {
+          "id": "powder-puff-pole-trail",
+          "title": "Powder Puff Pole Trail",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": [
+            "trails",
+            "particles"
+          ],
+          "controls": [
+            "trail-length",
+            "puff-rate"
+          ],
+          "cue": "Each pole plant lifts a puff of powder that trails behind the arm on its way forward. The trail follows the arm's swing and dissolves in the air a moment after each puff."
+        },
+        {
+          "id": "carbide-basket-spin-dust",
+          "title": "Carbide Basket Spin Dust",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "motion",
+            "particles"
+          ],
+          "controls": [
+            "spin-rate",
+            "dust-count"
+          ],
+          "cue": "The basket spins fast as the pole swings clear, flinging a fan of fine dust off its outer ring. The dust hangs in a bright halo that fades over about a second."
+        },
+        {
+          "id": "basket-under-fresh-fall",
+          "title": "Basket Under Fresh Fall",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "flake-rate",
+            "basket-glow"
+          ],
+          "cue": "Snow falls onto a row of planted baskets, each one catching a few flakes on its ring. A faint blue light moves along the rings as the flakes land, and the rings go dark again after each flake."
+        },
+        {
+          "id": "powder-puff-glitter-veil",
+          "title": "Powder Puff Glitter Veil",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": [
+            "color",
+            "sdf"
+          ],
+          "controls": [
+            "glitter-count",
+            "veil-hue"
+          ],
+          "cue": "The powder cloud from a plant turns into a sheet of pale glitter in a designed palette of white and icy blue. The glitter thins into a veil that reveals the shape of the basket behind it."
+        },
+        {
+          "id": "puff-collapse-disk",
+          "title": "Puff Collapse Disk",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": [
+            "texture",
+            "displacement"
+          ],
+          "controls": [
+            "collapse-speed",
+            "puff-density"
+          ],
+          "cue": "A powder puff collapses back into a flat disk on the snow, its texture smoothing as it settles. The disk ends as a faint spot that slowly blends into the surrounding surface."
+        },
+        {
+          "id": "basket-dew-beads",
+          "title": "Basket Dew Beads",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": [
+            "fluids",
+            "color"
+          ],
+          "controls": [
+            "bead-count",
+            "bead-slide"
+          ],
+          "cue": "Tiny droplets of melt cling to the inner ring of a basket and slide down the wire in slow beads. Each bead catches the light for a moment before it drips into the snow."
+        }
+      ]
+    },
+    {
+      "id": "poling-rhythm-pulses",
+      "title": "Poling Rhythm Pulses",
+      "summary": "The steady beat of double poling, shown as pulses, arcs, grids and shadows that follow each stride.",
+      "ideas": [
+        {
+          "id": "double-pole-cadence-pulse",
+          "title": "Double Pole Cadence Pulse",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": [
+            "time",
+            "lighting"
+          ],
+          "controls": [
+            "pulse-beat",
+            "pulse-brightness"
+          ],
+          "cue": "Each arm swing flashes a soft pulse along the poles, one after the other in a steady double beat. The pulses dim and brighten with the speed of the skier's rhythm."
+        },
+        {
+          "id": "poling-arm-arc-ribbon",
+          "title": "Poling Arm Arc Ribbon",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": [
+            "ribbons",
+            "motion"
+          ],
+          "controls": [
+            "arc-width",
+            "arc-life"
+          ],
+          "cue": "A thin ribbon follows the tip of each pole during the forward arc, leaving a bright curve that fades as the arm returns. The curves stack into a loose wave of ribbons over the course of a run."
+        },
+        {
+          "id": "planting-tempo-grid-dots",
+          "title": "Planting Tempo Grid Dots",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": [
+            "geometry",
+            "data"
+          ],
+          "controls": [
+            "grid-spacing",
+            "tempo-beat"
+          ],
+          "cue": "A grid of dots marks each planting point along the course, and a bright marker travels across the dots at the tempo of the stride. Each dot lights when the marker reaches it and then dims back to an outline."
+        },
+        {
+          "id": "stride-metronome-glow",
+          "title": "Stride Metronome Glow",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "time"
+          ],
+          "controls": [
+            "beat-rate",
+            "glow-width"
+          ],
+          "cue": "A soft glow beats in the corner of the screen at the rhythm of the poling. Each beat rises quickly and falls back slowly, as if the air itself keeps time."
+        },
+        {
+          "id": "poling-sine-shadow",
+          "title": "Poling Sine Shadow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": [
+            "shadows",
+            "animation"
+          ],
+          "controls": [
+            "shadow-amplitude",
+            "sway-period"
+          ],
+          "cue": "Sunlight through the trees throws a shadow of the swinging pole across the snow in a slow sine curve. The shadow swings left and right with each stride and keeps its shape even as the sun moves."
+        },
+        {
+          "id": "pole-tempo-lift-shimmer",
+          "title": "Pole Tempo Lift Shimmer",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": [
+            "fields",
+            "depth"
+          ],
+          "controls": [
+            "lift-strength",
+            "tempo-threshold"
+          ],
+          "cue": "The arm's push lifts a little warmth into the air above the grip, shown as a soft shimmer. When the tempo speeds up, the shimmer rises higher and thickens into a faint haze."
+        },
+        {
+          "id": "sweeping-pole-noise-band",
+          "title": "Sweeping Pole Noise Band",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": [
+            "noise",
+            "post"
+          ],
+          "controls": [
+            "band-width",
+            "noise-grain"
+          ],
+          "cue": "A band of gentle noise sweeps across the screen whenever a pole plants, grainy at its edge and smooth in the middle. The band fades out over the next few strides."
+        },
+        {
+          "id": "pole-cadence-silhouette",
+          "title": "Pole Cadence Silhouette",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": [
+            "masking",
+            "lighting"
+          ],
+          "controls": [
+            "silhouette-edge",
+            "beat-rate"
+          ],
+          "cue": "A dark figure poles along a lit slope and each plant brightens a narrow rim along the arm and shaft. The rim pulses in time with the strides and fades to a thin line between them."
+        }
+      ]
+    },
+    {
+      "id": "pole-materials-and-grips",
+      "title": "Pole Materials and Grips",
+      "summary": "The shaft, grip, strap, ferrule and tip of the pole, each giving its own small flash, flex or wear when it meets the snow.",
+      "ideas": [
+        {
+          "id": "cork-grip-plant-wear",
+          "title": "Cork Grip Plant Wear",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": [
+            "texture",
+            "color"
+          ],
+          "controls": [
+            "grip-wear",
+            "wear-speed"
+          ],
+          "cue": "The cork grip darkens and shows fine scratches each time the hand presses it during planting. The scratches grow over a season until the grip looks worn smooth."
+        },
+        {
+          "id": "carbon-shaft-flex-shimmer",
+          "title": "Carbon Shaft Flex Shimmer",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "displacement",
+            "refraction"
+          ],
+          "controls": [
+            "flex-depth",
+            "shimmer-speed"
+          ],
+          "cue": "A carbon shaft bends in a clean arc when it hits the snow, and a faint shimmer runs along the curve. The shimmer rolls back toward the tip as the shaft straightens."
+        },
+        {
+          "id": "aluminium-shaft-ding-glint",
+          "title": "Aluminium Shaft Ding Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "lighting",
+            "particles"
+          ],
+          "controls": [
+            "glint-size",
+            "ding-spark"
+          ],
+          "cue": "An aluminium shaft strikes a hidden stone under the snow and gives a bright metallic glint along its length. A few tiny flecks of paint lift off and spin away from the dent."
+        },
+        {
+          "id": "wrist-strap-swing-loop",
+          "title": "Wrist Strap Swing Loop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "motion",
+            "trails"
+          ],
+          "controls": [
+            "loop-radius",
+            "swing-speed"
+          ],
+          "cue": "A wrist strap swings in a loop around the grip, drawing a thin looping trail in the air. The trail fades after each loop, and the loop tightens as the pole slows."
+        },
+        {
+          "id": "ferrule-chime-rings",
+          "title": "Ferrule Chime Rings",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "audio",
+            "lighting"
+          ],
+          "controls": [
+            "chime-pitch",
+            "ring-count"
+          ],
+          "cue": "The ferrule at the bottom of the pole gives a bright chime when it touches a hard crust. Three rings of pale light spread from the chime point, each one smaller than the last."
+        },
+        {
+          "id": "basket-tension-coil-snap",
+          "title": "Basket Tension Coil Snap",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "geometry",
+            "motion"
+          ],
+          "controls": [
+            "coil-count",
+            "snap-speed"
+          ],
+          "cue": "A coiled wire inside the basket tightens and then releases with a quick snap. The coil springs outward in a flash of silver lines that fold back into a neat ring."
+        },
+        {
+          "id": "tungsten-tip-flake-wear",
+          "title": "Tungsten Tip Flake Wear",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": [
+            "particles",
+            "color"
+          ],
+          "controls": [
+            "wear-count",
+            "tip-glow"
+          ],
+          "cue": "The tungsten tip scrapes a patch of old ice and sheds tiny gray flakes that catch the light. The tip cools to a dull gray as the flakes drop away."
+        },
+        {
+          "id": "tether-cord-bounce",
+          "title": "Tether Cord Bounce",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": [
+            "motion",
+            "displacement"
+          ],
+          "controls": [
+            "bounce-height",
+            "cord-stiffness"
+          ],
+          "cue": "A wrist cord bounces back after the pole plants, its end swinging up and down in an uneven rhythm. The bounce shrinks with each swing until the cord hangs still beside the hand."
+        }
+      ]
+    },
+    {
+      "id": "crust-and-snow-surface",
+      "title": "Crust and Snow Surface",
+      "summary": "What each plant does to the snow itself: the crust it breaks, the gloss it leaves, the layers it cuts through and the frost it grows.",
+      "ideas": [
+        {
+          "id": "crust-plant-stamp",
+          "title": "Crust Plant Stamp",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "displacement",
+            "fracture"
+          ],
+          "controls": [
+            "stamp-depth",
+            "crack-spread"
+          ],
+          "cue": "A tip punches through a thin wind crust and leaves a clean round stamp, its edge flaking away in small plates. The plates tilt up and then fall back into the hole."
+        },
+        {
+          "id": "hardpack-wind-glaze",
+          "title": "Hardpack Wind Glaze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": [
+            "lighting",
+            "refraction"
+          ],
+          "controls": [
+            "glaze-sheen",
+            "glaze-spread"
+          ],
+          "cue": "A patch of wind-packed snow shines under low light as each plant polishes the surface with a faint gloss. The gloss spreads outward and dulls as the sun moves across the slope."
+        },
+        {
+          "id": "slush-melt-pool",
+          "title": "Slush Melt Pool",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": [
+            "fluids",
+            "color"
+          ],
+          "controls": [
+            "slush-warmth",
+            "melt-speed"
+          ],
+          "cue": "Wet spring snow around each planted tip softens into a small pool of gray slush. The pool slowly melts outward and turns clear as the water sinks into the snow."
+        },
+        {
+          "id": "rime-spikes-under-powder",
+          "title": "Rime Spikes Under Powder",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": [
+            "texture",
+            "sdf"
+          ],
+          "controls": [
+            "rime-spikes",
+            "spike-length"
+          ],
+          "cue": "Frost grows into small spikes on the lip of each plant hole, like tiny white teeth. The spikes sway a little each time a new pole lands beside them."
+        },
+        {
+          "id": "snowpack-layer-cutaway",
+          "title": "Snowpack Layer Cutaway",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": [
+            "volumes",
+            "fields"
+          ],
+          "controls": [
+            "layer-count",
+            "reveal-depth"
+          ],
+          "cue": "A cut through the snow shows the pole's hole and the layers of snow beneath it, each layer a slightly different shade. The layers slide and settle as the hole widens, then close back over the walls."
+        },
+        {
+          "id": "ice-lens-split-flash",
+          "title": "Ice Lens Split Flash",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": [
+            "refraction",
+            "lighting"
+          ],
+          "controls": [
+            "lens-size",
+            "lens-clarity"
+          ],
+          "cue": "A thin lens of ice trapped in the snow catches the light as the pole breaks it open. The lens splits along a crack and gives a bright flash before the gap closes."
+        },
+        {
+          "id": "sun-crust-shimmer-loop",
+          "title": "Sun Crust Shimmer Loop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "shadows"
+          ],
+          "controls": [
+            "shimmer-count",
+            "crust-gain"
+          ],
+          "cue": "Sun on a crusted slope sets off small shimmers at each old plant mark. The shimmers come and go in a slow loop as the light shifts through the day."
+        },
+        {
+          "id": "deep-snow-sigh-cloud",
+          "title": "Deep Snow Sigh Cloud",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": [
+            "particles",
+            "noise"
+          ],
+          "controls": [
+            "sigh-breadth",
+            "cloud-count"
+          ],
+          "cue": "When the tip plunges deep into soft snow, the surface sighs out a slow pale cloud of fine crystals. The cloud spreads sideways and then sinks back into the snow below."
+        }
+      ]
+    },
+    {
+      "id": "dramatic-plant-moments",
+      "title": "Dramatic Plant Moments",
+      "summary": "The rare planting moments that stand out: a snapped shaft, a branch drop, a final plant of a race, and a sudden stop.",
+      "ideas": [
+        {
+          "id": "pole-snap-shock-ring",
+          "title": "Pole Snap Shock Ring",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": [
+            "fracture",
+            "particles"
+          ],
+          "controls": [
+            "snap-force",
+            "shard-count"
+          ],
+          "cue": "A pole snaps on a hidden root, and its shaft bursts into bright splinters that fly up and out. A single shock ring spreads from the break point and fades as the splinters land."
+        },
+        {
+          "id": "cornice-dust-plume",
+          "title": "Cornice Dust Plume",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": [
+            "particles",
+            "fields"
+          ],
+          "controls": [
+            "plume-height",
+            "plume-drift"
+          ],
+          "cue": "A pole plant near a snow cornice sends a plume of dust rolling off the edge. The plume tumbles down the slope and is carried sideways by the wind."
+        },
+        {
+          "id": "pole-thunder-snow-flash",
+          "title": "Pole Thunder Snow Flash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": [
+            "lighting",
+            "audio"
+          ],
+          "controls": [
+            "flash-count",
+            "boom-gain"
+          ],
+          "cue": "A dull boom sounds as the pole strikes a frozen layer, and the whole snowfield flashes once in cold white light. The flash dims to a faint shimmer that drifts down with the flakes."
+        },
+        {
+          "id": "last-plant-race-ring",
+          "title": "Last Plant Race Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "time",
+            "lighting"
+          ],
+          "controls": [
+            "slow-motion-factor",
+            "ring-finale"
+          ],
+          "cue": "The final pole plant of a race freezes the snow in a slow ring of white light. Time speeds up again as the ring spreads wide and fades out over the course."
+        },
+        {
+          "id": "branch-drop-snow-burst",
+          "title": "Branch Drop Snow Burst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": [
+            "particles",
+            "motion"
+          ],
+          "controls": [
+            "branch-drop",
+            "snow-puff"
+          ],
+          "cue": "A pole tip catches a low branch and knocks a load of snow off it in one heavy drop. The heap bursts apart in a cloud that settles over the planted hole."
+        },
+        {
+          "id": "frozen-tip-stillness",
+          "title": "Frozen Tip Stillness",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": [
+            "time",
+            "depth"
+          ],
+          "controls": [
+            "freeze-length",
+            "stillness"
+          ],
+          "cue": "The moment a tip touches snow goes still, with every flake hanging in the air around it. Then the flakes fall again and the tip sinks into the hole."
+        },
+        {
+          "id": "buried-tip-lantern-glow",
+          "title": "Buried Tip Lantern Glow",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": [
+            "lighting",
+            "masking"
+          ],
+          "controls": [
+            "glow-depth",
+            "buried-tint"
+          ],
+          "cue": "A buried pole tip gives a faint warm glow through the snow above it, as if it were a lantern under a sheet. The glow dims whenever the tip is lifted out."
+        },
+        {
+          "id": "sudden-stop-halo",
+          "title": "Sudden Stop Halo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "masking",
+            "lighting"
+          ],
+          "controls": [
+            "halo-width",
+            "stop-flash"
+          ],
+          "cue": "A pole planted too hard stops the skier with a sudden flash around its ring. The halo spreads in a flat band and then closes into a narrow line along the snow."
+        }
+      ]
+    },
+    {
+      "id": "quiet-snowfield-ambience",
+      "title": "Quiet Snowfield Ambience",
+      "summary": "The calm after the run: dusk shadows, filling holes, falling flakes and the hush that settles over the planted snow.",
+      "ideas": [
+        {
+          "id": "dusk-pole-rest-shadows",
+          "title": "Dusk Pole Rest Shadows",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": [
+            "shadows",
+            "lighting"
+          ],
+          "controls": [
+            "dusk-tint",
+            "shadow-length"
+          ],
+          "cue": "At dusk, a row of poles leans against the snow with long blue shadows stretching across the ground. The shadows lengthen slowly and merge into a single dark band as the light fades."
+        },
+        {
+          "id": "after-run-hole-fill",
+          "title": "After Run Hole Fill",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": [
+            "particles",
+            "fields"
+          ],
+          "controls": [
+            "flake-rate",
+            "settle-speed"
+          ],
+          "cue": "Fresh flakes drift down onto the planted holes after the last run and fill them with soft white. The holes soften and disappear as the snow thickens into a smooth sheet."
+        },
+        {
+          "id": "snowfall-basket-glints",
+          "title": "Snowfall Basket Glints",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": [
+            "particles",
+            "lighting"
+          ],
+          "controls": [
+            "flake-count",
+            "basket-glint"
+          ],
+          "cue": "Flakes settle onto the open rings of a pair of baskets and catch a faint glint each time one lands. The glint fades, and the next flake takes its place in a steady loop."
+        },
+        {
+          "id": "quiet-ring-fade",
+          "title": "Quiet Ring Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": [
+            "fields",
+            "depth"
+          ],
+          "controls": [
+            "ring-fade-rate",
+            "ring-count"
+          ],
+          "cue": "Old snow rings lie faint on the slope long after the skiers have gone, their edges blurred by wind. The rings soften one by one until only a gentle dip in the snow remains."
+        },
+        {
+          "id": "night-headlamp-pole-ring",
+          "title": "Night Headlamp Pole Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": [
+            "lighting",
+            "color"
+          ],
+          "controls": [
+            "lantern-hue",
+            "lantern-pulse"
+          ],
+          "cue": "A headlamp clipped to a pole casts a warm ring of light on the snow at night. The ring pulses softly and shrinks as the battery fades to a dim circle."
+        },
+        {
+          "id": "wind-over-plant-holes",
+          "title": "Wind Over Plant Holes",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": [
+            "fields",
+            "particles"
+          ],
+          "controls": [
+            "wind-gust",
+            "drift-amount"
+          ],
+          "cue": "A steady wind sweeps over a row of planted holes and carries fine powder across their rims. The powder spills into each hole in turn until the holes blur into a soft white field."
+        },
+        {
+          "id": "frost-ring-morning",
+          "title": "Frost Ring Morning",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": [
+            "color",
+            "growth"
+          ],
+          "controls": [
+            "frost-hue",
+            "frost-thickness"
+          ],
+          "cue": "Morning frost forms a crisp white ring around each pole hole overnight. The rings thicken and turn a pale gold as the sun rises above the slope."
+        },
+        {
+          "id": "last-track-hush",
+          "title": "Last Track Hush",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": [
+            "audio",
+            "fields"
+          ],
+          "controls": [
+            "hush-depth",
+            "hush-length"
+          ],
+          "cue": "The sound of the last plant fades into a hush across the empty snowfield. A faint ring of stillness spreads from the hole and slowly fills with the quiet hum of the wind."
+        }
+      ]
+    }
+  ]
+}

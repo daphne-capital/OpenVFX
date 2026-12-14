@@ -1,0 +1,703 @@
+{
+  "id": "defeat-screen-desaturate-fade",
+  "title": "Defeat Screen Desaturate Fade",
+  "summary": "Generic game-interface feedback in which colour drains to greyscale slowly along ink-smear edges, with matching HUD, frame, recovery, ambience and menu moments.",
+  "families": [
+    {
+      "id": "colour-drain-onset",
+      "title": "Colour Drain Onset",
+      "summary": "The first moments when colour begins to leave the screen, from a single hue slipping away to a whole palette thinning out.",
+      "ideas": [
+        {
+          "id": "desaturate-ink-bleed-start",
+          "title": "Desaturate Ink Bleed Start",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "fields"],
+          "controls": ["drain-rate", "start-hue", "bleed-spread"],
+          "cue": "The red of a defeat banner loses its saturation first, dulling from the edges inward the way ink soaks into wet paper. A thin grey front spreads across the frame over about two seconds and leaves the centre still coloured."
+        },
+        {
+          "id": "greyscale-hue-by-hue-sweep",
+          "title": "Greyscale Hue by Hue Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["hue-order", "hue-gap"],
+          "cue": "Each hue on the screen drains in a fixed order, so the warm reds go first, then the yellows, and the cool blues hold on longest. The gap between hues is short enough that the drain reads as one sweep across the palette."
+        },
+        {
+          "id": "sunlit-print-desaturate-fade",
+          "title": "Sunlit Print Desaturate Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["fade-depth", "print-grain"],
+          "cue": "A photograph left in a sunny window loses its colour slowly, the reds going pale pink and the greens turning into dull grey. The image keeps its shape while the tint settles out over the length of a long defeat screen."
+        },
+        {
+          "id": "dye-leach-defeat-banner",
+          "title": "Dye Leach Defeat Banner",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "texture"],
+          "controls": ["leach-rate", "dye-tint"],
+          "cue": "Dye washes out of a cloth banner as if soaked in clean water, leaving pale stains that thin towards grey. The fabric texture stays sharp while the colour runs off in slow streaks down the fibres."
+        },
+        {
+          "id": "last-saturated-spot-greyscale",
+          "title": "Last Saturated Spot Greyscale",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "lighting"],
+          "controls": ["spot-size", "spot-hold"],
+          "cue": "One small saturated spot, the glow of a dropped lantern, holds its colour after everything else has gone grey. The spot shrinks to a single point and then goes out, leaving the whole screen in greyscale."
+        },
+        {
+          "id": "breathing-colour-drain-defeat",
+          "title": "Breathing Colour Drain Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["breath-count", "drain-depth"],
+          "cue": "The screen breathes in and out, and each inhale pulls a little more colour away so the greyscale creeps forward in soft steps. Each exhale holds for a moment before the next pull begins."
+        },
+        {
+          "id": "pale-fringe-rising-defeat",
+          "title": "Pale Fringe Rising Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "distortion"],
+          "controls": ["fringe-height", "fringe-softness"],
+          "cue": "A pale grey fringe creeps up from the bottom edge of the screen like the shadow of a slow tide line. Colour drains from each row as the fringe passes, and the row keeps its grey afterwards."
+        },
+        {
+          "id": "half-screen-drain-split",
+          "title": "Half Screen Drain Split",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "masking"],
+          "controls": ["split-position", "split-hold"],
+          "cue": "The screen splits down the middle and only one half drains to grey, while the other keeps its colour for a beat. The split line then sweeps across the frame and the drained half takes over the whole picture."
+        }
+      ]
+    },
+    {
+      "id": "ink-smear-edges",
+      "title": "Ink Smear Edges",
+      "summary": "The ragged border between coloured and grey pixels, drawn as ink smears, brush drags, bloom rims and feathered strokes.",
+      "ideas": [
+        {
+          "id": "ink-smear-border-wobble",
+          "title": "Ink Smear Border Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["distortion", "color"],
+          "controls": ["smear-wobble", "edge-width"],
+          "cue": "A ragged band of ink smear runs along the border between coloured and grey pixels. The band wobbles slowly, pushing a little ink into the colour side with each pass."
+        },
+        {
+          "id": "brush-drag-ink-smear-greyscale",
+          "title": "Brush Drag Ink Smear Greyscale",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["distortion", "trails"],
+          "controls": ["drag-length", "smear-blur"],
+          "cue": "A dry brush of ink drags across the frame from the left, smudging colour into grey as it passes. The smear trails behind it in a soft tail, and the drag ends at the right edge where the colour is fully gone."
+        },
+        {
+          "id": "watercolour-rim-defeat-drain",
+          "title": "Watercolour Rim Defeat Drain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "color"],
+          "controls": ["bloom-spread", "edge-darkness"],
+          "cue": "Water spreads a pale stain into the colour and leaves a darker rim at its edge, the way watercolour dries on paper. The rim slowly eats inward until the frame reads as grey paper with a dark ring."
+        },
+        {
+          "id": "thumbprint-smear-desaturate-edge",
+          "title": "Thumbprint Smear Desaturate Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["noise", "distortion"],
+          "controls": ["print-ridge", "smudge-drag"],
+          "cue": "A grey thumbprint pattern pushes outward across the coloured screen, smearing colour along its ridges. Where the ridges meet the colour, the edge breaks into fine grey threads that shrink back."
+        },
+        {
+          "id": "feathered-ink-greyscale-edge",
+          "title": "Feathered Ink Greyscale Edge",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["distortion", "noise"],
+          "controls": ["feather-count", "feather-length"],
+          "cue": "Fine feathers of black ink fan out from the edge of the screen and push grey into the colour. Each feather stops at a random length, so the boundary looks torn rather than neat."
+        },
+        {
+          "id": "sumi-stroke-greyscale-smear",
+          "title": "Sumi Stroke Greyscale Smear",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["distortion", "texture"],
+          "controls": ["stroke-width", "ink-dryness"],
+          "cue": "A single stroke of sumi ink sweeps across the screen, its edge dry and broken where the brush ran short of ink. Behind the stroke the colour is gone and the paper reads as flat grey."
+        },
+        {
+          "id": "pointer-smear-restore-trail",
+          "title": "Pointer Smear Defeat Restore Trail",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["distortion", "masking"],
+          "controls": ["cursor-radius", "smear-reach"],
+          "cue": "Where a pointer passes over the desaturated area, the ink smear is pushed aside and colour flickers back in a thin trail. The trail fades within half a second and the grey closes again behind it."
+        },
+        {
+          "id": "corner-pool-ink-smear-defeat",
+          "title": "Corner Pool Ink Smear Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["fluids", "depth"],
+          "controls": ["pool-depth", "corner-pull"],
+          "cue": "Ink gathers in the lower corners of the screen and pools there like spilled black water. The pool slowly rises and pulls the grey inward, leaving the centre of the frame to keep its last colour."
+        }
+      ]
+    },
+    {
+      "id": "greyscale-ramps",
+      "title": "Greyscale Ramps",
+      "summary": "The shape of the desaturation over time: eased curves, stepped drains, holds, dusk-like fades and crossfades.",
+      "ideas": [
+        {
+          "id": "ease-in-greyscale-ramp-defeat",
+          "title": "Ease In Greyscale Ramp Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "time"],
+          "controls": ["ramp-length", "ease-curve"],
+          "cue": "The saturation falls slowly at first, then picks up speed toward the middle of the fade. The last few percent of colour linger for a moment before the frame settles into full greyscale."
+        },
+        {
+          "id": "stepped-greyscale-drain-ticks",
+          "title": "Stepped Greyscale Drain Ticks",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "time"],
+          "controls": ["step-count", "step-pause"],
+          "cue": "Colour drops out in discrete steps, each a clear jump of a few percent of saturation with a short hold between. The steps read as a slow mechanical ticking down the palette."
+        },
+        {
+          "id": "hold-then-fall-greyscale-defeat",
+          "title": "Hold Then Fall Greyscale Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "time"],
+          "controls": ["hold-time", "fall-time"],
+          "cue": "The screen keeps full colour for a beat after the defeat, then the greyscale drops across the frame in one quick fall. The sudden change lands on the defeat text as it appears."
+        },
+        {
+          "id": "dusk-light-greyscale-fade",
+          "title": "Dusk Light Greyscale Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["dusk-length", "fade-warmth"],
+          "cue": "The light in a room slowly falls toward dusk, and colours lose their warmth as the window light grows thin. The fade lasts as long as a real evening and ends with everything in cool grey."
+        },
+        {
+          "id": "twilight-tint-greyscale-ramp",
+          "title": "Twilight Tint Greyscale Ramp",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["tint-hue", "tint-amount"],
+          "cue": "Before the colour leaves, a faint blue tint settles over the screen like evening haze. The tint grows stronger as the saturation drains, so the final grey looks cool rather than dead."
+        },
+        {
+          "id": "crossfade-greyscale-copy-defeat",
+          "title": "Crossfade Greyscale Copy Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "compositing"],
+          "controls": ["fade-time", "hold-time"],
+          "cue": "A fully greyscale copy of the frame fades in over the coloured one, and then the coloured layer is removed. The two layers crossfade slowly so the change never looks like a cut."
+        },
+        {
+          "id": "pulse-down-greyscale-defeat",
+          "title": "Pulse Down Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["pulse-depth", "pulse-spacing"],
+          "cue": "The saturation dips in slow pulses, each dip lower than the last, so the frame drifts toward grey in waves. Each pulse holds for a moment before the next one begins."
+        },
+        {
+          "id": "oil-lamp-warm-greyscale-fade",
+          "title": "Oil Lamp Warm Greyscale Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["lamp-warmth", "wick-flicker"],
+          "cue": "A warm oil lamp dims in a room and its orange light fades with it, leaving cool grey walls. The fade ends when the last glow of the wick goes out."
+        }
+      ]
+    },
+    {
+      "id": "hud-colour-ties",
+      "title": "HUD Colour Ties",
+      "summary": "How interface elements such as bars, icons, markers and prompts keep, lose or hand over their colour during a defeat.",
+      "ideas": [
+        {
+          "id": "health-bar-greyscale-sync-defeat",
+          "title": "Health Bar Greyscale Sync Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["bar-sync", "bar-speed"],
+          "cue": "A health bar loses its green colour in step with the screen, so the bar turns grey as the last of its hit points empty. Its fill shrinks slowly while the colour leaves in the same rhythm."
+        },
+        {
+          "id": "hud-icon-delay-greyscale-drain",
+          "title": "Hud Icon Delay Greyscale Drain",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["icon-count", "icon-delay"],
+          "cue": "Each hud icon keeps its colour for a short delay before turning grey, so the icons go out one by one. The last icon to fade is the defeat marker, which holds its tint the longest."
+        },
+        {
+          "id": "minimap-marker-defeat-greyscale",
+          "title": "Minimap Marker Defeat Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "masking"],
+          "controls": ["map-fade", "marker-hold"],
+          "cue": "The minimap loses its colour as the greyscale spreads, but a single marker keeps its tint for a few seconds. Terrain lines dim to grey while the marker pulses once before it too fades."
+        },
+        {
+          "id": "retry-prompt-greyscale-defeat",
+          "title": "Retry Prompt Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "typography"],
+          "controls": ["button-hue", "prompt-delay"],
+          "cue": "The retry prompt appears in full colour, then turns grey over a few seconds as the defeat settles. The button outline keeps a thin coloured edge that marks it as still usable."
+        },
+        {
+          "id": "score-counter-greyscale-freeze",
+          "title": "Score Counter Greyscale Freeze Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "typography"],
+          "controls": ["counter-speed", "freeze-delay"],
+          "cue": "The score counter freezes its colour while its digits keep counting down. Once the counting stops, the digits drain to greyscale and the counter sits still on its last value."
+        },
+        {
+          "id": "ammo-gauge-segment-greyscale-defeat",
+          "title": "Ammo Gauge Segment Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "masking"],
+          "controls": ["gauge-dim", "gauge-segments"],
+          "cue": "Each segment of an ammo gauge loses its colour one at a time, from the top down. The segments stay visible as grey blocks so the player can still read how much remains."
+        },
+        {
+          "id": "stamina-meter-lagged-greyscale",
+          "title": "Stamina Meter Lagged Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["lag-frames", "meter-tint"],
+          "cue": "The stamina meter drains to grey a little behind the screen, so it reads like a late echo. Its colour returns only when the screen's own colour does."
+        },
+        {
+          "id": "quest-marker-last-greyscale",
+          "title": "Quest Marker Last Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "masking"],
+          "controls": ["outline-width", "final-pulse"],
+          "cue": "A quest marker is the last hud item to turn grey and it keeps a faint outline while the rest drains. The outline fades in one final slow pulse and then goes out."
+        }
+      ]
+    },
+    {
+      "id": "frame-edges",
+      "title": "Frame Edges",
+      "summary": "Effects that work on the border of the screen, such as vignettes, letterbox bars, frost, scanlines, iris closes and smoke veils.",
+      "ideas": [
+        {
+          "id": "defeat-vignette-ring-greyscale",
+          "title": "Defeat Vignette Ring Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["ring-width", "ring-darkness"],
+          "cue": "A dark ring closes in from the screen edges while the greyscale spreads. The ring softens as it moves inward so the centre stays clear enough to read the defeat message."
+        },
+        {
+          "id": "border-last-colour-greyscale",
+          "title": "Border Last Colour Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "masking"],
+          "controls": ["border-width", "border-hue"],
+          "cue": "A thin coloured border is the last thing to lose saturation, marking the edge of the screen. It fades to grey in one slow pass around the frame and then disappears."
+        },
+        {
+          "id": "letterbox-bars-greyscale-defeat",
+          "title": "Letterbox Bars Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["geometry", "color"],
+          "controls": ["bar-height", "slide-speed"],
+          "cue": "Black letterbox bars slide in from the top and bottom while the colour drains from the centre. The bars close the frame and the greyscale follows them inward."
+        },
+        {
+          "id": "corner-frost-greyscale-defeat",
+          "title": "Corner Frost Greyscale Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["texture", "color"],
+          "controls": ["frost-count", "frost-spread"],
+          "cue": "Pale frost grows in from the corners and drains the colour as it spreads toward the centre. Each frost crystal leaves behind a patch of flat grey that does not melt back."
+        },
+        {
+          "id": "scanline-greyscale-sweep-defeat",
+          "title": "Scanline Greyscale Sweep Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "motion"],
+          "controls": ["sweep-speed", "line-gap"],
+          "cue": "A horizontal band of greyscale moves from the top of the screen to the bottom, leaving grey lines behind it. Each scanline keeps its own hue until the band reaches it."
+        },
+        {
+          "id": "tube-flicker-greyscale-defeat",
+          "title": "Tube Flicker Greyscale Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["flicker-rate", "flicker-depth"],
+          "cue": "The screen edges flicker slightly as the grey creeps inward, the way an old tube display dims. Each flicker pulls a little more colour out of the frame until the whole picture is grey."
+        },
+        {
+          "id": "iris-close-greyscale-defeat",
+          "title": "Iris Close Greyscale Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["masking", "color"],
+          "controls": ["iris-speed", "iris-edge"],
+          "cue": "The view narrows to a small circle that shrinks toward the centre, and colour drains from the edge as the circle closes. The last patch of colour is a small dot that goes out."
+        },
+        {
+          "id": "smoke-veil-corner-greyscale",
+          "title": "Smoke Veil Greyscale Corner Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["fields", "color"],
+          "controls": ["veil-density", "veil-curl"],
+          "cue": "A grey smoke veil curls in from the corners and drains colour from the scene wherever it touches. The veil thins over time and leaves a faint grey haze behind."
+        }
+      ]
+    },
+    {
+      "id": "colour-recovery",
+      "title": "Colour Recovery",
+      "summary": "How colour comes back after a defeat, through restores, blooms, checkpoints, retries and afterimage echoes.",
+      "ideas": [
+        {
+          "id": "colour-return-after-defeat",
+          "title": "Colour Return After Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "time"],
+          "controls": ["return-speed", "return-start"],
+          "cue": "After a defeat, colour slowly returns to the screen starting from the centre and spreading outward. The first hue back is the warm tone of the player's character, and the grey edges clear last."
+        },
+        {
+          "id": "ink-lift-colour-restore-defeat",
+          "title": "Ink Lift Colour Restore Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["distortion", "color"],
+          "controls": ["lift-speed", "smear-fade"],
+          "cue": "The ink smear lifts from the edges as if erased, and colour rushes back in behind it. The smear leaves a thin grey line that fades within a second."
+        },
+        {
+          "id": "respawn-saturation-bloom-greyscale",
+          "title": "Respawn Saturation Bloom Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "color"],
+          "controls": ["bloom-size", "bloom-glow"],
+          "cue": "On respawn, a soft bloom of over-saturated colour rises from the centre and washes over the grey frame. The bloom settles back to normal saturation after about a second."
+        },
+        {
+          "id": "checkpoint-warm-tint-after-defeat",
+          "title": "Checkpoint Warm Tint After Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "color"],
+          "controls": ["tint-hue", "tint-strength"],
+          "cue": "At a checkpoint, a warm tint fades in over the greyscale and the screen regains a faint hue. The tint then fades out and the normal palette returns to the frame."
+        },
+        {
+          "id": "retry-flash-greyscale-reset",
+          "title": "Retry Flash Greyscale Reset",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "time"],
+          "controls": ["flash-length", "reset-depth"],
+          "cue": "On retry, the greyscale flashes back to colour in a single sharp frame before settling. The flash is brief enough that the reset feels like a snap rather than a slow fade."
+        },
+        {
+          "id": "colour-echo-after-greyscale-defeat",
+          "title": "Colour Echo After Greyscale Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["trails", "color"],
+          "controls": ["echo-count", "echo-gap"],
+          "cue": "Faint echoes of the old colour trail behind the greyscale as the screen recovers, ghosting like a fading afterimage. Each echo is a little more transparent than the one before it."
+        },
+        {
+          "id": "hue-rebirth-sequence-after-defeat",
+          "title": "Hue Rebirth Sequence After Defeat",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "time"],
+          "controls": ["hue-gap", "hue-spread"],
+          "cue": "Hues return one at a time after a defeat, starting with a soft green and then the blues. Each returning hue spreads across the frame before the next one begins."
+        },
+        {
+          "id": "dawn-wash-greyscale-lift-defeat",
+          "title": "Dawn Wash Greyscale Lift Defeat",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "color"],
+          "controls": ["wash-speed", "horizon-glow"],
+          "cue": "Dawn light washes across a grey landscape, bringing colour back in a warm sweep from the horizon. The wash spreads upward until the whole sky has its colour again."
+        }
+      ]
+    },
+    {
+      "id": "quiet-greyscale-rooms",
+      "title": "Quiet Greyscale Rooms",
+      "summary": "Still, lingering scenes in grey: a room that falls silent, dust, rain, clocks, fog, candles, bells and settling snow.",
+      "ideas": [
+        {
+          "id": "silent-greyscale-room-defeat",
+          "title": "Silent Greyscale Room Defeat",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "color"],
+          "controls": ["hush-depth", "room-tone"],
+          "cue": "The room sound drops away as the screen turns grey, leaving only a faint hum under the stillness. The hum fades slowly until the scene is silent and grey."
+        },
+        {
+          "id": "dust-motes-greyscale-room-defeat",
+          "title": "Dust Motes Greyscale Room Defeat",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["mote-count", "mote-glow"],
+          "cue": "Dust motes hang in the grey light of a defeated room, catching the last hints of colour as they drift. Their glints fade one by one until the motes turn into faint grey specks."
+        },
+        {
+          "id": "rain-window-greyscale-defeat",
+          "title": "Rain Window Greyscale Defeat",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "refraction"],
+          "controls": ["rain-rate", "window-blur"],
+          "cue": "Rain runs down a window in a grey world, each drop bending the grey scene behind it. The drops slow as the rain thins, and the last drop stops on the sill."
+        },
+        {
+          "id": "clock-tick-greyscale-drain",
+          "title": "Clock Tick Greyscale Drain",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "time"],
+          "controls": ["tick-rate", "tick-desat"],
+          "cue": "A slow clock tick runs while the greyscale spreads, and each tick removes a tiny share of colour. The tick slows as the frame goes grey and stops with the final tick."
+        },
+        {
+          "id": "breath-fog-greyscale-window-defeat",
+          "title": "Breath Fog Greyscale Window Defeat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["fog-density", "fog-recede"],
+          "cue": "A breath fogs a cold window and blurs the coloured scene behind it, pushing the image toward grey. The fog clears slowly from the edges and leaves the grey view sharp."
+        },
+        {
+          "id": "candle-greyscale-room-defeat",
+          "title": "Candle Greyscale Room Defeat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["flame-height", "wax-drip"],
+          "cue": "A candle flame burns steadily in the greyscale room, the only point of colour in the scene. Its glow dims as the candle burns down and the room fades to grey with it."
+        },
+        {
+          "id": "distant-bell-greyscale-quiet-defeat",
+          "title": "Distant Bell Greyscale Quiet Defeat",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "color"],
+          "controls": ["bell-decay", "bell-loudness"],
+          "cue": "A distant bell rings once as the screen turns grey, and its sound decays slowly into silence. The bell's last ring is the only sound the player hears before the quiet."
+        },
+        {
+          "id": "snow-settling-greyscale-field",
+          "title": "Snow Settling Greyscale Field",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "color"],
+          "controls": ["flake-count", "snow-fall"],
+          "cue": "Snow falls onto a field that is already grey, covering the last patches of colour one flake at a time. The snow keeps falling slowly until the field is hushed and grey."
+        }
+      ]
+    },
+    {
+      "id": "defeat-interface-moments",
+      "title": "Defeat Interface Moments",
+      "summary": "Menu, title, caption, toast and loading moments that appear over the greyscale frame during a defeat.",
+      "ideas": [
+        {
+          "id": "defeat-title-ink-stamp-greyscale",
+          "title": "Defeat Title Ink Stamp Greyscale",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["typography", "distortion"],
+          "controls": ["stamp-size", "ink-spread"],
+          "cue": "The defeat title appears as a black ink stamp pressed onto the greyscale frame. The ink spreads a little at the edges and then settles into a crisp outline."
+        },
+        {
+          "id": "menu-panel-slide-greyscale-defeat",
+          "title": "Menu Panel Slide Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["geometry", "color"],
+          "controls": ["panel-speed", "panel-grey"],
+          "cue": "The menu panel slides in and takes on the greyscale tone of the frame behind it. Its borders keep a thin edge of colour while the panel text stays in plain grey."
+        },
+        {
+          "id": "typewriter-caption-greyscale-defeat",
+          "title": "Typewriter Caption Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "time"],
+          "controls": ["type-speed", "caption-grey"],
+          "cue": "A short caption types out one letter at a time while the colour drains from the screen. Each new letter lands a moment before the greyscale reaches it."
+        },
+        {
+          "id": "loading-ring-greyscale-drain",
+          "title": "Loading Ring Greyscale Drain",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "motion"],
+          "controls": ["ring-speed", "ring-drain"],
+          "cue": "A loading ring spins in full colour and drains to grey while it turns. Each revolution takes a little more colour away until the ring is grey and still."
+        },
+        {
+          "id": "defeat-overlay-greyscale-veil",
+          "title": "Defeat Overlay Greyscale Veil",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "color"],
+          "controls": ["overlay-alpha", "overlay-blur"],
+          "cue": "When the defeat menu opens, the game behind it turns grey under a soft translucent veil. The veil thickens over a second and leaves the menu text as the only colour on screen."
+        },
+        {
+          "id": "defeat-toast-greyscale-echo",
+          "title": "Defeat Toast Greyscale Echo",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "compositing"],
+          "controls": ["toast-life", "toast-grey"],
+          "cue": "A small toast reports the defeat in colour, then fades to grey as it slides off the edge. Its text stays readable for the whole fade."
+        },
+        {
+          "id": "key-hint-pulse-greyscale-defeat",
+          "title": "Key Hint Pulse Greyscale Defeat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "lighting"],
+          "controls": ["pulse-rate", "pulse-depth"],
+          "cue": "A key hint for continuing pulses once every few seconds, going from grey to a faint colour and back. The pulse grows slower as the greyscale settles across the frame."
+        },
+        {
+          "id": "defeat-icon-ink-ring",
+          "title": "Defeat Icon Ink Ring",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["geometry", "distortion"],
+          "controls": ["ring-radius", "stroke-speed"],
+          "cue": "A ring of ink draws itself around the defeat icon, the grey circle closing in a single slow stroke. The icon sits in the centre while the ring completes around it."
+        }
+      ]
+    }
+  ]
+}

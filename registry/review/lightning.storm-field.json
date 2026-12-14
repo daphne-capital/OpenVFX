@@ -1,0 +1,18 @@
+{
+  "id": "lightning.storm-field",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/storm-field.ts": "2e380ff2f001862b830df1a1cd3b42b5b6b713480409889046b0b4ac944c7ac7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/bolt.ts": "7d789c996fb78864fc6e21446121dfed60f5c568a5be79fd1560b9c6b5cef142",
+    "shapes/lightning-storm-field.ts": "5958bf6c30155f285d524118e2f3e925004c02620b4af368949dbfc51832b4d4",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "cf4908d3e543351f677a83cc83e6a76920b1421b1fe6003d8decba30af1b9909",
+  "at": "2026-12-14T22:24:28.202Z",
+  "history": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "muzzle.shell-eject",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/muzzle/shell-eject.ts": "ab081a0eba95c25b66c9cc4410ca2f96883203cc3796ef9ce498895886e8faa1"
+  },
+  "sheet": "5203a8f337d24bc187229b6692bf498e7587d45c53a16ea0a20c3c63497fa843",
+  "at": "2026-12-14T20:56:46.603Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "buff.lucky",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/lucky.ts": "963a20c3309d9b30677061ea15c35b2b544a70c8727498fe133c0eefa7bbbce8",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/lucky.ts": "923deb173f7c4d7e7bf3458be2a9c3e9d2e6e11d9b442f4205688a4eae72eec8"
+  },
+  "sheet": "15307547b0dc0dd282774bcf97b6729f0b0470880ee7a160f3e6b2ac501f6854",
+  "at": "2026-12-14T14:15:46.871Z",
+  "history": []
+}

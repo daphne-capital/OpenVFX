@@ -1,0 +1,703 @@
+{
+  "id": "hot-water-bottle-warm-glow",
+  "title": "Hot Water Bottle Warm Glow",
+  "summary": "Everyday household warmth: a rubber hot water bottle in its knitted cover, the glow it lays over blankets and rooms, and the cosy routines and cold drafts around it.",
+  "families": [
+    {
+      "id": "rubber-bottle-body",
+      "title": "Rubber Bottle Body",
+      "summary": "The bottle itself: its stopper, ribbed rubber, squeezed shape and the slow way its surface shows the warmth inside.",
+      "ideas": [
+        {
+          "id": "hot-water-bottle-cap-steam",
+          "title": "Hot Water Bottle Cap Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "fields"],
+          "controls": ["steam-thickness", "cap-drift", "fade-speed"],
+          "cue": "A thin ribbon of breath-like steam curls up from the stopper of a rubber hot water bottle standing on a kitchen table. The plume thickens while the water is fresh, then thins and drifts sideways until only a faint haze remains."
+        },
+        {
+          "id": "rubber-bottle-ridge-sheen",
+          "title": "Rubber Bottle Ridge Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["sheen-width", "ridge-count"],
+          "cue": "Soft lamplight slides along the ribbed rubber of a filled bottle resting on a bed, catching each ridge in turn. The sheen travels slowly from neck to base and repeats for as long as the glow lasts."
+        },
+        {
+          "id": "rubber-bottle-squeeze-dimple",
+          "title": "Rubber Bottle Squeeze Dimple",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["dimple-depth", "rebound-speed"],
+          "cue": "A hand presses into the side of a hot water bottle and the rubber dents inward, casting a shallow soft shadow. When the hand lifts, the dent rises back out slowly while the shadow shrinks away."
+        },
+        {
+          "id": "bottle-stopper-click-glint",
+          "title": "Bottle Stopper Click Glint",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "lighting"],
+          "controls": ["click-glint", "ring-size"],
+          "cue": "A stopper is pushed down onto the neck of a rubber bottle and a small highlight flicks across its rim. The glint fades in one quick blink and leaves the cap looking snug under the lamp."
+        },
+        {
+          "id": "warm-water-slosh-inside-rubber",
+          "title": "Warm Water Slosh Inside Rubber",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "distortion"],
+          "controls": ["slosh-depth", "tilt-speed"],
+          "cue": "A bottle lifted off the bed sloshes its water from one side to the other, and the rubber surface bulges and wobbles in the lamplight. The wobble settles over a few seconds back into a smooth, round shape."
+        },
+        {
+          "id": "rubber-bottle-hand-warmth-shimmer",
+          "title": "Rubber Bottle Hand Warmth Shimmer",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting", "depth"],
+          "controls": ["shimmer-strength", "cool-rate"],
+          "cue": "The air just above a warm rubber surface shimmers faintly, bending the view behind it the way heat haze bends a distant road. The shimmer weakens as the bottle cools and stops entirely once the rubber is cold to the touch."
+        },
+        {
+          "id": "stoneware-bed-warmer-glaze",
+          "title": "Stoneware Bed Warmer Glaze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "lighting", "reflection"],
+          "controls": ["glaze-sheen", "crackle-count"],
+          "cue": "A glazed stoneware bed warmer on a dresser catches a glint of light along its curved shoulder. A fine crackle pattern in the glaze lights up one line at a time and then goes quiet."
+        },
+        {
+          "id": "bottle-tie-ribbon-sway",
+          "title": "Bottle Tie Ribbon Sway",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["ribbon-length", "sway-period"],
+          "cue": "A short ribbon tied to the neck of a bottle sways gently as someone walks past the bed. Its tip traces a small, slow arc that repeats in a loop, with a soft trail of colour following after it."
+        }
+      ]
+    },
+    {
+      "id": "knitted-cover-warmth",
+      "title": "Knitted Cover Warmth",
+      "summary": "The woollen cover around the bottle: its stitches, patterns, fibres and the way it holds and gives back warmth.",
+      "ideas": [
+        {
+          "id": "knitted-cover-stitch-glow",
+          "title": "Knitted Cover Stitch Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["stitch-scale", "glow-depth"],
+          "cue": "Warm light seeps between the knit stitches of a bottle cover in the evening, making each row of wool look like a lit grid. The glow deepens slowly until the whole cover looks like soft orange thread."
+        },
+        {
+          "id": "wool-fibre-fuzz-lift",
+          "title": "Wool Fibre Fuzz Lift",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["fuzz-count", "fuzz-drift"],
+          "cue": "Tiny loose fibres stand up from a knitted cover where the warm air rises off it, catching the lamplight one by one. The fibres drift upward and settle again slowly, making a faint halo around the wool."
+        },
+        {
+          "id": "pompom-bottle-cover-bounce",
+          "title": "Pompom Bottle Cover Bounce",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "particles", "fields"],
+          "controls": ["bounce-height", "puff-count"],
+          "cue": "A pompom on top of a knitted cover bounces when the bottle is set down on the bed. Each bounce throws off a small puff of fluff that hangs in the air and then fades."
+        },
+        {
+          "id": "argyle-cover-pattern-shift",
+          "title": "Argyle Cover Pattern Shift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "masking"],
+          "controls": ["pattern-hue", "band-width"],
+          "cue": "The diamond pattern on a knitted cover slowly changes colour from cream to rust, one band at a time from the top down. When the last band turns, the whole pattern settles into a richer tone."
+        },
+        {
+          "id": "cable-knit-ridge-shadow",
+          "title": "Cable Knit Ridge Shadow",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["ridge-depth", "light-angle"],
+          "cue": "A cable-knit cover over a bottle casts a row of small shadows in the lamplight, each twisted ridge throwing its own dark edge. As the lamp moves, the shadows slide across the cover and stretch toward the bed."
+        },
+        {
+          "id": "felted-cover-dimming-core",
+          "title": "Felted Cover Dimming Core",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["depth", "fields"],
+          "controls": ["felt-thickness", "dim-speed"],
+          "cue": "The felted wool of a cover dims a little as the bottle inside cools, and the surface loses its glow from the middle outward. When the bottle is warm again, the glow creeps back from the middle to the edges."
+        },
+        {
+          "id": "crochet-cover-lace-light",
+          "title": "Crochet Cover Lace Light",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "masking", "shadows"],
+          "controls": ["hole-size", "lace-glow"],
+          "cue": "Light passes through the open holes of a crochet cover, scattering small golden spots onto the blanket beneath. The spots drift a little as the cover rocks, then hold still again when it rests."
+        },
+        {
+          "id": "knitted-cover-laundry-fade",
+          "title": "Knitted Cover Laundry Fade",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "fields"],
+          "controls": ["fade-amount", "wash-cycles"],
+          "cue": "A knitted cover that has been washed many times slowly loses its bright colour, dimming from vivid to faded in one long sweep. The old colours flicker back for a moment before the cover settles into its softer shade."
+        }
+      ]
+    },
+    {
+      "id": "blanket-halo-over-bed",
+      "title": "Blanket Halo Over Bed",
+      "summary": "Warmth spreading through bedclothes: the halo over a blanket, tucked-in edges and the slow way heat moves across the whole bed.",
+      "ideas": [
+        {
+          "id": "blanket-halo-spread-over-bed",
+          "title": "Blanket Halo Spread Over Bed",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["halo-radius", "halo-warmth"],
+          "cue": "An orange halo blooms out from the bottle, spreading across the blanket one ring at a time. Its edges soften as the ring grows, and the far corners of the bed take on a faint amber tint."
+        },
+        {
+          "id": "tucked-blanket-edge-glow",
+          "title": "Tucked Blanket Edge Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "lighting"],
+          "controls": ["tuck-width", "edge-glow"],
+          "cue": "The loose edge of a blanket tucked around a bottle lights up along its folded seam. The seam glows for a moment and then softens back into the blanket's ordinary colour."
+        },
+        {
+          "id": "eiderdown-puff-breath",
+          "title": "Eiderdown Puff Breath",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "motion"],
+          "controls": ["puff-height", "breath-period"],
+          "cue": "A thick eiderdown rises and falls over the bottle in a slow rhythm, as if the whole bed were breathing. Each rise lifts the warm halo a little higher before it sinks back down."
+        },
+        {
+          "id": "bedsheet-warm-ripple",
+          "title": "Bedsheet Warm Ripple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "lighting"],
+          "controls": ["ripple-spread", "ripple-count"],
+          "cue": "Someone climbs into bed and the sheet ripples outward from the bottle, carrying a faint shimmer of warmth. The ripples spread to the edges and fade out one after another."
+        },
+        {
+          "id": "cold-foot-warm-patch",
+          "title": "Cold Foot Warm Patch",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["patch-size", "warm-rate"],
+          "cue": "A pale cold patch at the foot of a bed slowly turns golden as the bottle's warmth reaches it. The patch grows until it meets the halo from the pillow end and the whole bed reads as one warm shape."
+        },
+        {
+          "id": "duvet-hump-shadow-tent",
+          "title": "Duvet Hump Shadow Tent",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["hump-height", "shadow-softness"],
+          "cue": "A bottle under the duvet makes a soft hump that throws a gentle shadow onto the wall behind the bed. The shadow wobbles a little whenever someone shifts their feet."
+        },
+        {
+          "id": "pillow-feather-warm-drift",
+          "title": "Pillow Feather Warm Drift",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["feather-count", "drift-speed"],
+          "cue": "A few feathers lift from a pillow when the warm air from a bottle rises past them. They drift slowly across the lamplight and settle one by one on the blanket."
+        },
+        {
+          "id": "bedroom-night-light-pool",
+          "title": "Bedroom Night Light Pool",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["pool-radius", "pool-dim"],
+          "cue": "A lamp on the bedside table casts a warm pool across the room, with the bottle at the foot of the bed glowing at its centre. The pool dims slowly as the night wears on until only the bottle's glow is left."
+        }
+      ]
+    },
+    {
+      "id": "kettle-and-tea-moments",
+      "title": "Kettle and Tea Moments",
+      "summary": "Small kitchen rituals around hot water: the kettle, the teapot, the cosy, the mug and the steam and swirls they make.",
+      "ideas": [
+        {
+          "id": "cosy-kitchen-kettle-spout-puff",
+          "title": "Cosy Kitchen Kettle Spout Puff",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["puff-volume", "whistle-pitch"],
+          "cue": "A steam puff pushes out of a kettle spout as the water rolls to a boil. The puff rises in a thick column and breaks apart into thin curls that drift toward the ceiling."
+        },
+        {
+          "id": "tea-cosy-dome-warmth",
+          "title": "Tea Cosy Dome Warmth",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["dome-glow", "cosy-colour"],
+          "cue": "A padded tea cosy sits over a brown pot and gives off a soft gold haze around its rounded top. The haze breathes slowly, brightening and dimming as the tea steeps."
+        },
+        {
+          "id": "mug-tea-ring-spread",
+          "title": "Mug Tea Ring Spread",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["spread-speed", "stain-tint"],
+          "cue": "A drop of tea spreads outward on a pale tabletop in a slow brown ring. The ring fills in and darkens at its edge until it stops, then dries to a faint halo."
+        },
+        {
+          "id": "teapot-pour-golden-thread",
+          "title": "Teapot Pour Golden Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "trails"],
+          "controls": ["thread-width", "pour-length"],
+          "cue": "Tea pours from a teapot in a thin golden thread that catches the lamplight. The thread widens as the pour speeds up and breaks cleanly into drops when the pot is tipped back."
+        },
+        {
+          "id": "porridge-pot-bubble-rise",
+          "title": "Porridge Pot Bubble Rise",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "animation"],
+          "controls": ["bubble-rate", "bubble-size"],
+          "cue": "Slow bubbles rise through thick porridge in a saucepan and pop at the surface with small soft plops. The bubbles keep pace with the gentle stove and pause in time with the stirring spoon."
+        },
+        {
+          "id": "cosy-kitchen-sugar-spoon-swirl",
+          "title": "Cosy Kitchen Sugar Spoon Swirl",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "motion"],
+          "controls": ["swirl-speed", "spoon-size"],
+          "cue": "A teaspoon of sugar stirs into hot tea and the liquid winds into a small spiral. The spiral slows and flattens into a smooth surface as the last grains dissolve."
+        },
+        {
+          "id": "ceramic-mug-rim-glint",
+          "title": "Ceramic Mug Rim Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["rim-glint", "rim-width"],
+          "cue": "The rim of a ceramic mug catches a warm glint from a window at dusk. The glint slides along the curve of the rim as someone turns the mug in their hands."
+        },
+        {
+          "id": "buttered-toast-crumb-dust",
+          "title": "Buttered Toast Crumb Dust",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["crumb-count", "crumb-fall"],
+          "cue": "Crumbs fall from a plate of buttered toast onto a wooden table in the morning light. Each crumb lands with a tiny puff of dust that fades before the next one falls."
+        }
+      ]
+    },
+    {
+      "id": "winter-window-frost",
+      "title": "Winter Window Frost",
+      "summary": "The cold side of the night: frost on the glass, breath fogging a window, draughts under doors and the warmth from inside pushing back.",
+      "ideas": [
+        {
+          "id": "frost-ferns-on-bedroom-window",
+          "title": "Frost Ferns on Bedroom Window",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["growth", "lighting"],
+          "controls": ["frost-spread", "frost-cold"],
+          "cue": "Ice ferns creep across the inside of a bedroom window in the night, spreading from the corners toward the middle. As the warmth from the bottle reaches the glass, the ferns soften and retreat in thin lines."
+        },
+        {
+          "id": "window-condensation-breath-trace",
+          "title": "Window Condensation Breath Trace",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "trails"],
+          "controls": ["trace-length", "drip-rate"],
+          "cue": "Warm breath from sleepers leaves a fogged patch on a cold window, and a bead of water slides slowly down the glass. The patch clears from the centre outward as the room warms."
+        },
+        {
+          "id": "draught-under-door-ribbon",
+          "title": "Draught Under Door Ribbon",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["draught-strength", "ribbon-count"],
+          "cue": "Cold air creeps under a bedroom door and lifts a strip of fabric lying on the floor. The strip flutters and settles again while the warm glow from the bottle keeps the corner calm."
+        },
+        {
+          "id": "frozen-pane-star-crack",
+          "title": "Frozen Pane Star Crack",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-count", "crack-speed"],
+          "cue": "A thin crack races across a frosted window pane in a star pattern. The crack stops at the edge of the frame, and a pale glow spreads from it as warm indoor air reaches the glass."
+        },
+        {
+          "id": "hallway-cold-breath-cloud",
+          "title": "Hallway Cold Breath Cloud",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["cloud-size", "cloud-density"],
+          "cue": "A cloud of breath hangs in a cold hallway when a door opens. The cloud drifts, thins and vanishes as the warmth from a bottle in the bedroom seeps out to meet it."
+        },
+        {
+          "id": "gutter-icicle-glint-row",
+          "title": "Gutter Icicle Glint Row",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "reflection"],
+          "controls": ["icicle-count", "glint-period"],
+          "cue": "Icicles hang from the gutter outside a cottage window and catch the lamp glow from inside. Each icicle flashes once in turn, then the row goes dark until the next pass."
+        },
+        {
+          "id": "sill-snow-slow-melt",
+          "title": "Sill Snow Slow Melt",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "depth"],
+          "controls": ["melt-rate", "snow-depth"],
+          "cue": "A ridge of snow sits on a window sill, dulling as the room's warmth creeps in. Beads of meltwater form at its base and run down the paint in thin lines."
+        },
+        {
+          "id": "storm-shutter-slat-light",
+          "title": "Storm Shutter Slat Light",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "lighting"],
+          "controls": ["slat-count", "light-strength"],
+          "cue": "Wind rattles the wooden shutters of a cottage window and thin bars of lamplight flicker through the slats. Each bar moves across the floor and fades as the wind drops."
+        }
+      ]
+    },
+    {
+      "id": "radiator-and-hearth-glow",
+      "title": "Radiator and Hearth Glow",
+      "summary": "Heat sources in the home: the radiator's ticking, the hearth coals and their shadows, and the brass and smoke around a fire.",
+      "ideas": [
+        {
+          "id": "radiator-fin-tick-shimmer",
+          "title": "Radiator Fin Tick Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "lighting"],
+          "controls": ["tick-rate", "shimmer-spread"],
+          "cue": "A cast-iron radiator ticks, and a faint shimmer runs up its fins with each tick. The shimmer fades between ticks and leaves the metal faintly orange around the valve."
+        },
+        {
+          "id": "hearth-coal-glow-pulse",
+          "title": "Hearth Coal Glow Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["coal-glow", "pulse-period"],
+          "cue": "Banked coals in a grate pulse with soft orange light as a draught stirs the ash. Small sparks lift and fade above the grate, and the glow sinks back to a dim red."
+        },
+        {
+          "id": "fireside-rug-shadow-dance",
+          "title": "Fireside Rug Shadow Dance",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["flicker-rate", "shadow-length"],
+          "cue": "Light from a hearth dances on a woven rug, stretching the shadows of chairs across the floor. The shadows shorten and lengthen as the fire rises and falls."
+        },
+        {
+          "id": "pierced-fire-screen-lacework",
+          "title": "Pierced Fire Screen Lacework",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["pattern-scale", "projection-warp"],
+          "cue": "A pierced brass screen throws a lacework of light across the ceiling when the fire is lit. The pattern wavers slowly and grows softer as the coals settle."
+        },
+        {
+          "id": "mantel-clock-brass-gleam",
+          "title": "Mantel Clock Brass Gleam",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["gleam-width", "tick-speed"],
+          "cue": "The brass face of a mantel clock catches the light of a nearby fire and gleams once with each second. The gleam fades between ticks until the next one lights the metal."
+        },
+        {
+          "id": "chimney-smoke-lazy-curl",
+          "title": "Chimney Smoke Lazy Curl",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "fields"],
+          "controls": ["curl-tightness", "smoke-thickness"],
+          "cue": "Thin smoke curls lazily up a cottage chimney on a still evening and bends toward the roofline. The curl loosens and widens as the air cools, and it dissolves into the dusk."
+        },
+        {
+          "id": "fresh-log-crackle-spray",
+          "title": "Fresh Log Crackle Spray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles", "animation"],
+          "controls": ["crackle-count", "ember-spread"],
+          "cue": "A fresh log settles in a grate and throws out a short spray of tiny sparks that scatter over the hearthstone. The sparks wink out one by one, leaving a bright red line along the log's bark."
+        },
+        {
+          "id": "rocking-chair-hearth-halo",
+          "title": "Rocking Chair Hearth Halo",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "lighting"],
+          "controls": ["sway-period", "halo-tint"],
+          "cue": "A rocking chair sways slowly beside the hearth while a soft gold halo follows its arc. The halo lags a little behind each swing and fades at the top of the stroke."
+        }
+      ]
+    },
+    {
+      "id": "bedtime-routine-quiet",
+      "title": "Bedtime Routine Quiet",
+      "summary": "The small nightly steps before sleep: pyjamas, slippers, the stairs, the bathroom sink, a bedside book and the lights going down.",
+      "ideas": [
+        {
+          "id": "flannel-pyjama-static-crackle",
+          "title": "Flannel Pyjama Static Crackle",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["crackle-count", "static-glint"],
+          "cue": "Flannel pyjamas rub together and give off tiny static sparks in a dim bedroom. Each spark glints for a moment against the fabric before it fades."
+        },
+        {
+          "id": "slipper-stair-creak-halo",
+          "title": "Slipper Stair Creak Halo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "motion"],
+          "controls": ["halo-radius", "step-count"],
+          "cue": "Each step on a wooden staircase lights a small halo on the floor below as someone climbs to bed. The halos fade one after another until the top of the stairs is dark."
+        },
+        {
+          "id": "bathroom-sink-mint-foam-glint",
+          "title": "Bathroom Sink Mint Foam Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "reflection"],
+          "controls": ["foam-size", "glint-count"],
+          "cue": "White foam slides down a bathroom sink while the tap runs, and a faint glint sparkles across the wet porcelain. The foam drains away and the glints fade with it."
+        },
+        {
+          "id": "bedside-book-page-turn",
+          "title": "Bedside Book Page Turn",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["page-curl", "turn-speed"],
+          "cue": "A page of a bedtime book lifts and turns over in the warm light of a reading lamp. Its shadow sweeps across the sheet and settles flat on the other side."
+        },
+        {
+          "id": "nightcap-cocoa-marshmallow-puff",
+          "title": "Nightcap Cocoa Marshmallow Puff",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "color"],
+          "controls": ["puff-size", "melt-speed"],
+          "cue": "A marshmallow floats on a mug of cocoa and softens into a pale puff. Its edges melt and blend into the brown drink in a slow swirl of colour."
+        },
+        {
+          "id": "nightlight-socket-dusk-bloom",
+          "title": "Nightlight Socket Dusk Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["bloom-radius", "dusk-level"],
+          "cue": "A small night light in a wall socket glows up from dark to a soft amber as the room darkens. Its bloom spreads over the skirting board and stops at the bed frame."
+        },
+        {
+          "id": "duvet-cover-rolling-fold",
+          "title": "Duvet Cover Rolling Fold",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "depth"],
+          "controls": ["fold-count", "slide-speed"],
+          "cue": "A duvet cover slides off a bed in a long rolling fold and drops to the floor with a soft wave of cloth. The wave ripples out and settles into a flat, cosy pile."
+        },
+        {
+          "id": "patchwork-quilt-stitch-shimmer",
+          "title": "Patchwork Quilt Stitch Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["stitch-spacing", "shimmer-speed"],
+          "cue": "The stitched lines of a patchwork quilt catch the lamplight and shimmer in a slow loop. Each seam brightens and dims in sequence, like a row of tiny lanterns."
+        }
+      ]
+    },
+    {
+      "id": "power-cut-candle-evening",
+      "title": "Power Cut Candle Evening",
+      "summary": "A household evening with the power out: candles and a torch, a wireless glowing in the dark, rain on the glass and the bottle kept warm by the table.",
+      "ideas": [
+        {
+          "id": "power-cut-candle-wax-drip",
+          "title": "Power Cut Candle Wax Drip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["drip-rate", "wax-tint"],
+          "cue": "Wax runs down the side of a candle in a slow pale drip and hardens into a ridge on the saucer. The flame stays steady while the drips collect in a little pool."
+        },
+        {
+          "id": "torchlight-circle-on-ceiling",
+          "title": "Torchlight Circle on Ceiling",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "masking"],
+          "controls": ["beam-width", "sweep-speed"],
+          "cue": "A torch beam sweeps across a dark ceiling and leaves a bright circle that moves as the hand wavers. The circle dims at its edges and disappears when the torch is switched off."
+        },
+        {
+          "id": "candle-flame-teacup-shadow",
+          "title": "Candle Flame Teacup Shadow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["flame-flicker", "shadow-reach"],
+          "cue": "A candle flame leans in a draught and throws the long shadow of a teacup across the table. The shadow shortens and sways as the flame steadies."
+        },
+        {
+          "id": "wireless-dial-amber-storm",
+          "title": "Wireless Dial Amber Storm",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["dial-glow", "static-level"],
+          "cue": "The dial of an old wireless set glows amber in the dark while static hisses from its speaker. The glow pulses with each burst of static and then fades back to a steady light."
+        },
+        {
+          "id": "candle-jar-refracted-halo",
+          "title": "Candle Jar Refracted Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting"],
+          "controls": ["jar-tint", "halo-size"],
+          "cue": "A candle set in a glass jar throws a warm halo through the curved glass onto the wall. The halo wobbles slightly with each breath of air in the room."
+        },
+        {
+          "id": "cottage-windowpane-rain-streaks",
+          "title": "Cottage Windowpane Rain Streaks",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "trails"],
+          "controls": ["drop-count", "trail-length"],
+          "cue": "Rain runs down a cottage windowpane and bends the candlelight into wavering streaks. The streaks drift and merge into larger drops that slide off the glass."
+        },
+        {
+          "id": "shawl-over-chair-wall-shadow",
+          "title": "Shawl Over Chair Wall Shadow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shawl-fold", "wall-distance"],
+          "cue": "A shawl hung over a chair throws a large, soft shadow up the wall in the candlelight. The shadow folds and unfolds as the candle moves."
+        },
+        {
+          "id": "candle-lit-bottle-on-kitchen-table",
+          "title": "Candle Lit Bottle on Kitchen Table",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "color"],
+          "controls": ["table-halo", "candle-tint"],
+          "cue": "A hot water bottle set on a kitchen table during a power cut lights up with a faint amber rim in the candlelight. The rim fades as the candles burn lower and the room grows cooler."
+        }
+      ]
+    }
+  ]
+}

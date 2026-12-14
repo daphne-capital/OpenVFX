@@ -1,0 +1,16 @@
+{
+  "id": "debuff.burning",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/burning.ts": "1adc212539d144f06cf99ea5b871997c3faf524569936abd7b47ebb8d72d4e14",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/flame.ts": "a3af3eeaddd1fd9b0b6413958c9e207c3bea130cca38ed3439b317ecbafb4977"
+  },
+  "sheet": "d49e1f48f69660bb8eaab938b0979db94f47035a686143681f94551d479f5c60",
+  "at": "2026-12-14T06:36:55.276Z",
+  "history": []
+}

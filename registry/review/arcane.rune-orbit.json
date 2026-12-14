@@ -1,0 +1,17 @@
+{
+  "id": "arcane.rune-orbit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/rune-orbit.ts": "a87370fe01da18e66399e6e56b05b406554ef7a2c720e295f150f42f2636b6d4",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/rune-orbit.ts": "2f9d1216dc8d3139cb4274f2ace4b301f363eae785e06c57e68d95342c6aa2a7",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "30e51577860510701d1772b1bec4084505e8c25a11957f10170ce93a5d5e40a8",
+  "at": "2026-12-14T14:16:25.031Z",
+  "history": []
+}

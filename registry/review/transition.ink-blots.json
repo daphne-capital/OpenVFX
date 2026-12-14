@@ -1,0 +1,15 @@
+{
+  "id": "transition.ink-blots",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/transition/ink-blots.ts": "c8cb78c81a99dc7963b023e419788551c6f123953a4adecec18d5639e844c02a",
+    "shapes/ink-blots.ts": "6bf1768ffcdc454cfff3f01598ae50c71ede683fbda7b9f66938c58097adf367"
+  },
+  "sheet": "a8af52fee96e3ff6a348d55bb884bb325d3e14c9905cf403d17363894411299a",
+  "at": "2026-12-14T13:50:38.127Z",
+  "history": []
+}

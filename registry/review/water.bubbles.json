@@ -1,0 +1,16 @@
+{
+  "id": "water.bubbles",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/bubbles.ts": "535ed939c85ebe800f4da57815fcdd37da20102f6a26ac45968cd3f79bb46c22",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "dc7661c7d196f32721d723a524f7e5226bbba1d30502301866ec104440021931",
+  "at": "2026-12-14T14:07:54.181Z",
+  "history": []
+}

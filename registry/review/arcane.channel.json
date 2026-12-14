@@ -1,0 +1,16 @@
+{
+  "id": "arcane.channel",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/channel.ts": "6d8a04dd0814053552adb04653f11416451d03110bce7220948132e10e71a0f5",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/rune-ring.ts": "b135135f846c0b11337c7b0f9938c7876c8ad695c70d0b115203f2118a0170c7"
+  },
+  "sheet": "3d695c00d73dd83d01a579bdc34f29eaffddbf9d043be56788fb2f13b3af1f44",
+  "at": "2026-12-14T22:27:15.316Z",
+  "history": []
+}

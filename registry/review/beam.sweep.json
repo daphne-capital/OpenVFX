@@ -1,0 +1,16 @@
+{
+  "id": "beam.sweep",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/beam/sweep.ts": "34b3de56508a0f22f53565a6846147ce85f328a241aec5d2e49399d90196d08e",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/sweep-scar.ts": "b22736dc8438698c25ca9d8d4c09c47dc840ef98f9c08c10108261676732506d"
+  },
+  "sheet": "f3dc24853f12eb75de9a3d82222a67c332b25b86daab582bf8fcd22ad4780249",
+  "at": "2026-12-14T14:13:57.059Z",
+  "history": []
+}

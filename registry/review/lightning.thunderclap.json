@@ -1,0 +1,16 @@
+{
+  "id": "lightning.thunderclap",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/thunderclap.ts": "0b70acfe69cabe812a8601af4b181f5538770ce2eaa4702ec49bc93ed3b608df",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/thunderclap.ts": "e1c9fa5303e1fa06d018856235da6acc5419995b63c1a76d1d39b9ee3005eb4d"
+  },
+  "sheet": "a41bbe4ec17a4b856bd5ee03364a2c60607c40c835b5bc3c0cacf484ef17d86b",
+  "at": "2026-12-14T14:52:17.916Z",
+  "history": []
+}

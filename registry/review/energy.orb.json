@@ -1,0 +1,16 @@
+{
+  "id": "energy.orb",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/orb.ts": "602eefd1e82a200f31e274c2359a8de42a5b6fdf02a1aff3b54870712251f522",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/energy-orb.ts": "3e6a95368d209d25f5b2257b6a69ded30630a84ec9a9a9c7d6ec87cd4775cb3b"
+  },
+  "sheet": "111b4b4da4f3899638a8ea374f401a9f0cd68a9104257e35163e84357c615ddd",
+  "at": "2026-12-14T07:29:52.131Z",
+  "history": []
+}

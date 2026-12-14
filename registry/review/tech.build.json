@@ -1,0 +1,16 @@
+{
+  "id": "tech.build",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/build.ts": "cacd48614057caa1055afef65e173d57f1e2b908907147ad45e3e81a1a995ca2",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/build-box.ts": "67478197af0ac536360921bbf1de0933229b5549f22f2926e56bc3de44daa9f8"
+  },
+  "sheet": "abfaf597cb7b4163f209a1b5cca192d8864ad948f162c612b507007c8f59e70f",
+  "at": "2026-12-14T13:12:30.445Z",
+  "history": []
+}

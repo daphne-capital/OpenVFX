@@ -1,0 +1,16 @@
+{
+  "id": "arcane.time-stop",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/time-stop.ts": "6043bda51af1a9d41f6f928a6c33673590c87764094be787c80186449848899a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/time-stop.ts": "c522a7d511941c0629dfb0d401c620aca52ccc42923fc5257bef55daaf28ae4a"
+  },
+  "sheet": "c5d6714b278ef9e7b4261783ff65c35f2cbddf6850beaf73d92314d55a492d69",
+  "at": "2026-12-14T14:20:11.105Z",
+  "history": []
+}

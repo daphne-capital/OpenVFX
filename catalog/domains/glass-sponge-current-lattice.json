@@ -1,0 +1,703 @@
+{
+  "id": "glass-sponge-current-lattice",
+  "title": "Glass Sponge Current Lattice",
+  "summary": "Filter-feeding lattices of glass struts on invented ocean worlds, shown through light that runs along their struts, motes caught in threads, and a glow that brightens with the current.",
+  "families": [
+    {
+      "id": "lit-struts",
+      "title": "Lit Struts",
+      "summary": "Light enters the glass lattice at its base and travels up through hollow struts, bending and brightening at each joint.",
+      "ideas": [
+        {
+          "id": "ossin-strut-core-glow",
+          "title": "Ossin Strut Core Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["strut-count", "core-glow", "light-drift"],
+          "cue": "A glass strut of a filter lattice takes in pale light from its base and carries it up through a hollow core. The glow creeps slowly along the strut, brightening at each joint before it fades back into clear glass."
+        },
+        {
+          "id": "teshmar-lattice-light-run",
+          "title": "Teshmar Lattice Light Run",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "trails", "geometry"],
+          "controls": ["run-speed", "lattice-pitch", "trail-length"],
+          "cue": "A pulse of light enters the lowest node of an invented lattice and runs upward along every strut at once. It leaves a short trail on each joint, then the lattice goes dark and the pulse starts again from the bottom."
+        },
+        {
+          "id": "quillon-strut-bend-stripes",
+          "title": "Quillon Strut Bend Stripes",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "depth"],
+          "controls": ["bend-angle", "strut-thickness"],
+          "cue": "Each glass strut bends the view behind it into a thin stripe, so the far side of the lattice splits into rows of offset shapes. The bend grows as the strut thickens, and the stripes sharpen into bright edges at the thinnest points."
+        },
+        {
+          "id": "ossin-joint-ember-rim",
+          "title": "Ossin Joint Ember Rim",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "sprites"],
+          "controls": ["joint-bright", "rim-width", "ember-size"],
+          "cue": "Light gathers at each joint where two glass struts meet and forms a small bright rim. When a strong current pushes past, the rims flare in turn from the bottom of the lattice upward."
+        },
+        {
+          "id": "veyl-strut-fog-wall",
+          "title": "Veyl Strut Fog Wall",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "fields", "depth"],
+          "controls": ["fog-depth", "strut-reach", "glow-reach"],
+          "cue": "A wall of pale fog rises between the glass struts of a Veyl lattice, and the struts glow faintly through it. As the fog thins, each strut's light reaches farther out until the whole field is lit and the fog is gone."
+        },
+        {
+          "id": "teshmar-cold-strut-frost",
+          "title": "Teshmar Cold Strut Frost",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "lighting", "growth"],
+          "controls": ["frost-coverage", "glow-cool", "freeze-speed"],
+          "cue": "A pale frost creeps along the struts of a lattice on a cold ocean floor, joining thin glass bars under a white skin. As the frost thickens, the light inside the struts dims and the lattice turns from clear to milky."
+        },
+        {
+          "id": "quillon-strut-lamp-sweep",
+          "title": "Quillon Strut Lamp Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["sweep-rate", "sweep-width", "lamp-count"],
+          "cue": "A band of light sweeps across a field of glass struts from left to right and lights each strut it crosses. Behind the band the struts fade, and the sweep returns to the start with a faint rising hum of colour."
+        },
+        {
+          "id": "veyl-spine-lamp-bloom",
+          "title": "Veyl Spine Lamp Bloom",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "growth"],
+          "controls": ["bloom-size", "spine-count", "bloom-warmth"],
+          "cue": "A thin spine of glass on a Veyl filter creature unfolds its strut and a lamp opens at its tip, lighting the spine from within. The lamp swells into a soft bloom of warm light, then settles back into a slim line."
+        }
+      ]
+    },
+    {
+      "id": "thread-catch",
+      "title": "Thread Catch",
+      "summary": "Fine threads strung across the lattice snag drifting motes and hold them in glowing knots until the current loosens them.",
+      "ideas": [
+        {
+          "id": "pell-thread-mote-catch",
+          "title": "Pell Thread Mote Catch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["mote-count", "thread-tension", "catch-radius"],
+          "cue": "Drifting motes come close to a fine thread strung across the lattice and stick to it one at a time. Each caught mote shines a little and slides down the thread toward the nearest joint."
+        },
+        {
+          "id": "ilvesh-web-thread-snag",
+          "title": "Ilvesh Web Thread Snag",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["ribbons", "particles"],
+          "controls": ["snag-force", "thread-count", "mote-size"],
+          "cue": "A passing cloud of motes brushes a web of threads strung between the struts of an Ilvesh lattice, and the threads snap taut. The motes that snag hang in bright beads along each thread until the pull lets go."
+        },
+        {
+          "id": "veyl-thread-glint-drop",
+          "title": "Veyl Thread Glint Drop",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["glint-count", "drop-speed"],
+          "cue": "A handful of glints caught on a Veyl thread slide down together and fall off the lowest joint. Each one flashes as it drops past a strut, and the thread is left clean and dark."
+        },
+        {
+          "id": "quillon-mote-thread-spool",
+          "title": "Quillon Mote Thread Spool",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "particles"],
+          "controls": ["spool-speed", "mote-density", "thread-width"],
+          "cue": "A thread wound around a glass spool pulls in motes from the water, leaving a faint trail behind each one. The spool turns steadily, and the trails wind into a bright spiral that unwinds again as the spool slows."
+        },
+        {
+          "id": "teshmar-caught-mote-halo",
+          "title": "Teshmar Caught Mote Halo",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["sprites", "lighting"],
+          "controls": ["halo-size", "mote-glow", "halo-softness"],
+          "cue": "Each mote caught in a Teshmar thread is wrapped in a soft halo of light that grows as more motes gather. The halos blur together into one pale ring when the thread is full."
+        },
+        {
+          "id": "ossin-thread-net-shiver",
+          "title": "Ossin Thread Net Shiver",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "displacement"],
+          "controls": ["shiver-rate", "net-span", "shiver-amplitude"],
+          "cue": "A wide net of Ossin threads spans the gap between two lattice towers and shivers with each slow swell of the water. The shiver runs along the net in long waves and settles back to stillness between swells."
+        },
+        {
+          "id": "pell-strand-release-flutter",
+          "title": "Pell Strand Release Flutter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["ribbons", "particles"],
+          "controls": ["release-rate", "flutter-speed", "strand-count"],
+          "cue": "Strands of thread holding caught motes begin to let go one by one, from the top of the lattice down. Each freed mote flutters away in a small loop, and the strands go slack in a long soft sweep."
+        },
+        {
+          "id": "ilvesh-plankton-web-wrap",
+          "title": "Ilvesh Plankton Web Wrap",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "masking"],
+          "controls": ["wrap-speed", "web-tightness", "plankton-count"],
+          "cue": "A ring of plankton drifts up against an Ilvesh filter body and a fine web of threads closes around it from every side. The web tightens until the plankton is wrapped in a glowing mesh and no more motes can slip through."
+        }
+      ]
+    },
+    {
+      "id": "current-pulse",
+      "title": "Current Pulse",
+      "summary": "The lattice glows brighter when the current runs strong and dims when the water goes slack, so its light follows the flow.",
+      "ideas": [
+        {
+          "id": "ossin-current-breath",
+          "title": "Ossin Current Breath",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["current-speed", "breath-depth", "glow-gain"],
+          "cue": "A long lattice reef on an Ossin shelf brightens as a current runs past and dims when the water goes still. The glow rises and falls in one slow breath that moves with the flow."
+        },
+        {
+          "id": "teshmar-flow-brightness-rise",
+          "title": "Teshmar Flow Brightness Rise",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "fluids"],
+          "controls": ["flow-strength", "brightness-gain", "rise-time"],
+          "cue": "As a current strengthens across a Teshmar lattice, the glass climbs from dim grey to a bright clear light. The brightness rises fastest on the side facing the flow and spreads back across the struts."
+        },
+        {
+          "id": "veyl-slack-water-dim",
+          "title": "Veyl Slack Water Dim",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "fluids"],
+          "controls": ["slack-length", "dim-depth", "fade-speed"],
+          "cue": "When the current drops to slack water, the glass lattice of a Veyl bed dims from the top downward. The lattice stays faintly lit at its core while the outer struts go dark."
+        },
+        {
+          "id": "quillon-current-flip-flash",
+          "title": "Quillon Current Flip Flash",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "fluids", "distortion"],
+          "controls": ["flip-speed", "flash-size", "flash-count"],
+          "cue": "The current on a Quillon reef reverses in one sudden flip, and the lattice answers with a flash that runs through its glass. The flash ripples outward in a few rings and fades before the new flow settles."
+        },
+        {
+          "id": "pell-tide-lattice-shimmer",
+          "title": "Pell Tide Lattice Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["noise", "lighting"],
+          "controls": ["shimmer-scale", "tide-period", "shimmer-tint"],
+          "cue": "A Pell lattice field shimmers in a wavy pattern that follows the tide, with each struts' light rising and falling in step. The shimmer is coarse at the top of the field and fine at the bottom."
+        },
+        {
+          "id": "ilvesh-surge-glow-wave",
+          "title": "Ilvesh Surge Glow Wave",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["wave-height", "glow-speed", "wave-count"],
+          "cue": "A surge rolls in over an Ilvesh lattice field and lifts a bright glow wave from its front edge. The wave travels inland through the struts and dies away over the far towers."
+        },
+        {
+          "id": "ossin-eddy-brighten",
+          "title": "Ossin Eddy Brighten",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "color"],
+          "controls": ["eddy-spin", "eddy-tint", "eddy-glow"],
+          "cue": "A small eddy forms behind an Ossin strut and tints the glass in a slow ring of cool colour. The ring grows brighter as the eddy spins faster and fades when the water evens out."
+        },
+        {
+          "id": "teshmar-current-sheet-glass",
+          "title": "Teshmar Current Sheet Glass",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["compositing", "lighting"],
+          "controls": ["sheet-count", "glass-tint", "brighten-speed"],
+          "cue": "Thin sheets of Teshmar glass stack over the screen, each lit by the current moving past it. The sheets brighten one after another in the direction of the flow and stay lit while the current holds."
+        }
+      ]
+    },
+    {
+      "id": "filter-feeding",
+      "title": "Filter Feeding",
+      "summary": "The sponge draws water in through its pores and pushes it out through a central opening, sieving food as it goes.",
+      "ideas": [
+        {
+          "id": "ossin-intake-pore-pull",
+          "title": "Ossin Intake Pore Pull",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["pore-count", "pull-strength", "pore-size"],
+          "cue": "Water is drawn into the many small pores of an Ossin sponge, and specks of drift are pulled along the surface toward each opening. Every pore closes on its speck, and the next pore opens on the next pass."
+        },
+        {
+          "id": "quillon-outflow-plume",
+          "title": "Quillon Outflow Plume",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "trails"],
+          "controls": ["plume-length", "outflow-speed", "plume-width"],
+          "cue": "A steady plume leaves the central opening of a Quillon sponge and rises as a column of clear water. Fine trails of cleaned drift stream out of the plume and fade as the column thins."
+        },
+        {
+          "id": "pell-filter-chamber-spin",
+          "title": "Pell Filter Chamber Spin",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "fields"],
+          "controls": ["chamber-count", "spin-speed"],
+          "cue": "The inner chambers of a Pell sponge turn slowly one after another, each drawing a separate stream of water in. The chambers' spin is visible as a set of rings that rotate and count off in step."
+        },
+        {
+          "id": "veyl-pore-rhythm-pulse",
+          "title": "Veyl Pore Rhythm Pulse",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "lighting"],
+          "controls": ["pulse-rate", "pore-glow"],
+          "cue": "The pores on a Veyl sponge open and close in a slow rhythm, lighting each pore as it fills with water. The pulse moves across the body like a wave and returns to its start with each full cycle."
+        },
+        {
+          "id": "ilvesh-sieve-catch-sort",
+          "title": "Ilvesh Sieve Catch Sort",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "masking"],
+          "controls": ["sieve-size", "sort-speed", "catch-glow"],
+          "cue": "Motes pass through the sieve layers of an Ilvesh sponge, and each layer keeps only the motes that fit its holes. The caught motes glow in their layer while the rest drift out through the central opening."
+        },
+        {
+          "id": "teshmar-slow-drink-breath",
+          "title": "Teshmar Slow Drink Breath",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["displacement", "fields"],
+          "controls": ["breath-period", "drink-depth"],
+          "cue": "A Teshmar sponge takes in a long slow breath of water, and its surface bulges gently inward as the water comes through. The surface relaxes outward when the breath is released, and the bulge spreads across the body."
+        },
+        {
+          "id": "ossin-sediment-plume-cloud",
+          "title": "Ossin Sediment Plume Cloud",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["cloud-density", "cloud-spread"],
+          "cue": "A cloud of fine sediment is blown off an Ossin reef as the sponges pump water out. The cloud spreads across the seabed and thins until the water is clear again."
+        },
+        {
+          "id": "quillon-pore-wake-ripple",
+          "title": "Quillon Pore Wake Ripple",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["distortion", "trails"],
+          "controls": ["ripple-count", "wake-length", "ripple-speed"],
+          "cue": "Each open pore on a Quillon sponge leaves a small ripple in the water behind it, and the ripples cross one another in a fine pattern. The pattern drifts slowly across the screen and resets as the pores close."
+        }
+      ]
+    },
+    {
+      "id": "lattice-growth",
+      "title": "Lattice Growth",
+      "summary": "New struts bud from old ones, lay down layer by layer and seal broken walls, so the lattice slowly extends itself across the seabed.",
+      "ideas": [
+        {
+          "id": "veyl-strut-budding",
+          "title": "Veyl Strut Budding",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "geometry"],
+          "controls": ["bud-rate", "strut-length"],
+          "cue": "A new glass strut buds from the side of a Veyl lattice and grows outward in a short straight line. The bud thickens at its tip and joins a neighbouring joint when it reaches full length."
+        },
+        {
+          "id": "ilvesh-lattice-lay-down",
+          "title": "Ilvesh Lattice Lay Down",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["growth", "meshes"],
+          "controls": ["layer-count", "lay-speed"],
+          "cue": "An Ilvesh lattice is laid down one thin layer at a time, each new layer spreading across the one below it. The layers join into a single mesh that reaches from the seabed to the top of the reef."
+        },
+        {
+          "id": "pell-strut-spiral-fill",
+          "title": "Pell Strut Spiral Fill",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "animation"],
+          "controls": ["fill-speed", "spiral-turns"],
+          "cue": "A Pell strut winds a glass spiral around its own core and fills the spiral in with new glass from the base upward. When the spiral is full, the strut stops and its tip glows briefly."
+        },
+        {
+          "id": "teshmar-node-seed-spread",
+          "title": "Teshmar Node Seed Spread",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["growth", "particles"],
+          "controls": ["seed-count", "spread-radius"],
+          "cue": "Seeds of glass drift out from a Teshmar lattice and settle on the seabed nearby. Each seed sprouts a small node that joins the lattice, and the new nodes spread the lattice outward in a ring."
+        },
+        {
+          "id": "ossin-colony-stitch",
+          "title": "Ossin Colony Stitch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "geometry"],
+          "controls": ["stitch-count", "seam-glow"],
+          "cue": "Two Ossin colonies meet at a seam where their struts reach across and stitch together. A thin line of light runs along the seam and keeps the joined lattice glowing."
+        },
+        {
+          "id": "quillon-broken-strut-mend",
+          "title": "Quillon Broken Strut Mend",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "growth"],
+          "controls": ["mend-speed", "crack-count"],
+          "cue": "A cracked Quillon strut seals itself as new glass creeps across each crack from both sides. The mend closes from the outside in, and the seam glows for a moment before it turns clear."
+        },
+        {
+          "id": "veyl-cold-lattice-ageing",
+          "title": "Veyl Cold Lattice Ageing",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["age-tint", "shell-thickness"],
+          "cue": "Over years in the cold, a Veyl lattice thickens its walls and takes on a soft amber tint. The old struts at the base are the most tinted, and the newest ones at the top stay clear."
+        },
+        {
+          "id": "ilvesh-empty-shell-lattice",
+          "title": "Ilvesh Empty Shell Lattice",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "lighting"],
+          "controls": ["hollow-size", "shell-thickness"],
+          "cue": "The old shell of an Ilvesh lattice is left behind, an empty cage of glass that still holds faint light inside its hollow centre. The light fades from the top of the cage and leaves the bottom struts glowing for a little longer."
+        }
+      ]
+    },
+    {
+      "id": "surge-and-reversal",
+      "title": "Surge and Reversal",
+      "summary": "Sudden surges, flips and storms strike the lattice, and its struts flash, shatter or brace against the force.",
+      "ideas": [
+        {
+          "id": "ossin-surge-strut-shatter",
+          "title": "Ossin Surge Strut Shatter",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shard-count", "shatter-force"],
+          "cue": "A heavy surge hits an Ossin lattice and one strut cracks along its length. The strut breaks into bright glass shards that scatter outward and sink slowly to the seabed."
+        },
+        {
+          "id": "teshmar-reversal-wave",
+          "title": "Teshmar Reversal Wave",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "lighting"],
+          "controls": ["reverse-speed", "wave-height"],
+          "cue": "The current across a Teshmar field reverses in one wave that runs through every strut. The lattice lights up in the wave's path and goes dark behind it as the new current takes hold."
+        },
+        {
+          "id": "pell-sudden-flash-stop",
+          "title": "Pell Sudden Flash Stop",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "camera"],
+          "controls": ["flash-strength", "stop-length"],
+          "cue": "The whole Pell lattice flashes white in one instant and then holds completely still for a beat. The flash is a sharp burst that leaves the struts glowing before they slowly return to clear glass."
+        },
+        {
+          "id": "quillon-storm-thread-tangle",
+          "title": "Quillon Storm Thread Tangle",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["ribbons", "displacement"],
+          "controls": ["tangle-force", "thread-count"],
+          "cue": "A storm drives the threads strung across a Quillon lattice into a tangle of knots and loops. Each knot tightens as the storm pushes, and the tangle loosens back into straight lines when the storm passes."
+        },
+        {
+          "id": "veyl-lattice-tilt-shake",
+          "title": "Veyl Lattice Tilt Shake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["displacement", "motion"],
+          "controls": ["tilt-angle", "shake-rate"],
+          "cue": "A Veyl lattice tilts slowly to one side as the ground under it shifts. Its struts shake in short rattles that run from the base to the tips, then the whole frame settles back upright."
+        },
+        {
+          "id": "ilvesh-rockfall-dust-pull",
+          "title": "Ilvesh Rockfall Dust Pull",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-count", "pull-speed"],
+          "cue": "A rockfall sends a cloud of dust past an Ilvesh lattice, and the struts pull part of the cloud into their gaps. The dust glows where it touches the glass and falls away once the cloud has passed."
+        },
+        {
+          "id": "ossin-current-stop-freeze",
+          "title": "Ossin Current Stop Freeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "lighting"],
+          "controls": ["freeze-length", "glow-fade"],
+          "cue": "The current across an Ossin lattice suddenly stops, and every motion in the water freezes in place. The glass keeps its light for a short hold and then fades slowly as the water begins to move again."
+        },
+        {
+          "id": "teshmar-storm-lattice-brace",
+          "title": "Teshmar Storm Lattice Brace",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["brace-strength", "sway-amplitude"],
+          "cue": "A storm wave pushes against a Teshmar lattice wall, and the struts bend back as one unit to take the load. The glass glows a deeper colour at each bend, and the lattice straightens when the wave passes."
+        }
+      ]
+    },
+    {
+      "id": "quiet-hours",
+      "title": "Quiet Hours",
+      "summary": "Still nights and cool dawns on the reef, when the lattice hums, warms and dims at a pace that suits the water.",
+      "ideas": [
+        {
+          "id": "pell-night-glass-hum",
+          "title": "Pell Night Glass Hum",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "audio"],
+          "controls": ["hum-pitch", "glow-level"],
+          "cue": "On a still Pell night the glass lattice gives off a low, steady hum that rises and falls with its glow. The hum and the light grow slowly together and dim slowly together."
+        },
+        {
+          "id": "ilvesh-dawn-lattice-warm",
+          "title": "Ilvesh Dawn Lattice Warm",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "color"],
+          "controls": ["warm-tone", "dawn-speed"],
+          "cue": "At dawn the cool blue glow of an Ilvesh lattice slowly warms to gold as the first sun reaches the water. The warmth spreads from the top of each tower down to the base."
+        },
+        {
+          "id": "veyl-slow-sway-silk",
+          "title": "Veyl Slow Sway Silk",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["ribbons", "time"],
+          "controls": ["sway-period", "silk-length"],
+          "cue": "Long silk threads hang from the Veyl lattice and sway in a slow rhythm that barely moves the water. Each thread trails a faint glow that follows it through its gentle arc."
+        },
+        {
+          "id": "quillon-hush-drift-motes",
+          "title": "Quillon Hush Drift Motes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "noise"],
+          "controls": ["drift-speed", "mote-count"],
+          "cue": "A few motes drift slowly through a quiet Quillon lattice, each leaving a faint speck of light behind it. The specks thin out in the calm water until only a handful of motes remain."
+        },
+        {
+          "id": "teshmar-dim-lattice-rest",
+          "title": "Teshmar Dim Lattice Rest",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["dim-level", "rest-length"],
+          "cue": "A Teshmar lattice rests in its dimmest state, with only the centre struts lit faintly against the dark water. The light stays steady for a long rest before it begins to rise again."
+        },
+        {
+          "id": "ossin-deep-bell-wash",
+          "title": "Ossin Deep Bell Wash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["compositing", "lighting"],
+          "controls": ["wash-depth", "bell-period"],
+          "cue": "A slow bell of soft light washes across the screen from the deep Ossin lattice behind it. Each wash fades at the edges and leaves the struts lit in the middle until the next wash arrives."
+        },
+        {
+          "id": "pell-glass-shadow-sleep",
+          "title": "Pell Glass Shadow Sleep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-depth", "drift-rate"],
+          "cue": "A Pell lattice throws long soft shadows across the seabed while it sleeps, and the shadows drift slowly with the faint light. The shadows deepen as the light dims and lift again when it brightens."
+        },
+        {
+          "id": "ilvesh-lattice-cool-fade",
+          "title": "Ilvesh Lattice Cool Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["cool-tint", "fade-length"],
+          "cue": "An Ilvesh lattice fades from warm amber to a cool blue as the night closes in. The colour shifts first at the top of the lattice and reaches the base last, leaving the glass pale and quiet."
+        }
+      ]
+    },
+    {
+      "id": "probe-contact",
+      "title": "Probe Contact",
+      "summary": "A diver or a probe touches the lattice and the glass answers with rings, sparks, scans and captured light.",
+      "ideas": [
+        {
+          "id": "veyl-probe-tap-ring",
+          "title": "Veyl Probe Tap Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "geometry"],
+          "controls": ["ring-count", "ring-speed"],
+          "cue": "A probe tapped against a Veyl strut sends a ring of distortion through the glass and out along the joints. Each ring is slightly smaller than the one before it and fades as it travels."
+        },
+        {
+          "id": "ossin-touch-spark-lattice",
+          "title": "Ossin Touch Spark Lattice",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "sprites"],
+          "controls": ["spark-count", "touch-radius"],
+          "cue": "A touch on an Ossin lattice sends a few sparks out from the point of contact along the nearest struts. The sparks settle onto the joints and glow for a while before they fade."
+        },
+        {
+          "id": "quillon-scan-sweep-lines",
+          "title": "Quillon Scan Sweep Lines",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["geometry", "lighting"],
+          "controls": ["sweep-speed", "line-count"],
+          "cue": "A scan starts at the point where a probe touches a Quillon lattice and sweeps out as a set of thin bright lines. Each line lights the struts it crosses, and the lines fade once the scan reaches the edge of the view."
+        },
+        {
+          "id": "teshmar-sound-ping-lattice",
+          "title": "Teshmar Sound Ping Lattice",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["audio", "lighting"],
+          "controls": ["ping-pitch", "ping-reach"],
+          "cue": "A ping sent into a Teshmar lattice travels out through its struts and returns as a faint glow on each strut it passes. The glow shows the lattice's shape for a moment before it fades."
+        },
+        {
+          "id": "pell-hook-cut-thread",
+          "title": "Pell Hook Cut Thread",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "fracture"],
+          "controls": ["cut-count", "thread-length"],
+          "cue": "A hook snags a Pell thread and cuts it free of the lattice, and the cut end whips loose in a short arc. The thread is left trailing a faint glow that slowly drifts down to the seabed."
+        },
+        {
+          "id": "ilvesh-capture-lantern",
+          "title": "Ilvesh Capture Lantern",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["compositing", "particles"],
+          "controls": ["lantern-reach", "catch-speed"],
+          "cue": "A lantern lowered beside an Ilvesh lattice pulls nearby motes into its glow, and the caught motes spiral toward the light. Once inside, each mote shines and waits until the lantern is switched off."
+        },
+        {
+          "id": "veyl-lattice-grip-hold",
+          "title": "Veyl Lattice Grip Hold",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["masking", "lighting"],
+          "controls": ["grip-width", "hold-glow"],
+          "cue": "A hand grips the Veyl lattice and the struts beneath the palm light up in a rounded patch. The patch stays lit while the grip holds and dims back to the glass when the hand lets go."
+        },
+        {
+          "id": "ossin-lattice-lens-zoom",
+          "title": "Ossin Lattice Lens Zoom",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["camera", "refraction"],
+          "controls": ["zoom-amount", "lens-width"],
+          "cue": "The view zooms into an Ossin lattice through a round lens of clear glass at the centre of the screen. The struts bend and magnify inside the lens and return to normal size as the zoom eases out."
+        }
+      ]
+    }
+  ]
+}

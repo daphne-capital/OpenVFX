@@ -1,0 +1,15 @@
+{
+  "id": "nature.vines",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/vines.ts": "54bbecdd3ce3d85fdaa827ff3c54045bbdd1f266d14b4a622419ad0bc8a170a0",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "b88889bad93c2e410129518abf755df5895040552231b5d974db2cb47bd6838b",
+  "at": "2026-12-14T08:56:20.259Z",
+  "history": []
+}

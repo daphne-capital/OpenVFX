@@ -1,0 +1,703 @@
+{
+  "id": "photo-finish-strip-reveal",
+  "title": "Photo Finish Strip Reveal",
+  "summary": "A narrow slit camera, a timing line and a developing strip turn a close finish into a slow, frozen reveal of racers, smears and ties.",
+  "families": [
+    {
+      "id": "slit-camera-gap",
+      "title": "Slit Camera Gap",
+      "summary": "The thin lens slit of a finish-line camera opens, shows a sliver of track and closes again.",
+      "ideas": [
+        {
+          "id": "hairline-slit-lens-opening",
+          "title": "Hairline Slit Lens Opening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "motion", "lighting"],
+          "controls": ["slit-width", "shutter-speed", "edge-glow"],
+          "cue": "A hairline of white light opens in the lens hood of a finish-line camera with a dry click. The gap swells into a narrow vertical window and the light inside it stretches down the frame."
+        },
+        {
+          "id": "slit-shutter-curtain-drop",
+          "title": "Slit Shutter Curtain Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "masking", "depth"],
+          "controls": ["curtain-speed", "curtain-gap", "dust-count"],
+          "cue": "A blackout curtain drops across the slit of a camera housing, leaving one thin pale line visible at its edge. Dust on the curtain catches the light as it falls, and then the line goes dark."
+        },
+        {
+          "id": "slit-dust-motes-in-beam",
+          "title": "Slit Dust Motes in Beam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["mote-count", "beam-width", "drift-speed"],
+          "cue": "A narrow shaft of light cuts through a dusty booth in front of the slit, and the motes inside it drift upward in slow loops. Each mote blinks bright as it crosses the thin beam and then fades back into the dark."
+        },
+        {
+          "id": "slit-lens-flare-ring",
+          "title": "Slit Lens Flare Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "refraction", "sdf"],
+          "controls": ["ring-count", "flare-strength", "tint-shift"],
+          "cue": "When the slit opens, a faint ring of coloured flare blooms around the lens and turns slowly around the window. The ring tightens into one bright circle as the slit closes, then dissolves into the glass."
+        },
+        {
+          "id": "slit-glass-heat-ripple",
+          "title": "Slit Glass Heat Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["distortion", "noise", "refraction"],
+          "controls": ["ripple-amplitude", "ripple-speed", "glass-tint"],
+          "cue": "Warm air above the hot camera housing bends the view through the slit into a slow, wavering sheet. The wobble settles as the glass cools, and the track inside the window becomes sharp again."
+        },
+        {
+          "id": "slit-scan-hum-pulse",
+          "title": "Slit Scan Hum Pulse",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "geometry"],
+          "controls": ["hum-pitch", "pulse-rate", "bar-width"],
+          "cue": "A pulsing hum rises from the slit housing each time the scan line passes a lane. Each pass flashes a thin white bar across the screen, and the bar collapses into a dot before the next pass."
+        },
+        {
+          "id": "slit-gap-lane-ticks",
+          "title": "Slit Gap Lane Ticks",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["geometry", "color", "typography"],
+          "controls": ["tick-count", "lane-spacing", "tick-length"],
+          "cue": "Thin lane markers slide into place along the edge of the slit window as the camera locks on. Each marker stamps a short number onto the frame, and the markers retract in a neat sequence."
+        },
+        {
+          "id": "slit-lens-iris-close",
+          "title": "Slit Lens Iris Close",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "depth", "motion"],
+          "controls": ["iris-speed", "iris-edge", "close-dwell"],
+          "cue": "A round iris in the lens of a strange brass camera pulls shut around a narrow slit of light. The last sliver of the picture stays visible for a heartbeat before it goes black."
+        }
+      ]
+    },
+    {
+      "id": "strip-print-development",
+      "title": "Strip Print Development",
+      "summary": "A blank sheet of print paper becomes a finished strip of racers in a developer bath, then dries and is marked.",
+      "ideas": [
+        {
+          "id": "strip-print-emulsion-bloom",
+          "title": "Strip Print Emulsion Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fluids", "lighting"],
+          "controls": ["bloom-spread", "tint-depth", "emulsion-speed"],
+          "cue": "A blank sheet of print paper slides into a developer tray and a faint image blooms across it like ink in water. The colours settle into a sharp strip as the sheet rises out of the bath."
+        },
+        {
+          "id": "strip-print-tray-ripple",
+          "title": "Strip Print Tray Ripple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "reflection"],
+          "controls": ["tray-wave", "bath-depth", "print-gloss"],
+          "cue": "A developer bath rocks gently, and the strip print floating in it shows a rippling reflection of the lamp above. The ripples slow to stillness as the print is lifted out and laid flat to dry."
+        },
+        {
+          "id": "strip-print-grain-fade",
+          "title": "Strip Print Grain Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "noise", "color"],
+          "controls": ["grain-size", "fade-length", "contrast"],
+          "cue": "Fine grain fills a dark negative strip until the racers appear one by one in a slow fade. The grain thins out as the image sharpens, and the film turns into a clean print."
+        },
+        {
+          "id": "strip-print-drying-curl",
+          "title": "Strip Print Drying Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "texture", "lighting"],
+          "controls": ["curl-amount", "dry-speed", "edge-gloss"],
+          "cue": "A wet photo strip curls at its edges as it dries on a line, and the glossy surface catches the window light. The curl straightens slowly until the strip lies flat with one bright streak along its length."
+        },
+        {
+          "id": "strip-print-negative-flip",
+          "title": "Strip Print Negative Flip",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "depth", "compositing"],
+          "controls": ["invert-speed", "flip-count", "colour-hold"],
+          "cue": "A negative strip inverts from dark to light in a single pass, and the racers suddenly appear in their true colours. Each frame settles in turn, and the strip holds still on its last image."
+        },
+        {
+          "id": "strip-print-edge-numbers",
+          "title": "Strip Print Edge Numbers",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "color", "geometry"],
+          "controls": ["number-size", "print-ink", "stamp-delay"],
+          "cue": "Small numerals print into the margin of the strip one after another, each in a crisp orange ink. The numbers finish together and then hold along the edge of the screen."
+        },
+        {
+          "id": "strip-print-darkroom-swing",
+          "title": "Strip Print Darkroom Swing",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["swing-arc", "lamp-glow", "shadow-length"],
+          "cue": "A red safelight hangs from a chain and swings over a row of hanging strip prints, throwing their shadows back and forth. Each swing lights a different print in turn before the light moves on."
+        },
+        {
+          "id": "strip-print-chemical-haze",
+          "title": "Strip Print Chemical Haze",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["fields", "noise", "scattering"],
+          "controls": ["haze-density", "tint-shift", "clear-speed"],
+          "cue": "A faint amber haze rises off the developer when the strip is first dipped, softening the edges of the print. The haze clears as the image sharpens, and the air returns to a thin, clean glow."
+        }
+      ]
+    },
+    {
+      "id": "finish-line-timing",
+      "title": "Finish Line Timing",
+      "summary": "The timing line, the chronograph and the gate that decide the moment of the finish, shown as visible marks.",
+      "ideas": [
+        {
+          "id": "timing-line-flash",
+          "title": "Timing Line Flash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "motion", "geometry"],
+          "controls": ["line-width", "flash-power", "sweep-rate"],
+          "cue": "A thin white line flashes across the track at the instant the lead racer's chest crosses it. The line hangs in the air for a breath, then fades out over the lanes."
+        },
+        {
+          "id": "timing-line-beep-tick",
+          "title": "Timing Line Beep Tick",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["audio", "geometry", "typography"],
+          "controls": ["beep-pitch", "tick-spacing", "stamp-size"],
+          "cue": "A short, clean tick sounds and a fine vertical bar stamps onto the frame at the finish. The bar holds for a moment, then shrinks into a digit that reads the time."
+        },
+        {
+          "id": "chronograph-sweep-dial",
+          "title": "Chronograph Sweep Dial",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["geometry", "motion", "time"],
+          "controls": ["sweep-speed", "dial-radius", "hand-count"],
+          "cue": "A stopwatch hand sweeps around a small dial in the corner of the picture while the race runs. At the finish the hand freezes, and a second, thinner hand flicks into place beside it."
+        },
+        {
+          "id": "timing-line-snap-freeze",
+          "title": "Timing Line Snap Freeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "motion", "distortion"],
+          "controls": ["freeze-hold", "snap-strength", "blur-clear"],
+          "cue": "A fast motion blur across the finish suddenly snaps clean, freezing every racer in place for a split second. The blur drains off the frame edge by edge until the picture is perfectly sharp."
+        },
+        {
+          "id": "timing-line-dew-glint",
+          "title": "Timing Line Dew Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "reflection"],
+          "controls": ["glint-count", "dew-cover", "line-sparkle"],
+          "cue": "Morning dew on a thin metal finish bar catches the low sun and throws small glints along its length. The glints wander in a slow drift as the sun rises, and then the bar goes dull."
+        },
+        {
+          "id": "timing-line-ghost-clock",
+          "title": "Timing Line Ghost Clock",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["time", "depth", "sdf"],
+          "controls": ["ghost-count", "clock-speed", "echo-spacing"],
+          "cue": "Faint ghost copies of a clock face hang over the finish line, each ticking a little behind the last. The copies blur together into one pale dial that slowly returns to the real time."
+        },
+        {
+          "id": "timing-line-laser-bar",
+          "title": "Timing Line Laser Bar",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "geometry", "fields"],
+          "controls": ["bar-length", "beam-thickness", "scan-speed"],
+          "cue": "A thin red bar scans down the track when a racer passes a gate and marks their position in the lane. Each pass lights a small bead on the bar, and the bar snaps back to the start."
+        },
+        {
+          "id": "timing-line-rewind-scrub",
+          "title": "Timing Line Rewind Scrub",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["time", "motion", "animation"],
+          "controls": ["scrub-speed", "frame-step", "rewind-hold"],
+          "cue": "The finish picture rewinds a few frames at a time, showing the racers backing toward the line. Each step freezes the frame briefly before the next one rolls back."
+        }
+      ]
+    },
+    {
+      "id": "racer-smear-frames",
+      "title": "Racer Smear Frames",
+      "summary": "Motion trails, stride echoes and blurred limbs that show how fast a racer was moving at the line.",
+      "ideas": [
+        {
+          "id": "racer-smear-shoulder-streak",
+          "title": "Racer Smear Shoulder Streak",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "motion", "color"],
+          "controls": ["streak-length", "smear-tint", "streak-fade"],
+          "cue": "A racer's shoulder and arm blur into a long streak of colour as they lean into the final stride. The streak thins to a sharp outline as the racer crosses the line."
+        },
+        {
+          "id": "racer-smear-stride-echo",
+          "title": "Racer Smear Stride Echo",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "animation", "depth"],
+          "controls": ["echo-count", "stride-gap", "echo-fade"],
+          "cue": "Each stride of a runner leaves a faint copy of the body behind it, spaced evenly across the track. The copies fade one by one until only the runner is left in sharp focus."
+        },
+        {
+          "id": "racer-smear-bib-flap",
+          "title": "Racer Smear Bib Flap",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "displacement", "noise"],
+          "controls": ["flap-length", "flap-speed", "bib-tint"],
+          "cue": "A thin racing bib flaps and smears at the edges as the runner's torso moves through the frame. The flapping slows as the body halts, and the cloth settles against the chest."
+        },
+        {
+          "id": "racer-smear-sweat-spray",
+          "title": "Racer Smear Sweat Spray",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "motion", "scattering"],
+          "controls": ["spray-count", "spray-arc", "droplet-size"],
+          "cue": "Sweat flies off a runner's forehead in a fan of fine droplets as the head snaps forward. The droplets catch the light as they arc away and vanish into the blur behind."
+        },
+        {
+          "id": "racer-smear-slipstream-wave",
+          "title": "Racer Smear Slipstream Wave",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "noise"],
+          "controls": ["wave-height", "wave-length", "drag-strength"],
+          "cue": "Air behind a fast pack wobbles in a visible wave, pulling the background into long lines. The wave thins and fades as the pack separates, and the track returns to a still view."
+        },
+        {
+          "id": "racer-smear-knee-lift-blur",
+          "title": "Racer Smear Knee Lift Blur",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "time", "depth"],
+          "controls": ["lift-height", "blur-count", "cadence-rate"],
+          "cue": "A runner's knee lifts in a repeated loop, and each lift leaves a short blurred arc behind the leg. The arcs stack up in a stepping pattern and then blur into a single soft shadow."
+        },
+        {
+          "id": "racer-smear-hip-tilt",
+          "title": "Racer Smear Hip Tilt",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["geometry", "motion", "distortion"],
+          "controls": ["tilt-angle", "tilt-speed", "skew-amount"],
+          "cue": "The silhouette of a sprinter's hip tilts forward, and the outline stretches into a diagonal smear. The smear snaps back to the upright shape as the stride ends."
+        },
+        {
+          "id": "racer-smear-photo-tear",
+          "title": "Racer Smear Photo Tear",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fracture", "masking", "compositing"],
+          "controls": ["tear-length", "tear-count", "seam-glow"],
+          "cue": "A runner's photograph tears along a jagged line where the motion was too fast for the lens. Each torn edge glows faintly before the pieces slide back together."
+        }
+      ]
+    },
+    {
+      "id": "dead-heat-ties",
+      "title": "Dead Heat Ties",
+      "summary": "The dramatic beats of a finish too close to call: split frames, held breaths, stamps and the first call for a winner.",
+      "ideas": [
+        {
+          "id": "dead-heat-nose-margin",
+          "title": "Dead Heat Nose Margin",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "masking"],
+          "controls": ["margin-width", "reveal-speed", "strip-gap"],
+          "cue": "Two racers reach the line so close that the slit shows them side by side with a sliver of track between them. The sliver widens or narrows as the strip is read out, then both figures sit still in the frame."
+        },
+        {
+          "id": "dead-heat-split-frame",
+          "title": "Dead Heat Split Frame",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["masking", "compositing", "geometry"],
+          "controls": ["split-width", "split-speed", "divider-glow"],
+          "cue": "The screen splits down the middle into two equal strips, each showing one racer at the line. The divider glows, then the two halves slide together into one picture."
+        },
+        {
+          "id": "dead-heat-hold-breath",
+          "title": "Dead Heat Hold Breath",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "time", "depth"],
+          "controls": ["hold-length", "dim-amount", "pulse-count"],
+          "cue": "The whole frame dims except for the thin line where the racers meet, and it holds there for several seconds. A slow pulse of light runs down the line now and then before the picture is allowed to brighten."
+        },
+        {
+          "id": "dead-heat-tie-stamp",
+          "title": "Dead Heat Tie Stamp",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "color", "geometry"],
+          "controls": ["stamp-size", "stamp-tilt", "ink-spread"],
+          "cue": "A bold stamp reading the tie comes down across the strip and presses ink into the frame. The ink spreads a little at the edges, and then the stamp lifts away."
+        },
+        {
+          "id": "dead-heat-sun-glare",
+          "title": "Dead Heat Sun Glare",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "scattering"],
+          "controls": ["glare-strength", "glare-spread", "lens-streak"],
+          "cue": "Low sun glares across the lens at the moment of the finish, and a white streak cuts through the frame. The glare fades as the camera recovers, leaving the racers faintly hazed."
+        },
+        {
+          "id": "dead-heat-winner-cascade",
+          "title": "Dead Heat Winner Cascade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["confetti-count", "fall-speed", "cascade-width"],
+          "cue": "When a winner is named, bright paper flecks fall from the top of the strip in a wide cascade. Each fleck catches the light as it drops, and the cascade thins away across the lanes."
+        },
+        {
+          "id": "dead-heat-lantern-pair",
+          "title": "Dead Heat Lantern Pair",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "shadows"],
+          "controls": ["lantern-count", "glow-sync", "flicker-rate"],
+          "cue": "Two paper lanterns hang over the finish gate, and their light blinks in step with each other. The blinking drifts apart and comes back together, like the two racers at the line."
+        },
+        {
+          "id": "dead-heat-referee-raise",
+          "title": "Dead Heat Referee Raise",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "geometry", "shadows"],
+          "controls": ["raise-speed", "arm-length", "shadow-sweep"],
+          "cue": "A referee's raised arm swings up across the finish and casts a long shadow over the track. The shadow shortens as the arm settles, and then it fades away."
+        }
+      ]
+    },
+    {
+      "id": "tote-board-waiting",
+      "title": "Tote Board Waiting",
+      "summary": "The quiet minutes while the result is checked: a flickering board, lamps, empty stands and drifting slips.",
+      "ideas": [
+        {
+          "id": "tote-board-flicker-wait",
+          "title": "Tote Board Flicker Wait",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "typography", "noise"],
+          "controls": ["flicker-rate", "glow-level", "digit-gap"],
+          "cue": "A large board of numbers flickers softly while the result is being checked. Each digit blinks a few times before it settles, and the glow lowers while the board waits."
+        },
+        {
+          "id": "tote-board-lamp-hum",
+          "title": "Tote Board Lamp Hum",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "lighting", "shadows"],
+          "controls": ["hum-level", "lamp-warmth", "shadow-depth"],
+          "cue": "A row of small lamps behind the board hums and throws faint warm light onto the frame. The hum swells and drops as each lamp warms up, then settles into a steady glow."
+        },
+        {
+          "id": "tote-board-empty-stands",
+          "title": "Tote Board Empty Stands",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["depth", "lighting", "fields"],
+          "controls": ["crowd-density", "dusk-depth", "stand-glow"],
+          "cue": "Empty grandstand rows fade into dusk while the strip print is still drying in a booth. A few lights come on one by one along the stands, and then the whole view goes quiet."
+        },
+        {
+          "id": "tote-board-slip-flutter",
+          "title": "Tote Board Slip Flutter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "noise", "motion"],
+          "controls": ["flutter-speed", "slip-count", "edge-curl"],
+          "cue": "Betting slips on a rail lift and flutter in a light breeze, and their edges curl up and down. The flutter eases off as the wind drops, and the paper lies still."
+        },
+        {
+          "id": "tote-board-clock-tick",
+          "title": "Tote Board Clock Tick",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["time", "audio", "geometry"],
+          "controls": ["tick-rate", "hand-thickness", "face-size"],
+          "cue": "A round wall clock ticks above the board, and its second hand sweeps in small steps. Each tick shows a short pale flash across the face, and the rhythm slows as the result nears."
+        },
+        {
+          "id": "tote-board-dust-shaft",
+          "title": "Tote Board Dust Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "shadows"],
+          "controls": ["dust-count", "shaft-width", "sway-speed"],
+          "cue": "A pale shaft of afternoon light falls through a high window onto the empty board, and dust turns slowly inside it. The shaft brightens as the sun clears the roof, then dims again."
+        },
+        {
+          "id": "tote-board-rope-sway",
+          "title": "Tote Board Rope Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["sway-angle", "rope-length", "shadow-sweep"],
+          "cue": "A velvet rope in front of the stand sways gently in a draft and throws a long shadow across the rail. The sway slows, and the shadow drifts back to its resting line."
+        },
+        {
+          "id": "tote-board-coffee-steam",
+          "title": "Tote Board Coffee Steam",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["steam-thickness", "rise-speed", "cup-warmth"],
+          "cue": "A paper cup of coffee sends a thin thread of steam up past the board into the still air. The steam fades to nothing as the cup goes cold."
+        }
+      ]
+    },
+    {
+      "id": "rain-track-mornings",
+      "title": "Rain Track Mornings",
+      "summary": "Weather over the course: wet tarmac, fog, thunder, gusts and sudden sun that change how the finish looks.",
+      "ideas": [
+        {
+          "id": "rain-track-drip-line",
+          "title": "Rain Track Drip Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "reflection"],
+          "controls": ["drip-rate", "drop-size", "line-shine"],
+          "cue": "Rain drips in a steady line off the edge of the finish canopy, and each drop sends a ripple across the wet track. The drips slow to a single drop as the sky clears."
+        },
+        {
+          "id": "rain-track-puddle-reflection",
+          "title": "Rain Track Puddle Reflection",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "distortion", "fluids"],
+          "controls": ["puddle-depth", "ripple-size", "reflection-fade"],
+          "cue": "A racer's shape is reflected in a puddle on the track, broken into a wobbling shape by the ripples. The ripples settle, and the reflection becomes a clear mirror image of the runner."
+        },
+        {
+          "id": "rain-track-mud-splash",
+          "title": "Rain Track Mud Splash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["splash-count", "splash-arc", "mud-tint"],
+          "cue": "Mud kicks off a runner's heel as the foot lands on the wet track. The clumps fall back across the lane, and the splash fades into a thin brown mist."
+        },
+        {
+          "id": "rain-track-fog-bank",
+          "title": "Rain Track Fog Bank",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "scattering", "depth"],
+          "controls": ["fog-density", "bank-height", "fog-drift"],
+          "cue": "Morning fog rolls over the far end of the track and hides the finish from view. The bank thins in patches until the line comes back into sight."
+        },
+        {
+          "id": "rain-track-thunder-flash",
+          "title": "Rain Track Thunder Flash",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows", "audio"],
+          "controls": ["flash-count", "thunder-delay", "sky-tint"],
+          "cue": "A distant flash of lightning lights the whole track for an instant, and every racer's outline shows in the white glare. The light fades, the sky returns to dull grey, and a low rumble follows."
+        },
+        {
+          "id": "rain-track-wind-gust-flags",
+          "title": "Rain Track Wind Gust Flags",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["ribbons", "noise", "displacement"],
+          "controls": ["flag-count", "gust-strength", "flag-tear"],
+          "cue": "A gust hits the row of flags at the finish, and every flag snaps out straight at once. Each flag falls back in turn, and the cloth ripples briefly before going slack."
+        },
+        {
+          "id": "rain-track-hail-tick",
+          "title": "Rain Track Hail Tick",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["particles", "audio", "texture"],
+          "controls": ["hail-density", "tick-volume", "stone-size"],
+          "cue": "Small hailstones clatter on the canopy and bounce off the timing gate with a sharp tick. Each stone flashes white as it hits, and the noise fades out when the hail stops."
+        },
+        {
+          "id": "rain-track-sunbeam-break",
+          "title": "Rain Track Sunbeam Break",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "scattering", "masking"],
+          "controls": ["beam-count", "break-speed", "wet-shine"],
+          "cue": "Clouds open over the track, and a single beam of sun falls across the wet finish line. The beam widens and warms the surface until the whole track shines and the rain has stopped."
+        }
+      ]
+    },
+    {
+      "id": "stewards-inquiry",
+      "title": "Stewards Inquiry",
+      "summary": "The officials who review a close finish: replays, lanterns, ledgers, seals and the scroll of final positions.",
+      "ideas": [
+        {
+          "id": "stewards-inquiry-film-review",
+          "title": "Stewards Inquiry Film Review",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["time", "geometry", "color"],
+          "controls": ["replay-speed", "frame-count", "marker-color"],
+          "cue": "Three officials watch a slow replay of the finish, with each frame stepping forward one at a time. A marker traces the leading edge of each racer as the frames advance."
+        },
+        {
+          "id": "stewards-inquiry-lantern-vote",
+          "title": "Stewards Inquiry Lantern Vote",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "shadows"],
+          "controls": ["vote-count", "lantern-glow", "vote-delay"],
+          "cue": "Three hanging lanterns are lit one at a time as each steward gives a verdict on the finish. The lanterns hold their light together, then dim in a single slow sweep."
+        },
+        {
+          "id": "stewards-inquiry-quiet-ledger",
+          "title": "Stewards Inquiry Quiet Ledger",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "time", "masking"],
+          "controls": ["ink-speed", "ledger-length", "page-glow"],
+          "cue": "A ledger page is filled in a neat hand while the strip is reviewed on a small glowing screen. The ink lines grow slowly down the page and stop when the verdict is written."
+        },
+        {
+          "id": "stewards-inquiry-judge-breath",
+          "title": "Stewards Inquiry Judge Breath",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "time"],
+          "controls": ["breath-rate", "glow-depth", "shoulder-drop"],
+          "cue": "An official's shoulders rise and fall slowly as they study the strip beside a faint pool of light. The light pulses in step with each breath and holds still when the breathing slows."
+        },
+        {
+          "id": "stewards-inquiry-seal-press",
+          "title": "Stewards Inquiry Seal Press",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "color", "depth"],
+          "controls": ["seal-size", "press-depth", "wax-glow"],
+          "cue": "A round wax seal is pressed onto the verdict, and a warm red glow spreads from its centre. The seal cools to a dark disc while the glow fades from the paper."
+        },
+        {
+          "id": "stewards-inquiry-photo-pass",
+          "title": "Stewards Inquiry Photo Pass",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["compositing", "masking", "motion"],
+          "controls": ["pass-speed", "card-count", "edge-glow"],
+          "cue": "A stack of photo cards passes from hand to hand across a table, and each card flips to show the finish strip. The stack settles into a neat pile as the last card is laid down."
+        },
+        {
+          "id": "stewards-inquiry-wax-drip",
+          "title": "Stewards Inquiry Wax Drip",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "growth"],
+          "controls": ["drip-length", "wax-glow", "drip-rate"],
+          "cue": "A candle beside the verdict drips slowly, and each drop runs down the holder in a thin orange line. The drips harden into a small pale mound, and the flame steadies."
+        },
+        {
+          "id": "stewards-inquiry-scroll-unroll",
+          "title": "Stewards Inquiry Scroll Unroll",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "texture", "animation"],
+          "controls": ["unroll-speed", "scroll-length", "ink-fade"],
+          "cue": "A long paper scroll unrolls across a desk to show the strip of finishing positions. The ink on the scroll fades to a faint shadow as the scroll reaches its end."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cosmic.warp-starfield",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/warp-starfield.ts": "8c86eebddf7d9c36735dc56de9324525b764ee8fc0a68fd2b7bd597c41b22ea9",
+    "shapes/warp-starfield.ts": "73a07e272f3056179fa5b16e0a3144924bb3aea02d2ab6ef1b217f197a6d6cbf"
+  },
+  "sheet": "70eaeb6b04b51981585e6b7ea5ad3d82f3edda9220b897fff55c5c8275f8d438",
+  "at": "2026-12-14T06:44:31.665Z",
+  "history": []
+}

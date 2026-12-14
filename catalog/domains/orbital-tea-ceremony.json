@@ -1,0 +1,703 @@
+{
+  "id": "orbital-tea-ceremony",
+  "title": "Weightless Tea Gathering",
+  "summary": "A sealed orbital module holds a respectful tea gathering in weightlessness, with steam hanging in the air, water spheres, tethered bowls, a soft chime and the stars seen through the observation window.",
+  "families": [
+    {
+      "id": "steam-hangs-unmoved",
+      "title": "Steam Hanging Unmoved",
+      "summary": "Steam from a freshly poured bowl has no up or down in orbit, so it hangs, curls and thins where it was released.",
+      "ideas": [
+        {
+          "id": "chawan-steam-no-rise",
+          "title": "Chawan Steam With No Rise",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "distortion"],
+          "controls": ["curl-rate", "steam-density", "fade-time"],
+          "cue": "Steam leaves the rim of a warm tea bowl and, with no warm air rising to carry it, settles into a soft ball above the bowl. Slow curls turn over inside that ball while it thins to nothing across several seconds."
+        },
+        {
+          "id": "matcha-vapour-ring-drift",
+          "title": "Matcha Vapour Ring Drift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["ring-radius", "spin-speed"],
+          "cue": "A ring of vapour lifts off the surface of a freshly whisked bowl and turns into a slow spinning doughnut. The ring stretches thinner as it drifts across the room and breaks apart near the far wall."
+        },
+        {
+          "id": "vent-draft-steam-ribbon",
+          "title": "Vent Draft Steam Ribbon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "noise"],
+          "controls": ["draft-strength", "ribbon-width", "loop-period"],
+          "cue": "A pale steam ribbon is pulled by the room's air vent into a looping S-curve from the bowl toward the window. Each pass the ribbon folds back on itself and sheds a few small beads that float free."
+        },
+        {
+          "id": "kettle-breath-cloud-sphere",
+          "title": "Kettle Breath Cloud Sphere",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["volumes", "fields"],
+          "controls": ["cloud-volume", "settle-time"],
+          "cue": "When a kettle lid lifts, its steam swells into a dim grey-white sphere that refuses to fall. Over a few seconds the sphere condenses into a slow mist that clings to the kettle spout."
+        },
+        {
+          "id": "steam-thread-coil-sphere",
+          "title": "Steam Thread Coil Sphere",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "growth"],
+          "controls": ["thread-length", "sphere-radius", "coil-count"],
+          "cue": "A thin thread of steam leaves a bowl and, with nothing to pull it down, coils into a loose spiral. The coil gathers into a round ball that keeps its shape as it drifts away."
+        },
+        {
+          "id": "lidded-bowl-breath-release",
+          "title": "Lidded Bowl Breath Release",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "shadows"],
+          "controls": ["release-burst", "shadow-softness", "breath-count"],
+          "cue": "When a guest lifts the lacquer lid from a bowl, the trapped steam puffs out in one rounded breath. Each puff casts a faint shadow that wobbles as the cloud spreads over the tatami."
+        },
+        {
+          "id": "window-condense-steam-film",
+          "title": "Window Condense Steam Film",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["lighting", "fields"],
+          "controls": ["film-coverage", "frost-speed"],
+          "cue": "Warm steam from the bowls drifts to the cold observation glass and condenses into a thin film. The film spreads from the corners inward and dims the stars as it gathers."
+        },
+        {
+          "id": "matcha-steam-wisp-spiral",
+          "title": "Matcha Steam Wisp Spiral",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "noise"],
+          "controls": ["curl-tightness", "loop-speed", "wisp-count"],
+          "cue": "A few fine wisps of steam rise from the green surface of the tea and break into tight spirals in the still air. Each loop repeats the wisps, and every one starts a little differently."
+        }
+      ]
+    },
+    {
+      "id": "floating-water-spheres",
+      "title": "Floating Water Spheres",
+      "summary": "Water poured into orbit gathers into round spheres held by surface tension, wobbling and merging with no floor to rest on.",
+      "ideas": [
+        {
+          "id": "floating-water-sphere-wobble",
+          "title": "Floating Water Sphere Wobble",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "distortion"],
+          "controls": ["wobble-amplitude", "sphere-radius"],
+          "cue": "A water sphere the size of a plum hangs above a cup and wobbles in slow oval waves that rebound toward a round shape. Its surface bends the light of the room into a small inverted picture of the window."
+        },
+        {
+          "id": "hishaku-pour-sphere-bridge",
+          "title": "Hishaku Pour Sphere Bridge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["stream-width", "pour-length"],
+          "cue": "A thin stream of water leaves a bamboo ladle and, instead of falling, stretches into a bridge that bulges into a sphere. The sphere pulls free from the stream and lifts clear of the ladle's end."
+        },
+        {
+          "id": "two-water-spheres-merging",
+          "title": "Two Water Spheres Merging",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "growth"],
+          "controls": ["merge-speed", "neck-width", "sphere-count"],
+          "cue": "Two floating water spheres drift toward each other and join at a narrow neck of water. The neck thickens and a single larger sphere settles and steadies."
+        },
+        {
+          "id": "tethered-water-sphere-drift",
+          "title": "Tethered Water Sphere Drift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "motion"],
+          "controls": ["tether-length", "drift-speed"],
+          "cue": "A sphere of water is held near a bowl by a faint film of surface tension that stretches and relaxes as it drifts. Each small move leaves a dimple on its surface that slowly smooths over."
+        },
+        {
+          "id": "water-sphere-lens-refraction",
+          "title": "Water Sphere Lens Refraction",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting"],
+          "controls": ["lens-strength", "highlight-size"],
+          "cue": "A floating sphere of water acts as a lens and bends the glow of the room's lamp into a bright inner point. The point slides across the inside of the sphere as it slowly rotates."
+        },
+        {
+          "id": "ladle-splash-droplet-burst",
+          "title": "Ladle Splash Droplet Burst",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "fluids"],
+          "controls": ["droplet-count", "burst-speed", "spray-spread"],
+          "cue": "When the ladle is tapped against the rim, a burst of tiny drops shoots out and each one stays round as it spreads. The drops fan apart in a cone and slowly lose speed."
+        },
+        {
+          "id": "water-sphere-cup-capture",
+          "title": "Water Sphere Cup Capture",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "masking"],
+          "controls": ["capture-radius", "settle-time"],
+          "cue": "A water sphere floats up to the mouth of a tea cup and, touching the rim, slides in and settles without spilling. The cup's glaze shines briefly as the water seats itself against it."
+        },
+        {
+          "id": "cooling-water-sphere-haze",
+          "title": "Cooling Water Sphere Haze",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["haze-level", "cool-rate"],
+          "cue": "A cluster of water spheres slowly dims as they cool, each going from warm gold to a clear, cool grey. A thin mist forms on the outer shell and then clears again."
+        }
+      ]
+    },
+    {
+      "id": "tethered-bowls-and-utensils",
+      "title": "Tethered Bowls and Utensils",
+      "summary": "In orbit the bowl, whisk and scoop ride on short tethers, so they drift in arcs and return to the host's hand.",
+      "ideas": [
+        {
+          "id": "tethered-chawan-arc-return",
+          "title": "Tethered Chawan Arc Return",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "ribbons"],
+          "controls": ["tether-slack", "return-speed"],
+          "cue": "A tea bowl on a thin cord swings out in a long arc and reels back toward the host's hand. The cord glows faintly as it stretches and goes slack."
+        },
+        {
+          "id": "chasen-tines-spin-free",
+          "title": "Chasen Tines Spin Free",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "geometry"],
+          "controls": ["tine-spread", "spin-rate", "tine-count"],
+          "cue": "The bamboo tines of a chasen spread into a rounded shape and, with no weight to hold them, flick outward in a slow spin. Each tine springs back toward the center once the host lets go."
+        },
+        {
+          "id": "chashaku-scoop-float-path",
+          "title": "Chashaku Scoop Float Path",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["float-distance", "trail-fade"],
+          "cue": "A bamboo tea scoop drifts from the caddy across the mat, leaving a fading line of light behind its tip. The scoop turns end over end and comes to rest against a loop of cord."
+        },
+        {
+          "id": "natsume-caddy-tether-lock",
+          "title": "Natsume Caddy Tether Lock",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "lighting"],
+          "controls": ["lock-glow", "clip-speed"],
+          "cue": "A small lacquered tea caddy is clipped to a wall loop with a soft flash of light across its clasp. The clasp glows once, then the caddy settles into its holder and stays put."
+        },
+        {
+          "id": "tea-bowl-rack-nest-sway",
+          "title": "Tea Bowl Rack Nest Sway",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["instancing", "shadows"],
+          "controls": ["bowl-count", "rack-sway"],
+          "cue": "A row of tea bowls floats in a rack, each held by its own short cord so none can strike the next. Their soft shadows sway together when the air vent moves the rack."
+        },
+        {
+          "id": "fukusa-silk-cloth-tether",
+          "title": "Fukusa Silk Cloth Tether",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "texture"],
+          "controls": ["cloth-length", "flutter-rate"],
+          "cue": "A folded silk fukusa on a short tether floats beside the host's hand and fans out with each slow wipe of the bowl's rim. Its soft folds ripple along the length and settle back into a square."
+        },
+        {
+          "id": "bowl-spin-powder-ring-gather",
+          "title": "Bowl Spin Powder Ring Gather",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "time"],
+          "controls": ["spin-speed", "gather-time"],
+          "cue": "A bowl set turning by a light push keeps spinning and slowly drags loose matcha powder into a ring near its rim. When the spin is damped, the ring settles into a flat disc."
+        },
+        {
+          "id": "tether-cord-tension-glow",
+          "title": "Tether Cord Tension Glow",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "motion"],
+          "controls": ["glow-brightness", "pulse-rate"],
+          "cue": "Each thin cord between a bowl and its anchor glows faintly with the tension it carries. The glow pulses along the cord when the bowl tugs and fades once the cord goes slack."
+        }
+      ]
+    },
+    {
+      "id": "host-and-guests-weightless",
+      "title": "Host and Guests Weightless",
+      "summary": "The host and guests keep the slow order of the ritual while floating, so sleeves, hems and posture move in weightless arcs.",
+      "ideas": [
+        {
+          "id": "host-sleeve-weightless-fins",
+          "title": "Host Sleeve Weightless Fins",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion"],
+          "controls": ["sleeve-length", "sway-amplitude"],
+          "cue": "As the host bows, the wide sleeves lift and spread like slow fins and the body hangs in place above the mat. The sleeves ease back toward the body with each deliberate movement."
+        },
+        {
+          "id": "guest-bow-weightless-arc",
+          "title": "Guest Bow Weightless Arc",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "time"],
+          "controls": ["arc-height", "bow-speed"],
+          "cue": "A guest bows and, with no weight to bring them back, the body drifts in a slow arc until a gentle hand steadies it. The arc is traced as a faint line that fades after the bow ends."
+        },
+        {
+          "id": "host-ankle-strap-anchor",
+          "title": "Host Ankle Strap Anchor",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["motion", "shadows"],
+          "controls": ["strap-tension", "shadow-length"],
+          "cue": "A loose strap loops around the host's ankle and anchors to the mat so the body can hold a settled posture. A long soft shadow falls across the tatami beneath."
+        },
+        {
+          "id": "guests-turn-toward-stars",
+          "title": "Guests Turn Toward Stars",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["gaze-light", "head-tilt"],
+          "cue": "Two guests slowly turn toward the window, and starlight from the glass catches their faces in a pale rim. Their outlines stay steady while the room drifts around them."
+        },
+        {
+          "id": "host-hand-glide-trail",
+          "title": "Host Hand Glide Trail",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "motion"],
+          "controls": ["glide-speed", "trail-length"],
+          "cue": "The host's open hand moves in a slow repeated arc over the bowl and leaves a faint trail through the air. Each loop the trail fades a little more before the next pass."
+        },
+        {
+          "id": "kimono-hem-drift-swell",
+          "title": "Kimono Hem Drift Swell",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "noise"],
+          "controls": ["hem-width", "drift-rate"],
+          "cue": "A kimono hem lifts free of the body and drifts out in a soft rippled swell whenever the vent breathes across the room. The hem stays wide while it hovers and folds back in when the air is still."
+        },
+        {
+          "id": "bowl-passing-guest-ring",
+          "title": "Bowl Passing Guest Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["pass-count", "trail-brightness"],
+          "cue": "A tea bowl is passed from guest to guest in a slow loop, its path drawn as a faint ring of light linking each hand. The ring dims as the bowl comes to rest with the last guest."
+        },
+        {
+          "id": "host-breath-mist-cycle",
+          "title": "Host Breath Mist Cycle",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["breath-period", "mist-volume"],
+          "cue": "The host's slow breath lifts a faint cloud of mist from the mouth in a steady cycle. Each exhale carries the mist further out, and it thins as it reaches the warm air above the bowl."
+        }
+      ]
+    },
+    {
+      "id": "whisked-foam-ritual",
+      "title": "Whisked Foam Ritual",
+      "summary": "Whisking green tea into foam makes a bubble sphere that holds its shape in orbit, with the chasen as the moving hand.",
+      "ideas": [
+        {
+          "id": "chasen-foam-sphere-build",
+          "title": "Chasen Foam Sphere Build",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles"],
+          "controls": ["foam-density", "sphere-size", "whisk-speed"],
+          "cue": "Green tea and the whisk's quick zigzag turn the bowl's contents into rising foam that gathers into a floating sphere. The bubbles on the sphere shine and pop one by one at its edge until its shape steadies."
+        },
+        {
+          "id": "foam-bubble-pop-sequence",
+          "title": "Foam Bubble Pop Sequence",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "lighting"],
+          "controls": ["pop-rate", "flash-size"],
+          "cue": "Tiny bubbles on the foam pop in random order, each giving a brief green flash. The flashes spread along the sphere and die out within a few frames."
+        },
+        {
+          "id": "matcha-foam-crest-rise",
+          "title": "Matcha Foam Crest Rise",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "fluids"],
+          "controls": ["crest-height", "rise-time"],
+          "cue": "A crest of pale green foam rises from the bowl in a steady line and forms a ridge along its top. When the crest reaches full height it stops, and the surface turns smooth."
+        },
+        {
+          "id": "chasen-tine-arc-stroke",
+          "title": "Chasen Tine Arc Stroke",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "geometry"],
+          "controls": ["stroke-width", "loop-speed"],
+          "cue": "Each whisk stroke leaves a short arc of light through the foam that marks the path of the tines. The arcs repeat in a steady loop and fade where the whisk has passed."
+        },
+        {
+          "id": "foam-sphere-matte-settle",
+          "title": "Foam Sphere Matte Settle",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sheen-level", "matte-depth"],
+          "cue": "The wet shine on the foam sphere slowly dulls into a soft matte skin as the bubbles settle. A pale reflection of the bowl fades from its surface."
+        },
+        {
+          "id": "whisk-bloom-foam-spray",
+          "title": "Whisk Bloom Foam Spray",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "motion"],
+          "controls": ["spray-count", "bloom-spread"],
+          "cue": "A sudden whisk stroke throws a bloom of tiny foam beads outward in every direction. Each bead drifts along its own line and carries a faint green tint."
+        },
+        {
+          "id": "foam-cloud-slow-turn",
+          "title": "Foam Cloud Slow Turn",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["noise", "fields"],
+          "controls": ["turn-rate", "cloud-density"],
+          "cue": "A cloud of foam turns slowly in place, its bubbles drifting over one another like a soft wheel. The turning follows a gentle spiral that repeats each cycle."
+        },
+        {
+          "id": "green-foam-trace-idle",
+          "title": "Green Foam Trace Idle",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["color", "fields"],
+          "controls": ["trace-hue", "trace-fade"],
+          "cue": "A faint green trace lingers where the foam was last whisked and forms a thin shape that hangs in place. The trace slowly shifts from green toward silver and then dissolves."
+        }
+      ]
+    },
+    {
+      "id": "calm-chime-over-the-mat",
+      "title": "Calm Chime Over the Mat",
+      "summary": "A single soft chime marks each stage of the gathering, and its ring spreads through the sealed room as a slow wave of light and mist.",
+      "ideas": [
+        {
+          "id": "furin-chime-ring-wave",
+          "title": "Furin Chime Ring Wave",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "distortion"],
+          "controls": ["ring-speed", "wave-width"],
+          "cue": "A small wind chime struck once sends a faint ring of light outward through the room. The ring widens and softens each second until it fades at the walls."
+        },
+        {
+          "id": "singing-bowl-tatami-shimmer",
+          "title": "Singing Bowl Tatami Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-depth", "ring-decay"],
+          "cue": "The rim of a metal singing bowl is struck and the tatami beneath it shimmers in slow rings. The shimmer dies away gradually as the note fades."
+        },
+        {
+          "id": "chime-note-mist-puff",
+          "title": "Chime Note Mist Puff",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "audio"],
+          "controls": ["puff-count", "note-pitch"],
+          "cue": "A bright chime note releases a small puff of pale mist that drifts in time with its ringing. Each puff trails the note by a moment and fades before the sound ends."
+        },
+        {
+          "id": "silent-gap-stillness-wash",
+          "title": "Silent Gap Stillness Wash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["wash-tint", "gap-length"],
+          "cue": "Between chimes the room's light drains slowly toward a cool quiet grey and every drifting mote stops glimmering. The wash warms back to its usual tone as the next chime is about to sound."
+        },
+        {
+          "id": "chime-cadence-star-pulse",
+          "title": "Chime Cadence Star Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["cadence-spacing", "pulse-width"],
+          "cue": "Pale pulses of light cross the room at the pace of the chimes, each a little wider than the last. The pulses fall on the bowls and the tatami in turn and leave a soft afterglow."
+        },
+        {
+          "id": "bell-wake-trail-tatami",
+          "title": "Bell Wake Trail Tatami",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "depth"],
+          "controls": ["wake-length", "trail-depth"],
+          "cue": "A bell tone leaves a long wake of faint lines across the tatami as if the sound had weight. The wake grows dimmer toward the edge of the room and holds its shape for a few seconds."
+        },
+        {
+          "id": "sympathetic-hum-bowl-glow",
+          "title": "Sympathetic Hum Bowl Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["hum-strength", "glow-period"],
+          "cue": "A ceramic bowl rings in sympathy with a chime and its glaze brightens in a steady pulse. The bowl's soft shadow sways each time the glow reaches its peak."
+        },
+        {
+          "id": "hush-curtain-fall",
+          "title": "Hush Curtain Fall",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["masking", "fields"],
+          "controls": ["curtain-speed", "hush-depth"],
+          "cue": "When the chimes stop, a soft dark curtain of shadow drifts in from the edges of the screen and covers the room. The curtain lifts slowly as the next sound is about to begin."
+        }
+      ]
+    },
+    {
+      "id": "stars-beyond-the-observation-window",
+      "title": "Stars Beyond the Observation Window",
+      "summary": "A large window shows the stars and the curve of a planet as the room turns slowly, with the glass bending light and carrying faint reflections.",
+      "ideas": [
+        {
+          "id": "observation-window-star-drift",
+          "title": "Observation Window Star Drift",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["particles", "depth"],
+          "controls": ["star-count", "drift-rate"],
+          "cue": "Points of starlight slide slowly across the observation window as the room turns very gently. The nearer stars move faster than the distant ones, giving the glass a sense of depth."
+        },
+        {
+          "id": "earth-limb-glow-window",
+          "title": "Earth Limb Glow Window",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["limb-thickness", "glow-tint"],
+          "cue": "A thin band of blue-white light runs along the lower edge of the window and traces the curve of a planet. The band brightens and dims as the module passes from day to night in a slow cycle."
+        },
+        {
+          "id": "window-glass-scratch-reflection",
+          "title": "Window Glass Scratch Reflection",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["reflection", "texture"],
+          "controls": ["scratch-count", "reflect-strength"],
+          "cue": "Fine scratches on the glass catch the room's light and show as thin reflected lines over the stars. Their glow shifts gently as the window tilts a few degrees."
+        },
+        {
+          "id": "star-trail-long-exposure-window",
+          "title": "Star Trail Long Exposure Window",
+          "realm": "designed",
+          "scale": "cosmic",
+          "timing": "transition",
+          "methods": ["trails", "time"],
+          "controls": ["exposure-length", "trail-fade"],
+          "cue": "Stars that were pinpoints begin to stretch into long bright arcs across the glass, as if the window were a long exposure. The arcs grow longer and then fade back into pinpoints."
+        },
+        {
+          "id": "nebula-wash-behind-glass",
+          "title": "Nebula Wash Behind Glass",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["volumes", "color"],
+          "controls": ["nebula-hue", "wash-depth"],
+          "cue": "A soft wash of violet and rose light fills the far depths behind the window and shifts slowly across the view. Its edges sharpen and soften in turn, like a painted curtain moving in still air."
+        },
+        {
+          "id": "sunrise-grazing-window-flare",
+          "title": "Sunrise Grazing Window Flare",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "once",
+          "methods": ["lighting", "post"],
+          "controls": ["flare-length", "flare-speed"],
+          "cue": "The first sunlight grazes the top of the window and throws a long bright streak down the glass. The streak sweeps once across the room and fades into a cool pale glow."
+        },
+        {
+          "id": "shooting-star-across-pane",
+          "title": "Shooting Star Across Pane",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["particles", "trails"],
+          "controls": ["streak-length", "streak-brightness"],
+          "cue": "A single bright streak crosses the window from upper left toward the tatami, leaving a glowing tail that slowly fades. The streak breaks into a few small sparks at its end before it vanishes."
+        },
+        {
+          "id": "window-stars-caught-in-sphere",
+          "title": "Window Stars Caught in Sphere",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "refraction"],
+          "controls": ["reflection-strength", "sphere-size"],
+          "cue": "Starlight from the window is caught inside a floating water sphere and shows as a tiny bright point. As the sphere wobbles, the point slides across its curved surface and back again."
+        }
+      ]
+    },
+    {
+      "id": "quiet-closing-of-the-gathering",
+      "title": "Quiet Closing of the Gathering",
+      "summary": "As the gathering ends, the bowls return to their racks, the light cools, and the module settles into a long calm.",
+      "ideas": [
+        {
+          "id": "last-bow-lamp-dim",
+          "title": "Last Bow Lamp Dim",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "fields"],
+          "controls": ["dim-level", "fade-length"],
+          "cue": "After the final bow the room's warm lamp dims slowly across the tatami until only the window's starlight remains. The fade is smooth and unhurried, with no sudden change."
+        },
+        {
+          "id": "chawan-rack-closing-slide",
+          "title": "Chawan Rack Closing Slide",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "shadows"],
+          "controls": ["slide-speed", "rack-count"],
+          "cue": "Each tea bowl slides back into its rack on its tether, one after another in a neat row. Their shadows glide along the wall and settle into still lines as each bowl locks home."
+        },
+        {
+          "id": "observation-shutter-closing",
+          "title": "Observation Shutter Closing",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["masking", "motion"],
+          "controls": ["shutter-speed", "gap-width"],
+          "cue": "A thin shutter slides across the observation window in one slow motion and leaves a narrow gap of stars at its edge. The gap narrows until the last point of light is hidden behind the metal."
+        },
+        {
+          "id": "kettle-cooling-glow-fade",
+          "title": "Kettle Cooling Glow Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["cool-rate", "heat-glow"],
+          "cue": "The iron kettle's warm glow fades as it cools, from orange to dull red and finally to dark grey. Each step of its cooling makes a faint shimmer in the air above the lid."
+        },
+        {
+          "id": "ceremony-mist-settle-layer",
+          "title": "Ceremony Mist Settle Layer",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["settle-rate", "mist-height"],
+          "cue": "The last of the steam and foam mist drifts slowly toward the module's wall panels and gathers there as a thin fog. The fog stops rising and spreads evenly along the panel."
+        },
+        {
+          "id": "goodbye-lantern-light-glow",
+          "title": "Goodbye Lantern Light Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["glow-period", "lantern-warmth"],
+          "cue": "A small paper lantern by the door glows in a slow breath and casts a warm pool on the wall. The glow repeats until the room's last light is switched off by hand."
+        },
+        {
+          "id": "module-silence-grain-breath",
+          "title": "Module Silence Grain Breath",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["noise", "fields"],
+          "controls": ["hush-density", "breath-rate"],
+          "cue": "A faint grain of dark and light moves over the whole frame, like a slow breath in the still module. The grain thins and steadies until only a quiet hum of light is left."
+        },
+        {
+          "id": "final-star-point-hold",
+          "title": "Final Star Point Hold",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["point-brightness", "hold-time"],
+          "cue": "The last visible star in the window brightens for a moment and then holds steady in the dark glass. It stays as the only point of light until the screen itself goes quiet."
+        }
+      ]
+    }
+  ]
+}

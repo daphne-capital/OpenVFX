@@ -1,0 +1,15 @@
+{
+  "id": "screen.focus-lines",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/focus-lines.ts": "70bde5b8cd8e70ba2a65e7307d0490c027338dca38560bc70d3c6d4169b817fa",
+    "shapes/focus-lines.ts": "c7aff525b2444c89f27a6a99d49d4f8d353063a37ac0821116913357ba1c5db2"
+  },
+  "sheet": "5782beaac86f8dd3aade56d22065c516abd4898590ad2fa1c47b93333a18697b",
+  "at": "2026-12-14T21:10:22.394Z",
+  "history": []
+}

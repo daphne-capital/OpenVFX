@@ -1,0 +1,16 @@
+{
+  "id": "projectile.rocket",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/rocket.ts": "9c08c67989607f380de0588d20d347b5ff4432f4a80d0d848553f42ab6c25e1a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/rocket.ts": "66a7f2024551677519e52e974fc7d431e6a1b12fe48474962f2b887da2d2f5e0"
+  },
+  "sheet": "a29fcdeb6c6b5e8263efe108eb32024db6aa4d78dfaa5ff7e833bafae1cfea68",
+  "at": "2026-12-14T09:33:28.522Z",
+  "history": []
+}

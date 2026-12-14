@@ -1,0 +1,703 @@
+{
+  "id": "tambourine-jingle-shake",
+  "title": "Tambourine Jingle Shake",
+  "summary": "Shaking a tambourine: the hand's cadence, the loose metal jingles, silver pings and rhythmic shimmer, from solo stage moments to street crowds and quiet resting frames.",
+  "families": [
+    {
+      "id": "wrist-shake-cadence",
+      "title": "Wrist Shake Cadence",
+      "summary": "The wrist's back-and-forth motion, from the first tap to a long tremolo, drawn as blur, arcs and heat.",
+      "ideas": [
+        {
+          "id": "forearm-shake-tremolo-blur",
+          "title": "Forearm Shake Tremolo Blur",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "trails", "distortion"],
+          "controls": ["shake-rate", "blur-length", "arc-width"],
+          "cue": "A performer's forearm snaps back and forth so quickly that the frame turns into a smear. Each stroke leaves a short arc of faded brass glints that hangs in the air and dims before the next one lands."
+        },
+        {
+          "id": "shake-count-pulse-ladder",
+          "title": "Shake Count Pulse Ladder",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["time", "lighting"],
+          "controls": ["step-count", "pulse-width", "tempo-hold"],
+          "cue": "Every shake of the frame sends a bright tick climbing a thin vertical ladder of light beside the hand. The ticks rise at the tempo of the shaking, and the top rung flashes on every fourth stroke."
+        },
+        {
+          "id": "palm-rebound-shake-stop",
+          "title": "Palm Rebound Shake Stop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "fields"],
+          "controls": ["stop-decay", "palm-force", "wobble-count"],
+          "cue": "When a palm presses down on the tambourine to end a shake, the discs seem to strike an invisible wall and shiver twice before going still. A small ring of dust lifts off the rim on the first shiver and drifts outward."
+        },
+        {
+          "id": "shaken-wrist-heat-haze",
+          "title": "Shaken Wrist Heat Haze",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["distortion", "particles"],
+          "controls": ["haze-rise", "shake-heat", "haze-fade"],
+          "cue": "After a long shake the wrist warms and a thin heat haze rises from the skin. The haze wavers in time with the shaking, then drifts away and thins until nothing is left."
+        },
+        {
+          "id": "hooked-thumb-shake-lift",
+          "title": "Hooked Thumb Shake Lift",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["meshes", "motion", "displacement"],
+          "controls": ["lift-height", "thumb-hook", "sway-count"],
+          "cue": "A thumb hooked through the frame lifts the instrument into a slow swinging arc whenever the hand is shaken hard. The frame's shadow stretches along the floor and snaps back when the shake stops."
+        },
+        {
+          "id": "syncopated-shake-stutter",
+          "title": "Syncopated Shake Stutter",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "time", "color"],
+          "controls": ["stutter-gap", "accent-weight", "bright-hue"],
+          "cue": "The shake breaks into an off-beat stutter with a hard accent on every third stroke. Each accent flashes the discs a brighter hue, and the gaps between accents are drawn as dark slices across the frame."
+        },
+        {
+          "id": "shake-speed-ramp-glow",
+          "title": "Shake Speed Ramp Glow",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["color", "lighting", "motion"],
+          "controls": ["ramp-time", "glow-warmth", "peak-speed"],
+          "cue": "As the shaking speeds up over a few seconds, the glow along the rim warms from cool silver through gold to orange. At peak speed the colour is held for a beat, then settles back to silver as the hand slows."
+        },
+        {
+          "id": "stroke-rebound-echo-rings",
+          "title": "Stroke Rebound Echo Rings",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "depth", "geometry"],
+          "controls": ["ring-count", "echo-gap", "ring-fade"],
+          "cue": "Each hard stroke sends a faint ring outward through the air, like a ripple on still water. The rings grow and thin out over half a second, and each new stroke adds one more behind the last."
+        }
+      ]
+    },
+    {
+      "id": "jingle-disc-anatomy",
+      "title": "Jingle Disc Anatomy",
+      "summary": "The small metal discs in their slots: how they rock, knock, catch light and wear when the frame is shaken.",
+      "ideas": [
+        {
+          "id": "pewter-jingle-rock-flash",
+          "title": "Pewter Jingle Rock Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "reflection", "geometry"],
+          "controls": ["rock-angle", "disc-count", "sheen-gain"],
+          "cue": "A pewter jingle rocks in its slot when the frame tilts, catching a bright flash at the far edge of each swing. The flashes shrink and stop once the tilt is held steady."
+        },
+        {
+          "id": "rivet-jingle-rattle-burst",
+          "title": "Rivet Jingle Rattle Burst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "audio"],
+          "controls": ["loose-count", "burst-speed", "rattle-tone"],
+          "cue": "A loose rivet on the frame breaks free during a hard shake and shoots a small spray of silver specks. The specks scatter across the floor with a sharp rattle, then the rivet settles back into its slot."
+        },
+        {
+          "id": "jingle-slot-bounce-springs",
+          "title": "Jingle Slot Bounce Springs",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["meshes", "motion", "depth"],
+          "controls": ["spring-stiffness", "slot-depth", "bounce-count"],
+          "cue": "Each jingle sits in a slot and bounces back against the frame every time the instrument is shaken. The bounce leaves a short streak of light along the slot's edge and settles after a few quick rebounds."
+        },
+        {
+          "id": "nickel-jingle-lamp-flare",
+          "title": "Nickel Jingle Lamp Flare",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection"],
+          "controls": ["flare-size", "nickel-tint", "flare-rate"],
+          "cue": "A nickel jingle catches a stage lamp and throws a small hot flare across the wall behind it. As the jingle turns, the flare slides along the wall and blinks out at the far corner."
+        },
+        {
+          "id": "dented-jingle-dull-patch",
+          "title": "Dented Jingle Dull Patch",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["dent-depth", "matte-level", "flash-gap"],
+          "cue": "A dented jingle sits dull and flat among the bright ones, its surface a patch of matte grey. When the frame shakes, the dull disc throws no flashes, and the bright discs around it do the sparkling for it."
+        },
+        {
+          "id": "jingle-tap-contact-ring",
+          "title": "Jingle Tap Contact Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["geometry", "trails", "lighting"],
+          "controls": ["ring-size", "contact-count", "ring-life"],
+          "cue": "Two neighbouring jingles knock together during a shake, and a small ring of light spreads from the point where they touched. Rings from several knocks overlap on the frame before fading."
+        },
+        {
+          "id": "hollow-jingle-shell-glow",
+          "title": "Hollow Jingle Shell Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["shell-thickness", "inner-glow", "rim-width"],
+          "cue": "A hollow jingle seems to glow from inside its shell, the light showing through a thin wall of metal at each shake. The glow dims as the disc swings away and brightens again as it swings back."
+        },
+        {
+          "id": "chipped-jingle-lacquer-spot",
+          "title": "Chipped Jingle Lacquer Spot",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "masking", "lighting"],
+          "controls": ["chip-size", "flash-bias", "chip-count"],
+          "cue": "A jingle with a chipped coat shows a bare patch that catches the light differently from the rest of the disc. The bare patch flashes on every shake, and the flash grows wider as more of the coat wears away."
+        }
+      ]
+    },
+    {
+      "id": "silver-ping-sparks",
+      "title": "Silver Ping Sparks",
+      "summary": "Sharp metal pings as bright sparks, scattered shards, echoes and fading rings when a jingle strikes.",
+      "ideas": [
+        {
+          "id": "silver-ping-spark-fan",
+          "title": "Silver Ping Spark Fan",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["spark-count", "fan-width", "spark-life"],
+          "cue": "Each ping of a jingle against the frame throws a fan of small silver sparks outward in a narrow arc. The sparks fall quickly and dim as they drop toward the floor."
+        },
+        {
+          "id": "ping-shard-glint-scatter",
+          "title": "Ping Shard Glint Scatter",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "reflection", "depth"],
+          "controls": ["shard-count", "scatter-radius", "glint-speed"],
+          "cue": "A sharp ping breaks a flat sheet of light into a scatter of tiny shards that spin away from the instrument. Each shard flashes once as it turns toward the viewer, then disappears."
+        },
+        {
+          "id": "ping-echo-spiral-trail",
+          "title": "Ping Echo Spiral Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "motion", "time"],
+          "controls": ["spiral-turns", "echo-count", "trail-fade"],
+          "cue": "After a ping, a thin silver trail coils out from the jingle in a slow spiral and loops back on itself. The spiral is drawn one turn at a time, and the last turn fades before the first has finished."
+        },
+        {
+          "id": "silver-ping-drizzle-stage",
+          "title": "Silver Ping Drizzle Stage",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["drizzle-rate", "drop-size", "wind-drift"],
+          "cue": "After a long run of pings, a fine drizzle of silver droplets falls over the stage from the spot where the instrument was struck. The drops glint as they fall and gather into a faint haze on the boards."
+        },
+        {
+          "id": "ping-mirror-ricochet-flash",
+          "title": "Ping Mirror Ricochet Flash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "geometry", "motion"],
+          "controls": ["bounce-angle", "flash-count", "mirror-tint"],
+          "cue": "A ping sends a bright flash skipping off a polished wall, like a flat stone skipped across water. Each bounce is smaller and dimmer than the last until the flash runs out on the far side."
+        },
+        {
+          "id": "ping-glassy-tail-flash",
+          "title": "Ping Glassy Tail Flash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["refraction", "lighting"],
+          "controls": ["glass-tint", "tail-length", "flash-bright"],
+          "cue": "A ping passes through a thin pane of glass in front of the stage and the light bends into a short bright tail. The tail shimmers inside the glass for a moment, then shrinks back to a point."
+        },
+        {
+          "id": "held-ping-silver-hum-band",
+          "title": "Held Ping Silver Hum Band",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "lighting", "distortion"],
+          "controls": ["hum-pitch", "shimmer-width", "hum-length"],
+          "cue": "A held ping keeps a faint silver hum in the air around the jingle, drawn as a thin band of light that trembles at its pitch. The band thins and stretches to a point as the sound dies away."
+        },
+        {
+          "id": "ping-pinhole-star-burst",
+          "title": "Ping Pinhole Star Burst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "geometry", "lighting"],
+          "controls": ["star-points", "star-size", "fade-time"],
+          "cue": "A quick ping leaves a tiny four-pointed star at the spot where the jingle met the frame. The star flares for a beat, then shrinks to a single dot before going out."
+        }
+      ]
+    },
+    {
+      "id": "rhythmic-shimmer-waves",
+      "title": "Rhythmic Shimmer Waves",
+      "summary": "Shimmer that keeps time: waves across the frame, beat grids and light that follows each stroke.",
+      "ideas": [
+        {
+          "id": "shimmer-wave-across-frame",
+          "title": "Shimmer Wave Across Frame",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "lighting", "animation"],
+          "controls": ["wave-speed", "wave-count", "crest-height"],
+          "cue": "A band of shimmer rolls across the face of the frame from one edge to the other on each beat of the shake. Crests of light lift off the discs as the band passes over them and settle back flat behind it."
+        },
+        {
+          "id": "beat-grid-shimmer-lines",
+          "title": "Beat Grid Shimmer Lines",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "time", "color"],
+          "controls": ["grid-spacing", "beat-lines", "grid-tint"],
+          "cue": "Faint vertical lines of light mark a beat grid behind the performer, one line for every shake stroke. Each line brightens as its stroke lands and dims over the next beat."
+        },
+        {
+          "id": "off-beat-shimmer-echo",
+          "title": "Off-Beat Shimmer Echo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "time", "depth"],
+          "controls": ["echo-delay", "echo-count", "echo-dim"],
+          "cue": "Half a beat after each stroke, a dimmer copy of the shimmer appears slightly to one side of the frame. The echoes trail behind the main shimmer and fade out over a few beats."
+        },
+        {
+          "id": "shimmer-tempo-lamp-pulse",
+          "title": "Shimmer Tempo Lamp Pulse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["lamp-count", "pulse-width", "tempo-sync"],
+          "cue": "A row of small floor lamps around the stage pulses in time with the shaking, each lamp one beat behind the one before it. The pulse runs down the row like a flicker passing along a line of candles."
+        },
+        {
+          "id": "shimmer-sheen-wet-floor",
+          "title": "Shimmer Sheen Wet Floor",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting", "fluids"],
+          "controls": ["sheen-spread", "ripple-beat", "drain-speed"],
+          "cue": "The shimmer from the frame lands on a wet stage floor and spreads out as a soft silver sheen. The sheen ripples on each beat and drains away into the boards."
+        },
+        {
+          "id": "shimmer-ceiling-shadow-grid",
+          "title": "Shimmer Ceiling Shadow Grid",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["grid-cells", "flicker-rate", "shadow-depth"],
+          "cue": "The shimmer casts a fine grid of moving shadows onto the ceiling of the hall. The cells flicker on and off in step with each stroke, and the grid fades out when the shaking stops."
+        },
+        {
+          "id": "shimmer-warm-counter-blink",
+          "title": "Shimmer Warm Counter Blink",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["time", "color"],
+          "controls": ["offset-beats", "blink-hue", "blink-width"],
+          "cue": "A second set of blinks in a warm hue runs against the silver shimmer, always offset by two beats. The warm blinks and the silver shimmer trade places, so the frame never sits still for more than a moment."
+        },
+        {
+          "id": "shimmer-tally-bar-pulse",
+          "title": "Shimmer Tally Bar Pulse",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["geometry", "data", "animation"],
+          "controls": ["bar-count", "bar-height", "tally-speed"],
+          "cue": "A row of short bars rises beside the frame, one added on each shake stroke and each tipped with a glint. The bars shrink back to the floor one at a time once the shaking has stopped."
+        }
+      ]
+    },
+    {
+      "id": "solo-stage-moments",
+      "title": "Solo Stage Moments",
+      "summary": "A performer alone under a stage light: spotlight, lifted frame, bow and a held pause.",
+      "ideas": [
+        {
+          "id": "spotlight-cone-solo-shake",
+          "title": "Spotlight Cone Solo Shake",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["volumes", "lighting", "masking"],
+          "controls": ["cone-width", "spot-sway", "dust-haze"],
+          "cue": "A single spotlight cone swings onto a performer who lifts the frame and shakes it once. The cone's edge follows the instrument, and dust in the beam glows as the light moves across it."
+        },
+        {
+          "id": "stage-bow-shake-finish",
+          "title": "Stage Bow Shake Finish",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "trails", "camera"],
+          "controls": ["bow-depth", "arc-length", "hold-time"],
+          "cue": "At the end of a solo the performer bows and lowers the frame in one long shake, and the discs leave a fading arc in the air. The arc holds for a beat above the stage before dropping onto the boards."
+        },
+        {
+          "id": "dressing-mirror-double-shake",
+          "title": "Dressing Mirror Double Shake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "depth", "lighting"],
+          "controls": ["mirror-count", "reflect-tint", "glow-warmth"],
+          "cue": "In a dressing-room mirror the performer's shaken frame appears twice, once in the glass and once in the bulb-lit reflection behind it. The two images line up on each beat and drift apart between strokes."
+        },
+        {
+          "id": "overhead-lift-shake-arc",
+          "title": "Overhead Lift Shake Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["lift-height", "arc-speed", "trail-count"],
+          "cue": "The performer raises the tambourine high overhead and shakes it, sending a bright arc of glints around the head. The arc widens as the arm lifts and narrows again as the hand lowers."
+        },
+        {
+          "id": "held-pause-breath-hush",
+          "title": "Held Pause Breath Hush",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "lighting", "post"],
+          "controls": ["pause-length", "hush-level", "lamp-dim"],
+          "cue": "The shaking stops and the whole stage dims except for the frame held still in the light. The silence is marked by a faint halo that breathes outward and back in."
+        },
+        {
+          "id": "stage-lamp-gel-colour-shift",
+          "title": "Stage Lamp Gel Colour Shift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "compositing"],
+          "controls": ["gel-hue", "gel-speed", "wash-depth"],
+          "cue": "The stage lamp changes gel colour from cool blue to warm amber while the performer shakes the frame. The discs take on each new colour as it reaches them, and the old colour fades out behind."
+        },
+        {
+          "id": "kneeling-low-shake-shadows",
+          "title": "Kneeling Low Shake Shadows",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["depth", "shadows", "motion"],
+          "controls": ["kneel-depth", "shadow-length", "shake-low"],
+          "cue": "A performer kneels on a low stage and shakes the frame close to the floor, so the discs throw long flickering shadows across the boards. The shadows stretch and shrink with each stroke and merge into one dark bar when the shaking stops."
+        },
+        {
+          "id": "fog-beam-tambourine-lines",
+          "title": "Fog Beam Tambourine Lines",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "scattering", "lighting"],
+          "controls": ["fog-density", "beam-tilt", "scatter-gain"],
+          "cue": "Stage fog hangs in the air, and the frame's shake draws bright lines through it as the light scatters. The lines are thickest near the instrument and thin out as they reach the back of the hall."
+        }
+      ]
+    },
+    {
+      "id": "pavement-hands-crowds",
+      "title": "Pavement Hands and Crowds",
+      "summary": "Shaking in the open air among passersby, clapping hands, wet streets and a dusk lamp.",
+      "ideas": [
+        {
+          "id": "passerby-coin-drop-glint",
+          "title": "Passerby Coin Drop Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["coin-count", "drop-speed", "glint-size"],
+          "cue": "A passer-by drops a coin into the open frame, and it lands with a bright flash and jumps among the jingles. The coin rolls around the rim and sends a row of small glints around the circle."
+        },
+        {
+          "id": "clapping-hands-ring-shower",
+          "title": "Clapping Hands Ring Shower",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "sprites", "fields"],
+          "controls": ["clap-rate", "spray-count", "spray-lift"],
+          "cue": "A crowd claps along to the shake, and each clap throws a small shower of light from the hands toward the frame. The showers rise above the heads and fall back as the clapping tapers off."
+        },
+        {
+          "id": "pavement-puddle-silver-reflect",
+          "title": "Pavement Puddle Silver Reflect",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "fluids", "distortion"],
+          "controls": ["puddle-depth", "ripple-gap", "reflect-dim"],
+          "cue": "After rain, the street puddles under the performer catch the shake's silver light and wobble with every stroke. The ripples from each stroke run outward and fade before the next stroke lands."
+        },
+        {
+          "id": "open-case-glitter-heap",
+          "title": "Open Case Glitter Heap",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "depth", "texture"],
+          "controls": ["heap-height", "glint-count", "case-lid"],
+          "cue": "An open instrument case at the performer's feet fills with loose glitter-bright specks that sparkle as the shake jostles them. The specks bunch into a small heap and slowly settle once the shaking stops."
+        },
+        {
+          "id": "market-lane-jostle-sway",
+          "title": "Market Lane Jostle Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["motion", "fields", "depth"],
+          "controls": ["crowd-sway", "lane-width", "jostle-count"],
+          "cue": "People walking past the performer sway and jostle in a loose crowd, and the shake's glow spreads across them like a breeze. Each person catches a flicker of silver for a moment as they pass through the light."
+        },
+        {
+          "id": "child-cupped-hands-sparkle",
+          "title": "Child Cupped Hands Sparkle",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["cup-size", "sparkle-count", "child-glow"],
+          "cue": "A child cups her hands and tries to copy the shake, and small sparks of light gather between her palms. The sparks leap out each time her hands snap together and drift up into the evening air."
+        },
+        {
+          "id": "umbrella-drip-tick-rhythm",
+          "title": "Umbrella Drip Tick Rhythm",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "audio", "lighting"],
+          "controls": ["drip-rate", "tick-size", "canopy-tint"],
+          "cue": "Drips run off an umbrella above the performer, and each drop catches the silver light as it falls past the frame. The drops tick against the stone in time with the shake and burst into small splashes."
+        },
+        {
+          "id": "dusk-lamp-halo-fade",
+          "title": "Dusk Lamp Halo Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "compositing", "depth"],
+          "controls": ["halo-size", "dusk-tint", "fade-speed"],
+          "cue": "As dusk falls, the performer's shake glows against the street lamps and a warm halo forms around the frame. The halo fades and swells again with each stroke until the night is full."
+        }
+      ]
+    },
+    {
+      "id": "resting-frame-stillness",
+      "title": "Resting Frame Stillness",
+      "summary": "The tambourine at rest on a hook, in a case or behind museum glass, with dust and quiet glints.",
+      "ideas": [
+        {
+          "id": "hook-hung-frame-glint",
+          "title": "Hook Hung Frame Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry", "texture"],
+          "controls": ["sway-amount", "glint-hold", "hook-tilt"],
+          "cue": "A tambourine hangs from a wall hook and sways slightly in the draught. Each small sway sends one dim glint across the discs before the frame goes still again."
+        },
+        {
+          "id": "case-lid-dust-veil",
+          "title": "Case Lid Dust Veil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "masking", "lighting"],
+          "controls": ["dust-density", "lid-angle", "veil-fade"],
+          "cue": "When the case lid is lifted, a thin veil of dust hangs in the light above the stored frame. The veil drifts slowly, catching the glint of the jingles, and settles back onto the velvet lining."
+        },
+        {
+          "id": "stored-frame-warm-cooling",
+          "title": "Stored Frame Warm Cooling",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "time"],
+          "controls": ["cool-rate", "dim-level", "warm-tint"],
+          "cue": "A tambourine that has been played hard gives off a warm amber light for a while before it cools. The glow fades from amber to grey over a long minute and then goes out entirely."
+        },
+        {
+          "id": "plaster-wall-jingle-lattice",
+          "title": "Plaster Wall Jingle Lattice",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth", "texture"],
+          "controls": ["lattice-scale", "shadow-soft", "wall-tint"],
+          "cue": "The tambourine on a plaster wall throws a lattice of jingle-shaped shadows across the paint. The lattice shifts slowly as a lamp moves past, and the shadows of neighbouring jingles separate and rejoin."
+        },
+        {
+          "id": "frame-ribbon-drape-settle",
+          "title": "Frame Ribbon Drape Settle",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "texture"],
+          "controls": ["ribbon-length", "drape-weight", "flutter-rate"],
+          "cue": "Ribbons tied to the frame hang down in a limp drape once the instrument is set down. A slight breeze lifts their ends, and they settle back against the wood."
+        },
+        {
+          "id": "spare-frame-stand-hush",
+          "title": "Spare Frame Stand Hush",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["depth", "fields", "lighting"],
+          "controls": ["hush-radius", "stand-glow", "dust-fall"],
+          "cue": "A spare frame rests on a stand in a dim corner, its discs catching a little light from the window. A faint hush spreads outward from the stand and dims the nearby shadows by a shade."
+        },
+        {
+          "id": "museum-glass-frame-glint",
+          "title": "Museum Glass Frame Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "masking", "lighting"],
+          "controls": ["glass-tilt", "display-lamp", "glint-count"],
+          "cue": "A tambourine in a museum display case reflects the lamp above it in its discs. The reflections slide slowly across the glass as a visitor moves, then rest at a single point."
+        },
+        {
+          "id": "pocket-lint-jingle-fuzz",
+          "title": "Pocket Lint Jingle Fuzz",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "texture", "depth"],
+          "controls": ["lint-count", "fuzz-tint", "fall-speed"],
+          "cue": "Lint from a coat pocket clings to a loose jingle and forms a grey fuzz over its silver surface. The fuzz slowly drifts off in small tufts, leaving the disc bright again."
+        }
+      ]
+    },
+    {
+      "id": "climax-and-breakdown",
+      "title": "Climax and Breakdown",
+      "summary": "The big moments: a final fast shake, a freeze, a drop, a toss and a flood of light.",
+      "ideas": [
+        {
+          "id": "final-shake-flash-crescendo",
+          "title": "Final Shake Flash Crescendo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "particles", "post"],
+          "controls": ["crescendo-rate", "flash-power", "peak-hold"],
+          "cue": "The final shake grows faster and brighter until the whole frame flashes in one burst. The flash hangs for a beat and then thins into a ring of drifting glints."
+        },
+        {
+          "id": "frame-toss-mid-air-turns",
+          "title": "Frame Toss Mid Air Turns",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "depth", "shadows"],
+          "controls": ["toss-height", "spin-turns", "catch-flash"],
+          "cue": "The performer tosses the frame high, and it turns over several times with its discs flashing in the light. A bright flash marks the moment it is caught, and a quick shadow drops onto the stage."
+        },
+        {
+          "id": "sudden-silence-freeze-frame",
+          "title": "Sudden Silence Freeze Frame",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "lighting", "color"],
+          "controls": ["freeze-length", "desaturate-level", "unfreeze-speed"],
+          "cue": "The moment the shaking stops, the whole scene freezes for a grey half-second and every glint in the frame stands still. The colour returns in a rush when the frame is set down."
+        },
+        {
+          "id": "drop-shock-ring-bloom",
+          "title": "Drop Shock Ring Bloom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "distortion", "camera"],
+          "controls": ["ring-count", "shock-power", "bloom-fade"],
+          "cue": "When the frame is dropped onto a hard stage floor, a shock ring of light spreads out from the impact point. The ring bends the air as it passes and dies out before reaching the back wall."
+        },
+        {
+          "id": "last-loose-jingle-quiver",
+          "title": "Last Loose Jingle Quiver",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "lighting", "time"],
+          "controls": ["quiver-length", "hold-count", "quiver-amplitude"],
+          "cue": "After the shaking stops, one loose jingle keeps quivering on its own for several seconds. Its tiny flicker is the last light on the stage, and it ends with one faint glint."
+        },
+        {
+          "id": "crowd-roar-light-wall",
+          "title": "Crowd Roar Light Wall",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "fields", "post"],
+          "controls": ["wall-height", "roar-level", "wall-pulse"],
+          "cue": "A wall of pale light rises from the crowd as the finale hits and sweeps forward over the stage. The wall pulses with the last few strokes and breaks apart into scattered sparks at the front."
+        },
+        {
+          "id": "tambourine-glint-whirlwind",
+          "title": "Tambourine Glint Whirlwind",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["vortex-size", "spark-density", "spin-speed"],
+          "cue": "A whirlwind of silver glints forms above the stage and turns in a tight vortex as the shake peaks. The vortex lifts and disperses in a shower of sparks when the instrument goes still."
+        },
+        {
+          "id": "metal-flake-finale-cannon",
+          "title": "Metal Flake Finale Cannon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["burst-count", "fall-speed", "flake-flash"],
+          "cue": "A cannon of thin metal flakes goes off at the climax and a flurry of tiny jingle-shaped flakes falls over the stage. Each flake flashes once as it turns and then lands on the boards and stops."
+        }
+      ]
+    }
+  ]
+}

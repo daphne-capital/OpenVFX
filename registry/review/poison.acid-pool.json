@@ -1,0 +1,16 @@
+{
+  "id": "poison.acid-pool",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/poison/acid-pool.ts": "beaab20c8a20941a4347610abe60908b897dd322bbf1d3e84654bf990ee55ab0",
+    "shapes/acid-pool.ts": "71699ce937438272294b0e4bdc0298ac250f4253ca08bc8299e17dd823ae31d0",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "3d2017ee82c3d925193ef3677a7c108047648f83185cdab145844e5a67061170",
+  "at": "2026-12-14T09:06:00.201Z",
+  "history": []
+}

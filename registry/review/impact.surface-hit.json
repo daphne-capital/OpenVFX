@@ -1,0 +1,16 @@
+{
+  "id": "impact.surface-hit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/surface-hit.ts": "0c00c66b34670b4cd32a318f475abfe37eafe2bbae75724b5a381f8d8dfac939",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/surface-hit.ts": "aab6af6b7a43821d8fa54c019518335ec0ba3c1251caacb535eb8e54df259a61"
+  },
+  "sheet": "93f4f1d545419b0da4d9d7865f295a3049809ee80c1ee9f3369a3a9eb66e4c02",
+  "at": "2026-12-14T07:57:56.326Z",
+  "history": []
+}

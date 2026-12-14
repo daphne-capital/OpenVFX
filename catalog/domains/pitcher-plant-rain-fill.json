@@ -1,0 +1,703 @@
+{
+  "id": "pitcher-plant-rain-fill",
+  "title": "Pitcher Plant Rain Filling",
+  "summary": "Tubular pitcher leaves with hooded lids, slick throats and pools that fill with rain, shown through the insects that slide in and the quiet of dusk and storm.",
+  "families": [
+    {
+      "id": "tube-leaf-growth",
+      "title": "Tube Leaf Growth",
+      "summary": "A pitcher leaf unrolls from a tendril, swells into a hollow tube and ripens in colour as its season turns.",
+      "ideas": [
+        {
+          "id": "ascidium-tendril-unfurl",
+          "title": "Ascidium Tendril Unfurl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "animation", "texture"],
+          "controls": ["unfurl-speed", "tendril-length", "vein-glow"],
+          "cue": "A green tendril at the tip of a climbing vine uncurls into a hollow tube with a rounded mouth. Pale veins run along its walls as it swells, and the tip stiffens into a cup ready to hold water."
+        },
+        {
+          "id": "nepenthes-vine-tube-sway",
+          "title": "Nepenthes Vine Tube Sway",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "ribbons", "lighting"],
+          "controls": ["sway-amplitude", "tube-count", "sway-period"],
+          "cue": "A line of hanging tubes swings slowly from a vine stretched across a forest gap, each one tilting on its own short stem. As the wind passes the tubes knock together and their rims flash briefly before they settle back."
+        },
+        {
+          "id": "lowland-cup-leaf-ripening",
+          "title": "Lowland Cup Leaf Ripening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture", "lighting"],
+          "controls": ["ripen-hue", "vein-width", "lamp-glow"],
+          "cue": "A pitcher leaf fades from pale green to streaked red and gold over several weeks. The colour starts at the lid and runs down the walls, leaving the lower tube greener and the mouth a rich rose."
+        },
+        {
+          "id": "tube-leaf-scaffold-lattice",
+          "title": "Tube Leaf Scaffold Lattice",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["geometry", "growth", "depth"],
+          "controls": ["rib-count", "lattice-tilt", "growth-rate"],
+          "cue": "A ring of thin ribs grows up from a pitcher's base and joins at the lid, forming a glowing lattice around the tube. The ribs thicken in turn until the whole form reads as one carved cup."
+        },
+        {
+          "id": "pitcher-wing-flange-fold",
+          "title": "Pitcher Wing Flange Fold",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "motion", "shadows"],
+          "controls": ["flange-width", "fold-angle", "shadow-depth"],
+          "cue": "A thin wing of tissue runs down the front of a pitcher leaf like a seam. It folds inward as the tube grows, and its shadow narrows into a single dark line on the green."
+        },
+        {
+          "id": "tube-leaf-sunrise-warmth",
+          "title": "Tube Leaf Sunrise Warmth",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "color", "scattering"],
+          "controls": ["warm-tint", "light-spread", "lobe-count"],
+          "cue": "When morning sun reaches a cluster of pitchers, each tube glows warm amber from within as light passes through its thin walls. The glow pulls back to a cool green as the sun climbs over the canopy."
+        },
+        {
+          "id": "bog-pitcher-stem-spin",
+          "title": "Bog Pitcher Stem Spin",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "texture"],
+          "controls": ["stem-spin-rate", "rim-tilt", "bend-depth"],
+          "cue": "A tall pitcher on a bog stalk turns slowly as if feeling for the wind, and its rim tilts a little toward the light. The stalk bends back and forth in a shallow arc, and the tube keeps its shape the whole time."
+        },
+        {
+          "id": "pitcher-tube-seed-drop",
+          "title": "Pitcher Tube Seed Drop",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "fields"],
+          "controls": ["seed-count", "drop-speed", "spread-width"],
+          "cue": "A ripe pitcher opens its lid and a swarm of small seeds slips out in a fan. They drift down past the tube walls and settle over the moss below, each one leaving a small pale ring."
+        }
+      ]
+    },
+    {
+      "id": "hooded-lid-opening",
+      "title": "Hooded Lid Opening",
+      "summary": "The hood over each pitcher mouth lifts, folds, shields the tube from weather and marks the way in with patterned guide lines.",
+      "ideas": [
+        {
+          "id": "pitcher-lid-hood-lift",
+          "title": "Pitcher Lid Hood Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "geometry", "shadows"],
+          "controls": ["lid-lift", "hood-tilt", "shadow-length"],
+          "cue": "The hood of a pitcher leaf lifts a few degrees on a warm afternoon, letting light fall into the tube. The shadow under the hood shrinks to a narrow crescent as the lid tilts up."
+        },
+        {
+          "id": "nectar-guide-lid-stripes",
+          "title": "Nectar Guide Lid Stripes",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture", "lighting"],
+          "controls": ["stripe-count", "nectar-gain", "stripe-hue"],
+          "cue": "Dark red stripes run across the underside of the lid like guide lines, and they glow faintly when a visitor comes near. The stripes brighten as the sugary rim is touched, then return to a dim pattern."
+        },
+        {
+          "id": "lid-hood-rain-shield",
+          "title": "Lid Hood Rain Shield",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "shadows", "depth"],
+          "controls": ["shield-width", "drip-rate", "hood-spread"],
+          "cue": "Rain runs over the hood of a pitcher and off its edge in a thin curtain, so the mouth below stays dry. A gust tilts the hood and the curtain breaks into beads that roll down the tube."
+        },
+        {
+          "id": "pitcher-hood-dawn-close",
+          "title": "Pitcher Hood Dawn Close",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "lighting", "time"],
+          "controls": ["close-speed", "dew-gain", "hood-fold"],
+          "cue": "At dawn a pitcher's hood folds down slowly over its mouth as dew gathers along the edge. The fold ends with a faint shimmer on the lid, and the tube is sealed in shade."
+        },
+        {
+          "id": "lid-hinge-tremor-bloom",
+          "title": "Lid Hinge Tremor Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["tremor-strength", "hinge-count", "spore-drift"],
+          "cue": "A tap on a pitcher's rim makes its lid tremble on a hinge of thin tissue. Tiny motes shake loose from the hinge and float upward in a short, bright puff."
+        },
+        {
+          "id": "orchid-mimic-lid-glow",
+          "title": "Orchid Mimic Lid Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["glow-hue", "glow-pulse", "lid-speckle"],
+          "cue": "A speckled lid pulses with a warm glow that copies the spotted look of a flower's petal. The pulse runs slowly across the lid, then fades so the speckles seem to sink into the green."
+        },
+        {
+          "id": "dried-lid-hood-fracture",
+          "title": "Dried Lid Hood Fracture",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "motion"],
+          "controls": ["crack-count", "flake-size", "fall-speed"],
+          "cue": "A dried lid hood cracks along a fine seam and breaks into curled flakes. The flakes fall away from the rim and drift down to the leaf litter as the tube opens fully."
+        },
+        {
+          "id": "hood-lid-curl-under-rain",
+          "title": "Hood Lid Curl Under Rain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "fluids", "depth"],
+          "controls": ["curl-amount", "bead-size", "rain-density"],
+          "cue": "The lid of a pitcher leaf curls inward under a steady downpour as its surface fills with water. Beads run to the lid's edge and drop into the tube below, and the lid slowly springs back when the rain eases."
+        }
+      ]
+    },
+    {
+      "id": "rain-catch-filling",
+      "title": "Rain Catch Filling",
+      "summary": "Raindrops land, roll and pool inside the tubes until the water line climbs, overflows and cascades to the next leaf down.",
+      "ideas": [
+        {
+          "id": "pitcher-rain-bead-catch",
+          "title": "Pitcher Rain Bead Catch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["bead-count", "catch-radius", "glint-size"],
+          "cue": "Raindrops fall onto the open lid and roll down into the mouth of a pitcher, each one catching a small glint as it goes. The drops gather along the inner rim and drop in one by one until the lip holds a thin ring of water."
+        },
+        {
+          "id": "rain-fill-water-line-rise",
+          "title": "Rain Fill Water Line Rise",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "depth", "color"],
+          "controls": ["fill-rate", "line-hue", "tube-depth"],
+          "cue": "A pool of rainwater rises slowly inside the tube, and its surface line creeps up the pale inner walls. The water turns from clear to a dim green as it climbs, and the line settles when it reaches the rim."
+        },
+        {
+          "id": "hanging-tube-storm-drum",
+          "title": "Hanging Tube Storm Drum",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["drop-rate", "splash-ring", "tube-count"],
+          "cue": "A storm drums on a cluster of hanging pitchers, and each drop that lands inside sends a ring across the pool. The rings run into one another and the pools ripple in step with the rain."
+        },
+        {
+          "id": "dew-and-rain-mix-catch",
+          "title": "Dew and Rain Mix Catch",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering", "depth"],
+          "controls": ["dew-share", "mix-tint", "catch-depth"],
+          "cue": "Dew and rain collect in the same pitcher and blend into a clear pool that holds the glow of the canopy. A faint layer of dew floats on top and breaks up as the rain goes on."
+        },
+        {
+          "id": "sieve-of-rain-through-hood",
+          "title": "Sieve of Rain Through Hood",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "masking", "fields"],
+          "controls": ["sieve-gap", "drop-size", "hood-tilt"],
+          "cue": "Rain falls through a gap under a pitcher's hood and strikes the tube wall before it reaches the water. Only some drops pass the gap, and the rest sheet off the hood and run down the outside."
+        },
+        {
+          "id": "pitcher-rain-measure-gauge",
+          "title": "Pitcher Rain Measure Gauge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["data", "color", "geometry"],
+          "controls": ["gauge-steps", "fill-hue", "step-height"],
+          "cue": "A tick scale runs faintly up the side of a pitcher and lights one mark for each measure of rain it has caught. The marks fade back when the water is drawn off, leaving a dim trace of the last reading."
+        },
+        {
+          "id": "lowland-pitcher-first-drop",
+          "title": "Lowland Pitcher First Drop",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["drop-size", "ring-spread", "first-glint"],
+          "cue": "A single large drop lands on the smooth mouth of a pitcher and makes a tiny ring of light across the water. The ring spreads to the wall, and then the water lies still once again."
+        },
+        {
+          "id": "rain-overflow-catch-cascade",
+          "title": "Rain Overflow Catch Cascade",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "trails", "depth"],
+          "controls": ["overflow-rate", "cascade-steps", "sheet-width"],
+          "cue": "Once a pitcher is full, extra rain spills over its rim and runs down the leaf in a thin sheet. The sheet falls to the next pitcher below and fills it, and the cascade passes down a whole tier of tubes."
+        }
+      ]
+    },
+    {
+      "id": "slick-throat-walls",
+      "title": "Slick Throat Walls",
+      "summary": "The inside of the throat is waxed, bristled and wet, so the light and the water film on it are what a visitor sees first.",
+      "ideas": [
+        {
+          "id": "downward-hair-throat-brush",
+          "title": "Downward Hair Throat Brush",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["geometry", "texture", "lighting"],
+          "controls": ["hair-length", "hair-sheen", "hair-count"],
+          "cue": "Stiff hairs on the inner wall of a pitcher point down toward the pool like the bristles of a brush. Light runs along each hair in a thin line, and the lines bend as the wall is touched."
+        },
+        {
+          "id": "waxy-rim-slickness",
+          "title": "Waxy Rim Slickness",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "texture"],
+          "controls": ["wax-sheen", "rim-width", "slick-patch"],
+          "cue": "The waxy inner rim of a pitcher catches the light in a smooth band that reflects the sky above. Patches of the rim dull and sheen again as a film of water moves across them."
+        },
+        {
+          "id": "slippery-peristome-ring",
+          "title": "Slippery Peristome Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting", "fluids"],
+          "controls": ["ring-width", "sheen-bright", "water-film"],
+          "cue": "The toothed ring just inside a pitcher mouth is wet and slick, and its edge bends light like a lens. A small touch on the ring sends a thin film of water spreading across its teeth."
+        },
+        {
+          "id": "throat-wall-water-film-flow",
+          "title": "Throat Wall Water Film Flow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "reflection", "motion"],
+          "controls": ["film-speed", "film-thickness", "sheen-speed"],
+          "cue": "A thin film of water creeps down the inner wall of a pitcher in slow, wavy sheets. Each sheet reflects a pale stripe of the sky and drips into the pool at the bottom of the tube."
+        },
+        {
+          "id": "lure-glow-rim-gradient",
+          "title": "Lure Glow Rim Gradient",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["gradient-spread", "glow-hue", "rim-steps"],
+          "cue": "A rim lit from above fades in a gradient from bright nectar gold to a dark slick green inside the mouth. The gradient steps down in soft bands as the light dims, and the dark part of the wall grows."
+        },
+        {
+          "id": "pitcher-throat-trap-sheen",
+          "title": "Pitcher Throat Trap Sheen",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "distortion", "texture"],
+          "controls": ["sheen-strength", "wave-count", "edge-tilt"],
+          "cue": "A bright sheen moves around the inside of a pitcher's throat whenever something touches the rim, as if the wall itself is shining. The sheen wavers across the tube and settles once the touch has passed."
+        },
+        {
+          "id": "stiff-hair-frost-coat",
+          "title": "Stiff Hair Frost Coat",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["texture", "color", "particles"],
+          "controls": ["frost-cover", "hair-whiten", "melt-rate"],
+          "cue": "On a cold morning a fine white frost forms along the stiff hairs inside a pitcher, outlining every bristle. As the sun warms the leaf, the frost melts from the top down and the hairs turn dark and wet again."
+        },
+        {
+          "id": "inner-wall-sliding-grain",
+          "title": "Inner Wall Sliding Grain",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["noise", "texture", "motion"],
+          "controls": ["grain-scale", "slide-speed", "grain-contrast"],
+          "cue": "A fine streaked grain runs down the inner wall of a pitcher, drawn as a field that flows toward the pool. The grain bunches where the wall curves and thins where it lies flat, so the whole tube seems to move slightly."
+        }
+      ]
+    },
+    {
+      "id": "insect-slide-descent",
+      "title": "Insect Slide Descent",
+      "summary": "Small visitors are drawn to the sweet rim, lose their footing on the slick walls and slide down the tube in short streaks of light.",
+      "ideas": [
+        {
+          "id": "ant-slips-under-lid",
+          "title": "Ant Slips Under Lid",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["slide-speed", "trail-fade", "landing-glow"],
+          "cue": "A small ant walks under a pitcher's lid and loses its footing on the slick wall. It slides down in a short bright streak, leaving a fading trail on the wet inner surface."
+        },
+        {
+          "id": "beetle-crawl-along-peristome",
+          "title": "Beetle Crawl Along Peristome",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "animation", "shadows"],
+          "controls": ["crawl-speed", "step-count", "shadow-soft"],
+          "cue": "A beetle crawls along the toothed ring of a pitcher mouth, its legs catching on the edge in quick steps. Its shadow crosses the glossy rim each time it moves, then the beetle turns back toward the lid."
+        },
+        {
+          "id": "fly-buzz-drawn-to-nectar",
+          "title": "Fly Buzz Drawn to Nectar",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["swarm-size", "lure-radius", "pull-strength"],
+          "cue": "A cloud of small flies drifts toward the sweet rim of a pitcher and circles it in a loose swarm. As the flies come closer, a few land on the rim and step onto the slick wall, and the swarm thins out."
+        },
+        {
+          "id": "larva-swim-trace-pool",
+          "title": "Larva Swim Trace Pool",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["trails", "fluids", "lighting"],
+          "controls": ["trace-length", "swim-speed", "trace-glow"],
+          "cue": "A small larva drifts down into a pitcher's pool and makes a faint bright trace through the water as it swims. The trace fades as the larva sinks, and the pool closes over it."
+        },
+        {
+          "id": "ladybird-slide-tumble",
+          "title": "Ladybird Slide Tumble",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "particles", "depth"],
+          "controls": ["tumble-speed", "slide-angle", "fall-depth"],
+          "cue": "A red and black ladybird loses hold near a pitcher's rim and tumbles down the inside wall in a spiral. Its spiral sends a few glittering motes off the wall as it passes, until it lands on the water surface."
+        },
+        {
+          "id": "gnat-cloud-over-pitcher-cup",
+          "title": "Gnat Cloud Over Pitcher Cup",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["cloud-density", "cup-pull", "wobble-rate"],
+          "cue": "A gnat cloud hangs over a pitcher cup and sways as the air moves, each gnat catching the light for a moment. The cloud drifts toward the mouth in slow waves, then breaks apart as the wind rises."
+        },
+        {
+          "id": "spider-silk-drop-ribbon",
+          "title": "Spider Silk Drop Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["silk-length", "drop-speed", "silk-sheen"],
+          "cue": "A spider lowers itself on a single thread above a pitcher's mouth and a faint silk ribbon catches the light. It swings past the rim and the thread pulls taut, then the ribbon glints in a shrinking loop."
+        },
+        {
+          "id": "midge-cluster-settle-at-dusk",
+          "title": "Midge Cluster Settle at Dusk",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["midge-count", "settle-speed", "dusk-glow"],
+          "cue": "At dusk a cluster of midges settles on the lids of several pitchers and drifts down toward the mouths. The cluster loosens into single specks that fade out one by one as the light drops."
+        }
+      ]
+    },
+    {
+      "id": "digest-pool-chemistry",
+      "title": "Digest Pool Chemistry",
+      "summary": "The fluid at the bottom of each tube clouds, glints, settles into layers and changes hue as the days pass.",
+      "ideas": [
+        {
+          "id": "digest-pool-clouding",
+          "title": "Digest Pool Clouding",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "color", "depth"],
+          "controls": ["cloud-spread", "pool-tint", "clarity-level"],
+          "cue": "A clear pool at the base of a pitcher turns cloudy and pale as its fluid starts to work. The cloudiness spreads from the walls toward the centre, and the water slowly thickens to a soft milky green."
+        },
+        {
+          "id": "pitcher-enzyme-glint-film",
+          "title": "Pitcher Enzyme Glint Film",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "texture"],
+          "controls": ["glint-count", "film-width", "glint-speed"],
+          "cue": "A thin glinting film floats on the pool inside a pitcher and throws small flecks of light across the walls. The flecks drift slowly in circles and dim whenever a drop lands on the surface."
+        },
+        {
+          "id": "dissolving-mote-sink",
+          "title": "Dissolving Mote Sink",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "color", "time"],
+          "controls": ["mote-count", "sink-depth", "fade-speed"],
+          "cue": "Small pale motes of food drift down through the pool and become fainter as they go. Each mote loses its colour and vanishes into the cloudy water, and the pool stays quiet between them."
+        },
+        {
+          "id": "bottom-layer-sediment-glow",
+          "title": "Bottom Layer Sediment Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["layer-height", "glow-hue", "sediment-density"],
+          "cue": "A layer of pale sediment settles at the bottom of a pitcher and glows a soft amber under the water. The layer grows thicker in steps, and each new band sits a little above the last."
+        },
+        {
+          "id": "pool-surface-skin-lift",
+          "title": "Pool Surface Skin Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "refraction", "distortion"],
+          "controls": ["skin-tension", "lift-count", "wobble-size"],
+          "cue": "A taut skin on the pool lifts in a few places when an object touches the water from above. The lifted spots bend the light beneath the surface and then sink back into a smooth sheen."
+        },
+        {
+          "id": "pitcher-fluid-colour-shift",
+          "title": "Pitcher Fluid Colour Shift",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fluids", "lighting"],
+          "controls": ["hue-shift", "saturation-drop", "tint-depth"],
+          "cue": "The clear water inside a pitcher slowly shifts from pale green to a deep wine red as the day goes on. The change starts at the walls and fills the tube until the whole pool carries the new hue."
+        },
+        {
+          "id": "pool-ripple-heat-shimmer",
+          "title": "Pool Ripple Heat Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "refraction", "time"],
+          "controls": ["shimmer-strength", "ripple-count", "heat-haze"],
+          "cue": "Warm air above a pitcher pool causes a faint shimmer that bends the walls behind it. The shimmer rises in short waves and stops when the air cools toward evening."
+        },
+        {
+          "id": "dense-pool-stratified-layers",
+          "title": "Dense Pool Stratified Layers",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["volumes", "depth", "color"],
+          "controls": ["layer-count", "layer-density", "layer-gap"],
+          "cue": "Two layers of pool fluid settle in a pitcher, a heavy dark one below and a lighter bright one on top. The boundary between them forms a soft line that slowly drifts when the tube is tilted."
+        }
+      ]
+    },
+    {
+      "id": "dusk-nectar-ambience",
+      "title": "Dusk Nectar Ambience",
+      "summary": "Quiet evening scenes of nectar beads, scent haze, passing moths and the glow of a pitcher cluster as night comes on.",
+      "ideas": [
+        {
+          "id": "dusk-nectar-bead-shine",
+          "title": "Dusk Nectar Bead Shine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "color"],
+          "controls": ["bead-size", "shine-rate", "bead-count"],
+          "cue": "Sweet nectar beads along the rim of a pitcher catch the last light of dusk and shine like tiny lamps. They pulse faintly one after another, and each bead dims as it dries back to a dull sheen."
+        },
+        {
+          "id": "forest-moth-hover-lantern",
+          "title": "Forest Moth Hover Lantern",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["moth-count", "hover-radius", "lantern-glow"],
+          "cue": "A moth hovers over a cluster of pitchers and its wings catch a dim green glow from the tubes. Each wing beat sends a faint wash of light across the mouths, and the moth flies off into the trees."
+        },
+        {
+          "id": "pitcher-scent-ring-spread",
+          "title": "Pitcher Scent Ring Spread",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "scattering"],
+          "controls": ["scent-radius", "ring-count", "drift-speed"],
+          "cue": "A faint scent of nectar spreads out from a pitcher cluster as rings of pale haze in the evening air. The rings grow wider and thinner, and they bend around tree trunks before they fade."
+        },
+        {
+          "id": "nightfall-pitcher-glow-fade",
+          "title": "Nightfall Pitcher Glow Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["fade-rate", "glow-tint", "cluster-size"],
+          "cue": "As the sky darkens, a row of pitchers lights its rims with a soft green gold glow that runs around each mouth. The glow fades into a dim outline by full night and comes back with the first pale light of morning."
+        },
+        {
+          "id": "tree-frog-perch-ripple",
+          "title": "Tree Frog Perch Ripple",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["fluids", "motion", "distortion"],
+          "controls": ["ripple-count", "perch-weight", "ripple-spacing"],
+          "cue": "A tree frog perches on the rim of a pitcher and touches the water with one toe. A ring spreads across the pool and bends the reflection of the lid as it travels down to the bottom of the tube."
+        },
+        {
+          "id": "dew-line-pitcher-rim",
+          "title": "Dew Line Pitcher Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "texture", "lighting"],
+          "controls": ["dew-line-width", "bead-spacing", "fade-start"],
+          "cue": "Morning dew forms a thin line of beads around the rim of a pitcher, and each bead reflects a small piece of the sky. The line breaks as the beads run together and drop into the tube."
+        },
+        {
+          "id": "twilight-leaf-cluster-sway",
+          "title": "Twilight Leaf Cluster Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "animation", "shadows"],
+          "controls": ["sway-period", "cluster-spread", "shadow-soft"],
+          "cue": "A cluster of pitcher leaves sways gently in the twilight breeze, their lids rising and falling in slow unison. Long soft shadows slide over the tubes and across the moss."
+        },
+        {
+          "id": "night-insect-quiet-fall",
+          "title": "Night Insect Quiet Fall",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "time"],
+          "controls": ["fall-count", "quiet-level", "fade-time"],
+          "cue": "As the night deepens, the small lights around a pitcher cluster drift down and go out one by one. The last few motes hang over the rims for a moment before the whole scene goes dark."
+        }
+      ]
+    },
+    {
+      "id": "storm-overflow-moments",
+      "title": "Storm Overflow Moments",
+      "summary": "Dramatic weather moments for pitcher leaves: rim spills in a downpour, flash floods, lightning on still water and the calm that follows.",
+      "ideas": [
+        {
+          "id": "storm-overflow-rim-spill",
+          "title": "Storm Overflow Rim Spill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "motion"],
+          "controls": ["spill-rate", "rim-width", "flood-depth"],
+          "cue": "A pitcher overflows during a sudden storm and water spills over its rim in a steady curtain. The spill runs down the leaf and drips into the soil, and the tube keeps its level near the lip."
+        },
+        {
+          "id": "flash-flood-pitcher-tier-rise",
+          "title": "Flash Flood Pitcher Tier Rise",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "depth", "color"],
+          "controls": ["rise-speed", "tier-count", "water-tint"],
+          "cue": "A flash flood lifts the water level of a whole tier of pitchers one after another, from the lowest up to the highest. Each tube turns murky brown as the water rises, and the levels settle at different heights."
+        },
+        {
+          "id": "thunder-shaken-tube-ring",
+          "title": "Thunder Shaken Tube Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "lighting", "fluids"],
+          "controls": ["shake-strength", "ring-size", "flash-count"],
+          "cue": "A distant thunder crack shakes a cluster of pitchers, and each pool sends a ring of light out to its rim. The rings fade one after another, and the tubes swing back into place."
+        },
+        {
+          "id": "pitcher-cup-drain-after-storm",
+          "title": "Pitcher Cup Drain After Storm",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "trails", "time"],
+          "controls": ["drain-speed", "drip-count", "trail-length"],
+          "cue": "After the storm passes the water drains slowly from the bottom of a pitcher through its open rim. Each drip leaves a thin trail down the wall, and the level drops until the pool shows only a wet ring."
+        },
+        {
+          "id": "lightning-mirror-pool-flash",
+          "title": "Lightning Mirror Pool Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "color"],
+          "controls": ["flash-brightness", "reflect-count", "fade-time"],
+          "cue": "A flash of lightning hits the water in a pitcher and the pool glows white, mirroring the sky in sharp detail. The reflection breaks up as the water settles and fades back to its usual dim green."
+        },
+        {
+          "id": "flood-tide-pitcher-sheet",
+          "title": "Flood Tide Pitcher Sheet",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "trails", "depth"],
+          "controls": ["sheet-depth", "flow-speed", "sheet-tint"],
+          "cue": "A broad sheet of brown flood water runs past a row of pitchers and slides up their rims, partly covering the tubes. The sheet moves on slowly and leaves a film of mud on each leaf."
+        },
+        {
+          "id": "funnel-leaf-cascade-shower",
+          "title": "Funnel Leaf Cascade Shower",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "fields"],
+          "controls": ["shower-width", "spray-count", "funnel-tilt"],
+          "cue": "Heavy rain runs down the funnel of a tilted leaf and spray bursts from its rim into a fine shower. The spray hangs over the moss and falls back into the tube after the rain eases."
+        },
+        {
+          "id": "after-storm-pitcher-calm",
+          "title": "After Storm Pitcher Calm",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["time", "lighting", "color"],
+          "controls": ["calm-speed", "clearing-glow", "puddle-count"],
+          "cue": "When the storm clears, light returns in a slow wash across the wet canopy and the pitchers take on a bright, clean sheen. Puddles on the moss shrink as the water drains and the tubes stop dripping one by one."
+        }
+      ]
+    }
+  ]
+}

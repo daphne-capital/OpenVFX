@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.scrape-sparks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/scrape-sparks.ts": "67742bcfc0b1c370e9cf899b46c3114c8d5cde5a4470b117160d33a8ca2db450",
+    "shapes/scrape-gouge.ts": "89fb647cedabfa24c33e13f947680802b4cbb8612b26858c81bdae8548b3f1e3"
+  },
+  "sheet": "79c6ab4dcb114ad5f544b00a69c41a3e5b1812f4c2ae0105235e0b347675cb07",
+  "at": "2026-12-14T21:39:14.798Z",
+  "history": []
+}

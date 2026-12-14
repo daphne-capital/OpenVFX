@@ -1,0 +1,17 @@
+{
+  "id": "celebration.victory-rays",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/victory-rays.ts": "b901090dc5250659e938b948c8561e2d7a8020af6df6bd55d19513b0a7cb4b90",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/victory-rays.ts": "6c1e1aa03f93ff9c53e900ebe4eb62d9b322fc31ad40013408c5fdc9afa4c666"
+  },
+  "sheet": "ec2896cebab191aa8465bfbe44d03b6e4701700f3a3dd2094fba624ae720bf09",
+  "at": "2026-12-14T06:19:35.981Z",
+  "history": []
+}

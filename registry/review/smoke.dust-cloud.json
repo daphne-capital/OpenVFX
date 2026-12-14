@@ -1,0 +1,14 @@
+{
+  "id": "smoke.dust-cloud",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/dust-cloud.ts": "c886857cdb7edbfc09d7ffa3446b5f2754006efd8f65f8da8b1160102fcf13f5"
+  },
+  "sheet": "aec77d43b12b9db04ebd6780dc40f7fbd60988ed6c2db04c78c05d262d71e117",
+  "at": "2026-12-14T12:32:20.590Z",
+  "history": []
+}

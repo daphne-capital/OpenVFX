@@ -1,0 +1,16 @@
+{
+  "id": "liquid.cauldron-bubbles",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/cauldron-bubbles.ts": "f5f97a608a43a1e611c6dff7c6bcda311508d1bd5a69e35eb5ceef2722ae4be1",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/cauldron.ts": "f61baabed0de0554c11e03cd797489d44bb27956575b3c2167398364f814cb4b"
+  },
+  "sheet": "b94c2cbf88d2f34f20d01e8c0924b5ddbbbcbe4dd6d50764f2c20242a8332f57",
+  "at": "2026-12-14T09:02:23.516Z",
+  "history": []
+}

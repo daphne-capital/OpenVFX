@@ -1,0 +1,703 @@
+{
+  "id": "paper-wasp-comb-cells",
+  "title": "Paper Wasp Comb Cells",
+  "summary": "Grey paper combs built under sunlit eaves, from the first founder's perch and hexagonal cell rings to the weather, flights and quiet glow of the finished nest.",
+  "families": [
+    {
+      "id": "eaves-site-choice",
+      "title": "Eaves Site Choice",
+      "summary": "A colony picks a sheltered spot under a sunlit eave and fixes its first stalk to the wood.",
+      "ideas": [
+        {
+          "id": "sunlit-eave-founder-spot",
+          "title": "Sunlit Eave Founder Spot",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["warmth-gain", "drift-count"],
+          "cue": "A single paper wasp lands on the underside of a sunlit eave and runs her antennae along the grain of the wood. A faint dust of light marks where she settles, and the glow drifts toward the corner of the beam as the sun climbs."
+        },
+        {
+          "id": "grey-paper-stalk-anchor",
+          "title": "Grey Paper Stalk Anchor",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["meshes", "lighting", "texture"],
+          "controls": ["stalk-length", "anchor-glow"],
+          "cue": "A short grey stalk of paper hangs from one point on the eave and holds the first cell above it. As a breeze pushes the stalk, its lit edge shifts and the grey fibres ripple in a slow, even sway."
+        },
+        {
+          "id": "eave-shade-claim-arc",
+          "title": "Eave Shade Claim Arc",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "trails", "geometry"],
+          "controls": ["arc-radius", "claim-fade"],
+          "cue": "A pale arc of light sweeps across the eave and marks the stretch of wood the colony has chosen. The arc fades at its edges as the claim is set, leaving a soft outline of the shaded boards."
+        },
+        {
+          "id": "rival-stalk-shadow-line",
+          "title": "Rival Stalk Shadow Line",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "masking"],
+          "controls": ["shadow-length", "line-soften"],
+          "cue": "A long shadow falls across the eave when a passing bird throws its silhouette over the wood. The shadow line sweeps over the new stalk, and a small dark patch slides off the paper as the bird moves on."
+        },
+        {
+          "id": "wind-scoured-eave-boards",
+          "title": "Wind Scoured Eave Boards",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "texture"],
+          "controls": ["grain-depth", "scour-rate"],
+          "cue": "Fine grit lifts from the weathered eave boards and rushes past in gusts, scouring pale grooves along the wood. The grooves catch the light for a moment and then fade as the wind drops."
+        },
+        {
+          "id": "paper-wasp-foundress-perch",
+          "title": "Paper Wasp Foundress Perch",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["perch-glow", "drift-count"],
+          "cue": "A single foundress lands on a beam under the roof and folds her wings along her back. Specks of pale light gather around her feet and rise slowly into the warm air as she settles."
+        },
+        {
+          "id": "rain-shadow-eave-drip",
+          "title": "Rain Shadow Eave Drip",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["drip-rate", "shelter-width"],
+          "cue": "Rain runs off the roof edge and drips in a steady line past the sheltered end of the eave. The dry patch where the drips miss stays bright, and its edge moves as the rain slants in the wind."
+        },
+        {
+          "id": "eave-hollow-warmth-haze",
+          "title": "Eave Hollow Warmth Haze",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "color"],
+          "controls": ["haze-density", "warmth-spread"],
+          "cue": "Warm air rising from a sun-baked eave bends the view of the wood above it. A soft haze ripples along the hollow and widens as the afternoon heat builds."
+        }
+      ]
+    },
+    {
+      "id": "cell-geometry",
+      "title": "Cell Geometry",
+      "summary": "Hexagonal cells rise, thicken and line up into a comb, each one a small finished shape.",
+      "ideas": [
+        {
+          "id": "paper-wasp-hexagon-first-ring",
+          "title": "Paper Wasp Hexagon First Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "animation"],
+          "controls": ["ring-count", "cell-size"],
+          "cue": "A ring of six thin outlines is drawn on the stalk and closes into the first hexagonal cell. Each wall rises in turn from the centre, and the finished cell glows briefly before settling to a dull grey."
+        },
+        {
+          "id": "comb-cell-wall-thickening",
+          "title": "Comb Cell Wall Thickening",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["depth", "texture", "lighting"],
+          "controls": ["wall-thickness", "sheen-level"],
+          "cue": "The walls of a cell thicken slowly from a thin rim into a firm grey edge as more paper is laid down. A faint sheen crosses the new layer as the light moves, marking where each band was added."
+        },
+        {
+          "id": "hexagonal-comb-lattice-ripple",
+          "title": "Hexagonal Comb Lattice Ripple",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "animation"],
+          "controls": ["ripple-speed", "lattice-glow"],
+          "cue": "A paper comb shows as a sheet of hexagonal cells with a single wave running across its face. Each cell lifts a little as the wave passes through, then settles back flat behind it."
+        },
+        {
+          "id": "paper-wasp-scalloped-cell-rim",
+          "title": "Paper Wasp Scalloped Cell Rim",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["scallop-count", "rim-width"],
+          "cue": "The open mouth of a new cell is finished with a scalloped rim, each small curve pressed in one after another. A thin light runs around the rim as the last curve is shaped and then holds steady."
+        },
+        {
+          "id": "comb-cell-diagonal-offset",
+          "title": "Comb Cell Diagonal Offset",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["geometry", "shadows"],
+          "controls": ["offset-angle", "shadow-depth"],
+          "cue": "A cluster of cells is pushed out of line by a bump in the wood, and the grid shifts into a skewed pattern. Shadows fall between the cells along the new angle and fade as the grid settles square again."
+        },
+        {
+          "id": "cell-wall-mirror-facets",
+          "title": "Cell Wall Mirror Facets",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["reflection", "refraction"],
+          "controls": ["facet-count", "glint-rate"],
+          "cue": "The inner walls of an open cell act like tiny mirrors and bounce light back toward the viewer. A glint crawls from facet to facet inside the cell as the light angle changes."
+        },
+        {
+          "id": "comb-cell-depth-stack",
+          "title": "Comb Cell Depth Stack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["depth", "masking"],
+          "controls": ["stack-depth", "fade-speed"],
+          "cue": "A stack of cells runs back from the front face of the comb, each layer dimmer than the one before. The stack fades to dark at the back of the comb and keeps a sharp edge at the front."
+        },
+        {
+          "id": "cell-mouth-pale-cap-lift",
+          "title": "Cell Mouth Pale Cap Lift",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["masking", "lighting"],
+          "controls": ["cap-size", "lift-speed"],
+          "cue": "A cap of paper is lifted from the mouth of a finished cell and set aside on the comb's edge. The empty cell shows a clean round opening where the light falls straight inside."
+        }
+      ]
+    },
+    {
+      "id": "pulp-gathering",
+      "title": "Pulp Gathering",
+      "summary": "Wood fibre is shaved from a rail, worked soft in the jaws and carried back to the comb as pellets.",
+      "ideas": [
+        {
+          "id": "fence-rail-fibre-shavings",
+          "title": "Fence Rail Fibre Shavings",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "texture"],
+          "controls": ["shaving-count", "fibre-length"],
+          "cue": "A wasp works a tiny shaving free from a grey fence rail, and it drops away in a loose curl. The curl spins in the air, thins out and settles on the grass below."
+        },
+        {
+          "id": "mandible-pulp-kneading-wet",
+          "title": "Mandible Pulp Kneading Wet",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "texture"],
+          "controls": ["wetness", "knead-rate"],
+          "cue": "A tiny wad of wood fibre is kneaded between two jaws until it turns into a soft grey paste. The paste darkens as it takes up moisture and stretches into thin glossy strands when pulled apart."
+        },
+        {
+          "id": "pulp-strand-pull-thread",
+          "title": "Pulp Strand Pull Thread",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["trails", "fluids"],
+          "controls": ["strand-count", "stretch-length"],
+          "cue": "Two pieces of soft grey pulp are pulled apart and a fine strand of paste stretches between them. The thread thins until it snaps, and the two ends curl back toward their owners."
+        },
+        {
+          "id": "fibre-pile-on-the-rail",
+          "title": "Fibre Pile on the Rail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "geometry"],
+          "controls": ["pile-height", "dust-count"],
+          "cue": "A small heap of wood fibre gathers at the foot of a railing where the wasp drops her load. A light breeze fluffs the heap and its loose strands lift and fall back in a slow rhythm."
+        },
+        {
+          "id": "pulp-ball-carry-trail",
+          "title": "Pulp Ball Carry Trail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "trails"],
+          "controls": ["ball-size", "carry-speed"],
+          "cue": "A pale pellet of pulp is gripped and carried in a short, careful flight that leaves a thin glowing trail behind. The trail fades once the wasp lands on the eave and the pellet is pressed into the wall."
+        },
+        {
+          "id": "shaved-fibre-drift-dust",
+          "title": "Shaved Fibre Drift Dust",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["drop-rate", "pool-depth"],
+          "cue": "Fine fibres fall from the rail like dust motes and drift on the breeze across the garden. Some catch on a leaf and cling there, while the rest carry on until the air clears."
+        },
+        {
+          "id": "mandible-pulp-drying-sheen",
+          "title": "Mandible Pulp Drying Sheen",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["sheen-level", "dry-rate"],
+          "cue": "A damp pellet of grey pulp loses its wet gloss as it dries in the warm air, shifting from a dark sheen to a dull matte grey. The change spreads inward from the surface and leaves a pale crust on the outside."
+        },
+        {
+          "id": "pellet-wall-press-dent",
+          "title": "Pellet Wall Press Dent",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "texture"],
+          "controls": ["press-depth", "pellet-size"],
+          "cue": "A soft pellet is pressed against a fresh wall of the comb and leaves a shallow dent that holds its shape. The dent widens a little as the pulp sets, then stops and stays put."
+        }
+      ]
+    },
+    {
+      "id": "brood-cell-caps",
+      "title": "Brood Cell Caps",
+      "summary": "Finished cells are closed with thin paper caps, warm inside, and later left open and empty.",
+      "ideas": [
+        {
+          "id": "brood-cell-cap-seal",
+          "title": "Brood Cell Cap Seal",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["masking", "lighting"],
+          "controls": ["seal-speed", "cap-glow"],
+          "cue": "A thin paper lid is drawn across the mouth of a brood cell from the outside, closing it like a shutter. A soft light shows through the lid for a moment and dims as the seal hardens."
+        },
+        {
+          "id": "sealed-cell-warmth-glow",
+          "title": "Sealed Cell Warmth Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["warmth-glow", "glow-spread"],
+          "cue": "A row of sealed cells holds a faint amber warmth that shows through the thin paper caps. The glow spreads slowly from cell to cell and is brightest where the brood is most crowded."
+        },
+        {
+          "id": "pale-brood-grub-shadow",
+          "title": "Pale Brood Grub Shadow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-soft", "grub-count"],
+          "cue": "A pale curved shadow turns slowly inside one cell as light passes through its thin paper wall. The shadow shifts from curl to curl and settles back into the same shape each time."
+        },
+        {
+          "id": "brood-cell-cap-opening-crack",
+          "title": "Brood Cell Cap Opening Crack",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fracture", "geometry"],
+          "controls": ["crack-count", "open-speed"],
+          "cue": "A cap on a finished cell splits along a small crease and folds back into a neat round opening. The crack runs out in a tiny star, and then the flap lifts to show a clean empty cell."
+        },
+        {
+          "id": "brood-cell-row-tally-light",
+          "title": "Brood Cell Row Tally Light",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["row-length", "count-rate"],
+          "cue": "Each sealed cell in a row lights up in turn, counting along the comb from one end to the other. The tally stops at the last cell and holds a steady warm glow across the whole row."
+        },
+        {
+          "id": "fresh-cap-gloss-drying",
+          "title": "Fresh Cap Gloss Drying",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["gloss-level", "dry-speed"],
+          "cue": "A fresh cap is smoothed flat and shines with a thin wet gloss that slowly dulls. The gloss fades from the centre outward until the cap matches the dull grey of the rest of the comb."
+        },
+        {
+          "id": "nest-fanning-wing-breeze",
+          "title": "Nest Fanning Wing Breeze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["fan-speed", "breeze-strength"],
+          "cue": "Several wasps stand along the comb and beat their wings in a fast shimmer that moves cool air across the cells. Dust lifts off the paper and drifts along the air currents until the fanning slows."
+        },
+        {
+          "id": "empty-brood-cell-ring",
+          "title": "Empty Brood Cell Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "depth"],
+          "controls": ["ring-width", "dim-level"],
+          "cue": "A cell that once held a brood is left open, and its rim stands out as a bright ring around the dark interior. The ring dims slowly over the next few breaths until only its edge is visible."
+        }
+      ]
+    },
+    {
+      "id": "comb-tiers-stalks",
+      "title": "Comb Tiers and Stalks",
+      "summary": "Layers of comb hang from short stalks, sway in the breeze and shelter one another from the sun.",
+      "ideas": [
+        {
+          "id": "comb-tier-layer-stack",
+          "title": "Comb Tier Layer Stack",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["depth", "geometry"],
+          "controls": ["tier-count", "layer-gap"],
+          "cue": "New layers of comb are added beneath the old ones, one tier at a time, each a little smaller than the last. Each tier drops into place with a soft shift, and the whole stack hangs more heavily from the stalk."
+        },
+        {
+          "id": "petiole-stalk-sway",
+          "title": "Petiole Stalk Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "animation"],
+          "controls": ["sway-amount", "stalk-stiffness"],
+          "cue": "The short stalk that holds the comb to the eave bends slowly as the comb swings in the breeze. The stalk springs back upright at the end of each swing, and the comb follows a beat behind."
+        },
+        {
+          "id": "comb-tier-gap-lightshaft",
+          "title": "Comb Tier Gap Lightshaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes"],
+          "controls": ["shaft-width", "dust-density"],
+          "cue": "Light slants through the narrow gap between two tiers of comb and falls in a bright shaft onto the wood below. Dust drifts through the shaft and lights up each time it passes a cell edge."
+        },
+        {
+          "id": "stalk-bridge-anchor-cable",
+          "title": "Stalk Bridge Anchor Cable",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "meshes"],
+          "controls": ["cable-count", "tension-glow"],
+          "cue": "Several thin stalks are stretched across a gap between the eave and the comb to hold it steady. Each stalk tightens in turn, and a faint light runs along it before it stops moving."
+        },
+        {
+          "id": "comb-hanging-weight-sag",
+          "title": "Comb Hanging Weight Sag",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "depth"],
+          "controls": ["sag-depth", "weight-load"],
+          "cue": "A heavy comb drops a little under its own weight and its lower edge bows toward the ground. The sag grows slowly with each new cell and stops once the stalk is taut."
+        },
+        {
+          "id": "papery-envelope-cover-fold",
+          "title": "Papery Envelope Cover Fold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "masking"],
+          "controls": ["envelope-size", "fold-count"],
+          "cue": "A thin outer envelope of paper is folded out from the top of the comb and wraps around the layers beneath it. The fold closes with a soft crease, and the comb inside falls into a dimmer shade."
+        },
+        {
+          "id": "tier-edge-highlight-rim",
+          "title": "Tier Edge Highlight Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["rim-brightness", "edge-count"],
+          "cue": "The lower edge of each comb tier catches a pale rim of light whenever the sun passes overhead. The rim sweeps along the edge and goes dark again as the sun moves away."
+        },
+        {
+          "id": "stalk-root-eave-grip",
+          "title": "Stalk Root Eave Grip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["texture", "lighting"],
+          "controls": ["grip-glow", "root-count"],
+          "cue": "Tiny root-like threads of paper reach from the stalk into the cracks of the eave and grip the wood. A faint sheen follows each thread as it sinks into the grain and stops at its end."
+        }
+      ]
+    },
+    {
+      "id": "weather-on-comb",
+      "title": "Weather on the Comb",
+      "summary": "Sun, rain, dust, frost and wind change the grey paper of the comb over the seasons.",
+      "ideas": [
+        {
+          "id": "sunlit-comb-grey-bleaching",
+          "title": "Sunlit Comb Grey Bleaching",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["bleach-rate", "sun-strength"],
+          "cue": "Sunlight slowly bleaches the grey paper of the comb from dull slate toward a pale silver. The colour shifts most on the sunny face and stays darker where the eave casts its shade."
+        },
+        {
+          "id": "rain-beads-on-comb-face",
+          "title": "Rain Beads on Comb Face",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "refraction"],
+          "controls": ["bead-count", "bead-size"],
+          "cue": "Rain hits the face of the comb and beads up into tiny drops that cling to the cell rims. The beads roll off in a slow stream when a gust rocks the comb, leaving clean paper behind."
+        },
+        {
+          "id": "comb-face-dust-film",
+          "title": "Comb Face Dust Film",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "masking"],
+          "controls": ["dust-density", "wipe-speed"],
+          "cue": "A thin film of dust settles across the face of the comb in a soft grey skin. A breeze wipes a clean streak through it, and the streak fills back in slowly as the dust drifts down."
+        },
+        {
+          "id": "frost-crystals-on-paper-cells",
+          "title": "Frost Crystals on Paper Cells",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["texture", "lighting", "particles"],
+          "controls": ["frost-cover", "sparkle-level"],
+          "cue": "A cold morning leaves a thin white frost across the cell rims, each rim glittering as it catches the low sun. The frost melts from the edges inward as the day warms and leaves damp rings on the grey paper."
+        },
+        {
+          "id": "storm-gust-comb-sway",
+          "title": "Storm Gust Comb Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["gust-force", "return-speed"],
+          "cue": "A sudden gust pushes the whole comb sideways and it swings out from the eave on its stalk. As the wind drops, the comb rocks back and forth in shrinking arcs until it settles."
+        },
+        {
+          "id": "lichen-speck-on-comb-edge",
+          "title": "Lichen Speck on Comb Edge",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["growth", "color"],
+          "controls": ["speck-count", "spread-rate"],
+          "cue": "A pale lichen speck settles on the outer edge of the comb and begins to spread in a faint green fringe. The fringe grows slowly along the rim and stops where the paper is too dry for it to hold."
+        },
+        {
+          "id": "snow-cover-comb-melt",
+          "title": "Snow Cover Comb Melt",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["snow-depth", "melt-rate"],
+          "cue": "A thin cap of snow sits on top of the comb and holds the cells in a soft white crown. As the sun warms the paper, the snow melts into beads that run down the cell walls and drip from the stalk."
+        },
+        {
+          "id": "noon-heat-comb-shimmer",
+          "title": "Noon Heat Comb Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "color"],
+          "controls": ["shimmer-strength", "heat-band"],
+          "cue": "The air above the comb wavers in midday heat and bends the view of the cells beneath. The shimmer rises in slow bands and fades out by the time the afternoon cools."
+        }
+      ]
+    },
+    {
+      "id": "foraging-flights",
+      "title": "Foraging Flights",
+      "summary": "Wasps leave the comb, circle the garden and return to the eave with pollen, prey and fresh pulp.",
+      "ideas": [
+        {
+          "id": "foundress-outbound-flight-path",
+          "title": "Foundress Outbound Flight Path",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "motion"],
+          "controls": ["flight-length", "trail-fade"],
+          "cue": "A paper wasp leaves the comb in a fast, straight flight and a pale trail hangs in the air behind her. The trail stretches across the garden and fades at the edge of the hedge."
+        },
+        {
+          "id": "caterpillar-prey-return-loop",
+          "title": "Caterpillar Prey Return Loop",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "motion"],
+          "controls": ["loop-radius", "return-speed"],
+          "cue": "A returning wasp curves back to the eave on a looping path, carrying a small pale load. The loop closes onto the stalk, and the glow of her load dims as she lands."
+        },
+        {
+          "id": "wing-flicker-hover-approach",
+          "title": "Wing Flicker Hover Approach",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "lighting"],
+          "controls": ["flicker-rate", "hover-time"],
+          "cue": "A wasp hovers for a moment at the edge of the comb, her wings flickering in a quick blur. The blur steadies when she lands, and the light stops flickering across her wings."
+        },
+        {
+          "id": "dusk-flight-circle-over-eave",
+          "title": "Dusk Flight Circle Over Eave",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "geometry"],
+          "controls": ["circle-count", "orbit-speed"],
+          "cue": "A group of wasps circles above the eave at dusk, each leaving a thin pale trail that bends around the others. The circles spread out and then gather back onto the comb as the light fades."
+        },
+        {
+          "id": "pollen-dust-flight-scatter",
+          "title": "Pollen Dust Flight Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["scatter-count", "drift-speed"],
+          "cue": "Pollen clings to the legs of a returning wasp and falls off in a soft scatter as she lands. The specks drift down through the warm air and collect in the crack below the eave."
+        },
+        {
+          "id": "landing-brake-wing-flare",
+          "title": "Landing Brake Wing Flare",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "lighting"],
+          "controls": ["flare-width", "brake-speed"],
+          "cue": "A wasp flares her wings wide just before she touches down on the comb edge. A quick bright flash runs along the wing edges and dims as she folds them back."
+        },
+        {
+          "id": "foragers-lantern-stream",
+          "title": "Foragers Lantern Stream",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "lighting"],
+          "controls": ["stream-length", "lantern-gap"],
+          "cue": "A line of wasps crosses a sunny meadow in a single stream of tiny pale lights. The stream bends around a hedge and rejoins itself as the lights pass through a gap."
+        },
+        {
+          "id": "sunrise-departure-lift",
+          "title": "Sunrise Departure Lift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["lift-speed", "first-light"],
+          "cue": "At sunrise the first wasps leave the eave in a rising stream and catch the first light on their wings. The stream thins as each wasp leaves, and the eave falls quiet once the last one is gone."
+        }
+      ]
+    },
+    {
+      "id": "quiet-comb-ambience",
+      "title": "Quiet Comb Ambience",
+      "summary": "Still hours with the comb at rest: night glow, slow breathing light, dust settling after the colony has gone.",
+      "ideas": [
+        {
+          "id": "night-stillness-comb-glow",
+          "title": "Night Stillness Comb Glow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "fields"],
+          "controls": ["night-cool", "glow-level"],
+          "cue": "At night the comb sits still under the eave and gives off a faint pale glow from its cells. The glow dims and steadies as the air cools toward morning."
+        },
+        {
+          "id": "comb-hum-air-ripples",
+          "title": "Comb Hum Air Ripples",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "fields"],
+          "controls": ["ripple-count", "hum-strength"],
+          "cue": "A soft ripple of air moves across the face of the comb as the colony hums inside. The ripple spreads in rings from the centre and fades near the edge of the paper."
+        },
+        {
+          "id": "cell-light-drifting-ember",
+          "title": "Cell Light Drifting Ember",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["drift-speed", "ember-count"],
+          "cue": "A few warm specks rise slowly from the cells on the comb and drift up toward the eave. Each speck fades out as it climbs past the roof edge."
+        },
+        {
+          "id": "seasonal-dimming-comb-autumn",
+          "title": "Seasonal Dimming Comb Autumn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["dim-level", "autumn-hue"],
+          "cue": "As autumn comes the comb loses its brightness and its grey shifts toward brown. The colour spreads over the whole face in a slow wash until the nest looks dull against the wood."
+        },
+        {
+          "id": "abandoned-comb-dust-settle",
+          "title": "Abandoned Comb Dust Settle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["settle-speed", "dust-fall"],
+          "cue": "Once the colony has left, the comb is still and a fine layer of dust settles slowly across its cells. The dust builds up in the hollows of each cell until the rim is the only part still visible."
+        },
+        {
+          "id": "breathing-cell-light-rhythm",
+          "title": "Breathing Cell Light Rhythm",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["breath-period", "light-spread"],
+          "cue": "A row of cells swells and dims in a slow, shared rhythm, as if the whole comb were breathing. The rhythm steadies after a few cycles and holds the same pace until the light is turned down."
+        },
+        {
+          "id": "eave-shadow-creep-across-comb",
+          "title": "Eave Shadow Creep Across Comb",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "time"],
+          "controls": ["creep-speed", "shadow-softness"],
+          "cue": "The shadow of the eave creeps slowly across the face of the comb as the sun moves overhead. The edge of the shadow softens as it passes over the cells, and the last sunlit row goes dark."
+        },
+        {
+          "id": "last-light-on-paper-comb",
+          "title": "Last Light on Paper Comb",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "color"],
+          "controls": ["light-angle", "glow-level"],
+          "cue": "The last sunlight of the day strikes the comb from low on the horizon and turns its grey paper a warm gold. The gold fades to grey within a few minutes as the sun drops below the roofline."
+        }
+      ]
+    }
+  ]
+}

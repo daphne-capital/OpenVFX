@@ -1,0 +1,15 @@
+{
+  "id": "earth.spikes",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/spikes.ts": "714e0b739ea15823ebf3962b65a90b46709bba2fc887eb68decc8d06960d00ad",
+    "shapes/earth-spikes.ts": "25706ecfd6459267bf2c1dc84997cf215ae6a147359a8f5f9a784d105d015316"
+  },
+  "sheet": "1e821be14f6fa98f954548545accf767201780301111453f1a689b80441ca4bf",
+  "at": "2026-12-14T22:25:38.537Z",
+  "history": []
+}

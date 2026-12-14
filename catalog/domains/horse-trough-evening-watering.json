@@ -1,0 +1,703 @@
+{
+  "id": "horse-trough-evening-watering",
+  "title": "Horse Trough Evening Watering",
+  "summary": "A stone horse trough at dusk: water spilling over its rim, ripple rings across the surface, long shadows across the yard and the gold of the last light, shown through everyday farm life.",
+  "families": [
+    {
+      "id": "trough-rim-spill",
+      "title": "Trough Rim Spill",
+      "summary": "Water that rises above a worn stone rim and runs down the outside of the trough in sheets, drips and small puddles.",
+      "ideas": [
+        {
+          "id": "trough-rim-sheet-overflow",
+          "title": "Trough Rim Sheet Overflow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "refraction"],
+          "controls": ["sheet-thickness", "flow-rate", "rim-curl"],
+          "cue": "Water rises a finger's width above the lip of a worn granite trough and spills over in one glassy sheet. The sheet bends the gold light as it slides down the outer face and breaks into drips at the base."
+        },
+        {
+          "id": "trough-drip-beads-on-moss",
+          "title": "Trough Drip Beads on Moss",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "fluids"],
+          "controls": ["drip-interval", "bead-size", "moss-sheen"],
+          "cue": "Slow drops gather at the underside of a trough rim and swell until they fall onto the moss below. Each drop leaves a small dark stain that catches the low sun for a moment before it dries."
+        },
+        {
+          "id": "trough-stone-seep-stain",
+          "title": "Trough Stone Seep Stain",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["decals", "fluids", "color"],
+          "controls": ["stain-spread", "stain-darkness", "dry-speed"],
+          "cue": "A dark damp patch spreads across the sun-warm stone where the overflow has run for an hour. As the evening cools the patch lightens from the edges inward until only a pale mineral ring remains."
+        },
+        {
+          "id": "trough-overflow-glassy-curl",
+          "title": "Trough Overflow Glassy Curl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["refraction", "distortion", "motion"],
+          "controls": ["curl-height", "ripple-bend", "wind-tilt"],
+          "cue": "The spilling sheet folds over itself where a gust catches its edge, forming a small glassy curl. The curl pulls the reflected sky sideways and then lets it settle back into a clear, flat fall."
+        },
+        {
+          "id": "trough-spill-slow-motion-fan",
+          "title": "Trough Spill Slow Motion Fan",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["time", "ribbons", "motion"],
+          "controls": ["fan-width", "slow-factor", "ribbon-count"],
+          "cue": "Water arcs out from one low notch in the trough rim and fans into ribbons that hang for a beat before falling. The whole fan is slowed to a near stop and then speeds back up in a repeating breath."
+        },
+        {
+          "id": "trough-lip-fracture-glint",
+          "title": "Trough Lip Fracture Glint",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fracture", "lighting", "sdf"],
+          "controls": ["crack-count", "glint-size", "flash-length"],
+          "cue": "A hairline crack on the trough lip lets a thin silver thread of water through. Each time the wind shifts, the thread splits into bright glints that flash along the stone before going dark."
+        },
+        {
+          "id": "trough-overflow-hush",
+          "title": "Trough Overflow Hush",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["post", "depth", "color"],
+          "controls": ["haze-density", "warm-tint", "vignette-depth"],
+          "cue": "The screen dims toward the edges while a band of warm gold settles over the spilling trough at the center. The haze thickens slightly with each passing minute, as if the evening itself were slowing the water."
+        },
+        {
+          "id": "trough-spout-to-puddle",
+          "title": "Trough Spout to Puddle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "displacement", "texture"],
+          "controls": ["puddle-spread", "spout-width", "ground-tilt"],
+          "cue": "Water from the overflow runs off the yard stones and gathers in a shallow puddle at the low corner. The puddle widens slowly until it touches the edge of the cobbles and stops, holding a reflection of the sky."
+        }
+      ]
+    },
+    {
+      "id": "trough-ripple-rings",
+      "title": "Trough Ripple Rings",
+      "summary": "Concentric rings spreading across the trough surface when a drop lands, a muzzle dips or a leaf touches the water.",
+      "ideas": [
+        {
+          "id": "trough-drop-ring-spread",
+          "title": "Trough Drop Ring Spread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "distortion"],
+          "controls": ["ring-count", "ring-speed", "ring-fade"],
+          "cue": "A single drop lands in the still water of the trough and sends out a ring that widens toward the stone rim. A second and third ring follow at a steady rhythm, each one fainter than the last."
+        },
+        {
+          "id": "trough-muzzle-dip-rings",
+          "title": "Trough Muzzle Dip Rings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fluids", "lighting"],
+          "controls": ["dip-strength", "ring-spacing", "glint-gain"],
+          "cue": "A horse lowers its muzzle to drink and a wide ring rolls out from the nose, breaking the reflection of the sky into bright shards. The rings reach the rim, bounce back and cross the later ones in a lattice."
+        },
+        {
+          "id": "trough-leaf-fall-ripple",
+          "title": "Trough Leaf Fall Ripple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "motion", "shadows"],
+          "controls": ["leaf-weight", "ring-tightness", "shadow-drop"],
+          "cue": "A dry leaf drifts down and touches the surface, sending out a tight ring that tilts the leaf's own shadow on the water bottom. The ring fades before it reaches the stone and the leaf turns slowly in the stillness."
+        },
+        {
+          "id": "trough-rain-ring-field",
+          "title": "Trough Rain Ring Field",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["noise", "fields", "fluids"],
+          "controls": ["drop-density", "ring-scale", "gust-drift"],
+          "cue": "A light shower of evening drops pricks the trough surface all over, and each drop throws its own tiny ring. The rings overlap into a shifting mesh that drifts across the water in the direction of the wind."
+        },
+        {
+          "id": "trough-ring-echo-off-the-rim",
+          "title": "Trough Ring Echo off the Rim",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["feedback", "fluids", "time"],
+          "controls": ["echo-count", "echo-delay", "echo-fade"],
+          "cue": "A ring strikes the far rim and reflects back as a smaller, slower ring that retraces the path of the first. Each echo is a little quieter until the sheet is smooth again."
+        },
+        {
+          "id": "trough-ripple-gold-lattice",
+          "title": "Trough Ripple Gold Lattice",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["lattice-cell", "gold-warmth", "shimmer-rate"],
+          "cue": "The sunlight on the trough bottom breaks into a grid of gold cells that slides as the ripples pass. Where two rings meet, the cells swell brighter and then flatten back to a calm pattern."
+        },
+        {
+          "id": "trough-bucket-wake-vee",
+          "title": "Trough Bucket Wake Vee",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "trails", "depth"],
+          "controls": ["wake-length", "bucket-speed", "wake-fade"],
+          "cue": "A bucket dipped and pulled out leaves a long V-shaped wake that unfolds across the trough. The wake's edges widen as it travels and dissolve into a faint shimmer at the far side."
+        },
+        {
+          "id": "trough-surface-tension-bead",
+          "title": "Trough Surface Tension Bead",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "sdf", "lighting"],
+          "controls": ["bead-radius", "tension-stiffness", "highlight-size"],
+          "cue": "A bead of water stands on the trough surface and stays round because of surface tension. Its small highlight wobbles each time a far ring passes beneath it, then settles back into a clean dot."
+        }
+      ]
+    },
+    {
+      "id": "trough-long-shadows",
+      "title": "Long Shadow Yard",
+      "summary": "The shadows of the trough, the horse, the bucket and the wall stretched across the packed yard as the sun sinks.",
+      "ideas": [
+        {
+          "id": "trough-shadow-stretch",
+          "title": "Trough Shadow Stretch",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["sun-angle", "shadow-length", "edge-soft"],
+          "cue": "The shadow of a stone trough stretches across packed earth as the sun sinks toward the roofs. The edge of the shadow softens and lengthens by a finger's width every few minutes."
+        },
+        {
+          "id": "trough-horse-long-silhouette",
+          "title": "Trough Horse Long Silhouette",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "masking", "distortion"],
+          "controls": ["silhouette-height", "head-bob", "shadow-tint"],
+          "cue": "A horse's shadow runs long across the yard, its head dipping in time with the drinking. The shadow's legs quiver slightly where the uneven ground bends the outline."
+        },
+        {
+          "id": "trough-bucket-handle-shadow",
+          "title": "Trough Bucket Handle Shadow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["shadows", "animation"],
+          "controls": ["handle-swing", "shadow-thin", "swing-count"],
+          "cue": "A bucket handle swings over the rim and throws a thin shadow that sweeps across the stones. The shadow shortens as it reaches the trough and disappears under the water's edge."
+        },
+        {
+          "id": "trough-wall-shadow-band",
+          "title": "Trough Wall Shadow Band",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "compositing", "color"],
+          "controls": ["band-width", "dusk-blue", "edge-blur"],
+          "cue": "A broad blue band creeps up the yard wall as the trough's shadow merges into the wall's shade. The band climbs slowly until it covers the lower half of the stones and then recedes when the lamps are lit."
+        },
+        {
+          "id": "trough-water-caustic-net",
+          "title": "Trough Water Caustic Net",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "refraction", "lighting"],
+          "controls": ["caustic-scale", "caustic-speed", "dark-depth"],
+          "cue": "Light through the water throws bright wavering net-patterns onto the shadowed trough bottom. The net shifts with each small ripple and sharpens at the rim where the water is shallowest."
+        },
+        {
+          "id": "trough-grass-shadow-sway",
+          "title": "Trough Grass Shadow Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "displacement", "noise"],
+          "controls": ["grass-sway", "shadow-depth", "blade-count"],
+          "cue": "The long shadows of tall grass wave across the trough base as a light breeze passes. Each shadow blade bends and rises in a slow rhythm, slightly out of step with its neighbours."
+        },
+        {
+          "id": "trough-stable-door-slit",
+          "title": "Trough Stable Door Slit",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "masking", "lighting"],
+          "controls": ["slit-width", "bar-count", "light-edge"],
+          "cue": "Late sun falls through a stable door and makes a bright slit on the trough's wet side. The slit slides across the water and up the far wall as the sun sinks, its bars of shadow cut in a neat rhythm."
+        },
+        {
+          "id": "trough-shadow-puddle-mirror",
+          "title": "Trough Shadow Puddle Mirror",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "reflection", "depth"],
+          "controls": ["mirror-tilt", "dark-level", "far-glow"],
+          "cue": "A pool beside the trough holds a dark mirror of the sky and the rooflines, bent slightly by an unseen pull. The mirror seems to grow deeper and bluer as the minutes pass."
+        }
+      ]
+    },
+    {
+      "id": "trough-dusk-gold",
+      "title": "Dusk Gold Glaze",
+      "summary": "The low gold light of evening settling on the wet stone, the water, the cobbles and the dust of the yard.",
+      "ideas": [
+        {
+          "id": "trough-gold-glaze-rim",
+          "title": "Trough Gold Glaze Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["gold-warmth", "glaze-width", "rim-gloss"],
+          "cue": "Low sun paints the wet granite rim of the trough a deep gold that thins into a band of cream at the top edge. The glaze stays bright for a long time as the sun drops, then slowly cools toward amber."
+        },
+        {
+          "id": "trough-dusk-light-shaft-dust",
+          "title": "Trough Dusk Light Shaft Dust",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "volumes"],
+          "controls": ["shaft-width", "dust-density", "shaft-angle"],
+          "cue": "A slanted shaft of dusk light falls over the trough and lights the drifting dust in its path. The shaft tilts slowly as the sun drops, moving the bright motes off the water and onto the cobbles."
+        },
+        {
+          "id": "trough-amber-water-tint",
+          "title": "Trough Amber Water Tint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "refraction", "lighting"],
+          "controls": ["tint-depth", "amber-shift", "clarity"],
+          "cue": "The trough's water takes on a warm amber tint as the sun reaches the level of the yard wall. The tint deepens from the rim inward and then cools back to clear as the light fails."
+        },
+        {
+          "id": "trough-gold-hour-sky-reflection",
+          "title": "Trough Gold Hour Sky Reflection",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "color", "post"],
+          "controls": ["sky-band", "sun-glare", "reflection-blur"],
+          "cue": "The evening sky sits on the trough surface as a band of gold and rose, interrupted only by the dark outlines of the roof and the horse's head. The band softens into a single glow as the clouds thicken."
+        },
+        {
+          "id": "trough-dusk-edge-glow",
+          "title": "Trough Dusk Edge Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "post", "masking"],
+          "controls": ["edge-glow-width", "pulse-rate", "glow-tint"],
+          "cue": "A thin gold edge pulses along the top of the yard wall where the last light touches it. The pulse slows as the sky darkens and goes out at the same moment the first stars show."
+        },
+        {
+          "id": "trough-gilded-cobble-sheen",
+          "title": "Trough Gilded Cobble Sheen",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["sheen-gain", "cobble-grain", "wet-shine"],
+          "cue": "Wet cobbles beside the trough catch the gold light and gleam in a patchwork of warm points. The shine fades from each stone in turn as the water on it dries."
+        },
+        {
+          "id": "trough-sunset-bleed-wash",
+          "title": "Trough Sunset Bleed Wash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "post", "compositing"],
+          "controls": ["bleed-spread", "saturation-lift", "fade-hold"],
+          "cue": "The whole screen takes on a rich gold wash, as if the trough had caught the last of the day in its water. The wash bleeds outward and then drains back to the normal palette over several seconds."
+        },
+        {
+          "id": "trough-copper-hour-specks",
+          "title": "Trough Copper Hour Specks",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["particles", "color", "time"],
+          "controls": ["particle-count", "copper-hue", "drift-speed"],
+          "cue": "Small copper specks drift slowly through the warm light above the trough and turn gold when they catch the sun. Each speck fades out after a short life and is replaced by another from a random spot."
+        }
+      ]
+    },
+    {
+      "id": "trough-horses-drinking",
+      "title": "Horses at the Trough",
+      "summary": "Horses coming in from the field to drink, shake off, breathe out and rest their heads on the cool stone rim.",
+      "ideas": [
+        {
+          "id": "trough-horse-breath-cloud",
+          "title": "Trough Horse Breath Cloud",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["breath-puff", "cloud-drift", "cool-air"],
+          "cue": "A horse lowers its head to the water and breathes out, and a faint white cloud forms above the surface. The cloud drifts sideways in the evening air and thins to nothing above the rim."
+        },
+        {
+          "id": "trough-horse-tail-flick-spray",
+          "title": "Trough Horse Tail Flick Spray",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "fluids"],
+          "controls": ["flick-strength", "spray-count", "arc-height"],
+          "cue": "A horse flicks its tail and a spray of water drops arcs off the wet hair onto the rim. The drops hang briefly in the gold light before they land and make small dark spots on the stone."
+        },
+        {
+          "id": "trough-horse-ear-swivel-halo",
+          "title": "Trough Horse Ear Swivel Halo",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "lighting", "masking"],
+          "controls": ["swivel-speed", "ear-glow", "halo-size"],
+          "cue": "A horse lifts its head from the trough, and both ears swivel toward a sound beyond the wall. A thin ring of rim light traces each ear for a moment before it fades."
+        },
+        {
+          "id": "trough-horse-mane-wet-strands",
+          "title": "Trough Horse Mane Wet Strands",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "fluids", "lighting"],
+          "controls": ["strand-count", "strand-sheen", "drip-rate"],
+          "cue": "Wet strands of mane hang over the horse's neck and drip slowly into the trough. Each strand catches the warm light as it swings and sheds one bright drop before settling."
+        },
+        {
+          "id": "trough-horse-hoof-print-fill",
+          "title": "Trough Horse Hoof Print Fill",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fluids", "decals", "displacement"],
+          "controls": ["hoof-depth", "splash-spread", "ring-count"],
+          "cue": "A hoof steps near the trough edge and presses into the soft mud, leaving a dark print that fills with water. The water rises slowly in the print and trickles back toward the trough."
+        },
+        {
+          "id": "trough-horse-flank-steam",
+          "title": "Trough Horse Flank Steam",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["volumes", "particles", "lighting"],
+          "controls": ["steam-density", "flank-warmth", "rise-speed"],
+          "cue": "After a long day the horse's flanks give off a light steam that rises in the cooling air. The steam curls up past the rim and vanishes into the gold dusk above the yard."
+        },
+        {
+          "id": "trough-foal-nuzzle-ripples",
+          "title": "Trough Foal Nuzzle Ripples",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "motion", "depth"],
+          "controls": ["nuzzle-rate", "foal-size", "shade-depth"],
+          "cue": "A young foal noses at the trough's rim and sends small ripples across the water each time it touches the stone. Each ripple crosses the water and fades near the shadow of the older horse."
+        },
+        {
+          "id": "trough-horse-coat-shake-halo",
+          "title": "Trough Horse Coat Shake Halo",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "distortion", "lighting"],
+          "controls": ["halo-radius", "sparkle-count", "shake-force"],
+          "cue": "A horse shakes its whole coat and the droplets fly outward in a glittering halo that catches the gold light. The halo expands for a second and then falls back in slow, bright specks."
+        }
+      ]
+    },
+    {
+      "id": "trough-bucket-windlass",
+      "title": "Bucket and Windlass",
+      "summary": "The tools of watering: a rope on a windlass, a wooden bucket, an iron hoop, a chain on a pulley and a tin dipper hung by the trough.",
+      "ideas": [
+        {
+          "id": "trough-windlass-rope-drips",
+          "title": "Trough Windlass Rope Drips",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "particles", "motion"],
+          "controls": ["rope-length", "drip-rate", "reel-speed"],
+          "cue": "A wet rope runs from a windlass to a bucket that hangs over the trough. Drips fall from the rope in a steady line as the bucket sways back and forth in the evening air."
+        },
+        {
+          "id": "trough-bucket-pour-arc",
+          "title": "Trough Bucket Pour Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "ribbons", "motion"],
+          "controls": ["pour-length", "pour-speed", "arc-curve"],
+          "cue": "A wooden bucket tips at the rim and pours a bright ribbon of water into the trough. The ribbon arcs and thins as the bucket empties and ends in a last spatter of drops."
+        },
+        {
+          "id": "trough-iron-hoop-glint",
+          "title": "Trough Iron Hoop Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "sdf", "texture"],
+          "controls": ["band-glint", "glint-rate", "rust-patch"],
+          "cue": "An iron hoop round the wooden bucket catches the sun and flashes as the bucket swings. The rust patches on the hoop darken slightly each time the glint passes over them."
+        },
+        {
+          "id": "trough-chisel-groove-moss",
+          "title": "Trough Chisel Groove Moss",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "noise", "decals"],
+          "controls": ["moss-spread", "carve-depth", "lichen-tint"],
+          "cue": "Old chisel marks on the trough's stone are slowly filled by a soft green moss. Each pass of the evening damp sends the moss a little further into the grooves."
+        },
+        {
+          "id": "trough-pulley-chain-clink",
+          "title": "Trough Pulley Chain Clink",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "audio", "lighting"],
+          "controls": ["chain-links", "clink-volume", "swing-width"],
+          "cue": "A chain of iron links runs over a pulley above the trough and clinks each time a bucket is raised. Each clink sends a small flash of light along the links, fading as the chain stops."
+        },
+        {
+          "id": "trough-bucket-drip-tally",
+          "title": "Trough Bucket Drip Tally",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "data", "audio"],
+          "controls": ["drip-count", "drip-tone", "tally-speed"],
+          "cue": "Each drop falling from a bucket rim makes a small tap on the trough's stone, and a tally of taps lights up along the edge. The tally resets when the bucket is filled again."
+        },
+        {
+          "id": "trough-stave-seam-swelling",
+          "title": "Trough Stave Seam Swelling",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "texture", "lighting"],
+          "controls": ["stave-gap", "wood-grain", "swelling-speed"],
+          "cue": "Dry wooden staves of a horse trough sit with thin dark seams between them. As water soaks in over the evening, the wood swells and the seams close until the trough holds its load."
+        },
+        {
+          "id": "trough-tin-dipper-swing",
+          "title": "Trough Tin Dipper Swing",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "motion", "shadows"],
+          "controls": ["dipper-tilt", "light-glint", "shade-length"],
+          "cue": "A tin dipper hangs on a nail beside the trough and swings in a slow arc, sending a flash of light across the wall each time it turns. The shadow of the dipper stretches and shrinks with the arc until the swinging stops."
+        }
+      ]
+    },
+    {
+      "id": "trough-stable-yard-quiet",
+      "title": "Stable Yard Quiet",
+      "summary": "Small quiet moments around the trough: settling dust, a swallow's dip, a creaking gate, hens crossing the yard and a lantern on its post.",
+      "ideas": [
+        {
+          "id": "trough-yard-dust-settle",
+          "title": "Trough Yard Dust Settle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["dust-density", "settle-speed", "light-band"],
+          "cue": "Dust kicked up by a passing horse in the yard hangs in the air above the trough. Over several minutes the dust sinks in the still evening and turns from gold to grey as it falls."
+        },
+        {
+          "id": "trough-swallow-dip-rings",
+          "title": "Trough Swallow Dip Rings",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "trails", "fluids"],
+          "controls": ["dip-count", "swoop-curve", "ripple-gain"],
+          "cue": "A swallow skims low over the trough, dips its beak in the surface and rises again. A small ring marks the dip point and fades as the bird climbs toward the eaves."
+        },
+        {
+          "id": "trough-yard-gate-creak-bar",
+          "title": "Trough Yard Gate Creak Bar",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "audio", "shadows"],
+          "controls": ["gate-swing", "creak-volume", "shade-sweep"],
+          "cue": "A wooden yard gate swings slowly on its hinge and throws a bar of shadow across the trough. Each creak sends a faint pulse of light along the stone rim in time with the swing."
+        },
+        {
+          "id": "trough-breeze-straw-wave",
+          "title": "Trough Breeze Straw Wave",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["noise", "displacement", "motion"],
+          "controls": ["breeze-speed", "straw-count", "sway-depth"],
+          "cue": "A breeze moves through loose straw on the yard floor, lifting a few stalks and laying them down again. The pattern of movement crosses the trough like a slow wave and fades at the far wall."
+        },
+        {
+          "id": "trough-hen-yard-scatter",
+          "title": "Trough Hen Yard Scatter",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "animation", "shadows"],
+          "controls": ["flock-size", "scatter-radius", "peck-rate"],
+          "cue": "A small flock of hens crosses the yard toward the trough and scatters at the sound of a door. Their brief shadows dart across the stones and the last feathers settle on the wet edge."
+        },
+        {
+          "id": "trough-post-lantern-glow",
+          "title": "Trough Post Lantern Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes", "color"],
+          "controls": ["flame-size", "glow-radius", "flicker-depth"],
+          "cue": "A small lantern hangs from a post beside the trough and throws a soft warm glow over the water. The glow flickers slightly as the flame moves, and the reflection of the flame bobs with each flicker."
+        },
+        {
+          "id": "trough-stone-warmth-haze",
+          "title": "Trough Stone Warmth Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "post", "lighting"],
+          "controls": ["warmth-spread", "stone-tint", "cool-rate"],
+          "cue": "Stone warmed by the day gives off a faint heat that tints the air above the trough. As the sun goes down the warmth cools from the outside of the stone inward."
+        },
+        {
+          "id": "trough-distant-cart-dust",
+          "title": "Trough Distant Cart Dust",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["cart-distance", "dust-plume", "fade-length"],
+          "cue": "A cart passes along a distant track and leaves a thin plume of pale dust that drifts toward the yard. The plume thins and spreads across the field until it becomes a soft haze on the far hedge."
+        }
+      ]
+    },
+    {
+      "id": "trough-moths-over-water",
+      "title": "Moths over the Water",
+      "summary": "The small creatures that gather over the trough at dusk: moths, midges, water striders, a bat, a firefly and a cricket.",
+      "ideas": [
+        {
+          "id": "trough-moth-skim-surface",
+          "title": "Trough Moth Skim Surface",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["animation", "trails", "refraction"],
+          "controls": ["skim-speed", "wing-flicker", "ripple-tap"],
+          "cue": "A moth dips low over the trough and taps the water with its wings, making a faint ring on the surface. It loops back and repeats the pattern in a slow, uneven circuit above the rim."
+        },
+        {
+          "id": "trough-midge-column-swarm",
+          "title": "Trough Midge Column Swarm",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "noise", "instancing"],
+          "controls": ["swarm-density", "column-height", "jitter"],
+          "cue": "A column of midges hangs above the trough and rises and falls like a slow breathing thing. The swarm shifts its shape when a breeze passes and then settles back into the same column."
+        },
+        {
+          "id": "trough-water-strider-rings",
+          "title": "Trough Water Strider Rings",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["fluids", "displacement", "motion"],
+          "controls": ["stride-length", "ring-spacing", "glide-speed"],
+          "cue": "A water strider skates across the trough and sends a pair of tiny rings out with each stroke of its legs. The rings spread outward in an ever-widening zigzag and fade near the rim."
+        },
+        {
+          "id": "trough-bat-quick-dip",
+          "title": "Trough Bat Quick Dip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "fluids", "shadows"],
+          "controls": ["dip-depth", "arc-height", "ring-spread"],
+          "cue": "A small bat swoops low over the trough, dips the tip of its wing into the water, and rises out of the gold light. A quick ring marks the spot and fades before the bat turns away in the dusk."
+        },
+        {
+          "id": "trough-firefly-hover-blink",
+          "title": "Trough Firefly Hover Blink",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "particles", "trails"],
+          "controls": ["blink-rate", "glow-radius", "hover-drift"],
+          "cue": "A firefly hovers above the trough and blinks a pale green light that reflects in the still water beneath it. Its blink trails a short arc of glow on the surface before the light fades."
+        },
+        {
+          "id": "trough-moth-wing-powder",
+          "title": "Trough Moth Wing Powder",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["powder-amount", "sparkle-gain", "drop-speed"],
+          "cue": "Fine powder from a moth's wing drifts down over the trough and catches the gold light as it falls. Each speck settles on the water and floats there, forming a faint film that slowly spreads."
+        },
+        {
+          "id": "trough-dusk-insect-hush",
+          "title": "Trough Dusk Insect Hush",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "post", "depth"],
+          "controls": ["hum-volume", "dim-rate", "drone-pitch"],
+          "cue": "The soft insect hum rises as the light drops, and the edges of the screen darken around the trough. The hum falls in pitch slowly as the last of the gold drains from the sky."
+        },
+        {
+          "id": "trough-cricket-chirp-ring",
+          "title": "Trough Cricket Chirp Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "fluids", "time"],
+          "controls": ["chirp-rate", "ring-size", "chirp-pitch"],
+          "cue": "A cricket sings from a gap in the wall by the trough, and each chirp sends a faint ring across the water. The ring grows with each chirp and vanishes when the cricket falls silent for a moment."
+        }
+      ]
+    }
+  ]
+}

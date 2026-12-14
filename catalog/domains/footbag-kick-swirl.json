@@ -1,0 +1,703 @@
+{
+  "id": "footbag-kick-swirl",
+  "title": "Footbag Kick Swirl",
+  "summary": "A small filled beanbag kicked off the foot, leaving colour swirls, bounce rings and a brief trail over a park lawn.",
+  "families": [
+    {
+      "id": "beanbag-flight",
+      "title": "Beanbag Flight",
+      "summary": "The small filled bag as it leaves the foot, turns through the air, hops off the knee and drops back to the grass.",
+      "ideas": [
+        {
+          "id": "beanbag-instep-spin-off",
+          "title": "Beanbag Instep Spin-Off",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "ribbons", "time"],
+          "controls": ["spin-rate", "arc-height", "tail-length"],
+          "cue": "A small bean-filled bag rolls off the top of a sneaker instep and starts turning on its long axis. Its ribbon tail whips out behind it as the spin tightens into a soft striped blur."
+        },
+        {
+          "id": "beanbag-toe-lift-arc",
+          "title": "Beanbag Toe Lift Arc",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "geometry", "depth"],
+          "controls": ["arc-height", "arc-width", "trail-fade"],
+          "cue": "The bag lifts from a toe in a clean curve that the eye can follow across the grass. A thin trail of pale dust traces the arc and then fades in the same order it was drawn."
+        },
+        {
+          "id": "beanbag-knee-bounce-hop",
+          "title": "Beanbag Knee Bounce Hop",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "time"],
+          "controls": ["bounce-height", "bounce-count", "squash-amount"],
+          "cue": "After each knee touch the bag drops back into the air in a short hop and squashes slightly on the way up. The hops repeat with less height each time until the bag settles into a rest."
+        },
+        {
+          "id": "beanbag-heel-flick-rise",
+          "title": "Beanbag Heel Flick Rise",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "color", "lighting"],
+          "controls": ["flick-speed", "glow-tint", "rise-height"],
+          "cue": "A heel flick sends the bag up in a bright rising line and its edge lights up for an instant. The glow fades in the upper air as the bag turns over once and drops out of view."
+        },
+        {
+          "id": "beanbag-chalk-dust-puff",
+          "title": "Beanbag Chalk Dust Puff",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["dust-count", "puff-spread", "drift-wind"],
+          "cue": "Each time the bag strikes the top of the foot a small puff of chalk dust bursts from its seams. The cloud spreads out thinly and drifts sideways on the breeze before it disappears."
+        },
+        {
+          "id": "beanbag-ribbon-pendulum-loop",
+          "title": "Beanbag Ribbon Pendulum Loop",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "trails", "time"],
+          "controls": ["swing-period", "swing-width", "trail-length"],
+          "cue": "A bean-filled bag hangs on a long ribbon and swings back and forth like a pendulum over a flat lawn. Each swing draws a glowing line in the air that lingers for a moment and then dims."
+        },
+        {
+          "id": "beanbag-stitch-seam-glint",
+          "title": "Beanbag Stitch Seam Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "texture", "reflection"],
+          "controls": ["glint-count", "seam-sheen", "light-angle"],
+          "cue": "When the bag turns in the light, sharp glints run along its stitched seams and flash across the panels. The glints change with each rotation and go still once the bag stops spinning."
+        },
+        {
+          "id": "beanbag-drift-wobble-settle",
+          "title": "Beanbag Drift Wobble Settle",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["motion", "fields", "noise"],
+          "controls": ["drop-speed", "wobble-amount", "gust-strength"],
+          "cue": "A bag that has lost its lift drops slowly, wobbling from side to side on a gentle current of air. The wobble shrinks as it nears the grass, and the fall ends in a small soft settle."
+        }
+      ]
+    },
+    {
+      "id": "instep-kick-moment",
+      "title": "Instep Kick Moment",
+      "summary": "The instant the foot meets the bag: impact flashes, scuffs, wind-ups and the shock that runs back into the gear.",
+      "ideas": [
+        {
+          "id": "instep-kick-impact-flash",
+          "title": "Instep Kick Impact Flash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["flash-strength", "flash-color", "flash-duration"],
+          "cue": "At the moment the instep meets the bag a bright white flash appears at the point of contact and fades within a few frames. The flash throws a short ring of light across the shoe and the grass."
+        },
+        {
+          "id": "instep-scuff-grass-streak",
+          "title": "Instep Scuff Grass Streak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "texture", "fields"],
+          "controls": ["streak-length", "grit-count", "streak-fade"],
+          "cue": "A kick that catches the turf leaves a short green streak where the sole dragged through the blades. Small clods of grit lift from the streak and settle back onto the lawn within a second."
+        },
+        {
+          "id": "kick-wind-up-coil",
+          "title": "Kick Wind-Up Coil",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["motion", "ribbons", "time"],
+          "controls": ["coil-tightness", "coil-speed", "ribbon-width"],
+          "cue": "Before the strike a loose ribbon of light wraps around the kicking leg in tightening coils. When the leg swings forward the coils unwind in one fast sweep and vanish at the bag."
+        },
+        {
+          "id": "soft-toe-thud-ripple",
+          "title": "Soft Toe Thud Ripple",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "fields", "depth"],
+          "controls": ["ripple-count", "ripple-spread", "ripple-damping"],
+          "cue": "A soft toe strike pushes a low ring of displaced grass outward across the lawn. Each following ring is smaller and fainter, so the disturbance dies away within a few paces."
+        },
+        {
+          "id": "ankle-wrap-flex-glow",
+          "title": "Ankle Wrap Flex Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "motion"],
+          "controls": ["glow-pulse", "wrap-band-count", "flex-range"],
+          "cue": "A cloth ankle wrap glows faintly in bands that brighten as the ankle flexes and dim as it relaxes. The bands pulse in time with each kick and keep their soft edge the whole way through."
+        },
+        {
+          "id": "sock-tread-grip-flash",
+          "title": "Sock Tread Grip Flash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["texture", "shadows", "compositing"],
+          "controls": ["tread-contrast", "grip-brightness", "shadow-depth"],
+          "cue": "The tread pattern on a sock sole shows as a grid of dark shadows that sharpen when the foot pushes off. Brighter grip marks appear on the contact patch and fade once the foot lifts away."
+        },
+        {
+          "id": "shoelace-whip-kick-trail",
+          "title": "Shoelace Whip Kick Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "displacement"],
+          "controls": ["whip-length", "lace-thickness", "whip-decay"],
+          "cue": "A loose shoelace flicks out from the sneaker at the moment of contact and curls through the air like a thin ribbon. The lace settles back against the shoe while its curl slowly unwinds into stillness."
+        },
+        {
+          "id": "kneepad-slap-shockwave",
+          "title": "Kneepad Slap Shockwave",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["displacement", "color", "depth"],
+          "controls": ["shock-radius", "shock-strength", "pad-tint"],
+          "cue": "When a bag lands hard on a padded knee a soft shockwave pushes outward through the air around the pad. The shockwave takes on the pad tint at its edge and dies away before it reaches the far side of the leg."
+        }
+      ]
+    },
+    {
+      "id": "swirl-colour-bloom",
+      "title": "Swirl Colour Bloom",
+      "summary": "Colour swirls that bloom around the spinning bag: rainbow wakes, two-tone panels, neon shifts and slow hue drifts.",
+      "ideas": [
+        {
+          "id": "rainbow-swirl-bag-wake",
+          "title": "Rainbow Swirl Bag Wake",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "ribbons", "fields"],
+          "controls": ["band-count", "swirl-width", "wake-length"],
+          "cue": "Coloured bands trail behind the spinning bag and curl around one another in a wide swirl. The bands keep their order from red to violet and slowly dissolve into the grass as the wake lengthens."
+        },
+        {
+          "id": "two-tone-swirl-panel-blend",
+          "title": "Two-Tone Swirl Panel Blend",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "compositing", "texture"],
+          "controls": ["panel-tint-a", "panel-tint-b", "blend-softness"],
+          "cue": "The bag's two colour panels appear to swirl into one another as it turns, so the seam between them bends and softens. The blend sharpens back into two distinct panels when the bag comes to rest."
+        },
+        {
+          "id": "gradient-stripe-spin-bloom",
+          "title": "Gradient Stripe Spin Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "motion", "lighting"],
+          "controls": ["stripe-count", "bloom-size", "stripe-speed"],
+          "cue": "Gradient stripes wrap around the spinning bag and bloom outward into a soft petal shape with each full turn. The petals open and close in a steady rhythm while the stripes keep their colour order."
+        },
+        {
+          "id": "neon-swirl-chroma-shift",
+          "title": "Neon Swirl Chroma Shift",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["color", "post", "distortion"],
+          "controls": ["chroma-offset", "neon-saturation", "shift-speed"],
+          "cue": "Each kick sends a neon swirl across the screen with a split-colour edge where the red and blue channels slide apart. The shift settles back into the normal palette within a second of the kick."
+        },
+        {
+          "id": "pastel-swirl-sunset-wash",
+          "title": "Pastel Swirl Sunset Wash",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "scattering", "lighting"],
+          "controls": ["wash-warmth", "swirl-softness", "sky-fade"],
+          "cue": "Low evening light turns the swirl of the bag's trail into a soft pink and peach wash across the sky. The colour deepens near the horizon as the sun drops and the wash lingers after the bag has landed."
+        },
+        {
+          "id": "swirl-ink-wet-grass-bleed",
+          "title": "Swirl Ink Wet Grass Bleed",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "color", "fields"],
+          "controls": ["bleed-spread", "ink-viscosity", "dew-amount"],
+          "cue": "Coloured swirl ink lands on wet grass and bleeds outward in thin feathered edges. The bleed stops where the dew runs out, and the colour dries to a faint tint over the next few seconds."
+        },
+        {
+          "id": "spectrum-swirl-spin-count",
+          "title": "Spectrum Swirl Spin Count",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "geometry", "time"],
+          "controls": ["spin-count", "spectrum-range", "ring-thickness"],
+          "cue": "A ring of spectrum colour appears around the bag each time it completes one full turn. The rings stack up in a tidy column and each one fades as the next begins."
+        },
+        {
+          "id": "swirl-hue-drift-long-hang",
+          "title": "Swirl Hue Drift Long Hang",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["color", "procedural", "time"],
+          "controls": ["hue-speed", "hue-range", "swirl-scale"],
+          "cue": "The hue of a swirl slowly drifts around the colour wheel while the bag hangs in the air. The drift is so slow that a viewer notices the colour change only by comparing one moment with the next."
+        }
+      ]
+    },
+    {
+      "id": "bounce-ring-rebound",
+      "title": "Bounce Ring Rebound",
+      "summary": "Rings that ripple out from each bounce: stacked ripples, expanding halos, puddle echoes and fading counts.",
+      "ideas": [
+        {
+          "id": "bounce-ring-ripple-stack",
+          "title": "Bounce Ring Ripple Stack",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "fields", "depth"],
+          "controls": ["ring-count", "ring-spacing", "ring-damping"],
+          "cue": "Each bounce on the grass sends a low ring outward and the rings stack behind one another as the bag keeps hopping. The stacked rings thin out with distance and each one is smaller than the one before it."
+        },
+        {
+          "id": "expanding-bounce-ring-halo",
+          "title": "Expanding Bounce Ring Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "time"],
+          "controls": ["halo-radius", "halo-thickness", "halo-fade"],
+          "cue": "A thin bright halo opens around the bag at the moment it touches the ground. The halo grows to a fixed size, thins to a line, and disappears within half a second."
+        },
+        {
+          "id": "bounce-ring-puddle-echo",
+          "title": "Bounce Ring Puddle Echo",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "reflection", "distortion"],
+          "controls": ["echo-count", "puddle-depth", "ring-wobble"],
+          "cue": "A bounce that lands near a rain puddle sends rings across the still water and bends the reflected sky in each one. The rings meet the puddle's edge and bounce back once before they fade."
+        },
+        {
+          "id": "bounce-ring-glass-chime-pulse",
+          "title": "Bounce Ring Glass Chime Pulse",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "geometry", "time"],
+          "controls": ["chime-pitch", "chime-loudness", "ring-tail"],
+          "cue": "Each bounce sounds a soft glass chime and draws a ring of light that rises in pitch with the rings. The chime and ring both end on the same beat, so the sound and picture close together."
+        },
+        {
+          "id": "bounce-ring-dust-shockwave",
+          "title": "Bounce Ring Dust Shockwave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "displacement", "fields"],
+          "controls": ["dust-lift", "shock-radius", "settle-time"],
+          "cue": "A hard bounce on a gravel path kicks a ring of fine dust out across the ground. The dust climbs a little, spreads into a shallow dome and settles back in the order it was thrown."
+        },
+        {
+          "id": "bounce-ring-tilt-ellipse",
+          "title": "Bounce Ring Tilt Ellipse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "camera", "depth"],
+          "controls": ["tilt-angle", "ellipse-squash", "ring-width"],
+          "cue": "A bounce draws a ring that looks like a flat ellipse on the lawn, tilted to match the camera. The ellipse grows and thins until it fades into the grass beneath the bag."
+        },
+        {
+          "id": "bounce-ring-fading-tally",
+          "title": "Bounce Ring Fading Tally",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "color", "time"],
+          "controls": ["tally-size", "tally-opacity", "fade-rate"],
+          "cue": "A small number appears beside the bag and counts up with each bounce ring that lands. The number fades slowly after each count and is replaced by the next one as soon as the bag hits the grass again."
+        },
+        {
+          "id": "bounce-ring-kerb-edge-ring",
+          "title": "Bounce Ring Kerb Edge Ring",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["masking", "shadows", "lighting"],
+          "controls": ["edge-clip", "shadow-length", "ring-brightness"],
+          "cue": "A ring that reaches a kerb is clipped along its edge so it runs up to the stone and stops. A short shadow falls from the kerb onto the ring, which brightens briefly where the clipped edge meets the pavement."
+        }
+      ]
+    },
+    {
+      "id": "brief-trail-streaks",
+      "title": "Brief Trail Streaks",
+      "summary": "The short trails the bag leaves in the air: comet tails, dotted ribbons, fading streaks and chalk-line marks.",
+      "ideas": [
+        {
+          "id": "brief-trail-comet-tail",
+          "title": "Brief Trail Comet Tail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting", "time"],
+          "controls": ["tail-length", "tail-brightness", "head-size"],
+          "cue": "A bright head leaves the bag and draws a short comet tail that is brightest at the head. The tail shortens and dims behind the bag until only the head is left at the end of its arc."
+        },
+        {
+          "id": "brief-trail-dotted-ribbon",
+          "title": "Brief Trail Dotted Ribbon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "sprites", "motion"],
+          "controls": ["dot-spacing", "dot-size", "dot-count"],
+          "cue": "Dots of light are left at even intervals along the bag's path as it moves through the air. Each dot is a little smaller than the one before, so the trail thins out in a neat dotted ribbon."
+        },
+        {
+          "id": "brief-trail-fading-streak",
+          "title": "Brief Trail Fading Streak",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "color", "time"],
+          "controls": ["fade-curve", "streak-tint", "streak-width"],
+          "cue": "A thin pale streak follows the bag through the evening air and fades in from the start point toward the bag. The streak takes on a warm tint when the bag is near the lamp and cools as it moves into shadow."
+        },
+        {
+          "id": "brief-trail-chalk-line-mark",
+          "title": "Brief Trail Chalk Line Mark",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["decals", "texture", "masking"],
+          "controls": ["line-coverage", "chalk-grain", "line-wear"],
+          "cue": "The bag's path is marked on the grass by a faint chalk line that appears wherever the bag has flown. The line is grainy at the edges and wears away as people walk across it."
+        },
+        {
+          "id": "brief-trail-ribbon-smear",
+          "title": "Brief Trail Ribbon Smear",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "distortion"],
+          "controls": ["smear-length", "ribbon-twist", "smear-blur"],
+          "cue": "A fast kick smears the bag's outline into a long ribbon that bends slightly with the arc of its flight. The smear tightens into a sharp edge as the bag slows and disappears when the bag lands."
+        },
+        {
+          "id": "brief-trail-sparkle-wake",
+          "title": "Brief Trail Sparkle Wake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["sparkle-count", "wake-width", "sparkle-life"],
+          "cue": "Tiny sparkles spill from the bag as it passes and form a narrow wake of glitter behind it. Each sparkle winks out at its own moment, so the wake dims from the far end toward the bag."
+        },
+        {
+          "id": "brief-trail-motion-blur-band",
+          "title": "Brief Trail Motion Blur Band",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "post", "depth"],
+          "controls": ["blur-length", "band-count", "blur-falloff"],
+          "cue": "A band of motion blur stretches behind the bag in the direction it is moving and fades at its far end. Each band is stacked slightly lower than the last, so the blur reads as a fast, tilted sweep."
+        },
+        {
+          "id": "brief-trail-mist-stripe",
+          "title": "Brief Trail Mist Stripe",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "scattering", "trails"],
+          "controls": ["stripe-density", "mist-height", "stripe-drift"],
+          "cue": "A bag flying through light morning mist leaves a faint stripe of brighter air where it passed. The stripe drifts sideways on the breeze and blends into the mist within a few seconds."
+        }
+      ]
+    },
+    {
+      "id": "circle-keep-up-ritual",
+      "title": "Circle Keep-Up Ritual",
+      "summary": "A ring of players passing one bag around: circle counts, turn-taking lights, rhythmic chimes and the close of a session.",
+      "ideas": [
+        {
+          "id": "circle-keep-up-count-ring",
+          "title": "Circle Keep-Up Count Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "typography", "color"],
+          "controls": ["ring-radius", "count-size", "player-count"],
+          "cue": "A ring of light is drawn on the grass around the players, and a running count of kicks appears at its centre. The count rises with each pass and the ring brightens slightly with every tenth kick."
+        },
+        {
+          "id": "circle-turn-taking-glow",
+          "title": "Circle Turn Taking Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "masking", "motion"],
+          "controls": ["glow-size", "turn-speed", "player-count"],
+          "cue": "A soft glow moves from one player to the next around the circle to show whose turn it is to kick. The glow pauses at each player for a beat and then lights up the next person in the ring."
+        },
+        {
+          "id": "circle-rhythm-chime-pass",
+          "title": "Circle Rhythm Chime Pass",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "time", "sprites"],
+          "controls": ["chime-tempo", "chime-volume", "pass-spacing"],
+          "cue": "Each pass of the bag around the circle sounds a light chime and a small sprite of a bell appears on the receiver. The chimes keep a steady tempo, so the group can feel the rhythm of the game."
+        },
+        {
+          "id": "circle-pass-arc-network",
+          "title": "Circle Pass Arc Network",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "geometry", "depth"],
+          "controls": ["arc-count", "arc-curl", "trail-fade"],
+          "cue": "Each pass between two players draws a thin arc across the circle and the arcs gather into a loose web. The web grows over the session and the oldest arcs fade out first."
+        },
+        {
+          "id": "circle-drop-out-fade",
+          "title": "Circle Drop Out Fade",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["color", "masking", "time"],
+          "controls": ["fade-speed", "tint-shift", "outline-width"],
+          "cue": "When a player misses a kick they fade slightly and a cool tint covers their outline for a moment. The fade lifts as soon as the player returns to the circle and touches the bag."
+        },
+        {
+          "id": "circle-streak-ribbon-scores",
+          "title": "Circle Streak Ribbon Scores",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "typography", "color"],
+          "controls": ["streak-length", "ribbon-count", "score-glow"],
+          "cue": "Each streak of successful kicks adds a coloured ribbon that hangs above the circle with a score printed on it. The ribbons sway gently and the oldest one drops away when a new streak begins."
+        },
+        {
+          "id": "circle-session-end-sparkle",
+          "title": "Circle Session End Sparkle",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["sparkle-count", "glow-warmth", "fade-length"],
+          "cue": "When the group stops playing a warm sparkle drifts up from the centre of the circle and spreads outward. The sparkles fall back slowly onto the players and then fade into the evening light."
+        },
+        {
+          "id": "circle-spiral-warmup-trace",
+          "title": "Circle Spiral Warmup Trace",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["geometry", "trails", "motion"],
+          "controls": ["spiral-turns", "trace-speed", "spiral-tightness"],
+          "cue": "A warm-up spiral is traced on the grass from the outer edge of the circle toward its centre as the group begins. The trace ends at a single point and then loosens back into a plain ring."
+        }
+      ]
+    },
+    {
+      "id": "park-dusk-lawn",
+      "title": "Park Dusk Lawn",
+      "summary": "The park around the game: lamps, moths, sprinklers, benches and the quiet ambience of a grass pitch at dusk.",
+      "ideas": [
+        {
+          "id": "park-dusk-lamp-moth-circle",
+          "title": "Park Dusk Lamp Moth Circle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["moth-count", "orbit-speed", "lamp-glow"],
+          "cue": "Moths gather around a park lamp and circle it in loose orbits that brighten as they catch the light. The orbits drift slowly outward and the moths settle back toward the lamp as the evening cools."
+        },
+        {
+          "id": "park-dusk-sprinkler-spray-arc",
+          "title": "Park Dusk Sprinkler Spray Arc",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "lighting", "refraction"],
+          "controls": ["spray-arc", "droplet-size", "rainbow-strength"],
+          "cue": "A lawn sprinkler sweeps back and forth and throws a fine spray that catches the low sun. Small arcs of light flicker through the spray and fade as the sprinkler turns away."
+        },
+        {
+          "id": "park-dusk-bench-shadow-stripe",
+          "title": "Park Dusk Bench Shadow Stripe",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["shadow-length", "stripe-sharpness", "dusk-tint"],
+          "cue": "The long shadow of a park bench stretches across the lawn and cuts the grass into a dark stripe. The stripe softens and lengthens as the sun falls and the edges blur into the dusk."
+        },
+        {
+          "id": "park-dusk-paper-lantern-hang",
+          "title": "Park Dusk Paper Lantern Hang",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "color"],
+          "controls": ["lantern-glow", "lantern-count", "paper-warmth"],
+          "cue": "Paper lanterns strung over the pitch glow from inside with a warm, even light that fills their paper walls. The glow brightens gradually as the evening darkens and each lantern keeps its own steady flicker."
+        },
+        {
+          "id": "park-dusk-cricket-hum-ambience",
+          "title": "Park Dusk Cricket Hum Ambience",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "sprites", "fields"],
+          "controls": ["hum-volume", "hum-rate", "sprite-density"],
+          "cue": "Grass crickets hum in the long grass at the edge of the pitch and tiny sprites shimmer above them as the sound rises. The hum falls quiet as the night deepens and then picks up again with a slow rhythm."
+        },
+        {
+          "id": "park-dusk-puddle-sky-reflect",
+          "title": "Park Dusk Puddle Sky Reflect",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "color", "fluids"],
+          "controls": ["reflect-strength", "sky-hue", "ripple-calm"],
+          "cue": "A puddle on the pitch mirrors the sky in shades of violet and orange. A slight breeze breaks the reflection into soft bands that smooth out again as the wind drops."
+        },
+        {
+          "id": "park-dusk-fence-light-stripes",
+          "title": "Park Dusk Fence Light Stripes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["stripe-spacing", "light-sweep", "fence-height"],
+          "cue": "Light from the far street falls through the bars of a park fence and lays stripes across the grass. The stripes sweep slowly across the pitch as the street lamp turns and then fade out once the lamp goes dark."
+        },
+        {
+          "id": "park-dusk-leaf-fall-drift",
+          "title": "Park Dusk Leaf Fall Drift",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "motion", "noise"],
+          "controls": ["leaf-count", "drift-strength", "fall-speed"],
+          "cue": "Dry leaves from the plane trees drift down over the pitch in a slow scatter that catches the lamp light. The leaves turn over as they fall and rest on the grass in small piles near the bench."
+        }
+      ]
+    },
+    {
+      "id": "casual-gear-rack",
+      "title": "Casual Sport Gear Rack",
+      "summary": "Everyday kit and storage for the game: mesh bags, tape rolls, sweatbands, cones and a rack of spare beanbags.",
+      "ideas": [
+        {
+          "id": "gear-rack-mesh-bag-sway",
+          "title": "Gear Rack Mesh Bag Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "texture", "shadows"],
+          "controls": ["sway-amplitude", "mesh-tightness", "shadow-softness"],
+          "cue": "A mesh bag of spare beanbags hangs from a rack hook and sways a little in the breeze. The mesh pattern shows through the sway and throws a soft grid of shadow onto the wall behind it."
+        },
+        {
+          "id": "gear-rack-tape-roll-unwind",
+          "title": "Gear Rack Tape Roll Unwind",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "texture", "motion"],
+          "controls": ["unwind-speed", "tape-length", "roll-radius"],
+          "cue": "A roll of athletic tape unwinds in a steady spiral and its edge lifts clear of the core. The unwound length stops at a clean cut line and the roll rests a little smaller than before."
+        },
+        {
+          "id": "gear-rack-sweatband-steam-wisp",
+          "title": "Gear Rack Sweatband Steam Wisp",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "color"],
+          "controls": ["wisp-count", "steam-warmth", "wisp-rise"],
+          "cue": "A damp sweatband drying on the rack gives off thin wisps of warm steam that curl upward and fade. The wisps grow fewer as the band dries and the warm colour fades back to the plain cloth tone."
+        },
+        {
+          "id": "gear-rack-cone-marker-glint",
+          "title": "Gear Rack Cone Marker Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting", "geometry"],
+          "controls": ["glint-strength", "stripe-count", "cone-tilt"],
+          "cue": "Orange marker cones catch the light in sharp glints along their reflective stripes. A glint runs up the stripe when a cone is knocked and settles back to a steady shine once the cone is upright again."
+        },
+        {
+          "id": "gear-rack-spare-beanbag-stack",
+          "title": "Gear Rack Spare Beanbag Stack",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "displacement", "shadows"],
+          "controls": ["stack-height", "bag-squash", "stack-spacing"],
+          "cue": "Spare beanbags are stacked on a shelf one by one and each bag squashes slightly as the next is placed on top. The stack settles into a neat pyramid and the shadows between the bags deepen as it grows."
+        },
+        {
+          "id": "gear-rack-whistle-cord-swing",
+          "title": "Gear Rack Whistle Cord Swing",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "audio", "ribbons"],
+          "controls": ["swing-period", "cord-length", "whistle-pitch"],
+          "cue": "A whistle on a looped cord swings from a rack peg and its cord traces a slow wide arc through the air. Each swing ends with a faint sound from the whistle that fades as the cord comes to rest."
+        },
+        {
+          "id": "gear-rack-hi-vis-band-blink",
+          "title": "Gear Rack Hi-Vis Band Blink",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["blink-rate", "band-brightness", "band-count"],
+          "cue": "A pair of hi-vis armbands on the rack blink in a slow pattern that catches the light from the far end of the shed. Each band keeps its own rhythm so the two blink out of step with one another."
+        },
+        {
+          "id": "gear-rack-kit-bag-zip-spark",
+          "title": "Gear Rack Kit Bag Zip Spark",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "lighting"],
+          "controls": ["spark-count", "zip-speed", "spark-fade"],
+          "cue": "A kit bag zip is pulled quickly and a few tiny metal sparks catch the light as the teeth slide past. The sparks drop away within a moment and the zip settles closed with a faint click of light."
+        }
+      ]
+    }
+  ]
+}

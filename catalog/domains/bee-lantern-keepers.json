@@ -1,0 +1,703 @@
+{
+  "id": "bee-lantern-keepers",
+  "title": "Bee Lantern Keepers",
+  "summary": "Gentle keepers and their glowing bee lamps, shown through hive walls, dusk orchards, beeswax candles, clover meadows and quiet evenings in the apiary.",
+  "families": [
+    {
+      "id": "hive-wall-glow",
+      "title": "Hive Wall Glow",
+      "summary": "Warm light seeping through the boards, cells and stacked boxes of a hive wall as the day turns to evening.",
+      "ideas": [
+        {
+          "id": "skep-wall-glimmer",
+          "title": "Skep Wall Glimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["glow-warmth", "cell-count", "dusk-level"],
+          "cue": "Warm amber light seeps through the coils of a straw skep wall at dusk. Each coil glows a little brighter as the bees settle inside, then dims in slow waves toward the ground."
+        },
+        {
+          "id": "comb-cell-lantern-row",
+          "title": "Comb Cell Lantern Row",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["cell-glow", "row-length", "pulse-rate"],
+          "cue": "Each hexagonal cell on a honeycomb panel lights up like a tiny lantern in a steady row. The lights pulse gently in turn from left to right, then rest together in a soft golden band."
+        },
+        {
+          "id": "hive-wall-honey-shimmer",
+          "title": "Hive Wall Honey Shimmer",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "color"],
+          "controls": ["honey-tint", "shimmer-depth"],
+          "cue": "Sunlight through a wall of honey-filled cells throws a soft gold shimmer across the boards. When a keeper passes with a lamp, the shimmer bends and ripples like warm syrup."
+        },
+        {
+          "id": "lantern-hook-on-the-hive",
+          "title": "Lantern Hook on the Hive",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["hook-swing", "lamp-glow"],
+          "cue": "A small brass lantern is hung from a hook on the hive stand and swings a little as it settles. Its light spreads across the front boards and fades to a steady warm glow."
+        },
+        {
+          "id": "morning-wax-glow-hive",
+          "title": "Morning Wax Glow Hive",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["dawn-warmth", "fade-speed"],
+          "cue": "As the first light reaches a waxy hive front, the pale wax turns from grey to soft gold. The change moves from the top board down to the entrance over a few minutes."
+        },
+        {
+          "id": "entrance-lamp-hum",
+          "title": "Entrance Lamp Hum",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "audio"],
+          "controls": ["hum-pitch", "lamp-glow"],
+          "cue": "A tiny lamp at the hive entrance gives a low, even glow and a soft humming sound. The glow and the hum rise and fall together, as if the hive were breathing slowly."
+        },
+        {
+          "id": "hive-stack-glow-line",
+          "title": "Hive Stack Glow Line",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["stack-height", "glow-spread"],
+          "cue": "A row of stacked hive boxes in a field each glows a different shade of gold, from the bright base to the paler top. Thin lines of light join the boxes together like rungs on a ladder."
+        },
+        {
+          "id": "keeper-propolis-seam-glow",
+          "title": "Keeper Propolis Seam Glow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["seam-width", "amber-depth"],
+          "cue": "Thin cracks in a wooden hive are sealed with brown propolis that glows amber when a lamp shines behind it. The light runs along each seam like a slow thread of warm resin."
+        }
+      ]
+    },
+    {
+      "id": "dusk-orchard-walks",
+      "title": "Dusk Orchard Walks",
+      "summary": "Keepers and their bees crossing apple and pear orchards in the last light, with lanterns and petals marking the way.",
+      "ideas": [
+        {
+          "id": "apple-row-lantern-walk",
+          "title": "Apple Row Lantern Walk",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "trails"],
+          "controls": ["row-length", "lantern-gap", "trail-fade"],
+          "cue": "A keeper walks between rows of apple trees at dusk and each tree lights a small lantern as she passes. The lights leave a faint gold trail behind her and then fade one by one."
+        },
+        {
+          "id": "quince-bloom-hover",
+          "title": "Quince Bloom Hover",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["bloom-count", "drift-speed"],
+          "cue": "Pale pink quince blossoms rise from a branch and hover in the air, each one holding a tiny point of light. They drift in a slow circle and settle back onto the branch as the loop ends."
+        },
+        {
+          "id": "orchard-dusk-gradient",
+          "title": "Orchard Dusk Gradient",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["sky-hue", "horizon-band"],
+          "cue": "The orchard sky shifts from pale blue to honey gold along the horizon line. Tree shapes darken into silhouettes while the lantern glow rises beneath them."
+        },
+        {
+          "id": "pear-branch-lantern-sway",
+          "title": "Pear Branch Lantern Sway",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "motion"],
+          "controls": ["sway-speed", "lantern-count"],
+          "cue": "A pear branch sways when a light breeze passes, and the lanterns hanging from it swing in turn. Each lamp flares brighter at the top of its swing and dims again on the way down."
+        },
+        {
+          "id": "orchard-wind-glow-grass",
+          "title": "Orchard Wind Glow Grass",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "lighting"],
+          "controls": ["wind-strength", "grass-glow"],
+          "cue": "Wind moves across long grass under the apple trees and each blade picks up a faint gold glint as it bends. The glints form soft waves that roll across the meadow toward the hives."
+        },
+        {
+          "id": "fallen-petal-lantern",
+          "title": "Fallen Petal Lantern",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["petal-count", "petal-glow"],
+          "cue": "A single petal drops from a blossom and lands on the grass, where it gives off a tiny warm light. The glow spreads outward a short distance and then fades into the damp earth."
+        },
+        {
+          "id": "bee-return-trail-dusk",
+          "title": "Bee Return Trail Dusk",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["return-count", "trail-length"],
+          "cue": "Bees head home to the hives at dusk, each one drawing a faint golden trail behind it. The trails cross the orchard in lines that slowly fade as the bees settle inside."
+        },
+        {
+          "id": "orchard-gate-chime-glow",
+          "title": "Orchard Gate Chime Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "audio"],
+          "controls": ["chime-volume", "gate-glow"],
+          "cue": "A wooden orchard gate swings open and a small bell rings with a soft note. Warm light runs along the top rail and fades as the gate settles closed."
+        }
+      ]
+    },
+    {
+      "id": "beeswax-lantern-making",
+      "title": "Beeswax Lantern Making",
+      "summary": "Keepers shaping beeswax candles, lantern panes and varnished posts in a warm workshop.",
+      "ideas": [
+        {
+          "id": "wax-dipping-glow",
+          "title": "Wax Dipping Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "animation"],
+          "controls": ["dip-count", "wax-thickness"],
+          "cue": "A wick is dipped into a pot of warm beeswax and lifted out with a thin coat of gold. Each dip makes the candle a little thicker until it shines evenly in the workshop light."
+        },
+        {
+          "id": "beeswax-sheet-unroll",
+          "title": "Beeswax Sheet Unroll",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["sheet-width", "roll-speed"],
+          "cue": "A thin sheet of honey-coloured beeswax is unrolled across a bench and catches a soft glow along its folds. The edges flatten and the sheet lies still, lit from underneath."
+        },
+        {
+          "id": "lantern-pane-kiln-warm",
+          "title": "Lantern Pane Kiln Warm",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["pane-tint", "kiln-heat"],
+          "cue": "Thin horn panes in a lantern frame warm slowly as a small kiln glows beside them. Light passing through the panes turns from pale to amber across the frame."
+        },
+        {
+          "id": "wick-thread-spark",
+          "title": "Wick Thread Spark",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "flame-height"],
+          "cue": "A cotton wick catches a small spark and a tiny flame rises along the thread. The flame steadies into a clean yellow point and then stays still."
+        },
+        {
+          "id": "honeyed-candle-puddle",
+          "title": "Honeyed Candle Puddle",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["puddle-spread", "melt-rate"],
+          "cue": "A candle softens at its base and a pool of warm gold wax spreads across the table in a slow, shining circle. The pool reflects the flame and grows a little wider as the candle burns."
+        },
+        {
+          "id": "lantern-frame-lacework",
+          "title": "Lantern Frame Lacework",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["hole-pattern", "light-spill"],
+          "cue": "A lantern frame of pierced brass throws a lattice of gold shadows across the walls. The pattern slowly turns as the lantern is rocked gently on its hook."
+        },
+        {
+          "id": "propolis-varnish-shine",
+          "title": "Propolis Varnish Shine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "color"],
+          "controls": ["varnish-gloss", "tint-depth"],
+          "cue": "A brush spreads dark propolis varnish over a wooden lantern post and the surface takes on a deep glossy amber. The shine spreads from the brush stroke outward until the whole post gleams."
+        },
+        {
+          "id": "dipped-taper-row",
+          "title": "Dipped Taper Row",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["taper-count", "row-spacing"],
+          "cue": "A row of freshly dipped tapers hangs on a rack in the candle shed, each one catching a faint line of warm light. The lights sway gently in the draught and then settle back to still points."
+        }
+      ]
+    },
+    {
+      "id": "keeper-rounds",
+      "title": "Keeper Rounds",
+      "summary": "The daily routines of a keeper among the hives, with lamps, tools and ledgers picking out small moments of gold.",
+      "ideas": [
+        {
+          "id": "dawn-round-lamp-path",
+          "title": "Dawn Round Lamp Path",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "lighting"],
+          "controls": ["path-length", "lamp-count"],
+          "cue": "A keeper carries a lantern along the path between hives at first light. Her light leaves a thin golden trail on the dew that fades behind her as she moves on."
+        },
+        {
+          "id": "herb-smoke-calm-drift",
+          "title": "Herb Smoke Calm Drift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "lighting"],
+          "controls": ["smoke-density", "drift-speed"],
+          "cue": "A thin ribbon of pale herb smoke rises from a small tin pot and drifts gently over the hive front. The smoke thins and fades into the air above the boxes in a slow, even curl."
+        },
+        {
+          "id": "frame-check-lamp-sweep",
+          "title": "Frame Check Lamp Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["sweep-speed", "beam-width"],
+          "cue": "A keeper's lamp sweeps slowly across each frame of comb, lighting one row at a time. Dark cells brighten as the beam passes and dim again behind it."
+        },
+        {
+          "id": "hive-tool-glint",
+          "title": "Hive Tool Glint",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection"],
+          "controls": ["glint-size", "glint-count"],
+          "cue": "A bright steel hive tool is set down on a wooden box and catches a quick warm glint from the lantern. The glint dances across the lid whenever the tool is lifted and set back down."
+        },
+        {
+          "id": "honey-crock-weighing-glow",
+          "title": "Honey Crock Weighing Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["honey-level", "crock-glow"],
+          "cue": "A keeper pours honey into a crock on a small scale and the gold level climbs slowly. The crock's inner walls light up with each layer as the honey settles to a smooth surface."
+        },
+        {
+          "id": "ledger-page-lamp-turn",
+          "title": "Ledger Page Lamp Turn",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "motion"],
+          "controls": ["page-count", "lamp-warmth"],
+          "cue": "A keeper turns the pages of a hive ledger in the warm circle of a lamp. Each page flutters and settles, leaving a faint gold edge along the paper before it rests."
+        },
+        {
+          "id": "night-watch-lantern-hang",
+          "title": "Night Watch Lantern Hang",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["watch-radius", "shadow-length"],
+          "cue": "A lantern is hung on a post at the edge of the apiary so the keeper can see the hives from the house. Its light reaches out in a soft circle and throws long shadows of the hive boxes across the grass."
+        },
+        {
+          "id": "apiary-round-footstep-glow",
+          "title": "Apiary Round Footstep Glow",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "lighting"],
+          "controls": ["step-glow", "path-curve"],
+          "cue": "Each step of a keeper on a dusty apiary path lights the ground for a moment in a small gold patch. The patches form a winding line that follows the keeper along the row of hives."
+        }
+      ]
+    },
+    {
+      "id": "clover-meadow-night",
+      "title": "Clover Meadow Night",
+      "summary": "A night meadow of clover, dandelion and dew where bees rest and faint lights drift above the grass.",
+      "ideas": [
+        {
+          "id": "clover-field-glow-patches",
+          "title": "Clover Field Glow Patches",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["patch-density", "glow-breathing"],
+          "cue": "Patches of pale green light come and go among the clover heads in a meadow at night. Each patch breathes slowly, growing and shrinking as the field settles."
+        },
+        {
+          "id": "clover-flight-path-line",
+          "title": "Clover Flight Path Line",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "lighting"],
+          "controls": ["line-thickness", "trail-fade"],
+          "cue": "Thin gold lines mark the paths bees take from the clover to the hives as the sun goes down. The lines stay bright for a moment and then fade slowly, leaving the meadow dark and quiet."
+        },
+        {
+          "id": "white-clover-ring-drift",
+          "title": "White Clover Ring Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "depth"],
+          "controls": ["ring-size", "drift-speed"],
+          "cue": "White clover flowers float on the air in a loose ring, each one lit faintly from within. The ring turns slowly over the meadow and drifts toward the orchard fence."
+        },
+        {
+          "id": "meadow-dew-prism",
+          "title": "Meadow Dew Prism",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting"],
+          "controls": ["prism-count", "dew-size"],
+          "cue": "Dew beads on clover leaves split the lantern light into small rainbow flecks. When a breeze shakes the leaves, the flecks scatter and then gather back to their places."
+        },
+        {
+          "id": "clover-honey-meadow-fog",
+          "title": "Clover Honey Meadow Fog",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "color"],
+          "controls": ["fog-density", "honey-tint"],
+          "cue": "A low fog settles over the clover meadow and takes on a soft honey tint from the lamps on the hive stands. The fog thickens near the ground and thins toward the tops of the grass."
+        },
+        {
+          "id": "dandelion-puff-lantern",
+          "title": "Dandelion Puff Lantern",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["seed-count", "puff-glow"],
+          "cue": "A dandelion clock is lifted and its seeds drift away, each seed carrying a tiny warm glow. The glows spread into the dark air and dim one by one until the stalk is bare."
+        },
+        {
+          "id": "meadow-moonrise-wash",
+          "title": "Meadow Moonrise Wash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["moon-hue", "wash-strength"],
+          "cue": "The moon rises over the clover meadow and its pale light washes over the hive stands in a cool silver wash. Where the lantern light meets the moonlight, the colour shifts into a soft gold line."
+        },
+        {
+          "id": "grass-hum-ring",
+          "title": "Grass Hum Ring",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-volume", "ring-radius"],
+          "cue": "A soft ring of hum rises out of the clover grass where the bees are resting. The ring expands and then slowly settles, and the grass lights faintly along its edge."
+        }
+      ]
+    },
+    {
+      "id": "comb-cell-light",
+      "title": "Comb Cell Light",
+      "summary": "Close views inside the comb, where cells of nectar, pollen and wax catch and bend the lamp light.",
+      "ideas": [
+        {
+          "id": "brood-frame-warmth",
+          "title": "Brood Frame Warmth",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["warmth-glow", "frame-size"],
+          "cue": "A frame of capped brood cells gives off a gentle warm glow that softens the pale wax around it. The warmth spreads evenly across the frame and holds steady through the night."
+        },
+        {
+          "id": "nectar-cell-filling",
+          "title": "Nectar Cell Filling",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["fill-level", "nectar-gold"],
+          "cue": "Thin drops of nectar slide down into an empty cell and pool at its base in a clear golden line. The level rises slowly until the cell glows evenly from end to end."
+        },
+        {
+          "id": "pollen-cell-glitter",
+          "title": "Pollen Cell Glitter",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "color"],
+          "controls": ["grain-count", "pollen-hue"],
+          "cue": "Specks of yellow pollen sparkle in the cells of a packed comb under the lamp. Each speck catches the light for a moment and dims, and the sparkle moves slowly across the comb."
+        },
+        {
+          "id": "comb-curve-shadow",
+          "title": "Comb Curve Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "geometry"],
+          "controls": ["curve-depth", "shadow-softness"],
+          "cue": "The curved cell walls of a comb cast tiny hexagonal shadows onto the wood behind them. As the lamp moves, the shadows slide and bend over the rows of cells."
+        },
+        {
+          "id": "wax-cell-thin-glass",
+          "title": "Wax Cell Thin Glass",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting"],
+          "controls": ["wall-thinness", "glass-tint"],
+          "cue": "Each wax cell wall acts like a thin piece of amber glass, bending light that passes through it. When the lamp is brought close, the cells flare with a warm edge, and the flare fades when the lamp moves away."
+        },
+        {
+          "id": "queen-cell-hush-glow",
+          "title": "Queen Cell Hush Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["hush-radius", "cell-glow"],
+          "cue": "A single queen cell hangs at the edge of a frame, lit softly by a shaded lamp. A quiet glow surrounds it, leaving the rest of the comb in gentle dimness."
+        },
+        {
+          "id": "honeycomb-light-depth",
+          "title": "Honeycomb Light Depth",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["depth", "lighting"],
+          "controls": ["layer-count", "depth-fade"],
+          "cue": "A stack of honeycomb frames shows light sinking from one layer to the next as the lamp shines through them. Each frame glows a little less than the one before it."
+        },
+        {
+          "id": "wax-cap-glint-row",
+          "title": "Wax Cap Glint Row",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["cap-count", "glint-speed"],
+          "cue": "Wax caps sealing the cells of a finished frame catch a warm glint one after another, like a row of tiny windows being lit. The glints run across the frame in a single quick sweep and then go still."
+        }
+      ]
+    },
+    {
+      "id": "honey-gold-weather",
+      "title": "Honey Gold Weather",
+      "summary": "Golden drizzle, pollen breezes, fog banks and rainbows over the orchard and hive yard.",
+      "ideas": [
+        {
+          "id": "amber-dusk-rain",
+          "title": "Amber Dusk Rain",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["drop-count", "drop-glow"],
+          "cue": "Fine golden drops fall through the orchard air in the last light of the day. Each drop gives off a faint glow as it falls and fades before it reaches the grass."
+        },
+        {
+          "id": "golden-pollen-breeze",
+          "title": "Golden Pollen Breeze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["breeze-speed", "pollen-count"],
+          "cue": "A warm breeze lifts a cloud of pollen from the apple blossoms and carries it across the hive stands. The grains glint gold where the light catches them and scatter when the wind gusts."
+        },
+        {
+          "id": "orchard-honey-fog-bank",
+          "title": "Orchard Honey Fog Bank",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "color"],
+          "controls": ["fog-thickness", "gold-level"],
+          "cue": "A bank of warm fog rolls over the orchard, tinted honey-gold by the sun behind it. The bank drifts slowly across the rows and thins out where the lanterns shine through."
+        },
+        {
+          "id": "sunset-cloud-honey-swirl",
+          "title": "Sunset Cloud Honey Swirl",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "distortion"],
+          "controls": ["swirl-strength", "cloud-gold"],
+          "cue": "Thin clouds above the orchard turn honey-coloured and swirl slowly in the evening wind. The swirls stretch and soften, then close up into a smooth gold sheet."
+        },
+        {
+          "id": "hive-roof-frost-glint",
+          "title": "Hive Roof Frost Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "reflection"],
+          "controls": ["frost-amount", "glint-size"],
+          "cue": "Light frost settles on the sloping roof of a hive box and sparkles in the lantern light. The sparkles fade one by one as the frost melts in the morning warmth."
+        },
+        {
+          "id": "orchard-rain-rainbow-arc",
+          "title": "Orchard Rain Rainbow Arc",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["refraction", "color"],
+          "controls": ["arc-width", "arc-fade"],
+          "cue": "After a light shower a thin rainbow arcs over the orchard, its colours faint and gold at the lower edge. The arc brightens for a short time and then fades into the evening sky."
+        },
+        {
+          "id": "hive-breeze-gold-wave",
+          "title": "Hive Breeze Gold Wave",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "color"],
+          "controls": ["wave-speed", "gold-band"],
+          "cue": "A slow warm wave of air passes over a hillside of hives and bends the light above their roofs. The gold shimmer moves in a wide, even band and rolls down into the valley."
+        },
+        {
+          "id": "drizzle-syrup-glaze",
+          "title": "Drizzle Syrup Glaze",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["drip-count", "glaze-thickness"],
+          "cue": "A slow drizzle of thick golden syrup runs down the face of a wooden jar and sets into a smooth glaze. The glaze catches the light at its edges and settles into a steady sheen."
+        }
+      ]
+    },
+    {
+      "id": "quiet-hive-evenings",
+      "title": "Quiet Hive Evenings",
+      "summary": "Still evenings at the apiary, with lamplit windows, humming hives and the last lights going out one by one.",
+      "ideas": [
+        {
+          "id": "lamplight-settle-evening",
+          "title": "Lamplight Settle Evening",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["lamp-warmth", "room-dim"],
+          "cue": "The lamp in a keeper's house grows warmer as the sky outside darkens to indigo. The room's shadows lengthen and soften into a quiet honey glow."
+        },
+        {
+          "id": "hive-hum-lullaby-wave",
+          "title": "Hive Hum Lullaby Wave",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-pitch", "wave-speed"],
+          "cue": "A soft wave of low hum rolls from one hive to the next as the evening cools. Each wave lights the hive fronts faintly as it passes and then fades into the dark."
+        },
+        {
+          "id": "sleepy-bee-entrance-blink",
+          "title": "Sleepy Bee Entrance Blink",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["blink-rate", "entrance-glow"],
+          "cue": "A few bees rest at the hive entrance with their wings still and a faint glow at their backs. The glow pulses slowly like a sleeping breath and fades as the night deepens."
+        },
+        {
+          "id": "star-hive-stillness",
+          "title": "Star Hive Stillness",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["star-count", "lamp-glow"],
+          "cue": "Stars come out over a hive yard and a lantern glows steadily in the middle of the field. The sky and the lantern light meet at the horizon in a soft line of blue and gold."
+        },
+        {
+          "id": "hive-door-close-fade",
+          "title": "Hive Door Close Fade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["door-gap", "fade-speed"],
+          "cue": "A wooden hive door slides shut and the warm gap of light at its edge narrows to a thin line. Then the line disappears and the hive front is dark and still."
+        },
+        {
+          "id": "window-keeper-glow",
+          "title": "Window Keeper Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["window-size", "glow-tint"],
+          "cue": "A lit window in a keeper's cottage throws a yellow square across the path to the apiary. The square lies still on the ground and fades a little as the candle inside burns down."
+        },
+        {
+          "id": "lantern-haze-veil",
+          "title": "Lantern Haze Veil",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["depth", "compositing"],
+          "controls": ["haze-density", "veil-tint"],
+          "cue": "A soft haze hangs around a lamp hung near the hives and softens its edges into a warm veil. The veil drifts slowly up and out, thinning at the top until it is gone."
+        },
+        {
+          "id": "last-hive-goodnight-fade",
+          "title": "Last Hive Goodnight Fade",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "time"],
+          "controls": ["fade-length", "last-glow"],
+          "cue": "The last hive in the row dims its light one notch at a time as the keeper walks home. When the final glow goes out, the whole apiary sits in quiet blue dark."
+        }
+      ]
+    }
+  ]
+}

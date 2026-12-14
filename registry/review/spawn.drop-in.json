@@ -1,0 +1,16 @@
+{
+  "id": "spawn.drop-in",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/spawn/drop-in.ts": "c6cbbbccb57d2682facbf7595fe8c3020d84e8fad9218b4625b4e799e0385bbd",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/drop-in.ts": "93b2b1148489202971bb94ddc28e1eb1a9a53008ee548b041be1777521b210f8"
+  },
+  "sheet": "7f3b324b14a13912207b599aabad8e9062672c341055ea679cff04db9450a97e",
+  "at": "2026-12-14T12:43:50.511Z",
+  "history": []
+}

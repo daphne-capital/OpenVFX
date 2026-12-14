@@ -1,0 +1,703 @@
+{
+  "id": "pronghorn-sprint-dust-plumes",
+  "title": "Pronghorn Sprint Dust Plumes",
+  "summary": "The fastest runners of the North American plains, shown through rump-patch flares, dust trails on dry ground, stiff-legged bounces and the quiet seasons between runs.",
+  "families": [
+    {
+      "id": "rump-flare-signals",
+      "title": "Rump Flare Signals",
+      "summary": "The white rump patch a pronghorn raises when alarmed, seen as a light that spreads from animal to animal across the herd.",
+      "ideas": [
+        {
+          "id": "pronghorn-rump-patch-flare",
+          "title": "Pronghorn Rump Patch Flare",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "animation", "masking"],
+          "controls": ["patch-width", "flare-speed", "hair-lift"],
+          "cue": "When a pronghorn is startled, the white hair on its rump lifts and opens into a bright disc that shows clearly across the grass. The patch stays fully open for a few seconds, then slowly settles back to its resting outline."
+        },
+        {
+          "id": "pronghorn-alarm-wave-herd",
+          "title": "Pronghorn Alarm Wave Across the Herd",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting", "time"],
+          "controls": ["wave-speed", "flare-spacing", "herd-size"],
+          "cue": "One animal's rump flashes white and the next pronghorn flares a moment later, then the next, so a pale wave runs through the herd in a few seconds. Each flare lingers briefly before the white fades back toward the coat colour."
+        },
+        {
+          "id": "pronghorn-rump-lantern-night-pasture",
+          "title": "Pronghorn Rump Lantern on a Night Pasture",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "sprites", "depth"],
+          "controls": ["lantern-glow", "night-radius", "alarm-sensitivity"],
+          "cue": "On a moonless pasture a sudden noise makes a pale rump patch flare like a lantern hung on a fence post. The light hangs in the air and brightens the nearby grass for a moment, then drifts down into the dark."
+        },
+        {
+          "id": "pronghorn-rump-hair-spark-burst",
+          "title": "Pronghorn Rump Hair Spark Burst",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "sprites", "color"],
+          "controls": ["spark-count", "hair-length", "flash-brightness"],
+          "cue": "Fine white hairs on the rump stand up and each one throws a tiny bright spark as it lifts. The sparks scatter outward and drop into the grass within half a second."
+        },
+        {
+          "id": "pronghorn-patch-fade-after-alarm",
+          "title": "Pronghorn Patch Fade After Alarm",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["color", "animation", "time"],
+          "controls": ["fade-duration", "settle-curve", "patch-tint"],
+          "cue": "After the alarm passes, the bright white patch on a pronghorn's rump dims slowly, its edges softening as the hairs lie flat again. The coat around it returns to tawny brown over several seconds, so the flare seems to drain away."
+        },
+        {
+          "id": "pronghorn-flare-relay-across-ridge",
+          "title": "Pronghorn Flare Relay Across the Ridge",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "trails", "time"],
+          "controls": ["relay-gap", "flare-lag", "ridge-height"],
+          "cue": "When a flare shows on one side of a sagebrush ridge, animals on the far side pick it up and flare in turn, so the signal passes over the crest like a relay. Each flare is slightly weaker than the one before, and the chain dies out after a few animals."
+        },
+        {
+          "id": "pronghorn-doe-kid-flare-match",
+          "title": "Pronghorn Doe and Kid Flare Match",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "animation", "masking"],
+          "controls": ["kid-flare-delay", "patch-size", "glow-spread"],
+          "cue": "A doe raises her rump patch and her young kid copies it a moment later, both patches glowing white against the tawny grass. The pair holds the flare together for a few seconds, then both settle back to normal."
+        },
+        {
+          "id": "pronghorn-flare-heat-haze-gleam",
+          "title": "Pronghorn Flare Seen Through Heat Haze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting", "color"],
+          "controls": ["gleam-strength", "haze-warp", "flare-tint"],
+          "cue": "A bright rump flare seen through rising heat looks smeared and warped, its white disc stretched sideways through the shimmering air. The distortion holds while the shimmer rises and eases as the flare fades."
+        }
+      ]
+    },
+    {
+      "id": "sprint-dust-plumes",
+      "title": "Sprint Dust Plumes",
+      "summary": "Dust lifted by a running pronghorn, shaped by its speed, the dry ground it crosses and the wind that bends it.",
+      "ideas": [
+        {
+          "id": "pronghorn-sprint-dust-plume-trail",
+          "title": "Pronghorn Sprint Dust Plume",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails", "fluids"],
+          "controls": ["plume-density", "plume-length", "dust-fade"],
+          "cue": "A pronghorn runs flat out across a dry flat and a long brown plume rises behind its hooves. The plume thins as it climbs, drifting sideways with the wind until the last of it settles on the ground."
+        },
+        {
+          "id": "pronghorn-hoof-puff-stride",
+          "title": "Pronghorn Hoof Puff Stride",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["puff-size", "stride-rate", "dust-lift"],
+          "cue": "Each hoof strike on dry soil kicks up a small round puff of dust that hangs for a moment. The puffs come in a fast, even rhythm that matches the stride, so the trail reads as a line of dotted clouds."
+        },
+        {
+          "id": "pronghorn-dust-ribbon-turn",
+          "title": "Pronghorn Dust Ribbon Turn",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["ribbons", "fields", "motion"],
+          "controls": ["turn-radius", "ribbon-width", "wind-bend"],
+          "cue": "When a pronghorn swerves to change direction, the dust it left behind bends into a curved ribbon that follows the old line. The ribbon widens where the wind catches it and breaks into two short streaks."
+        },
+        {
+          "id": "alkali-flat-dust-haze-behind-herd",
+          "title": "Alkali Flat Dust Haze Behind the Herd",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering", "lighting"],
+          "controls": ["haze-density", "sun-angle", "cloud-spread"],
+          "cue": "On a white alkali flat the dust behind a running herd forms a wide tan haze that catches the low sun. The haze scatters the light into a warm glow and drifts slowly across the flat for minutes after the animals have passed."
+        },
+        {
+          "id": "pronghorn-dust-spirit-wake",
+          "title": "Pronghorn Dust Spirit Wake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails", "color"],
+          "controls": ["spirit-glow", "wake-length", "fade-rate"],
+          "cue": "A pronghorn runs across the plain and its dust trail turns pale gold, forming the faint outline of a running animal in the air. The outline holds its shape for a breath and then breaks apart into ordinary dust."
+        },
+        {
+          "id": "pronghorn-plume-gust-lift",
+          "title": "Pronghorn Plume Lifted by Gust",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "noise"],
+          "controls": ["gust-strength", "lift-height", "plume-drift"],
+          "cue": "A sudden gust catches the dust plume of a passing pronghorn and lifts it higher than the grass. The top of the plume rolls over and falls back in a loose curl, leaving a clear gap in the haze."
+        },
+        {
+          "id": "pronghorn-herd-dust-sheet",
+          "title": "Pronghorn Herd Dust Sheet",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "scattering"],
+          "controls": ["sheet-width", "dust-depth", "herd-spacing"],
+          "cue": "Twenty pronghorn running in a loose group raise one broad sheet of dust that spans the whole front of the herd. Separate plumes rise from each animal and merge into a band that thickens toward the back."
+        },
+        {
+          "id": "pronghorn-plume-screen-wipe",
+          "title": "Pronghorn Plume Screen Wipe",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "masking", "color"],
+          "controls": ["wipe-speed", "tint-strength", "edge-softness"],
+          "cue": "A full-screen wipe of tan dust sweeps across the view in the direction a pronghorn has run, then clears to reveal the open plain. The dust edge is soft and slightly torn, and its tint can be set from pale sand to deep red."
+        }
+      ]
+    },
+    {
+      "id": "stiff-leg-stot",
+      "title": "Stiff-Legged Stot Bounce",
+      "summary": "The stiff-legged bounce a pronghorn makes when alarmed or playing, lifting all four hooves off the ground at once.",
+      "ideas": [
+        {
+          "id": "pronghorn-stiff-leg-stot",
+          "title": "Pronghorn Stiff-Leg Stot",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["bounce-height", "leg-stiffness", "bounce-rate"],
+          "cue": "A pronghorn bounces up off the grass with all four legs held straight and stiff, then lands on nearly the same spot. Its shadow leaps and lands in step with it, and each bounce rises a little higher than the one before."
+        },
+        {
+          "id": "pronghorn-stot-dust-tap",
+          "title": "Pronghorn Stot Dust Tap",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["tap-puff-size", "bounce-cadence", "grit-count"],
+          "cue": "Each landing of a stiff-legged bounce taps the dry soil and throws a few grains of dust into the air. The grains fall back in a tight ring that marks where the hooves came down."
+        },
+        {
+          "id": "pronghorn-stot-shadow-stretch",
+          "title": "Pronghorn Stot Shadow Stretch",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["shadows", "displacement", "time"],
+          "controls": ["shadow-length", "sun-height", "squash-amount"],
+          "cue": "The shadow of a bouncing pronghorn stretches long under a low sun and squashes flat when the animal lands. The shadow edge stays sharp while the body moves, so the bounce reads clearly even from far off."
+        },
+        {
+          "id": "pronghorn-stot-echo-ghost",
+          "title": "Pronghorn Stot Echo Ghost",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "color", "time"],
+          "controls": ["echo-count", "echo-fade", "ghost-tint"],
+          "cue": "Each bounce of a pronghorn leaves a faint copy of its outline hanging in the air where the animal was a moment before. The copies fade one by one, so the animal seems to bounce through a stack of pale echoes."
+        },
+        {
+          "id": "pronghorn-stot-grass-ripple-tempo",
+          "title": "Pronghorn Stot Grass Ripple Tempo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["displacement", "animation", "time"],
+          "controls": ["ripple-count", "tempo-bpm", "ripple-life"],
+          "cue": "Ripples of bent grass spread outward from each stot landing and set the rhythm for the next bounce. The ripples fade quickly and reset with every jump, so the field keeps an even tempo the game can speed up or slow down."
+        },
+        {
+          "id": "pronghorn-stot-over-sagebrush",
+          "title": "Pronghorn Stot Over Sagebrush",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["animation", "motion", "depth"],
+          "controls": ["clearance-height", "bush-count", "leap-arc"],
+          "cue": "A pronghorn stots over a low sagebrush clump in a short arc, its stiff legs clearing the silver-green top. It lands beyond the bush, and the grey leaves sway back into place behind it."
+        },
+        {
+          "id": "pronghorn-stot-pebble-skip",
+          "title": "Pronghorn Stot Pebble Skip",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "displacement", "depth"],
+          "controls": ["pebble-count", "skip-height", "ring-radius"],
+          "cue": "Loose pebbles on dry ground are knocked by a pronghorn's stiff hooves and skip away in short hops. Each pebble bounces twice and comes to rest inside a small ring of cleared dust."
+        },
+        {
+          "id": "pronghorn-stot-afterimage-fade",
+          "title": "Pronghorn Stot Afterimage Fade",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["color", "time", "post"],
+          "controls": ["afterimage-count", "fade-curve", "tint-shift"],
+          "cue": "When a stotting pronghorn comes to rest, a quick afterimage of its bounce hangs in the air as a warm colour ghost. The afterimage fades in steps over half a second and returns the scene to its natural colour."
+        }
+      ]
+    },
+    {
+      "id": "herd-flow-across-grass",
+      "title": "Herd Flow Across Grass",
+      "summary": "A pronghorn herd moving as one loose body, flowing, splitting and rejoining across open grassland.",
+      "ideas": [
+        {
+          "id": "pronghorn-herd-flow-ribbon",
+          "title": "Pronghorn Herd Flow Ribbon",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion", "fields"],
+          "controls": ["flow-width", "flow-speed", "ribbon-curl"],
+          "cue": "A pronghorn herd moves across the grassland as one loose tawny band, bending around low hills and folding back on itself. The band keeps its width while individual animals drift in and out of its edges."
+        },
+        {
+          "id": "pronghorn-herd-split-at-fork",
+          "title": "Pronghorn Herd Split at the Fork",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["motion", "trails", "geometry"],
+          "controls": ["split-angle", "group-size", "rejoin-delay"],
+          "cue": "When a herd meets a line of shrubs it splits into two streams that run on either side and later rejoin beyond. The two streams leave thin trails of disturbed grass that show the gap where they separated."
+        },
+        {
+          "id": "pronghorn-lead-buck-trail",
+          "title": "Pronghorn Lead Buck Trail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "lighting", "time"],
+          "controls": ["trail-length", "lead-speed", "follower-spacing"],
+          "cue": "The lead animal of a pronghorn group runs a little ahead of the rest, and a faint line of bent grass marks its route. The followers spread out behind it and fill the line with their own marks."
+        },
+        {
+          "id": "pronghorn-herd-count-overlay",
+          "title": "Pronghorn Herd Count Overlay",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["data", "typography", "color"],
+          "controls": ["dot-size", "count-colour", "overlay-opacity"],
+          "cue": "Small coloured markers appear over each pronghorn in view and a count builds in the corner as the herd crosses the screen. The markers follow their animals and shrink away as the herd thins out at the edge of the frame."
+        },
+        {
+          "id": "pronghorn-river-of-grass",
+          "title": "Pronghorn River of Grass",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "displacement", "color"],
+          "controls": ["river-width", "bank-curl", "tint-strength"],
+          "cue": "The herd becomes a slow river of tawny light that winds across the plain and never quite stops. Its banks ripple as animals pass through, and the current loops back onto itself at the horizon."
+        },
+        {
+          "id": "pronghorn-gather-at-waterhole",
+          "title": "Pronghorn Gather at the Waterhole",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "masking", "fields"],
+          "controls": ["gather-radius", "arrival-spread", "pause-length"],
+          "cue": "Scattered pronghorn drift in from several directions and close into a tight group around a small waterhole. Once the group settles, its outline softens and the animals spread out again toward the grass."
+        },
+        {
+          "id": "pronghorn-grazing-scatter-slope",
+          "title": "Pronghorn Grazing Scatter on the Slope",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "noise", "depth"],
+          "controls": ["scatter-density", "head-tilt", "feeding-spread"],
+          "cue": "A herd spreads out to graze across a grassy slope, heads down among the stems. Small flecks of seed and chaff drift up around them, thickest where the grass stands tallest."
+        },
+        {
+          "id": "pronghorn-night-bedding-ring",
+          "title": "Pronghorn Night Bedding Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["ring-size", "moon-glow", "bedding-count"],
+          "cue": "At dusk the herd lies down in a loose ring on the grass, their pale rumps forming a broken circle under the moon. The shadows of the animals stretch across the ring and soften as the stars come out."
+        }
+      ]
+    },
+    {
+      "id": "alkali-flat-and-sagebrush",
+      "title": "Alkali Flat and Sagebrush",
+      "summary": "The pale, dry ground and grey sagebrush where pronghorn run, with salt crust, grit and sparse plant cover.",
+      "ideas": [
+        {
+          "id": "alkali-crust-crack-under-pronghorn",
+          "title": "Alkali Crust Crack Under Pronghorn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "texture", "displacement"],
+          "controls": ["crack-density", "crust-whiteness", "dust-release"],
+          "cue": "Under the pounding of running hooves, the thin salt crust of an alkali flat cracks into a web of pale lines. Small plates lift and curl at their edges, and fine dust puffs from each seam."
+        },
+        {
+          "id": "sagebrush-silver-wind-sway",
+          "title": "Sagebrush Silver Wind Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "noise", "color"],
+          "controls": ["sway-amplitude", "leaf-silver", "gust-rate"],
+          "cue": "Wind moves across a field of grey-green sagebrush, and each shrub bends to show the silver underside of its leaves. The sway passes from bush to bush in a slow wave and settles when the breeze drops."
+        },
+        {
+          "id": "sagebrush-dusk-shadow-stripes",
+          "title": "Sagebrush Dusk Shadow Stripes",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["shadow-length", "sun-angle", "bush-spacing"],
+          "cue": "At dusk the sun drops low and each sagebrush clump casts a long dark shadow across the pale ground. The shadows stretch and blend into one grey band as the light fades to dark blue."
+        },
+        {
+          "id": "alkali-dust-devil-spin",
+          "title": "Alkali Flat Dust Devil Spin",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["spin-speed", "column-height", "drift-angle"],
+          "cue": "A small dust devil forms over a bare alkali flat when the ground heats in the afternoon. It spins across the flat, picking up pale grit, and collapses when it reaches the edge of the sage."
+        },
+        {
+          "id": "sagebrush-seed-scatter-under-hooves",
+          "title": "Sagebrush Seed Scatter Under Hooves",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "animation", "color"],
+          "controls": ["seed-count", "scatter-spread", "seed-tint"],
+          "cue": "Ripe sagebrush seeds drop from a dry stem when a hoof brushes it and scatter onto the crust. Each seed lands with a small pale flick and settles among the cracks."
+        },
+        {
+          "id": "alkali-flat-mirage-horizon",
+          "title": "Alkali Flat Mirage Horizon",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "distortion", "lighting"],
+          "controls": ["mirage-strength", "horizon-band", "ripple-rate"],
+          "cue": "Hot alkali ground bends the air so the far edge of the flat looks like a pool of pale water. The bent light makes distant sagebrush wobble and seem to float above the line of the horizon."
+        },
+        {
+          "id": "sagebrush-patch-bare-ground-fade",
+          "title": "Sagebrush Patch Bare Ground Fade",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["masking", "color", "texture"],
+          "controls": ["fade-width", "patch-tone", "soil-crust"],
+          "cue": "Grey-green sagebrush patches slowly fade toward bare pale ground as a designed season change passes over the flat. Each patch shrinks at its edge first, leaving the cracked crust showing through."
+        },
+        {
+          "id": "alkali-flat-hoofprint-memory",
+          "title": "Alkali Flat Hoofprint Memory",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["feedback", "texture", "time"],
+          "controls": ["print-life", "print-depth", "memory-tint"],
+          "cue": "Hoofprints pressed into the alkali crust by a passing herd slowly glow with a faint pale light, as if remembering the run. The glow fades over several minutes until the ground is smooth again."
+        }
+      ]
+    },
+    {
+      "id": "fence-crossing-moments",
+      "title": "Fence Crossing Moments",
+      "summary": "Where pronghorn meet wire fences and the low gaps beneath them, from wires that shiver to a slip under the bottom strand.",
+      "ideas": [
+        {
+          "id": "pronghorn-fence-wire-hum",
+          "title": "Pronghorn Fence Wire Shiver",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "noise", "motion"],
+          "controls": ["wire-tension", "shiver-amplitude", "wire-count"],
+          "cue": "A strand of wire on a fence line shivers as a pronghorn runs beneath it, and the ripple travels along the wire to the next post. The wire settles back to stillness within a second or two."
+        },
+        {
+          "id": "pronghorn-under-wire-slip",
+          "title": "Pronghorn Under-Wire Slip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "shadows", "depth"],
+          "controls": ["gap-height", "crouch-depth", "slip-speed"],
+          "cue": "A pronghorn lowers its head and slides beneath the bottom strand of a wire fence in one smooth motion. Its back passes just above the wire, and it rises again on the far side without a pause."
+        },
+        {
+          "id": "pronghorn-fence-leap-lanterns",
+          "title": "Pronghorn Fence Leap of Lanterns",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting", "motion"],
+          "controls": ["arc-height", "lantern-count", "trail-life"],
+          "cue": "A pronghorn leaps a fence and its path lights up as a line of small lanterns floating in an arc above the wire. The lanterns drift apart and go out one by one as the animal lands on the far side."
+        },
+        {
+          "id": "pronghorn-fence-post-dust-cap",
+          "title": "Pronghorn Fence Post Dust Cap",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["cap-size", "dust-amount", "post-tint"],
+          "cue": "Dust blown up by a herd settles on the top of a wooden fence post and forms a pale cap that grows with each passing group. A gust clears the cap, and the post shows its grey wood again."
+        },
+        {
+          "id": "pronghorn-barbed-wire-glint",
+          "title": "Pronghorn Barbed Wire Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "animation"],
+          "controls": ["glint-rate", "glint-size", "sun-angle"],
+          "cue": "Low sun catches the barbs on a wire fence, and each one flashes a small bright point as the wire sways. The glints run along the strand and dim when the wire stops moving."
+        },
+        {
+          "id": "pronghorn-fence-gap-path",
+          "title": "Pronghorn Fence Gap Path",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["geometry", "masking", "color"],
+          "controls": ["gap-width", "path-tint", "wire-height"],
+          "cue": "The fence line shows a clear gap at a height a pronghorn can slip under, marked by a thin light path across the grass. The marker pulses once to show the way and then stays steady."
+        },
+        {
+          "id": "pronghorn-fence-hair-tuft-drift",
+          "title": "Pronghorn Hair Tuft on the Barb",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "texture", "displacement"],
+          "controls": ["tuft-size", "fibre-count", "drift-speed"],
+          "cue": "A tuft of loose pronghorn hair catches on the lowest barb of a wire and flutters in the breeze. After a while the tuft drifts away and the barb is left bare again."
+        },
+        {
+          "id": "pronghorn-fence-line-at-dusk",
+          "title": "Pronghorn Fence Line at Dusk",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["line-length", "dusk-warmth", "shadow-sharpness"],
+          "cue": "At dusk a long wire fence runs across the flat and throws a thin dark line of shadow over the grass. The line warms to amber as the sun lowers, then goes out with the last light."
+        }
+      ]
+    },
+    {
+      "id": "heat-shimmer-and-dusk-light",
+      "title": "Heat Shimmer and Dusk Light",
+      "summary": "Light and air over the plains: midday shimmer, dust-lit sunsets, blue hour and the storms that roll in before the rain.",
+      "ideas": [
+        {
+          "id": "pronghorn-midday-heat-shimmer",
+          "title": "Pronghorn Midday Heat Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "refraction", "noise"],
+          "controls": ["shimmer-strength", "wave-rate", "air-layer"],
+          "cue": "At midday the air above the grass rises in thin wavy layers that bend the view of the pronghorn herd behind them. The shimmer shifts every second and makes the animals look as if they float above the ground."
+        },
+        {
+          "id": "pronghorn-sunset-plume-glow",
+          "title": "Pronghorn Sunset Plume Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "lighting", "fluids"],
+          "controls": ["glow-warmth", "plume-density", "sun-height"],
+          "cue": "Low sunset light passes through the dust rising from a running herd and turns the cloud a deep orange. The glow spreads into a wide band across the grass and fades as the sun drops out of sight."
+        },
+        {
+          "id": "pronghorn-blue-hour-plain",
+          "title": "Pronghorn Blue Hour Plain",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["blue-depth", "fade-length", "star-count"],
+          "cue": "After the sun sets the plain cools into a deep blue and the warm tones of the grass drain away. Pronghorn shapes stay visible as pale rump patches in the dusk for a few more minutes."
+        },
+        {
+          "id": "pronghorn-moonlit-dust-haze",
+          "title": "Pronghorn Moonlit Dust Haze",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "shadows"],
+          "controls": ["haze-silver", "moon-height", "haze-spread"],
+          "cue": "Moonlight falls on a thin haze of dust left by a running herd and turns it silver across the flat. The haze drifts slowly, and small dark gaps open and close where the animals have passed."
+        },
+        {
+          "id": "pronghorn-horizon-heat-wobble-band",
+          "title": "Pronghorn Horizon Heat Wobble Band",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "color", "masking"],
+          "controls": ["band-height", "wobble-speed", "band-tint"],
+          "cue": "A band of heat wobble sits along the far horizon, and the pronghorn herd appears to bob within it. The band can be made thicker, cooler or tinted, and it snaps back to a sharp line when the wind rises."
+        },
+        {
+          "id": "pronghorn-storm-front-dust-wall",
+          "title": "Pronghorn Storm Front Dust Wall",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["wall-height", "storm-darkness", "gust-speed"],
+          "cue": "When a storm front arrives, a wall of dust rolls across the plain ahead of the rain and the herd runs before it. The wall darkens the light as it passes and leaves a clearer sky behind it."
+        },
+        {
+          "id": "pronghorn-sunrise-first-light-plume",
+          "title": "Pronghorn Sunrise First Light Plume",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "scattering", "color"],
+          "controls": ["light-tint", "plume-glow", "rise-speed"],
+          "cue": "The first light of sunrise catches a plume of dust rising from grazing pronghorn and turns its top edge gold. The gold spreads down the plume as the sun clears the horizon."
+        },
+        {
+          "id": "pronghorn-dust-settling-clear-air",
+          "title": "Pronghorn Dust Settling Clear Air",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "fluids", "color"],
+          "controls": ["settle-rate", "clearing-depth", "air-tint"],
+          "cue": "After a long run the dust in the air settles and the view of the plain sharpens as the cloud thins. The last grains fall and the horizon looks crisp again."
+        }
+      ]
+    },
+    {
+      "id": "horn-sheath-and-seasonal-quiet",
+      "title": "Horn Sheath and Seasonal Quiet",
+      "summary": "Quiet moments of pronghorn life: the yearly horn sheath shed, the seasonal coat change, snowfall, grazing and cold dawns.",
+      "ideas": [
+        {
+          "id": "pronghorn-horn-sheath-shed",
+          "title": "Pronghorn Horn Sheath Shed",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "depth", "shadows"],
+          "controls": ["sheath-loosen", "drop-speed", "sheath-tint"],
+          "cue": "A pronghorn's outer horn sheath loosens and slides free from the bony core in late winter. The pale hollow shell falls to the grass and lies there, showing the smooth dark core it once covered."
+        },
+        {
+          "id": "pronghorn-horn-core-lantern",
+          "title": "Pronghorn Horn Core Lantern",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "color"],
+          "controls": ["glow-strength", "core-tint", "pulse-period"],
+          "cue": "A bare bony horn core catches the light and glows faintly from inside, like a lamp in a dark room. The glow pulses slowly, and the grass around the core lights up in a soft ring."
+        },
+        {
+          "id": "pronghorn-coat-seasonal-turn",
+          "title": "Pronghorn Coat Seasonal Turn",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["color", "texture", "time"],
+          "controls": ["coat-shift", "change-speed", "winter-pale"],
+          "cue": "Over a few weeks in autumn a pronghorn's coat shifts from pale summer tan toward a thicker, duller winter grey-brown, and the white rump patch stands out more. The colour change spreads from the back down to the flanks."
+        },
+        {
+          "id": "pronghorn-grazing-quiet-ring",
+          "title": "Pronghorn Grazing Quiet Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "depth", "time"],
+          "controls": ["graze-pace", "ring-size", "pause-length"],
+          "cue": "A few pronghorn graze slowly in a loose ring with heads down, moving only to take a bite and step forward. The ring drifts around the meadow at a slow pace, and each animal's head lifts briefly to check the air."
+        },
+        {
+          "id": "pronghorn-kid-first-steps",
+          "title": "Pronghorn Kid First Steps",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["wobble-amount", "step-length", "rest-delay"],
+          "cue": "A newborn pronghorn kid, only hours old, wobbles on its thin legs beside its mother in the sagebrush. It takes a few unsteady steps, then folds down into the grass to rest."
+        },
+        {
+          "id": "pronghorn-winter-range-snowfall",
+          "title": "Pronghorn Winter Range Snowfall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["snow-density", "drift-depth", "sky-light"],
+          "cue": "Light snow settles on a winter range where pronghorn stand, dusting their backs and the tops of the sagebrush. The snow thickens over the hour and softens the outlines of the animals against the grey sky."
+        },
+        {
+          "id": "pronghorn-long-gaze-watch",
+          "title": "Pronghorn Long Gaze Watch",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["camera", "depth", "lighting"],
+          "controls": ["gaze-distance", "head-angle", "focus-blur"],
+          "cue": "A pronghorn stands on a rise with its head up and its large eyes fixed on something far off across the plain. The distant land comes into sharp focus while the foreground grass blurs behind the animal's head."
+        },
+        {
+          "id": "pronghorn-cold-dawn-breath-mist",
+          "title": "Pronghorn Cold Dawn Breath Mist",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "scattering", "lighting"],
+          "controls": ["breath-density", "mist-rise", "chill-tint"],
+          "cue": "On a cold dawn each breath from a resting pronghorn leaves a short soft cloud that lifts and thins in the still air. The clouds lighten from grey to gold as the sun rises over the grassland."
+        }
+      ]
+    }
+  ]
+}

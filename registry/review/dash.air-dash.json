@@ -1,0 +1,15 @@
+{
+  "id": "dash.air-dash",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/air-dash.ts": "e9e3555caa124891b089a3af4e871415c160c988ae7602e52ad2f7bedc5e5d6e",
+    "shapes/air-collar.ts": "f5cac9c61f998554bfd68c854640dd09c69a645e4ddc0f44ae46f6ccf85b5ea5"
+  },
+  "sheet": "a7a9ed0fbf4d12b5aa99bf427f052d1c568e921faab647f923d52d99cffa224d",
+  "at": "2026-12-14T06:43:48.181Z",
+  "history": []
+}

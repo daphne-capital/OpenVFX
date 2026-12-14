@@ -1,0 +1,15 @@
+{
+  "id": "status.invincible",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/status/invincible.ts": "1f73e85f0f5699a7d50d5fae95e70dd015fc4cea81fdc46e5a2306e3118251c3",
+    "shapes/invincible.ts": "168daf6140fad237bf500e12db45f674c23e617371ec32b274014512759f1c0a"
+  },
+  "sheet": "51ea1579bebe3ab9f17b7a08100fe1a6d2c92b3c4164a417709cac8ce3478ad5",
+  "at": "2026-12-14T13:33:29.024Z",
+  "history": []
+}

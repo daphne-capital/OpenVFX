@@ -1,0 +1,703 @@
+{
+  "id": "cauldron-lid-steam-rattle",
+  "title": "Cauldron Lid Rattling With Steam",
+  "summary": "A heavy iron lid bouncing on a soot-dark cauldron, with steam puffing out in rhythm, a ladle propped on the rim and the hearth fire working underneath.",
+  "families": [
+    {
+      "id": "lid-hop-cycles",
+      "title": "Lid Hop Cycles",
+      "summary": "The heavy iron lid lifts and drops on the rim as the broth beneath pushes against it.",
+      "ideas": [
+        {
+          "id": "iron-lid-first-hop",
+          "title": "Iron Lid First Hop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows", "particles"],
+          "controls": ["hop-height", "lid-weight", "soot-flake-count"],
+          "cue": "A heavy iron lid lifts a finger's width off the rim as the broth beneath surges. It drops back with a dull clang and throws a small ring of soot flakes into the lamplight."
+        },
+        {
+          "id": "lid-rattle-quickening",
+          "title": "Lid Rattle Quickening",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "audio", "displacement"],
+          "controls": ["rattle-rate", "rim-gap", "clang-volume"],
+          "cue": "The lid jitters in short bursts, each one a little faster than the last as the water climbs toward the boil. Every clatter sends a shiver through the rim and a brief brass-coloured glint along its edge."
+        },
+        {
+          "id": "soot-knob-bounce",
+          "title": "Soot Knob Bounce",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "color", "lighting"],
+          "controls": ["knob-lift", "glint-strength", "bounce-decay"],
+          "cue": "When the broth knocks the underside, the black iron knob on top jumps and leaves a soft smear of warm light where it lands. Each landing dims a little more, as if the metal cools between knocks."
+        },
+        {
+          "id": "hinge-chatter-stall",
+          "title": "Hinge Chatter Stall",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["time", "shadows", "animation"],
+          "controls": ["stall-length", "hinge-stiffness", "settle-speed"],
+          "cue": "The lid stops chattering all at once, as if an unseen hand has pressed it flat. Its shadow then slides slowly across the sooty wall until the metal sits perfectly still."
+        },
+        {
+          "id": "rivet-row-glint-loop",
+          "title": "Rivet Row Glint Loop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "depth"],
+          "controls": ["rivet-count", "glint-speed", "lid-tilt"],
+          "cue": "A row of iron rivets along the lid edge catches the firelight in turn, one after another around the rim. The pattern repeats each time the lid tilts forward, and the glints fade as the lid settles back."
+        },
+        {
+          "id": "lid-skid-off-centre",
+          "title": "Lid Skid Off Centre",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "shadows", "fields"],
+          "controls": ["skid-distance", "friction-drag", "tilt-angle"],
+          "cue": "A lid slides a hand's breadth sideways when the pot boils hard, leaving a dark gap that lets a jet of steam escape. The gap widens for a moment, then the lid drops back with a clatter that rings through the room."
+        },
+        {
+          "id": "slow-heartbeat-lid",
+          "title": "Slow Heartbeat Lid",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "audio", "time"],
+          "controls": ["beat-period", "lift-depth", "pulse-warmth"],
+          "cue": "The lid rises and falls in a slow rhythm like a sleeping heart, lifting only a little at each beat. Each lift lets a faint pulse of amber light spill from underneath before the lid settles again."
+        },
+        {
+          "id": "lid-clatter-ember-drop",
+          "title": "Lid Clatter Ember Drop",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "depth", "sprites"],
+          "controls": ["ember-count", "drop-height", "clatter-force"],
+          "cue": "A hard clatter knocks loose a few embers that had gathered on the lid's top. They drop past the rim in a short arc and fizzle out against the sooty stone floor."
+        }
+      ]
+    },
+    {
+      "id": "steam-puff-rhythm",
+      "title": "Steam Puff Rhythm",
+      "summary": "Steam leaves the seam between lid and pot in timed puffs that follow the beat of the rattle.",
+      "ideas": [
+        {
+          "id": "seam-puff-pulse",
+          "title": "Seam Puff Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "scattering"],
+          "controls": ["puff-size", "puff-interval", "steam-density"],
+          "cue": "Steam pushes out through the gap around the lid in a short white puff, then pauses before the next. Each puff curls upward and thins into the rafters, leaving a faint damp sheen on the iron."
+        },
+        {
+          "id": "breathing-vapour-plume",
+          "title": "Breathing Vapour Plume",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "noise", "scattering"],
+          "controls": ["plume-height", "breath-rate", "vapour-thickness"],
+          "cue": "A steady column of vapour rises from under the lid and wavers as if it is breathing. Its edges soften and drift sideways whenever the air near the hearth shifts."
+        },
+        {
+          "id": "ring-of-lid-steam",
+          "title": "Ring of Lid Steam",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "fluids", "color"],
+          "controls": ["ring-radius", "ring-thickness", "tint-shift"],
+          "cue": "Steam leaves the rim in an evenly spaced ring of pale vapour, each ring spreading outward and cooling from warm grey to white. A new ring forms every time the lid knocks."
+        },
+        {
+          "id": "wet-steam-cloud-under-rafters",
+          "title": "Wet Steam Cloud Under Rafters",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "depth", "reflection"],
+          "controls": ["cloud-spread", "moisture-level", "ceiling-gloss"],
+          "cue": "A warm cloud of wet steam gathers under the low beams and slowly fills the upper half of the room. Droplets form on the old timbers and catch the glow from the hearth."
+        },
+        {
+          "id": "blackened-puff-smudge",
+          "title": "Blackened Puff Smudge",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "color", "decals"],
+          "controls": ["smudge-darkness", "puff-spread", "smudge-fade"],
+          "cue": "When a pinch of scorched herb is dropped into the brew, each puff comes out grey-black and leaves a sooty smudge on the nearest wall. The smudge slowly fades as the next clean puff rises through it."
+        },
+        {
+          "id": "cold-draught-steam-fold",
+          "title": "Cold Draught Steam Fold",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["distortion", "fluids", "fields"],
+          "controls": ["fold-strength", "draught-speed", "fade-length"],
+          "cue": "A cold draught slips through a crack in the shutter and folds the rising steam over on itself. The folds unroll and fade as the draught passes, leaving the air clear above the pot."
+        },
+        {
+          "id": "green-tinged-puff-shift",
+          "title": "Green Tinged Puff Shift",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fluids", "time"],
+          "controls": ["tint-strength", "shift-speed", "puff-density"],
+          "cue": "The first puffs from the lid come out clear white, then slowly take on a green cast as a new herb steeps. Each puff shifts a little further toward green until the whole column glows softly in that colour."
+        },
+        {
+          "id": "steam-sheet-over-cooling-lid",
+          "title": "Steam Sheet Over Cooling Lid",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "shadows", "depth"],
+          "controls": ["sheet-thickness", "cooling-rate", "sheen-level"],
+          "cue": "After the lid is lifted, a thin sheet of steam hangs over the open pot and slowly thickens. The sheet catches shadows from the rim and grows a faint silver sheen as it cools."
+        }
+      ]
+    },
+    {
+      "id": "ladle-on-the-rim",
+      "title": "Ladle on the Rim",
+      "summary": "A long wooden ladle propped across the rim, dripping, swaying and knocking as the brew moves.",
+      "ideas": [
+        {
+          "id": "ladle-drip-ring",
+          "title": "Ladle Drip Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "reflection"],
+          "controls": ["drip-rate", "drip-size", "rim-sheen"],
+          "cue": "A long wooden ladle rests across the rim, and a thin bead of broth slides down its handle. Each drop falls in a soft arc and splashes into a ring that quickly fades on the dark iron."
+        },
+        {
+          "id": "ladle-sway-knock",
+          "title": "Ladle Sway Knock",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "audio", "displacement"],
+          "controls": ["sway-angle", "knock-rate", "handle-stiffness"],
+          "cue": "As the lid bounces, the ladle handle sways and taps against the iron with a short hollow knock. Each tap shakes loose a faint trail of broth that falls back into the pot."
+        },
+        {
+          "id": "ladle-slide-off-the-rim",
+          "title": "Ladle Slide Off the Rim",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["slide-distance", "fall-speed", "trail-length"],
+          "cue": "The ladle creeps along the rim until its balance tips, and it slides off in a slow curving fall. A pale trail of broth follows it down past the pot and ends in a dark splash on the flags."
+        },
+        {
+          "id": "spoon-handle-ember-glow",
+          "title": "Spoon Handle Ember Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "color"],
+          "controls": ["glow-warmth", "grain-depth", "ember-reach"],
+          "cue": "The handle of the ladle picks up a warm orange glow from the hearth and its wood grain shows in sharp lines. The glow reaches a little further up the handle each time the fire is fed."
+        },
+        {
+          "id": "ladle-bowl-brew-reflection",
+          "title": "Ladle Bowl Brew Reflection",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "fluids", "distortion"],
+          "controls": ["reflection-clarity", "ripple-count", "bowl-depth"],
+          "cue": "The bowl of the ladle holds a little of the brew, and the lamp is reflected in its surface. Small ripples run across the reflection each time the pot below shifts."
+        },
+        {
+          "id": "ladle-clink-sparks",
+          "title": "Ladle Clink Sparks",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["sprites", "audio", "particles"],
+          "controls": ["spark-count", "clink-pitch", "spark-life"],
+          "cue": "When the ladle clinks against a rivet, a small cluster of bright sparks jumps from the point of contact. The sparks cool to grey specks in the air and drift away over the hearth."
+        },
+        {
+          "id": "wooden-ladle-scorch-line",
+          "title": "Wooden Ladle Scorch Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "texture", "growth"],
+          "controls": ["scorch-spread", "burn-tint", "char-depth"],
+          "cue": "A thin brown scorch line creeps along the ladle handle where it rests against the hot rim. The line darkens and spreads into a blackened band that replaces the pale wood grain."
+        },
+        {
+          "id": "ladle-shadow-dance",
+          "title": "Ladle Shadow Dance",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "animation"],
+          "controls": ["shadow-length", "flicker-rate", "stand-angle"],
+          "cue": "The propped ladle throws a long shadow across the sooty wall that flickers with the hearth. The shadow swings back and forth as the ladle's handle leans in and out with the lid's beat."
+        }
+      ]
+    },
+    {
+      "id": "soot-dark-walls",
+      "title": "Soot-Dark Walls",
+      "summary": "Stone and brick walls blackened by years of fire, shown through soot flakes, cobweb shadows and faint reflections.",
+      "ideas": [
+        {
+          "id": "soot-wall-flake-fall",
+          "title": "Soot Wall Flake Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "shadows", "texture"],
+          "controls": ["flake-density", "fall-speed", "wall-darkness"],
+          "cue": "Soft black flakes loosen from the chimney breast and drift slowly down the soot-dark stone. Each flake leaves a pale patch where it was lifted from the wall."
+        },
+        {
+          "id": "soot-glaze-hand-print",
+          "title": "Soot Glaze Hand Print",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["decals", "fields", "masking"],
+          "controls": ["print-size", "fade-time", "smudge-spread"],
+          "cue": "A cook's hand presses against the sooted wall and leaves a dark print in the grime. The print smears outward and fades into the wall over a few breaths, as if the stone were drinking it in."
+        },
+        {
+          "id": "sooty-lamp-halo-wall",
+          "title": "Sooty Lamp Halo Wall",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["halo-radius", "pulse-speed", "soot-depth"],
+          "cue": "A lamp hung on the wall pulses a soft halo across the black stonework around it. The halo lights the raised grain of the soot while the deeper crevices stay dark."
+        },
+        {
+          "id": "soot-cobweb-sway",
+          "title": "Soot Cobweb Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["web-count", "sway-amplitude", "dust-load"],
+          "cue": "Fine grey cobwebs hang in the corners of the sooted ceiling and stir gently with the heat rising from the pot. Each strand carries a bead of dust that swings out and settles back."
+        },
+        {
+          "id": "charcoal-brick-breathing",
+          "title": "Charcoal Brick Breathing",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "noise"],
+          "controls": ["brick-grain", "heat-glow", "soot-tint"],
+          "cue": "The brickwork behind the hearth looks charcoal black, and its surface slowly brightens and dims as the heat soaks in. Faint grain appears across the bricks at the peak of each warm wave."
+        },
+        {
+          "id": "chimney-breast-soot-streaks",
+          "title": "Chimney Breast Soot Streaks",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "fluids", "color"],
+          "controls": ["streak-count", "drip-speed", "streak-width"],
+          "cue": "Black streaks run down the chimney breast whenever a gust pushes smoke back into the room. Each streak drips a thin line of sooty water that dries to a dull grey film."
+        },
+        {
+          "id": "soot-scrub-wipe-clean",
+          "title": "Soot Scrub Wipe Clean",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "particles", "fields"],
+          "controls": ["wipe-width", "clean-speed", "residue-amount"],
+          "cue": "A scrubbing cloth sweeps across the sooty stone and reveals a clean band of pale rock underneath. Dust lifts from the wiped area and settles back in a thin grey film at the edges."
+        },
+        {
+          "id": "ash-dust-on-the-hearthstone",
+          "title": "Ash Dust on the Hearthstone",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "depth", "sprites"],
+          "controls": ["dust-count", "settle-time", "stone-tint"],
+          "cue": "A puff of fine grey ash drifts across the hearthstone from the lid and settles in a soft fan. The ash lightens the dark stone for a moment before the soot below takes over again."
+        }
+      ]
+    },
+    {
+      "id": "hearth-fire-below",
+      "title": "Hearth Fire Below",
+      "summary": "The fire under the pot, the coals and the flames licking the iron base that set the rattle going.",
+      "ideas": [
+        {
+          "id": "coal-bed-under-iron",
+          "title": "Coal Bed Under Iron",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color", "noise"],
+          "controls": ["coal-glow", "flicker-rate", "bed-spread"],
+          "cue": "A bed of red coals glows under the belly of the cauldron, and the iron above it takes on a dull orange tint. The glow flickers in slow waves that spread outward across the bed."
+        },
+        {
+          "id": "flame-tongue-licks-base",
+          "title": "Flame Tongue Licks Base",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "distortion", "lighting"],
+          "controls": ["tongue-height", "lick-rate", "base-heat"],
+          "cue": "Thin flame tongues curl up around the base of the cauldron and flick against the black iron. Each lick shimmers the metal and warms the rim a little more."
+        },
+        {
+          "id": "hearth-draught-bends-flame",
+          "title": "Hearth Draught Bends Flame",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "trails", "particles"],
+          "controls": ["draught-strength", "flame-lean", "spark-drift"],
+          "cue": "A draught from the flue leans the flames sideways and pulls a stream of sparks up the chimney. The bend eases back when the draught stops and the flames stand straight again."
+        },
+        {
+          "id": "ember-bed-pulse-cycle",
+          "title": "Ember Bed Pulse Cycle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["pulse-speed", "ember-hue", "cycle-length"],
+          "cue": "The ember bed brightens and dims in a steady cycle, deep red at the low point and bright orange at the peak. Each cycle matches the beat of the lid so the two rhythms stay locked together."
+        },
+        {
+          "id": "pot-belly-heat-shimmer",
+          "title": "Pot Belly Heat Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "depth"],
+          "controls": ["shimmer-strength", "heat-height", "air-speed"],
+          "cue": "Heat rising off the round belly of the pot bends the air above it into wavering ripples. The shimmer climbs toward the rafters and thins out as it cools."
+        },
+        {
+          "id": "chimney-throat-flare",
+          "title": "Chimney Throat Flare",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "fields", "lighting"],
+          "controls": ["flare-size", "throat-width", "flare-length"],
+          "cue": "A sudden gust through the chimney throat makes the fire flare up in a tall column of gold. The column lights the soot on the flue walls for a breath and then sinks back to a glowing bed."
+        },
+        {
+          "id": "bellows-rush-on-coals",
+          "title": "Bellows Rush on Coals",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "animation"],
+          "controls": ["bellows-force", "rush-length", "glow-burst"],
+          "cue": "Each squeeze of the bellows sends a rush of air across the coals and lifts a fan of bright sparks. The coals flare white for a moment, then settle to a steady orange glow."
+        },
+        {
+          "id": "charred-wood-crackle-flash",
+          "title": "Charred Wood Crackle Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "fracture"],
+          "controls": ["crack-count", "flash-size", "crack-depth"],
+          "cue": "A split log in the fire cracks with a sharp report, and a bright flash runs along the fracture. Small flakes of charred bark fly out in an arc and glow briefly before going dark."
+        }
+      ]
+    },
+    {
+      "id": "rattle-as-beat",
+      "title": "Rattle as Beat",
+      "summary": "The clatter of the lid turned into visible beats, pulses and counted signals across the screen.",
+      "ideas": [
+        {
+          "id": "rattle-count-flash-train",
+          "title": "Rattle Count Flash Train",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["time", "lighting", "sprites"],
+          "controls": ["count-length", "flash-size", "beat-gap"],
+          "cue": "Each clatter of the lid triggers a small flash on the screen, and the flashes line up into a short train of marks. The train resets after a fixed count and starts again from the left edge."
+        },
+        {
+          "id": "lid-beat-screen-pulse",
+          "title": "Lid Beat Screen Pulse",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["post", "color", "time"],
+          "controls": ["pulse-strength", "pulse-tint", "beat-speed"],
+          "cue": "The whole screen darkens and warms with a faint tint on every rattle of the lid. The pulse dies away quickly, leaving the room colour just a little more amber than before."
+        },
+        {
+          "id": "rattle-chord-ripple",
+          "title": "Rattle Chord Ripple",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["geometry", "audio", "animation"],
+          "controls": ["chord-count", "ripple-spread", "ripple-life"],
+          "cue": "Two or three clatters in quick succession each send out a ring of light, and the rings meet and interfere. Where they overlap the lines brighten into a short shimmering chord before fading."
+        },
+        {
+          "id": "knock-counter-glyphs",
+          "title": "Knock Counter Glyphs",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "sprites", "fields"],
+          "controls": ["glyph-size", "glyph-count", "fade-speed"],
+          "cue": "Each knock of the lid drops a small glyph onto the screen, with the glyphs arranged in a neat row. When the last knock sounds, the row slowly fades and the glyphs drift upward like smoke."
+        },
+        {
+          "id": "lid-rhythm-waveform-trace",
+          "title": "Lid Rhythm Waveform Trace",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["data", "trails", "audio"],
+          "controls": ["trace-height", "sample-rate", "trace-fade"],
+          "cue": "A thin bright trace scrolls across the screen and jumps up at each rattle of the lid. The jumps leave a short tail that fades as the trace moves on."
+        },
+        {
+          "id": "accelerating-tempo-rings",
+          "title": "Accelerating Tempo Rings",
+          "realm": "inferred",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["geometry", "time", "depth"],
+          "controls": ["tempo-curve", "ring-count", "ring-speed"],
+          "cue": "A set of concentric rings pulses at the rate of the lid, and the pulses quicken as the pot heats. The rings tighten inward and grow brighter until the boil is reached."
+        },
+        {
+          "id": "clatter-silence-gap-beat",
+          "title": "Clatter Silence Gap Beat",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["time", "masking", "post"],
+          "controls": ["gap-length", "dim-depth", "return-speed"],
+          "cue": "For a moment after the lid stops, the screen dims to a deep brown and holds still. The image then returns in a slow fade as the next clatter is anticipated."
+        },
+        {
+          "id": "rattle-sound-wave-ripples",
+          "title": "Rattle Sound Wave Ripples",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["distortion", "fields", "audio"],
+          "controls": ["ripple-strength", "ring-spacing", "decay-time"],
+          "cue": "Each loud clatter sends a ripple of distortion across the frame, much like a sound wave moving through air. The ripples spread outward, weaken and vanish within a short time."
+        }
+      ]
+    },
+    {
+      "id": "quiet-hours-at-the-hearth",
+      "title": "Quiet Hours at the Hearth",
+      "summary": "Late-night stillness with the pot barely ticking, moths around the lamp and a faint hum in the room.",
+      "ideas": [
+        {
+          "id": "cooling-pot-tick-fade",
+          "title": "Cooling Pot Tick Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "shadows", "animation"],
+          "controls": ["tick-rate", "cool-speed", "glow-fade"],
+          "cue": "The pot ticks now and then as the iron cools, and the faint orange on its belly slowly turns to grey. Each tick is marked by a small shadow shift on the wall behind it."
+        },
+        {
+          "id": "moth-orbit-around-lamp",
+          "title": "Moth Orbit Around Lamp",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "trails", "lighting"],
+          "controls": ["moth-count", "orbit-radius", "lamp-warmth"],
+          "cue": "Pale moths circle the lamp above the cauldron in slow loops, each leaving a faint trail of light. The orbits widen and tighten at random, and the lamp warms the air around them."
+        },
+        {
+          "id": "night-hush-dust-motes",
+          "title": "Night Hush Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "noise"],
+          "controls": ["mote-count", "drift-speed", "light-spread"],
+          "cue": "Dust motes hang in a shaft of lamplight over the hearth and drift without much hurry. They catch the light only where the beam passes and vanish into the dark elsewhere."
+        },
+        {
+          "id": "lamp-oil-smoke-thread",
+          "title": "Lamp Oil Smoke Thread",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "noise", "scattering"],
+          "controls": ["thread-thickness", "rise-speed", "fade-height"],
+          "cue": "A thin thread of grey smoke rises from the lamp wick and holds a straight line for a long moment. Near the ceiling it breaks into soft wisps that spread and fade."
+        },
+        {
+          "id": "sleeping-cat-hearth-shadow",
+          "title": "Sleeping Cat Hearth Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "animation", "lighting"],
+          "controls": ["shadow-weight", "breathing-rate", "stretch"],
+          "cue": "A sleeping cat curled by the hearth throws a soft shadow onto the sooty wall. Its shadow rises and falls slowly with each breath and stretches a little when the fire flickers."
+        },
+        {
+          "id": "shelf-jar-quiet-glints",
+          "title": "Shelf Jar Quiet Glints",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "sprites"],
+          "controls": ["glint-count", "glint-speed", "jar-tint"],
+          "cue": "Small glass jars on a shelf catch the fire's glow and send out faint glints across the room. The glints drift from jar to jar and fade out one by one."
+        },
+        {
+          "id": "slow-pot-hum-waves",
+          "title": "Slow Pot Hum Waves",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["audio", "fields", "distortion"],
+          "controls": ["hum-pitch", "wave-spread", "hum-depth"],
+          "cue": "A low hum comes from the pot, and the air around it bends in slow rippling waves. The waves widen and lose strength as they reach the far walls."
+        },
+        {
+          "id": "cauldron-ember-last-dimming",
+          "title": "Cauldron Ember Last Dimming",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["dim-duration", "ember-warmth", "grey-spread"],
+          "cue": "The last glowing coal under the pot dims from orange to deep red over a long stretch of time. A thin grey skin spreads across it as the light goes out."
+        }
+      ]
+    },
+    {
+      "id": "boil-over-drama",
+      "title": "Boil-Over Drama",
+      "summary": "Dramatic moments when the lid flies off, the brew boils over and the room erupts for a few seconds.",
+      "ideas": [
+        {
+          "id": "lid-flung-across-the-room",
+          "title": "Lid Flung Across the Room",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["fling-distance", "spin-speed", "trail-length"],
+          "cue": "The lid is thrown off the cauldron by a sudden surge and spins across the room. It leaves a streak of soot-dark trail behind it and lands with a heavy ring on the flagstones."
+        },
+        {
+          "id": "boil-over-broth-cascade",
+          "title": "Boil-Over Broth Cascade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles", "displacement"],
+          "controls": ["spill-volume", "hiss-spread", "surge-height"],
+          "cue": "The broth surges over the rim and spills in a thick cascade down the sooty iron. It hisses as it hits the hot coals and sends up a wide cloud of steam."
+        },
+        {
+          "id": "steam-burst-screen-flash",
+          "title": "Steam Burst Screen Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["post", "lighting", "fluids"],
+          "controls": ["flash-strength", "burst-radius", "fade-time"],
+          "cue": "A burst of white steam fills the screen in a single bright flash. The flash fades quickly and leaves the scene in a soft haze that slowly clears."
+        },
+        {
+          "id": "lid-fall-camera-shake",
+          "title": "Lid Fall Camera Shake",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["camera", "time"],
+          "controls": ["shake-amplitude", "shake-length", "recovery-speed"],
+          "cue": "When the lid crashes onto the flagstones, the whole view jolts sharply and rattles for a moment. The shake settles in short steps until the picture is steady again."
+        },
+        {
+          "id": "pot-overflow-black-trickle",
+          "title": "Pot Overflow Black Trickle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "color", "trails"],
+          "controls": ["trickle-count", "spread-speed", "char-tint"],
+          "cue": "After the overflow, thin black trickles run down the outside of the pot and pool on the hearth. The trickles darken as they cool and spread slowly across the stone."
+        },
+        {
+          "id": "emergency-slam-slow-motion",
+          "title": "Emergency Slam Slow Motion",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "motion", "depth"],
+          "controls": ["slow-factor", "slam-force", "dust-puff"],
+          "cue": "The lid slips and slams down in slow motion while a cloud of soot dust puffs up around the rim. The slowed fall lets each dust grain show before the sound catches up with the picture."
+        },
+        {
+          "id": "hot-lid-hiss-spray",
+          "title": "Hot Lid Hiss Spray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "audio"],
+          "controls": ["hiss-density", "fizz-life", "spray-angle"],
+          "cue": "A drop of cold water hits the hot lid and sends up a fan of hissing droplets. Each droplet fizzes for a moment and then dries to a faint white spot on the iron."
+        },
+        {
+          "id": "spill-fire-bloom",
+          "title": "Spill Fire Bloom",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "fluids", "particles"],
+          "controls": ["bloom-size", "flare-speed", "scorch-reach"],
+          "cue": "Broth spilled onto the coals hisses and throws up a sudden bloom of light and steam. The bloom spreads across the hearth, then sinks back as the spilled liquid boils off."
+        }
+      ]
+    }
+  ]
+}

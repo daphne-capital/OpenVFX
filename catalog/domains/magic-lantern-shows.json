@@ -1,0 +1,703 @@
+{
+  "id": "magic-lantern-shows",
+  "title": "Magic lantern shows",
+  "summary": "Victorian and Edwardian magic lantern shows: a brass lantern throws painted glass slides onto a white sheet through drifting smoke, past a silhouetted audience.",
+  "families": [
+    {
+      "id": "brass-lantern-housing",
+      "title": "Brass Lantern Housing",
+      "summary": "The brass body of a magic lantern: its chimney, lime-light jet, condenser lenses and reflector, and the heat and light that leave it.",
+      "ideas": [
+        {
+          "id": "brass-lantern-chimney-glow",
+          "title": "Brass Lantern Chimney Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "particles"],
+          "controls": ["chimney-heat", "flame-flicker", "brass-glint"],
+          "cue": "A small oil flame sits inside a brass lantern chimney and warms the metal until it glows a soft amber along the seams. As the wick is trimmed, the glow steadies and a thin tongue of heat climbs the inside of the glass."
+        },
+        {
+          "id": "lime-light-jet-hiss",
+          "title": "Lime-Light Jet Hiss",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["jet-pressure", "hiss-bloom", "white-core-size"],
+          "cue": "A lime-light jet of gas meets a block of quicklime and throws a hard white point of light that spits tiny sparks. The white core swells, shudders and settles into a steady dazzle that brightens the whole lantern house."
+        },
+        {
+          "id": "condenser-lens-disc-bloom",
+          "title": "Condenser Lens Disc Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["lens-count", "bloom-radius", "rim-fringe"],
+          "cue": "Two condenser lenses gather the lamp's light into a hot disc at the front of a brass tube. A faint rainbow fringe creeps around the rim of the disc and breathes in and out with the flame."
+        },
+        {
+          "id": "crank-shutter-disc-flicker",
+          "title": "Crank Shutter Disc Flicker",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "lighting"],
+          "controls": ["crank-speed", "shutter-blade-count", "flicker-depth"],
+          "cue": "A brass shutter disc spins under a crank and chops the beam into quick pulses that the eye reads as a shimmering glare. When the crank slows, the pulses stretch into visible dark gaps that roll across the screen."
+        },
+        {
+          "id": "reflector-sheen-brass-tarnish",
+          "title": "Reflector Sheen Brass Tarnish",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["reflector-curve", "sheen-angle", "tarnish-amount"],
+          "cue": "A concave brass reflector behind the flame throws a bright sheen back through the lamp house, edged with the dull green of old tarnish. As the reflector is polished, the sheen sharpens and the tarnish lifts away in patches."
+        },
+        {
+          "id": "chimney-draft-flame-lean",
+          "title": "Chimney Draft Flame Lean",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["draft-strength", "flame-lean", "spark-count"],
+          "cue": "A draft through the lantern house leans the flame sideways inside its brass tube, and tiny sparks of carbon ride the warm air up the chimney. Each gust makes the beam quiver for a moment before the flame stands straight again."
+        },
+        {
+          "id": "hood-heat-shimmer-ribbons",
+          "title": "Hood Heat Shimmer Ribbons",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["heat-haze", "hood-height", "shimmer-speed"],
+          "cue": "Warm air rises from the open top of a brass lantern hood and bends the glow above it into wavering ribbons. The shimmer thickens as the lamp burns longer, then sinks back when the hood is lowered."
+        },
+        {
+          "id": "jointed-brass-arm-pivot-sweep",
+          "title": "Jointed Brass Arm Pivot Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "refraction"],
+          "controls": ["arm-swing", "pivot-glint", "lens-tilt"],
+          "cue": "A jointed brass arm swings the lantern lens from one angle to another, and the beam sweeps across the back wall like a slow searchlight. Each stop leaves the round edge of the lens briefly sharp before the swing carries on."
+        }
+      ]
+    },
+    {
+      "id": "painted-glass-slides",
+      "title": "Painted Glass Slides",
+      "summary": "The hand-painted glass slides themselves: their washes, scratches, binding tape, cracks and the dust and bubbles caught between the plates.",
+      "ideas": [
+        {
+          "id": "hand-coloured-glass-slide-tint",
+          "title": "Hand-Coloured Glass Slide Tint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["tint-strength", "wash-depth", "edge-bleed"],
+          "cue": "A painted glass slide carries thin washes of red, blue and gold, and the lamp shows each wash as a glowing layer of colour. As the paint dries, the washes settle and their edges bleed a little into the clear glass."
+        },
+        {
+          "id": "carrier-slide-scratch-hairlines",
+          "title": "Carrier Slide Scratch Hairlines",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["texture", "lighting"],
+          "controls": ["scratch-count", "scratch-glow", "wear-level"],
+          "cue": "A glass slide carried in a wooden frame shows fine scratches that catch the beam as bright hairlines. Over many showings the hairlines multiply, flicker as the frame shifts, and make the painted scene look weathered."
+        },
+        {
+          "id": "slide-binding-tape-mask",
+          "title": "Slide Binding Tape Mask",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "depth"],
+          "controls": ["bind-width", "mask-tint", "edge-shadow"],
+          "cue": "A strip of black binding tape seals the edges of a painted slide between two cover glasses, leaving a clean rectangular window. When the slide is loaded, the dark edges sweep inward to frame the picture and then open out again."
+        },
+        {
+          "id": "cracked-glass-plate-fracture",
+          "title": "Cracked Glass Plate Fracture",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-count", "crack-glint", "fall-speed"],
+          "cue": "A painted glass plate cracks across its middle, and bright lines of light run out from the break through the painted sky. The fragments tilt slightly and the cracks catch the beam in a sharp white flash before the image steadies."
+        },
+        {
+          "id": "chromatic-glass-plate-prism",
+          "title": "Chromatic Glass Plate Prism",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "color"],
+          "controls": ["prism-split", "hue-spread", "plate-tilt"],
+          "cue": "A thick painted glass plate splits the lantern beam into faint red and blue fringes along its painted edges. Tilting the plate slides the fringes across the screen so every painted outline carries a moving halo of colour."
+        },
+        {
+          "id": "slide-glue-bubble-glints",
+          "title": "Slide Glue Bubble Glints",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["bubble-size", "shine-strength", "bubble-count"],
+          "cue": "Tiny air bubbles trapped in the glue of a slide cover glass catch the lamp and show as pale round glints on the painted scene. The glints drift slowly as the slide warms and shrink again as it cools."
+        },
+        {
+          "id": "painted-sky-wash-gradient",
+          "title": "Painted Sky Wash Gradient",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["sky-gradient", "wash-darkness", "horizon-glow"],
+          "cue": "A sky painted on glass shows a wash that deepens from pale gold at the horizon to indigo at the top of the slide. As the lamp dims, the colours shift toward the dark end of the wash and the horizon glow fades last."
+        },
+        {
+          "id": "glass-slide-dust-pinpricks",
+          "title": "Glass Slide Dust Pinpricks",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["speck-density", "speck-glow", "dust-drift"],
+          "cue": "Specks of dust lie on the surface of a painted glass slide and show as dark pinpricks in the lit picture. A faint draft lifts a few of them into the beam, where they flare white for a moment and drift off the frame."
+        }
+      ]
+    },
+    {
+      "id": "smoke-in-the-beam",
+      "title": "Smoke in the Beam",
+      "summary": "Smoke, haze and soot hanging in the lantern beam, lit into threads, columns and cones, and bent by the warmth and draughts of the hall.",
+      "ideas": [
+        {
+          "id": "pipe-smoke-ribbon-beam",
+          "title": "Pipe Smoke Ribbon Beam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "lighting"],
+          "controls": ["smoke-density", "curl-rate", "beam-thickness"],
+          "cue": "Thin curls of pipe smoke rise into a hall's lantern beam and light up as pale threads that twist and merge. The threads thicken as more smoke drifts in and thin to nothing at the edges of the light."
+        },
+        {
+          "id": "incense-smoke-column-spiral",
+          "title": "Incense Smoke Column Spiral",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "lighting"],
+          "controls": ["spiral-tightness", "column-height", "scatter-glow"],
+          "cue": "A stick of incense sends a single grey column up through the lantern beam, and the light scatters off it in a soft milky glow. Near the top the column breaks into spirals that tighten and then open into a fan."
+        },
+        {
+          "id": "stage-haze-beam-fan",
+          "title": "Stage Haze Beam Fan",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["scattering", "fields"],
+          "controls": ["haze-density", "fan-width", "gust-response"],
+          "cue": "A haze machine fills the lantern beam with a thin fog that turns the light into a solid cone. When a door opens somewhere in the hall, the cone bends and fans out toward the draught."
+        },
+        {
+          "id": "smoke-puff-through-shutter-gap",
+          "title": "Smoke Puff Through Shutter Gap",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "scattering"],
+          "controls": ["puff-volume", "puff-speed", "shutter-gap"],
+          "cue": "A puff of smoke is pushed through a narrow gap beside the lantern and into the beam, where it blooms into a rounded cloud. The cloud rolls forward along the light and thins out before it reaches the sheet."
+        },
+        {
+          "id": "lamp-soot-haze-flecks",
+          "title": "Lamp Soot Haze Flecks",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "color"],
+          "controls": ["soot-rate", "haze-grey", "ember-glow"],
+          "cue": "Soot from a smoking oil lamp drifts through the beam as dark grey flecks that cast streaks across the light. Where the flecks gather, the beam dims to a soft grey and clears again as the soot settles."
+        },
+        {
+          "id": "smoke-cone-dissipation-bands",
+          "title": "Smoke Cone Dissipation Bands",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "time"],
+          "controls": ["dissipation-rate", "cone-taper", "clear-delay"],
+          "cue": "A dense smoke cone in the beam holds its shape for a few seconds, then loses its edges and thins into the air. The beam regains its full brightness one band at a time, from the lamp outward."
+        },
+        {
+          "id": "spectral-mist-column-faces",
+          "title": "Spectral Mist Column Faces",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "distortion"],
+          "controls": ["mist-twist", "column-count", "wisp-length"],
+          "cue": "A pale mist rises in long columns from a dark moor and curls into the shape of thin faces that stare into a lantern beam. Each column lengthens and twists slowly, then folds back into the mist."
+        },
+        {
+          "id": "beam-smoke-warm-room-eddy",
+          "title": "Beam Smoke Warm Room Eddy",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "noise"],
+          "controls": ["eddy-scale", "flow-speed", "haze-tint"],
+          "cue": "Slow eddies in a warm room stir the smoke inside a lantern beam and push it into looping whorls. The whorls drift toward the audience and fold into a grey haze that tints the light a little cooler."
+        }
+      ]
+    },
+    {
+      "id": "dissolving-views",
+      "title": "Dissolving Views",
+      "summary": "Two lantern pictures fading through each other on a white sheet, with the glow, warp, ripple and drift of the change between them.",
+      "ideas": [
+        {
+          "id": "dissolving-view-crossfade-veil",
+          "title": "Dissolving View Crossfade Veil",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "color"],
+          "controls": ["fade-duration", "overlap-width", "veil-tint"],
+          "cue": "One painted picture fades out on a white sheet while the next fades in over it, so for a moment both show as a ghostly pair. The overlap brightens into a veil, and the old picture disappears behind the edges of the new one."
+        },
+        {
+          "id": "sheet-sun-dissolve-glow",
+          "title": "Sheet Sun Dissolve Glow",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "compositing"],
+          "controls": ["dissolve-speed", "glow-peak", "sheet-brightness"],
+          "cue": "A pair of lanterns swap pictures on a white sheet, and the light between them swells into a soft sun glow at the centre. The glow peaks just as the first picture goes dark, then settles into the second picture as its colour returns."
+        },
+        {
+          "id": "abbey-tower-dissolve-morph",
+          "title": "Abbey Tower Dissolve Morph",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["compositing", "displacement"],
+          "controls": ["warp-amount", "morph-depth", "abbey-crumble"],
+          "cue": "A painted abbey on the sheet slowly bends into a moonlit tower as the two slides dissolve through each other. The stone edges wobble and warp in the middle of the change, then pull straight in the new picture."
+        },
+        {
+          "id": "sheet-ripple-dissolve-rings",
+          "title": "Sheet Ripple Dissolve Rings",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["distortion", "animation"],
+          "controls": ["ripple-spacing", "ripple-decay", "dissolve-hold"],
+          "cue": "A white sheet is touched from behind and rings of ripple wash across the painted picture as it dissolves. The rings spread outward and fade, and the new picture appears in the wake of the last ring."
+        },
+        {
+          "id": "painted-skeleton-bone-vanish",
+          "title": "Painted Skeleton Bone Vanish",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "fracture"],
+          "controls": ["bone-count", "fade-order", "vanish-speed"],
+          "cue": "A painted skeleton on the sheet loses its bones one by one while the next picture starts to take shape behind it. Each bone dissolves in turn from the fingertips inward until only the new picture's frame remains."
+        },
+        {
+          "id": "scrim-cloth-dissolve-opacity",
+          "title": "Scrim Cloth Dissolve Opacity",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["compositing", "depth"],
+          "controls": ["scrim-opacity", "drift-rate", "fade-floor"],
+          "cue": "A thin cloth scrim hangs in front of the sheet and holds one picture faintly for a long time while the next one slowly grows through it. The scrim's edges drift in the air and the faint picture wavers as it fades."
+        },
+        {
+          "id": "heliotrope-petal-bloom-dissolve",
+          "title": "Heliotrope Petal Bloom Dissolve",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "color"],
+          "controls": ["petal-count", "bloom-speed", "stem-fade"],
+          "cue": "A painted heliotrope on the sheet opens its petals as the lantern dissolves to a second slide of a sunlit garden. Each petal shifts from violet to pale blue as the new garden fills the space around it."
+        },
+        {
+          "id": "painted-stairway-sinking-dissolve",
+          "title": "Painted Stairway Sinking Dissolve",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "depth"],
+          "controls": ["stair-count", "descent-rate", "vanish-depth"],
+          "cue": "A painted stairway on the sheet seems to sink as its steps fade one by one into the white. The steps near the bottom vanish first, and the next picture rises up through the gaps left behind."
+        }
+      ]
+    },
+    {
+      "id": "audience-silhouettes",
+      "title": "Audience Silhouettes",
+      "summary": "The dark shapes of the audience caught in the beam: heads, hats, fans, glasses and the people who move through the light.",
+      "ideas": [
+        {
+          "id": "hall-audience-head-silhouettes",
+          "title": "Hall Audience Head Silhouettes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["row-count", "head-sharpness", "shadow-depth"],
+          "cue": "Rows of audience heads show as dark silhouettes against the bright sheet, each with a fine rim of light along the top. The rows sharpen as the lantern brightens and soften into one dark mass when the light falls."
+        },
+        {
+          "id": "child-bench-fidget-shadow",
+          "title": "Child Bench Fidget Shadow",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "shadows"],
+          "controls": ["fidget-rate", "lean-amount", "shadow-softness"],
+          "cue": "A child on a front bench shifts and wiggles, and the beam throws a shadow of the child onto the sheet that stretches and jerks. Each movement throws the shadow a little larger across the painted scene."
+        },
+        {
+          "id": "hat-brim-shadow-wedge",
+          "title": "Hat Brim Shadow Wedge",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["brim-width", "tilt-angle", "sheet-dimming"],
+          "cue": "A man's hat brim tilts across the lantern beam and casts a crisp curved shadow over the lower half of the sheet. The shadow hardens when the hat is level and softens into a grey wedge when the head leans."
+        },
+        {
+          "id": "folding-fan-shadow-flutter",
+          "title": "Folding Fan Shadow Flutter",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["fan-speed", "fan-count", "flutter-depth"],
+          "cue": "Folding fans open and close in the audience, and their dark shapes flutter across the sheet like moths around a lamp. Each fan flicks at its own rate, and the flutters fade once the fan is folded shut."
+        },
+        {
+          "id": "lantern-hall-opera-glass-glint",
+          "title": "Lantern Hall Opera Glass Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["reflection", "lighting"],
+          "controls": ["glint-size", "flash-count", "glass-tilt"],
+          "cue": "A pair of opera glasses lifts in the dark stalls and flashes a bright glint back into the beam. The glint jumps once across the sheet and dies as the glasses are lowered."
+        },
+        {
+          "id": "projectionist-hand-sheet-shadow",
+          "title": "Projectionist Hand Sheet Shadow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "masking"],
+          "controls": ["shadow-length", "edge-blur", "hand-tremor"],
+          "cue": "The operator's hand reaches into the beam and casts a dark shape at the edge of the sheet, shaking slightly as it changes the slide. The shape sharpens when the hand is still and flickers when the arm moves."
+        },
+        {
+          "id": "latecomer-aisle-walk-shadow",
+          "title": "Latecomer Aisle Walk Shadow",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["shadows", "motion"],
+          "controls": ["walk-speed", "silhouette-height", "slide-passing"],
+          "cue": "A latecomer walks down the aisle and passes through the beam, a tall silhouette sliding across the sheet and over the painted picture. The shadow lengthens as the walker nears the lamp and shrinks again on the far side."
+        },
+        {
+          "id": "hushed-crowd-breath-curls",
+          "title": "Hushed Crowd Breath Curls",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "scattering"],
+          "controls": ["breath-count", "haze-warmth", "hush-level"],
+          "cue": "Warm breath from a packed hall rises into the cool edge of the lantern beam and shows as faint white curls. The curls drift up together in slow waves, then thin out and cool into the dark rows."
+        }
+      ]
+    },
+    {
+      "id": "lanternist-patter",
+      "title": "Lanternist and Patter",
+      "summary": "The lanternist at the booth: changing slides, reading the patter, pointing with a stick, ringing the cue bell and keeping the lamp fed.",
+      "ideas": [
+        {
+          "id": "lanternist-glass-slide-swap",
+          "title": "Lanternist Glass Slide Swap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "animation"],
+          "controls": ["swap-speed", "carrier-slide", "hand-steadiness"],
+          "cue": "A lanternist's gloved hand slides a new glass slide into the carrier and the picture on the sheet cuts over in a quick blink. A brief dark gap opens between the two pictures before the new scene settles."
+        },
+        {
+          "id": "patter-caption-scroll-lines",
+          "title": "Patter Caption Scroll Lines",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "time"],
+          "controls": ["caption-speed", "caption-count", "caption-hold"],
+          "cue": "A printed patter caption rolls onto the sheet in a flowing hand, one line at a time, to explain the picture about to appear. Each line holds for a moment and then fades as the next line writes itself beneath it."
+        },
+        {
+          "id": "lecturer-pointer-light-trail",
+          "title": "Lecturer Pointer Light Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "motion"],
+          "controls": ["pointer-trail", "pointer-speed", "trail-fade"],
+          "cue": "A lecturer's pointer sweeps across the painted sheet and leaves a faint trail of light where it has passed. The trail fades slowly behind the tip so the audience can follow the point of the story."
+        },
+        {
+          "id": "showman-handbell-flash-strokes",
+          "title": "Showman Handbell Flash Strokes",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "audio"],
+          "controls": ["bell-count", "flash-strength", "bell-pitch"],
+          "cue": "A brass handbell rings beside the lantern, and a brief white flash lights the sheet in time with each stroke. The flash fades as the ringing dies down, and a faint shimmer stays on the next picture."
+        },
+        {
+          "id": "narrator-whisper-light-rings",
+          "title": "Narrator Whisper Light Rings",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "ribbons"],
+          "controls": ["whisper-volume", "ring-count", "ring-fade"],
+          "cue": "A low narrator's whisper from the lantern booth sends faint rings of light spreading across the sheet in step with each word. Each ring grows wider and dimmer until it blends into the dark hall."
+        },
+        {
+          "id": "lanternist-glove-chalk-glints",
+          "title": "Lanternist Glove Chalk Glints",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["dust-count", "glove-glow", "dust-fall"],
+          "cue": "Chalk dust from a lanternist's glove drifts down through the beam and catches the light as tiny white glints. The glints fall slowly past the lamp and vanish into the dark floor."
+        },
+        {
+          "id": "booth-keeper-oil-refill-flame",
+          "title": "Booth Keeper Oil Refill Flame",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "fluids"],
+          "controls": ["oil-level", "refill-glow", "flame-dip"],
+          "cue": "The booth keeper tops up the oil in the lamp, and the flame dips and then swells brighter as fresh fuel reaches the wick. A thin skin of oil glints on the brass for a few seconds before the light steadies."
+        },
+        {
+          "id": "interval-bell-pulse-dimming",
+          "title": "Interval Bell Pulse Dimming",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["pulse-interval", "pulse-depth", "pulse-count"],
+          "cue": "Between acts the lamp pulses at a slow, patient beat and the sheet dims and brightens in regular steps. Each pulse is a little softer than the last, until the rhythm dies and the hall is left in a steady glow."
+        }
+      ]
+    },
+    {
+      "id": "phantasmagoria-spirits",
+      "title": "Phantasmagoria Spirits",
+      "summary": "Ghosts and spectres of the phantasmagoria: figures that glide, retreat, flicker and unveil on the sheet, drawn from lanterns on moving carriages.",
+      "ideas": [
+        {
+          "id": "phantasmagoria-skull-approach",
+          "title": "Phantasmagoria Skull Approach",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "depth"],
+          "controls": ["approach-speed", "skull-size", "fade-ahead"],
+          "cue": "A glowing skull on a movable lantern carriage glides toward the audience, growing larger as it passes through the smoke. The carriage stops close to the sheet and the skull's eye sockets flare before it dims back into the dark."
+        },
+        {
+          "id": "ghost-carriage-wheel-shadow",
+          "title": "Ghost Carriage Wheel Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["shadows", "motion"],
+          "controls": ["wheel-speed", "carriage-length", "shadow-sharp"],
+          "cue": "A ghostly figure on a rolling carriage is wheeled back and forth behind the sheet. Its shadow stretches and shrinks as the carriage passes the lamp, and the figure fades when it reaches the far edge."
+        },
+        {
+          "id": "ghost-veil-figure-walk",
+          "title": "Ghost Veil Figure Walk",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "distortion"],
+          "controls": ["veil-length", "sway-depth", "figure-height"],
+          "cue": "A pale veil hangs from a ghostly figure on the sheet, and its hem floats and sways as if in a breeze. The figure walks in slow loops, and the veil lags behind each step before catching up."
+        },
+        {
+          "id": "spectral-hall-retreat-haze",
+          "title": "Spectral Hall Retreat Haze",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["depth", "motion"],
+          "controls": ["retreat-distance", "spectre-count", "fog-depth"],
+          "cue": "A row of spectres in a painted hall grows smaller and fainter as the carriage is wheeled away from the audience. The hall recedes into misty depth, and the spectres flicker briefly as they drop out of sight."
+        },
+        {
+          "id": "phantasmagoria-floating-head-flicker",
+          "title": "Phantasmagoria Floating Head Flicker",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["flicker-rate", "head-count", "reappear-delay"],
+          "cue": "A floating head hovers on the sheet, flickers out for a split second and reappears a little to the left. The flicker repeats at an uneven rate, and each reappearance leaves a faint double of the head behind."
+        },
+        {
+          "id": "phantom-gauze-drape-waves",
+          "title": "Phantom Gauze Drape Waves",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "texture"],
+          "controls": ["gauze-ripple", "drape-weight", "phantom-tint"],
+          "cue": "A gauze drape hangs over a phantom figure on the sheet, and ripples pass through it as if a breath had stirred the cloth. The waves run down the figure's outline and settle into still folds."
+        },
+        {
+          "id": "angled-pane-reflected-spirit",
+          "title": "Angled Pane Reflected Spirit",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["refraction", "depth"],
+          "controls": ["glass-angle", "reveal-depth", "hidden-stage-dark"],
+          "cue": "A pane of angled glass hides the stage floor, and a figure reflected in it appears to stand in the empty room behind the actors. As the glass tilts, the figure slides away and the room seems to shrink into a dim distance."
+        },
+        {
+          "id": "spectral-shroud-lifting-unveil",
+          "title": "Spectral Shroud Lifting Unveil",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["masking", "displacement"],
+          "controls": ["shroud-lift", "unveil-speed", "hem-width"],
+          "cue": "A white shroud covering a spectral figure is lifted from the floor upward, and the figure appears one fold of cloth at a time. The hem catches the lamp as it rises, then the figure stands in full light for a moment before it fades."
+        }
+      ]
+    },
+    {
+      "id": "fairground-tent-interval",
+      "title": "Fairground Tent Interval",
+      "summary": "The travelling show tent and its ground: rain on the canvas, lanterns along the showground path, sawdust, curtains, the lamp trimmed for the interval and the packing up.",
+      "ideas": [
+        {
+          "id": "canvas-tent-rain-drumming",
+          "title": "Canvas Tent Rain Drumming",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "audio"],
+          "controls": ["drum-rate", "drop-count", "tent-glow"],
+          "cue": "Rain drums on the canvas roof of a travelling show tent while the lantern glows warm inside. Each drop leaves a tiny ring of light on the canvas, and the rings fade before the next one arrives."
+        },
+        {
+          "id": "showground-dusk-lantern-line",
+          "title": "Showground Dusk Lantern Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["line-length", "lantern-spacing", "dusk-depth"],
+          "cue": "Strings of paper lanterns and oil lamps light the path up to a travelling show tent as the sun goes down over the fairground. The line of lights grows brighter as the sky darkens, and the far lanterns dim last."
+        },
+        {
+          "id": "sawdust-floor-glitter-haze",
+          "title": "Sawdust Floor Glitter Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["dust-count", "floor-glint", "haze-drift"],
+          "cue": "Sawdust hangs in the warm air of the tent and catches the lamp's light as drifting specks of gold. The specks settle onto the floor, where they glint faintly until a foot kicks them up again."
+        },
+        {
+          "id": "tent-pole-shadow-sweep",
+          "title": "Tent Pole Shadow Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "time"],
+          "controls": ["sweep-speed", "pole-count", "shadow-soft"],
+          "cue": "The poles of a tent throw long shadows across the lit canvas as the lamp swings in its gimbal. The shadows swing slowly from one side of the tent to the other and back again."
+        },
+        {
+          "id": "interval-lamp-trim-dim",
+          "title": "Interval Lamp Trim Dim",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["dim-level", "trim-speed", "warm-tint"],
+          "cue": "When the interval begins, the lamp is trimmed and the tent slowly dims to a low amber glow. The shadows lengthen as the light falls, and the warmth lingers on the canvas after the flame is turned down."
+        },
+        {
+          "id": "carnival-ground-fog-halos",
+          "title": "Carnival Ground Fog Halos",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "scattering"],
+          "controls": ["fog-density", "fog-drift", "lantern-halo"],
+          "cue": "Evening fog rolls in over the carnival ground, and each lantern grows a soft halo that merges with its neighbours. A gust thins the fog into patches that reveal the dark ground between the lights."
+        },
+        {
+          "id": "velvet-curtain-pleat-stripes",
+          "title": "Velvet Curtain Pleat Stripes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "motion"],
+          "controls": ["pleat-count", "curtain-sway", "pleat-depth"],
+          "cue": "A heavy velvet curtain is drawn back and its folds throw deep stripes of shadow across the lit sheet. Each pleat falls into darkness as the curtain passes, and the light leaks out between them."
+        },
+        {
+          "id": "closing-night-lantern-packdown",
+          "title": "Closing Night Lantern Packdown",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "motion"],
+          "controls": ["pack-speed", "lamp-count", "glow-fade"],
+          "cue": "After the last show, the lanterns are unhooked and packed into wooden crates one by one, each going dark as it leaves the tent. The last lamp burns down to a single amber point and goes out at the tent flap."
+        }
+      ]
+    }
+  ]
+}

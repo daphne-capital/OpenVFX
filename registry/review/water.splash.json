@@ -1,0 +1,15 @@
+{
+  "id": "water.splash",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/splash.ts": "3617e41c6e44ebc08d93d3188204532f103bb0ecda87fe2e260fca2ef055b45e",
+    "shapes/splash.ts": "24783b274e3b1ef0243795e2bc0bf37aa1d6fdc268c834563d5532273469662e"
+  },
+  "sheet": "b04e78a1c2d4e90b8e67c8e77a8538391c0ef87f8c0091c09b7742ef85cef898",
+  "at": "2026-12-14T22:28:25.817Z",
+  "history": []
+}

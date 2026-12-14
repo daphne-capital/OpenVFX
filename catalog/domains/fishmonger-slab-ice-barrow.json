@@ -1,0 +1,703 @@
+{
+  "id": "fishmonger-slab-ice-barrow",
+  "title": "Gaslit Fish Market Slab Ice and Barrow",
+  "summary": "A gaslit nineteenth-century city fish market, shown through mantle lamps, crushed ice on slabs, silver fish trays, lamplit barrows, cold steam and wet stone.",
+  "families": [
+    {
+      "id": "gaslit-mantle-stalls",
+      "title": "Gaslit Mantles Over the Stalls",
+      "summary": "Gas mantles hang above the counters, breathing, hissing and throwing warm pools onto the slabs and the hooks.",
+      "ideas": [
+        {
+          "id": "gaslit-mantle-breath-stall",
+          "title": "Gaslit Mantle Breath Stall",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "noise"],
+          "controls": ["mantle-flicker", "glow-warmth", "hiss-level"],
+          "cue": "A gas mantle above a fish stall swells and sinks in a slow uneven breath as the line pressure wavers. Its warm light pulses across the scale pans and the wet ice beneath them, then settles into an even glow."
+        },
+        {
+          "id": "gaslit-eel-hook-lamp-sway",
+          "title": "Gaslit Eel Hook Lamp Sway",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "motion"],
+          "controls": ["sway-arc", "shadow-length", "lamp-count"],
+          "cue": "A row of brass lamps hangs from iron hooks above the eel stall, and a light breeze swings each one a little out of step. Their shadows slide back and forth over the hanging wares and the eel bins, keeping time with the swinging lamps."
+        },
+        {
+          "id": "gaslit-turbot-tile-reflection",
+          "title": "Gaslit Turbot Tile Reflection",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sheen-strength", "reflection-blur"],
+          "cue": "Lamplight from the stall fronts lies flat on a row of glazed tiles, turning the glaze into a shallow mirror. The reflections waver with each passing cart and stay bright until the first customer steps through them."
+        },
+        {
+          "id": "gaslit-lantern-moth-ring-market",
+          "title": "Gaslit Lantern Moth Ring Market",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["moth-count", "ring-radius"],
+          "cue": "Night moths gather in loose rings around the market lanterns, and their wings catch the gaslight in brief flickers. Each ring tightens around its lamp and then breaks apart when a gust sweeps down the aisle."
+        },
+        {
+          "id": "gaslit-shutter-bar-stripes",
+          "title": "Gaslit Shutter Bar Stripes",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "masking"],
+          "controls": ["stripe-width", "shutter-speed"],
+          "cue": "Iron shutters rattle down one by one over the fish stalls, and the gaslight is cut into narrowing stripes across the cobbles. Each stripe thins to a line and vanishes as the last shutter meets the sill."
+        },
+        {
+          "id": "gaslit-gas-pipe-hiss-plume",
+          "title": "Gaslit Gas Pipe Hiss Plume",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "noise"],
+          "controls": ["hiss-plume", "pipe-pressure"],
+          "cue": "A cracked gas pipe under a stall counter lets out a faint hiss, and a thin plume of pale fizz curls up into the lamplight. When someone tightens the valve, the plume shrinks to a bead and the flame settles back to steady yellow."
+        },
+        {
+          "id": "gaslit-wrought-iron-hook-glow",
+          "title": "Gaslit Wrought Iron Hook Glow",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["hook-count", "glow-spread"],
+          "cue": "A wrought-iron frame above the market arch lights its hooks one at a time, and each hook catches a small warm glow. The glows run from the far end toward the fishmonger's stall and fade out as the last hook lights."
+        },
+        {
+          "id": "gaslit-arch-wick-trim-flare",
+          "title": "Gaslit Arch Wick Trim Flare",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["flare-height", "spark-count", "settle-time"],
+          "cue": "A lamplighter's pole touches the wick of an arch lamp and the flame jumps up in a bright cup of light. The flame settles into a steady warm disc as the pole is withdrawn and a few sparks drift toward the awning."
+        }
+      ]
+    },
+    {
+      "id": "crushed-ice-slab-bed",
+      "title": "Crushed Ice on the Slabs",
+      "summary": "Crushed ice spread over marble and slate slabs settles, slides and melts beneath the day's catch.",
+      "ideas": [
+        {
+          "id": "slab-ice-crush-settle",
+          "title": "Slab Ice Crush Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["crush-count", "settle-depth"],
+          "cue": "A scoop drops a heap of crushed ice onto a grey marble slab, and the chips spread in a loose crunchy drift. Each chip settles into the hollow left by its neighbour until the bed lies flat and glitters."
+        },
+        {
+          "id": "marble-slab-frost-fur",
+          "title": "Marble Slab Frost Fur",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["frost-density", "frost-sheen"],
+          "cue": "A fine white fur of frost creeps across the crushed ice and leaves pale fern shapes on the marble underneath. The fur thickens slowly and then shines as the lamplight catches each spike."
+        },
+        {
+          "id": "slate-slab-meltline-trickle",
+          "title": "Slate Slab Meltline Trickle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction"],
+          "controls": ["melt-rate", "trickle-count"],
+          "cue": "Meltwater finds a path along the edge of the slate slab and forms thin trickles that run toward the gutter. Each trickle bends the light beneath it into a wobbling silver line."
+        },
+        {
+          "id": "barrow-scoop-ice-trail",
+          "title": "Barrow Scoop Ice Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "particles"],
+          "controls": ["scoop-arc", "trail-length"],
+          "cue": "A scoop drags a curved trail of chips across the ice bed and leaves a pale furrow behind it. The chips slide and tumble into the furrow until the groove fills and the surface lies smooth again."
+        },
+        {
+          "id": "tilted-ice-slab-chip-slide",
+          "title": "Tilted Ice Slab Chip Slide",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "shadows"],
+          "controls": ["tilt-angle", "slide-speed"],
+          "cue": "The ice slab slowly tilts on its iron legs and chips slide down toward the low corner in a glittering stream. The stream pauses at the lip and then tips over the edge in small clinking bursts."
+        },
+        {
+          "id": "clear-ice-pillar-rim-glow",
+          "title": "Clear Ice Pillar Rim Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["rim-glow", "pillar-count"],
+          "cue": "A block of clear ice standing beside the slab throws bent gaslight across the crushed bed in pale rings. The rings shift as the block sweats and fade whenever a drop breaks free."
+        },
+        {
+          "id": "gaslit-ice-heap-sparkle-count",
+          "title": "Gaslit Ice Heap Sparkle Count",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["sparkle-rate", "heap-height"],
+          "cue": "When a lamp flame flickers, the crushed ice heap throws a burst of small sparkles that rise and fall across the slab. The sparkles thin out as the flame steadies, leaving the heap quiet and bright."
+        },
+        {
+          "id": "ice-bed-drain-groove-fracture",
+          "title": "Ice Bed Drain Groove Fracture",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "fluids"],
+          "controls": ["crack-count", "drain-flow"],
+          "cue": "A hairline crack opens across the frozen bed as the slab warps in the cold, and meltwater seeps into it. The crack slowly widens into a shallow channel that carries the water to the drain."
+        }
+      ]
+    },
+    {
+      "id": "silver-scale-trays",
+      "title": "Silver Scales on the Trays",
+      "summary": "Fish laid in rows on wooden trays, their scales catching the gaslight in shimmering bands and ribbons.",
+      "ideas": [
+        {
+          "id": "herring-scale-row-shimmer",
+          "title": "Herring Scale Row Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["scale-shine", "row-count"],
+          "cue": "A row of herring on a wooden tray shows silver flanks that catch the gaslight in rippling bands. The bands drift along the row as the lamp flame breathes, and each fish sparkles in turn."
+        },
+        {
+          "id": "mackerel-banded-scale-ribbon",
+          "title": "Mackerel Banded Scale Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["band-count", "ribbon-width"],
+          "cue": "Mackerel lie in a fan on the tray, and their dark green bands show as wavy ribbons under the gaslight. The ribbons slide slowly from head to tail and then start over again."
+        },
+        {
+          "id": "sardine-tin-tray-glitter-drop",
+          "title": "Sardine Tin Tray Glitter Drop",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["glitter-count", "drop-speed"],
+          "cue": "A tray of sardines is tipped and a cloud of tiny scales lifts off in a glitter that drifts down through the lamplight. The scales settle onto the stones like scattered coins and stop shining."
+        },
+        {
+          "id": "perch-gilded-fin-fan",
+          "title": "Perch Gilded Fin Fan",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "color"],
+          "controls": ["fin-spread", "gold-tint"],
+          "cue": "A perch with spread fins lies on the tray, and its fins show a fan of gold-tinged rays. The gold deepens slowly as the lamp warms and pales again when a cold draught passes."
+        },
+        {
+          "id": "eel-coil-silver-spiral-sheen",
+          "title": "Eel Coil Silver Spiral Sheen",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["coil-tightness", "sheen-speed"],
+          "cue": "A coiled eel on a bed of ice shows a spiral of silver sheen that rolls along its body. The spiral tightens into a bright ring and loosens again, like a slow pulse under glass."
+        },
+        {
+          "id": "pike-glass-eye-lamp-spark",
+          "title": "Pike Glass Eye Lamp Spark",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows"],
+          "controls": ["eye-glint", "spark-size"],
+          "cue": "A pike's glassy eye catches a single lamp spark and sends a pinprick of light across the tray. The spark sharpens when a cart rolls past and dims again as the cart moves off."
+        },
+        {
+          "id": "flounder-pale-belly-flip-flash",
+          "title": "Flounder Pale Belly Flip Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "lighting"],
+          "controls": ["flip-speed", "flash-count"],
+          "cue": "A flatfish is turned over on the tray and its pale underside flashes in the lamplight. The flash runs down the row as each neighbouring fish catches the same gleam in turn."
+        },
+        {
+          "id": "anchovy-silver-thread-weave",
+          "title": "Anchovy Silver Thread Weave",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["thread-count", "weave-tightness"],
+          "cue": "Anchovies lie in tight silver threads across the tray, and the light runs along them in a woven pattern. The pattern loosens to a sparse line and then closes up again like a shuttle passing through cloth."
+        }
+      ]
+    },
+    {
+      "id": "lamplit-barrow-runs",
+      "title": "Lamplit Barrow Runs",
+      "summary": "Two-wheeled barrows and handcarts carry ice, crates and fish along the lamplit lanes of the market.",
+      "ideas": [
+        {
+          "id": "barrow-lamp-hook-swing",
+          "title": "Barrow Lamp Hook Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "motion"],
+          "controls": ["swing-arc", "lamp-brightness"],
+          "cue": "A lantern hangs from the handle of a barrow and swings with each push across the cobbles. Its light sweeps across the wet stones and the crates in a long slow arc."
+        },
+        {
+          "id": "barrow-wheel-spoke-blur",
+          "title": "Barrow Wheel Spoke Blur",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "lighting"],
+          "controls": ["spin-speed", "spoke-count"],
+          "cue": "The iron-rimmed wheel of a barrow turns in the lamplight, and its spokes blur into a grey disc. The blur sharpens back into separate spokes as the barrow slows at the stall."
+        },
+        {
+          "id": "barrow-ice-load-wobble-shadow",
+          "title": "Barrow Ice Load Wobble Shadow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["shadows", "displacement"],
+          "controls": ["load-weight", "wobble-amount"],
+          "cue": "A barrow loaded with a mound of crushed ice tips slightly as its wheel meets a cobble. The shadow of the load wobbles across the lane and settles back as the barrow levels out."
+        },
+        {
+          "id": "barrow-ramp-glide-trail",
+          "title": "Barrow Ramp Glide Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "motion"],
+          "controls": ["trail-length", "glide-speed"],
+          "cue": "A barrow rolls down the ramp to the fish cellar and leaves a faint dusty trail behind its wheel. The trail fades quickly as the barrow reaches the level boards."
+        },
+        {
+          "id": "barrow-tarpaulin-drip-ribbon",
+          "title": "Barrow Tarpaulin Drip Ribbon",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "fluids"],
+          "controls": ["drip-rate", "ribbon-length"],
+          "cue": "Meltwater drips from the edge of a barrow's tarpaulin and forms a ribbon of silver beads that falls to the cobbles. The beads sparkle under the lamplight and splash into a short wet fan."
+        },
+        {
+          "id": "pushcart-lantern-night-lane",
+          "title": "Pushcart Lantern Night Lane",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["lane-length", "lantern-spacing"],
+          "cue": "A pushcart with a single lantern rolls down a long market lane lined with stalls. Each stall it passes brightens for a moment and fades again as the cart moves on."
+        },
+        {
+          "id": "barrow-tipping-crate-dust-plume",
+          "title": "Barrow Tipping Crate Dust Plume",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["dust-count", "tip-angle"],
+          "cue": "A crate slides off a tilting barrow and raises a small plume of sawdust that hangs in the lamplight. The plume drifts down slowly and settles on the crate lid."
+        },
+        {
+          "id": "handcart-gaslit-turn-shadow",
+          "title": "Handcart Gaslit Turn Shadow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "lighting"],
+          "controls": ["turn-radius", "shadow-sharpness"],
+          "cue": "A handcart turns sharply at the corner, and its shadow swings wide across the wall of the arcade. The shadow shortens and straightens when the cart runs back into the straight lane."
+        }
+      ]
+    },
+    {
+      "id": "cold-steam-at-dawn",
+      "title": "Cold Steam at Dawn",
+      "summary": "Cold vapour rises from the ice, the wet stone and the cistern water as the market wakes.",
+      "ideas": [
+        {
+          "id": "ice-bed-cold-steam-column",
+          "title": "Ice Bed Cold Steam Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting"],
+          "controls": ["steam-height", "steam-density"],
+          "cue": "Cold vapour rises in a thin column from the crushed ice bed and bends around the lamp posts. The column thickens as the ice cools the air and thins when the sun reaches the market roof."
+        },
+        {
+          "id": "cistern-steam-vapour-veil",
+          "title": "Cistern Steam Vapour Veil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["volumes", "noise"],
+          "controls": ["veil-opacity", "drift-speed"],
+          "cue": "A veil of pale steam drifts over the cistern in the middle of the market and hides the far stalls. The veil stirs in slow waves and pulls apart as a cart rolls through it."
+        },
+        {
+          "id": "gaslit-breath-steam-puff",
+          "title": "Gaslit Breath Steam Puff",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["puff-count", "rise-speed"],
+          "cue": "A porter breathes out in the cold and a puff of white vapour hangs in the lamplight. The puff rises and thins until it dissolves into the grey air above the stalls."
+        },
+        {
+          "id": "wet-stone-cold-fog-rise",
+          "title": "Wet Stone Cold Fog Rise",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "depth"],
+          "controls": ["fog-height", "rise-rate"],
+          "cue": "Fog lifts from the wet flagstones as the first warmth comes into the street. The fog climbs over the step edges and thins into a faint haze around the lamp globes."
+        },
+        {
+          "id": "frost-breath-lamp-halo-steam",
+          "title": "Frost Breath Lamp Halo Steam",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "volumes"],
+          "controls": ["halo-radius", "steam-curl"],
+          "cue": "Steam curls around a gas lamp and breaks the light into a soft pale halo. The halo swells and contracts as the steam curls in and out of the glass."
+        },
+        {
+          "id": "pump-handle-water-steam-jet",
+          "title": "Pump Handle Water Steam Jet",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids"],
+          "controls": ["jet-pressure", "steam-puff"],
+          "cue": "A pump handle is pulled and a jet of cold water hits the stone, sending a burst of vapour up into the air. The vapour clears as the jet slows and the stone darkens beneath it."
+        },
+        {
+          "id": "dawn-steam-shaft-between-awnings",
+          "title": "Dawn Steam Shaft Between Awnings",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["volumes", "masking"],
+          "controls": ["shaft-width", "dust-shimmer"],
+          "cue": "A thin shaft of pale dawn light cuts through the steam between two canvas awnings. Dust motes glitter in the shaft as the steam shifts, and the shaft fades when the sun clears the roofline."
+        },
+        {
+          "id": "ice-cellar-breath-mist-drift",
+          "title": "Ice Cellar Breath Mist Drift",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "noise"],
+          "controls": ["mist-density", "drift-direction"],
+          "cue": "Cold mist seeps up from the cellar grate beside the fish stalls and drifts out onto the cobbles. The mist thins as it reaches the warmer air above and forms a loose low curtain."
+        }
+      ]
+    },
+    {
+      "id": "wet-cobble-reflections",
+      "title": "Wet Cobble Reflections",
+      "summary": "Lamplight and stalls mirrored in wet stone, puddles, gutters and the tile glaze of the lanes.",
+      "ideas": [
+        {
+          "id": "cobble-puddle-lamp-mirror",
+          "title": "Cobble Puddle Lamp Mirror",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["ripple-strength", "mirror-depth"],
+          "cue": "A gas lamp is mirrored in a puddle between two cobbles, and the reflection stretches down into the stone. Raindrops land in the puddle and break the mirror into rippling rings."
+        },
+        {
+          "id": "gutter-water-silver-glint-line",
+          "title": "Gutter Water Silver Glint Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["glint-spacing", "flow-speed"],
+          "cue": "Meltwater runs down the gutter beside the stalls and carries silver glints along its surface. The glints bunch together at the drain and spread out again as the water picks up speed."
+        },
+        {
+          "id": "gaslit-pavement-sheen-stripe",
+          "title": "Gaslit Pavement Sheen Stripe",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["sheen-width", "stripe-count"],
+          "cue": "Wet paving stones take on a striped sheen where the lamplight lies across them. The stripes shift as a boot steps across and settle back into their rows."
+        },
+        {
+          "id": "glazed-tile-slab-reflection-bloom",
+          "title": "Glazed Tile Slab Reflection Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "color"],
+          "controls": ["bloom-size", "tile-tint"],
+          "cue": "A glazed tile slab in front of a stall reflects the lamps in a soft bloom of colour. The bloom shifts from amber to a cool blue as the light moves across the tiles."
+        },
+        {
+          "id": "puddle-ring-fish-scale-ripple",
+          "title": "Puddle Ring Fish Scale Ripple",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "geometry"],
+          "controls": ["ring-count", "ripple-spread"],
+          "cue": "A drop of water falls into a puddle beside a fish tray and sends out a ring of tiny overlapping ripples, like scales on a fish. The rings overlap and then flatten into a smooth glassy sheet."
+        },
+        {
+          "id": "cobble-crack-water-thread",
+          "title": "Cobble Crack Water Thread",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "depth"],
+          "controls": ["thread-width", "seep-rate"],
+          "cue": "Water seeps into a crack between two cobbles and makes a thin dark thread on the surface. The thread grows wider and then sinks out of sight as the stone drinks it."
+        },
+        {
+          "id": "market-lane-wet-stone-dusk",
+          "title": "Market Lane Wet Stone Dusk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["wetness", "glow-tint"],
+          "cue": "The lane's wet stones take the glow of each lamp and hold it for a moment before the shine dries away. The shine returns in patches as the lamps are lit one by one."
+        },
+        {
+          "id": "passing-barrow-tile-smear",
+          "title": "Passing Barrow Tile Smear",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "motion"],
+          "controls": ["drift-speed", "reflection-fade"],
+          "cue": "The reflections of passing barrows slide slowly across the tiled floor and stretch into long grey smears. The smears shrink back into shape as each barrow moves out of the frame."
+        }
+      ]
+    },
+    {
+      "id": "brass-scale-weights",
+      "title": "Brass Scales and Weights",
+      "summary": "Brass pans, weights, tokens and the small tools of the counter catching the gaslight as they settle.",
+      "ideas": [
+        {
+          "id": "brass-scale-pan-swing-settle",
+          "title": "Brass Scale Pan Swing Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "lighting"],
+          "controls": ["swing-amplitude", "settle-time"],
+          "cue": "A brass scale pan swings after a heavy weight is set on the other side. The pan slows, shivers and comes to rest level with the arm."
+        },
+        {
+          "id": "brass-weight-stack-gleam",
+          "title": "Brass Weight Stack Gleam",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "geometry"],
+          "controls": ["stack-height", "gleam-strength"],
+          "cue": "A stack of brass weights is set onto the pan one at a time, and each one catches the lamplight with a short bright gleam. The stack wobbles at the top and steadies as the last weight is placed."
+        },
+        {
+          "id": "iron-counter-weight-tap-ring",
+          "title": "Iron Counter Weight Tap Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "lighting"],
+          "controls": ["ring-pitch", "ring-decay"],
+          "cue": "Tapping a brass weight on the counter sends a bright glint across the scale and a faint ring into the air. The glint shrinks and the ring fades once the weight rests still."
+        },
+        {
+          "id": "tin-token-coin-scatter",
+          "title": "Tin Token Coin Scatter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["token-count", "scatter-spread"],
+          "cue": "A handful of brass market tokens is dropped on the counter and scatters in a bright spray of small coins. The tokens roll to rest in loose rows and stop glinting."
+        },
+        {
+          "id": "ledger-brass-clasp-glint",
+          "title": "Ledger Brass Clasp Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["clasp-gleam", "page-flutter"],
+          "cue": "A brass clasp on a ledger flashes as the pages are turned in the lamplight. The clasp throws a small moving star onto the wall that fades as the book closes."
+        },
+        {
+          "id": "balance-beam-lamp-reflection-line",
+          "title": "Balance Beam Lamp Reflection Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "reflection"],
+          "controls": ["beam-length", "reflection-sheen"],
+          "cue": "The beam of a market balance reflects a thin line of lamplight along its length. The line slides toward the heavier end and returns as the pans level out."
+        },
+        {
+          "id": "pewter-measure-lip-sparkle",
+          "title": "Pewter Measure Lip Sparkle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["sparkle-count", "lip-width"],
+          "cue": "A pewter measure is tipped over the edge of the counter and a few drops fall from its lip. Each drop catches the lamplight as it falls and then vanishes into the wood below."
+        },
+        {
+          "id": "chalked-price-tag-glow",
+          "title": "Chalked Price Tag Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["typography", "lighting"],
+          "controls": ["chalk-glow", "tag-fade"],
+          "cue": "A chalked price tag on the slate glows faintly under the lamp, and its figures stand out pale against the grey. The chalk fades over time until the slate is wiped and rewritten."
+        }
+      ]
+    },
+    {
+      "id": "closing-hours-dim",
+      "title": "Closing Hours Dim",
+      "summary": "The lanes quieten at closing time: lamps are turned low, canvas is rolled, shutters drop and the last ice melts away.",
+      "ideas": [
+        {
+          "id": "gaslit-mantle-dim-countdown",
+          "title": "Gaslit Mantle Dim Countdown",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["dim-rate", "lamp-count"],
+          "cue": "Lamps down the lane are turned low one at a time, each mantle sinking to a dull orange glow. The dimming moves down the row like a slow count, and the last lamp goes dark with a small puff of smoke."
+        },
+        {
+          "id": "cistern-lid-closing-steam-seal",
+          "title": "Cistern Lid Closing Steam Seal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["volumes", "masking"],
+          "controls": ["lid-speed", "steam-spill"],
+          "cue": "A wooden lid is lowered over the cistern, and the steam beneath it is pressed into a thin seam of mist. The seam thins to nothing as the lid meets the rim."
+        },
+        {
+          "id": "stall-canvas-roll-shadow-sweep",
+          "title": "Stall Canvas Roll Shadow Sweep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "masking"],
+          "controls": ["roll-speed", "sweep-width"],
+          "cue": "A canvas awning is rolled up over a fish stall, and its shadow sweeps back across the cobbles like a tide going out. The shadow shrinks to a dark band at the kerb and then vanishes into the lamplight."
+        },
+        {
+          "id": "last-ice-chip-melt-drain",
+          "title": "Last Ice Chip Melt Drain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "particles"],
+          "controls": ["melt-rate", "chip-count"],
+          "cue": "The last few chips of ice shrink on the emptied slab and drip into a shallow drain. Each chip leaves a bright bead that runs down the groove until the slab is bare."
+        },
+        {
+          "id": "sawdust-sweep-arc-fade",
+          "title": "Sawdust Sweep Arc Fade",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "particles"],
+          "controls": ["sweep-width", "dust-fall"],
+          "cue": "A broom pushes a pale fan of sawdust across the stones at closing time. The sawdust gathers into a low pile and then slowly sinks into the cracks."
+        },
+        {
+          "id": "empty-scale-pan-afterglow",
+          "title": "Empty Scale Pan Afterglow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["afterglow-length", "pan-tilt"],
+          "cue": "An empty brass pan holds the last lamplight in a faint warm disc on its surface. The disc dims as the lamp sinks and is gone once the pan is tipped to rest."
+        },
+        {
+          "id": "lone-gull-lamp-roost-silhouette",
+          "title": "Lone Gull Lamp Roost Silhouette",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "motion"],
+          "controls": ["wing-beat", "perch-height"],
+          "cue": "A single gull sits on the rim of a lamp globe, and its silhouette shows against the warm glass. The gull lifts off with a slow beat and the lamp glows on, empty."
+        },
+        {
+          "id": "shuttered-arcade-echo-lantern",
+          "title": "Shuttered Arcade Echo Lantern",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "lighting"],
+          "controls": ["echo-length", "lantern-glow"],
+          "cue": "A dropped iron hook rings down the shuttered arcade, and the echo rolls back from the closed stalls. Each echo sets a lantern glowing for a moment before it fades into the dark."
+        }
+      ]
+    }
+  ]
+}

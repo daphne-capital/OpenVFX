@@ -1,0 +1,16 @@
+{
+  "id": "muzzle.pistol-flash",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/muzzle/pistol-flash.ts": "351997d9ef279f3839991ed2957ad5435f923c4f2b7be3157d4bb1b86a015e99",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/muzzle-star.ts": "fadb9e0cd1e78903103a372684007fcccdba955509f42f73904760231015d340"
+  },
+  "sheet": "e6b7363ec9c75162542170cdaffef1c751504787e52891c12573c1d37858d791",
+  "at": "2026-12-14T08:45:35.722Z",
+  "history": []
+}

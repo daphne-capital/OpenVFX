@@ -1,0 +1,17 @@
+{
+  "id": "death.soul-rise",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/death/soul-rise.ts": "9bcddc3159b77088a547a12ee123755e58ff8ca7c97ce84caac7674d2c36b472",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/soul-wisp.ts": "bfa747121eb78e2751b946cfd36fcccd416ed843b8db3bf8c0dcd439ced7805d"
+  },
+  "sheet": "bceba064e285bc6c3c99fc55490769bab53464dec0b7fb9ebda97fc616b3e48c",
+  "at": "2026-12-14T06:43:31.999Z",
+  "history": []
+}

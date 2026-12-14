@@ -1,0 +1,16 @@
+{
+  "id": "projectile.spiral-shot",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/spiral-shot.ts": "9468f89b4022e0ae8bb16b6077af2d49739c07046b9f8ad4b02bae16e33c00b0",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "bddd91ba5a7ea293d34274af14d23a1c713c506a2034f3b8dc5c753daca6e26a",
+  "at": "2026-12-14T20:54:26.284Z",
+  "history": []
+}

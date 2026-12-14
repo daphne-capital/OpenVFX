@@ -1,0 +1,16 @@
+{
+  "id": "portal.rift",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/portal/rift.ts": "5421d1dc57f463edfb9e6f655b94f85e592420be17cbb1f28dc683e8b7b57de7",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/rift.ts": "79ee7b65617c796f160309925712b9f67a61387c3dccba311759e7db1ec5e5d6"
+  },
+  "sheet": "4a91cc29c19b0d8d029c5a06026cab9bb62b5f854275c94bc630817b13aee0c9",
+  "at": "2026-12-14T09:18:49.914Z",
+  "history": []
+}

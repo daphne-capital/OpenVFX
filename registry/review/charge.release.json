@@ -1,0 +1,16 @@
+{
+  "id": "charge.release",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/charge/release.ts": "6b4ec39ac72fc333039ff0457aaecee73fd970ab7e48003cdbcc48d3825b554f",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/release-cone.ts": "c24c4aaada86967f27eac219882c6aed8c2a4f3854d7c4dabd597d9b6e6fffd5"
+  },
+  "sheet": "fbaf7295eaeaa5abcca129ece9391c9a357ae0cd74f7d86b48537fc7ff0edc9a",
+  "at": "2026-12-14T06:45:38.685Z",
+  "history": []
+}

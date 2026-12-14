@@ -1,0 +1,703 @@
+{
+  "id": "frog-foam-nest-bloom",
+  "title": "Frog Foam Nest Bloom",
+  "summary": "White foam nests that tree frogs build on leaves over a rainforest pond, shown through swelling froth, bursting bubbles, falling drops, drying crusts and quiet dawn light.",
+  "families": [
+    {
+      "id": "froth-nest-swelling",
+      "title": "Froth Nest Swelling",
+      "summary": "Follow a pale knot of froth as it grows on a leaf, sags under its own weight and dries to a cream crust.",
+      "ideas": [
+        {
+          "id": "froth-nest-rising-crown",
+          "title": "Froth Nest Rising Crown",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "particles", "texture"],
+          "controls": ["foam-volume", "swell-rate", "crust-hardness"],
+          "cue": "A pale knot of froth appears on the underside of a broad leaf above still water. Over several minutes it swells into a white crown, and its outer skin stiffens as it dries."
+        },
+        {
+          "id": "clutch-froth-bulge",
+          "title": "Clutch Froth Bulge",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "displacement"],
+          "controls": ["bulge-height", "sag-weight", "bead-count"],
+          "cue": "A cluster of froth on a drooping leaf grows heavier until the leaf bows under it. The bulge slowly sinks toward the water and stops just short of touching the surface."
+        },
+        {
+          "id": "leaf-tip-froth-ripen",
+          "title": "Leaf Tip Froth Ripen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "growth", "lighting"],
+          "controls": ["ripen-speed", "cream-tint", "sheen-gain"],
+          "cue": "Fresh foam on the tip of a leaf starts out glassy and clear. Over the following minutes it turns cream and then faintly yellow, with a soft sheen spreading across its outer skin."
+        },
+        {
+          "id": "mossy-bough-froth-bloom",
+          "title": "Mossy Bough Froth Bloom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["procedural", "particles", "lighting"],
+          "controls": ["bloom-count", "glow-pulse", "bough-sway"],
+          "cue": "Many froth nests hang along a mossy bough like pale lanterns. Each one brightens and dims on a slow loop, and the light passes gently from nest to nest along the branch."
+        },
+        {
+          "id": "dew-veil-on-nest",
+          "title": "Dew Veil on Nest",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "lighting", "refraction"],
+          "controls": ["dew-density", "veil-opacity", "refraction-bend"],
+          "cue": "A fine veil of dew settles across the surface of a foam nest and bends the light beneath it into tiny lenses. As the veil thickens, the nest looks softer and more blurred at its edges."
+        },
+        {
+          "id": "pond-edge-froth-shelf",
+          "title": "Pond Edge Froth Shelf",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["growth", "texture", "depth"],
+          "controls": ["shelf-length", "froth-depth", "edge-taper"],
+          "cue": "A ledge of froth spreads along the rim of a leafy pool, sitting level with the water. Its edge thins and frays gently wherever the ripples lap against it."
+        },
+        {
+          "id": "bubble-lattice-mesh-nest",
+          "title": "Bubble Lattice Mesh Nest",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["cell-size", "lattice-wobble", "light-tint"],
+          "cue": "A nest of foam bubbles forms a lattice of tiny hexagonal cells, each one holding a small pocket of light. The lattice wobbles in slow waves, and the pockets dim and brighten in turn."
+        },
+        {
+          "id": "night-foam-dimming",
+          "title": "Night Foam Dimming",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "shadows"],
+          "controls": ["dusk-tint", "dim-rate", "shadow-depth"],
+          "cue": "As evening falls, the white foam on the leaves takes on a faint blue cast and loses its brightness. Shadows pool in the hollows of each nest until only the outer rim still catches the last light."
+        }
+      ]
+    },
+    {
+      "id": "bubble-bursts",
+      "title": "Bubble Bursts",
+      "summary": "Small bubbles in the froth pop, ripple outward, throw fine spray and leave craters that slowly refill.",
+      "ideas": [
+        {
+          "id": "froth-bubble-pop-ring",
+          "title": "Froth Bubble Pop Ring",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "distortion"],
+          "controls": ["pop-radius", "ring-thickness", "wobble-count"],
+          "cue": "A single bubble in the foam wall collapses with a small wet snap. A thin ring of distortion races outward over the surface and fades before it reaches the edge of the nest."
+        },
+        {
+          "id": "nest-bubble-cascade",
+          "title": "Nest Bubble Cascade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "animation"],
+          "controls": ["burst-chain", "pop-delay", "spray-count"],
+          "cue": "When a bubble breaks in one part of the froth, its neighbours burst in a chain that spreads across the nest. Each pop throws a few glassy droplets that drop straight down."
+        },
+        {
+          "id": "clutch-bubble-spray-fan",
+          "title": "Clutch Bubble Spray Fan",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["spray-angle", "droplet-size", "spray-reach"],
+          "cue": "A bubble on the upper curve of a nest bursts and throws a fan of fine droplets outward. The droplets arc briefly under their own weight before settling on the leaf below."
+        },
+        {
+          "id": "ripe-bubble-heartbeat",
+          "title": "Ripe Bubble Heartbeat",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["growth", "lighting", "animation"],
+          "controls": ["pulse-rate", "bubble-brightness", "pulse-depth"],
+          "cue": "Several bubbles in a ripe froth nest swell and shrink together like a slow heartbeat. Each one catches a little light at its peak and goes dull as it collapses again."
+        },
+        {
+          "id": "froth-breath-vent",
+          "title": "Froth Breath Vent",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "distortion", "time"],
+          "controls": ["breath-period", "vent-size", "mist-volume"],
+          "cue": "A foam nest on a broad leaf breathes out a soft puff of fine mist every few seconds. Each puff rises into the damp air and spreads thinner until it disappears."
+        },
+        {
+          "id": "bubble-crater-refill",
+          "title": "Bubble Crater Refill",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["growth", "depth"],
+          "controls": ["crater-depth", "refill-rate", "rim-height"],
+          "cue": "A bubble pops and leaves a small crater in the froth, with a rim standing up around it. Over a few seconds the rim slumps inward and the crater fills with fresh foam."
+        },
+        {
+          "id": "popped-bubble-glimmer",
+          "title": "Popped Bubble Glimmer",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glint-size", "glint-life", "glint-count"],
+          "cue": "The thin skin of a bubble flashes with a brief glint as light catches it just before it breaks. The glint shrinks to a dot and vanishes in less than half a second."
+        },
+        {
+          "id": "nest-surface-crackle",
+          "title": "Nest Surface Crackle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "particles"],
+          "controls": ["crackle-density", "snap-volume", "crackle-pitch"],
+          "cue": "A dense froth nest gives off a crackle of tiny pops as its bubbles break one after another. Small flecks of foam jump away from each pop and land softly on the leaf."
+        }
+      ]
+    },
+    {
+      "id": "falling-drops",
+      "title": "Falling Drops",
+      "summary": "Raindrops and beads of water strike, sink into and run off the foam nests, then fall toward the pond.",
+      "ideas": [
+        {
+          "id": "rain-drop-through-foam-cap",
+          "title": "Rain Drop Through Foam Cap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "refraction"],
+          "controls": ["drop-speed", "cap-thickness", "splash-size"],
+          "cue": "A falling raindrop strikes the top of a foam nest and sinks through the froth, bending the light as it goes. A small crown of foam bubbles lifts at the point of impact and slowly settles."
+        },
+        {
+          "id": "drip-line-from-nest-lip",
+          "title": "Drip Line from Nest Lip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["drip-interval", "drop-stretch", "line-thinness"],
+          "cue": "Water gathers at the lower lip of a foam nest and forms a bead that stretches into a thin string. The bead breaks loose and falls, and a new bead starts to form in the same spot."
+        },
+        {
+          "id": "froth-droplet-shower-pattern",
+          "title": "Froth Droplet Shower Pattern",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "instancing"],
+          "controls": ["shower-density", "droplet-drift", "pattern-spacing"],
+          "cue": "A fine rain of foam-tinted droplets falls through a patch of leaves, each drop landing on a different nest. The drops arrive in a rhythm that spreads across the canopy and then repeats."
+        },
+        {
+          "id": "clutch-drop-plunge-to-pond",
+          "title": "Clutch Drop Plunge to Pond",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["plunge-height", "drop-count", "tail-length"],
+          "cue": "A drop of water breaks from a leaf above the pond and falls the full height of the canopy. Its trail stretches as it drops, then it meets the water with a small silver flash."
+        },
+        {
+          "id": "canopy-drip-halo-cloud",
+          "title": "Canopy Drip Halo Cloud",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "lighting"],
+          "controls": ["halo-density", "drip-glow", "halo-spread"],
+          "cue": "A soft haze of falling drips hangs over the leaves and catches the sky light as a faint white halo. The haze thickens over the centre of a nest and thins toward its edge."
+        },
+        {
+          "id": "bead-hanging-from-froth-tip",
+          "title": "Bead Hanging from Froth Tip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction"],
+          "controls": ["bead-size", "sway-amount", "bead-clarity"],
+          "cue": "A single clear bead hangs from a tuft of foam and sways slightly with each breath of air. Light passes through the bead and throws a small bright spot onto the leaf below."
+        },
+        {
+          "id": "foam-shard-dropfall",
+          "title": "Foam Shard Dropfall",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shard-count", "fall-speed", "shard-spin"],
+          "cue": "A chunk of dried froth breaks off the edge of a nest and drops, cracking into a few flaky shards. The shards tumble as they fall and come to rest on the water, where they float."
+        },
+        {
+          "id": "leaf-runner-drip-trickle",
+          "title": "Leaf Runner Drip Trickle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["trails", "fluids"],
+          "controls": ["trickle-width", "runner-speed", "trickle-fade"],
+          "cue": "Water runs off the top of a leaf and finds a path along the midrib to the foam nest. The trickle thickens as it reaches the nest and then fades as the leaf dries."
+        }
+      ]
+    },
+    {
+      "id": "pond-surface-ripples",
+      "title": "Pond Surface Ripples",
+      "summary": "Ripples, reflections and light on the pond below the nests, from drifting foam rafts to a shallow tremor.",
+      "ideas": [
+        {
+          "id": "froth-raft-ripple-ring",
+          "title": "Froth Raft Ripple Ring",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["distortion", "fluids"],
+          "controls": ["ring-spacing", "ring-fade", "raft-drift"],
+          "cue": "A loose raft of foam drifts across the pond surface and pushes out a series of small ripple rings behind it. Each ring widens, fades and passes under the next one."
+        },
+        {
+          "id": "pond-mirror-froth-reflection",
+          "title": "Pond Mirror Froth Reflection",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["reflection-strength", "ripple-calm", "glare-tint"],
+          "cue": "The white foam nests on the leaves above a still pond are mirrored in the water below. Faint ripples break the reflection into soft pale streaks that drift and settle."
+        },
+        {
+          "id": "leaf-pad-ripple-wash",
+          "title": "Leaf Pad Ripple Wash",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["distortion", "depth"],
+          "controls": ["wash-reach", "wash-strength", "pad-count"],
+          "cue": "A heavy drop lands on a floating leaf and sends a wash of ripples out to the edge of the pond. The wash passes under each leaf in turn, tilting them slightly as it goes."
+        },
+        {
+          "id": "foam-scum-film-spread",
+          "title": "Foam Scum Film Spread",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["film-spread", "film-thickness", "scum-tint"],
+          "cue": "Loose froth that has fallen onto the pond surface spreads into a thin cream film. The film thickens around the edges and clears in the middle as the water rocks it back and forth."
+        },
+        {
+          "id": "sunlit-caustic-ripple-net",
+          "title": "Sunlit Caustic Ripple Net",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["net-scale", "net-speed", "net-brightness"],
+          "cue": "Bright caustic lines weave across the bottom of a shallow pond under a patch of foam. They shift slowly in a loop, and the pattern brightens where the froth above is thinnest."
+        },
+        {
+          "id": "ripple-sheet-under-nest",
+          "title": "Ripple Sheet Under Nest",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "fluids"],
+          "controls": ["sheet-height", "sheet-wave", "nest-weight"],
+          "cue": "The water beneath a heavy nest rises in a shallow dome, pushed up by the weight of the froth above. The dome sinks back as the nest dries and grows lighter."
+        },
+        {
+          "id": "dusk-pond-glare-sheen",
+          "title": "Dusk Pond Glare Sheen",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "reflection"],
+          "controls": ["glare-sweep", "sheen-fade", "reflection-dim"],
+          "cue": "At dusk a sheen of gold light moves across the pond and passes over the white foam nests at the water's edge. The sheen dims as the sun drops, leaving a soft silver reflection behind."
+        },
+        {
+          "id": "pool-tremor-drum-ring",
+          "title": "Pool Tremor Drum Ring",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "distortion"],
+          "controls": ["tremor-rate", "ring-count", "drum-tone"],
+          "cue": "A low tremor runs across the pond and sets a ring of foam-tipped ripples pulsing in time. The rings grow slightly larger with each pulse, then fall back to stillness."
+        }
+      ]
+    },
+    {
+      "id": "leaf-canopy-motion",
+      "title": "Leaf and Canopy Motion",
+      "summary": "Leaves bend, quiver and bounce under the weight of foam nests, and vines and roots hold whole clusters over the water.",
+      "ideas": [
+        {
+          "id": "leaf-fold-under-froth-weight",
+          "title": "Leaf Fold Under Froth Weight",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "displacement"],
+          "controls": ["fold-angle", "sag-rate", "leaf-stiffness"],
+          "cue": "A broad leaf curls down at its edge under the weight of a foam nest. Its tip springs back slightly when the nest is lifted off, then settles into a gentle sag."
+        },
+        {
+          "id": "canopy-leaf-quiver-nest",
+          "title": "Canopy Leaf Quiver Nest",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "motion"],
+          "controls": ["quiver-speed", "gust-strength", "nest-sway"],
+          "cue": "A breeze sets the leaves of a rainforest canopy quivering, and the foam nests on them rock in step. Each nest sways a little behind its leaf, then catches up."
+        },
+        {
+          "id": "dripping-leaf-tip-bounce",
+          "title": "Dripping Leaf Tip Bounce",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "particles"],
+          "controls": ["bounce-height", "drop-rate", "tip-flex"],
+          "cue": "When a drop strikes the tip of a leaf, the tip bounces up and sends a few small beads flying off. The leaf eases back down over half a second while the beads fall away."
+        },
+        {
+          "id": "nest-shelf-foam-anchor-strand",
+          "title": "Nest Shelf Foam Anchor Strand",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "texture"],
+          "controls": ["strand-count", "strand-thickness", "anchor-hold"],
+          "cue": "Pale strands of foam run from the nest down onto the leaf's underside, anchoring it. The strands stretch and tighten one at a time until the nest is held firmly in place."
+        },
+        {
+          "id": "vine-hung-froth-cluster",
+          "title": "Vine Hung Froth Cluster",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["growth", "depth"],
+          "controls": ["cluster-spread", "vine-drape", "depth-blur"],
+          "cue": "A cluster of foam nests hangs from a thin vine over the water. The cluster grows slowly along the vine and blurs softly with distance from the viewer."
+        },
+        {
+          "id": "buttress-root-foam-bloom",
+          "title": "Buttress Root Foam Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "color"],
+          "controls": ["bloom-spread", "root-tint", "mask-edge"],
+          "cue": "A cluster of foam nests collects in the hollow between two buttress roots at the pond's edge. The bloom spreads outward, and its outline softens where the roots end."
+        },
+        {
+          "id": "leaf-shiver-tremble-pulse",
+          "title": "Leaf Shiver Tremble Pulse",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "time"],
+          "controls": ["shiver-rate", "shiver-amount", "pulse-decay"],
+          "cue": "A foam-covered leaf shivers in short bursts, as if it were waiting for something. Each shiver sends a small pulse of motion along the leaf's veins, and then the leaf goes still."
+        },
+        {
+          "id": "epiphyte-foam-rosette",
+          "title": "Epiphyte Foam Rosette",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "geometry"],
+          "controls": ["rosette-petals", "petal-curl", "rosette-bloom"],
+          "cue": "Foam gathers in the rosette of a bromeliad-like epiphyte and forms a ring of soft white petals. Each petal curls outward a little more as the froth thickens over the following days."
+        }
+      ]
+    },
+    {
+      "id": "hatchling-drop-release",
+      "title": "Hatchling Drop Release",
+      "summary": "Young tadpoles leave the foam pockets when rain soaks them, drop toward the water and leave the nest empty.",
+      "ideas": [
+        {
+          "id": "tadpole-drop-from-foam-pocket",
+          "title": "Tadpole Drop from Foam Pocket",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "trails"],
+          "controls": ["drop-count", "fall-speed", "wriggle-spread"],
+          "cue": "Small tadpole-shaped specks wriggle out of the bottom of a foam pocket and fall toward the water. Each one leaves a faint trail as it falls and vanishes in a small splash when it lands."
+        },
+        {
+          "id": "foam-pocket-hatch-wave",
+          "title": "Foam Pocket Hatch Wave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["distortion", "texture"],
+          "controls": ["wave-speed", "pocket-count", "wave-width"],
+          "cue": "A ripple of opening runs along a row of foam pockets, one after another, as the nests take in rain. Each pocket that opens lets its surface sag and wrinkle before the wave moves on."
+        },
+        {
+          "id": "hatchling-water-release-burst",
+          "title": "Hatchling Water Release Burst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["release-burst", "burst-width", "drop-speed"],
+          "cue": "When a foam nest is soaked by rain, its pockets open and a burst of tiny swimmers pours out toward the water below. The burst spreads into a fan, and each swimmer sinks slowly into the pond."
+        },
+        {
+          "id": "foam-ferry-boat-drop",
+          "title": "Foam Ferry Boat Drop",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "motion"],
+          "controls": ["ferry-speed", "cargo-count", "bob-height"],
+          "cue": "A floating foam raft carries a few tiny tadpole lights across the pond. Each light bobs with the raft and drops off at the far bank in turn, and the raft drifts back for another load."
+        },
+        {
+          "id": "pocket-pulse-hatch-glow",
+          "title": "Pocket Pulse Hatch Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["pulse-glow", "pocket-glow-count", "glow-tint"],
+          "cue": "Each pocket in a foam nest glows faintly from within and pulses on a slow loop, as if something inside is moving. The glow tints from pale green to cream and back again."
+        },
+        {
+          "id": "rainfall-hatch-trigger-flash",
+          "title": "Rainfall Hatch Trigger Flash",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "time"],
+          "controls": ["flash-strength", "trigger-delay", "flash-fade"],
+          "cue": "When heavy rain begins to fall, a flash of pale light runs through the nest pockets in the canopy. The flash marks the moment the pockets open, and it fades back to a dim glow within a second."
+        },
+        {
+          "id": "drop-lane-swimmer-trail",
+          "title": "Drop Lane Swimmer Trail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "fluids"],
+          "controls": ["lane-width", "trail-fade", "swimmer-count"],
+          "cue": "A row of tiny swimmers drops from the nest into the pond and leaves a faint milky trail on the water. The trail drifts with the surface and thins until only a few pale threads remain."
+        },
+        {
+          "id": "empty-pocket-dim-shell",
+          "title": "Empty Pocket Dim Shell",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["depth", "lighting"],
+          "controls": ["shell-dim", "empty-count", "rim-glow"],
+          "cue": "After the hatchlings have dropped away, the foam pockets go dim and their empty walls collapse slightly. Only the rim of each shell keeps a little light before fading to the colour of the leaf."
+        }
+      ]
+    },
+    {
+      "id": "storm-rain-soak",
+      "title": "Storm Rain Soak",
+      "summary": "A rainforest downpour beats, soaks and breaks the foam nests, while leaves tilt to shield them and runoff carries loose froth away.",
+      "ideas": [
+        {
+          "id": "downpour-foam-beat-wall",
+          "title": "Downpour Foam Beat Wall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "displacement"],
+          "controls": ["rain-density", "beat-force", "foam-dent"],
+          "cue": "A heavy downpour strikes a wall of foam nests on the leaves and dents their surfaces inward. Each drop leaves a small crater that fills again before the next drop arrives."
+        },
+        {
+          "id": "rain-scatter-froth-shatter",
+          "title": "Rain Scatter Froth Shatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shatter-count", "chip-size", "scatter-reach"],
+          "cue": "A strong gust of rain hits a dried foam nest and breaks off a few crumbly chips. The chips skitter off the leaf and land in the pond, where they float for a moment."
+        },
+        {
+          "id": "storm-front-froth-surge",
+          "title": "Storm Front Froth Surge",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "distortion"],
+          "controls": ["surge-speed", "front-width", "surge-strength"],
+          "cue": "A grey wave of wind moves through the canopy and sweeps the foam nests into a single pale surge. Behind it the leaves spring back and the nests return to their resting places."
+        },
+        {
+          "id": "thunder-froth-bloom-flash",
+          "title": "Thunder Froth Bloom Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "camera"],
+          "controls": ["flash-brightness", "flash-length", "flash-tint"],
+          "cue": "A flash of thunder lights the whole canopy for a split second and turns every foam nest bright white. The light drops away fast and leaves a faint afterimage of the nests on screen."
+        },
+        {
+          "id": "rain-sheet-over-pond",
+          "title": "Rain Sheet Over Pond",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["sheet-density", "splash-spread", "pond-gloss"],
+          "cue": "A grey sheet of rain falls across the whole pond and splashes into a fine white mist above the surface. The mist hangs for a moment and then clears as the rain eases."
+        },
+        {
+          "id": "gutter-runoff-froth-foam-channel",
+          "title": "Gutter Runoff Froth Foam Channel",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "fluids"],
+          "controls": ["channel-depth", "runoff-speed", "foam-stripe"],
+          "cue": "Rain runs off the canopy in streams and carries loose froth down a leaf channel toward the water. The streams pull thin white stripes of foam behind them, then spread the stripes out across the pond."
+        },
+        {
+          "id": "soaked-nest-sponge-swell",
+          "title": "Soaked Nest Sponge Swell",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "fluids"],
+          "controls": ["soak-amount", "swell-rate", "foam-sag"],
+          "cue": "A foam nest takes in rain and swells slowly, as if it were a sponge. Its outline grows softer and rounder while the foam sags down toward the leaf."
+        },
+        {
+          "id": "monsoon-leaf-cover-shield",
+          "title": "Monsoon Leaf Cover Shield",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "depth"],
+          "controls": ["shield-size", "shield-tilt", "dry-patch"],
+          "cue": "A wide leaf tilts above a foam nest and shields it from the heaviest rain. A dry patch appears beneath the leaf and widens until the wind shifts and rain reaches the nest again."
+        }
+      ]
+    },
+    {
+      "id": "quiet-pond-dawn",
+      "title": "Quiet Pond Dawn",
+      "summary": "Still moments of mist, slow crust drying, night glow and soft light on the foam nests as the rainforest wakes and settles.",
+      "ideas": [
+        {
+          "id": "dawn-mist-over-froth-nests",
+          "title": "Dawn Mist Over Froth Nests",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["scattering", "lighting"],
+          "controls": ["mist-thickness", "dawn-tint", "lift-speed"],
+          "cue": "Mist sits low over the pond at dawn and softly covers the foam nests on the leaves. As the light grows, the mist lifts in strands and the white nests show clearly against the green."
+        },
+        {
+          "id": "slow-crust-drying-clock",
+          "title": "Slow Crust Drying Clock",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "color"],
+          "controls": ["dry-rate", "crust-crack", "tint-shift"],
+          "cue": "The outer skin of a foam nest dries over a long afternoon, turning from glossy white to matte cream. Fine cracks spread across the crust in a slow web and then stop."
+        },
+        {
+          "id": "night-foam-glow-stillness",
+          "title": "Night Foam Glow Stillness",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["glow-level", "noise-drift", "stillness-hold"],
+          "cue": "Under the night sky the foam nests give off a faint milky glow that barely moves. A slow noise drift passes through the glow, making it shimmer as if the nests were breathing."
+        },
+        {
+          "id": "canopy-hush-foam-drift",
+          "title": "Canopy Hush Foam Drift",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["noise", "fields"],
+          "controls": ["drift-speed", "hush-depth", "flake-count"],
+          "cue": "Tiny flakes of foam drift slowly through the still air of a rainforest canopy. Their movement follows a soft current, and they settle one by one on the water below."
+        },
+        {
+          "id": "morning-froth-dew-sparkle",
+          "title": "Morning Froth Dew Sparkle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["sparkle-count", "sparkle-size", "sun-angle"],
+          "cue": "Morning sunlight falls on a foam nest wet with dew and makes many tiny points sparkle across its surface. The sparkles flicker out one by one as the sun climbs and the dew dries."
+        },
+        {
+          "id": "quiet-pool-foam-echo",
+          "title": "Quiet Pool Foam Echo",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["feedback", "distortion"],
+          "controls": ["echo-decay", "echo-count", "echo-offset"],
+          "cue": "A soft white shape appears on the pool's surface and repeats itself in faint echoes that move outward. Each echo is a little smaller and paler than the last, and they stop once the surface is still."
+        },
+        {
+          "id": "foam-nest-calm-tone-field",
+          "title": "Foam Nest Calm Tone Field",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["audio", "fields"],
+          "controls": ["tone-pitch", "tone-warmth", "field-spread"],
+          "cue": "A low, warm tone hangs in the air around a cluster of foam nests while the pond is still. The tone brightens with the sun and softens toward evening, matching the slow change of the nests."
+        },
+        {
+          "id": "last-light-on-frothy-rim",
+          "title": "Last Light on Frothy Rim",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "shadows"],
+          "controls": ["light-angle", "rim-width", "shadow-length"],
+          "cue": "The last light of the day lies low across the froth at the edge of a leafy pool. The rim of each nest glows gold while its shadow stretches across the water until the light is gone."
+        }
+      ]
+    }
+  ]
+}

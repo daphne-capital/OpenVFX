@@ -1,0 +1,703 @@
+{
+  "id": "slow-amber-syrup-debuff",
+  "title": "Slow Amber Syrup Debuff",
+  "summary": "A slowing effect shown through amber syrup: where it comes from, how it clings to figures, the bubbles and drips it leaves, the honey-coloured tint over the screen, the thick muffled sound, and the slow fade when it wears off.",
+  "families": [
+    {
+      "id": "syrup-pour-sources",
+      "title": "Syrup Pour Sources",
+      "summary": "The places amber syrup comes from: a ladle, a resin tap, a stalk press, a boiling pan and a jar.",
+      "ideas": [
+        {
+          "id": "ladle-treacle-ribbon",
+          "title": "Ladle Treacle Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "ribbons", "motion"],
+          "controls": ["pour-width", "syrup-thickness", "coil-radius"],
+          "cue": "A wooden ladle tips a slow rope of dark treacle into a clay bowl. The ribbon folds back on itself in lazy coils before it settles into a glossy pool."
+        },
+        {
+          "id": "pine-resin-tap-bead",
+          "title": "Pine Resin Tap Bead",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["bead-size", "drip-period", "resin-glow"],
+          "cue": "A notch cut in a pine trunk lets out a bead of amber resin every few seconds. Each bead swells, catches the low sun from inside, and slides down the bark before the next one forms."
+        },
+        {
+          "id": "sorghum-stalk-syrup",
+          "title": "Sorghum Stalk Syrup",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "texture"],
+          "controls": ["sap-flow", "stalk-sheen"],
+          "cue": "Crushed sorghum stalks release a thin golden juice that gathers in a shallow trough. The surface thickens slowly, forming a skin that creeps toward the edges as the sweetness deepens."
+        },
+        {
+          "id": "maple-sugarhouse-boil",
+          "title": "Maple Sugarhouse Boil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["boil-rate", "steam-density"],
+          "cue": "Sap simmers in a wide pan inside a plank sugarhouse, and the surface swells into rolling amber bubbles. As the syrup reduces, the bubbles grow slower and heavier until the pan glows like a sheet of honey."
+        },
+        {
+          "id": "honey-comb-cell-seep",
+          "title": "Honey Comb Cell Seep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "texture"],
+          "controls": ["cell-fill", "seep-speed", "wax-edge-glow"],
+          "cue": "Honey seeps slowly through the open cells of a broken comb, each cell wall holding a bead of gold until it bulges over. The seeping is almost too slow to see, and the cells glow faintly where light comes through the wax."
+        },
+        {
+          "id": "carob-pod-molasses-vat",
+          "title": "Carob Pod Molasses Vat",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "instancing", "lighting"],
+          "controls": ["vat-level", "pod-count"],
+          "cue": "Carob pods soak in a stone vat until the water turns to a thick dark-amber molasses. The surface rolls over once every few seconds, turning up pods that hang like slow fish before sinking back down."
+        },
+        {
+          "id": "palm-toddy-reduction-pan",
+          "title": "Palm Toddy Reduction Pan",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "post", "color"],
+          "controls": ["reduction-depth", "color-warmth"],
+          "cue": "Palm toddy simmers down in a flat iron pan over a low fire, turning from milky to clear amber. The rising steam bends the air above it into a soft shimmer that fades as the liquid thickens."
+        },
+        {
+          "id": "amber-chunk-caramel-jar",
+          "title": "Amber Chunk Caramel Jar",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "refraction", "color"],
+          "controls": ["caramel-set", "jar-clarity"],
+          "cue": "A jar of caramel tips as a thick amber chunk slides from the rim, catching light through its wobbling edges. As it lands on the glass, the chunk flattens, clouds slightly and settles into a sticky glow."
+        }
+      ]
+    },
+    {
+      "id": "figures-under-syrup",
+      "title": "Figures Under Syrup",
+      "summary": "People and animals slowed by the debuff: their steps, gestures and loads lag behind the warm film that clings to them.",
+      "ideas": [
+        {
+          "id": "courier-wading-through-amber",
+          "title": "Courier Wading Through Amber",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["fluids", "motion", "time"],
+          "controls": ["drag-factor", "wade-stride", "syrup-depth"],
+          "cue": "A courier hurries across a flagstone court, but each step sinks into a warm amber film that clings to the ankles. Their strides stretch out, every movement lagging behind the cloak it should have swept."
+        },
+        {
+          "id": "lantern-keeper-half-frozen-gait",
+          "title": "Lantern Keeper Half Frozen Gait",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "time", "ribbons"],
+          "controls": ["gait-lag", "lantern-sway"],
+          "cue": "A lantern keeper walks with the light swinging from one hand, but the swing comes a beat late, as if the air were thick honey. The lantern's flame bends into a long amber ribbon behind the keeper's shoulder."
+        },
+        {
+          "id": "dancer-sleeve-honey-drag",
+          "title": "Dancer Sleeve Honey Drag",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["ribbons", "fluids", "motion"],
+          "controls": ["sleeve-weight", "drag-curl"],
+          "cue": "A dancer raises a sleeve, and the silk stays stuck to the air for an extra moment, pulling into a heavy amber fold. When the arm lowers, the fold falls slowly and leaves a faint golden smear on the cloth."
+        },
+        {
+          "id": "heron-wader-syrup-legs",
+          "title": "Heron Wader Syrup Legs",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "fluids", "depth"],
+          "controls": ["leg-sink", "step-period"],
+          "cue": "A heron wades into a shallow pond whose water has thickened to amber syrup. Each leg lifts with a long pause and sinks back in a slow ring of gold that ripples out and dies in the reeds."
+        },
+        {
+          "id": "runner-mid-stride-stall",
+          "title": "Runner Mid Stride Stall",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["time", "motion", "depth"],
+          "controls": ["stall-length", "stride-blur"],
+          "cue": "A runner's body stalls in mid-stride as a golden debuff settles over the shoulders. The figure holds for a beat, then the frame resumes at a crawl while the edges of the body stay thick with amber."
+        },
+        {
+          "id": "porter-carrying-sorghum-sacks",
+          "title": "Porter Carrying Sorghum Sacks",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "fluids", "lighting"],
+          "controls": ["sack-weight", "sheen-level"],
+          "cue": "A porter carries sorghum sacks through a market, and the weight of the syrup debuff makes each sack sink slowly toward the stones. Warm amber light pools in the folds of the sacks while the porter's steps stretch into long, heavy pauses."
+        },
+        {
+          "id": "cloaked-bellringer-honeyed-limbs",
+          "title": "Cloaked Bellringer Honeyed Limbs",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "lighting", "masking"],
+          "controls": ["limb-lag", "glow-band"],
+          "cue": "A bellringer swings a rope in a tower, but each pull arrives slowly and the limbs look coated in warm honey. A band of gold light rides along the arms with every swing, fading before the next one begins."
+        },
+        {
+          "id": "mason-dipped-hand-syrup-glove",
+          "title": "Mason Dipped Hand Syrup Glove",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["fluids", "texture", "masking"],
+          "controls": ["glove-thickness", "dip-depth"],
+          "cue": "A mason dips a hand into a pot of warm syrup and draws it out gloved in a thick amber layer. The coating drips slowly from the fingers until it settles into a smooth, even sheen."
+        }
+      ]
+    },
+    {
+      "id": "syrup-bubble-rise",
+      "title": "Syrup Bubble Rise",
+      "summary": "Bubbles that climb through the syrup slowly, gather into halos and wakes, and break at the surface.",
+      "ideas": [
+        {
+          "id": "amber-bubble-column-syrup",
+          "title": "Amber Bubble Column Syrup",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "refraction"],
+          "controls": ["bubble-rate", "bubble-wobble", "rise-speed"],
+          "cue": "Tiny bubbles trail up through a tall column of amber syrup, each one carrying a faint glint of light as it climbs. They wobble slightly on the way up and bloom at the top into a soft gold dome that breaks with a slow sigh."
+        },
+        {
+          "id": "sorghum-bubble-ribbon",
+          "title": "Sorghum Bubble Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "trails"],
+          "controls": ["ribbon-length", "bubble-spacing"],
+          "cue": "A thin ribbon of bubbles rises from a hidden spring of sorghum syrup and bends gently in a still room. The ribbon stretches toward the ceiling, each bubble trailing a faint golden tail as it lifts."
+        },
+        {
+          "id": "treacle-bubble-halo-lantern",
+          "title": "Treacle Bubble Halo Lantern",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["halo-radius", "bubble-count"],
+          "cue": "A lantern sits in a bowl of treacle, and bubbles gather around its base in a slow ring. The ring rises and thins out as the bubbles climb past the glass, each one flickering amber in the warm light."
+        },
+        {
+          "id": "honeycomb-air-pocket-lift",
+          "title": "Honeycomb Air Pocket Lift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "displacement"],
+          "controls": ["pocket-size", "lift-delay"],
+          "cue": "A pocket of air trapped in a honeycomb-thick syrup breaks free and rises in a slow shiver. The pocket swells as it climbs, pushing the surrounding gold aside until it pops against the surface."
+        },
+        {
+          "id": "maple-foam-crown-lazy-drift",
+          "title": "Maple Foam Crown Lazy Drift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "texture", "lighting"],
+          "controls": ["foam-density", "drift-speed"],
+          "cue": "A crown of pale maple foam drifts across a pan of amber syrup, catching the light on every bubble. The crown breaks slowly at its edges and leaves a thin pale ring that fades out into the syrup."
+        },
+        {
+          "id": "resin-bubble-chain-hanging",
+          "title": "Resin Bubble Chain Hanging",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "depth", "reflection"],
+          "controls": ["chain-length", "bead-sheen"],
+          "cue": "A chain of bubbles hangs inside a block of resin, each bubble reflecting the warm light of the room. The chain sways slightly every few seconds as if a current passes through the amber."
+        },
+        {
+          "id": "syrup-bubble-counting-wake",
+          "title": "Syrup Bubble Counting Wake",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "time", "trails"],
+          "controls": ["wake-length", "count-rate"],
+          "cue": "A wake of bubbles follows a spoon drawn slowly through a bowl of amber syrup. The bubbles pop in order from the spoon's path outward, each one leaving a faint gold mark for a moment before it fades."
+        },
+        {
+          "id": "golden-bubble-spill-brim",
+          "title": "Golden Bubble Spill Brim",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["spill-rate", "brim-curve"],
+          "cue": "A golden bubble spills over the brim of a copper pot and slides down the outer wall in no hurry. As it reaches the base it flattens into a thin amber film that stays for a moment before vanishing."
+        }
+      ]
+    },
+    {
+      "id": "drips-off-the-edge",
+      "title": "Drips Off the Edge",
+      "summary": "Syrup beads on ledges, eaves, spouts and stairs, thickens, and slides away from its edge in slow drops.",
+      "ideas": [
+        {
+          "id": "drip-edge-syrup-shelf",
+          "title": "Drip Edge Syrup Shelf",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "displacement"],
+          "controls": ["drip-period", "drip-weight", "edge-pull"],
+          "cue": "A bead of amber syrup forms on the lip of a wooden shelf and swells until it breaks loose and falls. The drop thins into a long thread before it snaps and drops away."
+        },
+        {
+          "id": "honey-drip-off-eaves",
+          "title": "Honey Drip Off Eaves",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "lighting", "motion"],
+          "controls": ["eave-count", "drip-speed"],
+          "cue": "Warm honey drips from the wooden eaves of a granary and catches the sun on the way down. Each drop slides slowly along the gutter before it leaves the edge and falls into the grass."
+        },
+        {
+          "id": "caramel-trickle-brass-spout",
+          "title": "Caramel Trickle Brass Spout",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "reflection"],
+          "controls": ["trickle-width", "spout-glow"],
+          "cue": "A thin ribbon of caramel trickles from a brass spout and runs slowly down its curved face. The trickle reflects the lamp above it in a long bright stripe that flickers as the syrup thickens."
+        },
+        {
+          "id": "sap-sliding-bark-gutter",
+          "title": "Sap Sliding Bark Gutter",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["sap-flow", "bark-grooves"],
+          "cue": "Pine sap slides in a slow amber sheet down a ridge of bark, filling each groove before it moves on. In the late light the sheet glows and then hardens along its path into a ribbon of clear resin."
+        },
+        {
+          "id": "dripping-molasses-stair-edge",
+          "title": "Dripping Molasses Stair Edge",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "depth", "motion"],
+          "controls": ["stair-count", "drip-slowness"],
+          "cue": "Molasses falls from stair to stair in a long slow spill, each step holding its own shining bead. The bead on each step swells and spills over the nosing, and the soft splash lands a moment later on the stone below."
+        },
+        {
+          "id": "glaze-drip-tile-corner",
+          "title": "Glaze Drip Tile Corner",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "texture"],
+          "controls": ["glaze-thickness", "corner-curve"],
+          "cue": "A glossy amber glaze runs slowly down the corner of a clay tile and pools where the two faces meet. Light passes through the drip and throws a soft gold shadow across the tile's surface."
+        },
+        {
+          "id": "syrup-spoon-tip-slide",
+          "title": "Syrup Spoon Tip Slide",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "motion", "time"],
+          "controls": ["slide-length", "tip-tension"],
+          "cue": "A heavy drop of syrup slides slowly off the tip of a wooden spoon and stretches toward the bowl. It sags, narrows and finally lets go, leaving a fine gold line that fades in the air."
+        },
+        {
+          "id": "mesquite-pod-drip-edge",
+          "title": "Mesquite Pod Drip Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "time"],
+          "controls": ["pod-sensitivity", "drip-count"],
+          "cue": "A mesquite pod split along its seam weeps a bead of amber sugar when it is tapped. The bead slides down the pod's ridge and drops away, and the next bead starts to form at once."
+        }
+      ]
+    },
+    {
+      "id": "honey-tint-screen",
+      "title": "Honey Tint Screen",
+      "summary": "The whole picture takes on a honey-coloured wash: grading, vignette, haze, bloom and a faint honeycomb overlay.",
+      "ideas": [
+        {
+          "id": "amber-tint-cool-wash-shift",
+          "title": "Amber Tint Cool Wash Shift",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post", "lighting"],
+          "controls": ["tint-strength", "saturation-drop"],
+          "cue": "The whole view slowly takes on a honey-coloured wash as the debuff begins. Colour bleeds out of the cool tones first, leaving a warm amber haze that gently lifts the highlights."
+        },
+        {
+          "id": "honey-tint-vignette-edge",
+          "title": "Honey Tint Vignette Edge",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["post", "lighting", "masking"],
+          "controls": ["vignette-width", "tint-warmth"],
+          "cue": "A soft honey-coloured vignette closes in from the screen corners while the debuff lasts. The darkened rim pulses very slightly each time the figure's movement lags, then holds steady."
+        },
+        {
+          "id": "syrup-light-refraction-haze",
+          "title": "Syrup Light Refraction Haze",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["refraction", "distortion", "post"],
+          "controls": ["haze-density", "bend-amount"],
+          "cue": "Light passing through the scene bends through invisible amber syrup and smears into a warm soft haze. The edges of distant objects wobble gently, as if seen through a thick glass of honey."
+        },
+        {
+          "id": "treacle-dusk-filter",
+          "title": "Treacle Dusk Filter",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "depth", "post"],
+          "controls": ["dusk-depth", "colour-bias"],
+          "cue": "The evening light turns dark treacle-brown and then slowly brightens to amber as the debuff ticks on. The colour pulses between the two tones in a slow breathing rhythm for as long as the effect lasts."
+        },
+        {
+          "id": "honeycomb-mesh-overlay-tint",
+          "title": "Honeycomb Mesh Overlay Tint",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["texture", "masking", "color"],
+          "controls": ["cell-visibility", "overlay-opacity"],
+          "cue": "A faint hexagonal honeycomb pattern lies over the screen, tinted in golden amber. The cells fade in from the centre outward and stay visible as a subtle grid across the image."
+        },
+        {
+          "id": "amber-tint-bloom-glow",
+          "title": "Amber Tint Bloom Glow",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["lighting", "post", "color"],
+          "controls": ["bloom-spread", "glow-tint"],
+          "cue": "Bright highlights grow a soft amber bloom while the debuff is active, spreading into the surrounding dark. The bloom softens and widens slowly rather than flaring, so the scene keeps its calm."
+        },
+        {
+          "id": "resin-sunset-colour-grade",
+          "title": "Resin Sunset Colour Grade",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post", "texture"],
+          "controls": ["grade-hue", "grain-amount"],
+          "cue": "The colour grade slides from cool daylight into a warm resin sunset as the debuff sets in. A fine grain settles over the frame, like dust caught in drying amber."
+        },
+        {
+          "id": "caramel-hue-lag-shift",
+          "title": "Caramel Hue Lag Shift",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["color", "time", "post"],
+          "controls": ["hue-lag", "lag-threshold"],
+          "cue": "When the figure moves quickly, the colour of the scene lags a few frames behind and shows a faint amber afterimage. The lag clears once the movement settles, and the colours return to their true tones."
+        }
+      ]
+    },
+    {
+      "id": "muffled-syrup-sound",
+      "title": "Muffled Syrup Sound",
+      "summary": "Sound drawn as it is heard through thick syrup: rings, waves, hums and pulses that spread slowly and fade into the air.",
+      "ideas": [
+        {
+          "id": "muffled-bell-amber-wave",
+          "title": "Muffled Bell Amber Wave",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["audio", "fields", "fluids"],
+          "controls": ["muffle-depth", "wave-width"],
+          "cue": "A bell rings across a valley, and its sound spreads outward as a slow, heavy ripple of amber. The ripple thickens as it travels and dissolves before it reaches the far hillside."
+        },
+        {
+          "id": "syrup-hush-ring",
+          "title": "Syrup Hush Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "fields", "lighting"],
+          "controls": ["hush-radius", "ring-tint"],
+          "cue": "Each time a nearby sound plays, a faint ring of amber forms around its source and stretches slowly outward. The ring thins as it grows, so that sounds seem to fade into thick air."
+        },
+        {
+          "id": "thick-honey-hum-field",
+          "title": "Thick Honey Hum Field",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["audio", "noise", "fields"],
+          "controls": ["hum-pitch", "field-thickness"],
+          "cue": "A low hum fills the room as a faint haze of amber noise rises from the floor. The haze shifts slowly up and down with the pitch, as though the sound were moving through warm syrup."
+        },
+        {
+          "id": "lute-strings-under-treacle",
+          "title": "Lute Strings Under Treacle",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "ribbons", "motion"],
+          "controls": ["string-slack", "pluck-lag"],
+          "cue": "A lute string stretched through a bowl of treacle vibrates slowly, and a dark amber ribbon trails each pluck. The ribbon shivers and sinks back into stillness before the next note."
+        },
+        {
+          "id": "market-murmur-syrup-blanket",
+          "title": "Market Murmur Syrup Blanket",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "fields", "depth"],
+          "controls": ["murmur-cover", "blanket-height"],
+          "cue": "Voices in a crowded market grow dim and far away, and a warm amber blanket settles over the scene. Faint outlines of the speakers still show through the haze, each drifting in its own slow pocket."
+        },
+        {
+          "id": "gong-echo-pooling-gold",
+          "title": "Gong Echo Pooling Gold",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["audio", "fields", "trails"],
+          "controls": ["echo-decay", "pool-spread"],
+          "cue": "A gong's echo sinks into a shallow basin of gold light and pools there instead of rolling away. The pool trembles at each echo and slowly drains out over the dry ground."
+        },
+        {
+          "id": "drumbeat-amber-thud-pulse",
+          "title": "Drumbeat Amber Thud Pulse",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "post"],
+          "controls": ["thud-depth", "pulse-rate"],
+          "cue": "Each drum thud lands as a soft amber pulse that spreads across the edges of the screen. The pulse is heavy and slow, so the next beat arrives before the last glow has fully faded."
+        },
+        {
+          "id": "whispered-syrup-line-wake",
+          "title": "Whispered Syrup Line Wake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "trails", "time"],
+          "controls": ["whisper-length", "trail-decay"],
+          "cue": "A whisper drifts from a stone archway and leaves behind a thin amber trail that hangs in the air. The trail curls slowly and dissolves, so the words seem to melt into the stones."
+        }
+      ]
+    },
+    {
+      "id": "slowed-motion-smear",
+      "title": "Slowed Motion Smear",
+      "summary": "Movement stretches into smeared, slow frames: a clock, a pendulum, a thrown cup, a flag and a falling rain of syrup drops.",
+      "ideas": [
+        {
+          "id": "frame-smear-honey-pour",
+          "title": "Frame Smear Honey Pour",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["motion", "time", "trails"],
+          "controls": ["smear-length", "frame-rate-drop"],
+          "cue": "A quick scene cut stretches into a smear of amber frames as the debuff arrives. Each frame lingers a little longer than the last until the motion settles at a slow crawl."
+        },
+        {
+          "id": "slowed-clock-syrup-stutter",
+          "title": "Slowed Clock Syrup Stutter",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "motion", "animation"],
+          "controls": ["stutter-period", "slow-factor"],
+          "cue": "A moving clock hand stutters through its arc, each tick dragged out into a long amber pause. The hand shows faint trails of its earlier positions that fade one by one as the sweep ends."
+        },
+        {
+          "id": "honeyed-pendulum-crawl",
+          "title": "Honeyed Pendulum Crawl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "time", "trails"],
+          "controls": ["swing-width", "crawl-speed"],
+          "cue": "A pendulum swings through thick honey and slows its arc with each pass. Golden trails follow the bob's path and linger before dissolving into the air."
+        },
+        {
+          "id": "thrown-cup-syrup-arc",
+          "title": "Thrown Cup Syrup Arc",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "time", "trails"],
+          "controls": ["arc-height", "trail-length"],
+          "cue": "A thrown clay cup rises through the air in a long, heavy arc that seems to stop at the top. Its path leaves a thick amber smear that stays in the air for a moment after the cup has landed."
+        },
+        {
+          "id": "syrup-trail-ribbon-crawl",
+          "title": "Syrup Trail Ribbon Crawl",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["trails", "motion", "ribbons"],
+          "controls": ["ribbon-width", "crawl-factor"],
+          "cue": "A figure's movement trails a broad amber ribbon that thins as the figure slows. The ribbon bends with each motion and fades out after the figure stops."
+        },
+        {
+          "id": "flagging-wind-syrup-flutter",
+          "title": "Flagging Wind Syrup Flutter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "time"],
+          "controls": ["flutter-rate", "flag-weight"],
+          "cue": "A cloth flag flutters in a gentle breeze, but each wave through it moves as though the cloth were heavy with syrup. The folds swing lower and slower until the breeze passes and the flag falls still."
+        },
+        {
+          "id": "lantern-smear-frame-blend",
+          "title": "Lantern Smear Frame Blend",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "compositing", "time"],
+          "controls": ["blend-weight", "smear-speed"],
+          "cue": "A lantern's light blends from frame to frame, leaving a soft amber smear that slowly trails across the scene. The blend eases in and out like a breath so the light never jumps."
+        },
+        {
+          "id": "slow-fall-syrup-rain",
+          "title": "Slow Fall Syrup Rain",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "motion", "time"],
+          "controls": ["drop-speed", "drop-count"],
+          "cue": "Thick amber drops fall through the air at a crawl, each one stretching into a bead as it descends. The drops fill the space slowly and land in soft golden rings on the ground below."
+        }
+      ]
+    },
+    {
+      "id": "syrup-wears-off",
+      "title": "Syrup Wears Off",
+      "summary": "The quiet end of the debuff: the tint thins, the residue dries and flakes, the lake settles and the room returns to calm light.",
+      "ideas": [
+        {
+          "id": "syrup-debuff-fade-out-veil",
+          "title": "Syrup Debuff Fade Out Veil",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["post", "color", "depth"],
+          "controls": ["fade-length", "veil-tint"],
+          "cue": "As the debuff wears off, the amber veil thins and loses its warmth from the edges inward. The last traces of gold cling to the centre of the screen before dissolving completely."
+        },
+        {
+          "id": "honey-residue-floor-patches",
+          "title": "Honey Residue Floor Patches",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["decals", "texture", "lighting"],
+          "controls": ["patch-count", "patch-glow"],
+          "cue": "A few sticky amber patches stay behind on the stone after the debuff ends. Each patch shines faintly and shrinks slowly over the next several seconds until only a dull mark remains."
+        },
+        {
+          "id": "dried-sorghum-glaze-flake",
+          "title": "Dried Sorghum Glaze Flake",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "fracture", "lighting"],
+          "controls": ["flake-count", "crack-speed"],
+          "cue": "A glaze of dried sorghum on a clay bowl cracks into fine flakes as it hardens. The flakes lift at their edges, curl slightly, and fall away one by one."
+        },
+        {
+          "id": "last-bubble-syrup-settle",
+          "title": "Last Bubble Syrup Settle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids", "time"],
+          "controls": ["settle-time", "bubble-count"],
+          "cue": "The last bubble rises through a bowl of syrup and breaks at the surface with a soft pop. The surface settles into a smooth, still sheet that gleams faintly in the warm light."
+        },
+        {
+          "id": "syrup-lake-quiet-mist",
+          "title": "Syrup Lake Quiet Mist",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "noise", "lighting"],
+          "controls": ["mist-density", "lake-stillness"],
+          "cue": "A still lake of amber syrup sends up a thin mist that drifts over the reeds at dusk. The mist moves in long, slow curls and thins out over the far bank."
+        },
+        {
+          "id": "sugar-hut-quiet-light",
+          "title": "Sugar Hut Quiet Light",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "texture"],
+          "controls": ["lamp-warmth", "shadow-softness"],
+          "cue": "A small sugarhouse sits quiet at night with a single lamp glowing over a cooling pan of syrup. Its warm light falls softly on the wooden walls and the shadows stay gentle and still."
+        },
+        {
+          "id": "honey-lamp-dust-motes",
+          "title": "Honey Lamp Dust Motes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "lamp-glow"],
+          "cue": "Dust motes drift slowly through the beam of a honey-coloured lamp in a quiet room. The motes catch the light, glow faintly and settle over the furniture."
+        },
+        {
+          "id": "caramel-jar-recovery-settle",
+          "title": "Caramel Jar Recovery Settle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "time", "motion"],
+          "controls": ["tilt-recovery", "settle-length"],
+          "cue": "A caramel jar tipped on its side slowly rights itself and the thick contents swing back to level. The surface settles in a gentle wave that dies down as the jar stands still."
+        }
+      ]
+    }
+  ]
+}

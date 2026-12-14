@@ -1,0 +1,703 @@
+{
+  "id": "bamboo-raft-river-crossing",
+  "title": "Bamboo Raft River Crossing",
+  "summary": "Lashed bamboo rafts carry people and goods across rivers, shown through their poles, cords, ripples, riverbank reeds, cargo baskets and the quiet of the crossing.",
+  "families": [
+    {
+      "id": "lashed-bamboo-deck",
+      "title": "Lashed Bamboo Deck",
+      "summary": "Poles are tied together with wet cord and pinned to a float frame, so the deck creaks, flexes and settles under its load.",
+      "ideas": [
+        {
+          "id": "lashing-cord-tightens-raft",
+          "title": "Lashing Cord Tightens Bamboo Raft",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "displacement"],
+          "controls": ["cord-tension", "pole-count"],
+          "cue": "Wet rattan cord wraps a row of green bamboo poles at the bow of a raft and is pulled tight with a short twist. As the knot bites, the cord darkens with river water and the poles press together with a faint creak."
+        },
+        {
+          "id": "split-bamboo-float-creak",
+          "title": "Split Bamboo Float Creak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "audio"],
+          "controls": ["flex-amount", "creak-rate"],
+          "cue": "A raft of split bamboo floats low in the water and flexes a little with each wave that runs under its deck. Along the seams small beads of water push out and fall back, keeping time with the creaking of the poles."
+        },
+        {
+          "id": "rattan-knot-water-sheen",
+          "title": "Rattan Knot Water Sheen",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture"],
+          "controls": ["wet-spread", "sheen-strength"],
+          "cue": "Rattan knots on a moored raft swell slowly as the lashing soaks through with river water. The darkened knots throw a faint wet sheen across the surrounding poles over the course of the afternoon."
+        },
+        {
+          "id": "silver-lashed-raft-frame",
+          "title": "Silver Lashed Raft Frame",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "trails"],
+          "controls": ["thread-glow", "frame-length"],
+          "cue": "A raft drifts with its lashing threads glowing a cool silver, tracing the outline of every pole in light. Thin trails of the same glow lift from the cords and hang in the air behind the frame before fading."
+        },
+        {
+          "id": "woven-cord-hum-lines",
+          "title": "Woven Cord Hum Lines",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "audio"],
+          "controls": ["hum-pitch", "line-count"],
+          "cue": "Several cords stretched between the poles of a raft vibrate in long ribbons whenever the deck is pushed. Each cord sings at its own pitch and the ribbons settle back to stillness within a few seconds."
+        },
+        {
+          "id": "sunken-deck-seam-bubbles",
+          "title": "Sunken Deck Seam Bubbles",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids"],
+          "controls": ["bubble-rate", "seam-length"],
+          "cue": "When a load shifts on a raft, air trapped in the seams between bamboo poles escapes in a line of small bubbles. The bubbles rise past the submerged lashing and burst in a soft ring on the surface."
+        },
+        {
+          "id": "pole-bundle-unlashing",
+          "title": "Pole Bundle Unlashing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion"],
+          "controls": ["unwind-speed", "cord-count"],
+          "cue": "At the landing a raft is taken apart, and its cords loosen one by one in curling ribbons that unwind from the poles. The poles separate and slide apart along the bank while the cords coil on the ground."
+        },
+        {
+          "id": "bamboo-raft-moor-stake-rope",
+          "title": "Bamboo Raft Moor Stake Rope",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "lighting"],
+          "controls": ["rope-slack", "stake-depth"],
+          "cue": "A mooring rope runs from the raft's corner to a wooden stake driven into the mud of the bank. As the current eases, the rope goes slack and sags in the water, lit by the pale light of the shore."
+        }
+      ]
+    },
+    {
+      "id": "pole-push-crossing",
+      "title": "Pole Push Crossing",
+      "summary": "A ferryman drives the raft across by pushing a long pole against the river bed, planting it, leaning and recovering it again.",
+      "ideas": [
+        {
+          "id": "forked-pole-river-bottom",
+          "title": "Forked Pole River Bottom",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "fluids"],
+          "controls": ["push-depth", "mud-cloud"],
+          "cue": "A forked pole is planted into the river bed and the ferryman leans into it, so the raft moves forward. Each push stirs a small cloud of mud that rises from the bottom and spreads out slowly in the water."
+        },
+        {
+          "id": "pole-plant-splash-crown",
+          "title": "Pole Plant Splash Crown",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "trails"],
+          "controls": ["crown-height", "crown-spread"],
+          "cue": "When the bamboo pole strikes the surface on its way down, a crown of water leaps up around the shaft. The droplets arc outward in thin trails and fall back into the river in a loose ring."
+        },
+        {
+          "id": "ferryman-stroke-arc",
+          "title": "Ferryman Stroke Arc",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "trails"],
+          "controls": ["arc-width", "stroke-rate"],
+          "cue": "A ferryman's stroke follows a long arc from the bow to the stern, and the pole leaves a faint trail through the air at each pass. When the stroke quickens the arcs tighten and overlap until the crossing is fast."
+        },
+        {
+          "id": "long-pole-drag-pull",
+          "title": "Long Pole Drag Pull",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["fluids", "displacement"],
+          "controls": ["drag-force", "pole-bend"],
+          "cue": "When the pole is set deep and the raft is pulled across against the current, the pole bends in a long curve. The water on the upstream side piles up against the shaft and slides along it as the raft advances."
+        },
+        {
+          "id": "silt-stir-behind-pole",
+          "title": "Silt Stir Behind Pole",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "color"],
+          "controls": ["silt-density", "murk-tint"],
+          "cue": "The pole lifts up from the shallows and leaves behind a plume of disturbed silt that unfurls through the clear water. The plume darkens to a tawny brown, then drifts downstream and thins out."
+        },
+        {
+          "id": "golden-pole-tip-glimmer",
+          "title": "Golden Pole Tip Glimmer",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glimmer-rate", "tip-size"],
+          "cue": "The iron-shod tip of a ferry pole gives off a warm gold glimmer each time it breaks the surface. Small sparks of the glimmer drift off the tip and go out before they reach the water."
+        },
+        {
+          "id": "pole-push-shoulder-sway",
+          "title": "Pole Push Shoulder Sway",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "motion"],
+          "controls": ["sway-amount", "push-tempo"],
+          "cue": "The ferryman rocks from the hips and shoulders in a steady rhythm while pushing the pole. Each rock carries the deck a small step further across the water and the sway fades as the pole is drawn back."
+        },
+        {
+          "id": "sand-bar-touch-pole",
+          "title": "Sand Bar Touch Pole",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "geometry"],
+          "controls": ["sand-puff", "grip-hold"],
+          "cue": "The pole touches a sand bar just under the surface and the raft stops with a soft scrape. Small puffs of sand lift from the point of contact and drop back as the pole finds a firmer grip."
+        }
+      ]
+    },
+    {
+      "id": "river-ripples-wake",
+      "title": "River Ripples and Wake",
+      "summary": "The raft leaves a spreading wake, and the river answers with eddies, ring ripples and reflected light.",
+      "ideas": [
+        {
+          "id": "raft-wake-vee-spread",
+          "title": "Raft Wake Vee Spread",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "trails"],
+          "controls": ["vee-angle", "wake-fade"],
+          "cue": "A low raft moving slowly across the river leaves a V-shaped wake that opens behind its stern. The arms of the wake fan outward and grow fainter until they blend into the ordinary ripples of the river."
+        },
+        {
+          "id": "bamboo-ripple-ring-pulse",
+          "title": "Bamboo Ripple Ring Pulse",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "geometry"],
+          "controls": ["ring-period", "ring-thickness"],
+          "cue": "A pole tapped against the bamboo deck sends a ring of ripples through the water, one ring after another at a steady rhythm. Each ring widens, thins and flattens out as it moves across the surface."
+        },
+        {
+          "id": "eddy-behind-raft-spin",
+          "title": "Eddy Behind Raft Spin",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "distortion"],
+          "controls": ["eddy-radius", "spin-rate"],
+          "cue": "Behind the raft's stern a slow eddy turns in the current, pulling loose foam into a spinning ring. The ring bends the light on the water beneath it and keeps turning for as long as the raft stays in place."
+        },
+        {
+          "id": "moonlit-ripple-sheen",
+          "title": "Moonlit Ripple Sheen",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["sheen-width", "moon-glint"],
+          "cue": "Moonlight lies across the river in a broad path, and the ripples that cross it flash silver one after another. The sheen runs along the crest of each ripple and vanishes into the dark water at its edges."
+        },
+        {
+          "id": "drizzle-pocked-ripple-field",
+          "title": "Drizzle Pocked Ripple Field",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["noise", "displacement"],
+          "controls": ["drop-density", "pock-depth"],
+          "cue": "Light rain falls across the crossing and pocks the river with a field of small rings. The rings overlap and fade, so the surface keeps shimmering while the raft moves slowly through it."
+        },
+        {
+          "id": "ferry-ripple-warp-field",
+          "title": "Ferry Ripple Warp Field",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["distortion", "post"],
+          "controls": ["warp-strength", "fade-length"],
+          "cue": "The whole view bends slightly, as if seen through the rippling surface of a river, when the raft pushes off the bank. The warp eases out over a few seconds and the scene settles back to a clear picture."
+        },
+        {
+          "id": "wake-reflection-lantern-line",
+          "title": "Wake Reflection Lantern Line",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["lantern-gap", "reflection-fade"],
+          "cue": "A line of lanterns hangs over the water behind the raft and each lantern is mirrored in the wake below it. Every lantern flickers out of step with its reflection, so the pairs drift in and out of alignment."
+        },
+        {
+          "id": "stepping-stone-ripple-echo",
+          "title": "Stepping Stone Ripple Echo",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["feedback", "geometry"],
+          "controls": ["echo-count", "echo-decay"],
+          "cue": "A raft bumps against a stepping stone in the shallows and a ripple leaves the spot in a ring. The ring bounces back from the stone and returns as a fainter echo, repeating a few times before it dies away."
+        }
+      ]
+    },
+    {
+      "id": "riverbank-reed-edges",
+      "title": "Riverbank Reed Edges",
+      "summary": "Reeds, sedges and grass along the bank bend, spill seed and catch the light as the raft comes in and goes out.",
+      "ideas": [
+        {
+          "id": "reed-bank-bow-brush",
+          "title": "Reed Bank Bow Brush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["bend-amount", "reed-count"],
+          "cue": "As the bow of the raft noses into the bank, a line of reeds bends away in a soft wave and springs back when it passes. The motion runs outward along the bank and settles within a few seconds."
+        },
+        {
+          "id": "cattail-fluff-drift",
+          "title": "Cattail Fluff Drift",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "noise"],
+          "controls": ["fluff-rate", "drift-wind"],
+          "cue": "Ripe cattail heads on the bank split open and let loose pale fluff that drifts out over the river. The fluff rides small gusts of wind and lands on the water where it floats in loose clumps."
+        },
+        {
+          "id": "landing-reed-sway-wave",
+          "title": "Landing Reed Sway Wave",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "time"],
+          "controls": ["wave-speed", "sway-depth"],
+          "cue": "At the landing the reeds sway in a wave that runs from the water up the bank, each stem following the one before. The wave slows as it climbs and the reeds come to rest in a curve around the landing."
+        },
+        {
+          "id": "reed-shadow-striping",
+          "title": "Reed Shadow Striping",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "masking"],
+          "controls": ["stripe-width", "shadow-depth"],
+          "cue": "Low sun throws the shadows of the bank reeds across the raft and the water in long dark stripes. The stripes slide slowly across the deck as the raft drifts and the sun moves behind the trees."
+        },
+        {
+          "id": "egret-lift-reed-burst",
+          "title": "Egret Lift Reed Burst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["burst-count", "startle-range"],
+          "cue": "A grey heron standing in the reeds lifts off when the raft comes near, and a burst of water droplets and loose reed seeds flies up with it. The seeds scatter across the bank and settle among the stems."
+        },
+        {
+          "id": "sedge-bank-dew-glints",
+          "title": "Sedge Bank Dew Glints",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glint-count", "dew-size"],
+          "cue": "Early morning dew sits on the blades of sedge along the bank and catches the first sunlight. The glints wink on and off across the bank as the light slides over each blade in turn."
+        },
+        {
+          "id": "reed-mat-landing-rustle",
+          "title": "Reed Mat Landing Rustle",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "displacement"],
+          "controls": ["rustle-volume", "mat-bend"],
+          "cue": "A woven reed mat laid across the landing bends under a passenger's step and gives a dry rustle. The mat springs flat again as the weight lifts, and the stems creak softly under the next footfall."
+        },
+        {
+          "id": "grass-bank-mud-smear",
+          "title": "Grass Bank Mud Smear",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["decals", "fluids"],
+          "controls": ["smear-length", "mud-depth"],
+          "cue": "The raft's hull drags along the grassy bank and leaves a wet smear of mud on the slope. The smear is slowly washed by the river as the water rises, and the grass lies flat where the hull passed."
+        }
+      ]
+    },
+    {
+      "id": "cargo-basket-loads",
+      "title": "Cargo Basket Loads",
+      "summary": "Woven baskets, sacks, jars and bundles ride on the deck and shift, sway and spill as the raft moves.",
+      "ideas": [
+        {
+          "id": "woven-basket-sway-load",
+          "title": "Woven Basket Sway Load",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "animation"],
+          "controls": ["sway-period", "load-weight"],
+          "cue": "A heavy woven basket of produce is lashed to the middle of the deck and sways gently with each wave. The basket's rim swings in a slow arc and its load settles back into place with every return."
+        },
+        {
+          "id": "rice-sack-spill-on-deck",
+          "title": "Rice Sack Spill on Deck",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "decals"],
+          "controls": ["spill-count", "grain-spread"],
+          "cue": "A rice sack slips its tie as the raft lurches and a few grains spill out across the wet boards. The grains scatter in a fan and leave a faint pale dusting on the deck that the crew sweeps up later."
+        },
+        {
+          "id": "clay-jar-rattle-bundle",
+          "title": "Clay Jar Rattle Bundle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "displacement"],
+          "controls": ["rattle-volume", "jar-count"],
+          "cue": "A bundle of clay jars tied together knocks against each other when the raft rolls, giving a dull rattle. Each jar shifts a fraction against its neighbours and the bundle settles back into a quiet cluster."
+        },
+        {
+          "id": "melon-crate-bob-line",
+          "title": "Melon Crate Bob Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "shadows"],
+          "controls": ["bob-height", "crate-count"],
+          "cue": "A row of wooden melon crates rides in a line along the raft and bobs in step with the water. Each crate casts a short dark shadow onto the deck, and the shadows lengthen as the sun drops."
+        },
+        {
+          "id": "tea-chest-tarp-ripple",
+          "title": "Tea Chest Tarp Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "texture"],
+          "controls": ["tarp-flutter", "chest-gap"],
+          "cue": "A tarpaulin stretched over a pile of tea chests ripples in the wind coming off the river. The ripples travel across the cloth and pull at the ties, which creak as the tarp flexes."
+        },
+        {
+          "id": "cargo-basket-lantern-ring",
+          "title": "Cargo Basket Lantern Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["lantern-glow", "ring-radius"],
+          "cue": "A ring of small lanterns is hung around the rim of a cargo basket and glows warm amber in the dusk. Each lantern sits a little deeper than the last, so the ring looks like a spiral of light into the basket."
+        },
+        {
+          "id": "bundled-firewood-raft-pile",
+          "title": "Bundled Firewood Raft Pile",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "fracture"],
+          "controls": ["pile-height", "split-count"],
+          "cue": "A pile of firewood bundled for the crossing is stacked high in the centre of the raft. A stick splits under the weight of the load and the pile slumps into a lower heap with a dry crack."
+        },
+        {
+          "id": "dye-cloth-bale-unroll",
+          "title": "Dye Cloth Bale Unroll",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "color"],
+          "controls": ["unroll-length", "dye-saturation"],
+          "cue": "A bale of dyed cloth is opened on the raft and its ribbons of colour unroll toward the bow. The colour runs brightest at the centre of each length and pales toward the ends as the cloth lies flat on the boards."
+        }
+      ]
+    },
+    {
+      "id": "ferry-passengers-dusk",
+      "title": "Ferry Passengers at Dusk",
+      "summary": "People board, hold on, shelter and settle on the raft as the evening light fades over the crossing.",
+      "ideas": [
+        {
+          "id": "riverside-lantern-queue-boarding",
+          "title": "Riverside Lantern Queue Boarding",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "motion"],
+          "controls": ["boarding-pace", "lantern-count"],
+          "cue": "Travellers step down the landing one after another, each carrying a small lantern that lights the boards at their feet. As the last passenger boards the lanterns cluster on the deck and the raft pushes away from the bank."
+        },
+        {
+          "id": "farmer-cart-embark-steps",
+          "title": "Farmer Cart Embark Steps",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "displacement"],
+          "controls": ["step-count", "raft-tilt"],
+          "cue": "A farmer leads a handcart down the landing and onto the raft, the boards dipping under each wheel. The raft tilts gently toward the cart and rocks back level once its wheels are chocked in place."
+        },
+        {
+          "id": "child-hand-rope-hold",
+          "title": "Child Hand Rope Hold",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "masking"],
+          "controls": ["rope-length", "grip-glow"],
+          "cue": "A child holds a guide rope strung along the edge of the raft and the rope runs through the small fist in a soft line. The grip glows faintly where the rope meets the hand, and the glow fades once the child lets go."
+        },
+        {
+          "id": "umbrella-shade-crossing",
+          "title": "Umbrella Shade Crossing",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["shade-size", "sway-rate"],
+          "cue": "A passenger holds an oiled paper umbrella against the sun and its shadow falls across the deck in a round dark patch. The patch sways with the passenger's breathing and shifts as the raft turns in the current."
+        },
+        {
+          "id": "ferry-bell-dusk-signal",
+          "title": "Ferry Bell Dusk Signal",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["audio", "lighting"],
+          "controls": ["bell-volume", "glow-fade"],
+          "cue": "A hand bell rung at the landing signals the last crossing of the day and its warm light spreads across the screen. The glow fades as the bell's note dies away over the water."
+        },
+        {
+          "id": "river-crossing-lamp-count",
+          "title": "River Crossing Lamp Count",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["lamp-count", "lamp-spacing"],
+          "cue": "Lamps hang along the rail of the raft and reach out in a line toward the far bank. Each lamp is set a little farther off than the one before, so the row seems to draw the crossing into the dark."
+        },
+        {
+          "id": "oarless-drift-passenger-sigh",
+          "title": "Oarless Drift Passenger Sigh",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["audio", "motion"],
+          "controls": ["drift-speed", "sigh-volume"],
+          "cue": "With no pole in the water the raft drifts slowly, and a passenger lets out a long low sigh of relief. The drift carries the raft gently sideways while the sound fades into the rush of the river."
+        },
+        {
+          "id": "traveller-bundle-shift",
+          "title": "Traveller Bundle Shift",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "displacement"],
+          "controls": ["shift-weight", "sway-speed"],
+          "cue": "A traveller carrying a bundle on the shoulder steps sideways to keep balance when the raft gives a sudden lurch. The bundle swings out and back, and the traveller's body rocks until both are steady again."
+        }
+      ]
+    },
+    {
+      "id": "flood-season-current",
+      "title": "Flood Season Current",
+      "summary": "When the river rises the current grows heavy with mud, drift and surge, and the raft must hold against it.",
+      "ideas": [
+        {
+          "id": "rising-flood-line-mark",
+          "title": "Rising Flood Line Mark",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["flood-height", "mark-tint"],
+          "cue": "The river climbs a wooden post on the bank and leaves a dark stain at the level it reached. The water line creeps up the post over the course of the day and the stain takes on a deeper brown tone."
+        },
+        {
+          "id": "swollen-current-drag-rope",
+          "title": "Swollen Current Drag Rope",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "displacement"],
+          "controls": ["current-speed", "rope-tension"],
+          "cue": "A guide rope stretches taut from the raft to the far bank as the swollen current pushes against it. The rope hums with the strain and sends a steady ripple of water racing along its length."
+        },
+        {
+          "id": "floating-leaf-raft-escort",
+          "title": "Floating Leaf Raft Escort",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["sprites", "motion"],
+          "controls": ["leaf-count", "drift-speed"],
+          "cue": "Broad leaves and bits of reed float down the flooded river alongside the raft like a loose escort. They turn slowly in the current and bump gently against the hull before sliding past."
+        },
+        {
+          "id": "logs-bumping-raft-side",
+          "title": "Logs Bumping Raft Side",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles"],
+          "controls": ["impact-force", "splash-size"],
+          "cue": "A drifting log swings into the side of the raft with a heavy knock, and the bamboo deck shudders under the blow. Splashes fly up from the contact point and fall back as the log rolls away downstream."
+        },
+        {
+          "id": "mud-brown-storm-surge",
+          "title": "Mud Brown Storm Surge",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "noise"],
+          "controls": ["surge-height", "murk-density"],
+          "cue": "A storm sends a surge of mud-brown water down the river and the surface rises in a rolling wall. The murk thickens behind the wall and the surface churns with fine grit until the surge passes."
+        },
+        {
+          "id": "monsoon-rain-on-raft-deck",
+          "title": "Monsoon Rain on Raft Deck",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["rain-density", "deck-sheen"],
+          "cue": "Heavy monsoon rain drums on the bamboo deck and runs off the poles in thin silver threads. The deck takes on a wet sheen where the light catches it, and the rain hangs in a grey curtain over the far bank."
+        },
+        {
+          "id": "eddy-trap-slow-circle",
+          "title": "Eddy Trap Slow Circle",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "time"],
+          "controls": ["circle-radius", "slow-factor"],
+          "cue": "A raft caught in a flood eddy turns slowly in a wide circle and cannot break out of it. The circle tightens and loosens with the pulse of the current and the foam on its rim turns in step."
+        },
+        {
+          "id": "flood-current-sigil-trail",
+          "title": "Flood Current Sigil Trail",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "color"],
+          "controls": ["trail-length", "sigil-fade"],
+          "cue": "A glowing sigil of pale green light is drawn across the flood current by an unseen hand, and the current carries its trail downstream. The trail thins and fades as the sigil drifts away from the raft."
+        }
+      ]
+    },
+    {
+      "id": "quiet-crossing-ambience",
+      "title": "Quiet Crossing Ambience",
+      "summary": "Still moments on the river, when mist, dawn light, birds and distant banks make the crossing feel calm.",
+      "ideas": [
+        {
+          "id": "morning-mist-raft-glide",
+          "title": "Morning Mist Raft Glide",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting"],
+          "controls": ["mist-density", "glide-speed"],
+          "cue": "A raft glides out of the early morning mist and its outline appears slowly through the grey haze. The mist thins as it moves, revealing the pale river and the dim line of the far bank."
+        },
+        {
+          "id": "dawn-crossing-warm-glow",
+          "title": "Dawn Crossing Warm Glow",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["glow-warmth", "fade-length"],
+          "cue": "The first light of dawn spreads warm gold across the whole screen as the raft leaves the bank. The colour settles into a calm, even wash over the river and fades slowly into the ordinary daylight."
+        },
+        {
+          "id": "kingfisher-skim-over-raft",
+          "title": "Kingfisher Skim over Raft",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["motion", "trails"],
+          "controls": ["skim-speed", "trail-length"],
+          "cue": "A kingfisher skims low over the water past the raft in a quick blue streak. A short trail of light follows its path and fades behind it as it lands on a branch at the edge of the reeds."
+        },
+        {
+          "id": "far-bank-torch-wink",
+          "title": "Far Bank Torch Wink",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["wink-rate", "torch-count"],
+          "cue": "A few torches on the far bank flicker on and off in an unhurried pattern as the raft nears the landing. Each torch winks at its own pace, so the bank seems to greet the crossing one light at a time."
+        },
+        {
+          "id": "still-water-mirror-deck",
+          "title": "Still Water Mirror Deck",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "depth"],
+          "controls": ["mirror-clarity", "deck-offset"],
+          "cue": "On a windless evening the river is so still that the raft and its poles appear again below the surface. The reflection sits slightly offset from the deck and grows sharper as the water grows calm."
+        },
+        {
+          "id": "dusk-cricket-river-chorus",
+          "title": "Dusk Cricket River Chorus",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "particles"],
+          "controls": ["chorus-density", "firefly-count"],
+          "cue": "At dusk the crickets along the bank start up a chorus that rises and falls with the light. A few fireflies drift out over the water in time with the song and wink out as the chorus quiets."
+        },
+        {
+          "id": "river-song-lullaby-pulse",
+          "title": "River Song Lullaby Pulse",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["audio", "time"],
+          "controls": ["pulse-rate", "song-volume"],
+          "cue": "A slow lullaby hums across the water from the raft, and the screen breathes gently in time with each phrase. The hum rises and falls at a steady pace until the crossing is done."
+        },
+        {
+          "id": "crossing-complete-shore-fade",
+          "title": "Crossing Complete Shore Fade",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "masking"],
+          "controls": ["fade-curve", "shore-edge"],
+          "cue": "When the raft touches the far shore the scene of the crossing softens and the view of the landing fades in over it. The edge between the two images is drawn in a soft curve that widens until only the shore remains."
+        }
+      ]
+    }
+  ]
+}

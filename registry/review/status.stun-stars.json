@@ -1,0 +1,15 @@
+{
+  "id": "status.stun-stars",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/status/stun-stars.ts": "8b257e3d8c075227a1cc0832cf6115c5cdc02f3f54aeabc1046ee0d0a819ad01",
+    "shapes/stun-ring.ts": "ee6d148fd4859987a6f3b38dd74d3852c383d7dbb1a86b26d98938fb2ae728fb"
+  },
+  "sheet": "2c5b4a0f52e2bbb3071af425f65120cc262073dbaae6b312da12f27128023280",
+  "at": "2026-12-14T13:47:36.105Z",
+  "history": []
+}

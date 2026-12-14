@@ -1,0 +1,16 @@
+{
+  "id": "fire.smoulder",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/smoulder.ts": "977136fcbabdd4211bc28dbb3a183e252735dd3786cbf396cdd63a3cbe3295b6",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/smoulder.ts": "608ae11ce5bc837c8057b6378041c48b974b9978297644984407550b96233d3e"
+  },
+  "sheet": "f43e2513e06090e4e2663ad28692b29d7d91b1b495e945ddb816f3b90e888772",
+  "at": "2026-12-14T14:51:18.628Z",
+  "history": []
+}

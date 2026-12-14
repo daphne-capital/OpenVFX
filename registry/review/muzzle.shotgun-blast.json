@@ -1,0 +1,16 @@
+{
+  "id": "muzzle.shotgun-blast",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/muzzle/shotgun-blast.ts": "1548b26676423f02639453d3b09418efdb11abf62be7983338f02bb4cb390d0b",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/blast-cone.ts": "5894cb8c2c7eb2c8a9003e7509ee93cade3150d8919fc35dd7cf691c3668c0ce"
+  },
+  "sheet": "f88426ea5658e276b39435bf52406892f3bc93e76c7d3206fefd6469b9abb0ff",
+  "at": "2026-12-14T08:52:03.200Z",
+  "history": []
+}

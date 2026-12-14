@@ -1,0 +1,15 @@
+{
+  "id": "weather.sandstorm",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sandstorm.ts": "bc293506159b73c608ae446385a1c0826c1f0250a71dd239c730cec6b87fdbd2",
+    "shapes/sandstorm.ts": "a5d572f4d550adc1ce0357853ee9f6fb102caa3717e633408c7a68f79e8fc1f0"
+  },
+  "sheet": "dbfbe8c677eb5b54d9586f9d742e4795ab022092bef6db93f60780072c4eb977",
+  "at": "2026-12-14T14:15:35.589Z",
+  "history": []
+}

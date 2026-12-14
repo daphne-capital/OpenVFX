@@ -1,0 +1,703 @@
+{
+  "id": "grebe-weed-offering-dance",
+  "title": "Grebe Weed Offering Dance",
+  "summary": "The courtship display of great crested grebes: upright rises with splashing wings, weed carried crosswise in the bill, reed-lined shores, rolling mist, rival intrusions and the ripples the dance leaves behind.",
+  "families": [
+    {
+      "id": "splashed-water-wings",
+      "title": "Splashed Water Wings",
+      "summary": "The birds run across the lake on paddling feet and beat their wings so the water flies up in fans, curtains and drops.",
+      "ideas": [
+        {
+          "id": "paddle-run-wing-spray",
+          "title": "Paddle Run Wing Spray",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "fluids"],
+          "controls": ["stroke-rate", "spray-count"],
+          "cue": "A grebe runs across the lake with its feet paddling hard and its half-open wings held out. Each stroke throws a fan of spray that hangs in the air for a moment before it falls back onto the surface."
+        },
+        {
+          "id": "wing-spray-curtain-wall",
+          "title": "Wing Spray Curtain Wall",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "geometry"],
+          "controls": ["curtain-height", "curtain-width"],
+          "cue": "Two grebe wings beat together and throw a tall curtain of water into the air in front of the dancing pair. The curtain stands for a breath, turns to glints of light, and then falls in one clean sheet."
+        },
+        {
+          "id": "splash-heel-drop-ring",
+          "title": "Splash Heel Drop Ring",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["ring-spread", "droplet-count"],
+          "cue": "When a grebe's feet touch the water after a run, a small crown of droplets lifts and falls back into a ring. The ring widens across the surface and fades before the next stroke begins."
+        },
+        {
+          "id": "wing-tip-droplet-hail",
+          "title": "Wing Tip Droplet Hail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["flick-rate", "droplet-glow"],
+          "cue": "Each wing tip flicks a cluster of droplets forward in a steady beat. The drops glow faintly in the dusk as they arc away, then fade into the spray."
+        },
+        {
+          "id": "half-open-wing-fan",
+          "title": "Half Open Wing Fan",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["meshes", "fluids"],
+          "controls": ["fan-angle", "splash-spread"],
+          "cue": "When the male lifts its wings halfway, the water beneath them rises into a shallow fan of spray. The fan tilts with each wing movement and collapses as the wings close again."
+        },
+        {
+          "id": "water-wing-slap-echo",
+          "title": "Water Wing Slap Echo",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "sprites"],
+          "controls": ["echo-count", "ring-speed"],
+          "cue": "Each wing slap on the lake sends a ring of distorted light outward across the water, as if the surface were a drum skin. Repeated slaps layer their rings until the whole lake shimmers with a slow, steady pulse."
+        },
+        {
+          "id": "rainbow-lunge-spray",
+          "title": "Rainbow Lunge Spray",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["refraction", "particles"],
+          "controls": ["prism-strength", "lunge-length"],
+          "cue": "As a grebe lunges forward across the lake, its spray catches the low sun and splits into a short band of colour. The band slides along with the bird and fades as the spray falls back."
+        },
+        {
+          "id": "foot-paddle-spray-trail",
+          "title": "Foot Paddle Spray Trail",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["trails", "fluids"],
+          "controls": ["trail-length", "paddle-tempo"],
+          "cue": "A close view of the feet shows a pair of small paddle strokes, each one leaving a thin curved trail of spray. The trails repeat at an even tempo and thin out as the bird slows."
+        }
+      ]
+    },
+    {
+      "id": "head-shake-ceremony",
+      "title": "Head Shake Ceremony",
+      "summary": "A rapid side-to-side head shake, with a strand of weed held crosswise in the bill, is the centre of the ceremony.",
+      "ideas": [
+        {
+          "id": "weed-head-shake-tilt",
+          "title": "Weed Head Shake Tilt",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "ribbons"],
+          "controls": ["shake-speed", "weed-length"],
+          "cue": "A grebe shakes its head from side to side with a strand of weed held crosswise in its bill. The strand swings out on each shake and sheds a few drops from its tips."
+        },
+        {
+          "id": "crosswise-bill-weed-swing",
+          "title": "Crosswise Bill Weed Swing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "animation"],
+          "controls": ["swing-arc", "ribbon-width"],
+          "cue": "A stiff strand of weed is drawn as a ribbon held level across a bill, its ends hanging unevenly. As the head turns, the ribbon swings through a wide arc and settles back with a soft flutter."
+        },
+        {
+          "id": "head-shake-crest-pulse",
+          "title": "Head Shake Crest Pulse",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "motion"],
+          "controls": ["pulse-rate", "crest-glow"],
+          "cue": "With each head shake, the crest feathers flash a pale ring of light that runs from the forehead to the back of the skull. The ring pulses in time with the shake and dies out as the head stops."
+        },
+        {
+          "id": "shake-rhythm-tick-marks",
+          "title": "Shake Rhythm Tick Marks",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["procedural", "time"],
+          "controls": ["tick-spacing", "count-limit"],
+          "cue": "A row of small marks appears beside the bird, one for each head shake in the display. The marks light up in a steady count and then drop away one by one when the shaking stops."
+        },
+        {
+          "id": "rapid-shake-droplet-halo",
+          "title": "Rapid Shake Droplet Halo",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "motion"],
+          "controls": ["halo-radius", "drop-speed"],
+          "cue": "A quick shake throws a loose halo of droplets around the grebe's head. The halo grows wider with each shake and falls back to the water within a second."
+        },
+        {
+          "id": "shake-stop-freeze-frame",
+          "title": "Shake Stop Freeze Frame",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["time", "motion"],
+          "controls": ["freeze-hold", "blur-amount"],
+          "cue": "When the head shake ends, the motion blur holds for a beat and the bird freezes in a sharp pose. The blur then fades out and the bird sinks back into its usual shape."
+        },
+        {
+          "id": "bill-tip-weed-pendulum",
+          "title": "Bill Tip Weed Pendulum",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "depth"],
+          "controls": ["pendulum-length", "damping"],
+          "cue": "A short strand of weed hangs from a bill tip and swings like a pendulum, slowing a little with each pass. Light catches the wet strand at the top of every arc, and the swing settles without a jolt."
+        },
+        {
+          "id": "neck-arc-head-shake-shimmer",
+          "title": "Neck Arc Head Shake Shimmer",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-strength", "arc-width"],
+          "cue": "The grebe's neck bends into a curve and the head shakes across it, leaving a faint shimmer of heat-like distortion. The shimmer follows the arc and fades behind the head as it moves."
+        }
+      ]
+    },
+    {
+      "id": "reed-shore-stage",
+      "title": "Reed Shore Stage",
+      "summary": "Reed beds frame the open water so the display reads as a stage, with stems that sway, part and cast their shadows.",
+      "ideas": [
+        {
+          "id": "reed-shore-dusk-frame",
+          "title": "Reed Shore Dusk Frame",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["masking", "lighting"],
+          "controls": ["reed-density", "frame-glow"],
+          "cue": "Tall reed stems rise along the shore and frame the open water in a dark border. As the sky dims, the tops of the stems take on a soft amber edge and the frame closes around the pair."
+        },
+        {
+          "id": "reed-stem-parting-doorway",
+          "title": "Reed Stem Parting Doorway",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "animation"],
+          "controls": ["parting-width", "sway-speed"],
+          "cue": "Two reed stems part slowly to open a gap, like a doorway, in front of the performing birds. The gap widens into the open lake and then closes again after the pair has passed through."
+        },
+        {
+          "id": "reed-bed-sway-curtain",
+          "title": "Reed Bed Sway Curtain",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "masking"],
+          "controls": ["sway-amplitude", "gust-strength"],
+          "cue": "A whole bed of reeds bends together in a slow wave, forming a moving curtain along the shore. Each bend returns to upright, and the curtain's edge brushes the lake as it moves."
+        },
+        {
+          "id": "reed-tip-silhouette-edge",
+          "title": "Reed Tip Silhouette Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["shadows", "lighting"],
+          "controls": ["edge-darkness", "tip-count"],
+          "cue": "The tips of the reeds stand out as thin black shapes against the pale sky. A last ray of light passes across them, and then the edge disappears into the night."
+        },
+        {
+          "id": "shore-scrape-flattened-reed",
+          "title": "Shore Scrape Flattened Reed",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["decals", "depth"],
+          "controls": ["flatten-depth", "ring-count"],
+          "cue": "A patch of flattened reed stems on the shore marks where a grebe pressed down before its display. The stems slowly lift back upright as the water seeps in."
+        },
+        {
+          "id": "reed-leaf-lantern-glow",
+          "title": "Reed Leaf Lantern Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["glow-strength", "leaf-count"],
+          "cue": "Thin reed leaves glow faintly from within, as if lit by a row of tiny lanterns. The glow pulses slowly along the stems from base to tip and then dims."
+        },
+        {
+          "id": "reed-root-water-shadow",
+          "title": "Reed Root Water Shadow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["shadows", "refraction"],
+          "controls": ["shadow-depth", "root-tangle"],
+          "cue": "Under the shallow water, a tangle of reed roots throws a dark, wavering shadow across the lake bed. The shadow shifts whenever a ripple passes over it and settles when the water is still."
+        },
+        {
+          "id": "shore-pebble-ripple-stage",
+          "title": "Shore Pebble Ripple Stage",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "lighting"],
+          "controls": ["ripple-speed", "pebble-count"],
+          "cue": "Small pebbles at the water's edge send thin ripples out as the birds rise nearby. Each ripple crosses the others and forms a bright lattice of crossings that slowly fades."
+        }
+      ]
+    },
+    {
+      "id": "rolling-mist-veil",
+      "title": "Rolling Mist Veil",
+      "summary": "Cold mist rolls over the lake and lifts again, hiding and then revealing the pair as the light changes.",
+      "ideas": [
+        {
+          "id": "rolling-mist-bank-entry",
+          "title": "Rolling Mist Bank Entry",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "depth"],
+          "controls": ["bank-height", "roll-speed"],
+          "cue": "A low mist bank rolls over the lake from the far shore and swallows the water in front of the birds. The mist thickens as it moves, then covers the surface in a slow even blanket."
+        },
+        {
+          "id": "mist-veil-lifting-reveal",
+          "title": "Mist Veil Lifting Reveal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "fields"],
+          "controls": ["lift-speed", "veil-thickness"],
+          "cue": "A thin mist veil hangs over the dancing pair and then lifts from its bottom edge upward. The pair is revealed in stages, first the feet, then the breasts, then the heads."
+        },
+        {
+          "id": "cold-breath-mist-coil",
+          "title": "Cold Breath Mist Coil",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fields", "noise"],
+          "controls": ["coil-tightness", "breath-rate"],
+          "cue": "Cold air from the grebe's breath curls into small mist coils above the water. Each coil rises in a loose spiral and disperses within a few seconds."
+        },
+        {
+          "id": "mist-shredding-wind-gust",
+          "title": "Mist Shredding Wind Gust",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "noise"],
+          "controls": ["gust-strength", "shred-density"],
+          "cue": "A sudden gust tears the mist bank into long strips that stream across the lake. The strips thin out one by one until the water is clear again."
+        },
+        {
+          "id": "mist-glow-lamp-halo",
+          "title": "Mist Glow Lamp Halo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering"],
+          "controls": ["halo-size", "glow-tint"],
+          "cue": "A pale glow spreads through the mist around a low sun, turning the whole bank into a soft lantern. The halo stays steady for a long while and then fades into the grey of the evening."
+        },
+        {
+          "id": "mist-bead-pearl-haze",
+          "title": "Mist Bead Pearl Haze",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["bead-size", "haze-density"],
+          "cue": "Tiny beads of water hang in the mist like pearls, each catching the light for a moment. As they drift, the beads merge into a fine haze that covers the view and clears toward the edges."
+        },
+        {
+          "id": "lake-mist-tide-roll",
+          "title": "Lake Mist Tide Roll",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "animation"],
+          "controls": ["tide-period", "bank-depth"],
+          "cue": "The mist rises and falls over the lake in a slow tide that comes in and goes out with the cooling air. Each cycle leaves a thin layer of mist on the surface that thins out by dawn."
+        },
+        {
+          "id": "mist-pocket-pair-silhouette",
+          "title": "Mist Pocket Pair Silhouette",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "lighting"],
+          "controls": ["pocket-size", "rim-light"],
+          "cue": "A pocket of clearer air opens in the mist and frames the two birds as dark silhouettes. The pocket shrinks around them and closes once they move apart."
+        }
+      ]
+    },
+    {
+      "id": "mutual-preening-pause",
+      "title": "Mutual Preening Pause",
+      "summary": "Before the rise the pair turns to each other: mutual preening, bills raised, a locked gaze and a hush over the water.",
+      "ideas": [
+        {
+          "id": "mutual-preening-feather-comb",
+          "title": "Mutual Preening Feather Comb",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "particles"],
+          "controls": ["comb-speed", "loose-feather-count"],
+          "cue": "Two grebes face each other and comb their breast feathers with their bills. A few loose feathers drift off and settle on the water."
+        },
+        {
+          "id": "bill-up-pause-hold",
+          "title": "Bill Up Pause Hold",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "lighting"],
+          "controls": ["hold-length", "bill-angle"],
+          "cue": "Each grebe lifts its bill to the sky and holds still for a long moment. A faint rim of light outlines the raised neck while the rest of the body stays in shadow."
+        },
+        {
+          "id": "eye-lock-stillness-ring",
+          "title": "Eye Lock Stillness Ring",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sprites", "lighting"],
+          "controls": ["ring-radius", "mote-count"],
+          "cue": "A thin ring of pale light forms between the two birds' eyes when their gaze locks. The ring holds steady, softens, and then breaks into separate motes that drift outward."
+        },
+        {
+          "id": "preen-oil-sheen-drift",
+          "title": "Preen Oil Sheen Drift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "fields"],
+          "controls": ["sheen-spread", "oil-thickness"],
+          "cue": "Oil from a preening bill spreads over the water in a thin rainbow sheen. The sheen drifts across the surface, shifts colour and thins until it is gone."
+        },
+        {
+          "id": "feather-zip-smooth-wave",
+          "title": "Feather Zip Smooth Wave",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["displacement", "ribbons"],
+          "controls": ["zip-speed", "wave-count"],
+          "cue": "A breast feather is zipped from base to tip, and a soft ripple of smoothing passes along it. The feather settles into a glossy line that catches the light."
+        },
+        {
+          "id": "pair-breath-synchrony-pulse",
+          "title": "Pair Breath Synchrony Pulse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["pulse-rate", "sync-tightness"],
+          "cue": "The two birds breathe in step, and a shared pulse of pale light runs between their chests at each breath. The pulse slows as the pair settles and stops when their breathing drifts apart."
+        },
+        {
+          "id": "bill-touch-spark-point",
+          "title": "Bill Touch Spark Point",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sprites", "lighting"],
+          "controls": ["spark-count", "spark-life"],
+          "cue": "The two bills touch for an instant and a small burst of sparkle lifts from the contact point. The sparks rise, cool and vanish within a fraction of a second."
+        },
+        {
+          "id": "pre-dance-hush-lull",
+          "title": "Pre Dance Hush Lull",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["hush-duration", "dim-level"],
+          "cue": "Before the dance, the light of the lake drops to a low hush for a few seconds. The image dims gently and then snaps back as the first wing beat begins."
+        }
+      ]
+    },
+    {
+      "id": "rival-pair-interruption",
+      "title": "Rival Pair Interruption",
+      "summary": "A third grebe arrives to challenge the pair, and the defence of the water is shown through wakes, walls of spray and boundaries.",
+      "ideas": [
+        {
+          "id": "rival-grebe-intrusion-splash",
+          "title": "Rival Grebe Intrusion Splash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fluids", "trails"],
+          "controls": ["intrusion-speed", "splash-size"],
+          "cue": "A third grebe comes in fast across the lake, leaving a sharp pale wake behind it. Its arrival throws a splash that breaks off the pair's rise and sends ripples across the surface."
+        },
+        {
+          "id": "chase-line-wake-scar",
+          "title": "Chase Line Wake Scar",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "fluids"],
+          "controls": ["wake-length", "scar-fade"],
+          "cue": "Two grebes chase each other in a straight line, and each leaves a long wake that lingers behind it. The wakes cross and merge into a single pale scar on the water."
+        },
+        {
+          "id": "territory-ring-boundary-flash",
+          "title": "Territory Ring Boundary Flash",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["ring-radius", "flash-rate"],
+          "cue": "A circular boundary drawn on the lake lights up briefly each time the pair's water is approached. The circle flashes at every approach and rests dark once the intruder leaves."
+        },
+        {
+          "id": "rival-dive-ambush-bubbles",
+          "title": "Rival Dive Ambush Bubbles",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "fluids"],
+          "controls": ["bubble-count", "rise-speed"],
+          "cue": "A rival drops below the surface in a quick dive, and a train of bubbles rises where it went under. The bubbles break one at a time at the surface, marking the rival's path."
+        },
+        {
+          "id": "pair-closing-ranks-wall",
+          "title": "Pair Closing Ranks Wall",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "displacement"],
+          "controls": ["wall-height", "closing-speed"],
+          "cue": "The two birds move together, and a wall of water rises between them and the intruder. The wall stands for a beat and then folds down into the lake."
+        },
+        {
+          "id": "intruder-retreat-dwindle",
+          "title": "Intruder Retreat Dwindle",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["trails", "lighting"],
+          "controls": ["fade-length", "retreat-speed"],
+          "cue": "The rival turns away, and its wake dwindles behind it. Each wave in the wake thins out until the water is smooth again."
+        },
+        {
+          "id": "rival-head-lowering-shadow",
+          "title": "Rival Head Lowering Shadow",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shadow-darkness", "lowering-speed"],
+          "cue": "A rival lowers its head, and its shadow stretches across the shallow water toward the pair. The shadow shortens as the rival rises again and then disappears."
+        },
+        {
+          "id": "chase-spiral-water-vortex",
+          "title": "Chase Spiral Water Vortex",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "animation"],
+          "controls": ["spiral-tightness", "spiral-speed"],
+          "cue": "The chase leaves a slow spiral of water that turns around a central point. The spiral tightens with each lap and unwinds into the lake when the chase ends."
+        }
+      ]
+    },
+    {
+      "id": "ripple-mark-record",
+      "title": "Ripple Mark Record",
+      "summary": "Every ring, wake and offering the display leaves on the water fades slowly, so the lake keeps a record of the dance.",
+      "ideas": [
+        {
+          "id": "ripple-mark-archive-fade",
+          "title": "Ripple Mark Archive Fade",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "time"],
+          "controls": ["fade-speed", "mark-count"],
+          "cue": "Each ripple made by the display leaves a faint mark that stays on the surface for a while. The marks fade in age order, oldest first, until only the newest rings remain."
+        },
+        {
+          "id": "offering-ring-afterglow",
+          "title": "Offering Ring Afterglow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "fields"],
+          "controls": ["glow-strength", "ring-count"],
+          "cue": "Each offering of weed leaves a faint ring of light on the water where it landed. The rings glow softly for some time and then sink back into the dark."
+        },
+        {
+          "id": "wake-line-memory-trace",
+          "title": "Wake Line Memory Trace",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "lighting"],
+          "controls": ["trace-length", "trace-tint"],
+          "cue": "A wake line from the pair's last movement stays visible as a thin pale trace. The trace slowly shifts from bright to dim as the lake calms."
+        },
+        {
+          "id": "rippled-weed-scatter-trail",
+          "title": "Rippled Weed Scatter Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["scatter-count", "trail-curl"],
+          "cue": "Weed fragments released from the bill scatter across the surface and leave short ripple trails. Each trail curls slightly and vanishes as the fragment sinks."
+        },
+        {
+          "id": "dance-mark-spiral-drift",
+          "title": "Dance Mark Spiral Drift",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "geometry"],
+          "controls": ["spiral-turns", "drift-speed"],
+          "cue": "The rings left by the dance are drawn as a slow outward spiral that drifts across the lake. The spiral's arms thin as they reach the shore and dissolve into the reeds."
+        },
+        {
+          "id": "ring-overlap-interference-pattern",
+          "title": "Ring Overlap Interference Pattern",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "fields"],
+          "controls": ["ring-spacing", "band-contrast"],
+          "cue": "Two sets of rings from the pair overlap and form a lattice of bright and dark bands on the water. The bands shift as the rings spread and settle back into smooth water when they die out."
+        },
+        {
+          "id": "drifting-ripple-tail-sheet",
+          "title": "Drifting Ripple Tail Sheet",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "fields"],
+          "controls": ["sheet-length", "fold-rate"],
+          "cue": "A long thin sheet of ripples trails behind the swimming pair like a ribbon of water. The sheet bends with the current and folds back on itself as it fades."
+        },
+        {
+          "id": "stilled-water-mark-reset",
+          "title": "Stilled Water Mark Reset",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "time"],
+          "controls": ["reset-speed", "mark-dim"],
+          "cue": "When the display ends, every mark on the water is wiped clean from the centre outward. A flat calm spreads across the lake until the surface is a mirror again."
+        }
+      ]
+    },
+    {
+      "id": "breast-flash-low-light",
+      "title": "Breast Flash in Low Light",
+      "summary": "The pale breast of the grebe catches the last light, flashes in the dusk and dims with the day as the display goes on.",
+      "ideas": [
+        {
+          "id": "breast-flash-dusk-glint",
+          "title": "Breast Flash Dusk Glint",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["glint-strength", "flash-length"],
+          "cue": "A grebe's white breast catches the last light of dusk as it turns and flashes bright for a moment. The flash fades quickly as the bird turns back into shadow."
+        },
+        {
+          "id": "white-breast-moon-wash",
+          "title": "White Breast Moon Wash",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["wash-radius", "moon-tint"],
+          "cue": "A soft wash of cool light spreads over the water around the white breast of the bird, as if moonlight were pooling there. The wash breathes in and out with the bird's movements."
+        },
+        {
+          "id": "pale-breast-sun-edge",
+          "title": "Pale Breast Sun Edge",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["rim-width", "sun-angle"],
+          "cue": "A thin bright edge traces the outline of the pale breast when low sun strikes it from the side. The edge stays in place while the bird holds still and slides along the body as it moves."
+        },
+        {
+          "id": "breast-flash-lake-mirror",
+          "title": "Breast Flash Lake Mirror",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["reflection", "lighting"],
+          "controls": ["mirror-strength", "flash-size"],
+          "cue": "The white breast is reflected in the still water below, and the reflection flashes in time with the bird. The reflection doubles the flash and fades as the lake ripples over it."
+        },
+        {
+          "id": "breast-flash-dimmer-fade",
+          "title": "Breast Flash Dimmer Fade",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "compositing"],
+          "controls": ["dim-speed", "glow-tail"],
+          "cue": "As the light fails, the breast flash dims in steps from bright white to a faint grey. Each step lowers the glow until only a faint edge of the chest remains visible."
+        },
+        {
+          "id": "dusk-cool-breast-shimmer",
+          "title": "Dusk Cool Breast Shimmer",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["shimmer-rate", "cool-tint"],
+          "cue": "A cool blue shimmer moves across the pale breast in slow noise patterns as the dusk deepens. The shimmer grows and shrinks with each breath and fades when the bird dives."
+        },
+        {
+          "id": "breast-pulse-heartbeat-light",
+          "title": "Breast Pulse Heartbeat Light",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["pulse-period", "pulse-depth"],
+          "cue": "The white breast gives a slow pulse of light, like a heartbeat, in time with the display rhythm. Each pulse rises quickly and falls slowly, and then the next one begins."
+        },
+        {
+          "id": "pair-breast-sequence-chain",
+          "title": "Pair Breast Sequence Chain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "time"],
+          "controls": ["chain-length", "sequence-gap"],
+          "cue": "The two pale breasts flash one after the other in a chain that moves from one bird to the other. The chain repeats while the pair dances and stops together when the dance ends."
+        }
+      ]
+    }
+  ]
+}

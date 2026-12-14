@@ -1,0 +1,703 @@
+{
+  "id": "pedal-boat-lake-spin",
+  "title": "Pedal Boat Lake Spin",
+  "summary": "A twin-hull pedal boat on a calm lake, shown through its launch, paddle wheel splash, striped canopy, mirrored shoreline, widening rings, lake wildlife, crank rhythm and the evening return to the jetty.",
+  "families": [
+    {
+      "id": "twin-hull-launch",
+      "title": "Twin-Hull Launch",
+      "summary": "The moment a two-seat pedal boat leaves the reed jetty and finds its line across calm water.",
+      "ideas": [
+        {
+          "id": "twin-hull-jetty-push-off",
+          "title": "Twin-Hull Jetty Push-Off",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "trails", "distortion"],
+          "controls": ["wake-width", "foam-amount", "push-force"],
+          "cue": "The pale hulls of a two-seat pedal boat slide off a wooden jetty, and a fan of white foam spreads from each bow. The wake settles into two V-shaped lines that cross behind the stern before the water goes flat again."
+        },
+        {
+          "id": "hull-pair-bow-spray",
+          "title": "Hull Pair Bow Spray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["spray-height", "droplet-count", "hull-gap"],
+          "cue": "Water flicks up off the twin bows as the boat picks up speed over the first few metres. Each small spray arcs outward and falls back in a bright ring that fades within a second."
+        },
+        {
+          "id": "jetty-rope-slack-release",
+          "title": "Jetty Rope Slack Release",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "time"],
+          "controls": ["rope-sag", "release-speed", "slack-length"],
+          "cue": "A mooring rope lying slack on the planks tightens as the boat pulls away, then snaps into a straight taut line. Its far end skims the water and leaves a thin ripple that spreads toward the reeds."
+        },
+        {
+          "id": "rudder-bar-first-turn",
+          "title": "Rudder Bar First Turn",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "geometry", "trails"],
+          "controls": ["turn-radius", "trail-length", "arc-speed"],
+          "cue": "The rider pushes the steering bar and the boat begins to arc away from the jetty. A thin trail follows the turn and curves around like a chalk line, then slowly widens as the boat straightens out."
+        },
+        {
+          "id": "lily-pad-clear-channel",
+          "title": "Lily Pad Clear Channel",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "displacement", "particles"],
+          "controls": ["pad-count", "clear-gap", "pad-sway"],
+          "cue": "Round lily pads sit on the surface and part in a clear channel as the hulls slide between them. The pads tip, sway back, and close the gap behind the boat in a slow ripple across the green."
+        },
+        {
+          "id": "moonwater-pontoon-lift",
+          "title": "Moonwater Pontoon Lift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "motion"],
+          "controls": ["lift-height", "hull-glow", "settle-time"],
+          "cue": "A pale glow runs along the underside of both hulls as the boat lifts a finger's width above the lake for a moment. The glow fades as the hulls settle back into the water, leaving a faint blue line on the surface."
+        },
+        {
+          "id": "jetty-bell-launch-chime",
+          "title": "Jetty Bell Launch Chime",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "time"],
+          "controls": ["chime-pitch", "chime-loudness", "echo-length"],
+          "cue": "A small brass bell hanging from the jetty post rings as the boat leaves, and a soft echo rolls across the water. The ring fades over a few seconds, its last rings thinning into the sound of lapping water."
+        },
+        {
+          "id": "stern-kick-up-launch",
+          "title": "Stern Kick Up Launch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "displacement", "fluids"],
+          "controls": ["kick-height", "splash-spread", "stern-tilt"],
+          "cue": "The stern dips under the first hard push and the back of the hull lifts with a short fan of water behind it. The whole boat then levels out and the spray drops straight back into the lake."
+        }
+      ]
+    },
+    {
+      "id": "paddle-wheel-splash",
+      "title": "Paddle Wheel Splash",
+      "summary": "The splashing side paddle wheel that drives the boat, from the first turn to the spray at full speed.",
+      "ideas": [
+        {
+          "id": "paddle-wheel-blade-arc",
+          "title": "Paddle Wheel Blade Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "animation"],
+          "controls": ["blade-count", "spin-rate", "blade-tilt"],
+          "cue": "Six wooden paddle blades turn slowly at the stern, each one dipping into the water and leaving a short bright gash. As the wheel turns, the gashes line up into a steady rhythm that quickens with the pedals."
+        },
+        {
+          "id": "paddle-wheel-spray-curtain",
+          "title": "Paddle Wheel Spray Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["curtain-density", "spray-arc", "sunlit-gain"],
+          "cue": "A curtain of fine droplets flies off the paddle wheel in a sweeping arc, catching the sun as it falls. The curtain thickens when the wheel turns faster and thins back to a few drops when the pedalling eases."
+        },
+        {
+          "id": "paddle-blade-foam-trail",
+          "title": "Paddle Blade Foam Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "fluids", "color"],
+          "controls": ["foam-life", "trail-count", "foam-tint"],
+          "cue": "Each paddle blade leaves a short white foam tail that stretches back across the wheel's path. The tails break apart in small clumps, and those clumps drift off into the wake."
+        },
+        {
+          "id": "paddle-wheel-pop-cavitation",
+          "title": "Paddle Wheel Pop Cavitation",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "distortion", "sprites"],
+          "controls": ["bubble-rate", "bubble-size", "pop-brightness"],
+          "cue": "Tiny air bubbles form at the tip of each paddle as it sweeps fast through the water, then pop in a faint white flash. The bubbles gather into a short fizz that disappears within the time it takes one blade to pass."
+        },
+        {
+          "id": "side-wheel-housing-glint",
+          "title": "Side Wheel Housing Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["glint-sweep", "housing-sheen", "shadow-depth"],
+          "cue": "A painted wooden housing around the paddle wheel catches a glint of sunlight whenever a blade rises above the water. The glint sweeps across the housing and dims into shadow as the blade slides back down."
+        },
+        {
+          "id": "paddle-crank-sun-flicker",
+          "title": "Paddle Crank Sun Flicker",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "time"],
+          "controls": ["flicker-rate", "shade-depth", "sun-angle"],
+          "cue": "The shadow of a spinning paddle wheel strobes across the deck, shifting dark stripes over the rider's knees. The stripes speed up and blur together as the wheel turns faster."
+        },
+        {
+          "id": "paddle-guard-rope-drip",
+          "title": "Paddle Guard Rope Drip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["drip-rate", "drop-size", "rope-wetness"],
+          "cue": "Water runs off the rope handles of the paddle guard and collects into heavy droplets. Each droplet falls onto the deck planks and leaves a dark ring that dries from the edges inward."
+        },
+        {
+          "id": "paddle-wheel-stall-shudder",
+          "title": "Paddle Wheel Stall Shudder",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "motion", "fluids"],
+          "controls": ["shudder-amount", "stall-time", "splash-drop"],
+          "cue": "When the rider stops pedalling, the paddle wheel stalls with a short shudder and throws a last heavy splash. The water then falls back in a ring that thins until the wheel is still."
+        }
+      ]
+    },
+    {
+      "id": "striped-canopy-shade",
+      "title": "Striped Canopy Shade",
+      "summary": "The striped awning over the seats, and the bands of light and shadow it throws across riders and water.",
+      "ideas": [
+        {
+          "id": "canopy-stripe-sun-bands",
+          "title": "Canopy Stripe Sun Bands",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["stripe-width", "band-softness", "shade-depth"],
+          "cue": "Bright and dark stripes from a red and cream canopy fall across the seat and the riders' hands. The bands slide slowly as the boat turns, sharpening where the sun is strongest."
+        },
+        {
+          "id": "canopy-fringe-flutter",
+          "title": "Canopy Fringe Flutter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "noise"],
+          "controls": ["fringe-length", "flutter-speed", "breeze-gust"],
+          "cue": "The scalloped edge of the canopy lifts and falls in a light breeze, each fringe flapping on its own beat. A stronger gust makes the whole row ripple from one end to the other, then the fringe settles."
+        },
+        {
+          "id": "canopy-rain-tap-drops",
+          "title": "Canopy Rain Tap Drops",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "audio"],
+          "controls": ["drip-count", "tap-loudness", "drop-spread"],
+          "cue": "A few drops of lake rain hit the canopy and roll to its low point, gathering into fat beads. Each bead falls off the fringe in a short line and makes a small tapping sound on the deck."
+        },
+        {
+          "id": "striped-awning-lake-shadow-sweep",
+          "title": "Striped Awning Lake Shadow Sweep",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "geometry", "time"],
+          "controls": ["sweep-speed", "pole-count", "shadow-length"],
+          "cue": "The shadows of the canopy poles slide across the water as the sun drops, stretching long and thin. The sweep ends when the last pole's shadow slips off the far shore."
+        },
+        {
+          "id": "canopy-faded-stripe-wash",
+          "title": "Canopy Faded Stripe Wash",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["fade-amount", "stripe-hue", "wash-time"],
+          "cue": "The red stripes of an old canopy fade slowly from bright to pale pink as the afternoon wears on. Each stripe loses its colour from the edges inward until only a faint cream pattern remains on the cloth."
+        },
+        {
+          "id": "canopy-cream-dusk-glow",
+          "title": "Canopy Cream Dusk Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "compositing", "depth"],
+          "controls": ["glow-warmth", "dusk-level", "rim-width"],
+          "cue": "At dusk the cream stripes of the canopy take on a warm amber glow along their edges, like a lit paper shade. The glow spreads inward and then slowly cools to grey as the light leaves the lake."
+        },
+        {
+          "id": "canopy-pole-cord-tug",
+          "title": "Canopy Pole Cord Tug",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion", "displacement"],
+          "controls": ["cord-tension", "tug-bounce", "cord-count"],
+          "cue": "A pull cord tied to the canopy pole twangs when the rider tugs it, and the whole awning bobs up and back. The cord lines sway and settle over a few beats."
+        },
+        {
+          "id": "canopy-stripe-reflection-echo",
+          "title": "Canopy Stripe Reflection Echo",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "distortion", "color"],
+          "controls": ["echo-blur", "stripe-contrast", "ripple-warp"],
+          "cue": "The striped canopy shows in the lake below as a wobbling mirror image, its bands bending with each small wave. The reflection stays faint at the edges and sharpens toward the middle of the hull."
+        }
+      ]
+    },
+    {
+      "id": "mirrored-shoreline",
+      "title": "Mirrored Shoreline",
+      "summary": "Trees, cloud and shore mirrored in the lake, broken and restored as the boat moves through them.",
+      "ideas": [
+        {
+          "id": "willow-mirror-break",
+          "title": "Willow Mirror Break",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["reflection", "distortion", "displacement"],
+          "controls": ["break-width", "mirror-blur", "recovery-time"],
+          "cue": "A drooping willow mirrored in the lake breaks into rippling shards as the boat slides through its reflection. The shards gather back into a clear image a few seconds after the hull has passed."
+        },
+        {
+          "id": "birch-trunk-reflection-line",
+          "title": "Birch Trunk Reflection Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "geometry", "lighting"],
+          "controls": ["trunk-count", "reflection-depth", "bark-contrast"],
+          "cue": "White birch trunks stand along the shore and their reflections run straight down into the water. The vertical lines bend and waver wherever the boat's wake crosses them."
+        },
+        {
+          "id": "pine-shore-mirror-ghost",
+          "title": "Pine Shore Mirror Ghost",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "fields", "depth"],
+          "controls": ["ghost-opacity", "pine-height", "ghost-drift"],
+          "cue": "A ghostly second row of pines hangs beneath the shoreline, drifting slowly like smoke over the water. Each ghost tree stretches and shortens with the rhythm of the wind."
+        },
+        {
+          "id": "cloud-reflection-sky-drop",
+          "title": "Cloud Reflection Sky Drop",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "color"],
+          "controls": ["cloud-tint", "sky-depth", "drift-speed"],
+          "cue": "Soft white clouds appear in the lake as an upside-down layer of sky beneath the boat. The layer drifts gently and deepens to blue where the water is darkest."
+        },
+        {
+          "id": "shoreline-reflection-stitch",
+          "title": "Shoreline Reflection Stitch",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["reflection", "masking", "distortion"],
+          "controls": ["stitch-width", "seam-blur", "shore-gap"],
+          "cue": "The line where land meets water is stitched across the lake as the boat moves, joining the reflected shore to the real one. The stitch closes as the boat passes and the two shorelines lie together again."
+        },
+        {
+          "id": "reed-shadow-under-hull",
+          "title": "Reed Shadow Under Hull",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "refraction", "scattering"],
+          "controls": ["shadow-depth", "light-scatter", "reed-density"],
+          "cue": "Reed stems cast thin dark lines through the clear shallows beneath the hull. The lines bend and scatter as sunlight passes through the moving water."
+        },
+        {
+          "id": "dragonfly-skim-reflection",
+          "title": "Dragonfly Skim Reflection",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["reflection", "motion", "particles"],
+          "controls": ["skim-speed", "wing-flash", "skim-gap"],
+          "cue": "A dragonfly skims low over the lake and its reflection darts beneath it in a matching line. When the insect dips and rises, its reflection flashes once and then vanishes from the water."
+        },
+        {
+          "id": "tree-mirror-stillness-fade",
+          "title": "Tree Mirror Stillness Fade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "color", "depth"],
+          "controls": ["fade-rate", "stillness-hold", "tree-tint"],
+          "cue": "The whole tree line mirrored in the lake turns gradually to pale gold, and the water goes perfectly still. The image holds for a breath, then softly fades to the flat grey of an overcast sky."
+        }
+      ]
+    },
+    {
+      "id": "ripple-rings",
+      "title": "Ripple Rings",
+      "summary": "Concentric rings from pedal strokes, hulls and dropped leaves that widen across the lake and fade out.",
+      "ideas": [
+        {
+          "id": "hull-ripple-ring-expansion",
+          "title": "Hull Ripple Ring Expansion",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "geometry", "fields"],
+          "controls": ["ring-spacing", "ring-speed", "ring-fade"],
+          "cue": "Each stroke of the pedal boat sends out a thin white ring that widens steadily over the lake. The rings get fainter as they spread, until the last one disappears against the far bank."
+        },
+        {
+          "id": "pedal-drop-crown-splash",
+          "title": "Pedal Drop Crown Splash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles", "fluids"],
+          "controls": ["drop-size", "splash-height", "ring-count"],
+          "cue": "A drop of water falls from a pedal crank and strikes the lake, throwing up a small crown of splash. Three rings fan out from the impact point and collapse into a rough circle within a second."
+        },
+        {
+          "id": "two-hull-ripple-interference-grid",
+          "title": "Two-Hull Ripple Interference Grid",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "color", "geometry"],
+          "controls": ["wave-frequency", "grid-density", "crossing-tint"],
+          "cue": "Ripples from two boats cross the lake and form a grid of bright and dark bands. The bands shift as the boats move, and the bright crossing points flare and then dim."
+        },
+        {
+          "id": "yellow-leaf-ring-ripple",
+          "title": "Yellow Leaf Ring Ripple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "fields", "shadows"],
+          "controls": ["leaf-size", "ring-count", "settle-time"],
+          "cue": "A yellow leaf touches the water and sends a few tight rings out from under it. The leaf turns slowly as the rings reach its edges, then the surface smooths over."
+        },
+        {
+          "id": "ember-tinted-ripple-ring",
+          "title": "Ember Tinted Ripple Ring",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "displacement"],
+          "controls": ["ember-hue", "ring-glow", "tint-span"],
+          "cue": "Each ripple ring carries a faint warm tint, like embers floating on dark water. The tint thins toward the outer edge and goes out before the ring reaches the reeds."
+        },
+        {
+          "id": "ripple-bounce-off-stony-bank",
+          "title": "Ripple Bounce Off Stony Bank",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "refraction", "time"],
+          "controls": ["bank-reflect", "return-delay", "ripple-damp"],
+          "cue": "A ripple travelling across the lake meets the stony bank and bounces back as a smaller ring. The returning ring crosses the wake of the boat and breaks it into short pieces."
+        },
+        {
+          "id": "hull-dimple-under-the-keel",
+          "title": "Hull Dimple Under the Keel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "depth"],
+          "controls": ["dimple-depth", "dimple-width", "shine-gain"],
+          "cue": "A shallow dimple forms in the water beneath the hull and moves with it, catching the light on its curved walls. The dimple smooths out as the boat slows and reappears when it speeds up."
+        },
+        {
+          "id": "rings-settle-to-glass-lake",
+          "title": "Rings Settle to Glass Lake",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "color", "time"],
+          "controls": ["settle-length", "glass-sheen", "last-ring"],
+          "cue": "All the rings on the lake slowly calm and the water turns to smooth glass. Its surface takes on a silver sheen that lingers for a moment before the sky is visible again."
+        }
+      ]
+    },
+    {
+      "id": "lake-wildlife",
+      "title": "Lake Wildlife",
+      "summary": "Small creatures and water plants along a lake where pedal boats glide: ducks, dragonflies, lily flowers, fish and frogs.",
+      "ideas": [
+        {
+          "id": "duck-paddle-dash-by-hull",
+          "title": "Duck Paddle Dash by Hull",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "displacement", "particles"],
+          "controls": ["dash-speed", "feather-spray", "flap-count"],
+          "cue": "A duck startles at the approach of the boat and flaps off the water in a burst of droplets. Its feet leave short splash trails that stop as soon as it lifts clear."
+        },
+        {
+          "id": "pond-fish-rise-ring",
+          "title": "Pond Fish Rise Ring",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "fields", "lighting"],
+          "controls": ["rise-depth", "ring-size", "scale-glint"],
+          "cue": "A fish breaks the surface beside the hull and flashes a silver side before diving again. A small ring spreads from its mouth and the glint on its scales fades as the water closes."
+        },
+        {
+          "id": "white-lily-flower-bloom",
+          "title": "White Lily Flower Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "color", "geometry"],
+          "controls": ["petal-count", "bloom-speed", "petal-tint"],
+          "cue": "A white water lily opens slowly in the sun beside the boat, its petals unfolding one after another. The bloom finishes with a bright centre that stays open into the evening."
+        },
+        {
+          "id": "dragonfly-hover-pair",
+          "title": "Dragonfly Hover Pair",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "particles", "trails"],
+          "controls": ["hover-count", "wing-flutter", "trail-length"],
+          "cue": "Two dragonflies hover over the bow, their wings a blur of light that leaves faint trails in the air. They drift apart, circle once, and come back together above the same reed."
+        },
+        {
+          "id": "grey-heron-stand-watch",
+          "title": "Grey Heron Stand Watch",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "depth", "color"],
+          "controls": ["stillness-time", "shadow-length", "plume-sway"],
+          "cue": "A grey heron stands motionless in the shallows as the boat passes, its long shadow stretched across the mud. Only its plumes stir in the breeze while the rest of the bird stays quiet."
+        },
+        {
+          "id": "bankside-frog-chorus-wave",
+          "title": "Bankside Frog Chorus Wave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "time", "depth"],
+          "controls": ["chorus-loudness", "call-rate", "bank-distance"],
+          "cue": "Frogs along the bank start a chorus of short calls that rises as the boat comes near, then falls quiet. The calls return in a rolling wave that spreads out across the water."
+        },
+        {
+          "id": "koi-school-flick-under-hull",
+          "title": "Koi School Flick Under Hull",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "refraction", "color"],
+          "controls": ["school-size", "flick-speed", "koi-tint"],
+          "cue": "A small school of orange and white koi drifts under the hull, bending the light into wavy patterns on the lake bed. Every few seconds one fish flicks away and the others turn after it in a loose arc."
+        },
+        {
+          "id": "beetle-hop-across-lily-pad",
+          "title": "Beetle Hop Across Lily Pad",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["hop-height", "pad-tilt", "beetle-count"],
+          "cue": "A small dark beetle hops from one lily pad to the next as the boat's wake lifts the leaves. Each pad tips under its weight and rocks back once the insect is gone."
+        }
+      ]
+    },
+    {
+      "id": "pedal-crank-rhythm",
+      "title": "Pedal Crank Rhythm",
+      "summary": "The pedals, crank and chain as the rider works them, from a steady cadence to a hard sprint and a slow coast.",
+      "ideas": [
+        {
+          "id": "crank-arm-sweep-arc",
+          "title": "Crank Arm Sweep Arc",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "trails", "geometry"],
+          "controls": ["arc-width", "sweep-speed", "trail-fade"],
+          "cue": "A chrome crank arm sweeps through a steady circle, leaving a faint arc of light behind it. The arc grows brighter as the rider pushes harder and softens when the pedals ease off."
+        },
+        {
+          "id": "drive-chain-link-gleam",
+          "title": "Drive Chain Link Gleam",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "motion"],
+          "controls": ["link-count", "gleam-sharpness", "tension-speed"],
+          "cue": "A bright gleam runs along the drive chain as each link slides over the sprocket. The gleams quicken into a steady stream when the rider picks up speed and slow again on the downhill push."
+        },
+        {
+          "id": "pedal-rubber-grip-scuffs",
+          "title": "Pedal Rubber Grip Scuffs",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "decals"],
+          "controls": ["grip-wear", "mark-depth", "pedal-tint"],
+          "cue": "Scuff marks gather in the rubber pedal pads and show as pale lines where feet have pressed for hours. The marks slowly fade to a dull shine as the boat is rowed and pedalled through the afternoon."
+        },
+        {
+          "id": "sprocket-tooth-click-ticks",
+          "title": "Sprocket Tooth Click Ticks",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["audio", "motion", "time"],
+          "controls": ["click-loudness", "tooth-count", "click-rate"],
+          "cue": "Each tooth of the front sprocket makes a small visible tick in the air as it turns, like a metronome mark. The ticks speed up with the cadence and fade in a fast blur at the top of the rhythm."
+        },
+        {
+          "id": "pedal-cadence-foot-pulse",
+          "title": "Pedal Cadence Foot Pulse",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "lighting", "time"],
+          "controls": ["cadence-rate", "pulse-glow", "foot-spacing"],
+          "cue": "A soft pulse of light moves along the rider's feet with each full turn of the pedals. The pulse stretches out at low cadence and quickens into a bright beat during a hard sprint."
+        },
+        {
+          "id": "steering-bar-hand-grip-glow",
+          "title": "Steering Bar Hand Grip Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["grip-warmth", "glow-spread", "bar-length"],
+          "cue": "The steering bar gives off a faint warm glow wherever the rider's hands are holding it, like a lit trail on dark metal. The glow spreads along the bar with every push and dims wherever the grip lets go."
+        },
+        {
+          "id": "crank-housing-sprint-burst",
+          "title": "Crank Housing Sprint Burst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "distortion"],
+          "controls": ["burst-count", "burst-length", "recovery-ease"],
+          "cue": "A sudden hard push on the pedals sends a short burst of bright sparks flying from the crank housing. The sparks fall away and the air settles back into the steady rhythm of the turning cranks."
+        },
+        {
+          "id": "pedal-rest-coast-drift",
+          "title": "Pedal Rest Coast Drift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "time", "fields"],
+          "controls": ["coast-length", "drift-slow", "spin-decay"],
+          "cue": "When the rider stops pedalling, the crank swings slowly and gradually comes to rest in a last few half turns. The motion fades in a long slow decay until the pedals are still."
+        }
+      ]
+    },
+    {
+      "id": "sunset-dock-return",
+      "title": "Sunset Dock Return",
+      "summary": "The boat's return at evening: the dock lamp comes on, the lake cools to blue and the last light fades across the water.",
+      "ideas": [
+        {
+          "id": "dock-lamp-first-lighting",
+          "title": "Dock Lamp First Lighting",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "sprites", "time"],
+          "controls": ["lamp-count", "warm-tint", "glow-spread"],
+          "cue": "The first dock lamp flickers on at the end of the wooden jetty, and its warm light spreads over the planks. More lamps come on one by one along the shore until the jetty glows."
+        },
+        {
+          "id": "boat-rail-dusk-rim",
+          "title": "Boat Rail Dusk Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["rim-width", "dusk-level", "rail-tint"],
+          "cue": "The painted rails of the pedal boat catch the last orange light and glow along their upper edges. The rim darkens slowly as the sun drops and the rails turn to plain silhouettes."
+        },
+        {
+          "id": "sunset-lake-gold-track",
+          "title": "Sunset Lake Gold Track",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "distortion"],
+          "controls": ["track-width", "shimmer-rate", "gold-depth"],
+          "cue": "A bright gold track of sunlight lies across the lake from the horizon toward the boat. Small waves break the track into shimmering pieces that drift toward the bow."
+        },
+        {
+          "id": "evening-bat-skim-over-bow",
+          "title": "Evening Bat Skim Over Bow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["skim-count", "dart-speed", "flutter-depth"],
+          "cue": "A few small bats dart over the bow in fast zigzags, their dark shapes crossing the orange sky. They dip low over the water and climb again, leaving no trail at all."
+        },
+        {
+          "id": "quiet-mooring-lantern-hang",
+          "title": "Quiet Mooring Lantern Hang",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "ribbons", "motion"],
+          "controls": ["hang-sway", "lantern-glow", "rope-length"],
+          "cue": "A small lantern hangs from the boat's bow rope and swings gently as the boat drifts up to the jetty. Its glow lights the wet rope and then settles into a steady warm point."
+        },
+        {
+          "id": "dusk-lake-slate-blue-wash",
+          "title": "Dusk Lake Slate Blue Wash",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "fields", "depth"],
+          "controls": ["blue-depth", "wash-speed", "horizon-glow"],
+          "cue": "A cool blue wash spreads over the lake from the far shore, pushing the orange light back to the horizon. The blue reaches the boat and turns the water a deep slate colour."
+        },
+        {
+          "id": "moth-orbit-around-dock-lamp",
+          "title": "Moth Orbit Around Dock Lamp",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["moth-count", "orbit-radius", "lamp-halo"],
+          "cue": "A moth circles the dock lamp in tight loops, its wings catching the light each time it turns. The loops widen and narrow as the moth drifts and then return to the glow."
+        },
+        {
+          "id": "last-pedal-boat-home-fade",
+          "title": "Last Pedal Boat Home Fade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["compositing", "color", "time"],
+          "controls": ["fade-length", "hull-silhouette", "final-glow"],
+          "cue": "The pedal boat slides into its berth and the scene dims by degrees, until only the silhouette of the hull is left against the lamp. The silhouette then fades into the dark water as the last light goes out."
+        }
+      ]
+    }
+  ]
+}

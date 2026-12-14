@@ -1,38 +1,317 @@
-# Project layout
+# How OpenVFX works
 
-[Overview](../README.md) · [Catalogue](../catalog/README.md) · [Host integration plan](INTEGRATIONS.md)
+[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Authoring](AUTHORING.md) · [Registry](REGISTRY.md) ·
+[Rules for agents](../AGENTS.md)
 
-## What belongs where
+For someone about to change the core. The code is the authority: `core/types.ts` documents every field of the
+contract, and this page points into it. Changes to the library contract go through the written proposal in
+[AGENTS.md](../AGENTS.md) first. Website work is independent and needs no contract proposal.
 
-| Path | Responsibility | Current state |
-| --- | --- | --- |
-| [catalog/domains](../catalog/domains/) | Source JSON for each domain, family and idea | 20 domains |
-| [catalog/guide](../catalog/guide/) | Human-readable companion pages with links to individual briefs | First edition |
-| [schema](../schema/) | JSON Schema and controlled terms | Version 1 |
-| [crates/atlas](../crates/atlas/) | Read, validate, search and combine brief suggestions | Initial reader and tests |
-| [crates/openvfx](../crates/openvfx/) | Sample the state of an effect at a chosen time and seed | Draft types and drawing helpers, empty preset list |
-| [crates/raster](../crates/raster/) | Reference frames and transparent exports | Reserved |
-| [crates/bridge](../crates/bridge/) | Native C interface and WebAssembly packaging | Reserved |
-| [crates/cli](../crates/cli/) | Future command-line inspection and export | Version banner only |
-| [scripts](../scripts/) | Optional local development setup | PowerShell environment helper |
+## The idea
 
-The Cargo workspace keeps the full catalogue separate from the game-facing sampler. A future game can take only the code and textures it needs. A host can choose its renderer, and an offline exporter can request a frame directly.
+What an effect draws is a pure function of the effect, the play options, the seed and the age. The core turns that
+into a `Frame`, plain data, once per drawn frame. A renderer only puts the Frame on screen. A host connects the
+player and a renderer to one kind of game.
 
-## How a concept becomes an effect
+```text
+effects/<category>/<name>.ts      defineEffect({ id, timing, params, build(fx) { fx.sprites(...); fx.sound(...) } })
+        |
+        v  built once per play, from (effect, options, seed)
+core/   player (createVfx) ---- play / cue / update(dt) / setTime(t) ----> sound, feel and signal callbacks
+        |
+        v  frame(view): every layer drawn at the current age
+Frame   marks, ribbon vertices, shapes, text, lights (typed arrays and plain objects)
+        |
+        +--> render/gl2/     plain WebGL2       (canvas, canvas2d, overlay, phaser, pixi, opengames2d, opengames-canvas)
+        +--> render/three/   three.js meshes    (three, opengames3d)
+                 both compile the same GLSL from core/glsl.ts
+```
 
-1. **Idea.** Describe the visible sequence. Name its scale, trigger or time behavior and the controls that matter.
-2. **Study.** Pick reference moments and sketch the simplest recognizable motion. Check how the silhouette reads over light and dark surfaces.
-3. **Recipe.** Define parameters, units, limits, timing and a repeatable seed. Record what a reduced-motion version preserves.
-4. **Playable preset.** Ship working code, a preview and tests for seeking, looping, memory use and representative devices. Link back to the originating idea.
-5. **Host support.** Document exactly which combinations of engine, platform and renderer have passed an integration test.
+The rule is enforced on the effect source by the gate: no `Math.random`, `Date`, `performance`, timers, DOM,
+globals or module-level `let`/`var` in an effect file ([AUTHORING.md](AUTHORING.md)). Random choices come from the
+seed: `fx.rand` for choices made once per play, and four fixed random numbers per particle.
 
-Every current catalogue entry is at the idea stage. The stages above are a proposed route for development.
+## What that buys
 
-## Design questions for the pilot
+- **Seeking.** `setTime(t)` jumps to any moment without firing sounds or feel. Going back to a time gives the same
+  picture as before. A host can show any frame on demand, and a game can start an effect part-way in (`offset`).
+- **Repeatable checks.** The gate builds frames in Node, with no browser, and compares them: the same frame twice
+  (`deterministic`), seeking against stepping (`seek-equals-step`), bounds, endings and loop seams. That is
+  `tools/lib/behave.mjs`.
+- **Baking.** Because any moment can be drawn on demand, `tools/bake.mjs` records an effect into a sprite sheet for
+  engines that cannot run the code ([SPRITE-SHEETS.md](SPRITE-SHEETS.md)). `frame(view, true)` asks for a seamless
+  frame, so a baked loop repeats exactly.
 
-- Can a familiar movement and a physically impossible one use the same timing model?
-- Can a renderer request time 2.0, then 0.5, then 2.0 again and reproduce the first result?
-- What needs scene depth, lights, geometry or an input image? Which effects can use transparent frames?
-- What does a minimum build cost in bytes, frame time and peak memory on a phone and an integrated GPU?
+The one exception is `fx.sim`, the escape hatch for particles that react to each other. It is stepped at a fixed
+1/60 s, and on a backward seek it is replayed from zero, so it still gives the same result for the same age.
 
-Select a GPU backend after testing the pilot with an existing host. No rendering backend is locked in.
+## The core's files
+
+| File | Holds |
+| --- | --- |
+| `types.ts` | The contract: the effect definition, the play options, `Styling` and `PartStyle`, the handle, the player and the host callbacks. |
+| `options.ts` | The richer values a game can hand an effect: its own pictures (`Picture`), `Blend`, `Floor`, `Clip`, colour stops (`ColorStop`), its own audio (`SoundAsset`, `SoundSwap`), the steps of a chain (`Step`), a take by number (`Vary`) and a combo (`Combo`). `types.ts` exports them all. |
+| `define.ts` | `defineEffect` and `defineShape`, which check a definition once, at import. |
+| `player.ts` | `createVfx`: playing by id or game event, the clock and seeking, restyling a play while it runs, `follow`, and sending sounds, feel and signals. |
+| `resolve.ts` | Working out what one play draws with, when it is played and again when it is restyled: `resolveLook` (theme and element), `resolveParams`, `resolveIntensity`, `resolveStyle` (the styles that apply, with their variants stacked and a take by number laid in), `varyOf` and `varied` (a take: each declared parameter moved inside its range by the seed and its own name), `sharedChain` (a shared style and the shared styles it is laid over), `checkParams` (an unknown parameter warns once), `restyled` (a play's own options with a restyle laid over them), and the floor and clip area in the effect's own units. |
+| `style.ts` | `mergeStyles`, and what a merged style does to the theme and the look. A list of colours is laid in turn on the roles the effect really paints (`slotsOf`: the main colour, then secondary, accent and core, skipping any it does not paint), and a part's own list on what that part paints; `describe.ts` finds those roles by building the effect once, unplayed. |
+| `mix.ts` | Endless styles and elements, as pure functions: `mixThemes` and `mixElements` (any point between two), `makeTheme` and `makeElement` (one with things changed, or from a colour), `themeFrom` and `elementFrom` (number `n` of an endless generated family), `permute` (look number `n` of a library: an effect, a style, an element and a take). The same input always gives the same result, and each result is a complete `Theme` or `Element`. |
+| `layers.ts` | Turns the layers an effect declares into draw functions of age and seed. |
+| `part.ts` | What a style does to one layer besides recolouring it: its part's size, opacity, density, timing, place, turn and stretch, the game's own pictures in place of marks, the blend, and the floor its particles bounce on. The layers call it; effect files never do. |
+| `sim.ts` | The `fx.sim` layer: stepped at a fixed 1/60 s, replayed from zero on a backward seek. |
+| `flash.ts` | The flash limiter: at most three full-screen flashes in any one second, whatever the effects ask for. |
+| `compose.ts` | `sequence` and `compose`: chains and groups of effects under one shared style. Built on `play` and `cue` alone, so they work with any host's player. `Groups` plays a combo by its name and keeps the chains, groups and combos a player started, so `clear()` can end those still waiting for a step. |
+| `frame.ts` | The Frame, the plain data a renderer draws. |
+| `curve.ts`, `rng.ts` | Curves and seeded random numbers, for effects to build motion with. |
+| `glsl.ts` | Every shader, once, for both renderers. |
+| `describe.ts` | What an effect declares without playing it, for the registry, the gallery and the gate. |
+| `index.ts` | What effect files and games import from the core. |
+
+## The player
+
+`createVfx(options)` in `core/player.ts` makes the player. The options (`VfxOptions` in `core/types.ts`) fix the
+theme, the effects the game installed, the event bindings, the host's units and y direction, density, reduced
+motion, the flash limit, lights and whether the host can hand over its picture.
+
+- `play(id, options)` builds the effect once: parameters are clamped to their range, `intensity` to 0.25..3, and the
+  seed comes from the play options or from the player's seed and a counter. It returns a `Handle` (`stop`, `kill`,
+  `moveTo`, `aim`, `set`, `style`). An unknown id warns once and returns a handle that does nothing. An id that
+  names a combo (`VfxOptions.combos`) and no installed effect plays the combo; `cue` plays one too when the event's
+  binding names it.
+- `sequence(steps, shared)` and `compose(steps, shared)` play several effects as one, one after another or all at
+  once, through `play` and `cue` (`core/compose.ts`). Each step's options are laid over `shared`, passed to the
+  play as `PlayOptions.shared`, which sits between the event's binding and the play in the merge. The group's handle
+  restyles, moves, stops and kills every step, those still to come included.
+- A combo is several steps under one name. `Groups.play` lays the combo's `style`, the game's `styles[name]`, the
+  event's binding (without its `hold`), any shared style the play was given and the play's own options each over the
+  one before, as one chain of shared styles (each one's `shared` is the one under it), and plays the steps with it through `compose`, or
+  `sequence` when `chain` is true. A step that names a combo plays it the same way. The shared style a combo hands its
+  steps carries the combo's name, so a combo asked to play under a shared style that already carries its own name (at
+  once, as a later step of its own chain, or through a game event bound to it) is inside itself: it warns once and is
+  not played. `has(name)` is true for a combo.
+- `clear()` kills every effect and ends the chains, groups and combos still waiting for a step. `createVfx` returns
+  a `VfxPlayer`: the `Vfx` interface with `setOptions`, `sequence` and `compose` always present.
+- `update(dt)` advances the clock and fires the sound, feel and signal events that fall inside the step.
+- `frame(view?)` draws every live effect at its current age. Effects are drawn far to near along the view direction;
+  in a flat 2D host every depth is equal and they are drawn in the order they were played.
+- `moveTo` records a path of positions with times (up to 512 points), so the effect's position at any age can be
+  found again when seeking. `follow` in the play options is asked where to go as the clock advances, and moves the
+  play as `moveTo` does; a callback that throws warns and is not called again.
+- Stepped themes (`theme.fps` above 0) hold each drawing for one step, at the middle of the step.
+- Effects that run until stopped fade their looping layers in over `attack` (default 0.2 s) and out over `release`
+  after `stop()`.
+- `onEnd` in the play options is called once when the play finishes by itself, or after `stop()` once its release
+  is over; not when it is killed, cleared or ended because its code failed.
+
+### Where styling sits
+
+Every play has a style: the options every effect takes (`Styling` in `core/types.ts`), merged by `mergeStyles` in
+`core/style.ts` from, outermost first, the game's `styles['*']`, its `styles[id]`, the event's binding, the
+`shared` style of a chain or group, and the play. The nearest style that names a `variant` (one of the effect's own
+ready-made restyles, or a list of them stacked in order) has them placed just under it (`resolveStyle` in
+`core/resolve.ts`). Then the nearest style that names a `vary` has a take placed just under it: `varied` moves each
+parameter the effect declares from what the styles under it give (a variant's included, else the default) toward a
+point of its range picked by the seed and the parameter's name, `amount` of the way. Parameters named in that style
+or a nearer one win, and a parameter keeps its pick when the effect gains or loses others. The style
+sits between the theme's look and the effect's build: `styledTheme` and `styledLook` lay it over the theme and
+element (colours, hue and tone, glow, art style, particle shapes, gravity, wind, lift and jitter) to make the `Look`
+the build reads, and the player applies the rest around the build: size, stretch, mirror and spin through the
+play's placement, speed and delay through its clock, density, particle size, flash and named parts in the layers it
+builds, opacity and light when the Frame is written, and volume, pitch, sounds, shake, zoom and hit-stop on the
+events it sends. `core/part.ts` applies a part's own timing, place, turn and stretch, the game's pictures in place of
+marks, the blend and the floor in the layers the player builds, and the clip area goes on the Frame for the renderer
+to cut. So an effect file never sees most of the options and cannot defeat them. A sprite layer's `each` callback is
+the one place an effect's code sees a particle after the style: the core runs it, then puts back the blend's share of
+added light when the game asked for a blend, and holds at the floor a particle that started above it. Anything else
+`each` writes stands.
+
+A play can be restyled while it runs (`Handle.style`; `style` in `core/player.ts`). The change is laid over the
+play's own options by `restyled` and the style is resolved again. Options read as the play is drawn or its events
+sent (opacity, light, scale, stretch, mirror, spin, order, shake, zoom, hitstop, volume, pitch, sounds, clip, speed)
+take effect at once; any other change builds the layers again. Layers are pure functions of age, so the play goes
+on from the age it has reached as if it had always had the new style. Only a sim remembers its past: it keeps its
+state, unless density, intensity, params, a variant, a take (`vary`), reduced motion, or a part's density, speed,
+delay or off changed, which replays it to this moment. A new speed keeps the age reached, and the rest of a `hold` keeps its length
+in the game's seconds. A restyle to `volume: 0` ends the looping sounds the play started; another loudness does not
+reach a loop already playing. `delay`, `seed` and `onEnd` cannot change, and a seek does not replay earlier
+restyles. This is why an effect's look must come only from what its build is given: a layer that reads module-level
+state would not be rebuilt the same.
+
+## The Frame
+
+`core/frame.ts`. One Frame is reused from frame to frame.
+
+| Field | Holds |
+| --- | --- |
+| `marks` | Particles and other quads: 20 floats each (position, shape, two axes, colour, softness, outline and more). |
+| `verts` | Ribbon and trail vertices: 12 floats each. |
+| `items` | The draw list, in order: `marks` and `ribbon` ranges into those arrays, `shape` items (a quad or the whole screen with a shader and its parameters), and `text` items. |
+| `lights` | Point lights: position, colour, intensity and radius. |
+| `style`, `ink` | The theme's pixel size, edge softness and outline width, and the ink colour, for the shaders. |
+| `art` | The same four for the play being drawn when its art style differs from the frame's (a play's own `theme`, `pixel`, `edge`, `outline` or ink colour). The player sets it before each play's layers. |
+
+Every draw item of such a play carries `art` (`{ pixel, edge, outline, ink }`); items of plain plays carry none,
+and one `marks` or `ribbon` run never mixes two art styles. A renderer draws an item with `item.art` when it is
+present, otherwise with the frame's `style` and `ink`; `render/gl2` and `render/three` both do, so every host and
+the sprite-sheet baker draw a play in its own art style. A play's own frame rate, particle chunkiness, fade, font and
+colours need no `art`: the core puts them into the Frame data itself. `node tools/compare3.mjs --art` checks that a
+play given another theme draws exactly as the plain play on a stage of that theme, in both renderers, including
+one frame that holds plays in four styles.
+
+A draw item can also carry what a game's style asks of it (`Styled` in `core/frame.ts`); an ordinary item carries
+none of these, and a run never mixes two of them. `blend` (`'multiply'` or `'screen'`) lays it over the picture by
+multiplying or screening in place of the usual plain-and-added mix; `'add'` and `'normal'` need no field, because
+the core sets the added-light share of what it writes. `tex` is the game's own picture that the item's marks of
+shape `PICTURE_MARK` are drawn from (float 11 of such a mark says whether the picture is tinted by the mark's
+colour). `clip` is a `ClipArea`: a box or a circle in host x and y, kept inside (or outside, with `invert`), fading
+over `soft` host units, with an optional `mask` picture whose alpha multiplies. A renderer draws an item with these
+when they are present, as it does with `art`.
+
+Positions in the Frame are already in host space. `Place` maps effect units onto the view (`right`, `up`) or onto
+the ground (`groundX`, `groundY`), scaled by `unit` and the play's `scale`. `view2d(yDown, groundSquash)` gives the
+view of a flat 2D host; the three.js host builds one from the camera every frame.
+
+## Layer kinds
+
+An effect's `build(fx)` declares layers. [AUTHORING.md](AUTHORING.md) explains each for authors.
+
+| Call | Draws or does |
+| --- | --- |
+| `fx.sprites` | Particles: a burst or a stream, with motion from speed, gravity, drag, orbit, pull and wobble. |
+| `fx.ribbon` | A band along a path whose head and tail sweep over time. |
+| `fx.trail` | A ribbon that follows the effect as it moves. |
+| `fx.shape` | A quad drawn by a small fragment shader from `shapes/`. |
+| `fx.post` | A whole-screen shape: flash, tint, transition, or a warp that bends the picture. |
+| `fx.text` | A number or word. |
+| `fx.light` | A short-lived light, for hosts that show lights. |
+| `fx.sim` | Stepped particles, the escape hatch. |
+| `fx.feel`, `fx.sound`, `fx.signal` | Timed events: camera feel, one of 18 named sounds, a named moment such as `covered`. |
+| `fx.motion` | Makes the whole effect travel by itself. |
+
+A layer can start at `at`, last `dur`, repeat, start its clock at `stop()` (`when: 'stop'`), and lie in `view` or
+`ground` space.
+
+## Timing modes
+
+| Mode | Meaning |
+| --- | --- |
+| `once` | Plays for `duration` and ends by itself. |
+| `loop` | Repeats every `duration` until stopped. |
+| `sustained` | Starts, holds until stopped, then plays an ending. |
+| `reactive` | Sustained, and follows numbers the game sets live with `handle.set`. |
+| `transition` | A screen change that signals `covered` when the game should swap scenes. |
+
+`loop`, `sustained` and `reactive` effects must declare `release`. A play's `hold` stops them by themselves after
+that many seconds.
+
+## Themes and elements
+
+A theme (`themes/`) is an art style: colours for the ten colour roles, which mark each themed sprite name becomes,
+edge softness, ink outline, glow policy, frame rate, pixel size, particle size, motion character, sound pitch and
+brightness, a font, and optionally its own event bindings. An element (`elements/`) recolours elemental effects
+(`elemental: true`) and adds drift and jitter; `elements/index.ts` lists them (the `ELEMENTS` list). A game may also
+mix, make or generate them (`core/mix.ts`), so there is no fixed set: an effect can meet any theme or element.
+`mixThemes` and `themeFrom` make only styles that are clearly soft (edge over 0.2, `solid` 0) or clearly flat (edge
+0.2 or less, `solid` over 0), so an effect that reads `look.edge > 0.2` or `look.solid > 0` gets one answer;
+`makeTheme` makes whatever it is told. An element passed by name (a string) is not an element: the play warns once
+and is drawn with the game's element.
+
+`resolveLook` in `core/resolve.ts` combines them into a `Look`. For each role the colour comes from, in order: the
+element's light-backdrop colour (on a light backdrop), the element's colour, the theme's light-backdrop colour (on
+a light backdrop), the theme's colour. On a light backdrop glow counts for a quarter, so effects read as colour
+instead of light. Effects name roles and read the theme's numbers; they never branch on a theme's or element's id.
+`fx.recoloured(part?)` (and `Look.recoloured` inside a layer) tells an effect whether the game gave this play, or
+that part, colours of its own, for the rare effect that draws a fixed dark or light tone unless recoloured.
+
+## Events, bindings and the fallback
+
+`events/vocabulary.ts` lists the game events OpenVFX understands, each a `moment` or a `state`.
+`events/bindings.ts` maps events to effects, with the parameters, intensity, scale and `hold` that suit the event.
+
+`cue(event, options)` in `core/player.ts` decides in this order:
+
+1. The theme's own binding for the event, otherwise the binding the game passed in `events`.
+2. If that binding names an effect the game installed, play it with the binding's settings.
+3. Otherwise, the first installed effect that lists the event in its own `events`.
+4. Otherwise, warn once and return a handle that does nothing.
+
+So a game that copies in only a few effects still gets every event those effects answer.
+
+## Safety
+
+- **Reduced motion.** With `reducedMotion`, the player uses the effect's own `reduced` builder if it has one.
+  Either way the core sets shake and zoom to 0, caps hit-stop at 60 ms, drops flash layers and warps, and halves
+  particle density.
+- **Flash limit.** At most three full-screen flashes in any one second, across all effects (WCAG 2.3.1). Every
+  flash counts, not every effect that starts: each flash layer of every play, and each period of a looping one. A
+  flash past the limit is not drawn. Flashes are decided in the order they start as the clock passes them, so a
+  seek decides exactly as stepping did. A play in reduced motion shows no flash and is not counted, and neither is
+  one whose `flash` option is 0. `flashSafe: false` turns the limit off.
+
+## Renderers and the shared GLSL
+
+`core/glsl.ts` holds every shader once, in GLSL ES 3.00. The two renderers differ only in a short header and in how
+the final colour is written.
+
+- `render/gl2/renderer.ts`: plain WebGL2, no dependencies. `draw(frame, { viewProj, width, height, pixelRatio,
+  scene })`. With `scene` (the picture already drawn) it can run warps; without it, warp items are skipped.
+- `render/three/renderer.ts`: puts the Frame into a three.js scene as ordinary meshes (`ShaderMaterial` with
+  GLSL3), so effects depth-test, sort and post-process with the game's objects. The game passes its own `THREE` in;
+  the file never imports three at run time. It draws no warps, and it can drive a pool of point lights from the
+  Frame's lights. It does not work with three's `WebGPURenderer`.
+
+Both renderers build their shader programs ahead, when the host is mounted, from the list `programsOf` in
+`core/describe.ts` gives for the installed effects, so a first play does not wait for them
+([WARM-UP.md](WARM-UP.md)). `tools/portable.mjs` checks that every shape and shared shader converts to valid WGSL,
+which is what a WebGPU renderer would need ([PORTABILITY.md](PORTABILITY.md)); no such renderer exists yet.
+
+`tools/compare3.mjs` compares the two renderers' pictures; with `--art` it checks that a play in its own art style
+draws as the plain play does on a stage of that theme.
+
+## Hosts
+
+One file per kind of game in `hosts/`: `canvas`, `canvas2d`, `three`, `overlay`, `phaser`, `pixi`, `opengames2d`,
+`opengames-canvas`, `opengames3d`, `probe` (the player with no renderer, for a game's own tests:
+[TESTING.md](TESTING.md)), plus the `sound` synthesiser and the `feel` helper, which turn the player's sound
+and feel callbacks into audio and camera numbers. Each drawing host sets the units and y direction, owns the clock
+or follows the game's, and decides whether it hands over its picture (`sceneImage`) and shows lights. Each file
+starts with a set-up example, which the registry copies into `llms.txt`. [INTEGRATIONS.md](INTEGRATIONS.md) covers
+them for game authors.
+
+## The gate and the per-effect records
+
+`node tools/check.mjs <id>` is the gate. It runs, in groups: source rules (`tools/lib/scan.mjs`), behaviour in Node
+(`tools/lib/behave.mjs`), completeness, the picture in headless Chrome or Edge (`tools/lib/look.mjs`), safety and
+cost. [AUTHORING.md](AUTHORING.md) lists every check. `--no-look` skips the browser.
+
+Two small records per effect are kept in git, one file each so authors on different branches never collide
+(`tools/lib/records.mjs`):
+
+- `registry/gate/<id>.json`, written by the gate when an effect passes with its picture measured. It holds the
+  sha256 of every source file the effect uses, so editing the effect voids it.
+- `registry/review/<id>.json`, written by `tools/review.mjs`. It holds the reviewer, the scores and the sha256 of the
+  source judged. The tool refuses an approval by the author.
+
+`npm test` includes the gate's own tests: fixtures in `tools/fixtures/` each carry one mistake, and each must be
+rejected by the right check. Tests marked `todo` are known gate defects, kept failing on purpose.
+
+## The registry and what is generated
+
+`node tools/registry.mjs` derives everything an agent or the fetch tool needs from the code: `effects/index.ts`,
+`registry/index.json`, `registry/runtime.json`, `registry/effects/<id>.json`, `registry/coverage.json` and
+`registry/llms.txt`. The same tree always gives byte-identical files. They are never edited by hand or committed.
+An effect is `verified` in the registry only while its gate record matches its source. `core/describe.ts` tells the
+registry, the gallery and the gate what an effect declares, without parsing its source.
+
+The runtime is split into sets (`core`, one per renderer, host and theme, `themes`, `elements`, `events`), found by
+following real imports. `tools/vfx.mjs` installs an effect with exactly the sets it needs and checks every file's
+sha256. `node tools/site.mjs` builds the gallery and a static copy of the registry into `dist/site`.
+[REGISTRY.md](REGISTRY.md) has the details.
+
+## Where the catalogue sits
+
+Outside the product. No effect, host or renderer reads it. `tools/catalog.mjs` checks every domain file in
+`catalog/domains/` against `schema/domain.schema.json` and runs in CI (`node tools/catalog.mjs verify`).
+
+The catalogue is the brief bank: 837 domains of idea briefs that new effects are made from. An effect names its
+brief in `source`.

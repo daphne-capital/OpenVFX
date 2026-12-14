@@ -1,0 +1,15 @@
+{
+  "id": "water.water-jet",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/water-jet.ts": "a00c2c71a97ce68bda83f86ddbfe08140c80e7a4022507769cedfa3d1383db56",
+    "shapes/water-jet.ts": "9ee7aa6415aeb7d3fe68d04a55fa6b2c876294140cb77143907d027c718d02e0"
+  },
+  "sheet": "91acdc89f6d36bb3ffb29050cc020f3cef70aa47ef577465881c46a1fc36ee60",
+  "at": "2026-12-14T21:42:20.606Z",
+  "history": []
+}

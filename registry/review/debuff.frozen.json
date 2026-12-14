@@ -1,0 +1,16 @@
+{
+  "id": "debuff.frozen",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/frozen.ts": "c5fb3f567ce724b0a39cb0dd9744091b67e2ca9e0be1606af828c12560f700c4",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/ice.ts": "c50270a59e07d77de345d9283ef646a2cc9fa317b1c5fb564206f4a58f30a750"
+  },
+  "sheet": "de57a1ebc4c29ff88cf14258b720fe0c3e877272f10f70e55dfb65060cad967a",
+  "at": "2026-12-14T06:39:29.001Z",
+  "history": []
+}

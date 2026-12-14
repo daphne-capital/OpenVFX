@@ -1,0 +1,16 @@
+{
+  "id": "poison.spit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/poison/spit.ts": "77f31d21211705b19942e3df16dccc37ca94af01e8a56de30d6e15c2d58dd682",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/spit.ts": "0015f50e904b2a33fd2e7fc8f223a02ab41ff634b81e1e3230870053be50556b"
+  },
+  "sheet": "2bbcb9f0d6e0fc7ea320fd9330f118476b1840bddf9979e80f36b936aacd6f40",
+  "at": "2026-12-14T09:45:00.086Z",
+  "history": []
+}

@@ -1,0 +1,57 @@
+{
+  "id": "earth.quake",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/earth/quake.ts": "d273e5bf6895becbed46194e0b9af4bb1c7607519abd87dc0527edf8c0c26c5a",
+    "shapes/quake.ts": "e4135161a60b37e3319c6355c9b9c94c50a1b360a999307d3dc0b32c240864ce"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 43,
+    "particlesAtMax": 125,
+    "ribbonVertices": 0,
+    "drawCalls": 3,
+    "reachMax": 4.212,
+    "layers": 9,
+    "kinds": [
+      "shape",
+      "sprites",
+      "sim",
+      "light"
+    ],
+    "sounds": [
+      "heavy",
+      "thunder",
+      "pop"
+    ],
+    "parts": [
+      "cracks",
+      "dust",
+      "light",
+      "pebbles",
+      "slabs",
+      "tremor"
+    ],
+    "variants": [
+      "volcanic",
+      "tremor",
+      "cataclysm",
+      "glacier",
+      "sandstone"
+    ],
+    "variantReach": {
+      "volcanic": 2.49,
+      "tremor": 2.36,
+      "cataclysm": 3.74,
+      "glacier": 2.54,
+      "sandstone": 2.54
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.557
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAUGAAAAAAIQS5cHAAAACJThGBEKAAARm+GlWg6AAAfJXFlOgsAAAAdFygfAAAAAAAAAAAAAAAAAAAAAAAAAAAAOkMAAAAADkZPeCMAAAAnaodSUVIACFl0jZl9RwAAJFp6VWAIAAAAIkJAJwAAAAAAAAAAAAAAAAAAAAAAAAAAAB5TAAAAABRQb4omAAAALXWkZXRdCAhvjZiqj0QAACZpjWmACwAAAB9iKygAAAAAAAAAAAAAAAAAAAAAAAAAAAAfVwAAAAAVWW+VDgAAADOFoG5pZQgLb5KesJtIAAArfZRxgAsAAAAaUy8lAAAAAAAhAAAAAAAAAAAAAAAAAAAAIl0AAAAAGFdrmhIAAAAtha94aWwIC3ibprivTAAALnmeh4EOAAAAHVgdKAAAAAAAAAAAAAAAAAAAAAAAAAAAACRhAAAAABtbbpYIAAAAMIm9g2puCAt8oam5r08AADB4p4iCEAAAAB9dCCsAAAAAAAAAAAAAAAAAAAAAAAAAAAAzYQAAAAAhXmuUIQAAACh8sHdmbQgLfJaxu59PAAAycJ12hRAAAAAgYAArAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAAAAAAAA4QGwAAAAAAFB8SEBIAABUYHiEcCwAAABIbFBcAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwQAAAAAAYtEiQWAAAAGiIoIw8eAAAZIyMrIyAAABceJy4aBwAAABcPIxcAAAAAAAAAAAAAAAAAAAAAAAAAAAAVCwAAAAADJCExIAAAACE2IQojGwAAFigaJh0lAAASLRwOGwUAAAAYF0AXAAAAAAAAAAAAAAAAAAAAAAAAAAAABxQAAAAABiA9KyAAAAAjLikYPxYAAyU2ICclDwAACywoIzwGAAAAEDMlFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgVAAAAAAclMkMJAAAAKUgrJTEeAwQdNCQuOhEDABE+LzYsBQAAAAobKQ0AAAAAACsAAAAAAAAAAAAAAAAAAAAIFQAAAAAHGR8+DQAAAAxCQDwpHQMEIjUmK0cRAwANNzlQIQUAAAAJFxgLAAAAAAAAAAAAAAAAAAAAAAAAAAAACBQAAAAABxYfKAQAAAAfNTlJIRgABCQ1KChIEQMADCw+ShsGAAAACBgGCwAAAAAAAAAAAAAAAAAAAAAAAAAAABUVAAAAAAwaGicNAAAAGyEsKBcaAwQfIi8uIRIAAA0gIyArBgAAAAkfAwwAAAAAAAAAAAAAAAAAAAAAAAAAAAAECQAAAAADCAkPAAAAAAMLEQsICgAADA0RExAHAAAECg8LDAAAAAADCAADAAAAAAAAAAAAAA=="
+}

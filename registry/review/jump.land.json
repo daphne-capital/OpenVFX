@@ -1,0 +1,15 @@
+{
+  "id": "jump.land",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/jump/land.ts": "bf4f6837a6e95d15d8041ba4b79c8820d69f995c95e113d163463cbd8d79450c",
+    "shapes/dust-ring.ts": "27fa59d0854c3be9e6bd51feff33a64f5c0b4341f2a0c7559cfc2c21dad25a2d"
+  },
+  "sheet": "2c8daada4b42d8ba43637d250af10cca320b762e1aa51f75f2c94bb80a3117c0",
+  "at": "2026-12-14T08:22:53.466Z",
+  "history": []
+}

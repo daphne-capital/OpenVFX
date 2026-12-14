@@ -1,0 +1,17 @@
+{
+  "id": "buff.haste",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/haste.ts": "f3ab017ca0d9c19bfd13119009f299817eb2c0fd4a3d58569532f83093258292",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/haste.ts": "b362c8ae409332a07e827a468ae5c88bbe9521ee42e2c66ad9b0fe01ac27c3bb",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "d9a8c418ede8d9fe9f3b91698d086eb56242df1a2029191d77f1f82c5296f86c",
+  "at": "2026-12-14T06:22:14.611Z",
+  "history": []
+}

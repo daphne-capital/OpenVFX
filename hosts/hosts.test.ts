@@ -1,0 +1,495 @@
+// What the hosts add to a play, checked in Node without a browser: chains and groups on every player a host hands a
+// game, clip areas moved with a camera, follow() and live restyling through a host, the game's own audio routed past
+// the engine's presets, the synth doing nothing where there is no Web Audio, and the shader warm-up as far as it can
+// be followed without a graphics context (docs/WARM-UP.md). Browser checks: tools/hosts-check.mjs (the example games),
+// tools/sound-check.mjs (the synth itself) and tools/warm-check.mjs (the warm-up, timed).
+//   node --test hosts/hosts.test.ts
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { describe, test } from 'node:test';
+import * as THREE from 'three';
+import { defineEffect } from '../core/define.ts';
+import { programsOf } from '../core/describe.ts';
+import type { ClipArea, Frame } from '../core/frame.ts';
+import { createVfx } from '../core/player.ts';
+import type { Vfx } from '../core/player.ts';
+import type { EffectDef, Fx, Handle, SoundEvent, Timing } from '../core/types.ts';
+import { ring } from '../shapes/basic.ts';
+import { neon } from '../themes/neon.ts';
+import { createOpenGamesBridge } from './opengames2d.ts';
+import type { AudioLike, EnginePreset, FrameLike } from './opengames2d.ts';
+import { clipThrough, transformFrame, withCamera } from './overlay.ts';
+import type { Affine } from './overlay.ts';
+import { createSynth, fetchSoundFiles } from './sound.ts';
+import { mountThree } from './three.ts';
+
+function probe(id: string, build: (fx: Fx) => void, timing: Timing = 'once', duration = 1): EffectDef {
+  const cyclic = timing !== 'once' && timing !== 'transition';
+  return defineEffect({
+    id, title: 'Probe', category: 'aura', use: 'A probe effect that exists only for these host tests.',
+    find: { en: ['probe', 'test', 'check'], zh: ['探针', '测试'] }, events: ['hit.light'], timing,
+    duration, release: cyclic ? 0.5 : undefined, extent: 4,
+    params: { amount: { default: 1, min: 0, max: 4, about: 'A number for the probe.' } }, build,
+  });
+}
+
+const dot = (fx: Fx): void => fx.sprites({ name: 'dot', sprite: 'disc', count: 1, life: 2, size: 0.2, color: 'primary', alphaOver: 1, speed: 0 });
+const first = probe('aura.first', dot, 'once', 0.5);
+const second = probe('aura.second', dot, 'once', 0.5);
+const hum = probe('aura.hum', (fx) => {
+  fx.sound('hit');
+  fx.sound('rain', { loop: true });
+  dot(fx);
+}, 'sustained', 1);
+const EFFECTS = [first, second, hum];
+
+/** The first mark of a frame: where it is and its colour. */
+function mark(f: Frame): { x: number; y: number; r: number; g: number; b: number } {
+  assert.ok(f.markCount > 0, 'something is drawn');
+  return { x: f.marks[0] ?? NaN, y: f.marks[1] ?? NaN, r: f.marks[12] ?? NaN, g: f.marks[13] ?? NaN, b: f.marks[14] ?? NaN };
+}
+const near = (a: number, b: number, what: string, eps = 1e-6): void => assert.ok(Math.abs(a - b) <= eps, `${what}: ${a} vs ${b}`);
+
+/** A player with no sequence or compose of its own, as a hand-built wrapper would be; it records each play and cue. */
+function bare(vfx: Vfx, calls: string[]): Vfx {
+  return {
+    play: (effect, o) => {
+      calls.push(`play ${typeof effect === 'string' ? effect : effect.id}`);
+      return vfx.play(effect, o);
+    },
+    cue: (event, o) => {
+      calls.push(`cue ${event}`);
+      return vfx.cue(event, o);
+    },
+    update: (dt) => vfx.update(dt),
+    setTime: (t) => vfx.setTime(t),
+    frame: (view, seamless) => vfx.frame(view, seamless),
+    clear: () => vfx.clear(),
+    has: (effect) => vfx.has(effect),
+    get time() { return vfx.time; },
+    get active() { return vfx.active; },
+    get look() { return vfx.look; },
+    get options() { return vfx.options; },
+  };
+}
+
+describe('withCamera (hosts/overlay.ts)', () => {
+  const zoom: Affine = { a: 2, b: 0, c: 0, d: 2, e: 10, f: 20 };
+
+  test('has sequence and compose, built on its own play and cue', () => {
+    const calls: string[] = [];
+    const seen = withCamera(bare(createVfx({ theme: neon, effects: EFFECTS, unit: 1, yDown: true, seed: 1 }), calls), () => zoom);
+    let ended = 0;
+    const chain = seen.sequence([{ effect: 'aura.first' }, { effect: 'aura.second' }], { x: 5, y: 6, onEnd: () => { ended += 1; } });
+    seen.update(0.25);
+    near(mark(seen.frame()).x, 2 * 5 + 10, 'the step is drawn through the camera');
+    seen.update(0.5);
+    assert.deepEqual(calls, ['play aura.first', 'play aura.second'], 'each step went through the wrapper');
+    seen.update(0.5);
+    assert.equal(ended, 1);
+    assert.equal(chain.alive, false);
+    const group = seen.compose([{ effect: 'aura.first' }, { event: 'hit.light' }], { x: 1, y: 1 });
+    assert.deepEqual(calls.slice(2), ['play aura.first', 'cue hit.light']);
+    assert.equal(seen.active, 2);
+    group.kill();
+    seen.update(0.1);
+    assert.equal(seen.active, 0);
+  });
+
+  test('a clip area moves with the camera, a copy each frame, never the play\'s own', () => {
+    const vfx = createVfx({ theme: neon, effects: EFFECTS, unit: 1, yDown: true, seed: 1 });
+    const seen = withCamera(vfx, () => zoom);
+    vfx.play('aura.first', { x: 50, y: 25, clip: { box: [0, 0, 100, 50], soft: 3 } });
+    vfx.update(0.1);
+    for (let i = 0; i < 3; i += 1) {
+      const clip = seen.frame().items[0]?.clip;
+      assert.deepEqual(clip && { cx: clip.cx, cy: clip.cy, hx: clip.hx, hy: clip.hy, soft: clip.soft }, { cx: 110, cy: 70, hx: 100, hy: 50, soft: 6 }, `frame ${i}: moved once, not again`);
+    }
+    const own = vfx.frame().items[0]?.clip;
+    assert.deepEqual(own && [own.cx, own.cy, own.hx, own.hy, own.soft], [50, 25, 50, 25, 3], 'the play\'s own area is untouched');
+    near(mark(seen.frame()).x, 110, 'the effect and its clip moved alike');
+  });
+
+  test('items of one play share one moved area, and a play with no clip gets none', () => {
+    const both = probe('aura.both', (fx) => {
+      dot(fx);
+      fx.shape(ring, { size: 1, color: 'primary' });
+    });
+    const vfx = createVfx({ theme: neon, effects: [both], unit: 1, yDown: true, seed: 1 });
+    vfx.play('aura.both', { x: 0, y: 0, seed: 1 });
+    vfx.play('aura.both', { x: 3, y: 3, seed: 2, clip: { circle: [3, 3, 2] } });
+    vfx.play('aura.both', { x: 3, y: 3, seed: 3, clip: { circle: [3, 3, 2] } });
+    vfx.update(0.1);
+    const f = transformFrame(vfx.frame(), zoom);
+    const clips = f.items.map((i) => i.clip);
+    assert.equal(clips.length, 6, 'a mark run and a shape for each play');
+    assert.deepEqual(clips.slice(0, 2), [undefined, undefined]);
+    assert.ok(clips[2] && clips[2] === clips[3], 'the two items of one play share one moved area');
+    assert.ok(clips[4] && clips[4] === clips[5] && clips[4] !== clips[2], 'another play, another area');
+    near(clips[2]?.hx ?? 0, 4, 'a circle\'s radius scales with the zoom');
+    near(clips[2]?.cx ?? 0, 16, 'its centre moves');
+  });
+
+  test('clipThrough: exact for scroll and zoom and for a turned circle; a turned box is the box around it', () => {
+    const box: ClipArea = { circle: false, cx: 10, cy: 0, hx: 4, hy: 2, soft: 1, invert: true };
+    const quarter: Affine = { a: 0, b: 1, c: -1, d: 0, e: 0, f: 0 };
+    const turned = clipThrough(box, quarter);
+    assert.deepEqual([turned.cx, turned.cy, turned.hx, turned.hy, turned.invert], [0, 10, 2, 4, true], 'a quarter turn swaps the sides');
+    const tilt = Math.PI / 6;
+    const r: Affine = { a: Math.cos(tilt), b: Math.sin(tilt), c: -Math.sin(tilt), d: Math.cos(tilt), e: 5, f: 0 };
+    const circle = clipThrough({ ...box, circle: true, hx: 3, hy: 3 }, r);
+    near(Math.hypot(circle.cx - 5, circle.cy), 10, 'the centre turns'); near(circle.hx, 3, 'the radius stays');
+    const around = clipThrough(box, r);
+    near(around.hx, 4 * Math.cos(tilt) + 2 * Math.sin(tilt), 'half width of the box around the turned box');
+    near(around.hy, 4 * Math.sin(tilt) + 2 * Math.cos(tilt), 'half height');
+  });
+
+  test('follow() answers in world coordinates and the effect is drawn through the camera', () => {
+    const vfx = createVfx({ theme: neon, effects: EFFECTS, unit: 1, yDown: true, seed: 1 });
+    const seen = withCamera(vfx, () => zoom);
+    let at: [number, number] = [1, 1];
+    seen.play('aura.first', { follow: () => at });
+    seen.update(0.1);
+    at = [7, 3];
+    seen.update(0.1);
+    const m = mark(seen.frame());
+    near(m.x, 2 * 7 + 10, 'x'); near(m.y, 2 * 3 + 20, 'y');
+  });
+});
+
+describe('the OpenGames bridge (hosts/opengames2d.ts)', () => {
+  const juice = { shake() {}, hitstop() {} };
+  const frameAt = (time: number, reducedMotion = false): FrameLike => ({ time, reducedMotion, juice });
+  function bridge(on: Parameters<typeof createOpenGamesBridge>[0]['on'] = {}) {
+    const made: Vfx[] = [];
+    const b = createOpenGamesBridge({ theme: neon, effects: EFFECTS, unit: 1, seed: 1, on }, (o) => {
+      const v = createVfx({ ...o, yDown: true });
+      made.push(v);
+      return v;
+    });
+    b.update(frameAt(10));
+    return { b, made };
+  }
+
+  test('sequence and compose play through the bridge, on the game\'s clock', () => {
+    const { b } = bridge();
+    let ended = 0;
+    const chain = b.sequence([{ effect: 'aura.first' }, { effect: 'aura.second', after: 0.2 }], { x: 4, y: 2, colors: '#00ff00', onEnd: () => { ended += 1; } });
+    b.update(frameAt(10.1));
+    assert.equal(b.vfx.frame().markCount, 1, 'the second waits out its 0.2 s');
+    near(mark(b.vfx.frame()).g, 1, 'the shared colour');
+    b.update(frameAt(10.3));
+    assert.equal(b.vfx.frame().markCount, 2, 'the second started 0.2 s after the first');
+    b.update(frameAt(11.5));
+    assert.equal(ended, 1);
+    assert.equal(chain.alive, false);
+    const group = b.compose([{ effect: 'aura.first' }, { effect: 'aura.second', x: 9 }], { x: 1, y: 1 });
+    b.update(frameAt(11.6));
+    assert.equal(b.vfx.active, 2);
+    group.style({ colors: '#ff0000' });
+    near(mark(b.vfx.frame()).r, 1, 'the group restyled');
+  });
+
+  test('a rebuild for reduced motion ends every chain with the effects, instead of leaving it waiting', () => {
+    const { b, made } = bridge();
+    const chain = b.sequence([{ effect: 'aura.first' }, { effect: 'aura.second' }, { effect: 'aura.first' }]);
+    b.update(frameAt(10.1));
+    assert.equal(chain.alive, true);
+    b.update(frameAt(10.2, true));
+    assert.equal(made.length, 2, 'the player was rebuilt');
+    assert.equal(chain.alive, false, 'the chain ended with it');
+    b.update(frameAt(12, true));
+    assert.equal(b.vfx.active, 0, 'and no later step started on the new player');
+    const restart = b.sequence([{ effect: 'aura.first' }, { effect: 'aura.second' }]);
+    b.update(frameAt(12.1, true));
+    b.update(frameAt(1, true));
+    assert.equal(restart.alive, false, 'a restart of the game\'s clock ends it too');
+  });
+
+  test('a handle from the bridge restyles live, and follow() is asked on the game\'s clock', () => {
+    const { b } = bridge();
+    let at: [number, number] = [2, 2];
+    const h: Handle = b.play('aura.first', { follow: () => at, colors: '#0000ff' });
+    b.update(frameAt(10.1));
+    near(mark(b.vfx.frame()).x, 2, 'where follow() said');
+    at = [6, 1];
+    h.style({ colors: '#ff0000' });
+    b.update(frameAt(10.2));
+    const m = mark(b.vfx.frame());
+    near(m.x, 6, 'it followed'); near(m.y, 1, 'y'); near(m.r, 1, 'and took the new colour'); near(m.b, 0, 'blue gone');
+  });
+
+  test('the game\'s own audio goes to the synth, never to an engine preset; built-in names still do', async () => {
+    const sfx: EnginePreset[] = [];
+    const heard: SoundEvent[] = [];
+    const { b } = bridge({ sound: (e) => heard.push(e) });
+    const audio: AudioLike = { sfx: (p) => { sfx.push(p); }, getVolumes: () => ({ master: 1, sfx: 1, muted: false }) };
+    b.useAudio(audio);
+    b.play('aura.hum', { hold: Infinity, sounds: { hit: { url: '/sfx/clang.ogg', volume: 0.5 } } });
+    b.update(frameAt(10.1));
+    assert.deepEqual(sfx, [], 'no preset for the game\'s own file');
+    assert.deepEqual([b.stats.assetSounds, b.stats.synthSounds, b.stats.engineSounds], [1, 1, 0], 'hit: the game\'s file; rain loops: the synth');
+    assert.equal(b.stats.lastSound, 'rain -> synth');
+    assert.deepEqual(heard.map((e) => [e.name, e.asset?.url ?? null]), [['hit', '/sfx/clang.ogg'], ['rain', null]]);
+    b.play('aura.hum', { hold: Infinity });
+    b.update(frameAt(10.2));
+    assert.deepEqual(sfx, ['hit'], 'a built-in name with a matching preset still uses it');
+    assert.deepEqual(await b.preload(['/sfx/clang.ogg']), [], 'nothing to fetch in Node, and it never rejects');
+    assert.deepEqual(await b.preload('/sfx/one.ogg'), [], 'a single URL is one URL');
+    b.dispose();
+  });
+});
+
+describe('the synth where there is no Web Audio (hosts/sound.ts)', () => {
+  test('the game\'s own audio, preload and stop do nothing and never throw', async () => {
+    const warnings: string[] = [];
+    const s = createSynth({ warn: (m) => warnings.push(m) });
+    s.play({ name: 'hit', asset: { url: '/sfx/clang.ogg' } });
+    s.play({ name: 'rain', loop: true, id: 3, asset: { buffer: { not: 'an AudioBuffer' } } });
+    s.stop(3);
+    assert.deepEqual(await s.preload(['/sfx/clang.ogg', '/sfx/clang.ogg', '']), []);
+    assert.deepEqual(await fetchSoundFiles(['/sfx/clang.ogg']), []);
+    assert.equal(s.context, null, 'no audio was touched');
+    assert.equal(s.playing, 0);
+    assert.deepEqual(warnings, []);
+    s.dispose();
+    assert.deepEqual(await s.preload(['/sfx/clang.ogg']), [], 'after dispose too');
+  });
+});
+
+describe('shader warm-up (docs/WARM-UP.md)', () => {
+  // An effect that needs three programs: instanced marks, one shape and text.
+  const trio = probe('aura.trio', (fx) => {
+    dot(fx);
+    fx.shape(ring, { name: 'ring', size: 1, color: 'primary' });
+    fx.text({ name: 'label', text: '+1', size: 0.5, color: 'primary' });
+  });
+  const game = { theme: neon, effects: [trio, first] };
+  const asked = [...programsOf(game)].length;
+
+  /** Just enough of a THREE.WebGLRenderer for a warm-up: it notes what it is asked to build and into what. */
+  function fakeWebgl(parallel = true) {
+    const log = { compiled: [] as { meshes: number; lights: number; scene: unknown; target: unknown }[], targets: [] as unknown[] };
+    let current: unknown = null;
+    const webgl = {
+      extensions: { has: (name: string) => parallel && name === 'KHR_parallel_shader_compile' },
+      getRenderTarget: () => current,
+      getActiveCubeFace: () => 0,
+      getActiveMipmapLevel: () => 0,
+      getCurrentViewport: (out: THREE.Vector4) => out.set(0, 0, 640, 360),
+      getPixelRatio: () => 1,
+      setRenderTarget(target: unknown) {
+        current = target;
+        log.targets.push(target);
+      },
+      compileAsync(what: THREE.Object3D, _camera: THREE.Camera, scene: unknown) {
+        let meshes = 0;
+        let lights = 0;
+        what.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) meshes += 1;
+        });
+        what.traverseVisible((o) => {
+          if ((o as THREE.Light).isLight) lights += 1;
+        });
+        log.compiled.push({ meshes, lights, scene, target: current });
+        return Promise.resolve(what);
+      },
+    };
+    return { webgl: webgl as unknown as THREE.WebGLRenderer, log };
+  }
+
+  const meshes = (host: ReturnType<typeof mountThree>): THREE.Mesh[] =>
+    host.renderer.object.children.filter((c): c is THREE.Mesh => (c as THREE.Mesh).isMesh === true);
+  /** What three does with each visible mesh as it renders a frame, as far as the host can tell. */
+  const render = (host: ReturnType<typeof mountThree>, webgl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): number => {
+    let drawnNow = 0;
+    for (const m of meshes(host)) {
+      if (!m.visible) continue;
+      m.onBeforeRender(webgl, scene, camera, m.geometry, m.material as THREE.Material, null as unknown as THREE.Group);
+      drawnNow += 1;
+    }
+    return drawnNow;
+  };
+  const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera() });
+
+  test('the probe needs the three programs it was written to need', () => {
+    assert.equal(asked, 3);
+  });
+
+  test('the OpenGames bridge keeps the host\'s warm option from the player', () => {
+    let seen: Record<string, unknown> = {};
+    const b = createOpenGamesBridge({ ...game, warm: { blends: ['screen'] } }, (o) => {
+      seen = o as unknown as Record<string, unknown>;
+      return createVfx({ ...o, yDown: true });
+    });
+    assert.equal('warm' in seen, false);
+    b.dispose();
+  });
+
+  test('three, handed the game\'s renderer: every program is built at mount, then each gets one empty draw', async () => {
+    const { scene, camera } = stage();
+    const { webgl, log } = fakeWebgl();
+    const host = mountThree(THREE, { ...game, scene, camera, webgl });
+    const report = await host.warmed;
+    assert.deepEqual([report.asked, report.built, report.failed.length, report.parallel], [asked, asked, 0, true]);
+    assert.equal(log.compiled.length, 1);
+    assert.equal(log.compiled[0]?.scene, scene, 'built for the scene the effects are in: its lights and fog are part of a program');
+    assert.ok((log.compiled[0]?.meshes ?? 0) >= asked);
+    assert.equal(host.renderer.unprimed, asked);
+    for (let left = asked; left > 0; left -= 1) {
+      host.update(1 / 60);
+      assert.equal(host.renderer.drawn, 0, 'an empty draw is not one of the frame\'s own');
+      assert.equal(render(host, webgl, scene, camera), 1, 'one program a frame');
+      assert.equal(host.renderer.unprimed, left - 1);
+    }
+    host.update(1 / 60);
+    assert.equal(meshes(host).filter((m) => m.visible).length, 0, 'then an idle host shows nothing again');
+    host.dispose();
+  });
+
+  test('three: a mesh shown for its first draw is shrunk to a point', async () => {
+    const { scene, camera } = stage();
+    const { webgl } = fakeWebgl();
+    const host = mountThree(THREE, { ...game, scene, camera, webgl });
+    await host.warmed;
+    for (let i = 0; i < asked; i += 1) {
+      host.update(1 / 60);
+      for (const m of meshes(host).filter((x) => x.visible)) {
+        const u = (m.material as THREE.ShaderMaterial).uniforms;
+        const g = m.geometry as THREE.InstancedBufferGeometry;
+        if (u.uU) {
+          assert.equal((u.uU.value as THREE.Vector3).length() + (u.uV?.value as THREE.Vector3).length(), 0, 'a quad with no width and no height');
+        } else if (g.isInstancedBufferGeometry) {
+          assert.equal(g.instanceCount, 1);
+          const data = (g.getAttribute('a0') as THREE.InterleavedBufferAttribute).data.array;
+          assert.ok([...data.subarray(0, 20)].every((v) => v === 0), 'one mark of zeros');
+        } else {
+          assert.equal(g.drawRange.count, 3);
+        }
+      }
+      render(host, webgl, scene, camera);
+    }
+    host.dispose();
+  });
+
+  test('three, not handed a renderer: one mesh is shown, and the frame that draws it starts the build of the rest', async () => {
+    const { scene, camera } = stage();
+    const host = mountThree(THREE, { ...game, scene, camera });
+    const report = await host.warmed;
+    assert.deepEqual([report.asked, report.built], [asked, 0], 'nothing can be built before a frame is rendered');
+    assert.equal(host.renderer.unprimed, 1);
+    host.update(1 / 60);
+    const { webgl, log } = fakeWebgl();
+    assert.equal(render(host, webgl, scene, camera), 1);
+    assert.equal(host.renderer.unprimed, asked, 'while the build is under way, every program is still to come');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(log.compiled.length, 1, 'built once the frame was over, with the renderer that drew it');
+    for (let i = 0; i < asked + 1; i += 1) {
+      host.update(1 / 60);
+      render(host, webgl, scene, camera);
+    }
+    assert.equal(host.renderer.unprimed, 0);
+    host.dispose();
+  });
+
+  test('three: programs are built again for a render target, said ahead or met in a frame', async () => {
+    const target = { isWebGLRenderTarget: true } as unknown as THREE.WebGLRenderTarget;
+    const said = stage();
+    const a = fakeWebgl();
+    const hostA = mountThree(THREE, { ...game, ...said, webgl: a.webgl, warmTarget: target });
+    await hostA.warmed;
+    assert.equal(a.log.compiled[0]?.target, target, 'the target is current while the programs are set up');
+    assert.deepEqual(a.log.targets, [target, null], 'and what was current before is put back');
+    hostA.dispose();
+
+    const met = stage();
+    const b = fakeWebgl();
+    const hostB = mountThree(THREE, { ...game, ...met, webgl: b.webgl });
+    await hostB.warmed;
+    assert.equal(b.log.compiled.length, 1);
+    b.webgl.setRenderTarget(target);
+    hostB.update(1 / 60);
+    render(hostB, b.webgl, met.scene, met.camera);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(b.log.compiled.length, 2, 'drawn into a target for the first time: built for that way too');
+    assert.equal(b.log.compiled[1]?.target, target);
+    hostB.update(1 / 60);
+    render(hostB, b.webgl, met.scene, met.camera);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(b.log.compiled.length, 2, 'and only once');
+    hostB.dispose();
+  });
+
+  test('three with a light pool: three is handed the meshes without the lights, which the scene already counts', async () => {
+    const { scene, camera } = stage();
+    const { webgl, log } = fakeWebgl();
+    const host = mountThree(THREE, { ...game, scene, camera, webgl, lights: true });
+    await host.warmed;
+    assert.ok(host.renderer.lights.length > 0);
+    assert.equal(log.compiled[0]?.lights, 0);
+    assert.ok((log.compiled[0]?.meshes ?? 0) >= asked);
+    host.dispose();
+  });
+
+  test('three: a pass that draws every mesh with its own material gives no program its first draw', async () => {
+    const { scene, camera } = stage();
+    const { webgl } = fakeWebgl();
+    const host = mountThree(THREE, { ...game, scene, camera, webgl });
+    await host.warmed;
+    host.update(1 / 60);
+    const override = new THREE.MeshBasicMaterial();
+    for (const m of meshes(host)) if (m.visible) m.onBeforeRender(webgl, scene, camera, m.geometry, override, null as unknown as THREE.Group);
+    assert.equal(host.renderer.unprimed, asked);
+    host.dispose();
+  });
+
+  test('three: warm false builds nothing ahead and shows nothing; host.warm() still does it when asked', async () => {
+    const { scene, camera } = stage();
+    const { webgl, log } = fakeWebgl(false);
+    const host = mountThree(THREE, { ...game, scene, camera, webgl, warm: false });
+    const report = await host.warmed;
+    assert.deepEqual([report.asked, report.built], [0, 0]);
+    host.update(1 / 60);
+    assert.equal(meshes(host).filter((m) => m.visible).length, 0);
+    assert.equal(log.compiled.length, 0);
+    const later = await host.warm(webgl);
+    assert.deepEqual([later.asked, later.built, later.parallel], [asked, asked, false]);
+    host.dispose();
+  });
+
+  test('three: a renderer that cannot build ahead is reported, never thrown', async () => {
+    const { scene, camera } = stage();
+    const { webgl } = fakeWebgl();
+    (webgl as unknown as { compileAsync: () => Promise<never> }).compileAsync = () => Promise.reject(new Error('no'));
+    const warn = console.warn;
+    const warnings: string[] = [];
+    console.warn = (m: string) => warnings.push(m);
+    try {
+      const host = mountThree(THREE, { ...game, scene, camera, webgl });
+      const report = await host.warmed;
+      assert.deepEqual([report.built, report.failed.length], [0, asked]);
+      assert.equal(warnings.length, 1);
+      host.dispose();
+    } finally {
+      console.warn = warn;
+    }
+  });
+});
+
+describe('shader warm-up in a real browser (tools/warm-check.mjs)', () => {
+  // OPENVFX_NO_BROWSER=1 turns the browser checks off, as it does for the gate's picture checks.
+  const off = process.env.OPENVFX_NO_BROWSER === '1' ? 'OPENVFX_NO_BROWSER=1: browser checks skipped' : false;
+
+  test('after the warm-up, playing every installed effect builds no program', { skip: off, timeout: 900_000 }, (t) => {
+    const run = spawnSync(process.execPath, [join('tools', 'warm-check.mjs'), '--accept'], {
+      cwd: join(import.meta.dirname, '..'), encoding: 'utf8', timeout: 840_000,
+    });
+    if (run.status === 3) {
+      t.skip(run.stdout.trim());
+      return;
+    }
+    assert.equal(run.status, 0, `tools/warm-check.mjs --accept failed:\n${run.stdout.slice(-3000)}\n${run.stderr.slice(-2000)}`);
+    assert.match(run.stdout, /built 0 program\(s\)/);
+  });
+});

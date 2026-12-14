@@ -1,0 +1,703 @@
+{
+  "id": "attic-hatch-ladder-pull",
+  "title": "Attic Hatch Ladder Pull",
+  "summary": "Everyday household moments around a ceiling hatch: a folding ladder unfolding, dust falling through the square opening, and the quiet routines of a home.",
+  "families": [
+    {
+      "id": "hatch-and-hinges",
+      "title": "The Hatch and Its Hinges",
+      "summary": "The square ceiling panel itself, its brass hinges, latch and stop, and the way the wood and metal age and move.",
+      "ideas": [
+        {
+          "id": "attic-hatch-hinge-creak",
+          "title": "Attic Hatch Hinge Creak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "audio", "motion"],
+          "controls": ["hinge-stiffness", "creak-pitch", "swing-arc"],
+          "cue": "A square panel in a bedroom ceiling swings down on two old brass hinges, and a thin creak runs along its edge as the wood moves. The arc slows near the bottom and the panel settles with a soft knock against the frame."
+        },
+        {
+          "id": "painted-hatch-lid-reveal",
+          "title": "Painted Hatch Lid Reveal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "lighting", "reflection"],
+          "controls": ["reveal-width", "paint-gloss", "light-spill"],
+          "cue": "The hatch lid lifts a finger's width and a bar of warm hallway light slides across its cream paint. The bar widens as the lid tips back, then the lid rests and the light stays in one neat stripe on the landing."
+        },
+        {
+          "id": "hatch-frame-warm-sill",
+          "title": "Hatch Frame Warm Sill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["sill-warmth", "grain-depth", "glow-fade"],
+          "cue": "The wooden frame around an attic opening holds the warmth of a long afternoon under the roof. Its grain glows a little amber along the edges while the centre stays cool and shadowed."
+        },
+        {
+          "id": "hatch-latch-click",
+          "title": "Hatch Latch Click",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "audio", "geometry"],
+          "controls": ["click-volume", "latch-travel", "spring-bounce"],
+          "cue": "A small iron latch on the underside of the hatch snaps out of its catch and drops into a notch. A tiny ring of dust flicks from the notch and the latch sits still with a faint bounce."
+        },
+        {
+          "id": "hatch-panel-soft-stop",
+          "title": "Hatch Panel Soft Stop",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "time", "displacement"],
+          "controls": ["damper-strength", "stop-softness", "bounce-count"],
+          "cue": "When a hand lets go of the attic hatch halfway down, the panel keeps travelling on its own and then slows against a rubber stop. The motion ends with two shrinking wobbles that fade out in the still air."
+        },
+        {
+          "id": "hatch-hinge-rust-bloom",
+          "title": "Hatch Hinge Rust Bloom",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["color", "growth", "texture"],
+          "controls": ["rust-spread", "bloom-tint", "hinge-age"],
+          "cue": "Thin orange rust creeps outward from the pin of an old hinge over a damp winter. Each season the stain widens a little, spreading into the grain of the painted wood around it."
+        },
+        {
+          "id": "oiled-hatch-hinge-shine",
+          "title": "Oiled Hatch Hinge Shine",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["reflection", "lighting", "animation"],
+          "controls": ["oil-sheen", "drip-rate", "shine-sweep"],
+          "cue": "A drop of thin machine oil sits on the knuckle of a hatch hinge and catches the light from a torch. A slow glint crosses the metal as the oil runs down the pin and the creak stops."
+        },
+        {
+          "id": "hatch-counterweight-sway",
+          "title": "Hatch Counterweight Sway",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["sway-amount", "cord-length", "sway-period"],
+          "cue": "A pair of spring counterweights on the hatch cords sways gently in the warm air rising from below. Their shadows slide across the ceiling in a slow loop, like a pendulum keeping quiet time."
+        }
+      ]
+    },
+    {
+      "id": "folding-ladder-moves",
+      "title": "The Folding Ladder Moves",
+      "summary": "The timber ladder that drops from the hatch: its sections unfolding, its rungs and feet, and the small movements of climbing it.",
+      "ideas": [
+        {
+          "id": "folding-ladder-unfold-sequence",
+          "title": "Folding Ladder Unfold Sequence",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "geometry", "motion"],
+          "controls": ["rung-count", "unfold-speed", "ladder-length"],
+          "cue": "A folded timber ladder drops from the hatch and its two sections swing down and lock in turn, one rung after another. Each rung clicks into its bracket as the last section meets the floor."
+        },
+        {
+          "id": "folding-ladder-rung-dust-dance",
+          "title": "Folding Ladder Rung Dust Dance",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "lighting"],
+          "controls": ["dust-density", "rung-spacing", "fall-speed"],
+          "cue": "As each rung of the folding ladder snaps into place, a little cloud of grey dust shakes off its top edge. The specks hang in the shaft of light from above and drift slowly down toward the carpet."
+        },
+        {
+          "id": "folding-ladder-stile-grain-streak",
+          "title": "Folding Ladder Stile Grain Streak",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "shadows"],
+          "controls": ["grain-contrast", "streak-count", "sun-angle"],
+          "cue": "Long lines of pale wood grain show along the side rails of the ladder where the morning sun reaches down through the hatch. The shadows of the rungs fall in even stripes across the stiles and shift a little as the sun climbs."
+        },
+        {
+          "id": "folding-ladder-spring-hinge-tension",
+          "title": "Folding Ladder Spring Hinge Tension",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "time", "audio"],
+          "controls": ["tension-level", "sag-depth", "click-count"],
+          "cue": "The spring hinges that join the folding ladder's sections stretch and compress with each step taken on the rungs. A soft ticking comes from the joints and grows quieter as the weight is taken off."
+        },
+        {
+          "id": "folding-ladder-foot-scuff-mark",
+          "title": "Folding Ladder Foot Scuff Mark",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["decals", "color", "fracture"],
+          "controls": ["scuff-darkness", "scuff-length", "floor-wax"],
+          "cue": "Each time the ladder's foot slides on the bedroom floorboards, a faint grey arc is left on the varnish. The marks fade slowly under the wax and soften to a light haze over the following days."
+        },
+        {
+          "id": "folding-ladder-tread-rubber-grip",
+          "title": "Folding Ladder Tread Rubber Grip",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["texture", "refraction", "post"],
+          "controls": ["grip-tint", "tread-depth", "wear-level"],
+          "cue": "The rubber feet and rung caps of the ladder catch the light and show a faint ridged pattern. The pattern turns glossy where hands and feet have worn it, while the rest stays dull and matt."
+        },
+        {
+          "id": "folding-ladder-climb-wobble-ripple",
+          "title": "Folding Ladder Climb Wobble Ripple",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["distortion", "motion", "sprites"],
+          "controls": ["wobble-amount", "step-rate", "ripple-spread"],
+          "cue": "A small wobble runs up the folding ladder with each climbing step, and the dusty air above it shivers in faint rings. The rings settle as the climber reaches the top and stands on the boards."
+        },
+        {
+          "id": "folding-ladder-fold-away-collapse",
+          "title": "Folding Ladder Fold Away Collapse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "shadows", "compositing"],
+          "controls": ["fold-speed", "section-gap", "shadow-soften"],
+          "cue": "The folding ladder is pushed back up through the hatch and its sections fold inward one after another. Its shadow shrinks to a narrow strip on the ceiling as the panel lifts and closes."
+        }
+      ]
+    },
+    {
+      "id": "dust-in-the-square",
+      "title": "Dust in the Square",
+      "summary": "Daylight and dust passing through the open hatch: shafts of light, drifting motes, and the way the air settles again afterwards.",
+      "ideas": [
+        {
+          "id": "hatch-square-dust-shaft",
+          "title": "Hatch Square Dust Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "particles"],
+          "controls": ["shaft-density", "mote-count", "shaft-tilt"],
+          "cue": "A square of daylight falls down through the open attic hatch and makes a visible column in the still air. Dust motes turn slowly inside the column, brightening when they catch the light and dimming as they drop out of it."
+        },
+        {
+          "id": "hatch-square-falling-motes",
+          "title": "Hatch Square Falling Motes",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "motion", "time"],
+          "controls": ["fall-speed", "mote-size", "drift-wobble"],
+          "cue": "Tiny grey motes slip through the square opening of the attic hatch one at a time and drift toward the landing below. They fall at uneven speeds, and each one fades out as it passes the edge of the light."
+        },
+        {
+          "id": "hatch-opening-dust-curtain",
+          "title": "Hatch Opening Dust Curtain",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["curtain-thickness", "sway-speed", "settle-time"],
+          "cue": "When the hatch is first opened, a thin curtain of dust pours down the square gap like a slow waterfall. The curtain bends in a warm draught, then thins out and settles across the bedroom floor."
+        },
+        {
+          "id": "hatch-sunbeam-dust-mote-spin",
+          "title": "Hatch Sunbeam Dust Mote Spin",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "time", "noise"],
+          "controls": ["spin-rate", "beam-width", "mote-glint"],
+          "cue": "A narrow beam of sun enters the hatch square at an angle and fills with a slow whirl of dust. The whirl turns in one direction, shaking motes loose from the upper edge of the beam so they glint on the way down."
+        },
+        {
+          "id": "cobweb-hatch-corner-glint",
+          "title": "Cobweb Hatch Corner Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry", "sprites"],
+          "controls": ["web-spread", "glint-rate", "web-thickness"],
+          "cue": "Fine threads of an old cobweb stretch across one corner of the attic hatch square and catch the light in small glints. The threads sway a little with each draught, and the glints shift from one strand to the next."
+        },
+        {
+          "id": "attic-hatch-dust-pillar-sweep",
+          "title": "Attic Hatch Dust Pillar Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "masking"],
+          "controls": ["pillar-height", "sweep-speed", "dust-fill"],
+          "cue": "A broom handle pushes up through the hatch square and sends a pillar of dust rising through the beam of light. The pillar climbs, bends at the top and spreads thinly across the attic floor before it fades."
+        },
+        {
+          "id": "hatch-motes-caught-in-cold-air",
+          "title": "Hatch Motes Caught in Cold Air",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "scattering", "noise"],
+          "controls": ["cold-strength", "mote-clump", "scatter-glow"],
+          "cue": "When a cold draught blows up from below, the dust motes around the open hatch clump together and scatter the light more strongly. The clumps break apart as the draught fades and the motes fall back into their slow drift."
+        },
+        {
+          "id": "hatch-dust-ceiling-fade",
+          "title": "Hatch Dust Ceiling Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "fields", "compositing"],
+          "controls": ["ceiling-tint", "fade-time", "dust-residue"],
+          "cue": "The fine dust that filled the air around the attic hatch slowly settles onto the bedroom ceiling and whitens it. The ceiling fades back to its painted colour over the next minute, leaving a faint ghost of the square on the plaster."
+        }
+      ]
+    },
+    {
+      "id": "keepsakes-through-the-hatch",
+      "title": "Keepsakes Seen Through the Hatch",
+      "summary": "Stored household things glimpsed in the attic beyond the opening: tinsel boxes, rolled rugs, jars, frames and a folded quilt's neighbours.",
+      "ideas": [
+        {
+          "id": "hatch-glimpse-tinsel-box",
+          "title": "Hatch Glimpse Tinsel Box",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "lighting", "sprites"],
+          "controls": ["tinsel-shine", "box-glow", "glint-count"],
+          "cue": "Through the open hatch a cardboard box of old tinsel shows its tangled strands in the light from below. Each strand flicks a bright glint as the box is nudged, then the glints settle to a soft shimmer."
+        },
+        {
+          "id": "hatch-rolled-rug-glow",
+          "title": "Hatch Rolled Rug Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "texture", "lighting"],
+          "controls": ["rug-colour", "roll-thickness", "warm-tint"],
+          "cue": "A rolled-up rug leans against the attic rafters, its woven pattern glowing in a soft band of warm red and gold. The colours breathe slightly brighter and dimmer on a slow loop, as if a passing lamp were lighting them."
+        },
+        {
+          "id": "attic-hatch-jar-shelf-sparkle",
+          "title": "Attic Hatch Jar Shelf Sparkle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "sprites"],
+          "controls": ["jar-tint", "sparkle-count", "shelf-depth"],
+          "cue": "Glass preserving jars on a wooden shelf beside the hatch throw small coloured sparkles onto the rafters. The jars hold their light steadily, with a few sparkles dancing as a warm breeze moves past them."
+        },
+        {
+          "id": "hatch-stacked-picture-frames",
+          "title": "Hatch Stacked Picture Frames",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "depth", "compositing"],
+          "controls": ["frame-count", "glass-sheen", "reveal-depth"],
+          "cue": "A stack of old framed pictures leans against the attic wall beside the hatch, each glass pane catching a faint reflection of the square of light. As the light moves, the reflections slide from frame to frame like turning pages."
+        },
+        {
+          "id": "hatch-wrapped-christmas-lights",
+          "title": "Hatch Wrapped Christmas Lights",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["bulb-count", "twinkle-rate", "wire-slack"],
+          "cue": "A coil of fairy lights wrapped around a cardboard tube sits in the attic beside the hatch opening. The bulbs blink on one by one in a slow chase along the wire, then all fade out together before the chase starts again."
+        },
+        {
+          "id": "attic-hatch-bunting-flutter",
+          "title": "Attic Hatch Bunting Flutter",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion", "displacement"],
+          "controls": ["flag-count", "flutter-speed", "draft-strength"],
+          "cue": "A string of folded bunting hangs from the rafters near the hatch and flutters when cool air drifts up from the landing. Each flag swings a little out of step with its neighbour, then settles back against the wood."
+        },
+        {
+          "id": "hatch-sealed-photo-album-glow",
+          "title": "Hatch Sealed Photo Album Glow",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["lighting", "color", "masking"],
+          "controls": ["album-warmth", "page-curl", "glow-fade"],
+          "cue": "A photo album wrapped in brown paper rests on a box beside the hatch, and its edges catch a warm light from the open square. The paper curls back slowly to show the cream pages, then the light fades as the album is closed."
+        },
+        {
+          "id": "hatch-spare-chair-pale-cover",
+          "title": "Hatch Spare Chair Pale Cover",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["texture", "shadows", "color"],
+          "controls": ["cover-brightness", "fold-count", "shadow-length"],
+          "cue": "A dining chair wrapped in a dust sheet stands under the hatch with its pale cloth folded over the back. Light from the square falls across the sheet and throws a long soft shadow of the chair's legs across the boards."
+        }
+      ]
+    },
+    {
+      "id": "seasonal-hatch-rituals",
+      "title": "Seasonal Hatch Rituals",
+      "summary": "The yearly household routines of carrying things up and down through the hatch, from autumn storage to spring airing and festive unpacking.",
+      "ideas": [
+        {
+          "id": "hatch-autumn-storage-ritual",
+          "title": "Hatch Autumn Storage Ritual",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "time", "motion"],
+          "controls": ["item-count", "carry-speed", "light-warmth"],
+          "cue": "Each autumn a family passes summer blankets up through the attic hatch into the dark space above. The bundles rise one by one, the light from the square dims behind them, and the hatch closes on the last one."
+        },
+        {
+          "id": "hatch-spring-airing-sequence",
+          "title": "Hatch Spring Airing Sequence",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "lighting", "depth"],
+          "controls": ["air-count", "sun-sweep", "dust-drift"],
+          "cue": "In spring the attic hatch is opened wide and the winter blankets are carried down to hang over the banister. Sunlight pours through the square and sweeps across each blanket in turn as the morning goes on."
+        },
+        {
+          "id": "hatch-festive-unpacking-glow",
+          "title": "Hatch Festive Unpacking Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["glow-warmth", "box-count", "sparkle-rate"],
+          "cue": "As the festive boxes come down through the hatch, a warm gold light spreads from them across the hallway ceiling. Small sparkles drift outward from each opened box and settle on the banister like frost."
+        },
+        {
+          "id": "hatch-winter-draught-curtain",
+          "title": "Hatch Winter Draught Curtain",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "distortion"],
+          "controls": ["draught-chill", "curtain-sway", "frost-spread"],
+          "cue": "In winter cold air sinks through the gap around the attic hatch and forms a thin, almost invisible curtain over the landing. The curtain wavers slightly, and the nearby windows take on a light frost pattern as the air settles."
+        },
+        {
+          "id": "hatch-summer-heat-release",
+          "title": "Hatch Summer Heat Release",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "distortion", "lighting"],
+          "controls": ["heat-strength", "rise-speed", "shimmer-width"],
+          "cue": "Hot air trapped under the roof leaks down through the open hatch in a slow, shimmering column. The shimmer rises and fades on a loop, bending the light from the landing windows."
+        },
+        {
+          "id": "hatch-cleaning-day-sweep",
+          "title": "Hatch Cleaning Day Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "time"],
+          "controls": ["sweep-length", "dust-lift", "sweep-pace"],
+          "cue": "On cleaning day a long-handled brush sweeps the hatch edge and lifts a soft grey film off the boards. The film drifts through the square and settles in a thin line on the bedroom floor."
+        },
+        {
+          "id": "hatch-moving-day-boxes",
+          "title": "Hatch Moving Day Boxes",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "shadows", "depth"],
+          "controls": ["box-count", "stack-height", "carry-pace"],
+          "cue": "A stack of cardboard boxes is lifted up through the hatch and passes into the attic in a steady line. Each box pauses at the square, its shadow sliding across the ceiling, before it disappears into the dark."
+        },
+        {
+          "id": "hatch-birthday-attic-trip",
+          "title": "Hatch Birthday Attic Trip",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "lighting", "sprites"],
+          "controls": ["trip-speed", "glow-trail", "sprite-count"],
+          "cue": "A small figure climbs the folding ladder through a warm pool of light from the hatch and reaches the top with a little burst of sparkles. Gentle glows trail behind on each rung until the climb is complete."
+        }
+      ]
+    },
+    {
+      "id": "roof-and-weather-above",
+      "title": "Roof and Weather Above",
+      "summary": "What the hatch sees and hears from the roof space: warm tiles, breezes through the vents, snow, drips and frost.",
+      "ideas": [
+        {
+          "id": "hatch-roof-tile-heat-glow",
+          "title": "Hatch Roof Tile Heat Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["tile-warmth", "heat-cycle", "glow-fade"],
+          "cue": "The clay roof tiles above the attic hatch take on a warm orange glow as the afternoon sun presses on them. The glow fades in slow waves across the roof boards as the evening comes on."
+        },
+        {
+          "id": "hatch-eaves-vent-breeze",
+          "title": "Hatch Eaves Vent Breeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["noise", "particles", "motion"],
+          "controls": ["breeze-speed", "vent-count", "dust-lift"],
+          "cue": "A breeze moves through the louvred eaves vents in the attic and gently lifts loose fluff from the rafters. The fluff drifts toward the hatch in short, quiet gusts and then falls back to the boards."
+        },
+        {
+          "id": "hatch-moth-under-the-beam",
+          "title": "Hatch Moth Under the Beam",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["sprites", "motion", "noise"],
+          "controls": ["flutter-rate", "wing-size", "wander-range"],
+          "cue": "A pale moth flutters in the warm light just beyond the attic hatch square, circling a rafter beam. Its wings catch the glow in quick flashes as it wanders back and forth in a loose figure of eight."
+        },
+        {
+          "id": "hatch-chimney-warmth-draft",
+          "title": "Hatch Chimney Warmth Draft",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "color"],
+          "controls": ["draft-warmth", "sway-width", "tint-spread"],
+          "cue": "Warm air from a chimney flue at the far end of the attic rises past the hatch and bends the light into a slow wave. A faint amber tint spreads from the flue across the rafters and stays there until the fire goes out."
+        },
+        {
+          "id": "hatch-snow-roof-hush",
+          "title": "Hatch Snow Roof Hush",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "lighting", "fields"],
+          "controls": ["hush-depth", "snow-thickness", "sound-damping"],
+          "cue": "When snow settles on the roof above the attic hatch, the sounds of the house go quiet and the light from the square turns soft and grey. The hush lifts when the snow slides off in a soft thud onto the garden path."
+        },
+        {
+          "id": "hatch-gutter-drip-echo",
+          "title": "Hatch Gutter Drip Echo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "particles", "time"],
+          "controls": ["drip-rate", "echo-length", "drip-size"],
+          "cue": "A drip from a leaking gutter lands on the attic boards beside the hatch, and each drop makes a small echoing tap. Every few seconds a drop falls through the square and breaks into a tiny spray of droplets."
+        },
+        {
+          "id": "hatch-dawn-roof-frost-sparkle",
+          "title": "Hatch Dawn Roof Frost Sparkle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["refraction", "lighting", "sprites"],
+          "controls": ["frost-spread", "sparkle-count", "sunrise-speed"],
+          "cue": "Frost on the underside of the roof boards catches the first light of sunrise through the attic vent. Tiny sparkles flick on across the frost one patch at a time, and the frost melts into fine drips as the sun climbs."
+        },
+        {
+          "id": "hatch-wind-gap-whistle",
+          "title": "Hatch Wind Gap Whistle",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "distortion", "motion"],
+          "controls": ["whistle-pitch", "gust-strength", "gap-width"],
+          "cue": "A gust of wind squeezes through the narrow gap around the attic hatch and makes a soft whistle. The whistle rises with the gust and falls away, and a few loose strands of dust are pulled upward through the opening."
+        }
+      ]
+    },
+    {
+      "id": "fixings-at-the-hatch",
+      "title": "Fixings at the Hatch",
+      "summary": "Small household jobs done at the hatch: driving a screw, levelling, sanding, waxing, painting, searching with a torch and measuring.",
+      "ideas": [
+        {
+          "id": "hatch-screwdriver-turn-spin",
+          "title": "Hatch Screwdriver Turn Spin",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["animation", "motion", "audio"],
+          "controls": ["turn-rate", "screw-depth", "click-count"],
+          "cue": "A flat-head screwdriver turns a brass screw into the hatch frame and a fine spiral of wood shavings curls out. The turns come steadily, each one ticking softly until the screw sits flush."
+        },
+        {
+          "id": "hatch-spirit-level-bubble-slide",
+          "title": "Hatch Spirit Level Bubble Slide",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting", "motion"],
+          "controls": ["bubble-size", "tilt-sensitivity", "glass-tint"],
+          "cue": "A small spirit level laid across the hatch frame shows a glass bubble that slides to one end as the frame is tilted. The bubble settles into the centre marks with a small wobble, and its glass glows faintly green."
+        },
+        {
+          "id": "hatch-sanding-block-dust-cloud",
+          "title": "Hatch Sanding Block Dust Cloud",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "motion"],
+          "controls": ["dust-puff-size", "sand-rate", "cloud-fade"],
+          "cue": "A sanding block rubs the worn edge of the hatch frame and sends a pale puff of wood dust into the air. Each stroke releases another puff that drifts out over the landing and fades within a few seconds."
+        },
+        {
+          "id": "hatch-wax-polish-rub-sheen",
+          "title": "Hatch Wax Polish Rub Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "texture", "animation"],
+          "controls": ["sheen-strength", "rub-speed", "wax-layer"],
+          "cue": "A rag rubs beeswax into the hatch edge and leaves a fine, soft sheen behind each circular stroke. The sheen grows across the wood as more wax goes in, until the grain shows a smooth, even gloss."
+        },
+        {
+          "id": "hatch-paint-roller-stripe",
+          "title": "Hatch Paint Roller Stripe",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["decals", "color", "motion"],
+          "controls": ["paint-tint", "stripe-count", "roller-speed"],
+          "cue": "A paint roller moves along the inside of the hatch frame and lays down a fresh band of cream paint over the old wood. The band dries from a glossy wet shine to a matt finish as the roller passes back and forth."
+        },
+        {
+          "id": "hatch-torch-beam-search",
+          "title": "Hatch Torch Beam Search",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["beam-width", "sweep-speed", "dim-level"],
+          "cue": "A hand torch sweeps its beam through the dark attic beyond the hatch, picking out rafters and boxes one after another. Where the beam passes the objects glow briefly, then drop back into shadow when the beam moves on."
+        },
+        {
+          "id": "hatch-tape-measure-roll-up",
+          "title": "Hatch Tape Measure Roll Up",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "geometry", "audio"],
+          "controls": ["roll-speed", "tape-length", "snap-volume"],
+          "cue": "A steel tape measure stretches across the hatch opening and then snaps back into its case with a sharp ticking rattle. The metal strip flicks across the frame and the case clicks shut on the last inch."
+        },
+        {
+          "id": "hatch-sawhorse-ladder-brace",
+          "title": "Hatch Sawhorse Ladder Brace",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "geometry", "lighting"],
+          "controls": ["brace-height", "shadow-length", "bar-count"],
+          "cue": "A pair of wooden sawhorses props up the bottom of the folding ladder to steady it on the boards. Their shadows stretch across the landing in long angled bars as the afternoon sun comes through the hatch."
+        }
+      ]
+    },
+    {
+      "id": "quiet-evening-hatch",
+      "title": "Quiet Evenings Under the Hatch",
+      "summary": "The calm of an ordinary evening at home, seen from the landing below the hatch: steam, radio, lamplight, a sleepy cat and bedtime.",
+      "ideas": [
+        {
+          "id": "hatch-kettle-steam-below",
+          "title": "Hatch Kettle Steam Below",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["steam-rise", "kettle-warmth", "mist-fade"],
+          "cue": "Steam from a kettle in the kitchen below rises through the hallway and reaches the open attic hatch in a thin, soft plume. The plume curls around the square edge, thins out into the attic and disappears in slow rounds."
+        },
+        {
+          "id": "hatch-radio-glow-landing",
+          "title": "Hatch Radio Glow Landing",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "lighting", "color"],
+          "controls": ["radio-volume", "glow-tint", "fade-depth"],
+          "cue": "A warm radio on the landing below casts a dim orange light up toward the attic hatch and plays a quiet tune. The light pulses faintly in time with the music and fades to a soft glow when the song ends."
+        },
+        {
+          "id": "hatch-evening-lamp-pool",
+          "title": "Hatch Evening Lamp Pool",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["pool-radius", "lamp-warmth", "edge-softness"],
+          "cue": "A bedside lamp throws a warm pool of light on the landing carpet, and its edge reaches up the wall to the open hatch square. The pool dims slowly as the evening deepens and its edge softens into the darkness above."
+        },
+        {
+          "id": "hatch-bedtime-hush-fade",
+          "title": "Hatch Bedtime Hush Fade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "time", "compositing"],
+          "controls": ["fade-length", "hush-tint", "stillness"],
+          "cue": "At bedtime the house settles and the warm colours of the hall fade one room at a time. The open hatch is the last thing to lose its glow, and then it goes dark with a sleepy stillness."
+        },
+        {
+          "id": "hatch-cat-on-ladder-rest",
+          "title": "Hatch Cat on Ladder Rest",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["sprites", "shadows", "motion"],
+          "controls": ["tail-sway", "nap-length", "warmth-glow"],
+          "cue": "A sleepy cat curls up on the bottom rung of the folding ladder, its tail swaying slowly in the warm light from the hatch. Its shadow stretches down the rung and rises and falls with each slow breath."
+        },
+        {
+          "id": "hatch-pillow-fluff-settle",
+          "title": "Hatch Pillow Fluff Settle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["fluff-count", "settle-speed", "lamp-glow"],
+          "cue": "A pillow on the landing sheds a few stray fluffs when someone sits on it. The fluffs drift up toward the warm square of the hatch and then settle back onto the carpet like slow snow."
+        },
+        {
+          "id": "hatch-patchwork-quilt-glow",
+          "title": "Hatch Patchwork Quilt Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "color", "lighting"],
+          "controls": ["patch-count", "quilt-warmth", "thread-sheen"],
+          "cue": "A patchwork quilt folded over the banister beneath the hatch shows its squares of blue, yellow and green in the lamplight. Each patch picks up a faint gloss from the stitching, and the colours soften as the room dims."
+        },
+        {
+          "id": "hatch-goodnight-lid-close",
+          "title": "Hatch Goodnight Lid Close",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "lighting", "time"],
+          "controls": ["close-speed", "gap-width", "light-trim"],
+          "cue": "The hatch lid is lowered at night and its square of light narrows to a thin golden line. The line flickers once, then vanishes as the panel seats fully into its frame."
+        }
+      ]
+    }
+  ]
+}

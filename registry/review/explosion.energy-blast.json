@@ -1,0 +1,17 @@
+{
+  "id": "explosion.energy-blast",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/explosion/energy-blast.ts": "1c188d69fb73a0ee765ae348667c2f770be5ba5cadc8a7fc17feebc71b769eed",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/plasma.ts": "122da6ca9180336ad505c8b03305a39f100c50757be300b7ec29890f627a8987",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "d40355c15e46fb82848410f3e72014de062115bd2a406d1e427bda3b197a5836",
+  "at": "2026-12-14T07:32:24.755Z",
+  "history": []
+}

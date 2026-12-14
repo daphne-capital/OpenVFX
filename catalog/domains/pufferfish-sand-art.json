@@ -1,0 +1,703 @@
+{
+  "id": "pufferfish-sand-art",
+  "title": "Pufferfish Sand Circles",
+  "summary": "Male pufferfish sculpt geometric circles of ridged sand on a clear shallow seafloor, decorate their centres with shell fragments, and watch the work slowly wear away in tides and currents.",
+  "families": [
+    {
+      "id": "fin-furrow-strokes",
+      "title": "Fin Furrow Strokes",
+      "summary": "The male's pectoral fins beat across the sand, flicking grains into the first fine lines of the pattern.",
+      "ideas": [
+        {
+          "id": "pufferfish-pectoral-fin-sweep",
+          "title": "Pufferfish Pectoral Fin Sweep",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["sweep-speed", "grain-count"],
+          "cue": "A small pale pufferfish lies flat on the sand and beats its pectoral fins in a slow sideways stroke. Each stroke lifts a fan of grains that falls back as a thin furrow line in the sand."
+        },
+        {
+          "id": "torquigener-groove-under-fin",
+          "title": "Torquigener Groove Under Fin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "displacement"],
+          "controls": ["groove-depth", "ridge-width"],
+          "cue": "A shallow groove opens in the sand beneath a fin that keeps sweeping in a tight arc. The walls of the groove lean outward as it deepens, and loose sand slides back into the cut with each beat."
+        },
+        {
+          "id": "pufferfish-fin-scoop-loop",
+          "title": "Pufferfish Fin Scoop Loop",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["scoop-rate", "fin-spread"],
+          "cue": "A stylised fish body rests on a sand bed and its fins scoop in a repeating figure eight. Each scoop throws a short arc of grains that lands in neat rows across the floor."
+        },
+        {
+          "id": "furrow-wake-behind-pufferfish-fin",
+          "title": "Furrow Wake Behind Pufferfish Fin",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "displacement"],
+          "controls": ["wake-length", "sand-fall"],
+          "cue": "When a passing current nudges a fish, a wake of disturbed sand trails behind its fin and marks the path it has swept. The trail fades in the current over a few seconds, leaving the ridge lines softer than before."
+        },
+        {
+          "id": "pufferfish-sand-puff-plume",
+          "title": "Pufferfish Sand Puff Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["plume-height", "plume-density"],
+          "cue": "A puff of fine sand rises from the seabed as the fish thrusts its fins down hard. The cloud hangs for a moment, thins into the water and drifts off in a long pale smear."
+        },
+        {
+          "id": "grain-spray-off-pectoral-fin",
+          "title": "Grain Spray Off Pectoral Fin",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["spray-spread", "grain-size"],
+          "cue": "Each fin tip flicks a spray of grains outward from the fish, and the grains catch the light before they settle. The spray widens across the first second and then collapses back onto the sand in a ring."
+        },
+        {
+          "id": "fin-rake-under-moonlit-sea",
+          "title": "Fin Rake Under Moonlit Sea",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "motion"],
+          "controls": ["rake-count", "glow-tint"],
+          "cue": "Under a silver night light a pale fin sweeps back and forth over the seabed, and each pass leaves a line of faint luminous grit. The lines pile up into parallel bands that shimmer and then soften."
+        },
+        {
+          "id": "pufferfish-ridge-stitch-line",
+          "title": "Pufferfish Ridge Stitch Line",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "animation"],
+          "controls": ["stitch-length", "ridge-height"],
+          "cue": "A row of short raised stitches grows along a seam of sand, each one lifted by the same beat of the fin. The stitches meet at the ends and lock into a single continuous ridge."
+        }
+      ]
+    },
+    {
+      "id": "concentric-sand-rings",
+      "title": "Concentric Sand Rings",
+      "summary": "The circle grows outward in rings of ridges, each one a fraction higher than the one inside it.",
+      "ideas": [
+        {
+          "id": "torquigener-first-ring",
+          "title": "Torquigener First Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "displacement"],
+          "controls": ["ring-radius", "rim-height"],
+          "cue": "The first ring of a new sand circle rises from the seabed as the fish pushes its fins outward in a slow loop. The rim lifts a little higher than the flat sand around it and casts a faint shadow on one side."
+        },
+        {
+          "id": "pufferfish-ring-ladder",
+          "title": "Pufferfish Ring Ladder",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "depth"],
+          "controls": ["ring-count", "ring-spacing"],
+          "cue": "Concentric ridges stack out from the centre one after another, each ring slightly taller than the one before it. The stack reads as a set of steps rising toward the middle of the design."
+        },
+        {
+          "id": "rising-sand-ring-by-ring",
+          "title": "Rising Sand Ring by Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["rise-speed", "ring-gap"],
+          "cue": "The ridges appear one by one from the outside inwards as the fish returns to its work each morning. Each new ring pushes a little sand over the edge of the old one and sets there."
+        },
+        {
+          "id": "pufferfish-ring-shadow-lattice",
+          "title": "Pufferfish Ring Shadow Lattice",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["sun-angle", "shadow-soft"],
+          "cue": "Raised rings cast thin crescent shadows across the flat sand as the sun moves overhead. The shadows slide round the circle in a slow loop, sharpening and blurring with the angle of the light."
+        },
+        {
+          "id": "ridge-crown-of-torquigener",
+          "title": "Ridge Crown of Torquigener",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["crown-height", "crown-glow"],
+          "cue": "A crown of pale ridges forms along the outer edge of the circle, and a faint silver light runs along each crest. When the last ridge closes, the crown flares once and settles into a steady gleam."
+        },
+        {
+          "id": "concentric-groove-tracing",
+          "title": "Concentric Groove Tracing",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["trails", "geometry"],
+          "controls": ["trace-speed", "groove-width"],
+          "cue": "A thin line of lighter sand traces each ring as it is cut, leaving a clean edge behind the moving fin. The lines fill in over time, so the rings become a dense set of parallel grooves."
+        },
+        {
+          "id": "pufferfish-ring-width-breathing",
+          "title": "Pufferfish Ring Width Breathing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "animation"],
+          "controls": ["breath-rate", "ring-width"],
+          "cue": "The ring widths swell and shrink slowly, as if the circle is breathing in the current. Each swell moves outward from the centre and returns to rest, keeping the spacing between ridges even."
+        },
+        {
+          "id": "fin-tide-ring-collapse",
+          "title": "Fin Tide Ring Collapse",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fracture", "displacement"],
+          "controls": ["collapse-speed", "crumble-share"],
+          "cue": "A strong tide hits the ring and a section of the crest breaks away in a clean slab of sand. The broken edge slides down the slope, and the nearby ridges sag a little where the sand has gone."
+        }
+      ]
+    },
+    {
+      "id": "shell-fragment-centres",
+      "title": "Shell Fragment Centres",
+      "summary": "Shell pieces, broken coral and bright bits of seabed are set into the centre of the circle as decoration.",
+      "ideas": [
+        {
+          "id": "pufferfish-shell-fragment-scatter",
+          "title": "Pufferfish Shell Fragment Scatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "geometry"],
+          "controls": ["fragment-count", "fragment-size"],
+          "cue": "Small pale shell chips drop onto the centre of the circle one at a time and settle into a loose spiral. Each chip lands with a tiny puff of sand and tilts to face the same way."
+        },
+        {
+          "id": "torquigener-scallop-chip-glint",
+          "title": "Torquigener Scallop Chip Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glint-rate", "chip-glow"],
+          "cue": "Pieces of scallop shell lie in the middle of the circle and catch the light in short bright flashes. The glints drift slowly as the water moves them, then steady as the shells settle."
+        },
+        {
+          "id": "coral-rubble-ring-mosaic",
+          "title": "Coral Rubble Ring Mosaic",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["masking", "texture"],
+          "controls": ["tile-count", "tile-tint"],
+          "cue": "Coral rubble and shell pieces are set into the sand in bands that follow the rings. Each piece casts a faint shadow into the sand around it, so the mosaic reads as relief against the flat seabed."
+        },
+        {
+          "id": "pufferfish-cowrie-fragment-cluster",
+          "title": "Pufferfish Cowrie Fragment Cluster",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["instancing", "depth"],
+          "controls": ["cluster-size", "cowrie-spin"],
+          "cue": "A cluster of cowrie fragments gathers in the middle of the circle, each piece turning slightly as the current passes. The cluster grows from a single chip into a dense heap that sits low in the sand."
+        },
+        {
+          "id": "sea-glass-shard-disc-centre",
+          "title": "Sea Glass Shard Disc Centre",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["shard-count", "shard-shine"],
+          "cue": "Frosted sea glass shards set into the centre of the sand disc catch passing light and bend it into small green spots. The spots slide across the sand as the sun moves and fade when the shards turn away."
+        },
+        {
+          "id": "pufferfish-shell-placement-pulse",
+          "title": "Pufferfish Shell Placement Pulse",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "motion"],
+          "controls": ["pulse-width", "placement-delay"],
+          "cue": "A shell fragment lifts from the sand and is carried a short way by the fish's fin before it is set down at the edge of the centre. Each placement sends a faint pulse of ripples through the surrounding grains."
+        },
+        {
+          "id": "torquigener-broken-urchin-spines",
+          "title": "Torquigener Broken Urchin Spines",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fracture"],
+          "controls": ["spine-count", "spine-spread"],
+          "cue": "A few sea urchin spines fall into the middle of the circle and lodge upright in the sand like tiny pins. They sit in a ring around the central chip and cast thin shadows that all point the same way."
+        },
+        {
+          "id": "imagined-nacre-shard-crown",
+          "title": "Imagined Nacre Shard Crown",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["shard-sheen", "crown-pulse"],
+          "cue": "A ring of nacre shards at the centre of the design flashes in rainbow sheen one after another, as if each shard holds a little sunlight. The crown brightens in a slow pulse and returns to a quiet white glow."
+        }
+      ]
+    },
+    {
+      "id": "caustic-light-shallows",
+      "title": "Caustic Light in the Shallows",
+      "summary": "Sunlight in the clear shallow sea bends into moving caustic nets over the finished circle.",
+      "ideas": [
+        {
+          "id": "pufferfish-caustic-net-drift",
+          "title": "Pufferfish Caustic Net Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "distortion"],
+          "controls": ["net-scale", "drift-speed"],
+          "cue": "Bright caustic netting ripples across the sand disc as surface waves bend the sunlight. The netting drifts slowly over the ridges, brightening the crests and dimming the grooves between them."
+        },
+        {
+          "id": "sunbeam-through-torquigener-ring",
+          "title": "Sunbeam Through Torquigener Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows"],
+          "controls": ["beam-width", "beam-angle"],
+          "cue": "A shaft of sunlight angles down through the clear water and falls across one side of the circle. The shaft lights the ridges as a bright band and leaves the far side in cool shade."
+        },
+        {
+          "id": "shallow-sea-caustic-ripple",
+          "title": "Shallow Sea Caustic Ripple",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "noise"],
+          "controls": ["ripple-count", "ripple-bright"],
+          "cue": "A slow surface swell sends rippling caustics over a wide stretch of clear shallows. The patterns run in long curved lines across the sand and the circle, softening into a glow at the rim."
+        },
+        {
+          "id": "pufferfish-glass-water-shimmer",
+          "title": "Pufferfish Glass Water Shimmer",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["refraction", "distortion"],
+          "controls": ["shimmer-amount", "wave-count"],
+          "cue": "The water above the circle wobbles in a gentle heat-like shimmer, bending the view of the sand beneath it. The distortion strengthens in patches and then eases back into a calm surface."
+        },
+        {
+          "id": "gold-caustic-lattice-on-sand",
+          "title": "Gold Caustic Lattice on Sand",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["lattice-scale", "gold-warmth"],
+          "cue": "A lattice of warm gold light spreads over the circle as the sun climbs, each bright cell sharp at its edge. The cells blend into one another as the light shifts, and the lattice slowly dims toward noon."
+        },
+        {
+          "id": "torquigener-surface-sparkle-stipple",
+          "title": "Torquigener Surface Sparkle Stipple",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["sparkle-density", "twinkle-rate"],
+          "cue": "Tiny specks of light sparkle across the top of the sand as small waves pass over. Each speck appears and vanishes in a random beat, so the whole circle seems to twinkle softly."
+        },
+        {
+          "id": "imagined-sun-well-over-circle",
+          "title": "Imagined Sun Well Over Circle",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "depth"],
+          "controls": ["well-radius", "well-depth"],
+          "cue": "A column of sunlight pours down over the pattern as if through a hole in the sea, then narrows around the circle. The column dims at the edges and slowly closes, leaving the sand in soft morning light."
+        },
+        {
+          "id": "clear-water-depth-fade-torquigener",
+          "title": "Clear Water Depth Fade Torquigener",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["depth", "fields"],
+          "controls": ["fade-depth", "tint-shift"],
+          "cue": "The colour of the water shifts from pale turquoise at the surface to deep blue at the far edge of the shallows. The circle stays bright in the foreground while the distance fades into the blue."
+        }
+      ]
+    },
+    {
+      "id": "tide-and-current-erosion",
+      "title": "Tide and Current Erosion",
+      "summary": "Currents, surges and storms slowly wear the circle down, and the ridges soften, slump and flatten.",
+      "ideas": [
+        {
+          "id": "tidal-current-erosion-torquigener",
+          "title": "Tidal Current Erosion Torquigener",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "fields"],
+          "controls": ["current-speed", "erosion-rate"],
+          "cue": "A steady tidal current sweeps across the circle and carries sand off the top of each ridge. The crests lower by small amounts over time, and the groove between them fills with the grains that were lost."
+        },
+        {
+          "id": "storm-surge-pufferfish-ring-flattening",
+          "title": "Storm Surge Pufferfish Ring Flattening",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "particles"],
+          "controls": ["surge-force", "flatten-amount"],
+          "cue": "A storm surge rolls in and the rings are pressed flat in a single sweep of sand. The grains rise in a brief brown cloud and then settle over the whole disc in an even layer."
+        },
+        {
+          "id": "pufferfish-sand-slump-ridges",
+          "title": "Pufferfish Sand Slump Ridges",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "fracture"],
+          "controls": ["slump-speed", "crack-count"],
+          "cue": "A ridge cracks down its length and both halves slump outward into the groove. The fall ends in a low smooth bank that gently fades into the flat sand beside it."
+        },
+        {
+          "id": "current-scoured-moat-torquigener",
+          "title": "Current Scoured Moat Torquigener",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["displacement", "masking"],
+          "controls": ["moat-width", "scour-depth"],
+          "cue": "Current swirls around the rim of the circle and scours a narrow moat along its outer edge. The moat deepens a grain at a time, and the spoil piles up as a thin crescent beside it."
+        },
+        {
+          "id": "pufferfish-wind-blown-grain-film",
+          "title": "Pufferfish Wind Blown Grain Film",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["film-density", "wind-speed"],
+          "cue": "A thin skin of drifting grains skims across the top of the circle as a steady breeze passes over the shallows. The skin thickens over the ridges and thins in the grooves, rolling in long soft waves."
+        },
+        {
+          "id": "torquigener-undercut-fracture",
+          "title": "Torquigener Undercut Fracture",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "shadows"],
+          "controls": ["crack-length", "undercut-depth"],
+          "cue": "A crack runs under the edge of a ridge and undercuts it, leaving a small overhang that casts a dark slot. The overhang collapses in a few clean sections, each one dropping into the groove below."
+        },
+        {
+          "id": "imagined-seafloor-grain-memory",
+          "title": "Imagined Seafloor Grain Memory",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "fields"],
+          "controls": ["memory-speed", "fade-share"],
+          "cue": "The sand remembers the circle it has lost: a faint pale outline of the old rings returns and hangs over the flattened bed. Then the outline fades and the seabed goes smooth again."
+        },
+        {
+          "id": "current-drift-of-torquigener-dust",
+          "title": "Current Drift of Torquigener Dust",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "trails"],
+          "controls": ["drift-length", "trail-fade"],
+          "cue": "Fine dust lifted from the eroded rim drifts away in the current and leaves a pale trail behind each grain. The trails curl with the flow and vanish one by one as the dust settles farther out on the seabed."
+        }
+      ]
+    },
+    {
+      "id": "suitor-visits-to-the-circle",
+      "title": "Suitor Visits to the Circle",
+      "summary": "A female fish comes to inspect the finished circle and the ridges the male has built, while the sea goes about its business.",
+      "ideas": [
+        {
+          "id": "female-torquigener-inspection-swim",
+          "title": "Female Torquigener Inspection Swim",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "trails"],
+          "controls": ["swim-speed", "circle-passes"],
+          "cue": "A female fish drifts in over the sand and circles the edge of the disc slowly, looking across the ridges. Each pass leaves a faint wake that fades behind her as she turns for another look."
+        },
+        {
+          "id": "pufferfish-visitor-shadow-sweep",
+          "title": "Pufferfish Visitor Shadow Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["shadows", "motion"],
+          "controls": ["visitor-size", "sweep-length"],
+          "cue": "A fish's shadow slides over the disc as it passes above the sand, darkening the ridges one after another. The shadow lifts away from the centre and leaves the circle bright again."
+        },
+        {
+          "id": "torquigener-visitor-fin-brush",
+          "title": "Torquigener Visitor Fin Brush",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "displacement"],
+          "controls": ["brush-strength", "grain-spill"],
+          "cue": "A visiting fish brushes one fin along the crest of a ridge and nudges a small fan of grains into the groove. The fan settles in a neat line that matches the ridge beside it."
+        },
+        {
+          "id": "pufferfish-suitor-ring-pulse",
+          "title": "Pufferfish Suitor Ring Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["pulse-rate", "pulse-reach"],
+          "cue": "A faint pale pulse travels round the rim of the circle each time a suitor passes, as if the ridges are answering the fish. The pulse fades before it reaches the centre and starts again on the next pass."
+        },
+        {
+          "id": "torquigener-hover-over-the-centre",
+          "title": "Torquigener Hover Over Centre",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "depth"],
+          "controls": ["hover-height", "hover-sway"],
+          "cue": "A fish holds still above the centre of the circle, its fins moving slowly to keep it in place. Sand drifts up from the ridges around it and falls back as the fish sways in the current."
+        },
+        {
+          "id": "inspection-line-of-small-fish",
+          "title": "Inspection Line of Small Fish",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["animation", "trails"],
+          "controls": ["line-length", "visit-gap"],
+          "cue": "A line of small fish drifts one by one across the sand toward the circle and loops round its rim. Each fish leaves a faint trail that stays visible until the next fish passes through it."
+        },
+        {
+          "id": "imagined-suitor-lantern-visit",
+          "title": "Imagined Suitor Lantern Visit",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "trails"],
+          "controls": ["lantern-glow", "trail-length"],
+          "cue": "A soft lantern-coloured light drifts toward the circle from the dark water and hovers over the rim. The light trails behind it in gold ribbons and then slowly fades into the sea."
+        },
+        {
+          "id": "female-torquigener-departure-fade",
+          "title": "Female Torquigener Departure Fade",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["depth", "fields"],
+          "controls": ["fade-rate", "distance"],
+          "cue": "The visiting fish turns away and swims out over the shallows, growing smaller and fainter as it goes. The water around her tints slightly blue while the circle stays sharp in the foreground."
+        }
+      ]
+    },
+    {
+      "id": "build-over-days",
+      "title": "Build Over Days",
+      "summary": "The circle takes about a week to finish, and each day its ridges, rings and decorations advance a little.",
+      "ideas": [
+        {
+          "id": "pufferfish-day-one-scrape",
+          "title": "Pufferfish Day One Scrape",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "fields"],
+          "controls": ["scrape-depth", "scrape-radius"],
+          "cue": "On the first day the fish scrapes a shallow arc into bare sand with quick fin strokes. The scrape is a low pale mark with its edges still soft and loose."
+        },
+        {
+          "id": "torquigener-week-timelapse",
+          "title": "Torquigener Week Timelapse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "geometry"],
+          "controls": ["day-speed", "ring-count"],
+          "cue": "Over a fast-forwarded week the sand circle grows from a single arc into a full disc of rings and ridges. Each day adds a band of new ridges, and the older bands slowly flatten in the current."
+        },
+        {
+          "id": "pufferfish-dawn-rebuild-cycle",
+          "title": "Pufferfish Dawn Rebuild Cycle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["time", "lighting"],
+          "controls": ["cycle-length", "dawn-glow"],
+          "cue": "Each dawn the fish returns to its circle and the first light catches the newest ridges. The glow fades through the morning as the fish works, and the circle goes dark again each night."
+        },
+        {
+          "id": "torquigener-day-counter-ring",
+          "title": "Torquigener Day Counter Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "animation"],
+          "controls": ["ring-tally", "tick-rate"],
+          "cue": "A ring of small notches is cut into the circle's rim, one new notch for each day of building. The notches rise as shallow marks and count out the days in the sand."
+        },
+        {
+          "id": "pufferfish-night-work-glow",
+          "title": "Pufferfish Night Work Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["work-glow", "glow-reach"],
+          "cue": "At night a faint blue glow rises from the spot where the fish is working, lighting the ridges one stroke at a time. The glow shrinks back to a small point when the fish rests."
+        },
+        {
+          "id": "pufferfish-build-week-ledger",
+          "title": "Pufferfish Build Week Ledger",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["data", "geometry"],
+          "controls": ["ledger-scale", "row-count"],
+          "cue": "A grid of small squares fills in across the screen, one square for each hour the fish spends sculpting. Each filled square matches a band of ridges that has been finished in the sand."
+        },
+        {
+          "id": "torquigener-storm-interrupts-build",
+          "title": "Torquigener Storm Interrupts Build",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "time"],
+          "controls": ["storm-length", "rebuild-gain"],
+          "cue": "A storm sweeps across the bed and knocks several ridges flat in the middle of the build. The fish resumes the next morning, and the rebuilt ridges appear faintly brighter than the older work around them."
+        },
+        {
+          "id": "pufferfish-finished-circle-unveil",
+          "title": "Pufferfish Finished Circle Unveil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["unveil-speed", "unveil-glow"],
+          "cue": "When the last ridge is cut, the whole disc lights up in one slow sweep from the rim toward the centre. The circle then settles into a steady clear pattern as the daylight comes up over it."
+        }
+      ]
+    },
+    {
+      "id": "sea-mandala-legends",
+      "title": "Sea Mandala Legends",
+      "summary": "Imagined sea-myth scenes built around the sand circle, treating it as a shared design and an old warning carried in the tide.",
+      "ideas": [
+        {
+          "id": "mandala-of-the-sunken-pufferfish",
+          "title": "Mandala of the Sunken Pufferfish",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["mandala-petals", "petal-glow"],
+          "cue": "A great sand mandala glows faintly on the sea floor, its rings lit by a light that rises from its centre. The petals of the mandala open and close slowly, each one brightening as the next one dims."
+        },
+        {
+          "id": "pufferfish-drift-spirit-of-the-disc",
+          "title": "Pufferfish Drift Spirit of the Disc",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "motion"],
+          "controls": ["spirit-count", "spirit-drift"],
+          "cue": "Pale drifting spirits gather over the circle and circle it in a slow spiral. Each spirit carries a fleck of shell that flickers as it passes over the rings."
+        },
+        {
+          "id": "lantern-fish-carved-in-sand",
+          "title": "Lantern Fish Carved in Sand",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "sdf"],
+          "controls": ["carve-depth", "lantern-light"],
+          "cue": "A lantern-bright outline of a fish is traced into the sand beside the circle, and the lines glow as the carving deepens. The outline is complete in a single slow stroke and then holds its light for a few seconds."
+        },
+        {
+          "id": "tide-carried-circle-legend",
+          "title": "Tide Carried Circle Legend",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "trails"],
+          "controls": ["legend-speed", "tide-reach"],
+          "cue": "A legend of the circle is written in the tide: long pale lines rise from the sand and run out across the sea. Each line fades as it reaches the horizon and leaves a single bright point behind."
+        },
+        {
+          "id": "torquigener-echo-of-the-rings",
+          "title": "Torquigener Echo of the Rings",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "depth"],
+          "controls": ["echo-count", "echo-spacing"],
+          "cue": "A bell-like ripple passes through the water and sends faint echo rings out from the circle. Each echo is paler than the one before it and bends the view of the sand as it goes."
+        },
+        {
+          "id": "sea-mandala-spectral-hush",
+          "title": "Sea Mandala Spectral Hush",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "distortion"],
+          "controls": ["hush-depth", "hush-rate"],
+          "cue": "A hush falls over the whole screen and the mandala dims to a faint ring of violet light. The light pulses slowly while the rest of the screen blurs softly around it."
+        },
+        {
+          "id": "pufferfish-story-scroll-of-sand",
+          "title": "Pufferfish Story Scroll of Sand",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["geometry", "texture"],
+          "controls": ["scroll-length", "line-brightness"],
+          "cue": "Thin lines of pale sand unroll across a dark field like the pages of an old scroll. Each line holds a few bright ridges and then fades so the next line can take its place."
+        },
+        {
+          "id": "fishbone-compass-of-the-mandala",
+          "title": "Fishbone Compass of the Mandala",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["compass-spokes", "spoke-glow"],
+          "cue": "Spokes of pale light radiate from the centre of the mandala like the points of an old compass, each one turning slowly through a full loop. The spokes brighten as they pass the rings and dim again in the dark gaps."
+        }
+      ]
+    }
+  ]
+}

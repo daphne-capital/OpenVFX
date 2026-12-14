@@ -1,0 +1,15 @@
+{
+  "id": "arcane.dispel",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/dispel.ts": "67a7c78d30afa26d110ec2fd09920a2019c6064e3cd597b4b44bde415222dec7",
+    "shapes/dispel.ts": "cff9bfa51d21c4c894eca92d4f32dfcfa0aa22e81f46aa0bbb30b005379cba00"
+  },
+  "sheet": "a55d15f85b9f3aca0f07e7862bba669ef8279665316155239fea98dc7a04d204",
+  "at": "2026-12-14T14:18:21.946Z",
+  "history": []
+}

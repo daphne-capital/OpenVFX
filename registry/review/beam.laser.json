@@ -1,0 +1,16 @@
+{
+  "id": "beam.laser",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/beam/laser.ts": "9d04c1b6c3fdbdc00a289f3731b01c22e0f6f65d93af3d4fd5f3bca9d45807c7",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/laser.ts": "60d7031804489ff435a8afa359df03129251960467ff9c804ded87527de14b5b"
+  },
+  "sheet": "16e2b3627cc2511aa2daa5bf313f753fd6af7ef9ee54ec360a81d2fa8e1cdfaf",
+  "at": "2026-12-14T06:23:59.334Z",
+  "history": []
+}

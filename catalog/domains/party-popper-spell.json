@@ -1,0 +1,703 @@
+{
+  "id": "party-popper-spell",
+  "title": "Party Popper Spell",
+  "summary": "Comic fantasy magic in which a paper popper bursts into streamers, sparkle and a startled familiar cat, then settles into a quiet afterglow.",
+  "families": [
+    {
+      "id": "popper-cone-and-pull-cord",
+      "title": "Popper Cone and Pull Cord",
+      "summary": "The paper cone, the pull cord and the crack of the charge that releases a spell.",
+      "ideas": [
+        {
+          "id": "popper-cord-tension-snap",
+          "title": "Popper Cord Tension Snap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "displacement", "particles"],
+          "controls": ["cord-tension", "snap-force", "spark-count"],
+          "cue": "A thin cord is drawn taut between two fingers, and its line trembles more with every bit of pull. When it snaps, a paper cone flips open with a crack of light and a ring of sparks leaves its rim."
+        },
+        {
+          "id": "popper-cone-flip-fan",
+          "title": "Popper Cone Flip Fan",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "animation", "depth"],
+          "controls": ["fan-spread", "flip-speed", "cone-hue"],
+          "cue": "The folded cone unfolds into a wide fan of colored panels, each one swinging out on its own hinge. The panels hang for a breath in the air, then tip inward and fade out in the order they opened."
+        },
+        {
+          "id": "popper-charge-powder-puff",
+          "title": "Popper Charge Powder Puff",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "scattering", "fields"],
+          "controls": ["puff-count", "powder-fine", "puff-drift"],
+          "cue": "A pinch of fine powder hangs in a bright puff at the mouth of the cone just after the charge goes off. The grains catch the light for a moment, then drift sideways on a breath of air and thin into nothing."
+        },
+        {
+          "id": "popper-smoke-ring-curl",
+          "title": "Popper Smoke Ring Curl",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "fluids", "feedback"],
+          "controls": ["ring-radius", "curl-tight", "smoke-life"],
+          "cue": "A ring of pale smoke rolls off the open mouth of the popper and curls outward as it rises. Each turn of the ring leaves a faint trail that is redrawn and then slowly dissolves into the air."
+        },
+        {
+          "id": "popper-pull-string-loop",
+          "title": "Popper Pull String Loop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "geometry"],
+          "controls": ["loop-length", "sway-rate", "cord-thickness"],
+          "cue": "A pull string hangs from the cone and sways in a slow loop while the spell is held ready. Its thin ribbon of light moves along the cord, from the knot to the tip, and then starts again."
+        },
+        {
+          "id": "popper-cone-cracked-open",
+          "title": "Popper Cone Cracked Open",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "particles", "lighting"],
+          "controls": ["crack-count", "shard-scatter", "flash-warmth"],
+          "cue": "The paper cone splits along its seams in sharp cracks, lit from inside by a warm flash. Small shards of paper fly outward and spin in the light before settling on the table."
+        },
+        {
+          "id": "popper-rim-glint-ring",
+          "title": "Popper Rim Glint Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "color"],
+          "controls": ["rim-width", "glint-rate", "rim-tint"],
+          "cue": "A bright ring of foil at the rim of the cone catches each light in turn and sends a small glint across the room. The glints come at a steady rate while the spell is charged, and the ring shines a little brighter with each one."
+        },
+        {
+          "id": "popper-bang-pressure-wave",
+          "title": "Popper Bang Pressure Wave",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["distortion", "displacement", "post"],
+          "controls": ["wave-radius", "wave-strength", "wave-fade"],
+          "cue": "The bang sends a faint ripple of pressure through the air, bending the light behind it as the wave grows outward. The ripple fades at the edge of the scene, and the distortion settles back to flat."
+        }
+      ]
+    },
+    {
+      "id": "streamer-ribbons-in-flight",
+      "title": "Streamer Ribbons in Flight",
+      "summary": "Long paper streamers that uncoil, tangle, catch on things and settle again after a spell.",
+      "ideas": [
+        {
+          "id": "streamer-spiral-unwind",
+          "title": "Streamer Spiral Unwind",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "depth"],
+          "controls": ["coil-turns", "unwind-speed", "ribbon-width"],
+          "cue": "A tightly wound streamer leaps out of the cone and uncoils in a spiral that spreads across the room. Its far end flicks forward first, so the ribbon seems to pull itself out in long waves."
+        },
+        {
+          "id": "streamer-hanging-drape-sway",
+          "title": "Streamer Hanging Drape Sway",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "fields", "noise"],
+          "controls": ["sway-amplitude", "drape-length", "gust-gain"],
+          "cue": "Streamers hang between the posts of a market arcade and sway slowly as a warm breeze runs along the row. Each one lifts a little at its tip and drops back, so the whole drape rises and falls like breathing."
+        },
+        {
+          "id": "streamer-snag-on-lantern-hook",
+          "title": "Streamer Snag on Lantern Hook",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "masking", "texture"],
+          "controls": ["snag-hold", "tear-point", "hook-tug"],
+          "cue": "A streamer flies past a lantern hook and catches on it with a sudden tug. When the tug runs out, the paper tears along a fine line and the loose end flutters down to the floor."
+        },
+        {
+          "id": "crepe-streamer-crinkle",
+          "title": "Crepe Streamer Crinkle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "ribbons", "lighting"],
+          "controls": ["crinkle-depth", "sheen-level", "crease-count"],
+          "cue": "The crepe paper of a streamer shows small crinkles that catch the light differently across its width. As it turns slowly in the air, the creases flash bright and dim along its length."
+        },
+        {
+          "id": "streamer-ink-tail-wisp",
+          "title": "Streamer Ink Tail Wisp",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "feedback", "color"],
+          "controls": ["tail-length", "ink-fade", "tail-hue"],
+          "cue": "A streamer dragged by a wizard's wand leaves a tail of colored ink that hangs in the air behind it. The tail slowly blurs into the next frame, then softens and disappears in long, lazy wisps."
+        },
+        {
+          "id": "streamer-knot-tangle-pulse",
+          "title": "Streamer Knot Tangle Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "geometry", "time"],
+          "controls": ["knot-count", "pulse-period", "tangle-tight"],
+          "cue": "Two streamers twist together into a tight knot at the center of a spell circle. Each pulse of the spell tightens the knot a little and then loosens it again, ticking off the rhythm of the charge."
+        },
+        {
+          "id": "rainbow-streamer-wake-bridge",
+          "title": "Rainbow Streamer Wake Bridge",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "color", "compositing"],
+          "controls": ["bridge-span", "band-count", "wake-fade"],
+          "cue": "A bright arc of streamers spans a river, each one a different color, leaving a wake that joins the far bank. The bands fade one by one from the near end, and the bridge of color is gone by the time the last streamer lands."
+        },
+        {
+          "id": "streamers-settle-on-cobblestones",
+          "title": "Streamers Settle on Cobblestones",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["ribbons", "shadows", "motion"],
+          "controls": ["settle-time", "drift-wind", "shadow-soft"],
+          "cue": "Streamers that flew from a spell drift down and lie across wet cobblestones. Their shadows press onto the stones, and each strip slowly goes still as the air calms."
+        }
+      ]
+    },
+    {
+      "id": "sparkle-dust-and-confetti",
+      "title": "Sparkle Dust and Confetti",
+      "summary": "Glitter, sequins and confetti that bloom from a spell, twinkle, and then fall through the room.",
+      "ideas": [
+        {
+          "id": "sparkle-dust-cloud-bloom",
+          "title": "Sparkle Dust Cloud Bloom",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["dust-count", "bloom-size", "twinkle-rate"],
+          "cue": "A dense cloud of silver sparkle blooms outward from a single point and fills the space around it. Each speck lights up in turn as it passes through the bloom, then fades as the cloud spreads thin."
+        },
+        {
+          "id": "confetti-disc-flutter-fall",
+          "title": "Confetti Disc Flutter Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["sprites", "particles", "motion"],
+          "controls": ["disc-count", "flutter-rate", "fall-drag"],
+          "cue": "Round paper discs flutter down through the air, each one tilting from side to side as it falls. They drift on the air currents and keep falling steadily until the floor is covered."
+        },
+        {
+          "id": "sparkle-star-glitter-twinkle",
+          "title": "Sparkle Star Glitter Twinkle",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["sprites", "lighting", "animation"],
+          "controls": ["star-points", "twinkle-speed", "star-size"],
+          "cue": "Small star-shaped glitter flakes sit on a surface and twinkle on and off in a slow loop. Each flake twinkles at its own time, so the whole patch shimmers without ever flashing in unison."
+        },
+        {
+          "id": "sparkle-cinder-tinsel-spray",
+          "title": "Sparkle Cinder Tinsel Spray",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "color", "scattering"],
+          "controls": ["spray-angle", "tinsel-length", "cinder-warmth"],
+          "cue": "A spray of tinsel strands and warm cinders shoots out in a fan from the cone's mouth. The tinsel catches the light as it spins, and the cinders go dim as they cool in the air."
+        },
+        {
+          "id": "confetti-foil-flash-turn",
+          "title": "Confetti Foil Flash Turn",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection", "instancing"],
+          "controls": ["foil-count", "flash-gain", "turn-speed"],
+          "cue": "A cluster of foil confetti pieces turns in a sudden draft and flashes bright as each one catches the light. Each piece flips to a new angle, so the cluster sparkles and dims in a rolling wave."
+        },
+        {
+          "id": "sparkle-mirror-ball-spill",
+          "title": "Sparkle Mirror Ball Spill",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "particles", "geometry"],
+          "controls": ["facet-count", "spill-spread", "facet-glint"],
+          "cue": "A mirrored ball set in the ceiling throws small squares of light across the room, and each square slides along the wall. The squares spill over the floor and fade at the edges of the room."
+        },
+        {
+          "id": "indoor-glitter-snowfall",
+          "title": "Indoor Glitter Snowfall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["flake-density", "fall-speed", "depth-range"],
+          "cue": "Fine glitter falls slowly through a warm room, with flakes at different depths drifting at different speeds. The nearest flakes are large and blurred, and the far ones are tiny specks that barely move."
+        },
+        {
+          "id": "sparkle-wand-trail-spiral",
+          "title": "Sparkle Wand Trail Spiral",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "geometry", "color"],
+          "controls": ["spiral-turns", "trail-width", "spiral-hue"],
+          "cue": "A wand tip draws a spiral of sparkles that hangs in the air as a trail of bright dots. Each dot dims in order from the start of the spiral, so the wand's path seems to fade out behind the wizard."
+        }
+      ]
+    },
+    {
+      "id": "startled-cat-familiar",
+      "title": "Startled Cat Familiar",
+      "summary": "A familiar cat jumps at the bang, puffs up, and then settles back into a calm purr.",
+      "ideas": [
+        {
+          "id": "popper-cat-fur-bristle",
+          "title": "Popper Cat Fur Bristle",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["displacement", "particles", "motion"],
+          "controls": ["fur-puff", "startle-jolt", "fur-spread"],
+          "cue": "The cat's fur bursts up at once along its back and tail when the popper goes off. The fur bristles outward in fine tufts, and each tuft falls back flat as the cat's body settles."
+        },
+        {
+          "id": "startled-cat-tail-bottle-puff",
+          "title": "Startled Cat Tail Bottle Puff",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["geometry", "displacement", "animation"],
+          "controls": ["tail-bottle", "tail-curl", "puff-size"],
+          "cue": "The cat's tail swells into a thick bottle shape in the instant of the bang. The tail then curls back down and loosens, and its tip wags slowly as it relaxes."
+        },
+        {
+          "id": "startled-cat-pupil-flare",
+          "title": "Startled Cat Pupil Flare",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["pupil-flare", "eye-glow", "pupil-size"],
+          "cue": "The cat's pupils widen into two large dark circles, and a thin rim of light flashes around each eye. The circles narrow again over the next second, and the rim fades from the outer edge inward."
+        },
+        {
+          "id": "startled-cat-whisker-spark",
+          "title": "Startled Cat Whisker Spark",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["lighting", "ribbons", "motion"],
+          "controls": ["whisker-length", "spark-count", "whisker-fan"],
+          "cue": "The cat's whiskers stiffen and fan outward as thin lines of light, each one ending in a small spark. The lines droop slowly and the sparks die out one by one, leaving the whiskers still."
+        },
+        {
+          "id": "startled-cat-hop-shadow",
+          "title": "Startled Cat Hop Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["shadows", "animation", "depth"],
+          "controls": ["hop-height", "shadow-stretch", "hop-speed"],
+          "cue": "The cat leaps straight up, and its shadow shoots across the floor behind it, stretched and thin. The shadow shrinks back to the cat's feet as it lands, and the dust around its paws lifts in a small ring."
+        },
+        {
+          "id": "startled-cat-ear-twitch-ring",
+          "title": "Startled Cat Ear Twitch Ring",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows", "motion"],
+          "controls": ["ear-twitch", "ring-width", "ear-spread"],
+          "cue": "The cat's ears flick toward the sound and a faint ring of light marks each one as it turns. The ring follows the ear through its arc and fades when the ear is still again."
+        },
+        {
+          "id": "startled-cat-hiss-ripple",
+          "title": "Startled Cat Hiss Ripple",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["audio", "distortion", "displacement"],
+          "controls": ["hiss-loudness", "ripple-width", "ripple-fade"],
+          "cue": "A low hiss sends a faint ripple of distortion out from the cat's open mouth, bending the air in front of it. The ripple travels a short way, then fades as the hiss ends and the air goes still."
+        },
+        {
+          "id": "startled-cat-calm-purr-glow",
+          "title": "Startled Cat Calm Purr Glow",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["purr-rate", "glow-warmth", "purr-depth"],
+          "cue": "After the startle, a soft golden glow pulses slowly along the cat's back, keeping time with a steady purr. The pulse grows a little warmer with each beat and settles to a faint warmth when the cat is asleep."
+        }
+      ]
+    },
+    {
+      "id": "spell-words-and-ink-glyphs",
+      "title": "Spell Words and Ink Glyphs",
+      "summary": "Incantations written as glowing words, syllables and sigils that appear, twist and burn away.",
+      "ideas": [
+        {
+          "id": "spell-word-ink-bloom",
+          "title": "Spell Word Ink Bloom",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["typography", "particles", "time"],
+          "controls": ["letter-spread", "bloom-speed", "ink-glow"],
+          "cue": "A short incantation appears letter by letter in glowing ink as the spell is spoken. Each letter blooms outward from its stroke and sends a few particles off the page before settling into place."
+        },
+        {
+          "id": "spell-syllable-ribbon-ring",
+          "title": "Spell Syllable Ribbon Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "typography", "geometry"],
+          "controls": ["syllable-count", "ring-radius", "ribbon-spin"],
+          "cue": "Syllables of a rhyme drift around a ring of ribbon, each one written in a different shade of ink. The ring turns slowly on its axis, and each syllable passes the front of the ring as it goes round."
+        },
+        {
+          "id": "spell-rhyme-typeface-drop",
+          "title": "Spell Rhyme Typeface Drop",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["typography", "motion", "depth"],
+          "controls": ["drop-height", "letter-bounce", "type-size"],
+          "cue": "A rhyme is set in big, heavy letters that drop from the top of the scene one line at a time. Each line lands with a small bounce and stays on screen until the next line settles beneath it."
+        },
+        {
+          "id": "spell-scroll-unroll-sigil",
+          "title": "Spell Scroll Unroll Sigil",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "masking", "texture"],
+          "controls": ["unroll-speed", "sigil-size", "scroll-curl"],
+          "cue": "A paper scroll unrolls across the table and reveals a sigil drawn in gold lines at its center. The sigil glows along each stroke as the scroll finishes unrolling, and the edges of the paper curl back gently."
+        },
+        {
+          "id": "spell-chant-wave-ripple",
+          "title": "Spell Chant Wave Ripple",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "distortion", "fields"],
+          "controls": ["chant-pitch", "ripple-count", "wave-fade"],
+          "cue": "A chant rolls out from the speaker as a series of soft ripples in the air, each one a little larger than the last. The ripples spread across the room and fade in order, as the chant drops away."
+        },
+        {
+          "id": "spell-circle-chalk-draw",
+          "title": "Spell Circle Chalk Draw",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "geometry", "lighting"],
+          "controls": ["chalk-speed", "circle-radius", "chalk-dust"],
+          "cue": "A line of chalk dust traces a circle on the floor, leaving a bright dotted path that joins into a closed ring. A little chalk dust lifts from each stroke, and the ring glows faintly when it is finished."
+        },
+        {
+          "id": "spell-tongue-twist-glyph",
+          "title": "Spell Tongue Twist Glyph",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["typography", "distortion", "color"],
+          "controls": ["glyph-twist", "letter-shake", "glyph-hue"],
+          "cue": "A glyph written in a made-up alphabet twists when the caster stumbles over a word. Its strokes wobble and shift out of place, then snap back into order when the word is said correctly."
+        },
+        {
+          "id": "spell-charm-seal-stamp",
+          "title": "Spell Charm Seal Stamp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "lighting", "depth"],
+          "controls": ["stamp-depth", "seal-size", "wax-glow"],
+          "cue": "A wax seal stamped with a charm sits on a letter and glows warm at its center. When the spell is released, the seal breaks in two along its lines and the glow spills out onto the paper."
+        }
+      ]
+    },
+    {
+      "id": "wizard-workshop-props",
+      "title": "Wizard Workshop Props",
+      "summary": "Wands, bottles, hats and candles from a wizard's workshop, each giving a small burst of party magic.",
+      "ideas": [
+        {
+          "id": "workshop-wand-tip-sparkle",
+          "title": "Workshop Wand Tip Sparkle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting", "animation"],
+          "controls": ["tip-sparkle", "spark-count", "wand-glow"],
+          "cue": "A wand tip gives a small flick and throws a fan of bright sparks from its end. The sparks cool to a dull orange as they drop, and the glow in the wand tip fades out last."
+        },
+        {
+          "id": "workshop-potion-bottle-fizz",
+          "title": "Workshop Potion Bottle Fizz",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles", "refraction"],
+          "controls": ["fizz-height", "bubble-rate", "potion-hue"],
+          "cue": "A corked potion bottle fizzes over and sends a column of pink bubbles up through the neck. The bubbles break at the top, leaving a fine mist that bends the light behind the bottle."
+        },
+        {
+          "id": "workshop-hat-brim-flick",
+          "title": "Workshop Hat Brim Flick",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["brim-flick", "flick-angle", "hat-shadow"],
+          "cue": "A tall pointed hat flicks its brim up in a quick jolt, and a small burst of stars drops out from underneath. The brim falls back into place, and the stars drift to the floor in a slow arc."
+        },
+        {
+          "id": "workshop-paper-cone-stack",
+          "title": "Workshop Paper Cone Stack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "texture", "lighting"],
+          "controls": ["stack-height", "cone-tint", "stack-shine"],
+          "cue": "A tidy stack of paper cones sits on a shelf, each one catching the light along its curved edge. The stack glints in a slow shimmer that passes from the top cone down to the base."
+        },
+        {
+          "id": "workshop-bellows-puff",
+          "title": "Workshop Bellows Puff",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "displacement", "motion"],
+          "controls": ["bellows-breath", "puff-count", "puff-warmth"],
+          "cue": "A pair of bellows squeezes and releases in a steady rhythm, sending small warm puffs into the room. Each puff curls and spreads out, and the air above the bellows shimmers in its wake."
+        },
+        {
+          "id": "workshop-glitter-jar-shake",
+          "title": "Workshop Glitter Jar Shake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "color"],
+          "controls": ["shake-force", "glitter-mix", "jar-tint"],
+          "cue": "A jar full of colored glitter is shaken hard, and a cloud of flakes rises and swirls inside the glass. The flakes settle slowly against the sides, and the jar clears as the shaking stops."
+        },
+        {
+          "id": "workshop-sleeve-trick-reveal",
+          "title": "Workshop Sleeve Trick Reveal",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["masking", "animation", "depth"],
+          "controls": ["reveal-speed", "sleeve-width", "flash-count"],
+          "cue": "A cuff slides back to reveal a hidden streamer that was folded up inside the sleeve. The streamer shoots out in a bright flash, and the cuff falls back to cover the empty wrist."
+        },
+        {
+          "id": "workshop-candle-wish-puff",
+          "title": "Workshop Candle Wish Puff",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles", "time"],
+          "controls": ["candle-flame", "puff-size", "wish-glow"],
+          "cue": "A candle flame is blown out and a soft puff of sparks rises from the wick in a small coil. The sparks cool and fade in the warm air, while a thin thread of smoke stays behind to carry the wish."
+        }
+      ]
+    },
+    {
+      "id": "comic-panel-pop-art",
+      "title": "Comic Panel Pop Art",
+      "summary": "Comic-book effects drawn with halftone dots, speed lines, ink outlines and sound words, all in the style of a loud page.",
+      "ideas": [
+        {
+          "id": "comic-panel-burst-halftone",
+          "title": "Comic Panel Burst Halftone",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["texture", "geometry", "color"],
+          "controls": ["burst-rays", "dot-size", "burst-hue"],
+          "cue": "A burst of radial rays fills the panel and lands on a field of halftone dots. The dots grow larger toward the rim of the burst and shrink in the middle, so the whole burst reads as a bold print."
+        },
+        {
+          "id": "comic-panel-pop-lettering",
+          "title": "Comic Panel POP Lettering",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "motion", "depth"],
+          "controls": ["letter-jump", "word-scale", "outline-weight"],
+          "cue": "The word POP appears in big jagged letters that jump onto the page with a heavy outline. Each letter lands with a small wobble and then holds still for a moment before fading out."
+        },
+        {
+          "id": "comic-panel-speed-lines",
+          "title": "Comic Panel Speed Lines",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["geometry", "motion", "trails"],
+          "controls": ["line-count", "line-length", "sweep-speed"],
+          "cue": "Thin speed lines sweep in from the edges of the panel and point toward the burst at its center. The lines stretch as they cross the page and shorten again as they fade out behind the action."
+        },
+        {
+          "id": "comic-panel-ink-outline-wobble",
+          "title": "Comic Panel Ink Outline Wobble",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sdf", "displacement", "color"],
+          "controls": ["wobble-amount", "outline-width", "wobble-rate"],
+          "cue": "A bold ink outline runs around a figure and wobbles slightly as if it were drawn by hand. The line bends and straightens in a slow loop, and its width swells at the sharp corners of the shape."
+        },
+        {
+          "id": "comic-panel-gutter-flash",
+          "title": "Comic Panel Gutter Flash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "compositing", "post"],
+          "controls": ["flash-width", "flash-gain", "gutter-gap"],
+          "cue": "A bright flash runs down the white gutter between two panels, lighting the edges of both. The flash fades quickly, and the gutter returns to plain white with a faint ring of warmth."
+        },
+        {
+          "id": "comic-panel-thought-bubble-pop",
+          "title": "Comic Panel Thought Bubble Pop",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "animation", "scattering"],
+          "controls": ["bubble-count", "pop-speed", "bubble-size"],
+          "cue": "A cluster of thought bubbles above a head swells and then pops one at a time, from the largest down. Each pop sends a few small dots outward and leaves an empty outline that fades last."
+        },
+        {
+          "id": "comic-panel-ink-splat-pow",
+          "title": "Comic Panel Ink Splat Pow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "decals", "texture"],
+          "controls": ["splat-spread", "splat-count", "ink-darkness"],
+          "cue": "A bold splat of black ink hits the panel and spreads outward into a rough star shape. Its edges dry into a crisp rim, and a few drops fly off and land around it on the page."
+        },
+        {
+          "id": "comic-panel-halftone-dot-fade",
+          "title": "Comic Panel Halftone Dot Fade",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["texture", "color", "depth"],
+          "controls": ["dot-scale", "fade-depth", "dot-hue"],
+          "cue": "A field of halftone dots fades in from the edges of the panel toward the middle, and the dots grow as they appear. When the panel is done, the dots shrink away to a flat tone and vanish."
+        }
+      ]
+    },
+    {
+      "id": "afterglow-and-settling-confetti",
+      "title": "Afterglow and Settling Confetti",
+      "summary": "The quiet that follows a party spell: confetti heaps, a last ember, a sleeping cat and a dim room.",
+      "ideas": [
+        {
+          "id": "afterglow-confetti-heap-dim",
+          "title": "Afterglow Confetti Heap Dim",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["heap-height", "dim-level", "heap-warmth"],
+          "cue": "A low heap of confetti lies scattered across the wooden floor, catching the last light from a window. The colors dull slowly as the room darkens, and the edges of the heap soften into the boards."
+        },
+        {
+          "id": "afterglow-streamer-sag-breeze",
+          "title": "Afterglow Streamer Sag Breeze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["sag-depth", "breeze-speed", "streamer-count"],
+          "cue": "Old streamers hang loose from a hook and sag low, stirred by a slow breeze from an open door. Each strip lifts a little and drops again, rising and falling in a long, drowsy rhythm."
+        },
+        {
+          "id": "afterglow-cat-nap-ember",
+          "title": "Afterglow Cat Nap Ember",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "time", "color"],
+          "controls": ["ember-warmth", "breath-rate", "nap-glow"],
+          "cue": "The familiar cat curls up beside a faint ember that glows softly in the fur along its side. The ember rises and falls with each slow breath, and its warmth fades only when the cat fully sleeps."
+        },
+        {
+          "id": "afterglow-table-crumb-sparkle",
+          "title": "Afterglow Table Crumb Sparkle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "scattering"],
+          "controls": ["crumb-count", "sparkle-rate", "table-dim"],
+          "cue": "A few sparkles cling to the crumbs left on the party table after the cake is gone. Each one flickers faintly and goes dark, and the table settles into a plain, warm brown."
+        },
+        {
+          "id": "afterglow-lantern-dust-drift",
+          "title": "Afterglow Lantern Dust Drift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["drift-speed", "dust-density", "lantern-glow"],
+          "cue": "Dust motes drift slowly through the warm light of a hanging lantern in a quiet room. The motes sink as the lantern dims, and the nearest ones are the last to disappear."
+        },
+        {
+          "id": "afterglow-sparkle-fade-last",
+          "title": "Afterglow Sparkle Fade Last",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["sprites", "color", "time"],
+          "controls": ["fade-length", "last-sparkle", "glow-cool"],
+          "cue": "The last sparkle in the room shrinks to a single bright point and hangs for a moment in the dark. It fades from white to blue, then goes out with a tiny flash."
+        },
+        {
+          "id": "afterglow-ember-pop-remains",
+          "title": "Afterglow Ember Pop Remains",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "distortion", "time"],
+          "controls": ["pop-size", "remain-count", "cool-rate"],
+          "cue": "A single ember from the spell gives one last small pop and throws off a few burning specks. The specks cool and turn grey as they land on the floor, and the air above them shivers briefly."
+        },
+        {
+          "id": "afterglow-room-hum-silence",
+          "title": "Afterglow Room Hum Silence",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "color", "post"],
+          "controls": ["hum-level", "dim-amount", "silence-warmth"],
+          "cue": "The low hum of the spell fades out over the room, and the color of the light slowly drains toward grey. The last warmth stays in the corners of the frame as the scene holds still."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "id": "vanity-powder-puff-cloud",
+  "title": "Vanity Powder Puff Cloud",
+  "summary": "Swansdown puffs, round compact mirrors, vanity bulb glare and powder dust hanging in lamplight on an original 1920s dressing table.",
+  "families": [
+    {
+      "id": "swansdown-puff-dabs",
+      "title": "Swansdown Puff Dabs",
+      "summary": "The soft puff lifts powder from its dish and leaves it hanging in small clouds as it dabs onto skin and glass.",
+      "ideas": [
+        {
+          "id": "swansdown-puff-first-dab",
+          "title": "Swansdown Puff First Dab",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["cloud-size", "dab-pressure", "powder-tint"],
+          "cue": "A round swansdown puff sinks into a dish of pale rice powder and comes out plump and dusted. Where it touches the glass of the tray, a small cloud lifts from the fluff and hangs for a moment before it drifts apart."
+        },
+        {
+          "id": "puff-dab-cheek-pulse",
+          "title": "Puff Dab Cheek Pulse",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["dab-period", "puff-fade", "cloud-drop"],
+          "cue": "A gentle run of dabs lands on a soft, rounded area of skin in a slow and even rhythm. Each dab sends up a thin fan of powder that fades within a second and leaves a faint dusty warmth behind."
+        },
+        {
+          "id": "frosted-puff-haze-ring",
+          "title": "Frosted Puff Haze Ring",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "scattering"],
+          "controls": ["haze-density", "frost-spread", "light-scatter"],
+          "cue": "A puff pressed hard against a mirror leaves a frosted haze that catches the light from every angle. The haze stays on the glass in a soft ring and slowly thins as the powder settles."
+        },
+        {
+          "id": "swansdown-stroke-trail",
+          "title": "Swansdown Stroke Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["trails", "ribbons"],
+          "controls": ["stroke-length", "trail-width", "fade-speed"],
+          "cue": "The puff sweeps across a flat dusting of powder in one long stroke, leaving a pale trail of fluff behind it. The trail softens at its edges and then vanishes as the powder drifts back into place."
+        },
+        {
+          "id": "pearl-dab-powder-bloom",
+          "title": "Pearl Dab Powder Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["bloom-size", "pearl-shift", "petal-count"],
+          "cue": "A puff dabs the air above a pearl-coloured dish and a soft bloom of white petals rises out of the powder. The petals open slowly, turn in the warm light and melt into a fine haze."
+        },
+        {
+          "id": "puff-fibre-sparkle-shed",
+          "title": "Puff Fibre Sparkle Shed",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "lighting"],
+          "controls": ["fleck-count", "sparkle-rate", "fleck-size"],
+          "cue": "Tiny fibres shed from the edge of the puff and catch the bulb light as they drift away. Each fibre flashes once and then falls quietly onto the tabletop."
+        },
+        {
+          "id": "puff-edge-feather-lift",
+          "title": "Puff Edge Feather Lift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "particles"],
+          "controls": ["lift-height", "feather-spread", "edge-curl"],
+          "cue": "When the puff is lifted off the dish, its edge feathers upward and releases a short spray of powder. The spray curls back toward the table as the air settles."
+        },
+        {
+          "id": "dusted-puff-shadow-haze",
+          "title": "Dusted Puff Shadow Haze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "particles"],
+          "controls": ["shadow-depth", "haze-tint", "drift-speed"],
+          "cue": "The puff rests on the dresser and casts a soft grey shadow that carries a faint haze of powder across the wall. The haze drifts slowly, so the shadow seems to breathe in the lamplight."
+        }
+      ]
+    },
+    {
+      "id": "round-compact-mirror",
+      "title": "Round Compact Mirror",
+      "summary": "A compact opens with a click, and its round glass catches the light and throws it across the room.",
+      "ideas": [
+        {
+          "id": "compact-lid-click-open",
+          "title": "Compact Lid Click Open",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["lid-speed", "flash-strength", "hinge-glint"],
+          "cue": "The lid of a round compact swings up on its hinge with a quick snap. The inside of the glass flares for an instant and then settles into a clean, soft reflection."
+        },
+        {
+          "id": "compact-glass-glare-arc",
+          "title": "Compact Glass Glare Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["arc-width", "glare-strength", "arc-angle"],
+          "cue": "A round mirror tilted in the hand throws a bright arc of light across the wall above a dressing table. The arc slides slowly as the hand moves and softens where the glass curves away."
+        },
+        {
+          "id": "compact-mirror-ring-reflection",
+          "title": "Compact Mirror Ring Reflection",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "geometry"],
+          "controls": ["ring-radius", "ring-speed", "rim-width"],
+          "cue": "A thin ring of reflected light circles the inside rim of an open compact in a slow loop. The ring tightens and loosens as the mirror tilts and leaves faint echoes on the powder dish."
+        },
+        {
+          "id": "compact-mirror-crack-starburst",
+          "title": "Compact Mirror Crack Starburst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-count", "crack-spread", "flash-size"],
+          "cue": "A small crack runs across the mirror of a compact and splits into a starburst of fine lines. A single bright flash runs out along each line before the glass goes quiet again."
+        },
+        {
+          "id": "round-mirror-glass-shimmer",
+          "title": "Round Mirror Glass Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting"],
+          "controls": ["shimmer-rate", "glass-bend", "shimmer-tint"],
+          "cue": "Light passing through the thick glass of a compact bends slightly and throws a shimmer across the powder dish beneath. The shimmer ripples in a slow loop as the glass warms under the lamp."
+        },
+        {
+          "id": "compact-mirror-breath-clear",
+          "title": "Compact Mirror Breath Clear",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "depth"],
+          "controls": ["focus-speed", "blur-radius", "clear-zone"],
+          "cue": "The mirror of a compact moves from a foggy blur to a sharp round reflection of the room as the breath clears from the glass. The edge of the sharp circle grows outward until the whole mirror is clear."
+        },
+        {
+          "id": "compact-gold-rim-glint",
+          "title": "Compact Gold Rim Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "texture"],
+          "controls": ["glint-count", "rim-shine", "glint-length"],
+          "cue": "A worn gold rim around a compact catches the light whenever the hinge turns. Each glint is short and bright and fades quickly as the metal swings past the lamp."
+        },
+        {
+          "id": "compact-pocket-shade-close",
+          "title": "Compact Pocket Shade Close",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["shadows", "depth"],
+          "controls": ["shade-depth", "pocket-width", "fade-time"],
+          "cue": "The lid of a compact closes and the mirror inside goes dark in one smooth fall. A narrow shadow slides across the powder as the lid seats with a soft tap."
+        }
+      ]
+    },
+    {
+      "id": "vanity-bulb-glare",
+      "title": "Vanity Bulb Glare",
+      "summary": "A row of bare bulbs around a mirror throws hard glare and fills the room with warm halos.",
+      "ideas": [
+        {
+          "id": "vanity-bulb-row-ignition",
+          "title": "Vanity Bulb Row Ignition",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["bulb-stagger", "glow-warmth", "halo-size"],
+          "cue": "The bulbs around a dressing mirror switch on one after another from left to right. Each one flares warm and then settles into a steady halo that spills onto the glass."
+        },
+        {
+          "id": "vanity-bulb-halo-flicker",
+          "title": "Vanity Bulb Halo Flicker",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "noise"],
+          "controls": ["flicker-depth", "flicker-rate", "halo-bloom"],
+          "cue": "A loose bulb in a vanity row flickers unevenly and sends its halo swelling and shrinking across the mirror. The flicker stops as the bulb settles and the glow holds steady."
+        },
+        {
+          "id": "vanity-bulb-glare-starburst",
+          "title": "Vanity Bulb Glare Starburst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "post"],
+          "controls": ["star-points", "glare-spread", "glare-strength"],
+          "cue": "Bright bulbs in a vanity row throw small starbursts across the glass in a hot, sharp glare. The starbursts stay fixed on the mirror while the room around them slowly dims."
+        },
+        {
+          "id": "vanity-bulb-warm-wash",
+          "title": "Vanity Bulb Warm Wash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "fields"],
+          "controls": ["wash-warmth", "wash-spread", "falloff-curve"],
+          "cue": "A warm wash of amber light spreads across a dressing table from the row of bulbs above it. The wash fades softly toward the corners of the room and gathers in a bright pool on the table top."
+        },
+        {
+          "id": "vanity-bulb-burnout-sputter",
+          "title": "Vanity Bulb Burnout Sputter",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["sputter-count", "spark-size", "dark-hold"],
+          "cue": "A filament in one vanity bulb gives out with a quick pale sputter and a few tiny sparks. The bulb goes dark and the mirror's reflection dips by a single bright notch."
+        },
+        {
+          "id": "imagined-vanity-golden-ring",
+          "title": "Imagined Vanity Golden Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["ring-count", "ring-pulse", "ring-tint"],
+          "cue": "A ring of golden light circles the mirror of a dressing table, each bulb carrying a small glowing thread of its own. The threads pulse softly in turn and then melt back into the frame."
+        },
+        {
+          "id": "vanity-mirror-bulb-echo",
+          "title": "Vanity Mirror Bulb Echo",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "depth"],
+          "controls": ["echo-count", "echo-fade", "echo-offset"],
+          "cue": "The bulbs around a mirror repeat in the glass as a stack of fainter echoes that stretch into the depth of the reflection. The echoes shift slightly with each tilt of the frame."
+        },
+        {
+          "id": "pleated-vanity-shade-veil",
+          "title": "Pleated Vanity Shade Veil",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["veil-tint", "veil-density", "pleat-sway"],
+          "cue": "A pleated silk shade over a vanity bulb throws a pale veil of light and shadow across the powder dish. The pleats break the veil into soft stripes that slowly sway as the air moves."
+        }
+      ]
+    },
+    {
+      "id": "dust-hanging-in-light",
+      "title": "Dust Hanging in Light",
+      "summary": "Powder motes hang in a beam of lamplight or window light and drift as the air moves.",
+      "ideas": [
+        {
+          "id": "powder-mote-beam-drift",
+          "title": "Powder Mote Beam Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["mote-count", "drift-speed", "beam-width"],
+          "cue": "Fine powder motes hang in a beam of lamplight that slants across the dressing table. They drift slowly in the warm air, brightening where the light is strongest and dimming as they leave the beam."
+        },
+        {
+          "id": "vanity-dust-sunbeam-shaft",
+          "title": "Vanity Dust Sunbeam Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "scattering"],
+          "controls": ["shaft-density", "shaft-angle", "scatter-glow"],
+          "cue": "A late sunbeam through the window of a dressing room picks out a shaft of air thick with powder. The shaft brightens as the sun lowers and fades into the dim corners of the room."
+        },
+        {
+          "id": "powder-motes-settle-slow",
+          "title": "Powder Motes Settle Slow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "time"],
+          "controls": ["settle-speed", "mote-size", "settle-delay"],
+          "cue": "The motes in a beam of light stop drifting and begin to fall as the air goes still. Over several seconds they sink gently to the dresser and gather in a fine pale film."
+        },
+        {
+          "id": "dust-lattice-lamp-glow",
+          "title": "Dust Lattice Lamp Glow",
+          "realm": "inferred",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["instancing", "lighting"],
+          "controls": ["lattice-spacing", "twinkle-rate", "lattice-tilt"],
+          "cue": "A grid of tiny powder specks hangs in the glow of a lamp and twinkles one speck at a time in a slow sweep. The grid tilts a little as the air moves and then settles back into its original shape."
+        },
+        {
+          "id": "powder-haze-glitter-trail",
+          "title": "Powder Haze Glitter Trail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "trails"],
+          "controls": ["glitter-count", "trail-length", "glitter-tint"],
+          "cue": "When a hand passes through the air above the powder dish, a trail of glittering motes is left hanging in its wake. The trail thins over a few seconds, its sparkles slowly fading into the lamplight."
+        },
+        {
+          "id": "imagined-powder-moon-motes",
+          "title": "Imagined Powder Moon Motes",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["moon-count", "orbit-speed", "mote-glow"],
+          "cue": "Small pale motes of powder orbit a glowing point above the dressing table, as if circling a tiny moon. Each mote brightens as it crosses the light and dims when it passes behind the lamp shade."
+        },
+        {
+          "id": "dust-veil-blur-hang",
+          "title": "Dust Veil Blur Hang",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "depth"],
+          "controls": ["veil-thickness", "blur-radius", "hang-time"],
+          "cue": "A thin veil of powder hangs across the room in the still air, softening the edges of everything behind it. The veil thickens near the window and thins out wherever the air moves."
+        },
+        {
+          "id": "powder-sleeve-drop-crescent",
+          "title": "Powder Sleeve Drop Crescent",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["drop-count", "sleeve-width", "drift-angle"],
+          "cue": "A sleeve brushes the edge of the dressing table and a few flecks of powder fall from the cloth. They spread out in a short arc and settle in a pale crescent on the wood."
+        }
+      ]
+    },
+    {
+      "id": "dressing-table-jars",
+      "title": "Dressing Table Jars",
+      "summary": "Glass jars, scent bottles and trays on a dressing table, with their lids, stoppers and traces of spilled powder.",
+      "ideas": [
+        {
+          "id": "cut-glass-powder-jar-lid",
+          "title": "Cut Glass Powder Jar Lid",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "lighting"],
+          "controls": ["lid-turn", "lift-height", "jar-glow"],
+          "cue": "The lid of a cut-glass powder jar unscrews with a slow turn and lifts away. A small puff of pale powder breathes out of the opening and drifts over the rim."
+        },
+        {
+          "id": "scent-bottle-stopper-mist",
+          "title": "Scent Bottle Stopper Mist",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["mist-volume", "stopper-speed", "mist-spread"],
+          "cue": "A glass stopper is pulled from a small scent bottle and a fine mist rises from its neck. The mist curls up and out in a thin veil before it sinks across the tabletop."
+        },
+        {
+          "id": "tortoiseshell-hairpin-glints",
+          "title": "Tortoiseshell Hairpin Glints",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["glint-rate", "pin-count", "glint-width"],
+          "cue": "A tray of tortoiseshell hairpins lies beside the powder dish, each pin catching a thin line of light in turn. The glints move across the tray in a slow loop as the lamp flickers."
+        },
+        {
+          "id": "enamel-trinket-dish-sheen",
+          "title": "Enamel Trinket Dish Sheen",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "depth"],
+          "controls": ["dish-sheen", "ring-count", "trinket-depth"],
+          "cue": "A small enamel dish sits on the dressing table with a few rings resting in it. Its painted rim reflects the lamp in soft pale arcs that hold steady while the rings shift."
+        },
+        {
+          "id": "dropped-powder-cap-roll",
+          "title": "Dropped Powder Cap Roll",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "shadows"],
+          "controls": ["roll-speed", "bounce-count", "cap-shadow"],
+          "cue": "A small glass cap slips off the edge of the dresser and rolls across the boards in a short, wobbling arc. Its shadow darts ahead of it and vanishes as it comes to rest against a chair leg."
+        },
+        {
+          "id": "cut-glass-jar-prism-scatter",
+          "title": "Cut Glass Jar Prism Scatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["prism-spread", "facet-count", "rainbow-tint"],
+          "cue": "A cut-glass jar on the table splits the lamp light into scattered bands of colour across the wall. The bands shift slowly as the jar is turned and fade toward the edges of the room."
+        },
+        {
+          "id": "tortoiseshell-brush-gleam",
+          "title": "Tortoiseshell Brush Gleam",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["gleam-width", "brush-count", "gleam-speed"],
+          "cue": "A back-brush of tortoiseshell lies on the table with a soft amber gleam running along its handle. The gleam slides from end to end in a slow loop and softens into the grain of the wood."
+        },
+        {
+          "id": "powder-jar-ring-stain",
+          "title": "Powder Jar Ring Stain",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["decals", "fields"],
+          "controls": ["ring-tint", "ring-fade", "ring-width"],
+          "cue": "A round jar leaves a pale ring of powder on the wood when it is lifted away. The ring darkens slightly at its edge and then softens over a few seconds into a faint dusty stain."
+        }
+      ]
+    },
+    {
+      "id": "quiet-dressing-room",
+      "title": "Quiet Dressing Room",
+      "summary": "Still ambience of a dressing room at dusk, with curtains, cups, clocks and the hush of a closing drawer.",
+      "ideas": [
+        {
+          "id": "velvet-stool-powder-sheen",
+          "title": "Velvet Stool Powder Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["nap-sheen", "dust-tint", "stool-glow"],
+          "cue": "A velvet stool in front of the mirror holds a faint film of powder that catches the lamplight across its nap. The sheen stays steady and warms slightly where the lamp is closest."
+        },
+        {
+          "id": "curtain-breeze-powder-sway",
+          "title": "Curtain Breeze Powder Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "particles"],
+          "controls": ["sway-period", "curtain-weight", "powder-drift"],
+          "cue": "A lace curtain stirs in an open window and carries the powder haze on the table in a slow sway. The haze lifts and settles with each long breath of the curtain."
+        },
+        {
+          "id": "dusk-dressing-room-gradient",
+          "title": "Dusk Dressing Room Gradient",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "compositing"],
+          "controls": ["dusk-warmth", "window-fade", "room-dim"],
+          "cue": "As evening falls, the window behind the dressing table turns from pale blue to amber and then to deep grey. The bulbs take over the light in the room while the powder dish holds a warm reflection throughout."
+        },
+        {
+          "id": "teacup-steam-over-vanity",
+          "title": "Teacup Steam Over Vanity",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["steam-height", "steam-wisp", "cup-warmth"],
+          "cue": "A cup of tea set beside the mirror gives off a thin curl of steam that rises past the lamp. The steam bends in the draught from the window and fades before it reaches the glass."
+        },
+        {
+          "id": "carriage-clock-tick-pulse",
+          "title": "Carriage Clock Tick Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "lighting"],
+          "controls": ["tick-rate", "pulse-glow", "pulse-size"],
+          "cue": "A small carriage clock on the dresser ticks, and with each tick a faint pulse of light crosses the powder dish. The pulses are quiet and even and continue until the room goes still."
+        },
+        {
+          "id": "lace-screen-shadow-drift",
+          "title": "Lace Screen Shadow Drift",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["lace-density", "shadow-soft", "lace-drift"],
+          "cue": "Lace-patterned shadows from a folding screen lie across the wallpaper and the dressing table. The pattern drifts a little whenever a cloud passes over the sun and then settles back into place."
+        },
+        {
+          "id": "imagined-lavender-hush-mist",
+          "title": "Imagined Lavender Hush Mist",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting"],
+          "controls": ["mist-lavender", "mist-depth", "mist-breath"],
+          "cue": "A soft lavender mist fills the dressing room and rises gently toward the ceiling, glowing faintly where the bulbs catch it. It breathes in and out slowly, thickening and thinning with the stillness of the room."
+        },
+        {
+          "id": "vanity-drawer-slit-hush",
+          "title": "Vanity Drawer Slit Hush",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows"],
+          "controls": ["drawer-speed", "slit-width", "shadow-fade"],
+          "cue": "A vanity drawer slides shut with a soft wooden whisper and a thin line of light narrows to nothing. The shadow of the drawer front sweeps across the table and fades out completely."
+        }
+      ]
+    },
+    {
+      "id": "getting-ready-rituals",
+      "title": "Getting Ready Rituals",
+      "summary": "The slow routine of dabbing, sweeping and fastening before a night out, shown as small transitions and gentle reveals.",
+      "ideas": [
+        {
+          "id": "morning-powder-stroke-ritual",
+          "title": "Morning Powder Stroke Ritual",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "animation"],
+          "controls": ["stroke-count", "powder-density", "ritual-pace"],
+          "cue": "A series of long, even strokes sweeps powder across a cheek in one unhurried pass. Each stroke leaves a pale trace of fine dust that settles and blends into the skin's warmth."
+        },
+        {
+          "id": "rouge-dab-glow-trace",
+          "title": "Rouge Dab Glow Trace",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "trails"],
+          "controls": ["trace-glow", "trace-length", "glow-fade"],
+          "cue": "A small dab of rouge is pressed onto the apples of a cheek and a warm glow begins to trace out from it. The glow spreads in a short, soft line and then fades into an even flush."
+        },
+        {
+          "id": "puff-dab-count-rings",
+          "title": "Puff Dab Count Rings",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["instancing", "motion"],
+          "controls": ["ring-spacing", "count-speed", "ring-fade"],
+          "cue": "Each dab of the puff leaves a pale ring behind, and the rings stack into a slow line of counted circles. The newest ring is the brightest, and the older rings fade out one by one as the loop repeats."
+        },
+        {
+          "id": "mirror-reveal-wipe",
+          "title": "Mirror Reveal Wipe",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["masking", "post"],
+          "controls": ["wipe-speed", "wipe-edge", "bloom-strength"],
+          "cue": "A soft wipe moves across the screen and uncovers the finished dressing table behind it. The edge of the wipe carries a faint bloom of mirror light that fades once the frame is fully revealed."
+        },
+        {
+          "id": "breath-fog-mirror-wipe",
+          "title": "Breath Fog Mirror Wipe",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fields", "masking"],
+          "controls": ["fog-density", "wipe-width", "fog-fade"],
+          "cue": "Breath fogs the glass of a compact and a cloth wipes a clear stripe through the haze. The stripe widens as the cloth moves and the fog returns slowly along the edges."
+        },
+        {
+          "id": "dressing-pin-pause-bloom",
+          "title": "Dressing Pin Pause Bloom",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["bloom-size", "pin-pause", "bloom-warmth"],
+          "cue": "A pin is pushed into a curl of hair at the back of the head and holds for a moment. A warm bloom of light opens around the pin head and then drifts into a fine sparkle."
+        },
+        {
+          "id": "silk-sash-tie-unfurl",
+          "title": "Silk Sash Tie Unfurl",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["ribbons", "animation"],
+          "controls": ["ribbon-length", "unfurl-speed", "ribbon-sheen"],
+          "cue": "A silk sash is tied at the waist in one smooth pull and its ends unfurl into long soft ribbons. The ribbons settle after a second and fall into a loose bow that catches the lamplight."
+        },
+        {
+          "id": "vanity-glove-button-pull",
+          "title": "Vanity Glove Button Pull",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "shadows"],
+          "controls": ["pull-speed", "glove-sheen", "button-count"],
+          "cue": "A long glove is drawn up the forearm in one smooth pull, and its small buttons click through the loops one by one. Each button catches the lamp for a moment before the sleeve settles over the wrist."
+        }
+      ]
+    },
+    {
+      "id": "powder-spills-and-gusts",
+      "title": "Powder Spills and Gusts",
+      "summary": "Dramatic moments on the dressing table: a spilled dish, a dropped compact, a gust through the room and a lamp going out.",
+      "ideas": [
+        {
+          "id": "powder-dish-spill-cascade",
+          "title": "Powder Dish Spill Cascade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["spill-volume", "cascade-speed", "cloud-rise"],
+          "cue": "A knocked powder dish tips and pours a pale cascade over the edge of the table. The powder lifts into a rising cloud as it lands and spreads across the floor in a soft fan."
+        },
+        {
+          "id": "compact-drop-shatter-cloud",
+          "title": "Compact Drop Shatter Cloud",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shard-count", "cloud-size", "flash-strength"],
+          "cue": "A compact falls from the edge of the dresser and its mirror breaks into bright shards. A cloud of fine powder bursts out from the case, and the shards catch the lamp light as they scatter."
+        },
+        {
+          "id": "dressing-gust-powder-whirl",
+          "title": "Dressing Gust Powder Whirl",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fields", "particles"],
+          "controls": ["gust-strength", "whirl-radius", "settle-time"],
+          "cue": "A gust blows through an open window and lifts the powder off the dressing table into a slow whirl. The whirl loosens and drops its motes onto the floor over several seconds."
+        },
+        {
+          "id": "vanity-crack-tremor-glow",
+          "title": "Vanity Crack Tremor Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fracture"],
+          "controls": ["tremor-size", "crack-glow", "tremor-decay"],
+          "cue": "A heavy step on the floor sends a tremor through the dressing table and a crack in the mirror glows briefly along its length. The tremor dies away in a few small shivers until the glass is still."
+        },
+        {
+          "id": "jar-tumble-powder-fallout",
+          "title": "Jar Tumble Powder Fallout",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "particles"],
+          "controls": ["tumble-count", "fallout-size", "dust-fade"],
+          "cue": "A glass jar rolls off the table, tumbling end over end, and its lid bursts open in mid-air. A fallout of fine powder falls in a curtain and drifts down to the floorboards."
+        },
+        {
+          "id": "dusted-floor-footprint-print",
+          "title": "Dusted Floor Footprint Print",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["decals", "fields"],
+          "controls": ["print-depth", "dust-lift", "print-fade"],
+          "cue": "A powdered floor takes a clear print as someone walks across it in a single line. Each print lifts a little dust into the air and then fades as the air settles."
+        },
+        {
+          "id": "imagined-powder-comet-tail",
+          "title": "Imagined Powder Comet Tail",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["particles", "trails"],
+          "controls": ["tail-length", "comet-speed", "tail-fade"],
+          "cue": "A puff of powder tossed high in the lamp light glows and trails a faint bright tail, as if it were a tiny comet crossing the dark room. The tail drifts into the corners and fades over several seconds."
+        },
+        {
+          "id": "lamp-out-powder-afterglow",
+          "title": "Lamp Out Powder Afterglow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "scattering"],
+          "controls": ["afterglow-length", "ember-warmth", "dark-fade"],
+          "cue": "When the lamp clicks off, a faint warm glow hangs in the powder for a moment and then slips away. The afterglow fades slowly into the dark, and the last traces of powder catch the dim light from the window."
+        }
+      ]
+    }
+  ]
+}

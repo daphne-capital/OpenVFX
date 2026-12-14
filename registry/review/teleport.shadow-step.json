@@ -1,0 +1,15 @@
+{
+  "id": "teleport.shadow-step",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/teleport/shadow-step.ts": "5ccfca42fe582573b31bcf94a0c78b83a25b4a7d5ccf27e59843efef46765572",
+    "shapes/teleport-shadow-step.ts": "d365f77768e1ffc61fa62a6a14d667beb7e3fcc0d73b71392f5af649e0869a3e"
+  },
+  "sheet": "da1fc5c5fb1d24c304d544159d4641ea4f0cfde0537ed5bbcd5242bef0e4547c",
+  "at": "2026-12-14T22:27:55.345Z",
+  "history": []
+}

@@ -1,0 +1,62 @@
+{
+  "id": "lightning.thunderclap",
+  "gate": 5,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/lightning/thunderclap.ts": "0b70acfe69cabe812a8601af4b181f5538770ce2eaa4702ec49bc93ed3b608df",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/thunderclap.ts": "e1c9fa5303e1fa06d018856235da6acc5419995b63c1a76d1d39b9ee3005eb4d"
+  },
+  "warned": [
+    "flash-stacked"
+  ],
+  "numbers": {
+    "particles": 42,
+    "particlesAtMax": 126,
+    "ribbonVertices": 864,
+    "drawCalls": 4,
+    "reachMax": 5.76,
+    "layers": 21,
+    "kinds": [
+      "post",
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "heavy",
+      "thunder",
+      "zap"
+    ],
+    "parts": [
+      "bolts",
+      "echoRing",
+      "flash",
+      "light",
+      "ring",
+      "smoke",
+      "sparks"
+    ],
+    "variants": [
+      "arcane",
+      "solar",
+      "frost",
+      "mini",
+      "tempest"
+    ],
+    "variantReach": {
+      "arcane": 3.456,
+      "solar": 4.032,
+      "frost": 3.168,
+      "mini": 1.518,
+      "tempest": 5.04
+    },
+    "closest": {
+      "id": "impact.hit-spark",
+      "similarity": 0.543
+    }
+  },
+  "signature": "v2:QkJCQkJCQkJCQkJYZUlCQkJCcbu2nUJCQk+7gW68T0JCUbh3a7ZOQkJCgrizpEJCQkJEZ3NKQkJCQkJCQkJCQgAAAAAXAAAAAABnlKeBIQAAUbSXfJ1dACKhfWBkiqMAJKWIYGGKnAAAOq5yebBKAAAOiqaiggsAAAAAFBIAAAAAAAAACAAAAAAALlVjKxcAACloMzNlKAASZD1IOkVkJUFuPjBERF8zADBoNzNvHgAAAEhVTTQAAAAAAAAAAAAAAAAAAAAAAAAAABQ9NBQAAAAeMBQdPRIAAEkgHg4rSwAAURUUGyVDAAAoMgsOTx4AAAAQOC0XAAAAAAAAAAAAAAAAAAAAAAAAAAAAMSMSAAAAGhAIFC4IAAA9GggAEkEAADoOAAAaOAAAHBwAADkcAAAAACwUCAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4aDgAAABALCAsgCAAALhAAAAsvAAAiCAAAEioAABAQAAAjFwAAAAAnCwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAdCAAAAAAAAAAACwAAABUAAAAAFQAACAAAAAgSAAAAAAAACAsAAAAAGggAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAyMjIyMjIyMjIyMkNMNTIyMjJXeHNuMjIyOGxfZIY7MjI6bFdkezsyMjJbe314MjIyMjNRXTcyMjIyMjIyMjIyAAAAABkAAAAAAGIvOykQAAANO1pMQjwAI0lBVUVNVQAkaD1UUzlhAAAMOVhdRgwAACFEKiJQBAAAAAAGBgAAAAAAAAAVAAAAAAA0KEszLQAAGTwuIzM0AB88JDErNjwmSDIqIDAqQToAFkYkIzcVAAAAUjcuJQAAAAAAAwMAAAAAAAAAAAAAAAAADSgnCgAAABclEREkEQAAHQ0YEiAgAAAhFxIZGiUAABciBw4iDwAAAAoeHgwAAAAAAAAAAAAAAAAAAAAAAAAAAAAKCgQAAAAIBgcGDAMAAA8GBwAMEAAAFAUAAAgPAAAICgAAEwYAAAAACwgDAAAAAAAAAAAAAAAAAAAAAAAAAAAADAsGAAAACAUABg4DAAATCAAABRMAABIEAAAIEQAACAgAABEIAAAAAAsGAwAAAAAAAAAAAAAAAAAAAAAAAAAAAA0HBAAAAAYEAAQKAAAADQUAAAMLAAAFAAAABQwAAAQEAAAKBwAAAAALBAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwMAAAAAAAAAAAAAAA=="
+}

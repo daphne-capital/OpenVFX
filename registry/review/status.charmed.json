@@ -1,0 +1,15 @@
+{
+  "id": "status.charmed",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/status/charmed.ts": "00f19e315227aa81c5174882a873d4d0387290ea74efc379ab2f3283bd78db25",
+    "shapes/charm-heart.ts": "f26215e69be5b4ccaabfb2d92355ab3d666e4922f52a81576be41529262a6d10"
+  },
+  "sheet": "66da186dcd89ac95f29e5de223e63936e0bccaec7552ebe5a6c4736f118d34e6",
+  "at": "2026-12-14T21:23:15.035Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "sun-cup-snow-dimples",
+  "title": "Sun Cup Snow Dimples",
+  "summary": "Bowl-shaped dimples that open in melting snow, with light pooled in each cup and the glare of spring snowfields.",
+  "families": [
+    {
+      "id": "cup-formation",
+      "title": "Cup Formation",
+      "summary": "Watch a flat snowfield turn into a field of bowl-shaped sun cups, one small dark stone and one warm day at a time.",
+      "ideas": [
+        {
+          "id": "sun-cup-pebble-shadow-melt",
+          "title": "Sun Cup Pebble Shadow",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["displacement", "shadows", "growth"],
+          "controls": ["cup-depth", "pebble-size", "melt-rate"],
+          "cue": "A dark pebble sits on a snowfield under a bright spring sun. The snow beneath it stays cold while the snow around it melts, and a shallow bowl opens along the stone's shadow edge."
+        },
+        {
+          "id": "snow-dimple-dust-seed-grid",
+          "title": "Snow Dimple Dust Seed Grid",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["growth", "noise", "depth"],
+          "controls": ["seed-spacing", "grain-size", "cup-growth"],
+          "cue": "Specks of dust and pollen scattered over the snow act as seeds for a loose grid of dimples. Each speck sinks its own small cup, and the cups keep widening until their rims just touch."
+        },
+        {
+          "id": "sun-cup-rim-ridge-build",
+          "title": "Sun Cup Rim Ridge Build",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "growth", "lighting"],
+          "controls": ["rim-height", "ridge-sharpness", "sun-angle"],
+          "cue": "Each cup grows a thin raised rim where the snow stayed in shade, leaving a crisp ridge around the bowl. As the sun climbs the ridges soften and lower, and the cups open into smooth scooped basins."
+        },
+        {
+          "id": "snow-dimple-dawn-opening-wave",
+          "title": "Snow Dimple Dawn Opening Wave",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["animation", "time", "lighting"],
+          "controls": ["sweep-speed", "cup-count", "light-warmth"],
+          "cue": "At first light a band of dimples opens across the snowfield in a slow wave, each cup brightening in turn like an eye waking. The band reaches the far edge and leaves the whole field pocked with warm-lit bowls."
+        },
+        {
+          "id": "sun-cup-survey-tint-map",
+          "title": "Sun Cup Survey Tint Map",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["data", "geometry", "color"],
+          "controls": ["grid-spacing", "map-fade", "cup-tint"],
+          "cue": "A survey overlay draws the sun cup field as tinted circles, each sized by how deep its bowl has grown. The circles appear one row at a time and settle into a loose honeycomb."
+        },
+        {
+          "id": "snow-dimple-rain-pit-field",
+          "title": "Snow Dimple Rain Pits",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "distortion", "depth"],
+          "controls": ["drop-rate", "pit-depth", "ripple-spread"],
+          "cue": "Warm rain drums on the cups and pits the floor of each bowl a little deeper with every drop. Thin ripples run up the rims, and the pits fill and drain again within a few seconds."
+        },
+        {
+          "id": "sun-cup-dust-band-streaks",
+          "title": "Sun Cup Dust Band Streaks",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "masking", "growth"],
+          "controls": ["band-width", "dust-tint", "streak-length"],
+          "cue": "Dust blown across the snow settles in bands, and each dust-tinted band warms faster than the clean snow beside it. The cups form in long streaks that follow the dust lines across the field."
+        },
+        {
+          "id": "snow-dimple-spring-day-cycle",
+          "title": "Snow Dimple Spring Day Cycle",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["time", "animation", "growth"],
+          "controls": ["cycle-length", "bowl-count", "refill-rate"],
+          "cue": "Over a full day the cups fill with meltwater at midday, freeze into thin lids overnight, and open again as the sun returns. Each loop leaves the bowls a little deeper before the next freeze."
+        }
+      ]
+    },
+    {
+      "id": "meltwater-pools",
+      "title": "Meltwater Pools",
+      "summary": "Meltwater gathers at the bottom of each cup and turns every bowl into a small bright lens.",
+      "ideas": [
+        {
+          "id": "snow-dimple-meltwater-lens",
+          "title": "Snow Dimple Meltwater Lens",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["refraction", "fluids", "lighting"],
+          "controls": ["water-depth", "lens-focus", "sky-tint"],
+          "cue": "Meltwater collects at the bottom of a sun cup and turns the bowl into a small curved lens. The light it catches bends into a bright spot on the snow floor that drifts as the sun moves."
+        },
+        {
+          "id": "sun-cup-pool-skin-shimmer",
+          "title": "Sun Cup Pool Skin Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "fluids", "noise"],
+          "controls": ["shimmer-rate", "skin-tension", "glint-size"],
+          "cue": "A thin skin of water lies across the cup and shivers in the faint breeze. Each ripple carries a wobbling glint of sky across the bowl and then lets it go."
+        },
+        {
+          "id": "snow-dimple-pool-fill-steps",
+          "title": "Snow Dimple Pool Fill Steps",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "time", "masking"],
+          "controls": ["fill-rate", "water-level", "edge-line"],
+          "cue": "Water seeps in from the shaded side of the cup and climbs the bowl in steps, each new ring marking a short pause. When the level reaches the rim it spills over into the next cup downhill."
+        },
+        {
+          "id": "sun-cup-overflow-bead-chain",
+          "title": "Sun Cup Overflow Bead Chain",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["trails", "fluids", "sprites"],
+          "controls": ["chain-length", "spill-speed", "glint-count"],
+          "cue": "A row of cups passes water along like beads on a string, each one spilling into the next when it fills. Small glints ride the spilled water from bowl to bowl until the chain runs down the slope."
+        },
+        {
+          "id": "snow-dimple-waterline-glow-ring",
+          "title": "Snow Dimple Waterline Glow Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["ring-radius", "glow-pulse", "ring-tint"],
+          "cue": "A glowing ring traces the waterline inside each cup and brightens slowly before fading. The rings pulse in step so the field looks softly lit from within."
+        },
+        {
+          "id": "sun-cup-sediment-settle-layers",
+          "title": "Sun Cup Sediment Settle Layers",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "depth"],
+          "controls": ["sediment-count", "settle-speed", "murk-level"],
+          "cue": "Fine grit carried by the meltwater drifts down and settles on the floor of each pool. The water clears from the top as the grit layer thickens at the bottom."
+        },
+        {
+          "id": "snow-dimple-drip-bead-wobble",
+          "title": "Snow Dimple Drip Bead Wobble",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["fluids", "distortion", "sprites"],
+          "controls": ["drip-rate", "bead-size", "wobble-speed"],
+          "cue": "Drips from an overhanging edge fall into a cup's pool and form beads that wobble before they merge. Each merge sends a small ring across the water and then the surface goes still."
+        },
+        {
+          "id": "sun-cup-pool-sky-swap",
+          "title": "Sun Cup Pool Sky Swap",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["reflection", "compositing", "post"],
+          "controls": ["sky-blend", "reflection-strength", "pool-count"],
+          "cue": "The pools show a reflected sky that can be blended from clear blue to a sunset tint. The swap happens across all the pools together, so the field changes colour as one piece."
+        }
+      ]
+    },
+    {
+      "id": "spring-glare",
+      "title": "Spring Glare",
+      "summary": "The white sheen of late-season snow, where light bounces off the cups and fills the field with glare.",
+      "ideas": [
+        {
+          "id": "snow-dimple-glare-bloom",
+          "title": "Snow Dimple Glare Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "lighting", "post"],
+          "controls": ["bloom-radius", "glare-strength", "haze-amount"],
+          "cue": "Sunlight bouncing off the snow spreads a soft white bloom over the field of cups. The bloom is brightest along the sunward rims and fades into a haze across the dips."
+        },
+        {
+          "id": "sun-cup-glint-flash",
+          "title": "Sun Cup Glint Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["sprites", "reflection", "time"],
+          "controls": ["flash-count", "flash-length", "glint-size"],
+          "cue": "Each cup flashes once when its rim catches the sun at the right angle. The flashes come and go across the snowfield like scattered flashbulbs, each lasting only a fraction of a second."
+        },
+        {
+          "id": "snow-dimple-albedo-wash",
+          "title": "Snow Dimple Albedo Wash",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["albedo-level", "warm-tint", "wash-depth"],
+          "cue": "Pale snow reflects most of the sun, so the field washes out almost white and the cup shadows show only as faint blue hollows. When clouds pass the wash cools to pale grey and the hollows darken."
+        },
+        {
+          "id": "sun-cup-heat-shimmer-streak",
+          "title": "Sun Cup Heat Shimmer Streak",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["distortion", "scattering", "motion"],
+          "controls": ["streak-length", "heat-shimmer", "streak-speed"],
+          "cue": "Warm air rising off the sun-soaked snow bends the light and smears a glare streak across the cups. The streak narrows to a single bright line at dusk as the shimmer settles."
+        },
+        {
+          "id": "snow-dimple-sunglass-tint-pass",
+          "title": "Snow Dimple Sunglass Tint Pass",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "post", "masking"],
+          "controls": ["tint-strength", "filter-edge", "cup-highlight"],
+          "cue": "A tint slides in over the glare while the cups stay sharp in a bright ring around the centre. The tint fades after a short hold so the full white field comes back."
+        },
+        {
+          "id": "sun-cup-silk-sheen-ripple",
+          "title": "Sun Cup Silk Sheen Ripple",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "color", "motion"],
+          "controls": ["sheen-width", "ripple-period", "silk-tint"],
+          "cue": "A sheen like moving silk runs between the cups and ripples across the snow. The ribbon of light loops back on itself and passes through each bowl in turn."
+        },
+        {
+          "id": "snow-dimple-highlight-disc-grid",
+          "title": "Snow Dimple Highlight Disc Grid",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "color", "instancing"],
+          "controls": ["grid-density", "highlight-size", "pulse-rate"],
+          "cue": "Each cup is drawn as a small highlight disc on an abstract grid, brightened by the sun angle. The grid pulses slowly as if the sun were moving across it."
+        },
+        {
+          "id": "sun-cup-noon-glare-peak",
+          "title": "Sun Cup Noon Glare Peak",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "once",
+          "methods": ["lighting", "post", "camera"],
+          "controls": ["peak-brightness", "squint-strength", "noon-length"],
+          "cue": "At noon the whole field reaches its brightest point and the camera squints as the glare fills the frame. The white peak lasts only a moment before the light eases back toward softer snow tones."
+        }
+      ]
+    },
+    {
+      "id": "dawn-refreeze",
+      "title": "Dawn Refreeze",
+      "summary": "Overnight the cups stiffen into a crust, and the first warm light cracks it open again.",
+      "ideas": [
+        {
+          "id": "snow-dimple-hoar-frost-bed",
+          "title": "Snow Dimple Hoar Frost Bed",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["growth", "texture", "lighting"],
+          "controls": ["hoar-coverage", "crust-sheen", "frost-speed"],
+          "cue": "Frost crystals grow across the cups overnight and turn each bowl into a bed of sparkling hoar. By first light the crystals cover the rims and catch the grey dawn."
+        },
+        {
+          "id": "sun-cup-refreeze-lid-crack",
+          "title": "Sun Cup Refreeze Lid Crack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "texture", "lighting"],
+          "controls": ["lid-hardness", "crack-speed", "lid-tint"],
+          "cue": "A glassy crust forms over each cup overnight and stays hard until the sun reaches it. As the light hits, the lid cracks in a fine star and the cracks open into the soft snow beneath."
+        },
+        {
+          "id": "snow-dimple-dawn-glaze-sweep",
+          "title": "Snow Dimple Dawn Glaze Sweep",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["animation", "reflection", "time"],
+          "controls": ["polish-speed", "glassiness", "dawn-tint"],
+          "cue": "At dawn the snow stiffens from soft to glassy in a sweep, as if the field were being polished from one edge. Each cup reflects the rising sky as the glaze passes over it."
+        },
+        {
+          "id": "sun-cup-crust-crunch-step",
+          "title": "Sun Cup Crust Crunch Step",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "particles"],
+          "controls": ["crunch-loudness", "crumb-count", "step-weight"],
+          "cue": "A boot steps onto the crust of a cup and the thin lid gives with a sharp crunch. Small ice crumbs spring up from the edge and drop into the bowl."
+        },
+        {
+          "id": "snow-dimple-hoar-feather-growth",
+          "title": "Snow Dimple Hoar Feather Growth",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["growth", "geometry", "sprites"],
+          "controls": ["feather-length", "feather-count", "feather-spread"],
+          "cue": "Hoar feathers unfold from the cup walls one at a time, each branching into a fan of fine needles. The feathers reach the centre and lock together into a delicate white mesh."
+        },
+        {
+          "id": "sun-cup-hardness-gradient-scene",
+          "title": "Sun Cup Hardness Gradient Scene",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "shadows", "depth"],
+          "controls": ["hardness-scale", "shadow-length", "tint-range"],
+          "cue": "Crust hardness is shown as a colour gradient from soft shaded cups to hard sunlit ones. The shadows lengthen as the sun climbs and the gradient shifts with them."
+        },
+        {
+          "id": "snow-dimple-stepped-freeze-lines",
+          "title": "Snow Dimple Stepped Freeze Lines",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["procedural", "geometry", "time"],
+          "controls": ["step-count", "freeze-band", "step-speed"],
+          "cue": "Freezing spreads through the cups in stepped rings, each step locking a band of water into ice. The bands march inward and meet at the centre of the bowl."
+        },
+        {
+          "id": "sun-cup-night-chill-wave",
+          "title": "Sun Cup Night Chill Wave",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["fields", "color", "noise"],
+          "controls": ["wave-speed", "chill-depth", "cycle-length"],
+          "cue": "A cold blue wave rolls across the snowfield each night, dimming every cup as it passes. At dawn the wave lifts away and the cups warm back to their daytime tint."
+        }
+      ]
+    },
+    {
+      "id": "tracks-in-the-cups",
+      "title": "Tracks in the Cups",
+      "summary": "Small animals cross the sunken cups and leave their prints in the soft lines the sun has made.",
+      "ideas": [
+        {
+          "id": "snow-hare-cup-hop",
+          "title": "Snow Hare Sun Cup Hop",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "displacement", "particles"],
+          "controls": ["hop-length", "crust-depth", "dust-count"],
+          "cue": "A snow hare hops across the cups and each landing presses a fresh dent into the crust. Small puffs of powder lift from the dents and drift away on the breeze."
+        },
+        {
+          "id": "ptarmigan-sun-cup-scratch",
+          "title": "Ptarmigan Sun Cup Scratch",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["displacement", "particles", "shadows"],
+          "controls": ["scratch-depth", "scatter-count", "rim-shadow"],
+          "cue": "Ptarmigan feet scratch the rims of the cups as the birds forage, leaving shallow scrape marks. A thin shadow falls into each scrape and softens as the day warms."
+        },
+        {
+          "id": "snow-dimple-fox-track-line",
+          "title": "Snow Dimple Fox Track Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "shadows", "time"],
+          "controls": ["track-spacing", "track-fade", "shadow-length"],
+          "cue": "A fox trots across the field and its prints run through the cups in a straight, neat line. Each print casts a tiny shadow that fades as the track ages."
+        },
+        {
+          "id": "sun-cup-paw-warm-glow",
+          "title": "Sun Cup Paw Warm Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "trails", "feedback"],
+          "controls": ["glow-life", "print-count", "warm-tint"],
+          "cue": "Each paw print warms the snow beneath it and glows faintly for a moment. The glow passes from print to print along the track before it dies out."
+        },
+        {
+          "id": "snow-dimple-vole-tunnel-dome",
+          "title": "Snow Dimple Vole Tunnel Dome",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "shadows", "growth"],
+          "controls": ["tunnel-length", "dome-count", "collapse-rate"],
+          "cue": "Voles tunnel beneath the snow and push up a line of small domes between the cups. Over time the domes sag and fall in, leaving a faint row of dimples."
+        },
+        {
+          "id": "sun-cup-beetle-rim-walk",
+          "title": "Sun Cup Beetle Rim Walk",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["trails", "particles", "geometry"],
+          "controls": ["walk-speed", "trail-dust", "rim-curve"],
+          "cue": "A beetle walks around a cup rim and leaves a faint trail of dust. The trail follows the curve of the rim and resets when the beetle loops back to its start."
+        },
+        {
+          "id": "snow-dimple-track-stamp-atlas",
+          "title": "Snow Dimple Track Stamp Atlas",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["decals", "typography", "data"],
+          "controls": ["stamp-size", "label-fade", "track-count"],
+          "cue": "A field-guide overlay stamps each track in a cup with a small icon and a label. The stamps appear in order along the trail and fade so the snow is clear again."
+        },
+        {
+          "id": "sun-cup-owl-shadow-pass",
+          "title": "Sun Cup Owl Shadow Pass",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["shadows", "lighting", "motion"],
+          "controls": ["shadow-size", "pass-speed", "dim-depth"],
+          "cue": "An owl's shadow slides across the cups and deepens each bowl for a moment. The darkened bowls brighten again as the shadow moves on over the far rim."
+        }
+      ]
+    },
+    {
+      "id": "passage-on-snow",
+      "title": "Passage on Snow",
+      "summary": "Skiers, snowshoers and walkers cross the field of cups, and each pole, step and turn marks the surface.",
+      "ideas": [
+        {
+          "id": "sun-cup-ski-pole-basket",
+          "title": "Sun Cup Ski Pole Basket",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["displacement", "particles", "trails"],
+          "controls": ["pole-depth", "basket-spray", "glide-speed"],
+          "cue": "A skier plants a pole and its basket sinks into a sun cup, throwing a small spray of snow. The pole lifts out and the cup slowly takes back its shape."
+        },
+        {
+          "id": "snow-dimple-boot-step-line",
+          "title": "Snow Dimple Boot Step Line",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["decals", "displacement", "time"],
+          "controls": ["step-interval", "print-depth", "print-fade"],
+          "cue": "A walker's boots press a line of prints through the cups, each one deeper than the last. The prints soften from their edges and fade over the next hour."
+        },
+        {
+          "id": "snow-dimple-snowshoe-cadence",
+          "title": "Snow Dimple Snowshoe Cadence",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "displacement", "sprites"],
+          "controls": ["stride-length", "print-spread", "cadence"],
+          "cue": "Snowshoes press a rhythmic row of wide prints through the cups at a steady pace. The rhythm repeats with each stride, and each print lifts a small puff of powder."
+        },
+        {
+          "id": "sun-cup-ski-carve-curve",
+          "title": "Sun Cup Ski Carve Curve",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "motion", "depth"],
+          "controls": ["carve-radius", "spray-height", "glide-speed"],
+          "cue": "A skier carves across the cups in one long curve, grazing each rim in turn. A thin spray of snow follows the edges as the turn tightens."
+        },
+        {
+          "id": "snow-dimple-lantern-wanderer",
+          "title": "Snow Dimple Lantern Wanderer",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["lantern-radius", "pass-speed", "cup-glow"],
+          "cue": "A walker carries a lantern across the field, and each cup lights up as the light reaches it. Behind the walker the cups dim slowly until the next light arrives."
+        },
+        {
+          "id": "sun-cup-ski-tempo-meter",
+          "title": "Sun Cup Ski Tempo Meter",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["data", "audio", "motion"],
+          "controls": ["bar-count", "pulse-depth", "tempo-range"],
+          "cue": "A rhythm bar shows a skier's pace across the cups, with one pulse for each turn. The bar pulses in time with the skier and settles when the run ends."
+        },
+        {
+          "id": "snow-dimple-group-spread-trails",
+          "title": "Snow Dimple Group Spread Trails",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["instancing", "trails", "depth"],
+          "controls": ["group-size", "spread-angle", "track-life"],
+          "cue": "A small group of hikers fans out across the cups, and each one's track stays visible for a while. The tracks fade in the order they were made."
+        },
+        {
+          "id": "sun-cup-pole-tap-echo",
+          "title": "Sun Cup Pole Tap Echo",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "time"],
+          "controls": ["tap-pitch", "tap-volume", "cup-depth-echo"],
+          "cue": "A pole tip taps the rim of a cup and makes a soft hollow sound. The pitch rises with the depth of the bowl and the sound dies away in a short echo."
+        }
+      ]
+    },
+    {
+      "id": "rim-collapse",
+      "title": "Rim Collapse",
+      "summary": "A thin rim gives way and slumps into its cup, with a short spill of snow and no one caught in it.",
+      "ideas": [
+        {
+          "id": "sun-cup-rim-slump",
+          "title": "Sun Cup Rim Slump",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "displacement", "particles"],
+          "controls": ["slump-speed", "crack-count", "spill-amount"],
+          "cue": "A thin rim of a sun cup slumps inward along a slow crack and drops its top into the bowl. A small spill of snow runs down the inner wall and comes to rest on the floor."
+        },
+        {
+          "id": "snow-dimple-cornice-lip-break",
+          "title": "Snow Dimple Cornice Lip Break",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fracture", "sprites", "time"],
+          "controls": ["lip-length", "break-delay", "chunk-size"],
+          "cue": "A thin snow lip over a cup overhangs and sags over several seconds. It breaks away in a few pieces that drop into the bowl and scatter small crumbs."
+        },
+        {
+          "id": "sun-cup-heartbeat-collapse",
+          "title": "Sun Cup Heartbeat Collapse",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["animation", "time", "distortion"],
+          "controls": ["pulse-count", "collapse-delay", "shake-amount"],
+          "cue": "The cups pulse in slow beats across the field, and each beat tips one rim into its bowl. The pulses repeat in a steady rhythm, like a heart beating under the snow."
+        },
+        {
+          "id": "snow-dimple-crack-web-spread",
+          "title": "Snow Dimple Crack Web Spread",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "sdf", "lighting"],
+          "controls": ["crack-spread", "branch-count", "crack-glow"],
+          "cue": "A web of fine cracks spreads across the crust from a single cup rim. Each crack glows briefly at its tip before the whole web settles into a still pattern."
+        },
+        {
+          "id": "sun-cup-slab-slide-wave",
+          "title": "Sun Cup Slab Slide Wave",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement", "particles"],
+          "controls": ["slide-speed", "wave-height", "debris-count"],
+          "cue": "A thin slab slides into a cup and sends a short wave of loose snow over the rim. The wave runs across the field and stops at the next cup downhill."
+        },
+        {
+          "id": "snow-dimple-grain-roll-puff",
+          "title": "Snow Dimple Grain Roll Puff",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion", "time"],
+          "controls": ["drop-height", "puff-size", "grain-count"],
+          "cue": "A grain of sand rolls down a rim and drops into the cup with a tiny puff. The puff rises, spreads thin, and vanishes in under a second."
+        },
+        {
+          "id": "sun-cup-dust-collapse-cloud",
+          "title": "Sun Cup Dust Collapse Cloud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "scattering", "depth"],
+          "controls": ["cloud-density", "cloud-drift", "settle-time"],
+          "cue": "A rim collapse throws up a low cloud of powder that hangs over the cups. The cloud drifts downwind and thins until only a faint haze is left."
+        },
+        {
+          "id": "snow-dimple-silent-row-sink",
+          "title": "Snow Dimple Silent Row Sink",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["displacement", "time", "feedback"],
+          "controls": ["sink-depth", "sink-speed", "row-count"],
+          "cue": "A whole row of cups sinks slowly, like a sigh, with no sound at all. Each cup sinks a little more as the row before it settles."
+        }
+      ]
+    },
+    {
+      "id": "evening-hush",
+      "title": "Evening Hush",
+      "summary": "The field cools and softens in the last light, and the cups fade into a quiet blue-grey hollow.",
+      "ideas": [
+        {
+          "id": "snow-dimple-blue-hour-hollows",
+          "title": "Snow Dimple Blue Hour Hollows",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["blue-depth", "dusk-speed", "rim-warmth"],
+          "cue": "As the sun drops the cup hollows darken to a cool blue while their rims keep a last warm edge. The blue deepens slowly across the field until the whole snowfield is in shadow."
+        },
+        {
+          "id": "sun-cup-ember-rim-fade",
+          "title": "Sun Cup Ember Rim Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "masking", "time"],
+          "controls": ["rim-width", "ember-fade", "glow-spread"],
+          "cue": "The sun's last light lingers on the rims as a thin orange line. The line fades rim by rim until only the dark bowls are left."
+        },
+        {
+          "id": "snow-dimple-star-reflections",
+          "title": "Snow Dimple Star Reflections",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "sprites", "time"],
+          "controls": ["star-count", "reflect-strength", "twinkle-rate"],
+          "cue": "The first stars appear in the meltwater of each cup, one small reflection per bowl. The reflections twinkle slightly as the water settles."
+        },
+        {
+          "id": "sun-cup-moon-basin-glint",
+          "title": "Sun Cup Moon Basin Glint",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction", "color"],
+          "controls": ["disc-size", "moon-tint", "gather-speed"],
+          "cue": "The moon's glow gathers in each cup as a tiny pale disc that sits on the water. As the moon climbs the disc slides across the bowl and out over the far rim."
+        },
+        {
+          "id": "snow-dimple-dusk-vignette-frame",
+          "title": "Snow Dimple Dusk Vignette Frame",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["post", "masking", "color"],
+          "controls": ["vignette-radius", "edge-darkness", "fade-time"],
+          "cue": "A soft vignette closes in around the field of cups as the light fades. The edges darken to a deep blue and the centre stays lit until the frame goes dark."
+        },
+        {
+          "id": "sun-cup-spindrift-hush",
+          "title": "Sun Cup Spindrift Hush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "noise", "fields"],
+          "controls": ["wind-strength", "spindrift-count", "gust-period"],
+          "cue": "A faint wind lifts a thin spindrift of snow across the cups and then lets it settle. Each gust brings a short haze that clears as the air goes still."
+        },
+        {
+          "id": "snow-dimple-cold-breath-mist",
+          "title": "Snow Dimple Cold Breath Mist",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "noise", "scattering"],
+          "controls": ["mist-height", "mist-density", "breath-period"],
+          "cue": "Thin cold mist rises slowly from each pool at dusk and drifts over the rims. The mist breathes in and out in a slow cycle and thins as the night deepens."
+        },
+        {
+          "id": "sun-cup-hush-soundscape",
+          "title": "Sun Cup Hush Soundscape",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["audio", "time", "procedural"],
+          "controls": ["hush-level", "drip-rate", "air-tone"],
+          "cue": "A quiet soundscape of slow drips and low air tone fills the field of cups. The drips slow down as the field cools and stop altogether near full night."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "beam.tractor",
+  "gate": 5,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/beam/tractor.ts": "743f73ec4fa586fe1acc3bf73ca0a881ebefed37a857b8bdcbdad49ea762d507",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tractor.ts": "efaaa8be59093140e8003df05828a153dd2227fafa9260486d36c9acd4911b22"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 23,
+    "particlesAtMax": 59,
+    "ribbonVertices": 0,
+    "drawCalls": 6,
+    "reachMax": 3.42,
+    "layers": 18,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "rise",
+      "portal",
+      "whoosh"
+    ],
+    "parts": [
+      "cone",
+      "debris",
+      "emitter",
+      "floorRing",
+      "light",
+      "motes",
+      "rings"
+    ],
+    "variants": [
+      "abduction",
+      "cargo",
+      "arcane",
+      "compact",
+      "overdrive"
+    ],
+    "variantReach": {
+      "abduction": 2.945,
+      "cargo": 2.153,
+      "arcane": 2.153,
+      "compact": 1.845,
+      "overdrive": 2.152
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.537
+    }
+  },
+  "signature": "v2:AAAAICAAAAAAAAChoQAAAAAAC9TUCwAAAABR7+9RAAAAAJ3x8Z0AAAAQ0vHx0hAAAFPJvL3JUwAAAC9aWS8AAAAAACIiAAAAAAAAp6cAAAAAAAvX1wsAAAAAVPDwVAAAAACe8vKeAAAAENLy8tIQAABTyLi5yFMAAAAuWVkuAAAAAAAdHQAAAAAAAJycAAAAAAAL0NALAAAAAE7t7k4AAAAAm+/vmwAAAA7P8PDPDgAAPsW4uMU+AAAAI1FRIwAAAAAAHR0AAAAAAACbmwAAAAAAC9PSCwAAAABQ7OxQAAAAAJvs65sAAAALzfDwzQsAAD3Iv7/IPQAAACJQUSIAAAAAACIiAAAAAAAAp6YAAAAAAAvW1gsAAAAAU/DwVAAAAACe8vKeAAAAENPy8tMQAABSx7i4x1IAAAAuWVkuAAAAAAAgIAAAAAAAAKKiAAAAAAAL1dULAAAAAFLw8FIAAAAAnfDwnQAAAA7R8vLRDgAASsnBwclKAAAAKlZWKgAAAAAAHBwAAAAAAACYmAAAAAAAC9DRCwAAAABO6upOAAAAAJnt7ZkAAAALzu3tzQsAADjDt7fEOAAAAB9OTh8AAAAAACsrAAAAAAAOpKQOAAAAAABycgAAAAAAAG1tAAAAAAAAeHgAAAAAAABvbwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBQAAAAAAABAQAAAAAAAAIiIAAAAAAAkvLwkAAAAAHC8vHAAAAAQgKywhBAAAGygnKCUbAAAAEBUVEAAAAAAAAwMAAAAAAAAJCQAAAAAAACYlAAAAAAALKy8MAAAAABI4KhIAAAAAIzEzIgAAAAgUERYUCAAAAAQICAQAAAAAAAUFAAAAAAAAEBAAAAAAAAAaGAAAAAAACDQ6CAAAAAAeNzcaAAAAACMqLyMAAAAKGh4eGgoAAAAGCwsGAAAAAAAEBAAAAAAAAA4OAAAAAAAAKyoAAAAAAA0uNw0AAAAAHzInJwAAAAAeNTQlAAAACR4fHx0JAAAABQkKBQAAAAAABAQAAAAAAAALCwAAAAAAABkZAAAAAAAHMDMbAAAAABo2MR0AAAAAKykwJgAAAAkQERMQCQAAAAUJCQUAAAAAAAUFAAAAAAAADw4AAAAAAAMpKAMAAAAADDY0DAAAAAAZLzAbAAAAAx4uJyoDAAALISkpIQsAAAAGDAwGAAAAAAAAAAAAAAAAAAYGAAAAAAAAJCsAAAAAAAUxLgUAAAAAFzk/FwAAAAAtNDQkAAAABBMNBggEAAAAAwQEAwAAAAAACwsAAAAAAAYWFgYAAAAAAw4OAwAAAAAADhEAAAAAAAAPEAAAAAAAADQ1AAAAAAAADg4AAAAAAAAAAAAAAA=="
+}

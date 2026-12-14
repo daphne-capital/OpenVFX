@@ -1,0 +1,15 @@
+{
+  "id": "transition.fade",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/transition/fade.ts": "b93edeb938c7401e2532618e464db79bc3be0a51fd5b9882e1ab5966ea00439f",
+    "shapes/fade.ts": "01ae2382f1f41ff4b84a040a241525b591808ad44e1d1bcc78279c683ee9b11d"
+  },
+  "sheet": "eab4f996b7f6b65cdb758c09909677fb0f75f5092edcb2e5bf89ca34d708b1cd",
+  "at": "2026-12-14T13:32:35.345Z",
+  "history": []
+}

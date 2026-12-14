@@ -1,0 +1,15 @@
+{
+  "id": "liquid.slime-splat",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/slime-splat.ts": "52f3798491489e3480fa2d17d56e4999dc4ef656caf4f7258886e817e1929672",
+    "shapes/slime.ts": "b81b44a766421ea5df1b269265bcc4287280f92613ca14f1ce069a241994b623"
+  },
+  "sheet": "689b169775dc797fd0368238d45505188f9364b90ca373574d08b2eaaf6044f2",
+  "at": "2026-12-14T09:03:11.483Z",
+  "history": []
+}

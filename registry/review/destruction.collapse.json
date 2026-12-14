@@ -1,0 +1,17 @@
+{
+  "id": "destruction.collapse",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/collapse.ts": "c0f16699a348bde1d333c82704c4c8355b0427a97d2173771392285b9ef055cd",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/collapse.ts": "c24b3486b05c2e1fb553ba1748d877a4ee4cbf044b95c81d26622bf6769ee047",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "330fb1171aff8a97c3031bb5b8308731ae4d6e5537a6f2b097f22a546a028d82",
+  "at": "2026-12-14T06:45:07.222Z",
+  "history": []
+}

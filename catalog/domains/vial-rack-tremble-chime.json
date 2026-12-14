@@ -1,0 +1,703 @@
+{
+  "id": "vial-rack-tremble-chime",
+  "title": "Vial Rack Trembling With Chimes",
+  "summary": "An apothecary's shelves and glassware shiver when a door slams, their liquids wobble and the glass gives off tiny chimes while a lamp swings overhead.",
+  "families": [
+    {
+      "id": "door-slam-shiver",
+      "title": "Door Slam Shiver",
+      "summary": "A draught from a slammed door sends the shelves of an apothecary into a short, wild shiver that dies away in stages.",
+      "ideas": [
+        {
+          "id": "shelf-bracket-slam-shiver",
+          "title": "Shelf Bracket Slam Shiver",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles"],
+          "controls": ["shake-amplitude", "dust-fall", "settle-time"],
+          "cue": "A door bangs shut at the back of a herbalist's shop and the wooden shelf bracket beneath the jars jolts sideways. Dust sifts off the top edge and the shelf rocks back and forth before going still."
+        },
+        {
+          "id": "draught-ripple-across-shelves",
+          "title": "Draught Ripple Across Shelves",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "time"],
+          "controls": ["wave-speed", "shelf-count", "damping"],
+          "cue": "A rush of air from a slammed door travels along a row of shelves like a wave under a sheet. Each shelf lifts a little later than the one before it and sinks back in the same order."
+        },
+        {
+          "id": "slam-echo-bottle-hum",
+          "title": "Slam Echo Bottle Hum",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "audio"],
+          "controls": ["echo-count", "hum-pitch"],
+          "cue": "When the door cracks shut, a faint ringing leaves the glass and bends the light around the shelf in rippling rings. The rings repeat two or three times, each one fainter and a little lower than the last."
+        },
+        {
+          "id": "hinge-groan-dust-plume",
+          "title": "Hinge Groan Dust Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["plume-height", "dust-density"],
+          "cue": "The hinge of a heavy oak door groans and a plume of grey powder rises off the sill inside the shop. The plume leans with the draught and thins into the air over a few seconds."
+        },
+        {
+          "id": "ceiling-beam-sway-after-slam",
+          "title": "Ceiling Beam Sway After Slam",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["geometry", "shadows"],
+          "controls": ["sway-arc", "beam-length"],
+          "cue": "The wooden beam above the counter bows with the impact and swings a shadow across the bottles. As it returns, the shadow slides back and forth in shrinking arcs until it lies flat again."
+        },
+        {
+          "id": "door-latch-rattle-sparks",
+          "title": "Door Latch Rattle Sparks",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "latch-speed"],
+          "cue": "The iron latch bounces in its plate and throws tiny sparks of warm brass light into the dark. Each spark hangs for a heartbeat and then drops out of sight."
+        },
+        {
+          "id": "tin-lid-hop-count",
+          "title": "Tin Lid Hop Count",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "time"],
+          "controls": ["hop-height", "hop-count"],
+          "cue": "A row of tin lids on the shelf hops off their jars one after another, each one knocking the next. The number of hops follows the loudness of the slam, then every lid drops back with a soft clack."
+        },
+        {
+          "id": "aftershock-quiet-return",
+          "title": "Aftershock Quiet Return",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "depth"],
+          "controls": ["return-ease", "aftershock-count"],
+          "cue": "After the big shake, the shelves and jars settle back in smaller and smaller shudders over a few seconds. The shop then goes still, and the focus sharpens back onto the handwritten labels."
+        }
+      ]
+    },
+    {
+      "id": "meniscus-wobble",
+      "title": "Meniscus Wobble",
+      "summary": "Liquids in flasks and phials rock, climb their glass and shiver in the light as the room moves.",
+      "ideas": [
+        {
+          "id": "tincture-meniscus-climb",
+          "title": "Tincture Meniscus Climb",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "refraction"],
+          "controls": ["climb-height", "surface-tension"],
+          "cue": "A rust-coloured tincture in a narrow phial rocks, and its surface climbs the glass in a thin curved lip. The lip wobbles back and forth, bending the light beneath it into a bright wavering band."
+        },
+        {
+          "id": "phial-liquid-slosh-loop",
+          "title": "Phial Liquid Slosh Loop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "animation"],
+          "controls": ["slosh-period", "fill-level", "damping"],
+          "cue": "A half-filled glass phial sloshes gently on its base, its liquid rolling from side to side in a steady rhythm. Bubbles that rise from the bottom ride up through each swing and pop at the top."
+        },
+        {
+          "id": "dropper-bulb-ripple-spread",
+          "title": "Dropper Bulb Ripple Spread",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "geometry"],
+          "controls": ["ring-count", "ring-speed"],
+          "cue": "A single drop falls from an amber dropper into a shallow dish and sends out concentric rings across the liquid. The rings reach the rim, bounce back and fade into the glassy surface."
+        },
+        {
+          "id": "flask-spill-lip-wave",
+          "title": "Flask Spill Lip Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "distortion"],
+          "controls": ["lip-height", "wave-length"],
+          "cue": "A flask tips a fraction past its balance, and the liquid flows up toward the mouth in a bright wave. The wave curls over the lip but drops back before any drop escapes."
+        },
+        {
+          "id": "meniscus-mirror-shimmer",
+          "title": "Meniscus Mirror Shimmer",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["reflection", "lighting"],
+          "controls": ["shimmer-rate", "glint-count"],
+          "cue": "The curved top of a standing liquid reflects a thin strip of window light that shimmers as the surface quivers. Each small tremor moves the bright strip up and down the inside of the glass."
+        },
+        {
+          "id": "violet-liquid-density-layers",
+          "title": "Violet Liquid Density Layers",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "color"],
+          "controls": ["layer-count", "blend-depth"],
+          "cue": "A tall flask holds several liquids of different weights, stacked in stripes of violet, green and amber. When the flask trembles, the stripes slide over one another and smear at their borders before settling into clean bands."
+        },
+        {
+          "id": "tilted-bottle-bubble-thread",
+          "title": "Tilted Bottle Bubble Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "trails"],
+          "controls": ["bubble-rate", "thread-length"],
+          "cue": "A bottle tilted in a hand releases a thread of tiny air bubbles that rises up the inside wall in a spiral. The thread breaks and reforms each time the liquid sloshes past the path of the bubbles."
+        },
+        {
+          "id": "copper-kettle-brew-wobble",
+          "title": "Copper Kettle Brew Wobble",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "lighting"],
+          "controls": ["brew-speed", "kettle-tilt"],
+          "cue": "The brew inside a copper kettle rocks on its low flame and throws amber light up the curved walls. Each rock brings a surge of dark liquid over the rim, which slides back down in a slow pour."
+        }
+      ]
+    },
+    {
+      "id": "lamp-swing-shadows",
+      "title": "Lamp Swing Shadows",
+      "summary": "A lantern swinging over the workbench sends light and shadow sweeping across bottles, scales and papers.",
+      "ideas": [
+        {
+          "id": "swinging-lantern-bench-arc",
+          "title": "Swinging Lantern Bench Arc",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["swing-arc", "lamp-brightness"],
+          "cue": "A brass lantern hangs from a hook over the apothecary bench and swings in a wide, slowing arc. Its light sweeps across the bottles and every shadow stretches and shortens with it."
+        },
+        {
+          "id": "scale-pan-counter-swing",
+          "title": "Scale Pan Counter Swing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "shadows"],
+          "controls": ["pan-tilt", "shadow-soften"],
+          "cue": "The brass pan of a balance scale catches the swinging lamp and tips in step with it. The beam of the scale casts a thin line of shadow that rocks across the counter."
+        },
+        {
+          "id": "ceiling-hook-swing-smoke",
+          "title": "Ceiling Hook Swing Smoke",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "lighting"],
+          "controls": ["smoke-drift", "lamp-swing"],
+          "cue": "A thin grey smoke hangs in the room and drifts with the lamp's swing, bending toward the light on each pass. Where the beam crosses the smoke, it lights up as a pale ribbon of haze."
+        },
+        {
+          "id": "paper-label-dapple-swing",
+          "title": "Paper Label Dapple Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["dapple-size", "label-count"],
+          "cue": "Light from the swinging lamp runs across a row of handwritten paper labels, dappling them with gold. Each label catches the light for a moment as the beam passes and then falls back into dim shadow."
+        },
+        {
+          "id": "lamp-glass-soot-flicker",
+          "title": "Lamp Glass Soot Flicker",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["flicker-rate", "soot-count"],
+          "cue": "The lamp's glass chimney flickers in a sudden draught and a few specks of soot drift off its inner wall. The flame straightens again and the specks catch the light as they fall past the lens."
+        },
+        {
+          "id": "mortar-shadow-bowl-sweep",
+          "title": "Mortar Shadow Bowl Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "masking"],
+          "controls": ["bowl-depth", "sweep-speed"],
+          "cue": "The bowl of a stone mortar casts a deep dark ellipse across the counter as the lamp swings past it. On each pass the ellipse stretches toward the edge of the bench and folds back again."
+        },
+        {
+          "id": "pendulum-lamp-dust-motes",
+          "title": "Pendulum Lamp Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "depth"],
+          "controls": ["mote-count", "mote-drift"],
+          "cue": "Dust motes hang in the warm air of the workroom, and the swinging lamp lights them one band at a time. Motes in the lit band glow gold while the rest vanish into the dim corners."
+        },
+        {
+          "id": "lantern-hook-wind-gust-swing",
+          "title": "Lantern Hook Wind Gust Swing",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "fields"],
+          "controls": ["gust-strength", "lamp-stop"],
+          "cue": "A gust through a cracked window sets the lantern hook swinging much wider than before. The swing slowly eases until the lamp hangs still and the shadows lie flat on the bench."
+        }
+      ]
+    },
+    {
+      "id": "glass-chime-tones",
+      "title": "Glass Chime Tones",
+      "summary": "Tiny glass stoppers, bells and phials ring with pale rings and clear notes when they are touched or jostled.",
+      "ideas": [
+        {
+          "id": "phial-rim-chime-ring",
+          "title": "Phial Rim Chime Ring",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["audio", "geometry"],
+          "controls": ["ring-size", "tone-count"],
+          "cue": "A tap on the rim of a small glass phial sends a pale ring of light outward across the glass. Each ring carries a clear note that fades as the ring grows and vanishes at the base."
+        },
+        {
+          "id": "stopper-kiss-clink-sparkle",
+          "title": "Stopper Kiss Clink Sparkle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "audio"],
+          "controls": ["clink-volume", "sparkle-count"],
+          "cue": "A glass stopper touches the neck of another flask and gives off a quick high clink. Tiny sparks of white light scatter from the contact point and drop away in a fan."
+        },
+        {
+          "id": "bell-jar-hum-resonance",
+          "title": "Bell Jar Hum Resonance",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "displacement"],
+          "controls": ["hum-pitch", "glass-shimmer"],
+          "cue": "A bell jar sitting on a shelf starts to hum when the floor below it trembles. The glass shimmers with a faint wave of distortion that climbs from the base to the knob and back."
+        },
+        {
+          "id": "dropper-glass-tingle-notes",
+          "title": "Dropper Glass Tingle Notes",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["audio", "particles"],
+          "controls": ["note-count", "tingle-spread"],
+          "cue": "Each drip from a glass dropper rings out a tiny note and throws off a small ring of silver specks. The notes climb as the drips quicken and fall back into silence when the bottle empties."
+        },
+        {
+          "id": "bead-curtain-chime-cascade",
+          "title": "Bead Curtain Chime Cascade",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["audio", "motion"],
+          "controls": ["bead-count", "cascade-speed"],
+          "cue": "A curtain of glass beads hanging over a doorway trembles and passes a run of clear notes from bead to bead. Each bead flashes briefly as it strikes its neighbour and the run dies out at the floor."
+        },
+        {
+          "id": "ampoule-snap-glint",
+          "title": "Ampoule Snap Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "lighting"],
+          "controls": ["snap-length", "glint-size"],
+          "cue": "A thin glass ampoule snaps at its narrow neck with a crisp tick and a bright white glint. A thread of light runs along the break and then fades as the two halves settle."
+        },
+        {
+          "id": "tuning-glass-harmonic-line",
+          "title": "Tuning Glass Harmonic Line",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "trails"],
+          "controls": ["line-length", "pitch-steps"],
+          "cue": "A row of tuned glass phials rings in turn when a finger runs along them, each giving a rising note. A bright line of light follows the finger and lingers over the row as the notes fade."
+        },
+        {
+          "id": "pewter-cup-spoon-tinkle",
+          "title": "Pewter Cup Spoon Tinkle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "particles"],
+          "controls": ["tinkle-count", "spoon-weight"],
+          "cue": "A pewter spoon knocks against a tin cup on a counter and the cup gives off a few light tinkles. Small glints of metal leap from the spot where the spoon struck and drop back onto the wood."
+        }
+      ]
+    },
+    {
+      "id": "cork-and-stopper-ritual",
+      "title": "Cork and Stopper Ritual",
+      "summary": "The small rites of sealing a flask, pressing a cork and pressing a wax stamp, each ending in a faint glow.",
+      "ideas": [
+        {
+          "id": "cork-press-sealing-spark",
+          "title": "Cork Press Sealing Spark",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "animation"],
+          "controls": ["press-depth", "spark-count"],
+          "cue": "A wooden cork is pressed into a flask neck and a thin spark of gold light runs around the seam. The seal closes with a small puff of pale vapour that rises and drifts away."
+        },
+        {
+          "id": "wax-drip-seal-stamp",
+          "title": "Wax Drip Seal Stamp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "decals"],
+          "controls": ["wax-spread", "stamp-depth"],
+          "cue": "Red wax drips from a candle onto a cork and spreads into a round disc. A brass stamp presses into the warm wax and leaves a sigil that glows faintly before it cools."
+        },
+        {
+          "id": "ribbon-tie-bottle-ritual",
+          "title": "Ribbon Tie Bottle Ritual",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["ribbon-length", "knot-count"],
+          "cue": "The neck of a bottle is wrapped in a thread of silver ribbon that ties itself in a neat knot. Each knot gives a small flash of light that runs along the thread like a fuse and goes out."
+        },
+        {
+          "id": "mortar-pestle-grind-glow",
+          "title": "Mortar Pestle Grind Glow",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["grind-speed", "glow-tint"],
+          "cue": "A pestle circles in a mortar of dried herbs and each turn gives off a faint green glow from the powder. The dust lifts in a soft haze that catches the light and falls back into the bowl."
+        },
+        {
+          "id": "stopper-wiping-cloth-trail",
+          "title": "Stopper Wiping Cloth Trail",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "fields"],
+          "controls": ["cloth-length", "trail-fade"],
+          "cue": "A cloth wipes the dust off a glass stopper and leaves a faint trail of cleaner glass behind it. The trail shimmers for a moment and then merges back into the rest of the surface."
+        },
+        {
+          "id": "uncorking-breath-steam",
+          "title": "Uncorking Breath Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["volumes", "fluids"],
+          "controls": ["steam-volume", "release-speed"],
+          "cue": "The cork of a warm flask eases out and a short breath of pale steam puffs from the neck. The steam curls upward and unwinds into the air over the bench."
+        },
+        {
+          "id": "seal-crack-light-leak",
+          "title": "Seal Crack Light Leak",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "fracture"],
+          "controls": ["crack-length", "leak-brightness"],
+          "cue": "A hairline crack opens in a wax seal and a thin line of light leaks through it. The line widens slowly and then dims back as the crack is pressed closed."
+        },
+        {
+          "id": "labelled-jar-inscription-glow",
+          "title": "Labelled Jar Inscription Glow",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["typography", "lighting"],
+          "controls": ["glow-rate", "letter-count"],
+          "cue": "The painted name on a jar lid begins to glow one letter at a time, starting at the top. Each letter brightens in turn and fades back, so the whole name pulses like a slow heartbeat."
+        }
+      ]
+    },
+    {
+      "id": "apothecary-night-visitors",
+      "title": "Apothecary Night Visitors",
+      "summary": "Small creatures and familiars that nose around the shelves and set off the tremble, rattle and chime.",
+      "ideas": [
+        {
+          "id": "shelf-cat-paw-jostle",
+          "title": "Shelf Cat Paw Jostle",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "displacement"],
+          "controls": ["paw-reach", "jostle-count"],
+          "cue": "A grey cat reaches a paw along a shelf and nudges one vial, which knocks the vial into its neighbour. The vials ring faintly as the cat drops to the floor and walks off with its tail up."
+        },
+        {
+          "id": "dormouse-cellar-run",
+          "title": "Dormouse Cellar Run",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "sprites"],
+          "controls": ["run-speed", "trail-length"],
+          "cue": "A dormouse darts along the bottom shelf and sets off a thin trail of dust that hangs in its path. The trail glimmers in the lamplight and fades behind the little animal as it ducks into a crack."
+        },
+        {
+          "id": "toad-under-counter-blink",
+          "title": "Toad Under Counter Blink",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["blink-rate", "toad-glow"],
+          "cue": "A toad crouches under the counter and blinks its golden eyes in slow turns. Each blink gives a short pulse of warm light that spreads across the floorboards and then recedes."
+        },
+        {
+          "id": "rafter-bat-flutter-drop",
+          "title": "Rafter Bat Flutter Drop",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "shadows"],
+          "controls": ["wing-span", "flutter-count"],
+          "cue": "A bat drops from a rafter and flutters down past the lamp, its shadow sweeping across the jars. The shadow scatters and folds away as the bat swoops out through the open window."
+        },
+        {
+          "id": "moth-lantern-orbit-trails",
+          "title": "Moth Lantern Orbit Trails",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["moth-count", "orbit-radius"],
+          "cue": "Moths circle the swinging lantern in loose orbits and leave faint streaks of light as they turn. The streaks fade over the bench, and the moths scatter whenever the lamp swings too hard."
+        },
+        {
+          "id": "glass-furred-familiar-tail",
+          "title": "Glass Furred Familiar Tail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["tail-length", "sweep-width"],
+          "cue": "A small glass-furred familiar sweeps its tail across a shelf and the tail trails a line of pale blue light. Where the tail brushes a phial, the phial gives a single soft note and the light lingers on the glass."
+        },
+        {
+          "id": "rat-rattle-tin-lid-spin",
+          "title": "Rat Rattle Tin Lid Spin",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["audio", "motion"],
+          "controls": ["rattle-count", "tin-volume"],
+          "cue": "A rat rattles a tin lid as it runs past the bottles and the lid spins on the floor in a short clatter. The clatter echoes off the glass and fades as the rat vanishes into the wall."
+        },
+        {
+          "id": "owl-scale-perch-settle",
+          "title": "Owl Scale Perch Settle",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["geometry", "animation"],
+          "controls": ["perch-tilt", "settle-time"],
+          "cue": "An owl lands on the brass arm of a scale and the arm dips under its weight, tipping the pan beside it. The owl shuffles to balance and the pan rocks slowly back to level."
+        }
+      ]
+    },
+    {
+      "id": "shelf-quake-and-dust",
+      "title": "Shelf Quake and Dust",
+      "summary": "A stronger tremor brings dust, cracks and falling jars, where the chiming turns into a crash.",
+      "ideas": [
+        {
+          "id": "jar-toppling-chain-fall",
+          "title": "Jar Toppling Chain Fall",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "particles"],
+          "controls": ["fall-count", "bounce-height"],
+          "cue": "A jar at the end of a shelf tips off the edge and knocks the next jar over in a chain. Each jar bursts into a small puff of powder as it lands, and the line of falling glass clatters down the wall."
+        },
+        {
+          "id": "ceiling-plaster-dust-cascade",
+          "title": "Ceiling Plaster Dust Cascade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-density", "fall-speed"],
+          "cue": "A crack runs across the plaster ceiling and a thick curtain of pale dust falls over the counter. The curtain drifts with the air and thins into a slow haze that hangs over the shelves."
+        },
+        {
+          "id": "shelf-crack-spreading-line",
+          "title": "Shelf Crack Spreading Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-speed", "glow-depth"],
+          "cue": "A hairline crack races along a wooden shelf and a thin orange light shows through the split. The crack reaches the end of the board and stops, leaving the glow to fade into the grain."
+        },
+        {
+          "id": "spilled-powder-slide-ridge",
+          "title": "Spilled Powder Slide Ridge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fields", "particles"],
+          "controls": ["slide-length", "ridge-height"],
+          "cue": "A tipped tin of powder slides across the counter and piles into a small grey ridge at the edge. The ridge trembles as more powder trickles down its face and then slumps into a flat heap."
+        },
+        {
+          "id": "quake-vial-burst-ring",
+          "title": "Quake Vial Burst Ring",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shard-count", "ring-speed"],
+          "cue": "A single vial bursts from the force of the tremor and throws out a ring of glass shards and coloured spray. The ring spreads across the floor and each shard glints once before it lands."
+        },
+        {
+          "id": "cupboard-door-rattle-swing",
+          "title": "Cupboard Door Rattle Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows"],
+          "controls": ["door-swing", "rattle-count"],
+          "cue": "A small cupboard door on the wall swings open and rattles back and forth on its hinge. A row of bottles inside shifts forward and their shadows jump across the wall."
+        },
+        {
+          "id": "wall-cabinet-root-drawer-slip",
+          "title": "Wall Cabinet Root Drawer Slip",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "depth"],
+          "controls": ["slip-distance", "drawer-count"],
+          "cue": "A drawer of dried roots slides halfway out of a wall cabinet and hangs there, trembling. Its contents rattle against the wood, then the drawer slides back home with a soft click."
+        },
+        {
+          "id": "counter-shake-blur-wave",
+          "title": "Counter Shake Blur Wave",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["camera", "depth"],
+          "controls": ["blur-strength", "shake-length"],
+          "cue": "The whole counter shudders in a brief wave of motion blur and the view wobbles from side to side. The image steadies within a few frames while the falling dust keeps drifting through the blur."
+        }
+      ]
+    },
+    {
+      "id": "quiet-settle-after-tremor",
+      "title": "Quiet Settle After Tremor",
+      "summary": "Slow, calm moods after the shaking stops: liquids resting, dust in the light and the lamp at rest.",
+      "ideas": [
+        {
+          "id": "liquid-level-regains-rest",
+          "title": "Liquid Level Regains Rest",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "time"],
+          "controls": ["settle-time", "surface-calm"],
+          "cue": "A phial that was sloshing wide begins to slow, and its liquid levels off into a still surface. The curve at the edge of the liquid flattens over several seconds until the glass is clear."
+        },
+        {
+          "id": "drifting-dust-after-tremor",
+          "title": "Drifting Dust After Tremor",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["mote-count", "drift-speed"],
+          "cue": "The last of the fallen dust hangs in a shaft of late sunlight and drifts slowly across the shelves. Each mote glints as it passes through the beam before settling on the wood."
+        },
+        {
+          "id": "shelf-breath-slow-creak",
+          "title": "Shelf Breath Slow Creak",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "geometry"],
+          "controls": ["creak-rate", "creak-depth"],
+          "cue": "A wooden shelf gives a slow creak every few breaths as it eases back into place. Each creak sends a faint warm ripple through the nearby bottles that fades before the next one."
+        },
+        {
+          "id": "stilled-pendulum-lamp-rest",
+          "title": "Stilled Pendulum Lamp Rest",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "shadows"],
+          "controls": ["rest-ease", "shadow-length"],
+          "cue": "The lantern that swung wildly slows to a stop above the bench. Its light goes from wide sweeping bands to a steady warm pool, and the shadows shorten into the corners."
+        },
+        {
+          "id": "cracked-seal-quiet-glow",
+          "title": "Cracked Seal Quiet Glow",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["glow-tint", "glow-life"],
+          "cue": "A cracked wax seal on a dark bottle keeps a faint amber glow after the tremor. The glow holds at one level for a long time and then slowly fades to the colour of the wax."
+        },
+        {
+          "id": "tin-lid-resettle-clack",
+          "title": "Tin Lid Resettle Clack",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "audio"],
+          "controls": ["lid-drop", "clack-volume"],
+          "cue": "A tin lid that jumped off its jar drops back on with one small clack and rocks twice before lying flat. The sound echoes softly across the shelves and then is gone."
+        },
+        {
+          "id": "candle-flame-calm-return",
+          "title": "Candle Flame Calm Return",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["flame-steady", "flicker-decay"],
+          "cue": "A candle flame that jumped and leaned during the shake straightens and grows steady again. Its light settles from a flicker into a warm, even glow across the table."
+        },
+        {
+          "id": "broom-sweep-powder-clear",
+          "title": "Broom Sweep Powder Clear",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "motion"],
+          "controls": ["sweep-length", "dust-lift"],
+          "cue": "A broom sweeps the fallen powder into a low drift and lifts it into the light for a moment. The powder settles into a neat heap by the door and the floor is clear."
+        }
+      ]
+    }
+  ]
+}

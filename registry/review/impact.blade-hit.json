@@ -1,0 +1,16 @@
+{
+  "id": "impact.blade-hit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/blade-hit.ts": "9c1e50fbe8e1f0668b6d5df6452ecef96310c0bd24951589f2f30d457826aa71",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/blade-cut.ts": "67e174b48be8ede53b4b8e6cbcb9ca6506165d019aa4da9d31cf8bacb5720233"
+  },
+  "sheet": "86cd58c9bf4ebcbf35cf9e65b852d3d1199bfd2edbb19e7d82b55a55c51fc2c4",
+  "at": "2026-12-14T07:34:58.174Z",
+  "history": []
+}

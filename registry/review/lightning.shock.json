@@ -1,0 +1,16 @@
+{
+  "id": "lightning.shock",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/shock.ts": "69773ce8e0100639a8acd595ddf5c8dcd66e6df031ad406b5340deb8154bc003",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/shock.ts": "a5842138e70727b65fafad8bab070625875c0c354facb384c2ed24dcb9421f4b"
+  },
+  "sheet": "1efadf2f5738b9f1b46229d9d07d877c1b4b3a818517fc67d228af0584d2b0d4",
+  "at": "2026-12-14T08:44:42.547Z",
+  "history": []
+}

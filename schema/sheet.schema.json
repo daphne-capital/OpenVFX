@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvfx.ai/schema/sheet.schema.json",
+  "title": "OpenVFX sprite sheet",
+  "description": "What tools/bake.mjs writes next to the PNG pages of one baked effect: framing, pivot, timing, sections, events and how to blend. See docs/SPRITE-SHEETS.md.",
+  "type": "object",
+  "required": ["format", "version", "generator", "effect", "look", "play", "bakeable"],
+  "anyOf": [
+    { "properties": { "bakeable": { "const": false } }, "required": ["reason", "events", "notes"] },
+    {
+      "properties": { "bakeable": { "const": true } },
+      "required": ["fps", "stepped", "frameCount", "length", "cell", "padding", "columns", "rows", "pivot", "pixelsPerUnit", "unitsPerCell", "framing", "recommended", "images", "sections", "frames", "events", "omitted", "notes"]
+    }
+  ],
+  "properties": {
+    "format": { "const": "openvfx-sheet" },
+    "version": { "const": 1 },
+    "generator": { "type": "string" },
+    "effect": {
+      "type": "object",
+      "required": ["id", "title", "category", "timing", "duration", "release", "attack", "extent", "center"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^([a-z]+\\.[a-z0-9]+(-[a-z0-9]+)*|[A-Za-z0-9_-]+)$", "description": "The effect's id, or for a combo (category \"combo\") the combo's name." },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "timing": { "enum": ["once", "loop", "sustained", "reactive", "transition"] },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "release": { "type": ["number", "null"], "minimum": 0 },
+        "attack": { "type": ["number", "null"], "minimum": 0 },
+        "extent": { "type": "number", "exclusiveMinimum": 0 },
+        "center": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/vec2" }] }
+      }
+    },
+    "look": {
+      "type": "object",
+      "required": ["theme", "element", "backdrop"],
+      "additionalProperties": false,
+      "properties": {
+        "theme": { "type": "string" },
+        "element": { "type": ["string", "null"] },
+        "backdrop": { "enum": ["dark", "light"] }
+      }
+    },
+    "play": {
+      "type": "object",
+      "required": ["seed", "intensity", "params", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "seed": { "type": "number" },
+        "intensity": { "type": "number", "minimum": 0.25, "maximum": 3 },
+        "params": { "type": "object", "additionalProperties": { "type": "number" } },
+        "text": { "type": "string" },
+        "unit": { "type": "number", "exclusiveMinimum": 0, "description": "Present when the style has a floor: the game's units per effect unit the sheet was baked for (tools/bake.mjs --unit, VfxOptions.unit), which places the floor, given in the game's units, as far below the effect as in that game." }
+      }
+    },
+    "blend": {
+      "enum": ["normal", "add", "multiply", "screen"],
+      "description": "Present when the style sets a blend for the whole effect (Styling.blend). It is already in the images: with \"add\" every pixel of the premultiplied image has alpha 0, so its blend (ONE, ONE_MINUS_SRC_ALPHA) adds it to the game, and the split image's \"add\" page holds all of it; with \"normal\" nothing is added light. \"multiply\" and \"screen\" sheets have an image of their own, images.multiply or images.screen, exact over any picture with the blend factors it records. A multiply or screen blend on one part only cannot be held by one image: tools/bake.mjs refuses it and says why."
+    },
+    "combo": {
+      "type": "object",
+      "description": "Present when the sheet is a combo (tools/bake.mjs --combo): the combo as given (steps, chain, style), its name, and when each of its effects starts, in the sheet's time, with the intensity and parameters it plays with.",
+      "required": ["name", "steps", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "chain": { "type": "boolean" },
+        "style": { "$ref": "#/$defs/style" },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["effect"] } },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["effect", "start", "duration", "intensity", "params"],
+            "additionalProperties": false,
+            "properties": {
+              "effect": { "type": "string" },
+              "start": { "type": "number", "minimum": 0 },
+              "duration": { "type": "number", "exclusiveMinimum": 0 },
+              "intensity": { "type": "number" },
+              "params": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          }
+        }
+      }
+    },
+    "style": {
+      "$ref": "#/$defs/style",
+      "description": "Present when the sheet was baked restyled (tools/bake.mjs --style, --variant): the style exactly as given, which a game passing it to play() sees too. Its intensity and params, with those of its variants and the command line's, are already in `play`. Every time in the sheet is game time: with a speed, the effect's own times divided by it."
+    },
+    "bakeable": { "type": "boolean" },
+    "reason": { "type": "string", "minLength": 1, "description": "Why the effect is not bakeable as a sprite. Present only when bakeable is false." },
+    "fps": { "type": "number", "exclusiveMinimum": 0, "description": "Frames per second the frames were sampled at. Per-frame durations are authoritative." },
+    "stepped": { "type": "boolean", "description": "The theme holds each drawing for 1/fps (toon, pixel): frames are its own drawings, none repeated." },
+    "frameCount": { "type": "integer", "minimum": 1 },
+    "length": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds from the first frame's start to the last frame's end." },
+    "stopAt": { "type": "number", "minimum": 0, "description": "Cyclic effects: the sheet time at which stop() was called (start of the outro)." },
+    "loop": {
+      "type": "object",
+      "required": ["period", "resampled", "periodic", "plan"],
+      "additionalProperties": false,
+      "properties": {
+        "period": { "type": "number", "exclusiveMinimum": 0 },
+        "resampled": { "type": "boolean", "description": "The period is not a whole number of frames at fps; the loop frames are period / count long each." },
+        "periodic": { "type": "boolean", "description": "False when something in the effect (a simulation, travel) cannot repeat exactly: the loop then has a seam." },
+        "plan": { "type": "array", "items": { "type": "string" } },
+        "repeats": { "type": "number", "exclusiveMinimum": 0, "description": "Only when the loop repeats inside itself: the length in seconds of its identical runs. Every layer drawn repeats that soon in the player's seamless mode, where each particle stream repeats with its longest life." }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } }
+    },
+    "padding": { "type": "integer", "minimum": 0, "description": "Transparent pixels between cells and around each page's edge." },
+    "columns": { "type": "integer", "minimum": 1 },
+    "rows": { "type": "integer", "minimum": 1 },
+    "pivot": {
+      "type": "object",
+      "required": ["x", "y", "u", "v"],
+      "additionalProperties": false,
+      "description": "Where the effect's origin (the point play() puts at x, y) sits inside every cell: pixels from the cell's top left, y down, and the same as 0..1 fractions of the cell.",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "u": { "type": "number", "minimum": 0, "maximum": 1 },
+        "v": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "pixelsPerUnit": { "type": "number", "exclusiveMinimum": 0, "description": "Cell pixels per effect unit (the unit play() is placed in; a style's scale is already drawn into the cells). A game drawing one unit as N pixels scales the sprite by N / pixelsPerUnit." },
+    "unitsPerCell": { "type": "number", "exclusiveMinimum": 0 },
+    "framing": {
+      "type": "object",
+      "required": ["extent", "center", "margin"],
+      "additionalProperties": false,
+      "properties": {
+        "extent": { "type": "number", "exclusiveMinimum": 0 },
+        "center": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/vec2" }] },
+        "margin": { "type": "number", "minimum": 0 },
+        "styled": {
+          "type": "object",
+          "description": "Restyled sheets: the declared square as the style draws it (scaled, stretched, mirrored), in units around the pivot. The cell holds the larger half-size plus the margin.",
+          "required": ["center", "half"],
+          "additionalProperties": false,
+          "properties": {
+            "center": { "$ref": "#/$defs/vec2" },
+            "half": { "$ref": "#/$defs/vec2" }
+          }
+        }
+      }
+    },
+    "recommended": { "enum": ["premultiplied", "straight", "split", "multiply", "screen"] },
+    "images": {
+      "type": "object",
+      "required": ["premultiplied", "straight", "split"],
+      "additionalProperties": false,
+      "properties": {
+        "premultiplied": { "$ref": "#/$defs/image" },
+        "straight": { "$ref": "#/$defs/image" },
+        "multiply": { "$ref": "#/$defs/opaque", "description": "Multiply sheets: the factor the effect multiplies the picture under it by (white is no change), drawn with (DST_COLOR, ZERO)." },
+        "screen": { "$ref": "#/$defs/opaque", "description": "Screen sheets: the colour the effect screens onto the picture under it (black is no change), drawn with (ONE, ONE_MINUS_SRC_COLOR)." },
+        "split": {
+          "type": "object",
+          "required": ["alpha", "exact", "normal", "add", "import"],
+          "additionalProperties": false,
+          "properties": {
+            "alpha": { "const": "straight" },
+            "exact": { "type": "boolean" },
+            "normal": { "$ref": "#/$defs/layer" },
+            "add": { "$ref": "#/$defs/layer" },
+            "import": { "type": "string" }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "once": { "$ref": "#/$defs/section" },
+        "intro": { "$ref": "#/$defs/section" },
+        "loop": { "$ref": "#/$defs/section" },
+        "outro": { "$ref": "#/$defs/section" }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "page", "x", "y", "section", "t", "start", "duration", "grid"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^([a-z]+\\.[a-z0-9-]+|[A-Za-z0-9_-]+)/[0-9]{4,}$", "description": "The effect id (or the combo name) and the frame number: the frame name in every atlas." },
+          "page": { "type": "integer", "minimum": 0 },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 },
+          "section": { "enum": ["once", "intro", "loop", "outro"] },
+          "t": { "type": "number", "description": "The effect age this frame shows, in seconds." },
+          "start": { "type": "number", "minimum": 0, "description": "Sheet time the frame appears, in seconds." },
+          "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds the frame stays on screen." },
+          "grid": { "type": "boolean", "description": "The frame sits on the theme's own frame steps (false only for a resampled loop and what follows it)." },
+          "held": { "type": "integer", "minimum": 2, "description": "This many identical frames were merged into this one." }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "time"],
+        "properties": {
+          "type": { "enum": ["sound", "sound-stop", "feel", "signal"] },
+          "time": { "type": "number", "minimum": 0 },
+          "frame": { "type": "integer", "minimum": 0 },
+          "section": { "enum": ["once", "intro", "loop", "outro"] },
+          "name": { "type": "string" },
+          "pitch": { "type": "number" },
+          "volume": { "type": "number" },
+          "loop": { "type": "boolean" },
+          "shake": { "type": "number" },
+          "hitstop": { "type": "number" },
+          "zoom": { "type": "number" },
+          "asset": {
+            "type": "object",
+            "description": "Sound events whose sound the style swapped for the game's own audio (Styling.sounds, { \"url\": ... }): that URL. The event's volume already includes the asset's.",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": { "url": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    },
+    "omitted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "when", "at", "duration", "why"],
+        "properties": {
+          "kind": { "enum": ["screen", "warp", "light"] },
+          "when": { "enum": ["start", "stop"] },
+          "at": { "type": "number" },
+          "duration": { "type": "number" },
+          "effect": { "type": "string", "description": "Combos: the effect of the combo it belongs to." },
+          "gain": { "type": "number", "minimum": 0, "description": "Lights of restyled sheets: what the style multiplies the light's brightness by (its light, its opacity and the part's opacity)." },
+          "opacity": { "type": "number", "minimum": 0, "description": "Screen layers of restyled sheets: what the style multiplies the layer's strength by (its opacity, the part's opacity and, for a flash, its flash)." },
+          "why": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "vec2": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "style": {
+      "type": "object",
+      "description": "Styling (core/types.ts) as a sheet can show it, with `theme` as a theme id. Left out, each refused by tools/bake.mjs with the reason: `delay` (a sheet starts on its first frame), `clip` (an area in the game's coordinates), a \"multiply\" or \"screen\" blend, pictures of the game's own, sound callbacks and audio buffers, and the play options (follow, onEnd, onSignal and the rest). A picture of the game's own is a PNG file: {\"file\": ...} in place of {\"image\": ...}. Theme ids, variant names, sound names, particle kinds and marks are checked by tools/bake.mjs against the core's lists. Numbers out of the player's ranges are held to them, as the player holds them, and noted.",
+      "additionalProperties": false,
+      "properties": {
+        "colors": { "$ref": "#/$defs/colors" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "stretch": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "intensity": { "type": "number", "exclusiveMinimum": 0 },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "opacity": { "type": "number", "minimum": 0 },
+        "glow": { "type": "number", "minimum": 0 },
+        "density": { "type": "number", "minimum": 0 },
+        "volume": { "type": "number", "minimum": 0 },
+        "pitch": { "type": "number", "exclusiveMinimum": 0 },
+        "sounds": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              { "type": "string" },
+              { "const": false },
+              {
+                "type": "object",
+                "description": "The game's own audio by URL (SoundAsset): the sheet's sound events carry the URL.",
+                "required": ["url"],
+                "additionalProperties": false,
+                "properties": { "url": { "type": "string", "minLength": 1 }, "volume": { "type": "number", "minimum": 0 } }
+              }
+            ]
+          }
+        },
+        "shake": { "type": "number", "minimum": 0 },
+        "light": { "type": "number", "minimum": 0 },
+        "mirror": { "anyOf": [{ "type": "boolean" }, { "const": "x" }], "description": "true turns the effect over across its forward axis, \"x\" left to right." },
+        "shapes": { "type": "object", "additionalProperties": { "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/picture" }] } },
+        "lift": { "type": "number" },
+        "jitter": { "type": "number", "minimum": 0 },
+        "parts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/part" } },
+        "params": { "type": "object", "additionalProperties": { "type": "number" } },
+        "variant": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          ],
+          "description": "One of the effect's own restyles (EffectDef.variants), or several laid in order (each later one over the earlier), all under the rest of this style."
+        },
+        "theme": { "type": "string", "minLength": 1, "description": "The id of the theme whose art the play draws in (neon, toon, pixel)." },
+        "hue": { "type": "number" },
+        "saturation": { "type": "number", "minimum": 0 },
+        "brightness": { "type": "number", "minimum": 0 },
+        "backdrop": { "enum": ["dark", "light"] },
+        "edge": { "type": "number" },
+        "outline": { "type": "number" },
+        "pixel": { "type": "number" },
+        "fps": { "type": "number", "description": "The drawing's own frame rate, in drawings per second of the effect's time (0: smooth). The sheet's frame rate follows it." },
+        "chunk": { "type": "number" },
+        "solid": { "type": "number" },
+        "font": { "type": "object", "additionalProperties": false, "properties": { "family": { "type": "string" }, "weight": { "type": "number" }, "outline": { "type": "number" } } },
+        "particleSize": { "type": "number", "exclusiveMinimum": 0 },
+        "gravity": { "type": "number" },
+        "wind": { "type": "number" },
+        "spin": { "type": "number" },
+        "order": { "type": "number", "description": "Draw order among effects. A sheet holds one effect, so it is not in the pixels: draw the sprite in that order yourself." },
+        "zoom": { "type": "number", "minimum": 0 },
+        "hitstop": { "type": "number", "minimum": 0 },
+        "flash": { "type": "number", "minimum": 0 },
+        "reduced": { "type": "boolean" },
+        "blend": { "enum": ["normal", "add", "multiply", "screen"], "description": "How the whole effect is laid over the game; the sheet records it as its top-level `blend`." },
+        "vary": {
+          "anyOf": [
+            { "type": "number" },
+            {
+              "type": "object",
+              "required": ["seed"],
+              "additionalProperties": false,
+              "properties": { "seed": { "type": "number" }, "amount": { "type": "number", "minimum": 0, "maximum": 1 } }
+            }
+          ],
+          "description": "A take on the effect by number (Styling.vary): every parameter moved inside its range, the same way for the same number. play.params holds the results."
+        },
+        "floor": {
+          "type": "object",
+          "description": "A floor falling particles bounce on, `y` in the game's units (negative is below the effect). Needs tools/bake.mjs --unit.",
+          "required": ["y"],
+          "additionalProperties": false,
+          "properties": {
+            "y": { "type": "number" },
+            "bounce": { "type": "number", "minimum": 0, "maximum": 1 },
+            "friction": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "off": { "type": "boolean" },
+        "colors": { "$ref": "#/$defs/colors" },
+        "size": { "type": "number", "minimum": 0 },
+        "opacity": { "type": "number", "minimum": 0 },
+        "glow": { "type": "number", "minimum": 0 },
+        "density": { "type": "number", "minimum": 0 },
+        "hue": { "type": "number" },
+        "saturation": { "type": "number", "minimum": 0 },
+        "brightness": { "type": "number", "minimum": 0 },
+        "delay": { "type": "number", "description": "Seconds of the effect's time the part starts later (negative: earlier)." },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "offset": { "$ref": "#/$defs/vec2", "description": "[along, across] the effect, in its own units." },
+        "rotation": { "type": "number", "description": "Radians." },
+        "stretch": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "sprite": { "anyOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/picture" }], "description": "A built-in mark, or a picture of the game's own, every particle of the part is drawn as." },
+        "blend": { "enum": ["normal", "add"] }
+      }
+    },
+    "color": {
+      "anyOf": [
+        { "type": "string", "pattern": "^\\s*#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\s*$" },
+        { "type": "string", "pattern": "^\\s*rgba?\\(.*\\)\\s*$" },
+        { "type": "integer", "minimum": 0, "maximum": 16777215 }
+      ]
+    },
+    "colors": {
+      "anyOf": [
+        { "$ref": "#/$defs/color" },
+        { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/color" } },
+        {
+          "type": "array",
+          "minItems": 1,
+          "description": "Colour stops: exact colours over each particle's or layer's life, `at` 0 at its start and 1 at its end.",
+          "items": {
+            "type": "object",
+            "required": ["at", "color"],
+            "additionalProperties": false,
+            "properties": { "at": { "type": "number", "minimum": 0, "maximum": 1 }, "color": { "$ref": "#/$defs/color" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "core": { "$ref": "#/$defs/color" }, "primary": { "$ref": "#/$defs/color" }, "secondary": { "$ref": "#/$defs/color" },
+            "accent": { "$ref": "#/$defs/color" }, "dark": { "$ref": "#/$defs/color" }, "light": { "$ref": "#/$defs/color" },
+            "good": { "$ref": "#/$defs/color" }, "bad": { "$ref": "#/$defs/color" }, "gold": { "$ref": "#/$defs/color" },
+            "ink": { "$ref": "#/$defs/color" }
+          }
+        }
+      ]
+    },
+    "blend": {
+      "type": "object",
+      "required": ["src", "dst"],
+      "additionalProperties": false,
+      "properties": {
+        "src": { "enum": ["ONE", "SRC_ALPHA", "DST_COLOR"] },
+        "dst": { "enum": ["ONE", "ONE_MINUS_SRC_ALPHA", "ZERO", "ONE_MINUS_SRC_COLOR"] }
+      }
+    },
+    "picture": {
+      "type": "object",
+      "description": "A picture of the game's own (Picture in core/options.ts) as a PNG file, 8-bit RGB or RGBA, up to 1024 px each way.",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "region": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } },
+        "aspect": { "type": "number", "exclusiveMinimum": 0 },
+        "tint": { "type": "boolean" },
+        "upright": { "type": "boolean" }
+      }
+    },
+    "opaque": {
+      "type": "object",
+      "required": ["pages", "alpha", "exact", "blend", "import"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } },
+        "alpha": { "const": "opaque" },
+        "exact": { "const": true },
+        "blend": { "$ref": "#/$defs/blend" },
+        "import": { "type": "string" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["image", "atlas", "width", "height", "bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "image": { "type": "string", "pattern": "^[^/\\\\:]+\\.png$" },
+        "atlas": { "type": "string", "pattern": "^[^/\\\\:]+\\.atlas\\.json$" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": ["pages", "blend"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } },
+        "blend": { "$ref": "#/$defs/blend" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["pages", "alpha", "exact", "blend", "import"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } },
+        "alpha": { "enum": ["premultiplied", "straight"] },
+        "exact": { "type": "boolean" },
+        "blend": { "$ref": "#/$defs/blend" },
+        "import": { "type": "string" },
+        "error": {
+          "type": "object",
+          "description": "Straight only: worst-frame difference from the exact composite over the gallery's dark, mid and light backgrounds, in 0..255 levels.",
+          "required": ["dark", "mid", "light"],
+          "additionalProperties": { "$ref": "#/$defs/error" }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["mad", "max", "p99"],
+      "additionalProperties": false,
+      "properties": { "mad": { "type": "number", "minimum": 0 }, "max": { "type": "number", "minimum": 0 }, "p99": { "type": "number", "minimum": 0 } }
+    },
+    "section": {
+      "type": "object",
+      "required": ["from", "count", "start", "duration", "repeat"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "integer", "minimum": 0 },
+        "count": { "type": "integer", "minimum": 1 },
+        "start": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "repeat": { "type": "boolean" }
+      }
+    }
+  }
+}

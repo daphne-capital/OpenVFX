@@ -1,0 +1,15 @@
+{
+  "id": "ice.frost-breath",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/frost-breath.ts": "bae3d9673c6c60ba3242a751c3ffae65571c08357aee5b530749482b1250f3fa",
+    "shapes/frost-breath.ts": "34843aa775de42515a6aa83686a5af3d9eed127f67652b3dd2fc19330b761358"
+  },
+  "sheet": "d0995b9d035e3b25a0a48c91020c825678eb367bf0c0af3851c4e71bdc50f4ce",
+  "at": "2026-12-14T14:45:12.456Z",
+  "history": []
+}

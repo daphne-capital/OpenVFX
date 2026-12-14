@@ -1,0 +1,15 @@
+{
+  "id": "weather.storm-clouds",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/storm-clouds.ts": "fe37cadd9446d13cfd54cdd2b12f7af174d4309104b60cf8d7eb9a7c2cb01911",
+    "shapes/storm-clouds.ts": "9df4a751c99eb950aa1f970009e25953f5db0adf49cb8e99176e1d8df8994e85"
+  },
+  "sheet": "9b4127043090bbeb54c655f5b1251ef7605084841d76f33848af0d437d9c6bd9",
+  "at": "2026-12-14T21:37:49.103Z",
+  "history": []
+}
