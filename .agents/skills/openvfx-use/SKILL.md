@@ -1,7 +1,7 @@
 ---
 name: openvfx-use
 description: Add ready-made visual effects (hits, explosions, pickups, heals, shields, portals, weather, transitions) to a browser game from the OpenVFX library instead of hand-writing particles or shaders. Use when a game needs any visual effect, juice or feedback, in Canvas 2D, WebGL, three.js, Phaser, PixiJS or OpenGames.
-license: MIT
+license: Zlib
 ---
 
 # Use OpenVFX effects in a game

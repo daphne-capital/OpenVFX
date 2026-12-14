@@ -1,7 +1,7 @@
 ---
 name: openvfx-author
 description: Build one new OpenVFX game visual effect from a queue item, from claim to review request. Use when asked to add, write or author an effect in the OpenVFX repository. Covers the render-look-fix loop, the gate, and handing the effect to a separate critic.
-license: MIT
+license: Zlib
 ---
 
 # Author one OpenVFX effect

@@ -1,7 +1,7 @@
 ---
 name: openvfx-critic
 description: Judge one OpenVFX game visual effect that someone else wrote, against a fixed rubric, and record an approve or reject verdict. Use when asked to review, critique or approve an OpenVFX effect. The critic must not be the effect's author.
-license: MIT
+license: Zlib
 ---
 
 # Judge one OpenVFX effect

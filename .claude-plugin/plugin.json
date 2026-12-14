@@ -5,6 +5,6 @@
   "author": { "name": "open-era", "url": "https://github.com/open-era" },
   "homepage": "https://openvfx.ai/",
   "repository": "https://github.com/open-era/OpenVFX",
-  "license": "MIT",
+  "license": "Zlib",
   "skills": ["./.agents/skills/"]
 }
