@@ -12,7 +12,7 @@ For an invented phenomenon, explain the unfamiliar rule and give the viewer a fa
 
 1. Edit the matching [domain JSON](catalog/domains/) using the [schema](schema/domain.schema.json). Keep existing IDs stable. Use a unique lowercase hyphenated ID for a new idea.
 2. Give it one realm, one scale, one time behavior, one to three method tags and two to four proposed controls.
-3. Update the matching [guide](catalog/guide/), catalogue counts and affected links in the same change. Use original writing and material you can contribute under [MIT](LICENSE).
+3. Update the matching [guide](catalog/guide/), catalogue counts and affected links in the same change. Use original writing and material you can contribute under [the zlib license](LICENSE).
 4. Run the checks below. Mention what you checked in your pull request.
 
 ```sh

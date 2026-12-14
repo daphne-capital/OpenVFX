@@ -11,7 +11,7 @@
 
 ## Current state
 
-- The MIT license covers the original code and catalogue in this repository.
+- The zlib license covers the original code and catalogue in this repository.
 - `catalog/domains/` contains the authoritative JSON. `schema/domain.schema.json` defines its format. The human-readable guide offers the same ideas by topic.
 - `openvfx-atlas` provides the first catalogue reader and tests. The sampler is an early draft. The renderer, host bridge and CLI are scaffolding. There is no published SDK, Unity package, finished effect or visual editor yet.
 - The workspaces can sit side by side. No game should require a Rust install to build. Keep compilation, native packaging and editor integration outside existing game builds until there is an agreed pilot.

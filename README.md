@@ -2,7 +2,7 @@
 
 **A field guide to visual effects and the beginnings of a shared Rust library for games and video.**
 
-[Browse all 1,280 ideas](catalog/README.md) · [Project layout](docs/ARCHITECTURE.md) · [Engine integrations](docs/INTEGRATIONS.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Browse all 1,280 ideas](catalog/README.md) · [Project layout](docs/ARCHITECTURE.md) · [Engine integrations](docs/INTEGRATIONS.md) · [Contribute](CONTRIBUTING.md) · [zlib license](LICENSE)
 
 **Stage — catalogue and workspace setup.** Explore the ideas directly on GitHub. The Rust catalogue reader is usable. The effects runtime is an early draft with **zero playable presets**. No plugin or editor has shipped.
 
