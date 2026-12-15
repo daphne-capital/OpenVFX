@@ -4,7 +4,10 @@
 // plays. The difference between the first play and a later one is the stall a game sees the first time it plays
 // the effect.
 //   ids:     the installed effects.
-//   measure: one effect, one renderer ('gl2' through hosts/canvas.ts, 'three' through hosts/three.ts), once.
+//   measure: one effect, one renderer ('gl2' through hosts/canvas.ts, 'three' through hosts/three.ts), once. The host
+//            is mounted with that effect alone (and any played before it), as a game that installed it: so what is
+//            measured does not change with the size of the library, and one effect's fault is not charged to another.
+//   library: a host mounted with every effect at once, as a page that loads the whole library: what its warm-up costs.
 import * as THREE from 'three';
 import type { EffectDef, Handle, Theme } from '../../core/types.ts';
 import { EFFECTS } from '../../effects/index.ts';
@@ -97,6 +100,12 @@ export interface Measured {
   idleFrames: number;
   /** Colour values those empty frames left other than zero, added up over all of them: a first draw must touch no pixel. */
   idleTouched: number;
+  /** What the host's warm-up said of itself: programs asked for, built, and the keys of those that failed. */
+  warmAsked: number;
+  warmBuilt: number;
+  warmFailed: string[];
+  /** The context was lost before the measurement was over: nothing above can be trusted then. */
+  lost: boolean;
 }
 
 export interface MeasureOptions {
@@ -171,7 +180,8 @@ export async function measure(id: string, renderer: 'gl2' | 'three', o: MeasureO
   const count = (): void => {
     for (let i = 0; i < whole.length; i += 1) if (whole[i] !== 0) idleTouched += 1;
   };
-  const common = { theme: th, effects: EFFECTS, seed: 7, flashSafe: false };
+  const before = (o.prelude ?? []).map((other) => byId.get(other)).filter((d): d is EffectDef => d !== undefined && d !== def);
+  const common = { theme: th, effects: [def, ...before], seed: 7, flashSafe: false };
   const play = { seed: 1, text: '+25', x: W / 2, y: H / 2, ...(o.blend ? { blend: o.blend } : {}) };
   const warm = o.warm === true ? (o.blends ? { blends: o.blends } : true) : false;
   const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
@@ -279,7 +289,7 @@ export async function measure(id: string, renderer: 'gl2' | 'three', o: MeasureO
     block = Math.max(block, t - beat);
     beat = t;
   }, 1);
-  await warmed;
+  const said = (await warmed) as { asked?: number; built?: number; failed?: string[] } | undefined;
   clearInterval(pulse);
   const warmMs = o.warm === true ? performance.now() - mounted : 0;
   const programsWarmed = counts.programs;
@@ -301,7 +311,89 @@ export async function measure(id: string, renderer: 'gl2' | 'three', o: MeasureO
     id, renderer, parallel: gl.getExtension('KHR_parallel_shader_compile') !== null, frames: first.length,
     first, later: fastest(rest), control, programsWarmed, programsBefore, programsFirst, programsLater: counts.programs - programsBefore - programsFirst,
     shadersFirst, warmMs, warmBlockMs: o.warm === true ? block : 0, idleFrames, idleTouched,
+    warmAsked: said?.asked ?? 0, warmBuilt: said?.built ?? 0, warmFailed: said?.failed ?? [], lost: gl.isContextLost(),
   };
+  dispose();
+  return out;
+}
+
+export interface Library {
+  renderer: 'gl2' | 'three';
+  effects: number;
+  /** What the warm-up said: programs asked for and built, and the keys of those that failed. */
+  asked: number;
+  built: number;
+  failed: string[];
+  /** Milliseconds from mounting the host to the end of its warm-up, and the longest the page's thread was held in one piece. */
+  warmMs: number;
+  blockMs: number;
+  /** Empty frames drawn afterwards until every program had its first draw. */
+  idleFrames: number;
+  /** The context was lost on the way. */
+  lost: boolean;
+}
+
+/**
+ * Mount one host with every effect but those in `without`, as a page that loads the whole library does, wait for its
+ * warm-up and draw empty frames until every program has drawn once.
+ */
+export async function library(renderer: 'gl2' | 'three', o: { theme?: string; salt?: string | null; without?: string[] } = {}): Promise<Library> {
+  const effects = EFFECTS.filter((e) => !o.without?.includes(e.id));
+  const { canvas, gl } = freshContext(o.salt ?? null, WIDTH / 4, HEIGHT / 4, { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+  const common = { theme: theme(o.theme ?? 'neon'), effects, seed: 7, flashSafe: false };
+  let block = 0;
+  let beat = performance.now();
+  const pulse = setInterval(() => {
+    const t = performance.now();
+    block = Math.max(block, t - beat);
+    beat = t;
+  }, 1);
+  const mounted = performance.now();
+  let frame: () => void;
+  let unprimed: () => number;
+  let dispose: () => void;
+  let warmed: Promise<{ asked: number; built: number; failed: string[] }>;
+  if (renderer === 'gl2') {
+    const host = mountCanvas(canvas, { ...common, pixelRatio: 1, scene: () => canvas });
+    warmed = host.warmed;
+    frame = () => host.render();
+    unprimed = () => host.renderer.unprimed;
+    dispose = () => {
+      host.dispose();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+  } else {
+    const webgl = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+    webgl.setPixelRatio(1);
+    webgl.setSize(WIDTH / 4, HEIGHT / 4, false);
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(0, WIDTH / 4, HEIGHT / 4, 0, 1, 1000);
+    camera.position.set(0, 0, 500);
+    webgl.render(scene, camera);
+    const host = mountThree(THREE, { ...common, unit: 48, scene, camera, ground: 'screen', webgl });
+    warmed = host.warmed;
+    frame = () => {
+      host.sync();
+      webgl.render(scene, camera);
+    };
+    unprimed = () => host.renderer.unprimed;
+    dispose = () => {
+      host.dispose();
+      webgl.dispose();
+      webgl.forceContextLoss();
+    };
+  }
+  const said = await warmed;
+  clearInterval(pulse);
+  const warmMs = performance.now() - mounted;
+  let idleFrames = 0;
+  const until = performance.now() + 60000;
+  while (unprimed() > 0 && !gl.isContextLost() && performance.now() < until) {
+    frame();
+    idleFrames += 1;
+    if (idleFrames % 16 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  const out: Library = { renderer, effects: effects.length, asked: said.asked, built: said.built, failed: said.failed, warmMs, blockMs: block, idleFrames, lost: gl.isContextLost() };
   dispose();
   return out;
 }

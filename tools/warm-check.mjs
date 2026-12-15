@@ -8,6 +8,12 @@
 //
 //   --rounds 3            how many times each effect is timed; the table shows medians (use an odd number)
 //   --only a.b,c.d        these effects only
+//   --sample 40           this many effects, taken evenly from the whole list (the same ones every run). The full
+//                         acceptance check plays every effect in two renderers and three themes: about 0.25 s each,
+//                         so 10 minutes for 400 effects. A sample checks the warm-up itself in a minute; only the
+//                         full run can say that no single effect's shader is at fault.
+//   --no-library          skip the whole-library mount (below)
+//   --library             mount the whole library with --only as well, which leaves it out otherwise
 //   --renderer gl2|three  one renderer only
 //   --theme neon,toon     these themes (default: neon when timing, every theme with --accept)
 //   --no-idle             time the first play straight after the programs are built, before their first, empty draws
@@ -28,6 +34,13 @@
 // host that was not handed the renderer, a scene drawn into a render target, and effects that light the scene.
 // And the idle frames in which each program gets its first, empty draw must leave every pixel as it was, and must
 // build nothing themselves wherever the host was told all it needs: there the whole build belongs to the warm-up.
+//
+// Each effect is measured on a host that has that effect alone installed, so the result does not depend on how many
+// effects the library holds. The whole library is mounted once per renderer as well, as a page that loads every
+// effect does: its warm-up must end with every program built and the context alive, and its cost is printed.
+//
+// A lost WebGL context is a failure of the effect being measured, named in the output. The browser may then refuse
+// the page any further context, so the check goes on in a new page.
 //
 // Exit code 1 when the acceptance check fails, when a play without warm-up builds nothing (the count would then
 // prove nothing), or when the page reports an error; 3 when there is no browser to run in. The times are printed and
@@ -62,16 +75,61 @@ const median = (list) => {
 const ms = (n) => Number(n.toFixed(1));
 
 const script = await bundle('tools/stage/warm-stage.ts', { globalName: 'WarmStage' });
-const { page, problems, close } = await openPage({ software });
-await page.addScriptTag({ content: script });
-const ids = args.only ? String(args.only).split(',') : await page.evaluate(() => WarmStage.ids());
+let view = null;
+const problems = [];
+/** A new page with the stage in it. What the old one reported is kept. */
+const reopen = async () => {
+  if (view) {
+    problems.push(...view.problems);
+    await view.close();
+  }
+  view = await openPage({ software });
+  await view.page.addScriptTag({ content: script });
+};
+await reopen();
+const all = await view.page.evaluate(() => WarmStage.ids());
+const sample = args.sample === undefined ? 0 : Math.max(1, Math.floor(Number(args.sample)));
+if (args.sample !== undefined && !Number.isFinite(sample)) throw new Error('--sample needs a number');
+const ids = args.only ? String(args.only).split(',')
+  : sample > 0 && sample < all.length ? Array.from({ length: sample }, (_, i) => all[Math.floor((i * all.length) / sample)])
+    : all;
+const unknown = ids.filter((id) => !all.includes(id));
+if (unknown.length > 0) {
+  console.log(`Unknown effect(s): ${unknown.join(', ')}`);
+  await view.close();
+  process.exit(2);
+}
+const whole = args.library === true || (!args.only && args['no-library'] !== true);
 
 let salted = 0;
-/** One measurement in the page. Every one gets a salt of its own, so no shader cache can answer for it. */
-const measure = (id, renderer, options) => {
+const newSalt = () => {
   salted += 1;
-  const salt = args['no-salt'] === true ? null : `${process.pid}-${Date.now()}-${salted}`;
-  return page.evaluate(([i, r, o]) => WarmStage.measure(i, r, o), [id, renderer, { salt, ...options }]);
+  return args['no-salt'] === true ? null : `${process.pid}-${Date.now()}-${salted}`;
+};
+const failures = [];
+/** Effects whose measurement lost the WebGL context. */
+const lostIds = new Set();
+/** Run something in the page. When the browser gives the page no context (it may not, after one was lost), once more in a new page. */
+const inPage = async (fn, arg) => {
+  try {
+    return await view.page.evaluate(fn, arg);
+  } catch (error) {
+    if (!/no WebGL2 context/.test(String(error?.message ?? error))) throw error;
+    await reopen();
+    return view.page.evaluate(fn, arg);
+  }
+};
+/**
+ * One measurement in the page. Every one gets a salt of its own, so no shader cache can answer for it. Null when the
+ * context was lost on the way: that is recorded as a failure of this effect, and the next measurement gets a new page.
+ */
+const measure = async (id, renderer, options) => {
+  const m = await inPage(([i, r, o]) => WarmStage.measure(i, r, o), [id, renderer, { salt: newSalt(), ...options }]);
+  if (!m.lost) return m;
+  if (!lostIds.has(id)) failures.push(`${renderer} ${id} (${options.theme ?? 'neon'}): the WebGL context was lost while this effect alone was ${options.warm ? 'warmed up' : 'played'}${m.warmFailed.length > 0 ? `; failed: ${m.warmFailed.join(', ')}` : ''}. One of its shaders is more than this machine's graphics driver takes.`);
+  lostIds.add(id);
+  await reopen();
+  return null;
 };
 
 /**
@@ -91,7 +149,6 @@ const stallOver = (list, pick) => {
   return { worst, sum };
 };
 
-const failures = [];
 /**
  * What the idle frames after a warm-up must not do: leave a mark on the picture, or (unless `finds`: the host has to
  * find the renderer or its render target from a frame, and builds then) build a program the warm-up should have built.
@@ -112,10 +169,15 @@ if (!acceptOnly) {
       for (const id of ids) {
         const before = [];
         const after = [];
-        for (let r = 0; r < rounds; r += 1) {
-          before.push(await measure(id, renderer, { theme, warm: false }));
-          after.push(await measure(id, renderer, { theme, warm: true, idle }));
+        for (let r = 0; r < rounds && !lostIds.has(id); r += 1) {
+          const b = await measure(id, renderer, { theme, warm: false });
+          const a = b && await measure(id, renderer, { theme, warm: true, idle });
+          if (b && a) {
+            before.push(b);
+            after.push(a);
+          }
         }
+        if (lostIds.has(id) || before.length === 0) continue;
         report.parallel = before[0].parallel;
         const b = stallOver(before, (m) => m.first);
         const a = stallOver(after, (m) => m.first);
@@ -164,9 +226,11 @@ if (!acceptOnly) {
 {
   // The control: without a warm-up a first play must build programs, or the counter below counts nothing.
   for (const renderer of renderers) {
-    const cold = await measure(ids[0], renderer, { theme: themes[0], warm: false, later: 0, quick: true });
+    const first = ids.find((id) => !lostIds.has(id)) ?? ids[0];
+    const cold = await measure(first, renderer, { theme: themes[0], warm: false, later: 0, quick: true });
+    if (!cold) continue;
     report.parallel = cold.parallel;
-    if (cold.programsFirst === 0) failures.push(`${renderer}: ${ids[0]} built no program in a first play without warm-up, so the count of programs proves nothing`);
+    if (cold.programsFirst === 0) failures.push(`${renderer}: ${first} built no program in a first play without warm-up, so the count of programs proves nothing`);
   }
   let plays = 0;
   let built = 0;
@@ -175,7 +239,9 @@ if (!acceptOnly) {
   for (const theme of todo) {
     for (const renderer of renderers) {
       for (const id of ids) {
+        if (lostIds.has(id)) continue;
         const m = await measure(id, renderer, { theme, warm: true, later: 0, quick: true });
+        if (!m) continue;
         const n = m.programsFirst + m.programsLater;
         plays += 1;
         built += n;
@@ -210,7 +276,9 @@ if (!acceptOnly) {
     let warmed = 0;
     let late = 0;
     for (const id of some) {
+      if (lostIds.has(id)) continue;
       const m = await measure(id, c.renderer, { theme: themes[0], warm: true, later: 0, quick: true, ...c.options });
+      if (!m) continue;
       n += m.programsFirst + m.programsLater;
       warmed = m.programsBefore;
       late = Math.max(late, m.programsBefore - m.programsWarmed);
@@ -225,11 +293,42 @@ if (!acceptOnly) {
   report.cases = caseRows;
   if (caseRows.length > 0) console.table(caseRows);
   console.log(`KHR_parallel_shader_compile: ${report.parallel ? 'present' : 'absent'}. Rendering: ${software ? 'software (SwiftShader)' : 'GPU'}.`);
-  console.log(`Acceptance: ${plays} first plays after a warm-up (${ids.length} effects, ${renderers.join(' and ')}, themes ${themes.join(', ')}) built ${built} program(s).`);
+  console.log(`Acceptance: ${plays} first plays after a warm-up (${ids.length} effects${ids.length < all.length ? ` of ${all.length}` : ''}, ${renderers.join(' and ')}, themes ${themes.join(', ')}) built ${built} program(s).`);
+  if (lostIds.size > 0) console.log(`Lost the WebGL context: ${[...lostIds].join(', ')}.`);
 }
 
-if (problems.length > 0) failures.push(`the page reported: ${problems.slice(0, 5).join(' | ')}`);
-await close();
+// ---------------------------------------------------------------- the whole library on one host
+
+if (whole) {
+  const rows = [];
+  for (const renderer of renderers) {
+    const run = async (without) => {
+      const m = await inPage(([r, o]) => WarmStage.library(r, o), [renderer, { theme: themes[0], salt: newSalt(), without }]);
+      if (m.lost) await reopen();
+      return m;
+    };
+    let m = await run([]);
+    if (m.lost) {
+      failures.push(`${renderer}: a host with all ${m.effects} effects lost the WebGL context in its warm-up, after ${m.asked} programs were asked for. ${lostIds.size > 0 ? `These effects lose it alone: ${[...lostIds].join(', ')}.` : 'Run without --sample to find the effect whose shader does it.'}`);
+      // What the rest of the library costs, without the effects known to be at fault.
+      if (lostIds.size > 0) m = await run([...lostIds]);
+      if (m.lost && lostIds.size > 0) failures.push(`${renderer}: and without ${[...lostIds].join(', ')} it is lost as well: another effect does the same`);
+    }
+    if (m.failed.length > 0) failures.push(`${renderer}: with every effect installed, ${m.failed.length} program(s) failed to build: ${m.failed.slice(0, 8).join(', ')}`);
+    if (!m.lost && m.built < m.asked - m.failed.length && renderer === 'gl2') failures.push(`${renderer}: with every effect installed the warm-up built ${m.built} of ${m.asked} programs`);
+    rows.push({ renderer, effects: m.effects, 'programs asked': m.asked, built: m.built, failed: m.failed.length, 'warm-up ms': ms(m.warmMs), 'longest block ms': ms(m.blockMs), 'idle frames': m.idleFrames, 'context lost': m.lost });
+  }
+  report.library = rows;
+  console.table(rows);
+  console.log('The whole library on one host: what a page pays that installs every effect. The warm-up runs beside the game; "longest block" is the longest the page\'s thread was held in one piece.');
+}
+
+problems.push(...view.problems);
+await view.close();
+// A lost context also makes the page say that shaders did not compile: that is the same failure, already named.
+const said = lostIds.size > 0 || (report.library ?? []).some((row) => row['context lost'])
+  ? problems.filter((line) => !/failed to (compile|link)|context was lost|CONTEXT_LOST|THREE\.WebGLProgram|Program Info Log|Material (Name|Type)/.test(line)) : problems;
+if (said.length > 0) failures.push(`the page reported: ${said.slice(0, 5).join(' | ')}`);
 
 report.failures = failures;
 const out = join(root, '.preview', 'warm');
