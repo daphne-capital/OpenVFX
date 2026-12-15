@@ -57,7 +57,7 @@ from `node tools/new.mjs <id>`.
 
 ## Every item is built fully customisable
 
-This is required for every item, by the owner's standing rule in `AGENTS.md`. The finished effect:
+Every item must be fully customisable (`docs/AUTHORING.md`). The finished effect:
 
 - names every drawn layer, so a game can recolour, resize, retime, move, re-blend, redraw or switch off each part;
 - paints its body with colour roles a game's recolour reaches (`core`, `primary`, `secondary`, `accent`, and
@@ -79,9 +79,8 @@ The same change that adds `effects/<category>/<name>.ts` deletes `queue/<categor
 counts an item as done as soon as its effect file exists, so a queue file left behind after the effect lands
 is a mistake to clean up.
 
-Commit when it lands (the owner's standing rule in `CLAUDE.md`): once the gate passes and the review is requested,
-commit on the item's `effect/<id>` branch at once, with only the item's own paths and no generated file. Do not
-push until the owner says so.
+Commit when it lands: once the gate passes and the review is requested,
+commit on the item's `effect/<id>` branch at once, with only the item's own paths and no generated file.
 
 ## Proposing a new item
 
