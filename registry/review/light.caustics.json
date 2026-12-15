@@ -1,0 +1,15 @@
+{
+  "id": "light.caustics",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/caustics.ts": "0f5e721a46db25079fb3d5f18a1186ec7dfb8c121e1440907b01bac97ba06707",
+    "shapes/caustics.ts": "06e94c6dfdc99e0c497e98b664577654c41e8b7bb17647d426ad4e5759298936"
+  },
+  "sheet": "ae0da261f9cd3e41c0b329fe5450a3daa9279278ba260515fed3fbc484b489d8",
+  "at": "2026-12-14T08:27:25.740Z",
+  "history": []
+}

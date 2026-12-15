@@ -1,0 +1,14 @@
+{
+  "id": "projectile.tracer",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/tracer.ts": "c923c7ecc22fda39e715c4b1d7e87c4268f5f5678b8c1999cfc891e7ed630e28"
+  },
+  "sheet": "9bb23f195ff07cd93d5a323e1b0500af327ecbe78f938ca910f3aa308b327a4e",
+  "at": "2026-12-14T09:30:13.967Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "screen.splatter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/splatter.ts": "99287e209a1261e82bfb47baab27cc3473f4ee5edda780e239809ec903c29b31",
+    "shapes/screen-splatter.ts": "4cd74c45e0a539f8bf2b04699545a5cc1631e856eb72f31b408e60c499a2222b"
+  },
+  "sheet": "e4a236b382660b113c47556882c4871ae4a2036389ff8f5ac4a0b0e9fa924d0f",
+  "at": "2026-12-14T22:27:36.910Z",
+  "history": []
+}

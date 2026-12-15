@@ -1,0 +1,15 @@
+{
+  "id": "transition.wipe",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/transition/wipe.ts": "e89f15c8b52866456e32db3d0f00ceb2029609bfe9ec1dac409d3f9e76d35f5f",
+    "shapes/wipe.ts": "807adc91e98e51cf29f693825f78153d69e6bb232444f11712ec440192f74cf6"
+  },
+  "sheet": "65bf7d8c065ef0f0b6f8aa642c259ae74908815a540a17f9a1419d332b4ffa42",
+  "at": "2026-12-14T13:56:02.807Z",
+  "history": []
+}

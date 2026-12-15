@@ -1,0 +1,703 @@
+{
+  "id": "hoopoe-crest-fan-flash",
+  "title": "Hoopoe Crest Fan Flash",
+  "summary": "Flashes and flickers of a hoopoe's orange crest and barred wings, shown through its signals, its dusty ground work, its tree-hole nest, its calls, its courtship and its flights.",
+  "families": [
+    {
+      "id": "crest-flick-signals",
+      "title": "Crest Flick Signals",
+      "summary": "The hoopoe snaps its crest open and shut as a quick signal that other birds nearby can read.",
+      "ideas": [
+        {
+          "id": "hoopoe-flick-semaphore-rhythm",
+          "title": "Hoopoe Flick Semaphore Rhythm",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "ribbons", "time"],
+          "controls": ["flick-rate", "crest-length", "beat-gap"],
+          "cue": "A hoopoe on a low wall taps its open crest in a short, even rhythm, and each tap sends a thin orange ribbon up and back. The beats quicken when a second bird answers from a nearby stone and slow again once the answering flicks stop."
+        },
+        {
+          "id": "hoopoe-alarm-crest-snap",
+          "title": "Hoopoe Alarm Crest Snap",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "distortion", "lighting"],
+          "controls": ["snap-speed", "shake-amount", "calm-return"],
+          "cue": "A sudden shout from across the field makes the hoopoe snap its crest flat against its head in one sharp movement. A brief wave of bending air runs off the feathers, and the crest eases back up over a slow count."
+        },
+        {
+          "id": "hoopoe-crest-lantern-morse",
+          "title": "Hoopoe Crest Lantern Morse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time", "sprites"],
+          "controls": ["dot-length", "dash-length", "pause-count"],
+          "cue": "A row of hoopoes on a garden fence each opens its crest in turn, and the flashes of warm orange light form a slow pattern of short and long bursts. The pattern repeats along the fence until the dawn light washes it out."
+        },
+        {
+          "id": "hoopoe-crest-warning-ladder",
+          "title": "Hoopoe Crest Warning Ladder",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["geometry", "color", "motion"],
+          "controls": ["tier-count", "tier-height", "hold-time"],
+          "cue": "A stack of crest fans rises in steps, each tier one level higher than the one below, giving a ladder of orange bands that reads as a warning level. The tiers hold for a beat and then drop back one at a time."
+        },
+        {
+          "id": "hoopoe-crest-shutter-blink",
+          "title": "Hoopoe Crest Shutter Blink",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["time", "lighting", "masking"],
+          "controls": ["blink-count", "shutter-width", "open-hold"],
+          "cue": "The hoopoe's crest closes and opens like a shutter, letting a narrow slit of sunlight through the feathers at each blink. The slit widens and narrows in quick pulses until the crest is shut for good."
+        },
+        {
+          "id": "hoopoe-crest-compass-sweep",
+          "title": "Hoopoe Crest Compass Sweep",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "trails", "lighting"],
+          "controls": ["sweep-arc", "trail-length", "fade-speed"],
+          "cue": "A hoopoe turns its head slowly while its crest stays half open, and a fan of pale light sweeps across the dew-wet ground in the direction it faces. The beam trails off in a curved arc and fades once the bird faces the sun again."
+        },
+        {
+          "id": "hoopoe-crest-pulse-cascade",
+          "title": "Hoopoe Crest Pulse Cascade",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "time", "compositing"],
+          "controls": ["pulse-period", "chain-gap", "spark-count"],
+          "cue": "Across an olive grove each hoopoe opens its crest a moment after the one before it, so an orange wave of fans rolls from branch to branch. Small sparks drift down through the silver leaves with each wave."
+        },
+        {
+          "id": "hoopoe-crest-roll-call-relay",
+          "title": "Hoopoe Crest Roll Call Relay",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["typography", "data", "color"],
+          "controls": ["relay-speed", "tick-count", "panel-glow"],
+          "cue": "A panel shows one tick for each crest flick heard across the grove, and each tick lights orange as its call comes in. The panel dims once the last tick has lit."
+        }
+      ]
+    },
+    {
+      "id": "striped-wing-display",
+      "title": "Striped Wing Display",
+      "summary": "The hoopoe spreads its barred wings in short displays where black and white stripes appear in turn.",
+      "ideas": [
+        {
+          "id": "hoopoe-barred-wing-spread-arc",
+          "title": "Hoopoe Barred Wing Spread Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["geometry", "depth", "lighting"],
+          "controls": ["spread-angle", "bar-count", "bar-gap"],
+          "cue": "A hoopoe on a stone spreads both barred wings in a wide half circle, and the black and white stripes fan out one after another from the shoulder. The wings close again over a count of three and leave the stripes overlapping along the back."
+        },
+        {
+          "id": "hoopoe-zebra-bar-flutter",
+          "title": "Hoopoe Zebra Bar Flutter",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "sprites", "distortion"],
+          "controls": ["flutter-rate", "bar-thickness", "wing-tilt"],
+          "cue": "The striped wings of a hovering hoopoe beat in small quick flutters, each beat tilting the bars a little. The bars blur into a soft grey haze at the fastest rate and sharpen again as the beats slow."
+        },
+        {
+          "id": "hoopoe-striped-wing-ink-wash",
+          "title": "Hoopoe Striped Wing Ink Wash",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "texture", "compositing"],
+          "controls": ["ink-spread", "wash-tint", "edge-soft"],
+          "cue": "Each black bar on a hoopoe wing bleeds outward like ink dropped on wet paper, while the white gaps take on a warm cream wash. The ink spreads for a few heartbeats and then settles into a clean pattern of stripes."
+        },
+        {
+          "id": "hoopoe-wing-bar-sundial",
+          "title": "Hoopoe Wing Bar Sundial",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "geometry", "time"],
+          "controls": ["shadow-length", "bar-spacing", "sun-angle"],
+          "cue": "Spread wings throw a row of striped shadows across a sandy patch, and the shadows stretch longer as the sun climbs. Each band of shadow shortens and fades in a slow, ordered sweep."
+        },
+        {
+          "id": "hoopoe-wing-bar-prism-shimmer",
+          "title": "Hoopoe Wing Bar Prism Shimmer",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["refraction", "lighting", "color"],
+          "controls": ["prism-count", "split-width", "shimmer-speed"],
+          "cue": "Each white band on a hoopoe's barred wing splits into a thin rainbow of cream and gold light. The shimmer runs down the feather rows like a slow tide and then the bands return to plain white."
+        },
+        {
+          "id": "hoopoe-wing-quill-tap-sparks",
+          "title": "Hoopoe Wing Quill Tap Sparks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "audio"],
+          "controls": ["spark-count", "tap-force", "spark-life"],
+          "cue": "When a hoopoe snaps a wing closed against its side, a few short sparks of pale dust leap off the feather tips. The sparks travel a short way and fade, and the wing slowly settles again."
+        },
+        {
+          "id": "hoopoe-barred-wing-heat-mirage",
+          "title": "Hoopoe Barred Wing Heat Mirage",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "depth"],
+          "controls": ["waver-height", "haze-density", "band-drift"],
+          "cue": "On a hot afternoon the striped wings of a perched hoopoe seem to wobble inside a rising band of heat haze. The bars drift sideways in slow waves, and the haze thins toward the bird's shoulders."
+        },
+        {
+          "id": "hoopoe-stripe-dew-drip",
+          "title": "Hoopoe Stripe Dew Drip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["drop-rate", "drop-size", "sun-glint"],
+          "cue": "Dew gathers along the black and white bars of a hoopoe's wing at dawn, and single drops roll down the feather edges. Each drop catches the low sun for a moment before it falls from the tip."
+        }
+      ]
+    },
+    {
+      "id": "desert-dawn-light",
+      "title": "Desert Dawn Light",
+      "summary": "Low sun and pale sand turn the hoopoe's orange plumage into moving glints and flashes.",
+      "ideas": [
+        {
+          "id": "hoopoe-sunrise-feather-glint",
+          "title": "Hoopoe Sunrise Feather Glint",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "reflection", "color"],
+          "controls": ["glint-count", "sun-height", "glint-life"],
+          "cue": "The first sun touches the tips of a hoopoe's orange crest, and small glints run along each feather in turn. As the sun climbs the glints shorten and spread into a steady warm glow."
+        },
+        {
+          "id": "hoopoe-dune-ridge-shadow",
+          "title": "Hoopoe Dune Ridge Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "depth", "masking"],
+          "controls": ["ridge-height", "shadow-soft", "walk-speed"],
+          "cue": "A hoopoe walks along the crest of a sand ridge, its long shadow sliding ahead of it over the pale dunes. The shadow softens at the edges as the sun rises and flattens into the ground."
+        },
+        {
+          "id": "hoopoe-heat-shimmer-sand-dazzle",
+          "title": "Hoopoe Heat Shimmer Sand Dazzle",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "noise", "lighting"],
+          "controls": ["shimmer-amount", "dazzle-count", "horizon-band"],
+          "cue": "Pale sand between two low hills flickers with small flashes of white light, and a hoopoe crosses the bright field with its crest raised. The flashes stir like a loose veil and settle as the morning haze lifts."
+        },
+        {
+          "id": "hoopoe-limestone-rim-light",
+          "title": "Hoopoe Limestone Rim Light",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "compositing"],
+          "controls": ["rim-width", "rim-warmth", "bird-scale"],
+          "cue": "A limestone outcrop catches a rim of gold light, and a hoopoe perched on its top edge glows along the outline of its raised crest. The rim fades in one slow sweep as the sun clears the ridge."
+        },
+        {
+          "id": "hoopoe-pre-dawn-dew-pearls",
+          "title": "Hoopoe Pre-Dawn Dew Pearls",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "color"],
+          "controls": ["pearl-count", "pearl-size", "pearl-cool"],
+          "cue": "Cold dew beads along the orange feathers of a hoopoe before sunrise, and each bead glows a faint blue. As the air warms the beads shrink, go pale and vanish one by one from the crest."
+        },
+        {
+          "id": "hoopoe-dawn-sky-gradient-tint",
+          "title": "Hoopoe Dawn Sky Gradient Tint",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "depth", "post"],
+          "controls": ["sky-warmth", "tint-strength", "band-height"],
+          "cue": "A band of peach and gold climbs the sky behind a crested hoopoe in silhouette, tinting its feathers from grey to orange as the colours rise. The tint softens back to pale blue once the sun clears the horizon."
+        },
+        {
+          "id": "hoopoe-sun-glare-crest-flare",
+          "title": "Hoopoe Sun Glare Crest Flare",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "post", "camera"],
+          "controls": ["flare-size", "flare-streak", "bloom-level"],
+          "cue": "A bright sun glint lands on a hoopoe's crest and flares into a short starburst of warm white rays. The rays shrink into a soft halo and the bird's orange shape comes back into view."
+        },
+        {
+          "id": "hoopoe-fine-sand-gold-haze",
+          "title": "Hoopoe Fine Sand Gold Haze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "particles", "depth"],
+          "controls": ["haze-density", "drift-speed", "grain-size"],
+          "cue": "A thin veil of fine golden sand drifts slowly across a dawn plain, and a hoopoe stands inside the haze with its crest up. The veil thickens and thins in a slow loop, so the bird appears and vanishes in turn."
+        }
+      ]
+    },
+    {
+      "id": "dust-bath-ground-work",
+      "title": "Dust Bath and Ground Work",
+      "summary": "Hoopoes working through dry soil, dust and leaf litter in ways that lift and settle light particles.",
+      "ideas": [
+        {
+          "id": "hoopoe-dust-bath-puff",
+          "title": "Hoopoe Dust Bath Puff",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["puff-count", "dust-spread", "settle-time"],
+          "cue": "A hoopoe crouches in a patch of dry soil and flutters its wings, sending a soft puff of tan dust into the air. The dust hangs in a warm cloud around the bird before it settles over the ground in a thin layer."
+        },
+        {
+          "id": "hoopoe-litter-sweep-trail",
+          "title": "Hoopoe Litter Sweep Trail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "particles", "motion"],
+          "controls": ["sweep-width", "leaf-count", "trail-fade"],
+          "cue": "A hoopoe sweeps its long bill from side to side through brown leaf litter, and a curved trail of lifted leaves and grit follows each stroke. The trail sinks back into the ground a little at a time."
+        },
+        {
+          "id": "hoopoe-bill-tap-soil-ripple",
+          "title": "Hoopoe Bill Tap Soil Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fields", "animation"],
+          "controls": ["ripple-radius", "tap-strength", "ring-count"],
+          "cue": "Each tap of a hoopoe's bill on packed earth sends a faint ring rippling outward across the soil. The rings spread, weaken and fade after a few taps, leaving a small dimple in the dust."
+        },
+        {
+          "id": "hoopoe-ant-mound-dust-halo",
+          "title": "Hoopoe Ant Mound Dust Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "particles", "masking"],
+          "controls": ["halo-radius", "halo-dim", "crumb-glint"],
+          "cue": "A low dome of crumbled earth around a hoopoe's perch gives off a dim gold halo whenever the bird shifts its weight. The halo brightens along the loose crumbs and dims again when the bird goes still."
+        },
+        {
+          "id": "hoopoe-dry-leaf-crackle-tracer",
+          "title": "Hoopoe Dry Leaf Crackle Tracer",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "audio", "sprites"],
+          "controls": ["crackle-count", "leaf-size", "drift-curl"],
+          "cue": "A hoopoe steps onto a heap of dry leaves, and each step sends a handful of curled leaf shapes spinning up into the air. The leaves tumble in slow spirals before drifting down into a loose pile."
+        },
+        {
+          "id": "hoopoe-sand-wallow-crater",
+          "title": "Hoopoe Sand Wallow Crater",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["displacement", "shadows", "depth"],
+          "controls": ["crater-depth", "rim-height", "shadow-angle"],
+          "cue": "A hoopoe rolls its body in a shallow hollow of sand, and the hollow spreads into a smooth crater with a raised rim. The shadow of the rim slides across the bottom as the sand settles."
+        },
+        {
+          "id": "hoopoe-dusted-crest-speckle",
+          "title": "Hoopoe Dusted Crest Speckle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "color"],
+          "controls": ["speck-count", "speck-glint", "coat-thickness"],
+          "cue": "Fine tan dust clings to the orange crest of a hoopoe after its bath, and thin specks catch the light across the feather fans. The specks slowly brush off in gusts and leave the crest clean."
+        },
+        {
+          "id": "hoopoe-ground-litter-sift-field",
+          "title": "Hoopoe Ground Litter Sift Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "noise", "particles"],
+          "controls": ["sift-speed", "grain-count", "field-width"],
+          "cue": "A patch of dry grass and loose soil sifts in a slow loop as a hoopoe works across it, and the grains lift and settle in soft waves. Each wave clears a small bare spot that refills on the next pass."
+        }
+      ]
+    },
+    {
+      "id": "tree-hole-nest",
+      "title": "Tree Hole Nest",
+      "summary": "The hoopoe's nest in a tree hole or wall cavity, with the bird appearing and vanishing at the entrance.",
+      "ideas": [
+        {
+          "id": "hoopoe-tree-hole-doorway-glow",
+          "title": "Hoopoe Tree Hole Doorway Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "masking", "depth"],
+          "controls": ["glow-width", "hole-depth", "flicker-rate"],
+          "cue": "A dark tree hole glows faintly where a hoopoe's head appears in its entrance, with the orange crest lit from within. The glow dims as the bird ducks back into the hollow and returns when it peers out again."
+        },
+        {
+          "id": "hoopoe-wall-cavity-peek-mask",
+          "title": "Hoopoe Wall Cavity Peek Mask",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "shadows", "lighting"],
+          "controls": ["peek-reach", "frame-width", "shade-depth"],
+          "cue": "A stone wall cavity sits inside a dark arch, and a hoopoe's crest slides into view at the opening and then withdraws. The shadow under the arch shortens and lengthens with each appearance."
+        },
+        {
+          "id": "hoopoe-nest-hollow-chip-dust",
+          "title": "Hoopoe Nest Hollow Chip Dust",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["chip-count", "dust-drift", "hollow-light"],
+          "cue": "A bird works at the rim of a rotten wooden hollow, and small chips of pale wood fall away in a short scatter. The dust floats in the beam from the opening and drifts slowly down to the floor of the cavity."
+        },
+        {
+          "id": "hoopoe-hatchling-warm-glow",
+          "title": "Hoopoe Hatchling Warm Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites", "color"],
+          "controls": ["glow-count", "glow-warmth", "pulse-rate"],
+          "cue": "Small warm glowing spots appear deep inside a dark hollow, each one blinking orange as the young birds stir. The glows brighten in turn when a parent reaches the entrance and dim again when it leaves."
+        },
+        {
+          "id": "hoopoe-entrance-feather-trail",
+          "title": "Hoopoe Entrance Feather Trail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["ribbons", "trails", "motion"],
+          "controls": ["trail-length", "feather-count", "drift-speed"],
+          "cue": "A feather slips from a hoopoe as it slides into its tree hole, and the feather unrolls into a long slow ribbon that drifts out of the entrance. The ribbon curls once in the air and settles on the bark."
+        },
+        {
+          "id": "hoopoe-cavity-light-shaft",
+          "title": "Hoopoe Cavity Light Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "geometry"],
+          "controls": ["shaft-width", "shaft-tilt", "mote-count"],
+          "cue": "A narrow shaft of morning light falls through a gap above a hoopoe's nest cavity and lights a column of drifting motes. The shaft tilts slowly across the hollow's interior as the sun moves."
+        },
+        {
+          "id": "hoopoe-hollow-call-ring",
+          "title": "Hoopoe Hollow Call Ring",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["sdf", "geometry", "color"],
+          "controls": ["ring-count", "ring-thickness", "ring-tint"],
+          "cue": "A rounded ring of orange light expands outward from the mouth of a dark hollow whenever the bird calls from inside. The ring thins and fades before the next call sends out another."
+        },
+        {
+          "id": "hoopoe-nest-mud-lip-ridge",
+          "title": "Hoopoe Nest Mud Lip Ridge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "displacement", "depth"],
+          "controls": ["lip-height", "mud-bulge", "shade-tone"],
+          "cue": "A ridge of packed mud around a wall-cavity entrance grows slowly higher as the bird adds to it. The shadowed edge deepens with each new layer, and the fresh mud shows a lighter tone on top."
+        }
+      ]
+    },
+    {
+      "id": "calls-and-sound-rings",
+      "title": "Calls and Sound Rings",
+      "summary": "The hoopoe's soft repeated calls and wing whirr, shown as rings, ripples and waves.",
+      "ideas": [
+        {
+          "id": "hoopoe-poo-poo-call-rings",
+          "title": "Hoopoe Poo-Poo Call Rings",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "geometry", "trails"],
+          "controls": ["call-count", "ring-speed", "ring-fade"],
+          "cue": "A hoopoe on a bare branch gives a soft double call, and a pair of pale rings expands outward from its beak. Each ring grows wider and fainter until it blends into the air."
+        },
+        {
+          "id": "hoopoe-call-pond-skip-ripple",
+          "title": "Hoopoe Call Pond Skip Ripple",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "displacement", "depth"],
+          "controls": ["ripple-count", "ripple-gap", "calm-speed"],
+          "cue": "A hoopoe's call lands on the surface of a still pond and sets off a row of ripples, each a little larger than the last. The ripples cross near the bank and smooth out once the water calms."
+        },
+        {
+          "id": "hoopoe-hiss-warning-wave-glide",
+          "title": "Hoopoe Hiss Warning Wave Glide",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["distortion", "motion", "time"],
+          "controls": ["wave-speed", "wave-height", "hiss-count"],
+          "cue": "A low hiss from a threatened hoopoe bends the air around its feathers in a short shimmering wave. The shimmer runs outward once and then the air settles back to stillness."
+        },
+        {
+          "id": "hoopoe-call-bar-histogram",
+          "title": "Hoopoe Call Bar Histogram",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["data", "typography", "geometry"],
+          "controls": ["bar-count", "bar-height", "sample-rate"],
+          "cue": "A row of orange bars rises and falls on a panel in step with each call the hoopoe makes, and each bar's height matches the loudness of its note. The bars hold their last height for a moment before sinking back to the baseline."
+        },
+        {
+          "id": "hoopoe-olive-grove-call-field",
+          "title": "Hoopoe Olive Grove Call Field",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "noise", "color"],
+          "controls": ["field-width", "wave-count", "tint-strength"],
+          "cue": "Across an olive grove, soft orange waves of call sound roll from tree to tree in a slow loop. Each wave lights the silver leaves briefly and leaves them dim again."
+        },
+        {
+          "id": "hoopoe-quiet-call-shimmer-dome",
+          "title": "Hoopoe Quiet Call Shimmer Dome",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["sdf", "lighting", "distortion"],
+          "controls": ["dome-radius", "shimmer-speed", "dome-soft"],
+          "cue": "A faint dome of shimmering light forms around a hoopoe whenever it stops calling, marking the quiet space it keeps around itself. The dome softens and thins as the bird moves and vanishes when the bird calls again."
+        },
+        {
+          "id": "hoopoe-call-thread-line",
+          "title": "Hoopoe Call Thread Line",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "time"],
+          "controls": ["thread-length", "thread-count", "wobble-amount"],
+          "cue": "A thin orange thread stretches from a hoopoe's beak to a far branch each time it calls, and the thread quivers like a plucked string. The thread snaps back to the bird and dissolves in the air."
+        },
+        {
+          "id": "hoopoe-take-off-whirr-pulse",
+          "title": "Hoopoe Take-off Whirr Pulse",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["audio", "distortion", "particles"],
+          "controls": ["whirr-count", "pulse-width", "dust-puff"],
+          "cue": "When a hoopoe takes off, a fast whirr of wingbeats sends a short pulse of soft light rippling outward from its body. A small puff of dust lifts from the ground under its feet as the pulse fades."
+        }
+      ]
+    },
+    {
+      "id": "courtship-and-greeting",
+      "title": "Courtship and Greeting",
+      "summary": "Hoopoe pairs and neighbours greeting, bowing and passing small grass stems between them.",
+      "ideas": [
+        {
+          "id": "hoopoe-courtship-bow-arc",
+          "title": "Hoopoe Courtship Bow Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "animation"],
+          "controls": ["bow-depth", "bow-speed", "fan-height"],
+          "cue": "A male hoopoe bows low toward the ground and lifts its open crest into a tall fan above its head. Each bow swings the fan forward and then back up as the bird rises."
+        },
+        {
+          "id": "hoopoe-grass-stem-gift-trail",
+          "title": "Hoopoe Grass Stem Gift Trail",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "trails", "motion"],
+          "controls": ["stem-length", "trail-curl", "arrival-glow"],
+          "cue": "A hoopoe carries a long grass stem in its beak toward its partner, and a faint orange line traces the path of the offering. The line flickers at the stem's tip when the gift is handed over and then fades away."
+        },
+        {
+          "id": "hoopoe-pair-greeting-crest-lock",
+          "title": "Hoopoe Pair Greeting Crest Lock",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "motion", "color"],
+          "controls": ["lock-count", "greet-speed", "halo-tint"],
+          "cue": "When two hoopoes meet on a wall, both raise their crests at the same moment and a shared halo of orange light wraps around them. The halo breaks into two separate rings when the birds turn away."
+        },
+        {
+          "id": "hoopoe-sand-circle-dance-ring",
+          "title": "Hoopoe Sand Circle Dance Ring",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["geometry", "fields", "lighting"],
+          "controls": ["ring-radius", "dust-tint", "step-count"],
+          "cue": "Two hoopoes circle one another over a bare patch of sand, and the ground under their steps glows in a widening ring. The ring fades slowly and reforms wherever the birds turn next."
+        },
+        {
+          "id": "hoopoe-nest-site-claim-stake",
+          "title": "Hoopoe Nest Site Claim Stake",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "lighting", "depth"],
+          "controls": ["mark-size", "claim-glow", "fade-rate"],
+          "cue": "A hoopoe marks a hole in a wall by pressing a fan of orange light onto its rim, a claim that glows bright for a moment. The mark dims to a faint stain on the stone and stays visible for the rest of the day."
+        },
+        {
+          "id": "hoopoe-neighbour-fence-call-reply",
+          "title": "Hoopoe Neighbour Fence Call Reply",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["trails", "time", "compositing"],
+          "controls": ["reply-gap", "trail-count", "reply-fade"],
+          "cue": "A hoopoe on one olive tree sends a faint line of light toward the next tree, where a second bird answers with a line of its own. The two lines meet over the gap and then both fade."
+        },
+        {
+          "id": "hoopoe-crest-preen-sheen",
+          "title": "Hoopoe Crest Preen Sheen",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "animation"],
+          "controls": ["preen-speed", "sheen-count", "sheen-width"],
+          "cue": "A hoopoe preens its crest with slow strokes of its bill, and a soft sheen runs down each feather as it is smoothed. The sheen stays on the crest for a short time after the preening stops."
+        },
+        {
+          "id": "hoopoe-pair-bond-thread-glow",
+          "title": "Hoopoe Pair Bond Thread Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "lighting", "fields"],
+          "controls": ["thread-glow", "thread-sag", "pulse-rate"],
+          "cue": "A faint thread of warm light links two hoopoes perched on separate branches, and it sags a little between them in the still morning air. The thread pulses gently with their breathing and brightens when one bird moves."
+        }
+      ]
+    },
+    {
+      "id": "flight-and-grove-passage",
+      "title": "Flight and Grove Passage",
+      "summary": "The hoopoe's rolling flight, short hops and glides between trees and across open ground.",
+      "ideas": [
+        {
+          "id": "hoopoe-undulating-flight-dip",
+          "title": "Hoopoe Undulating Flight Dip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "motion", "geometry"],
+          "controls": ["dip-depth", "dip-period", "trail-fade"],
+          "cue": "A hoopoe flies in a rolling pattern, rising on each beat of its wings and then folding them into a short glide before the next beat. Each dip leaves a faint orange trail that curves down and fades behind the bird."
+        },
+        {
+          "id": "hoopoe-hedge-gap-leap",
+          "title": "Hoopoe Hedge Gap Leap",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "depth", "shadows"],
+          "controls": ["leap-height", "hedge-gap", "shadow-lag"],
+          "cue": "A hoopoe leaps over a low hedge in one bound, and a short shadow stretches out beneath it as it passes. The shadow catches up with the bird as it lands and then vanishes into the leaves."
+        },
+        {
+          "id": "hoopoe-plain-glide-sheet",
+          "title": "Hoopoe Plain Glide Sheet",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "fields", "depth"],
+          "controls": ["sheet-thickness", "glide-length", "sheet-fade"],
+          "cue": "A hoopoe glides low across an open plain and leaves behind a flat translucent sheet of soft orange light that lies over the grass. The sheet thins as the bird rises and breaks into patches over the ground."
+        },
+        {
+          "id": "hoopoe-branch-landing-gust-ring",
+          "title": "Hoopoe Branch Landing Gust Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "distortion", "particles"],
+          "controls": ["gust-radius", "dust-count", "landing-force"],
+          "cue": "A hoopoe lands on a bare branch and the air pushes outward in a faint ring of disturbed dust and seed fluff. The ring thins and drops away as the branch settles back into stillness."
+        },
+        {
+          "id": "hoopoe-seasonal-arrival-lanes",
+          "title": "Hoopoe Seasonal Arrival Lanes",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["ribbons", "geometry", "time"],
+          "controls": ["lane-count", "arrival-gap", "lane-fade"],
+          "cue": "Thin lanes of pale orange light trace the route a hoopoe takes across a valley, each lane appearing as the bird lands on the next ridge. The lanes fade one by one behind it until only the final ridge is lit."
+        },
+        {
+          "id": "hoopoe-wingtip-vortex-curl",
+          "title": "Hoopoe Wingtip Vortex Curl",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fluids", "ribbons", "motion"],
+          "controls": ["curl-count", "curl-tightness", "fade-speed"],
+          "cue": "Each wingtip of a flying hoopoe trails a small curling vortex of pale air that spins off in a tight spiral. The spirals drift apart and fade behind the bird's wide wake."
+        },
+        {
+          "id": "hoopoe-perch-hop-chain-lights",
+          "title": "Hoopoe Perch Hop Chain Lights",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["sprites", "trails", "lighting"],
+          "controls": ["perch-count", "chain-gap", "glow-life"],
+          "cue": "A row of perches lights up one by one as a hoopoe hops along them, and each perch glows for a moment when the bird touches it. The glows fade in the same order the bird left them."
+        },
+        {
+          "id": "hoopoe-dusk-roost-descent-veil",
+          "title": "Hoopoe Dusk Roost Descent Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "fields", "color"],
+          "controls": ["veil-spread", "dusk-tint", "descent-speed"],
+          "cue": "As the light fails a hoopoe comes down to its roost, and a dark blue veil spreads slowly over its orange crest. The veil covers the bird completely and then lifts into the sky once the bird has settled."
+        }
+      ]
+    }
+  ]
+}

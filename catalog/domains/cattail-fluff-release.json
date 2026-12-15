@@ -1,0 +1,703 @@
+{
+  "id": "cattail-fluff-release",
+  "title": "Cattail Fluff Release",
+  "summary": "Brown cattail spikes splitting open and loosing their pale pappus down, which drifts over water and marsh and catches the low light as it goes.",
+  "families": [
+    {
+      "id": "spike-splitting",
+      "title": "Spike Splitting",
+      "summary": "The dry brown spike cracks along a seam and the packed down begins to push out of the gap.",
+      "ideas": [
+        {
+          "id": "cattail-spike-seam-crack",
+          "title": "Cattail Spike Seam Crack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "particles", "texture"],
+          "controls": ["seam-width", "crack-speed", "down-tuft-count"],
+          "cue": "A brown cattail spike, dry as paper, shows a thin pale seam running down its length. The seam widens from the base upward and the first wisps of white down push out of the gap."
+        },
+        {
+          "id": "velvet-cigar-split-ladder",
+          "title": "Velvet Cigar Split Ladder",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "particles", "displacement"],
+          "controls": ["split-count", "split-depth", "down-bulge"],
+          "cue": "A velvet-brown seed head splits into stiff husk ribbons, each peeling back from the one below it. Soft down bulges out of every new gap like cotton leaking from a torn pillow."
+        },
+        {
+          "id": "frost-cracked-spike-husk",
+          "title": "Frost Cracked Spike Husk",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting", "texture"],
+          "controls": ["rime-tint", "crack-count", "husk-dullness"],
+          "cue": "Overnight frost has stiffened a cattail head until its husk cracks with a hairline snap. Rime lines the fresh edges in white while the rest of the spike keeps its dark brown colour."
+        },
+        {
+          "id": "spike-peel-back-breathing",
+          "title": "Spike Peel Back Breathing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "displacement", "motion"],
+          "controls": ["peel-angle", "hold-time", "husk-curl"],
+          "cue": "A cattail spike opens and closes like a slow flower, its husk leaves folding back to show the packed fluff and then rolling shut again. Each cycle takes a few seconds and the spike rests closed between breaths."
+        },
+        {
+          "id": "palm-pressed-down-puff",
+          "title": "Palm Pressed Down Puff",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "displacement", "audio"],
+          "controls": ["squeeze-force", "puff-volume", "husk-snap"],
+          "cue": "A hand presses a ripe cattail head and the husk gives way with a dry crackle. A soft cloud of brown and white down blooms out between the fingers and hangs in the still air."
+        },
+        {
+          "id": "typha-dehiscence-pulse",
+          "title": "Typha Dehiscence Pulse",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "particles", "time"],
+          "controls": ["pulse-force", "achene-count", "pulse-delay"],
+          "cue": "At the moment the seam gives way, a brief pulse of achenes is flung outward from the spike core. Each seed tuft leaves a tiny trail that vanishes within a fraction of a second."
+        },
+        {
+          "id": "brown-sheath-shedding-spiral",
+          "title": "Brown Sheath Shedding Spiral",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["sheath-tint", "shed-rate", "wind-lean"],
+          "cue": "Thin brown sheaths slough from a cattail spike one at a time and drift down past the stalk in a slow spiral. Each sheath drops a little faster than the last until the top of the spike is bare."
+        },
+        {
+          "id": "ripened-spike-rattle-stand",
+          "title": "Ripened Spike Rattle Stand",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "particles"],
+          "controls": ["rattle-tempo", "stalk-sway", "husk-loss"],
+          "cue": "A stand of ripe cattail spikes rattles like dry paper when a passing bird brushes against them. Each shake sends a small brown puff of fluff up from the tops of the heads into the air."
+        }
+      ]
+    },
+    {
+      "id": "pappus-streams",
+      "title": "Pappus Streams",
+      "summary": "The white hairs of the seed tufts ride the breeze in ribbons, gusts and slow columns over the reeds.",
+      "ideas": [
+        {
+          "id": "pappus-ribbon-lift",
+          "title": "Pappus Ribbon Lift",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["ribbons", "fields", "noise"],
+          "controls": ["ribbon-length", "lift-strength", "tuft-density"],
+          "cue": "A steady breeze lifts pappus tufts out of a reed bed and stretches them into long pale ribbons over the water. The ribbons thin as they travel and break into single hairs before they reach the far bank."
+        },
+        {
+          "id": "cattail-tuft-gust-wave",
+          "title": "Cattail Tuft Gust Wave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["gust-speed", "tuft-count", "drift-spread"],
+          "cue": "A gust rolls across a cattail marsh and lifts a broad sheet of white fluff off every spike at once. The fluff folds over itself in a wave and sweeps off toward the tree line."
+        },
+        {
+          "id": "swirling-pappus-column",
+          "title": "Swirling Pappus Column",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "trails", "motion"],
+          "controls": ["column-height", "spin-rate", "tuft-thickness"],
+          "cue": "Fluff from a patch of cattails rises into a slow white column that turns like a small whirlwind. Its wisps keep looping around the column and never quite leave the marsh."
+        },
+        {
+          "id": "achene-glide-hover-line",
+          "title": "Achene Glide Hover Line",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "motion", "time"],
+          "controls": ["glide-rate", "hover-height", "tuft-spread"],
+          "cue": "Each single cattail seed glides on its spray of pale hair, turning slowly so the tuft catches the air. The seeds hover at about the same height and drift together in a loose line along the breeze."
+        },
+        {
+          "id": "fluff-crosswind-braid",
+          "title": "Fluff Crosswind Braid",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["braid-strands", "wind-shear", "strand-fade"],
+          "cue": "Two crosswinds meet over a reed bed and pull the pappus streams into a braid of pale threads. The braid unwinds and rewinds on a slow beat so the pattern never settles."
+        },
+        {
+          "id": "pappus-dust-updraft",
+          "title": "Pappus Dust Updraft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "fields"],
+          "controls": ["updraft-speed", "dust-density", "sun-warmth"],
+          "cue": "Warm air rising off a sunlit bank carries a thin haze of pappus up past the tops of the stalks. The haze thickens where the updraft is strongest and thins out in the cooler pockets."
+        },
+        {
+          "id": "marsh-down-slow-fall",
+          "title": "Marsh Down Slow Fall",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "fields"],
+          "controls": ["flake-count", "fall-speed", "depth-fade"],
+          "cue": "Cattail fluff falls like a late snowfall over an autumn marsh, each tuft turning slowly as it sinks. Nearer tufts are large and soft and distant ones shrink into faint specks that vanish into the haze."
+        },
+        {
+          "id": "tuft-lantern-drift-swarm",
+          "title": "Tuft Lantern Drift Swarm",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "lighting", "particles"],
+          "controls": ["swarm-size", "glow-pulse", "tuft-drift"],
+          "cue": "Pale tufts drift through the dusk as tiny soft-glowing points, each one brightening and dimming on its own cycle. The swarm gathers over the reeds and spreads across the water as the glow fades."
+        }
+      ]
+    },
+    {
+      "id": "low-light-glints",
+      "title": "Low Light Glints",
+      "summary": "Seeds and tufts catch the low sun, the moon or the first light and flash, shimmer and glow as they turn.",
+      "ideas": [
+        {
+          "id": "achene-sunset-glint",
+          "title": "Achene Sunset Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction", "particles"],
+          "controls": ["glint-rate", "sun-angle", "tuft-sheen"],
+          "cue": "Low evening sun slides across a drifting cattail seed and catches the fine hairs of its tuft. The tuft flares for a moment and then dims as the seed turns away from the light."
+        },
+        {
+          "id": "tuft-rim-light-halo",
+          "title": "Tuft Rim Light Halo",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["rim-width", "halo-tint", "backlight-strength"],
+          "cue": "Backlit by the setting sun, the pale tuft of a single seed glows with a thin bright rim. The rim pulses faintly as the seed rocks in the breeze and keeps its outline against the dark reeds."
+        },
+        {
+          "id": "golden-hour-pappus-sparkle",
+          "title": "Golden Hour Pappus Sparkle",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["sparkle-count", "gold-tint", "twinkle-speed"],
+          "cue": "Gold light from a low sun picks out thousands of pappus hairs as tiny flickering sparkles across the marsh. The sparkles twinkle in and out as the fluff moves, and each one fades at its own moment."
+        },
+        {
+          "id": "seed-shimmer-trail-band",
+          "title": "Seed Shimmer Trail Band",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "lighting", "refraction"],
+          "controls": ["shimmer-length", "trail-fade", "refraction-strength"],
+          "cue": "A cloud of cattail seeds falls through a band of low light and throws a shimmering trail behind each one. The shimmer bends through the air like heat haze and vanishes as the seeds pass out of the light."
+        },
+        {
+          "id": "moonrise-pappus-silver",
+          "title": "Moonrise Pappus Silver",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting", "fields"],
+          "controls": ["silver-tint", "moon-glow", "drift-spread"],
+          "cue": "As the moon rises over a cattail marsh, the drifting fluff turns from warm gold to cool silver. Each tuft catches the moonlight in turn until the whole field of seeds glows pale."
+        },
+        {
+          "id": "pappus-glimmer-through-reeds",
+          "title": "Pappus Glimmer Through Reeds",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "masking", "depth"],
+          "controls": ["beam-width", "glimmer-count", "reed-occlusion"],
+          "cue": "A narrow beam of low sun slants between upright reeds and lights a column of drifting pappus. Each seed flashes as it crosses the beam and goes dark once it floats behind a stalk."
+        },
+        {
+          "id": "rimed-tuft-prism-edge",
+          "title": "Rimed Tuft Prism Edge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["refraction", "lighting", "texture"],
+          "controls": ["prism-spread", "edge-frost", "flash-count"],
+          "cue": "A cattail tuft with a film of rime catches the light and splits it into faint rainbow edges along each hair. The colours hold for a second, then the tuft slides out of the light and goes dull."
+        },
+        {
+          "id": "tuft-dew-bead-flash",
+          "title": "Tuft Dew Bead Flash",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["refraction", "lighting", "particles"],
+          "controls": ["bead-size", "flash-length", "dew-count"],
+          "cue": "Morning dew sits on the pale hairs of a seed tuft in tiny beads, and each bead briefly catches the sun. The flashes run down the tuft in a quick sequence and are gone once the sun climbs above the reeds."
+        }
+      ]
+    },
+    {
+      "id": "winter-stalks",
+      "title": "Winter Stalks",
+      "summary": "Standing brown spikes under snow, ice, hoarfrost and thaw, where the fluff is held back and then let go.",
+      "ideas": [
+        {
+          "id": "brown-stalk-snow-cap",
+          "title": "Brown Stalk Snow Cap",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["texture", "lighting", "geometry"],
+          "controls": ["snow-depth", "cap-thickness", "stalk-count"],
+          "cue": "Snow settles on the tops of standing cattail stalks and forms soft white caps over the brown heads. As the snow piles up the caps grow heavier and bend a few of the stalks over toward the ice."
+        },
+        {
+          "id": "ice-bound-typha-stand",
+          "title": "Ice Bound Typha Stand",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "refraction"],
+          "controls": ["ice-clarity", "frost-coat", "stand-density"],
+          "cue": "A stand of cattails is locked in clear ice with the brown spikes showing faintly through. Frost creeps across the ice from the edges and turns the view milky until only the outer stalks remain visible."
+        },
+        {
+          "id": "thaw-spike-sag-drop",
+          "title": "Thaw Spike Sag Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "particles", "fluids"],
+          "controls": ["thaw-rate", "drop-size", "stem-bend"],
+          "cue": "A thaw warms a frozen cattail head and the ice around its base turns to meltwater. The head sags, shedding a few brown fragments and a small cloud of fluff as it bends toward the wet ground."
+        },
+        {
+          "id": "hoar-frost-fluff-fringe",
+          "title": "Hoar Frost Fluff Fringe",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "particles", "lighting"],
+          "controls": ["hoar-thickness", "fringe-length", "sparkle-rate"],
+          "cue": "Hoarfrost forms in feathery crystals along the pale fringe of a cattail tuft and makes it look fuller still. A brief breeze shakes the frost loose in a small rain of sparkling needles."
+        },
+        {
+          "id": "quiet-snow-over-spikes",
+          "title": "Quiet Snow Over Spikes",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "fields", "camera"],
+          "controls": ["hush-depth", "flake-rate", "light-fade"],
+          "cue": "Soft snow falls evenly over a dormant cattail bed and muffles every brown spike under a blanket of white. Every few seconds a gust lifts a little powder off the heads and the blanket settles again."
+        },
+        {
+          "id": "stalk-ice-crack-chorus",
+          "title": "Stalk Ice Crack Chorus",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "fracture", "particles"],
+          "controls": ["crack-rate", "chime-pitch", "ice-shards"],
+          "cue": "Ice on a frozen cattail marsh cracks in sharp pops as the stalks shift in a cold wind. Each crack throws a few tiny glass shards up around the nearest stems and the chorus rolls out across the ice."
+        },
+        {
+          "id": "glazed-dried-spike-lacquer",
+          "title": "Glazed Dried Spike Lacquer",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "reflection", "lighting"],
+          "controls": ["glaze-sheen", "crack-lines", "dust-film"],
+          "cue": "A dried cattail spike is coated in a thin clear glaze that gives it a wet, lacquered sheen. Fine cracks spread across the coat like old varnish and the glaze catches a moving highlight along its length."
+        },
+        {
+          "id": "thawing-spike-drip-count",
+          "title": "Thawing Spike Drip Count",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "time", "fluids"],
+          "controls": ["drip-rate", "drop-weight", "thaw-glow"],
+          "cue": "Meltwater beads form under the lowest edge of a frozen cattail head and drop off one after another. Each drop falls with a small ring of ripples on the still water below, and the drips slow as the day turns colder."
+        }
+      ]
+    },
+    {
+      "id": "marsh-nest-lining",
+      "title": "Marsh Nest Lining",
+      "summary": "Birds, insects and small animals of the reed bed pull, carry and settle the down into their own shelters.",
+      "ideas": [
+        {
+          "id": "marsh-wren-down-lining",
+          "title": "Marsh Wren Down Lining",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "animation", "motion"],
+          "controls": ["beak-pull-rate", "down-count", "cup-depth"],
+          "cue": "A small marsh bird pulls fluff from a split cattail head and tucks it into a cup nest woven among the reeds. Each beakful drifts into the cup and settles against the last, and the lining slowly thickens."
+        },
+        {
+          "id": "songbird-spike-perch-shake",
+          "title": "Songbird Spike Perch Shake",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "displacement", "motion"],
+          "controls": ["perch-bounce", "shake-puff", "spike-sway"],
+          "cue": "A songbird lands on a cattail spike and the head bends under its weight. The spike shakes and a puff of pale fluff bursts out of the split husk and drifts away."
+        },
+        {
+          "id": "muskrat-lodge-down-pile",
+          "title": "Muskrat Lodge Down Pile",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["texture", "particles", "shadows"],
+          "controls": ["pile-height", "lodge-shadow", "scatter-count"],
+          "cue": "A muskrat drags a bundle of cut cattail leaves and fluffy heads into its lodge pile on the bank. Loose tufts stream off the bundle onto the mud and a dark shadow closes over the pile."
+        },
+        {
+          "id": "bittern-stalk-sway-camouflage",
+          "title": "Bittern Stalk Sway Camouflage",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "shadows", "masking"],
+          "controls": ["sway-period", "stripe-contrast", "stalk-tilt"],
+          "cue": "A bittern stands motionless among cattail stalks and sways slowly in time with them, so its striped plumage blends with the brown spikes. Its shadow stays still on the water while the spikes around it move."
+        },
+        {
+          "id": "dragonfly-spike-hover-wingbeat",
+          "title": "Dragonfly Spike Hover Wingbeat",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["wing-beat", "hover-jitter", "perch-hold"],
+          "cue": "A dragonfly hovers beside a drying spike and beats its wings in short quick bursts. Its wing shadows flicker across the brown husk, and small tufts lift and settle with each stroke."
+        },
+        {
+          "id": "vole-tunnel-fluff-stuffing",
+          "title": "Vole Tunnel Fluff Stuffing",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "masking", "texture"],
+          "controls": ["tunnel-depth", "stuff-amount", "entry-light"],
+          "cue": "A small rodent carries armfuls of pale fluff into a burrow dug among the cattail roots. The fluff falls into the dark tunnel mouth in soft wisps, and the entrance glows where the light reaches the first few inches."
+        },
+        {
+          "id": "frog-beneath-fluff-mat",
+          "title": "Frog Beneath Fluff Mat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "texture", "depth"],
+          "controls": ["mat-thickness", "float-drift", "frog-shadow"],
+          "cue": "A layer of cattail fluff drifts onto the water and forms a loose floating mat over the surface. A frog rests beneath the mat, and its dark outline shows through the pale fibres."
+        },
+        {
+          "id": "beaver-dam-fluff-packing",
+          "title": "Beaver Dam Fluff Packing",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "texture"],
+          "controls": ["pack-density", "stick-count", "wet-shine"],
+          "cue": "Cattail fluff is pressed into the gaps of a beaver dam and packed down among the sticks. The packed fluff darkens as it soaks up water, and the gaps close one by one."
+        }
+      ]
+    },
+    {
+      "id": "water-drift",
+      "title": "Water Drift",
+      "summary": "Fluff and split husks land on still and moving water, floating as rafts, sinking, spiralling and dissolving.",
+      "ideas": [
+        {
+          "id": "fluff-raft-pond-spread",
+          "title": "Fluff Raft Pond Spread",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "fields", "particles"],
+          "controls": ["raft-size", "spread-speed", "water-ripple"],
+          "cue": "Cattail seeds land on a still pond and their tufts hold them up like tiny rafts. The rafts spread across the surface in a loose pale drift and push outward in slow rings as the wind eases."
+        },
+        {
+          "id": "wet-pappus-sinking-wisp",
+          "title": "Wet Pappus Sinking Wisp",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "particles", "color"],
+          "controls": ["sink-rate", "wet-greying", "bubble-count"],
+          "cue": "A seed tuft soaks up water and greys as it begins to sink. Tiny air bubbles escape from the hairs as it goes under, and the surface closes back over it."
+        },
+        {
+          "id": "floating-spike-husk-sail",
+          "title": "Floating Spike Husk Sail",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "geometry", "shadows"],
+          "controls": ["sail-tilt", "wind-push", "husk-drift"],
+          "cue": "A broken cattail husk floats upright on the water with a few hairs of fluff clinging to its rim like a sail. Each gust tips the husk and pushes it a short way across the pond."
+        },
+        {
+          "id": "lagoon-tuft-bob-chain",
+          "title": "Lagoon Tuft Bob Chain",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "motion"],
+          "controls": ["ripple-spacing", "tuft-count", "bob-period"],
+          "cue": "A line of tufts drifts across a still lagoon and each one bobs as it touches the surface. A splash from a jumping fish sends ripples through the whole line, and the tufts bob outward one after another."
+        },
+        {
+          "id": "lagoon-fluff-foam-skin",
+          "title": "Lagoon Fluff Foam Skin",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["foam-thickness", "sheen-tint", "wave-stretch"],
+          "cue": "Shed fluff gathers along the edge of a lagoon and forms a pale foam skin that lifts with the small waves. The skin catches a sheen of light where it is thick and breaks into strands where it is thin."
+        },
+        {
+          "id": "outflow-tuft-eddy-spiral",
+          "title": "Outflow Tuft Eddy Spiral",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "trails", "motion"],
+          "controls": ["spiral-tightness", "drain-speed", "tuft-trail"],
+          "cue": "A small eddy in a drainage channel pulls floating tufts into a spiral. The tufts circle faster as they near the centre and vanish one by one down the dark throat of the outflow."
+        },
+        {
+          "id": "pondside-fluff-mat-dissolve",
+          "title": "Pondside Fluff Mat Dissolve",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "fields", "depth"],
+          "controls": ["mat-tear", "dissolve-speed", "ripple-fade"],
+          "cue": "A floating mat of cattail fluff tears into several pieces when a boat wake passes through it. The pieces spread out, sink slowly and dissolve away over a few seconds."
+        },
+        {
+          "id": "reflected-tuft-mirror-ripple",
+          "title": "Reflected Tuft Mirror Ripple",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "distortion", "fluids"],
+          "controls": ["reflect-strength", "ripple-frequency", "tuft-density"],
+          "cue": "A cluster of pale tufts floats on dark water and mirrors itself on the surface beneath. Slight ripples bend the reflection into wavering shapes that rebuild themselves each time the water settles."
+        }
+      ]
+    },
+    {
+      "id": "dusk-marsh-quiet",
+      "title": "Dusk Marsh Quiet",
+      "summary": "Slow ambient moments over the marsh at dawn, dusk and under the moon, when the fluff hangs, hums and settles.",
+      "ideas": [
+        {
+          "id": "late-autumn-fluff-hush",
+          "title": "Late Autumn Fluff Hush",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "audio", "depth"],
+          "controls": ["hush-volume", "fluff-fall", "horizon-haze"],
+          "cue": "Late in the autumn a marsh breathes quietly while a few tufts drift past the nearest reeds. The sound of the wind through the spikes thins to a whisper and then swells again with each slow gust."
+        },
+        {
+          "id": "slow-cattail-dusk-breath",
+          "title": "Slow Cattail Dusk Breath",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "color", "lighting"],
+          "controls": ["breath-period", "tint-shift", "fluff-count"],
+          "cue": "A wind slowly rises and falls across a dusk marsh, lifting a few tufts and settling them again. The sky tint warms and cools in step with the breath, so the scene seems to inhale and exhale."
+        },
+        {
+          "id": "fading-spike-silhouette-row",
+          "title": "Fading Spike Silhouette Row",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["silhouette-sharpness", "row-length", "light-fade"],
+          "cue": "A row of cattail spikes stands dark against the last orange band of sky. As the light fades the spikes lose their edges and sink into one soft shape, while a few tufts stay lit near the top."
+        },
+        {
+          "id": "dawn-fluff-frost-glow",
+          "title": "Dawn Fluff Frost Glow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["dawn-warmth", "glow-strength", "dew-spread"],
+          "cue": "First light touches a marsh of cattails and picks out drifting fluff in pale pink and gold. The tufts glow for a short time, then fade to plain white as the sun rises clear of the reeds."
+        },
+        {
+          "id": "moonlit-cattail-field-hum",
+          "title": "Moonlit Cattail Field Hum",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "lighting", "noise"],
+          "controls": ["hum-pitch", "moon-glow", "field-density"],
+          "cue": "Under a full moon a field of cattails gives off a faint low hum as the air moves through the heads. Pale light rests on the brown spikes, and the hum and the glow rise and fall together."
+        },
+        {
+          "id": "gust-drop-spike-stillness",
+          "title": "Gust Drop Spike Stillness",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "fields", "camera"],
+          "controls": ["freeze-length", "stillness-depth", "tuft-hang"],
+          "cue": "A gust drops suddenly and every cattail head goes still with its fluff hanging in the air. The pause lasts a beat, then the wind returns and the fluff falls back into motion."
+        },
+        {
+          "id": "overcast-marsh-fluff-veil",
+          "title": "Overcast Marsh Fluff Veil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "lighting", "depth"],
+          "controls": ["veil-opacity", "grey-tint", "drift-slow"],
+          "cue": "On an overcast day a soft veil of fluff hangs over the marsh and dims the grey light further. The veil thins and thickens slowly, uncovering the spikes in patches before closing over them again."
+        },
+        {
+          "id": "last-light-pappus-hanging",
+          "title": "Last Light Pappus Hanging",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "particles", "compositing"],
+          "controls": ["hang-time", "ember-tone", "release-count"],
+          "cue": "The very last rays of the day hang in the cattails and hold a loose cloud of pappus in midair. When the light goes, the cloud drops into the dark slowly, tuft by tuft."
+        }
+      ]
+    },
+    {
+      "id": "gathered-down-crafts",
+      "title": "Gathered Down Crafts",
+      "summary": "Cattail heads and their down gathered by hand for tinder, stuffing, lamp wicks and insulation, shown as ordinary working moments.",
+      "ideas": [
+        {
+          "id": "gathered-down-tinder-pile",
+          "title": "Gathered Down Tinder Pile",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "texture", "lighting"],
+          "controls": ["pile-volume", "ember-glow", "tinder-dryness"],
+          "cue": "A dry handful of cattail down is piled loosely on a tinder bed and a spark lands in its centre. The down darkens at the core and a thin curl of smoke rises as the glow spreads outward through the pile."
+        },
+        {
+          "id": "spike-harvest-basket-sift",
+          "title": "Spike Harvest Basket Sift",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["sift-rate", "basket-fill", "wind-loss"],
+          "cue": "Hands tip ripe cattail heads into a woven basket and the fluff rises in small puffs at each drop. Loose tufts drift off over the rim while the heads settle in a neat heap at the bottom."
+        },
+        {
+          "id": "cattail-down-pillow-stuffing",
+          "title": "Cattail Down Pillow Stuffing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "texture", "animation"],
+          "controls": ["stuff-density", "pillow-puff", "seam-tighten"],
+          "cue": "A pillow shell is filled with soft cattail down until it swells into a plump round shape. The seams tighten as the stuffing settles, and a few stray tufts float out and drift onto the floor."
+        },
+        {
+          "id": "pappus-lantern-paper-wrap",
+          "title": "Pappus Lantern Paper Wrap",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "compositing", "texture"],
+          "controls": ["paper-glow", "wrap-light", "flicker-rate"],
+          "cue": "A paper lantern wrapped in a thin layer of cattail down glows warm and soft from inside. The fluff dims the light in patches and flickers gently as the flame inside moves."
+        },
+        {
+          "id": "spike-leaf-mat-down-layers",
+          "title": "Spike Leaf Mat Down Layers",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "texture", "animation"],
+          "controls": ["layer-count", "weave-speed", "mat-density"],
+          "cue": "Strips of cattail leaf are woven into a flat mat, with a layer of soft down laid between each row. The rows fill in from one corner, and the down thickens into a soft felt as the weave closes."
+        },
+        {
+          "id": "insulation-down-wall-pack",
+          "title": "Insulation Down Wall Pack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "shadows", "texture"],
+          "controls": ["pack-thickness", "gap-sealing", "draught-flow"],
+          "cue": "Cattail down is packed into the gaps of a timber wall and each handful presses a little more air out of the cavity. Draught streaks disappear one by one until the gap is sealed with pale fluff."
+        },
+        {
+          "id": "spike-head-lamp-wick",
+          "title": "Spike Head Lamp Wick",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "fields"],
+          "controls": ["flame-height", "spark-drop", "wick-shrink"],
+          "cue": "A dried cattail head is dipped in fat and lit as a slow lamp wick. The down along its length catches and burns with a low yellow flame that drops a few sparks each time the wick shifts."
+        },
+        {
+          "id": "harvest-cart-fluff-spill",
+          "title": "Harvest Cart Fluff Spill",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "particles", "depth"],
+          "controls": ["load-height", "cart-sway", "tuft-spill"],
+          "cue": "A cart piled high with cut cattail heads rolls down a dusty track. Each bump shakes loose a cloud of brown and white fluff that drifts behind the cart and settles on the verge."
+        }
+      ]
+    }
+  ]
+}

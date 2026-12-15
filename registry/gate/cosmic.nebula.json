@@ -1,0 +1,58 @@
+{
+  "id": "cosmic.nebula",
+  "gate": 5,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/cosmic/nebula.ts": "42823b0979eb9f7ec2425590cccbc9abf4c223aae3a427dd83a7df377cd1239b",
+    "shapes/nebula.ts": "a11b5a92686f8edcb084b72f312362275e44ef550abe6e6af0c25981e6c31a49"
+  },
+  "warned": [
+    "has-event"
+  ],
+  "numbers": {
+    "particles": 87,
+    "particlesAtMax": 248,
+    "ribbonVertices": 0,
+    "drawCalls": 6,
+    "reachMax": 8.287,
+    "layers": 8,
+    "kinds": [
+      "sprites",
+      "shape",
+      "light"
+    ],
+    "sounds": [
+      "portal",
+      "sparkle"
+    ],
+    "parts": [
+      "brightPatches",
+      "deepCloud",
+      "dustLanes",
+      "gasCloud",
+      "light",
+      "stardust",
+      "stars"
+    ],
+    "variants": [
+      "carina",
+      "horsehead",
+      "emeraldVeil",
+      "voidRift",
+      "starNursery"
+    ],
+    "variantReach": {
+      "carina": 5.179,
+      "horsehead": 5.179,
+      "emeraldVeil": 5.179,
+      "voidRift": 5.179,
+      "starNursery": 7.51
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.562
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAICBg0XkIOAABM0+Xw5mAACJXy7+vqhAAAjvLu7uFkCAhy6/Hw32QAAB5vmZZxGAAAAAAAAAAAAAAAAAAAAAAAAAsYJCkoCwgAIlak0tiaCAtxzODn88cSELny7dXrtQsOm+Pm396MCAAkanmBbRsAAAAAAAAAAAAAAAAAAAAAAAAVOCMdHxAACIPj38bWVgAIqOru7O+xDgiS5+7s5LELCGnQ6+HJbAgAFDddZS8QCAAAAAAAAAAAAAAAAAAAAAAACEhpeVASAAAq0c3kwV4AAI/w19fkqggAsvTonZJ9AABS2eq3ajAIAA5MgW49FAAAAAAAAAAAAAAAAAAAAAAAABUuO1BRDgAAPb3y8udXAAiK5+/s8IYAC4bv8vLqiAAIhfDx8+Z0AAAcdJGWdBoAAAAAAAAAAAAAAAAAAAAAAAALFx81JAgACChQmtDXhggOoNLs6/DFEA6x8e7k3LMOC5fc6OLdiwgAJXFzc2cXAAAAAAAAAAAAAAAAAAAAAAAAHVlTOyMOCAB33fHouF0AAIzs7vDssAsIhNzw8uqnCwhsyODlzFMAABA8RUwuCAAAAAAAAAAAAAAAAAAAAAAAAAgtXmhWEAAIMLji4tFRCAib7u7Z1pIIAKX07899VAALRrzw240oAAAAOoV5SQgAAAAAAAAAAAAAAAAAAAAAAAAABggMDAQAAw8YHR0XDgAAFR0THh8SAAARHRcZFhAAAxAjIBsTCgAABgsQEAYEAAAAAAAAAAAAAAAAAAAAAAAAAwQGCAgDAAAEDhETFxMAAxQXHBkcFAQDERwdGBsOAwMKDxEJCgsAAAQICw0JBAAAAAAAAAAAAAAAAAAAAAAAAAQMCQQHAwAADBkhJCALAAMRIBoZHRQDABIlJCESDgAADRweKBEPAAAECw4RBgQAAAAAAAAAAAAAAAAAAAAAAAADDA4KCQMAAAwaGBcVCwAAEBoeGxoUAAASHSAXGBAAAA8bFxcSCAMAAwwMCgoEAAAAAAAAAAAAAAAAAAAAAAAABAkMDAsEAAAJIBUeIA0AABEeFRsbEgADFRkbIRgRAAASGxMlFAwAAAQMCw0IBAAAAAAAAAAAAAAAAAAAAAAAAAMEBAgHAAAACAsTFRUOAAMVHh4gFwwAAw8YExsTCgAACxIRDwkKAAAECgoNCwMAAAAAAAAAAAAAAAAAAAAAAAAGDA8OCAQDAA4VIR0eDAAAExceIhsOAAATHxYRHhAAAA0jGSEdDAAABA4MCgcDAAAAAAAAAAAAAAAAAAAAAAAABAkODwoEAAMLFh0VGAkDAxEWHiUXEgAAEBoVHBIPAAMKGhcWFAgAAAAIDA0IAAAAAAAAAAAAAA=="
+}

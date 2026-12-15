@@ -1,0 +1,703 @@
+{
+  "id": "pianola-paper-roll-piano",
+  "title": "Pianola Paper Roll Piano",
+  "summary": "A gaslit parlour where a pianola plays itself from a punched paper roll, shown through the roll, the unseen keys, the brass pedals and bellows, the lamp glow, the tracker ports, the workbench where rolls were cut, the listeners and the quiet room afterwards.",
+  "families": [
+    {
+      "id": "perforated-roll-run",
+      "title": "Perforated Roll Run",
+      "summary": "The long punched paper roll itself: its perforations, blank leader, frayed margins and slow run from the spool onto the take-up reel.",
+      "ideas": [
+        {
+          "id": "pianola-leader-flutter",
+          "title": "Pianola Leader Flutter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion"],
+          "controls": ["leader-length", "flutter-rate"],
+          "cue": "The blank leader at the head of a pianola roll lifts off the spool and flaps in the draught from the bellows. The flapping slows and stops as the first perforations reach the tracker bar."
+        },
+        {
+          "id": "perforation-light-row",
+          "title": "Perforation Light Row",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["hole-glow", "hole-spacing"],
+          "cue": "A row of round perforations runs down a long strip of paper lit from beneath, so each hole shows as a bright dot. The dots glide past a slot at a steady pace while the dark stretches between them stay dark."
+        },
+        {
+          "id": "pianola-roll-edge-fray",
+          "title": "Pianola Roll Edge Fray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "displacement"],
+          "controls": ["fray-amount", "margin-width"],
+          "cue": "The margin of an old pianola roll wears thin where it rubs against the guide flange. Tiny paper fibres lift off the edge and drift in the warm air, leaving a ragged pale line along the margin."
+        },
+        {
+          "id": "take-up-reel-spiral-wind",
+          "title": "Take-Up Reel Spiral Wind",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "geometry"],
+          "controls": ["reel-radius", "wind-speed"],
+          "cue": "A take-up reel at the end of the pianola catches the roll and turns slowly, its radius growing a little with each revolution. The wound coil builds in even layers until the roll is nearly full."
+        },
+        {
+          "id": "pianola-rewind-whine",
+          "title": "Pianola Rewind Whine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "motion"],
+          "controls": ["rewind-pitch", "rattle-level"],
+          "cue": "When the roll is wound back by hand, the spindle gives a thin rising whine and the paper slides backward through the tracker with a dry rattle. The whine falls away as the tail of the roll reaches the spool."
+        },
+        {
+          "id": "punched-roll-shadow-band",
+          "title": "Punched Roll Shadow Band",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting"],
+          "controls": ["band-width", "shadow-depth"],
+          "cue": "A hanging roll of punched paper blocks a lamp, and its holes cast a broken pattern of small bright shapes onto the wall. The pattern slides sideways as the roll advances, so the wall seems to play the tune."
+        },
+        {
+          "id": "pianola-roll-crease-fold",
+          "title": "Pianola Roll Crease Fold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "displacement"],
+          "controls": ["crease-depth", "coil-count"],
+          "cue": "A tightly wound pianola roll is pressed flat, and a crease runs across it where the paper has been folded for years. The crease opens slowly under the fingers and the coils spring apart in a fan of pale stripes."
+        },
+        {
+          "id": "roll-paper-grain-amber",
+          "title": "Roll Paper Grain Amber",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["grain-scale", "paper-warmth"],
+          "cue": "Lamplight raking across the pianola roll shows the fibre grain of its paper as fine raised lines. The grain warms from cream to amber as the lamp brightens and fades back to cream when it dims."
+        }
+      ]
+    },
+    {
+      "id": "unseen-keys",
+      "title": "Unseen Keys",
+      "summary": "The keyboard working by itself: ivory keys dipping, felt hammers striking, dampers lifting and the strings answering in sympathy.",
+      "ideas": [
+        {
+          "id": "unseen-ivory-key-press",
+          "title": "Unseen Ivory Key Press",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "depth"],
+          "controls": ["key-travel", "press-speed"],
+          "cue": "A row of ivory keys dips one at a time with no hand touching them, each key sinking into its bed and rising again. The depressions travel across the keyboard in the order the paper dictates."
+        },
+        {
+          "id": "hammer-felt-strike-ring",
+          "title": "Hammer Felt Strike Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["strike-bloom", "felt-puff"],
+          "cue": "A felt-tipped hammer lifts from its string and strikes back down with a soft puff of pale dust. A small ring of light blooms outward from the strike point and fades along the wire as the note dies away."
+        },
+        {
+          "id": "damper-rail-lift-shadow",
+          "title": "Damper Rail Lift Shadow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "shadows"],
+          "controls": ["rail-height", "shadow-stretch"],
+          "cue": "A long damper rail lifts off the strings in one smooth sweep, and its felt pads ride up in a row. Their shadows stretch across the strings and shrink back as the rail settles again."
+        },
+        {
+          "id": "keyboard-trill-braid",
+          "title": "Keyboard Trill Braid",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "color"],
+          "controls": ["trill-rate", "trail-length"],
+          "cue": "A quick trill runs along the keyboard as the keys rise and fall in rapid turns, each key leaving a thin trail of light that lingers a moment. The trails overlap into a braid of color before dissolving into the dark wood."
+        },
+        {
+          "id": "ebony-sharp-key-glint",
+          "title": "Ebony Sharp Key Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "lighting"],
+          "controls": ["glint-count", "glint-size"],
+          "cue": "The black sharp keys catch the gaslight and throw small bright glints along their polished tops. Each glint slides from key to key as the bench rocks and then dims back to a matte shine."
+        },
+        {
+          "id": "keyboard-cover-slide-sliver",
+          "title": "Keyboard Cover Slide Sliver",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "masking"],
+          "controls": ["slide-length", "cover-gap"],
+          "cue": "A folding cover slides shut over the keys with a low rattle, cutting a sliver of lamplight from the keyboard. The cover halts in its track, and the last strip of ivory catches the light for an instant before the lid closes fully."
+        },
+        {
+          "id": "sympathetic-string-shiver",
+          "title": "Sympathetic String Shiver",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "audio"],
+          "controls": ["shiver-amplitude", "string-count"],
+          "cue": "Strings that were not struck begin to vibrate in sympathy with a played note, and a faint wave runs along each wire. The shimmer spreads across the sounding board in a soft band and fades over the next few seconds."
+        },
+        {
+          "id": "keybed-spring-rebound",
+          "title": "Keybed Spring Rebound",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "animation"],
+          "controls": ["spring-stiffness", "rebound-count"],
+          "cue": "After a key is pressed, its spring pulls it back up through two or three quick wobbles. Each wobble is smaller than the last, and the key comes to rest level with its neighbours."
+        }
+      ]
+    },
+    {
+      "id": "brass-pedals-bellows",
+      "title": "Brass Pedals and Bellows",
+      "summary": "The treadles, pleated bellows, suction box and air lines that push the air through the roll, with their brass fittings and soft leather.",
+      "ideas": [
+        {
+          "id": "brass-treadle-rise",
+          "title": "Brass Treadle Rise",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "reflection"],
+          "controls": ["treadle-travel", "brass-shine"],
+          "cue": "A brass treadle rocks down under a slippered foot, catching the lamplight along its polished face as it rises. Each rise and fall is slow and even while the shine slides across the metal in a smooth bright band."
+        },
+        {
+          "id": "bellows-pleat-breathe",
+          "title": "Bellows Pleat Breathe",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "animation"],
+          "controls": ["pleat-count", "breath-depth"],
+          "cue": "The pleated leather bellows inside the pianola fill with air and swell into long soft folds. As the air is drawn off, the folds close again one by one, drawing the pleats together like slow breath."
+        },
+        {
+          "id": "suction-box-air-pull",
+          "title": "Suction Box Air Pull",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "distortion"],
+          "controls": ["pull-strength", "ripple-width"],
+          "cue": "A faint pull runs through the air above the vacuum box, drawing dust and paper flakes toward a slot in the wood. The air above the slot ripples gently, and the ripple settles when the pedals stop."
+        },
+        {
+          "id": "pedal-pump-wind-stream",
+          "title": "Pedal Pump Wind Stream",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["pump-rate", "stream-count"],
+          "cue": "Each downward push of the pedals sends a short gust of air from the bellows, and the gusts show as a stream of pale motes crossing the rug. The motes thin out and drop to the floor during each pause between pushes."
+        },
+        {
+          "id": "brass-relief-valve-plume",
+          "title": "Brass Relief Valve Plume",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "audio"],
+          "controls": ["plume-height", "hiss-volume"],
+          "cue": "A brass relief valve on the air line lets off a thin white plume when the pressure runs high. The plume rises in a narrow column and bends in the lamp-warm air before thinning to nothing above the bench."
+        },
+        {
+          "id": "treadle-crank-cog-turn",
+          "title": "Treadle Crank Cog Turn",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "geometry"],
+          "controls": ["cog-teeth", "turn-speed"],
+          "cue": "The crank under the treadle turns a brass cog that meshes with the roll drive, each tooth catching the next with a small click. The gears run in step, and the wheel slows and stops when the pedals are let go."
+        },
+        {
+          "id": "bellows-leak-wisp-curl",
+          "title": "Bellows Leak Wisp Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "noise"],
+          "controls": ["leak-rate", "wisp-curl"],
+          "cue": "A cracked bellows corner lets a thin thread of air escape, and the escaping air lifts a pale wisp of dust in a curling line. The wisp drifts up past the lamp and fades into the dark ceiling."
+        },
+        {
+          "id": "air-motor-hum-pulse",
+          "title": "Air Motor Hum Pulse",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "color"],
+          "controls": ["hum-depth", "pulse-rate"],
+          "cue": "A small air motor hums under the pianola case and pulses a faint ring of amber light across the floorboards with each stroke. The ring grows softly and fades each time the motor slows toward the next stroke."
+        }
+      ]
+    },
+    {
+      "id": "gaslit-parlour-lamps",
+      "title": "Gaslit Parlour Lamps",
+      "summary": "Gas jets, frosted globes, fringed shades and a brass pendant, lighting the parlour with a warm wavering glow.",
+      "ideas": [
+        {
+          "id": "gas-jet-mantle-flicker",
+          "title": "Gas Jet Mantle Flicker",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["flicker-depth", "jet-flame"],
+          "cue": "A gas jet on the parlour wall burns with a small blue-white flame that dances on its mantle. The flame sways in slow irregular bursts, and its glow falls across the wallpaper in a warm wavering pool."
+        },
+        {
+          "id": "etched-globe-glow-ring",
+          "title": "Etched Globe Glow Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["globe-tint", "ring-width"],
+          "cue": "A frosted globe over the gas lamp scatters the light into a soft even ring, with the etched lines of the glass faintly visible in the glow. The ring brightens slowly when the gas is turned up and settles to a dim halo when it is lowered."
+        },
+        {
+          "id": "brass-pendant-sway-shadow",
+          "title": "Brass Pendant Sway Shadow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["motion", "shadows"],
+          "controls": ["sway-arc", "shadow-length"],
+          "cue": "A brass pendant lamp sways gently when the floor shakes from the pedals, throwing its shadow back and forth across the ceiling. The shadow swings wide, then slowly returns to rest above the piano."
+        },
+        {
+          "id": "lamp-shade-fringe-scallop",
+          "title": "Lamp Shade Fringe Scallop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["fringe-length", "shade-tint"],
+          "cue": "The fringed silk shade of a parlour lamp casts a scalloped border of soft shadow onto the wall beside the piano. The scallops ripple whenever a breeze moves the fringe and settle back into a still edge."
+        },
+        {
+          "id": "gaslight-hiss-blue-cap",
+          "title": "Gaslight Hiss Blue Cap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "audio"],
+          "controls": ["hiss-level", "cap-height"],
+          "cue": "The mantle of a lowered gas lamp gives off a small blue cap of flame and a steady hiss. A few sparks rise from the cap and drift upward, going out one by one above the lamp chimney."
+        },
+        {
+          "id": "parlour-matchlight-strike",
+          "title": "Parlour Matchlight Strike",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["flare-size", "ember-count"],
+          "cue": "A match scratched against its box flares into a bright head and throws a sudden warm light across the piano keys. The flame shrinks to a small ember and goes out, leaving a thin line of smoke above the candle."
+        },
+        {
+          "id": "gas-tap-brass-key-turn",
+          "title": "Gas Tap Brass Key Turn",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "lighting"],
+          "controls": ["turn-speed", "light-ramp"],
+          "cue": "A brass gas tap is turned with a key, and the flame climbs from a low blue point up to a full yellow glow. The light spreads across the ceiling rose as the tap settles into its final notch."
+        },
+        {
+          "id": "parlour-amber-wall-wash",
+          "title": "Parlour Amber Wall Wash",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["wash-tint", "wash-reach"],
+          "cue": "Warm amber light fills the parlour from the lamp, washing the wallpaper and the piano's polished case until the room looks like an old sepia print. The wash softens toward the corners and fades slowly as the lamp is turned down."
+        }
+      ]
+    },
+    {
+      "id": "tracker-and-pneumatic-ports",
+      "title": "Tracker Bar and Pneumatic Ports",
+      "summary": "The tracker bar of brass ports, the vacuum slots and the pneumatic tubes that read the paper and turn each hole into a note.",
+      "ideas": [
+        {
+          "id": "tracker-port-flicker-row",
+          "title": "Tracker Port Flicker Row",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["port-count", "port-glow"],
+          "cue": "A tracker bar of small brass ports sits over the roll, and each port opens a little pale light as the paper's holes pass beneath it. The ports flicker in a row across the bar and close again when the paper is solid."
+        },
+        {
+          "id": "pneumatic-tube-air-pulse",
+          "title": "Pneumatic Tube Air Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "motion"],
+          "controls": ["pulse-speed", "tube-count"],
+          "cue": "A thin tube runs from the tracker to a row of pneumatic motors, and each hole sends a tiny pulse of air down its length. The pulses race along the tubes as pale dashes that vanish at the far end."
+        },
+        {
+          "id": "tracker-port-ghost-afterimage",
+          "title": "Tracker Port Ghost Afterimage",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "feedback"],
+          "controls": ["ghost-decay", "pattern-length"],
+          "cue": "After the roll has passed, the tracker ports keep a faint afterimage of its pattern on the wood beneath them. The ghost dots fade over several seconds as the next holes arrive and replace them."
+        },
+        {
+          "id": "vacuum-slot-glimmer",
+          "title": "Vacuum Slot Glimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "fields"],
+          "controls": ["slot-glow", "glimmer-spread"],
+          "cue": "A vacuum slot under the tracker lets through a thin glimmer of air that catches the lamplight. When a hole lines up over the slot, the glimmer brightens and spreads a little before settling back to a dim line."
+        },
+        {
+          "id": "tracker-valve-lever-click",
+          "title": "Tracker Valve Lever Click",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "motion"],
+          "controls": ["flash-size", "lever-travel"],
+          "cue": "A small valve lever on the tracker snaps over with a click and flashes a bright white spark on its brass tip. The spark fades quickly while the lever settles against its stop."
+        },
+        {
+          "id": "tracker-board-channel-map",
+          "title": "Tracker Board Channel Map",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["channel-count", "row-spacing"],
+          "cue": "The tracker board is drawn as a grid of thin brass channels, each one lit as its note is called. The lit channels form a shifting pattern across the board, and they dim row by row as the paper moves on."
+        },
+        {
+          "id": "bass-tracker-thud-ring",
+          "title": "Bass Tracker Thud Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "distortion"],
+          "controls": ["thud-strength", "ring-spread"],
+          "cue": "When a bass note's holes pass over the tracker, the wooden board gives a deep thud and a faint ring of distortion spreads outward across the case. The ring reaches the edges of the wood and dies away within a second."
+        },
+        {
+          "id": "pinhole-stars-on-tracker",
+          "title": "Pinhole Stars on the Tracker",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["instancing", "lighting"],
+          "controls": ["star-density", "twinkle-rate"],
+          "cue": "The holes in a long paper roll glow as pinpoint stars when lit from behind, each one twinkling at its own pace. The starfield slides across the board and loops back, as if the paper carried a small night sky."
+        }
+      ]
+    },
+    {
+      "id": "punch-workshop-cutting",
+      "title": "Punch Workshop Cutting",
+      "summary": "The workbench where the rolls were cut: the punch, the pencilled score, the pattern card, the paste, the stamp and the scraps.",
+      "ideas": [
+        {
+          "id": "punch-cutter-stamp-hole",
+          "title": "Punch Cutter Stamp Hole",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["punch-force", "chip-count"],
+          "cue": "A punch cutter lowers onto a strip of blank paper and stamps out a clean round hole, leaving a small chip that drops away. A bright ring of light shows around the new hole for a moment before the paper settles."
+        },
+        {
+          "id": "pencil-score-tick-marks",
+          "title": "Pencil Score Tick Marks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["tick-count", "pencil-grey"],
+          "cue": "A draughtsman's pencil marks a fine grid of tick lines onto a blank score, one row at a time, with each tick leaving a faint grey streak. The streaks sharpen and darken where the pencil passes over them again."
+        },
+        {
+          "id": "pattern-card-cut-window",
+          "title": "Pattern Card Cut Window",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "compositing"],
+          "controls": ["sheet-scale", "cut-reveal"],
+          "cue": "A stiff pattern sheet is cut with a fine blade along a marked line, and the cutout falls open like a window. The light beyond the window swells in and fills the gap until the sheet is fully separated."
+        },
+        {
+          "id": "scissor-trim-scrap-curl",
+          "title": "Scissor Trim Scrap Curl",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["scrap-count", "fall-speed"],
+          "cue": "Scissors snip a long strip from the edge of a new roll, and the scrap falls in a curl to the workbench. The curl loosens a little as it drops and comes to rest in a small heap of paper curls."
+        },
+        {
+          "id": "paste-seam-ribbon-dry",
+          "title": "Paste Seam Ribbon Dry",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["ribbon-width", "paste-shine"],
+          "cue": "A brush draws a thin wet ribbon of paste along the seam where two lengths of roll paper meet. The ribbon catches the light as it dries from glossy to matte, and the seam pulls flat under the fingers."
+        },
+        {
+          "id": "serial-ink-stamp-roll",
+          "title": "Serial Ink Stamp Roll",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["typography", "color"],
+          "controls": ["stamp-ink", "number-size"],
+          "cue": "A rubber stamp presses an inked serial number onto the edge of a finished roll, leaving a crisp dark mark on the paper. The ink dries from a damp sheen to a dull black in the seconds after the stamp lifts."
+        },
+        {
+          "id": "punch-die-spring-return",
+          "title": "Punch Die Spring Return",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "motion"],
+          "controls": ["return-speed", "spring-tension"],
+          "cue": "A spring-loaded punch die snaps back up after each stamp and settles at its rest height with a short bounce. The spring's rattle fades out as the punch comes to a stop over the paper."
+        },
+        {
+          "id": "workbench-offcut-drift",
+          "title": "Workbench Offcut Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "noise"],
+          "controls": ["drift-count", "pile-height"],
+          "cue": "Small offcuts from the punching bench drift off the table in a slow spiral and gather into a loose heap on the floor. The heap grows a little each time the punch cuts a new hole, and its edges shift in the draught."
+        }
+      ]
+    },
+    {
+      "id": "evening-recital-guests",
+      "title": "Evening Recital Guests",
+      "summary": "The listeners in the parlour: their shadows, painted fans, teacups, ear trumpets and the applause that follows the last roll.",
+      "ideas": [
+        {
+          "id": "listener-silhouette-sway",
+          "title": "Listener Silhouette Sway",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["sway-amount", "silhouette-count"],
+          "cue": "Silhouettes of listeners in high collars sway gently in the lamplight, their shadows swinging across the wall in time with the tune. Each figure keeps its own slow pace and settles into stillness when the music stops."
+        },
+        {
+          "id": "painted-fan-wave-room",
+          "title": "Painted Fan Wave Room",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "ribbons"],
+          "controls": ["fan-count", "wave-speed"],
+          "cue": "A row of painted paper fans opens and closes in a wave around the room as the guests keep time. Each fan flicks a ribbon of air across the hair and shoulders nearby, and the wave travels until it reaches the piano."
+        },
+        {
+          "id": "teacup-clink-ripple",
+          "title": "Teacup Clink Ripple",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "audio"],
+          "controls": ["ripple-size", "clink-pitch"],
+          "cue": "A teacup set down on its saucer clinks and sends a small ring of ripples across the tea. The ring widens and flattens against the rim, and the tea goes still again after a few seconds."
+        },
+        {
+          "id": "lace-curtain-breeze-sway",
+          "title": "Lace Curtain Breeze Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "noise"],
+          "controls": ["lace-stiffness", "breeze-rate"],
+          "cue": "A lace curtain at the parlour window lifts and falls in a slow breeze, its pattern of small holes wavering across the room's glow. The lace settles against the sash when the breeze drops away."
+        },
+        {
+          "id": "waltz-couple-shadow-pair",
+          "title": "Waltz Couple Shadow Pair",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["turn-speed", "shadow-softness"],
+          "cue": "Two shadows circle slowly on the parlour wall as an unseen pair turns through a gliding step. The shadows drift apart and meet again, and their outlines soften when they pass the lamp."
+        },
+        {
+          "id": "guest-breath-fog-window",
+          "title": "Guest Breath Fog Window",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "depth"],
+          "controls": ["fog-spread", "window-cool"],
+          "cue": "Warm breath from the listeners clouds the inside of a cold window pane in a soft fog. The fog spreads slowly along the glass, then clears in streaks where a gloved finger wipes it."
+        },
+        {
+          "id": "ear-trumpet-tilt-listener",
+          "title": "Ear Trumpet Tilt Listener",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["tilt-angle", "trumpet-shine"],
+          "cue": "An elderly listener lifts a brass ear trumpet toward the piano and tilts it into the sound. The trumpet's bell catches the lamplight as it turns, and the listener's shadow leans forward on the wall."
+        },
+        {
+          "id": "applause-clap-wave-room",
+          "title": "Applause Clap Wave Room",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "lighting"],
+          "controls": ["clap-count", "clap-spread"],
+          "cue": "Applause runs around the parlour in a wave of short sharp claps, and each clap flashes a faint ring of light near the hands. The wave dies away toward the back of the room, where the last few claps fade into silence."
+        }
+      ]
+    },
+    {
+      "id": "quiet-parlour-ambience",
+      "title": "Quiet Parlour Ambience",
+      "summary": "The stillness of the room between tunes: drifting dust, draped cloth, a ticking pendulum, moths at the lamp, rain on the glass and the cooling of the evening.",
+      "ideas": [
+        {
+          "id": "dust-motes-lamp-column",
+          "title": "Dust Motes in Lamp Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["mote-count", "drift-speed"],
+          "cue": "Dust motes hang in a column of lamplight beside the piano and drift slowly upward on the warm air. Each mote catches a glint as it turns, then leaves the beam and vanishes into the dim corners."
+        },
+        {
+          "id": "velvet-drape-settle-floor",
+          "title": "Velvet Drape Settle Floor",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "shadows"],
+          "controls": ["drape-weight", "settle-time"],
+          "cue": "A velvet cloth thrown over the piano's upright case slides slowly down the side and pools on the floor in soft folds. The pile of cloth shifts a little as it settles, and the folds dim as the lamp is lowered."
+        },
+        {
+          "id": "brass-pendulum-clock-tick",
+          "title": "Brass Pendulum Clock Tick",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "audio"],
+          "controls": ["tick-rate", "pendulum-swing"],
+          "cue": "A brass pendulum in a case beside the piano swings in a steady arc and gives a soft tick at each end of its swing. The swing is slow and even, and the metal catches the lamp each time it passes the center."
+        },
+        {
+          "id": "gas-lamp-moth-circle",
+          "title": "Gas Lamp Moth Circle",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["moth-count", "flutter-rate"],
+          "cue": "Moths circle the gas lamp above the ceiling rose, their wings flashing pale each time they cross the glow. They spiral closer, then drift off into the dark and return on the next turn."
+        },
+        {
+          "id": "parlour-window-rain-streak",
+          "title": "Parlour Window Rain Streak",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["refraction", "particles"],
+          "controls": ["streak-speed", "drop-size"],
+          "cue": "Rain runs down the parlour window in thin streaks that bend the lamplight into wavering bars across the carpet. The streaks gather into drops at the sash and slide off in turn."
+        },
+        {
+          "id": "candle-wax-drip-brass-dish",
+          "title": "Candle Wax Drip Brass Dish",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["drip-rate", "wax-glow"],
+          "cue": "Wax runs down a candle beside the piano and beads over the rim of a brass dish. The drops harden into pale ridges on the metal, and the candle's glow warms the wax into a soft shine."
+        },
+        {
+          "id": "evening-hush-room-fade",
+          "title": "Evening Hush Room Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["fade-length", "hush-tint"],
+          "cue": "As the recital ends, the room's warm colors drain slowly toward a cool blue-grey hush. The gaslight dims last, and the piano's brass keeps a faint glint after the rest of the room has gone dark."
+        },
+        {
+          "id": "stool-cushion-rise-sigh",
+          "title": "Stool Cushion Rise Sigh",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "shadows"],
+          "controls": ["cushion-sink", "rise-speed"],
+          "cue": "A worn piano stool cushion sinks slowly under an unseen weight, then rises back with a soft sigh of stuffing. The shadow beneath the stool shrinks and deepens with each dip."
+        }
+      ]
+    }
+  ]
+}

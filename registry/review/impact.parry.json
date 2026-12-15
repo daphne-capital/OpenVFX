@@ -1,0 +1,17 @@
+{
+  "id": "impact.parry",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/parry.ts": "5381f3a9355544b1e194197f72fcae5096bf168abf1654b60501bff28660e471",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/parry.ts": "04ca69e1d19437be8b13a1c389ca1fe3087a8be0721356af6bc637cd5d0b6a83",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "a9687167b543e055e31814721ff7c83aaa361c69b0e1aacaa8d83d4db106bb89",
+  "at": "2026-12-14T07:52:05.015Z",
+  "history": []
+}

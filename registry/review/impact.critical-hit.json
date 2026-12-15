@@ -1,0 +1,17 @@
+{
+  "id": "impact.critical-hit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/critical-hit.ts": "64f5cea1f1d48c9a7fbd0615fceaa099f722de1af1687e7d43c4379cf44dd153",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/crit-star.ts": "468ac7663990f81a44f899636da20b0ae4706c100c150daca07d6bb72ebee111",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "f4b8d819c9064961bfde5166dfe6f44b6c133bec6ca998b3d082cdae05e85695",
+  "at": "2026-12-14T07:42:44.313Z",
+  "history": []
+}

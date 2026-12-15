@@ -1,0 +1,16 @@
+{
+  "id": "energy.emp",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/emp.ts": "c930fbd412d031ef51d206e566b792f505c9cc24b082979c7248bfe271f44cf1",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/emp.ts": "453158b386c346ae1bcfa576a78633aeb68a617497f04a06c96f0e29257a38ca"
+  },
+  "sheet": "8bc74ab8be287817fcebc85cc185cc4febc8cf7206cd5613dd4bc1620b040d38",
+  "at": "2026-12-14T07:38:12.708Z",
+  "history": []
+}

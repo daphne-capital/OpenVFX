@@ -1,0 +1,17 @@
+{
+  "id": "projectile.boomerang",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/boomerang.ts": "21a87d7efde870fb6670a3dca64cfb4fbca99f931ba1bf59f64e2d8ec29f8fac",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/boomerang.ts": "e0801339e52c963a1708a103e22ef2b64f1bdc9f5a5a6853c7119e8a554d81b6",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "cec78ab2afe1064f32e4492a104367ff39d4670ad2acbffd36b7c738830bef6a",
+  "at": "2026-12-14T20:54:55.054Z",
+  "history": []
+}

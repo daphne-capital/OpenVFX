@@ -1,0 +1,17 @@
+{
+  "id": "beam.heal-beam",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/beam/heal-beam.ts": "1ecda9a2accc865cf43cc69474b3966ec8988493a8354a8175ba5663100f0283",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/heal-beam.ts": "9eeccc53bc74cbfdd0a065e9ef82d542eaa26a341adc75b4056efc7adfd6416e",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "721a079bc9eb334b9c3b87ecfb0ed51a0137b3fb676b19d9bbb989e16f26209b",
+  "at": "2026-12-14T06:16:23.164Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "rammed-earth-wall-tamping",
+  "title": "Rammed Earth Wall Tamping",
+  "summary": "Ancient earthen walls built course by course: wooden tampers strike damp soil, plank forms hold it, cords mark the line, and dust and weather play over the fresh face.",
+  "families": [
+    {
+      "id": "tamper-strokes",
+      "title": "Tamper Strokes",
+      "summary": "Wooden tampers rise and fall on a wall of damp earth, each blow pressing the soil into a firmer course.",
+      "ideas": [
+        {
+          "id": "tamper-head-drop-on-soil",
+          "title": "Tamper Head Drop on Soil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["drop-height", "strike-rate", "soil-give"],
+          "cue": "A heavy wooden tamper head lifts to shoulder height and drops onto a patch of damp soil with a dull thump. Each strike presses the surface down and throws a small ring of crumbs outward before it settles."
+        },
+        {
+          "id": "tamper-rhythm-pulse-ring",
+          "title": "Tamper Rhythm Pulse Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "geometry", "time"],
+          "controls": ["beat-period", "ring-width", "ring-fade"],
+          "cue": "Each stroke of a tamper sends a faint ring across the packed surface, like a stone dropped in shallow water. The rings arrive in a steady beat, each one fading a little before the next leaves the tamper."
+        },
+        {
+          "id": "ram-hardwood-grain-flash",
+          "title": "Ram Hardwood Grain Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "texture", "shadows"],
+          "controls": ["grain-depth", "flash-strength", "wear-polish"],
+          "cue": "The worn face of a hardwood tamper catches a low sun as it rises, the grain standing out in pale lines. The polished patches shine for a moment and then the shadow of the crew swings over them."
+        },
+        {
+          "id": "tamper-handle-sweat-trail",
+          "title": "Tamper Handle Sweat Trail",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["trails", "color", "fields"],
+          "controls": ["sweat-spread", "handle-gloss", "fade-rate"],
+          "cue": "Where a worker's hands grip the long tamper handle, a dark sheen gathers on the wood and slowly spreads along the grain. As the sweat dries, the gloss turns to a pale ring that marks the grip for the next shift."
+        },
+        {
+          "id": "tamper-ringing-echo-in-clay",
+          "title": "Tamper Ringing Echo in Clay",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "distortion", "sdf"],
+          "controls": ["echo-decay", "clay-stiffness", "pitch-drop"],
+          "cue": "A tamper strike lands on a stiffer layer and a short low note travels through the soil as ripples of distortion. The note drops in pitch as the layer compacts, and the ripples die sooner each time the earth firms."
+        },
+        {
+          "id": "tamper-shadow-bar-on-wall",
+          "title": "Tamper Shadow Bar on Wall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "motion", "depth"],
+          "controls": ["raise-angle", "shadow-length", "arm-speed"],
+          "cue": "A raised tamper casts a long dark bar down across the fresh surface of the wall. As it drops, the bar collapses into a dark pool that shrinks to nothing under the head."
+        },
+        {
+          "id": "tamper-swing-arc-of-crumbs",
+          "title": "Tamper Swing Arc of Crumbs",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "particles", "motion"],
+          "controls": ["arc-height", "crumb-count", "arm-weight"],
+          "cue": "Two workers swing their tampers in turn, and each blow kicks a thin fan of dry crumbs off the surface. The fans trace short arcs in the air that fall back onto the wall within a few heartbeats."
+        },
+        {
+          "id": "tamper-final-blow-settle",
+          "title": "Tamper Final Blow Settle",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "color", "depth"],
+          "controls": ["settle-depth", "sheen-gain", "hold-time"],
+          "cue": "The last blow of a long run presses the top course flat, and a faint dark sheen spreads outward across the wall. The surface holds that shine for a breath, then the sheen dries to the color of the soil around it."
+        }
+      ]
+    },
+    {
+      "id": "soil-courses",
+      "title": "Soil Courses",
+      "summary": "Layers of moist earth, sifted and wetted, are laid in turn and rammed until each course is hard.",
+      "ideas": [
+        {
+          "id": "soil-course-stack-build",
+          "title": "Soil Course Stack Build",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "displacement", "masking"],
+          "controls": ["course-height", "fill-speed", "layer-count"],
+          "cue": "A fresh course of moist soil is tipped into the form and spread flat by hand. Once the layer is level, the tamping crew moves in and the loose heap sinks into a firm band."
+        },
+        {
+          "id": "damp-soil-clay-streaks",
+          "title": "Damp Soil Clay Streaks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "color", "fields"],
+          "controls": ["clay-ratio", "streak-count", "wetness"],
+          "cue": "Pale clay streaks run through a darker brown soil as the crew folds the mix over. Where the water is heavier the streaks blur into a smooth wash that pulls the whole course toward a single tone."
+        },
+        {
+          "id": "sifted-gravel-scatter",
+          "title": "Sifted Gravel Scatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "sdf"],
+          "controls": ["gravel-size", "sieve-shake", "scatter-spread"],
+          "cue": "A sieve held over the course shakes out small stones that tap onto the soil and roll toward the low spots. The stones settle in a loose speckle that the tamper will press into the earth below."
+        },
+        {
+          "id": "lime-dusting-skin-over-course",
+          "title": "Lime Dusting Skin over Course",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "color", "lighting"],
+          "controls": ["dust-thickness", "skin-whiteness", "dust-drift"],
+          "cue": "A handful of white lime is thrown across the top of a finished course and sinks into the surface in a pale skin. The white settles into the cracks between crumbs and fades slightly as the next layer is laid over it."
+        },
+        {
+          "id": "wet-earth-water-sheen-course",
+          "title": "Wet Earth Water Sheen Course",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "fluids", "lighting"],
+          "controls": ["sheen-strength", "water-depth", "drain-rate"],
+          "cue": "When a bucket of water is poured along the top of a course, a thin skin of light reflects off the soil and runs toward the low corner. The sheen drains into the earth over the next few breaths and leaves a darker, firmer surface."
+        },
+        {
+          "id": "course-thickness-gauge-mark",
+          "title": "Course Thickness Gauge Mark",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "color", "depth"],
+          "controls": ["mark-spacing", "mark-glow", "gauge-height"],
+          "cue": "A notched wooden rod stands against the form and a faint line glows at the height of each finished course. The marks climb the wall as the crew works, one for each layer, and dim as the rod is pulled out."
+        },
+        {
+          "id": "soil-basket-carry-cycle",
+          "title": "Soil Basket Carry Cycle",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "trails", "animation"],
+          "controls": ["basket-load", "carry-speed", "spill-count"],
+          "cue": "A worker lifts a woven basket of soil onto a shoulder and walks it across the yard to the wall. Each carry leaves a short trail of loose crumbs that the next basket sweeps into the path."
+        },
+        {
+          "id": "clay-lens-deep-layer",
+          "title": "Clay Lens Deep Layer",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["depth", "refraction", "color"],
+          "controls": ["lens-size", "bend-strength", "tint-depth"],
+          "cue": "A band of blue-grey clay lies below the brown topsoil and shows through the wall's cut face like a lens of cold water. The band bends the light of the course above it and stays in place as the wall rises."
+        }
+      ]
+    },
+    {
+      "id": "plank-forms",
+      "title": "Plank Forms",
+      "summary": "Paired boards hold the soil as it is rammed, then are cleared and moved up to the next lift.",
+      "ideas": [
+        {
+          "id": "form-board-clamp-snap",
+          "title": "Form Board Clamp Snap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "displacement", "particles"],
+          "controls": ["clamp-tightness", "snap-force", "rebound"],
+          "cue": "A pair of plank forms are drawn together by a wedge and snap tight against the wall with a short wooden knock. The boards shiver for an instant and a fine line of dust leaks from the gap at their edges."
+        },
+        {
+          "id": "form-board-grain-warp",
+          "title": "Form Board Grain Warp",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["distortion", "texture", "lighting"],
+          "controls": ["warp-amount", "grain-contrast", "damp-swell"],
+          "cue": "Boards soaked by the morning rain bow slightly, and their grain shows as a slow ripple under the light. The bowing eases as the boards dry and the ripple flattens back to straight lines."
+        },
+        {
+          "id": "form-board-removal-lift",
+          "title": "Form Board Removal Lift",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["pull-speed", "board-count", "drop-dust"],
+          "cue": "Once the course has set, the crew pulls the boards away one at a time, leaving a clean wall face behind. Each removed board slides upward in a dark streak and lands with a dull sound on the pile at its feet."
+        },
+        {
+          "id": "wooden-wedge-tap-line",
+          "title": "Wooden Wedge Tap Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "motion", "time"],
+          "controls": ["tap-rate", "wedge-count", "line-length"],
+          "cue": "Wooden wedges are tapped into the joints of a plank form, one after another in a row along its length. Each tap sends a small pale pulse along the board, and the pulses meet at the middle and fade."
+        },
+        {
+          "id": "rope-tie-tension-cord",
+          "title": "Rope Tie Tension Cord",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion", "displacement"],
+          "controls": ["cord-tension", "cord-sag", "knot-count"],
+          "cue": "Twisted rope ties pull the two form boards together through holes bored in the planks. The rope stretches between the boards with a faint hum of tension, sagging a little as each course is rammed."
+        },
+        {
+          "id": "plank-seam-shadow-line",
+          "title": "Plank Seam Shadow Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "depth", "masking"],
+          "controls": ["seam-width", "seam-darkness", "plank-gap"],
+          "cue": "A narrow gap between two planks casts a thin dark line across the new earth face. The line stays put while the course is rammed and fades as the form is lifted away."
+        },
+        {
+          "id": "form-board-stack-on-ground",
+          "title": "Form Board Stack on Ground",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "shadows", "texture"],
+          "controls": ["stack-height", "plank-count", "stack-tilt"],
+          "cue": "Stacked form boards lean against each other beside the half-built wall, forming a rough wooden pile. As the crew takes boards away from the top, the pile lowers and its shadow shrinks over the dirt."
+        },
+        {
+          "id": "blue-chalk-mark-on-plank",
+          "title": "Blue Chalk Mark on Plank",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "color", "time"],
+          "controls": ["line-brightness", "mark-count", "rub-off"],
+          "cue": "Chalk marks drawn on the plank show the height of each course, a row of blue lines that read clearly under the light. When the board is pulled away, the marks smear along its face and fade to a soft smudge."
+        }
+      ]
+    },
+    {
+      "id": "dust-puffs",
+      "title": "Dust Puffs",
+      "summary": "Each blow lifts a soft cloud of dust, which hangs in the air and drifts before it settles on the crew.",
+      "ideas": [
+        {
+          "id": "dust-puff-per-tamper-blow",
+          "title": "Dust Puff per Tamper Blow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields", "noise"],
+          "controls": ["puff-size", "puff-count", "settle-speed"],
+          "cue": "Every tamper blow sends a rounded puff of pale dust up from the wall, the cloud spreading out and thinning in the air. The puffs follow the tamper's rhythm and sink back toward the earth in a slow drift."
+        },
+        {
+          "id": "dust-veil-low-sun-shaft",
+          "title": "Dust Veil Low Sun Shaft",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "particles"],
+          "controls": ["shaft-width", "dust-density", "sun-angle"],
+          "cue": "A low sun slants through the dust hanging over the wall, and each shaft of light glows gold where the particles are thickest. As the dust thins, the shafts pale and break into scattered patches across the yard."
+        },
+        {
+          "id": "dust-curl-on-tamper-lip",
+          "title": "Dust Curl on Tamper Lip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "trails", "motion"],
+          "controls": ["curl-tightness", "lift-height", "cloud-density"],
+          "cue": "A thin curl of dust rolls up off the lower edge of the tamper head as it lifts away from the soil. The curl stretches into a long ribbon behind the head before it breaks up in the still air."
+        },
+        {
+          "id": "dust-haze-on-the-crew",
+          "title": "Dust Haze on the Crew",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "scattering", "noise"],
+          "controls": ["haze-thickness", "crew-count", "haze-drift"],
+          "cue": "A brownish haze settles over the crew and hangs at shoulder height, softening the outlines of the workers. The haze thickens with each round of blows and drifts slowly across the yard."
+        },
+        {
+          "id": "dust-fleck-on-damp-sleeve",
+          "title": "Dust Fleck on Damp Sleeve",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "color", "masking"],
+          "controls": ["fleck-count", "damp-darkening", "wipe-speed"],
+          "cue": "Fine dust flecks land on a damp sleeve and darken the cloth in small pale marks. When the worker wipes the arm, the flecks smear into a soft tan stain that dries lighter."
+        },
+        {
+          "id": "dust-plume-stir-on-soil",
+          "title": "Dust Plume Stir on Soil",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "noise", "distortion"],
+          "controls": ["plume-height", "stir-strength", "plume-tint"],
+          "cue": "A breath of wind stirs a plume of dust that rises from the newly rammed surface and bends sideways in the air. The plume trails along the wall, then folds back and sinks into the course below."
+        },
+        {
+          "id": "fine-dust-trickle-from-form",
+          "title": "Fine Dust Trickle from Form",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "motion", "fields"],
+          "controls": ["trickle-rate", "grain-size", "slot-width"],
+          "cue": "Fine dust trickles from the thin gap between a form board and the wall, falling in a steady line. The trickle pauses when the tamper rests and restarts with the next blow."
+        },
+        {
+          "id": "morning-dust-glow-on-earth",
+          "title": "Morning Dust Glow on Earth",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["glow-warmth", "dust-count", "dawn-speed"],
+          "cue": "The first light of dawn turns the dust above the wall from grey to warm amber in one slow wash. The glow fades into the day's ordinary light as the sun clears the roofline."
+        }
+      ]
+    },
+    {
+      "id": "cord-and-stake-lines",
+      "title": "Cord and Stake Lines",
+      "summary": "Stakes and taut cords mark where the wall will stand, level and straight, before any earth is rammed.",
+      "ideas": [
+        {
+          "id": "stake-cord-snap-line",
+          "title": "Stake Cord Snap Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "animation"],
+          "controls": ["cord-tension", "snap-speed", "chalk-dust"],
+          "cue": "A taut cord is pulled up from the ground and let go, and it snaps back against the earth with a sharp line of dust. The line marks a straight row on the soil that stays visible long after the cord lifts."
+        },
+        {
+          "id": "stake-driven-into-earth",
+          "title": "Stake Driven into Earth",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "animation", "shadows"],
+          "controls": ["stake-length", "drive-depth", "soil-ring"],
+          "cue": "A pointed wooden stake is struck by a mallet and sinks into the ground with a small ring of loosened soil. As it goes deeper the shadow shortens and the ring of crumbs slowly settles flat."
+        },
+        {
+          "id": "plumb-bob-hang-steady",
+          "title": "Plumb Bob Hang Steady",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "lighting"],
+          "controls": ["sway-amount", "bob-weight", "cord-length"],
+          "cue": "A weighted plumb bob hangs from a string beside the wall and swings in a small arc before it steadies. The thin line of the string points straight down at the earth, and the bob's shadow lies still on the form."
+        },
+        {
+          "id": "corner-square-right-angle",
+          "title": "Corner Square Right Angle",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "color", "lighting"],
+          "controls": ["square-size", "line-glow", "check-count"],
+          "cue": "Two cords cross at a corner stake to make a true right angle, and the crossing point glows faintly where the lines meet. The glow narrows to a single bright spot once the corner is checked."
+        },
+        {
+          "id": "string-level-water-bubble",
+          "title": "String Level Water Bubble",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "reflection", "motion"],
+          "controls": ["bubble-drift", "level-glow", "tilt-angle"],
+          "cue": "A water level, a clear tube with a trapped air bubble, sits along the line of cords. The bubble drifts toward the high end when the cord is out of level and settles in the middle when it is true."
+        },
+        {
+          "id": "cord-chalk-dust-throw",
+          "title": "Cord Chalk Dust Throw",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "geometry"],
+          "controls": ["chalk-spread", "line-brightness", "cord-length"],
+          "cue": "A cord is dipped in red chalk and pulled tight across the ground, then flicked upward to leave a bright straight line on the soil. The chalk puffs away from the line in a thin spray before it settles."
+        },
+        {
+          "id": "plumb-line-ghost-shadow",
+          "title": "Plumb Line Ghost Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "depth", "masking"],
+          "controls": ["ghost-length", "ghost-fade", "line-count"],
+          "cue": "A dark line of imagined ghost cord hangs beside the real cord and sways in the evening breeze. The ghost lines stretch long across the yard and dissolve as the sun goes down."
+        },
+        {
+          "id": "measuring-rod-tick-climb",
+          "title": "Measuring Rod Tick Climb",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "color", "motion"],
+          "controls": ["rod-length", "tick-count", "climb-speed"],
+          "cue": "A measuring rod is set upright beside the wall and each tick on its face lights up in turn as the wall rises past it. The ticks glow amber at the height the crew has reached and keep their light until the top course is set."
+        }
+      ]
+    },
+    {
+      "id": "lift-lines-and-cracks",
+      "title": "Lift Lines and Cracks",
+      "summary": "The seams between courses, where a wall can split if the earth was not rammed well enough.",
+      "ideas": [
+        {
+          "id": "lift-line-seam-glow",
+          "title": "Lift Line Seam Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["seam-width", "glow-warmth", "seam-count"],
+          "cue": "A faint seam runs across the wall where one course meets the next, catching the light as a thin pale line. The line stays visible for a long time as the wall dries and grows slightly darker at its edges."
+        },
+        {
+          "id": "hairline-crack-creep",
+          "title": "Hairline Crack Creep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "displacement", "depth"],
+          "controls": ["crack-speed", "branch-count", "crack-width"],
+          "cue": "A hairline crack starts at a weak seam and creeps sideways along the lift line in a slow zigzag. Each branch darkens as it opens and the crack stops when the wall is rammed harder nearby."
+        },
+        {
+          "id": "course-delamination-peel",
+          "title": "Course Delamination Peel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "displacement", "particles"],
+          "controls": ["peel-width", "crumb-count", "drop-speed"],
+          "cue": "A thin top layer of a poorly rammed course lifts away from the one below and curls outward. Small crumbs fall from the open edge and land on the ground with a faint patter."
+        },
+        {
+          "id": "rain-soaked-seam-bleed",
+          "title": "Rain Soaked Seam Bleed",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "color", "distortion"],
+          "controls": ["bleed-spread", "water-darkness", "drip-count"],
+          "cue": "Rain runs into an open seam and darkens the course along its line in a spreading stain. The stain bleeds out a few finger widths on each side and slowly dries to a pale band."
+        },
+        {
+          "id": "collapsed-corner-slump",
+          "title": "Collapsed Corner Slump",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "particles", "fracture"],
+          "controls": ["slump-depth", "rubble-count", "dust-cloud"],
+          "cue": "A corner of an unfinished wall slumps where a seam gave way, and the upper course slides down into a loose heap. A cloud of fine dust rolls out across the ground and thins as it goes."
+        },
+        {
+          "id": "tamper-knock-crack-check",
+          "title": "Tamper Knock Crack Check",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "distortion", "sdf"],
+          "controls": ["ring-pitch", "check-sensitivity", "crack-tone"],
+          "cue": "A tamper knocks on the wall and a clear ringing sound comes back from solid earth, while a dull thud marks a hollow spot. The check reads each knock as a short ripple of distortion that shows where the wall has a weak patch."
+        },
+        {
+          "id": "lime-plaster-crack-mend",
+          "title": "Lime Plaster Crack Mend",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "color", "animation"],
+          "controls": ["mend-speed", "plaster-whiteness", "seam-fill"],
+          "cue": "A crack in the wall face is filled with a smear of wet lime plaster that closes the gap from the bottom up. The filled line bulges slightly, then dries to the pale tone of the wall around it."
+        },
+        {
+          "id": "pressure-bulge-on-face",
+          "title": "Pressure Bulge on Face",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "shadows"],
+          "controls": ["bulge-height", "bulge-pulse", "shadow-depth"],
+          "cue": "A slow bulge swells outward from the wall face where too much weight sits on one course, then recedes. Its shadow lengthens and shortens with each swell, a warning the crew reads by eye."
+        }
+      ]
+    },
+    {
+      "id": "crew-at-the-wall",
+      "title": "Crew at the Wall",
+      "summary": "The rammers work as a team, passing tools, calling the beat and handing soil up the scaffold.",
+      "ideas": [
+        {
+          "id": "crew-call-and-blow",
+          "title": "Crew Call and Blow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "motion", "time"],
+          "controls": ["call-spacing", "blow-sync", "crew-size"],
+          "cue": "A leader calls out a short phrase and the rammers strike together on its last word. Each call sends a faint wave of motion down the line of workers, one after another."
+        },
+        {
+          "id": "tamper-pass-handoff",
+          "title": "Tamper Pass Handoff",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "trails", "animation"],
+          "controls": ["pass-speed", "handoff-gap", "tamper-count"],
+          "cue": "A tamper is passed from one worker to the next along the wall, its path drawn as a fading arc of motion. The new holder lifts it in a single fluid movement and begins the next blow at once."
+        },
+        {
+          "id": "crew-work-chant-ribbon",
+          "title": "Crew Work Chant Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "audio", "color"],
+          "controls": ["chant-length", "ribbon-count", "ribbon-hue"],
+          "cue": "Each chant from the crew unrolls as a long coloured ribbon that floats above the wall and sways gently. The ribbons drift up toward the tops of the walls and fade out as the work pauses for water."
+        },
+        {
+          "id": "basket-hand-line-of-soil",
+          "title": "Basket Hand Line of Soil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["motion", "trails", "instancing"],
+          "controls": ["line-length", "basket-count", "pass-gap"],
+          "cue": "A chain of workers passes full baskets of soil hand to hand up a sloping path toward the wall. Each basket leaves a short grey trail that the next pass catches and carries up the slope."
+        },
+        {
+          "id": "water-carrier-clay-jug-round",
+          "title": "Water Carrier Clay Jug Round",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fluids", "motion", "trails"],
+          "controls": ["jug-volume", "round-count", "splash-size"],
+          "cue": "A water carrier walks the line of workers and pours from a clay jug into each cupped pair of hands in turn. Each pour splashes a small arc of droplets that catch the light and fall to the soil."
+        },
+        {
+          "id": "mallet-wood-knock-rhythm",
+          "title": "Mallet Wood Knock Rhythm",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "time", "geometry"],
+          "controls": ["knock-tempo", "mallet-size", "knock-count"],
+          "cue": "A wooden mallet taps the top of a tamper to start each run, and each knock sends a faint pulse along the handle. The pulses line up into a steady beat that the crew follows without looking up."
+        },
+        {
+          "id": "evening-tamper-rack-stack",
+          "title": "Evening Tamper Rack Stack",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "shadows", "texture"],
+          "controls": ["rack-count", "tool-spacing", "lamp-glow"],
+          "cue": "At the end of the day the tampers are leaned in a row against a rack, their heads pale and worn. A low lamp lights the row and the shadows of the handles stretch across the yard."
+        },
+        {
+          "id": "crew-lunch-break-hush",
+          "title": "Crew Lunch Break Hush",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "fields", "color"],
+          "controls": ["hush-length", "dim-amount", "cloth-count"],
+          "cue": "When the crew stops for food, the bright dust in the air slowly settles and the yard grows calmer. The light softens to a warm haze over the cloths laid out on the ground and then the work begins again."
+        }
+      ]
+    },
+    {
+      "id": "weather-on-green-earth",
+      "title": "Weather on Green Earth",
+      "summary": "Rain, sun and night air act on fresh earth walls as they cure, each one leaving its own mark.",
+      "ideas": [
+        {
+          "id": "rain-on-fresh-earth-face",
+          "title": "Rain on Fresh Earth Face",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "texture"],
+          "controls": ["rain-rate", "streak-length", "soak-depth"],
+          "cue": "Fine rain falls on the unfinished face and beads on the damp earth in small dark points. Where the water runs, it draws thin streaks that darken the soil and then soak slowly in."
+        },
+        {
+          "id": "sun-drying-crack-net",
+          "title": "Sun Drying Crack Net",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fracture", "texture", "lighting"],
+          "controls": ["net-spacing", "crack-depth", "dry-speed"],
+          "cue": "As the sun draws water from a finished wall, a net of fine cracks spreads across its surface in a pattern of small plates. The cracks open slowly over a day and their edges turn pale as the dust settles into them."
+        },
+        {
+          "id": "night-frost-skin-on-wall",
+          "title": "Night Frost Skin on Wall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "lighting", "color"],
+          "controls": ["frost-coverage", "skin-shine", "melt-speed"],
+          "cue": "A thin frost forms overnight on the cool face of the new wall and glints in the first light. The skin melts from the top down in an hour and leaves a dark wet band behind the glints."
+        },
+        {
+          "id": "wind-scoured-face-grooves",
+          "title": "Wind Scoured Face Grooves",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "particles", "texture"],
+          "controls": ["groove-depth", "wind-speed", "scour-count"],
+          "cue": "A steady wind lifts loose grains from the earth face and scrapes shallow grooves across the surface. The grooves fill with fine dust that the next gust blows out again."
+        },
+        {
+          "id": "dew-bead-curing-dawn",
+          "title": "Dew Bead Curing Dawn",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "refraction", "color"],
+          "controls": ["bead-count", "dawn-warmth", "bead-size"],
+          "cue": "Dew forms as small round beads on the wall at dawn, each one holding a tiny bright reflection of the sky. As the sun rises the beads shrink and vanish, leaving the earth dry and a shade paler."
+        },
+        {
+          "id": "monsoon-drip-line-groove",
+          "title": "Monsoon Drip Line Groove",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "displacement", "motion"],
+          "controls": ["drip-spacing", "drip-speed", "groove-depth"],
+          "cue": "Heavy rain drips from the roof edge onto a line below, wearing a groove into the soft earth. Each drip falls into the same spot and the groove deepens over a long storm until the water runs clear."
+        },
+        {
+          "id": "clay-lantern-cure-warmth",
+          "title": "Clay Lantern Cure Warmth",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "fields"],
+          "controls": ["lantern-count", "warmth", "glow-spread"],
+          "cue": "Small clay lanterns set near the wall glow a warm orange, and their light seeps into the earth as a slow gold stain. The stain spreads outward through the night and fades before the morning cool."
+        },
+        {
+          "id": "earthen-wall-sunset-rake",
+          "title": "Earthen Wall Sunset Rake",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "shadows", "texture"],
+          "controls": ["rake-angle", "shadow-length", "rake-warmth"],
+          "cue": "A low sunset raking light falls across the finished wall and picks out every ridge left by the tampers. The shadows of each tamper mark stretch long, then the light slips off the top and the wall goes flat and grey."
+        }
+      ]
+    }
+  ]
+}

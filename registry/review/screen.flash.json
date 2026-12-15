@@ -1,0 +1,15 @@
+{
+  "id": "screen.flash",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/flash.ts": "47f6e7a3fa5bf6f508cba52528cdbec9962edf6eb670479122a4c350beaec4c1",
+    "shapes/flash.ts": "dd9a76265a55144dae5221e129c8fb5569535d52336168b6df8fc5e6094a8861"
+  },
+  "sheet": "35345a87788435e5fe87e1aeaee5dcbea772399000015eacf9ed7c006cab5800",
+  "at": "2026-12-14T09:50:28.217Z",
+  "history": []
+}

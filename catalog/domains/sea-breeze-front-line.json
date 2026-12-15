@@ -1,0 +1,703 @@
+{
+  "id": "sea-breeze-front-line",
+  "title": "Sea Breeze Front Line",
+  "summary": "The cool sea air that slides inland each afternoon as a visible line of cumulus, with flags flipping, dust lifting and the coast settling after it passes.",
+  "families": [
+    {
+      "id": "cumulus-line-edge",
+      "title": "Cumulus Line Edge",
+      "summary": "The white wall of cumulus that marks where cool sea air meets warmer inland air, seen from the coast and from the hills.",
+      "ideas": [
+        {
+          "id": "sea-breeze-cumulus-wall",
+          "title": "Sea Breeze Cumulus Wall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "animation"],
+          "controls": ["wall-height", "sun-tint", "edge-softness"],
+          "cue": "A straight white wall of cumulus stands above the coastal plain, its flat base sitting at the height where the cool marine air ends. Sunlight catches the upper folds while the shadowed underside turns slate grey, and the wall holds its shape as it moves."
+        },
+        {
+          "id": "sea-breeze-cloud-street-rows",
+          "title": "Sea Breeze Cloud Street Rows",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["row-spacing", "drift-speed", "puff-count"],
+          "cue": "Small cumulus puffs line up in evenly spaced rows that march inland along the wind. Each puff grows at its leading edge and shreds at its trailing edge, so the rows keep their spacing as they travel."
+        },
+        {
+          "id": "onshore-cloud-line-birth",
+          "title": "Onshore Cloud Line Birth",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["growth", "volumes", "time"],
+          "controls": ["birth-rate", "cloud-base", "growth-speed"],
+          "cue": "Above the hills a thin cloud line begins as scattered specks where the cooler air lifts. Over a few minutes the specks join into a continuous wall whose base lowers as the sea air deepens."
+        },
+        {
+          "id": "sea-breeze-front-hillside-shadow",
+          "title": "Sea Breeze Front Hillside Shadow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["shadow-darkness", "shadow-speed", "slope-tilt"],
+          "cue": "The leading edge of the cloud casts a sharp grey band across the slope below it. The band climbs the hill at the pace of the air, leaving the sunlit grass bright behind its trailing edge."
+        },
+        {
+          "id": "imagined-cloud-line-herd",
+          "title": "Imagined Cloud Line Herd",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["sprites", "motion", "color"],
+          "controls": ["herd-size", "fleece-tint", "bob-height"],
+          "cue": "The cumulus line turns into a slow herd of woolly white beasts that graze along the sky above a coast. Each one bobs and nudges the next, their fleece tinted rose at the sunset edge."
+        },
+        {
+          "id": "sea-breeze-cloud-curtain-fold",
+          "title": "Sea Breeze Cloud Curtain Fold",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fields", "distortion", "lighting"],
+          "controls": ["fold-depth", "fold-speed", "light-gap"],
+          "cue": "A long curtain of cloud folds over itself as it passes a headland on the inland ridge. The fold darkens to a bruised blue and then unrolls, spilling a band of clear sky through its middle."
+        },
+        {
+          "id": "cool-pocket-cloud-bulge",
+          "title": "Cool Pocket Cloud Bulge",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["volumes", "feedback", "depth"],
+          "controls": ["bulge-size", "trigger-gust", "bulge-decay"],
+          "cue": "When a gust strikes the front, a bulge swells out from the cloud wall and hangs over the land. The bulge falls back into the line once the gust passes, leaving a smooth edge behind it."
+        },
+        {
+          "id": "dawn-cumulus-line-stillness",
+          "title": "Dawn Cumulus Line Stillness",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["dawn-hue", "cloud-glow", "horizon-haze"],
+          "cue": "Before the breeze starts, the cloud line sits still and glows in early pink and gold above the bay. As the morning warms the glow cools to white and the wall begins to move inland."
+        }
+      ]
+    },
+    {
+      "id": "cool-air-wedge",
+      "title": "Cool Air Wedge",
+      "summary": "The cold, damp wedge of sea air that slides under warm inland air and pushes everything ahead of it.",
+      "ideas": [
+        {
+          "id": "cool-wedge-undercut",
+          "title": "Cool Wedge Undercut",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "displacement", "depth"],
+          "controls": ["wedge-depth", "slide-speed", "lip-height"],
+          "cue": "A low grey tongue of sea air slides under the warm air above the coastal flats and lifts the warm air ahead of it. The tongue thickens at its nose and thins as it runs inland over the fields."
+        },
+        {
+          "id": "sea-breeze-cold-tongue-mist",
+          "title": "Sea Breeze Cold Tongue Mist",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering", "noise"],
+          "controls": ["mist-density", "tongue-length", "mist-drift"],
+          "cue": "A low mist fills the cool tongue of air as it runs over damp grass. Light scatters softly through the mist, so the leading nose looks brighter than the thinner air behind it."
+        },
+        {
+          "id": "inland-wedge-fog-tails",
+          "title": "Inland Wedge Fog Tails",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "noise", "fields"],
+          "controls": ["tail-count", "tail-length", "tail-wiggle"],
+          "cue": "Thin fog tails stream backward from the wedge's nose like the tails of kites. They wave as the wedge pushes forward and tear apart where they meet the hedgerows."
+        },
+        {
+          "id": "cool-air-ripple-front",
+          "title": "Cool Air Ripple Front",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "noise", "refraction"],
+          "controls": ["ripple-count", "ripple-height", "shimmer-rate"],
+          "cue": "The boundary between cool and warm air shows as a rippling line of heat shimmer. Each ripple rolls forward along the boundary and fades into the warm air ahead of it."
+        },
+        {
+          "id": "wedge-temperature-fall-screen",
+          "title": "Wedge Temperature Fall Screen",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "data", "post"],
+          "controls": ["cool-tint", "fade-depth", "edge-glow"],
+          "cue": "The screen tints blue-grey as the cool wedge passes over it, and the warm yellow of the land slides out to one side. The tint sharpens at the nose and eases off in the warm wake."
+        },
+        {
+          "id": "imagined-cold-river-underflow",
+          "title": "Imagined Cold River Underflow",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "refraction", "ribbons"],
+          "controls": ["current-speed", "river-width", "glint-count"],
+          "cue": "A cold silver river runs beneath the warm air like a current beneath a lake's surface. Glints of light ride its back as it flows inland across the fields."
+        },
+        {
+          "id": "cool-wedge-dust-skin",
+          "title": "Cool Wedge Dust Skin",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "texture"],
+          "controls": ["skin-thickness", "dust-lift", "sheen"],
+          "cue": "When the wedge meets a dusty field, a thin skin of lifted dust forms on its leading face. The skin thickens where a gust hits and smooths out over bare ground."
+        },
+        {
+          "id": "onshore-wedge-slope-climb",
+          "title": "Onshore Wedge Slope Climb",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "displacement", "lighting"],
+          "controls": ["climb-angle", "climb-speed", "cloud-lift"],
+          "cue": "The cool wedge climbs the gentle slope of the coastal hills and lifts the air above it into cloud. The climb is slow at first and speeds up as the slope steepens."
+        }
+      ]
+    },
+    {
+      "id": "flags-on-the-line",
+      "title": "Flags on the Line",
+      "summary": "Flags, pennants and washing lines that snap and flip as the cool front arrives.",
+      "ideas": [
+        {
+          "id": "sea-breeze-flag-flip",
+          "title": "Sea Breeze Flag Flip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "ribbons", "distortion"],
+          "controls": ["flip-speed", "flutter-amplitude", "cloth-stiffness"],
+          "cue": "A plain flag hangs limp on its pole until the front reaches it. It then flips over in a single snap and streams out at an angle, the cloth flattening with each beat."
+        },
+        {
+          "id": "sea-breeze-pennant-row-snap",
+          "title": "Sea Breeze Pennant Row Snap",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["ribbons", "animation", "motion"],
+          "controls": ["pennant-count", "snap-delay", "tail-length"],
+          "cue": "A row of small pennants along a harbour rope snaps out one after another as the front passes. Each pennant lifts with a crack of cloth and settles into a fast, steady flutter."
+        },
+        {
+          "id": "sea-breeze-washing-line-wave",
+          "title": "Sea Breeze Washing Line Wave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion", "depth"],
+          "controls": ["line-sway", "sheet-count", "wave-speed"],
+          "cue": "Sheets on a long washing line billow inward in a rolling wave that runs along the line toward the cottage. The sheets flap hard at their tops and hang more quietly at their bottoms."
+        },
+        {
+          "id": "sea-breeze-windsock-turn",
+          "title": "Sea Breeze Windsock Turn",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "animation"],
+          "controls": ["turn-speed", "stripe-count", "sock-droop"],
+          "cue": "A striped windsock on a tall post swings round to face inland as the cool air reaches it. Its open mouth fills with a rush of air and the stripes stretch out stiff and bright."
+        },
+        {
+          "id": "imagined-sea-breeze-flag-chorus",
+          "title": "Imagined Sea Breeze Flag Chorus",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "sprites", "color"],
+          "controls": ["kite-count", "ribbon-length", "chorus-rate"],
+          "cue": "Painted cloth kites tied to the flagpoles take turns rising and snapping in the breeze, each pulling its ribbon tail straight. Their colours shift from red to saffron as each one flips over."
+        },
+        {
+          "id": "sea-breeze-flagpole-hum-ring",
+          "title": "Sea Breeze Flagpole Hum Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "ribbons", "geometry"],
+          "controls": ["hum-pitch", "ring-radius", "rope-tap"],
+          "cue": "Rope rings clink against the metal pole as the flag cloth lifts and falls. A low hum rises with each flip, and a ring pattern sweeps round the pole in step with the flutter."
+        },
+        {
+          "id": "sea-breeze-flag-fray-edge",
+          "title": "Sea Breeze Flag Fray Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fracture", "ribbons", "texture"],
+          "controls": ["fray-rate", "tear-length", "cloth-wear"],
+          "cue": "The fly end of an old flag frays into thin strands that whip up and down as the front keeps blowing. Each strand lifts and drops at its own rate, and the frayed edge slowly grows longer."
+        },
+        {
+          "id": "cool-front-banner-sweep",
+          "title": "Cool Front Banner Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["ribbons", "compositing", "motion"],
+          "controls": ["sweep-width", "banner-count", "settle-tint"],
+          "cue": "A line of long banners sweeps across the screen from one edge to the other as the front passes. Each banner flips as the sweep reaches it and settles into a soft colour once the last one has gone by."
+        }
+      ]
+    },
+    {
+      "id": "dust-lifting-inland",
+      "title": "Dust Lifting Inland",
+      "summary": "Dust and grit lifted from dry fields and dunes as the cool front picks up loose ground.",
+      "ideas": [
+        {
+          "id": "sea-breeze-sand-shelf-dust",
+          "title": "Sea Breeze Sand Shelf Dust",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["dust-height", "lift-speed", "haze-tint"],
+          "cue": "A low tan haze rises from the dry dunes as the front reaches the sand. The haze climbs in a shelf, thick at the bottom and thinning as it lifts above the marram grass."
+        },
+        {
+          "id": "cool-front-dust-spiral",
+          "title": "Cool Front Dust Spiral",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "noise"],
+          "controls": ["spiral-count", "spiral-height", "dust-density"],
+          "cue": "Small spirals of dust pop up along a gravel track whenever a gust meets the cool front. Each spiral climbs a few metres, leans inland, and then dissolves into the haze."
+        },
+        {
+          "id": "stubble-field-dust-roll",
+          "title": "Stubble Field Dust Roll",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "displacement"],
+          "controls": ["roll-length", "roll-thickness", "roll-speed"],
+          "cue": "A long roll of dust hangs above a stubble field and creeps inland at the pace of the wind. The roll folds its own top over, leaving a slow trail of finer dust behind it."
+        },
+        {
+          "id": "dune-crest-lift-curtain",
+          "title": "Dune Crest Lift Curtain",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "masking"],
+          "controls": ["curtain-width", "grain-size", "sun-catch"],
+          "cue": "Grains lift off the dune crest in a thin curtain that catches the low sun. The curtain bends inland and drops its grains slowly into the hollows."
+        },
+        {
+          "id": "imagined-sea-dust-wall",
+          "title": "Imagined Sea Dust Wall",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "volumes", "color"],
+          "controls": ["wall-height", "wall-hue", "wall-drift"],
+          "cue": "A tall wall of pale sea dust lifts from a beach and rolls over the dunes like a slow tide. Its top edge sparkles with mica while its face glows a warm ochre."
+        },
+        {
+          "id": "road-dust-sheet-passage",
+          "title": "Road Dust Sheet Passage",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "decals", "depth"],
+          "controls": ["sheet-length", "sheet-thickness", "settle-rate"],
+          "cue": "A dust sheet lifts off a dry road as the front passes over it and flows across the verge. Behind it the road shows pale tyre-width streaks that fade over a few seconds."
+        },
+        {
+          "id": "dust-lift-grain-trail-sparkle",
+          "title": "Dust Lift Grain Trail Sparkle",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["sparkle-rate", "trail-length", "grain-glint"],
+          "cue": "Sparkling grains trail behind each lifted cloud of dust in a fan of short bright dashes. The dashes glint as they catch the sun and fade one by one as they drift inland."
+        },
+        {
+          "id": "dust-clearing-after-line",
+          "title": "Dust Clearing After Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "depth", "compositing"],
+          "controls": ["clear-speed", "haze-thinning", "sky-clarity"],
+          "cue": "After the front passes, the dust haze thins from the back and the far hills come back into clear view. The sky overhead turns from hazy grey to crisp blue within a few breaths."
+        }
+      ]
+    },
+    {
+      "id": "quiet-coast-ambience",
+      "title": "Quiet Coast Ambience",
+      "summary": "Slow, calm effects of the sea breeze on the shore, the hedges and the small harbour.",
+      "ideas": [
+        {
+          "id": "harbour-bell-breeze-chime",
+          "title": "Harbour Bell Breeze Chime",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "animation", "lighting"],
+          "controls": ["chime-rate", "chime-volume", "lamp-glow"],
+          "cue": "A buoy bell on the harbour wall rings softly as the cool air reaches it and falls quiet when the gust passes. A small lamp on the post gives a faint pulse with each ring."
+        },
+        {
+          "id": "reed-bed-breeze-sway",
+          "title": "Reed Bed Breeze Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["animation", "displacement", "noise"],
+          "controls": ["sway-amplitude", "reed-density", "wave-lag"],
+          "cue": "A field of reeds bends in long slow waves that run inland from the shore. The tips sway further than the bases and spring back in a brief shiver."
+        },
+        {
+          "id": "hedgerow-cool-shelter-patch",
+          "title": "Hedgerow Cool Shelter Patch",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["masking", "lighting", "shadows"],
+          "controls": ["patch-size", "shelter-depth", "leaf-flutter"],
+          "cue": "A patch of still, cool air forms in the lee of a tall hedgerow while the front blows past. The patch keeps a soft shadow of the hedge, and its leaves tremble at the edges."
+        },
+        {
+          "id": "kitchen-window-breeze-curtain",
+          "title": "Kitchen Window Breeze Curtain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["ribbons", "depth", "lighting"],
+          "controls": ["curtain-lift", "sway-delay", "light-spill"],
+          "cue": "A thin cotton curtain in an open window lifts and drifts inward as the cool air arrives. Light from the room spills across the sill and dims when the curtain falls back."
+        },
+        {
+          "id": "imagined-breeze-herald-threads",
+          "title": "Imagined Breeze Herald Threads",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["distortion", "particles", "animation"],
+          "controls": ["thread-count", "figure-height", "bow-depth"],
+          "cue": "A faint wind figure made of pale white threads brushes past the shoreline and tugs the grass into a gentle bow. Its threads loosen into specks that drift over the dunes and vanish."
+        },
+        {
+          "id": "tidal-pool-ripple-breeze",
+          "title": "Tidal Pool Ripple Breeze",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["fluids", "refraction", "animation"],
+          "controls": ["ripple-spacing", "ripple-strength", "pool-tint"],
+          "cue": "Tiny ripples cross the surface of a rock pool as the cool air brushes over it. Light bends through the moving water and throws a shimmering pattern across the pool floor."
+        },
+        {
+          "id": "seagrass-breeze-combed-lines",
+          "title": "Seagrass Breeze Combed Lines",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "texture", "animation"],
+          "controls": ["comb-direction", "blade-count", "lean-angle"],
+          "cue": "Seagrass in the shallows lies combed flat in the direction of the breeze, its blades streaming in parallel. The lines bend back and forth gently as the air rises and eases."
+        },
+        {
+          "id": "evening-breeze-settle-hush",
+          "title": "Evening Breeze Settle Hush",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["post", "color", "time"],
+          "controls": ["hush-depth", "dusk-tint", "fade-length"],
+          "cue": "As the evening air settles the breeze dies down, and the screen softens into a dusky blue. Each element slows and blurs a little more until the whole scene holds still."
+        }
+      ]
+    },
+    {
+      "id": "gulls-and-swifts-on-the-front",
+      "title": "Gulls and Swifts on the Front",
+      "summary": "Birds and insects that ride the cool front, lifting and dropping on the rising air.",
+      "ideas": [
+        {
+          "id": "sea-breeze-gull-updraft-circle",
+          "title": "Sea Breeze Gull Updraft Circle",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["sprites", "motion", "trails"],
+          "controls": ["circle-radius", "wing-beat", "glide-speed"],
+          "cue": "A gull rides the rising edge of the cool air and circles without flapping. Its wingtips trail faint streaks of white that bend in the updraft and fade behind it."
+        },
+        {
+          "id": "sea-breeze-swift-line-rush",
+          "title": "Sea Breeze Swift Line Rush",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["sprites", "instancing", "motion"],
+          "controls": ["flock-size", "dart-speed", "spacing"],
+          "cue": "A line of small swifts darts along the front edge as the wind changes. Each bird snaps to a new angle when a gust hits, and the whole line bends forward in a rippling wave."
+        },
+        {
+          "id": "dragonfly-cool-edge-hover",
+          "title": "Dragonfly Cool Edge Hover",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["sprites", "motion", "lighting"],
+          "controls": ["hover-height", "wing-flash", "sway-amount"],
+          "cue": "A dragonfly hovers at the cool edge of the front and holds its place as the air slides past. Its wings flash in the sun with each beat, and it tilts gently on each gust."
+        },
+        {
+          "id": "sea-breeze-kestrel-hover",
+          "title": "Sea Breeze Kestrel Hover",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["sprites", "animation", "motion"],
+          "controls": ["hover-hold", "wing-tilt", "dive-speed"],
+          "cue": "A kestrel stalls in place above the dunes and holds its position against the fresh wind. When the gust drops it tilts and dives toward the grass, then climbs back to hang in the air again."
+        },
+        {
+          "id": "imagined-sea-breeze-flying-fish",
+          "title": "Imagined Sea Breeze Flying Fish",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "instancing", "motion"],
+          "controls": ["school-size", "flutter-rate", "glide-length"],
+          "cue": "A school of silver flying fish leaps from the sea and glides above the cumulus line on the breeze. Each fish flutters its fins once at the top of its arc and then drops back toward the water."
+        },
+        {
+          "id": "sea-breeze-swallow-hoop-trail",
+          "title": "Sea Breeze Swallow Hoop Trail",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "motion", "geometry"],
+          "controls": ["hoop-size", "trail-fade", "swoop-depth"],
+          "cue": "A swallow swoops through a wide hoop in the air and leaves a looping trail behind it. The trail fades from its bright tail end back toward the point where the bird turned."
+        },
+        {
+          "id": "grasshopper-scatter-cool-gust",
+          "title": "Grasshopper Scatter Cool Gust",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["sprites", "particles", "motion"],
+          "controls": ["scatter-count", "hop-height", "gust-reaction"],
+          "cue": "Small grasshoppers in the dune grass spring up in a scatter when the cool wind strikes them. Each one lands a short distance away and folds its wings back against its body."
+        },
+        {
+          "id": "gull-chorus-rail-perch",
+          "title": "Gull Chorus Rail Perch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "sprites", "animation"],
+          "controls": ["call-rate", "perch-count", "head-turn"],
+          "cue": "A row of gulls perches on a harbour rail and turns to face the front one at a time. Their calls rise in a loose round, and each bird ruffles its feathers as the air hits its back."
+        }
+      ]
+    },
+    {
+      "id": "harbour-rigging-and-boats",
+      "title": "Harbour Rigging and Boats",
+      "summary": "Sails, rigging, buoys and small boats moved by the sea breeze as they sit in a calm harbour.",
+      "ideas": [
+        {
+          "id": "sea-breeze-small-sail-heel",
+          "title": "Sea Breeze Small Sail Heel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["sail-heel", "fill-speed", "sail-tint"],
+          "cue": "A small dinghy's sail fills with a sudden push of air and heels over a few degrees. The sunlit face of the sail brightens while the white cloth stretches taut along the luff."
+        },
+        {
+          "id": "sea-breeze-halyard-slap",
+          "title": "Sea Breeze Halyard Slap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "animation", "motion"],
+          "controls": ["slap-rate", "halyard-length", "mast-sway"],
+          "cue": "A loose halyard slaps against a metal mast at a steady beat as the boats rock on the swell. Each slap sends a small ring of sound and a faint bounce through the rigging."
+        },
+        {
+          "id": "sea-breeze-buoy-chain-swing",
+          "title": "Sea Breeze Buoy Chain Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "geometry", "animation"],
+          "controls": ["swing-arc", "chain-length", "buoy-bob"],
+          "cue": "A row of buoys sways on their chains and draws short arcs across the water as the front passes. Each buoy lags a little behind its neighbour, so the row seems to ripple in a slow wave."
+        },
+        {
+          "id": "sea-breeze-mooring-tighten",
+          "title": "Sea Breeze Mooring Tighten",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "animation", "depth"],
+          "controls": ["tension-glow", "line-length", "dock-bob"],
+          "cue": "Mooring lines tighten one by one along a dock as the boats swing into the wind. Each line pulls straight and shows a bright highlight along its strands."
+        },
+        {
+          "id": "imagined-sea-breeze-lantern-boat",
+          "title": "Imagined Sea Breeze Lantern Boat",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "particles"],
+          "controls": ["lantern-count", "reflection-stretch", "spark-rate"],
+          "cue": "A paper lantern boat bobs at the harbour mouth and throws a long ribbon of light across the water. Tiny sparks break from the lanterns and drift on the cool breeze toward the shore."
+        },
+        {
+          "id": "harbour-gauge-needle-sweep",
+          "title": "Harbour Gauge Needle Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "animation", "typography"],
+          "controls": ["needle-speed", "dial-range", "digit-glow"],
+          "cue": "A wind gauge on the harbour wall shows the rising breeze as a needle sweeping across its dial. The digits glow brighter as the needle passes into the next band."
+        },
+        {
+          "id": "harbour-hull-wake-cool-tail",
+          "title": "Harbour Hull Wake Cool Tail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "trails", "refraction"],
+          "controls": ["wake-width", "foam-count", "tail-fade"],
+          "cue": "A small boat's wake spreads behind it across the bay, its foam bending and lengthening in the breeze. The wake's edge ripples where the cool air meets the water and then slowly fades."
+        },
+        {
+          "id": "stowed-sail-cover-ripple",
+          "title": "Stowed Sail Cover Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "texture", "depth"],
+          "controls": ["ripple-count", "cover-thickness", "flap-speed"],
+          "cue": "A canvas cover on a stowed sail flaps its loose corners in a quick rhythm. Each ripple runs across the cloth and makes the stitching stand out in lines of light and shade."
+        }
+      ]
+    },
+    {
+      "id": "turning-point-moments",
+      "title": "Turning Point Moments",
+      "summary": "The sudden turn when the front arrives: a gust, a flip of light, a drop in warmth and a clean close.",
+      "ideas": [
+        {
+          "id": "front-arrival-gust-pulse",
+          "title": "Front Arrival Gust Pulse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "fluids", "camera"],
+          "controls": ["pulse-strength", "arrival-delay", "pulse-width"],
+          "cue": "A single hard gust rolls over the land as the cool front arrives, flattening the grass in a wide pulse. The gust passes in a second and the air behind it stays cool and steady."
+        },
+        {
+          "id": "sea-breeze-cloud-edge-light-flip",
+          "title": "Sea Breeze Cloud Edge Light Flip",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "color"],
+          "controls": ["flip-speed", "shadow-edge", "warm-to-cool"],
+          "cue": "Sunlight on the fields flips from warm gold to cool white as the cloud edge slides over the sun. The shadow line races ahead of the cloud, and the colours of the field drain out together."
+        },
+        {
+          "id": "cool-front-breath-mist",
+          "title": "Cool Front Breath Mist",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["scattering", "particles", "fields"],
+          "controls": ["breath-visible", "mist-puff", "exhale-length"],
+          "cue": "A walker's breath turns into a thin white puff in the moment the cool air reaches them. The puff hangs in front of the face and then streams away down the path with the breeze."
+        },
+        {
+          "id": "sea-breeze-overhead-cloud-pass",
+          "title": "Sea Breeze Overhead Cloud Pass",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["volumes", "lighting", "compositing"],
+          "controls": ["pass-speed", "dark-band", "pass-depth"],
+          "cue": "The cumulus line slides over the top of the screen like a slow lid and drops a dark band of shadow across the scene. The light returns in a bright strip as the edge clears the far side."
+        },
+        {
+          "id": "imagined-sea-breeze-herald-spark",
+          "title": "Imagined Sea Breeze Herald Spark",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["particles", "lighting", "animation"],
+          "controls": ["spark-count", "herald-arc", "spark-life"],
+          "cue": "A line of silver sparks runs along the coming cloud wall like a herald's flare. The sparks fall in a neat arc across the sky and fade before the front reaches the hills."
+        },
+        {
+          "id": "sea-breeze-shear-cut-line",
+          "title": "Sea Breeze Shear Cut Line",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "fracture", "distortion"],
+          "controls": ["cut-width", "shear-angle", "cut-speed"],
+          "cue": "A sharp shear line cuts across the field as the wind jumps from one direction to the other. The grass on either side bends in opposite directions, and the line between them stays crisp."
+        },
+        {
+          "id": "front-passage-quiet-breath",
+          "title": "Front Passage Quiet Breath",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["audio", "camera", "time"],
+          "controls": ["quiet-length", "hush-depth", "breath-cue"],
+          "cue": "The gust sound drops out for a beat as the front reaches the camera and the scene goes briefly silent. The sound then returns softly as the cool air stirs the grass again."
+        },
+        {
+          "id": "sea-breeze-front-cool-close",
+          "title": "Sea Breeze Front Cool Close",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "depth", "post"],
+          "controls": ["close-speed", "tint-depth", "fade-out"],
+          "cue": "The whole scene takes on a cooler tint as the front moves across it and the warm edges of the frame fall away. A slow vignette closes in, and the last of the sunlight goes out at the far hill."
+        }
+      ]
+    }
+  ]
+}

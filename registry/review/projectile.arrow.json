@@ -1,0 +1,15 @@
+{
+  "id": "projectile.arrow",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/arrow.ts": "bbeaeea07cf1f0741cf6d68dae864ae73aea30b7f551f5a71c0f04c5f16bebe7",
+    "shapes/arrow-shaft.ts": "e3fe29411e3e912694e3c8b8e45ccc6463d0e2344686b802c2be5a06beae220f"
+  },
+  "sheet": "7bd8819903971002a425d597c9ec0f6100cc31e3aeedf96a3ba090bfe604e6e4",
+  "at": "2026-12-14T09:31:38.345Z",
+  "history": []
+}

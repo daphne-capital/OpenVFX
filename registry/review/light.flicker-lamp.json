@@ -1,0 +1,15 @@
+{
+  "id": "light.flicker-lamp",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/flicker-lamp.ts": "69e7aaa271d4b9a572e5b07fdb8a1c64f6ea869c6e0f7b49f9b0a6aaf1c9a719",
+    "shapes/lamp.ts": "c686cecf0c0bb8e927946923a0a19086d9bc777c5e25135e5374e768f9297b8d"
+  },
+  "sheet": "f5609f7a6ac5b3bc4b9dfdbd0571675a6f7d13a2f90ad8486aaa5744b893dc95",
+  "at": "2026-12-14T14:51:09.013Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "earth.fissure",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/fissure.ts": "10b3a82d620845ffbee772b1f222edc316dc42c24683b4820dcd4ac2227ba247",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/fissure.ts": "50d42f14588a6b9f751f0cd6990165a618e0decb7c90bf0746801545b82c5c4a"
+  },
+  "sheet": "9f6b03ea957679b85bcaf232a34a3e9782364aa9a1cfd12236a5f4305caab20b",
+  "at": "2026-12-14T07:27:11.383Z",
+  "history": []
+}

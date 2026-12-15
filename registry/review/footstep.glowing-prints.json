@@ -1,0 +1,16 @@
+{
+  "id": "footstep.glowing-prints",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/glowing-prints.ts": "d3e5dd44dd4c71d6b2aa860d932fb7e97cd55384f199ebe507d9b711bd160b94",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/footprint.ts": "7360f4d843965b0f55487f8541225e93c94a279c95b9b655089987c194c67ef8"
+  },
+  "sheet": "90a50717e62197ddba2f6082d2546149a13576d0b2c54e6360da98542d185bc6",
+  "at": "2026-12-14T07:48:22.756Z",
+  "history": []
+}

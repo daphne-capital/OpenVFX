@@ -1,0 +1,58 @@
+{
+  "id": "energy.orb",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/energy/orb.ts": "602eefd1e82a200f31e274c2359a8de42a5b6fdf02a1aff3b54870712251f522",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/energy-orb.ts": "3e6a95368d209d25f5b2257b6a69ded30630a84ec9a9a9c7d6ec87cd4775cb3b"
+  },
+  "warned": [
+    "has-event"
+  ],
+  "numbers": {
+    "particles": 15,
+    "particlesAtMax": 33,
+    "ribbonVertices": 0,
+    "drawCalls": 6,
+    "reachMax": 3.397,
+    "layers": 12,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "shield",
+      "pop"
+    ],
+    "parts": [
+      "arcs",
+      "core",
+      "glow",
+      "light",
+      "motes",
+      "rings"
+    ],
+    "variants": [
+      "reactor",
+      "arcane",
+      "unstable",
+      "calm",
+      "mini"
+    ],
+    "variantReach": {
+      "reactor": 1.916,
+      "arcane": 1.49,
+      "unstable": 1.767,
+      "calm": 1.749,
+      "mini": 0.869
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.743
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAABkUB0AAAAaX8K+fjEAADOy8vGwFwAAHavv8K4sAABGmr2mYR0AAAAfU0IAAAAAAAAAAAAAAAAAAAAAAAAAAAAOXmwyAAAANIPV455OAABi4fX02DQAADLY9PXaQwAAU53f0ogwAAAAKWtWDgAAAAAAAAAAAAAAAAAAAAAAAAAAAE9VPQAAAB5ku9GhOwAAOL/y8LccAAAht/LzvjIAAD6FyL2BJQAAABprYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAhUWygAAAAkccnSkkEAAD/M9PLCIwAAPtj089JJAABYk9jCeCgAAAAfYU0IAAAAAAAAAAAAAAAAAAAAAAAAAAAIY3ksAAAAM4zO2pZEAABE1PXzxyYAADLM8/TRPAAAS5rfyn4rAAAAL2ZQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAEtRIAAAABxftMOWUAAAO7/y77cjAAAfs/LztDAAADx/xLxpIAAAABdZSAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5gaDcAAAAuiNjlok4AAEzf9fPVLwAANdn19d5PAABVn+bUkkYAAAAri1kOAAAAAAAAAAAAAAAAAAAAAAAAAAAAHxoAAAAAAB6cmlwAAAAAke3shQAAAACI5+qOAAAAAIGdfSMAAAAAABwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgMBAAAAAQSMSAQBgAABhUoLjIEAAAEHyIOEwUAABUrJxILBAAAAAsIBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAUOGgsAAAAQHyAsGAwAABskEhosDQAACzAkJCwNAAAPHSMvKQkAAAAJGA4FAAAAAAAAAAAAAAAAAAAAAAAAAAADHREQAAAABxYmLjUKAAAMKistKAgAAAklKiIuCwAADSclJCUMAAAAESgdAwAAAAAAAAAAAAAAAAAAAAAAAAAABRASCwAAAAoaKykvDwAADispHTETAAAOOzIYOhYAABAlQCkbCwAAAAoVEAUAAAAAAAAAAAAAAAAAAAAAAAAAAAUaIgsAAAARMC0wKQ8AAB4oICUmDAAAGyYYKSoOAAAQHy00HwoAAAAJGhAFAAAAAAAAAAAAAAAAAAAAAAAAAAADDg0IAAAABxUlJi8XAAASKhgsOA0AAAgoLisjCgAADBkwJSIIAAAABxwMAwAAAAAAAAAAAAAAAAAAAAAAAAAABQ4QCgMAAAgrKhwZDAAADTUcGx4LAAAMJigUIRoAAA0WJScdFAAAAAgpDQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAmJwAAAAAAJFlUVQAAAAlURktVAAAAA1RHPVUEAAAJdFtIJwAAAAAAKBwAAAAAAAAAAAAAAA=="
+}

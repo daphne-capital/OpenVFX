@@ -1,0 +1,16 @@
+{
+  "id": "reward.coin-shower",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/coin-shower.ts": "0db0fe01789a95fe87abdfd1d08c67ff1547f0fff7b2911ad728c052fc7b8255",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "c91c95d4d5e636faef682f15a4d3296128d07cb373dccd7e2545f67a24cb708e",
+  "at": "2026-12-14T13:04:44.642Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "hammered-dulcimer-hammer-rain",
+  "title": "Hammered Dulcimer Hammer Rain",
+  "summary": "A hammered dulcimer: a wooden trapezoid of strings struck by paired hammers, shown as falling tone sparks, worn wood, workshop craft and the players who gather round it.",
+  "families": [
+    {
+      "id": "paired-hammer-strikes",
+      "title": "Paired Hammer Strikes",
+      "summary": "Two hammers rise, fall and rebound over the strings, and every stroke leaves its own small mark of light.",
+      "ideas": [
+        {
+          "id": "dulcimer-hammer-rebound",
+          "title": "Dulcimer Hammer Rebound",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "motion", "particles"],
+          "controls": ["rebound-height", "strike-rate", "spark-count"],
+          "cue": "A pair of slim hammers lifts from a row of strings and drops back in a steady alternating beat. Each contact throws a small curl of light off the wire, and the spark settles before the next hammer rises."
+        },
+        {
+          "id": "dulcimer-paired-hammer-crossover",
+          "title": "Dulcimer Paired Hammer Crossover",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "lighting"],
+          "controls": ["crossover-arc", "trail-length", "glow-tint"],
+          "cue": "The two hammers cross in the air above the bridge and each leaves a thin arc of light behind it. The arcs hang for a moment, then fade into the wood grain as the hammers part again."
+        },
+        {
+          "id": "dulcimer-hammer-felt-tip-flash",
+          "title": "Dulcimer Hammer Felt-Tip Flash",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting", "distortion"],
+          "controls": ["flash-size", "tip-hardness", "ring-count"],
+          "cue": "At the moment a felt-tipped hammer touches a string, a tiny white flash blooms and a faint ring of air wobbles outward. The ring is gone in a few frames and only a warm point of light lingers on the wire."
+        },
+        {
+          "id": "dulcimer-hammer-shadow-shuffle",
+          "title": "Dulcimer Hammer Shadow Shuffle",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "animation", "depth"],
+          "controls": ["shadow-stretch", "lamp-angle", "shuffle-speed"],
+          "cue": "Lamplight throws the two hammers as long shadows across the soundboard, and the shadows swap places each time one strikes. The swapping keeps time with the hammers, so the board seems to breathe under them."
+        },
+        {
+          "id": "dulcimer-double-hammer-stomp",
+          "title": "Dulcimer Double Hammer Stomp",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "particles", "audio"],
+          "controls": ["stomp-depth", "dust-count", "bass-thump"],
+          "cue": "When a player stamps a heavy foot, both hammers drop with a thud and the floor boards bow up in a soft ripple. Grit lifts off the planks in a short grey burst that settles around the hammer heads."
+        },
+        {
+          "id": "dulcimer-hammer-stroke-echo-ring",
+          "title": "Dulcimer Hammer Stroke Echo Ring",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["geometry", "fields", "color"],
+          "controls": ["ring-spacing", "echo-decay", "hue-shift"],
+          "cue": "Each hammer stroke draws a flat geometric ring, and the ring is passed on to the next stroke so a chain of rings forms. Over a few beats the chain slides from warm amber to cool blue and dissolves."
+        },
+        {
+          "id": "dulcimer-hammer-wind-up",
+          "title": "Dulcimer Hammer Wind-Up",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["animation", "motion", "texture"],
+          "controls": ["wind-up-angle", "wrist-tilt", "grip-wear"],
+          "cue": "A player's wrist cocks back and the hammer tips up, its wooden handle catching lamplight along the worn grip. At release the hammer swings down in one loose arc, and the grip's scuffs flash for an instant."
+        },
+        {
+          "id": "dulcimer-hammer-felt-snap-back",
+          "title": "Dulcimer Hammer Felt Snap-Back",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "particles", "lighting"],
+          "controls": ["snap-force", "chip-count", "return-speed"],
+          "cue": "A hammer head strikes a string hard enough to shear off a sliver of felt, and the sliver flies away as a small dark chip. The hammer snaps back on its spring and a bright line of light traces its path up to the rest position."
+        }
+      ]
+    },
+    {
+      "id": "strung-courses",
+      "title": "Strung Courses",
+      "summary": "Paired wires on the frame, tuned and shown as glowing courses that rise, fan out and sometimes break.",
+      "ideas": [
+        {
+          "id": "dulcimer-course-pair-hum",
+          "title": "Dulcimer Course Pair Hum",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "color", "audio"],
+          "controls": ["pair-spread", "hum-pitch", "string-gloss"],
+          "cue": "A pair of unison strings on one course trembles together and gives off a soft golden hum. The two wires sway slightly out of step, so their shine beats slowly in and out."
+        },
+        {
+          "id": "dulcimer-bridge-glint-row",
+          "title": "Dulcimer Bridge Glint Row",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "refraction"],
+          "controls": ["glint-speed", "bridge-height", "row-length"],
+          "cue": "Light runs along a row of bright wires as they pass over a low wooden bridge. Each wire catches a glint in turn, so the row seems to ripple from one end of the frame to the other."
+        },
+        {
+          "id": "dulcimer-tuning-pin-turn",
+          "title": "Dulcimer Tuning Pin Turn",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["motion", "geometry", "depth"],
+          "controls": ["turn-angle", "pin-size", "tension-glow"],
+          "cue": "A tuning pin turns a few degrees and the wire beside it grows a thin band of rising light as it tightens. When the turn stops, the band settles into a steady line and the pin sits still."
+        },
+        {
+          "id": "dulcimer-string-tension-bloom",
+          "title": "Dulcimer String Tension Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "lighting", "trails"],
+          "controls": ["bloom-radius", "tension-level", "fade-rate"],
+          "cue": "A wire pulled taut gives off a pale ring of light along its whole length, like a cord drawn through mist. As the tension eases, the ring softens and drifts down the wire toward the bridge."
+        },
+        {
+          "id": "dulcimer-course-fan-spread",
+          "title": "Dulcimer Course Fan Spread",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "color", "scattering"],
+          "controls": ["fan-width", "course-count", "colour-gradient"],
+          "cue": "Courses of strings spread out from the far corner of the frame in a fan, each course a slightly different colour. The fan opens once and holds its shape while light scatters off every wire."
+        },
+        {
+          "id": "dulcimer-string-sheen-wear",
+          "title": "Dulcimer String Sheen Wear",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "depth"],
+          "controls": ["wear-depth", "sheen-level", "dust-film"],
+          "cue": "Strings that have been played for years show a bright worn sheen where fingers and hammers have rubbed them. The sheen spreads a little with every session and dulls back to grey when the instrument is left alone."
+        },
+        {
+          "id": "dulcimer-chromatic-course-ladder",
+          "title": "Dulcimer Chromatic Course Ladder",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["color", "geometry", "time"],
+          "controls": ["step-height", "colour-steps", "cycle-period"],
+          "cue": "Each course of wire becomes a rung on a bright ladder that climbs upward in pitch, its colour stepping from red to violet. The ladder loops back to the bottom rung and climbs again, keeping time with the music."
+        },
+        {
+          "id": "dulcimer-broken-wire-snapback",
+          "title": "Dulcimer Broken Wire Snapback",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "particles", "motion"],
+          "controls": ["snap-speed", "coil-curl", "spark-burst"],
+          "cue": "A wire breaks at its anchor and whips into a tight coil that sparks along its length. The coil spins loose through the air, then goes dim and drops onto the soundboard as a thin silver curl."
+        }
+      ]
+    },
+    {
+      "id": "trapezoid-body",
+      "title": "Trapezoid Body",
+      "summary": "The wooden trapezoid box, its soundboard, rosettes, sound holes and varnish, lit as a resonant shell.",
+      "ideas": [
+        {
+          "id": "dulcimer-trapezoid-grain-rings",
+          "title": "Dulcimer Trapezoid Grain Rings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["texture", "lighting", "displacement"],
+          "controls": ["ring-count", "grain-warmth", "light-depth"],
+          "cue": "Lamplight sinks into the trapezoid's pale wood and shows the annual rings as darker bands. When the body resonates the rings swell slightly, and the light beneath them pulses in step with the strings."
+        },
+        {
+          "id": "dulcimer-soundboard-rosette-bloom",
+          "title": "Dulcimer Soundboard Rosette Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting", "masking"],
+          "controls": ["rosette-size", "bloom-strength", "edge-soft"],
+          "cue": "A carved rosette in the soundboard lights up with warm light as the strings sound. Light passes out through the pierced holes in patches, and the glow fades back into the wood when the sound dies."
+        },
+        {
+          "id": "dulcimer-side-wall-resonance-plane",
+          "title": "Dulcimer Side Wall Resonance Plane",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "fields", "distortion"],
+          "controls": ["wall-bulge", "plane-tint", "wobble-rate"],
+          "cue": "The angled side walls of the dulcimer bulge outward in a slow wobble whenever a bass course sounds. A faint shimmer of heat-like distortion rises from each wall and fades in the still air."
+        },
+        {
+          "id": "dulcimer-trapezoid-corner-brace",
+          "title": "Dulcimer Trapezoid Corner Brace",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "shadows"],
+          "controls": ["brace-length", "edge-glow", "shadow-depth"],
+          "cue": "A metal corner brace along the long edge catches a single highlight as the body is turned. The highlight runs down the brace and leaves a long shadow across the grain."
+        },
+        {
+          "id": "dulcimer-bridge-wood-crack-seam",
+          "title": "Dulcimer Bridge Wood Crack Seam",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "sdf", "particles"],
+          "controls": ["crack-length", "dust-count", "seam-glow"],
+          "cue": "A hairline crack opens under the bridge and a thin glowing line runs out along the grain. Fine dust sifts from the crack, and the glow dims to a faint seam."
+        },
+        {
+          "id": "dulcimer-soundhole-wind-haze",
+          "title": "Dulcimer Soundhole Wind Haze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "noise"],
+          "controls": ["hole-count", "air-flow", "mist-density"],
+          "cue": "Air moves through the pierced holes of the soundboard and each opening gives off a faint haze of pale dust. The hazes drift together and thin out where the air is strongest."
+        },
+        {
+          "id": "dulcimer-varnish-amber-reflection",
+          "title": "Dulcimer Varnish Amber Reflection",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "color"],
+          "controls": ["varnish-gloss", "tint-amber", "reflection-sharpness"],
+          "cue": "A fresh coat of varnish on the trapezoid gives the wood a deep amber gloss that mirrors the room. Over time the reflection softens and the amber dims to a honey colour in the light."
+        },
+        {
+          "id": "dulcimer-trapezoid-lift-away",
+          "title": "Dulcimer Trapezoid Lift-Away",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "compositing", "camera"],
+          "controls": ["lift-height", "fade-time", "camera-orbit"],
+          "cue": "The whole trapezoid body rises slowly off its stand and turns to show its hidden underside. As it lifts, the frame fades to the soft wall behind it, and the instrument settles back down."
+        }
+      ]
+    },
+    {
+      "id": "rain-of-tone-sparks",
+      "title": "Rain of Tone Sparks",
+      "summary": "Notes falling like rain: each strike sends small sparks drifting down across the frame and pooling in the light.",
+      "ideas": [
+        {
+          "id": "dulcimer-tone-spark-drizzle",
+          "title": "Dulcimer Tone Spark Drizzle",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["drizzle-rate", "spark-size", "fall-speed"],
+          "cue": "Small sparks of warm light drop from the strings like fine rain and fall across the soundboard. Each spark fades as it reaches the wood, so the drizzle looks steady while the rhythm holds."
+        },
+        {
+          "id": "dulcimer-spark-downpour-chord",
+          "title": "Dulcimer Spark Downpour Chord",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "instancing", "color"],
+          "controls": ["chord-width", "downpour-density", "hue-spread"],
+          "cue": "A full chord releases a downpour of sparks across the whole width of the instrument, each course throwing its own colour. The downpour thickens with the chord and thins to a few lingering specks when the notes end."
+        },
+        {
+          "id": "dulcimer-spark-pool-on-bridge",
+          "title": "Dulcimer Spark Pool on Bridge",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["pool-depth", "pool-glow", "ripple-speed"],
+          "cue": "Sparks falling near the bridge gather in a shallow pool of light on the soundboard. The pool ripples outward with each new drop, then slowly drains back into the wood."
+        },
+        {
+          "id": "dulcimer-tone-spark-gust-sweep",
+          "title": "Dulcimer Tone Spark Gust Sweep",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["gust-strength", "slant-angle", "spark-life"],
+          "cue": "A gust passing over the open courses slants the falling sparks sideways in a diagonal sheet. The sheet bends back upright once the wind drops, and the sparks drift straight down again."
+        },
+        {
+          "id": "dulcimer-spark-hail-sheet",
+          "title": "Dulcimer Spark Hail Sheet",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["particles", "noise", "compositing"],
+          "controls": ["hail-density", "grain-noise", "crackle-flash"],
+          "cue": "A cloud of bright sparks covers the screen like a short hailstorm, each speck giving a faint crackle of light. The hail keeps coming while the strings are struck, then thins to a few isolated dots."
+        },
+        {
+          "id": "dulcimer-rain-ripple-on-pond",
+          "title": "Dulcimer Rain Ripple on Pond",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "refraction", "particles"],
+          "controls": ["ripple-spread", "drop-count", "surface-tint"],
+          "cue": "Rain falls onto a still pond and each drop rings out in a widening circle of light. Each drop is tuned to a course note, so the circles cross and overlap like a chord, and the pond returns to flat calm between showers."
+        },
+        {
+          "id": "dulcimer-spark-curtain-sweep",
+          "title": "Dulcimer Spark Curtain Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["compositing", "color", "masking"],
+          "controls": ["curtain-width", "fade-height", "spark-tint"],
+          "cue": "A curtain of falling sparks drops behind the instrument and covers the full backdrop in one sweep. The curtain then lifts away and leaves only the glowing outline of the frame."
+        },
+        {
+          "id": "dulcimer-spark-ember-to-silence",
+          "title": "Dulcimer Spark Ember to Silence",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "color", "time"],
+          "controls": ["ember-cool", "drop-life", "silence-length"],
+          "cue": "A single spark falls through the air and cools from white to dull red as it sinks. When it lands the sound dies, and the whole rain pauses in a held silence before it restarts."
+        }
+      ]
+    },
+    {
+      "id": "players-hands",
+      "title": "Players' Hands",
+      "summary": "The player's wrists, hands, sleeves, rings and breath while the hammers fly over the strings.",
+      "ideas": [
+        {
+          "id": "dulcimer-player-wrist-blur",
+          "title": "Dulcimer Player Wrist Blur",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["motion", "trails", "animation"],
+          "controls": ["blur-length", "wrist-speed", "motion-fade"],
+          "cue": "A player's wrists move so fast the hammers blur into two soft arcs of light. The arcs trail behind the hands and fade over a few frames when the tempo slows."
+        },
+        {
+          "id": "dulcimer-hammer-grip-calluses",
+          "title": "Dulcimer Hammer Grip Calluses",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "depth"],
+          "controls": ["callus-depth", "grip-highlight", "skin-warmth"],
+          "cue": "A close view of a player's fingers shows raised calluses where the hammer handles press. A soft highlight catches each callus as the fingers flex, and it softens as the hand relaxes."
+        },
+        {
+          "id": "dulcimer-sleeve-hammer-wave",
+          "title": "Dulcimer Sleeve Hammer Wave",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "fields", "texture"],
+          "controls": ["sleeve-flap", "wave-length", "cloth-weight"],
+          "cue": "A loose sleeve lifts and falls with each sweep of the forearm, and its folds ripple outward like water. The ripple travels down the cloth and dies out at the cuff."
+        },
+        {
+          "id": "dulcimer-player-posture-halo",
+          "title": "Dulcimer Player Posture Halo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["halo-radius", "posture-lean", "halo-tint"],
+          "cue": "A seated player leans forward and a faint halo of light outlines the head and shoulders. The halo tightens when the player leans in and widens when the player sits back."
+        },
+        {
+          "id": "dulcimer-duet-hammer-link",
+          "title": "Dulcimer Duet Hammer Link",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "particles", "geometry"],
+          "controls": ["partner-spacing", "spark-link", "sync-tolerance"],
+          "cue": "Two players sit at opposite sides and their hammers strike in alternation across the table. Each hit sends a thin line of light to the other player, and the lines meet and brighten when the rhythm is in step."
+        },
+        {
+          "id": "dulcimer-ring-and-hammer-flash",
+          "title": "Dulcimer Ring and Hammer Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["flash-sharpness", "ring-size", "glint-count"],
+          "cue": "A metal ring on a player's finger flashes as it catches light on each stroke. The flashes come in quick bursts that mark the beat, and they fade when the hand rests."
+        },
+        {
+          "id": "dulcimer-wrist-ribbon-flutter",
+          "title": "Dulcimer Wrist Ribbon Flutter",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "noise"],
+          "controls": ["ribbon-length", "flutter-rate", "ribbon-hue"],
+          "cue": "A coloured ribbon tied at a player's wrist flutters with every swing of the hammer. The ribbon curls out into a loose spiral and settles back down whenever the arm goes still."
+        },
+        {
+          "id": "dulcimer-player-breath-hush",
+          "title": "Dulcimer Player Breath Hush",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["fields", "particles", "noise"],
+          "controls": ["breath-cloud", "hush-length", "mist-tint"],
+          "cue": "A player takes a slow breath before a quiet run and a faint cloud of mist shows at their lips. The mist fades into the room as the hands settle, leaving the hammers still above the strings."
+        }
+      ]
+    },
+    {
+      "id": "makers-workshop",
+      "title": "Makers' Workshop",
+      "summary": "Building and mending the dulcimer on the bench: planes, saws, glue, felt, wire spools and clamps.",
+      "ideas": [
+        {
+          "id": "dulcimer-plane-shaving-curl",
+          "title": "Dulcimer Plane Shaving Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "texture"],
+          "controls": ["curl-tightness", "shaving-count", "plane-speed"],
+          "cue": "A plane pushes along the edge of a dulcimer side, and a thin curl of pale wood rises from the blade. The shaving spirals upward and drops onto the bench in a small heap."
+        },
+        {
+          "id": "dulcimer-felt-cut-hammer-tips",
+          "title": "Dulcimer Felt Cut Hammer Tips",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "particles", "shadows"],
+          "controls": ["cut-depth", "felt-fuzz", "scrap-count"],
+          "cue": "A knife cuts a pair of hammer tips from a stack of wool felt and leaves a neat ring of scraps. Each cut tip is pressed flat, and its edge shows a faint ring of fibres."
+        },
+        {
+          "id": "dulcimer-glue-bead-on-bridge",
+          "title": "Dulcimer Glue Bead on Bridge",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "refraction"],
+          "controls": ["bead-size", "glue-sheen", "set-speed"],
+          "cue": "A bead of wood glue sits along the joint of the bridge, glossy and clear. As it sets it dulls to a pale film that holds the wood fast."
+        },
+        {
+          "id": "dulcimer-saw-kerf-dust-glow",
+          "title": "Dulcimer Saw Kerf Dust Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fracture", "color"],
+          "controls": ["saw-speed", "spark-count", "kerf-depth"],
+          "cue": "A fine saw bites into a dry hardwood side and throws off a fan of warm dust that glows at the cut. The dust drifts down onto the bench, and the glow cools as the cut finishes."
+        },
+        {
+          "id": "dulcimer-tuning-fork-check",
+          "title": "Dulcimer Tuning Fork Check",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "lighting", "motion"],
+          "controls": ["fork-ring", "check-glow", "pin-turn"],
+          "cue": "A tuning fork is struck and held against the bridge, and a steady light pulses at the bridge while the fork rings. The light falls in step with the fork and goes dark when the pitch is set true."
+        },
+        {
+          "id": "dulcimer-clamp-squeeze-seam",
+          "title": "Dulcimer Clamp Squeeze Seam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "shadows", "motion"],
+          "controls": ["clamp-pressure", "squeeze-speed", "wood-bulge"],
+          "cue": "Clamps close slowly around the trapezoid side, and the joint squeezes out a thin seam of glue. Once the clamps are tight the wood holds still, and the seam dries to a matte line."
+        },
+        {
+          "id": "dulcimer-wire-spool-winding",
+          "title": "Dulcimer Wire Spool Winding",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry", "texture"],
+          "controls": ["spool-speed", "wire-sheen", "winding-layers"],
+          "cue": "A spool of bright wire turns on a bench peg and feeds a fresh length toward the frame. Each winding leaves a shining layer on the spool, and the layers thicken as the wire runs out."
+        },
+        {
+          "id": "dulcimer-hammer-head-carving",
+          "title": "Dulcimer Hammer Head Carving",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "texture", "particles"],
+          "controls": ["carve-depth", "chip-count", "head-gloss"],
+          "cue": "A carver rounds the head of a hammer with a small knife, and wood curls drop away from each pass. The head comes out smooth and glossy under the lamp."
+        }
+      ]
+    },
+    {
+      "id": "village-gatherings",
+      "title": "Village Gatherings",
+      "summary": "Dances, fairs, tavern sessions and carol lanes where a dulcimer plays among a crowd.",
+      "ideas": [
+        {
+          "id": "dulcimer-village-dance-circle",
+          "title": "Dulcimer Village Dance Circle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "lighting", "particles"],
+          "controls": ["circle-radius", "dancer-count", "lantern-glow"],
+          "cue": "Dancers form a ring around a dulcimer player under strings of paper lanterns. Each dancer leaves a faint trail of light as they turn, and the trails meet in a bright circle above the floor."
+        },
+        {
+          "id": "dulcimer-fair-night-stalls",
+          "title": "Dulcimer Fair Night Stalls",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "noise"],
+          "controls": ["stall-count", "bulb-warmth", "haze-density"],
+          "cue": "Strings of bulbs glow over fairground stalls while a dulcimer plays from the bandstand. The haze of cooking smoke takes on a warm colour from the bulbs and hangs over the square."
+        },
+        {
+          "id": "dulcimer-tavern-hearth-session",
+          "title": "Dulcimer Tavern Hearth Session",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "texture"],
+          "controls": ["hearth-flicker", "room-dim", "shadow-length"],
+          "cue": "Firelight flickers across the walls of a crowded tavern where a dulcimer sits by the hearth. Long shadows of the hammers jump across the room and settle as the tune slows."
+        },
+        {
+          "id": "dulcimer-harvest-hall-procession",
+          "title": "Dulcimer Harvest Hall Procession",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "compositing", "color"],
+          "controls": ["procession-length", "banner-count", "fade-speed"],
+          "cue": "A procession of musicians carries a dulcimer through a harvest hall with banners swaying above them. The line of banners fades to a plain wall as the musicians walk out of view."
+        },
+        {
+          "id": "dulcimer-square-busker-coins",
+          "title": "Dulcimer Square Busker Coins",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "audio"],
+          "controls": ["coin-glint", "coin-count", "hat-glow"],
+          "cue": "A busker plays a dulcimer in a town square and coins clink into an open hat. Each coin gives off a small flash that rises and fades, and the hat glows softly when the crowd goes quiet."
+        },
+        {
+          "id": "dulcimer-ferry-deck-evening",
+          "title": "Dulcimer Ferry Deck Evening",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "reflection", "color"],
+          "controls": ["water-shimmer", "deck-tint", "sunset-hue"],
+          "cue": "A dulcimer plays on a river ferry as the evening sun sets on the water. The water shows the sunset in long bands of colour that rise and fall with the boat's motion."
+        },
+        {
+          "id": "dulcimer-wedding-table-fizz",
+          "title": "Dulcimer Wedding Table Fizz",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "color", "time"],
+          "controls": ["fizz-rate", "table-hue", "lamp-glow"],
+          "cue": "A wedding table glows warm while a dulcimer plays, and small bubbles of light lift off each glass. The bubbles rise in time with the music and pop softly near the top of the frame."
+        },
+        {
+          "id": "dulcimer-carol-lane-lamp",
+          "title": "Dulcimer Carol Lane Lamp",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["lamp-count", "ring-radius", "glow-soft"],
+          "cue": "A group of singers gathers under a single lamp on a winter lane while a dulcimer accompanies them. The lamp widens into a pool of light that fades out to the edge of the lane as the singing ends."
+        }
+      ]
+    },
+    {
+      "id": "quiet-resonance",
+      "title": "Quiet Resonance",
+      "summary": "The still moments after the last note: slow decay, empty rooms, dust sheets and a hush that settles over the instrument.",
+      "ideas": [
+        {
+          "id": "dulcimer-last-note-decay-wash",
+          "title": "Dulcimer Last Note Decay Wash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "fields", "depth"],
+          "controls": ["decay-length", "wash-tint", "fade-curve"],
+          "cue": "After the last note the room is left with a soft wash of warm colour that drains slowly toward the walls. The wash thins to a faint haze and then vanishes into the dark."
+        },
+        {
+          "id": "dulcimer-empty-stand-after-session",
+          "title": "Dulcimer Empty Stand After Session",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["stand-dust", "dim-level", "shadow-soft"],
+          "cue": "A dulcimer rests empty on its stand after a long session and the room goes quiet. Dust motes hang in the lamplight and settle slowly onto the frame."
+        },
+        {
+          "id": "dulcimer-string-afterglow-fade",
+          "title": "Dulcimer String Afterglow Fade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "trails", "time"],
+          "controls": ["afterglow-length", "wire-dim", "fade-curve"],
+          "cue": "Each wire keeps a faint afterglow for a moment after it stops sounding. The afterglow dims from the top course down to the bridge and leaves the instrument in shadow."
+        },
+        {
+          "id": "dulcimer-hush-moth-hover",
+          "title": "Dulcimer Hush Moth Hover",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "motion", "noise"],
+          "controls": ["moth-count", "hover-radius", "wing-glow"],
+          "cue": "A small moth hovers near the strings and its wings catch a faint glow from the wood. It circles a little and comes to rest on the bridge as the room settles."
+        },
+        {
+          "id": "dulcimer-silent-hammer-rest",
+          "title": "Dulcimer Silent Hammer Rest",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "time"],
+          "controls": ["rest-tilt", "shadow-length", "lamp-cooling"],
+          "cue": "The two hammers rest on their felt pads with their heads turned away from the strings. A slow change in the lamp colour cools the wood around them as the evening goes on."
+        },
+        {
+          "id": "dulcimer-stone-hall-echo-tail",
+          "title": "Dulcimer Stone Hall Echo Tail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "distortion", "noise"],
+          "controls": ["hall-size", "tail-length", "echo-count"],
+          "cue": "A last chord rings through a stone hall and returns in soft repeats from each wall. Each repeat is a little dimmer and drifts a little further from the instrument."
+        },
+        {
+          "id": "dulcimer-dust-sheet-cover",
+          "title": "Dulcimer Dust Sheet Cover",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "particles", "compositing"],
+          "controls": ["sheet-spread", "dust-density", "cover-speed"],
+          "cue": "A cloth sheet is drawn over the dulcimer and dust rises from the fabric in a slow cloud. The cloth settles over the trapezoid body until the instrument disappears under its shape."
+        },
+        {
+          "id": "dulcimer-cosmic-string-hush",
+          "title": "Dulcimer Cosmic String Hush",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "time"],
+          "controls": ["star-spacing", "string-length", "pulse-period"],
+          "cue": "A slim line of stars is strung across the night sky like a dulcimer course. The stars pulse once, slowly, and the line dims back to the faint dots of a quiet night."
+        }
+      ]
+    }
+  ]
+}

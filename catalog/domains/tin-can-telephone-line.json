@@ -1,0 +1,703 @@
+{
+  "id": "tin-can-telephone-line",
+  "title": "Tin Can Telephone Line",
+  "summary": "A taut string strung between two tin cans in a dusk yard, shown through humming twine, ripples in the dirt, whispered messages and the small repairs that keep the line working.",
+  "families": [
+    {
+      "id": "cans-and-twine",
+      "title": "Cans and Twine",
+      "summary": "The two cans and the waxed string that joins them, shown through their hum, their dents and the sheen that runs along the line.",
+      "ideas": [
+        {
+          "id": "tin-can-cup-pair-hum",
+          "title": "Tin Can Cup Pair Hum",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "audio"],
+          "controls": ["string-tension", "hum-pitch"],
+          "cue": "Two tin cans sit at either end of a long taut string, their open mouths facing each other. A faint shimmer runs along the twine and each can gives off a low hum that rises in pitch as the string is pulled tighter."
+        },
+        {
+          "id": "dented-tin-can-base-flash",
+          "title": "Dented Tin Can Base Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["texture", "lighting"],
+          "controls": ["dent-depth", "tin-shine"],
+          "cue": "A cheap tin can with a dented base catches the low sun and throws a bright stripe across the grass. The dent flashes as the can is turned slowly, showing the bare metal under flaking paint."
+        },
+        {
+          "id": "waxed-twine-gloss-sweep",
+          "title": "Waxed Twine Gloss Sweep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["gloss-speed", "thread-width"],
+          "cue": "A length of waxed twine runs from can to can and catches a thin band of light along its whole length. The band slides slowly from one can toward the other and starts over again at the beginning of each loop."
+        },
+        {
+          "id": "tin-can-rim-knot-bite",
+          "title": "Tin Can Rim Knot Bite",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["knot-tightness", "loop-count"],
+          "cue": "A knot is drawn tight around the rim of a can and a few loops of twine snap into place one at a time. The last loop locks with a short shiver that runs back along the string."
+        },
+        {
+          "id": "paper-cup-telephone-mouth",
+          "title": "Paper Cup Telephone Mouth",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["depth", "lighting"],
+          "controls": ["mouth-tilt", "cup-shine"],
+          "cue": "The open mouth of a paper cup tilts slightly toward the string and a soft inner glow spills over its rim. The glow stays steady, brightening a little each time the cup is tilted toward the listener."
+        },
+        {
+          "id": "tin-can-scuff-grit-cloud",
+          "title": "Tin Can Scuff Grit Cloud",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-count", "scuff-spread"],
+          "cue": "A sneaker scuffs the gravel beside a tin can and a small cloud of grit lifts and settles back. The dust hangs for a moment in the low light before drifting down onto the twine."
+        },
+        {
+          "id": "cup-rim-chatter-burst",
+          "title": "Cup Rim Chatter Burst",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["displacement", "audio"],
+          "controls": ["chatter-rate", "rim-shake"],
+          "cue": "When a voice is pressed against the open rim, the metal edge of the cup trembles in quick bursts. Each burst makes the string ripple in step, so the cans look as if they are chattering back."
+        },
+        {
+          "id": "tin-can-dew-bead-slide",
+          "title": "Tin Can Dew Bead Slide",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "reflection"],
+          "controls": ["bead-count", "bead-shine"],
+          "cue": "Evening dew gathers on the outside of the tin and forms round beads that catch the last light. Each bead slides a little toward the bottom edge and stops, leaving a faint wet trail behind it."
+        }
+      ]
+    },
+    {
+      "id": "dusk-yard",
+      "title": "Dusk Yard",
+      "summary": "The back garden at the end of the day, where the fence, the washing line, the sandbox and the swing turn slowly from gold to blue.",
+      "ideas": [
+        {
+          "id": "dusk-yard-clothesline-arc",
+          "title": "Dusk Yard Clothesline Arc",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["sky-warmth", "line-sag"],
+          "cue": "The yard turns amber as the sun sinks behind the back fence. The long shadow of the washing line stretches across the grass and slowly darkens from orange to violet."
+        },
+        {
+          "id": "dusk-yard-fence-post-stripes",
+          "title": "Dusk Yard Fence Post Stripes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "depth"],
+          "controls": ["post-count", "shadow-length"],
+          "cue": "A row of wooden fence posts casts stripes of shadow over the dirt path. The stripes lengthen and blur as the light drops, then shrink back when a porch lamp flicks on."
+        },
+        {
+          "id": "dusk-yard-gravel-glints",
+          "title": "Dusk Yard Gravel Glints",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["texture", "lighting"],
+          "controls": ["gravel-sparkle", "path-length"],
+          "cue": "A gravel path between two garden sheds holds the last warm light in small glints. The glints wink out one by one from the far end as the sky turns deep blue."
+        },
+        {
+          "id": "dusk-yard-swing-shadow-hush",
+          "title": "Dusk Yard Swing Shadow Hush",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "shadows"],
+          "controls": ["swing-arc", "sand-hush"],
+          "cue": "A swing rocks slowly in the still air and throws a moving shadow across the sandbox. The arc shortens with each pass until the seat hangs still over the sand."
+        },
+        {
+          "id": "dusk-yard-hedge-rust-glow",
+          "title": "Dusk Yard Hedge Rust Glow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["hedge-tint", "glow-spread"],
+          "cue": "Low hedges along the yard edge take on a rusty red as the sun drops below the roofline. The colour spreads outward over the grass in a soft band that fades to grey."
+        },
+        {
+          "id": "dusk-yard-rain-butt-mirror",
+          "title": "Dusk Yard Rain Butt Mirror",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "fluids"],
+          "controls": ["water-level", "ring-rate"],
+          "cue": "A rain barrel at the corner of the yard holds a mirror of the sky. A drip from the gutter sends rings across the surface, and each ring carries a broken reflection of the first star."
+        },
+        {
+          "id": "dusk-yard-bicycle-spoke-flash",
+          "title": "Dusk Yard Bicycle Spoke Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "lighting"],
+          "controls": ["spoke-speed", "flash-count"],
+          "cue": "A bicycle left on its stand has spokes that catch the streetlight in quick flashes. The flashes slow as the front wheel turns down, until the wheel stops with a single bright spoke."
+        },
+        {
+          "id": "dusk-yard-lantern-hook-fade",
+          "title": "Dusk Yard Lantern Hook Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "compositing"],
+          "controls": ["lantern-warmth", "fade-time"],
+          "cue": "A paper lantern hangs from a hook beside the back door and warms from dull grey to orange. Its light fades into the dusk so gradually that the yard seems to darken around it."
+        }
+      ]
+    },
+    {
+      "id": "ripples-in-the-twine",
+      "title": "Ripples in the Twine",
+      "summary": "The vibrations that run along the taut string, from a single pulse to a standing wave, and the traces they leave in the sand and the air.",
+      "ideas": [
+        {
+          "id": "tin-can-standing-wave-bulge",
+          "title": "Tin Can Standing Wave Bulge",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "fields"],
+          "controls": ["wave-count", "string-tension"],
+          "cue": "A taut twine between two cans carries a standing wave with one bulge at its centre. The bulge splits into two smaller humps that travel toward the cans, bounce back and settle into a slow rhythm."
+        },
+        {
+          "id": "twine-ripple-travel-pulse",
+          "title": "Twine Ripple Travel Pulse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "trails"],
+          "controls": ["ripple-speed", "ripple-width"],
+          "cue": "A ripple leaves one can and runs along the string at a steady pace, thin at first and then broader. When it reaches the far can, a small puff of dust rises from the rim."
+        },
+        {
+          "id": "sandy-patch-twine-ridges",
+          "title": "Sandy Patch Twine Ridges",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["displacement", "texture"],
+          "controls": ["ridge-spacing", "grain-shift"],
+          "cue": "A line of vibration runs along the twine and shakes the fine sand below it into tiny ridges. The ridges shift a grain at a time and settle into a pattern that mirrors the string above."
+        },
+        {
+          "id": "tin-can-wall-shiver-bounce",
+          "title": "Tin Can Wall Shiver Bounce",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["shiver-amplitude", "shine-shift"],
+          "cue": "The side of the can flexes in tiny waves when the string is plucked, and the highlight on its wall rocks back and forth. The shiver dies away in a few quick bounces as the metal settles."
+        },
+        {
+          "id": "ripple-crest-glitter-beads",
+          "title": "Ripple Crest Glitter Beads",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["glitter-density", "crest-gain"],
+          "cue": "Along the top of each ripple, small glints of light gather and slide down the far side. The glints repeat with every pulse, so the string looks threaded with bright beads."
+        },
+        {
+          "id": "twine-ripple-echo-ghosts",
+          "title": "Twine Ripple Echo Ghosts",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "feedback"],
+          "controls": ["echo-count", "echo-fade"],
+          "cue": "The first ripple leaves a faint ghost on the air between the cans. Each echo is paler than the last and drifts a little toward the yard until the trails are too faint to see."
+        },
+        {
+          "id": "tin-can-hum-heat-haze",
+          "title": "Tin Can Hum Heat Haze",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["noise", "distortion"],
+          "controls": ["haze-density", "hum-warp"],
+          "cue": "A faint warble bends the air above the taut twine and blurs the fence behind it. The blur pulses with the hum and thins out where the string goes slack."
+        },
+        {
+          "id": "cans-low-note-ring-tail",
+          "title": "Cans Low Note Ring Tail",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "displacement"],
+          "controls": ["note-depth", "ring-tail"],
+          "cue": "A single deep note leaves one can and makes the whole string ring for a moment. The ring fades slowly while the twine keeps a faint sway long after the sound has gone."
+        }
+      ]
+    },
+    {
+      "id": "whispered-messages",
+      "title": "Whispered Messages",
+      "summary": "The games and small secrets that travel down the line, from whispered words and passed notes to call-and-answer lanterns.",
+      "ideas": [
+        {
+          "id": "whisper-line-letter-slide",
+          "title": "Whisper Line Letter Slide",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["typography", "trails"],
+          "controls": ["letter-spacing", "word-speed"],
+          "cue": "A short message is whispered into one can and a line of pale letters slides along the string. Each word lights up in turn and fades as it reaches the other can."
+        },
+        {
+          "id": "relay-cup-passing-note",
+          "title": "Relay Cup Passing Note",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "compositing"],
+          "controls": ["note-length", "pass-count"],
+          "cue": "A folded note is clipped to the twine and rides along the line like a small paper boat. It bumps over each knot with a little flutter before it lands in the far can."
+        },
+        {
+          "id": "secret-phrase-twine-glow",
+          "title": "Secret Phrase Twine Glow",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["phrase-speed", "glow-width"],
+          "cue": "A secret phrase glows faintly along the string while one player whispers it. The glow runs in time with the words, slowing on the pauses and brightening on the stressed syllables."
+        },
+        {
+          "id": "ear-to-can-hush-circle",
+          "title": "Ear to Can Hush Circle",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["audio", "masking"],
+          "controls": ["hush-radius", "ear-glow"],
+          "cue": "When a listener presses an ear to a can, the yard around them dims into a soft circle. Only the faint buzz in the can stays bright, and the circle widens as the listener leans back."
+        },
+        {
+          "id": "whisper-cloud-above-cans",
+          "title": "Whisper Cloud Above Cans",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["cloud-density", "drift-pull"],
+          "cue": "Tiny motes gather above the cans each time a word is whispered, forming a small pale cloud. The cloud drifts toward the other can and thins out as it arrives."
+        },
+        {
+          "id": "porch-lantern-call-answer",
+          "title": "Porch Lantern Call Answer",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "compositing"],
+          "controls": ["answer-delay", "pair-gap"],
+          "cue": "A lantern on one porch flickers when a call is sent down the string, and a lantern on the far porch answers a beat later. The answering light matches the call's rhythm before both settle to a steady glow."
+        },
+        {
+          "id": "tin-can-ring-pattern-taps",
+          "title": "Tin Can Ring Pattern Taps",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["ring-count", "ring-gap"],
+          "cue": "A pattern of short and long rings is tapped onto one can, and a row of small rings flashes along the twine in the same order. Each ring shrinks to nothing before the next one appears."
+        },
+        {
+          "id": "lost-words-fraying-twine",
+          "title": "Lost Words Fraying Twine",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "depth"],
+          "controls": ["fray-count", "fade-speed"],
+          "cue": "A message goes slack and the twine frays into loose threads near the middle. The threads drift apart and the words fall away, leaving only the two cans at either end."
+        }
+      ]
+    },
+    {
+      "id": "yard-children",
+      "title": "Children in the Yard",
+      "summary": "The players at the fence and on the grass, and the traditional yard games played beside the cans, shown with respect for the children and their play.",
+      "ideas": [
+        {
+          "id": "yard-kids-hands-on-cans",
+          "title": "Yard Kids Hands on Cans",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["glow-warmth", "hand-count"],
+          "cue": "Two small hands hold a pair of cans near a chain-link fence, their knuckles pale in the last of the sun. The skin warms to a rosy glow as the hands grip the rims and cools when they let go."
+        },
+        {
+          "id": "sneaker-steps-over-twine",
+          "title": "Sneaker Steps Over Twine",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "shadows"],
+          "controls": ["step-count", "shadow-length"],
+          "cue": "A child steps over the taut string and the twine dips under the sneaker with a slow visible sag. The sag springs back in a small arc and throws a thin shadow across the grass."
+        },
+        {
+          "id": "cup-mouth-breath-fog",
+          "title": "Cup Mouth Breath Fog",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["breath-density", "fog-spread"],
+          "cue": "A player breathes into the open mouth of a can and a faint plume of fog drifts out over the rim. The fog curls along the string and thins into nothing within a few seconds."
+        },
+        {
+          "id": "grandmother-spool-wind-hands",
+          "title": "Grandmother Spool Wind Hands",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "texture"],
+          "controls": ["wrap-speed", "thread-tone"],
+          "cue": "An older person winds loose twine slowly around a spool beside the cans, the cord taking up slack in neat turns. Each turn leaves a faint sheen on the thread as it tightens."
+        },
+        {
+          "id": "dog-bark-hedge-shiver",
+          "title": "Dog Bark Hedge Shiver",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "audio"],
+          "controls": ["bark-loudness", "ripple-spread"],
+          "cue": "A dog barks on the far side of the hedge and the twine jumps in a short sharp shiver. The shiver runs down the line and the leaves on the nearest bush tremble in the same rhythm."
+        },
+        {
+          "id": "hopscotch-chalk-beside-cans",
+          "title": "Hopscotch Chalk Beside Cans",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["chalk-glow", "square-count"],
+          "cue": "Chalk squares drawn beside the cans glow faintly as players hop from square to square. Each landing lights the square it touched, and the glow fades as the next player steps in."
+        },
+        {
+          "id": "marble-path-glint-streak",
+          "title": "Marble Path Glint Streak",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "trails"],
+          "controls": ["marble-count", "glint-rate"],
+          "cue": "A marble rolls through the dust beside a tin can and catches the light with each turn. Its glint leaves a short streak in the dirt that fades as the marble slows."
+        },
+        {
+          "id": "skipping-rope-over-twine-arc",
+          "title": "Skipping Rope Over Twine Arc",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "shadows"],
+          "controls": ["rope-arc", "jump-rate"],
+          "cue": "A long skipping rope swings over the string and its shadow flicks across the cans in a steady beat. Each pass sends a faint shiver up the twine."
+        }
+      ]
+    },
+    {
+      "id": "wind-and-weather",
+      "title": "Wind and Weather",
+      "summary": "The breeze, dew, rain, frost and far-off storms that act on the line and the cans across the seasons.",
+      "ideas": [
+        {
+          "id": "gust-through-tin-can-yard",
+          "title": "Gust Through Tin Can Yard",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "displacement"],
+          "controls": ["gust-strength", "string-sway"],
+          "cue": "A breeze comes over the back fence and bends the taut twine into a slow sway. The sway runs along the line and the cans tilt a little toward the wind before settling again."
+        },
+        {
+          "id": "dew-drip-off-twine",
+          "title": "Dew Drip Off Twine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "reflection"],
+          "controls": ["drip-rate", "drop-size"],
+          "cue": "A drop of dew forms on the twine and slides down toward a can. It falls from the string as a bright bead, and the line springs back slightly as it lets go."
+        },
+        {
+          "id": "rain-tapping-tin-can-roof",
+          "title": "Rain Tapping Tin Can Roof",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "audio"],
+          "controls": ["tap-rate", "drop-size"],
+          "cue": "Light rain taps on the rim of the tin can and on the metal roof of the shed beside it. Each tap sends a tiny ring across the puddles below, keeping time with the hum of the line."
+        },
+        {
+          "id": "hail-dent-tin-can-yard",
+          "title": "Hail Dent Tin Can Yard",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["hail-size", "dent-count"],
+          "cue": "A few hailstones bounce off a tin can and leave shallow dents that catch the grey light. Each dent flashes briefly and the string shudders in time with each impact."
+        },
+        {
+          "id": "far-lightning-over-cans",
+          "title": "Far Lightning Over Cans",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "fields"],
+          "controls": ["flash-distance", "flash-count"],
+          "cue": "A lightning flash lights the far hills and the twine glows white for an instant. A low rumble runs along the string a moment later and rattles the cans in their places."
+        },
+        {
+          "id": "fog-rolling-over-yard",
+          "title": "Fog Rolling Over Yard",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "depth"],
+          "controls": ["fog-density", "fog-speed"],
+          "cue": "A thin fog rolls in over the fence and slowly covers the cans and the taut string. The string disappears into the grey and leaves only the faint outline of each can."
+        },
+        {
+          "id": "frost-feathers-on-tin-rim",
+          "title": "Frost Feathers on Tin Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "color"],
+          "controls": ["frost-spread", "frost-tint"],
+          "cue": "Frost spreads over the rim of the can in fine white feathers on a cold night. The crystals grow outward along the twine as the temperature drops, then melt away in the morning sun."
+        },
+        {
+          "id": "tin-can-summer-heat-shimmer",
+          "title": "Tin Can Summer Heat Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["refraction", "distortion"],
+          "controls": ["shimmer-rate", "heat-haze"],
+          "cue": "Heat rises off the packed dirt and bends the view of the far fence into a rippling shimmer. The shimmer wavers across the twine and warps the shape of the cans."
+        }
+      ]
+    },
+    {
+      "id": "night-quiet",
+      "title": "Night Quiet",
+      "summary": "The stillness after dark, with moths, fireflies, moonlight on the string and the small creatures that pass the yard.",
+      "ideas": [
+        {
+          "id": "firefly-lamp-over-cans",
+          "title": "Firefly Lamp Over Cans",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["firefly-count", "glow-pulse"],
+          "cue": "A few fireflies drift around the tin cans at dusk and blink on and off at their own pace. Their light reflects faintly on the rims as they pass."
+        },
+        {
+          "id": "moon-sheen-on-twine-line",
+          "title": "Moon Sheen on Twine Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["moon-brightness", "line-sheen"],
+          "cue": "Moonlight runs along the twine in a single cool line that gives the string a silver sheen. The sheen stays steady all night and changes only when a cloud slides over the moon."
+        },
+        {
+          "id": "cat-eyes-in-fence-gap",
+          "title": "Cat Eyes in Fence Gap",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows"],
+          "controls": ["eye-glow", "gap-width"],
+          "cue": "Two eyes glint through a gap in the fence and vanish when a shape steps past. The shadow sweeps across the twine and the eyes return, slightly closer, as the cat settles."
+        },
+        {
+          "id": "star-count-above-cans",
+          "title": "Star Count Above Cans",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["star-count", "twinkle-rate"],
+          "cue": "Stars come out one by one above the yard and reflect faintly in the dew on the cans. Each star twinkles at its own rate, and the faintest ones blink in and out."
+        },
+        {
+          "id": "tin-can-yard-lamp-moth-circle",
+          "title": "Tin Can Yard Lamp Moth Circle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["moth-count", "orbit-radius"],
+          "cue": "Moths circle the porch lamp above the tin cans in soft arcs. Each moth leaves a faint pale trail that curls around the light before it fades."
+        },
+        {
+          "id": "silent-yard-dust-settle",
+          "title": "Silent Yard Dust Settle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "depth"],
+          "controls": ["dust-count", "settle-speed"],
+          "cue": "Dust that was stirred up during the day drifts slowly down over the yard and settles on the cans and the twine. The motes stop one by one until the whole air is still."
+        },
+        {
+          "id": "owl-call-across-garden-ribbon",
+          "title": "Owl Call Across Garden Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["call-length", "ribbon-width"],
+          "cue": "A soft owl call carries across the garden and a thin ribbon of pale light lifts from the far tree. The ribbon curls slowly toward the yard and dissolves before it reaches the cans."
+        },
+        {
+          "id": "bat-flit-over-twine",
+          "title": "Bat Flit Over Twine",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "motion"],
+          "controls": ["flit-speed", "trail-length"],
+          "cue": "A bat dips across the dark yard and its quick zigzag leaves a faint trail of light over the twine. The trail fades in a few beats, and the bat is gone before the line stops humming."
+        }
+      ]
+    },
+    {
+      "id": "repairs-and-knots",
+      "title": "Repairs and Knots",
+      "summary": "The small jobs that keep the line working, from tying and splicing the twine to tightening the pegs and sealing the cans.",
+      "ideas": [
+        {
+          "id": "twine-splice-tin-can-repair",
+          "title": "Twine Splice Tin Can Repair",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["splice-count", "thread-gap"],
+          "cue": "A broken length of twine is joined with a neat splice, its two ends weaving together over a few turns. The splice pulls tight and the line runs clear again."
+        },
+        {
+          "id": "tin-can-patch-solder-bead",
+          "title": "Tin Can Patch Solder Bead",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["bead-size", "spark-count"],
+          "cue": "A small bead of solder is touched to a tin can's seam and glows orange for a moment. Thin sparks fly off as the metal cools to a dull silver."
+        },
+        {
+          "id": "tin-snips-cut-strip-curl",
+          "title": "Tin Snips Cut Strip Curl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["cut-speed", "snip-count"],
+          "cue": "Metal snips close on a flat sheet of tin and a thin strip of bright metal curls away. The curling strip catches the light until it drops into the grass."
+        },
+        {
+          "id": "clothes-peg-line-tightening",
+          "title": "Clothes Peg Line Tightening",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "shadows"],
+          "controls": ["peg-turns", "tension-gain"],
+          "cue": "A clothes peg clamps the string and is turned slowly to tighten the line. The twine slides through its jaws and the sag between the cans lifts toward flat."
+        },
+        {
+          "id": "brass-collar-tuning-glow",
+          "title": "Brass Collar Tuning Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "time"],
+          "controls": ["tune-speed", "glow-hue"],
+          "cue": "A tuning collar on a homemade cup is turned while its brass ring catches a warm light. Each small turn shifts the glow to a different shade until the string is set to a clear note."
+        },
+        {
+          "id": "wooden-spool-winding-spin",
+          "title": "Wooden Spool Winding Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "shadows"],
+          "controls": ["spin-rate", "spool-size"],
+          "cue": "A wooden spool at the fence turns slowly as the twine is wound in, and the wrapped thread grows thicker with each turn. The spool's shadow circles the grass as it spins."
+        },
+        {
+          "id": "shed-corner-lantern-string",
+          "title": "Shed Corner Lantern String",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["bulb-count", "string-sag"],
+          "cue": "A line of small lanterns hangs from twine strung between two sheds. The lanterns sway gently and each one flickers in turn, so the string seems to breathe."
+        },
+        {
+          "id": "anchor-stone-knot-at-post",
+          "title": "Anchor Stone Knot at Post",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["stone-weight", "knot-turns"],
+          "cue": "A heavy stone is tied to the end of a line and dropped over the fence post. The knot tightens around the post and a faint dust ring settles on the stone."
+        }
+      ]
+    }
+  ]
+}

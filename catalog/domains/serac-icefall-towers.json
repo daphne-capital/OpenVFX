@@ -1,0 +1,703 @@
+{
+  "id": "serac-icefall-towers",
+  "title": "Icefall Serac Towers",
+  "summary": "Leaning blue ice towers of an icefall, shown through their cracks and shadow slots, falling powder plumes, low sun flare and the dark rock spine that anchors them.",
+  "families": [
+    {
+      "id": "serac-pillar-standing",
+      "title": "Standing Serac Pillars",
+      "summary": "Tall blue serac towers that lean, creak, glow from within and shed their faces onto the snow below.",
+      "ideas": [
+        {
+          "id": "serac-tower-leaning-blue",
+          "title": "Leaning Blue Serac Tower",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["tilt-angle", "ice-glow"],
+          "cue": "A tall blue serac leans out over the icefall with light moving slowly through its walls. Its glow deepens as the afternoon wears on, and thin cracks catch the light in pale lines."
+        },
+        {
+          "id": "serac-face-shedding-flakes",
+          "title": "Serac Face Shedding Flakes",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "depth"],
+          "controls": ["flake-count", "fall-speed"],
+          "cue": "A thin slab of ice breaks from the face of a serac and slides away in a few clean pieces. Each flake turns once as it falls and throws a small glint before it settles on the snow."
+        },
+        {
+          "id": "serac-creak-lean-loop",
+          "title": "Serac Creak Lean Loop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "animation"],
+          "controls": ["creak-rate", "lean-depth"],
+          "cue": "A tower of ice rocks a few degrees forward and back on a slow cycle, its outline bending as if the frame were flexing. Faint fracture lines open and close along its waist with each pass."
+        },
+        {
+          "id": "serac-pinnacle-crown-wind",
+          "title": "Pinnacle Crown Wind Edge",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["sdf", "lighting"],
+          "controls": ["crown-height", "edge-sharpness"],
+          "cue": "The jagged top of a serac catches a thin wind and sends a sheet of fine snow off its crest. The crown's edges sharpen and dull with each gust that passes over the summit."
+        },
+        {
+          "id": "serac-blue-core-pulse",
+          "title": "Blue Core of Serac Ice",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "color"],
+          "controls": ["core-depth", "pulse-rate"],
+          "cue": "Deep blue light sits inside a block of serac ice and swells slowly like a held breath. Each swell pushes a faint halo through the surrounding ice before it dims back to the core."
+        },
+        {
+          "id": "stacked-serac-tilt-ladder",
+          "title": "Stacked Serac Tilt Ladder",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["geometry", "masking"],
+          "controls": ["stack-height", "tilt-step"],
+          "cue": "Three serac towers stand one behind another, and their outlines shift into a new tilt in turn. Each transition hides the old edge behind a sliding mask until only the new profile remains."
+        },
+        {
+          "id": "glassy-serac-face-reflection",
+          "title": "Glassy Serac Face Reflection",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["sheen-strength", "sky-tint"],
+          "cue": "The smooth face of a serac mirrors the grey sky above a valley of snow. Its reflection stays steady in the still morning air and warms to a faint gold where the first sun reaches it."
+        },
+        {
+          "id": "growing-spire-fracture-lines",
+          "title": "Growing Spire Fracture Lines",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "trails"],
+          "controls": ["crack-speed", "branch-count"],
+          "cue": "Thin fracture lines spread across the face of an ice spire like frost on glass, branching a little more with each step. The lines stop at the edge of the blue zone where the ice is thickest."
+        }
+      ]
+    },
+    {
+      "id": "crevasse-shadow-slots",
+      "title": "Crevasse Shadow Slots",
+      "summary": "Long dark seams cut into the snow, their walls glowing, misting and crumbling at the lip.",
+      "ideas": [
+        {
+          "id": "crevasse-slot-shadow-band",
+          "title": "Crevasse Slot Shadow Band",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["slot-width", "shadow-depth"],
+          "cue": "A long narrow crevasse cuts across a white snowfield and throws a dark band over the snow beside it. The band stays sharp at its edges and softens into a blue-grey haze toward the bottom of the slot."
+        },
+        {
+          "id": "crevasse-bridge-snow-gate",
+          "title": "Crevasse Snow Bridge Gate",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "compositing"],
+          "controls": ["bridge-thickness", "crack-timing"],
+          "cue": "A thin snow bridge stretches over a hidden slot in the ice, its top surface sagging a little under a passing light. Then a hairline crack runs along its middle and the bridge falls back into a soft grey shadow."
+        },
+        {
+          "id": "crevasse-blue-slot-glow",
+          "title": "Crevasse Blue Slot Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["glow-depth", "drift-rate"],
+          "cue": "Pale blue light seeps up from the depths of a crevasse and drifts sideways in slow layers. The glow thins where the walls meet the surface and thickens in the dark centre of the slot."
+        },
+        {
+          "id": "crevasse-field-parallel-seams",
+          "title": "Parallel Crevasse Seam Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "depth"],
+          "controls": ["seam-count", "seam-spacing"],
+          "cue": "A field of parallel crevasses runs off toward the horizon, each dark seam spaced a little wider than the last. Depth cues fade the far seams into a pale haze so the whole field reads as one pattern."
+        },
+        {
+          "id": "crevasse-lip-snow-crumble",
+          "title": "Crevasse Lip Snow Crumble",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["crumble-amount", "dust-spread"],
+          "cue": "The lip of a crevasse crumbles in small steps, sending a drift of snow dust down into the dark. Each crumble leaves a fresh pale edge that catches the light for a moment before it settles."
+        },
+        {
+          "id": "crevasse-wall-breathing-shimmer",
+          "title": "Crevasse Wall Breathing Shimmer",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["reflection", "refraction"],
+          "controls": ["wall-clarity", "tint-depth"],
+          "cue": "When a gust moves across a crevasse, the walls take on a faint shimmer, as if the ice is breathing in the moving air. The shimmer runs down the blue walls and fades out in the dark below the lip."
+        },
+        {
+          "id": "hidden-slot-mist-layer",
+          "title": "Hidden Slot Mist Layer",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "scattering"],
+          "controls": ["fog-density", "fog-reach"],
+          "cue": "A slow white mist lies inside a hidden crevasse, thick at the bottom and thinning toward the surface. Its density shifts with the cold, so the far edge of the slot appears and disappears through the haze."
+        },
+        {
+          "id": "crevasse-marker-line-lights",
+          "title": "Crevasse Marker Line Lights",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["trails", "lighting"],
+          "controls": ["line-length", "marker-spacing"],
+          "cue": "A line of small orange markers is set along the edge of a crevasse, one at a time, each lit in turn with a short trail. Once the last marker glows, the trail fades and the line settles into a quiet row of light."
+        }
+      ]
+    },
+    {
+      "id": "powder-plume-falls",
+      "title": "Falling Powder Plumes",
+      "summary": "Clouds of fine snow thrown up when ice breaks, drifting across slopes and hanging over the icefall.",
+      "ideas": [
+        {
+          "id": "powder-plume-serac-fall",
+          "title": "Serac Fall Powder Plume",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["plume-height", "plume-spread"],
+          "cue": "A block of ice falls from a serac and bursts into a rising white cloud of powder. The cloud climbs, spreads wider, and then slides down the slope in a long low drift."
+        },
+        {
+          "id": "powder-plume-drift-ridge",
+          "title": "Ridge Powder Plume Drift",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise"],
+          "controls": ["drift-speed", "plume-thickness"],
+          "cue": "A thin powder plume streams off the ridge of a glacier and leans with the wind over the snowfield. The plume thickens where the air is still and breaks into long wisps where it runs fastest."
+        },
+        {
+          "id": "powder-plume-sun-glint",
+          "title": "Powder Plume Sun Glint",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "particles"],
+          "controls": ["glint-count", "sun-angle"],
+          "cue": "A cloud of falling powder catches low sun and flashes with a scatter of bright points. Each glint lasts a moment before the cloud moves on and the points die back into a soft white."
+        },
+        {
+          "id": "powder-curtain-behind-seracs",
+          "title": "Powder Curtain Behind Seracs",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "depth"],
+          "controls": ["curtain-width", "rise-speed"],
+          "cue": "A pale curtain of powder rises slowly behind a row of seracs and hides them one by one. When the plume finishes its rise, the curtain falls away to reveal the towers still standing in the same places."
+        },
+        {
+          "id": "powder-trail-spiral-slope",
+          "title": "Serac Powder Trail Spiral",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "animation"],
+          "controls": ["trail-length", "swirl-rate"],
+          "cue": "Long white trails of powder unspool from a serac tower and curl down a snowy slope in a slow repeating spiral. Each loop ends at the foot of the slope, where the powder spreads flat and begins again."
+        },
+        {
+          "id": "powder-soft-landing-fan",
+          "title": "Broken Serac Snow Fan",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "shadows"],
+          "controls": ["landing-spread", "flake-size"],
+          "cue": "Snow falls from the top of a broken serac and lands in a soft fan on the slope below. Each flake shadows the snow for a moment, and then the fan melts into the surface and is gone."
+        },
+        {
+          "id": "icefall-powder-mist-hem",
+          "title": "Icefall Powder Mist Hem",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "compositing"],
+          "controls": ["hem-height", "haze-density"],
+          "cue": "A low hem of powder mist clings to the base of an icefall and stays there as the air moves. Its edge breaks into thin strips where the cold wind passes and rejoins itself on the calm side of each serac."
+        },
+        {
+          "id": "serac-tip-breath-burst",
+          "title": "Serac Tip Breath Burst",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "color"],
+          "controls": ["burst-count", "burst-size"],
+          "cue": "The tip of a serac puffs out a small burst of powder, like a cold breath that catches the light. Each burst carries a faint blue tint from the ice and thins out within a few seconds."
+        }
+      ]
+    },
+    {
+      "id": "low-sun-flare-glare",
+      "title": "Low Sun Flare and Glare",
+      "summary": "Late sun that flares across the ice, splits inside clear blocks and sweeps slowly over the glacier.",
+      "ideas": [
+        {
+          "id": "low-sun-flare-serac-edge",
+          "title": "Low Sun Flare on Serac Edge",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "refraction"],
+          "controls": ["flare-size", "streak-count"],
+          "cue": "Low sun flares across the edge of a serac and throws a bright streak over the top of the frame. The streak narrows to a thin line, then fades as the sun slips behind a peak."
+        },
+        {
+          "id": "low-sun-ice-block-prism",
+          "title": "Low Sun Serac Ice Prism",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "scattering"],
+          "controls": ["prism-spread", "rainbow-strength"],
+          "cue": "Low sun enters the face of a clear ice block and splits into a soft spread of pale colours inside it. The spread holds steady and shifts slightly as the block turns in the light."
+        },
+        {
+          "id": "glacier-low-sun-sweep",
+          "title": "Glacier Low Sun Sweep",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["sweep-speed", "band-width"],
+          "cue": "A warm band of low sun sweeps across the glacier from one side of the screen to the other. The band brightens the seracs it passes and leaves them in cool blue shade behind it."
+        },
+        {
+          "id": "low-sun-powder-halo",
+          "title": "Powder Haze Low Sun Halo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "scattering"],
+          "controls": ["halo-radius", "halo-pulse"],
+          "cue": "A faint halo of gold light forms around the low sun and pulses gently in the powder haze. Each pulse widens the ring a little, and it dims before it repeats."
+        },
+        {
+          "id": "serac-shadow-stretch-snowfield",
+          "title": "Serac Shadow Stretch Snowfield",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shadow-length", "shadow-soft"],
+          "cue": "Low sun stretches the shadows of the seracs across the snowfield in long blue bars. The shadows shorten slowly as the sun climbs, and their soft edges sharpen toward the foot of each tower."
+        },
+        {
+          "id": "low-sun-cloud-ring-glare",
+          "title": "Icefall Glare Ring Flicker",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "color"],
+          "controls": ["ring-count", "ring-fade"],
+          "cue": "Faint rings of coloured light spread from the sun when a cloud edge drifts across the glare. Each ring grows, dims and vanishes as the cloud passes, leaving the ice clear in the warm light."
+        },
+        {
+          "id": "serac-rim-blue-hour-fade",
+          "title": "Serac Rim Blue Hour Fade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "color"],
+          "controls": ["rim-width", "rim-tone"],
+          "cue": "The rim of a serac catches the last warm light and gives way to a cool blue as the sun goes under. The change moves down the tower in a smooth band from the crest to the base."
+        },
+        {
+          "id": "spindrift-gold-glow",
+          "title": "Spindrift Gold Glow Cloud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["glow-count", "glow-warmth"],
+          "cue": "Fine spindrift blown off a ridge catches low sun and glows gold for a few seconds. The glowing specks drift and cool to white one by one until the air is clear again."
+        }
+      ]
+    },
+    {
+      "id": "dark-rock-spine-anchor",
+      "title": "Dark Rock Spine Anchor",
+      "summary": "The dark rock ridge beside the ice, with its scree, lichen, wet sheen and the shadow it throws.",
+      "ideas": [
+        {
+          "id": "dark-rock-spine-ridge-line",
+          "title": "Dark Rock Spine Ridge Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["spine-height", "rock-tone"],
+          "cue": "A dark rock spine runs under the icefall like a black ridge, with its crest sharp against the pale ice. The rock stays dull and dry and gives the scene a fixed anchor for the moving ice above."
+        },
+        {
+          "id": "dark-rock-spine-scree-run",
+          "title": "Dark Rock Spine Scree Run",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["scree-count", "fall-length"],
+          "cue": "A loose stone slides down the flank of the dark rock spine and starts a small run of gravel. The gravel settles in a fan of grey at the foot of the ridge after a few seconds."
+        },
+        {
+          "id": "dark-rock-spine-lichen-patches",
+          "title": "Dark Rock Spine Lichen Patches",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "color"],
+          "controls": ["patch-count", "lichen-tone"],
+          "cue": "Pale lichen patches show on the dark rock spine in faint rings of green-grey. Their colour shifts a little with the damp of the morning and dries back to a dull tone by noon."
+        },
+        {
+          "id": "moraine-ridge-shading-loop",
+          "title": "Moraine Ridge Shading Loop",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["noise", "depth"],
+          "controls": ["ridge-bumpiness", "ridge-length"],
+          "cue": "A moraine ridge of loose dark stones rises beside the glacier, its outline shifting slightly in a slow loop. Each wave of shading moves along the crest and leaves the stones dull grey."
+        },
+        {
+          "id": "dark-rock-spine-thaw-sheen",
+          "title": "Dark Rock Spine Thaw Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting"],
+          "controls": ["wet-sheen", "drip-rate"],
+          "cue": "After a sudden thaw the dark rock spine picks up a thin wet sheen and a few drips run down its flank. The sheen dulls as the rock dries in the wind and the drips stop one by one."
+        },
+        {
+          "id": "dark-rock-spine-wind-cut",
+          "title": "Dark Rock Spine Wind Cut",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["masking", "geometry"],
+          "controls": ["cut-width", "cut-angle"],
+          "cue": "A narrow cut appears along the dark rock spine as if a blade of wind had opened it. The cut widens to show a pale strip of ice underneath and then closes again across the crest."
+        },
+        {
+          "id": "dark-rock-spine-shadow-wall",
+          "title": "Dark Rock Spine Shadow Wall",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["wall-height", "shadow-tint"],
+          "cue": "The dark rock spine casts a long shadow wall across the ice beneath it, sharp at the top and softer at the foot. The shadow tints faintly blue where it meets the cold snow."
+        },
+        {
+          "id": "dark-rock-spine-snow-line",
+          "title": "Dark Rock Spine Snow Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "masking"],
+          "controls": ["snow-line-height", "edge-noise"],
+          "cue": "A ragged snow line climbs and falls along the dark rock spine as the season warms and cools. Its edge stays jagged, and each patch of snow sits in a hollow of the rock."
+        }
+      ]
+    },
+    {
+      "id": "meltwater-vein-streams",
+      "title": "Meltwater Veins and Drips",
+      "summary": "Blue meltwater running through the ice, dripping from the towers, pooling at their feet and freezing back.",
+      "ideas": [
+        {
+          "id": "meltwater-vein-through-serac",
+          "title": "Meltwater Vein Through Serac",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "trails"],
+          "controls": ["vein-width", "flow-speed"],
+          "cue": "A thin meltwater vein runs down inside a serac and bends with the grain of the ice. Its light moves slowly from the crest to the base and then slips into the dark."
+        },
+        {
+          "id": "serac-drip-curtain-beads",
+          "title": "Serac Drip Curtain Beads",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["drip-rate", "drip-length"],
+          "cue": "Water drips from the lip of an ice tower in an unbroken curtain of short bright beads. Each bead falls a little farther than the last, and then the bead freezes into a dot of glass."
+        },
+        {
+          "id": "serac-foot-blue-pool-ripple",
+          "title": "Serac Foot Blue Pool Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "reflection"],
+          "controls": ["ripple-count", "pool-depth"],
+          "cue": "A still blue pool at the foot of a serac ripples in rings when a bead of water lands on its surface. Each ring spreads across the pool, bends the reflection of the ice, and fades before the next one reaches the edge."
+        },
+        {
+          "id": "icefall-meltwater-tunnel-glow",
+          "title": "Icefall Meltwater Tunnel Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["tunnel-length", "glow-pulse"],
+          "cue": "A tunnel of blue light runs through the base of an icefall and glows brighter with each slow pulse. The light stretches deeper into the tunnel and dims back toward the entrance."
+        },
+        {
+          "id": "glacier-braided-meltwater-streams",
+          "title": "Glacier Braided Meltwater Streams",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "fields"],
+          "controls": ["stream-count", "braid-spread"],
+          "cue": "Several thin streams of meltwater braid across a glacier's white surface, joining and parting in long lines. Their edges are soft where the snow drinks some of the water back."
+        },
+        {
+          "id": "serac-drip-icicle-growth",
+          "title": "Serac Drip Icicle Growth",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "color"],
+          "controls": ["freeze-speed", "icicle-length"],
+          "cue": "A drip of water hanging from a serac begins to freeze and grows into a short blue icicle. The icicle lengthens with each drop and stops when the cold takes over."
+        },
+        {
+          "id": "crack-meltwater-bleed-line",
+          "title": "Blue Ice Crack Meltwater Bleed",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "refraction"],
+          "controls": ["bleed-spread", "bleed-tint"],
+          "cue": "A crack in the blue ice slowly bleeds a thin line of brighter meltwater along its length. The line stays steady while the ice around it stays cold and dark."
+        },
+        {
+          "id": "snowbank-spring-bubble-fan",
+          "title": "Snowbank Spring Bubble Fan",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["growth", "particles"],
+          "controls": ["bloom-size", "bloom-count"],
+          "cue": "A spring of meltwater breaks out from under a bank of snow and opens into a fan of small bright bubbles. The fan widens for a few seconds, then the bubbles drift off and the spring runs on quietly."
+        }
+      ]
+    },
+    {
+      "id": "night-cold-settling",
+      "title": "Night Cold Settling",
+      "summary": "Quiet hours on the icefall: frost creeping up the towers, stars and moonlight on the ice, and cold air settling into the valley.",
+      "ideas": [
+        {
+          "id": "night-cold-serac-frost-creep",
+          "title": "Night Cold Serac Frost Creep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "growth"],
+          "controls": ["frost-spread", "frost-tint"],
+          "cue": "Frost creeps slowly across the face of a serac after sunset in long feathered lines. The lines grow from the base upward and stop at the crest, where the last sun has left the ice."
+        },
+        {
+          "id": "icefall-star-field-emergence",
+          "title": "Icefall Star Field Emergence",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["star-count", "star-glow"],
+          "cue": "Clear stars come out above the icefall one at a time, each one cool and small. The stars brighten a little as the sky darkens, and their light reaches the top of the serac in faint points."
+        },
+        {
+          "id": "night-cold-breath-roll",
+          "title": "Icefall Night Cold Breath Roll",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["fields", "noise"],
+          "controls": ["breath-rate", "breath-tint"],
+          "cue": "A slow cold breath rolls across the whole icefall, lifting a faint haze from the snow and letting it sink. Each breath lasts a few seconds and leaves the far towers a little bluer."
+        },
+        {
+          "id": "valley-serac-fog-settle",
+          "title": "Valley Serac Fog Settle",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "scattering"],
+          "controls": ["valley-fog", "fog-edge"],
+          "cue": "A thin fog settles into the valley between the seracs and fills it to the level of the snow. The fog hides the lower towers and leaves only their pale tops visible in the dark."
+        },
+        {
+          "id": "serac-surface-tick-sparks",
+          "title": "Serac Surface Tick Sparks",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["tick-rate", "tick-glow"],
+          "cue": "Tiny sparks of blue light tick on and off in the surface of a serac as the temperature drops. Each tick is a short flash that dims quickly and returns a few seconds later in a new place."
+        },
+        {
+          "id": "icefall-snow-hush-fall",
+          "title": "Icefall Snow Hush Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "audio"],
+          "controls": ["flake-density", "hush-length"],
+          "cue": "Snow starts to fall gently over the icefall as the night turns still. The flakes thicken and the sound of the ice goes quiet under them until only the faint hiss of the falling snow remains."
+        },
+        {
+          "id": "serac-moonlight-track",
+          "title": "Serac Moonlight Track",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection"],
+          "controls": ["track-width", "track-sheen"],
+          "cue": "A pale track of moonlight lies across the blue ice of a serac and shimmers faintly as clouds pass. The track moves slowly down the face and disappears into the shadow of the rock spine."
+        },
+        {
+          "id": "icefall-aurora-ice-ribbons",
+          "title": "Icefall Aurora Ice Ribbons",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["ribbons", "color"],
+          "controls": ["ribbon-count", "ribbon-sway"],
+          "cue": "Thin green ribbons of light hang above the icefall and sway in a slow wind. Each ribbon fades at its end and brightens again at the base near the snow."
+        }
+      ]
+    },
+    {
+      "id": "ice-shift-and-quake",
+      "title": "Ice Shift and Quake",
+      "summary": "Dramatic moments when the icefall moves: a groan through the towers, a tower breaking, a crack opening and the dust settling after.",
+      "ideas": [
+        {
+          "id": "icefall-groan-shift-wave",
+          "title": "Icefall Groan Shift Wave",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["displacement", "audio"],
+          "controls": ["groan-depth", "shake-spread"],
+          "cue": "The icefall groans and a long low wave of motion runs through the seracs from one side to the other. Each tower sways a little and settles, and the shaking dies out in a last faint creak."
+        },
+        {
+          "id": "serac-tower-split-collapse",
+          "title": "Serac Tower Split Collapse",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["fracture-count", "debris-spread"],
+          "cue": "A tall serac splits along a line of fresh cracks, and its top half tips slowly forward. It breaks into large blocks that fall in a rising cloud of powder, and the pieces settle across the slope in a loose heap."
+        },
+        {
+          "id": "glacier-shelf-crack-seam",
+          "title": "Glacier Shelf Crack Seam",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "geometry"],
+          "controls": ["crack-speed", "crack-length"],
+          "cue": "A hairline crack runs across the surface of a glacier shelf and widens into a dark seam as the ice moves. The seam stays open for a time, and then the two edges slowly press back together."
+        },
+        {
+          "id": "icefall-rumble-ripple-rings",
+          "title": "Icefall Rumble Ripple Rings",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["distortion", "audio"],
+          "controls": ["rumble-strength", "ripple-reach"],
+          "cue": "A low rumble from deep in the glacier shakes the air and bends the view in soft rings. The rings spread from the centre of the screen and fade before they reach the edges."
+        },
+        {
+          "id": "serac-calving-lake-splash",
+          "title": "Serac Calving Lake Splash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["splash-height", "wave-count"],
+          "cue": "A block of ice breaks off a serac face and drops into the water below in a tall white splash. Ripples run outward from the impact, and the block bobs back up to the surface."
+        },
+        {
+          "id": "icefall-hum-line-harmonics",
+          "title": "Icefall Hum Line Harmonics",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["geometry", "audio"],
+          "controls": ["hum-pitch", "line-count"],
+          "cue": "Thin horizontal lines of pale light ripple across the screen in time with a deep hum from the ice. The lines rise and fall together, and their spacing narrows when the hum grows louder."
+        },
+        {
+          "id": "serac-quake-cold-flash",
+          "title": "Serac Quake Cold Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "distortion"],
+          "controls": ["flash-strength", "flash-length"],
+          "cue": "A sharp flash of cold light washes the whole icefall in one moment, and the seracs stand out in hard white. The light drops away in a few frames and leaves a faint afterimage of the towers."
+        },
+        {
+          "id": "icefall-dust-settle-after-quake",
+          "title": "Icefall Dust Settle After Quake",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "depth"],
+          "controls": ["dust-fall", "settle-time"],
+          "cue": "After a shake, the dust of fallen ice hangs in the air above the icefall and slowly settles over the snow. The towers stop moving last, and the final motion is a slight sway that fades into stillness."
+        }
+      ]
+    }
+  ]
+}

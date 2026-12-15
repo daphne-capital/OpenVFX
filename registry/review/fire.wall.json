@@ -1,0 +1,17 @@
+{
+  "id": "fire.wall",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/wall.ts": "16ffb391133e10fbd4ba1f1e9892d3eb69ae164a89823271f49b771c7b4fd6eb",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/fire-wall.ts": "929fc5f055b3db6cb68d5bd4cf9916dd760d13ed0b9b9495230303e7aebbd744",
+    "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458"
+  },
+  "sheet": "da24863c1be0d638cddfc1361c3bf3dfbc63742272d047140e93d2e6d7e0aee8",
+  "at": "2026-12-14T07:59:08.209Z",
+  "history": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "reward.achievement",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/achievement.ts": "fe09180dff0f06059f3df09707205875b756a710c491294f286ff0e349c3fc03",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/medal.ts": "6ead58f909c9fa7704678478914693da5507d9071e09ab87addf83386e0705fd",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "0a899ae5315bbe7a21251bb4f1906611e2dcca372de1fb2329258f3608a01414",
+  "at": "2026-12-14T09:23:00.248Z",
+  "history": []
+}

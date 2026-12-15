@@ -1,0 +1,703 @@
+{
+  "id": "ring-particle-rain-planet",
+  "title": "Ring Particle Rain Onto A Planet",
+  "summary": "Weather on the invented ringed world Quellis, where sparkling ice shards fall from a pale haze and bands of light drift beneath a faint ring arc.",
+  "families": [
+    {
+      "id": "shard-fall",
+      "title": "Ice Shard Fall",
+      "summary": "Sparkling ice shards drop out of high cloud, catch the light as they tumble, and settle into glittering drifts across the surface.",
+      "ideas": [
+        {
+          "id": "quellis-glass-shard-fall",
+          "title": "Quellis Glass Shard Fall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "depth"],
+          "controls": ["shard-count", "fall-speed", "spin-rate"],
+          "cue": "Thin flakes of clear ice break away from a high pale haze and fall in a steady sparkling sheet over a frozen plain. Each shard flashes once as it turns and then sinks out of view into the snow."
+        },
+        {
+          "id": "quellis-needle-hail-on-tundra",
+          "title": "Quellis Needle Hail on Tundra",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "shadows", "texture"],
+          "controls": ["hail-density", "shard-length", "impact-spark"],
+          "cue": "Long needle-thin shards strike a flat tundra in a slanting hail, each one throwing a short dark shadow across the moss. Where a needle lands it leaves a tiny spark that fades before the next one arrives."
+        },
+        {
+          "id": "quellis-shard-spin-tumble",
+          "title": "Quellis Shard Spin Tumble",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "refraction", "trails"],
+          "controls": ["spin-rate", "tumble-wobble", "trail-length"],
+          "cue": "A single ice shard turns slowly as it falls, catching the band light and throwing a rainbow of small glints across the air. A faint trail of pale dust follows it down and dissolves a short way above the ground."
+        },
+        {
+          "id": "quellis-cracked-mirror-drift",
+          "title": "Quellis Cracked Mirror Drift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "reflection", "sdf"],
+          "controls": ["crack-count", "mirror-tint", "break-delay"],
+          "cue": "A thin sheet of ice on a flat pool cracks outward in branching lines from a point where a shard struck it. The broken pieces slide apart and reflect the sky in shifting fragments until the surface settles again."
+        },
+        {
+          "id": "quellis-shard-pile-glints",
+          "title": "Quellis Shard Pile Glints",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["instancing", "lighting", "texture"],
+          "controls": ["pile-height", "glint-rate", "light-angle"],
+          "cue": "A heap of fallen shards sits on a ridge and catches the light from a low sun. When a gust passes over the heap, the shards shift slightly and each one flashes in turn across the pile."
+        },
+        {
+          "id": "quellis-hail-shatter-on-lakeice",
+          "title": "Quellis Hail Shatter on Lakeice",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "particles", "audio"],
+          "controls": ["shatter-spread", "impact-volume", "chip-count"],
+          "cue": "A heavy hail of shards strikes the still surface of a frozen lake and sends a ring of tiny cracks spreading outward. Small chips of ice bounce up and scatter across the white ice before the sheet goes quiet."
+        },
+        {
+          "id": "quellis-shard-glitter-on-visor",
+          "title": "Quellis Shard Glitter on Visor",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "compositing"],
+          "controls": ["glitter-count", "visor-frost", "light-glow"],
+          "cue": "Tiny shards land on the curved visor of a suited walker and glitter in the low light. They stay in place for a moment, then slide off in thin streaks as the warmth of the helmet softens their edges."
+        },
+        {
+          "id": "quellis-shard-storm-curtain",
+          "title": "Quellis Shard Storm Curtain",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["curtain-width", "wind-shear", "glow-depth"],
+          "cue": "A wide curtain of falling shards hangs from the upper haze and sweeps slowly across the whole face of the planet. Its edge catches the ring light and glows softly, while its inner side dims as the shards thicken."
+        }
+      ]
+    },
+    {
+      "id": "falling-light-bands",
+      "title": "Falling Light Bands",
+      "summary": "Bands of light drift down through the air and across the land, rippling over lakes, hills and roofs before they fade into the dark.",
+      "ideas": [
+        {
+          "id": "quellis-band-curtain-drop",
+          "title": "Quellis Band Curtain Drop",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting", "motion"],
+          "controls": ["band-count", "drop-speed", "band-width"],
+          "cue": "Several pale ribbons of light unroll from the sky like the folds of a curtain and sink slowly toward the horizon. Each band fades at its lower edge and then restarts from the top in a steady rhythm."
+        },
+        {
+          "id": "quellis-band-shimmer-on-cliffs",
+          "title": "Quellis Band Shimmer on Cliffs",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["shimmer-rate", "band-tint", "cliff-glow"],
+          "cue": "A soft band of light lies across a row of pale cliffs and shimmers as it moves slowly along their faces. The lit stone takes on a faint blue tint wherever the band passes."
+        },
+        {
+          "id": "quellis-band-pulse-from-ring",
+          "title": "Quellis Band Pulse from Ring",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "time"],
+          "controls": ["pulse-period", "band-reach", "ring-gain"],
+          "cue": "A thin bright band leaves the ring at regular intervals and spreads down toward the surface like a slow wave. Each pulse grows brighter as it nears the haze and then vanishes in a soft flash."
+        },
+        {
+          "id": "quellis-light-band-ripples-lake",
+          "title": "Quellis Light Band Ripples Lake",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "reflection", "distortion"],
+          "controls": ["ripple-spacing", "reflection-strength", "wind-push"],
+          "cue": "A band of light falls across a dark lake and is broken into a set of rippling shapes on the water. When the wind pushes at the surface, the band wobbles and the reflected rings spread outward from the impact."
+        },
+        {
+          "id": "quellis-band-gap-flicker",
+          "title": "Quellis Band Gap Flicker",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "masking", "animation"],
+          "controls": ["gap-size", "flicker-rate", "fade-delay"],
+          "cue": "Two bands of light run side by side and then a narrow gap opens between them. The gap flickers open and closed as the bands move, and the dark slice slowly widens until one band is gone."
+        },
+        {
+          "id": "quellis-band-tinsel-on-ridges",
+          "title": "Quellis Band Tinsel on Ridges",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "particles", "color"],
+          "controls": ["tinsel-count", "ridge-glow", "tinsel-drift"],
+          "cue": "Fine strands of light hang from a band and catch on the ridges of a snowy range, glittering like tinsel. The strands sway very slightly, and their colour slowly shifts from pale blue to gold."
+        },
+        {
+          "id": "quellis-brightband-fold-over-village",
+          "title": "Quellis Brightband Fold over Village",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "lighting", "depth"],
+          "controls": ["fold-depth", "village-glow", "fold-speed"],
+          "cue": "A broad band of light folds slowly over a small village of pale wooden houses until it covers the roofs and lanes. Each window lights in turn as the fold passes, and then the whole band lifts away into the haze."
+        },
+        {
+          "id": "quellis-band-hush-at-dusk",
+          "title": "Quellis Band Hush at Dusk",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "fields", "color"],
+          "controls": ["hush-length", "dusk-tint", "band-fade"],
+          "cue": "At dusk the bands of light that cross the sky grow thinner and softer until they sit low over the hills. Their colour turns from white to a warm rose before each one slips below the horizon."
+        }
+      ]
+    },
+    {
+      "id": "pale-haze-layers",
+      "title": "Pale Haze Layers",
+      "summary": "Thin layers of pale haze rise, roll and settle across the planet, softening the light and carrying the shards and bands through the air.",
+      "ideas": [
+        {
+          "id": "quellis-haze-bloom-at-dawn",
+          "title": "Quellis Haze Bloom at Dawn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["volumes", "scattering", "color"],
+          "controls": ["bloom-size", "haze-density", "dawn-warmth"],
+          "cue": "A pale haze rises from the low valleys as the first light reaches them and spreads out in soft rounded shapes. The haze takes on a faint warm tint and thins out at its edges as the sun climbs."
+        },
+        {
+          "id": "quellis-haze-wall-rolling",
+          "title": "Quellis Haze Wall Rolling",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "fields", "noise"],
+          "controls": ["wall-height", "roll-speed", "edge-softness"],
+          "cue": "A tall wall of pale haze rolls slowly across a flat plain and its top curls forward like a breaking wave. The wall keeps its shape as it moves, and its edge blurs into the clear air behind it."
+        },
+        {
+          "id": "quellis-haze-pocket-lantern",
+          "title": "Quellis Haze Pocket Lantern",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "lighting", "masking"],
+          "controls": ["pocket-size", "lantern-glow", "breathe-rate"],
+          "cue": "A small pocket of haze hangs above a camp and glows softly from inside like a paper lantern. It swells and shrinks in a slow breathing rhythm while the edges of the glow fade into the surrounding dusk."
+        },
+        {
+          "id": "quellis-haze-breath-on-glass",
+          "title": "Quellis Haze Breath on Glass",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["decals", "fields", "masking"],
+          "controls": ["fog-amount", "wipe-radius", "dry-speed"],
+          "cue": "A soft film of haze gathers on the inside of a window when a warm breath touches the glass. The film clears in a round patch where a hand has wiped it and slowly fills back in from the edges."
+        },
+        {
+          "id": "quellis-haze-skin-over-marsh",
+          "title": "Quellis Haze Skin over Marsh",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "fluids", "lighting"],
+          "controls": ["skin-thickness", "marsh-sheen", "drift-speed"],
+          "cue": "A thin skin of haze lies just above the surface of a reed marsh and glows faintly in the moonlight. Gentle gusts drag the skin into long pale threads that drift over the water and break apart in the reeds."
+        },
+        {
+          "id": "quellis-haze-vein-drift",
+          "title": "Quellis Haze Vein Drift",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["trails", "fields", "color"],
+          "controls": ["vein-count", "drift-speed", "vein-hue"],
+          "cue": "Pale veins of haze run in slow loops across the whole face of the planet, like the lines of a leaf. Their colour shifts gently from white to cool blue as they circle, and the veins never quite meet."
+        },
+        {
+          "id": "quellis-haze-shelf-cloud",
+          "title": "Quellis Haze Shelf Cloud",
+          "realm": "inferred",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["volumes", "shadows", "depth"],
+          "controls": ["shelf-length", "shadow-depth", "haze-lift"],
+          "cue": "A long flat shelf of haze stretches across the upper sky below the ring and casts a broad soft shadow on the land. The shelf stays level for a long time and then slowly lifts at one end."
+        },
+        {
+          "id": "quellis-haze-whitewash-camera",
+          "title": "Quellis Haze Whitewash Camera",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "masking", "post"],
+          "controls": ["whitewash-amount", "fade-time", "edge-blur"],
+          "cue": "The whole view turns milky as a sheet of haze sweeps over the screen from one side. The colour drains and the details blur softly until the haze passes, and then the scene returns with its colours intact."
+        }
+      ]
+    },
+    {
+      "id": "faint-ring-arc",
+      "title": "Faint Ring Arc",
+      "summary": "A thin arc of the ring crosses the sky, catching the light, throwing shadows and leaving a faint glow over the night and the land beneath it.",
+      "ideas": [
+        {
+          "id": "quellis-ring-arc-sweep",
+          "title": "Quellis Ring Arc Sweep",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "motion"],
+          "controls": ["arc-length", "sweep-period", "arc-brightness"],
+          "cue": "A thin pale arc of the ring crosses the upper sky in a slow sweep and dims at each end. It rises above the horizon, passes overhead and sinks again, and then the cycle begins anew."
+        },
+        {
+          "id": "quellis-ring-arc-ghost-rise",
+          "title": "Quellis Ring Arc Ghost Rise",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["lighting", "animation", "depth"],
+          "controls": ["ghost-opacity", "rise-speed", "arc-thickness"],
+          "cue": "A faint ghost of the ring arc appears first as a pale line and grows slowly brighter across the sky. The arc thickens as it reaches its full height and then fades back into the stars."
+        },
+        {
+          "id": "quellis-ring-arc-hairline-glint",
+          "title": "Quellis Ring Arc Hairline Glint",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "color"],
+          "controls": ["glint-count", "hairline-width", "glint-tint"],
+          "cue": "A hairline of light runs along the ring arc and small glints appear at fixed points along its length. Each glint flashes in turn and fades, so the arc seems to be quietly breathing."
+        },
+        {
+          "id": "quellis-ring-gap-thin-light",
+          "title": "Quellis Ring Gap Thin Light",
+          "realm": "inferred",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "depth"],
+          "controls": ["gap-width", "light-spill", "gap-haze"],
+          "cue": "Thin light from the far side shines through a gap in the ring and spreads faintly over the upper haze. The spill grows softer with distance, and the gap appears as a dark line cutting the bright arc."
+        },
+        {
+          "id": "quellis-ring-arc-trace-on-cloud",
+          "title": "Quellis Ring Arc Trace on Cloud",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["decals", "lighting", "masking"],
+          "controls": ["trace-opacity", "cloud-tint", "arc-reach"],
+          "cue": "The shape of the ring arc is traced faintly on the underside of a cloud deck below it. The trace stays steady and takes on the cloud's colour, growing thinner wherever the cloud breaks."
+        },
+        {
+          "id": "quellis-ring-arc-shade-band",
+          "title": "Quellis Ring Arc Shade Band",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "reactive",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["shade-width", "shade-depth", "reaction-delay"],
+          "cue": "The ring arc casts a dark shade band across the upper clouds whenever a bright body passes behind it. The band darkens as it crosses the haze and lifts again once the light returns."
+        },
+        {
+          "id": "quellis-ring-arc-eclipse-spill",
+          "title": "Quellis Ring Arc Eclipse Spill",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["lighting", "scattering", "compositing"],
+          "controls": ["spill-reach", "eclipse-speed", "spill-tint"],
+          "cue": "The ring arc slides in front of a pale sun and a wide spill of coloured light flows out around its edge. The spill runs across the haze and fades slowly, leaving the arc dark against the glow."
+        },
+        {
+          "id": "quellis-ring-arc-rain-hint",
+          "title": "Quellis Ring Arc Rain Hint",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["hint-density", "arc-glow", "streak-length"],
+          "cue": "A few shards fall beneath the ring arc and leave thin trails of light that match the curve of the ring above. The streaks fade out one by one, so the falling shards seem to be drawing a faint arc of their own."
+        }
+      ]
+    },
+    {
+      "id": "ring-gap-storm-cells",
+      "title": "Ring Gap Storm Cells",
+      "summary": "Storm cells gather in the ring gap, spiralling, flashing and dropping hail that carries the shards and light down onto the land.",
+      "ideas": [
+        {
+          "id": "quellis-storm-cell-spiral",
+          "title": "Quellis Storm Cell Spiral",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["volumes", "motion", "fields"],
+          "controls": ["spiral-tightness", "cell-size", "spin-speed"],
+          "cue": "A storm cell forms a slow spiral of pale cloud that turns over a broad ring of dark air. The spiral tightens at its centre as the cell grows and loosens again when it drifts away."
+        },
+        {
+          "id": "quellis-storm-cell-lightning-veil",
+          "title": "Quellis Storm Cell Lightning Veil",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "reactive",
+          "methods": ["lighting", "noise", "post"],
+          "controls": ["flash-rate", "veil-thickness", "flash-spread"],
+          "cue": "A thick veil of cloud sits inside the storm and flashes with pale light when a charge runs through it. Each flash lights the veil from within, and the glow spreads out before the veil settles back to grey."
+        },
+        {
+          "id": "quellis-storm-eye-clearing",
+          "title": "Quellis Storm Eye Clearing",
+          "realm": "inferred",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["masking", "fields", "lighting"],
+          "controls": ["eye-size", "clear-speed", "eye-brightness"],
+          "cue": "The centre of a storm cell thins and opens into a round clear eye through which the ring light shines. The walls of cloud around the eye stay tall and pale as the opening slowly widens."
+        },
+        {
+          "id": "quellis-storm-lightning-shard-hits",
+          "title": "Quellis Storm Lightning Shard Hits",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "shadows"],
+          "controls": ["strike-count", "spark-burst", "shadow-length"],
+          "cue": "Each flash from the storm strikes a few shards onto the land, and each shard burns briefly where it lands. The shadows of the shards stretch away from the sparks and then vanish as the glow dies."
+        },
+        {
+          "id": "quellis-storm-bulge-anvil",
+          "title": "Quellis Storm Bulge Anvil",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "once",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["anvil-spread", "rise-height", "anvil-light"],
+          "cue": "A storm cell rises into a tall column and spreads at the top into a flat anvil of pale cloud. The anvil spreads outward across the haze over a long slow minute, and its underside glows as the light from the ring passes through."
+        },
+        {
+          "id": "quellis-storm-hail-cascade",
+          "title": "Quellis Storm Hail Cascade",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "audio"],
+          "controls": ["cascade-rate", "runoff-speed", "hail-volume"],
+          "cue": "Heavy hail falls from the storm and runs off the slopes of a hillside in thin glittering streams. The runoff gathers in the hollows and the sound of the water rises and falls with the hail."
+        },
+        {
+          "id": "quellis-storm-crest-glow",
+          "title": "Quellis Storm Crest Glow",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["lighting", "volumes", "color"],
+          "controls": ["crest-brightness", "glow-period", "crest-tint"],
+          "cue": "The upper crest of a storm cell glows softly with a steady pale light that rises and falls in a slow cycle. The glow takes on the colour of the ring above, paling at the edge and deepening at the core."
+        },
+        {
+          "id": "quellis-storm-rain-of-ring-dust",
+          "title": "Quellis Storm Rain of Ring Dust",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["dust-density", "fall-drift", "dust-glow"],
+          "cue": "Fine dust from the ring is carried down by the storm and falls as a faint pale rain over a broad valley. The dust catches the light as it drifts and slowly settles on the ground in a soft even layer."
+        }
+      ]
+    },
+    {
+      "id": "terminator-dawn-mist",
+      "title": "Terminator Dawn Mist",
+      "summary": "Where day meets night on the planet, mist and sleet curl along the terminator, and frost glints in the first light.",
+      "ideas": [
+        {
+          "id": "quellis-terminator-line-mist",
+          "title": "Quellis Terminator Line Mist",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["volumes", "lighting", "scattering"],
+          "controls": ["line-width", "mist-density", "sunward-glow"],
+          "cue": "A pale band of mist lies along the line where day meets night and glows on the sunward side. The band moves slowly across the surface and its colour fades from gold to grey as it passes into the dark."
+        },
+        {
+          "id": "quellis-dawn-frost-smoke",
+          "title": "Quellis Dawn Frost Smoke",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["smoke-amount", "frost-shine", "rise-speed"],
+          "cue": "At first light frost smoke rises from a cold plain in slow white curls and catches the new sun. The smoke thins as the air warms, and the frost on the grass dulls to a soft wet shine."
+        },
+        {
+          "id": "quellis-dusk-glint-field",
+          "title": "Quellis Dusk Glint Field",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "instancing", "texture"],
+          "controls": ["glint-density", "glint-period", "dusk-warmth"],
+          "cue": "A field of frozen grains glints at the edge of dusk as each grain catches the last light. The glints run in slow waves across the field and die out as the light fades."
+        },
+        {
+          "id": "quellis-night-side-ice-glow",
+          "title": "Quellis Night Side Ice Glow",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes", "color"],
+          "controls": ["ice-glow", "night-tint", "glow-reach"],
+          "cue": "On the dark side of the planet a faint glow rises from the ice fields as if the ground itself holds light. The glow takes on a cold blue colour and reaches a short way into the night sky."
+        },
+        {
+          "id": "quellis-sunrise-sleet-curl",
+          "title": "Quellis Sunrise Sleet Curl",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails", "motion"],
+          "controls": ["curl-radius", "sleet-count", "curl-speed"],
+          "cue": "A light sleet falls in a sunrise and curls around a bare post as the warm air rises past it. Each flake leaves a short curved trail that bends with the wind until the sleet thins into a few last flakes."
+        },
+        {
+          "id": "quellis-dawn-ring-glow-lift",
+          "title": "Quellis Dawn Ring Glow Lift",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["lighting", "animation", "color"],
+          "controls": ["lift-speed", "glow-strength", "ring-tint"],
+          "cue": "A dim ring glow lifts slowly over the dawn horizon and brightens as the sun climbs. The glow changes from a cold violet to a clear white as it rises, and then it blends into the day sky."
+        },
+        {
+          "id": "quellis-dusk-frost-bloom-on-pines",
+          "title": "Quellis Dusk Frost Bloom on Pines",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "growth"],
+          "controls": ["bloom-size", "pine-glow", "frost-spread"],
+          "cue": "As the light drops, frost blooms in feathery patches on the branches of a pine stand. Each patch glows faintly where it forms and spreads a little further whenever a breath of warm air touches it."
+        },
+        {
+          "id": "quellis-terminator-prism-sweep",
+          "title": "Quellis Terminator Prism Sweep",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["refraction", "lighting", "motion"],
+          "controls": ["prism-width", "sweep-period", "split-strength"],
+          "cue": "A thin prism of light sweeps along the terminator and splits the sunlight into bands of colour as it moves. The bands slide across the dark ground and then fold back into white as the sweep ends."
+        }
+      ]
+    },
+    {
+      "id": "outpost-weather-instruments",
+      "title": "Outpost Weather Instruments",
+      "summary": "Instruments and small devices on the surface catch the shards, read the haze and show the weather back to the people who depend on it.",
+      "ideas": [
+        {
+          "id": "quellis-shard-collector-sweep",
+          "title": "Quellis Shard Collector Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "instancing", "lighting"],
+          "controls": ["sweep-speed", "collector-count", "glint-rate"],
+          "cue": "A shard collector on a low post turns slowly and sweeps a fan of thin wires across the falling ice. Each wire catches a few shards and sparkles briefly as the shards slide down into the bin."
+        },
+        {
+          "id": "quellis-sensor-mast-frost",
+          "title": "Quellis Sensor Mast Frost",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["decals", "fields", "texture"],
+          "controls": ["frost-coverage", "mast-tint", "melt-rate"],
+          "cue": "A tall sensor mast grows a slow coat of frost along its windward side as the haze drifts past. The frost forms in fern-shaped patterns that thicken with time and melt away from the top when the sun returns."
+        },
+        {
+          "id": "quellis-thermal-tent-hiss",
+          "title": "Quellis Thermal Tent Hiss",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["volumes", "audio", "masking"],
+          "controls": ["vent-steam", "hiss-volume", "tent-glow"],
+          "cue": "A thermal tent on the plain vents a thin plume of warm steam through a seam in its fabric. The plume hisses softly as it rises and fades into the haze until the tent's glow is the only thing left visible."
+        },
+        {
+          "id": "quellis-glider-contrail-in-haze",
+          "title": "Quellis Glider Contrail in Haze",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "lighting", "depth"],
+          "controls": ["contrail-length", "trail-glow", "fade-time"],
+          "cue": "A small glider cuts through a layer of pale haze and leaves a glowing contrail that bends behind it. The contrail thins slowly and dissolves into the haze in a few long curls."
+        },
+        {
+          "id": "quellis-beacon-light-in-band",
+          "title": "Quellis Beacon Light in Band",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "compositing", "color"],
+          "controls": ["beacon-brightness", "band-tint", "pulse-rate"],
+          "cue": "A beacon on a ridge sends a short pulse of coloured light up into a passing band. The pulse spreads through the band and lights its edges before dying away and leaving the band as it was."
+        },
+        {
+          "id": "quellis-drone-rain-scan",
+          "title": "Quellis Drone Rain Scan",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["data", "lighting", "trails"],
+          "controls": ["scan-rate", "scan-width", "scan-glow"],
+          "cue": "A small drone hovers above a field and sweeps a thin line of light across the falling shards. Each scan leaves a faint outline of the shards it has counted, and the outlines fade before the next pass."
+        },
+        {
+          "id": "quellis-rain-gauge-chime",
+          "title": "Quellis Rain Gauge Chime",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "particles", "lighting"],
+          "controls": ["chime-pitch", "catch-count", "chime-volume"],
+          "cue": "A rain gauge on a post rings a soft note each time a shard drops into its cup. The note rises in pitch as the cup fills and a faint spark appears at the rim with every drop."
+        },
+        {
+          "id": "quellis-visor-frost-wipe",
+          "title": "Quellis Visor Frost Wipe",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["masking", "texture", "compositing"],
+          "controls": ["wipe-radius", "frost-amount", "wipe-speed"],
+          "cue": "A patch of frost covers the screen of a visor and is cleared away by a round wipe that starts from the centre. The cleared circle grows outward until the view is clear and the frost is gone."
+        }
+      ]
+    },
+    {
+      "id": "quiet-ring-ambience",
+      "title": "Quiet Ring Ambience",
+      "summary": "Still moments under the ring: snow settling, haze hanging over meadows and the last shard coming to rest after the weather has passed.",
+      "ideas": [
+        {
+          "id": "quellis-quiet-snowfall-ambience",
+          "title": "Quellis Quiet Snowfall Ambience",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "audio", "lighting"],
+          "controls": ["flake-density", "hush-volume", "glow-tint"],
+          "cue": "Soft flakes of snow drift slowly over a wide still valley with a quiet hush. The flakes catch the ring light as they fall and vanish gently on the ground without a sound."
+        },
+        {
+          "id": "quellis-shard-glitter-lullaby",
+          "title": "Quellis Shard Glitter Lullaby",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "audio", "color"],
+          "controls": ["glitter-rate", "lullaby-pitch", "glitter-hue"],
+          "cue": "Tiny shards glitter in the air above a sleeping village and make a faint chiming sound with each pass. The glitter slowly cycles through soft colours and then starts again from the beginning."
+        },
+        {
+          "id": "quellis-band-stillness-pool",
+          "title": "Quellis Band Stillness Pool",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "fluids", "lighting"],
+          "controls": ["pool-size", "reflection-depth", "stillness-glow"],
+          "cue": "A band of light lies still on the surface of a dark pool and mirrors itself without a ripple. A faint glow rises from the water beneath it and keeps the reflection steady for a long time."
+        },
+        {
+          "id": "quellis-haze-hush-meadow",
+          "title": "Quellis Haze Hush Meadow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "scattering"],
+          "controls": ["hush-thickness", "meadow-glow", "light-scatter"],
+          "cue": "A soft layer of haze rests over a meadow of pale grass and scatters the light into a gentle white glow. The haze thickens slowly near the ground and thins out at the edges where the wind stirs it."
+        },
+        {
+          "id": "quellis-pale-haze-swaying-grass",
+          "title": "Quellis Pale Haze Swaying Grass",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["noise", "distortion", "lighting"],
+          "controls": ["sway-amplitude", "grass-glow", "haze-drift"],
+          "cue": "Long grass sways slowly beneath a pale haze and its tips shimmer with a faint light. The haze drifts over the blades in a steady rhythm and the grass bends in time with it."
+        },
+        {
+          "id": "quellis-ring-arc-night-stars",
+          "title": "Quellis Ring Arc Night Stars",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["lighting", "particles", "depth"],
+          "controls": ["star-count", "arc-glow", "star-twinkle"],
+          "cue": "A faint ring arc crosses a clear night sky scattered with stars and the stars twinkle softly along its curve. The arc glows evenly and the twinkle fades as the sky grows darker toward the far horizon."
+        },
+        {
+          "id": "quellis-frost-garden-after-rain",
+          "title": "Quellis Frost Garden after Rain",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["texture", "growth", "lighting"],
+          "controls": ["frost-growth", "garden-sheen", "growth-time"],
+          "cue": "After a shard storm passes a garden of frost blooms slowly over the wet soil and the bare stems. The frost grows outward from each stem in a delicate pattern and then holds still, glinting under the faint light."
+        },
+        {
+          "id": "quellis-last-shard-settles",
+          "title": "Quellis Last Shard Settles",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "particles", "animation"],
+          "controls": ["settle-time", "shard-glow", "final-spin"],
+          "cue": "The last shard of a storm turns slowly as it drops toward the snow and makes a small glint in the dim light. It rocks once, comes to rest on the ground, and its glow fades to nothing."
+        }
+      ]
+    }
+  ]
+}

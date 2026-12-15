@@ -1,0 +1,16 @@
+{
+  "id": "muzzle.energy-discharge",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/muzzle/energy-discharge.ts": "e0a21d4eed41d5e34d1512fecbffec18a8c59c269cc42ad95431bd6b707f8159",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/energy-muzzle.ts": "e1de513307bdd92a241518ef5c9705df2b5ae791ef0cb228a68c185b9f3e2ce1"
+  },
+  "sheet": "2bce0348eb7a1036f7e954833bda1aee930d132f43528e8363256daf68e89f84",
+  "at": "2026-12-14T08:34:41.356Z",
+  "history": []
+}

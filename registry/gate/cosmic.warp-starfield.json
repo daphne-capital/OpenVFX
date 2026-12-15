@@ -1,0 +1,59 @@
+{
+  "id": "cosmic.warp-starfield",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/cosmic/warp-starfield.ts": "8c86eebddf7d9c36735dc56de9324525b764ee8fc0a68fd2b7bd597c41b22ea9",
+    "shapes/warp-starfield.ts": "73a07e272f3056179fa5b16e0a3144924bb3aea02d2ab6ef1b217f197a6d6cbf"
+  },
+  "warned": [
+    "has-event",
+    "forces-kept"
+  ],
+  "numbers": {
+    "particles": 176,
+    "particlesAtMax": 302,
+    "ribbonVertices": 0,
+    "drawCalls": 3,
+    "reachMax": 10.609,
+    "layers": 5,
+    "kinds": [
+      "post",
+      "shape",
+      "sim",
+      "light"
+    ],
+    "sounds": [
+      "rise",
+      "portal",
+      "whoosh"
+    ],
+    "parts": [
+      "centre",
+      "farStars",
+      "light",
+      "nearStars",
+      "tunnel"
+    ],
+    "variants": [
+      "hyperspace",
+      "cruise",
+      "stillField",
+      "nebula",
+      "retro"
+    ],
+    "variantReach": {
+      "hyperspace": 5.305,
+      "cruise": 5.304,
+      "stillField": 5.22,
+      "nebula": 5.305,
+      "retro": 8.68
+    },
+    "closest": {
+      "id": "transition.iris",
+      "similarity": 0.455
+    }
+  },
+  "signature": "v2:cmdTSEhWaW9pWjkhFURsZVREKjk8IjVVT0ELPDQiK0xLOjk3MBIuSVVGMRQaITZRZko2HzI/U2pwaFNJR1dkbnFnUk9HU2ZvZlEpSjMySWVTLgs3IBIvU0guITs0HS5GSCUANjgLPUhUQggeMRUzUmdbNh4zPl1ob2dRSUZXZG1zaVRJSVVpcWhRRjMgSFtnVkIUJgAgL1VLQxc6Og4kSEkgGDU0KyhNVjAuOSAlNlNoTDAvODtNanJpVUpIV2ZwdWpWS0pWanNpTStDLzJaaVY7KCEbPDhWTDcfOzYrKUlKHQA1MiEiTFdCHSMeKi5Ua1xBIS04TGxzbFlMSVhncXFpU0xIWGlvZlY0KRpGWGhTRCsmFx07U0gXHDU6KjdHSTUyNDALLktVLh8fCx8+UmZULhowN0ppcGdRSUZXZG5yaFVOS1RocGZLPjc1QFRmVDgnFCQbP1NLMBJANBwpR0keGjg6IRhJVTcYHiMVM1NnT0Y4Gy5PanBoUklHVWRvdmtWTEpWa3NrXC4nQTBNaVc/KTIVJy1XSyI3ODUVIUlLKiA1OCgjS1c7IyY0LD9VaVFOGkBEUWx0a1RLSVtocgAAAAAICAgACAAICAgAAAAACwgICA4IAAgLCwgIAAgAAAsLCAAICwAACwsIDgsIAAAACwsIEAAAAAAIAAAAAAAXFBMPDxQZFhwgGA0GHi4VEx0XGxsRFhQbIQgPCw0WGRIbGAwKBxUREh4YBw0REREUEhQQFhodGhYWFxIQGRQWBAQDGgMDBgQSGwYsGhMNCQQQBh0QCw4JAxgRCwYMGAMDDQQJDgogBAMdBQ8aDREJDSQVDBogJwYECAMKAxUMBAgLCgQECwcHBhkiGg0hJAcQGw4TBBIOBg0jDgsMCA4FBA4PBwoXFxIGDhwfEBQUBwgOEBQdGBEKCQcPBAUMDggGBAgDBAgECgQUCiIVECEPBBkXEg4eGg8LGw8LCRYQBgMLBAQFEQ4JBSAQFA8WCgQRJCYOFBQPCQcRGgkEBQQGBhIFEgQYFAYJIBUYCSUlFQQcGBIMDx0IBAQQBAwVHgQOHBsFBAcYEQwPEREHEBoHDBgOCRoWDg4GCQQEBxAGCggLEB0QBgsHBhEcHhseHw0GFRUKEw4YBxEcCBIHDxQHCQ0OCxERBAQJFQ4REgwTDwcXIx0JCxgOBwgFBgYGCAsKAwYJAwMGAw0hERQjDhEDCxwWGAsVDhAFDB0HBgwNBgUUEAMLFQ8AAxoUFRoXHQcDFSgJIiMWAwMDBgADFgYDAAAAAAMEAwAEAAQEAwAAAAAEBAMDBQMAAwQEBAMDAwAABAQEAAMEAAAEBAMFBAMAAAMEBAMGAAAAAAQAAAAAAA=="
+}

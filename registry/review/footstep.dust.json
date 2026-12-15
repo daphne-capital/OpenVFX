@@ -1,0 +1,15 @@
+{
+  "id": "footstep.dust",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/dust.ts": "12db6dbbe3a51b17e0dbbc26e82940d8c1b41ffa021cd2499d75afce05d9c8a4",
+    "shapes/dust-puff.ts": "eab3d81f8bad6a6c8cd9b9a7b052c56d47aaaa172de6f940ef4520266ec897b6"
+  },
+  "sheet": "e530818bbdcb93c5ebdbcc43c2316e23cd2e41dc2e614ef3266fe96a3b9277b1",
+  "at": "2026-12-14T07:58:24.851Z",
+  "history": []
+}

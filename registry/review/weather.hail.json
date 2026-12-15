@@ -1,0 +1,14 @@
+{
+  "id": "weather.hail",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/hail.ts": "7b1dd6497ae60c0b96e3bc815b983173540388eccfe7d221e0e75d66dfef20b7"
+  },
+  "sheet": "3be9a7c73f47c84cf2d8def0c2851cee9e6727ea27bd064330e1fec222a013af",
+  "at": "2026-12-14T21:40:54.451Z",
+  "history": []
+}

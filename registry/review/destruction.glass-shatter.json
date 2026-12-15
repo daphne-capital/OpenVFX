@@ -1,0 +1,16 @@
+{
+  "id": "destruction.glass-shatter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/glass-shatter.ts": "4f61b1c77e264ba37b20f26dc977eb98fe00da9223bf60831d89947beb46500a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/glass.ts": "1d2b127d98f8a8e31387431530b7a351beee09329783f81a1c5b220d97e8b02e"
+  },
+  "sheet": "8f4277c1248a9d0a4d6571b68687c1d2a1af2ed3af5a046c70fdd143d7cfd6da",
+  "at": "2026-12-14T06:21:27.973Z",
+  "history": []
+}

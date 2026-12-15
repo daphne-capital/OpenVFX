@@ -1,0 +1,16 @@
+{
+  "id": "holy.wings",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/holy/wings.ts": "9f2534d46936f0adadd403a9ec79891a60300a54bc052360199e6cb57ed05e28",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/wings.ts": "167472bb7e2cbfd6f5ac0423623415b62121b2acf1c2af79effbd48cff051525"
+  },
+  "sheet": "0cc90df73864fd979de6e3c362a4acee828462979e774ac0e422ea4f59ff55e8",
+  "at": "2026-12-14T07:50:12.118Z",
+  "history": []
+}

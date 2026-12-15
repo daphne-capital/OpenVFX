@@ -1,0 +1,703 @@
+{
+  "id": "hip-hop-cyphers",
+  "title": "Hip-Hop Cyphers and Block Parties",
+  "summary": "Freestyle circles, turntable scratches, breakdance floors, boomboxes and street parties from the block-party era, shown as light, dust, bass and sparks.",
+  "families": [
+    {
+      "id": "cypher-circle",
+      "title": "Cypher Circle",
+      "summary": "Rappers, beatboxers and listeners form a ring on a sidewalk, passing the mic and the rhythm around until the circle breaks.",
+      "ideas": [
+        {
+          "id": "cypher-ring-lamppost-haze",
+          "title": "Cypher Ring Lamppost Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "volumes", "particles"],
+          "controls": ["haze-density", "lamp-warmth", "ring-radius"],
+          "cue": "A ring of people forms under a sodium streetlamp on a warm evening and its orange light hangs in a thin haze above their heads. As each rhyme lands the haze brightens and drifts outward toward the edge of the circle."
+        },
+        {
+          "id": "mic-passing-spark-arc",
+          "title": "Mic Passing Spark Arc",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["trails", "lighting"],
+          "controls": ["arc-height", "trail-life", "spark-count"],
+          "cue": "A handheld microphone flashes as it changes hands around the ring and leaves a short arc of white sparks between each rapper and the next. The arc holds for a beat and then fades, so the path the mic has travelled stays visible for a few seconds."
+        },
+        {
+          "id": "beatbox-mouth-ripple-rings",
+          "title": "Beatbox Mouth Ripple Rings",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["distortion", "particles", "motion"],
+          "controls": ["ripple-width", "kick-punch", "hiss-grain"],
+          "cue": "A beatboxer's lips and cheeks make the kick and snare sounds as faint rings of air shimmer outward from the mouth. Each kick sends a deeper ring and each hi-hat sends a fine, quick one that dies in the night air."
+        },
+        {
+          "id": "freestyle-word-confetti",
+          "title": "Freestyle Word Confetti",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "particles", "motion"],
+          "controls": ["word-count", "word-drift", "ink-fade"],
+          "cue": "Words from a freestyle verse appear as thin white type and burst into the air like confetti on the final line. Each word tumbles, catches the light and settles before it fades out."
+        },
+        {
+          "id": "cypher-judge-spotlight-pool",
+          "title": "Cypher Judge Spotlight Pool",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["spot-width", "edge-softness", "ring-gain"],
+          "cue": "A narrow spotlight pulls a single rapper out of the ring and dims the rest of the crowd into shadow. When the verse ends the light slides to the next person in the circle and the shadow lifts."
+        },
+        {
+          "id": "brick-wall-rhyme-echo-waves",
+          "title": "Brick Wall Rhyme Echo Waves",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["depth", "distortion", "lighting"],
+          "controls": ["echo-gap", "echo-fade", "brick-glow"],
+          "cue": "A rapper's last line bounces off a brick wall as a pale wave of sound you can see, rippling across the bricks and back toward the ring. Each echo arrives a little later and a little dimmer than the one before."
+        },
+        {
+          "id": "crowd-clap-shockwave-rings",
+          "title": "Crowd Clap Shockwave Rings",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["clap-rate", "shock-size", "palm-glow"],
+          "cue": "On each clap from the crowd a faint ring of light expands across the pavement and lifts a few loose paper scraps into the air. The rings keep time with the clapping and slow down when the clapping slows."
+        },
+        {
+          "id": "cypher-hard-stop-glass-crack",
+          "title": "Cypher Hard Stop Glass Crack",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fracture", "lighting", "motion"],
+          "controls": ["crack-count", "ring-dim", "shard-spin"],
+          "cue": "When a rapper finishes a verse on a hard stop, the ring of light around them cracks into thin glowing lines like broken glass. The shards drop to the ground one by one and the circle closes back up."
+        }
+      ]
+    },
+    {
+      "id": "turntable-crates",
+      "title": "Turntable Crates",
+      "summary": "Vinyl, needles, crossfaders and the sound of a record pulled back and forth on a battered deck, with the crate of records close by.",
+      "ideas": [
+        {
+          "id": "vinyl-scratch-groove-flare",
+          "title": "Vinyl Scratch Groove Flare",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "ribbons", "lighting"],
+          "controls": ["scratch-speed", "groove-flare", "label-glow"],
+          "cue": "A record spins under a hand as the DJ pushes it back and forth, and light catches the grooves in bright streaky flares. Each reversal throws a crisp gold arc across the label and the flare fades as the platter slows."
+        },
+        {
+          "id": "crossfader-snap-slash-line",
+          "title": "Crossfader Snap Slash Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "masking", "color"],
+          "controls": ["snap-width", "fader-travel", "line-fade"],
+          "cue": "A thin crossfader slides from one side of the mixer to the other and leaves a bright vertical line that snaps shut at the end of its travel. The line fades in a few frames, so each cut reads as a quick, hard slash of light."
+        },
+        {
+          "id": "needle-drop-vinyl-dust-ring",
+          "title": "Needle Drop Vinyl Dust Ring",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["dust-count", "needle-hum", "ring-spread"],
+          "cue": "A needle touches the first groove of a record and a ring of dust lifts off the vinyl in a single soft puff. The dust drifts outward, catching the lamplight, and settles back onto the grooves."
+        },
+        {
+          "id": "loop-pedal-stacked-ghost-phrase",
+          "title": "Loop Pedal Stacked Ghost Phrase",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["feedback", "trails", "depth"],
+          "controls": ["loop-count", "stack-gap", "ghost-fade"],
+          "cue": "A DJ records a short phrase and it repeats, each pass stacked as a faint ghost image slightly behind the last. After four layers the stack grows heavy and deep, then the oldest layers fade away one by one."
+        },
+        {
+          "id": "platter-rim-light-sweep",
+          "title": "Platter Rim Light Sweep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "animation"],
+          "controls": ["rim-width", "spin-rate", "sheen-count"],
+          "cue": "The rim of a spinning turntable platter throws a moving highlight around its edge as it turns under the room lights. The highlight speeds up as the DJ pushes the tempo and creeps to a stop when a hand holds the platter."
+        },
+        {
+          "id": "backspin-grooves-vortex",
+          "title": "Backspin Grooves Vortex",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["distortion", "motion", "texture"],
+          "controls": ["spiral-turns", "spin-speed", "wobble-amount"],
+          "cue": "A record is hauled backward so fast that its grooves smear into a rippling spiral of light, as if time were running in reverse. When the DJ lets go the spiral unwinds into clear grooves with a small wobble."
+        },
+        {
+          "id": "sample-chop-glyph-stream",
+          "title": "Sample Chop Glyph Stream",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["typography", "data", "color"],
+          "controls": ["chop-count", "glyph-speed", "slice-width"],
+          "cue": "A recorded sample is sliced into small pieces and each slice shows as a short glowing glyph streaming past the decks. The glyphs reorder into a new sequence each time the DJ hits the pad, then freeze when the phrase ends."
+        },
+        {
+          "id": "slipmat-friction-dust-curl",
+          "title": "Slipmat Friction Dust Curl",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "texture"],
+          "controls": ["smoke-rate", "slip-grip", "mat-tint"],
+          "cue": "A slipmat under a spinning platter gives off a thin line of grey dust where the mat rubs against the record. The dust rises in a slow curl and drifts off the deck whenever the DJ holds the record still."
+        }
+      ]
+    },
+    {
+      "id": "breakdance-floor",
+      "title": "Breakdance Floor",
+      "summary": "Dancers spin, freeze and flip on cardboard and worn concrete while the crowd forms a ring around the floor.",
+      "ideas": [
+        {
+          "id": "windmill-leg-arc-trails",
+          "title": "Windmill Leg Arc Trails",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "motion", "ribbons"],
+          "controls": ["arc-radius", "leg-count", "trail-fade"],
+          "cue": "A dancer's legs swing in wide circles over the floor like a windmill and leave two fading arcs of light in the air. The arcs grow brighter as the spin speeds up and thin into threads when the dancer slows."
+        },
+        {
+          "id": "headspin-cardboard-halo-ring",
+          "title": "Headspin Cardboard Halo Ring",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "motion"],
+          "controls": ["halo-tilt", "spin-speed", "cardboard-glow"],
+          "cue": "A dancer balances on the crown of the head and spins, and a flat halo of cool light turns with them just above the cardboard. The halo tilts as the head shifts and flattens out once the spinner comes down."
+        },
+        {
+          "id": "freeze-pose-afterimage-stamp",
+          "title": "Freeze Pose Afterimage Stamp",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["time", "lighting", "depth"],
+          "controls": ["stamp-hold", "flash-rate", "afterimage-fade"],
+          "cue": "A dancer snaps into a hard freeze pose and a thin white afterimage of the pose stays on the floor for a fraction of a second. Each freeze leaves its own ghost, and the ghosts fade in the order they were struck."
+        },
+        {
+          "id": "toprock-footwork-grit-clouds",
+          "title": "Toprock Footwork Grit Clouds",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["step-dust", "step-rate", "floor-grit"],
+          "cue": "Quick footwork on a dusty concrete floor kicks up small clouds of grit that hang in the lamplight. The clouds follow each step and drop back down between the beats."
+        },
+        {
+          "id": "power-move-kick-air-ring",
+          "title": "Power Move Kick Air Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fields", "displacement", "lighting"],
+          "controls": ["ring-size", "kick-force", "ring-glow"],
+          "cue": "A power move throws a dancer's legs out in a full circle and the air around the floor bends into a bright ring. The ring widens across the crowd and dissolves, leaving the people in its path briefly lit."
+        },
+        {
+          "id": "bboy-palm-rebound-spring",
+          "title": "Bboy Palm Rebound Spring",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "displacement", "motion"],
+          "controls": ["bounce-height", "spring-tension", "rebound-count"],
+          "cue": "A dancer bounces off the floor on their palms and short springs of light lines lift them back into the air. The lines shrink with each rebound until the dancer comes to rest on one palm."
+        },
+        {
+          "id": "floorwork-chalk-body-outline",
+          "title": "Floorwork Chalk Body Outline",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["decals", "masking", "color"],
+          "controls": ["outline-width", "chalk-fade", "body-shape"],
+          "cue": "A dancer lies on the floor and a chalk outline of their body is drawn in pale light around them. When they stand up the outline fades from its edges inward until only faint dust remains."
+        },
+        {
+          "id": "flattened-cardboard-sheen-grain",
+          "title": "Flattened Cardboard Sheen Grain",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["texture", "reflection", "lighting"],
+          "controls": ["sheen-strength", "grain-depth", "spin-count"],
+          "cue": "A square of flattened cardboard lies on the asphalt and catches a pale sheen wherever a dancer's hands touch it. The sheen spreads outward in grainy rings each time a spin lands, then settles to a dull matte."
+        }
+      ]
+    },
+    {
+      "id": "boombox-speakers",
+      "title": "Boombox Speakers",
+      "summary": "Portable stereo cabinets with glowing tuning dials, mesh grilles and bass that rattles the windows on the block.",
+      "ideas": [
+        {
+          "id": "boombox-bass-cone-pulse",
+          "title": "Boombox Bass Cone Pulse",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "animation"],
+          "controls": ["cone-travel", "bass-level", "grille-glow"],
+          "cue": "A speaker cone in a boombox pushes in and out with the bass line and its mesh grille glows faintly on every push. The pulses match the kick drum, with the glow fading between each one."
+        },
+        {
+          "id": "tuning-dial-needle-sweep",
+          "title": "Tuning Dial Needle Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "motion", "color"],
+          "controls": ["sweep-arc", "needle-hue", "dial-glow"],
+          "cue": "A tuning needle sweeps across a lit dial and passes over glowing station numbers that flash for an instant each. When it locks on a station the dial glows steady amber and the stations behind it dim."
+        },
+        {
+          "id": "cassette-spool-spark-shower",
+          "title": "Cassette Spool Spark Shower",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "particles", "texture"],
+          "controls": ["spool-speed", "spark-count", "tape-glow"],
+          "cue": "A cassette tape spins inside its window and tiny sparks fly off the reels as the tape moves. The sparks fall to the table and the spools slow down when the play button is released."
+        },
+        {
+          "id": "block-window-bass-rattle",
+          "title": "Block Window Bass Rattle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "displacement", "lighting"],
+          "controls": ["rattle-amount", "window-tint", "buzz-rate"],
+          "cue": "A window in a brick building trembles and its glass shimmers with each low note from a boombox on the sidewalk. The shimmer widens on heavy bass and dies down when the track quiets."
+        },
+        {
+          "id": "speaker-stack-pyramid-glow",
+          "title": "Speaker Stack Pyramid Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["stack-height", "edge-glow", "cabinet-tilt"],
+          "cue": "Stacked speaker cabinets on a sidewalk glow along their edges and fill a tall pyramid of warm light. The glow thickens on each heavy beat and thins to a thread between songs."
+        },
+        {
+          "id": "equalizer-bar-peak-hold",
+          "title": "Equalizer Bar Peak Hold",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["data", "lighting", "geometry"],
+          "controls": ["bar-count", "bar-decay", "peak-hold"],
+          "cue": "A row of equalizer bars climbs and falls with the music, each bar lit from green at the bottom to red at the top. Each bar holds a thin peak mark that slides slowly down after every burst."
+        },
+        {
+          "id": "boombox-antenna-static-crackle",
+          "title": "Boombox Antenna Static Crackle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["noise", "lighting"],
+          "controls": ["crackle-rate", "antenna-length", "static-gain"],
+          "cue": "A telescoping radio antenna on a boombox sparks with bright static whenever the signal drifts between stations. The crackles run up the rod and die out at the tip, and the rod stops sparking once the tuning locks."
+        },
+        {
+          "id": "grille-sound-ribbon-steam",
+          "title": "Grille Sound Ribbon Steam",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "displacement", "color"],
+          "controls": ["ribbon-width", "wave-count", "ribbon-fade"],
+          "cue": "Thin ribbons of light pour out of a speaker grille and bend into the shape of the bass wave, rising from the cabinet like steam. Each ribbon fades as it leaves the grille and the whole set goes still when the music stops."
+        }
+      ]
+    },
+    {
+      "id": "block-party-street",
+      "title": "Block Party Street",
+      "summary": "A whole street becomes a dance and sound party, with open hydrants, extension cords, string lights and crowds on the stoops.",
+      "ideas": [
+        {
+          "id": "hydrant-spray-party-arc",
+          "title": "Hydrant Spray Party Arc",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["spray-height", "mist-density", "sun-glint"],
+          "cue": "A fire hydrant opened with a wrench sends a fan of cold water across the street and sunlight catches each drop in a bright arc. The mist hangs in the air for a few seconds, then drifts across the sidewalk and falls to the asphalt."
+        },
+        {
+          "id": "string-light-block-canopy",
+          "title": "String Light Block Canopy",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["bulb-count", "sway-amount", "canopy-glow"],
+          "cue": "Strings of bare bulbs stretch from fire escape to fire escape above the street and sway in a warm evening breeze. Each bulb flickers faintly in turn, so the whole canopy seems to breathe with the music."
+        },
+        {
+          "id": "brownstone-stoop-lantern-wash",
+          "title": "Brownstone Stoop Lantern Wash",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes", "color"],
+          "controls": ["stoop-lamp", "crowd-warmth", "glow-spread"],
+          "cue": "People sit on brownstone stoops and their faces light up in the warm glow of a single hanging lamp. The glow spreads across the steps in a soft orange wash as more people join the stoop."
+        },
+        {
+          "id": "extension-cord-power-snake",
+          "title": "Extension Cord Power Snake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "lighting", "displacement"],
+          "controls": ["cord-length", "spark-count", "snake-glow"],
+          "cue": "An extension cord snakes from an open window down to a speaker on the curb, with a faint line of light tracing its path. When the plug is pushed home a small spark runs along the cord and the light holds steady."
+        },
+        {
+          "id": "streetlamp-moth-orbit-swarm",
+          "title": "Streetlamp Moth Orbit Swarm",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion", "lighting"],
+          "controls": ["moth-count", "orbit-radius", "lamp-glow"],
+          "cue": "Moths circle a streetlamp above the crowd in loose looping paths and catch the lamp's glow on their wings. The moths scatter when the bass drops and gather back into a tighter orbit after the beat passes."
+        },
+        {
+          "id": "curbside-ice-cooler-steam",
+          "title": "Curbside Ice Cooler Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "fields"],
+          "controls": ["steam-rate", "cooler-chill", "rise-speed"],
+          "cue": "A cooler of ice on the curb gives off a slow trickle of white mist that rises past the speakers. The mist curls with the air above the crowd and vanishes at the height of the streetlamps."
+        },
+        {
+          "id": "sidewalk-chalk-circle-wash",
+          "title": "Sidewalk Chalk Circle Wash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["decals", "color", "masking"],
+          "controls": ["chalk-thickness", "circle-radius", "rain-wash"],
+          "cue": "A circle of chalk drawn on the street glows softly as the party starts and its colored bands brighten. When a shower falls the chalk washes out in streaks and leaves the asphalt dark again."
+        },
+        {
+          "id": "fire-escape-ladder-light-drop",
+          "title": "Fire Escape Ladder Light Drop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "trails", "motion"],
+          "controls": ["drop-speed", "ladder-glow", "trail-length"],
+          "cue": "A metal ladder on a fire escape lights up in a strip of white as someone climbs it, and trails of light fall down the rungs. The light slides to the street and pools on the pavement where the dancers stand."
+        }
+      ]
+    },
+    {
+      "id": "beat-drop-moments",
+      "title": "Beat Drop Moments",
+      "summary": "The sudden moments that turn a party around: the drop, the record that stops dead, the breakdown and the horn stab.",
+      "ideas": [
+        {
+          "id": "kick-drop-shockwave-swell",
+          "title": "Kick Drop Shockwave Swell",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["displacement", "lighting", "time"],
+          "controls": ["shock-radius", "shock-speed", "flash-gain"],
+          "cue": "When the bass drops out and then returns, a single wave of heat-like distortion swells outward from the speakers across the whole frame. The wave passes and leaves a bright flash that dims over a few frames."
+        },
+        {
+          "id": "scratch-stop-hush-fade",
+          "title": "Scratch Stop Hush Fade",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["time", "color", "masking"],
+          "controls": ["hush-length", "desat-amount", "hold-frames"],
+          "cue": "A DJ yanks a record to a sudden stop and the whole room drains of colour in a fast fade to grey. The colour returns from the edges inward as the next phrase starts."
+        },
+        {
+          "id": "break-beat-gold-spark-cascade",
+          "title": "Break Beat Gold Spark Cascade",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["spark-density", "cascade-speed", "tail-length"],
+          "cue": "At the start of a break beat a cascade of gold sparks pours down from the top of the frame and lands on the crowd's shoulders. The sparks trail behind as they fall and burn out before they reach the floor."
+        },
+        {
+          "id": "last-bar-speaker-dust-burst",
+          "title": "Last Bar Speaker Dust Burst",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["burst-count", "dust-spread", "burst-hue"],
+          "cue": "On the last bar of a track a puff of dust bursts from the speakers and spreads across the street in a wide fan. The dust hangs in the lamplight, then drifts slowly down as the next track starts."
+        },
+        {
+          "id": "cymbal-crash-glint-fan",
+          "title": "Cymbal Crash Glint Fan",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "geometry"],
+          "controls": ["glint-count", "fan-width", "crash-decay"],
+          "cue": "A crash cymbal on the drum kit flashes a fan of bright glints on each stroke and the glints run outward across the stage. Each glint is a short sliver of light that fades before the next one fires."
+        },
+        {
+          "id": "record-skip-tear-glitch",
+          "title": "Record Skip Tear Glitch",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["distortion", "displacement", "noise"],
+          "controls": ["tear-count", "tear-height", "glitch-rate"],
+          "cue": "When a record skips the image tears into thin horizontal bands that shift sideways and then snap back into place. The tears come in quick bursts and settle after a few frames."
+        },
+        {
+          "id": "breakdown-silence-floor-grid",
+          "title": "Breakdown Silence Floor Grid",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["geometry", "lighting", "masking"],
+          "controls": ["grid-spacing", "grid-glow", "blackout-hold"],
+          "cue": "During a breakdown the lights drop away and a faint white grid of lines appears on the dance floor. The grid brightens with each handclap and disappears when the drop returns."
+        },
+        {
+          "id": "brass-horn-stab-streak-flare",
+          "title": "Brass Horn Stab Streak Flare",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["flare-length", "stab-count", "flare-hue"],
+          "cue": "A brass horn stab hits and a long streak of light stretches across the screen from the stage lamp. Each stab adds another streak, and the streaks fade in the order they were hit."
+        }
+      ]
+    },
+    {
+      "id": "fire-escape-evenings",
+      "title": "Fire Escape Evenings",
+      "summary": "Late summer nights on fire escapes and rooftops, with heat, drizzle, steam, neon and traffic over a quiet city block.",
+      "ideas": [
+        {
+          "id": "rooftop-tar-heat-shimmer",
+          "title": "Rooftop Tar Heat Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "fields", "lighting"],
+          "controls": ["shimmer-strength", "heat-height", "sun-fade"],
+          "cue": "Heat rises off a tar rooftop at dusk and bends the city skyline into a slow rippling shimmer. The shimmer weakens as the sun drops and vanishes once the roof has cooled."
+        },
+        {
+          "id": "summer-drizzle-cardboard-patter",
+          "title": "Summer Drizzle Cardboard Patter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "texture"],
+          "controls": ["drizzle-rate", "patter-splash", "cardboard-sheen"],
+          "cue": "A light summer drizzle starts to fall on the dancers and each drop splashes into a tiny ring on the cardboard. The rings fade as the rain thins and stops, leaving the floor glistening."
+        },
+        {
+          "id": "subway-grate-steam-breath",
+          "title": "Subway Grate Steam Breath",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "fields"],
+          "controls": ["grate-vent", "steam-thickness", "rise-height"],
+          "cue": "Warm steam rises from a subway grate on the sidewalk and drifts through the light of a shop window. The steam curls upward and thins to nothing a few metres above the street."
+        },
+        {
+          "id": "apartment-window-candle-breathing",
+          "title": "Apartment Window Candle Breathing",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["window-count", "glow-pulse", "curtain-sway"],
+          "cue": "A row of apartment windows glows yellow and their curtains sway slowly in the night breeze. Each window dims and brightens in its own rhythm, like a patchwork of soft breathing lights."
+        },
+        {
+          "id": "neon-sign-puddle-reflection",
+          "title": "Neon Sign Puddle Reflection",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "distortion"],
+          "controls": ["puddle-ripple", "sign-flicker", "reflection-depth"],
+          "cue": "A flickering neon sign above a street is mirrored in a puddle and the reflection wobbles with every drop of rain. The sign's colours blur together in the ripples and clear up when the rain stops."
+        },
+        {
+          "id": "dusk-avenue-taillight-trails",
+          "title": "Dusk Avenue Taillight Trails",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["trails", "lighting", "motion"],
+          "controls": ["trail-length", "car-count", "dusk-tint"],
+          "cue": "Red and white lights from passing cars draw long streaks along a wide avenue as dusk settles. The streaks lengthen in the blue hour and shorten into small points once the streetlamps are fully lit."
+        },
+        {
+          "id": "moon-over-fire-escape-hum",
+          "title": "Moon Over Fire Escape Hum",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "fields"],
+          "controls": ["moon-size", "hum-depth", "halo-glow"],
+          "cue": "A large moon hangs over a row of fire escapes and its pale glow carries a faint low hum that pulses through the air. The halo around the moon widens with each hum and shrinks back between them."
+        },
+        {
+          "id": "fire-escape-paper-streamer-breeze",
+          "title": "Fire Escape Paper Streamer Breeze",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "texture"],
+          "controls": ["streamer-count", "breeze-gust", "streamer-fade"],
+          "cue": "Thin paper streamers hang from a fire escape railing and lift in a warm summer breeze. Each streamer flutters at its own pace and goes slack when the wind drops, ready to lift again."
+        }
+      ]
+    },
+    {
+      "id": "graffiti-mural-walls",
+      "title": "Graffiti Mural Walls",
+      "summary": "Spray-painted walls where tags, bubble letters and murals are made on the same nights as the parties.",
+      "ideas": [
+        {
+          "id": "spray-can-fat-cap-mist",
+          "title": "Spray Can Fat Cap Mist",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fluids", "color"],
+          "controls": ["mist-spread", "cap-speed", "paint-drip"],
+          "cue": "A spray can's fat cap sends a coloured mist across a brick wall in one long stroke. The mist settles into a wet line that drips a few slow beads before it dries."
+        },
+        {
+          "id": "bubble-letter-inflate-tag",
+          "title": "Bubble Letter Inflate Tag",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "geometry", "color"],
+          "controls": ["inflate-rate", "outline-width", "fill-hue"],
+          "cue": "A bubble letter tag swells outward from a thin outline until its round shape fills with solid colour. The outline keeps a bright edge as the fill settles, then the whole word shines once and holds."
+        },
+        {
+          "id": "wall-paint-drip-runnels",
+          "title": "Wall Paint Drip Runnels",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "displacement", "color"],
+          "controls": ["drip-count", "drip-speed", "paint-thickness"],
+          "cue": "Wet paint runs down a painted wall in several thin drips that gather at the bottom in puddles. The drips slow as the paint thickens and stop when the surface is dry."
+        },
+        {
+          "id": "stencil-figure-light-sweep",
+          "title": "Stencil Figure Light Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "lighting", "texture"],
+          "controls": ["stencil-edge", "sweep-speed", "shadow-depth"],
+          "cue": "A stencilled figure appears on a wall as a light sweeps from one side to the other and reveals its sharp edges. The light stops at the far edge and the stencil holds, glowing faintly against the brick."
+        },
+        {
+          "id": "mural-letter-flicker-chain",
+          "title": "Mural Letter Flicker Chain",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color", "animation"],
+          "controls": ["letter-speed", "glow-hue", "pulse-gap"],
+          "cue": "The letters of a large mural flicker in turn, each one lighting in a different colour as if the paint itself were humming. The glow moves along the word and stops on the last letter before starting again."
+        },
+        {
+          "id": "painted-subway-car-flash",
+          "title": "Painted Subway Car Flash",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["motion", "trails", "color"],
+          "controls": ["flash-length", "carriage-speed", "paint-tint"],
+          "cue": "A painted subway carriage flashes past the wall and its colours smear into bright horizontal bands. The bands shorten and dim as the train slows into the station."
+        },
+        {
+          "id": "paint-can-shake-rattle-sparks",
+          "title": "Paint Can Shake Rattle Sparks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["shake-rate", "rattle-count", "can-tint"],
+          "cue": "A paint can being shaken makes a ball bearing rattle inside it and the sound shows as tiny coloured sparks around the can. The sparks slow once the shaking stops and settle into a thin mist."
+        },
+        {
+          "id": "mural-dawn-colour-warm-up",
+          "title": "Mural Dawn Colour Warm Up",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting", "time"],
+          "controls": ["dawn-speed", "mural-glow", "colour-shift"],
+          "cue": "As dawn arrives the colours of a large wall mural slowly warm and brighten from grey to full colour. The mural holds its colours through sunrise, then dims back into shade as the day goes on."
+        }
+      ]
+    }
+  ]
+}

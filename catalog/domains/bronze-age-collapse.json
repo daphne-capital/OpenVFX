@@ -1,0 +1,703 @@
+{
+  "id": "bronze-age-collapse",
+  "title": "Sea Peoples and the Bronze Age Collapse",
+  "summary": "Burning palaces, raiding fleets, drought, lost clay tablets and the frightened peoples on the roads of the late Bronze Age eastern Mediterranean.",
+  "families": [
+    {
+      "id": "burning-palaces",
+      "title": "Burning Palaces",
+      "summary": "Fire takes royal halls, granaries and archive rooms as the palace cities of the late Bronze Age are destroyed.",
+      "ideas": [
+        {
+          "id": "ugarit-cedar-roof-fire",
+          "title": "Ugarit Cedar Roof Fire",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "distortion"],
+          "controls": ["flame-height", "roof-collapse", "smoke-density"],
+          "cue": "Flames climb the cedar beams of a royal hall at Ugarit and the roof sags inward in a shower of sparks. Brown smoke pours from the high windows while the courtyard below falls into deep shadow."
+        },
+        {
+          "id": "hattusa-lion-gate-ash-veil",
+          "title": "Hattusa Lion Gate Ash Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-count", "gust-speed", "fade-time"],
+          "cue": "Mud-brick dust blows off the walls of Hattusa as fire takes the timber towers behind them. Grey ash drifts over the carved stone lions at the gate and settles on their manes."
+        },
+        {
+          "id": "pylos-megaron-hearth-blaze",
+          "title": "Pylos Megaron Hearth Blaze",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "particles", "color"],
+          "controls": ["hearth-size", "ember-count", "paint-scorch"],
+          "cue": "The central hearth of a megaron hall at Pylos flares up when a roof beam drops into it. Painted plaster on the walls blisters and blackens in a wave that moves outward from the fire."
+        },
+        {
+          "id": "mycenae-citadel-fire-line",
+          "title": "Mycenae Citadel Fire Line",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "lighting", "particles"],
+          "controls": ["spread-rate", "ember-drift", "wind-lean"],
+          "cue": "A line of fire runs along the inner side of a citadel wall at Mycenae and spreads from one storehouse to the next. Embers lift over the ridge and fall onto the grass beyond, starting small fires there."
+        },
+        {
+          "id": "carchemish-granary-smoulder",
+          "title": "Carchemish Granary Smoulder",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "color"],
+          "controls": ["glow-depth", "smoke-thinness", "ash-spread"],
+          "cue": "A granary of charred grain at Carchemish keeps smouldering long after the flames are gone. A dull orange glow shows through cracks in the ash and thin grey smoke rises through the broken roof."
+        },
+        {
+          "id": "enkomi-copper-store-blaze",
+          "title": "Enkomi Copper Store Blaze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting", "fracture"],
+          "controls": ["ingot-count", "flare-size", "crack-rate"],
+          "cue": "Heavy copper ingots in a storeroom at Enkomi crack and split as the heat rises. Green and blue flares jump from the metal, and the stacked blocks break apart with small bursts of sparks."
+        },
+        {
+          "id": "lachish-gate-tower-burn",
+          "title": "Lachish Gate Tower Burn",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "animation", "texture"],
+          "controls": ["flicker-rate", "tower-height", "char-spread"],
+          "cue": "A gate tower at Lachish burns in a slow loop, the fire dying down and then flaring up along its timber frame. Each flare throws the outline of the stone courses across the dust below before the tower goes dark again."
+        },
+        {
+          "id": "sidon-harbour-storehouse-glow",
+          "title": "Sidon Harbour Storehouse Glow",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["glow-strength", "tint-shift", "pulse-link"],
+          "cue": "The sky above a harbour storehouse at Sidon turns from dark to deep orange when the building catches light. The colour washes across the whole screen and eases back as each wall gives way."
+        }
+      ]
+    },
+    {
+      "id": "raiding-fleets",
+      "title": "Raiding Fleets",
+      "summary": "Long ships with raised prows, oar banks and striped sails bring raiders along the coasts of the eastern Mediterranean.",
+      "ideas": [
+        {
+          "id": "medinet-habu-oar-bank-stroke",
+          "title": "Medinet Habu Oar Bank Stroke",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "geometry", "lighting"],
+          "controls": ["stroke-rate", "oar-count", "splash-size"],
+          "cue": "A row of oars on a carved raider ship pulls in unison, each stroke ending in a flick of foam. The motion repeats steadily, and the splashes run down the hull and fade into the sea."
+        },
+        {
+          "id": "peleset-feathered-prow-glint",
+          "title": "Peleset Feathered Prow Glint",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["glint-rate", "feather-count", "rock-angle"],
+          "cue": "A tall prow carved with a feathered headdress catches the light as the ship rocks in a swell. A quick glint runs up the carved feathers and slides off into the water each time the hull tips."
+        },
+        {
+          "id": "shekelesh-sail-sigil-ripple",
+          "title": "Shekelesh Sail Sigil Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["texture", "displacement", "time"],
+          "controls": ["ripple-width", "sigil-contrast", "gust-response"],
+          "cue": "A square sail painted with a bold sigil ripples when a gust hits it from the side. The painted pattern stretches and folds, then snaps back into place as the wind drops."
+        },
+        {
+          "id": "ekwesh-beached-hull-surge",
+          "title": "Ekwesh Beached Hull Surge",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "particles", "depth"],
+          "controls": ["surge-height", "shingle-spray", "hull-lift"],
+          "cue": "A raider hull is driven onto a shingle beach by a breaking wave. Water runs up the planks, spray flies off the keel, and the hull grinds forward until it stops in the wet sand."
+        },
+        {
+          "id": "denyen-ramming-bow-spray",
+          "title": "Denyen Ramming Bow Spray",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "particles", "shadows"],
+          "controls": ["spray-volume", "bow-speed", "wave-count"],
+          "cue": "A bronze-tipped ram cuts through a calm sea at speed and throws a wide white fan of spray. The wake behind the bow stretches out in curved rings until the swell takes it."
+        },
+        {
+          "id": "lukka-fleet-lantern-line",
+          "title": "Lukka Fleet Lantern Line",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "instancing", "reflection"],
+          "controls": ["lamp-count", "bob-period", "reflection-strength"],
+          "cue": "A line of lanterns on masts bobs in a night anchorage off the coast of Lukka. Each light is mirrored in the black water, and the reflections wobble together as the fleet rocks."
+        },
+        {
+          "id": "tjeker-sea-raid-smoke-screen",
+          "title": "Tjeker Sea Raid Smoke Screen",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "color"],
+          "controls": ["screen-density", "drift-speed", "fade-time"],
+          "cue": "Thick smoke rolls out from burning hulls and spreads across a bay, hiding the raiders' ships from the shore. The wind then pushes the smoke away and it thins into a faint haze over the water."
+        },
+        {
+          "id": "byblos-beach-landing-surf",
+          "title": "Byblos Beach Landing Surf",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["surf-height", "foam-spread", "landing-pace"],
+          "cue": "Surf breaks over a harbour beach at Byblos as a fleet comes in, each wave pushing the boats up the sand. Foam slides over the wet stones and pulls back, leaving small pools that shine in the morning light."
+        }
+      ]
+    },
+    {
+      "id": "drought-and-empty-fields",
+      "title": "Drought and Empty Fields",
+      "summary": "Dry wadis, failed harvests, blowing dust and empty storehouses show the slow hunger that weakened the old kingdoms.",
+      "ideas": [
+        {
+          "id": "ugarit-dry-wadi-crack",
+          "title": "Ugarit Dry Wadi Crack",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "displacement", "depth"],
+          "controls": ["crack-width", "dryness", "sun-heat"],
+          "cue": "A wadi bed outside Ugarit dries out through a long summer and its mud splits into a grid of pale cracks. The crack lines widen slowly and their edges curl up like the rim of a dry plate."
+        },
+        {
+          "id": "megiddo-grain-pit-empty",
+          "title": "Megiddo Grain Pit Empty",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "masking"],
+          "controls": ["dust-level", "pit-depth", "light-slant"],
+          "cue": "A grain pit cut into the hill at Megiddo shows only a scatter of husks on its floor. Dust floats in a slant of sunlight that comes down the shaft and slowly fades as the hours pass."
+        },
+        {
+          "id": "qatna-dust-storm-sweep",
+          "title": "Qatna Dust Storm Sweep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fields", "noise"],
+          "controls": ["storm-density", "sweep-speed", "grit-size"],
+          "cue": "A wall of fine dust rolls across the plain near Qatna and covers the fields in a few seconds. The light goes orange, then brown, and the dust settles into the furrows like a layer of flour."
+        },
+        {
+          "id": "tell-field-heat-shimmer",
+          "title": "Tell Field Heat Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["refraction", "noise", "displacement"],
+          "controls": ["shimmer-strength", "heat-height", "wave-speed"],
+          "cue": "Heat rises off the bare fields around a tell mound and bends the distant hills into a wobbling line. The shimmer climbs higher through the day and then settles at dusk."
+        },
+        {
+          "id": "nile-low-water-silt-band",
+          "title": "Nile Low Water Silt Band",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "fields", "depth"],
+          "controls": ["water-level", "band-width", "bank-fade"],
+          "cue": "The water of a river falls by inches each day and leaves a pale ring of dried silt on the banks. The ring widens as the flow drops, and the reeds at the old waterline turn yellow and bend."
+        },
+        {
+          "id": "alashiya-orchard-wilting",
+          "title": "Alashiya Orchard Wilting",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "color", "texture"],
+          "controls": ["wilt-speed", "leaf-tint", "curl-amount"],
+          "cue": "A row of olive trees on Alashiya loses its green in a few days as the leaves curl and turn grey. Each leaf drops from the twig in a slow fall, and the bare branches stand against the hot sky."
+        },
+        {
+          "id": "emptied-storehouse-dust-motes",
+          "title": "Emptied Storehouse Dust Motes",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "beam-angle", "drift-speed"],
+          "cue": "Motes of dust drift slowly through a shaft of light in a storehouse where no grain is left. The motes rise and fall in the draught from a broken door and catch the light each time they pass through the beam."
+        },
+        {
+          "id": "ashdod-well-dry-rings",
+          "title": "Ashdod Well Dry Rings",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "depth", "lighting"],
+          "controls": ["ring-count", "ring-speed", "water-level"],
+          "cue": "A stone well at Ashdod shows a dark disc of water far below, and each dropped pebble sends a faint ring across its surface. As the water level falls the rings grow fainter and stop, and the disc dries into a crust."
+        }
+      ]
+    },
+    {
+      "id": "lost-tablets",
+      "title": "Lost Tablets",
+      "summary": "Clay records of grain, trade and treaties are baked in kilns, buried in ash and washed away when palace archives fall.",
+      "ideas": [
+        {
+          "id": "ugarit-tablet-kiln-hardening",
+          "title": "Ugarit Tablet Kiln Hardening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["kiln-heat", "clay-darkness", "hardening-speed"],
+          "cue": "A row of wet clay tablets inscribed in cuneiform sits in a kiln and slowly turns from grey to a hard reddish brown. The heat glow spreads across each tablet from its edges toward the wedge-shaped marks."
+        },
+        {
+          "id": "pylos-linear-b-tablet-fall",
+          "title": "Pylos Linear B Tablet Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["animation", "particles", "shadows"],
+          "controls": ["shelf-count", "tablet-spin", "dust-puff"],
+          "cue": "A shelf of inscribed clay tablets in a Pylos archive room falls as the roof gives way. Each tablet turns over once in the air and lands with a small puff of dust, the marks facing up."
+        },
+        {
+          "id": "hattusa-archive-ash-shroud",
+          "title": "Hattusa Archive Ash Shroud",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "masking"],
+          "controls": ["ash-density", "drift-direction", "cover-speed"],
+          "cue": "Grey ash settles over a clay archive in Hattusa until the rows of tablets are hidden. The layer thickens from the top shelf down, then thins back to show the faint marks as the wind blows the ash away."
+        },
+        {
+          "id": "carchemish-clay-seal-seep",
+          "title": "Carchemish Clay Seal Seep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "texture", "displacement"],
+          "controls": ["seep-amount", "sealing-dark", "drip-count"],
+          "cue": "Water seeps into a broken clay seal at Carchemish and softens its edges into a dark wet stain. Each drip pulls a thin line of mud down the surface and leaves a shine behind it."
+        },
+        {
+          "id": "linear-b-ink-sign-trace",
+          "title": "Linear B Ink Sign Trace",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "typography", "lighting"],
+          "controls": ["stroke-speed", "glyph-count", "ink-glow"],
+          "cue": "Glowing ink marks trace out syllable signs on a blank clay tablet, one after another, then fade and start again. Each sign appears as a quick trail of light that holds for a moment before it dims."
+        },
+        {
+          "id": "ugarit-scribe-stylus-wedge",
+          "title": "Ugarit Scribe Stylus Wedge",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "particles", "animation"],
+          "controls": ["wedge-size", "stroke-count", "dust-speed"],
+          "cue": "A scribe presses a reed stylus into soft clay and leaves a row of wedge-shaped marks. Fine clay dust lifts off each impression and drifts across the table before it settles."
+        },
+        {
+          "id": "mycenae-tablet-flood-wash",
+          "title": "Mycenae Tablet Flood Wash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["water-depth", "wash-speed", "mark-fade"],
+          "cue": "Flood water pours into a clay archive at Mycenae and washes across the tablet shelves. The wedge marks soften and blur as the water takes the surface away, leaving pale bare clay."
+        },
+        {
+          "id": "sunken-storeroom-tablet-scatter",
+          "title": "Sunken Storeroom Tablet Scatter",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["scatter-count", "wave-pace", "sink-depth"],
+          "cue": "Clay tablets float out from a sunken palace storeroom off the coast and drift loosely with the waves. They turn slowly, surface and sink in turn, and the marks show for an instant each time a tablet tips face up."
+        }
+      ]
+    },
+    {
+      "id": "quake-and-sea-surge",
+      "title": "Quake and Sea Surge",
+      "summary": "Tremors split walls and a sea wave runs up the coast, the two forces that broke many harbour towns at the end of the Bronze Age.",
+      "ideas": [
+        {
+          "id": "ugarit-quake-wall-split",
+          "title": "Ugarit Quake Wall Split",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "particles", "fracture"],
+          "controls": ["crack-length", "shake-strength", "dust-fall"],
+          "cue": "A stone house wall at Ugarit splits from top to bottom as the ground shakes. Dust pours out of the crack, and bricks shift and fall in a short rattling slide."
+        },
+        {
+          "id": "alashiya-coast-sea-retreat",
+          "title": "Alashiya Coast Sea Retreat",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "shadows", "depth"],
+          "controls": ["retreat-distance", "shore-width", "foam-line"],
+          "cue": "The sea draws back from the shore of Alashiya and leaves a wide flat bed of wet sand and weed. A thin foam line marks the new edge, and the exposed rocks steam briefly in the sun."
+        },
+        {
+          "id": "sea-surge-harbour-wall",
+          "title": "Sea Surge Harbour Wall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "displacement"],
+          "controls": ["surge-height", "wall-crest", "spray-amount"],
+          "cue": "A long sea surge comes into a harbour and climbs against the quay wall in a white curtain. Spray flies over the top and spills back down the harbour steps."
+        },
+        {
+          "id": "kition-rolling-crest-wave",
+          "title": "Kition Rolling Crest Wave",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "lighting", "reflection"],
+          "controls": ["crest-height", "wave-length", "light-strength"],
+          "cue": "A dark crest rolls in from the horizon toward the town of Kition, its top catching the low light. The water in front of the wave goes flat and bright, then the crest breaks into a wall of foam."
+        },
+        {
+          "id": "enkomi-rubble-shift-tremor",
+          "title": "Enkomi Rubble Shift Tremor",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "particles", "animation"],
+          "controls": ["tremor-rate", "rubble-count", "settle-speed"],
+          "cue": "A pile of loose stone rubble at Enkomi shudders in a repeating tremor and small stones roll down its face. The pile settles a little more after each shake until the movement stops."
+        },
+        {
+          "id": "tiryns-tilted-column-sway",
+          "title": "Tiryns Tilted Column Sway",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "shadows", "geometry"],
+          "controls": ["sway-angle", "column-count", "creak-rate"],
+          "cue": "A tall column at Tiryns leans a little out of true and sways slowly through a long tremor. Its shadow shifts across the wall beside it with each motion, and the column stops in a tilted pose."
+        },
+        {
+          "id": "quake-aftermath-dust-cloud",
+          "title": "Quake Aftermath Dust Cloud",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "color"],
+          "controls": ["cloud-size", "fade-time", "dust-tint"],
+          "cue": "A grey dust cloud rises over a town after a quake and hangs above the fallen walls. The cloud drifts sideways in the wind and thins into a pale haze that the sun turns amber."
+        },
+        {
+          "id": "sidon-quay-spray-lens",
+          "title": "Sidon Quay Spray Lens",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["fluids", "post", "distortion"],
+          "controls": ["spray-spread", "lens-tilt", "drop-strength"],
+          "cue": "A wave strikes the quay at Sidon and throws spray against the lens of the screen. The image bends slightly and the drops run down the glass in streaks before the picture settles."
+        }
+      ]
+    },
+    {
+      "id": "peoples-on-the-road",
+      "title": "Peoples on the Road",
+      "summary": "Families, herds and carts move along dusty roads with their bundles as the cities behind them empty.",
+      "ideas": [
+        {
+          "id": "ox-cart-dust-column",
+          "title": "Ox Cart Dust Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["column-height", "cart-count", "dust-tint"],
+          "cue": "A line of ox carts moves along a dry road and raises a long column of dust behind them. The dust trails out over the fields and turns gold as the sun drops low."
+        },
+        {
+          "id": "peleset-family-bundle-walk",
+          "title": "Peleset Family Bundle Walk",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["walk-pace", "bundle-weight", "shadow-length"],
+          "cue": "A family walks along a track with bundles on their shoulders and a child running beside them. Each step casts a long shadow across the ground, and the shadows stretch and shorten with the slope of the path."
+        },
+        {
+          "id": "goat-herd-ford-crossing",
+          "title": "Goat Herd Ford Crossing",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["herd-count", "water-depth", "splash-size"],
+          "cue": "A herd of goats wades into a shallow ford and the water breaks in small splashes around their legs. The herd pushes slowly across to the far bank and shakes off the water in a cloud of drops."
+        },
+        {
+          "id": "dusk-camp-smoke-plume",
+          "title": "Dusk Camp Smoke Plume",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["plume-height", "fire-size", "ember-rate"],
+          "cue": "The cooking fire of a travelling camp puts up a slow thread of grey smoke as evening falls. The smoke leans to one side and fades into the dusk, while the embers below glow and dim in turn."
+        },
+        {
+          "id": "chariot-wheel-rut-track",
+          "title": "Chariot Wheel Rut Track",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["texture", "displacement", "shadows"],
+          "controls": ["rut-depth", "track-length", "dust-lift"],
+          "cue": "Heavy wheels cut deep ruts into a soft road as a wagon passes, and the edges of each rut crumble inward. A small puff of dust rises from the bottom of each rut and drifts off to the side."
+        },
+        {
+          "id": "wayside-well-travellers-queue",
+          "title": "Wayside Well Travellers Queue",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["instancing", "shadows", "lighting"],
+          "controls": ["queue-length", "light-slant", "shadow-softness"],
+          "cue": "A queue of travellers waits beside a village well as the light slants low over the road. Their shadows lie long across the dust, and the figures fade into the dimming light one by one as the day ends."
+        },
+        {
+          "id": "migrant-bundle-banner-flutter",
+          "title": "Migrant Bundle Banner Flutter",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "noise"],
+          "controls": ["ribbon-count", "flutter-speed", "wind-gust"],
+          "cue": "A cloth banner tied to a travel bundle flutters in a steady wind, its ribbons streaming out behind the walker. Each gust lifts the ribbon tails and sets them snapping before they fall back."
+        },
+        {
+          "id": "abandoned-road-hearth-embers",
+          "title": "Abandoned Road Hearth Embers",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "particles"],
+          "controls": ["ember-fade", "ash-count", "night-chill"],
+          "cue": "The embers of a hearth left behind on a road turn from bright orange to grey as the family moves on. A few ash flakes lift from the pile and settle quietly in the empty camp ring."
+        }
+      ]
+    },
+    {
+      "id": "medinet-habu-defence",
+      "title": "Medinet Habu Defence",
+      "summary": "Scenes of sea battle and land defence, the kind of drama carved on the walls of temples that stood against the raids.",
+      "ideas": [
+        {
+          "id": "medinet-habu-arrow-volley",
+          "title": "Medinet Habu Arrow Volley",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails", "motion"],
+          "controls": ["volley-count", "arrow-speed", "flight-arc"],
+          "cue": "A volley of arrows lifts from the rampart of a defended temple and arcs down toward the ships in the bay. Each arrow streaks across the sky and clatters onto the decks, and the last ones fall just short of the hulls."
+        },
+        {
+          "id": "medinet-habu-chariot-charge",
+          "title": "Medinet Habu Chariot Charge",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "particles", "depth"],
+          "controls": ["charge-speed", "dust-spray", "wheel-count"],
+          "cue": "A pair of chariots charges along a beach and throws up wheels of sand behind them. The lead chariot turns at the shore, and the sand cloud hangs in the air long after the wheels have gone."
+        },
+        {
+          "id": "shield-wall-glint-line",
+          "title": "Shield Wall Glint Line",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "reflection"],
+          "controls": ["shield-count", "glint-rate", "wall-width"],
+          "cue": "A row of round shields stands along a rampart and catches the sun in a quick glint as each one turns. The glints run down the line in a wave and repeat each time the wall of shields shifts."
+        },
+        {
+          "id": "ramesses-gate-sally-charge",
+          "title": "Ramesses Gate Sally Charge",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["depth", "motion", "particles"],
+          "controls": ["sally-speed", "gate-width", "dust-raise"],
+          "cue": "A gate of a fortified temple opens and a group of defenders runs out into the open ground. Their dust hangs behind them, and the gate swings closed once the last figure has passed through."
+        },
+        {
+          "id": "naval-bronze-ram-impact",
+          "title": "Naval Bronze Ram Impact",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "lighting"],
+          "controls": ["impact-force", "plank-count", "splinter-spread"],
+          "cue": "A bronze ram strikes the side of a ship and punches a ragged hole in its planks. Splinters fly out in an arc, and a bright metal flash runs along the bronze tip as it pulls back."
+        },
+        {
+          "id": "harbour-fire-ship-drift",
+          "title": "Harbour Fire Ship Drift",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "particles"],
+          "controls": ["fire-size", "drift-speed", "reflection-glow"],
+          "cue": "A burning hulk drifts into a crowded harbour and its fire is mirrored in the flat water. The reflection quivers as the hulk slides slowly across the bay toward the anchored ships."
+        },
+        {
+          "id": "siege-rope-ladder-sway",
+          "title": "Siege Rope Ladder Sway",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "animation", "shadows"],
+          "controls": ["rope-tension", "rung-count", "sway-rate"],
+          "cue": "A rope ladder hangs from a wall during a siege and sways as the attackers climb it. Each rung bends and swings back as the weight passes, then the ladder slackens and hangs still."
+        },
+        {
+          "id": "victory-stele-dust-settle",
+          "title": "Victory Stele Dust Settle",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["particles", "typography", "lighting"],
+          "controls": ["dust-amount", "stele-glow", "settle-speed"],
+          "cue": "A carved stone stele of a royal victory catches a last cloud of dust as the battle ends. The dust drifts down over the relief, and the carved figures show clearly once the air clears."
+        }
+      ]
+    },
+    {
+      "id": "ruins-left-quiet",
+      "title": "Ruins Left Quiet",
+      "summary": "Quiet ambience of collapsed cities: grass creeping over walls, wind through empty streets and the slow turn of the light.",
+      "ideas": [
+        {
+          "id": "ruined-walls-grass-creep",
+          "title": "Ruined Walls Grass Creep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["growth", "texture", "lighting"],
+          "controls": ["grass-growth", "wall-cover", "sun-angle"],
+          "cue": "Wild grass pushes up between the stones of a fallen city wall and slowly covers the broken courses. Over the seasons the green spreads along the top of the wall and softens its straight edges."
+        },
+        {
+          "id": "tell-wind-through-streets",
+          "title": "Tell Wind Through Streets",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "fields", "noise"],
+          "controls": ["gust-strength", "grit-count", "lane-width"],
+          "cue": "A wind blows through the empty streets of an abandoned tell and lifts grit off the paving. The grit swirls along the lanes between house walls and drops away again as the gust fades."
+        },
+        {
+          "id": "abandoned-harbour-tide-return",
+          "title": "Abandoned Harbour Tide Return",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "reflection", "lighting"],
+          "controls": ["tide-level", "reflection-strength", "moss-line"],
+          "cue": "The tide rises slowly over an abandoned harbour and fills the old quay steps one by one. Each step shows a faint reflection of the sky, and the water drops back to leave a green line of moss on the stones."
+        },
+        {
+          "id": "sparrow-nest-palace-ruin",
+          "title": "Sparrow Nest Palace Ruin",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "instancing", "depth"],
+          "controls": ["bird-count", "flutter-rate", "perch-height"],
+          "cue": "Small birds flit in and out of the gaps in a ruined palace wall and perch on the broken top. Each bird lifts off with a short flutter, circles the courtyard once, and lands on a different stone."
+        },
+        {
+          "id": "broken-column-shadow-sweep",
+          "title": "Broken Column Shadow Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "time"],
+          "controls": ["sun-speed", "column-count", "shadow-softness"],
+          "cue": "The shadow of a broken column at a fallen city crawls slowly across the paving as the sun moves overhead. The edge of the shadow passes over fragments of carved stone one by one and leaves them dark."
+        },
+        {
+          "id": "cracked-stele-moss-bloom",
+          "title": "Cracked Stele Moss Bloom",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "color", "texture"],
+          "controls": ["moss-coverage", "stone-tint", "bloom-speed"],
+          "cue": "Green moss spreads over a cracked stone stele and fills its carved lines with soft colour. The moss covers the inscription from the top down and leaves the lettering as a dim green pattern."
+        },
+        {
+          "id": "empty-agora-dust-drift",
+          "title": "Empty Agora Dust Drift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "lighting"],
+          "controls": ["dust-density", "drift-speed", "light-haze"],
+          "cue": "A cloud of pale dust hangs over the empty market square of a dead city in a warm haze. The dust drifts slowly between the broken pillars and catches a little sunlight at each pass."
+        },
+        {
+          "id": "ruined-gate-night-lantern",
+          "title": "Ruined Gate Night Lantern",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["lantern-glow", "dark-level", "fade-speed"],
+          "cue": "A single lantern is lit at a ruined city gate after dark and lights a small circle of broken stone. The rest of the screen stays black until the lantern gutters out and the circle shrinks to nothing."
+        }
+      ]
+    }
+  ]
+}

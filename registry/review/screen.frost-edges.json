@@ -1,0 +1,15 @@
+{
+  "id": "screen.frost-edges",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/frost-edges.ts": "34a5cbe6a2bfc1e57671f5a6aafda0696eaf37ce003656eef9412a221a57c246",
+    "shapes/frost-edges.ts": "fb4577aa70ab1bdbc41693b25303eef4993ddb6cff93b30a3d8a158cc3607940"
+  },
+  "sheet": "f13290b4eb786a25b3cc1947782074c263a0d07d066d045b4fe9568373b9fd21",
+  "at": "2026-12-14T13:29:46.214Z",
+  "history": []
+}

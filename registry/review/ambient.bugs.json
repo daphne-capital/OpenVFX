@@ -1,0 +1,14 @@
+{
+  "id": "ambient.bugs",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/bugs.ts": "a435dd875bba45847dc544ad62b0d72203819a8d0d55b2ec4d18b8bb7bc77a50"
+  },
+  "sheet": "5e93b5809c725d0fc6d66511fb3912d18e8ca2a27cd654b41a3b9d7247dea5c2",
+  "at": "2026-12-14T14:09:05.589Z",
+  "history": []
+}

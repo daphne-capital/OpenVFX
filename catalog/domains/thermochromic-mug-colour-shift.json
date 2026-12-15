@@ -1,0 +1,703 @@
+{
+  "id": "thermochromic-mug-colour-shift",
+  "title": "Thermochromic Mug Colour Shift",
+  "summary": "A ceramic mug whose glaze changes colour with hot tea: the pigment clears as it warms, a colour front climbs the body, and the glaze drains back to blue as the tea cools.",
+  "families": [
+    {
+      "id": "glaze-pigment-layers",
+      "title": "Glaze Pigment Layers",
+      "summary": "How colour-changing pigment sits inside a mug glaze, in tiny capsules and stacked bands that hide and reveal a printed design.",
+      "ideas": [
+        {
+          "id": "dormant-blue-glaze-mug",
+          "title": "Dormant Blue Glaze Mug",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["pigment-load", "clear-radius"],
+          "cue": "A cold ceramic mug shows a plain pale blue glaze with a leaf print hidden beneath it. When hot liquid is poured in, the pigment clears in a rough circle and the leaf outline appears across the glaze."
+        },
+        {
+          "id": "glaze-capsule-speckle-field",
+          "title": "Glaze Capsule Speckle Field",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "scattering", "color"],
+          "controls": ["capsule-density", "speckle-glint"],
+          "cue": "Tiny dye capsules sit in the mug glaze like grains of sand under a clear coat, each one holding pigment that shifts with heat. Under raking light the capsules show as a faint speckle that stays steady until the mug warms."
+        },
+        {
+          "id": "three-band-glaze-cross-section",
+          "title": "Three Band Glaze Cross Section",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["depth", "masking", "color"],
+          "controls": ["band-count", "wipe-speed"],
+          "cue": "A slice through the glaze shows three coloured bands, and a warm wipe sweeps through them one band at a time. Each band clears behind the wipe, so the bottom layer is the last to reveal its colour."
+        },
+        {
+          "id": "kiln-pigment-glaze-sprite",
+          "title": "Kiln Pigment Glaze Sprite",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "animation", "color"],
+          "controls": ["sprite-count", "paint-stroke"],
+          "cue": "A pinhead sprite of pale blue light walks across the glaze and paints a pattern in clear strokes each time the mug warms. When the glaze cools, the sprite repaints the pattern in blue, one stroke at a time."
+        },
+        {
+          "id": "glaze-hue-stop-ramp",
+          "title": "Glaze Hue Stop Ramp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["color", "procedural", "post"],
+          "controls": ["hue-span", "ramp-steepness"],
+          "cue": "The glaze moves through a set series of colour stops, from deep teal to violet to clear, as a hot fill passes each mark. The stops are spaced evenly around the body so each band reads clearly from the handle side."
+        },
+        {
+          "id": "fern-ghost-under-mug-glaze",
+          "title": "Fern Ghost Under Mug Glaze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture", "shadows"],
+          "controls": ["ghost-opacity", "pulse-period"],
+          "cue": "A faint fern print sits under the glaze and stays barely visible while the mug is cold. Each time warm water is added, the fern flares into full colour for a moment and then settles back to a ghost."
+        },
+        {
+          "id": "half-navy-half-clear-mug",
+          "title": "Half Navy Half Clear Mug",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking", "compositing"],
+          "controls": ["split-angle", "fade-width"],
+          "cue": "One half of the mug is deep navy glaze and the other half is nearly clear, meeting along a diagonal stripe. As hot tea fills the inner wall, the navy half lightens along the same diagonal until the whole mug turns clear."
+        },
+        {
+          "id": "glaze-speckle-spoon-wake",
+          "title": "Glaze Speckle Spoon Wake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "trails", "color"],
+          "controls": ["speckle-count", "trail-length"],
+          "cue": "A spoon tapped on the rim sends a short wake of coloured speckles around the glaze, which fades behind them. The speckles shift from cold blue to warm rose as they travel round the body of the mug."
+        }
+      ]
+    },
+    {
+      "id": "hot-fill-colour-wave",
+      "title": "Hot Fill Colour Wave",
+      "summary": "The colour front that sweeps through a mug glaze when hot tea is poured in, with its rises, pauses and reversals.",
+      "ideas": [
+        {
+          "id": "mug-base-hue-wave",
+          "title": "Mug Base Hue Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fields", "distortion"],
+          "controls": ["wave-speed", "wave-width"],
+          "cue": "Hot tea arrives and the clearing starts at the foot of the mug, where the heat is strongest. A pale wave of clearing rises through the glaze from the base, soft at its edges and sharp at the top."
+        },
+        {
+          "id": "pour-front-clear-line",
+          "title": "Pour Front Clear Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "motion", "masking"],
+          "controls": ["pour-rate", "line-softness"],
+          "cue": "A line of clear glaze climbs the outside of the mug as hot tea rises inside, marking the level of the liquid. The line stops at the rim and the glaze holds its new colour."
+        },
+        {
+          "id": "steep-ramp-colour-climb",
+          "title": "Steep Ramp Colour Climb",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "animation", "procedural"],
+          "controls": ["climb-time", "hold-level"],
+          "cue": "A fresh pour sends the glaze through its colour stops within a few seconds, climbing from blue toward clear. The colour holds at its top stop while the tea stays hot, so the mug reads as warm for as long as the cup lasts."
+        },
+        {
+          "id": "second-pour-restart-pulse",
+          "title": "Second Pour Restart Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["color", "animation", "post"],
+          "controls": ["pulse-count", "pulse-gap"],
+          "cue": "A second splash of hot water starts a fresh pulse of clearing from where the first wave stopped. Each pulse is a little smaller than the one before, until the glaze settles on one colour."
+        },
+        {
+          "id": "tea-spirit-glaze-runner",
+          "title": "Tea Spirit Glaze Runner",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "color", "motion"],
+          "controls": ["spirit-size", "clear-trail"],
+          "cue": "A small spirit made of tea-coloured light rises from the surface and runs its fingers down the inside of the mug. Wherever it passes, the blue glaze turns clear and leaves a path of pale marks on the outside."
+        },
+        {
+          "id": "reverse-wave-ring-cooling",
+          "title": "Reverse Wave Ring Cooling",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "motion", "depth"],
+          "controls": ["return-speed", "ring-width"],
+          "cue": "When the tea starts to cool, the clear wave runs back down toward the base as a narrow ring. The ring pulls the blue back in behind it and stops just above the foot."
+        },
+        {
+          "id": "clear-top-stop-flash",
+          "title": "Clear Top Stop Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "lighting", "post"],
+          "controls": ["flash-strength", "flash-length"],
+          "cue": "When the glaze reaches its clearest stop, a brief flash of light crosses the mug from left to right. The flash fades quickly and leaves the glaze in its clear state."
+        },
+        {
+          "id": "stirred-glaze-ripple-rings",
+          "title": "Stirred Glaze Ripple Rings",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "color", "fields"],
+          "controls": ["ring-spacing", "ripple-decay"],
+          "cue": "Each stir of the spoon sends a ripple of colour outward across the glaze, bending the printed pattern as it passes. The ripples spread wider with each turn and fade out before reaching the handle."
+        }
+      ]
+    },
+    {
+      "id": "cooling-colour-drain",
+      "title": "Cooling Colour Drain",
+      "summary": "How a mug glaze returns to its cool colour as the tea cools, including the holds, dew and the slow tail of the fade.",
+      "ideas": [
+        {
+          "id": "cooling-drain-from-the-rim",
+          "title": "Cooling Drain From the Rim",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "time", "fields"],
+          "controls": ["drain-rate", "floor-tint"],
+          "cue": "As the tea loses heat over several minutes, the glaze drains back toward deep blue. The fade starts at the top rim and sinks down the walls, and the last colour to go stays near the foot."
+        },
+        {
+          "id": "switch-point-hold-band",
+          "title": "Switch Point Hold Band",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["hold-band", "hold-time"],
+          "cue": "The glaze stays clear for a while after the tea falls below its switching temperature, and only snaps back once it is well below that point. A narrow band of pale glaze marks the wait, so the cooling looks stepped rather than smooth."
+        },
+        {
+          "id": "iced-mug-blue-wake",
+          "title": "Iced Mug Blue Wake",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "particles", "motion"],
+          "controls": ["wake-speed", "ice-count"],
+          "cue": "A few ice cubes dropped into the tea send a quick blue wake across the glaze from the rim down. The wake spreads faster than the slow cooling fade and leaves the mug a full blue within a second."
+        },
+        {
+          "id": "dregs-tint-drift",
+          "title": "Dregs Tint Drift",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "color", "fields"],
+          "controls": ["dreg-count", "drift-speed"],
+          "cue": "Tea leaves caught in a thin glaze lift a faint colour tint onto its surface as they sink. The tint drifts in slow loops and fades as the leaves settle at the foot."
+        },
+        {
+          "id": "dew-bloom-on-cooling-glaze",
+          "title": "Dew Bloom on Cooling Glaze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "refraction", "color"],
+          "controls": ["dew-density", "bloom-radius"],
+          "cue": "Condensation beads on a mug that has been standing on a cold table, and the glaze pales under each bead. The pale spots gather into a loose ring of droplets that slowly shrink as the mug warms in the room."
+        },
+        {
+          "id": "cool-down-progress-sweep",
+          "title": "Cool Down Progress Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "animation", "geometry"],
+          "controls": ["sweep-width", "sweep-speed"],
+          "cue": "A thin sweep of colour crosses the glaze like a clock hand and marks how far the mug has cooled. Each pass of the sweep lowers the glaze one step toward blue."
+        },
+        {
+          "id": "glaze-crackle-cool-lines",
+          "title": "Glaze Crackle Cool Lines",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "texture", "color"],
+          "controls": ["crack-depth", "line-darkness"],
+          "cue": "Fine crazing lines in the glaze darken slightly as the mug cools, showing where the surface has tiny cracks. The lines fade back to a pale shade when the mug warms again."
+        },
+        {
+          "id": "midnight-moonlit-glaze-drain",
+          "title": "Midnight Moonlit Glaze Drain",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["moon-strength", "drain-tint"],
+          "cue": "A moonbeam lies on the mug on a cold windowsill and draws the glaze toward a cool silver blue. The silver spreads from the moon-lit side and turns the whole mug the colour of night water."
+        }
+      ]
+    },
+    {
+      "id": "steam-curls-rim",
+      "title": "Steam Curls Over the Rim",
+      "summary": "Steam and vapour lifting off a hot mug, with the glaze light tinting it and the curls that break apart above the rim.",
+      "ideas": [
+        {
+          "id": "rim-steam-curl-loops",
+          "title": "Rim Steam Curl Loops",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "distortion", "lighting"],
+          "controls": ["curl-strength", "steam-density"],
+          "cue": "Pale steam rises from the open top of a hot mug and curls in slow loops before thinning out. Near the rim the steam catches light from the glaze so the curls take on a faint blue tint."
+        },
+        {
+          "id": "steam-tint-from-the-glaze",
+          "title": "Steam Tint From the Glaze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "color"],
+          "controls": ["tint-strength", "glaze-glow"],
+          "cue": "The steam above a warm mug takes on a tint from the glaze, so a rose glaze lights rose steam and a teal glaze lights teal. The tint is strongest at the base of each column and fades as the curl rises."
+        },
+        {
+          "id": "spiral-plume-kitchen-table",
+          "title": "Spiral Plume Kitchen Table",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["plume-height", "spiral-tightness"],
+          "cue": "A single plume of steam rises from the mug and winds into a tight spiral as it climbs past the lamp. The spiral slowly loosens and drifts sideways toward the window."
+        },
+        {
+          "id": "steam-cut-line-above-rim",
+          "title": "Steam Cut Line Above Rim",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "masking", "fields"],
+          "controls": ["cutoff-height", "fade-softness"],
+          "cue": "The steam above the rim stops at a horizontal line when the mug drops past a set warmth level. The steam below the line thins out slowly while the curls above it fall back and disappear."
+        },
+        {
+          "id": "steam-tide-spirit-mug",
+          "title": "Steam Tide Spirit Mug",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "distortion", "animation"],
+          "controls": ["spirit-height", "tide-rhythm"],
+          "cue": "A tall grey spirit made of steam rises from the mug and sways like a tide. Its arms unfurl over the table and fall back again on each breath of warm air."
+        },
+        {
+          "id": "lid-steam-release-puff",
+          "title": "Lid Steam Release Puff",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["puff-volume", "release-speed"],
+          "cue": "Lifting a lid from the mug releases a short puff of steam that rolls out over the rim in one soft burst. The puff catches the lamp and spreads thin before it disappears."
+        },
+        {
+          "id": "window-fog-print-trace",
+          "title": "Window Fog Print Trace",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "masking", "texture"],
+          "controls": ["fog-spread", "trace-fade"],
+          "cue": "Steam from a mug on the sill fogs the window beside it, leaving a faint shape of the mug on the glass. The shape slowly clears from its edges inward as the room warms."
+        },
+        {
+          "id": "steam-wisp-glaze-reflection",
+          "title": "Steam Wisp Glaze Reflection",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "particles", "color"],
+          "controls": ["wisp-count", "reflection-strength"],
+          "cue": "A wisp of steam drifts across the mug and reflects a bright patch of glaze colour as it passes. The reflection stretches and fades along with the wisp."
+        }
+      ]
+    },
+    {
+      "id": "grip-warm-hands",
+      "title": "Grip and Warm Hands",
+      "summary": "What happens to the glaze where hands hold the mug, from warm handprints and cold fingers to gloves and sleeves.",
+      "ideas": [
+        {
+          "id": "warm-handprint-clear-patch",
+          "title": "Warm Handprint Clear Patch",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["color", "masking", "texture"],
+          "controls": ["print-fade", "grip-width"],
+          "cue": "A palm wrapped around the mug warms the glaze under it, and a clear handprint shows where the fingers rest. The print sharpens as the grip tightens and softens when the hand lets go."
+        },
+        {
+          "id": "thumb-slide-warm-trail",
+          "title": "Thumb Slide Warm Trail",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["trails", "color", "masking"],
+          "controls": ["trail-length", "slide-speed"],
+          "cue": "A thumb sliding up the side of the mug leaves a thin clear trail on the glaze behind it. The trail fades over a few seconds and leaves the glaze blue again."
+        },
+        {
+          "id": "cold-fingers-blue-stripe",
+          "title": "Cold Fingers Blue Stripe",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["stripe-count", "blue-depth"],
+          "cue": "Cold fingers lifting the mug leave thin blue stripes where the glaze stays deepest. The stripes stay until a warm hand covers them."
+        },
+        {
+          "id": "sleeve-brush-glaze-fade",
+          "title": "Sleeve Brush Glaze Fade",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["color", "fields", "compositing"],
+          "controls": ["brush-width", "fade-amount"],
+          "cue": "A sleeve brushing across the mug clears a soft stripe where the cloth presses on the glaze. The stripe grows where the sleeve rests and then melts back into the blue."
+        },
+        {
+          "id": "knuckle-ring-warm-mark",
+          "title": "Knuckle Ring Warm Mark",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "color", "sdf"],
+          "controls": ["ring-count", "pulse-rate"],
+          "cue": "A row of tiny rings glows clear on the glaze in the shape of knuckles, each pulsing gently in turn. The rings fade one by one as the glaze cools."
+        },
+        {
+          "id": "glove-dimmed-mug-grip",
+          "title": "Glove Dimmed Mug Grip",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["color", "lighting", "post"],
+          "controls": ["glove-thickness", "dim-level"],
+          "cue": "A gloved hand takes hold of the mug and the glaze under the glove stays deep blue without any warm patch. Once the glove is removed, the warmth of the skin lifts clear marks where the fingers touch."
+        },
+        {
+          "id": "palm-heat-radius",
+          "title": "Palm Heat Radius",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "scattering", "fields"],
+          "controls": ["heat-radius", "warm-level"],
+          "cue": "Warm palm heat spreads outward from a grip across the glaze in a soft round halo. The halo is largest near the middle of the body and fades toward the rim and foot."
+        },
+        {
+          "id": "two-hand-mug-hold",
+          "title": "Two Hand Mug Hold",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "masking", "lighting"],
+          "controls": ["hand-gap", "clear-level"],
+          "cue": "Two hands cupping the mug clear two warm patches on either side of the body, leaving a band of blue between them. The bands grow brighter while the tea stays hot and fade as the hands relax."
+        }
+      ]
+    },
+    {
+      "id": "tea-leaves-infusion",
+      "title": "Tea Leaves and the Infusion",
+      "summary": "The leaves and liquid inside the mug, and how they tint the water and show through the glaze as the tea steeps.",
+      "ideas": [
+        {
+          "id": "leaf-unfurl-under-hot-water",
+          "title": "Leaf Unfurl Under Hot Water",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "animation", "fluids"],
+          "controls": ["unfurl-speed", "leaf-count"],
+          "cue": "Dried tea leaves swell and unfold at the bottom of the mug as hot water covers them. Each leaf opens in a slow curl and drifts toward the surface."
+        },
+        {
+          "id": "infusion-colour-bloom",
+          "title": "Infusion Colour Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "fluids", "scattering"],
+          "controls": ["bloom-density", "colour-depth"],
+          "cue": "A bloom of tea colour spreads from the leaves through the water, turning the liquid from clear to amber. The bloom deepens over a couple of minutes and then holds at its darkest shade."
+        },
+        {
+          "id": "tea-bag-string-swing",
+          "title": "Tea Bag String Swing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "shadows", "geometry"],
+          "controls": ["swing-arc", "string-length"],
+          "cue": "A tea bag string swings over the rim of the mug and throws a moving shadow across the glaze. The swing slows down and the shadow comes to rest at the foot."
+        },
+        {
+          "id": "oolong-bloom-timer-pulse",
+          "title": "Oolong Bloom Timer Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "time", "animation"],
+          "controls": ["pulse-period", "pulse-depth"],
+          "cue": "A pulse of brighter colour moves through the glaze at regular steps to mark the steep time for oolong. Each pulse holds a little longer than the last and then the glaze settles."
+        },
+        {
+          "id": "tannin-stain-ring-rise",
+          "title": "Tannin Stain Ring Rise",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "depth", "texture"],
+          "controls": ["stain-width", "stain-tone"],
+          "cue": "A dark stain of tannin rises in a thin ring on the inner wall as the tea stays in the mug. The ring grows slowly toward the rim and leaves a faint brown tint on the glaze."
+        },
+        {
+          "id": "steep-colour-stops-infuser",
+          "title": "Steep Colour Stops Infuser",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["color", "procedural", "lighting"],
+          "controls": ["stop-count", "stop-spacing"],
+          "cue": "The infuser basket glows through its colour stops as the leaves steep, from pale gold to deep amber. Each new stop lights the glaze behind the basket for a moment."
+        },
+        {
+          "id": "loose-leaf-spiral-current",
+          "title": "Loose Leaf Spiral Current",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "motion"],
+          "controls": ["spiral-speed", "leaf-drift"],
+          "cue": "Loose leaves drift in a slow spiral when the tea is stirred and settle in a curl at the centre. The spiral slows as the water cools and the leaves come to rest in a small pile."
+        },
+        {
+          "id": "leaf-dregs-settling-glow",
+          "title": "Leaf Dregs Settling Glow",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "scattering"],
+          "controls": ["settle-speed", "dreg-glow"],
+          "cue": "Tiny dregs sink through the tea and catch light from the glaze as they fall. The glow dims as each leaf reaches the foot of the mug."
+        }
+      ]
+    },
+    {
+      "id": "kitchen-morning-table",
+      "title": "Kitchen Morning Table",
+      "summary": "Quiet moments around a mug on a kitchen table: morning light through a window, a saucer, a coaster and a shelf of cups.",
+      "ideas": [
+        {
+          "id": "sunrise-window-mug-glow",
+          "title": "Sunrise Window Mug Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "color"],
+          "controls": ["light-angle", "glow-strength"],
+          "cue": "Morning sun falls through a window onto the mug and warms the glaze on the side facing the light. The warm side turns clear in a gradual sweep as the sun climbs over the table."
+        },
+        {
+          "id": "saucer-glaze-reflection-flicker",
+          "title": "Saucer Glaze Reflection Flicker",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "color", "animation"],
+          "controls": ["flicker-rate", "saucer-gloss"],
+          "cue": "A saucer under the mug reflects a blue flicker from the glaze as the tea warms. The reflection shrinks as the mug cools and the saucer returns to its plain surface."
+        },
+        {
+          "id": "coaster-warm-ring-stamp",
+          "title": "Coaster Warm Ring Stamp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "masking", "texture"],
+          "controls": ["ring-diameter", "stamp-strength"],
+          "cue": "A mug set down on a cork coaster leaves a warm ring stamp on the glaze where it touches the cork. The stamp stays clear for a while and then fades back into the blue."
+        },
+        {
+          "id": "milk-swirl-clearing",
+          "title": "Milk Swirl Clearing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "color", "fields"],
+          "controls": ["swirl-speed", "cloud-size"],
+          "cue": "A splash of milk swirls into the tea and clears a cloud of colour in the glaze as it spreads. The cloud thins at the edges and fades away as the milk mixes in."
+        },
+        {
+          "id": "crumb-shadow-morning-table",
+          "title": "Crumb Shadow Morning Table",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "particles"],
+          "controls": ["crumb-count", "shadow-soft"],
+          "cue": "Crumbs and steam shadows drift across the table beside the mug as the morning light moves. The shadow of the mug stays steady while the small shapes slide over it."
+        },
+        {
+          "id": "mug-row-on-shelf",
+          "title": "Mug Row on the Shelf",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["row-length", "shelf-glow"],
+          "cue": "A row of mugs sits on an open shelf, and each glaze holds its own colour depending on how warm it is. The row shifts from deep blue to clear one mug at a time as the kettle is filled."
+        },
+        {
+          "id": "newspaper-glaze-shadow",
+          "title": "Newspaper Glaze Shadow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "texture", "compositing"],
+          "controls": ["shadow-length", "shadow-tone"],
+          "cue": "The shadow of a folded newspaper falls across the mug and dims the glaze in a straight band. The band moves as the paper is turned and the mug's colour returns once the shadow passes."
+        },
+        {
+          "id": "kettle-pour-morning-glow",
+          "title": "Kettle Pour Morning Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "color", "particles"],
+          "controls": ["glow-length", "glow-spark"],
+          "cue": "A kettle pours hot water into the mug and a soft light opens across the glaze like a small sunrise. Tiny sparks of warmth float up from the surface and fade before the light settles."
+        }
+      ]
+    },
+    {
+      "id": "mug-wear-ageing",
+      "title": "Mug Wear and Ageing",
+      "summary": "How a colour-changing glaze wears over years of washing, chips, scratches and heat.",
+      "ideas": [
+        {
+          "id": "dishwasher-faded-ring",
+          "title": "Dishwasher Faded Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture", "depth"],
+          "controls": ["ring-fade", "wash-count"],
+          "cue": "After many hot washes the glaze loses some pigment and a pale ring forms near the rim. The ring stays visible when the mug is cold and deepens slightly with each wash."
+        },
+        {
+          "id": "chip-reveals-base-print",
+          "title": "Chip Reveals Base Print",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "texture", "color"],
+          "controls": ["chip-size", "print-depth"],
+          "cue": "A chip in the glaze breaks through to a printed base layer and shows a small clear mark where the pigment was. The mark stays bright when the mug is warm and dulls to grey when it is cold."
+        },
+        {
+          "id": "scratch-memory-pattern",
+          "title": "Scratch Memory Pattern",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["texture", "displacement", "color"],
+          "controls": ["scratch-depth", "memory-pulse"],
+          "cue": "Old scratches on the glaze hold a faint pattern that glows slightly when hot tea is poured in. The pattern pulses once and then sinks back into the surface."
+        },
+        {
+          "id": "tea-stain-tint-years",
+          "title": "Tea Stain Tint Years",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "depth", "texture"],
+          "controls": ["stain-depth", "tint-shade"],
+          "cue": "Years of tea stain the inside of a mug and turn the glaze a slightly warmer shade. The stain shows up in the colour change, so an old mug clears to a brownish tone rather than white."
+        },
+        {
+          "id": "glaze-fatigue-slow-fade",
+          "title": "Glaze Fatigue Slow Fade",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "time", "animation"],
+          "controls": ["fatigue-rate", "fade-floor"],
+          "cue": "Over many cycles the glaze takes longer to clear and its colour change grows weaker. Each cycle lowers the peak of the colour shift until the mug only reaches a pale blue."
+        },
+        {
+          "id": "overnight-reset-cycle",
+          "title": "Overnight Reset Cycle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "time", "lighting"],
+          "controls": ["reset-speed", "night-tint"],
+          "cue": "Overnight in a cold cupboard, the glaze slowly returns to full colour from its clear state. The reset runs in a long even sweep that ends with the mug ready for its next cup."
+        },
+        {
+          "id": "cracked-glaze-pigment-leak",
+          "title": "Cracked Glaze Pigment Leak",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "color", "displacement"],
+          "controls": ["leak-spread", "crack-count"],
+          "cue": "A deep crack in the glaze lets a thin line of pigment seep out and spread across the mug in a slow pool. The pool dries into a rough mark that stays after the tea is gone."
+        },
+        {
+          "id": "first-use-pristine-glaze",
+          "title": "First Use Pristine Glaze",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "lighting", "post"],
+          "controls": ["first-flash", "glaze-shine"],
+          "cue": "A new mug shows its glaze at full colour with a bright shine on the surface. The first hot pour brings a clean clearing wave that leaves the glaze looking freshly made."
+        }
+      ]
+    }
+  ]
+}

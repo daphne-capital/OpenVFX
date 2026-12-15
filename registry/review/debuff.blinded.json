@@ -1,0 +1,15 @@
+{
+  "id": "debuff.blinded",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/blinded.ts": "1302fdabf3c6b98b7ce67a58a956471bab499cec748792ee7220bc11e82b9972",
+    "shapes/blind-band.ts": "945d48df9068487e3fca60aa3821d9a692075126a3314cf26f0107b9074b977b"
+  },
+  "sheet": "21e163706e639130457a726f424da6e05de19216c1f8c74f6ae9fc46851c0a80",
+  "at": "2026-12-14T14:33:16.533Z",
+  "history": []
+}

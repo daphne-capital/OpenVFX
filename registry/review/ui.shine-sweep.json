@@ -1,0 +1,15 @@
+{
+  "id": "ui.shine-sweep",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/shine-sweep.ts": "345d2d19e87967495f56044ea631c03873f2d9a49deaa66b721b08d6b97d17b8",
+    "shapes/shine-sweep.ts": "bc334f977421e2ab1594b7400a49af609194edf3762ba38f2424609fc9aecfd2"
+  },
+  "sheet": "1709b2063657c0ef0d5eba7b1e217d0b98bda18c9a8989161c2eb293042c49c8",
+  "at": "2026-12-14T21:38:00.354Z",
+  "history": []
+}

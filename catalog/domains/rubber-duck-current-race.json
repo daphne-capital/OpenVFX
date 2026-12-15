@@ -1,0 +1,703 @@
+{
+  "id": "rubber-duck-current-race",
+  "title": "Rubber Duck Current Race",
+  "summary": "A fleet of yellow plastic ducks racing down a winding toy channel, shaped by spinning eddies, a finish gate and the crowd on the bank.",
+  "families": [
+    {
+      "id": "channel-course",
+      "title": "Channel Course",
+      "summary": "The winding water lane the ducks must follow, with its weirs, banks, bends and shifting flow.",
+      "ideas": [
+        {
+          "id": "brass-weir-lane-drop",
+          "title": "Brass Weir Lane Drop",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "ribbons", "distortion"],
+          "controls": ["weir-height", "lane-width", "flow-speed"],
+          "cue": "A thin sheet of water spills over a brass-coloured weir at the top of a toy channel. Below the lip the flow splits into two lanes that curl back together and carry the ducks onward."
+        },
+        {
+          "id": "pebble-bend-current-stripe",
+          "title": "Pebble Bend Current Stripe",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "color", "trails"],
+          "controls": ["stripe-count", "bend-tightness", "stripe-fade"],
+          "cue": "Faint darker stripes show the fast water on the outside of a pebbled bend in a plastic channel. The stripes lean further toward the bank as the bend tightens, then thin out where the flow slows."
+        },
+        {
+          "id": "sluice-chute-foam-ribbon",
+          "title": "Sluice Chute Foam Ribbon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "ribbons"],
+          "controls": ["foam-density", "chute-drop", "ribbon-tail"],
+          "cue": "A tilted sluice chute pours water into the course and throws a white foam ribbon behind it. The ribbon thickens when a duck passes over it and breaks into small bubbles at its tail."
+        },
+        {
+          "id": "concrete-bank-splash-back",
+          "title": "Concrete Bank Splash Back",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement", "particles"],
+          "controls": ["splash-height", "bank-slope", "drop-count"],
+          "cue": "A duck clips the concrete bank of the course and water jumps back in a fan of spray. The spray falls in a ring and the ripples run back toward the middle of the lane."
+        },
+        {
+          "id": "culvert-tunnel-gloom-dive",
+          "title": "Culvert Tunnel Gloom Dive",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "fluids"],
+          "controls": ["tunnel-length", "gloom-depth", "exit-glare"],
+          "cue": "The course dives into a dark culvert and the ducks vanish into a black tunnel with a faint blue glow at its far mouth. Their wakes keep glowing inside the tunnel and fade as the ducks emerge into daylight."
+        },
+        {
+          "id": "hinge-lock-gate-pool-surge",
+          "title": "Hinge Lock Gate Pool Surge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "geometry", "time"],
+          "controls": ["gate-rise", "pool-depth", "gush-time"],
+          "cue": "A hinged lock gate at the end of a pen slowly rises and water pours through the gap beneath it into the lower pool. The rush sends a surge down the lane that lifts every floating hull and then settles."
+        },
+        {
+          "id": "mossy-ditch-overflow-curl",
+          "title": "Mossy Ditch Overflow Curl",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "noise", "color"],
+          "controls": ["overflow-rate", "moss-tint", "curl-tightness"],
+          "cue": "A bright plastic course overflows at one corner and a sheet of water slides off the edge onto a grassy verge. The water curls over the grass in green-tinged sheets that spread out and then sink into the turf."
+        },
+        {
+          "id": "garden-hose-inlet-pulse",
+          "title": "Garden Hose Inlet Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "animation", "depth"],
+          "controls": ["inlet-pulse", "hose-width", "surge-period"],
+          "cue": "A garden hose feeds the course and pushes water in pulses from the upstream end. Each pulse makes a rising wave that rolls down the lane and lifts the floating ducks in turn."
+        }
+      ]
+    },
+    {
+      "id": "duck-hulls",
+      "title": "Duck Hulls",
+      "summary": "The ducks themselves as small plastic hulls that bob, tilt, squeak and jostle on the water.",
+      "ideas": [
+        {
+          "id": "yellow-plastic-hull-bob",
+          "title": "Yellow Plastic Hull Bob",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "fluids", "motion"],
+          "controls": ["bob-depth", "bob-period", "hull-tilt"],
+          "cue": "A small yellow hull rides up and down on the swell of the channel, its beak tipping forward at each dip. The bobbing slows as the water stills and stops with a small shiver when the hull touches the bank."
+        },
+        {
+          "id": "orange-beak-lean-tilt",
+          "title": "Orange Beak Lean Tilt",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "texture", "lighting"],
+          "controls": ["lean-angle", "beak-glint", "return-speed"],
+          "cue": "A duck leans sharply onto one side when a cross wave hits its hull, and the orange beak catches a quick glint of light. Once the wave passes the duck rights itself slowly, with a small wobble at the top."
+        },
+        {
+          "id": "googly-eye-wobble-lag",
+          "title": "Googly Eye Wobble Lag",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["depth", "animation", "motion"],
+          "controls": ["wobble-rate", "eye-size", "lid-flutter"],
+          "cue": "Two painted eyes on a duck's head swing loosely with every bump of the water and lag a moment behind the body. Their wobble settles as the hull steadies, and a faint splash of light flicks off each eye."
+        },
+        {
+          "id": "squeak-chamber-tail-puff",
+          "title": "Squeak Chamber Tail Puff",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["puff-volume", "chamber-size", "puff-speed"],
+          "cue": "A squeezed duck pushes a small puff of air out of the hole in its tail, and a bubble ring rises to the surface. The ring wobbles, widens and pops, leaving a faint circle of ripples behind it."
+        },
+        {
+          "id": "lead-keel-counterweight-swing",
+          "title": "Lead Keel Counterweight Swing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "shadows", "motion"],
+          "controls": ["keel-weight", "tilt-limit", "settle-time"],
+          "cue": "A lead-weighted keel under a duck's hull shows through the clear plastic as a grey shadow. When the duck is nudged, the keel swings it upright again in a single steady arc."
+        },
+        {
+          "id": "painted-feather-stripe-trim",
+          "title": "Painted Feather Stripe Trim",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "texture", "masking"],
+          "controls": ["stripe-count", "paint-wear", "shine-band"],
+          "cue": "Thin painted stripes on the back of a duck catch the light as it turns in the current. Where the paint is worn, the stripes fade into the pale plastic underneath as the duck moves past."
+        },
+        {
+          "id": "twin-hull-nudge-collision",
+          "title": "Twin Hull Nudge Collision",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["nudge-force", "spray-count", "recoil-speed"],
+          "cue": "Two ducks bump sideways and rock apart in opposite directions, throwing a short spray of droplets between them. Each hull recoils and then drifts back toward the middle of the lane."
+        },
+        {
+          "id": "floating-hull-shadow-sway",
+          "title": "Floating Hull Shadow Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["shadow-length", "sun-angle", "shadow-sway"],
+          "cue": "The shadow of a floating duck lies on the bottom of the clear channel and stretches as the sun drops lower. The shadow sways with each bob and shortens again when the light moves overhead."
+        }
+      ]
+    },
+    {
+      "id": "finish-gate",
+      "title": "Finish Gate",
+      "summary": "The finish line, its buoy bar and judges, and the small moment when a winner is called.",
+      "ideas": [
+        {
+          "id": "finish-gate-buoy-bar-lift",
+          "title": "Finish Gate Buoy Bar Lift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "motion"],
+          "controls": ["bar-height", "bar-glow", "lift-speed"],
+          "cue": "A striped buoy bar spans the channel at the finish line and lifts as the first hull reaches it. The bar's striped edge flashes white as it rises and then sinks back to the water."
+        },
+        {
+          "id": "photo-finish-ruler-sweep",
+          "title": "Photo Finish Ruler Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "trails", "time"],
+          "controls": ["sweep-width", "line-glow", "frame-rate"],
+          "cue": "A thin vertical line sweeps across the frame at the finish gate and leaves a bright thread of light behind each duck. The threads stack into a striped picture that shows which duck crossed first."
+        },
+        {
+          "id": "judge-lamp-crossing-flash",
+          "title": "Judge Lamp Crossing Flash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "time"],
+          "controls": ["flash-count", "lamp-intensity", "flash-decay"],
+          "cue": "A judge's lamp on a post at the finish gate blinks once when a duck's beak crosses the line. The flash lights the water and the duck's hull for an instant before the lamp goes dark."
+        },
+        {
+          "id": "tally-board-peg-drop",
+          "title": "Tally Board Peg Drop",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["typography", "motion", "data"],
+          "controls": ["peg-drop-speed", "board-size", "peg-count"],
+          "cue": "A small scoreboard drops a numbered peg into the next slot whenever a duck crosses the finish gate. The peg clicks into place with a light shake and holds its colour until the race is reset."
+        },
+        {
+          "id": "gate-bell-winner-ring",
+          "title": "Gate Bell Winner Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "ribbons", "lighting"],
+          "controls": ["chime-pitch", "ring-count", "ring-spread"],
+          "cue": "A bell on the finish gate rings a short bright note as the winning hull passes beneath it. Rings of pale light fan out over the water from the gate, growing and fading one after another."
+        },
+        {
+          "id": "stopwatch-sweep-hand-snap",
+          "title": "Stopwatch Sweep Hand Snap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "typography", "time"],
+          "controls": ["hand-speed", "face-glare", "stop-snap"],
+          "cue": "A stopwatch face on a pedestal shows its sweep hand racing around the dial as the ducks set off. At the finish the hand snaps still and the numbers blink a few times before holding."
+        },
+        {
+          "id": "finish-tape-snap-break",
+          "title": "Finish Tape Snap Break",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "fracture", "motion"],
+          "controls": ["tape-width", "snap-tension", "tail-flutter"],
+          "cue": "A paper tape stretched across the finish line tightens as the leading duck approaches and snaps in two. The loose ends curl up and drift down onto the water beside the hull."
+        },
+        {
+          "id": "winners-podium-drip-reveal",
+          "title": "Winners Podium Drip Reveal",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "fluids"],
+          "controls": ["drip-count", "podium-height", "glint-amount"],
+          "cue": "Three small podium steps rise out of the water beside the finish gate, each one dripping with bright beads of water. The beads run down the risers and pool at the foot of the steps."
+        }
+      ]
+    },
+    {
+      "id": "spinning-eddies",
+      "title": "Spinning Eddies",
+      "summary": "The eddies, whirls and backwash pockets that spin hulls off course and hold them in place.",
+      "ideas": [
+        {
+          "id": "plug-hole-whirlpool-drain",
+          "title": "Plug Hole Whirlpool Drain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "distortion", "motion"],
+          "controls": ["spin-rate", "drain-radius", "pull-strength"],
+          "cue": "A plug hole in the bottom of a toy course makes a slow spiral that drags the water toward it. Floating hulls caught at the edge turn in tight circles before they slide toward the centre."
+        },
+        {
+          "id": "tin-pail-eddy-snare",
+          "title": "Tin Pail Eddy Snare",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "ribbons", "color"],
+          "controls": ["trap-spin", "eddy-radius", "colour-band"],
+          "cue": "A tin pail sunk in a corner of the course throws off a stationary eddy that pulls a hull into a tight circle. The eddy's swirl leaves faint ribbons of light on the surface that follow the duck round and round."
+        },
+        {
+          "id": "paddle-wheel-spoke-star",
+          "title": "Paddle Wheel Spoke Star",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "geometry", "motion"],
+          "controls": ["spoke-count", "spin-speed", "spoke-length"],
+          "cue": "Water pushed by a turning paddle wheel forms a star of bright spokes that revolve across the lane. A duck sliding over one spoke gets a sharp kick sideways before the spoke rotates away."
+        },
+        {
+          "id": "air-stone-bubble-curtain-ring",
+          "title": "Air Stone Bubble Curtain Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["bubble-density", "curtain-width", "bubble-rise"],
+          "cue": "An air stone in the bottom of the course releases a curtain of tiny bubbles that rises in a loose ring around one corner. The ring is lit from below and shimmers as the bubbles break at the surface."
+        },
+        {
+          "id": "vortex-ring-puff-donut",
+          "title": "Vortex Ring Puff Donut",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "geometry", "depth"],
+          "controls": ["ring-diameter", "ring-speed", "ring-fade"],
+          "cue": "A vortex ring shot from a hidden nozzle travels down the lane as a glowing donut of water. It crosses a duck's hull, flattens and tears apart into a few lazy ripples."
+        },
+        {
+          "id": "backwash-pocket-upstream-band",
+          "title": "Backwash Pocket Upstream Band",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "trails", "color"],
+          "controls": ["backwash-speed", "pocket-size", "reverse-tint"],
+          "cue": "A pocket behind a rock turns the current backward, so a short band of water flows upstream against the race. The band is tinted a different colour from the main flow and fades when the duck pulls clear."
+        },
+        {
+          "id": "foam-scum-collar-drift",
+          "title": "Foam Scum Collar Drift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "texture"],
+          "controls": ["scum-thickness", "collar-width", "drift-rate"],
+          "cue": "A dirty-looking collar of pale foam gathers on the inside of a bend where the water slows. The collar thickens over time and drifts slowly toward the edge of the course, leaving clean water behind it."
+        },
+        {
+          "id": "loose-feather-eddy-bind",
+          "title": "Loose Feather Eddy Bind",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["feather-count", "bind-strength", "glow-tail"],
+          "cue": "A loose duck feather caught in an eddy wraps itself around a hull and spins with it, leaving a glowing tail. The feather slips free when the eddy weakens and drifts away across the surface."
+        }
+      ]
+    },
+    {
+      "id": "race-day-crowd",
+      "title": "Race Day Crowd",
+      "summary": "The bunting, stalls, spectators and picnic clutter along the bank on race day.",
+      "ideas": [
+        {
+          "id": "paper-bunting-triangle-flip",
+          "title": "Paper Bunting Triangle Flip",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting", "motion"],
+          "controls": ["flag-count", "breeze-speed", "flag-sway"],
+          "cue": "A line of paper bunting strung across the course flaps in a light breeze, each triangle flipping its colour as it turns. The flags slow and droop when the wind drops and then lift again with the next gust."
+        },
+        {
+          "id": "lemonade-stall-ice-chip-scatter",
+          "title": "Lemonade Stall Ice Chip Scatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "color", "motion"],
+          "controls": ["chip-count", "ice-glint", "scatter-radius"],
+          "cue": "A cup of lemonade is tipped over on the grass beside the course and a spray of ice chips skitters across the turf. Each chip glints in the sun and melts to a dark spot within a few seconds."
+        },
+        {
+          "id": "spectator-bank-cheer-wave",
+          "title": "Spectator Bank Cheer Wave",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["animation", "lighting", "time"],
+          "controls": ["wave-speed", "crowd-size", "cheer-glow"],
+          "cue": "A line of spectators on the bank stands up in turn when a duck pulls ahead, and a bright ripple of motion runs along the row. Each figure sits back down after its moment, leaving the row briefly brighter than the rest."
+        },
+        {
+          "id": "camera-flash-gate-whiteout",
+          "title": "Camera Flash Gate Whiteout",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "post", "time"],
+          "controls": ["flash-power", "pop-count", "flash-tint"],
+          "cue": "A camera on the bank fires a flash as a hull crosses the gate and the frame whitens for an instant. The flash leaves a dark afterimage on the water that fades within half a second."
+        },
+        {
+          "id": "melting-cone-drip-reflection",
+          "title": "Melting Cone Drip Reflection",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "reflection"],
+          "controls": ["drip-rate", "cone-tint", "reflection-strength"],
+          "cue": "A melting ice cream cone rests on a picnic table beside the course and a single drip runs down the waffle. The drip falls into the water as a small splash and its light reflection breaks into rings."
+        },
+        {
+          "id": "stall-balloon-bunch-sway",
+          "title": "Stall Balloon Bunch Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "reflection", "ribbons"],
+          "controls": ["balloon-count", "string-length", "sway-amplitude"],
+          "cue": "A bunch of balloons tied to a stall post bobs and swings in the breeze, their strings trailing down the post. Each balloon catches a small highlight as it turns, and the bunch settles when the wind dies down."
+        },
+        {
+          "id": "striped-awning-shade-flutter",
+          "title": "Striped Awning Shade Flutter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation", "masking"],
+          "controls": ["awning-width", "flutter-rate", "shade-edge"],
+          "cue": "The striped awning over a duck-stall counter flutters at its edges and throws shifting bands of shade across the table. The shade edges move slowly over the counter as the awning sways."
+        },
+        {
+          "id": "crisp-packet-bank-skitter",
+          "title": "Crisp Packet Bank Skitter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["wrapper-count", "skitter-speed", "wind-gust"],
+          "cue": "A crisp packet blows across the grass beside the course and skitters over the bank toward the water. It flips over several times and then sinks as it touches the surface."
+        }
+      ]
+    },
+    {
+      "id": "workshop-pit",
+      "title": "Workshop Pit",
+      "summary": "The bench where ducks are painted, patched, trimmed and tuned between heats.",
+      "ideas": [
+        {
+          "id": "paint-pot-yellow-dab",
+          "title": "Paint Pot Yellow Dab",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "texture", "particles"],
+          "controls": ["dab-size", "paint-tint", "dab-count"],
+          "cue": "A brush dabs yellow paint onto a plastic hull and leaves a blot that spreads thinly at its edges. The blot slowly sets from wet gloss to a matte finish as the light changes."
+        },
+        {
+          "id": "squeak-valve-tuning-nut",
+          "title": "Squeak Valve Tuning Nut",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "geometry", "motion"],
+          "controls": ["tuning-turn", "valve-size", "squeak-pitch"],
+          "cue": "A tiny brass valve in a duck's tail is turned a fraction with a screwdriver, and a small ring of light rotates along its edge. The ring stops at the setting and the valve stays lit for a moment."
+        },
+        {
+          "id": "clear-glue-seam-glint",
+          "title": "Clear Glue Seam Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "depth", "texture"],
+          "controls": ["seam-length", "glint-strength", "cure-speed"],
+          "cue": "A bead of clear glue is pressed along a seam of a plastic hull and catches a thin line of light. As the glue dries, the glint dulls to a clear, slightly milky seam."
+        },
+        {
+          "id": "plastic-shaving-curl-heap",
+          "title": "Plastic Shaving Curl Heap",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "geometry", "texture"],
+          "controls": ["curl-count", "heap-height", "curl-tint"],
+          "cue": "Thin curls of plastic shaving fall from a bench-mounted file and pile into a pale heap on a scrap of cloth. The curls catch light along their edges, and the heap grows slowly with each pass of the file."
+        },
+        {
+          "id": "heat-gun-hull-blush",
+          "title": "Heat Gun Hull Blush",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fields", "lighting"],
+          "controls": ["heat-spread", "blush-tint", "cool-speed"],
+          "cue": "A heat gun passed over a plastic hull leaves a warm blush that spreads outward from the path of the nozzle. The blush cools back to the original colour in a patch that fades from the centre outward."
+        },
+        {
+          "id": "open-mould-shell-fill",
+          "title": "Open Mould Shell Fill",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "lighting", "depth"],
+          "controls": ["fill-rate", "cavity-depth", "shell-glow"],
+          "cue": "Hot yellow plastic is poured into an open mould and the surface shimmers as the liquid spreads into every corner. The shimmer settles as the plastic hardens and the mould's seam lines show faintly on the shell."
+        },
+        {
+          "id": "tin-snips-trim-flash-burr",
+          "title": "Tin Snips Trim Flash Burr",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "lighting"],
+          "controls": ["cut-speed", "flash-count", "spark-glow"],
+          "cue": "A pair of snips cuts a thin burr of extra plastic from the edge of a hull and the cut leaves a sharp bright line. The trimmed flash drops onto the bench and bounces once with a small puff of dust."
+        },
+        {
+          "id": "repair-patch-peel-reveal",
+          "title": "Repair Patch Peel Reveal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "depth", "color"],
+          "controls": ["peel-speed", "patch-tint", "edge-sheen"],
+          "cue": "A sticky repair patch is peeled from a small hole in a hull and the patch lifts with a soft curl of its edges. Beneath it the hole shows as a clean pale ring that gradually blends into the surrounding colour."
+        }
+      ]
+    },
+    {
+      "id": "starting-line",
+      "title": "Starting Line",
+      "summary": "The tense moments before the off: lanes lined up, lights counting down and the start called.",
+      "ideas": [
+        {
+          "id": "starter-pistol-puff-drift",
+          "title": "Starter Pistol Puff Drift",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "fluids"],
+          "controls": ["puff-size", "puff-drift", "smoke-tint"],
+          "cue": "A starter pistol fires into the air above the lane and a white puff of smoke expands over the water. The smoke drifts slowly down the course and thins into a faint haze before it reaches the first bend."
+        },
+        {
+          "id": "slack-pennant-cable-hum",
+          "title": "Slack Pennant Cable Hum",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["rope-sag", "hum-rate", "rope-glow"],
+          "cue": "Rope lines strung across the water between the lanes sag and then tighten as the ducks are lined up for the start. A faint shimmer of light runs along each rope as it hums in the breeze."
+        },
+        {
+          "id": "starting-cradle-release-drop",
+          "title": "Starting Cradle Release Drop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "geometry", "shadows"],
+          "controls": ["drop-height", "release-speed", "cradle-tilt"],
+          "cue": "A small cradle holding a yellow hull tips open at the start and the duck drops into the water in a single splash. The cradle's shadow swings away across the course as it returns to level."
+        },
+        {
+          "id": "three-bulb-countdown-column",
+          "title": "Three Bulb Countdown Column",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "typography", "time"],
+          "controls": ["light-count", "count-gap", "bulb-glow"],
+          "cue": "Three round bulbs on a stand light up one after another above the lanes, red, then amber, then green. Each bulb glows brighter for a beat and then holds steady until the green light sets the race going."
+        },
+        {
+          "id": "lane-number-tile-flip",
+          "title": "Lane Number Tile Flip",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "motion", "depth"],
+          "controls": ["flip-speed", "tile-size", "number-glow"],
+          "cue": "A lane number on a small tile flips over with a quick snap to show its position in the field. The tile's edge lights for a moment and the number holds steady as the duck lines up behind it."
+        },
+        {
+          "id": "held-breath-still-basin",
+          "title": "Held Breath Still Basin",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "noise", "audio"],
+          "controls": ["calm-depth", "hush-length", "surface-shimmer"],
+          "cue": "The whole course goes still for a moment before the start, with every ripple smoothed out and the water taking a mirror shine. A gentle shimmer creeps back across the surface as the start is called."
+        },
+        {
+          "id": "diagonal-stagger-start-line",
+          "title": "Diagonal Stagger Start Line",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "depth", "masking"],
+          "controls": ["stagger-step", "line-length", "lane-count"],
+          "cue": "The start line stands at a diagonal across the course so each lane begins a little further back than the one before. A thin white marker runs along the line and stays visible as the ducks move off."
+        },
+        {
+          "id": "wet-start-ramp-shine",
+          "title": "Wet Start Ramp Shine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting", "fluids"],
+          "controls": ["ramp-tilt", "shine-strength", "wet-spread"],
+          "cue": "A wet ramp at the start of the course shines in the light as the first duck slides down its slope. The wet mark follows each hull to the water and fades over the next few seconds."
+        }
+      ]
+    },
+    {
+      "id": "quiet-after-the-race",
+      "title": "Quiet After the Race",
+      "summary": "Dusk, lanterns and an empty course once the crowd has gone and the ducks are put away.",
+      "ideas": [
+        {
+          "id": "paper-lantern-dusk-lane-glow",
+          "title": "Paper Lantern Dusk Lane Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "depth"],
+          "controls": ["lantern-count", "dusk-tint", "glow-reach"],
+          "cue": "Small paper lanterns hung along the edge of the course light up as the sun sets. Their glow lies on the still water in long lines that shake gently whenever a breath of wind crosses the lane."
+        },
+        {
+          "id": "towel-line-duck-drip-dry",
+          "title": "Towel Line Duck Drip Dry",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "shadows"],
+          "controls": ["drip-rate", "line-sway", "dry-tint"],
+          "cue": "Ducks lie in a row on a dry towel after the race, shedding drops of water one at a time. Each drop darkens the towel for a moment and then dries away, and the lit patches move as the sun shifts."
+        },
+        {
+          "id": "still-basin-sunset-mirror",
+          "title": "Still Basin Sunset Mirror",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "color", "fluids"],
+          "controls": ["mirror-sharpness", "sunset-tint", "ripple-calm"],
+          "cue": "The empty course lies flat in the evening and mirrors the orange sky in a clean sheet of colour. A single ripple from a late bird crosses the mirror and the reflection breaks into a wobbling strip of light."
+        },
+        {
+          "id": "scoreboard-lamp-afterglow-dim",
+          "title": "Scoreboard Lamp Afterglow Dim",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "typography", "time"],
+          "controls": ["dim-speed", "lamp-count", "afterglow"],
+          "cue": "The scoreboard lamps dim one by one as the race ends, and each lamp leaves a short afterglow on the board. The last lamp stays lit longest before it finally goes out."
+        },
+        {
+          "id": "dock-edge-drip-ring",
+          "title": "Dock Edge Drip Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "animation", "depth"],
+          "controls": ["drip-rate", "ring-spread", "dock-gloss"],
+          "cue": "Water drips slowly from the edge of a wooden dock, and each drop makes a small ring that spreads over the still surface. The rings cross each other and fade before the next drop lands."
+        },
+        {
+          "id": "sleeping-hull-moonlit-sheen",
+          "title": "Sleeping Hull Moonlit Sheen",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "depth"],
+          "controls": ["moon-glow", "sheen-width", "sleep-tilt"],
+          "cue": "A yellow hull rests tilted on the edge of the course in the moonlight, its paint giving a soft sheen along the top. The sheen stays still until a cloud covers the moon and dims it slowly."
+        },
+        {
+          "id": "moth-ring-above-empty-course",
+          "title": "Moth Ring Above Empty Course",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["moth-count", "circle-radius", "lamp-pull"],
+          "cue": "Moths circle a lamp post above the empty course in a loose ring. Each moth flashes faintly as it passes through the lamp's glare, and the ring widens or tightens with the flow of the air."
+        },
+        {
+          "id": "crate-lid-duck-close",
+          "title": "Crate Lid Duck Close",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows", "geometry"],
+          "controls": ["lid-speed", "crate-size", "gap-light"],
+          "cue": "A wooden crate lid is lowered over the rubber ducks and the gap of light between them narrows to a thin line. The line vanishes with a soft click of shadow and the crate lies dark on the dock."
+        }
+      ]
+    }
+  ]
+}

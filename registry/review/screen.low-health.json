@@ -1,0 +1,15 @@
+{
+  "id": "screen.low-health",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/low-health.ts": "adf827d0706f4a366220feff7a109aca960c1635e4ad5480aea0f317193d158c",
+    "shapes/low-health.ts": "78a6cc509a4468c3329096ff29e015396c59317a66eeb063c0e4356cbe4f2a61"
+  },
+  "sheet": "1903ac1bdd1ca0b0ab065223a985922acde87b834784912bfbb7312f972df4f8",
+  "at": "2026-12-14T09:46:28.035Z",
+  "history": []
+}

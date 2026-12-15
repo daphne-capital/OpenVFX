@@ -1,0 +1,703 @@
+{
+  "id": "inversion-cloud-sea-peaks",
+  "title": "Inversion Cloud Sea",
+  "summary": "Cold polar valleys under a flat lid of ice fog, with nunatak peaks poking through, low sun gilding the top and blue shadow pooling beneath, plus frost, sundogs and the long polar night.",
+  "families": [
+    {
+      "id": "frost-lid-inversion",
+      "title": "Frost Lid Inversion",
+      "summary": "The still, cold air of a temperature inversion that traps a flat sheet of ice fog over the valley floor.",
+      "ideas": [
+        {
+          "id": "inversion-lid-pressing-down",
+          "title": "Inversion Lid Pressing Down",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "fields", "depth"],
+          "controls": ["lid-height", "lid-density", "sink-speed"],
+          "cue": "A flat grey ceiling of ice fog settles over a polar valley as the ground cools after midnight. Over the next hour it sinks lower, pressing the tops of the slopes up into a thin strip of clear air."
+        },
+        {
+          "id": "ice-fog-sheet-shelf",
+          "title": "Ice Fog Sheet Shelf",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["fog-density", "shelf-edge-softness", "drift-speed"],
+          "cue": "A pale sheet of ice fog lies on a frozen lake like a shelf of white glass, its edge sharp against the clear air above. A slow current pushes it along the shore, and the edge thins and curls where it meets a snowbank."
+        },
+        {
+          "id": "valley-frost-basin-fill",
+          "title": "Valley Frost Basin Fill",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "depth", "masking"],
+          "controls": ["fill-level", "basin-tilt", "fill-speed"],
+          "cue": "A basin between two ridges fills with cold white air while the land around it stays clear. As the level climbs over a low saddle, the fog spills through in a slow white stream that stops once the basin is full."
+        },
+        {
+          "id": "lid-breathing-hole-over-fjord",
+          "title": "Lid Breathing Hole over Fjord",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "fields", "lighting"],
+          "controls": ["hole-size", "hole-wander", "light-shaft-width"],
+          "cue": "A small window opens in the fog lid above a dark fjord when a gust catches the surface. Through the window a bright patch of sky shows, and the hole wanders across the water until the fog seals it shut."
+        },
+        {
+          "id": "warm-ribbon-above-frost-lid",
+          "title": "Warm Ribbon above Frost Lid",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "depth", "lighting"],
+          "controls": ["ribbon-warmth", "ribbon-thickness", "lid-top-height"],
+          "cue": "A thin band of slightly warmer air rests on top of the frozen lid and shows as a soft gold stripe across the sky. The stripe thickens and thins as the ground keeps losing heat beneath it."
+        },
+        {
+          "id": "lid-crack-line-at-dawn",
+          "title": "Lid Crack Line at Dawn",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "fluids", "lighting"],
+          "controls": ["crack-count", "crack-speed", "crack-glow"],
+          "cue": "A thin dark crack runs across the fog lid as the first sun touches the top of the valley. The crack widens and light pours down the gap in a pale shaft, then the edges of the fog close back over it."
+        },
+        {
+          "id": "icebound-lake-mirror-lid",
+          "title": "Icebound Lake Mirror Lid",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "fields", "color"],
+          "controls": ["mirror-sharpness", "lid-tint", "reflection-fade"],
+          "cue": "Over a frozen lake the fog lid lies low and smooth, and the far peaks show upside down in its underside. The reflection sharpens as the air stills, then softens to haze when the first breeze runs across the ice."
+        },
+        {
+          "id": "tundra-edge-fog-lid-rim",
+          "title": "Tundra Edge Fog Lid Rim",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["motion", "fluids", "lighting"],
+          "controls": ["rim-thickness", "slide-speed", "glint-strength"],
+          "cue": "A silver rim of fog runs along the edge of a tundra plateau like the lip of an overturned bowl. It catches a low sun and glints, then slides down the far slope into the valley, and a fresh rim forms at the top to repeat the slide."
+        }
+      ]
+    },
+    {
+      "id": "nunatak-islands",
+      "title": "Nunatak Islands",
+      "summary": "Bare rock summits standing up through the ice fog like islands, with wind, ice and meltwater working on their faces.",
+      "ideas": [
+        {
+          "id": "nunatak-island-tip",
+          "title": "Nunatak Island Tip",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "texture"],
+          "controls": ["tip-height", "rock-warmth", "snow-cap-depth"],
+          "cue": "Black rock on a polar nunatak breaks out of the fog lid, its crown glowing ember red where the sun catches the bare ridge. The ice-smothered flanks below stay pale and hidden in the white."
+        },
+        {
+          "id": "nunatak-wind-scour-plume",
+          "title": "Nunatak Wind Scour Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "fluids"],
+          "controls": ["plume-length", "scour-rate", "snow-speed"],
+          "cue": "Wind sweeps across the top of a bare nunatak and lifts a long plume of snow off its leeward ridge. The plume streams sideways over the fog and thins to nothing as it crosses the lid."
+        },
+        {
+          "id": "spire-glaze-on-polar-crag",
+          "title": "Spire Glaze on Polar Crag",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "reflection"],
+          "controls": ["glaze-sheen", "crag-tint", "ice-gain"],
+          "cue": "A tall crag above the fog takes on a glassy skin of new ice that catches the low sun in a row of tiny flashes. The skin brightens across the rock face and dulls again as the sun slides toward the horizon."
+        },
+        {
+          "id": "nunatak-shadow-tail-on-lid",
+          "title": "Nunatak Shadow Tail on Lid",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth", "masking"],
+          "controls": ["tail-length", "tail-softness", "sun-angle"],
+          "cue": "The shadow of a rock island falls across the fog lid and stretches into a long dark tail. The tail sharpens as the sun climbs and softens to a faint blue smudge when the light goes flat in the early afternoon."
+        },
+        {
+          "id": "nunatak-meltwater-thread",
+          "title": "Nunatak Meltwater Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["thread-count", "thaw-hours", "bead-size"],
+          "cue": "A thread of meltwater trickles down a black nunatak face during the day's thaw. It shows as a thin silver line in the sun, freezes into a string of beads at dusk, and starts running again at dawn."
+        },
+        {
+          "id": "nunatak-bergschrund-gash",
+          "title": "Nunatak Bergschrund Gash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting", "depth"],
+          "controls": ["gash-width", "light-slot", "close-speed"],
+          "cue": "A dark gash opens across a nunatak's shoulder where the ice has pulled away from the rock. Light pours into the gap as a bright slot, then the slot narrows as the rock settles and the shadow closes over it."
+        },
+        {
+          "id": "nunatak-rime-feather-edge",
+          "title": "Nunatak Rime Feather Edge",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "texture", "animation"],
+          "controls": ["feather-count", "feather-length", "sheen-rate"],
+          "cue": "Rime grows on a nunatak's windward edge in feathery plumes that thicken hour by hour. Each feather of ice has a pale rim where the light passes through, and the whole edge looks like carved lace."
+        },
+        {
+          "id": "nunatak-cairn-pulse",
+          "title": "Nunatak Cairn Pulse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "procedural"],
+          "controls": ["cairn-gap-count", "pulse-rate", "flare-strength"],
+          "cue": "A stacked stone cairn on a bare nunatak holds a small flame of low sun in its gaps. The light flickers through the stones in a slow rhythm, dimming as the cold deepens and flaring when a gust passes."
+        }
+      ]
+    },
+    {
+      "id": "low-sun-gold",
+      "title": "Low Sun Gold",
+      "summary": "The low polar sun that lays a warm gold band across the top of the frozen layer while the land below stays blue.",
+      "ideas": [
+        {
+          "id": "sun-rim-gold-stripe-on-lid",
+          "title": "Sun Rim Gold Stripe on Lid",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["stripe-width", "gold-intensity", "sun-height"],
+          "cue": "A thin gold stripe lies along the top of the fog lid where the low sun skims over the polar plateau. The stripe widens as the sun lifts a little and narrows toward noon, when the light turns almost white."
+        },
+        {
+          "id": "midnight-sun-lid-glow",
+          "title": "Midnight Sun Lid Glow",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "time", "color"],
+          "controls": ["glow-period", "glow-tint", "sun-arc-width"],
+          "cue": "During the summer sun that never sets, the top of the fog lid glows a steady apricot through the night. The glow climbs a shade each time the sun swings round the horizon and dims again as it circles back."
+        },
+        {
+          "id": "sun-pillar-gold-column",
+          "title": "Sun Pillar Gold Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "fields"],
+          "controls": ["pillar-height", "pillar-fade", "sun-low-angle"],
+          "cue": "A column of pale gold light rises straight up from the low sun on the horizon, through the fog lid and into the clear sky. It brightens for a few seconds and then fades from the top down as the ice crystals in the air scatter it."
+        },
+        {
+          "id": "lid-gold-shiver-in-gusts",
+          "title": "Lid Gold Shiver in Gusts",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "distortion", "fields"],
+          "controls": ["shiver-amount", "shiver-speed", "glint-spread"],
+          "cue": "The gold on top of the fog lid shivers when a gust crosses the lake. Each shiver shows a sharper edge of light along the crest, and the light settles once the air goes still again."
+        },
+        {
+          "id": "low-sun-spire-flare",
+          "title": "Low Sun Spire Flare",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "color", "sdf"],
+          "controls": ["flare-length", "flare-tint", "rise-speed"],
+          "cue": "When the sun first clears a far ridge it strikes a nunatak tip and flares in a short golden spike. The spike lengthens as the sun lifts, then shortens to a bright point once the sun is fully free of the ridge."
+        },
+        {
+          "id": "gold-light-pooling-in-lid-hollow",
+          "title": "Gold Light Pooling in Lid Hollow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["pool-size", "pool-warmth", "hollow-depth"],
+          "cue": "Warm light pools in a hollow where the fog lid dips lower between two nunataks. The pool glows brightest at its centre and stops at the rim, where the fog thickens and turns grey."
+        },
+        {
+          "id": "sun-sinking-behind-thick-lid",
+          "title": "Sun Sinking behind Thick Lid",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["disc-size", "lid-thickness", "halo-width"],
+          "cue": "The low sun sinks behind a thick part of the lid and shows only as a soft disc with a fading halo. As it drops, the disc turns from white to deep orange and then goes out, leaving a cold blue band across the sky."
+        },
+        {
+          "id": "gold-glints-on-pack-ice",
+          "title": "Gold Glints on Pack Ice",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "particles"],
+          "controls": ["glint-count", "floe-spacing", "glint-fade"],
+          "cue": "Pack ice in a frozen bay throws small gold glints back toward the low sun. Each floe flashes in turn as the sun crosses its angle, and the glints fade out in a slow wave across the bay."
+        }
+      ]
+    },
+    {
+      "id": "blue-shadow-pools",
+      "title": "Blue Shadow Pools",
+      "summary": "Dark blue shadows that gather under the lid and in the hollows, the cold counterpart to the sunlit top.",
+      "ideas": [
+        {
+          "id": "lid-underside-blue-shadow",
+          "title": "Lid Underside Blue Shadow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "color", "depth"],
+          "controls": ["shadow-depth", "blue-tint", "lid-thickness"],
+          "cue": "The underside of the fog lid stays in deep blue shade while its top blazes gold. The shadow thickens as the lid sinks and thins at the valley edge where light slips under the fog."
+        },
+        {
+          "id": "valley-floor-shadow-pool",
+          "title": "Valley Floor Shadow Pool",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["shadows", "fields", "masking"],
+          "controls": ["pool-depth", "pool-drift", "valley-width"],
+          "cue": "The valley floor below the fog lid sits in a steady blue pool that the sun never reaches. The pool drifts slightly from one side to the other as the lid moves, and its edges sharpen when the wind pushes the fog down."
+        },
+        {
+          "id": "snow-hollow-violet-cold",
+          "title": "Snow Hollow Violet Cold",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["violet-depth", "hollow-size", "warm-glint-count"],
+          "cue": "A snow-filled hollow under a low ridge stays a cold violet blue while the sunlit ridge above it glows. The blue deepens a shade each hour until a single warm glint appears on the far lip."
+        },
+        {
+          "id": "shadow-shelf-under-frost-lid",
+          "title": "Shadow Shelf under Frost Lid",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "fields", "depth"],
+          "controls": ["shelf-width", "shelf-softness", "shadow-breath"],
+          "cue": "A dark shelf of shadow hangs beneath the fog lid where it dips over a ridge. The shelf widens when the lid sinks and pulls back when a warm draft lifts the edge."
+        },
+        {
+          "id": "glacier-face-shadow-stripes",
+          "title": "Glacier Face Shadow Stripes",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "color", "texture"],
+          "controls": ["stripe-count", "stripe-blueness", "ice-shift"],
+          "cue": "Blue shadow fills the crevasses of a sunlit glacier face in long vertical stripes. The stripes stay put while the sunlit ice around them shifts from white to pale gold through the day."
+        },
+        {
+          "id": "cold-shadow-spill-down-slope",
+          "title": "Cold Shadow Spill down Slope",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "shadows", "color"],
+          "controls": ["spill-length", "spill-darkness", "slope-grip"],
+          "cue": "A pool of deep blue shadow spills out from under the lid and runs down a frozen slope like slow ink. Where it reaches the lake it stops, and the ice there takes on a faint blue sheen."
+        },
+        {
+          "id": "blue-hour-shadow-creep",
+          "title": "Blue Hour Shadow Creep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "time", "color"],
+          "controls": ["creep-speed", "blue-depth", "sunset-rate"],
+          "cue": "As the sun drops, the shadow of the western ridge creeps across the valley floor in a steady blue line. The line reaches the lake shore and then the underside of the lid, and the whole valley goes cold blue."
+        },
+        {
+          "id": "open-water-blue-lane",
+          "title": "Open Water Blue Lane",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["refraction", "shadows", "color"],
+          "controls": ["lane-width", "lane-tint", "ice-glint"],
+          "cue": "A narrow lane of open dark water runs through the pack ice and holds a deep blue against the white floes. Its surface ripples when a breeze runs along it, and the blue flickers briefly on the ice edges."
+        }
+      ]
+    },
+    {
+      "id": "rime-and-hoar-crust",
+      "title": "Rime and Hoar Crust",
+      "summary": "Frost that grows on every surface in the cold: rime on wire and masts, hoar on stalks, and glazing on snow and stone.",
+      "ideas": [
+        {
+          "id": "rime-fur-on-fence-wire",
+          "title": "Rime Fur on Fence Wire",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "texture", "lighting"],
+          "controls": ["rime-spread", "crystal-size", "wire-sag"],
+          "cue": "A line of fence wire on a polar slope gains a fur of white rime from one end to the other. The rime grows outward in feathered crystals that catch the light, and the wire sags a little under the weight."
+        },
+        {
+          "id": "hoar-feathers-on-tundra-stalks",
+          "title": "Hoar Feathers on Tundra Stalks",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["growth", "texture", "depth"],
+          "controls": ["feather-count", "feather-length", "thaw-rate"],
+          "cue": "Dry tundra stalks in a flat meadow sprout white hoar feathers overnight. Each feather is a branch of ice that points into the wind, and at sunrise the feathers turn slowly to beads of water and fall."
+        },
+        {
+          "id": "rime-coat-on-harbour-mast",
+          "title": "Rime Coat on Harbour Mast",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["growth", "animation", "particles"],
+          "controls": ["coat-thickness", "shed-rate", "wind-shift"],
+          "cue": "A wooden mast left standing on a polar harbour grows a long rime coat from the top down. When the wind shifts, the coat breaks in sheets and rattles off onto the snow below, then starts to grow again."
+        },
+        {
+          "id": "glazed-snow-crust-crack",
+          "title": "Glazed Snow Crust Crack",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "texture", "lighting"],
+          "controls": ["crack-spacing", "crust-shine", "crack-speed"],
+          "cue": "A hard glazed crust covers a snowfield and cracks in a network of thin lines when a sled runner passes over it. The lines spread outward in slow zigzags and catch a low gold light before they settle."
+        },
+        {
+          "id": "frost-plate-tower-tufts",
+          "title": "Frost Plate Tower Tufts",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["growth", "lighting", "instancing"],
+          "controls": ["tower-height", "plate-count", "sparkle-rate"],
+          "cue": "Hexagonal frost plates grow on a dark rock and build up into tiny stacked towers. Each tower is only a few millimetres tall and flashes as a sparkling point whenever the air moves."
+        },
+        {
+          "id": "sled-runner-blue-frost",
+          "title": "Sled Runner Blue Frost",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "growth", "color"],
+          "controls": ["frost-thickness", "blue-tint", "shed-rate"],
+          "cue": "A steel sled runner stands in the snow and grows a fine blue frost along its edge. The frost thickens in rows of tiny crystals that break off with a soft tick when the runner is lifted."
+        },
+        {
+          "id": "breath-frost-on-scarf-rim",
+          "title": "Breath Frost on Scarf Rim",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["breath-rate", "rim-width", "melt-speed"],
+          "cue": "A traveller's breath freezes on the wool of a scarf and forms a white rim around the mouth. Each exhale adds a fresh layer of crystals that glitter in the low sun before melting into the wool at the next warm breath."
+        },
+        {
+          "id": "hoar-shell-on-survey-pole",
+          "title": "Hoar Shell on Survey Pole",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "lighting", "depth"],
+          "controls": ["shell-thickness", "sparkle-count", "melt-start"],
+          "cue": "A tall survey pole on a lake edge grows a hoar shell that doubles its thickness overnight. The shell's top edge sparkles in the first sun and then starts to melt from the top down."
+        }
+      ]
+    },
+    {
+      "id": "diamond-dust-sundogs",
+      "title": "Diamond Dust and Sundogs",
+      "summary": "Ice crystals hanging in the still polar air, bending the light into sundogs, halos, arcs and glittering shafts.",
+      "ideas": [
+        {
+          "id": "diamond-dust-falling-shafts",
+          "title": "Diamond Dust Falling Shafts",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "refraction"],
+          "controls": ["crystal-count", "fall-speed", "sparkle-rate"],
+          "cue": "Tiny ice crystals drift down from a clear sky and catch the sun in short glittering shafts. The shafts thicken near the ground where the crystals gather and thin out as the air stills."
+        },
+        {
+          "id": "sundog-pair-halo",
+          "title": "Sundog Pair Halo",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["refraction", "color", "lighting"],
+          "controls": ["halo-brightness", "colour-spread", "sun-offset"],
+          "cue": "Two bright patches of rainbow light sit on either side of the low sun inside a thin veil of ice crystals. They brighten and fade with the sun, and their colour runs from red at the inner edge to blue outside."
+        },
+        {
+          "id": "parhelic-arc-across-sky",
+          "title": "Parhelic Arc across Sky",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "sustained",
+          "methods": ["refraction", "geometry", "lighting"],
+          "controls": ["arc-width", "arc-tint", "arc-gap"],
+          "cue": "A pale white ring runs across the sky through the sun at a steady height. Its brightness varies along its length, and it fades in a long slow arc as the ice veil thins."
+        },
+        {
+          "id": "lamp-pillar-over-frozen-harbour",
+          "title": "Lamp Pillar over Frozen Harbour",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "particles"],
+          "controls": ["pillar-height", "pillar-glitter", "top-disc-size"],
+          "cue": "A vertical pillar of light rises from a lamp on the frozen harbour and fades out into the dark sky. Its edges sparkle with falling crystals, and the top spreads into a flat disc before it dissolves."
+        },
+        {
+          "id": "ice-needle-glitter-veil",
+          "title": "Ice Needle Glitter Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["needle-count", "wind-push", "glint-speed"],
+          "cue": "Needle-shaped ice crystals drift in a thin veil above a frozen lake, and each one flashes as it turns in the light. A gust pushes the veil sideways and the glints run across the water in a shimmering line."
+        },
+        {
+          "id": "sun-corona-ring-bloom",
+          "title": "Sun Corona Ring Bloom",
+          "realm": "designed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["refraction", "color", "procedural"],
+          "controls": ["corona-rings", "corona-size", "colour-spread"],
+          "cue": "A bright corona of coloured rings forms around the sun whenever the ice cloud is thin enough to show it. The rings bloom outward and then shrink back into a narrow band, looping for as long as the veil holds."
+        },
+        {
+          "id": "moon-crystal-halo-ring",
+          "title": "Moon Crystal Halo Ring",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["refraction", "color", "lighting"],
+          "controls": ["ring-radius", "ring-shift", "halo-glow"],
+          "cue": "A faint ring of colour forms around the pale polar moon when ice crystals fill the air. The ring stays a steady distance from the moon and shifts from white to pale rose as the crystals turn and settle."
+        },
+        {
+          "id": "glacier-dust-bokeh-field",
+          "title": "Glacier Dust Bokeh Field",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["particles", "depth", "color"],
+          "controls": ["dust-density", "bokeh-size", "twinkle-rate"],
+          "cue": "A field of soft round sparkles hangs in the air at many depths, and each one swells and dims at its own pace. Near ones are large and bright while far ones are tiny specks that together make a drifting glitter wall."
+        }
+      ]
+    },
+    {
+      "id": "katabatic-spill",
+      "title": "Katabatic Spill",
+      "summary": "Dense cold air that drains off ice caps and glaciers, spills down slopes and pools in hollows and fjords.",
+      "ideas": [
+        {
+          "id": "katabatic-air-tongue-descent",
+          "title": "Katabatic Air Tongue Descent",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "fields", "distortion"],
+          "controls": ["spill-speed", "tongue-width", "slope-steepness"],
+          "cue": "A tongue of dense cold air slides off a glacier and runs downhill along a riverbed like invisible water. Its leading edge shows as a faint ripple in the ground frost, and the tongue deepens as it reaches the valley floor."
+        },
+        {
+          "id": "glacier-drainage-snow-plume",
+          "title": "Glacier Drainage Snow Plume",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["plume-spread", "lift-amount", "gust-sensitivity"],
+          "cue": "Loose snow lifts off a glacier surface as a cold gust drains down the slope. The plume rolls into the valley and spreads across the frozen lake in a soft white apron."
+        },
+        {
+          "id": "downslope-crystal-flow-stripes",
+          "title": "Downslope Crystal Flow Stripes",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "lighting"],
+          "controls": ["stripe-count", "stripe-drift", "stripe-brightness"],
+          "cue": "Faint stripes of ice crystals show the flow lines of a downslope wind as it spills from a high plateau. The stripes bend around rock spurs and fade out where the flow reaches flat ground."
+        },
+        {
+          "id": "cold-wall-front-over-lake",
+          "title": "Cold Wall Front over Lake",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "depth", "masking"],
+          "controls": ["wall-height", "wall-speed", "wall-blur"],
+          "cue": "A low wall of cold white air rolls across a frozen lake from the shore, its face rising a few metres above the ice. Where it passes the lake goes grey and then white, and the wall dissolves at the far shore."
+        },
+        {
+          "id": "cirque-cold-air-curtain-fall",
+          "title": "Cirque Cold Air Curtain Fall",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["curtain-fold", "fall-length", "curtain-density"],
+          "cue": "A cirque at the head of a glacier spills cold air over its lip like a waterfall that never reaches the ground. The fall is a soft white curtain that folds over the rim and dissolves before it lands on the glacier tongue."
+        },
+        {
+          "id": "hut-hollow-cold-pool",
+          "title": "Hut Hollow Cold Pool",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "color", "lighting"],
+          "controls": ["pool-depth", "window-glow", "pool-edge-sharpness"],
+          "cue": "A hut in a low hollow sits in a pool of colder air that settles overnight. Its windows glow amber through the mist, and the pool's surface shows a sharp line where the warmer air above begins."
+        },
+        {
+          "id": "fjord-mouth-ice-spill-curls",
+          "title": "Fjord Mouth Ice Spill Curls",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "depth", "animation"],
+          "controls": ["curl-count", "curl-turn-speed", "haze-spread"],
+          "cue": "Cold air pouring off a fjord side meets a warm draft and folds into rolling curls over the water. Each curl turns slowly and breaks into fine haze that drifts out over the sea."
+        },
+        {
+          "id": "ice-cap-cold-air-pulse-ring",
+          "title": "Ice Cap Cold Air Pulse Ring",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "once",
+          "methods": ["fields", "distortion", "camera"],
+          "controls": ["pulse-strength", "pulse-reach", "horizon-bend"],
+          "cue": "A pulse of cold air rolls out from the centre of an ice cap in a slow ring and reaches the coast hours later. The ring bends the horizon slightly as it passes, and the snow flattens and glints where it has been."
+        }
+      ]
+    },
+    {
+      "id": "long-night-hush",
+      "title": "Long Night Hush",
+      "summary": "Quiet polar night and blue hours: the faint band of dusk, stillness on the plateau, lamps, stars, falling snow and the first return of the sun.",
+      "ideas": [
+        {
+          "id": "polar-night-blue-hour-band",
+          "title": "Polar Night Blue Hour Band",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["band-depth", "blue-shift", "hush-length"],
+          "cue": "In the long polar night a thin band of blue light lingers on the southern horizon for an hour and then fades. The band starts deep blue and steady, then lightens to ash grey before it goes out."
+        },
+        {
+          "id": "snow-pause-in-still-wind",
+          "title": "Snow Pause in Still Wind",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "time", "motion"],
+          "controls": ["pause-length", "flake-count", "restart-wave"],
+          "cue": "A wind stops dead on a polar plateau and the drifting snow hangs in the air for several seconds. Each flake lies still in the low light, then the whole field drifts on again in one soft wave."
+        },
+        {
+          "id": "frozen-harbour-lamp-ring",
+          "title": "Frozen Harbour Lamp Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking", "color"],
+          "controls": ["lamp-count", "ring-glow", "ring-breath"],
+          "cue": "A row of small lamps on a frozen harbour wall throws a ring of warm light across the snow. The ring pulses very slowly like a sleeping breath, and each lamp brightens a moment after its neighbour."
+        },
+        {
+          "id": "polar-star-field-hush",
+          "title": "Polar Star Field Hush",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["star-count", "twinkle-strength", "dawn-fade"],
+          "cue": "A clear polar sky fills with stars through the long dark hours, the brightest steady and the faint ones flickering in the cold air. Near dawn the faint stars fade first and the bright ones hold on a little longer above the lid."
+        },
+        {
+          "id": "snowfall-muffling-quiet-camp",
+          "title": "Snowfall Muffling Quiet Camp",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "audio"],
+          "controls": ["flake-rate", "hush-level", "footprint-fill"],
+          "cue": "Fresh snow begins to fall on a quiet camp and the sounds around it seem to dim. The flakes drift straight down in still air, and each landing leaves a soft white dot that slowly fills the dark footprints nearby."
+        },
+        {
+          "id": "ice-hut-inner-candle-pulse",
+          "title": "Ice Hut Inner Candle Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture", "shadows"],
+          "controls": ["candle-count", "pulse-depth", "wall-glow"],
+          "cue": "A small ice hut glows from within where a few candles burn on a shelf. Their light pulses through the translucent walls in slow beats, and each beat throws the shadow of the shelf onto the far side."
+        },
+        {
+          "id": "sled-track-blue-fade",
+          "title": "Sled Track Blue Fade",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "depth", "color"],
+          "controls": ["track-length", "fade-speed", "rut-depth"],
+          "cue": "A sled track cut across the snow at dusk shows as a pair of deep blue grooves. The grooves fade as the light goes, each rut losing its edge until only a faint line of shadow is left."
+        },
+        {
+          "id": "first-sun-return-band",
+          "title": "First Sun Return Band",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["band-width", "slide-speed", "valley-fill"],
+          "cue": "On the first morning the sun clears the horizon after the long night, a thin line of light crosses the nunatak tops. The line widens into a bright band that slides down the slopes and fills the valley floor."
+        }
+      ]
+    }
+  ]
+}

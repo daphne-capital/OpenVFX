@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["core/**/*.ts", "render/**/*.ts", "hosts/**/*.ts", "effects/**/*.ts", "shapes/**/*.ts", "themes/**/*.ts", "elements/**/*.ts", "events/**/*.ts", "site/**/*.ts", "tools/stage/**/*.ts", "examples/**/*.ts"]
+}

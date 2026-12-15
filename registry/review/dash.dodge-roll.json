@@ -1,0 +1,14 @@
+{
+  "id": "dash.dodge-roll",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/dodge-roll.ts": "236e5b00af31dd4352d286bffc85c17485baf8ef72556cec1af35a4afb505ba2"
+  },
+  "sheet": "942cfd1f9bfb0b1691103e04a8540e0d6a6308fe50803c2d89a1612a73142d44",
+  "at": "2026-12-14T06:21:00.775Z",
+  "history": []
+}

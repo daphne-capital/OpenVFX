@@ -1,0 +1,15 @@
+{
+  "id": "dash.burst",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/dash/burst.ts": "99b4ff3ff79f60c63dd2884fb8b7f7f6fc9817a4d3a1ecdf849e0dc783c330aa",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "984b94ff1c0ea9b3d883f0f388568bd88204175a0daaee1ab5ae9511e986dc65",
+  "at": "2026-12-14T06:29:02.471Z",
+  "history": []
+}

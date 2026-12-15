@@ -1,0 +1,15 @@
+{
+  "id": "trail.smoke",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/smoke.ts": "42a77db44acf6b0cc5669855bec8f1de6c3dd3233cc928d3fab4bdc55b3c5f09",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "053c20dd3ad3b7baa4f74c0c2276c9d79a01a3d8ae9d2b1655a4700631095395",
+  "at": "2026-12-14T13:24:28.614Z",
+  "history": []
+}

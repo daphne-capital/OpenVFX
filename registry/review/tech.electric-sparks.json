@@ -1,0 +1,16 @@
+{
+  "id": "tech.electric-sparks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/electric-sparks.ts": "25eab8b5f2b31e4cb153d6704c22240fc450f55ee5fe1e1163033d29ffe33216",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/electric-sparks.ts": "cda24197b5622789d5c7d4a20baee1ba7694430efaa20a28f387d7a185ba5011"
+  },
+  "sheet": "f8148b53bff8bf538099109a100926d0b5fa5dcd1ecea135d9cb6b3a8e6cc0b5",
+  "at": "2026-12-14T14:01:41.382Z",
+  "history": []
+}

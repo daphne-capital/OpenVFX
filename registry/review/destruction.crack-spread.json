@@ -1,0 +1,16 @@
+{
+  "id": "destruction.crack-spread",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/crack-spread.ts": "3bf8880adeefb319f611f750d28d47a89161c8d3c20490b955ff1c9a6147199c",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/crack-web.ts": "c59a3e06a127124c2098bc792cbbf29d109b3b60f93824c493a21291f7a60fba"
+  },
+  "sheet": "f4650a358d92aae2cf0f60e3f5d88b477b1dd9b30dcc728e2f3e9b35f7543482",
+  "at": "2026-12-14T14:38:15.146Z",
+  "history": []
+}

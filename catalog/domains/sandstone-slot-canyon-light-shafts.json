@@ -1,0 +1,703 @@
+{
+  "id": "sandstone-slot-canyon-light-shafts",
+  "title": "Sandstone Slot Canyon Light Shafts",
+  "summary": "A narrow sandstone slot lit by thin shafts of sky light, with drifting dust, rippled orange and rose wall bands, water carved channels, and light-fantasy sprites.",
+  "families": [
+    {
+      "id": "sky-strip-light-shafts",
+      "title": "Sky Strip Light Shafts",
+      "summary": "Thin bands of sun pour through the narrow strip of sky and cut slanted columns down the canyon.",
+      "ideas": [
+        {
+          "id": "sky-strip-shaft-noon",
+          "title": "Noon Sky Strip Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes", "scattering"],
+          "controls": ["shaft-width", "haze-density", "sun-angle"],
+          "cue": "A narrow strip of blue sky above a sandstone slot throws one bright column of light down into the gloom. As the hour passes, the column slides across the far wall and its edges soften in the drifting dust."
+        },
+        {
+          "id": "amber-shaft-column-rise",
+          "title": "Amber Shaft Column Rise",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["volumes", "lighting", "fields"],
+          "controls": ["column-count", "shaft-tilt", "amber-warmth"],
+          "cue": "At sunrise, pale light creeps down the western wall and the shafts above begin to glow amber one by one. Each column thickens as it reaches the sandy floor and fades when the sun clears the strip."
+        },
+        {
+          "id": "rose-light-fan-spread",
+          "title": "Rose Light Fan Spread",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["volumes", "refraction", "color"],
+          "controls": ["fan-spread", "rose-tint", "beam-count"],
+          "cue": "A fan of rose-coloured light opens from one crack in the rock as if the canyon has taken a deep breath. The beams spread outward and tint the sandstone walls before collapsing back into a single bright seam."
+        },
+        {
+          "id": "dust-lit-god-ray-slant",
+          "title": "Dust Lit God Ray Slant",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "scattering", "masking"],
+          "controls": ["ray-slant", "mote-glint", "loop-length"],
+          "cue": "A slanted god ray hangs in the canyon air and dust motes turn silver each time they cross its path. The ray swings slowly with the sun, then loops back to the start without a visible seam."
+        },
+        {
+          "id": "strip-shaft-spotlight-on-pool",
+          "title": "Strip Shaft Spotlight on Pool",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "masking", "reflection"],
+          "controls": ["spot-radius", "pool-shine", "ripple-gain"],
+          "cue": "A single shaft lands on a shallow sandstone pool and throws a bright oval onto the wall above. When a pebble drops into the water the oval wobbles and breaks into gold ripples."
+        },
+        {
+          "id": "passing-cloud-shaft-flicker",
+          "title": "Passing Cloud Shaft Flicker",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "time", "noise"],
+          "controls": ["cloud-speed", "flicker-depth", "shaft-gap"],
+          "cue": "A cloud drifts across the thin sky strip and the shafts in the canyon dim and brighten in turn. The flicker follows the cloud's shadow down the rock face at walking pace."
+        },
+        {
+          "id": "ochre-gorge-lantern-shaft",
+          "title": "Ochre Gorge Lantern Shaft",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["lantern-glow", "shaft-taper", "ochre-depth"],
+          "cue": "A glowing lantern hangs from an invisible rope high in the slot, and a shaft of its warm light falls straight down past the rock layers. The beam stays steady while the walls behind it grow darker and deeper."
+        },
+        {
+          "id": "silver-thread-shaft-fall",
+          "title": "Silver Thread Shaft Fall",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["thread-count", "fall-speed", "silver-tint"],
+          "cue": "Fine silver threads of light drop from the sky strip like a curtain being drawn across the canyon. They gather into a single shaft that lands on the floor and then unravel back into the sky."
+        }
+      ]
+    },
+    {
+      "id": "drifting-canyon-dust",
+      "title": "Drifting Canyon Dust",
+      "summary": "Fine sand and dust hang in the shafts, drift along the walls and settle on the floor.",
+      "ideas": [
+        {
+          "id": "dust-mote-sifting-hourglass",
+          "title": "Dust Mote Hourglass Sift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["mote-count", "sift-rate", "mote-size"],
+          "cue": "Fine orange dust sifts down through a light shaft like sand through the neck of a glass. Each grain catches the light for a moment before it lands on the ridged floor."
+        },
+        {
+          "id": "wind-tail-dust-plume",
+          "title": "Wind Tail Dust Plume",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "trails"],
+          "controls": ["gust-strength", "plume-length", "dust-tint"],
+          "cue": "A gust rolls down the slot and lifts a rust-red plume of dust from the bank. The plume stretches along the canyon and thins into the light before it settles."
+        },
+        {
+          "id": "rose-dust-eddy-in-alcove",
+          "title": "Rose Dust Eddy in Alcove",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fields", "masking"],
+          "controls": ["eddy-radius", "dust-rose", "spin-rate"],
+          "cue": "Rose-coloured dust swirls in a small eddy inside a rounded alcove at the wall's base. The spin never quite ends, and the dust keeps returning to the same ring."
+        },
+        {
+          "id": "ledge-sand-stir-boot-brush",
+          "title": "Ledge Sand Stir at the Boot Brush",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "displacement", "fields"],
+          "controls": ["stir-force", "ledge-slope", "grain-weight"],
+          "cue": "A traveller's boot brushes a ledge and a small cloud of sand breaks free and spills off the edge. The cloud floats for a heartbeat before the grains settle into a soft fan on the floor."
+        },
+        {
+          "id": "dust-veil-lit-by-sun",
+          "title": "Dust Veil Lit by Sun",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "lighting", "volumes"],
+          "controls": ["veil-thickness", "sun-warmth", "veil-drift"],
+          "cue": "A thin veil of dust hangs across the canyon and glows gold where the sun enters at a low angle. The veil drifts slowly sideways, thickening in some places and thinning in others."
+        },
+        {
+          "id": "spark-dust-fairy-swirl",
+          "title": "Spark Dust Fairy Swirl",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["swirl-count", "spark-glow", "trail-fade"],
+          "cue": "Tiny gold sparks gather into a swirling cloud the size of a hand, leaving faint trails of dust behind them. The cloud circles the same spot for a few seconds and then breaks apart into the shaft."
+        },
+        {
+          "id": "ochre-dust-ghost-hand",
+          "title": "Ochre Dust Ghost Hand",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "distortion", "animation"],
+          "controls": ["hand-spread", "dust-fade", "finger-count"],
+          "cue": "A ghostly hand made of ochre dust rises from the canyon floor and opens its fingers toward the sky. The fingers unravel into specks and drift off with the next breath of wind."
+        },
+        {
+          "id": "dry-creek-dust-wake",
+          "title": "Dry Creek Dust Wake",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "trails", "fields"],
+          "controls": ["wake-length", "wake-density", "creek-slope"],
+          "cue": "A lone rider's passing sends a wake of dust trailing along the dry creek bed. The wake lingers on the bends of the canyon and slowly sinks into the cracks of the mud."
+        }
+      ]
+    },
+    {
+      "id": "rippled-wall-bands",
+      "title": "Rippled Wall Bands",
+      "summary": "Layers of orange and rose sandstone show as wavy bands that catch and change with the light.",
+      "ideas": [
+        {
+          "id": "rose-wave-band-sweep",
+          "title": "Rose Wave Band Sweep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "color", "lighting"],
+          "controls": ["band-wave", "rose-depth", "sweep-speed"],
+          "cue": "The rippled bands on a canyon wall show a rose stripe that rises and falls like slow water. A soft light sweeps across the bands and the ripples brighten in a moving line."
+        },
+        {
+          "id": "orange-ridge-band-bloom",
+          "title": "Orange Ridge Band Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["bloom-width", "ridge-count", "band-warmth"],
+          "cue": "A dark ridge on the wall lights up with orange as a shaft strikes it, the colour blooming outward along the wave. When the light moves on, the band dims back to a dull ochre."
+        },
+        {
+          "id": "wind-scored-ripple-shadow",
+          "title": "Wind Scored Ripple Shadow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["shadows", "displacement", "texture"],
+          "controls": ["shadow-length", "ripple-depth", "drift-rate"],
+          "cue": "Shadows of the wavy rock lines slide across each other as the sun creeps behind a pillar. The shadow edges sharpen and soften in a steady rhythm that repeats each cycle."
+        },
+        {
+          "id": "striated-rose-cross-section",
+          "title": "Striated Rose Cross Section",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["texture", "depth", "color"],
+          "controls": ["layer-count", "rose-hue", "section-slant"],
+          "cue": "A cut face of striped sandstone is shown as a stack of rose and orange layers, each one slightly wavier than the last. Light is sent down the cut, and the lines open up from bottom to top as if the rock were being read."
+        },
+        {
+          "id": "ochre-band-wet-sheen",
+          "title": "Ochre Band Wet Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "fluids", "color"],
+          "controls": ["sheen-spread", "band-wet", "sheen-tint"],
+          "cue": "After a rain, a thin film of water runs down an ochre band and the wall turns glossy in strips. The sheen fades as the film soaks in, leaving the colour deeper than before."
+        },
+        {
+          "id": "rose-band-carved-by-time",
+          "title": "Rose Band Carved by Time",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["geometry", "displacement", "animation"],
+          "controls": ["carve-depth", "band-curve", "erosion-steps"],
+          "cue": "A sandstone wall is shown eroding in slow motion, each rose band peeling back to reveal the wave beneath. The curves sharpen into deep ridges, then the whole face flattens to a single smooth plane."
+        },
+        {
+          "id": "banded-wall-glow-pulse",
+          "title": "Banded Wall Glow Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "masking"],
+          "controls": ["pulse-period", "band-glow", "pulse-width"],
+          "cue": "A faint warm pulse runs through the orange and rose bands of the wall, one band at a time from bottom to top. The pulse repeats on a regular beat so the wall seems to breathe slowly."
+        },
+        {
+          "id": "dune-curl-wall-band-scroll",
+          "title": "Dune Curl Wall Band Scroll",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "motion", "animation"],
+          "controls": ["scroll-rate", "curl-tightness", "band-tint"],
+          "cue": "The wavy bands on the canyon wall appear to scroll upward like the surface of a sand dune in a dream. The curls tighten near the top and loosen toward the floor."
+        }
+      ]
+    },
+    {
+      "id": "carved-channels-flash-water",
+      "title": "Carved Channels and Flash Water",
+      "summary": "Water-carved grooves, pools and sudden flash floods shape the floor of the slot.",
+      "ideas": [
+        {
+          "id": "flash-flood-wall-line",
+          "title": "Flash Flood Wall Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "color", "reflection"],
+          "controls": ["flood-height", "line-tint", "surge-speed"],
+          "cue": "A thin brown surge rushes into the slot and paints a dark line high up the walls. The line sits at the new water level and fades to a pale stain as the flood drops."
+        },
+        {
+          "id": "pothole-swirl-amber-pool",
+          "title": "Pothole Swirl Amber Pool",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "refraction", "lighting"],
+          "controls": ["swirl-speed", "pool-depth", "amber-cast"],
+          "cue": "A round pothole in the stone holds a small pool that swirls slowly around its own centre. Light through the water bends into bright amber rings that slide across the basin floor."
+        },
+        {
+          "id": "rose-pool-caustic-sheen",
+          "title": "Rose Pool Caustic Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "color"],
+          "controls": ["caustic-density", "rose-tone", "sheen-speed"],
+          "cue": "Light scatters through a shallow rose-tinted pool and throws a moving web of bright caustics onto the sandstone floor. The web shifts gently and never repeats the same shape twice."
+        },
+        {
+          "id": "seep-drip-gold-curtain",
+          "title": "Seep Drip Gold Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "lighting"],
+          "controls": ["drip-rate", "curtain-width", "gold-glint"],
+          "cue": "Water seeps through a crack and falls as a thin curtain of droplets that catch gold light from above. The curtain drips at a steady pace and splashes onto a ledge in small bright bursts."
+        },
+        {
+          "id": "creek-bend-foam-trail",
+          "title": "Creek Bend Foam Trail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "trails", "color"],
+          "controls": ["foam-thickness", "bend-sharpness", "trail-fade"],
+          "cue": "A narrow creek curves around a rock spur, and foam gathers along the inside of each bend. The pale trail stretches downstream and thins out before reaching the next turn."
+        },
+        {
+          "id": "pebble-ripple-ring-drop",
+          "title": "Pebble Ripple Ring Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement", "lighting"],
+          "controls": ["ring-count", "ring-spread", "ring-glow"],
+          "cue": "A pebble falls into a still canyon pool and sends rings of bright light across the water. The rings widen, cross each other and fade before the surface settles again."
+        },
+        {
+          "id": "spring-wellspring-glow-rise",
+          "title": "Spring Wellspring Glow Rise",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "volumes"],
+          "controls": ["rise-height", "well-glow", "spring-flow"],
+          "cue": "A hidden spring at the base of the slot begins to glow faint blue and water rises in a slow column. The column brightens near the top and then pours over the lip into a shallow pool."
+        },
+        {
+          "id": "dry-flat-mud-crack-crumble",
+          "title": "Dry Flat Mud Crack Crumble",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fracture", "texture", "displacement"],
+          "controls": ["crack-spread", "crumble-speed", "flat-tone"],
+          "cue": "A dried mud flat on the canyon floor splits along a web of new cracks. The pale tiles curl at their edges and crumble into dust as the crack spreads outward."
+        }
+      ]
+    },
+    {
+      "id": "wind-carved-alcoves",
+      "title": "Wind Carved Alcoves",
+      "summary": "Erosion shapes the slot into hollows, arches and tall stone fins that catch and cast light.",
+      "ideas": [
+        {
+          "id": "honeycomb-alcove-breath",
+          "title": "Honeycomb Alcove Breath",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "shadows"],
+          "controls": ["breath-rate", "alcove-depth", "shadow-soft"],
+          "cue": "A honeycomb of small alcoves in the wall seems to breathe as light flickers across their rounded hollows. Each alcove deepens and lifts in turn, then rests."
+        },
+        {
+          "id": "fin-rock-silhouette-sweep",
+          "title": "Fin Rock Silhouette Sweep",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["fin-height", "sweep-angle", "fin-count"],
+          "cue": "Tall thin fins of rock stand in the slot like the teeth of a comb. A long shadow sweeps across them and turns each fin into a dark blade against the lit wall."
+        },
+        {
+          "id": "arch-window-light-frame",
+          "title": "Arch Window Light Frame",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "lighting", "compositing"],
+          "controls": ["arch-width", "frame-glow", "frame-fade"],
+          "cue": "A small arch in the far wall frames a bright patch of sky that brightens as the sun moves. The frame glows warm at its edges, then dims as the light passes behind the rock."
+        },
+        {
+          "id": "hoodoo-glint-sand-carved",
+          "title": "Hoodoo Glint Sand Carved",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["glint-size", "hoodoo-tilt", "glint-count"],
+          "cue": "A tall hoodoo of soft stone catches a sharp glint on its cap when a beam passes. The glint slides down the column as the light moves and vanishes at the base."
+        },
+        {
+          "id": "spiral-groove-eddy-cut",
+          "title": "Spiral Groove Eddy Cut",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "displacement", "color"],
+          "controls": ["groove-turns", "cut-depth", "rose-glaze"],
+          "cue": "A spiral groove is carved into a wall by swirling water over many years, shown here as a fast-forward of its cutting. Rose stains spread along the groove and the spiral sharpens into a clear curl."
+        },
+        {
+          "id": "stone-bridge-arc-shimmer",
+          "title": "Stone Bridge Arc Shimmer",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "refraction"],
+          "controls": ["arc-curve", "shimmer-rate", "arc-tint"],
+          "cue": "A natural stone arch spanning the canyon shimmers with a thin band of light along its curve. The shimmer runs from one end to the other and then starts again from the same spot."
+        },
+        {
+          "id": "hollow-echo-niche-dim",
+          "title": "Hollow Echo Niche Dim",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["niche-depth", "dim-rate", "echo-tone"],
+          "cue": "A small rounded niche in the wall falls from warm light to deep shadow as a cloud crosses the strip. The niche rim keeps a faint line of light even after the rest has gone dark."
+        },
+        {
+          "id": "ancient-fin-of-the-sky-strip",
+          "title": "Ancient Fin of the Sky Strip",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting", "volumes"],
+          "controls": ["fin-curve", "sky-glow", "fin-count"],
+          "cue": "A great curved fin of sandstone rises through the sky strip like a blade holding back the light. The sky above it turns a deeper blue while the fin keeps a warm rim of gold."
+        }
+      ]
+    },
+    {
+      "id": "sand-sprites-and-wisps",
+      "title": "Sand Sprites and Wisps",
+      "summary": "Light-fantasy creatures made of sand, dust and shafted light drift through the canyon.",
+      "ideas": [
+        {
+          "id": "sand-wisp-canyon-sprite",
+          "title": "Sand Wisp Canyon Sprite",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "trails"],
+          "controls": ["wisp-count", "glow-warmth", "trail-length"],
+          "cue": "A small wisp of sand and light drifts through the slot, leaving a short glowing trail behind it. It bobs up and down at a lazy pace and sheds a few bright grains as it passes each shaft."
+        },
+        {
+          "id": "rose-sprite-shaft-dance",
+          "title": "Rose Sprite Shaft Dance",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "volumes", "motion"],
+          "controls": ["dancer-count", "step-rhythm", "rose-glow"],
+          "cue": "Several rose-lit sprites dance one after another down a shaft of sunlight. Each sprite steps into the light, twirls and leaves the beam, so the column seems to hold a slow procession."
+        },
+        {
+          "id": "dune-spirit-curl-form",
+          "title": "Dune Spirit Curl Form",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["displacement", "particles", "animation"],
+          "controls": ["spirit-height", "curl-turns", "grain-density"],
+          "cue": "A tall spirit of blown sand rises out of the canyon floor and curls over its own head. As it forms, the grains knit into a face that looks down the slot and then dissolves."
+        },
+        {
+          "id": "canyon-moth-of-light",
+          "title": "Canyon Moth of Light",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "animation"],
+          "controls": ["wing-span", "flutter-rate", "light-tint"],
+          "cue": "A small moth made of cold light flutters at the edge of a shaft, its wings thin and bright. Each wing flap sends a faint ring of dust into the air that drifts down to the floor."
+        },
+        {
+          "id": "sunbird-glint-flight",
+          "title": "Sunbird Glint Flight",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting", "motion"],
+          "controls": ["flight-arc", "glint-count", "tail-length"],
+          "cue": "A sunbird made of gold light dives through the sky strip and into the canyon in one long arc. Its tail lingers as a streak of gold that fades slowly against the rock."
+        },
+        {
+          "id": "ochre-guardian-statue-awaken",
+          "title": "Ochre Guardian Statue Awaken",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "texture", "fracture"],
+          "controls": ["crack-glow", "awaken-speed", "ochre-stone"],
+          "cue": "A carved sandstone guardian in a niche wakes as warm light crawls over its face. Thin cracks of gold open across its shoulders and then close as the figure settles back into stone."
+        },
+        {
+          "id": "wind-lantern-spirit-drop",
+          "title": "Wind Lantern Spirit Drop",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["lantern-glow", "drop-speed", "ember-count"],
+          "cue": "A paper lantern tossed into the canyon by a gust drifts down the slot like a slow spirit. Its light flickers in the wind and throws warm shapes onto the wall as it descends."
+        },
+        {
+          "id": "desert-hare-light-leap",
+          "title": "Desert Hare Light Leap",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "lighting", "trails"],
+          "controls": ["leap-height", "trail-glow", "hare-count"],
+          "cue": "A desert hare made of soft light leaps from one ledge to another, leaving a short bright arc behind it. Each landing throws out a fan of sparks that fall down into the dust."
+        }
+      ]
+    },
+    {
+      "id": "dawn-and-dusk-shifts",
+      "title": "Dawn and Dusk Shifts",
+      "summary": "How the slot changes colour and light across the day, from first light to deep blue dark.",
+      "ideas": [
+        {
+          "id": "dawn-slot-first-light",
+          "title": "Dawn Slot First Light",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "volumes"],
+          "controls": ["dawn-speed", "first-glow", "shaft-count"],
+          "cue": "The first light of dawn touches the top of the slot and turns the rim a thin pink. Over a few minutes the rose colour slides down the walls and the shafts brighten from grey to gold."
+        },
+        {
+          "id": "dusk-ember-wall-fade",
+          "title": "Dusk Ember Wall Fade",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["ember-warmth", "fade-speed", "wall-darkness"],
+          "cue": "At dusk the orange walls glow like embers and the colour drains upward toward the sky strip. The last warm band on the rim fades last, leaving the slot in deep blue shadow."
+        },
+        {
+          "id": "blue-hour-canyon-chill",
+          "title": "Blue Hour Canyon Chill",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "shadows", "depth"],
+          "controls": ["chill-tint", "shadow-depth", "star-count"],
+          "cue": "After the sun leaves the slot, the sandstone walls cool to a soft blue and the sky strip fills with the first stars. The shadows lose their edges and the rose bands dissolve into grey-blue."
+        },
+        {
+          "id": "moonbeam-shaft-silver",
+          "title": "Moonbeam Shaft Silver",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["volumes", "lighting", "color"],
+          "controls": ["moon-width", "silver-tint", "shaft-drift"],
+          "cue": "A thin moonbeam slips through the sky strip and draws a pale silver column down the canyon. The column brightens the rippled bands one at a time and then slides off the far wall."
+        },
+        {
+          "id": "noon-glare-sandstone-bloom",
+          "title": "Noon Glare Sandstone Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["glare-strength", "bloom-radius", "rose-saturation"],
+          "cue": "At midday the sun lights the rose and orange walls so brightly that the sandstone blooms with a soft white haze. The haze fades at the edges and the bands regain their colour where the shadows fall."
+        },
+        {
+          "id": "monsoon-dawn-cloud-slit",
+          "title": "Monsoon Dawn Cloud Slit",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "volumes", "time"],
+          "controls": ["slit-width", "cloud-density", "slit-tint"],
+          "cue": "A cloud bank at dawn leaves a narrow slit of gold that cuts across the slot. The slit shifts as the cloud moves and the rock lights up in patches wherever it passes."
+        },
+        {
+          "id": "solstice-shaft-alignment-marker",
+          "title": "Solstice Shaft Alignment Marker",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "time"],
+          "controls": ["alignment-width", "sun-arc", "marker-glow"],
+          "cue": "On the longest day of the year a single shaft lines up with a carved marker on the canyon floor and lights it up. The alignment holds for a short while, then the shaft drifts off and the marker goes dark."
+        },
+        {
+          "id": "twilight-silhouette-fin-hour",
+          "title": "Twilight Silhouette Fin Hour",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["silhouette-count", "twilight-glow", "loop-length"],
+          "cue": "Tall rock fins turn into flat black silhouettes against a pale twilight sky. The glow behind them pulses slowly, so the fins seem to rise and fall with the dusk."
+        }
+      ]
+    },
+    {
+      "id": "quiet-ambience-and-echoes",
+      "title": "Quiet Ambience and Echoes",
+      "summary": "Quiet moments in the slot: echoes, still pools, a light breeze and falling dust.",
+      "ideas": [
+        {
+          "id": "echo-ripple-slot-hum",
+          "title": "Echo Ripple Slot Hum",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "displacement", "fields"],
+          "controls": ["echo-delay", "hum-pitch", "air-ripple"],
+          "cue": "A low hum fills the slot and the air ripples visibly around the walls with each swell. The ripples fade with each echo and return on a steady beat."
+        },
+        {
+          "id": "still-pool-mirror-wall",
+          "title": "Still Pool Mirror Wall",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "masking"],
+          "controls": ["mirror-clarity", "wall-tint", "pool-depth"],
+          "cue": "A calm pool at the foot of the wall mirrors the rippled bands so clearly that the canyon seems doubled. A faint breeze ruffles one corner of the reflection and then the mirror becomes still again."
+        },
+        {
+          "id": "breeze-sway-sage-tuft",
+          "title": "Breeze Sway Sage Tuft",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "fields", "noise"],
+          "controls": ["sway-amount", "breeze-gust", "tuft-count"],
+          "cue": "A tuft of desert sage on a ledge bends in a gentle breeze that passes down the slot. The tuft sways back and forth at a slow pace and sheds a few pale seeds into the light."
+        },
+        {
+          "id": "sleeping-canyon-breath-haze",
+          "title": "Sleeping Canyon Breath Haze",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["volumes", "fields", "noise"],
+          "controls": ["haze-density", "breath-rate", "haze-warmth"],
+          "cue": "A thin haze rises from the canyon floor and falls back again, as if the slot were breathing in its sleep. The haze carries a faint warm tint that thickens each time it reaches the shafts."
+        },
+        {
+          "id": "dust-fall-soft-snow",
+          "title": "Dust Fall Soft Snow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["fall-rate", "flake-size", "shaft-catch"],
+          "cue": "Fine dust falls gently through the light shafts like slow snow. Each flake catches a bit of light before it lands in the soft heaps along the wall."
+        },
+        {
+          "id": "wall-shadow-slow-drift",
+          "title": "Wall Shadow Slow Drift",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["shadows", "time", "depth"],
+          "controls": ["drift-speed", "shadow-softness", "wall-curve"],
+          "cue": "A long shadow of the rim drifts slowly down the wall, blurring the ripple bands as it moves. The shadow reaches the floor and then retreats upward, repeating in a calm cycle."
+        },
+        {
+          "id": "lone-hawk-circling-shaft",
+          "title": "Lone Hawk Circling Shaft",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["animation", "shadows", "lighting"],
+          "controls": ["circle-radius", "wing-flap", "shaft-width"],
+          "cue": "A lone hawk circles high in the sky strip and its shadow glides across the shaft below. The shadow crosses the sunlight and reappears on the far wall as the bird turns."
+        },
+        {
+          "id": "quiet-sandstone-glow-rest",
+          "title": "Quiet Sandstone Glow Rest",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["rest-brightness", "glow-hush", "rest-length"],
+          "cue": "After a busy moment the canyon settles and the bright light softens into a warm rest across the walls. The rose bands dim one by one until only a faint outline of the rippled wall remains."
+        }
+      ]
+    }
+  ]
+}

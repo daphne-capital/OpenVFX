@@ -1,0 +1,703 @@
+{
+  "id": "squeaky-hinge-oil-drip",
+  "title": "Squeaky Hinge Oil Drip",
+  "summary": "The everyday fix of a squeaky door: a drop of oil falls into the knuckle, the door swings with a shine, and the squeak fades into a quiet home.",
+  "families": [
+    {
+      "id": "oil-drip-fall",
+      "title": "Oil Drip Fall",
+      "summary": "A single bead of oil swells at the spout, lets go, falls past the seam and lands in a hinge knuckle.",
+      "ideas": [
+        {
+          "id": "oil-bead-hangs-from-spout",
+          "title": "Oil Bead Hangs From Spout",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["bead-weight", "drop-delay"],
+          "cue": "A bead of light machine oil swells at the tip of a thin spout on a kitchen oil can. It hangs there and trembles until its weight wins and it lets go toward the hinge below."
+        },
+        {
+          "id": "pantry-hinge-drop-fall",
+          "title": "Pantry Hinge Drop Fall",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["fall-speed", "drop-size"],
+          "cue": "A single amber drop falls through the still air of a pantry, catching the light from a dangling bulb. It lands on the dull steel of a hinge knuckle and the metal takes it in with a small bright flash."
+        },
+        {
+          "id": "larder-pin-splash-ring",
+          "title": "Larder Pin Splash Ring",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "depth"],
+          "controls": ["ring-count", "ring-fade"],
+          "cue": "A drop of oil strikes a worn hinge pin at the seam of a larder door and throws a thin ring across the metal. The ring widens, thins and vanishes within a second, leaving a glossy film behind."
+        },
+        {
+          "id": "garden-gate-drip-cadence",
+          "title": "Garden Gate Drip Cadence",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["time", "particles"],
+          "controls": ["drip-interval", "drop-count"],
+          "cue": "A slow oil feed taps out one drop every few seconds above an old garden gate hinge. Each drop catches a little light on its way down, so the rhythm reads as a visible beat across the weathered wood."
+        },
+        {
+          "id": "oil-spout-skin-tremble",
+          "title": "Oil Spout Skin Tremble",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["fluids", "distortion"],
+          "controls": ["skin-tension", "tremble-amount"],
+          "cue": "When a finger taps the spout, a thin skin of oil on its tip shivers and sends small ripples across the surface. The ripples slow and settle into a glassy dome as the bead steadies."
+        },
+        {
+          "id": "cellar-hinge-wet-glint",
+          "title": "Cellar Hinge Wet Glint",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sheen-strength", "glint-speed"],
+          "cue": "A fresh coat of oil turns a dull cellar hinge into a wet mirror that catches the lamp light. As the oil soaks in over a minute, the glint shrinks to a dim, even satin."
+        },
+        {
+          "id": "tin-catch-oil-pool-oval",
+          "title": "Tin Catch Oil Pool Oval",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "depth"],
+          "controls": ["tin-ring-size", "catch-depth"],
+          "cue": "An oil drop falls past the lip of a sheet-metal tin and lands in a shallow pool in its bottom. The pool spreads into a slow oval that stops just short of the rim."
+        },
+        {
+          "id": "amber-drip-screen-trail",
+          "title": "Amber Drip Screen Trail",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "depth"],
+          "controls": ["tint-amount", "fade-time"],
+          "cue": "Down the screen a slow amber drip falls from top to bottom and leaves a faint gold trail behind it. The trail turns from amber to clear as the drop reaches the bottom edge, and the frame returns to plain grey."
+        }
+      ]
+    },
+    {
+      "id": "knuckle-anatomy",
+      "title": "Knuckle Anatomy",
+      "summary": "Inside a hinge: the interlocking barrels, the loose pin, the bushing and the spring that all need the oil.",
+      "ideas": [
+        {
+          "id": "butt-hinge-knuckle-barrels",
+          "title": "Butt Hinge Knuckle Barrels",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting"],
+          "controls": ["barrel-radius", "knuckle-count"],
+          "cue": "A pair of steel butt hinges shows their interlocking knuckles, each barrel holding a loose pin. Light slides along the curved barrels and reveals a thin dark line where the knuckles meet."
+        },
+        {
+          "id": "loose-hinge-pin-wobble",
+          "title": "Loose Hinge Pin Wobble",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["motion", "displacement"],
+          "controls": ["wobble-amp", "play-gap"],
+          "cue": "A hinge pin with some play rocks back and forth inside its barrel when the door is pushed. Each rock moves the metal through a small arc and shows the gap the oil has to reach."
+        },
+        {
+          "id": "bronze-bushing-rub-warmth",
+          "title": "Bronze Bushing Rub Warmth",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["warmth", "rub-rate"],
+          "cue": "Inside a worn bronze bushing, friction gives off a faint orange warmth that rises with each swing of the door. The warmth fades as cool oil flows in and the metal stops grinding."
+        },
+        {
+          "id": "hinge-pin-rust-flake-scatter",
+          "title": "Hinge Pin Rust Flake Scatter",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fracture"],
+          "controls": ["flake-count", "flake-size"],
+          "cue": "Rust flakes lift off the shoulder of a hinge pin as the knuckle is tapped with a screwdriver handle. The orange specks drop onto the floorboard in a small scatter and leave clean steel behind."
+        },
+        {
+          "id": "screen-door-spring-knuckle",
+          "title": "Screen Door Spring Knuckle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "animation"],
+          "controls": ["spring-tension", "swing-angle"],
+          "cue": "A spring hinge on a screen door shows the coiled spring hidden inside its knuckle. As the door opens, the coil tightens in a steady spiral and eases back when the door is let go."
+        },
+        {
+          "id": "gate-knuckle-gap-dust-pack",
+          "title": "Gate Knuckle Gap Dust Pack",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "masking"],
+          "controls": ["dust-density", "slot-width"],
+          "cue": "Grey grit packs into the narrow gap between two knuckles of an old gate hinge. A stiff brush sweeps the slot clean, and the packed grit lifts away in a dim, drifting cloud."
+        },
+        {
+          "id": "barrel-bearing-ring-turn",
+          "title": "Barrel Bearing Ring Turn",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "depth"],
+          "controls": ["ring-speed", "ring-count"],
+          "cue": "Thin concentric rings turn slowly inside the barrel of a hinge, like the grooves of a record. Each ring catches a little light as it passes the lip of the knuckle."
+        },
+        {
+          "id": "knuckle-cap-spirit-bloom",
+          "title": "Knuckle Cap Spirit Bloom",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["bloom-size", "wake-speed"],
+          "cue": "The small cap at the top of a hinge pin lights up with pale blue petals as the first drop of oil sinks in. The petals close one by one and leave a faint ring of light around the pin."
+        }
+      ]
+    },
+    {
+      "id": "squeak-waves",
+      "title": "Squeak Waves",
+      "summary": "A squeak drawn as a visible wave that rings out from the hinge, bends the air and dies away.",
+      "ideas": [
+        {
+          "id": "squeak-ring-wave-outward",
+          "title": "Squeak Ring Wave Outward",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["audio", "distortion"],
+          "controls": ["ripple-speed", "ripple-count"],
+          "cue": "A short squeak is drawn as a ring of wavy lines pushing outward from a door hinge on a dark screen. Each line bends as the squeak rises and falls, and the ring dies out at the frame edge."
+        },
+        {
+          "id": "high-squeak-sine-lace",
+          "title": "High Squeak Sine Lace",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["geometry", "audio"],
+          "controls": ["pitch-height", "wave-count"],
+          "cue": "A high squeak appears as a tight sine lace running across the top of the screen, its peaks tightening as the hinge turns. When the squeak stops, the lace flattens into a single straight line."
+        },
+        {
+          "id": "squeak-wave-floor-dust-shimmer",
+          "title": "Squeak Wave Floor Dust Shimmer",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["grain-count", "wave-drift"],
+          "cue": "Each squeak shakes fine dust from the hinge into a wave-shaped shimmer that drifts across the floorboards. The shimmer slowly thins until the next squeak sends another wave through it."
+        },
+        {
+          "id": "squeak-echo-hallway-rings",
+          "title": "Squeak Echo Hallway Rings",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "depth"],
+          "controls": ["echo-count", "echo-fade"],
+          "cue": "A squeak leaves a row of pale echo rings that travel down a long hallway, each one smaller and fainter than the last. The rings fade one by one at the far wall and the hallway goes quiet again."
+        },
+        {
+          "id": "rough-squeak-jagged-sparks",
+          "title": "Rough Squeak Jagged Sparks",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sprites", "distortion"],
+          "controls": ["spark-count", "jag-depth"],
+          "cue": "A rough squeak shows as a jagged line of tiny sparks crawling along the edge of the hinge. The sparks scatter when the door stops and drift back into the dark seam."
+        },
+        {
+          "id": "squeak-glass-pane-tremble",
+          "title": "Squeak Glass Pane Tremble",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["distortion", "color"],
+          "controls": ["tremble-rate", "tint-shift"],
+          "cue": "The panes of a glass cupboard door tremble with each squeak, every pane edged with a faint tinted outline. The tremble calms in a soft fade as the oil settles the hinge."
+        },
+        {
+          "id": "squeak-pitch-climb-wave",
+          "title": "Squeak Pitch Climb Wave",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "motion"],
+          "controls": ["glide-range", "wave-speed"],
+          "cue": "A squeak climbs in pitch as the door swings open, and a glowing wave of dashes climbs with it up the screen edge. The wave peaks at the top of the swing and slides back down as the door closes."
+        },
+        {
+          "id": "squeak-wave-breaks-on-frame",
+          "title": "Squeak Wave Breaks On Frame",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fields", "distortion"],
+          "controls": ["wave-reach", "break-height"],
+          "cue": "A squeak wave rolls outward until it meets the timber door frame, where it splits into two smaller bands that run up the jamb. The bands bend around the frame corners and fade out on the far wall."
+        }
+      ]
+    },
+    {
+      "id": "swing-sheen",
+      "title": "Swing Sheen",
+      "summary": "A freshly oiled door swings and throws its shine across the room in arcs, bands and glints.",
+      "ideas": [
+        {
+          "id": "painted-door-sheen-sweep",
+          "title": "Painted Door Sheen Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sweep-width", "sheen-gloss"],
+          "cue": "A broad band of soft light sweeps across a freshly painted door as it swings past the window. The band is brightest in the middle of the swing and fades to matte at both ends of the arc."
+        },
+        {
+          "id": "swing-arc-glint-trail",
+          "title": "Swing Arc Glint Trail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "lighting"],
+          "controls": ["arc-length", "glint-count"],
+          "cue": "Small glints mark the arc of a swinging door, one for each swing of the hinge. They trace a curved trail in the air that stays bright for a second before it fades."
+        },
+        {
+          "id": "oiled-door-leaf-grain-shine",
+          "title": "Oiled Door Leaf Grain Shine",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "texture"],
+          "controls": ["wet-gloss", "shine-spread"],
+          "cue": "The oiled edge of a door leaf shows a thin wet shine that follows the grain of the wood. As the door swings, the shine rolls along the grain and dims where the oil has soaked in."
+        },
+        {
+          "id": "hall-door-swing-shadow-flick",
+          "title": "Hall Door Swing Shadow Flick",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["shadows", "motion"],
+          "controls": ["flick-length", "shadow-soft"],
+          "cue": "A hall door swings open and throws a long dark shadow that flicks across the floor tiles. The shadow shortens as the door is let go and slides back to rest in the corner."
+        },
+        {
+          "id": "swing-door-brass-kick-flash",
+          "title": "Swing Door Brass Kick Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["kick-intensity", "brass-warmth"],
+          "cue": "Lamp light hits the brass kick plate of a swing door in a warm flash as the door passes. The flash fades to a dull gleam as the door settles back in its frame."
+        },
+        {
+          "id": "polished-hinge-plate-mirror",
+          "title": "Polished Hinge Plate Mirror",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "depth"],
+          "controls": ["mirror-amount", "plate-tilt"],
+          "cue": "A polished hinge plate reflects the room in a warped, wavy band as it turns. The reflection shrinks to a small bright dot as the plate swings flat against the frame."
+        },
+        {
+          "id": "swinging-door-motes-arc",
+          "title": "Swinging Door Motes Arc",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["dew-count", "shimmer-rate"],
+          "cue": "Each slow swing of a sheened door shakes loose a few motes that catch its shine and float in a gentle arc. The motes hang in the air for a moment and then drift down onto the mat, leaving the door clean."
+        },
+        {
+          "id": "oiled-threshold-glow-pulse",
+          "title": "Oiled Threshold Glow Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["glow-width", "threshold-pulse"],
+          "cue": "A warm light glows along the threshold of a freshly oiled door and pulses once for each swing. Between swings the glow draws back to a thin line along the floor and the room dims."
+        }
+      ]
+    },
+    {
+      "id": "rag-and-tin-rituals",
+      "title": "Rag and Tin Rituals",
+      "summary": "The small hand rituals of oiling: the rag, the tin, the tap of a screwdriver and the tidy workbench.",
+      "ideas": [
+        {
+          "id": "oily-rag-hinge-wipe-stroke",
+          "title": "Oily Rag Hinge Wipe Stroke",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "texture"],
+          "controls": ["smear-length", "rag-darkness"],
+          "cue": "A cloth rag wipes a smear of oil along a hinge knuckle and leaves a dark wet stripe behind. The stripe dries to a dull sheen over several seconds as the oil soaks into the metal."
+        },
+        {
+          "id": "straw-spout-oil-tin-squeeze",
+          "title": "Straw Spout Oil Tin Squeeze",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "motion"],
+          "controls": ["squeeze-pressure", "nozzle-spray"],
+          "cue": "A thumb squeezes a small oil tin and a thin stream runs out of its straw spout. The stream thins to a pearl-tipped string and snaps off as the thumb lets go."
+        },
+        {
+          "id": "open-oil-tin-skin-film",
+          "title": "Open Oil Tin Skin Film",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "texture"],
+          "controls": ["skin-thickness", "skin-tint"],
+          "cue": "A film forms across the top of an open oil tin as the oil sits in the air, catching the light in soft rainbow tints. When the lid is pressed back on, the film cracks into thin plates that sink away."
+        },
+        {
+          "id": "screwdriver-tap-pin-lift",
+          "title": "Screwdriver Tap Pin Lift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "displacement"],
+          "controls": ["tap-force", "pin-travel"],
+          "cue": "A screwdriver tip taps a hinge pin upward a few millimetres and sends a faint ring of vibration through the knuckle. The pin slides out in a clean slow arc, and a little oil seeps from the gap."
+        },
+        {
+          "id": "hammer-tap-stiff-knuckle-shiver",
+          "title": "Hammer Tap Stiff Knuckle Shiver",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["displacement", "distortion"],
+          "controls": ["shiver-count", "tap-strength"],
+          "cue": "A hammer tap on a stiff hinge knuckle sends a quick shiver through the metal, its edges blurring for a moment. The shiver dies quickly and the knuckle sits still again."
+        },
+        {
+          "id": "workbench-brass-spout-glint",
+          "title": "Workbench Brass Spout Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["spout-glint", "can-tint"],
+          "cue": "A small oil can with a long brass spout sits on a workbench under a hanging lamp and gives off a soft glint. The glint breathes gently as a shadow passes over the bench top."
+        },
+        {
+          "id": "rag-stack-oil-stain-spread",
+          "title": "Rag Stack Oil Stain Spread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "geometry"],
+          "controls": ["fold-count", "stain-spread"],
+          "cue": "A pile of old cloth rags is folded and stacked on a shelf, and each fold prints a dark oily stain into the cotton. The stains spread slowly outward and turn the top rag into a mottled map."
+        },
+        {
+          "id": "toolbox-lid-slam-dust-puff",
+          "title": "Toolbox Lid Slam Dust Puff",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["dust-puff", "slam-speed"],
+          "cue": "A toolbox lid slams shut and a puff of workshop dust lifts from its tray and rolls outward across the bench. The puff settles into sparse flecks that catch the light before falling still."
+        }
+      ]
+    },
+    {
+      "id": "cupboard-hinges",
+      "title": "Cupboard Hinges",
+      "summary": "Kitchen and pantry hinges: the soft-close damper, the hidden cam, the loose screw and the thin bar of light at the gap.",
+      "ideas": [
+        {
+          "id": "soft-close-cabinet-damper-curve",
+          "title": "Soft Close Cabinet Damper Curve",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "depth"],
+          "controls": ["damper-speed", "cushion-length"],
+          "cue": "A soft-close damper in a kitchen cabinet hinge slows the door in a smooth curve as it nears the frame. A faint compression ring appears at the damper and eases out before the door clicks shut."
+        },
+        {
+          "id": "cabinet-hinge-cam-quarter-turn",
+          "title": "Cabinet Hinge Cam Quarter Turn",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "animation"],
+          "controls": ["cam-angle", "cam-speed"],
+          "cue": "The small cam inside a cabinet hinge turns slowly as the door opens, its flat face sliding past a steel arm. The cam shows a bright edge each time it completes a quarter turn."
+        },
+        {
+          "id": "spice-cupboard-hinge-chime",
+          "title": "Spice Cupboard Hinge Chime",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "shadows"],
+          "controls": ["chime-pitch", "chime-length"],
+          "cue": "A spice cupboard door closes and a small tinkling chime rings from the hinge, sending soft shadow rings across the shelves. The rings fade as the chime dies away and leave the jars still."
+        },
+        {
+          "id": "loose-screw-cupboard-wobble",
+          "title": "Loose Screw Cupboard Wobble",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["slack-amount", "wobble-period"],
+          "cue": "A cupboard door with a loose screw wobbles on its hinge when the drawer below is pulled. Each wobble makes the door edge lag a little behind the frame before it snaps back into line."
+        },
+        {
+          "id": "larder-frame-wood-plug-tap",
+          "title": "Larder Frame Wood Plug Tap",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "masking"],
+          "controls": ["plug-count", "plug-depth"],
+          "cue": "A short wooden plug is tapped into a stripped screw hole in a larder frame. The plug swells slightly and its grain rings line up, then the edge is trimmed flush and the hole disappears."
+        },
+        {
+          "id": "drawer-runner-glossy-trail",
+          "title": "Drawer Runner Glossy Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "trails"],
+          "controls": ["glide-speed", "trail-length"],
+          "cue": "A drawer slides along its runner and leaves a faint glossy trail on the wood beside it. The trail fades as the drawer comes to a stop."
+        },
+        {
+          "id": "cabinet-hinge-plate-ring-twist",
+          "title": "Cabinet Hinge Plate Ring Twist",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "depth"],
+          "controls": ["twist-angle", "plate-size"],
+          "cue": "The round plate of a cabinet hinge twists slowly from a flat disc into a tilted ring as the door opens. The ring relaxes back into a disc as the door closes against the frame."
+        },
+        {
+          "id": "corner-cupboard-light-gap-bar",
+          "title": "Corner Cupboard Light Gap Bar",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["gap-width", "light-bleed"],
+          "cue": "A thin bar of light shows through the gap between a corner cupboard door and its frame. The bar widens as the door swings open and narrows to a hairline as the door meets the frame."
+        }
+      ]
+    },
+    {
+      "id": "damp-season-swelling",
+      "title": "Damp Season Swelling",
+      "summary": "Wet and dry seasons move the wood and the metal around a door, so the hinge sticks, rusts and then frees again.",
+      "ideas": [
+        {
+          "id": "wet-spring-door-swelling",
+          "title": "Wet Spring Door Swelling",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "displacement"],
+          "controls": ["swell-amount", "damp-level"],
+          "cue": "A timber door in a damp spring swells slightly, so its edge pushes out against the frame. The swelling eases over several days as the wood dries and the gap returns to its normal width."
+        },
+        {
+          "id": "hinge-rain-rust-bloom",
+          "title": "Hinge Rain Rust Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "color"],
+          "controls": ["bloom-spread", "rust-tint"],
+          "cue": "Rust blooms in a slow orange fan around a steel hinge after a week of rain. The bloom creeps along the seam and then slows as a coat of oil seals the metal."
+        },
+        {
+          "id": "frost-stiff-hinge-crack",
+          "title": "Frost Stiff Hinge Crack",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "texture"],
+          "controls": ["crack-count", "frost-depth"],
+          "cue": "On a cold morning a thin frost crust cracks around a stiff hinge pin with a faint tick. The crust breaks into hair-thin lines that melt away as the metal warms."
+        },
+        {
+          "id": "damp-seam-mould-speck-spread",
+          "title": "Damp Seam Mould Speck Spread",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "color"],
+          "controls": ["speck-count", "mould-tint"],
+          "cue": "Tiny dark specks grow along the damp seam of an unused hinge, each one spreading into a faint grey fuzz. The fuzz recedes when a dehumidifier hums on in the corner."
+        },
+        {
+          "id": "dry-winter-door-edge-gap",
+          "title": "Dry Winter Door Edge Gap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "depth"],
+          "controls": ["gap-width", "shrink-rate"],
+          "cue": "In a dry winter the wood of a door shrinks and a thin dark line opens along its edge. The line widens and then slowly closes again as the air moistens in spring."
+        },
+        {
+          "id": "humid-grain-ripple-door",
+          "title": "Humid Grain Ripple Door",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "texture"],
+          "controls": ["ripple-count", "grain-tilt"],
+          "cue": "Moisture ripples through the grain of a timber door and bends the lines in slow waves across its surface. The waves run in a loop and flatten out whenever the air dries."
+        },
+        {
+          "id": "paint-blister-hinge-side-pop",
+          "title": "Paint Blister Hinge Side Pop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "texture"],
+          "controls": ["blister-size", "blister-count"],
+          "cue": "A paint blister rises on the edge of a door near the hinge and catches the light on its curved top. The blister pops with a tiny puff and leaves a flake-edged crater behind."
+        },
+        {
+          "id": "weatherstrip-compression-wave",
+          "title": "Weatherstrip Compression Wave",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["compress-depth", "recovery-speed"],
+          "cue": "A rubber weatherstrip along a door edge compresses in a wave as the door swings shut, then springs back over about a second. The wave travels from the hinge side toward the latch."
+        }
+      ]
+    },
+    {
+      "id": "repaired-hinge-finale",
+      "title": "Repaired Hinge Finale",
+      "summary": "The dramatic break-free of a seized hinge, then the quiet calm once the door is fixed and the room settles.",
+      "ideas": [
+        {
+          "id": "stuck-hinge-break-free-jolt",
+          "title": "Stuck Hinge Break Free Jolt",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "motion"],
+          "controls": ["crack-force", "break-free-time"],
+          "cue": "A stuck hinge refuses to move until a sharp push cracks the old grime away in a dark jolt. The door swings free with a clean release and the grit falls in a thin dusty curl."
+        },
+        {
+          "id": "first-swing-oiled-ribbon",
+          "title": "First Swing Oiled Ribbon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "lighting"],
+          "controls": ["swing-speed", "glow-hold"],
+          "cue": "The first swing of an oiled door is shown as a slow sweep with a bright ribbon of light trailing from the hinge. The ribbon thins and disappears as the door reaches the frame."
+        },
+        {
+          "id": "hush-of-the-fixed-door",
+          "title": "Hush of the Fixed Door",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "lighting"],
+          "controls": ["hush-depth", "ambient-warmth"],
+          "cue": "A quiet glow fills a hallway where a once-squeaky door now opens without a sound. The room's light settles to a warm, steady tone, and dust motes drift through its beam."
+        },
+        {
+          "id": "squeak-spirit-smoke-departs",
+          "title": "Squeak Spirit Smoke Departs",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["spirit-count", "departure-speed"],
+          "cue": "A little squeak-spirit made of pale grey smoke rises off a hinge once the oil has sunk in. It drifts toward the open window and thins to nothing in the evening air."
+        },
+        {
+          "id": "evening-workshop-lamp-pool",
+          "title": "Evening Workshop Lamp Pool",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["lamp-warmth", "tidy-count"],
+          "cue": "A workshop lamp throws a warm pool of light across a tidy bench where a freshly oiled hinge rests. The pool dims slowly as evening deepens and then holds a soft glow until morning."
+        },
+        {
+          "id": "fix-wipe-clean-door-screen",
+          "title": "Fix Wipe Clean Door Screen",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["compositing", "masking"],
+          "controls": ["wipe-speed", "wipe-edge"],
+          "cue": "A screen wipe passes across a grey image of a stiff door and turns it into a clean, glossy one as the wipe moves. The edge of the wipe glows faintly and vanishes at the far side of the frame."
+        },
+        {
+          "id": "hinge-closing-note-fade",
+          "title": "Hinge Closing Note Fade",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["audio", "time"],
+          "controls": ["note-count", "fade-length"],
+          "cue": "A last low note sounds as the hinge comes to rest, and a short run of notes fades out across the screen. The screen clears to plain dark and leaves only the faint outline of the closed door."
+        },
+        {
+          "id": "oil-stain-floor-sink-shadow",
+          "title": "Oil Stain Floor Sink Shadow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "lighting"],
+          "controls": ["stain-size", "sink-rate"],
+          "cue": "A dark oil spot on the floor under a repaired hinge slowly soaks into the boards and lightens to a faint shadow. The shadow fades to nothing before the kettle boils."
+        }
+      ]
+    }
+  ]
+}

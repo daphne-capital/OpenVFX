@@ -1,0 +1,14 @@
+{
+  "id": "trail.light-ribbon",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/light-ribbon.ts": "d64131539353a77ba2f5ab3414b9f1d0771aefbe9467ba6136ac23a2d7ef8232"
+  },
+  "sheet": "41089ca2ea3edb67a6094caa99d33dc2bbbe03eb4c78ed869fb0ca9459c4cda6",
+  "at": "2026-12-14T13:18:20.055Z",
+  "history": []
+}

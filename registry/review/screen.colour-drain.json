@@ -1,0 +1,15 @@
+{
+  "id": "screen.colour-drain",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/colour-drain.ts": "24dd8594cf230a3cc4b2f0ae8ed2ade003ba33a4e015f723c5c8b773128fce98",
+    "shapes/colour-drain.ts": "08713d9b74843dd3af29461c9a1ac9329ff1e666d39a019139b1112b67612bd1"
+  },
+  "sheet": "ff41814fd04fec3f49726ae3c85dc5cbf6684f87a261ec2c0d36bc751c0c7870",
+  "at": "2026-12-14T21:00:57.371Z",
+  "history": []
+}

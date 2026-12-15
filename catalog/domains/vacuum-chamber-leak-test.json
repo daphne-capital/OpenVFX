@@ -1,0 +1,703 @@
+{
+  "id": "vacuum-chamber-leak-test",
+  "title": "Vacuum Chamber Leak Test",
+  "summary": "A steel vacuum chamber is sealed, pumped down and checked for leaks, shown through its gauge needle, rising test-fluid bubbles, tracer-gas probe and the alarm when air gets in.",
+  "families": [
+    {
+      "id": "steel-hatch-seal",
+      "title": "Steel Hatch Seal",
+      "summary": "The chamber's steel wall, hatch and clamp ring as they close, hold and report a seal.",
+      "ideas": [
+        {
+          "id": "vacuum-chamber-hatch-closing",
+          "title": "Vacuum Chamber Hatch Closing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["hatch-speed", "clamp-count"],
+          "cue": "A heavy steel hatch swings down over the chamber mouth and lands with a dull ring. Each clamp bolt then lights up in turn, leaving a thin bright line where the metal meets."
+        },
+        {
+          "id": "chamber-wall-cold-sheen",
+          "title": "Chamber Wall Cold Sheen",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sheen-gain", "wall-tint"],
+          "cue": "Light from a bench lamp slides slowly across the curved steel wall of the chamber. As the air inside thins, a faint cold sheen gathers on the metal and fades again when the chamber is vented."
+        },
+        {
+          "id": "chamber-clamp-ring-spiral",
+          "title": "Chamber Clamp Ring Spiral",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "geometry"],
+          "controls": ["clamp-count", "turn-speed"],
+          "cue": "Around the hatch rim, a ring of clamp bolts lights up one by one in a spiral pattern. Each bolt sends a small ripple of light across the seam until the whole ring glows steadily."
+        },
+        {
+          "id": "hatch-sight-window-drift",
+          "title": "Hatch Sight Window Drift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "refraction"],
+          "controls": ["glass-tint", "drift-speed"],
+          "cue": "A round sight window in the hatch shows the lab lights bending and sliding across its inner surface. As the viewing angle shifts, the reflections drift and stretch like oil on water."
+        },
+        {
+          "id": "chamber-interior-echo-ring",
+          "title": "Chamber Interior Echo Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "fields"],
+          "controls": ["echo-decay", "ring-pitch"],
+          "cue": "When the hatch is tapped, a faint ring of light runs around the inside of the chamber wall and fades in a few beats. Each repeat is a little dimmer, as if the steel is slowly settling."
+        },
+        {
+          "id": "hatch-hinge-shadow-sweep",
+          "title": "Hatch Hinge Shadow Sweep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["shadows", "masking"],
+          "controls": ["sweep-angle", "shadow-softness"],
+          "cue": "The hatch casts a long dark bar across the floor as it rises on its hinge. The bar narrows to a thin line and vanishes when the lid lies fully open."
+        },
+        {
+          "id": "chamber-rim-sealed-glow",
+          "title": "Chamber Rim Sealed Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["rim-width", "glow-hue"],
+          "cue": "When the hatch is sealed, a thin edge of cool light runs around the rim of the chamber. The glow then settles into a steady line that marks the seal as complete."
+        },
+        {
+          "id": "steel-hatch-dent-ripple",
+          "title": "Steel Hatch Dent Ripple",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["dent-depth", "ripple-speed"],
+          "cue": "A hatch that has been struck with a tool shows a faint dent that ripples outward like a still pond. The ripple runs through the steel and dies away in a few seconds, leaving the surface smooth again."
+        }
+      ]
+    },
+    {
+      "id": "gauge-needle-sinking",
+      "title": "Gauge Needle Sinking",
+      "summary": "The pressure gauge face, its needle and the slow fall of readings as the chamber pulls down.",
+      "ideas": [
+        {
+          "id": "gauge-needle-slow-sink",
+          "title": "Gauge Needle Slow Sink",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "geometry"],
+          "controls": ["needle-speed", "dial-range"],
+          "cue": "The needle of a round pressure gauge drifts slowly down its scale as the chamber air thins. Its shadow follows across the white dial, and the motion stops once the reading settles on the low mark."
+        },
+        {
+          "id": "gauge-dial-glass-fog",
+          "title": "Gauge Dial Glass Fog",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "lighting"],
+          "controls": ["fog-density", "clear-rate"],
+          "cue": "A thin film of mist crosses the inside of the gauge glass in a humid lab. Where the fog thins, it leaves clear arcs that show the needle beneath."
+        },
+        {
+          "id": "needle-tremor-at-low-reading",
+          "title": "Needle Tremor at Low Reading",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "animation"],
+          "controls": ["tremor-amplitude", "tremor-rate"],
+          "cue": "Near the bottom of the scale the needle begins a fine, steady tremor from the pump's vibration. Each small tremble gets smaller until the needle is nearly still."
+        },
+        {
+          "id": "gauge-scale-tick-flash",
+          "title": "Gauge Scale Tick Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["tick-count", "flash-length"],
+          "cue": "Each tick mark on the dial lights in turn as the needle passes it, moving from the high end toward zero. The last tick flashes twice and then goes dark."
+        },
+        {
+          "id": "chamber-readout-digit-count",
+          "title": "Chamber Readout Digit Count",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["typography", "data"],
+          "controls": ["digit-speed", "decimal-places"],
+          "cue": "A digital readout beside the gauge counts down its numbers, flicking through each digit with a slight blur. The final figures lock into place with a short bright blink."
+        },
+        {
+          "id": "needle-reflection-in-dial-glass",
+          "title": "Needle Reflection in Dial Glass",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "refraction"],
+          "controls": ["glass-curve", "reflection-strength"],
+          "cue": "The bright tip of the gauge needle is mirrored faintly in the curved glass of the dial. As the needle sinks, its reflection slides across the glass and bends with the curve."
+        },
+        {
+          "id": "gauge-spirit-wakes-at-zero",
+          "title": "Gauge Spirit Wakes at Zero",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting"],
+          "controls": ["spirit-count", "glow-spread"],
+          "cue": "When the needle touches zero, a faint pale spark leaves the dial and hovers over the chamber like a tiny spirit of the empty space. It drifts once around the rim and then vanishes into the steel."
+        },
+        {
+          "id": "needle-pivot-jewel-glint",
+          "title": "Needle Pivot Jewel Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glint-rate", "jewel-size"],
+          "cue": "The needle pivots on a tiny jewel bearing that catches the lab light every time the needle swings. A small glint repeats at the pivot, quickening when the needle moves and slowing as it rests."
+        }
+      ]
+    },
+    {
+      "id": "test-fluid-bubbles",
+      "title": "Test Fluid Bubbles",
+      "summary": "Bubbles that rise through the test fluid where a leak lets air in, and the surface that shows them.",
+      "ideas": [
+        {
+          "id": "leak-bubble-string-rising",
+          "title": "Leak Bubble String Rising",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids", "refraction"],
+          "controls": ["bubble-rate", "bubble-size"],
+          "cue": "A thin string of tiny bubbles rises from a pinhole in a weld under the test fluid. The stream wobbles as it climbs and breaks into a fan near the surface."
+        },
+        {
+          "id": "seam-bubble-cluster-bloom",
+          "title": "Seam Bubble Cluster Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["cluster-size", "bloom-rate"],
+          "cue": "Bubbles collect in a tight cluster along a seam where the gasket is weakest. The cluster swells as more air escapes, then sends up a larger bubble that bursts at the surface."
+        },
+        {
+          "id": "test-fluid-surface-ring",
+          "title": "Test Fluid Surface Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "geometry"],
+          "controls": ["ring-count", "ring-spread"],
+          "cue": "Each bubble that breaks the surface of the test fluid leaves a small expanding ring. The rings overlap and fade out after a few seconds."
+        },
+        {
+          "id": "air-stream-through-fluid-glow",
+          "title": "Air Stream Through Fluid Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "fluids", "refraction"],
+          "controls": ["stream-width", "fluid-tint"],
+          "cue": "Light from below picks out the path of a thin air stream in the test fluid. The stream bends where the flow meets the chamber wall and lights each bend in a pale colour."
+        },
+        {
+          "id": "bubble-burst-surface-spray",
+          "title": "Bubble Burst Surface Spray",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["spray-count", "burst-size"],
+          "cue": "A large bubble reaches the surface of the test fluid and bursts into a small spray of droplets. The droplets fall back in a soft arc and leave a dimpled ring behind."
+        },
+        {
+          "id": "hatch-seam-dye-seep",
+          "title": "Hatch Seam Dye Seep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fields", "color"],
+          "controls": ["seep-speed", "dye-strength"],
+          "cue": "A faint coloured dye is added at the hatch seam and seeps along the gasket into the test fluid. The colour spreads in threads and then clouds the fluid around the bubbles."
+        },
+        {
+          "id": "bubble-eel-in-test-fluid",
+          "title": "Bubble Eel in Test Fluid",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sprites", "motion", "distortion"],
+          "controls": ["wobble-rate", "swim-length"],
+          "cue": "One bubble breaks away from the seam and wriggles through the fluid like a tiny eel made of air. It twists in a slow curve, leaving a wake of smaller bubbles that bob upward."
+        },
+        {
+          "id": "bubble-column-stillness-after-seal",
+          "title": "Bubble Column Stillness After Seal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "time"],
+          "controls": ["calm-speed", "column-height"],
+          "cue": "Once the hatch is sealed, the rising column of bubbles thins and stops. The test fluid then goes still and clear, and the last bubbles hang in place before settling."
+        }
+      ]
+    },
+    {
+      "id": "gasket-and-o-ring",
+      "title": "Gasket and O-Ring",
+      "summary": "The elastic seal ring, its steel groove and the way it squeezes flat under the hatch.",
+      "ideas": [
+        {
+          "id": "o-ring-squeeze-flat",
+          "title": "O-Ring Squeeze Flat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "geometry"],
+          "controls": ["squeeze-depth", "ring-bulge"],
+          "cue": "A round rubber ring sits in a steel groove and is pressed by the hatch until it flattens out to the sides. The ring then settles into a smooth, even band."
+        },
+        {
+          "id": "gasket-groove-dust-trace",
+          "title": "Gasket Groove Dust Trace",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["dust-count", "groove-length"],
+          "cue": "Fine dust in the seal groove catches the light as the gasket is lowered into place. The specks scatter and float up in a thin shimmer before settling back into the groove."
+        },
+        {
+          "id": "silicone-gasket-sheen-stretch",
+          "title": "Silicone Gasket Sheen Stretch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["sheen-width", "stretch-rate"],
+          "cue": "A soft silicone gasket catches a bright sheen as it is gently stretched and released. The sheen rolls along its length and fades with each release."
+        },
+        {
+          "id": "seal-lip-flex-and-return",
+          "title": "Seal Lip Flex and Return",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["lip-flex", "return-speed"],
+          "cue": "When pressure shifts, the thin lip of the seal bends away from the wall and shows a bright edge of light. It springs back to its rest shape once the pressure settles."
+        },
+        {
+          "id": "gasket-hairline-crack-glow",
+          "title": "Gasket Hairline Crack Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["crack-length", "glow-pulse"],
+          "cue": "A faint hairline crack in the gasket shows as a thin pale line when the lamp is held at a low angle. The line slowly brightens and dims on a steady pulse, marking the spot to recheck."
+        },
+        {
+          "id": "gasket-ring-moonlight-halo",
+          "title": "Gasket Ring Moonlight Halo",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["halo-radius", "halo-period"],
+          "cue": "The gasket rests in its groove like a ring of moonlight that circles the hatch rim. The halo grows and shrinks on a slow beat, each swell pushing a little light into the groove."
+        },
+        {
+          "id": "vacuum-grease-film-spread",
+          "title": "Vacuum Grease Film Spread",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "fields"],
+          "controls": ["film-thickness", "spread-rate"],
+          "cue": "A thin film of vacuum grease is smoothed over the gasket with a fingertip. The sheen spreads outward in a glossy wave until the groove is evenly coated."
+        },
+        {
+          "id": "old-gasket-peel-away",
+          "title": "Old Gasket Peel Away",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "texture"],
+          "controls": ["peel-speed", "curl-tightness"],
+          "cue": "A worn gasket is lifted from its groove, curling away from the steel. Its surface shows dry cracks that flake off as it comes free."
+        }
+      ]
+    },
+    {
+      "id": "pump-down-sequence",
+      "title": "Pump-Down Sequence",
+      "summary": "The pumping steps that draw the chamber air out in stages, and the lights and gauges that mark each stage.",
+      "ideas": [
+        {
+          "id": "roughing-pump-first-breath",
+          "title": "Roughing Pump First Breath",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["airflow-count", "pump-pitch"],
+          "cue": "The roughing pump starts with a short shudder and a puff of dust from the hose. The air streams out in a fast ribbon that slows as the chamber empties."
+        },
+        {
+          "id": "chamber-air-exit-spiral",
+          "title": "Chamber Air Exit Spiral",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails"],
+          "controls": ["spiral-turns", "exit-speed"],
+          "cue": "Thin specks of air spiral out of a hose at the base of the chamber. The spiral tightens as the flow weakens, and the last specks drift out of sight."
+        },
+        {
+          "id": "turbo-pump-whine-ripple",
+          "title": "Turbo Pump Whine Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "animation"],
+          "controls": ["whine-pitch", "ripple-count"],
+          "cue": "A turbo pump housing shows a fine ring of pale light that ripples around its rim as the rotor spins up. The ripple speeds up with the whine and stays steady once the pump runs at full speed."
+        },
+        {
+          "id": "pump-stage-light-ladder",
+          "title": "Pump Stage Light Ladder",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["geometry", "lighting"],
+          "controls": ["rung-count", "climb-speed"],
+          "cue": "Five small lamps on the control panel light up one above the other, marking each stage of the pump-down. Each lamp holds steady for a moment, and then the next one climbs above it."
+        },
+        {
+          "id": "hose-pressure-wave-bulge",
+          "title": "Hose Pressure Wave Bulge",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fields"],
+          "controls": ["wave-speed", "hose-bulge"],
+          "cue": "A pressure change travels down the flexible hose as a slow bulge that pushes the hose walls outward. The bulge shrinks as it reaches the pump, and the hose settles back to its straight shape."
+        },
+        {
+          "id": "roughing-valve-open-glow",
+          "title": "Roughing Valve Open Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["valve-speed", "flash-strength"],
+          "cue": "A roughing valve handle turns and a warm amber light runs along its seam as the valve opens. The light fades when the valve stops, showing that the line is now open to the pump."
+        },
+        {
+          "id": "foreline-cold-trap-frost-bloom",
+          "title": "Foreline Cold Trap Frost Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "growth"],
+          "controls": ["frost-spread", "trap-cold"],
+          "cue": "A cold trap on the foreline grows a pale rim of frost that spreads outward in fine feathers. The frost thickens over time and then sheds in thin flakes when the trap warms again."
+        },
+        {
+          "id": "chamber-pressure-ramp-lines",
+          "title": "Chamber Pressure Ramp Lines",
+          "realm": "inferred",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["data", "geometry"],
+          "controls": ["line-count", "ramp-steepness"],
+          "cue": "A falling line of light traces the pressure curve across a dark panel as the chamber empties. The curve flattens as it nears its floor, and the line thickens where it levels out."
+        }
+      ]
+    },
+    {
+      "id": "helium-sniffer-probe",
+      "title": "Helium Sniffer Probe",
+      "summary": "A tracer gas and a handheld probe that sniffs for leaks, and the readings it gives back.",
+      "ideas": [
+        {
+          "id": "sniffer-wand-sweep-path",
+          "title": "Sniffer Wand Sweep Path",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "motion"],
+          "controls": ["sweep-speed", "trail-length"],
+          "cue": "A handheld sniffer wand is drawn slowly along the seam in a glowing trail. The trail brightens whenever the wand passes over a suspected leak and dims across sound seams."
+        },
+        {
+          "id": "tracer-gas-plume-around-seam",
+          "title": "Tracer Gas Plume Around Seam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "refraction"],
+          "controls": ["plume-density", "plume-drift"],
+          "cue": "A light tracer gas is released at the outside of a seam and rises as a faint shimmering plume. Where the gas finds a gap, the plume bends inward and streams toward the probe."
+        },
+        {
+          "id": "probe-tip-tone-glow",
+          "title": "Probe Tip Tone Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "audio"],
+          "controls": ["tone-pitch", "glow-pulse"],
+          "cue": "The tip of the probe glows pale blue and pulses faster as the leak signal rises. A thin tone climbs with each pulse, and the glow holds steady when the reading peaks."
+        },
+        {
+          "id": "leak-reading-spike-trace",
+          "title": "Leak Reading Spike Trace",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["data", "typography"],
+          "controls": ["spike-height", "trace-speed"],
+          "cue": "A thin line on the readout screen runs flat until the probe finds a leak, then jumps into a sharp spike. The spike shows the reading in large figures before it falls back to the floor."
+        },
+        {
+          "id": "helium-cloud-drift-under-hood",
+          "title": "Helium Cloud Drift Under Hood",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "scattering"],
+          "controls": ["cloud-size", "drift-speed"],
+          "cue": "A cloud of tracer gas hangs under the test hood and slowly drifts toward the chamber's outer wall. The cloud scatters light faintly, so its edges show as a soft haze."
+        },
+        {
+          "id": "sniffer-pulse-ring-on-steel",
+          "title": "Sniffer Pulse Ring on Steel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["ring-radius", "pulse-rate"],
+          "cue": "A pale ring pulses around the probe's contact point on the steel wall. Each pulse widens the ring a little, and the ring shrinks back when the probe moves off the spot."
+        },
+        {
+          "id": "tracer-spirit-of-the-seam",
+          "title": "Tracer Spirit of the Seam",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["spirit-count", "drift-speed"],
+          "cue": "A pale spirit made of tracer gas slips along the seam, gathering loose specks as it goes. It hangs over each gap it finds and then glides off to the next, leaving faint silver threads."
+        },
+        {
+          "id": "clean-seam-zero-background-scan",
+          "title": "Clean Seam Zero Background Scan",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "color"],
+          "controls": ["clearing-speed", "floor-tint"],
+          "cue": "After a leak is fixed, the probe is passed over the seam again and the glow in the air clears from the edges inward. The final frame shows a dim, even background with no pale threads left."
+        }
+      ]
+    },
+    {
+      "id": "quiet-lab-ambience",
+      "title": "Quiet Lab Ambience",
+      "summary": "The quiet hours in the test room: hum, dim light and the chamber waiting on its bench.",
+      "ideas": [
+        {
+          "id": "lab-hum-dust-motes",
+          "title": "Lab Hum Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["mote-count", "hum-drift"],
+          "cue": "Dust motes drift slowly through the beam of a single lamp above the test chamber. Their movement follows the faint hum of the pump, rising and falling in gentle waves."
+        },
+        {
+          "id": "idle-chamber-breath-glow",
+          "title": "Idle Chamber Breath Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "animation"],
+          "controls": ["breath-rate", "glow-depth"],
+          "cue": "The steel chamber gives off a faint glow on its wall that brightens and softens in a slow breath. The rhythm matches the cooling fan on the stand beneath it."
+        },
+        {
+          "id": "night-lab-window-chamber-reflection",
+          "title": "Night Lab Window Chamber Reflection",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "depth"],
+          "controls": ["window-tint", "reflection-fade"],
+          "cue": "The dark window of the lab shows a faint outline of the chamber in its reflection. Passing headlights outside slide over the glass and fade the outline for a moment."
+        },
+        {
+          "id": "control-panel-standby-lights",
+          "title": "Control Panel Standby Lights",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry"],
+          "controls": ["light-count", "blink-period"],
+          "cue": "A row of standby lights on the chamber control panel blinks in an unhurried pattern. Each light holds for a long beat before the next one takes over, like a slow chase."
+        },
+        {
+          "id": "polished-floor-chamber-reflection",
+          "title": "Polished Floor Chamber Reflection",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "shadows"],
+          "controls": ["tile-gloss", "shadow-length"],
+          "cue": "The polished lab floor reflects the chamber as a dim, stretched shape. The reflection shifts gently as the overhead light flickers and then settles again."
+        },
+        {
+          "id": "chamber-sleep-spirit-ring",
+          "title": "Chamber Sleep Spirit Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "depth", "time"],
+          "controls": ["ring-count", "sleep-drift"],
+          "cue": "A slow ring of blue light circles the sleeping chamber like a drowsy spirit keeping watch. It loops around the base and wakes briefly when the pump cycles on."
+        },
+        {
+          "id": "hatch-shadow-long-evening",
+          "title": "Hatch Shadow Long Evening",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "time"],
+          "controls": ["shadow-length", "evening-tint"],
+          "cue": "At dusk, the hatch of the chamber throws a stretched shadow across the lab floor. As the evening light fades, the shadow softens and merges into the dark."
+        },
+        {
+          "id": "quiet-bench-beaker-glint",
+          "title": "Quiet Bench Beaker Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["glint-rate", "glass-tint"],
+          "cue": "Glass beakers on the bench catch the lamp and send small warm glints across the table. The glints shift slowly as the lab air moves, then settle back into place."
+        }
+      ]
+    },
+    {
+      "id": "sudden-leak-alarm",
+      "title": "Sudden Leak Alarm",
+      "summary": "The dramatic moment a leak shows itself: alarm, needle slam, a rush of air and the recovery.",
+      "ideas": [
+        {
+          "id": "chamber-wall-alarm-flash",
+          "title": "Chamber Wall Alarm Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "shadows"],
+          "controls": ["flash-count", "flash-hue"],
+          "cue": "A red warning lamp on the chamber flashes twice and throws a sharp pulse of light across the steel wall. The pulse fades to a dim red glow that stays until the alarm is acknowledged."
+        },
+        {
+          "id": "gauge-needle-slam-to-atmosphere",
+          "title": "Gauge Needle Slam to Atmosphere",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "animation"],
+          "controls": ["slam-speed", "bounce-count"],
+          "cue": "The gauge needle jumps suddenly up the scale as air rushes into the chamber. It overshoots, bounces back twice and comes to rest at the top of the dial."
+        },
+        {
+          "id": "chamber-air-rush-burst",
+          "title": "Chamber Air Rush Burst",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "distortion"],
+          "controls": ["rush-speed", "burst-width"],
+          "cue": "A sudden jet of air rushes through a cracked gasket and sends a short burst of fine dust across the bench. The distortion of the air clears within a second, leaving the dust to drift down."
+        },
+        {
+          "id": "vented-hatch-hiss-plume",
+          "title": "Vented Hatch Hiss Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["plume-height", "hiss-density"],
+          "cue": "When the hatch is cracked open, a white plume of cool air pours out over its rim. The plume rises, spreads and thins out to nothing above the chamber."
+        },
+        {
+          "id": "emergency-stop-freeze-frame",
+          "title": "Emergency Stop Freeze Frame",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "post"],
+          "controls": ["freeze-length", "flash-tint"],
+          "cue": "When the emergency stop is pressed, every moving part in view slows to a stop in a single held frame. The frame brightens for a moment and then fades back into normal time."
+        },
+        {
+          "id": "leak-hairline-spark-cascade",
+          "title": "Leak Hairline Spark Cascade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "spark-speed"],
+          "cue": "A hairline gap in the weld gives off a bright thread of sparks as the pressure difference snaps across it. The sparks scatter in a fan and cool to dark orange before they touch the floor."
+        },
+        {
+          "id": "chamber-ghost-breath-warning",
+          "title": "Chamber Ghost Breath Warning",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "fields", "depth"],
+          "controls": ["warp-strength", "ghost-count"],
+          "cue": "The air around a failing chamber seems to warp into a few faint ghostly shapes that ripple toward the hatch. They dissolve as soon as the leak is sealed, and their shimmer fades off the steel."
+        },
+        {
+          "id": "recovery-steady-green-lamp",
+          "title": "Recovery Steady Green Lamp",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["fade-speed", "lamp-hue"],
+          "cue": "After the leak is sealed, the red warning lamp fades and a steady green light takes its place on the chamber. The change runs from red to green through a brief amber glow."
+        }
+      ]
+    }
+  ]
+}

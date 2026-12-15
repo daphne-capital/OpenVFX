@@ -1,0 +1,16 @@
+{
+  "id": "spawn.rise-from-ground",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/spawn/rise-from-ground.ts": "04cd33d7834460f672e66060bdb8f6194bddc165d8b0c90903958a1b119ca86a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/ground-eruption.ts": "e2528c6e9657515b7b49ac886fdffd36b27dcd36e0ee33309404422181728f4b"
+  },
+  "sheet": "9839e50ba73417ea1c2f385898d0d9d74d7ec4d1df276a6995a726d2058d2bc8",
+  "at": "2026-12-14T12:51:35.570Z",
+  "history": []
+}

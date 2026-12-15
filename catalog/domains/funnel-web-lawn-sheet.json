@@ -1,0 +1,703 @@
+{
+  "id": "funnel-web-lawn-sheet",
+  "title": "Funnel Web Lawn Sheet",
+  "summary": "Small funnel-weaver sheet webs on a lawn: dew beads, grass anchor lines, tunnel mouths, morning mist, sprinklers, mowing, frost and quiet night gardens.",
+  "families": [
+    {
+      "id": "dew-sheet-glints",
+      "title": "Dew Sheet Glints",
+      "summary": "Morning dew beads strung across flat silk sheets on a lawn, catching and losing the light.",
+      "ideas": [
+        {
+          "id": "funnel-sheet-dew-glint",
+          "title": "Funnel Sheet Dew Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "particles"],
+          "controls": ["bead-count", "glint-rate"],
+          "cue": "Early sun crosses a flat silk sheet strung low across a lawn. Each dew bead on the sheet catches the light for a moment, then dims as the sun climbs higher."
+        },
+        {
+          "id": "lawn-sheet-dew-line",
+          "title": "Lawn Sheet Dew Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["line-sag", "bead-size"],
+          "cue": "A single line of dew beads hangs along the sagging edge of a lawn sheet web. The beads sit in a soft curve, and their glow fades toward the grass at either end."
+        },
+        {
+          "id": "silver-thread-dew-drop",
+          "title": "Silver Thread Dew Drop",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["drip-weight", "sway-gain"],
+          "cue": "One dew drop hangs from a silk thread at the rim of a sheet. A breath of wind sets it swinging, and it lets go in a short arc, falling onto the grass below."
+        },
+        {
+          "id": "morning-web-jewel-string",
+          "title": "Morning Web Jewel String",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["sparkle-speed", "string-length"],
+          "cue": "Dew beads along a long silk string catch small sparks of sunlight in turn, so the whole string seems to twinkle. The sparks travel slowly along the line and repeat each time the cycle ends."
+        },
+        {
+          "id": "dew-bead-chain-cascade",
+          "title": "Dew Bead Chain Cascade",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "trails"],
+          "controls": ["bead-count", "cascade-delay"],
+          "cue": "A dewy sheet web is touched at one corner, and a chain of beads starts to slide down the silk in a row. Each bead drops to the grass in turn, leaving a thin glassy trail, until the last one is gone."
+        },
+        {
+          "id": "wet-sheet-sun-shimmer",
+          "title": "Wet Sheet Sun Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["refraction", "lighting"],
+          "controls": ["shimmer-width", "sun-angle"],
+          "cue": "Low sun falls across a wide wet lawn, and the dew-soaked sheets shimmer like tiny mirrors. As the sun rises, the shimmer narrows and turns from gold to plain white."
+        },
+        {
+          "id": "dew-curtain-of-a-lawn",
+          "title": "Dew Curtain of a Lawn",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "lighting"],
+          "controls": ["curtain-density", "glint-speed"],
+          "cue": "Many sheet webs across a lawn form one shimmering curtain of dew. The glints run across the field in gentle waves, and the curtain thickens or thins with the amount of dew."
+        },
+        {
+          "id": "beaded-web-under-low-sun",
+          "title": "Beaded Web Under Low Sun",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "particles"],
+          "controls": ["sun-height", "bead-glow"],
+          "cue": "A sheet web strung between two blades of grass holds rows of dew beads that bend the low sun into tiny rainbows. Each bead glows and dims as the sun slowly sinks behind the hedge."
+        }
+      ]
+    },
+    {
+      "id": "tunnel-mouth-retreats",
+      "title": "Tunnel Mouth Retreats",
+      "summary": "The funnel-shaped silk tunnel at the base of a grass sheet, with its rim, door and quiet throat.",
+      "ideas": [
+        {
+          "id": "funnel-tunnel-mouth-breath",
+          "title": "Funnel Tunnel Mouth Breath",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["distortion", "fields"],
+          "controls": ["breath-rate", "mouth-width"],
+          "cue": "The tunnel mouth at the base of a grass funnel slowly widens and narrows, as if breathing with the still air. Fine silk fibres around the rim lift a little on each breath and settle again."
+        },
+        {
+          "id": "grass-funnel-door-latch",
+          "title": "Grass Funnel Door Latch",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["animation", "geometry"],
+          "controls": ["door-speed", "latch-count"],
+          "cue": "A silk door at the tunnel mouth swings shut in a quick, neat arc when a footstep shakes the grass. Its edges tighten into a flat lid, and the tunnel becomes a faint dark seam."
+        },
+        {
+          "id": "tunnel-dusk-lamp-glow",
+          "title": "Tunnel Dusk Lamp Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["lamp-glow", "tunnel-depth"],
+          "cue": "At dusk a warm lantern glow seems to sink into a funnel tunnel under the grass. The light fades down the throat in a soft gradient, leaving only the rim faintly visible."
+        },
+        {
+          "id": "silk-funnel-lint-spill",
+          "title": "Silk Funnel Lint Spill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["lint-count", "drift-speed"],
+          "cue": "A few loose silk threads spill out of a tunnel mouth when a breeze crosses the lawn. They drift apart in the air and settle one by one onto the grass blades nearby."
+        },
+        {
+          "id": "mouth-rim-ripple-ring",
+          "title": "Mouth Rim Ripple Ring",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["displacement", "noise"],
+          "controls": ["rim-ripple", "rim-stiffness"],
+          "cue": "When a raindrop lands near a tunnel mouth, the silk rim ripples outward in a ring. The ring slowly flattens as the rim settles back into its usual shape."
+        },
+        {
+          "id": "tunnel-throat-silk-hum",
+          "title": "Tunnel Throat Silk Hum",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-pitch", "hum-loudness"],
+          "cue": "A low soft hum comes from the throat of a grass tunnel when wind passes over its rim. The pitch rises and falls with the gusts, and a fine ring of dew shivers in time with it."
+        },
+        {
+          "id": "retreat-trapdoor-dust-fall",
+          "title": "Retreat Trapdoor Dust Fall",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["dust-amount", "fall-speed"],
+          "cue": "A thin shower of dust falls from the lip of a silk trapdoor as it is lowered over a tunnel mouth. The dust drifts down past the grass and fades before it reaches the soil."
+        },
+        {
+          "id": "tunnel-mouth-seed-fringe",
+          "title": "Tunnel Mouth Seed Fringe",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "masking"],
+          "controls": ["seed-count", "rim-fringe"],
+          "cue": "Grass seeds and pollen gather on the rim of a tunnel mouth and rest there like a fringe. When the air calms they stay in place, and each seed catches a little light."
+        }
+      ]
+    },
+    {
+      "id": "morning-mist-lawn",
+      "title": "Morning Mist on the Lawn",
+      "summary": "Morning mist lifting off a lawn of silk sheets, veiling and revealing the webs in turn.",
+      "ideas": [
+        {
+          "id": "mist-lifts-off-funnel-lawn",
+          "title": "Mist Lifts Off Funnel Lawn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "depth"],
+          "controls": ["mist-density", "lift-speed"],
+          "cue": "A low white mist lies over a dewy lawn of funnel webs at sunrise. As the air warms, the mist lifts in slow layers and the sheets appear one by one beneath it."
+        },
+        {
+          "id": "lawn-mist-wisp-threads",
+          "title": "Lawn Mist Wisp Threads",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["noise", "particles"],
+          "controls": ["wisp-count", "drift-speed"],
+          "cue": "Thin wisps of mist wind between the sheet webs and catch on the silk. They drift slowly across the lawn, pulling apart and joining again as the air moves."
+        },
+        {
+          "id": "first-light-mist-veil",
+          "title": "First Light Mist Veil",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "scattering"],
+          "controls": ["veil-thickness", "light-angle"],
+          "cue": "First sunlight passes through a thick veil of morning mist over a lawn. The light scatters into soft beams, which fade as the veil thins out across the field."
+        },
+        {
+          "id": "mist-sheet-curtain-roll",
+          "title": "Mist Sheet Curtain Roll",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["displacement", "fields"],
+          "controls": ["roll-speed", "curl-tightness"],
+          "cue": "A sheet of mist rolls back from the lawn like a slow curtain being drawn. Its curled edge tumbles over the grass, and the webs underneath are uncovered as it passes."
+        },
+        {
+          "id": "mist-pearl-on-funnel-sheet",
+          "title": "Mist Pearl on Funnel Sheet",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["scattering", "particles"],
+          "controls": ["pearl-size", "haze-strength"],
+          "cue": "A single pearl of mist sits on a funnel sheet and glows faintly with the light of the morning. The pearl slowly thins to a clear bead and drops when the haze lifts."
+        },
+        {
+          "id": "grass-mist-counterflow",
+          "title": "Grass Mist Counterflow",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "trails"],
+          "controls": ["flow-split", "trail-length"],
+          "cue": "Two bands of mist drift across a lawn in opposite directions where a light breeze meets the grass. Each band leaves a short grey trail behind it that fades over the sheets."
+        },
+        {
+          "id": "kettle-breath-lawn-mist",
+          "title": "Kettle Breath Lawn Mist",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["scattering", "animation"],
+          "controls": ["breath-puff", "puff-spacing"],
+          "cue": "A warm kettle set on a garden step sends a few soft puffs of steam over the lawn. Each puff drifts up and out, forming a pale ring over the nearest sheet before it dissolves."
+        },
+        {
+          "id": "mist-clearing-sun-reveal",
+          "title": "Mist Clearing Sun Reveal",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["masking", "lighting"],
+          "controls": ["reveal-radius", "reveal-speed"],
+          "cue": "A patch of sunlight pushes through the mist and clears a round window in the lawn. Inside the window the sheet webs stand out clearly, before the mist closes over them again."
+        }
+      ]
+    },
+    {
+      "id": "grass-blade-anchors",
+      "title": "Grass Blade Anchors",
+      "summary": "Silk anchor lines that bind a sheet web to grass blades and carry its tension.",
+      "ideas": [
+        {
+          "id": "blade-anchor-thread-pluck",
+          "title": "Blade Anchor Thread Pluck",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion"],
+          "controls": ["thread-tension", "pluck-gain"],
+          "cue": "A thin silk thread runs from one grass blade to the next, forming an anchor line of a sheet web. When a breeze pulls the blade, the thread tightens and the blade bends back gently."
+        },
+        {
+          "id": "blade-to-blade-silk-bridge",
+          "title": "Blade to Blade Silk Bridge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "geometry"],
+          "controls": ["bridge-sag", "bridge-width"],
+          "cue": "A silk bridge stretches between two grass blades and shimmers faintly in the morning. It sways in a slow loop, and its sag deepens and shallows with the width of the bridge."
+        },
+        {
+          "id": "grass-anchor-tangle-glow",
+          "title": "Grass Anchor Tangle Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["tangle-density", "glow-hue"],
+          "cue": "A knot of anchor threads gathers where several grass blades meet at the base of a sheet. The knot glows a pale green in the dusk, and the glow spreads along each thread."
+        },
+        {
+          "id": "sheet-anchor-spring-back",
+          "title": "Sheet Anchor Spring Back",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "displacement"],
+          "controls": ["spring-stiffness", "snap-delay"],
+          "cue": "When a passing footstep presses a sheet anchor line, the grass blade bends low and then springs back. The blade's motion travels up the thread and shakes the dew from the sheet's edge."
+        },
+        {
+          "id": "blade-tip-silk-knot",
+          "title": "Blade Tip Silk Knot",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["knot-count", "knot-size"],
+          "cue": "Tiny silk knots hold onto the tips of grass blades where the anchor lines meet. Each knot catches a small highlight from the sun and keeps it steady through the day."
+        },
+        {
+          "id": "lawn-anchor-gust-wave",
+          "title": "Lawn Anchor Gust Wave",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "displacement"],
+          "controls": ["gust-speed", "wave-height"],
+          "cue": "A gust passes over a lawn and moves every anchor thread in a line, one after another. The grass blades bend in a rolling wave that runs across the field and settles behind the gust."
+        },
+        {
+          "id": "anchor-line-tension-hum",
+          "title": "Anchor Line Tension Hum",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["audio", "ribbons"],
+          "controls": ["hum-pitch", "tension-line-count"],
+          "cue": "Taut anchor lines between grass blades give off a faint, clear hum when the air moves through them. The pitch climbs as each line tightens and falls back as it loosens."
+        },
+        {
+          "id": "grass-blade-web-stake",
+          "title": "Grass Blade Web Stake",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["ribbons", "animation"],
+          "controls": ["stake-depth", "release-speed"],
+          "cue": "A web stake is set into a grass blade, which quivers as the first anchor thread is pulled taut. When the thread is released, the blade springs upright and the thread drops away."
+        }
+      ]
+    },
+    {
+      "id": "sprinkler-rain-webs",
+      "title": "Sprinkler Rain on Webs",
+      "summary": "Garden sprinklers and hoses soak the sheet webs, and the dew reforms once the water passes.",
+      "ideas": [
+        {
+          "id": "sprinkler-arc-over-sheet",
+          "title": "Sprinkler Arc Over Sheet",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "refraction"],
+          "controls": ["arc-width", "spray-density"],
+          "cue": "A garden sprinkler throws a fine arc of water across a lawn of sheet webs. The droplets hang over the silk for a moment, then drop, and beads form on each sheet."
+        },
+        {
+          "id": "hose-mist-on-funnel-lawn",
+          "title": "Hose Mist on Funnel Lawn",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "particles"],
+          "controls": ["mist-spread", "droplet-size"],
+          "cue": "A garden hose set on a slow trickle hangs a soft mist over the grass funnels. The mist settles on each sheet, leaving a fine sheen that stays until the water stops."
+        },
+        {
+          "id": "sprinkler-dew-reset",
+          "title": "Sprinkler Dew Reset",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["reset-count", "reset-speed"],
+          "cue": "After the sprinkler passes, the dew on the sheet webs gathers again in new beads. Each bead forms in turn, and the lawn glints back to its usual pattern within a few seconds."
+        },
+        {
+          "id": "sprinkler-spoke-spray",
+          "title": "Sprinkler Spoke Spray",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["spoke-count", "spoke-speed"],
+          "cue": "Rotating spokes of water sweep over a single sheet web in a slow circle. Each spoke sets the beads shivering, then passes on so the next spoke can reach the silk."
+        },
+        {
+          "id": "sprinkler-bead-rebuild",
+          "title": "Sprinkler Bead Rebuild",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "growth"],
+          "controls": ["bead-grow-rate", "rebuild-count"],
+          "cue": "Water from a sprinkler runs into a sheet web, and beads grow along each silk line one by one. The beads swell until they are heavy enough to fall, leaving the line bare and clean."
+        },
+        {
+          "id": "garden-hose-soft-drop",
+          "title": "Garden Hose Soft Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["drop-weight", "drop-count"],
+          "cue": "A slow stream from a garden hose falls onto a sheet web and breaks into a few soft drops. Each drop hangs for a heartbeat before it falls through the silk and onto the grass."
+        },
+        {
+          "id": "sprinkler-cycle-sheet-rainbow",
+          "title": "Sprinkler Cycle Sheet Rainbow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["refraction", "scattering"],
+          "controls": ["rainbow-width", "cycle-period"],
+          "cue": "When sprinklers run in a steady cycle, a faint rainbow forms over the lawn of sheet webs and fades again. The bands of colour drift across the silk each time the spray comes round."
+        },
+        {
+          "id": "sprinkler-water-slip-off-silk",
+          "title": "Sprinkler Water Slip Off Silk",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "motion"],
+          "controls": ["slip-speed", "silk-tilt"],
+          "cue": "Water from a sprinkler runs off a tilted sheet thread and gathers into a single drop at the low end. The drop slides off the silk and into the grass in a smooth motion."
+        }
+      ]
+    },
+    {
+      "id": "lawnmower-silk",
+      "title": "Lawnmower Passes and Silk",
+      "summary": "Mowing and rolling a lawn disturbs the sheet webs and sends their threads and dew across the cut grass.",
+      "ideas": [
+        {
+          "id": "mower-wake-sheet-drop",
+          "title": "Mower Wake Sheet Drop",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "particles"],
+          "controls": ["wake-width", "drop-spread"],
+          "cue": "A lawnmower passes over a lawn of sheet webs, and its wake throws a sprinkle of dew upward. The drops fall back across the cut grass in a trailing strip that fades behind the mower."
+        },
+        {
+          "id": "mower-blade-lift-silk",
+          "title": "Mower Blade Lift Silk",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "motion"],
+          "controls": ["lift-height", "silk-release"],
+          "cue": "The blade of a mower lifts a sheet web clean off the grass in one pass. The silk rises in a loose arc, sways in the draft, and drifts down again on the far side."
+        },
+        {
+          "id": "clipped-grass-silk-scatter",
+          "title": "Clipped Grass Silk Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["scatter-count", "clipping-glint"],
+          "cue": "Clippings from a fresh cut lift a few loose sheet threads into the air. The threads catch the low sun as they scatter across the grass and drift to the ground."
+        },
+        {
+          "id": "mower-row-stripes-on-sheet",
+          "title": "Mower Row Stripes on Sheet",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["stripe-width", "stripe-shade"],
+          "cue": "Fresh mowing rows leave pale and dark stripes across a lawn dotted with sheet webs. The stripes shift in shade with each pass, and each sheet web picks up a slightly different tint."
+        },
+        {
+          "id": "lawn-roller-flatten-sheet",
+          "title": "Lawn Roller Flatten Sheet",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["displacement", "geometry"],
+          "controls": ["flatten-depth", "roll-speed"],
+          "cue": "A heavy lawn roller presses across a field of sheet webs and flattens each one into a thin lacy plate. Behind the roller the sheets slowly lift and regain their domed shape."
+        },
+        {
+          "id": "edge-trimmer-string-flick",
+          "title": "Edge Trimmer String Flick",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion"],
+          "controls": ["flick-count", "string-speed"],
+          "cue": "A spinning trimmer string flicks along the edge of a lawn and snaps the silk threads of a sheet web. Each thread recoils and springs back in a short flick, then goes still."
+        },
+        {
+          "id": "cut-grass-sweet-dust",
+          "title": "Cut Grass Sweet Dust",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["dust-density", "dust-glow"],
+          "cue": "A fine green dust rises from freshly cut grass and settles lightly on the nearby sheet webs. The dust hangs in the still air at dusk, and each speck slowly fades as the evening darkens."
+        },
+        {
+          "id": "mowing-stripe-dew-wipe",
+          "title": "Mowing Stripe Dew Wipe",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "refraction"],
+          "controls": ["wipe-width", "wipe-speed"],
+          "cue": "A mowing pass wipes a clear stripe through the dew on a lawn of sheet webs. Behind the wipe the beads reform in glinting rows, while the cut line stays dry and bright."
+        }
+      ]
+    },
+    {
+      "id": "frost-autumn-sheets",
+      "title": "Frost and Autumn Sheets",
+      "summary": "The cold season: frost, falling leaves and cooler dew on the sheet webs of the lawn.",
+      "ideas": [
+        {
+          "id": "frost-coated-sheet-fur",
+          "title": "Frost Coated Sheet Fur",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["frost-thickness", "sparkle-rate"],
+          "cue": "Hoar frost coats each silk line of a sheet web until the whole sheet looks like white fur. The frost sparkles faintly where the sun catches each crystal and holds that shine until midday."
+        },
+        {
+          "id": "autumn-leaf-drop-on-sheet",
+          "title": "Autumn Leaf Drop on Sheet",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "particles"],
+          "controls": ["leaf-tilt", "fall-time"],
+          "cue": "A small brown leaf falls from a tree and lands on a sheet web, bending the silk into a shallow dip. The leaf slowly slides off the edge and tumbles onto the grass."
+        },
+        {
+          "id": "first-frost-web-stiffen",
+          "title": "First Frost Web Stiffen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "animation"],
+          "controls": ["stiffen-speed", "frost-spread"],
+          "cue": "The first frost spreads over a sheet web, and the soft silk stiffens into a brittle grey lattice. The frost creeps from the rim toward the tunnel mouth and stops at its edge."
+        },
+        {
+          "id": "autumn-dew-cold-glaze",
+          "title": "Autumn Dew Cold Glaze",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["glaze-depth", "cold-tint"],
+          "cue": "Cold autumn dew gives every sheet web a thin, glassy glaze that catches blue-grey light. The glaze stays on the silk until the sun warms the lawn to a pale amber."
+        },
+        {
+          "id": "frost-melt-sheet-drip",
+          "title": "Frost Melt Sheet Drip",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "particles"],
+          "controls": ["melt-rate", "drip-period"],
+          "cue": "As the sun warms a frosted sheet, the frost melts into slow drops that run along the silk. Each drop gathers at a knot and falls, and the thread dries bright and clear."
+        },
+        {
+          "id": "winter-retreat-silk-plug",
+          "title": "Winter Retreat Silk Plug",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "texture"],
+          "controls": ["plug-thickness", "seal-speed"],
+          "cue": "In the cold months a tunnel mouth is sealed with a thick silk plug. Its surface is pale and dense, and the seal closes slowly from the rim inward until only a faint seam remains."
+        },
+        {
+          "id": "frost-breath-tunnel-steam",
+          "title": "Frost Breath Tunnel Steam",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["scattering", "fields"],
+          "controls": ["steam-puff", "puff-cycle"],
+          "cue": "A small puff of cold steam rises from the mouth of a frosted tunnel each morning. The steam drifts up over the lawn, thins out, and leaves a faint rime on the grass tips."
+        },
+        {
+          "id": "late-autumn-sheet-tatter",
+          "title": "Late Autumn Sheet Tatter",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "particles"],
+          "controls": ["tatter-count", "wind-force"],
+          "cue": "Late autumn winds tear loose strips from the sheet webs across a lawn. Each strip flutters in the gusts and drifts to the ground, leaving the frame of the web behind."
+        }
+      ]
+    },
+    {
+      "id": "night-lawn-quiet",
+      "title": "Night Lawn Quiet",
+      "summary": "Moonlit lawns, garden lamps and night hums, with the sheet webs quiet and still.",
+      "ideas": [
+        {
+          "id": "lawn-lamp-web-halo",
+          "title": "Lawn Lamp Web Halo",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["halo-radius", "halo-pulse"],
+          "cue": "A low garden lamp throws a soft halo across a lawn of sheet webs. The halo pulses slowly, lifting each web into view and letting it settle back into the dark."
+        },
+        {
+          "id": "moon-dew-sheet-silver",
+          "title": "Moon Dew Sheet Silver",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["moon-strength", "silver-spread"],
+          "cue": "Moonlight gives every dewy sheet web a fine silver edge. The silver lies along the silk lines and spreads across the lawn as the moon climbs."
+        },
+        {
+          "id": "night-cricket-sheet-hum",
+          "title": "Night Cricket Sheet Hum",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-depth", "cricket-count"],
+          "cue": "Crickets sing from the grass as a soft hum runs through a lawn of sheet webs. The hum swells and fades with each chirp, and the webs sway in time with it."
+        },
+        {
+          "id": "quiet-lawn-breeze-sway",
+          "title": "Quiet Lawn Breeze Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "fields"],
+          "controls": ["sway-speed", "breeze-gust"],
+          "cue": "A quiet breeze moves across a dark lawn and tips every sheet web in a slow wave. The sway loops gently, and the webs settle back to stillness each time the breeze fades."
+        },
+        {
+          "id": "sleeping-funnel-tunnel-dim",
+          "title": "Sleeping Funnel Tunnel Dim",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["dim-depth", "dim-speed"],
+          "cue": "At night the mouth of a grass funnel tunnel dims until only its rim shows in the dark. The rim fades to a soft outline, and the tunnel looks as if it is asleep."
+        },
+        {
+          "id": "child-garden-dew-trail",
+          "title": "Child Garden Dew Trail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "particles"],
+          "controls": ["trail-length", "dew-count"],
+          "cue": "A small barefoot child crosses a dewy lawn and leaves a line of wet footprints through the sheet webs. The dew beads along each print and shines briefly before it fades into the grass."
+        },
+        {
+          "id": "hedge-shadow-sheet-stripe",
+          "title": "Hedge Shadow Sheet Stripe",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-length", "stripe-count"],
+          "cue": "A long hedge shadow falls across a lawn at evening and cuts a dark stripe through the sheet webs. Where the shadow lies each web is quiet and dim, and the light returns beyond its edge."
+        },
+        {
+          "id": "web-sheet-moon-tide",
+          "title": "Web Sheet Moon Tide",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "refraction"],
+          "controls": ["tide-height", "tide-period"],
+          "cue": "Long, slow waves of dew move across a lawn of sheet webs in time with a moon tide. Each wave lifts the beads on the silk and then lets them down again over one long night."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "id": "mantis-foam-egg-hatch",
+  "title": "Mantis Foam Egg Case Hatching",
+  "summary": "A praying mantis lays frothy foam that hardens into a tan egg case on a twig, and at dawn the tiny green nymphs spill out and climb away.",
+  "families": [
+    {
+      "id": "frothy-secretion",
+      "title": "Frothy Secretion",
+      "summary": "The female whips a pale froth from her body and shapes it over a twig before it sets.",
+      "ideas": [
+        {
+          "id": "mantis-froth-whip",
+          "title": "Mantis Froth Whip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["froth-volume", "whip-speed", "foam-tint"],
+          "cue": "A female mantis curls her abdomen under a twig and pushes out a pale, bubbling foam. The froth ropes out in a soft spiral, and its bubbles swell before the first layer touches the bark."
+        },
+        {
+          "id": "ootheca-foam-spiral-lay",
+          "title": "Ootheca Foam Spiral Lay",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "fluids", "geometry"],
+          "controls": ["spiral-turns", "lay-pace", "bead-size"],
+          "cue": "A thin band of foam is laid around a twig in tight coils, each coil stacking on the one before. The band grows wider as the female moves, and its outer edge slowly darkens as the air reaches it."
+        },
+        {
+          "id": "mantis-bubble-cream",
+          "title": "Mantis Bubble Cream",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["fluids", "texture", "lighting"],
+          "controls": ["bubble-count", "cream-sheen", "pop-rate"],
+          "cue": "Tiny bubbles crowd together into a creamy white foam that glistens under wet light. A few bubbles pop at the surface each second and leave small dimples that the next layer fills."
+        },
+        {
+          "id": "ootheca-foam-pressed-flat",
+          "title": "Ootheca Foam Pressed Flat",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "fluids", "lighting"],
+          "controls": ["press-depth", "foam-spread", "sheen-fade"],
+          "cue": "The foam is pressed out flat beneath the abdomen and spreads into a wide, smooth sheet over the bark. Where the pressure is heaviest the sheet thickens and its shine dulls to a matte finish."
+        },
+        {
+          "id": "mantis-foam-sheath-wrap",
+          "title": "Mantis Foam Sheath Wrap",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["meshes", "fluids", "shadows"],
+          "controls": ["wrap-layers", "sheath-thickness", "shadow-depth"],
+          "cue": "A pale sheath forms around the twig, built up layer by layer with a faint shadow line where each layer ends. The shadow lines stack into rings that show how many passes the female made."
+        },
+        {
+          "id": "foam-rope-from-mantis-abdomen",
+          "title": "Foam Rope from Mantis Abdomen",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "fluids", "motion"],
+          "controls": ["rope-thickness", "flow-pulse", "rope-slack"],
+          "cue": "A ribbon of foam trails from the tip of the abdomen like a loose rope, swaying with each breath of the female. The rope thins as the flow slows and thickens again with every push."
+        },
+        {
+          "id": "mantis-foam-wet-sheen",
+          "title": "Mantis Foam Wet Sheen",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "color"],
+          "controls": ["wet-gloss", "tint-warmth", "sheen-drift"],
+          "cue": "A fresh coat of foam shines with a wet, pearly gloss that catches the light in small glints. As it dries the gloss drains away and the surface turns from pearl to a dull, warm tan."
+        },
+        {
+          "id": "ootheca-foam-anchor-stitch",
+          "title": "Ootheca Foam Anchor Stitch",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sdf", "fluids", "trails"],
+          "controls": ["stitch-length", "anchor-count", "glue-spread"],
+          "cue": "The female draws thin foam threads between the twig and the forming case and stitches the two together at fixed points. Each thread hardens into a pale strand that becomes a small hook holding the case in place."
+        }
+      ]
+    },
+    {
+      "id": "case-hardening",
+      "title": "Case Hardening",
+      "summary": "The foam dries and hardens into a tan, papery case that keeps its shape through the cold months.",
+      "ideas": [
+        {
+          "id": "ootheca-tan-set",
+          "title": "Ootheca Tan Set",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["tan-depth", "set-speed", "crust-grain"],
+          "cue": "The pale foam slowly turns a warm tan, starting at the outside and working inward as it sets. A fine crust forms on the surface, and the grain of the case shows through as it hardens."
+        },
+        {
+          "id": "mantis-case-papery-crackle",
+          "title": "Mantis Case Papery Crackle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "texture", "lighting"],
+          "controls": ["crack-count", "crack-depth", "paper-sheen"],
+          "cue": "Fine cracks spread across the drying surface like dry paper, and each one catches a thin line of light. The cracks stop where the case is strongest and then seal over as the tan deepens."
+        },
+        {
+          "id": "ootheca-dried-shell-growth",
+          "title": "Ootheca Dried Shell Growth",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "meshes", "color"],
+          "controls": ["shell-thickness", "growth-rate", "pale-edge"],
+          "cue": "A hard shell grows outward from the twig as the foam dries, edge after edge. The fresh rim stays pale while the older shell beneath turns brown and firm."
+        },
+        {
+          "id": "mantis-case-cell-grid",
+          "title": "Mantis Case Cell Grid",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "depth", "lighting"],
+          "controls": ["cell-size", "wall-thickness", "cell-glow"],
+          "cue": "Inside the case the foam sets into a grid of small chambers, each with its own thin wall. Light from within shows the chambers as a pattern of tiny pale windows along the surface."
+        },
+        {
+          "id": "mantis-case-dry-rustle",
+          "title": "Mantis Case Dry Rustle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "texture"],
+          "controls": ["rustle-pitch", "rustle-rate", "wind-gain"],
+          "cue": "A dry rustle runs over the case when a breeze brushes across it, like paper turning in another room. The rustle grows fainter as the case dries and settles to a soft creak in cold air."
+        },
+        {
+          "id": "ootheca-frost-hardening",
+          "title": "Ootheca Frost Hardening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "particles"],
+          "controls": ["frost-coat", "chill-rate", "sparkle-count"],
+          "cue": "Cold air frosts the tan surface of the case with a thin white film. Tiny sparkles of ice catch the low sun and fade as the frost sinks into the foam."
+        },
+        {
+          "id": "mantis-case-sun-bleach",
+          "title": "Mantis Case Sun Bleach",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "depth"],
+          "controls": ["bleach-amount", "exposure-days", "shade-depth"],
+          "cue": "Long days of sun slowly lighten the case from honey brown to pale straw on the sunward side. The shaded side keeps its darker tone, and the boundary between the two sharpens over time."
+        },
+        {
+          "id": "ootheca-hardened-seam-glow",
+          "title": "Ootheca Hardened Seam Glow",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["compositing", "sdf", "texture"],
+          "controls": ["seam-width", "seal-glow", "seam-count"],
+          "cue": "A seam where two layers of foam meet glows briefly with a faint gold line as they fuse. The line dims and sinks into the surface, leaving the case without a visible join."
+        }
+      ]
+    },
+    {
+      "id": "twig-anchor",
+      "title": "Twig Anchor",
+      "summary": "The case is fixed to a twig or stem, often in a sheltered fork where it can ride out wind and rain.",
+      "ideas": [
+        {
+          "id": "mantis-twig-fork-perch",
+          "title": "Mantis Twig Fork Perch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "shadows", "lighting"],
+          "controls": ["fork-angle", "perch-height", "shadow-length"],
+          "cue": "A pale case sits in the crook where a thin twig forks away from its stem. The shadow of the twig falls across the case and lengthens as the sun drops low."
+        },
+        {
+          "id": "mantis-stem-grip-collar",
+          "title": "Mantis Stem Grip Collar",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["meshes", "displacement", "depth"],
+          "controls": ["collar-width", "grip-tightness", "bark-bulge"],
+          "cue": "The foam collar wraps the stem and presses into the bark, bulging slightly where the grip is firmest. The collar's lower edge is a clean ridge that lies flat against the stem."
+        },
+        {
+          "id": "ootheca-twig-hook-spread",
+          "title": "Ootheca Twig Hook Spread",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["meshes", "growth", "fluids"],
+          "controls": ["hook-count", "hook-reach", "clasp-speed"],
+          "cue": "Tiny hooks grow out from the edge of the case and clasp the twig one by one. Each hook settles into the bark with a small flash of light as it locks."
+        },
+        {
+          "id": "mantis-twig-case-sway",
+          "title": "Mantis Twig Case Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "animation", "noise"],
+          "controls": ["sway-amplitude", "sway-period", "gust-strength"],
+          "cue": "A twig carrying a case sways slowly in a light breeze, and the case rocks gently with it. Each sway ends with a soft rebound as the twig springs back toward rest."
+        },
+        {
+          "id": "mantis-case-lichen-cover",
+          "title": "Mantis Case Lichen Cover",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["texture", "color", "masking"],
+          "controls": ["lichen-spread", "moss-tint", "cover-rate"],
+          "cue": "Pale lichen creeps slowly up the twig toward the case and covers its base in a grey-green fringe. The fringe stops at the case edge and leaves the foam clean and tan above it."
+        },
+        {
+          "id": "mantis-twig-dew-beads",
+          "title": "Mantis Twig Dew Beads",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["refraction", "particles", "lighting"],
+          "controls": ["bead-count", "bead-size", "dew-glint"],
+          "cue": "Morning dew gathers on the case in small round beads that sit on its tan surface. Each bead bends the light into a tiny lens and slides away as the sun warms the twig."
+        },
+        {
+          "id": "ootheca-wind-anchor-tug",
+          "title": "Ootheca Wind Anchor Tug",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "motion", "fields"],
+          "controls": ["tug-force", "anchor-stretch", "snap-recovery"],
+          "cue": "A gust pulls at the case and stretches the foam anchor threads taut for a moment. The threads hold, and the case swings back into place with a slight wobble."
+        },
+        {
+          "id": "mantis-twig-tip-tilt",
+          "title": "Mantis Twig Tip Tilt",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "geometry", "camera"],
+          "controls": ["tilt-angle", "tip-drop", "settle-time"],
+          "cue": "When the twig tip bends under a light weight, the case tilts toward the ground and then stops at a new angle. A tiny tremor runs through the case before it settles into its new position."
+        }
+      ]
+    },
+    {
+      "id": "nymph-spill",
+      "title": "Nymph Spill",
+      "summary": "The case splits along a seam and a crowd of tiny green nymphs pours out, one after another.",
+      "ideas": [
+        {
+          "id": "mantis-case-seam-split",
+          "title": "Mantis Case Seam Split",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "depth", "lighting"],
+          "controls": ["seam-length", "split-speed", "light-gap"],
+          "cue": "A seam opens along the top of the case with a thin, pale line of light. The edges peel apart slowly and leave a clean slit that widens to about the width of a grain of rice."
+        },
+        {
+          "id": "mantis-nymph-spill-stream",
+          "title": "Mantis Nymph Spill Stream",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion", "trails"],
+          "controls": ["nymph-count", "spill-rate", "stream-spread"],
+          "cue": "Tiny green nymphs pour out of the slit in a steady stream and collect in a loose cluster on the twig. Each one lands with its legs folded and then tilts up to take its first look around."
+        },
+        {
+          "id": "ootheca-green-nymph-cloud",
+          "title": "Ootheca Green Nymph Cloud",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["particles", "color", "noise"],
+          "controls": ["cloud-density", "green-shift", "drift-speed"],
+          "cue": "A soft green cloud of nymphs lifts from the case into the warm morning air and drifts a short way before it settles. The cloud thins at its edges while its centre stays bright green."
+        },
+        {
+          "id": "mantis-nymph-spine-gleam",
+          "title": "Mantis Nymph Spine Gleam",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "sprites", "shadows"],
+          "controls": ["spine-length", "gleam-rate", "leg-spread"],
+          "cue": "The nymphs' spiny legs catch the first light and gleam like a set of pale needles. Each nymph shifts its legs slightly as it moves, so the gleam ripples across the group."
+        },
+        {
+          "id": "mantis-nymph-skin-split",
+          "title": "Mantis Nymph Skin Split",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["meshes", "displacement", "animation"],
+          "controls": ["shed-speed", "skin-tear", "skin-tint"],
+          "cue": "A nymph pushes its back out of a thin pale casing, and the skin splits along the middle. It pulls free and leaves the empty husk clinging to the twig while the nymph turns fresh and damp."
+        },
+        {
+          "id": "mantis-nymph-hatch-pulse",
+          "title": "Mantis Nymph Hatch Pulse",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["time", "displacement", "lighting"],
+          "controls": ["pulse-rate", "hatch-wave", "light-bloom"],
+          "cue": "Hatching begins at one end of the case and sends a wave of small movement along its length. Each wave brings out a few more nymphs, and the light inside the case brightens with every pulse."
+        },
+        {
+          "id": "green-mantis-nymph-tumble-fall",
+          "title": "Green Mantis Nymph Tumble Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "shadows", "particles"],
+          "controls": ["tumble-speed", "fall-height", "landing-bounce"],
+          "cue": "A nymph loses its grip on the rim and tumbles down the twig toward a leaf. It lands with a small bounce and sets off on its first slow climb."
+        },
+        {
+          "id": "mantis-case-empty-husk",
+          "title": "Mantis Case Empty Husk",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["masking", "lighting", "depth"],
+          "controls": ["husk-fade", "clear-rate", "rim-thickness"],
+          "cue": "As the nymphs leave, the case grows more transparent and its inside shows as a pale, empty cavity. The rim slowly turns dull, and the case stays on the twig long after the last nymph has gone."
+        }
+      ]
+    },
+    {
+      "id": "dawn-hatch-light",
+      "title": "Dawn Hatch Light",
+      "summary": "Hatching is timed to the first warm light of morning, with the case and nymphs picked out in soft colour.",
+      "ideas": [
+        {
+          "id": "ootheca-dawn-wash",
+          "title": "Ootheca Dawn Wash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["warm-tint", "light-rise", "haze-depth"],
+          "cue": "Pale dawn light rises over a grassy bank and washes warm gold across the twig and its case. The haze lifts gradually, and the case stands out sharper as the light grows."
+        },
+        {
+          "id": "mantis-dawn-warmth-trigger",
+          "title": "Mantis Dawn Warmth Trigger",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "time", "feedback"],
+          "controls": ["warmth-threshold", "reaction-delay", "glow-climb"],
+          "cue": "When the first warm light touches the case, the inside begins to glow and the hatching starts. The glow climbs slowly through the case and peaks just as the first nymph pushes through the slit."
+        },
+        {
+          "id": "mantis-nymph-rim-light",
+          "title": "Mantis Nymph Rim Light",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "refraction", "color"],
+          "controls": ["rim-width", "green-tint", "refract-strength"],
+          "cue": "A nymph catches the morning light along its back, and a thin green rim light traces its outline. The rim fades as the nymph moves into the shadow of a leaf."
+        },
+        {
+          "id": "mantis-case-sunrise-halo",
+          "title": "Mantis Case Sunrise Halo",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "sprites", "refraction"],
+          "controls": ["halo-ring-count", "halo-size", "halo-pulse"],
+          "cue": "A faint ring of light forms around the case as the sun clears the horizon. The ring breathes in and out slowly, pulsing with each warm wave of air."
+        },
+        {
+          "id": "ootheca-morning-fog-veil",
+          "title": "Ootheca Morning Fog Veil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "scattering", "depth"],
+          "controls": ["fog-density", "veil-height", "fog-drift"],
+          "cue": "Morning mist lies in the low ground and thins over the twig as the sun warms it. The mist breaks into strands that curl away, leaving the case clear in the light."
+        },
+        {
+          "id": "mantis-dawn-light-walk",
+          "title": "Mantis Dawn Light Walk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "lighting", "motion"],
+          "controls": ["walk-speed", "shadow-sweep", "light-width"],
+          "cue": "A band of sunlight creeps down the twig from its tip toward the case and sweeps the shadows ahead of it. When the band reaches the case, the foam brightens to its full tan and the nymphs begin to stir."
+        },
+        {
+          "id": "mantis-hatch-quiet-morning",
+          "title": "Mantis Hatch Quiet Morning",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "shadows"],
+          "controls": ["hush-depth", "hush-length", "ambient-gain"],
+          "cue": "The morning chorus of birds falls quiet for a moment as the case begins to open. Then it returns softly, with the faint rustle of the twig taking the place of the song."
+        },
+        {
+          "id": "mantis-case-gold-flare",
+          "title": "Mantis Case Gold Flare",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "post", "color"],
+          "controls": ["flare-strength", "flare-size", "flare-hue"],
+          "cue": "A short gold flare runs across the case as the first sunbeam lands squarely on the slit. The flare lasts a single breath and fades to a calm, warm glow."
+        }
+      ]
+    },
+    {
+      "id": "nymph-first-climb",
+      "title": "Nymph First Climb",
+      "summary": "Newly hatched nymphs stretch their legs, climb the twig and set off on their first walk through the leaves.",
+      "ideas": [
+        {
+          "id": "mantis-nymph-leg-stretch",
+          "title": "Mantis Nymph Leg Stretch",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "meshes", "motion"],
+          "controls": ["stretch-length", "leg-count", "stretch-pace"],
+          "cue": "A nymph stretches its long front legs one at a time and unfolds them into the morning air. Each leg straightens with a faint twitch before it settles into a steady pose."
+        },
+        {
+          "id": "mantis-nymph-twig-climb",
+          "title": "Mantis Nymph Twig Climb",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "motion", "trails"],
+          "controls": ["climb-speed", "step-gap", "trail-fade"],
+          "cue": "A nymph climbs the twig in short, jerky steps and leaves a faint trail of pale dust on the bark. The trail fades behind it as the nymph reaches a fork and pauses."
+        },
+        {
+          "id": "green-mantis-nymph-balance-sway",
+          "title": "Green Mantis Nymph Balance Sway",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["balance-tilt", "sway-period", "body-weight"],
+          "cue": "A nymph balances at the tip of a leaf and rocks gently from side to side. Each sway is answered by a small counter-movement of its front legs."
+        },
+        {
+          "id": "mantis-nymph-antenna-flick",
+          "title": "Mantis Nymph Antenna Flick",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["animation", "lighting", "motion"],
+          "controls": ["flick-rate", "antenna-length", "twitch-gain"],
+          "cue": "A nymph's long antennae flick toward a sound in the leaves and then swing back. Each flick sends a faint shimmer of light along their length."
+        },
+        {
+          "id": "mantis-nymph-dust-groom",
+          "title": "Mantis Nymph Dust Groom",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "animation", "texture"],
+          "controls": ["dust-count", "groom-speed", "shine-recovery"],
+          "cue": "A nymph cleans the foam dust from its face with its front legs in quick brushing strokes. Each stroke lifts a small cloud of pale powder that drifts away and leaves the green skin brighter."
+        },
+        {
+          "id": "green-mantis-nymph-leaf-walk",
+          "title": "Green Mantis Nymph Leaf Walk",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["walk-length", "leaf-spacing", "footfall-rate"],
+          "cue": "A nymph walks from the twig onto the edge of a leaf and places each foot carefully along the veins. Its path leaves a faint line of footprints that the morning light makes visible for a moment."
+        },
+        {
+          "id": "mantis-nymph-wing-bud-puff",
+          "title": "Mantis Nymph Wing Bud Puff",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["growth", "meshes", "lighting"],
+          "controls": ["bud-growth", "puff-size", "wing-tint"],
+          "cue": "Small wing buds on the nymph's back swell gently with air and turn from pale to green. Each bud stretches to its full small size before the nymph moves on."
+        },
+        {
+          "id": "mantis-nymph-silk-drop-line",
+          "title": "Mantis Nymph Silk Drop Line",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["drop-length", "silk-glow", "drop-speed"],
+          "cue": "A nymph lets a fine thread of silk out behind it and lowers itself to a leaf below. The thread catches the light as it sways and shrinks back to a sparkle as the nymph reaches the ground."
+        }
+      ]
+    },
+    {
+      "id": "rain-and-wind-on-case",
+      "title": "Rain and Wind on the Case",
+      "summary": "Weather tests the case: rain beads and runs off, wind rocks the twig, and the foam holds.",
+      "ideas": [
+        {
+          "id": "mantis-case-rain-bead-run",
+          "title": "Mantis Case Rain Bead Run",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fluids", "reflection"],
+          "controls": ["rain-rate", "run-speed", "bead-size"],
+          "cue": "Raindrops land on the tan case and run down its surface in thin streaks. Where the streaks meet they gather into larger beads that roll off the edge."
+        },
+        {
+          "id": "ootheca-rain-soak-darkening",
+          "title": "Ootheca Rain Soak Darkening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "color", "texture"],
+          "controls": ["soak-depth", "darkening", "dry-time"],
+          "cue": "Long rain darkens the outside of the case to a deep brown as water soaks in. Once the rain stops, the tan slowly returns from the inside out as the case dries."
+        },
+        {
+          "id": "mantis-case-storm-sheen",
+          "title": "Mantis Case Storm Sheen",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["storm-gloom", "wet-sheen", "shadow-stretch"],
+          "cue": "Under dark storm cloud the case takes on a flat grey sheen that reflects the sky. Brief flashes of lightning bring a bright white gloss to the surface, and it fades as quickly as it came."
+        },
+        {
+          "id": "ootheca-gust-rock-cycle",
+          "title": "Ootheca Gust Rock Cycle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "noise"],
+          "controls": ["gust-strength", "rock-period", "damping"],
+          "cue": "A steady gust rocks the twig, and the case swings with it in a slow repeated arc. Each swing is damped a little more than the last until the case comes to rest."
+        },
+        {
+          "id": "mantis-twig-thunder-tremor",
+          "title": "Mantis Twig Thunder Tremor",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "camera"],
+          "controls": ["tremor-depth", "rumble-gain", "rumble-delay"],
+          "cue": "A distant rumble of thunder sends a fine tremor down the twig and into the case. The tremor shakes loose a few dust specks that drift slowly to the ground."
+        },
+        {
+          "id": "mantis-anchor-thread-hum",
+          "title": "Mantis Anchor Thread Hum",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["audio", "ribbons", "motion"],
+          "controls": ["thread-tension", "hum-pitch", "thread-count"],
+          "cue": "The thin foam threads that hold the case to the twig hum faintly when the wind passes over them. The hum rises in pitch as the wind quickens and drops again when it dies away."
+        },
+        {
+          "id": "mantis-case-cool-mist-veil",
+          "title": "Mantis Case Cool Mist Veil",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "scattering", "color"],
+          "controls": ["mist-density", "cool-tint", "breath-rate"],
+          "cue": "A cool mist rolls across a wet hedge and settles over the twig and its case in a soft grey veil. The veil thins as the air warms and leaves the foam glistening."
+        },
+        {
+          "id": "ootheca-post-storm-calm",
+          "title": "Ootheca Post Storm Calm",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "particles"],
+          "controls": ["calm-rate", "sun-return", "drip-count"],
+          "cue": "After the storm the sky clears, and the case shines with a last few drips of water. The drips fall one by one until the case is dry and warmly lit again."
+        }
+      ]
+    },
+    {
+      "id": "hatch-timing-clock",
+      "title": "Hatch Timing Clock",
+      "summary": "The case keeps its own clock: warmth, seasons and daily cycles decide when the nymphs are ready to come out.",
+      "ideas": [
+        {
+          "id": "mantis-case-season-gradient",
+          "title": "Mantis Case Season Gradient",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "time", "texture"],
+          "controls": ["season-length", "tint-range", "change-speed"],
+          "cue": "Over the seasons the case slowly changes from fresh cream through tan to a dark papery brown. Each change is a long, slow fade that marks how long the case has been on the twig."
+        },
+        {
+          "id": "ootheca-hatch-countdown-ring",
+          "title": "Ootheca Hatch Countdown Ring",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["time", "data", "color"],
+          "controls": ["countdown-length", "countdown-tint", "tick-rate"],
+          "cue": "A faint ring of light counts down the days on the case, one slow tick at a time. When the ring completes, the slit at the top of the case begins to open."
+        },
+        {
+          "id": "mantis-warmth-gauge-ring",
+          "title": "Mantis Warmth Gauge Ring",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "lighting", "geometry"],
+          "controls": ["gauge-sensitivity", "ring-thickness", "warmth-fill"],
+          "cue": "A warmth gauge overlays the case as a thin arc that fills with each warm day. The arc turns from blue to gold as it nears full, marking readiness to hatch."
+        },
+        {
+          "id": "mantis-hatch-readiness-pulse",
+          "title": "Mantis Hatch Readiness Pulse",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["time", "sdf", "color"],
+          "controls": ["pulse-rate", "pulse-ring-count", "edge-softness"],
+          "cue": "A soft ring pulses around the case once every few seconds while the nymphs develop inside. The ring grows dimmer as readiness rises and brightens sharply when the hatch is near."
+        },
+        {
+          "id": "mantis-cold-night-pause",
+          "title": "Mantis Cold Night Pause",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "time", "shadows"],
+          "controls": ["pause-length", "chill-depth", "frost-shadow"],
+          "cue": "A cold night freezes development in place, and the case glows a dim, steady blue until morning. When the warmth returns the glow fades, and the hatch carries on from where it stopped."
+        },
+        {
+          "id": "mantis-timed-release-mask",
+          "title": "Mantis Timed Release Mask",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["data", "time", "masking"],
+          "controls": ["release-rate", "batch-size", "batch-gap"],
+          "cue": "A timed mask opens bit by bit along the case slit and releases a set number of nymphs in each batch. Each batch waits for the gap to pass before the next one opens."
+        },
+        {
+          "id": "mantis-hatch-warmth-chime",
+          "title": "Mantis Hatch Warmth Chime",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "time", "data"],
+          "controls": ["chime-tone", "chime-count", "sync-lag"],
+          "cue": "A soft chime rings each time the warmth reaches a new level, one note for each rise. The chime stops once the last nymph has left and the case has gone quiet."
+        },
+        {
+          "id": "mantis-case-winter-ember-glow",
+          "title": "Mantis Case Winter Ember Glow",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["depth", "lighting", "feedback"],
+          "controls": ["dim-level", "breath-rate", "winter-chill"],
+          "cue": "Through winter the case gives off a faint, ember-like glow that rises and falls slowly, like a held breath. The glow lifts when a warm spell arrives and settles back as the cold returns."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "energy.conduit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/conduit.ts": "589fb77dc8742fc59f3ab13716934f3a41b7edbf54bedf0f8a0b5ae09a10f18b",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/conduit.ts": "18e5ad920e45ee7edff23fcf99d9086999fd02206b644324e7eaba9dc55362ac"
+  },
+  "sheet": "c8bebae38e4344e151d4434f4de5348f5fe2e5b5b400de2c62db12851b100349",
+  "at": "2026-12-14T07:27:35.795Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "liquid.splatter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/splatter.ts": "74cee32168be6300d1510c889582d4b3d6ea20719e423fb5de8b7723df935432",
+    "shapes/splatter.ts": "6c7ae0676d9fa63ac4354e222ac643d148645d58049ce5adfda1ef47b2dab56d"
+  },
+  "sheet": "477196bc4cbd771eddd04cb2b0193780c4c91f8e3d9ca6b7f538f0849fa7095d",
+  "at": "2026-12-14T09:21:15.778Z",
+  "history": []
+}

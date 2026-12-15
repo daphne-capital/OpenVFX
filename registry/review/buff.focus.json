@@ -1,0 +1,17 @@
+{
+  "id": "buff.focus",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/focus.ts": "4b1c9869b79467c0bd124bed82dee719be12958e3555dd4884c437bed786d5ef",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/focus.ts": "2e8cbe098075cde83296db6c2e897c2cb62ef109736cacda313e8017fdd33351",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "edfda5577a75a88df1aefb9df61e523775b33208cb9f2431928a89e4709634cc",
+  "at": "2026-12-14T14:18:48.240Z",
+  "history": []
+}

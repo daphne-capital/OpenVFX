@@ -1,0 +1,14 @@
+{
+  "id": "destruction.debris-rain",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/debris-rain.ts": "a9aa0cc4bd9466e198210c39ba3d540563508d9f4791f34031a2676d314c41c5"
+  },
+  "sheet": "db34c24ccfb6221081c5a373e147a5e6a9fe89340de62a09a2659fb20cf81f0a",
+  "at": "2026-12-14T14:39:53.660Z",
+  "history": []
+}

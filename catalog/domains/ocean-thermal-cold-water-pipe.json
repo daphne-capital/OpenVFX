@@ -1,0 +1,703 @@
+{
+  "id": "ocean-thermal-cold-water-pipe",
+  "title": "Ocean Thermal Cold Water Pipe",
+  "summary": "A giant cold-water pipe that draws deep sea water up to an ocean thermal plant, shown through its intake, the cold plume, the warm surface layer, upwelling glints, the heat exchanger deck, the turbine hall, storms and the quiet night.",
+  "families": [
+    {
+      "id": "intake-mouth",
+      "title": "Intake Mouth",
+      "summary": "The wide grille and bellmouth where deep, cold water is drawn up the pipe, seen from above and below.",
+      "ideas": [
+        {
+          "id": "thermocline-intake-grille-shimmer",
+          "title": "Thermocline Intake Grille Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "distortion"],
+          "controls": ["grille-count", "shimmer-rate", "water-clarity"],
+          "cue": "Light bends through the bars of a wide intake grille set in a rising steel collar at the mouth of a cold-water pipe. A slow shimmer runs across the bars as deep water is drawn in, and the bend of the light changes with the drawing rate."
+        },
+        {
+          "id": "cold-water-pipe-mouth-sand-ring",
+          "title": "Cold Water Pipe Mouth Sand Ring",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "particles"],
+          "controls": ["suction-strength", "debris-count", "ring-radius"],
+          "cue": "Sand grains and drifting plankton gather in a ring around the open mouth of a giant cold-water pipe on the seabed. The ring tightens as suction builds and loosens when the pumps ease, and the grains slide one by one into the dark bore."
+        },
+        {
+          "id": "otec-pipe-lip-growth-fringe",
+          "title": "OTEC Pipe Lip Growth Fringe",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "texture"],
+          "controls": ["fringe-spread", "growth-tint", "lip-width"],
+          "cue": "A fine pale fringe creeps out over the steel lip of an intake pipe across a single season. The fringe thickens along the seams, and the rim shifts from bright metal to a dull grey-green as it ages."
+        },
+        {
+          "id": "deep-intake-bellmouth-vortex",
+          "title": "Deep Intake Bellmouth Vortex",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "trails"],
+          "controls": ["spin-rate", "vortex-depth", "trail-length"],
+          "cue": "A slow vortex forms above the bellmouth of an intake when a current crosses the top of the pipe. Thin trails of light are pulled down into the funnel, and the spin speeds up or dies away as the current changes."
+        },
+        {
+          "id": "intake-screen-weed-lift",
+          "title": "Intake Screen Weed Lift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "particles"],
+          "controls": ["lift-rate", "weed-count", "screen-tilt"],
+          "cue": "Strands of weed caught on an intake screen lift and sway in the flow, then drop away one by one. A new strand catches on the bars every so often and stays there until a pump surge shakes it loose."
+        },
+        {
+          "id": "dark-bore-cold-intake-throat",
+          "title": "Dark Bore Cold Intake Throat",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["depth", "lighting"],
+          "controls": ["throat-length", "dark-depth", "rim-glow"],
+          "cue": "Looking up into the throat of an intake pipe, the walls darken to black along a short tunnel. A thin rim of light outlines the bore, and the rim fades as the pipe bends away from the surface."
+        },
+        {
+          "id": "thermal-intake-pressure-ripple",
+          "title": "Thermal Intake Pressure Ripple",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "fields"],
+          "controls": ["ripple-count", "ripple-height", "ripple-speed"],
+          "cue": "A pressure ripple runs over the water in front of the intake whenever a pump starts up. The ring of disturbance spreads outward, bends the seabed beneath it, and flattens out after a few seconds."
+        },
+        {
+          "id": "pipe-mouth-kelp-drag",
+          "title": "Pipe Mouth Kelp Drag",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "fields"],
+          "controls": ["drag-strength", "frond-count", "sway-period"],
+          "cue": "Strands of kelp lean toward the intake mouth and stream into the bore as the suction pulls harder. When the pumps ease, the fronds slowly spring back and sway in the quiet current."
+        }
+      ]
+    },
+    {
+      "id": "cold-plume-sinking",
+      "title": "Cold Plume Sinking",
+      "summary": "The cold blue outflow that falls through the warmer water, spreads, breaks apart and settles on the seabed.",
+      "ideas": [
+        {
+          "id": "cold-blue-plume-sinking-column",
+          "title": "Cold Blue Plume Sinking Column",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "volumes"],
+          "controls": ["plume-height", "plume-blue", "sink-speed"],
+          "cue": "A cold blue column sinks from the outflow of a cold-water pipe down into the warmer water below. Its edges curl outward as it falls, and the column thins to a faint haze once it reaches the depth where it matches the water around it."
+        },
+        {
+          "id": "cold-plume-ink-tendril-spread",
+          "title": "Cold Plume Ink Tendril Spread",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "color", "ribbons"],
+          "controls": ["tendril-count", "ink-density", "spread-rate"],
+          "cue": "A dense blue tendril peels away from the main plume and spreads sideways across a warm layer. Thin ribbons of colour unroll and blend into the surrounding water until the tendril vanishes."
+        },
+        {
+          "id": "cold-plume-lobe-pinch-off",
+          "title": "Cold Plume Lobe Pinch Off",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "displacement"],
+          "controls": ["lobe-size", "pinch-period", "neck-width"],
+          "cue": "A lobe of cold blue water swells at the base of a plume, narrows at the neck and breaks free to drift away. A new lobe grows from the pipe at a steady pace, so the plume appears to beat like a slow heart."
+        },
+        {
+          "id": "cold-blue-plume-dropline",
+          "title": "Cold Blue Plume Dropline",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "motion"],
+          "controls": ["drop-speed", "plume-width", "dropline-glow"],
+          "cue": "The plume hangs in the water column like a heavy curtain that slowly sinks along a drop line. Where the column falls below the surface, a faint line of light marks the place where it meets the warmer water above."
+        },
+        {
+          "id": "blue-plume-mixing-edge-turbulence",
+          "title": "Blue Plume Mixing Edge Turbulence",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["noise", "distortion"],
+          "controls": ["edge-turbulence", "mix-rate", "edge-softness"],
+          "cue": "Turbulence rolls along the edge of the blue plume where it meets the warm water, and tiny eddies break off the boundary. The edge churns more when a current flows past and calms as the flow slackens."
+        },
+        {
+          "id": "cold-plume-seabed-spill",
+          "title": "Cold Plume Seabed Spill",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fluids", "fields"],
+          "controls": ["spill-width", "spill-speed", "pool-depth"],
+          "cue": "When the pumps stop, the cold blue water spills out over the seabed and pools in every hollow of the rock. The pool deepens and stretches across the sand before it settles into a still, blue sheet."
+        },
+        {
+          "id": "plume-cold-shadow-column",
+          "title": "Plume Cold Shadow Column",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-depth", "column-width", "light-angle"],
+          "cue": "Sunlight from above casts a dim column of blue shadow beneath the cold plume, a ribbon of darker water where the light is cooled. The shadow shifts as the sun moves and softens as the plume thins out."
+        },
+        {
+          "id": "plume-light-scattering-bloom",
+          "title": "Plume Light Scattering Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["scattering", "lighting"],
+          "controls": ["bloom-spread", "scatter-amount", "bloom-pulse"],
+          "cue": "Light scatters through the blue plume and a soft bloom of brighter water appears around its core. The bloom pulses slightly as the pumps change speed and dims back into a calm glow."
+        }
+      ]
+    },
+    {
+      "id": "warm-surface-layer",
+      "title": "Warm Surface Layer",
+      "summary": "The sunlit top of the sea, sitting above the thermocline, where warm water meets the cold depths.",
+      "ideas": [
+        {
+          "id": "warm-surface-layer-sunlit-lens",
+          "title": "Warm Surface Layer Sunlit Lens",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["lens-warmth", "layer-depth", "caustic-speed"],
+          "cue": "A warm sunlit layer of surface water lies above the thermocline, and sunlight focuses into a moving net of caustic light on its underside. The net drifts slowly across the water as swell moves the surface."
+        },
+        {
+          "id": "warm-layer-thermocline-edge-line",
+          "title": "Warm Layer Thermocline Edge Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["color", "depth"],
+          "controls": ["edge-sharpness", "layer-tint", "wobble-period"],
+          "cue": "A sharp line marks the thermocline where warm surface water meets the cold water below. The line wobbles up and down as internal waves pass, and its colour shifts between turquoise and deep green."
+        },
+        {
+          "id": "surface-warm-layer-plankton-bloom",
+          "title": "Surface Warm Layer Plankton Bloom",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "color"],
+          "controls": ["bloom-density", "bloom-tint", "drift-speed"],
+          "cue": "A bloom of tiny plankton gathers in the warm surface layer and turns the water a soft green. The specks drift slowly with the wind and thin out where the warm layer ends at the cold edge."
+        },
+        {
+          "id": "warm-layer-wind-mixing-stripes",
+          "title": "Warm Layer Wind Mixing Stripes",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["ribbons", "noise"],
+          "controls": ["stripe-count", "stripe-width", "wind-gust"],
+          "cue": "Wind on the sea surface draws long parallel stripes in the warm layer, each a little brighter than the water beside it. A gust stretches the stripes and brightens them, and they slowly relax when the wind drops."
+        },
+        {
+          "id": "surface-warm-layer-sunrise-ramp",
+          "title": "Surface Warm Layer Sunrise Ramp",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color"],
+          "controls": ["ramp-speed", "ramp-height", "sun-tint"],
+          "cue": "At dawn the warm surface layer catches the first light, and a band of warm colour climbs slowly up the water above the cold depths. The band reaches its full height by midday and fades to pale blue as the sun sinks."
+        },
+        {
+          "id": "flying-fish-over-warm-layer",
+          "title": "Flying Fish Over Warm Layer",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "trails"],
+          "controls": ["glide-length", "splash-count", "skim-height"],
+          "cue": "A flying fish breaks from the warm layer and skims over the water in a long arc, leaving a thin trail of spray. It touches the surface again, dips below and lets the trail dissolve into rings."
+        },
+        {
+          "id": "warm-layer-heat-haze-shimmer",
+          "title": "Warm Layer Heat Haze Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "fields"],
+          "controls": ["haze-strength", "haze-height", "haze-rate"],
+          "cue": "A faint heat haze shimmers over the warm surface layer on a still day and bends the horizon line. The shimmer strengthens as the sun climbs and softens into a flat calm when clouds cover the sky."
+        },
+        {
+          "id": "warm-surface-layer-depth-gradient",
+          "title": "Warm Surface Layer Depth Gradient",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["depth", "color"],
+          "controls": ["gradient-steps", "depth-scale", "hue-shift"],
+          "cue": "A gradient of colour runs from bright warm surface water down through the thermocline to deep cold blue water. The bands of the gradient slide slowly up and down, as if the layers are breathing."
+        }
+      ]
+    },
+    {
+      "id": "upwelling-glints",
+      "title": "Upwelling Glints",
+      "summary": "Cold water rising to the surface over the pipe outlet, catching light as glints, domes, creases and a rising shoal.",
+      "ideas": [
+        {
+          "id": "glints-on-upwelled-surface",
+          "title": "Glints on Upwelled Surface",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "texture"],
+          "controls": ["glint-count", "glint-sharpness", "upwelling-strength"],
+          "cue": "Where cold water rises to the surface, small points of light glint in the swell as the water brightens and bulges. The glints flare more as upwelling strengthens and fade when the rising water sinks back."
+        },
+        {
+          "id": "upwelling-glint-field-drift",
+          "title": "Upwelling Glint Field Drift",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["glint-density", "drift-speed", "glint-size"],
+          "cue": "Thousands of tiny glints drift across a patch of upwelled water in a slow, steady sweep. Each glint winks on as it crosses a ripple and winks off once it moves into the shadow of the next swell."
+        },
+        {
+          "id": "slow-upwelling-column-dome",
+          "title": "Slow Upwelling Column Dome",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "fluids"],
+          "controls": ["dome-height", "rise-speed", "dome-width"],
+          "cue": "A broad low dome of water rises slowly from the depths above a cold-water pipe outlet and pushes the surface up in a gentle hump. The dome keeps rising while the pumps run and sinks back when they stop."
+        },
+        {
+          "id": "upwelling-nutrient-plume-greening",
+          "title": "Upwelling Nutrient Plume Greening",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "fluids"],
+          "controls": ["green-tint", "plume-spread", "fade-time"],
+          "cue": "Nutrient-rich water brought up from depth spreads across the surface and turns the water a pale green. The green patch widens over the first minutes, then slowly drains away into the open sea."
+        },
+        {
+          "id": "glint-rings-on-cold-upwelling",
+          "title": "Glint Rings on Cold Upwelling",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["ring-count", "ring-speed", "glint-tint"],
+          "cue": "Concentric rings of glint appear on the surface above an upwelling point and spread outward at a steady pace. Each ring carries a faint blue tint from the cold water below and fades before the next one forms."
+        },
+        {
+          "id": "upwelling-surface-crease-line",
+          "title": "Upwelling Surface Crease Line",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["displacement", "lighting"],
+          "controls": ["crease-length", "crease-depth", "crease-shine"],
+          "cue": "A bright crease forms where cold water pushes up against the warm surface, a line that runs across the sea like a fold in cloth. The crease grows longer as the upwelling spreads and flattens out when the flow stops."
+        },
+        {
+          "id": "glint-shoal-rising-from-the-pipe",
+          "title": "Glint Shoal Rising From the Pipe",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["shoal-count", "rise-speed", "glint-size"],
+          "cue": "A shoal of small silver-blue glints rises out of the pipe outlet like a school of fish made of light. The shoal spreads as it climbs, and the glints wink out one by one near the surface."
+        },
+        {
+          "id": "upwelling-glint-sun-dapple",
+          "title": "Upwelling Glint Sun Dapple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["dapple-size", "dapple-rate", "shade-depth"],
+          "cue": "Sunlight dapples the upwelled patch with moving glints of light and shade as the surface chops. The dapples slide faster across the water when the wind rises and linger in the calm."
+        }
+      ]
+    },
+    {
+      "id": "heat-exchanger-deck",
+      "title": "Heat Exchanger Deck",
+      "summary": "The working deck where warm seawater, cold seawater and a working fluid meet in tubes, boilers, valves and pumps.",
+      "ideas": [
+        {
+          "id": "otec-heat-exchanger-tube-bank",
+          "title": "OTEC Heat Exchanger Tube Bank",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting"],
+          "controls": ["tube-count", "tube-glow", "frost-tint"],
+          "cue": "A dense bank of tubes inside the heat exchanger lights up as cold seawater flows through them. Frost-coloured highlights run along each tube and grow sharper as the water becomes colder."
+        },
+        {
+          "id": "otec-working-fluid-boil-stream",
+          "title": "OTEC Working Fluid Boil Stream",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["bubble-rate", "bubble-size", "vapour-tint"],
+          "cue": "Warm working fluid boils in the evaporator and sends a steady stream of tiny vapour bubbles up through the water. The bubbles rise in a quick column, grow larger near the top and burst into soft mist."
+        },
+        {
+          "id": "ammonia-vapour-puff-at-the-turbine-feed",
+          "title": "Ammonia Vapour Puff at the Turbine Feed",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "motion"],
+          "controls": ["puff-size", "puff-speed", "puff-opacity"],
+          "cue": "A puff of pale ammonia vapour expands out of a valve and rushes across the pipework toward the turbine. The puff swells, cools and thins into a white haze that drifts off along the deck."
+        },
+        {
+          "id": "otec-condenser-cold-frost-bloom",
+          "title": "OTEC Condenser Cold Frost Bloom",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "growth"],
+          "controls": ["frost-spread", "frost-tint", "condenser-size"],
+          "cue": "Frost spreads across the outside of a condenser where the cold seawater loop runs past. The frost grows in feathered patterns and slowly melts back when the pumps are throttled."
+        },
+        {
+          "id": "otec-pump-housing-vibration-haze",
+          "title": "OTEC Pump Housing Vibration Haze",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "displacement"],
+          "controls": ["haze-rate", "haze-strength", "housing-size"],
+          "cue": "A pump housing shakes at a steady rate and bends the air around it into a faint wobbling haze. The haze tightens as the pump speeds up and loosens when the motor coasts down."
+        },
+        {
+          "id": "heat-exchanger-valve-flash",
+          "title": "Heat Exchanger Valve Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "time"],
+          "controls": ["flash-brightness", "flash-length", "valve-count"],
+          "cue": "When a valve on the heat exchanger deck opens, a short white flash runs along its seat and the pipe beyond it. The flash lasts only a moment and dies away as the flow settles into a steady hum of light."
+        },
+        {
+          "id": "otec-warm-seawater-discharge-tap",
+          "title": "OTEC Warm Seawater Discharge Tap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["tap-flow", "drip-count", "tap-warmth"],
+          "cue": "Warm seawater drips steadily from a discharge tap on the deck, and each drop catches the light as it falls. The drips speed up when the flow rises and slow to a few lazy beads when it drops."
+        },
+        {
+          "id": "otec-deck-hatch-condensate-plume",
+          "title": "OTEC Deck Hatch Condensate Plume",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["volumes", "scattering"],
+          "controls": ["plume-thickness", "steam-fade", "hatch-count"],
+          "cue": "Warm moist air escapes through an open deck hatch and condenses into a white plume in the cold evening air. The plume thickens while the hatch stays open and thins to nothing once the hatch is closed."
+        }
+      ]
+    },
+    {
+      "id": "turbine-hall-pulse",
+      "title": "Turbine Hall Pulse",
+      "summary": "The turbine hall, generator, switchboard and power cable that carry the energy from the cold water loop to the shore.",
+      "ideas": [
+        {
+          "id": "turbine-hall-rotor-glow",
+          "title": "Turbine Hall Rotor Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "lighting"],
+          "controls": ["spin-speed", "glow-strength", "blade-count"],
+          "cue": "The rotor of the low-pressure turbine turns in a dim hall and throws a rhythmic glow across the steel. The glow gets brighter as the rotor speeds up and fades as the rotor eases off."
+        },
+        {
+          "id": "otec-generator-coil-pulse-ring",
+          "title": "OTEC Generator Coil Pulse Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["pulse-rate", "ring-count", "coil-glow"],
+          "cue": "Coils around the generator light up in a ring that pulses in step with the output. Each pulse runs around the coils once and dies out, and the pulses quicken when the load rises."
+        },
+        {
+          "id": "seabed-cable-run-power-pulse",
+          "title": "Seabed Cable Run Power Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "lighting"],
+          "controls": ["trail-speed", "pulse-width", "cable-tint"],
+          "cue": "A pulse of light runs along a subsea power cable toward the shore, carrying a steady chain of bright beads. The beads grow denser when the output increases and thin out during a lull."
+        },
+        {
+          "id": "turbine-blade-spray-mist",
+          "title": "Turbine Blade Spray Mist",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "scattering"],
+          "controls": ["mist-density", "spray-speed", "blade-count"],
+          "cue": "Fine spray flies off the turbine blades as they cut through moist air, and a soft mist hangs in the hall. The mist thickens as the blades spin faster and clears once the hall is still."
+        },
+        {
+          "id": "otec-switchboard-lamp-chase",
+          "title": "OTEC Switchboard Lamp Chase",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["chase-speed", "lamp-count", "lamp-glow"],
+          "cue": "A row of indicator lamps on the switchboard lights in sequence, one after another, like a slow chase. Each lamp brightens, holds for a beat and dims, and the chase speeds up when the plant ramps to full power."
+        },
+        {
+          "id": "turbine-hall-louver-light-stripe",
+          "title": "Turbine Hall Louver Light Stripe",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "masking"],
+          "controls": ["stripe-width", "louver-count", "vent-open"],
+          "cue": "Light shines through the louvres of a ventilation panel in the turbine hall and draws thin stripes across the floor. The stripes widen as the louvres open and narrow as they close with the change of air flow."
+        },
+        {
+          "id": "otec-output-surge-crackle",
+          "title": "OTEC Output Surge Crackle",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "fracture"],
+          "controls": ["crackle-count", "surge-brightness", "crackle-length"],
+          "cue": "A sudden surge in output sends a crackle of thin white arcs along the gantry rails. The arcs branch out, flicker for a moment and fade as the surge settles back into a steady glow."
+        },
+        {
+          "id": "turbine-hall-morning-start-up-sweep",
+          "title": "Turbine Hall Morning Start-Up Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["sweep-speed", "glow-ramp", "hall-length"],
+          "cue": "In the morning the turbine hall lights come on one bay at a time, sweeping from the intake end toward the switch room. The sweep finishes as the last bay glows, and the hall settles into a steady warm light."
+        }
+      ]
+    },
+    {
+      "id": "storms-and-cleaning",
+      "title": "Storms and Cleaning",
+      "summary": "Swell, surge, spray and squalls that work on the pipe and deck, and the crews who scrub, patch and drain them.",
+      "ideas": [
+        {
+          "id": "storm-swell-on-the-intake-collar",
+          "title": "Storm Swell on the Intake Collar",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "fluids"],
+          "controls": ["swell-height", "wave-period", "collar-spray"],
+          "cue": "A storm swell rolls over the intake collar, lifting the water and sending spray across the steel. The swell lifts and drops in long cycles, and the spray thins when the sea goes flat again."
+        },
+        {
+          "id": "storm-pipe-surge-tremor",
+          "title": "Storm Pipe Surge Tremor",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "noise"],
+          "controls": ["tremor-strength", "surge-speed", "sway-amount"],
+          "cue": "A long pipe sways with the surge, and its steel shudders under each heavy wave. The shake grows stronger in a storm and fades into a faint hum as the sea settles."
+        },
+        {
+          "id": "intake-pipe-biofouling-brush-pass",
+          "title": "Intake Pipe Biofouling Brush Pass",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "masking"],
+          "controls": ["brush-speed", "scrub-width", "fouling-density"],
+          "cue": "A rotating brush travels along the intake pipe and scrubs away the green and brown growth in a clean band. The band fills in again over days, and the next pass wipes it clean."
+        },
+        {
+          "id": "intake-pipe-storm-spray-curtain",
+          "title": "Intake Pipe Storm Spray Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["curtain-density", "gust-speed", "spray-light"],
+          "cue": "A curtain of white spray rises above the sea in a storm, lit faintly by the lamps on the deck. Gusts tear it into streamers that blow off toward the horizon and fall back into the dark."
+        },
+        {
+          "id": "pipe-deck-rain-squall-sheets",
+          "title": "Pipe Deck Rain Squall Sheets",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["rain-density", "squall-width", "sheet-speed"],
+          "cue": "A squall sweeps over the deck and sends sheets of rain slanting across the lamps. The sheets thin out at the edge of the squall, and the deck glistens as the rain slacks off."
+        },
+        {
+          "id": "hairline-crack-on-pipe-flange",
+          "title": "Hairline Crack on Pipe Flange",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "texture"],
+          "controls": ["crack-length", "crack-spread", "flange-tint"],
+          "cue": "A hairline crack starts at a weld on the pipe flange and runs a short way along the steel. The crack widens slowly under repeated load, and rust bleeds from its edges until a repair closes it."
+        },
+        {
+          "id": "pipe-deck-storm-tide-flood",
+          "title": "Pipe Deck Storm Tide Flood",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "displacement"],
+          "controls": ["flood-depth", "wash-speed", "deck-slope"],
+          "cue": "A wave breaks over the low deck and floods the walkway in a shallow sheet of water. The sheet runs off through the drains and leaves puddles that catch the light before they slowly vanish."
+        },
+        {
+          "id": "pipe-steel-swell-reflection",
+          "title": "Pipe Steel Swell Reflection",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "displacement"],
+          "controls": ["reflection-sharpness", "swell-speed", "pipe-glint"],
+          "cue": "The steel of the pipe reflects the moving swell along its length and throws a rippling band of light across the water. The reflection wobbles with each passing wave and stills when the sea is calm."
+        }
+      ]
+    },
+    {
+      "id": "night-cold-ambience",
+      "title": "Night Cold Ambience",
+      "summary": "The quiet hours at the cold-water pipe: beacons, moonlight, faint sea light, hums, stars, dawn fog and a lantern on the deck.",
+      "ideas": [
+        {
+          "id": "night-pipe-beacon-blink",
+          "title": "Night Pipe Beacon Blink",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["blink-rate", "beacon-glow", "beacon-count"],
+          "cue": "A red beacon on top of the intake collar blinks slowly over the dark sea. Its glow spreads across the water in a soft pool, and the pool shrinks back toward the collar as each flash ends."
+        },
+        {
+          "id": "moonlit-cold-plume-silver",
+          "title": "Moonlit Cold Plume Silver",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "color"],
+          "controls": ["moon-tint", "plume-glow", "plume-depth"],
+          "cue": "Under a full moon the cold blue plume turns silver and glows faintly against the dark water. The glow lies at the top of the plume and fades as the column sinks into the deep."
+        },
+        {
+          "id": "cold-plume-bioluminescent-night-pulse",
+          "title": "Cold Plume Bioluminescent Night Pulse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["pulse-rate", "flash-count", "cold-tint"],
+          "cue": "A few faint flashes of blue bioluminescence drift past the cold plume in the still night water. Each flash lasts a fraction of a second, and the flashes come less often the deeper the viewer looks."
+        },
+        {
+          "id": "cold-water-pipe-hum-waveform",
+          "title": "Cold Water Pipe Hum Waveform",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["audio", "noise"],
+          "controls": ["hum-pitch", "waveform-amplitude", "hum-width"],
+          "cue": "A low hum from the cold-water pipe shows on screen as a slow wave of soft grey lines. The lines rise and fall with the pitch of the pumps and flatten into a quiet line when the pumps stop."
+        },
+        {
+          "id": "stars-over-the-pipe-deck",
+          "title": "Stars Over the Pipe Deck",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["star-density", "sky-glow", "horizon-line"],
+          "cue": "Stars come out one by one over the pipe deck as the sky darkens. The brightest ones shine clear of the haze at the horizon, and a few flicker in the warm air rising from the heat exchanger."
+        },
+        {
+          "id": "cold-plume-ghost-fog-at-dawn",
+          "title": "Cold Plume Ghost Fog at Dawn",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["volumes", "scattering"],
+          "controls": ["fog-density", "fog-spread", "dawn-light"],
+          "cue": "At dawn a low fog lies over the cold blue plume and hides its outline. As the first light grows, the fog lifts in pale layers and the plume reappears as a dark column rising from the sea."
+        },
+        {
+          "id": "pipe-deck-lantern-flicker",
+          "title": "Pipe Deck Lantern Flicker",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["flicker-rate", "lantern-glow", "flicker-depth"],
+          "cue": "A dim deck lantern flickers in a light wind and throws a warm circle across the wet steel of the pipe. The flicker stops in still air and returns when the gusts start again."
+        },
+        {
+          "id": "sea-spirit-dive-down-the-pipe",
+          "title": "Sea Spirit Dive Down the Pipe",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["spirit-count", "dive-speed", "trail-length"],
+          "cue": "A pale spirit of cold water dives down the length of the intake pipe like a swimmer, trailing a streak of frost. It reaches the bottom in a burst of blue sparks and dissolves into the dark sea."
+        }
+      ]
+    }
+  ]
+}

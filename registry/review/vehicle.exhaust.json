@@ -1,0 +1,16 @@
+{
+  "id": "vehicle.exhaust",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/exhaust.ts": "6707272baabaff3f78ec19347e38fffd191ee1accdcd59f325fec14e30818a90",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "e14fa9479814a7b3bfe05e5462ddb267f98f22f3aa32d6ff57e17ee777b05ddc",
+  "at": "2026-12-14T13:47:43.754Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "matcha-tea-ceremony",
+  "title": "Tea ceremony calm",
+  "summary": "Preparing, serving and drinking matcha in a Japanese tea ceremony, shown through the whisk, the iron kettle, paper screens, the tea bowl, the garden path and the quiet close.",
+  "families": [
+    {
+      "id": "whisk-and-froth",
+      "title": "Whisk and Froth",
+      "summary": "The bamboo whisk working powdered green tea into hot water, from the first dry sifting to the last bright foam.",
+      "ideas": [
+        {
+          "id": "chasen-tines-fanning-open",
+          "title": "Chasen Tines Fanning Open",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["tine-count", "spread-angle"],
+          "cue": "The bamboo tines of a chasen splay open as the tea master's wrist turns the whisk inside the bowl. Each tine trails a thin line of green foam that closes back into the surface before the next stroke."
+        },
+        {
+          "id": "matcha-dust-sifted-through-silk",
+          "title": "Matcha Dust Sifted Through Silk",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["sift-density", "drift-speed"],
+          "cue": "Fine green powder falls through a silk sieve onto the dark surface of a bowl. The cloud drifts sideways in a slow curtain and settles into an even pale layer."
+        },
+        {
+          "id": "koicha-thick-surface-ripple",
+          "title": "Koicha Thick Surface Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "noise"],
+          "controls": ["ripple-count", "thickness-sheen"],
+          "cue": "The thick tea in a bowl holds a dark, glossy sheen that shivers in slow rings when the whisk touches it. Each ring spreads outward, grows fainter, and leaves the surface smooth enough to show a reflection of the window."
+        },
+        {
+          "id": "usucha-foam-bloom-under-bamboo",
+          "title": "Usucha Foam Bloom Under Bamboo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "lighting"],
+          "controls": ["bloom-rate", "foam-brightness"],
+          "cue": "Thin tea whisked to a lively froth rises as a soft bloom of tiny bubbles that catches the light from one side. The bloom breathes in and out on a steady rhythm, never quite collapsing before the next stroke."
+        },
+        {
+          "id": "foam-ring-collapse-on-celadon",
+          "title": "Foam Ring Collapse on Celadon",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["ring-width", "collapse-speed"],
+          "cue": "A ring of white foam sits along the inner wall of a celadon bowl, green beneath it. As the whisk stops, the ring thins, sinks and drains down the wall until only a faint pale line remains."
+        },
+        {
+          "id": "chasen-wet-tips-shine",
+          "title": "Chasen Wet Tips Shine",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting"],
+          "controls": ["wet-sheen", "tip-count"],
+          "cue": "When the whisk dips into hot water, its bamboo tips darken and take on a thin wet gleam. The gleam fades as the tips dry in the air, and each new dip brings it back for a moment."
+        },
+        {
+          "id": "green-breath-rising-from-foam",
+          "title": "Green Breath Rising From Foam",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "distortion"],
+          "controls": ["breath-rise", "haze-wobble"],
+          "cue": "A faint green haze lifts from the foam, as if the tea itself were breathing out slowly. The haze bends the light behind it in a soft wobble and drifts up toward the rafters before it thins away."
+        },
+        {
+          "id": "final-stillness-after-whisking",
+          "title": "Final Stillness After Whisking",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["time", "fluids"],
+          "controls": ["settle-time", "surface-calm"],
+          "cue": "When the last stroke ends, the whole surface of the tea slows, from a churning froth to a flat mirror across the bowl. Small bubbles pop one at a time along the rim as the settling runs its course, and the bowl goes still."
+        }
+      ]
+    },
+    {
+      "id": "kettle-and-steam",
+      "title": "Kettle and Steam",
+      "summary": "Steam rising from an iron kettle over a sunken hearth, from the first murmur of the water to the soft ringing of the iron.",
+      "ideas": [
+        {
+          "id": "tetsubin-first-simmer",
+          "title": "Tetsubin First Simmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["simmer-rate", "bubble-size"],
+          "cue": "Tiny bubbles climb the inside wall of a cast iron kettle and break at the surface in pale flickers of light from the charcoal below. The murmur grows as more bubbles gather, and the flickers join into a steady shimmer."
+        },
+        {
+          "id": "kama-steam-curls-upward",
+          "title": "Kama Steam Curls Upward",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "noise", "fields"],
+          "controls": ["curl-tightness", "steam-density"],
+          "cue": "Steam leaves the spout of an iron kettle in a thin white plume that curls back on itself as it rises. The curls loosen and tighten in a slow cycle, and each one thins to nothing before the next forms."
+        },
+        {
+          "id": "iron-kettle-lid-chime-ring",
+          "title": "Iron Kettle Lid Chime Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "distortion"],
+          "controls": ["chime-pitch", "ring-decay"],
+          "cue": "When the lid of an iron kettle lifts, a short clear chime rings out and the air above it shimmers in a faint ring. The ring widens and fades within a second, and the chime softens as the water settles."
+        },
+        {
+          "id": "sunken-hearth-kettle-glow",
+          "title": "Sunken Hearth Kettle Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["ember-glow", "hearth-depth"],
+          "cue": "The sunken hearth in the floor of the tea room glows orange under the kettle, throwing its shadow up the wall. The glow deepens and softens across the mat, and the kettle's shadow sways as the flame moves."
+        },
+        {
+          "id": "kettle-spirit-plume-shape",
+          "title": "Kettle Spirit Plume Shape",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "displacement"],
+          "controls": ["wisp-count", "sway-strength"],
+          "cue": "The steam from a kettle gathers into a few slender wisps that rise together in a loose column. When a draft crosses the room, the wisps sway apart and drift toward the paper screen, dissolving as they go."
+        },
+        {
+          "id": "boiling-kettle-mouth-mist",
+          "title": "Boiling Kettle Mouth Mist",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering"],
+          "controls": ["mist-density", "surface-churn"],
+          "cue": "The water in a kettle churns and throws off a fine mist that hangs over its mouth. The mist catches the window light and lifts in a slow column, thinning as it climbs toward the rafters."
+        },
+        {
+          "id": "iron-kettle-cooling-tint",
+          "title": "Iron Kettle Cooling Tint",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "texture"],
+          "controls": ["cool-rate", "tint-shift"],
+          "cue": "As a kettle cools after the last pour, its dark iron surface shifts from a warm bronze sheen to a flat grey-black. Faint marks from the old casting show briefly in the changing light before the surface goes quiet."
+        },
+        {
+          "id": "steam-pulled-by-tea-room-draft",
+          "title": "Steam Pulled by Tea Room Draft",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["draft-strength", "steam-length"],
+          "cue": "A draft from a garden door bends the kettle's steam sideways into a long pale ribbon across the mat. The ribbon thins as it crosses the room and lets go of its last wisps at the far paper screen."
+        }
+      ]
+    },
+    {
+      "id": "tatami-light-through-paper",
+      "title": "Tatami Light Through Paper",
+      "summary": "Daylight and lamplight coming through shoji paper screens onto tatami mats, changing slowly across a long afternoon.",
+      "ideas": [
+        {
+          "id": "shoji-paper-light-panel-glow",
+          "title": "Shoji Paper Light Panel Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering"],
+          "controls": ["paper-opacity", "sun-angle"],
+          "cue": "Daylight soaks through a shoji panel and turns the paper into a soft, even glow. The panel's wooden lattice shows as dark lines across the light, and the glow stays steady while the sun moves slowly outside."
+        },
+        {
+          "id": "tatami-edge-light-stripe",
+          "title": "Tatami Edge Light Stripe",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["stripe-width", "light-warmth"],
+          "cue": "A thin band of light runs across the woven edges of a tatami mat where the screen meets the floor. The stripe warms from pale gold to amber over the afternoon and slides slowly toward the alcove."
+        },
+        {
+          "id": "shoji-lattice-shadow-on-tatami",
+          "title": "Shoji Lattice Shadow on Tatami",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "masking"],
+          "controls": ["lattice-spacing", "shadow-drift"],
+          "cue": "The square lattice of a shoji screen throws its grid of shadows onto the tatami in a slow, repeating pattern. As the light drifts, the grid slides across the mat and fades at the edge of the woven border."
+        },
+        {
+          "id": "dust-motes-in-screen-sunbeam",
+          "title": "Dust Motes in Screen Sunbeam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "scattering"],
+          "controls": ["mote-count", "beam-width"],
+          "cue": "Fine dust hangs in a beam of light that comes through a gap in the paper screen. The motes drift in lazy loops, catching the light when they turn and vanishing when they drift into shadow."
+        },
+        {
+          "id": "cloud-passing-over-shoji-glow",
+          "title": "Cloud Passing Over Shoji Glow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["cloud-dim", "dim-speed"],
+          "cue": "When a cloud crosses the sun, the glow of the shoji panels softens and cools by a few shades in a few seconds. Once the cloud has passed, the light brightens back to its earlier warmth, edge first."
+        },
+        {
+          "id": "andon-lamp-dusk-glow",
+          "title": "Andon Lamp Dusk Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color"],
+          "controls": ["dusk-warmth", "lamp-spread"],
+          "cue": "At dusk an andon paper lamp is lit in the corner of the tea room, and its warm light spreads across the screens. The daylight blue drains out of the paper as the amber fills in, until the room is lit from one place only."
+        },
+        {
+          "id": "shoji-frame-tremble-in-gust",
+          "title": "Shoji Frame Tremble in Gust",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["tremble-amount", "gust-force"],
+          "cue": "When a gust reaches the garden, the paper of a shoji screen bulges inward and springs back, its wooden frame giving a faint tremble. The tremble settles within a few beats, and the paper returns to flat."
+        },
+        {
+          "id": "morning-sun-warms-screen-edges",
+          "title": "Morning Sun Warms Screen Edges",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["warm-edge-width", "sun-rise"],
+          "cue": "The first sun of the morning reaches the outer edge of the shoji and warms a thin rim of paper to gold. The warm rim widens across the panel as the sun climbs, until the whole screen glows from within."
+        }
+      ]
+    },
+    {
+      "id": "chawan-bowl-and-turn",
+      "title": "Chawan Bowl and the Turn",
+      "summary": "A tea bowl in the guest's hands: its glaze, its warmth, the small quarter turn made before drinking, and the wiping of the rim.",
+      "ideas": [
+        {
+          "id": "raku-chawan-glaze-sheen",
+          "title": "Raku Chawan Glaze Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "texture"],
+          "controls": ["glaze-gloss", "crack-density"],
+          "cue": "A hand-shaped raku tea bowl holds a low, uneven glaze that reflects the room in soft smears. Fine crack lines run through the surface, and the gloss shifts gently as the bowl is tilted in the light."
+        },
+        {
+          "id": "chawan-quarter-turn-arc",
+          "title": "Chawan Quarter Turn Arc",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "trails"],
+          "controls": ["turn-angle", "arc-trail-fade"],
+          "cue": "The guest lifts the bowl in both hands and turns it a quarter turn, so its front face moves away from them. A pale arc trails behind the front rim and fades as the turn settles, leaving the bowl's back facing the guest."
+        },
+        {
+          "id": "warm-bowl-heat-shimmer-in-hands",
+          "title": "Warm Bowl Heat Shimmer in Hands",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["distortion", "lighting"],
+          "controls": ["heat-shimmer", "shimmer-speed"],
+          "cue": "The warmth of the tea rises off the bowl and bends the air just above the guest's fingers in a faint shimmer. The shimmer quickens when the bowl is lifted and slows when it rests on the palms."
+        },
+        {
+          "id": "chawan-rim-wipe-gleam",
+          "title": "Chawan Rim Wipe Gleam",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["trails", "color"],
+          "controls": ["wipe-width", "gleam-intensity"],
+          "cue": "After drinking, a folded paper is drawn once around the rim of the bowl and leaves a bright wet band on the glaze. The band dries from its edges inward and fades back to the bowl's own color within a few breaths."
+        },
+        {
+          "id": "inner-foam-line-drain",
+          "title": "Inner Foam Line Drain",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["fluids", "depth"],
+          "controls": ["line-height", "drain-speed"],
+          "cue": "A thin foam line clings to the inner wall of a bowl where the tea has been drunk down. It drains slowly toward the base in tiny steps, then reforms on the wall as the bowl is turned again."
+        },
+        {
+          "id": "chawan-crackle-light-under-glaze",
+          "title": "Chawan Crackle Light Under Glaze",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["texture", "refraction"],
+          "controls": ["crackle-depth", "light-angle"],
+          "cue": "Light from a screen falls through the thin glaze of an old tea bowl and shows the crackle network from beneath. The pattern glows softly and dims as the light angle changes, and each crack carries its own faint thread of light."
+        },
+        {
+          "id": "celadon-chawan-green-pulse",
+          "title": "Celadon Chawan Green Pulse",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "lighting"],
+          "controls": ["pulse-rate", "hue-range"],
+          "cue": "The jade-green glaze of a celadon bowl brightens and dims in a slow pulse, as if the light in the glaze were breathing. The pulse moves between two greens, from the pale rim toward the deeper base."
+        },
+        {
+          "id": "chawan-foot-ring-settling",
+          "title": "Chawan Foot Ring Settling",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "animation"],
+          "controls": ["settle-speed", "ring-glow"],
+          "cue": "The bowl is set down on its small foot ring, and a faint line of light traces the ring's circle on the mat. The line settles into the wood with a short, neat motion and then fades."
+        }
+      ]
+    },
+    {
+      "id": "tea-tools-on-the-mat",
+      "title": "Tea Tools on the Mat",
+      "summary": "The utensils laid out for the ceremony: the caddy, the scoop, the silk cloth, the water jar, the ladle and the waste bowl.",
+      "ideas": [
+        {
+          "id": "natsume-lacquer-caddy-gleam",
+          "title": "Natsume Lacquer Caddy Gleam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting"],
+          "controls": ["lacquer-sheen", "lid-angle"],
+          "cue": "A natsume tea caddy of dark lacquer holds a low, smooth gleam along its curved shoulders. As its lid is lifted and set aside, the gleam slides down the sides and settles on the mat beside it."
+        },
+        {
+          "id": "chashaku-scoop-powder-sweep",
+          "title": "Chashaku Scoop Powder Sweep",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["sweep-count", "powder-cloud"],
+          "cue": "A bamboo chashaku scoop draws a small heap of green powder from the caddy and sweeps the top level. A thin cloud lifts from the edge of the heap and drifts down onto the paper beneath."
+        },
+        {
+          "id": "fukusa-silk-fold-ripple",
+          "title": "Fukusa Silk Fold Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion"],
+          "controls": ["fold-count", "silk-sheen"],
+          "cue": "A square of fukusa silk is folded and turned in the fingers, and each fold sends a soft ripple across its sheen. The folds open flat again one by one until the cloth lies smooth on the palm."
+        },
+        {
+          "id": "mizusashi-jar-condensation-drip",
+          "title": "Mizusashi Jar Condensation Drip",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "fluids"],
+          "controls": ["drip-rate", "jar-cool"],
+          "cue": "Cool water in a mizusashi jar beads up on its outer surface and runs down in thin lines. Each bead gathers, grows heavy, and lets go with a slow drop onto the mat beneath."
+        },
+        {
+          "id": "hishaku-ladle-water-drip-arc",
+          "title": "Hishaku Ladle Water Drip Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "trails"],
+          "controls": ["drip-arc-height", "pour-rate"],
+          "cue": "A bamboo hishaku ladle lifts from the water jar and tips, sending a thin arc of water back into the jar. The arc hangs bright for a moment and breaks into drops that fall back into the surface."
+        },
+        {
+          "id": "kensui-waste-bowl-drain-swirl",
+          "title": "Kensui Waste Bowl Drain Swirl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids"],
+          "controls": ["swirl-speed", "drain-radius"],
+          "cue": "Rinse water poured into the kensui waste bowl forms a slow swirl that circles toward its center. The swirl tightens as the water drains, and the last thread of water spins down into the bowl's dark base."
+        },
+        {
+          "id": "chakin-linen-wring-drops",
+          "title": "Chakin Linen Wring Drops",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "ribbons"],
+          "controls": ["wring-force", "drop-count"],
+          "cue": "A folded linen chakin is wrung out over the waste bowl, and water runs in thin ribbons through its fibers. Each twist sends a few drops into the bowl and leaves the cloth slightly darker at the fold."
+        },
+        {
+          "id": "mizusashi-lid-dew-ring",
+          "title": "Mizusashi Lid Dew Ring",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "lighting"],
+          "controls": ["dew-ring-size", "lid-gleam"],
+          "cue": "A wooden lid lifts from a mizusashi jar and a fine ring of dew shows on its underside. The ring catches the light, spreads thinner toward the rim, and dries away as the lid is set back on its jar."
+        }
+      ]
+    },
+    {
+      "id": "roji-garden-path",
+      "title": "Roji Garden Path",
+      "summary": "The dew-wet garden path leading to the tea room: stepping stones, a stone basin, a bamboo spout, a low door and a garden lantern.",
+      "ideas": [
+        {
+          "id": "roji-stepping-stone-wet-sheen",
+          "title": "Roji Stepping Stone Wet Sheen",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "texture"],
+          "controls": ["wet-sheen", "moss-spread"],
+          "cue": "Flat stepping stones along the roji path hold a thin film of morning dew that reflects the grey sky. The sheen fades toward the edges of each stone, where moss shows dark green through the water."
+        },
+        {
+          "id": "tsukubai-basin-drip-rings",
+          "title": "Tsukubai Basin Drip Rings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "geometry"],
+          "controls": ["drip-interval", "ring-spread"],
+          "cue": "Water falls from a bamboo spout into a low stone tsukubai basin, one drop at a time. Each drop sends out a ring that widens across the still surface and then flattens back into the water's calm."
+        },
+        {
+          "id": "nijiriguchi-low-door-threshold-glow",
+          "title": "Nijiriguchi Low Door Threshold Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "lighting"],
+          "controls": ["door-width", "threshold-glow"],
+          "cue": "The small crawl-in door of the tea room is a low square of light at the end of the garden path. The light spreads over the threshold stone as the door slides open, and the edges of the opening fade in soft steps."
+        },
+        {
+          "id": "roji-lantern-path-firefly-glow",
+          "title": "Roji Lantern Path Firefly Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["lantern-count", "firefly-drift"],
+          "cue": "Small stone lanterns line the garden path and each one holds a warm, drifting glow of its own. Pale motes rise from the lanterns in slow curls and fade before they reach the pine branches above the path."
+        },
+        {
+          "id": "bamboo-gate-shadow-sweep",
+          "title": "Bamboo Gate Shadow Sweep",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "masking"],
+          "controls": ["gate-slat-gap", "sweep-speed"],
+          "cue": "A bamboo gate at the edge of the roji throws the striped shadows of its slats across the stones. The shadows slide slowly along the path as the sun moves, narrowing and widening at each gap between the slats."
+        },
+        {
+          "id": "shishi-odoshi-bamboo-tip-clack",
+          "title": "Shishi Odoshi Bamboo Tip Clack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["animation", "audio"],
+          "controls": ["tip-swing", "clack-loudness"],
+          "cue": "A bamboo spout fills slowly with water until it tips past its balance and empties with a hollow knock. The spout swings back, rests on its stone, and begins to fill again, and each tip sends a faint ripple across the basin."
+        },
+        {
+          "id": "maple-leaf-falls-into-basin",
+          "title": "Maple Leaf Falls Into Basin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fluids"],
+          "controls": ["fall-speed", "leaf-tint"],
+          "cue": "A single red-brown maple leaf drops from the branch above the basin and turns slowly on its way down. It lands on the water and floats in a widening ring of ripples, then drifts toward the spout."
+        },
+        {
+          "id": "roji-dawn-mist-between-pines",
+          "title": "Roji Dawn Mist Between Pines",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "scattering"],
+          "controls": ["mist-depth", "pine-gap"],
+          "cue": "Morning mist sits in the gaps between the garden pines and softens the outline of the path. The mist thins where the sun reaches it and thickens again in the hollows, drifting slowly across the stones."
+        }
+      ]
+    },
+    {
+      "id": "tokonoma-alcove-and-flowers",
+      "title": "Tokonoma Alcove and Flowers",
+      "summary": "The raised alcove of the tea room: a hanging scroll, a single flower in a vase, the slant of light on the wall and the dew on a wabi vase.",
+      "ideas": [
+        {
+          "id": "kakejiku-scroll-unfurl-ink-spread",
+          "title": "Kakejiku Scroll Unfurl Ink Spread",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["motion", "masking"],
+          "controls": ["unroll-speed", "ink-spread"],
+          "cue": "A hanging scroll is lowered from its roller and unfurls down the alcove wall. The ink of its painting looks faint in the alcove shadow at first, then sharpens as the scroll settles flat against the wall."
+        },
+        {
+          "id": "chabana-single-flower-bloom-hold",
+          "title": "Chabana Single Flower Bloom Hold",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "color"],
+          "controls": ["bloom-stage", "petal-glow"],
+          "cue": "A single flower in a bamboo vase opens slowly, its petals loosening one by one. It holds at its fullest bloom, its color warm against the dark alcove, and the glow stays steady for a long, quiet interval."
+        },
+        {
+          "id": "tokonoma-alcove-light-slant",
+          "title": "Tokonoma Alcove Light Slant",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["slant-angle", "wall-warmth"],
+          "cue": "Light from the side window slants across the raised alcove and lays a pale bar on the wall behind the scroll. The bar's edge is soft at its lower end and sharpens as the light strengthens over the mat."
+        },
+        {
+          "id": "chabana-stem-arc-wall-shadow",
+          "title": "Chabana Stem Arc Wall Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "geometry"],
+          "controls": ["stem-curve", "shadow-softness"],
+          "cue": "The curved stem of a flower in the alcove throws a long shadow up the wall beside the scroll. The shadow's line bends with the stem and softens toward its tip, while the flower itself stays motionless in the vase."
+        },
+        {
+          "id": "camellia-petal-drop-onto-mat",
+          "title": "Camellia Petal Drop Onto Mat",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "animation"],
+          "controls": ["drop-count", "petal-spin"],
+          "cue": "A white camellia flower lets go of one petal, and the petal spins slowly on its way down to the mat. It lands face-up on the woven straw, and the flower's center shows a faint yellow for a moment."
+        },
+        {
+          "id": "kakejiku-brushstroke-wet-ink",
+          "title": "Kakejiku Brushstroke Wet Ink",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "animation"],
+          "controls": ["ink-wetness", "stroke-length"],
+          "cue": "A brush draws one long stroke down the paper of a scroll, and the ink lies dark and wet on the surface. As the stroke dries, its edges lighten and its center settles into a matte, even black."
+        },
+        {
+          "id": "furin-glass-chime-alcove-drift",
+          "title": "Furin Glass Chime Alcove Drift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "ribbons"],
+          "controls": ["chime-pitch", "paper-strip-sway"],
+          "cue": "A small glass wind bell hangs at the edge of the alcove and rings with a clear, thin note when the air moves. Its paper strip swings out on a loose ribbon of motion, and the note fades before the strip swings back."
+        },
+        {
+          "id": "wabi-vase-dew-shimmer",
+          "title": "Wabi Vase Dew Shimmer",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting"],
+          "controls": ["dew-count", "shimmer-speed"],
+          "cue": "Beads of morning dew cling to the rough glaze of a wabi vase and bend the light behind them into small shimmering lenses. The beads slowly gather and shift along the glaze and shine again at each turn of the vase."
+        }
+      ]
+    },
+    {
+      "id": "charcoal-hearth-and-quiet-close",
+      "title": "Charcoal Hearth and the Quiet Close",
+      "summary": "The charcoal fire tended in the sunken hearth, and the slow ending of a gathering as guests leave and the room is put back in order.",
+      "ideas": [
+        {
+          "id": "sumi-charcoal-glow-ash-fade",
+          "title": "Sumi Charcoal Glow Ash Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "noise"],
+          "controls": ["glow-pulse", "ash-spread"],
+          "cue": "A piece of sumi charcoal glows a deep orange at its core, and a thin grey ash crusts its surface. The glow pulses slowly as air moves through the hearth, and the ash spreads outward in a fine skin until the core darkens."
+        },
+        {
+          "id": "ro-hearth-ash-smoothing-arc",
+          "title": "Ro Hearth Ash Smoothing Arc",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "texture"],
+          "controls": ["smooth-speed", "ash-depth"],
+          "cue": "A flat metal tool is drawn in a slow arc across the ash of the sunken hearth. Behind it the ash lies smooth and pale, with fine lines left by the tool's edge."
+        },
+        {
+          "id": "kettle-charcoal-crackle-spark-pop",
+          "title": "Kettle Charcoal Crackle Spark Pop",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "audio"],
+          "controls": ["spark-rate", "crackle-loudness"],
+          "cue": "A fresh piece of charcoal is laid on the hearth and cracks, sending up a small burst of bright sparks. The sparks rise a short way, cool to red, and die out, and the crackle repeats more quietly as the charcoal takes hold."
+        },
+        {
+          "id": "guest-departure-lantern-fade-path",
+          "title": "Guest Departure Lantern Fade Path",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "fields"],
+          "controls": ["lantern-fade", "path-length"],
+          "cue": "As the guests rise and walk back along the garden path, the lanterns they pass dim one after another behind them. The pool of light moves with the guests and fades at the gate, leaving the path dark until the next gathering."
+        },
+        {
+          "id": "tea-room-rinse-droplet-trail",
+          "title": "Tea Room Rinse Droplet Trail",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["trails", "fluids"],
+          "controls": ["droplet-count", "tail-length"],
+          "cue": "Water from a final rinse runs off the edge of a bamboo utensil in a single line of droplets. Each droplet trails a short bright tail and lands on the mat, and the line ends as the last drop slides off the tip."
+        },
+        {
+          "id": "final-bowl-stillness-ember-dissolve",
+          "title": "Final Bowl Stillness Ember Dissolve",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "compositing"],
+          "controls": ["dissolve-time", "ember-count"],
+          "cue": "When the last bowl has been set aside, the warm colors of the room drift slowly toward grey. A few faint embers float above the hearth and dissolve one by one, until only the cool light from the paper screens is left."
+        },
+        {
+          "id": "tatami-broom-sweep-grain-trail",
+          "title": "Tatami Broom Sweep Grain Trail",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "particles"],
+          "controls": ["sweep-arc", "grain-count"],
+          "cue": "A soft broom crosses the tatami in one long sweep and lifts a few grains of dust into the light. The grains trail behind the broom in fading streaks and settle in a neat line along the mat's border."
+        },
+        {
+          "id": "tea-room-incense-smoke-settle",
+          "title": "Tea Room Incense Smoke Settle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["smoke-thickness", "settle-rate"],
+          "cue": "Incense smoke from a small burner in the tea room rises in a thin, straight thread and then spreads into a broad low haze. The haze drifts toward the open screen and settles slowly along the mats, lit gold where the sun reaches it."
+        }
+      ]
+    }
+  ]
+}

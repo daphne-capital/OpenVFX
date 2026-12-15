@@ -1,0 +1,703 @@
+{
+  "id": "glass-bead-curtain-sway",
+  "title": "Glass Bead Curtain Sway",
+  "summary": "Strings of glass beads in a doorway that click, catch the light and swing with every draft, from quiet rooms to market stalls and sudden shakes.",
+  "families": [
+    {
+      "id": "doorway-strands",
+      "title": "Doorway Strands",
+      "summary": "Long glass strands hanging across an open doorway, moving with every draft that passes through.",
+      "ideas": [
+        {
+          "id": "glass-bead-doorway-sway",
+          "title": "Glass Bead Doorway Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "refraction", "shadows"],
+          "controls": ["sway-amplitude", "strand-count", "draft-speed"],
+          "cue": "A narrow doorway hung with long glass bead strands swings slowly when a draft comes through the house. Each strand lags a little behind its neighbour, so the whole curtain ripples outward like a soft wave."
+        },
+        {
+          "id": "bead-strand-lag-wave",
+          "title": "Bead Strand Lag Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "ribbons", "depth"],
+          "controls": ["lag-delay", "strand-length", "wave-speed"],
+          "cue": "A single touch sets one glass bead strand swinging, and the motion passes along the row of strands like a slow chain reaction. Each strand settles a fraction later than the one before, until the last one hangs still at the edge of the frame."
+        },
+        {
+          "id": "bead-curtain-threshold-parting",
+          "title": "Bead Curtain Threshold Parting",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["displacement", "masking", "motion"],
+          "controls": ["parting-width", "strand-gap", "parting-speed"],
+          "cue": "A person pushes through the middle of a bead curtain, and the strands part into a narrow vertical gap that follows the body. Once the doorway is clear, the gap closes and the strands swing back into a steady hang."
+        },
+        {
+          "id": "amber-bead-door-hang-settle",
+          "title": "Amber Bead Door Hang Settle",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows", "color"],
+          "controls": ["settle-time", "amber-tint", "shadow-depth"],
+          "cue": "Amber-coloured glass beads on a doorway fall still after a long swing, and their light drops from warm gold to pale ochre. Their shadows stretch across the threshold and shrink back as the strands come to rest."
+        },
+        {
+          "id": "ironwork-arch-bead-fringe",
+          "title": "Ironwork Arch Bead Fringe",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "motion", "refraction"],
+          "controls": ["fringe-length", "bead-density", "arch-curve"],
+          "cue": "A fringe of glass beads hangs from the curve of an iron arch and stirs whenever someone walks past. The beads catch the light along the curve, and the fringe rises and falls in a slow, even rhythm."
+        },
+        {
+          "id": "hallway-bead-curtain-stack",
+          "title": "Hallway Bead Curtain Stack",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["instancing", "motion", "depth"],
+          "controls": ["stack-count", "spacing-gap", "trigger-force"],
+          "cue": "Several bead curtains stacked down a long hallway each respond when someone walks through the first. The motion travels down the corridor, and each curtain swings a little more gently than the one before."
+        },
+        {
+          "id": "cellar-door-bead-veil",
+          "title": "Cellar Door Bead Veil",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["veil-density", "dust-drift", "sway-rate"],
+          "cue": "A thin veil of glass beads hangs across a cellar door, and dust drifts through the gaps between the strands. The beads glint each time a little dust catches on them, then drift back into a loose, still line."
+        },
+        {
+          "id": "window-to-doorway-bead-spill",
+          "title": "Window to Doorway Bead Spill",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting", "compositing"],
+          "controls": ["spill-length", "bead-speed", "glow-fade"],
+          "cue": "A string of glass beads pours from an open window and slides down a glowing doorway frame to the floor. Each bead leaves a short bright trail that fades before it lands in a small scatter."
+        }
+      ]
+    },
+    {
+      "id": "light-through-beads",
+      "title": "Light Through Beads",
+      "summary": "Sunlight and lamplight break into colours and moving spots as it passes through hanging glass beads.",
+      "ideas": [
+        {
+          "id": "sunspot-bead-caustics",
+          "title": "Sunspot Bead Caustics",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "lighting", "color"],
+          "controls": ["caustic-spots", "bead-tint", "spot-drift"],
+          "cue": "Afternoon sun falls through a glass bead curtain and throws bright caustic spots onto the wall behind it. The spots slide slowly across the plaster as the beads sway, shifting colour from white to pale amber."
+        },
+        {
+          "id": "rainbow-bead-spectrum-fan",
+          "title": "Rainbow Bead Spectrum Fan",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["refraction", "color", "scattering"],
+          "controls": ["spectrum-spread", "bead-facets", "fan-angle"],
+          "cue": "White light entering a curtain of faceted glass beads splits into a fan of small rainbows on the floor. The fan widens as the beads spread apart and narrows again when they hang together."
+        },
+        {
+          "id": "lamp-glow-bead-halo",
+          "title": "Lamp Glow Bead Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "scattering", "depth"],
+          "controls": ["halo-radius", "lamp-intensity", "bead-shimmer"],
+          "cue": "A hanging lamp behind a bead curtain gives off a soft halo of coloured light that spreads through each glass bead. The halo breathes in and out slowly, and the bead edges flash brighter whenever a strand moves."
+        },
+        {
+          "id": "prism-bead-sparkle-rain",
+          "title": "Prism Bead Sparkle Rain",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "color"],
+          "controls": ["sparkle-rate", "hue-shift", "sparkle-size"],
+          "cue": "Tiny sparkles drop from a curtain of prism beads and float down over the screen like slow glitter. Each sparkle takes on a different hue from the bead it leaves, then fades out near the floor."
+        },
+        {
+          "id": "stained-bead-wall-projection",
+          "title": "Stained Bead Wall Projection",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "compositing"],
+          "controls": ["projection-tint", "pattern-scale", "wall-fade"],
+          "cue": "Coloured light from a bead curtain projects a soft mosaic pattern across a whitewashed wall. The pattern rocks gently with each sway and grows faint as the curtain comes to rest."
+        },
+        {
+          "id": "bead-glint-on-hand",
+          "title": "Bead Glint on Hand",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "reflection", "sprites"],
+          "controls": ["glint-size", "glint-count", "hand-reach"],
+          "cue": "A hand reaching through a bead curtain picks up quick white glints from each glass bead it brushes. The glints follow the fingers and disappear one by one as the hand pulls clear of the strands."
+        },
+        {
+          "id": "dusk-bead-lamp-bloom",
+          "title": "Dusk Bead Lamp Bloom",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "depth", "time"],
+          "controls": ["bloom-rate", "dusk-level", "lamp-warmth"],
+          "cue": "As dusk falls, the glass beads by the door pick up the warm light from a lamp inside and glow like small lanterns. The glow builds from a single point to fill the whole curtain, then settles into a steady warm haze."
+        },
+        {
+          "id": "clear-bead-shadow-lattice",
+          "title": "Clear Bead Shadow Lattice",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "refraction", "geometry"],
+          "controls": ["lattice-density", "shadow-softness", "bead-clarity"],
+          "cue": "Clear glass beads cast a lattice of small dark spots and light rings across a floor. As the curtain sways, the lattice wobbles and reforms, and the shadows of the beads blur at their edges."
+        }
+      ]
+    },
+    {
+      "id": "clicking-strands",
+      "title": "Clicking Strands",
+      "summary": "The soft clatter of glass beads knocking together as strands swing, collide and settle.",
+      "ideas": [
+        {
+          "id": "bead-clack-collision-ring",
+          "title": "Bead Clack Collision Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "audio", "displacement"],
+          "controls": ["clack-volume", "collision-force", "ring-decay"],
+          "cue": "When two glass beads knock together on a curtain, a tiny ring of light flashes at the point of contact. The clack sounds, and the ring fades in a fraction of a second."
+        },
+        {
+          "id": "bead-strand-click-cascade",
+          "title": "Bead Strand Click Cascade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "motion", "time"],
+          "controls": ["click-rate", "cascade-speed", "click-pitch"],
+          "cue": "A quick pull sets a whole strand of glass beads clicking in a rapid cascade from top to bottom. Each click is a little higher in pitch than the last, and the rattle dies away as the strand slows."
+        },
+        {
+          "id": "glass-bead-tinkle-cloud",
+          "title": "Glass Bead Tinkle Cloud",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "particles", "fields"],
+          "controls": ["tinkle-density", "pitch-spread", "cloud-drift"],
+          "cue": "A cloud of small glowing motes hovers near a curtain, and each mote gives a faint bell-like tinkle when a bead brushes it. The motes drift slowly outward and fade out as the sound fades."
+        },
+        {
+          "id": "bead-curtain-hush-mute",
+          "title": "Bead Curtain Hush Mute",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["audio", "motion", "masking"],
+          "controls": ["hush-depth", "mute-time", "damping"],
+          "cue": "A hand presses against a hanging bead curtain and the clicking hushes almost at once. The strands gather together into a still mass, and a faint ripple runs up each one as the hand lifts away."
+        },
+        {
+          "id": "glass-bead-clatter-run",
+          "title": "Glass Bead Clatter Run",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "motion", "instancing"],
+          "controls": ["clatter-rate", "bead-count", "run-length"],
+          "cue": "A row of glass beads along a door fringe clatters in a long run as a gust rolls over them. The clatter continues in a steady rhythm for several seconds before the gust passes and the beads tick out one by one."
+        },
+        {
+          "id": "strand-slap-bounce-echo",
+          "title": "Strand Slap Bounce Echo",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "trails"],
+          "controls": ["echo-count", "slap-force", "echo-fade"],
+          "cue": "A strand that swings into the wall slaps back and sends a short echo of clicks running down its length. Each echo is quieter than the one before, and the trail of motion fades along the strand."
+        },
+        {
+          "id": "bead-chime-pendulum-trail",
+          "title": "Bead Chime Pendulum Trail",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["trails", "audio", "motion"],
+          "controls": ["trail-length", "chime-tone", "pendulum-period"],
+          "cue": "A single heavy bead at the end of a hanging chain swings back and forth, leaving a faint arc of light behind it. Each pass across the centre gives a soft chime, and the arc fades in step with the sound."
+        },
+        {
+          "id": "bead-tap-foley-ring",
+          "title": "Bead Tap Foley Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "depth", "geometry"],
+          "controls": ["tap-count", "ring-diameter", "ring-hold"],
+          "cue": "A tap with a fingernail on one glass bead sends a thin ring of pale light outward across the curtain. The ring grows to the width of the doorway and dissolves, and the tap sound rings out with it."
+        }
+      ]
+    },
+    {
+      "id": "draft-and-weather",
+      "title": "Draft and Weather",
+      "summary": "Breezes, rain and storm air moving through open doorways and the bead strands hung there.",
+      "ideas": [
+        {
+          "id": "open-window-draft-surge",
+          "title": "Open Window Draft Surge",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "fields", "noise"],
+          "controls": ["gust-strength", "gust-period", "turbulence"],
+          "cue": "A cross-breeze through a propped-open window sends a surge rolling through the bead curtain in the doorway. The strands bow outward on each gust and drift back as the air slackens between them."
+        },
+        {
+          "id": "rain-gust-bead-curtain",
+          "title": "Rain Gust Bead Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "fields"],
+          "controls": ["rain-rate", "gust-force", "drip-speed"],
+          "cue": "Rain blows in under a porch roof and strikes the outer strands of a bead curtain, sending water beads sliding down the glass. The strands tremble inward with each squall, and drops race down toward the threshold."
+        },
+        {
+          "id": "thunder-clap-bead-shiver",
+          "title": "Thunder Clap Bead Shiver",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "audio", "lighting"],
+          "controls": ["shiver-strength", "clap-distance", "flash-intensity"],
+          "cue": "A distant thunderclap rolls through the house and makes the bead curtain shiver from top to bottom. A pale flash lights every bead at once, then the strands settle back into their hanging line."
+        },
+        {
+          "id": "fog-hall-bead-drift",
+          "title": "Fog Hall Bead Drift",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "scattering", "depth"],
+          "controls": ["fog-density", "drift-speed", "bead-haze"],
+          "cue": "Damp sea fog creeps in through a half-open doorway and wraps around a bead curtain. The glass beads blur into soft haze, and the fog moves through the strands in slow, thick swirls."
+        },
+        {
+          "id": "snow-draft-bead-flurry",
+          "title": "Snow Draft Bead Flurry",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion", "refraction"],
+          "controls": ["flake-count", "flurry-wind", "bead-glint"],
+          "cue": "Snowflakes blow through a doorway and catch on the glass beads, glinting as they tumble past. The flurry thins out as the draft drops, leaving only a few flakes trembling on the lowest strands."
+        },
+        {
+          "id": "heat-shimmer-bead-door",
+          "title": "Heat Shimmer Bead Door",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "refraction", "time"],
+          "controls": ["shimmer-strength", "heat-rise", "shimmer-period"],
+          "cue": "Hot air rising from a stove bends the view through a glass bead curtain and makes the beads wobble in place. The wobble strengthens near the floor and fades toward the top of the doorway."
+        },
+        {
+          "id": "monsoon-bead-sheet-flood",
+          "title": "Monsoon Bead Sheet Flood",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "distortion", "particles"],
+          "controls": ["sheet-depth", "flood-speed", "bead-wash"],
+          "cue": "A heavy monsoon rain runs in thin sheets over a bead curtain, so every strand is washed and bent under moving water. The sheets join into streams along the glass and spill onto the tiled floor."
+        },
+        {
+          "id": "dust-storm-bead-screen",
+          "title": "Dust Storm Bead Screen",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "masking"],
+          "controls": ["dust-density", "storm-colour", "screen-coverage"],
+          "cue": "A warm dust storm blows across a courtyard and fills the doorway behind the bead curtain with ochre haze. The beads show only as faint sparkles through the cloud until the wind drops and the haze clears."
+        }
+      ]
+    },
+    {
+      "id": "bead-stringing-workshop",
+      "title": "Bead Stringing Workshop",
+      "summary": "Hands, thread and tools in a workshop where glass beads are strung into new curtains.",
+      "ideas": [
+        {
+          "id": "thread-needle-bead-string",
+          "title": "Thread Needle Bead String",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "trails", "motion"],
+          "controls": ["thread-speed", "needle-arc", "bead-pace"],
+          "cue": "A needle pulls thread through a glass bead and draws a bright thread line behind it as the bead slides down. Each bead locks into place with a small ripple along the string, then the needle repeats the stitch."
+        },
+        {
+          "id": "bead-spool-unwind-gleam",
+          "title": "Bead Spool Unwind Gleam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "reflection", "trails"],
+          "controls": ["spool-speed", "gleam-count", "unwind-length"],
+          "cue": "A spool of glass beads unwinds slowly across a workbench and the beads shine one after another along the strand. The gleam moves in the direction of the thread and fades as the spool empties."
+        },
+        {
+          "id": "bead-curtain-frame-weaving",
+          "title": "Bead Curtain Frame Weaving",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "animation", "instancing"],
+          "controls": ["frame-width", "row-count", "weave-speed"],
+          "cue": "Rows of glass beads fill in across a wooden frame, each row locking in place with a short slide and click. The frame grows from the bottom edge upward until the curtain is full and hangs straight."
+        },
+        {
+          "id": "kiln-bead-annealing-glow",
+          "title": "Kiln Bead Annealing Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["glow-heat", "cool-rate", "bead-tint"],
+          "cue": "Freshly made glass beads glow orange in a small kiln and cool slowly on a tray. Their colour fades from bright orange to clear amber, and the faint glow lingers longest in the centre of each bead."
+        },
+        {
+          "id": "bead-sorting-tray-sparkle",
+          "title": "Bead Sorting Tray Sparkle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "color", "data"],
+          "controls": ["sort-speed", "colour-groups", "sparkle-count"],
+          "cue": "Loose glass beads sort into colour groups on a wide tray and each group catches a small sparkle as it settles. The sparkles move from group to group as the sorter works, then rest in neat rows."
+        },
+        {
+          "id": "knot-tie-bead-anchor",
+          "title": "Knot Tie Bead Anchor",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "shadows", "depth"],
+          "controls": ["knot-tightness", "anchor-size", "cord-tension"],
+          "cue": "A knot is pulled tight at the top of a bead curtain and the cord tightens with a faint shadow along its length. The beads at the knot shift once and then rest against the cord, holding the strands in place."
+        },
+        {
+          "id": "loom-bead-tension-check",
+          "title": "Loom Bead Tension Check",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "ribbons", "data"],
+          "controls": ["tension-level", "check-speed", "strand-tint"],
+          "cue": "A tension gauge on a bead-stringing frame lights each strand a warmer or cooler colour depending on how tight it is. A worker tugs a strand, and its colour shifts as the tension settles."
+        },
+        {
+          "id": "bead-glue-drop-seal",
+          "title": "Bead Glue Drop Seal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "reflection", "compositing"],
+          "controls": ["drop-size", "seal-spread", "glue-gloss"],
+          "cue": "A drop of clear glue falls onto a bead and spreads into a thin glossy skin over its surface. The glow of the drop slowly dries to a matte shine as the bead is set in place."
+        }
+      ]
+    },
+    {
+      "id": "quiet-room-moods",
+      "title": "Quiet Room Moods",
+      "summary": "Still, lamp-lit rooms where a bead curtain hangs quietly and dust and shadow do the moving.",
+      "ideas": [
+        {
+          "id": "evening-bead-stillness",
+          "title": "Evening Bead Stillness",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "time"],
+          "controls": ["light-fade", "stillness-hold", "shadow-length"],
+          "cue": "On a still evening a bead curtain hangs motionless while the lamplight in the room slowly lowers. Its shadow stretches across the wall and softens as the light dims, and the beads barely move at all."
+        },
+        {
+          "id": "morning-bead-sunrise-wash",
+          "title": "Morning Bead Sunrise Wash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "refraction"],
+          "controls": ["wash-warmth", "sunrise-speed", "bead-sheen"],
+          "cue": "Pale morning light creeps across a bead curtain and turns each glass bead from grey to a clear pearly sheen. The wash of colour spreads down the strands as the sun climbs higher."
+        },
+        {
+          "id": "glass-bead-mote-shaft",
+          "title": "Glass Bead Mote Shaft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "mote-drift", "light-beam"],
+          "cue": "Dust motes drift through a shaft of light that falls past a bead curtain, and they catch on the beads as they pass. The motes circle slowly in the beam and vanish when the light fades."
+        },
+        {
+          "id": "candle-bead-flicker-room",
+          "title": "Candle Bead Flicker Room",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "noise"],
+          "controls": ["flame-jitter", "candle-count", "shadow-sway"],
+          "cue": "A candle set beside a bead curtain flickers and makes the beads glow and dim in a soft uneven rhythm. Their shadows dance across the doorway in step with each flicker of the flame."
+        },
+        {
+          "id": "sleeping-cat-bead-curtain",
+          "title": "Sleeping Cat Bead Curtain",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "depth", "time"],
+          "controls": ["cat-weight", "rest-time", "bead-settle"],
+          "cue": "A sleeping cat curled at the foot of a bead curtain stirs and lifts a paw, and the strands nearby sway in response. Once the cat settles again, the curtain slowly comes to rest."
+        },
+        {
+          "id": "page-turn-bead-whisper",
+          "title": "Page Turn Bead Whisper",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "motion", "lighting"],
+          "controls": ["page-speed", "whisper-level", "bead-tilt"],
+          "cue": "A book page turns on a table beside a bead curtain and the faint breeze from it sends the beads trembling softly. The soft tinkle of the strands drifts under the room's quiet and then fades."
+        },
+        {
+          "id": "rain-window-bead-reflection",
+          "title": "Rain Window Bead Reflection",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "reflection", "lighting"],
+          "controls": ["drop-count", "reflection-strength", "echo-glow"],
+          "cue": "Rain runs down a window beside a bead curtain and the drops reflect in each glass bead like tiny moving lights. The reflections slide down the strands as the drops run, and the room stays calm."
+        },
+        {
+          "id": "wallpaper-bead-shadow-pattern",
+          "title": "Wallpaper Bead Shadow Pattern",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "texture", "geometry"],
+          "controls": ["pattern-scale", "shadow-depth", "drift-rate"],
+          "cue": "The shadows of a bead curtain fall across patterned wallpaper, forming repeating diamonds of light and dark. The shadows drift slowly as the curtain moves, and the pattern redraws itself around each strand."
+        }
+      ]
+    },
+    {
+      "id": "market-stall-doorways",
+      "title": "Market Stall Doorways",
+      "summary": "Bead curtains hung at shop and stall entrances, catching the crowds, sun and cooking smoke around them.",
+      "ideas": [
+        {
+          "id": "stall-entrance-bead-rush",
+          "title": "Stall Entrance Bead Rush",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["crowd-push", "bead-spread", "dust-kick"],
+          "cue": "A shopper hurries through a market stall's bead curtain and the strands fly apart in a bright scatter. Dust kicks up from the floor, and the beads swing back together behind the shopper."
+        },
+        {
+          "id": "market-bead-entrance-glints",
+          "title": "Market Bead Entrance Glints",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "sprites"],
+          "controls": ["glint-rate", "stall-glow", "crowd-noise"],
+          "cue": "Stall lights shine through the bead curtain at a market entrance and send small glints onto the passing crowd. The glints twinkle in time with the footsteps and fade when the shopper moves on."
+        },
+        {
+          "id": "spice-smoke-bead-curtain",
+          "title": "Spice Smoke Bead Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "scattering", "fields"],
+          "controls": ["smoke-density", "spice-warmth", "drift-speed"],
+          "cue": "Smoke from a spice stall drifts through the open front of a shop and wraps a glass bead curtain in warm haze. The smoke bends the light around each bead and thins out as it rises toward the awning."
+        },
+        {
+          "id": "shop-sign-bead-glow",
+          "title": "Shop Sign Bead Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["typography", "lighting", "depth"],
+          "controls": ["sign-brightness", "glow-spread", "flicker-rate"],
+          "cue": "A painted shop sign hangs above a bead curtain and throws a soft coloured glow onto the strands below. The glow pulses faintly as the sign flickers, then holds steady when the lights settle."
+        },
+        {
+          "id": "crowd-passing-bead-wave",
+          "title": "Crowd Passing Bead Wave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "instancing", "time"],
+          "controls": ["crowd-density", "wave-speed", "sway-depth"],
+          "cue": "A busy crowd moving past a stall front sets the bead curtain swaying in a wave of small pushes. The wave runs along the doorway and fades out at the edges as the people thin out."
+        },
+        {
+          "id": "vendor-hand-bead-parting",
+          "title": "Vendor Hand Bead Parting",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["displacement", "masking", "animation"],
+          "controls": ["hand-speed", "parting-gap", "rest-delay"],
+          "cue": "A vendor's hand parts a bead curtain to reach a shelf inside a stall and the strands fall back behind the arm. Once the hand is clear, the curtain closes with a soft clatter and the beads settle."
+        },
+        {
+          "id": "awning-shade-bead-dapple",
+          "title": "Awning Shade Bead Dapple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "masking"],
+          "controls": ["dapple-size", "awning-angle", "sun-drift"],
+          "cue": "Sunlight falls under a striped awning and casts a dapple of shadow across a bead curtain. The shadows creep across the strands as the sun moves, and the beads flash bright where the light breaks through."
+        },
+        {
+          "id": "night-market-bead-lanterns",
+          "title": "Night Market Bead Lanterns",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "compositing"],
+          "controls": ["lantern-count", "bead-hue", "glow-breathe"],
+          "cue": "At night, hanging lanterns along a market lane shine through a row of bead curtains and turn each strand into a line of glowing jewels. The glow breathes softly as the lanterns sway in the evening breeze."
+        }
+      ]
+    },
+    {
+      "id": "sudden-shakes",
+      "title": "Sudden Shakes",
+      "summary": "Abrupt, dramatic moments where a bead curtain is slammed, shaken or knocked apart.",
+      "ideas": [
+        {
+          "id": "door-slam-bead-shockwave",
+          "title": "Door Slam Bead Shockwave",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "motion", "audio"],
+          "controls": ["shock-strength", "slam-force", "ring-decay"],
+          "cue": "A door slams shut beside a bead curtain and a shockwave runs through every strand at once. The beads leap outward and then fall back in a series of shrinking swings."
+        },
+        {
+          "id": "earthquake-bead-rattle-hall",
+          "title": "Earthquake Bead Rattle Hall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["displacement", "motion", "noise"],
+          "controls": ["quake-strength", "rattle-rate", "settle-time"],
+          "cue": "A tremor rolls under an old house and sets the bead curtain in the hall rattling from top to bottom. The strands bang against one another while the shaking lasts and slowly slacken once the ground is still."
+        },
+        {
+          "id": "cat-dash-bead-burst",
+          "title": "Cat Dash Bead Burst",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "displacement"],
+          "controls": ["burst-count", "dash-speed", "scatter-radius"],
+          "cue": "A cat dashes straight through a bead curtain and the strands burst outward in a loud sudden scatter. Glass beads fly across the floor in a bright spray, and the curtain hangs half-empty for a moment."
+        },
+        {
+          "id": "bead-curtain-snap-break",
+          "title": "Bead Curtain Snap Break",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "audio"],
+          "controls": ["snap-count", "shard-spread", "break-delay"],
+          "cue": "A cord holding a bead curtain snaps, and the strands drop in a rush while the beads scatter across the tiles. A sharp clink of breaking glass is followed by a soft tinkle as the last beads roll to a stop."
+        },
+        {
+          "id": "wind-slam-bead-chaos",
+          "title": "Wind Slam Bead Chaos",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["motion", "noise", "audio"],
+          "controls": ["chaos-level", "gust-force", "calm-return"],
+          "cue": "A wind gust blows a shutter open and the bead curtain whips wildly in every direction at once. The strands tangle and untangle in a tumbling mess, then drift back into a line as the gust passes."
+        },
+        {
+          "id": "bead-curtain-tangle-knot",
+          "title": "Bead Curtain Tangle Knot",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "geometry", "depth"],
+          "controls": ["tangle-density", "untangle-speed", "knot-count"],
+          "cue": "A bead curtain twists into a tangle when its strands are shaken hard, with knots forming along the cords. Someone pulls the strands apart and the knots loosen, leaving each strand hanging straight again."
+        },
+        {
+          "id": "sudden-blackout-bead-flash",
+          "title": "Sudden Blackout Bead Flash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "time", "post"],
+          "controls": ["blackout-depth", "flash-strength", "flicker-count"],
+          "cue": "The power fails and the lights go out, and the bead curtain is lit for one white instant by a lightning-bright flash. The beads glow in the flash and then vanish into dark, leaving only a faint ring of afterglow."
+        },
+        {
+          "id": "dropped-bead-jar-spill",
+          "title": "Dropped Bead Jar Spill",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "fields", "audio"],
+          "controls": ["spill-count", "roll-distance", "rattle-volume"],
+          "cue": "A jar of loose glass beads is knocked off a shelf beside a bead curtain and spills across the floor in a fast rattle. The beads roll under furniture and through the doorway, then stop one by one."
+        }
+      ]
+    }
+  ]
+}

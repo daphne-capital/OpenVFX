@@ -1,0 +1,703 @@
+{
+  "id": "crowd-beach-ball-bounce",
+  "title": "Crowd Beach Ball Bounce",
+  "summary": "A huge inflatable ball rolled and bounced across raised hands in a night crowd, with its colour panels, the stadium lights, the bounce arcs and the morning after shown as game effects.",
+  "families": [
+    {
+      "id": "launch-over-raised-hands",
+      "title": "Launch Over Raised Hands",
+      "summary": "The ball is lifted from the front rows and passed across a field of raised palms, fists and fingertips.",
+      "ideas": [
+        {
+          "id": "equator-stripe-rolls-over-hands",
+          "title": "Equator Stripe Rolls Over Hands",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["meshes", "motion", "shadows"],
+          "controls": ["roll-speed", "ball-radius", "hand-gap"],
+          "cue": "A large striped inflatable ball is lifted from the front rows and rolls out over a field of raised hands. Each hand it touches gives a small upward push, and the ball carries its shadow across the crowd until it drops out of sight."
+        },
+        {
+          "id": "palm-shelf-toss-burst",
+          "title": "Palm Shelf Toss Burst",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["launch-force", "palm-count"],
+          "cue": "A ball lands on a shelf of open palms and is tossed up in one sharp movement. Pale specks lift off the palms and fall back in a short ring around the ball as it climbs."
+        },
+        {
+          "id": "knuckle-tap-ripple-ring",
+          "title": "Knuckle Tap Ripple Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "fields"],
+          "controls": ["ripple-width", "tap-strength"],
+          "cue": "Where the ball touches a closed fist the air above the crowd bends and a ring of heat shimmer runs outward. The ring fades as it spreads across the next few rows of arms."
+        },
+        {
+          "id": "crowd-hand-lift-ribbon-strings",
+          "title": "Crowd Hand Lift Ribbon Strings",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "trails"],
+          "controls": ["ribbon-count", "lift-height", "ribbon-fade"],
+          "cue": "Thin coloured ribbons rise from every raised hand and trail back toward the ball like kite strings. As the ball moves on the ribbons slacken, dip and then snap back into the air above the crowd."
+        },
+        {
+          "id": "ball-drop-into-cupped-hand",
+          "title": "Ball Drop into Cupped Hand",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["shadows", "lighting"],
+          "controls": ["drop-height", "shadow-softness"],
+          "cue": "A falling ball slows as it reaches one cupped hand held high in the dark. Its shadow falls onto the palm and shrinks until the ball settles, then a faint warm rim light traces the edge of the skin."
+        },
+        {
+          "id": "wristband-flash-relay-line",
+          "title": "Wristband Flash Relay Line",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "instancing"],
+          "controls": ["flash-rate", "band-count", "relay-speed"],
+          "cue": "Each wristband lights up for an instant as the ball passes its wearer, leaving a short white flash that fades before the next. The flashes run along the crowd in a line that follows the path of the ball."
+        },
+        {
+          "id": "fingertip-sag-on-soft-ball",
+          "title": "Fingertip Sag on Soft Ball",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "meshes"],
+          "controls": ["sag-depth", "ball-mass"],
+          "cue": "A soft inflatable ball bends where it rests on a set of fingertips, pressing a dent into its skin. Once the fingers lift away the surface springs back and the dent smooths out within half a second."
+        },
+        {
+          "id": "hand-over-hand-relay-arc",
+          "title": "Hand over Hand Relay Arc",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "trails"],
+          "controls": ["relay-count", "arc-height"],
+          "cue": "The ball passes from one set of hands to the next in a relay that climbs over the stands. Each handoff leaves a faint arc of light that stays visible until the ball reaches the far end of the crowd."
+        }
+      ]
+    },
+    {
+      "id": "panel-colour-turns",
+      "title": "Panel Colour Turns",
+      "summary": "The coloured panels of the ball change, turn and echo across the crowd as it spins through the air.",
+      "ideas": [
+        {
+          "id": "panel-colour-turn-ring",
+          "title": "Panel Colour Turn Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "geometry"],
+          "controls": ["panel-count", "turn-speed", "saturation"],
+          "cue": "Each coloured panel on the ball turns through its colour set as it spins in the air. A ring of panels in the audience shows the same colour change a beat later, so the colours seem to move across the crowd."
+        },
+        {
+          "id": "seam-glow-line-pulse",
+          "title": "Seam Glow Line Pulse",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["seam-glow", "pulse-rate"],
+          "cue": "Thin seams between the ball's panels light up in a warm white and pulse slowly along their length. Where two seams meet the glow briefly doubles before settling back into a single line."
+        },
+        {
+          "id": "rainbow-panel-spectrum-sweep",
+          "title": "Rainbow Panel Spectrum Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["sweep-width", "hue-shift"],
+          "cue": "The full spectrum sweeps once across the ball from pole to pole as it rises. Each panel takes its colour from the sweep in turn and holds it for a moment before the next band of colour arrives."
+        },
+        {
+          "id": "three-band-colour-stop-fade",
+          "title": "Three Band Colour Stop Fade",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["stop-count", "fade-depth"],
+          "cue": "A ball of three colour bands fades slowly from bright to dim while the room around it stays dark. The bands blend at their borders and each keeps its own tint until the fade reaches its lowest level."
+        },
+        {
+          "id": "beat-locked-panel-cascade",
+          "title": "Beat Locked Panel Cascade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "time"],
+          "controls": ["cascade-delay", "flash-softness"],
+          "cue": "Panels light up one at a time in a cascade that follows the beat of the music. The cascade slows when the tempo drops and speeds up again as the next verse begins."
+        },
+        {
+          "id": "complement-flip-under-white-bank",
+          "title": "Complement Flip under White Bank",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "reflection"],
+          "controls": ["invert-amount", "mirror-axis"],
+          "cue": "The colours of the ball flip to their opposites when it passes under a bank of white light. The flip shows as a reflection on the glossy panels, so each colour appears to jump to its complement."
+        },
+        {
+          "id": "dim-panel-hush-return",
+          "title": "Dim Panel Hush Return",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "depth"],
+          "controls": ["dim-level", "hush-time"],
+          "cue": "Every panel goes dim at once and the ball becomes a soft grey shape against the dark. A moment later the colours return one panel at a time, starting at the top and moving down."
+        },
+        {
+          "id": "equator-colour-belt-blend",
+          "title": "Equator Colour Belt Blend",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "masking"],
+          "controls": ["belt-width", "blend-softness"],
+          "cue": "A belt of blended colour runs around the middle of the ball, softer at its edges than in the centre. The belt stays where it is while the rest of the surface changes colour above and below it."
+        }
+      ]
+    },
+    {
+      "id": "forearms-and-wristbands",
+      "title": "Forearms and Wristbands",
+      "summary": "Arms, wristbands, sleeves and scarves in the crowd that answer the ball as it moves.",
+      "ideas": [
+        {
+          "id": "forearm-shadow-wave-line",
+          "title": "Forearm Shadow Wave Line",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["wave-length", "shadow-depth"],
+          "cue": "A long line of raised forearms casts shadows across the stands as they rise and fall in turn. The shadows move in a slow wave that passes beneath the ball and keeps going to the far end."
+        },
+        {
+          "id": "fingertip-pulse-point-glow",
+          "title": "Fingertip Pulse Point Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["sprites", "lighting"],
+          "controls": ["point-count", "point-size"],
+          "cue": "Each fingertip in the crowd shows a small warm point of light that flickers with the person's pulse. The points gather around the ball when it passes overhead and scatter again as it moves on."
+        },
+        {
+          "id": "breath-cloud-above-raised-hands",
+          "title": "Breath Cloud above Raised Hands",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fluids", "scattering"],
+          "controls": ["breath-density", "cloud-drift"],
+          "cue": "On a cool night the breath of the crowd rises above the raised hands and mixes with the stage haze. The ball pushes a soft ripple through the cloud as it passes, and the ripple closes behind it."
+        },
+        {
+          "id": "loose-sleeve-flutter-cuffs",
+          "title": "Loose Sleeve Flutter Cuffs",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "noise"],
+          "controls": ["flutter-speed", "cuff-count"],
+          "cue": "Loose sleeves on raised arms flutter in the air as the ball is pushed up through them. Each sleeve trails a faint shadow that wobbles for a moment after the arm has fallen back."
+        },
+        {
+          "id": "gloved-clap-gold-spark-ring",
+          "title": "Gloved Clap Gold Spark Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "audio"],
+          "controls": ["spark-count", "clap-volume"],
+          "cue": "Two gloved hands meet around the ball and send out a small burst of gold sparks with a dull clap. The sparks fall in a loose ring and fade before they reach the front row."
+        },
+        {
+          "id": "shoulder-bump-lift-blur",
+          "title": "Shoulder Bump Lift Blur",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["blur-length", "lift-force"],
+          "cue": "Two people bump shoulders beneath the ball and send it flying upward, leaving a short motion blur along its path. The blur pulls back into a sharp outline as the ball reaches the top of its rise."
+        },
+        {
+          "id": "knitted-scarf-tassel-swing",
+          "title": "Knitted Scarf Tassel Swing",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["tassel-length", "swing-rate"],
+          "cue": "A knitted scarf held overhead swings in long loops in time with the chant. Its tassels drag light trails through the air that fade a moment after each swing."
+        },
+        {
+          "id": "block-jump-crowd-surge-ring",
+          "title": "Block Jump Crowd Surge Ring",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["displacement", "fields"],
+          "controls": ["surge-depth", "ring-radius"],
+          "cue": "When a block of people jumps together the crowd beneath the ball lifts in a shallow ring. The ring spreads outward and sinks back flat over a second or so."
+        }
+      ]
+    },
+    {
+      "id": "bounce-arcs-and-spin",
+      "title": "Bounce Arcs and Spin",
+      "summary": "The physics of the ball: arcs, damping, drift and spin as it travels above the seats.",
+      "ideas": [
+        {
+          "id": "bounce-arc-ladder-trails",
+          "title": "Bounce Arc Ladder Trails",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "geometry"],
+          "controls": ["bounce-height", "arc-decay"],
+          "cue": "A ball bounces from one set of hands to the next, leaving a stepping ladder of arcs in the air. Each arc is lower than the one before, and the trail of each bounce fades before the next one begins."
+        },
+        {
+          "id": "inflatable-damping-wobble-tail",
+          "title": "Inflatable Damping Wobble Tail",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "time"],
+          "controls": ["damping-rate", "settle-time"],
+          "cue": "After each hard bounce the ball shakes for a short time before it settles, and the wobble grows smaller with each hit. The shaking stops when the ball lies still on top of a hand."
+        },
+        {
+          "id": "entrance-draught-drift-gusts",
+          "title": "Entrance Draught Drift Gusts",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise"],
+          "controls": ["gust-strength", "drift-angle"],
+          "cue": "A cold draught blows in through open entrance doors and pushes the ball gently sideways above the crowd. The drift changes direction in slow gusts so the ball's path bends back and forth."
+        },
+        {
+          "id": "concrete-ramp-bounce-scuff-ring",
+          "title": "Concrete Ramp Bounce Scuff Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "decals"],
+          "controls": ["ring-size", "impact-force"],
+          "cue": "When the ball hits a concrete ramp it leaves a faint circular scuff on the surface. The scuff pales over the next few seconds as passing feet brush across it."
+        },
+        {
+          "id": "height-marker-stacked-ribbon",
+          "title": "Height Marker Stacked Ribbon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["trails", "depth"],
+          "controls": ["trail-length", "depth-fade"],
+          "cue": "Each height the ball reaches is marked with a stacked ribbon of light that stays in the air for a moment. The stack gets thinner the higher it goes and vanishes once the ball starts to fall."
+        },
+        {
+          "id": "off-centre-hit-spin-curl",
+          "title": "Off Centre Hit Spin Curl",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["motion", "distortion"],
+          "controls": ["spin-rate", "curl-amount"],
+          "cue": "A ball struck off centre spins and curls sideways through the air, bending its path in a smooth arc. The air around it ripples in the direction of the spin and smooths out again as the ball slows."
+        },
+        {
+          "id": "bounce-tally-glyph-column",
+          "title": "Bounce Tally Glyph Column",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "data"],
+          "controls": ["tally-size", "glyph-count"],
+          "cue": "A tally of bounces appears as small glyphs in the corner of the screen, one for each time the ball has touched a hand. The tally holds until the ball is lost, then the glyphs fall away one by one."
+        },
+        {
+          "id": "hand-cushion-compression-dip",
+          "title": "Hand Cushion Compression Dip",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["displacement", "shadows"],
+          "controls": ["dip-depth", "compress-time"],
+          "cue": "A hand under the ball gives slightly as the ball lands, pressing a small dip into the skin. The shadow of the ball flattens for an instant before the hand rises and the shape returns."
+        }
+      ]
+    },
+    {
+      "id": "floodlights-and-stage-haze",
+      "title": "Floodlights and Stage Haze",
+      "summary": "The lights, beams, haze and smoke of a night stadium show that frame the ball.",
+      "ideas": [
+        {
+          "id": "floodlight-cone-tracks-ball",
+          "title": "Floodlight Cone Tracks Ball",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "volumes"],
+          "controls": ["cone-width", "follow-lag"],
+          "cue": "A bright cone of white light from a stadium floodlight tracks the ball as it moves above the crowd. The cone lags a moment behind the ball and widens slightly when the ball drops."
+        },
+        {
+          "id": "laser-curtain-gap-sweep",
+          "title": "Laser Curtain Gap Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry"],
+          "controls": ["sweep-speed", "beam-count"],
+          "cue": "Thin green and violet beams sweep across the crowd in a slow curtain with a gap in the middle. The ball passes through the gap at the midpoint of each sweep, and the gap closes behind it."
+        },
+        {
+          "id": "haze-column-catches-ball",
+          "title": "Haze Column Catches Ball",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["volumes", "scattering"],
+          "controls": ["haze-density", "column-height"],
+          "cue": "Stage haze rises in a pale column through the light beams and catches the ball as it passes. The haze swirls around the ball for a moment and then closes back into an even layer."
+        },
+        {
+          "id": "single-blackout-beat-glow",
+          "title": "Single Blackout Beat Glow",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "time"],
+          "controls": ["blackout-length", "warm-return"],
+          "cue": "The lights cut to black for half a beat and the ball glows softly in the dark for the length of the gap. When the lights return the ball is in a new place and the crowd is lit in one warm sweep."
+        },
+        {
+          "id": "paper-confetti-cannon-cloud",
+          "title": "Paper Confetti Cannon Cloud",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["confetti-count", "drift-speed"],
+          "cue": "Paper squares are fired up from the edge of the stand and rise to meet the ball in a loose cloud. The squares tumble and flutter down over the crowd, and the ball passes through the cloud without losing its shape."
+        },
+        {
+          "id": "spotlight-scan-afterimage",
+          "title": "Spotlight Scan Afterimage",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "camera"],
+          "controls": ["scan-speed", "beam-width"],
+          "cue": "A spotlight scans across the rows of the stands and lands on the ball, then loses it as the ball moves away. The scan leaves a brief afterimage on the faces it passes, and the afterimage fades within a second."
+        },
+        {
+          "id": "floodlight-bloom-halo-ring",
+          "title": "Floodlight Bloom Halo Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "post"],
+          "controls": ["bloom-radius", "halo-count"],
+          "cue": "A soft bloom of light surrounds the ball and joins it to the nearest floodlight with a faint halo. The halo breathes in and out slowly and thins to nothing at its edges."
+        },
+        {
+          "id": "low-smoke-bank-rolling-stands",
+          "title": "Low Smoke Bank Rolling Stands",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "noise"],
+          "controls": ["bank-height", "smoke-density"],
+          "cue": "A low bank of machine smoke rolls across the floor of the stands and rises slowly around the crowd's legs. The ball sinks into the bank as it falls and reappears above the smoke as it rises."
+        }
+      ]
+    },
+    {
+      "id": "chant-and-countdown-moments",
+      "title": "Chant and Countdown Moments",
+      "summary": "Festive beats of a night show: a held breath, a last chorus, an encore, a midnight countdown.",
+      "ideas": [
+        {
+          "id": "chant-peak-held-ball-freeze",
+          "title": "Chant Peak Held Ball Freeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "motion"],
+          "controls": ["freeze-length", "release-force"],
+          "cue": "When the chant reaches its peak the ball hangs in the air for a long beat while the crowd holds its breath. The ball then drops onto the nearest hands and the sound returns in one rush."
+        },
+        {
+          "id": "final-chorus-ball-sweep-trail",
+          "title": "Final Chorus Ball Sweep Trail",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["trails", "color"],
+          "controls": ["sweep-count", "trail-hue"],
+          "cue": "In the last chorus the ball is passed in a wide sweep across the whole crowd and leaves a bright trail behind it. The trail splits into many thin lines that fall slowly down toward the stands."
+        },
+        {
+          "id": "encore-lift-cheer-flare",
+          "title": "Encore Lift Cheer Flare",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["burst-size", "lift-force"],
+          "cue": "At the start of an encore a flare of light bursts out of the ball as it is lifted high. The flare spreads outward and dims as the crowd joins the lift, leaving a warm glow over the front rows."
+        },
+        {
+          "id": "stranger-embrace-warm-shimmer",
+          "title": "Stranger Embrace Warm Shimmer",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["distortion", "sprites"],
+          "controls": ["shimmer-width", "embrace-count"],
+          "cue": "Two strangers who catch the ball together are outlined by a faint shimmer of warm air. The shimmer fades as they let go and the ball rolls away into the next row."
+        },
+        {
+          "id": "birthday-banner-catch-sparkle",
+          "title": "Birthday Banner Catch Sparkle",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["ribbons", "sprites"],
+          "controls": ["banner-length", "sparkle-count"],
+          "cue": "A birthday banner strung across the front row catches the ball and bulges around it. Small sparkles run along the banner's edge and fade as the ball is tossed on."
+        },
+        {
+          "id": "new-year-countdown-glow-swell",
+          "title": "New Year Countdown Glow Swell",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["count-speed", "glow-size"],
+          "cue": "A countdown ticks down in the dark while the ball glows brighter at each number. At zero the glow fills the whole crowd for a moment and then sinks back to the warm light of the stands."
+        },
+        {
+          "id": "glow-stick-ring-turning",
+          "title": "Glow Stick Ring Turning",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["stick-count", "ring-radius"],
+          "cue": "Glow sticks held by a ring of people form a circle of coloured light around the ball. The ring turns slowly, and each stick flickers when the ball passes over its holder."
+        },
+        {
+          "id": "parting-crowd-hush-tide",
+          "title": "Parting Crowd Hush Tide",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["depth", "fields"],
+          "controls": ["hush-depth", "exit-speed"],
+          "cue": "As the ball leaves the crowd the noise drops and a soft darkness spreads back from the rows nearest to it. The darkness moves like a tide and clears as the ball reaches the exit."
+        }
+      ]
+    },
+    {
+      "id": "ball-wear-and-air",
+      "title": "Ball Wear and Air",
+      "summary": "Slow changes to the ball itself: air leaking, panels fading, seams splitting, patches and polish.",
+      "ideas": [
+        {
+          "id": "valve-cap-air-leak-hiss",
+          "title": "Valve Cap Air Leak Hiss",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "audio"],
+          "controls": ["leak-rate", "hiss-volume"],
+          "cue": "A tiny valve on the ball lets air out as a thin silver thread of motes. The ball sags a little and its hiss fades slowly over the length of a verse."
+        },
+        {
+          "id": "equator-pinhole-glint-web",
+          "title": "Equator Pinhole Glint Web",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "sprites"],
+          "controls": ["crack-spread", "glint-size"],
+          "cue": "A pinhole opens along the equator stripe and a single bright spark marks the spot. Fine cracks spread out from it in a thin web and close again as the air settles."
+        },
+        {
+          "id": "sun-bleached-panel-fade-patches",
+          "title": "Sun Bleached Panel Fade Patches",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "time"],
+          "controls": ["bleach-level", "fade-variance"],
+          "cue": "Repeated days in the sun bleach the colours of the ball from bright to pale. Each panel fades at its own speed, so the ball slowly takes on a patchy look."
+        },
+        {
+          "id": "repair-tape-patch-gloss",
+          "title": "Repair Tape Patch Gloss",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "lighting"],
+          "controls": ["patch-size", "gloss-level"],
+          "cue": "A strip of repair tape sits over a patch on the ball and catches the stage light in a glossy band. The patch dries from wet to matte over several seconds."
+        },
+        {
+          "id": "seam-tear-split-peel",
+          "title": "Seam Tear Split Peel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "displacement"],
+          "controls": ["tear-length", "seam-gap"],
+          "cue": "A seam between two panels splits along a short, straight tear when the ball is squeezed too hard. The edges peel apart a little and then the air inside pushes them back into place."
+        },
+        {
+          "id": "chalk-dust-handprint-smudge",
+          "title": "Chalk Dust Handprint Smudge",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "shadows"],
+          "controls": ["powder-count", "smudge-spread"],
+          "cue": "Fine chalk dust rubs off the crowd's hands onto the ball and leaves pale fingerprints across its panels. The prints smudge a little more with each touch."
+        },
+        {
+          "id": "polished-hand-wear-map",
+          "title": "Polished Hand Wear Map",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "masking"],
+          "controls": ["polish-amount", "wear-radius"],
+          "cue": "Each hand that touches the ball rubs a shinier patch into its surface that the light catches. Over a long night the shiny areas join up into a path that shows where the ball has travelled."
+        },
+        {
+          "id": "foot-pump-breathing-panels",
+          "title": "Foot Pump Breathing Panels",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "animation"],
+          "controls": ["pump-rate", "inflate-level"],
+          "cue": "A pump on the side of the ball pushes it slowly back to full shape with a small breathing motion. Each push makes the panels rise a little and then settle again."
+        }
+      ]
+    },
+    {
+      "id": "morning-after-quiet",
+      "title": "Morning After Quiet",
+      "summary": "The empty stands once the crowd has gone home: afterglow, litter, dew, dawn and cleaning.",
+      "ideas": [
+        {
+          "id": "empty-stands-afterglow-fade",
+          "title": "Empty Stands Afterglow Fade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "depth"],
+          "controls": ["afterglow-length", "fade-level"],
+          "cue": "When the crowd goes home the last warm light lingers on the empty rows for a short while. The glow fades row by row from the front to the back until only the floodlights remain."
+        },
+        {
+          "id": "scattered-confetti-seat-litter",
+          "title": "Scattered Confetti Seat Litter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["decals", "particles"],
+          "controls": ["litter-density", "colour-mix"],
+          "cue": "Paper squares lie scattered over the seats and steps, pale in the grey light of the morning. A gust moves a few of them, and then they settle again in a new pattern."
+        },
+        {
+          "id": "dawn-light-rinsed-stands",
+          "title": "Dawn Light Rinsed Stands",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["dawn-warmth", "shadow-length"],
+          "cue": "Morning light slowly reaches the tops of the stands and turns the cool grey of the seats to a soft gold. The shadows shorten as the sun climbs and the last trace of the night's lights dissolves."
+        },
+        {
+          "id": "ball-resting-on-rail-deflated",
+          "title": "Ball Resting on Rail Deflated",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "texture"],
+          "controls": ["rest-tilt", "shadow-stretch"],
+          "cue": "The ball is left resting on a metal rail at the end of the night, slightly deflated and leaning to one side. Its shadow falls across the empty seats and shifts slowly as the light changes."
+        },
+        {
+          "id": "cleaning-crew-broom-sweep-heaps",
+          "title": "Cleaning Crew Broom Sweep Heaps",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["broom-speed", "sweep-width"],
+          "cue": "A cleaning crew moves along the rows in a slow line and sweeps paper and dust into small drifting heaps. The heaps lift briefly as the broom passes and settle again behind it."
+        },
+        {
+          "id": "floodlight-ballast-hum-cooldown",
+          "title": "Floodlight Ballast Hum Cooldown",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["audio", "lighting"],
+          "controls": ["hum-pitch", "flicker-depth"],
+          "cue": "A distant floodlight gives a low hum and a faint flicker as it cools down. The flicker slows gradually until the light holds a steady warm level."
+        },
+        {
+          "id": "dew-on-inflated-panels",
+          "title": "Dew on Inflated Panels",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["sprites", "refraction"],
+          "controls": ["dew-count", "droplet-size"],
+          "cue": "Cool dew forms on the panels of the ball overnight, and each droplet bends the light beneath it. The droplets run together slowly and roll toward the lowest seam."
+        },
+        {
+          "id": "stands-watchman-torch-beam-sweep",
+          "title": "Stands Watchman Torch Beam Sweep",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["sweep-period", "torch-reach"],
+          "cue": "A night watchman's torch sweeps slowly over the empty rows and picks out the ball resting on a seat. Each pass stretches the ball's shadow across the steps and then pulls it back again."
+        }
+      ]
+    }
+  ]
+}

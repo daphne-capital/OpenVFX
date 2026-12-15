@@ -1,0 +1,16 @@
+{
+  "id": "light.spotlight",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/spotlight.ts": "21cceba2a5f1196b0fe532110e912f895c236a7ab89be214cdd4dc36a0e27510",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/spotlight.ts": "37146bac43baca4ccafaad855dabcb69c506107d03776fe9ba1f1da73a87f4db"
+  },
+  "sheet": "ed54d1be7824cf296271d82a9d6c4d92a0d8b2337edc72470c0ceef8c0c7dd0c",
+  "at": "2026-12-14T08:28:24.664Z",
+  "history": []
+}

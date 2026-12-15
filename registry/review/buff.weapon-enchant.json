@@ -1,0 +1,16 @@
+{
+  "id": "buff.weapon-enchant",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/buff/weapon-enchant.ts": "034ebc888303ebfbf98e849f638eba4c3f9a5a9adc8d29bd819c1de8b9e177bb",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/enchant.ts": "0db41be1d51a333db03b0d2a7d53c65f288debd3cfa4ccae2b32620f4c3f17fa"
+  },
+  "sheet": "eb43936db8c11a3aa627e2eb8763d39b235735bb78451b34616676b5651239f2",
+  "at": "2026-12-14T06:43:58.699Z",
+  "history": []
+}

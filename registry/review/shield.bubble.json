@@ -1,0 +1,84 @@
+{
+  "id": "shield.bubble",
+  "author": "opus-author-shield",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shield/bubble.ts": "010d41fbf54ee0631add2073eda24ded3fc15d26cbbc79495436fd4f248856f9",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shield.ts": "26a137a1c648396eb04bc7f776dd9751a56594c9e360f32f710f471176fe07bb",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "a97107b0451b7251ae40f8bf5a167dd6e3ce369b3c5830a106ae475e1b4bafdb",
+  "at": "2026-12-14T20:51:48.617Z",
+  "history": [
+    {
+      "id": "shield.bubble",
+      "author": "fable-foundation",
+      "verdict": "approve",
+      "reviewer": "opus-critic-2",
+      "scores": {
+        "reads": 5,
+        "timing": 4,
+        "style": 4,
+        "distinct": 4,
+        "complete": 4
+      },
+      "notes": "Unmistakable in every row: rim, specular and hex lattice with a travelling light in neon, an inked gold bubble in toon, a crisp rim in pixel; snap-on, hold and break are well layered, the reduced row holds still with no shake, and pattern and radius both visibly change it. Weakest is the break in neon: at 4.17s and 4.28s the whole lattice sphere is still intact and only dims behind a few small cyan shards, so it reads as flash-and-fade more than the shatter the use promises (toon reads as a real break). The pixel stop flash at 4.04s is a full checkerboard disc.",
+      "source": {
+        "effects/shield/bubble.ts": "6c3177299cc74aee67bda63665a86f64ffb792a9bdbe752507b05d239260a2ca",
+        "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+        "shapes/shield.ts": "26dec94cf728801b29d8fd6aba035f31cbed514eb326b7f047c2b8524534fbcd"
+      },
+      "sheet": "5d965002a813b5c283f1e8786a1149d9238d61c89501e10c1e0500585b5ca77e"
+    },
+    {
+      "id": "shield.bubble",
+      "author": "opus-author-shield",
+      "verdict": "approve",
+      "reviewer": "opus-critic-b",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 3,
+        "distinct": 5,
+        "complete": 3,
+        "customisable": 3
+      },
+      "notes": "Approved, with defects to fix. Strong: it reads at 96 px and on light rows in every theme; the open is layered (ring overshoots onto the rim 0-0.1 s, sparks at 0.09 s); the hold loops cleanly; the break leaves no ghost past 4.45 s in toon or pixel on light; all 6 parts switch off and recolour on their own; scale, speed, hue, saturation and gravity 0 with wind 40 all hold. Defects, most severe first. (1) Colour combination: colors ['#ff0000','#00ff00','#0000ff'] in neon dark is red everywhere, with green only as a thin fringe on the outer rim and no blue anywhere (the effect never paints the accent role); in toon the green only tints the lattice brown. Let the second colour carry a whole visible part (the lattice lines or half the shards) and give the third (accent) one too, e.g. the twinkles or the sweep band. (2) Shards and sparks have fixed sizes and speeds, so they do not follow radius: in the fortress variant (radius 2.2) the 'storm of shards' at 4.10-4.22 s is a thin ring of specks hugging the rim. Scale shard and spark size and speed with radius (e.g. by R/1.1). (3) Twinkles at the default 3 per second are almost invisible: from 0.6 to 2.0 s, twinkles=0 looks the same as the default, and so does twinkleSize=0.5. Raise the default rate or size until they show at 320 px. (4) Pixel theme, 4.01-4.07 s, on dark and light: the white-hot closing fills the rim with ragged blotches full of holes, which reads as dither noise. It should be a solid block-edged flash band. (5) With the default cellSize, toon and pixel show about 7 big cells with an ink outline and a glass highlight, which reads as a ball, not a force field; cellSize 0.6 (as in toxic) reads clearly as a shield mesh. (6) The quiet variant says 'no flash', but at 4.00-4.15 s the stop ring still flares bright. Either switch that ring off in quiet or change its about.",
+      "source": {
+        "effects/shield/bubble.ts": "83202270ed8962b39c67ecb2c8579dcfda9e1336ecb3ca5abd7002fca01d95c9",
+        "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+        "shapes/shield.ts": "003a479a7e536076bf73a0d0ec64fde49dd9177d6024f6b53a6cf024186fb7fd",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "046e0697548a4e4918291db3e13b2b9349833e3114ce2b7fd4499d46df17ff6f",
+      "at": "2026-12-14T09:13:39.771Z"
+    },
+    {
+      "id": "shield.bubble",
+      "author": "opus-author-shield",
+      "verdict": "reject",
+      "reviewer": "opus-critic-l",
+      "scores": {
+        "reads": 4,
+        "timing": 2,
+        "style": 4,
+        "distinct": 4,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "MUST FIX (one point): in soft themes the bubble does not shatter, it fades. After stop() the whole dome (lattice, rim, highlight) stays intact and only dims over the 0.45 s release while small shards fly round it. Neon on dark and on light (my s-break-neon / s-break-neon-light, 3.98-4.5 s): at 4.19 s and 4.29 s a whole sphere with every hex line drawn, at 4.40 s a faint full ghost of it; the same in fortress at 4.12-4.33 s, at 96 px at 4.22-4.37 s, with shards 0 it is a plain fade, and in every soft look I rendered (neon~toon mix, generated style 3 on light, multiply on light) at 4.3 s. The use says it 'shatters when the game stops it'; toon and pixel do (flash, then the rim breaks into shards and is gone by 4.26 s), neon does not. Fix in the soft branch, not by fading harder: give the standing dome a close there too, as the flat one has, so the lattice and highlight are gone within about 0.1 s of stop, the rim flares and breaks or thins away with the stop ring, and from about 4.2 s only shards and motes remain; nothing of the sphere should be visible after about 4.25 s. Earlier asks, all fixed in my pictures: [red,green,blue] now shows red rim, green lattice and blue highlight and sweep in neon, toon and pixel on dark and light; shards, sparks and twinkles scale with radius (fortress breaks into a storm in toon); twinkles show at the default and differ at 0, 0.4 and 2; the pixel stop flash is a solid band (a thin dashed dark seam remains inside it at 4.01-4.06 s, minor); toon and pixel draw about 19 cells and read as a mesh; quiet has no ring, flash, sparks or shards. Otherwise strong: all 7 parts switch off and recolour alone, 10 parameters visible at both ends and all at their top fit extentMax 4.1, 5 distinct variants that stack (toxic+mini, holy+fortress), takes fit, scale, speed, hue, grey, gravity 0 with wind 40, multiply and add all carry it, toon and pixel on light are empty by 4.51 s.",
+      "source": {
+        "effects/shield/bubble.ts": "2e36422c2074c8ed3e24f241a9f68a373ef9ccf70687df267e3c90e009cae188",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/shield.ts": "26a137a1c648396eb04bc7f776dd9751a56594c9e360f32f710f471176fe07bb",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "2b72ad0e07d7e3f9e2c8838a4957e6e0d46658eb3a59b39820c83ec09fc8b256",
+      "at": "2026-12-14T20:21:30.549Z"
+    }
+  ]
+}

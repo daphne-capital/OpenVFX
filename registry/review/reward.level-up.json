@@ -1,0 +1,17 @@
+{
+  "id": "reward.level-up",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/reward/level-up.ts": "e9f459952f44318ad28b38c1185fee51ba5c1c599ede4aff1366fe2a2859c890",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/level-column.ts": "27325107a0c867a0893c6f82b01b11ecd83104e2206b3b2003b6b288ce64bd3b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "00866557e9f27fde8ec1bf0a1af3ad33bfec47b398f3ba8f4ecf112061054520",
+  "at": "2026-12-14T09:43:46.641Z",
+  "history": []
+}

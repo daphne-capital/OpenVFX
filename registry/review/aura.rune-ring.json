@@ -1,0 +1,16 @@
+{
+  "id": "aura.rune-ring",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/rune-ring.ts": "b530a367561136b8758a53926c220edf03574e77755c61669daaeeb06bbddf85",
+    "shapes/aura-rune-ring.ts": "f9522890323736240c3e7ea845216aac5dee6bda6031dc5cd2fce059d2259cf6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "bc5202e725fb845f0ca81a871377dc6655979c9e4bfe1fe60d8c13208ef700dd",
+  "at": "2026-12-14T22:24:37.367Z",
+  "history": []
+}

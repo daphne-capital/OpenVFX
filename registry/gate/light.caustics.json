@@ -1,0 +1,56 @@
+{
+  "id": "light.caustics",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/light/caustics.ts": "0f5e721a46db25079fb3d5f18a1186ec7dfb8c121e1440907b01bac97ba06707",
+    "shapes/caustics.ts": "06e94c6dfdc99e0c497e98b664577654c41e8b7bb17647d426ad4e5759298936"
+  },
+  "warned": [
+    "has-event"
+  ],
+  "numbers": {
+    "particles": 12,
+    "particlesAtMax": 33,
+    "ribbonVertices": 0,
+    "drawCalls": 4,
+    "reachMax": 4.5,
+    "layers": 5,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "rain",
+      "sparkle"
+    ],
+    "parts": [
+      "glints",
+      "light",
+      "pool",
+      "shimmer",
+      "web"
+    ],
+    "variants": [
+      "sunlit",
+      "deep",
+      "emerald",
+      "lava",
+      "still"
+    ],
+    "variantReach": {
+      "sunlit": 2.2,
+      "deep": 3.4,
+      "emerald": 2.2,
+      "lava": 2.2,
+      "still": 1.2
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.711
+    }
+  },
+  "signature": "v2:AAAACAAAAAAAED9CRiwAAAAuTY5vaSgAAD57lqZ7VAAITo6YlolIAAAwY4d6YiYAAAsyP0AyCAAAAAAACAAAAAAAAAsLAAAAAAAaX1YlCAAAO2uFkmwoAAhWl6ytnlQQCGaJq6yxcQgAL2eLoGgjAAAALltZLwAAAAAACwsAAAAAAAAACAAAAAAILlBWRAgAAD9pl45xJwALWJCwl5hMCABVja+cgUwIADJTm5JuOwAAACtXTxgLAAAAAAgAAAAAAAAAAAAAAAAACDtDPiMLAAArbYJ8bTQAADV5mpqFTgAAR3mdmoY6AAAyem19aCsAAA4tQUsrCAAAAAAAAAAAAAAAAAsAAAAAAAs3UFEmAAAALF6AfnYoAABDeKKpclEACFSHqamUUgAAM2SNg3EiAAAIKjxLNQAAAAAAAAsAAAAAAAAOAAAAAAAAJl1fPwgAAD5rmZxwJgALXaO3qqRdCABkhKSsglULAC9Ppp95MQAAADBpSygIAAAAAAgIAAAAAAAAAAAAAAAACydCTUYAAAAwb4uAdDMACFGMmJOLSwAARX2Xpo9VAAArYZR6ZDsAABAfTkkvCAAAAAAAAAAAAAAAAAAAAAAAAAAaIh0IAAAAFC5NRDQSAAAYRVxgUCcAACZMW2JCIQAAFD8/RTIOAAAAEhwYEgAAAAAAAAAAAAAAAAAEAwAAAAAGHBMcFgAAAA4dMhojDQAAGTQ2NCkcAwAVMTksLRsAAAwfMC0kDQAABBcZGRUEAAAAAAAAAAAAAAAABAQAAAAAAwkgIQwDAAAWKyksJA0AAyc0KzY2JwkEJDZDMz0wBQARLiYvKQ4AAAAQJyIaAwAAAAAGBAAAAAAAAAMEAwAAAAQUHBsVBAADGSUxKSIMAAQbK1AtNxwEABwwTTAqHAMAExwuNywQAAAAFR8jCgUAAAAAAwAAAAAAAAAAAAAAAAAEFBkXDwUAABEoKB8YFAAAFy46JR8bAAAcKyshKBUAABIsIyslDgAABQ0XHRAEAAAAAAAAAAAAAAAABQAAAAAABBUhJxEDAAAMKCYsKxAAABccOjsoHwMEHi06My4XBAMVJDEyKg4AAAMOFiAdAwAAAAAABAQAAAAAAAYDAAAAAAATJSAaAAAAFCc2JhkMAAQiPksuIygEBBotOi8mIwYADR47Mi8WAAAADiUaEgMAAAAAAwQAAAAAAAAABAAAAAADESAbFwQAABElLicoFAAEHDIsLzYeAwAaNSs0MSUDAAwlPyIkGAAACgwcFxMEAAAAAAAAAAAAAAAAAAAAAAAAAxMYEAcAAAAOGywjHgsAABEvMSkjFgAAEysqKh8XAAANIh8pHQkAAAQNEg4MAAAAAAAAAAAAAA=="
+}

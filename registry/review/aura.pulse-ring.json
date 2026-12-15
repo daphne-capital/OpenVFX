@@ -1,0 +1,16 @@
+{
+  "id": "aura.pulse-ring",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/pulse-ring.ts": "43f6483d675e75b10beda6aa61168b94c7f993f6fb3a1f60e09315cd59a36271",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/pulse-ring.ts": "7b8b620dc80d3089b47ed5c0eda1f8ea3ea93ef81e3e6e9494af81553a12dd9c"
+  },
+  "sheet": "063b1fab20c7a81da505f939d00e76a3210b973ae43b61209e93970b3904437d",
+  "at": "2026-12-14T14:19:59.349Z",
+  "history": []
+}

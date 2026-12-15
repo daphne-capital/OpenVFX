@@ -1,0 +1,58 @@
+{
+  "id": "heal.rain",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/heal/rain.ts": "02f21d05fb558bb782ad44821edac80af4683119d084c8b0f06a106a715e719a",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/heal-rain.ts": "2a9b51f96563e5a045f3e3233b2af221b59ed3ac018d4187e4c80a1bbc7abfa2"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 47,
+    "particlesAtMax": 130,
+    "ribbonVertices": 0,
+    "drawCalls": 8,
+    "reachMax": 6.417,
+    "layers": 18,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "heal",
+      "rain",
+      "sparkle"
+    ],
+    "parts": [
+      "blooms",
+      "cloud",
+      "drops",
+      "light",
+      "pool",
+      "rings",
+      "sparkles"
+    ],
+    "variants": [
+      "sanctuary",
+      "mist",
+      "manaShower",
+      "natureDew",
+      "crimsonDrain"
+    ],
+    "variantReach": {
+      "sanctuary": 5.61,
+      "mist": 3.468,
+      "manaShower": 3.468,
+      "natureDew": 3.614,
+      "crimsonDrain": 3.468
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.488
+    }
+  },
+  "signature": "v2:AAAACAgAAAAAN4ixr4EzABJ+uLq9s3YOABI+GEUOAAAAAENOTkEAAAAjWGJgWR0AAA5TUlJSCwAAAAgoJwgAAAAAAAgIAAAAADB8sbB9KgAOb7C9ubBxCwAANUFXFRoAACx7XkpeMQAAc6N8hWBOAABMbE1FTjoAAAAzQ0MxAAAAAAAICAAAAAAvhK2qei4AEHG0ury1bAsAQidFTTYAAAA4bFpeaTMAAFphlJiaVAAAUVNSZWhFAAAIPUhIOwAAAAAACAgAAAAALICmonQrAA5trba4rHkLADgwUUIkFAAANlZKVWwrAABiWIKKWlEAAEFHU09eQgAAADZERDQAAAAAAAgIAAAAADB7rq57KQAObbC2tq9yCwA0NDAwMjgAAC5zSkRPLgAAXqx4dGFMAAA8XUdCWE0AAAAwQkIuAAAAAAAICAAAAAAwgq+tfSwAEHG1urq3bAsAAE5NSx0AAAA1U01ZbTEAAFlvi5qhYgAAR0haU09DAAAIPEdHOgAAAAAACAgAAAAALYOno3QtAA5vs7e4rm4LAABRQToeEAAANGdhVFsuAABpaIdxYloAAEVOTU1LQgAAADpGRjcAAAAAAAAAAAAAAAAAAAAAAAAAAAAkIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgHgAAAAAAAA4LAAAAAAAAAAAAAAAAAAAAAAAAAAMOFRUVFA0ABCMrESgSFwQAEiUEMgMAAAAEKi4uKQMAABwwKyoyGAAADTIqKjILAAAACB4dBwAAAAAAAAAAAAAABAkLCwgEAAAIDCIfDCYAAAAiIjYLHAAACTopHioZAAApSzM6NxAAABQnEgsbCgAAAAgJCQcAAAAAAAAAAAAAAAQKDA0KBAAACAgIGRwGAAA1GBolHwAAAAwyLSwnBAAAHSxGOUcGAAAdFwseKAUAAAAEBQUEAAAAAAAAAAAAAAAECwsLCQQAAAcRERwLNAAAIiAxIB0TAAAbIBElPQgAACIiNj0yEwAACwsWEiEMAAAACAsLCAAAAAAAAAAAAAAABAgMDQoEAAAHIAwMGhkAAC0lBwcgJgAAC0MfCxIYAAAnSTMqNggAAAsjEAgeFwAAAAYHBwUAAAAAAAAAAAAAAAQKCwwKBAAABx8GESYGAAAANCYuFwAAAAoOEy81CAAAHTk/M0sgAAALDBkWFgoAAAAICgoIAAAAAAAAAAAAAAAECgoKCAQAAAgkDBgLHwAAAEIdChkQAAAPLzkmIggAACc9NScrGgAADhQNDw8MAAAACQsLCAAAAAAAAAAAAAAAAAAGBQAAAAAAABcWAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoZAAAAAAAADg0AAAAAAAAAAAAAAA=="
+}

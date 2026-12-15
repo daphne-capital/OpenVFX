@@ -1,0 +1,16 @@
+{
+  "id": "teleport.blink",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/teleport/blink.ts": "e02b84870564bbb9ee7b0feff97b8bf096ffe9322248b08c8d2c0e0877a7b7e8",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "b6645c55cea1fa6f0f6222e6dc3df85fedde4ef2efce3ac2216c5a7731f05d96",
+  "at": "2026-12-14T13:19:03.383Z",
+  "history": []
+}

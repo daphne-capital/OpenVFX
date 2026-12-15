@@ -1,0 +1,15 @@
+{
+  "id": "smoke.column",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/column.ts": "5a9b704b5b5114f25266479a56f75d05297c58b791d6c25e4c79905360e948c9",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "da4c40438702f70b8f3eb8c689ab0ab9ed7b86001bc7b479d602eea57e71461b",
+  "at": "2026-12-14T13:07:21.443Z",
+  "history": []
+}

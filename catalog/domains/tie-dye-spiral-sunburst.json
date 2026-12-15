@@ -1,0 +1,703 @@
+{
+  "id": "tie-dye-spiral-sunburst",
+  "title": "Tie-Dye Spiral Sunburst",
+  "summary": "Tie-dye cloth made by twisting, squirting, banding and steaming, shown through spiral bands, rainbow rings, dye jets and sunburst drying lines.",
+  "families": [
+    {
+      "id": "twisted-cloth-bands",
+      "title": "Twisted Cloth Bands",
+      "summary": "Plain cloth twisted into ropes, coils and spirals that take colour along their folds as they set.",
+      "ideas": [
+        {
+          "id": "twisted-band-spiral-wring",
+          "title": "Twisted Band Spiral Wring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["meshes", "displacement", "texture"],
+          "controls": ["twist-turns", "band-width", "wring-speed"],
+          "cue": "A plain cotton shirt is twisted from its hem until it coils into a tight rope of cloth. As the twist sets, bands of colour appear along the folds and the fabric tightens into a dense spiral."
+        },
+        {
+          "id": "sunburst-pleat-fan-cloth",
+          "title": "Sunburst Pleat Fan Cloth",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "meshes", "lighting"],
+          "controls": ["pleat-count", "fan-spread", "sheen-gain"],
+          "cue": "A square of cloth is gathered at its centre and pinched into a fan of radiating pleats. Light catches the ridge of each pleat, and the fan opens slowly outward until it lies flat as a ring."
+        },
+        {
+          "id": "damp-tie-dye-band-cling",
+          "title": "Damp Tie-Dye Band Cling",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["fluids", "ribbons", "refraction"],
+          "controls": ["drip-rate", "cling-weight", "ripple-scale"],
+          "cue": "A freshly rinsed band of tie-dye clings to a forearm and sheds water in slow drips. Each drip sends a small ripple across the wet cloth, and the colours bleed into darker rings near the wrist."
+        },
+        {
+          "id": "spiral-band-unwind-bloom",
+          "title": "Spiral Band Unwind Bloom",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "time", "ribbons"],
+          "controls": ["unwind-pace", "bloom-size", "ribbon-count"],
+          "cue": "A tightly twisted cloth band unwinds by itself, each turn loosening with a soft snap. When the last coil falls away, a bright sunburst of colour blooms across the cloth."
+        },
+        {
+          "id": "fraying-dye-band-tassel",
+          "title": "Fraying Dye Band Tassel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "ribbons", "noise"],
+          "controls": ["thread-length", "fray-amount", "sway-strength"],
+          "cue": "The loose end of a dyed band frays into fine threads that sway in a breeze. Each thread picks up a little colour from the band and lets it fade as it drifts away."
+        },
+        {
+          "id": "twisted-cuff-ribbon-glow",
+          "title": "Twisted Cuff Ribbon Glow",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["ribbons", "color", "lighting"],
+          "controls": ["ribbon-count", "glow-pulse", "wrist-spread"],
+          "cue": "A band of twisted cloth wrapped around a wrist starts to glow in layered colours when the wearer moves quickly. Each new step sends a spark of colour spiralling along the cuff before it fades."
+        },
+        {
+          "id": "twisted-scarf-tide-wave",
+          "title": "Twisted Scarf Tide Wave",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "distortion", "motion"],
+          "controls": ["scarf-length", "wave-period", "twist-tightness"],
+          "cue": "A long scarf twisted into a rope lifts and rolls like a slow tide along a seafront. Each wave passes a fresh band of tie-dye colour across the fabric before the scarf settles back into its coil."
+        },
+        {
+          "id": "spiral-thread-stitch-ridge",
+          "title": "Spiral Thread Stitch Ridge",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["trails", "texture", "depth"],
+          "controls": ["stitch-density", "thread-gloss", "spiral-tightness"],
+          "cue": "A needle drags one thread of dye-coloured yarn outward in an ever-widening spiral across a patch of cloth. Behind the needle the line leaves a faint raised ridge that catches the light as it grows."
+        }
+      ]
+    },
+    {
+      "id": "dye-squirt-bottles",
+      "title": "Dye Squirt Bottles",
+      "summary": "Squeeze bottles and fingertips that throw jets, dots and streaks of dye onto white cotton.",
+      "ideas": [
+        {
+          "id": "squeeze-bottle-dye-jet",
+          "title": "Squeeze Bottle Dye Jet",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles", "motion"],
+          "controls": ["jet-force", "dye-viscosity", "nozzle-width"],
+          "cue": "A plastic squeeze bottle is pressed and a thin jet of bright dye arcs onto white cotton. The jet breaks into droplets that land in a spot and then spread into soft edges."
+        },
+        {
+          "id": "squirt-zigzag-stripe-lines",
+          "title": "Squirt Zigzag Stripe Lines",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "fluids", "geometry"],
+          "controls": ["zigzag-amplitude", "line-count", "squirt-rate"],
+          "cue": "A hand moves a squeeze bottle back and forth in quick zigzags, laying parallel lines of dye across a sheet of cloth. Each line seeps slightly into its neighbour, so the stripes blur where they meet."
+        },
+        {
+          "id": "polka-dye-dot-burst",
+          "title": "Polka Dye Dot Burst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "decals", "color"],
+          "controls": ["dot-count", "dot-size", "dot-spread"],
+          "cue": "Quick dabs from a squeeze bottle leave round dots of dye across a cloth. Each dot blooms outward for a moment, and where two dots touch they merge into one colour pool."
+        },
+        {
+          "id": "fingertip-dye-spray-mist",
+          "title": "Fingertip Dye Spray Mist",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "scattering", "sprites"],
+          "controls": ["spray-reach", "mist-density", "drip-weight"],
+          "cue": "A dyer flicks a loaded brush against a fingertip and a fine mist of colour sprays out over the cloth. The tiny specks settle in an uneven halo, and the heavier ones run into short drips."
+        },
+        {
+          "id": "tap-rinse-dye-streaks",
+          "title": "Tap Rinse Dye Streaks",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "refraction", "fields"],
+          "controls": ["rinse-flow", "colour-bleed", "pool-depth"],
+          "cue": "Under a running tap, dye squirted onto cloth begins to rinse out in long streaks. As the water carries colour away, the pool beneath the fabric turns pale and clear."
+        },
+        {
+          "id": "squirt-ring-sunburst-flash",
+          "title": "Squirt Ring Sunburst Flash",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["particles", "lighting", "post"],
+          "controls": ["ray-count", "ring-width", "burst-flash"],
+          "cue": "Dye squirted in a circle from a ring of bottles bursts outward in a sunburst shape across the screen. The colour rays fade from bright to soft as they spread past the edges of the frame."
+        },
+        {
+          "id": "dye-jet-glitter-stream",
+          "title": "Dye Jet Glitter Stream",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "sprites", "lighting"],
+          "controls": ["stream-length", "glitter-density", "stream-sway"],
+          "cue": "A thin stream of dye jets from a bottle held over a dress, and tiny glitter specks ride inside it. The stream sways gently in a loop, and each speck flashes once before it lands on the hem."
+        },
+        {
+          "id": "bottle-tip-dye-drip-clock",
+          "title": "Bottle Tip Dye Drip Clock",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "time"],
+          "controls": ["drip-interval", "drop-size", "drip-hue"],
+          "cue": "Each drop falls from the tip of a squeeze bottle at a steady interval and splashes onto the cloth below. Each splash leaves a ring of colour that stays visible until the next drop lands beside it."
+        }
+      ]
+    },
+    {
+      "id": "rainbow-rings",
+      "title": "Rainbow Rings",
+      "summary": "Dye rings that spread from a drop, fill inward, or sit like halos around a sleeve or sky.",
+      "ideas": [
+        {
+          "id": "rainbow-ring-ripple-spread",
+          "title": "Rainbow Ring Ripple Spread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "geometry", "color"],
+          "controls": ["ring-count", "spread-speed", "ring-spacing"],
+          "cue": "A drop of dye lands in a pool of water on cloth and sends out concentric bands of colour. Each ring of red, yellow and blue spreads at its own speed until the bands reach the cloth's edge."
+        },
+        {
+          "id": "concentric-dye-bullseye-rings",
+          "title": "Concentric Dye Bullseye Rings",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "color", "texture"],
+          "controls": ["band-gap", "colour-order", "ring-taper"],
+          "cue": "A cloth folded into a flat disc takes on a bullseye of rainbow rings as each colour is poured on in turn. The rings sharpen into clear bands as the dye sets."
+        },
+        {
+          "id": "rainbow-ring-inward-fill",
+          "title": "Rainbow Ring Inward Fill",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "color", "time"],
+          "controls": ["fill-depth", "inward-pace", "ring-width"],
+          "cue": "Colour starts at the outer edge of a circle of cloth and slowly fills inward, one ring at a time. Each ring leaves the one behind it still wet, so the bands stay soft and slightly blurred."
+        },
+        {
+          "id": "sunburst-ring-halo-glow",
+          "title": "Sunburst Ring Halo Glow",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "post", "geometry"],
+          "controls": ["halo-radius", "ring-brightness", "pulse-rate"],
+          "cue": "A halo of rainbow rings glows around a dyed sunburst motif on screen. The rings brighten and dim together in a slow loop, and their edges soften as they reach the dark background."
+        },
+        {
+          "id": "tie-dye-ring-nebula",
+          "title": "Tie-Dye Ring Nebula",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "loop",
+          "methods": ["volumes", "color", "noise"],
+          "controls": ["nebula-swirl", "ring-spacing", "colour-drift"],
+          "cue": "A tie-dyed cloth is stretched across a dark sky, and its colour rings swell into a slowly turning nebula. The rings drift in and out of one another while the sky behind them keeps its deep blue."
+        },
+        {
+          "id": "ring-cross-section-dye-cut",
+          "title": "Ring Cross Section Dye Cut",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "geometry", "texture"],
+          "controls": ["cut-depth", "ring-visibility", "edge-fray"],
+          "cue": "A cut across a folded tie-dyed square shows concentric stripes of dye sitting one inside another. The cut edge reveals how far each colour soaked through the layers of cloth."
+        },
+        {
+          "id": "dew-rainbow-ring-droplets",
+          "title": "Dew Rainbow Ring Droplets",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["refraction", "particles", "lighting"],
+          "controls": ["drop-size", "prism-split", "drop-count"],
+          "cue": "Dew beads on a tie-dyed shirt, and each drop bends the nearby colours into a tiny rainbow. As the air warms the drops shrink and their rings tighten into bright specks."
+        },
+        {
+          "id": "sleeve-ring-hue-shift",
+          "title": "Sleeve Ring Hue Shift",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["color", "shadows", "depth"],
+          "controls": ["hue-shift-speed", "ring-contrast", "shadow-soften"],
+          "cue": "A tie-dyed sleeve rolls around an arm as the wearer walks, and its rings shift slightly in hue with each step. The shadows fold into darker bands in the creases of the fabric."
+        }
+      ]
+    },
+    {
+      "id": "rubber-band-wraps",
+      "title": "Rubber Band Wraps",
+      "summary": "Elastic bands that pinch cloth into resist patterns, puffs and seeping dye lines.",
+      "ideas": [
+        {
+          "id": "rubber-band-cinch-wrap",
+          "title": "Rubber Band Cinch Wrap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "displacement", "texture"],
+          "controls": ["band-count", "cinch-tightness", "fold-depth"],
+          "cue": "Rubber bands snap one after another around a bunch of cloth, pinching it into a row of tight puckers. Each band seals a little more fabric, so the colour behind it stays pale."
+        },
+        {
+          "id": "wrapped-puff-sunburst-knot",
+          "title": "Wrapped Puff Sunburst Knot",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "texture"],
+          "controls": ["puff-count", "knot-spread", "ridge-depth"],
+          "cue": "A small knot of cloth is wrapped tightly with elastic bands and then pulled apart into a sunburst of raised puffs. Each puff keeps a pale centre where the band pinched the cloth."
+        },
+        {
+          "id": "elastic-band-release-snap",
+          "title": "Elastic Band Release Snap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "motion", "audio"],
+          "controls": ["snap-force", "band-slack", "release-delay"],
+          "cue": "A taut band is slipped off a bundle of dyed cloth and snaps back with a sharp recoil. The loosened cloth springs open into a fan of uneven lines where the band had squeezed it."
+        },
+        {
+          "id": "band-wrap-dye-seep-line",
+          "title": "Band Wrap Dye Seep Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "time"],
+          "controls": ["seep-rate", "band-tightness", "bleed-width"],
+          "cue": "Dye creeps under the edge of a rubber band wrapped around a cloth bundle, leaving a darker line where the cloth is still tight. Over time the colour soaks deeper and the line softens into a halo."
+        },
+        {
+          "id": "knotted-band-resist-pale",
+          "title": "Knotted Band Resist Pale",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["masking", "color", "sprites"],
+          "controls": ["knot-count", "pale-area", "mask-edge"],
+          "cue": "A pale patch shows wherever a band was knotted tight, and each knot repeats the same small shape across the cloth. The loop reveals the mask edge, then hides it again as the colour is applied."
+        },
+        {
+          "id": "band-bundle-mesh-twitch",
+          "title": "Band Bundle Mesh Twitch",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["meshes", "animation", "shadows"],
+          "controls": ["bundle-size", "twitch-rate", "shadow-depth"],
+          "cue": "A bundle of rubber bands wrapped around a shirt twitches like a sleeping creature. Each small twitch makes the cloth pucker in a new place and throws a sharp shadow across the bands."
+        },
+        {
+          "id": "band-tangle-spiral-hop",
+          "title": "Band Tangle Spiral Hop",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["tangle-loops", "hop-height", "glow-trail"],
+          "cue": "A tangle of coloured elastic bands on a sleeve springs into a spiral when the wearer jumps. Each band leaves a short glowing trail as it stretches and snaps back into place."
+        },
+        {
+          "id": "marble-band-pleat-stitch",
+          "title": "Marble Band Pleat Stitch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "geometry", "texture"],
+          "controls": ["pleat-depth", "marble-count", "stitch-tightness"],
+          "cue": "Small marbles are tucked into folds of cloth and held with elastic bands, making hard pleats. The pleats set into deep grooves that show a pale ring around each marble."
+        }
+      ]
+    },
+    {
+      "id": "steaming-dye-bucket",
+      "title": "Steaming Dye Bucket",
+      "summary": "A bucket of hot dye bath, its steam, bubbles and cooling water as the colour sets.",
+      "ideas": [
+        {
+          "id": "steaming-dye-bucket-plume",
+          "title": "Steaming Dye Bucket Plume",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "fluids", "noise"],
+          "controls": ["plume-height", "steam-density", "drift-speed"],
+          "cue": "Steam rises from a bucket of hot dye and forms a soft column that leans with the draught. As it climbs the plume thins into wisps that carry faint tints of the bath colour."
+        },
+        {
+          "id": "bucket-steam-colour-curl",
+          "title": "Bucket Steam Colour Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "scattering", "color"],
+          "controls": ["curl-tightness", "tint-strength", "scatter-amount"],
+          "cue": "Light from a window passes through the steam over a dye bucket and scatters into pale colour. The curls of vapour turn over one another, and each carries a faint tint of the bath."
+        },
+        {
+          "id": "dye-bath-rolling-boil",
+          "title": "Dye Bath Rolling Boil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "displacement", "motion"],
+          "controls": ["boil-strength", "roll-speed", "surface-bulge"],
+          "cue": "The surface of a dye bath rolls over in slow boils, pushing bright colour up in bulges. Each bulge sinks back and leaves a thin ring of pigment on the rim of the pot."
+        },
+        {
+          "id": "stovetop-dye-bath-bubbles",
+          "title": "Stovetop Dye Bath Bubbles",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "lighting"],
+          "controls": ["bubble-rate", "bubble-size", "glint-gain"],
+          "cue": "Small bubbles form on the bottom of a stovetop dye pot and rise through the colour. As each one breaks at the surface it flashes a little light before the bath settles again."
+        },
+        {
+          "id": "steam-lid-condensation-drip",
+          "title": "Steam Lid Condensation Drip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "refraction"],
+          "controls": ["drip-count", "drop-tint", "lid-fog"],
+          "cue": "Steam condenses on the lid of a dye pot and runs back down in coloured drops. Each drop falls into the bath with a small ring that spreads and then vanishes."
+        },
+        {
+          "id": "dye-bath-heat-haze-lift",
+          "title": "Dye Bath Heat Haze Lift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["distortion", "noise", "lighting"],
+          "controls": ["haze-strength", "lift-height", "shimmer-rate"],
+          "cue": "Heat from a dye bath bends the air above a yard into a shimmering haze. The haze lifts and sways, and the light behind it wavers as if seen through warm glass."
+        },
+        {
+          "id": "bucket-vapour-rainbow-veil",
+          "title": "Bucket Vapour Rainbow Veil",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "color", "volumes"],
+          "controls": ["veil-thickness", "hue-spread", "veil-drift"],
+          "cue": "A thick veil of steam hangs over a row of dye buckets and takes on a soft rainbow of colours. The veil drifts slowly across the courtyard, and each band of colour fades at its edges."
+        },
+        {
+          "id": "cooling-dye-bath-clearing",
+          "title": "Cooling Dye Bath Clearing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "color", "time"],
+          "controls": ["cool-rate", "clear-depth", "colour-fade"],
+          "cue": "As a dye bath cools, its deep colour grows lighter and the surface turns clear at the edges. The last strands of pigment sink slowly to the bottom of the bucket."
+        }
+      ]
+    },
+    {
+      "id": "sunburst-drying-line",
+      "title": "Sunburst Drying Line",
+      "summary": "Rinsed spirals hung in the sun, where light, wind and shade set the colours.",
+      "ideas": [
+        {
+          "id": "sunburst-drying-rack-spokes",
+          "title": "Sunburst Drying Rack Spokes",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "lighting", "shadows"],
+          "controls": ["spoke-count", "shadow-length", "sun-angle"],
+          "cue": "Tie-dyed cloths are pegged to a round drying rack like the spokes of a wheel. The shadows of the spokes fan across the grass and shorten as the sun climbs overhead."
+        },
+        {
+          "id": "spiral-shirt-sun-drying",
+          "title": "Spiral Shirt Sun Drying",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "time"],
+          "controls": ["sun-warmth", "colour-lift", "dry-rate"],
+          "cue": "A spiral-dyed shirt hangs on a line in full sun, and its colours look brighter as the water leaves the fibres. Each hour the dark rings grow a little paler at their centres."
+        },
+        {
+          "id": "clothesline-spiral-flutter",
+          "title": "Clothesline Spiral Flutter",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "shadows"],
+          "controls": ["flutter-rate", "line-sag", "gust-strength"],
+          "cue": "A row of tie-dyed cloths flutters on a clothesline strung across a hillside. Each gust lifts the spiral patterns outward, and their shadows ripple across the dry grass below."
+        },
+        {
+          "id": "sun-faded-sunburst-tint",
+          "title": "Sun Faded Sunburst Tint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "time", "texture"],
+          "controls": ["fade-rate", "tint-shift", "sunburst-rays"],
+          "cue": "Over a summer afternoon a sunburst-patterned cloth slowly fades in the sun, and the bright rays turn soft and pale. Its outer ring keeps more colour than the centre, which takes the light first."
+        },
+        {
+          "id": "wet-spiral-sun-glare",
+          "title": "Wet Spiral Sun Glare",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "lighting", "fluids"],
+          "controls": ["glare-strength", "wet-patch", "sheen-spread"],
+          "cue": "A damp spiral-dyed cloth catches a sharp sun glare where a drop of water sits on its surface. The glare moves as the cloth shifts, and the wet patch dries from the edges inward."
+        },
+        {
+          "id": "drying-spiral-dust-motes",
+          "title": "Drying Spiral Dust Motes",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "mote-glow", "drift-depth"],
+          "cue": "Fine dust motes drift through the sunlight between hanging spiral-dyed cloths. Where a mote passes over a coloured ring it glows for a moment, then drifts on into the shade."
+        },
+        {
+          "id": "noon-sunburst-cloth-shadow",
+          "title": "Noon Sunburst Cloth Shadow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "texture", "lighting"],
+          "controls": ["shadow-sharpness", "ray-contrast", "noon-heat"],
+          "cue": "At midday a sunburst-dyed cloth lies flat on the ground and casts a sharp, dark pattern beneath it. The shadow sharpens at the edges and shows each ray as a thin bright line."
+        },
+        {
+          "id": "breeze-spiral-cloth-sway",
+          "title": "Breeze Spiral Cloth Sway",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "color"],
+          "controls": ["sway-period", "breeze-gust", "spiral-tilt"],
+          "cue": "A tie-dyed scarf hung from a bough sways in a light breeze and turns its spiral pattern slowly to the sun. As the wind eases, the cloth settles into a still curl."
+        }
+      ]
+    },
+    {
+      "id": "quiet-rinse-afternoon",
+      "title": "Quiet Rinse Afternoon",
+      "summary": "Quiet moments at the garden tap and washing bowl where dye runs out and the cloth is wrung.",
+      "ideas": [
+        {
+          "id": "garden-hose-dye-rinse-trickle",
+          "title": "Garden Hose Dye Rinse Trickle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "color", "sprites"],
+          "controls": ["trickle-rate", "tint-load", "puddle-spread"],
+          "cue": "A garden hose runs over a tie-dyed shirt laid across the grass, and dye trickles off the cloth in faint colour. The water pools in the hollows and carries the tint away in slow curls."
+        },
+        {
+          "id": "washing-bowl-dye-swirl",
+          "title": "Washing Bowl Dye Swirl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "motion", "refraction"],
+          "controls": ["swirl-speed", "bowl-depth", "tint-clarity"],
+          "cue": "A cloth is swished in a washing bowl and the water turns a deep, cloudy colour. The swirl carries the tint in slow loops until the water clears to a pale tone."
+        },
+        {
+          "id": "wrung-spiral-water-drips",
+          "title": "Wrung Spiral Water Drips",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["fluids", "particles", "animation"],
+          "controls": ["wring-force", "drip-cadence", "spiral-tightness"],
+          "cue": "A dyed cloth is wrung between two hands until it coils into a tight spiral. Water runs out in thin, coloured drips that fall in a steady rhythm and then slow to a few final drops."
+        },
+        {
+          "id": "rinse-basin-colour-settle",
+          "title": "Rinse Basin Colour Settle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "time", "color"],
+          "controls": ["settle-rate", "basin-tint", "sediment-count"],
+          "cue": "Dye particles that rinsed off a band settle into a basin and drift down to the bottom. Over a few minutes the water turns clear and the particles form a faint film of colour."
+        },
+        {
+          "id": "damp-spiral-hum-ambience",
+          "title": "Damp Spiral Hum Ambience",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "fields", "color"],
+          "controls": ["hum-pitch", "field-density", "tint-spread"],
+          "cue": "A hanging row of damp tie-dye cloths gives off a faint colour field and a soft hum in the still air. The field thickens near the wettest cloth and thins out toward the open yard."
+        },
+        {
+          "id": "spiral-drain-dye-vortex",
+          "title": "Spiral Drain Dye Vortex",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "geometry", "time"],
+          "controls": ["vortex-tightness", "drain-pull", "tint-fade"],
+          "cue": "Rinse water spins down a sink drain in a spiral that carries thin streaks of dye. As the level drops, the colour thins to a last pale ring before it disappears."
+        },
+        {
+          "id": "sun-warm-wet-cloth-steam",
+          "title": "Sun Warm Wet Cloth Steam",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "scattering"],
+          "controls": ["steam-amount", "warmth-glow", "cloth-damp"],
+          "cue": "A freshly rinsed tie-dye shirt warms in the sun and gives off thin wisps of steam. The wisps catch the light and glow faintly with the colours of the cloth."
+        },
+        {
+          "id": "rinse-tap-dye-patience",
+          "title": "Rinse Tap Dye Patience",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["time", "fluids", "color"],
+          "controls": ["rinse-length", "colour-hold", "clear-threshold"],
+          "cue": "A cloth is held under a slow tap and rinsed until the water runs clear, which takes a long while. Colour fades out in stages, the deepest tones lasting longest in the folds."
+        }
+      ]
+    },
+    {
+      "id": "festival-tie-dye-moments",
+      "title": "Festival Tie-Dye Moments",
+      "summary": "Crowd, stage and runway moments where tie-dye sunbursts flare, spin and fade at a dramatic beat.",
+      "ideas": [
+        {
+          "id": "festival-sunburst-crowd-wave",
+          "title": "Festival Sunburst Crowd Wave",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "motion", "lighting"],
+          "controls": ["wave-speed", "sunburst-count", "crowd-glow"],
+          "cue": "A crowd in tie-dye shirts raises their arms together and each shirt flashes a sunburst of colour in turn. The wave of light rolls across the field and dims as it reaches the far stage."
+        },
+        {
+          "id": "runway-spiral-cape-swirl",
+          "title": "Runway Spiral Cape Swirl",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "depth"],
+          "controls": ["cape-spin", "swirl-length", "hem-lift"],
+          "cue": "A model turns on a runway in a spiral-dyed cape that flares outward as she spins. The hem lifts into a wide ring and drops back, and the colours stay sharp against the dark floor."
+        },
+        {
+          "id": "stage-dye-rings-spotlight",
+          "title": "Stage Dye Rings Spotlight",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "post", "color"],
+          "controls": ["spotlight-width", "ring-gain", "fade-out"],
+          "cue": "A spotlight lands on a dyed backdrop of rainbow rings and the colours flare to full strength. The rings then soften and fade to a dim wash as the light moves off the stage."
+        },
+        {
+          "id": "festival-dye-squirt-volley",
+          "title": "Festival Dye Squirt Volley",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["particles", "fluids", "camera"],
+          "controls": ["volley-count", "splash-size", "camera-shake"],
+          "cue": "A line of performers squirts dye from bottles in a quick volley across the stage. Each splash hits the lens in a burst of colour, and the camera jolts slightly with every hit."
+        },
+        {
+          "id": "sunburst-finale-burst",
+          "title": "Sunburst Finale Burst",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["geometry", "post", "color"],
+          "controls": ["burst-count", "ray-length", "flash-decay"],
+          "cue": "At the end of a festival set, a spiral sunburst bursts across the screen in layered colours. The rays shoot outward and then fade in a soft ring that hangs in the air for a moment."
+        },
+        {
+          "id": "tie-dye-runway-fabric-fold",
+          "title": "Tie-Dye Runway Fabric Fold",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["meshes", "shadows", "texture"],
+          "controls": ["fold-count", "shadow-depth", "fabric-weight"],
+          "cue": "A long tie-dyed gown is gathered at the waist and falls into soft folds as a model steps forward. Each fold casts a darker shadow, and the spiral colours settle into the creases."
+        },
+        {
+          "id": "dye-drop-stage-countdown",
+          "title": "Dye Drop Stage Countdown",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["time", "particles", "color"],
+          "controls": ["count-rate", "drop-tint", "countdown-length"],
+          "cue": "A giant dye drop falls on a stage screen at each beat of a countdown, and every drop splashes a new colour. The splash fades before the next drop lands, so the sequence repeats evenly."
+        },
+        {
+          "id": "crowd-band-sunburst-echo",
+          "title": "Crowd Band Sunburst Echo",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "lighting", "color"],
+          "controls": ["echo-delay", "sunburst-glow", "beat-sensitivity"],
+          "cue": "A crowd waves tie-dye bands in time with the music, and each beat sends a sunburst of colour flashing back from the front rows. The echo fades out over the back of the crowd."
+        }
+      ]
+    }
+  ]
+}

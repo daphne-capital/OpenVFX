@@ -1,0 +1,14 @@
+{
+  "id": "celebration.confetti-rain",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/confetti-rain.ts": "e5452aa83de161b206c97e594c627767ca31c653b5146ad300c66bc656180045"
+  },
+  "sheet": "6c4ed263c3e6aee43532126ca312338ed0b8682b9fa3be4429b1a229205a0e7e",
+  "at": "2026-12-14T06:44:59.850Z",
+  "history": []
+}

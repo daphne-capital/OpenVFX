@@ -1,0 +1,703 @@
+{
+  "id": "hand-wrap-tape-unspool",
+  "title": "Hand Wrap Tape Unspool",
+  "summary": "Training gear being prepared by hand: tape rolls unspooling, cloth wraps spiralling, seams shimmering and quiet storerooms where the kit waits.",
+  "families": [
+    {
+      "id": "tape-roll-unspool",
+      "title": "Tape Roll Unspool",
+      "summary": "A roll of training tape turns, loosens and pays out its length onto the bench.",
+      "ideas": [
+        {
+          "id": "cardboard-core-tape-roll-spin",
+          "title": "Cardboard Core Tape Roll Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "animation", "texture"],
+          "controls": ["spin-speed", "core-wobble", "unwind-length"],
+          "cue": "A fresh roll of cloth tape rests on a bench with its cardboard core showing at one end. When the tail is drawn out, the roll turns slowly while its wound layers loosen one by one into the air."
+        },
+        {
+          "id": "unspool-tail-glint-trail",
+          "title": "Unspool Tail Glint Trail",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "trails", "ribbons"],
+          "controls": ["glint-count", "tail-length", "trail-fade"],
+          "cue": "A pale strip of tape peels from the roll and catches the window light along its edge. A thin glint trails behind the moving tail and fades over the bench before the strip falls still."
+        },
+        {
+          "id": "roll-diameter-shrink-count",
+          "title": "Roll Diameter Shrink Count",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "depth", "data"],
+          "controls": ["layer-count", "shrink-rate", "core-radius"],
+          "cue": "Each length pulled from the roll leaves a smaller ring of tape wound around the core. A faint counter in the corner shows the layers dwindling as the outer edge pulls inward."
+        },
+        {
+          "id": "sticky-side-ghost-print",
+          "title": "Sticky Side Ghost Print",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "texture", "fields"],
+          "controls": ["print-density", "print-fade", "ghost-spread"],
+          "cue": "The underside of a tape strip is pressed onto the bench and a faint sticky print of its pattern stays behind. The print smears slightly as the strip lifts and fades into the wood grain over a few seconds."
+        },
+        {
+          "id": "spool-hum-ring-cascade",
+          "title": "Spool Hum Ring Cascade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "ribbons", "time"],
+          "controls": ["hum-pitch", "ring-count", "cascade-delay"],
+          "cue": "Three tape rolls stacked on a shelf begin to ring softly, each with its own pitch. Thin pale rings ripple outward from each roll and cascade down the shelf to the floor."
+        },
+        {
+          "id": "drawn-out-tape-length-gauge",
+          "title": "Drawn Out Tape Length Gauge",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "typography", "geometry"],
+          "controls": ["length-target", "tick-spacing", "gauge-glow"],
+          "cue": "A thin tape measure of light scrolls across the screen as the tail is pulled, with ticks marking each stretch of length. When the target length is reached the ticks flash once and the strip stops."
+        },
+        {
+          "id": "torn-end-curl-release",
+          "title": "Torn End Curl Release",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["distortion", "geometry", "motion"],
+          "controls": ["curl-tightness", "tear-jag", "release-speed"],
+          "cue": "The loose end of a freshly torn strip curls up and away from the roll like a tiny ribbon. Its jagged edge bends in the draft, and the curl releases in one quick flick before settling."
+        },
+        {
+          "id": "roll-hub-dust-motes",
+          "title": "Roll Hub Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["mote-count", "beam-tilt", "mote-drift"],
+          "cue": "Shafts of morning light cross a storeroom shelf where a tape roll sits. Motes of loose dust drift slowly through the beam and settle on the cardboard core."
+        }
+      ]
+    },
+    {
+      "id": "wrap-cloth-spiral",
+      "title": "Wrap Cloth Spiral",
+      "summary": "Soft gauze and cotton wrap travel in long spirals around a hand, a bar or a grip before a session.",
+      "ideas": [
+        {
+          "id": "gauze-spiral-around-palm-wrap",
+          "title": "Gauze Spiral Around Palm Wrap",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["ribbons", "motion", "depth"],
+          "controls": ["spiral-pitch", "wrap-tension", "cloth-sag"],
+          "cue": "A strip of pale gauze is laid against the back of a hand and carried around the palm in a tight spiral. Each pass lays a flatter band over the last, and the cloth draws in with a faint crinkle at the wrist."
+        },
+        {
+          "id": "cotton-wrap-pleat-fold",
+          "title": "Cotton Wrap Pleat Fold",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "displacement", "texture"],
+          "controls": ["pleat-count", "fold-depth", "fold-speed"],
+          "cue": "A length of stretch cotton lies flat on a table, then folds itself into neat pleats from one end. The creases travel down the cloth like a ripple and lock into place."
+        },
+        {
+          "id": "wrap-weave-thread-shimmer",
+          "title": "Wrap Weave Thread Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "refraction"],
+          "controls": ["weave-density", "sheen-angle", "thread-shine"],
+          "cue": "Light slides across the fine weave of a cotton wrap as it is turned in the hand. Each thread catches the light for a moment and then lets it go, so the whole strip seems to breathe."
+        },
+        {
+          "id": "wrap-tension-tightening-band",
+          "title": "Wrap Tension Tightening Band",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "distortion", "depth"],
+          "controls": ["squeeze-amount", "band-count", "release-ease"],
+          "cue": "A pale band of cloth tightens around a wrist when a tension meter in the scene reads a firm pull. Each band squeezes in a short step, creasing the fabric, and eases back when the pull lets go."
+        },
+        {
+          "id": "starch-stiffened-wrap-crackle",
+          "title": "Starch Stiffened Wrap Crackle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "color"],
+          "controls": ["crack-count", "starch-dust", "stiffen-speed"],
+          "cue": "A cloth wrap soaked in pale starch dries on a rack and stiffens from the edges inward. Tiny hairline cracks open across its surface, each with a faint dusty puff."
+        },
+        {
+          "id": "loose-end-flutter-in-draft",
+          "title": "Loose End Flutter in Draft",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["flutter-rate", "end-length", "draft-strength"],
+          "cue": "The loose end of a finished wrap hangs from a hook and lifts gently in a passing draft. It flutters in a slow loop, its frayed tip brushing the wall each time it swings back."
+        },
+        {
+          "id": "wrap-count-layer-stack",
+          "title": "Wrap Count Layer Stack",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["depth", "compositing", "color"],
+          "controls": ["layer-count", "layer-tint", "stack-offset"],
+          "cue": "A stack of thin coloured layers rises up a sketch of a forearm, one for each pass of cloth. Each new layer fades in with a slightly different tint and settles on top of the last."
+        },
+        {
+          "id": "cloth-dye-bloom-wrap",
+          "title": "Cloth Dye Bloom Wrap",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "color", "texture"],
+          "controls": ["bloom-spread", "dye-hue", "bleed-rate"],
+          "cue": "A drop of coloured dye lands on a white wrap and spreads outward through the cotton in a soft bloom. The edges of the stain keep creeping along the threads until the strip is evenly tinted."
+        }
+      ]
+    },
+    {
+      "id": "tear-and-stick",
+      "title": "Tear and Stick",
+      "summary": "A strip is torn by hand, smoothed down and pressed to its cloth until the edges hold.",
+      "ideas": [
+        {
+          "id": "hand-tear-tape-strip-split",
+          "title": "Hand Tear Tape Strip Split",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "motion"],
+          "controls": ["tear-speed", "fiber-count", "split-fray"],
+          "cue": "A strip of tape is pulled sideways between two hands and its backing splits along a crooked line. Tiny fibres stand up from the tear and drift briefly before settling onto the bench."
+        },
+        {
+          "id": "smooth-down-roller-tape-wave",
+          "title": "Smooth Down Roller Tape Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "lighting", "motion"],
+          "controls": ["wave-width", "press-speed", "sheen-band"],
+          "cue": "A flat palm sweeps across a fresh strip of tape and pushes a small wave of air bubbles ahead of it. A soft sheen follows the palm as the bubbles are smoothed toward the edge and vanish."
+        },
+        {
+          "id": "adhesive-tack-pull-string",
+          "title": "Adhesive Tack Pull String",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["ribbons", "refraction", "time"],
+          "controls": ["string-length", "string-thin", "tack-pull"],
+          "cue": "When a sticky surface is lifted away from another, a thin glossy thread of adhesive stretches between them. The thread thins and snaps, leaving a tiny bead at each end."
+        },
+        {
+          "id": "overlap-seam-stick-press",
+          "title": "Overlap Seam Stick Press",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "lighting", "geometry"],
+          "controls": ["overlap-width", "press-glow", "seam-depth"],
+          "cue": "Two ends of a strip overlap on a cloth and a line of light runs along their edge as they are pressed together. The seam seals from one end to the other and then dims to a thin glow."
+        },
+        {
+          "id": "fresh-tape-haze-cloud",
+          "title": "Fresh Tape Haze Cloud",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["cloud-size", "cloud-tint", "drift-speed"],
+          "cue": "A cool green haze rises off a freshly torn strip and rolls slowly across the room at shoulder height. The haze thins and disperses toward the windows in a few seconds."
+        },
+        {
+          "id": "sticky-residue-glimmer-bench",
+          "title": "Sticky Residue Glimmer Bench",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "texture"],
+          "controls": ["glimmer-count", "residue-gloss", "bench-dust"],
+          "cue": "A faint glossy film shows where tape was peeled from a wooden bench. The film catches the lamp light in small glimmers that fade as the bench dries."
+        },
+        {
+          "id": "peel-back-curl-reveal",
+          "title": "Peel Back Curl Reveal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "reflection", "animation"],
+          "controls": ["curl-radius", "reveal-speed", "backing-sheen"],
+          "cue": "A strip of backing paper peels off and curls back on itself to reveal the glossy sticky side below. The curl grows as the paper lifts and finally rolls up with a soft snap."
+        },
+        {
+          "id": "torn-edge-tooth-pattern",
+          "title": "Torn Edge Tooth Pattern",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sdf", "displacement", "texture"],
+          "controls": ["tooth-count", "jag-depth", "edge-glow"],
+          "cue": "A magnified view of a torn tape edge shows a row of jagged teeth where the fibres pulled apart. The teeth light up one at a time from left to right and then fade back to a plain edge."
+        }
+      ]
+    },
+    {
+      "id": "stitch-line-shimmer",
+      "title": "Stitch Line Shimmer",
+      "summary": "The thread lines of seams and stitching on straps, pads and wraps catch light as they are sewn and worn.",
+      "ideas": [
+        {
+          "id": "stitch-needle-pass-trace",
+          "title": "Stitch Needle Pass Trace",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "animation", "lighting"],
+          "controls": ["stitch-length", "trace-glow", "needle-speed"],
+          "cue": "A needle passes through a strip of cloth and leaves a glowing trace of thread behind it. The trace grows in short, even stitches until the seam runs the whole length of the strap."
+        },
+        {
+          "id": "seam-thread-sheen-wave",
+          "title": "Seam Thread Sheen Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture", "motion"],
+          "controls": ["sheen-width", "wave-speed", "thread-gloss"],
+          "cue": "A pale sheen slides slowly along a double-stitched seam in a steady loop. Each stitch flashes as the light passes over it, then the sheen travels on to the next."
+        },
+        {
+          "id": "lamp-lit-stitch-line-shimmer",
+          "title": "Lamp Lit Stitch Line Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows", "refraction"],
+          "controls": ["lamp-angle", "shimmer-gain", "seam-depth"],
+          "cue": "A desk lamp swung close to a stitched strap makes each stitch throw a tiny shadow and catch a glint. Tilting the lamp moves the glints along the seam like beads on a wire."
+        },
+        {
+          "id": "thread-tension-ripple-seam",
+          "title": "Thread Tension Ripple Seam",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "geometry", "motion"],
+          "controls": ["ripple-height", "tension-spread", "ripple-decay"],
+          "cue": "A gentle tug on one end of a stitched seam makes the cloth ripple along the thread line. The ripple spreads outward and dies away over a few beats as the tension evens out."
+        },
+        {
+          "id": "bobbin-thread-unwind-ring",
+          "title": "Bobbin Thread Unwind Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "ribbons", "depth"],
+          "controls": ["thread-length", "spin-rate", "ring-thickness"],
+          "cue": "A bobbin of pale thread spins in its case and feeds a fine line out through the eye. The thread loops in a tight ring around the bobbin as it turns, then pays out in a smooth continuous curl."
+        },
+        {
+          "id": "embroidered-lane-number-stitch-glow",
+          "title": "Embroidered Lane Number Stitch Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["glow-spread", "stitch-count", "outline-width"],
+          "cue": "A simple number is stitched in thread across the front of a training bib. Each stitch lights up in turn from the top down until the whole number glows softly and holds."
+        },
+        {
+          "id": "raveled-seam-thread-curl",
+          "title": "Raveled Seam Thread Curl",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["ribbons", "distortion", "time"],
+          "controls": ["curl-count", "unravel-speed", "thread-sheen"],
+          "cue": "A worn seam begins to unravel, and its loose threads curl up into little spirals that shine like wire. The curls slowly straighten and float away from the cloth."
+        },
+        {
+          "id": "stitch-count-meter-ticks",
+          "title": "Stitch Count Meter Ticks",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "data", "geometry"],
+          "controls": ["tick-count", "tick-gap", "meter-fill"],
+          "cue": "A row of small tick marks runs along the edge of a screen panel and fills one stitch at a time as a seam is sewn. When the seam is complete the row glows once and holds steady."
+        }
+      ]
+    },
+    {
+      "id": "colour-spin-spools",
+      "title": "Colour Spin Spools",
+      "summary": "Coloured tape and thread spools turn on their rods, and their hues blend as they spin.",
+      "ideas": [
+        {
+          "id": "colour-ring-spool-spin",
+          "title": "Colour Ring Spool Spin",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "motion", "depth"],
+          "controls": ["spin-speed", "ring-count", "hue-shift"],
+          "cue": "A stack of coloured tape spools spins slowly on a rod, each one showing a band of its own colour. The bands blur into a soft spiral of mixed hues as the spools turn."
+        },
+        {
+          "id": "teal-ochre-tape-edge-spin",
+          "title": "Teal Ochre Tape Edge Spin",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "lighting", "refraction"],
+          "controls": ["colour-pair", "edge-gloss", "spin-rate"],
+          "cue": "The edge of a roll shows alternating stripes of teal and ochre that flicker past as the roll rotates. The two colours mix into a muted green where they overlap and separate again at every turn."
+        },
+        {
+          "id": "hue-fade-dye-drum",
+          "title": "Hue Fade Dye Drum",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fluids", "time"],
+          "controls": ["hue-sweep", "drum-speed", "fade-length"],
+          "cue": "A drum of coloured tape turns, and each strip it releases fades from one hue into the next as it unwinds. The fade runs along the length of the strip and stops once the colour settles into its final shade."
+        },
+        {
+          "id": "colour-stripe-pinwheel-reel",
+          "title": "Colour Stripe Pinwheel Reel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "color", "motion"],
+          "controls": ["stripe-count", "reel-spin", "stripe-width"],
+          "cue": "A reel is marked with wide coloured stripes that turn around its face like a pinwheel. The stripes spin faster toward the rim and slow to a stop at the hub."
+        },
+        {
+          "id": "spool-colour-rainbow-spill",
+          "title": "Spool Colour Rainbow Spill",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "particles", "depth"],
+          "controls": ["spill-count", "rainbow-width", "spill-spread"],
+          "cue": "A box of coloured spools tips over on the floor and spills a fan of tape across the boards. Each length unrolls in its own colour, and the fan arcs wide before the lengths lie still."
+        },
+        {
+          "id": "thread-spool-swatch-match",
+          "title": "Thread Spool Swatch Match",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["color", "data", "masking"],
+          "controls": ["match-tolerance", "swatch-count", "highlight-gain"],
+          "cue": "A row of thread spools is held against a swatch card, and each spool lights when its colour matches. Near matches glow dimly, and an exact match brightens and holds."
+        },
+        {
+          "id": "aurora-tinted-tape-roll",
+          "title": "Aurora Tinted Tape Roll",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "refraction"],
+          "controls": ["aurora-band", "tint-strength", "shimmer-speed"],
+          "cue": "A roll of pale tape takes on the soft green and violet bands of a northern sky as it is turned under a glowing lamp. The bands drift across the surface and fade back to white when the roll stops."
+        },
+        {
+          "id": "colour-lock-spool-hum",
+          "title": "Colour Lock Spool Hum",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "time", "audio"],
+          "controls": ["lock-speed", "hum-pitch", "tint-fade"],
+          "cue": "A coloured spool slows and its hue locks into one solid shade as a low hum fades out. The colour bands stop blurring, and each stripe comes back into focus."
+        }
+      ]
+    },
+    {
+      "id": "prep-bench-ritual",
+      "title": "Prep Bench Ritual",
+      "summary": "The quiet routine of laying out wraps, tape and straps on a training bench before a session.",
+      "ideas": [
+        {
+          "id": "bench-layout-tape-line-draw",
+          "title": "Bench Layout Tape Line Draw",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "geometry", "lighting"],
+          "controls": ["line-length", "line-glow", "draw-speed"],
+          "cue": "A thin line of light is drawn along a bench to mark where each piece of gear will go. The line runs from end to end, then breaks into short dashes where each item is laid down."
+        },
+        {
+          "id": "gear-tray-sequence-lamps",
+          "title": "Gear Tray Sequence Lamps",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["slot-count", "glow-spread", "tray-tilt"],
+          "cue": "Small lamps set into a gear tray light one at a time to show the order of the prepared items. Each lamp dims once its item has been taken, and the last one goes dark."
+        },
+        {
+          "id": "chalk-dust-prep-cloud",
+          "title": "Chalk Dust Prep Cloud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["dust-amount", "dust-drift", "light-shafts"],
+          "cue": "A pinch of chalk dust rubbed between two fingers lifts into a pale cloud above the bench. The cloud spreads thinly across the light beam and settles back onto the wood."
+        },
+        {
+          "id": "wrap-set-checklist-ticks",
+          "title": "Wrap Set Checklist Ticks",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["typography", "data", "geometry"],
+          "controls": ["item-count", "tick-pop", "checklist-gap"],
+          "cue": "A small checklist panel on a screen shows the wrap, the tape and the strap as separate lines. Each tick pops into place as its item is set down, and the panel glows once when every line is marked."
+        },
+        {
+          "id": "training-hall-lamp-sweep",
+          "title": "Training Hall Lamp Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "motion", "depth"],
+          "controls": ["sweep-speed", "lamp-count", "beam-width"],
+          "cue": "Overhead lamps in a training hall swing on one after another from one end to the other. Each lamp leaves a warm pool of light on the floor that fades as the next lamp takes over."
+        },
+        {
+          "id": "rolled-mat-unfurl-shadow",
+          "title": "Rolled Mat Unfurl Shadow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["shadows", "animation", "geometry"],
+          "controls": ["unfurl-speed", "shadow-length", "mat-curl"],
+          "cue": "A rolled exercise mat is unfurled across the floor, and its shadow grows out beside it. The curl flattens from one end to the other, and the shadow settles into a long dark strip."
+        },
+        {
+          "id": "bench-wipe-dust-trail",
+          "title": "Bench Wipe Dust Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "trails", "texture"],
+          "controls": ["trail-width", "dust-count", "wipe-speed"],
+          "cue": "A cloth is wiped along a dusty bench and leaves a clean streak behind it. Loose dust lifts at the edge of the streak and drifts down into the gaps between the boards."
+        },
+        {
+          "id": "kit-bag-zip-open-glow",
+          "title": "Kit Bag Zip Open Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "animation", "masking"],
+          "controls": ["zip-speed", "interior-glow", "teeth-shine"],
+          "cue": "The zip of a kit bag runs open, and a warm glow spills from the inside onto the floor. The teeth of the zip catch the light one by one as the opening widens."
+        }
+      ]
+    },
+    {
+      "id": "loops-and-knots",
+      "title": "Loops and Knots",
+      "summary": "Lengths of tape, cord and strap are looped, tied and drawn tight into fastenings.",
+      "ideas": [
+        {
+          "id": "hook-and-loop-strap-snap",
+          "title": "Hook and Loop Strap Snap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "motion", "sdf"],
+          "controls": ["snap-force", "hook-count", "snap-glow"],
+          "cue": "Two halves of a hook and loop strap are pressed together and catch with a soft crackle of tiny hooks. A ring of small sparks appears along the seam and then goes out as the strap sits flat."
+        },
+        {
+          "id": "overhand-knot-tightening-ring",
+          "title": "Overhand Knot Tightening Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["knot-tightness", "loop-count", "ring-glow"],
+          "cue": "A loose overhand knot is drawn tight, and its loops shrink in a series of small pulls. A soft ring of light runs around each loop as it closes and then fades into the cord."
+        },
+        {
+          "id": "slip-loop-cord-cinch",
+          "title": "Slip Loop Cord Cinch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "geometry", "animation"],
+          "controls": ["cinch-speed", "loop-radius", "cord-sheen"],
+          "cue": "A running loop on a cord slides closed around a bundle of wraps when the end is pulled. The loop narrows steadily and holds, its surface shining where the cord rubs against itself."
+        },
+        {
+          "id": "figure-eight-strap-lattice",
+          "title": "Figure Eight Strap Lattice",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "depth"],
+          "controls": ["lattice-cells", "strap-width", "weave-glow"],
+          "cue": "Straps cross over one another in a figure-eight path and draw a lattice of lit lines across a board. Each crossing is outlined in a thin glow as the lattice completes."
+        },
+        {
+          "id": "stretch-band-recoil-ring",
+          "title": "Stretch Band Recoil Ring",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "ribbons", "motion"],
+          "controls": ["stretch-amount", "recoil-speed", "band-tint"],
+          "cue": "An elastic band is stretched between two fingers and springs back with a quick ripple along its length. The ripple travels back and forth a few times, and then the band rests still."
+        },
+        {
+          "id": "bundle-tie-off-pulse",
+          "title": "Bundle Tie Off Pulse",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture", "time"],
+          "controls": ["pulse-period", "tie-tightness", "pulse-glow"],
+          "cue": "A bundle of coiled cords is tied off with a neat knot that pulses faintly with each beat. The pulse grows brighter as the tie is pulled and dims again over a short rest."
+        },
+        {
+          "id": "spring-clip-tape-loop-click-flash",
+          "title": "Spring Clip Tape Loop Click Flash",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "shadows", "animation"],
+          "controls": ["flash-size", "gate-speed", "click-glow"],
+          "cue": "The spring gate of a small metal clip swings shut and gives a bright flash at the latch. A short light trail follows the gate as it closes and fades quickly."
+        },
+        {
+          "id": "lace-eyelet-zigzag-spark",
+          "title": "Lace Eyelet Zigzag Spark",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "particles", "motion"],
+          "controls": ["zigzag-count", "spark-rate", "lace-length"],
+          "cue": "A lace is pulled through its eyelets in a steady zigzag, and each crossing throws a tiny spark where the cord rubs. The sparks thin out as the lace is drawn all the way through."
+        }
+      ]
+    },
+    {
+      "id": "storeroom-quiet",
+      "title": "Storeroom Quiet",
+      "summary": "Still moments in a storeroom and corridor where tape, cloth and straps wait between sessions.",
+      "ideas": [
+        {
+          "id": "shelf-of-rolls-dim-glow",
+          "title": "Shelf of Rolls Dim Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["glow-level", "shelf-count", "dusk-tint"],
+          "cue": "A shelf of tape rolls sits in the dim storeroom with a faint lamp glow on each roll's edge. The glow warms and cools slowly as the light outside changes through the evening."
+        },
+        {
+          "id": "drying-wrap-rack-breeze-sway",
+          "title": "Drying Wrap Rack Breeze Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "noise", "motion"],
+          "controls": ["sway-amplitude", "breeze-period", "rack-count"],
+          "cue": "Lengths of drying wrap hang on a rack and sway gently in a slow breeze from an open window. Each length swings out and back at its own pace, so the rack never moves in unison."
+        },
+        {
+          "id": "storeroom-ceiling-fan-shadow-sweep",
+          "title": "Storeroom Ceiling Fan Shadow Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation", "motion"],
+          "controls": ["blade-count", "sweep-speed", "shadow-softness"],
+          "cue": "A slow ceiling fan turns above the storeroom shelves and throws a moving shadow across the stacked boxes. Each blade passes over the rolls in turn and leaves the shelves in soft shade for a moment."
+        },
+        {
+          "id": "closing-cabinet-latch-echo",
+          "title": "Closing Cabinet Latch Echo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "time", "audio"],
+          "controls": ["echo-count", "latch-glow", "echo-decay"],
+          "cue": "A cabinet door swings shut and its latch flashes a small light. The light repeats in faint echoes that step quieter each time and vanish before the room goes dark."
+        },
+        {
+          "id": "strip-light-flicker-stock-room",
+          "title": "Strip Light Flicker Stock Room",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["lighting", "noise", "time"],
+          "controls": ["flicker-rate", "flicker-depth", "bulb-hum"],
+          "cue": "An old strip light in the storeroom stutters and then steadies as its switch is flicked on. Each flicker throws a brief pale band across the shelves before the light holds."
+        },
+        {
+          "id": "corridor-footstep-ripple-light",
+          "title": "Corridor Footstep Ripple Light",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "time"],
+          "controls": ["step-interval", "ripple-width", "fade-tail"],
+          "cue": "A pale ripple of light runs along a corridor floor each time someone walks past the door. The ripples repeat at the pace of the footsteps and fade out behind the walker into the dark."
+        },
+        {
+          "id": "folded-wrap-stack-breathing",
+          "title": "Folded Wrap Stack Breathing",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "displacement", "texture"],
+          "controls": ["breath-period", "fold-count", "stack-sway"],
+          "cue": "A neat stack of folded cotton wraps seems to rise and fall very gently, as if breathing. Each fold lifts a fraction and settles back, and the stack returns to rest after a long soft cycle."
+        },
+        {
+          "id": "last-light-through-storeroom-blinds",
+          "title": "Last Light Through Storeroom Blinds",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["blind-slat-count", "sunset-warmth", "stripe-sharpness"],
+          "cue": "Evening sunlight passes through the slats of a window blind and lays long bars of warm light across the storeroom floor. The bars slide slowly over the shelves until the sun drops and the room goes dark."
+        }
+      ]
+    }
+  ]
+}

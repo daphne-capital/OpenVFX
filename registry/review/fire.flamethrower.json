@@ -1,0 +1,16 @@
+{
+  "id": "fire.flamethrower",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/flamethrower.ts": "af1622da00303d2a4bb3ffe97f830aa28999b873752a1419f48aac49bb5b82a2",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/flamethrower.ts": "4e1bb3586ced667fa179c169ee918fcb74bed2ff1aa90bd9ab61a56fb46d7be1"
+  },
+  "sheet": "66c53f7318e59c465a239e3a239b62502f654ea662e196fd9dfb69b74bf39d7e",
+  "at": "2026-12-14T08:12:08.084Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "iron-filing-field-pocket",
+  "title": "Iron Filing Field Pocket",
+  "summary": "A pocket world drawn by iron filings tracing a magnetic field, with its threshold, folded horizons, field currents, glowing core, drifting occupants, weather, impossible rooms and moments of collapse.",
+  "families": [
+    {
+      "id": "pocket-threshold",
+      "title": "Pocket Threshold",
+      "summary": "The edge where an ordinary sheet of filings tips over into a space that is larger on the inside.",
+      "ideas": [
+        {
+          "id": "pocket-seam-in-the-filing-sheet",
+          "title": "Pocket Seam in the Filing Sheet",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "distortion"],
+          "controls": ["seam-width", "glint-count"],
+          "cue": "A flat sheet of iron filings on glass suddenly parts along a thin dark seam across its middle. Pale light spills up through the gap, and the seam closes slowly as the filings slide back into place."
+        },
+        {
+          "id": "lip-of-the-pocket-rim",
+          "title": "Lip of the Pocket Rim",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["masking", "lighting"],
+          "controls": ["rim-height", "pulse-rate"],
+          "cue": "A ring of filings stands up around a shallow dish and forms a rim that glows softly along its top edge. The rim pulses every few seconds, and each pulse lifts a few more filings into the curve."
+        },
+        {
+          "id": "doorway-made-of-field-lines",
+          "title": "Doorway Made of Field Lines",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["trails", "geometry"],
+          "controls": ["arch-height", "line-density"],
+          "cue": "Field lines bend upward from a flat plane and cross over one another to form a tall arch that a figure could walk through. The arch stays open for a moment, then the lines unwind and drop back down to the plane."
+        },
+        {
+          "id": "filing-curtain-hung-at-the-edge",
+          "title": "Filing Curtain Hung at the Edge",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["curtain-drift", "grain-count"],
+          "cue": "A thin curtain of fine filings hangs in the air where a magnet's edge meets open space. The curtain sways slowly in a draft, and the grains catch the light in a shimmer along its folds."
+        },
+        {
+          "id": "pocket-threshold-ring-step",
+          "title": "Pocket Threshold Ring Step",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["step-radius", "ring-brightness"],
+          "cue": "When a foot crosses the threshold ring laid in iron filings, the grains ripple outward and the ring brightens for a beat. The ripple settles and the local field resets so the ring waits for the next crossing."
+        },
+        {
+          "id": "pocket-rim-sink-in-dust",
+          "title": "Pocket Rim Sink in Dust",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles"],
+          "controls": ["sink-depth", "dust-count"],
+          "cue": "A shallow pit forms in a bed of fine dust as the rim of an invisible pocket presses down into it. Grains slide into the pit from every side, and the pit holds its shape for a while before the dust level evens out."
+        },
+        {
+          "id": "pocket-threshold-hum-under-filings",
+          "title": "Pocket Threshold Hum Under Filings",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-pitch", "grain-tremble"],
+          "cue": "A low hum rises from beneath a taut sheet of filings as the threshold opens, and the grains tremble in time with the sound. Each swell draws the grains into a slightly tighter pattern before they relax again."
+        },
+        {
+          "id": "pocket-crossing-mark-on-plate",
+          "title": "Pocket Crossing Mark on Plate",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["decals", "lighting"],
+          "controls": ["mark-size", "fade-speed"],
+          "cue": "A chalk-pale mark appears on a steel plate where a figure stepped across the pocket line, drawn out of settling filings. The mark glows faintly and then fades over several seconds until only a dull scratch remains."
+        }
+      ]
+    },
+    {
+      "id": "folded-horizon",
+      "title": "Folded Horizon",
+      "summary": "Horizons that fold back on themselves so that distance inside the pocket no longer matches the distance outside.",
+      "ideas": [
+        {
+          "id": "filing-horizon-folded-like-a-sheet",
+          "title": "Filing Horizon Folded Like a Sheet",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "distortion"],
+          "controls": ["fold-count", "bend-depth"],
+          "cue": "A flat plain of filings lifts at its far edge and folds over like a sheet of paper until the far horizon sits just above the near one. The fold holds steady, and the grains along it shine brighter where the curve is tightest."
+        },
+        {
+          "id": "filing-plain-that-loops-back",
+          "title": "Filing Plain That Loops Back",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "geometry"],
+          "controls": ["loop-length", "trail-width"],
+          "cue": "Lines of filings run out across a dark plain and curve back to the start after a short walk. Each loop traces a closed ring of pale light that shifts slowly as the lines re-form."
+        },
+        {
+          "id": "filing-grid-distance-that-shrinks",
+          "title": "Filing Grid Distance That Shrinks",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["depth", "geometry"],
+          "controls": ["compression", "grid-spacing"],
+          "cue": "A grid of iron filings seems to pull inward when a viewer steps forward, and the far rows crowd together until they touch. The rows spring apart again when the viewer steps back, and the lines settle into even spacing."
+        },
+        {
+          "id": "pocket-sky-that-sits-on-ground",
+          "title": "Pocket Sky That Sits on Ground",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection"],
+          "controls": ["sky-tilt", "reflection-strength"],
+          "cue": "A band of pale light lies flat on the ground where the sky should be, with iron filings showing its curve beneath it. The band tilts slowly as the pocket turns, and the reflected glow rolls across the ground like water."
+        },
+        {
+          "id": "filing-slope-that-climbs-itself",
+          "title": "Filing Slope That Climbs Itself",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "motion"],
+          "controls": ["climb-angle", "grain-speed"],
+          "cue": "A slope of filings tilts upward and carries the grains along it until they arrive back at the bottom. The stream of grains loops over the same slope forever, each grain glowing as it passes the highest point."
+        },
+        {
+          "id": "pocket-edge-where-two-horizons-meet",
+          "title": "Pocket Edge Where Two Horizons Meet",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["masking", "compositing"],
+          "controls": ["seam-sharpness", "overlap-width"],
+          "cue": "Two horizons laid in filings meet at a sharp seam, one above the other, and their lines overlap for a short band. The overlap flickers as the seam is drawn, and then it locks in while the two patterns stay separate."
+        },
+        {
+          "id": "filing-far-edge-curling-up",
+          "title": "Filing Far Edge Curling Up",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["displacement", "lighting"],
+          "controls": ["curl-radius", "edge-light"],
+          "cue": "The far edge of a filing plain curls up like a wave cresting over a magnet pole. The curl rises in a smooth arc and then drops back flat, with the grains along its crest catching a thin white line of light."
+        },
+        {
+          "id": "field-horizon-pulled-by-a-magnet",
+          "title": "Field Horizon Pulled by a Magnet",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "distortion"],
+          "controls": ["pull-strength", "horizon-tilt"],
+          "cue": "A magnet placed under a plain of filings tips the whole horizon toward it, bending the grains into a visible slope. When the magnet is moved, the horizon swings with it and then settles at the new tilt."
+        }
+      ]
+    },
+    {
+      "id": "filing-current",
+      "title": "Filing Current",
+      "summary": "The field lines themselves, drawn in iron filings as currents that carry grains through the pocket.",
+      "ideas": [
+        {
+          "id": "filing-current-carrying-grains-along-arcs",
+          "title": "Filing Current Carrying Grains Along Arcs",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["trails", "particles"],
+          "controls": ["arc-count", "grain-speed"],
+          "cue": "Iron filings slide along a set of curved arcs that run from one pole across the pocket to the other. Each arc carries a bright stream of grains, and the streams run in a steady loop with no grain stopping."
+        },
+        {
+          "id": "field-spiral-current-from-the-core",
+          "title": "Field Spiral Current from the Core",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "geometry"],
+          "controls": ["spiral-turns", "trail-length"],
+          "cue": "Grains curl outward from the core in a tight spiral, each turn wider than the one before. The spiral holds its shape as it turns, and the outer turns fade as the spiral spreads."
+        },
+        {
+          "id": "filing-stream-that-reverses",
+          "title": "Filing Stream That Reverses",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "motion"],
+          "controls": ["reverse-delay", "stream-width"],
+          "cue": "A broad stream of filings flows along a field line and suddenly reverses direction when a trigger is struck. The grains slow to a halt, turn, and run back the way they came with a faint trail of light behind them."
+        },
+        {
+          "id": "braided-field-lines",
+          "title": "Braided Field Lines",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["braid-strands", "twist-rate"],
+          "cue": "Three bundles of filing lines braid together over a small dish and pass through one another as they twist. Each strand glows a different pale tint, and the braid unwinds slowly and then ties itself again."
+        },
+        {
+          "id": "filing-current-tuned-by-a-tap",
+          "title": "Filing Current Tuned by a Tap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "audio"],
+          "controls": ["tap-gain", "settle-time"],
+          "cue": "A tap on the glass sends a wave through the filing current and changes the spacing of the lines along its path. The wave passes outward, and the lines snap back into their evenly curved shape after a short settle."
+        },
+        {
+          "id": "field-loop-current-round-a-stone",
+          "title": "Field Loop Current Round a Stone",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fields", "lighting"],
+          "controls": ["loop-radius", "stone-glow"],
+          "cue": "Filing lines circle a dark stone sitting in the middle of a plate, forming a steady ring of bright grains. The stone warms faintly along its edge where the ring passes closest."
+        },
+        {
+          "id": "pale-filings-on-the-return-run",
+          "title": "Pale Filings on the Return Run",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "color"],
+          "controls": ["pale-tint", "return-speed"],
+          "cue": "Pale grains leave the pocket along one arc and arrive back along another, changing from white to a faint blue as they cross. The grains reach the far end and fade out in a soft wave, and the next batch starts from the core."
+        },
+        {
+          "id": "field-line-that-snaps-taut",
+          "title": "Field Line That Snaps Taut",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "lighting"],
+          "controls": ["snap-force", "line-glow"],
+          "cue": "A slack field line stretches tight between two poles and snaps into a rigid bright bar with a short thrum. The bar holds for a heartbeat, then dissolves into loose grains that drift back into the sheet."
+        }
+      ]
+    },
+    {
+      "id": "core-well",
+      "title": "Core Well",
+      "summary": "The glowing centre of the pocket, where the lines gather and the filings stand upright.",
+      "ideas": [
+        {
+          "id": "core-of-standing-filings",
+          "title": "Core of Standing Filings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["stand-height", "core-glow"],
+          "cue": "Iron filings stand upright in a dense column at the centre of a magnet's pole, forming a soft white core. The column holds its height, and the core glows brighter at the top where the grains are thickest."
+        },
+        {
+          "id": "pocket-well-that-breathes-inward",
+          "title": "Pocket Well That Breathes Inward",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "lighting"],
+          "controls": ["breath-rate", "well-depth"],
+          "cue": "A bowl-shaped well forms in the filing sheet, deepening as the grains slide toward its centre and then rising again. Each breath draws a ring of light down the inner wall and lets it fade at the rim."
+        },
+        {
+          "id": "field-core-spark-in-the-grit",
+          "title": "Field Core Spark in the Grit",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "flash-length"],
+          "cue": "A single bright spark hangs in the middle of a clump of grit where the field is strongest. The spark throws out a few short streaks and then dims to a steady ember that holds the clump together."
+        },
+        {
+          "id": "pulsing-core-of-the-pocket",
+          "title": "Pulsing Core of the Pocket",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "growth"],
+          "controls": ["pulse-period", "core-radius"],
+          "cue": "The centre of the pocket swells and shrinks like a slow pulse, and each beat throws light out along the field lines. The swell brings new grains into the core, and the shrink releases them back into the sheet."
+        },
+        {
+          "id": "pocket-core-cross-section",
+          "title": "Pocket Core Cross Section",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["depth", "texture"],
+          "controls": ["slice-depth", "layer-count"],
+          "cue": "A cross section of the core is drawn as stacked rings of filings, one for each layer of field strength. The rings glow in order from the outermost to the innermost and then hold their brightness steadily."
+        },
+        {
+          "id": "filing-core-that-draws-grains-in",
+          "title": "Filing Core That Draws Grains In",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "trails"],
+          "controls": ["pull-radius", "trail-curl"],
+          "cue": "Loose grains within reach of the core lean toward it and then fall in with a short bright trail behind each one. Grains outside the pull radius keep their course, so the edge of the pull shows as a sharp line."
+        },
+        {
+          "id": "pocket-ash-of-the-dead-core",
+          "title": "Pocket Ash of the Dead Core",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "color"],
+          "controls": ["ash-tint", "drift-speed"],
+          "cue": "A core that has gone out leaves a pale grey ash of filings that drifts slowly from the centre. The ash settles into a fine ring around the spot where the glow used to be."
+        },
+        {
+          "id": "pocket-hot-rim-around-core",
+          "title": "Pocket Hot Rim Around Core",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["rim-width", "shimmer"],
+          "cue": "A thin hot rim forms around the core where the air above the magnet shimmers with heat. The rim bends the filings behind it and flickers in a slow loop as the heat rises."
+        }
+      ]
+    },
+    {
+      "id": "drifting-occupants",
+      "title": "Drifting Occupants",
+      "summary": "Figures and creatures made of filings or light that live inside the pocket and move with its field.",
+      "ideas": [
+        {
+          "id": "pocket-moth-of-filings",
+          "title": "Pocket Moth of Filings",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["wing-span", "flutter-rate"],
+          "cue": "A small moth made of loose filings flutters over the core, its wings opening and closing as grains slide along them. Each wingbeat sheds a few grains that drift back into the sheet and light up briefly."
+        },
+        {
+          "id": "pocket-wanderer-who-walks-filing-lines",
+          "title": "Pocket Wanderer Who Walks Filing Lines",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["trails", "lighting"],
+          "controls": ["stride-length", "light-tint"],
+          "cue": "A tall figure of pale light walks along a field line with its feet touching only the arc, and the grains under its steps glow as it passes. The figure leaves a faint trail that fades within a few seconds."
+        },
+        {
+          "id": "filing-grain-herd-grazing-arcs",
+          "title": "Filing Grain Herd Grazing Arcs",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["herd-size", "graze-speed"],
+          "cue": "A herd of loose grains moves in a slow group along the arcs, bunching and spreading as it goes. Stragglers catch up at the bends, and the whole group drifts in a single rolling loop."
+        },
+        {
+          "id": "pocket-lantern-fish-in-the-sheet",
+          "title": "Pocket Lantern Fish in the Sheet",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["glow-size", "swim-speed"],
+          "cue": "A fish-shaped glow swims just under the filing sheet, its outline marked by grains that gather along its edge. The fish turns slowly at each border of the sheet and then glides back the other way."
+        },
+        {
+          "id": "keeper-who-tends-the-filings",
+          "title": "Keeper Who Tends the Filings",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "particles"],
+          "controls": ["sweep-width", "tend-rate"],
+          "cue": "A tall keeper figure sweeps a brush across the filing sheet, and each stroke aligns the grains into a new arc. The strokes ease the lines back into their pattern after each pass."
+        },
+        {
+          "id": "filing-field-silent-bird-shadow",
+          "title": "Filing Field Silent Bird Shadow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-length", "bird-glow"],
+          "cue": "A bird-shaped shadow glides across the filing field, pulling the grains under it into a faint wake. The wake fades behind the shadow, and the shadow leaves the plate at the far edge."
+        },
+        {
+          "id": "pocket-seed-cluster-drawn-to-core",
+          "title": "Pocket Seed Cluster Drawn to Core",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "growth"],
+          "controls": ["cluster-size", "growth-speed"],
+          "cue": "A small cluster of loose grains rolls into a tight seed shape near the core and begins to grow outward in short branches. The seed holds its branches for a moment and then sets, leaving a fixed pattern of filings."
+        },
+        {
+          "id": "pocket-hound-running-the-filament",
+          "title": "Pocket Hound Running the Filament",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["trails", "motion"],
+          "controls": ["run-speed", "trail-length"],
+          "cue": "A low glowing hound runs along a filament of filings at full stretch, trailing a bright line behind it. At the end of the filament it vanishes, and the line collapses back into the sheet."
+        }
+      ]
+    },
+    {
+      "id": "rift-weather",
+      "title": "Rift Weather",
+      "summary": "Weather that moves through the pocket: filing dust squalls, static drizzle, drifting fog and slow bands of glow.",
+      "ideas": [
+        {
+          "id": "filing-dust-squall",
+          "title": "Filing Dust Squall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["squall-speed", "dust-density"],
+          "cue": "A squall of fine filing dust sweeps across the pocket, lifting grains off the sheet into a grey cloud. The cloud thins and dies away over several seconds and drops its load back onto the plate."
+        },
+        {
+          "id": "pocket-static-drizzle-on-filing-lines",
+          "title": "Pocket Static Drizzle on Filing Lines",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["drizzle-rate", "spark-size"],
+          "cue": "Tiny sparks fall like drizzle onto the arcs of the field, and each spark lights a short stretch of line where it lands. The drizzle slows when the field weakens and picks up again as the field grows."
+        },
+        {
+          "id": "filing-wind-that-combs-the-grain",
+          "title": "Filing Wind That Combs the Grain",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "motion"],
+          "controls": ["comb-direction", "wind-speed"],
+          "cue": "A steady wind blows across the sheet and combs all the grains into long parallel streaks that lean with the breeze. The streaks flatten and then shift direction when the wind turns."
+        },
+        {
+          "id": "pocket-rain-that-falls-up",
+          "title": "Pocket Rain That Falls Up",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["rise-speed", "drop-count"],
+          "cue": "Bright grains rise like rain falling in reverse from the sheet toward a dark ceiling of field lines. Each drop reaches the top, glows for a moment, and then turns to drift back down slowly through the air."
+        },
+        {
+          "id": "field-thunder-of-the-pole-jump",
+          "title": "Field Thunder of the Pole Jump",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["audio", "distortion"],
+          "controls": ["clap-volume", "ripple-spread"],
+          "cue": "A sharp crack sounds when the field jumps from one pole to another, and a ripple of filings runs outward from the point of contact. The ripple settles in a few seconds and leaves a faint dimple in the sheet."
+        },
+        {
+          "id": "pocket-dim-fog-of-filing-lint",
+          "title": "Pocket Dim Fog of Filing Lint",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["scattering", "particles"],
+          "controls": ["fog-density", "lint-tint"],
+          "cue": "A low fog of loose lint and fine grit hangs over the plate and scatters the light from the core into a soft haze. The fog thickens near the sheet and thins toward the edges of the pocket."
+        },
+        {
+          "id": "pocket-glow-weather-over-the-core",
+          "title": "Pocket Glow Weather Over the Core",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "color"],
+          "controls": ["glow-cycle", "hue-drift"],
+          "cue": "A slow weather of pale light rolls across the top of the pocket, brightening and dimming in bands above the core. The bands drift in a circle, and each band takes a few seconds to cross the sky."
+        },
+        {
+          "id": "field-lull-between-storms",
+          "title": "Field Lull Between Storms",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "animation"],
+          "controls": ["lull-length", "storm-gap"],
+          "cue": "A field storm blows itself out and leaves the filings still for a short lull before the next gust. During the lull the grains hold their pattern, and the sheet shows a faint, clean outline of the field."
+        }
+      ]
+    },
+    {
+      "id": "impossible-rooms",
+      "title": "Impossible Rooms",
+      "summary": "Interiors that cannot exist in ordinary space, drawn as rooms of filings where walls fold and floors run upward.",
+      "ideas": [
+        {
+          "id": "pocket-room-with-a-floor-on-ceiling",
+          "title": "Pocket Room With a Floor on Ceiling",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "reflection"],
+          "controls": ["floor-tilt", "reflect-strength"],
+          "cue": "A room whose floor is hung from the ceiling, its filing pattern drawn tight across the upturned plane. The reflection of the core shows on the lower surface, and the room slowly rolls through a half turn."
+        },
+        {
+          "id": "filing-stair-that-folds-back",
+          "title": "Filing Stair That Folds Back",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "trails"],
+          "controls": ["step-count", "fold-angle"],
+          "cue": "A staircase made of filing lines climbs a wall and folds back into itself at the top, so the steps seem to repeat. A glowing walker's path runs around the stair and returns to the first step in a loop."
+        },
+        {
+          "id": "pocket-corridor-of-looping-walls",
+          "title": "Pocket Corridor of Looping Walls",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["geometry", "depth"],
+          "controls": ["wall-count", "loop-width"],
+          "cue": "A corridor runs along walls drawn from iron filings that bend around and meet their own ends. The walls shimmer faintly where they cross, and the corridor stays closed no matter how far one walks along it."
+        },
+        {
+          "id": "pocket-window-onto-the-wrong-side",
+          "title": "Pocket Window Onto the Wrong Side",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["refraction", "masking"],
+          "controls": ["frame-size", "view-offset"],
+          "cue": "A window framed in filings shows the room from the opposite side, with the filings mirrored in the pane. The view blinks once as the frame sets, and the mirror image holds still in the glass."
+        },
+        {
+          "id": "filing-table-without-a-leg",
+          "title": "Filing Table Without a Leg",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["leg-count", "lift-height"],
+          "cue": "A low table of filings stands with one leg missing and its top still level, held up by a line of pale light. The light flickers in a slow loop, and the table sinks a fraction each time it is passed."
+        },
+        {
+          "id": "pocket-ceiling-that-is-a-well",
+          "title": "Pocket Ceiling That Is a Well",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["depth", "fields"],
+          "controls": ["drop-depth", "rim-glow"],
+          "cue": "A ceiling of filings opens downward into a well that seems to fall away forever. The rim glows as the view drops into it, and the far walls of the well fade into dark grain."
+        },
+        {
+          "id": "pocket-drawer-of-folded-rooms",
+          "title": "Pocket Drawer of Folded Rooms",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["compositing", "geometry"],
+          "controls": ["drawer-count", "slide-speed"],
+          "cue": "A set of tiny rooms made of filings slides out of a drawer, each folded into the next like nested boxes. Each room locks into place with a faint flash of light, and the drawer closes again over them."
+        },
+        {
+          "id": "pocket-room-that-is-smaller-inside",
+          "title": "Pocket Room That Is Smaller Inside",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["depth", "scattering"],
+          "controls": ["shrink-ratio", "wall-glow"],
+          "cue": "A room of filings shrinks as the viewer walks in, so the walls press closer and the far corner draws nearer. The walls ease back out as the viewer steps back, and the glow on the sheet keeps the same pale tint."
+        }
+      ]
+    },
+    {
+      "id": "collapse-and-return",
+      "title": "Collapse and Return",
+      "summary": "Dramatic moments when the pocket closes, tears or folds, and the filings settle back into an ordinary sheet.",
+      "ideas": [
+        {
+          "id": "pocket-collapses-inward",
+          "title": "Pocket Collapses Inward",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fracture", "displacement"],
+          "controls": ["collapse-speed", "debris-count"],
+          "cue": "The pocket folds in on itself like a collapsing tent, pulling the filing lines together into a tight bundle. The bundle shrinks to a bright point, and a short burst of grains flies out from the point as it closes."
+        },
+        {
+          "id": "sheet-tears-along-a-field-line",
+          "title": "Sheet Tears Along a Field Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["tear-length", "spray-count"],
+          "cue": "A taut sheet of filings tears along one field line, and the two halves peel apart with a fine spray of grains. The torn edges glow for a moment and then settle into two clean, separate fields."
+        },
+        {
+          "id": "filing-return-to-the-flat-plate",
+          "title": "Filing Return to the Flat Plate",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "motion"],
+          "controls": ["settle-time", "return-speed"],
+          "cue": "The arcs of filings lose their curve and the grains slide back to a flat, even sheet across the plate. Each grain settles in its own time, and the last few stragglers fall into line with a soft tap."
+        },
+        {
+          "id": "pocket-seal-closing",
+          "title": "Pocket Seal Closing",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "lighting"],
+          "controls": ["seal-width", "close-speed"],
+          "cue": "A bright seal drawn from the pocket's edge closes inward over the opening and hides the core behind it. The seal dims to a thin line and then vanishes, leaving only the ordinary filing sheet."
+        },
+        {
+          "id": "filing-loud-snap-of-the-filament",
+          "title": "Filing Loud Snap of the Filament",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "fracture"],
+          "controls": ["snap-volume", "shard-count"],
+          "cue": "A taut filament of filings snaps with a sharp crack and breaks into a fan of short glowing pieces. The pieces fall in a slow spray and settle into a fine dust across the plate."
+        },
+        {
+          "id": "pocket-shadow-of-the-collapsed-room",
+          "title": "Pocket Shadow of the Collapsed Room",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shadow-depth", "fade-rate"],
+          "cue": "A faint outline of a collapsed room lingers on the sheet as a dark shadow made of grains. The shadow slowly fades as the grains drift back into the flat pattern."
+        },
+        {
+          "id": "filing-arc-rebuilding-after-a-fall",
+          "title": "Filing Arc Rebuilding After a Fall",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["growth", "trails"],
+          "controls": ["rebuild-rate", "arc-length"],
+          "cue": "After a fall, loose grains gather along a broken arc and rebuild it one segment at a time. Each segment lights as it locks into place, until the full curve glows again across the plate."
+        },
+        {
+          "id": "filing-sheet-quiet-reset",
+          "title": "Filing Sheet Quiet Reset",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "color"],
+          "controls": ["reset-time", "dim-level"],
+          "cue": "The whole sheet dims to a neutral grey, and the pattern erases itself in a soft wipe from one corner to the other. The plate rests flat and empty, ready for the next field to be drawn."
+        }
+      ]
+    }
+  ]
+}

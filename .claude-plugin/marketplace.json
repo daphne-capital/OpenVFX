@@ -1,0 +1,12 @@
+{
+  "name": "openvfx",
+  "owner": { "name": "open-era" },
+  "description": "OpenVFX: ready-made game visual effects for AI coding agents.",
+  "plugins": [
+    {
+      "name": "openvfx",
+      "source": "./",
+      "description": "Skills to use OpenVFX effects in a game, to author a new effect, and to judge one."
+    }
+  ]
+}

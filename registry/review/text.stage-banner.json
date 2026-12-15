@@ -1,0 +1,15 @@
+{
+  "id": "text.stage-banner",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/text/stage-banner.ts": "e14a2ddb9fda6665ecc939a5ccfa039f111b74274b388900ff972a02ce0167b1",
+    "shapes/banner.ts": "6f62e3b5bb8469719a9aecd4320333b7121d8c4c2c23670c85b933c903f5a211"
+  },
+  "sheet": "4ec2d0f431b02351fcca0053c16cb635b8a19dc564fffe37d63010b4f328b717",
+  "at": "2026-12-14T13:11:58.573Z",
+  "history": []
+}

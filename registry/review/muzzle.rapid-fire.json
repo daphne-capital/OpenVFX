@@ -1,0 +1,15 @@
+{
+  "id": "muzzle.rapid-fire",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/muzzle/rapid-fire.ts": "4a33575927ea6303c3a17ecc04df573a7678a8a4e9d08129cfee8bdef9d2c72d",
+    "shapes/muzzle.ts": "52ebc7a42c83c40ef3cb08caa796618d3af24714aa8946c60e5c438d600b2171"
+  },
+  "sheet": "ba75b93123cb92d98d83d0db5281a99a67943eb899dd416ac458fc1f4c37411a",
+  "at": "2026-12-14T08:55:18.579Z",
+  "history": []
+}

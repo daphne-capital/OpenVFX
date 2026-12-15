@@ -1,0 +1,16 @@
+{
+  "id": "aura.orbit-motes",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/aura/orbit-motes.ts": "d900a19fe8085a1553b36cb365244798863410b7ea9dfb0d820561163c1e72e6",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/orbit.ts": "9eeb3b877d222712371eb207e66f1afd76f9c1d3835b8f23e0b7fd9a9c9d7158"
+  },
+  "sheet": "dfc047f1ae09df5500c632dc04956b339984f883695d80aec2fb3d15d7776246",
+  "at": "2026-12-14T06:39:33.655Z",
+  "history": []
+}

@@ -1,0 +1,703 @@
+{
+  "id": "midge-dance-path-dusk",
+  "title": "Midge Dance Above the Path",
+  "summary": "Clouds of tiny midges bobbing in low evening sunlight over a dusk path, shown through rising columns, slanted sunbeams, passing walkers, pond edges, the hush of nightfall and a beat-driven game mechanic.",
+  "families": [
+    {
+      "id": "midge-column-ascent",
+      "title": "Midge Column Ascent",
+      "summary": "The swarm lifts and sinks in tall, twisting columns above the path, rising and collapsing with the light and the air.",
+      "ideas": [
+        {
+          "id": "midge-column-ascent-pulse",
+          "title": "Midge Column Ascent Pulse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["column-height", "swarm-density"],
+          "cue": "A dense cloud of midges gathers over a dirt path and lifts into one tall column that pulses upward in slow surges. As the column thins at its top, the last few specks drift back down and join the next rising column."
+        },
+        {
+          "id": "midge-bob-knot-breath",
+          "title": "Midge Bob Knot Breath",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "animation"],
+          "controls": ["bob-amplitude", "bob-rate", "fleck-size"],
+          "cue": "Each midge in a small knot bobs up and down a few centimetres on its own beat, so the whole knot seems to breathe. When the air cools the bobbing slows and the knot sinks gently toward the grass."
+        },
+        {
+          "id": "midge-twin-helix-column",
+          "title": "Midge Twin Helix Column",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "trails"],
+          "controls": ["spiral-turns", "column-width"],
+          "cue": "Two strands of midges wind around each other as they climb above the path, like a pair of twisted threads. The strands sit close together at the bottom, part wide near the top, and leave a faint trail behind them."
+        },
+        {
+          "id": "midge-sunset-collapse-sheet",
+          "title": "Midge Sunset Collapse Sheet",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["collapse-speed", "field-pull"],
+          "cue": "As the sun touches the hedge line, the tall midge column loses its shape and pours down into a loose sheet over the path. The sheet then spreads sideways and thins until nothing is left."
+        },
+        {
+          "id": "midge-shoulder-grey-cloak",
+          "title": "Midge Shoulder Grey Cloak",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["fields", "depth"],
+          "controls": ["cloak-reach", "haze-tint"],
+          "cue": "A swarm of midges settles around a walker's shoulders like a loose grey cloak that moves with each step. When the walker stops, the cloak thins and gathers into a small halo above the head."
+        },
+        {
+          "id": "midge-column-numeral-count",
+          "title": "Midge Column Numeral Count",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "typography"],
+          "controls": ["count-scale", "label-fade"],
+          "cue": "Small numerals hover beside each cluster of a midge column and update as the swarm grows or shrinks. When the swarm breaks up, the numerals drop away one by one."
+        },
+        {
+          "id": "midge-lamp-post-loop",
+          "title": "Midge Lamp Post Loop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["lamp-glow", "column-sway"],
+          "cue": "A path lamp on a wooden post draws a column of midges that circles its warm light in a slow vertical loop. The column sways in the breeze and settles back whenever the lamp flickers."
+        },
+        {
+          "id": "midge-silver-thread-lift",
+          "title": "Midge Silver Thread Lift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["ribbons", "particles"],
+          "controls": ["thread-count", "lift-height"],
+          "cue": "Fine silver threads rise from the midge swarm and join into a column that lifts straight up into the evening sky. The threads then come apart one at a time and vanish into the glow."
+        }
+      ]
+    },
+    {
+      "id": "sunbeam-motes",
+      "title": "Sunbeam Motes",
+      "summary": "Low sunlight slants across the path and turns each midge into a glinting grain of light as the beam moves.",
+      "ideas": [
+        {
+          "id": "midge-sunbeam-slant-ray",
+          "title": "Midge Sunbeam Slant Ray",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["beam-angle", "mote-brightness"],
+          "cue": "A low sunbeam slants across the dusk path and lights a drifting cloud of midges so each one glints like a grain of gold. The beam moves slowly over the gravel as the sun drops, and the sparkle moves with it."
+        },
+        {
+          "id": "midge-gold-grain-flash",
+          "title": "Midge Gold Grain Flash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["sparkle-rate", "sparkle-tint"],
+          "cue": "Each midge flashes for a fraction of a second as it turns into the sunbeam, then goes dark again. The flashes run through the swarm at random, so the cloud twinkles as a whole and no single point stays bright."
+        },
+        {
+          "id": "midge-beam-edge-shadow",
+          "title": "Midge Beam Edge Shadow",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-soft", "beam-width"],
+          "cue": "The edge of the sunbeam casts a fine shadow of the midge cloud onto the path, and the shadow shimmers as each midge moves. When the beam sinks behind the hedge, the shadow fades to soft grey and the sparkle goes out."
+        },
+        {
+          "id": "midge-glitter-ripple-sheet",
+          "title": "Midge Glitter Ripple Sheet",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "refraction"],
+          "controls": ["glitter-count", "refraction-bend"],
+          "cue": "Midges passing through the light bend it a little, so the beam shows a faint rippling sheet of sparkle across the path. Each ripple moves outward and fades before the next one begins."
+        },
+        {
+          "id": "midge-gold-thread-glint",
+          "title": "Midge Gold Thread Glint",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "time"],
+          "controls": ["glint-delay", "glint-length"],
+          "cue": "A single bright glint runs down a midge column from top to bottom in one slow pass, as if the sun had found a thread of gold. The glint then sinks into the swarm and the column carries on dancing as before."
+        },
+        {
+          "id": "midge-puddle-mirror-glints",
+          "title": "Midge Puddle Mirror Glints",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["reflection", "particles"],
+          "controls": ["pool-ripple", "reflect-strength"],
+          "cue": "When the swarm passes over a shallow puddle on the path, the midges show up in the water as tiny bright points. A ripple in the puddle breaks the reflection into pieces that join up again as the water settles."
+        },
+        {
+          "id": "midge-amber-haze-veil",
+          "title": "Midge Amber Haze Veil",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["color", "fields"],
+          "controls": ["haze-warmth", "haze-depth"],
+          "cue": "The low light turns the air above the path into a warm amber haze threaded with sparkle from the midges. The haze deepens toward the horizon and cools to violet at the edges of the view."
+        },
+        {
+          "id": "midge-glitter-braid-trail",
+          "title": "Midge Glitter Braid Trail",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "animation"],
+          "controls": ["trail-length", "glitter-fade"],
+          "cue": "Each midge leaves a short glittering trail as it flies through the beam, and the trails braid together into a loose ribbon of light. The trails fade in order, from the oldest to the newest."
+        }
+      ]
+    },
+    {
+      "id": "dusk-path-walkers",
+      "title": "Dusk Path Walkers",
+      "summary": "People and animals on the path stir the midge cloud as they pass, leaving wakes, splits and rings behind them.",
+      "ideas": [
+        {
+          "id": "midge-walker-stride-wake",
+          "title": "Midge Walker Stride Wake",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "motion"],
+          "controls": ["wake-size", "step-pace"],
+          "cue": "A walker's steps stir the air, and the midges around her shoulders rise in a short wake that follows each stride. The wake settles back toward the path once the walker has gone past."
+        },
+        {
+          "id": "midge-hedgehog-ring-stroll",
+          "title": "Midge Hedgehog Ring Stroll",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["ring-size", "disturb-reach"],
+          "cue": "A hedgehog ambling along the dusk path disturbs a cloud of midges that lifts around its nose and forms a small ring. The ring drifts sideways at the animal's pace and then sinks back into the grass."
+        },
+        {
+          "id": "midge-cyclist-split-streams",
+          "title": "Midge Cyclist Split Streams",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fields", "trails"],
+          "controls": ["split-gap", "stream-length"],
+          "cue": "A cyclist rolling down the path cuts through a midge swarm, and the cloud parts to let the wheels through. Behind the cyclist the two halves drift back together in long, loose streams."
+        },
+        {
+          "id": "midge-trotting-dog-bounce",
+          "title": "Midge Trotting Dog Bounce",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "particles"],
+          "controls": ["dog-speed", "bounce-height"],
+          "cue": "A small dog trots along the path, and the midges around its paws bounce up with each step like sparks kicked off gravel. The bounce grows livelier as the dog speeds up and calms when it slows to a walk."
+        },
+        {
+          "id": "midge-keeper-lantern-sphere",
+          "title": "Midge Keeper Lantern Sphere",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "particles"],
+          "controls": ["lantern-count", "sphere-dim"],
+          "cue": "A keeper walks the path carrying a small lantern, and the midges gather in its light as a moving sphere. The sphere follows the keeper step by step and dims whenever the keeper turns away from the path."
+        },
+        {
+          "id": "midge-running-children-parting",
+          "title": "Midge Running Children Parting",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["part-width", "close-delay"],
+          "cue": "Two children run down the path, and the midge cloud opens before them like water parting around a stone. The gap closes again behind them, and the swarm settles back into its slow drift."
+        },
+        {
+          "id": "midge-flagstone-light-steps",
+          "title": "Midge Flagstone Light Steps",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "masking"],
+          "controls": ["stone-count", "light-gap"],
+          "cue": "A line of flagstones leads away from the viewer, and a patch of midge light passes over each stone in turn. The lit stones glow briefly before the next patch of light moves on to the stone beyond."
+        },
+        {
+          "id": "midge-goat-fence-brush",
+          "title": "Midge Goat Fence Brush",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["goat-count", "lift-radius"],
+          "cue": "A goat trotting along a fence line brushes a cloud of midges that lifts around its legs. The cloud falls back into the dry grass once the goat has moved on down the fence."
+        }
+      ]
+    },
+    {
+      "id": "courtship-swarm-dance",
+      "title": "Courtship Swarm Dance",
+      "summary": "The male midge swarm hangs and bobs in the air, tightening and loosening as the light and the air change.",
+      "ideas": [
+        {
+          "id": "midge-courtship-hover-bob",
+          "title": "Midge Courtship Hover Bob",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "particles"],
+          "controls": ["bob-tempo", "swarm-tightness"],
+          "cue": "A male midge swarm hangs in the air and bobs up and down as one body, while a few females drift in at its edge. The swarm tightens when a female comes close and loosens again as she passes."
+        },
+        {
+          "id": "midge-pair-spin-moment",
+          "title": "Midge Pair Spin Moment",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "particles"],
+          "controls": ["spin-rate", "pair-gap"],
+          "cue": "Two midges turn around each other for a moment in the middle of the swarm. They then drift apart and rejoin the loose cloud, leaving the rest of the swarm bobbing as before."
+        },
+        {
+          "id": "midge-wing-flicker-sheen",
+          "title": "Midge Wing Flicker Sheen",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sprites", "animation"],
+          "controls": ["flicker-rate", "wing-sheen"],
+          "cue": "Each midge's wings catch the light as they beat, so every midge in the knot flashes a small bright sheen. The flashes run at slightly different rates, and the knot seems to shimmer as a single surface."
+        },
+        {
+          "id": "midge-tempo-cooling-spread",
+          "title": "Midge Tempo Cooling Spread",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["time", "noise"],
+          "controls": ["tempo-change", "swarm-size"],
+          "cue": "When the evening air cools, the courtship swarm slows its beat and spreads wider over the path. A sudden warm gust brings the tempo back up and pulls the swarm tight again."
+        },
+        {
+          "id": "midge-spiral-gather-centre",
+          "title": "Midge Spiral Gather Centre",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "geometry"],
+          "controls": ["gather-speed", "spiral-arm"],
+          "cue": "Midges spiral inward toward a centre point above the path, each one leaving a curved trail. The trails fade as the midges settle into the gathering."
+        },
+        {
+          "id": "midge-scent-plume-drift",
+          "title": "Midge Scent Plume Drift",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise"],
+          "controls": ["plume-width", "drift-speed"],
+          "cue": "A faint plume of glimmering motes rises from the centre of the swarm and drifts downwind along the path. The plume shows where the pull of the swarm is strongest and thins out as it travels."
+        },
+        {
+          "id": "midge-dusk-loose-scatter",
+          "title": "Midge Dusk Loose Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["scatter-spread", "fade-speed"],
+          "cue": "As the light fails, the swarm loosens into single midges that wander away one by one. The last few drift through the dark like stray sparks until they are gone."
+        },
+        {
+          "id": "midge-leaf-tip-ring-round",
+          "title": "Midge Leaf Tip Ring Round",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "animation"],
+          "controls": ["ring-radius", "round-speed"],
+          "cue": "A small ring of midges circles the tip of a leaf in a steady clockwise round. Each lap brings the ring back to where it started, and it keeps going until the breeze pushes it off."
+        }
+      ]
+    },
+    {
+      "id": "breeze-midge-weather",
+      "title": "Breeze and Midge Weather",
+      "summary": "Air moving over the path tilts, bends, lifts and settles the midge cloud through gusts, pockets and quiet spells.",
+      "ideas": [
+        {
+          "id": "midge-breeze-cloud-tilt",
+          "title": "Midge Breeze Cloud Tilt",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "particles"],
+          "controls": ["wind-strength", "cloud-tilt"],
+          "cue": "A light breeze tilts the whole midge cloud a few degrees, and the top leans further than the base. When the breeze drops, the cloud slowly stands upright again."
+        },
+        {
+          "id": "midge-gust-wave-rebound",
+          "title": "Midge Gust Wave Rebound",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["noise", "distortion"],
+          "controls": ["gust-size", "ripple-speed"],
+          "cue": "A gust rolls down the path and bends the midge swarm into a wave that runs across the whole cloud. After the wave passes, the swarm rebounds in soft bounces before settling."
+        },
+        {
+          "id": "midge-hedge-leaf-shower",
+          "title": "Midge Hedge Leaf Shower",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["shower-count", "fan-width"],
+          "cue": "A breeze shakes the leaves at a hedge tip and sheds a small burst of midges. The burst scatters across the path in a light fan and drifts out of view."
+        },
+        {
+          "id": "midge-cool-dip-pocket",
+          "title": "Midge Cool Dip Pocket",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "color"],
+          "controls": ["pocket-depth", "cool-tint"],
+          "cue": "A pocket of cooler air settles in a low dip of the path, and the midges gather there in a dense, slow cluster. The cluster takes on a faint blue cast and loosens when the warm air returns."
+        },
+        {
+          "id": "midge-path-stream-lane",
+          "title": "Midge Path Stream Lane",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "trails"],
+          "controls": ["lane-width", "stream-speed"],
+          "cue": "Air flowing along the path draws midges into a narrow stream that runs beside the gravel edge. The stream bends around posts and tree trunks and joins back together beyond them."
+        },
+        {
+          "id": "midge-heat-shimmer-veil",
+          "title": "Midge Heat Shimmer Veil",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["veil-warp", "veil-glow"],
+          "cue": "A faint warping veil drifts across the screen like heat above a road, carrying midges inside it as flickering points. The veil lifts when the breeze stops."
+        },
+        {
+          "id": "midge-warm-thermal-spiral",
+          "title": "Midge Warm Thermal Spiral",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "geometry"],
+          "controls": ["thermal-strength", "spiral-tightness"],
+          "cue": "Warm air rising off the path lifts the midges in a slow thermal column that spirals upward. The spiral loosens near the top and drifts away over the hedge."
+        },
+        {
+          "id": "midge-sudden-hush-layer",
+          "title": "Midge Sudden Hush Layer",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "animation"],
+          "controls": ["hush-time", "settle-speed"],
+          "cue": "When the wind drops suddenly, the midges sink into a flat layer just above the path and stop moving sideways. The layer rises slowly again as the air warms and the swarm wakes up."
+        }
+      ]
+    },
+    {
+      "id": "pond-edge-midges",
+      "title": "Pond Edge Midges",
+      "summary": "Midges dip and skate over the still water of a pond, where rings, reflections and reeds carry the dance onto the surface.",
+      "ideas": [
+        {
+          "id": "midge-pond-dip-ring",
+          "title": "Midge Pond Dip Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["dip-rate", "ring-spread"],
+          "cue": "Midges dip down to touch the surface of a still pond and leave a small ring that spreads outward. Each ring fades as it grows, and the next dip starts a new one."
+        },
+        {
+          "id": "midge-skater-cross-rings",
+          "title": "Midge Skater Cross Rings",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["skater-count", "ring-fade"],
+          "cue": "A few midges skate across the pond surface, and each one leaves a brief ring that crosses the rings made by the others. The crossings flatten out into a soft, rippling pattern before fading away."
+        },
+        {
+          "id": "midge-pond-mirror-column",
+          "title": "Midge Pond Mirror Column",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "particles"],
+          "controls": ["mirror-depth", "column-tint"],
+          "cue": "The midge column above the pond is mirrored in the still water beneath it, so the swarm seems to rise from both sides at once. The reflection grows dimmer with depth and tints toward the water's colour."
+        },
+        {
+          "id": "midge-dusk-surface-glints",
+          "title": "Midge Dusk Surface Glints",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["lighting", "refraction"],
+          "controls": ["glint-count", "wave-scale"],
+          "cue": "Light from the low sun catches the wavelets on the pond and throws glints back up toward the midges. The number of glints rises when the wind picks up and drops when the water flattens."
+        },
+        {
+          "id": "midge-frog-leap-scatter",
+          "title": "Midge Frog Leap Scatter",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["leap-force", "scatter-radius"],
+          "cue": "A frog leaps from the pond edge and sends a wall of ripples across the water, and the midges above scatter in a ring. The ring tightens again over the next few seconds as the water calms."
+        },
+        {
+          "id": "midge-low-mist-spirals",
+          "title": "Midge Low Mist Spirals",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["fields", "noise"],
+          "controls": ["mist-density", "spiral-pace"],
+          "cue": "A low mist slides over the pond, and the midges inside it trace slow spirals across the surface. The mist thickens in patches and thins again as the spirals drift."
+        },
+        {
+          "id": "midge-reed-tip-lift",
+          "title": "Midge Reed Tip Lift",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "particles"],
+          "controls": ["reed-sway", "lift-count"],
+          "cue": "Reed tips brush the surface of the pond, and midges lift from each spot where a reed touches the water. The lifts keep time with the reeds as they sway in the breeze."
+        },
+        {
+          "id": "midge-pond-splash-fan",
+          "title": "Midge Pond Splash Fan",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "particles"],
+          "controls": ["splash-count", "fan-angle"],
+          "cue": "A pebble dropped at the pond edge throws up a small splash, and a fan of midges rises out of the spray. The fan sweeps outward and then drops back onto the water in small, quick beats."
+        }
+      ]
+    },
+    {
+      "id": "dusk-hush-ambience",
+      "title": "Dusk Hush Ambience",
+      "summary": "The quiet turn from evening to night, as the sky shifts colour, lamps come on and the midge hum fades into stillness.",
+      "ideas": [
+        {
+          "id": "midge-sky-gold-to-violet",
+          "title": "Midge Sky Gold to Violet",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["fade-length", "sky-tint"],
+          "cue": "The sky moves from gold to rose to violet across the view, and the midge swarm dims a little with each shift. The last rose tones linger at the horizon after the top of the sky has turned dark."
+        },
+        {
+          "id": "midge-path-lamp-halo-cascade",
+          "title": "Midge Path Lamp Halo Cascade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "animation"],
+          "controls": ["lamp-stagger", "halo-size"],
+          "cue": "The path lamps come on one after another, and each lamp draws a small knot of midges into a soft bright halo. The halos join into a single line that runs ahead along the path."
+        },
+        {
+          "id": "midge-hum-fading-swarm",
+          "title": "Midge Hum Fading Swarm",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "particles"],
+          "controls": ["buzz-volume", "hum-pitch"],
+          "cue": "The soft buzz of the swarm rises as the light dims and then fades slowly into a low hum. At the end of the effect only the faintest hum is left, held just under the sound of the wind."
+        },
+        {
+          "id": "midge-moth-lamp-circling",
+          "title": "Midge Moth Lamp Circling",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "motion"],
+          "controls": ["moth-count", "circle-radius"],
+          "cue": "Moths arrive at the lamp light and circle among the midges without breaking up their dance. The moths drift in wider loops as the lamp brightens and draw closer when it dims."
+        },
+        {
+          "id": "midge-dew-settle-grass",
+          "title": "Midge Dew Settle Grass",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "depth"],
+          "controls": ["dew-amount", "settle-speed"],
+          "cue": "Dew begins to form on the grass as the air cools, and midges that brush the blades settle into them and rest. The settled midges stay in place as the dew thickens across the path."
+        },
+        {
+          "id": "midge-held-breath-freeze",
+          "title": "Midge Held Breath Freeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["time", "depth"],
+          "controls": ["hold-duration", "release-speed"],
+          "cue": "For a few seconds the whole midge cloud holds still in the last light, as if the scene had paused. The cloud then drifts again slowly as the breeze returns and carries the swarm back into motion."
+        },
+        {
+          "id": "midge-hedge-long-shadow",
+          "title": "Midge Hedge Long Shadow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-length", "sun-angle"],
+          "cue": "As the sun goes down, the shadow of the hedge stretches across the path and the midge cloud sinks into its edge. The shadow lengthens as the sun angle drops."
+        },
+        {
+          "id": "midge-night-star-handover",
+          "title": "Midge Night Star Handover",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["handover-time", "star-count"],
+          "cue": "The view hands over from the last glow of evening to the first stars, and the midge sparkle fades out behind the glow. The stars appear one by one, and the final ones shine above the path after the midges are gone."
+        }
+      ]
+    },
+    {
+      "id": "midge-beat-pulses",
+      "title": "Midge Beat Pulses",
+      "summary": "A rhythm mechanic in which the midge swarm flashes, rises and drops on the beat, reacting to each tap the player makes.",
+      "ideas": [
+        {
+          "id": "midge-drum-beat-flash",
+          "title": "Midge Drum Beat Flash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "audio"],
+          "controls": ["beat-rate", "flash-width"],
+          "cue": "Midges flash in time with a soft drum beat, and each flash of light travels outward from the centre of the swarm. The flashes fade between beats so the swarm never goes fully dark."
+        },
+        {
+          "id": "midge-tap-button-ring",
+          "title": "Midge Tap Button Ring",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["geometry", "animation"],
+          "controls": ["button-radius", "pulse-count"],
+          "cue": "A round button on the screen is ringed with a circle of midges that spins faster each time the player presses it. The ring settles back to its slow spin once the presses stop."
+        },
+        {
+          "id": "midge-tap-score-float",
+          "title": "Midge Tap Score Float",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "typography"],
+          "controls": ["score-scale", "label-count"],
+          "cue": "Each correct tap sends a bright mote up from the swarm and a small number floats above it. The number drifts upward and fades before the next tap arrives."
+        },
+        {
+          "id": "midge-combo-column-build",
+          "title": "Midge Combo Column Build",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "time"],
+          "controls": ["combo-height", "column-speed"],
+          "cue": "A run of correct taps builds a taller midge column above the path, and each new tap adds one more layer to it. The column climbs faster as the run lengthens and holds its height between taps."
+        },
+        {
+          "id": "midge-miss-beat-drop",
+          "title": "Midge Miss Beat Drop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["drop-speed", "reset-delay"],
+          "cue": "A missed beat makes the midge column drop in one quick fall and spread out across the path. After a short pause the swarm gathers itself back into a loose cloud ready for the next beat."
+        },
+        {
+          "id": "midge-letter-swarm-form",
+          "title": "Midge Letter Swarm Form",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "particles"],
+          "controls": ["letter-size", "letter-fill"],
+          "cue": "The midge swarm briefly forms a large capital letter in the air above the path. The letter then breaks apart into the normal dance as the swarm drifts loose again."
+        },
+        {
+          "id": "midge-mote-collect-jar",
+          "title": "Midge Mote Collect Jar",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "compositing"],
+          "controls": ["collect-radius", "mote-speed"],
+          "cue": "Dusk motes drift away from the swarm, and when the player reaches one it is pulled into a small glowing jar in the corner of the view. The jar fills gradually as more motes are gathered."
+        },
+        {
+          "id": "midge-zone-circle-flicker",
+          "title": "Midge Zone Circle Flicker",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["masking", "lighting"],
+          "controls": ["zone-size", "glow-edge"],
+          "cue": "A soft circle of light on the path marks the zone where the midges will dance, and its edge flickers as the swarm moves in and out. The circle brightens as the midges gather inside it and dims when they drift away."
+        }
+      ]
+    }
+  ]
+}

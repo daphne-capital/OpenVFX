@@ -1,0 +1,15 @@
+{
+  "id": "weather.blizzard",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/blizzard.ts": "21eaac0d585c0651b69ae33aaad6b25ecaf1a1d483a75fb7d3b0c07129eaf94f",
+    "shapes/blizzard.ts": "b3ab2104cb98d97a9e05cedf8e654545b23d0ffa39f9adf7624e8508a52a5a67"
+  },
+  "sheet": "bc1f8bf006151ae4355fc354fb26192addfe4109ffe386f8c280d6e7d91702d9",
+  "at": "2026-12-14T14:16:53.048Z",
+  "history": []
+}

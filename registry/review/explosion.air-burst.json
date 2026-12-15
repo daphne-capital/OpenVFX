@@ -1,0 +1,16 @@
+{
+  "id": "explosion.air-burst",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/explosion/air-burst.ts": "88fabf1804510be009178c082768ec4c4a42f69880bb708c1589ba9f2d600d85",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/flak.ts": "92aef39364e0d09af842fa3550f2013b8a6e2f72804ed8819d6405b26097fdc7"
+  },
+  "sheet": "be705490943163235c85a2ebdef976c96116bac3bd4686675e377b10f17e5cf2",
+  "at": "2026-12-14T14:38:50.510Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "fire.flame",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/flame.ts": "f3ae2e2ae1137f52a0676123f8b9cfbefd68065371909b1a758f3c7c9cc0dc70",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/fire-tongue.ts": "528ecdae52dd6b8f25b89c5bfdc68135fde5eef108f1a152ad3d41c68c3c307b"
+  },
+  "sheet": "ebecad0ce7493eadf2e4232fc4007f593755a7ce3947409360b48e190350e3f7",
+  "at": "2026-12-14T08:00:55.174Z",
+  "history": []
+}

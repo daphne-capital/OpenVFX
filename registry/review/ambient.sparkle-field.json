@@ -1,0 +1,14 @@
+{
+  "id": "ambient.sparkle-field",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sparkle-field.ts": "7696eea5c762f157677113d3cb588a23e2f2c976b9e5d0ab7b8b8653fa0b7bba"
+  },
+  "sheet": "55a2a7d2ef1db83a0a5ceaf1272e42fbcf1d8d1b45c9523712733f9688cd6dc3",
+  "at": "2026-12-14T14:09:28.722Z",
+  "history": []
+}

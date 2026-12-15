@@ -1,0 +1,703 @@
+{
+  "id": "paper-fortune-teller-fold",
+  "title": "Paper Fortune Teller Fold",
+  "summary": "A folded paper finger game, shown through its square creases, the pinch-and-open rhythm, colour panels, hidden fortune slips, schoolyard play, weather on the paper, torn moments and a quiet folding table.",
+  "families": [
+    {
+      "id": "square-sheet-creases",
+      "title": "Square Sheet Creases",
+      "summary": "The square sheet and its valley and mountain creases, the diagonal and centre folds that shape the toy.",
+      "ideas": [
+        {
+          "id": "chatterbox-valley-crease-glow",
+          "title": "Chatterbox Valley Crease Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "geometry"],
+          "controls": ["crease-depth", "glint-width"],
+          "cue": "A pale square of paper lies on a wooden table under a warm lamp, and a fine shine traces each valley crease. The shine slides inward along the lines as the paper is pressed flat, then fades away in a thin trail."
+        },
+        {
+          "id": "mountain-crease-shadow-ridge",
+          "title": "Mountain Crease Shadow Ridge",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["ridge-height", "shadow-soft"],
+          "cue": "Each mountain crease on a folded square casts a narrow shadow onto the sheet beneath it, and the ridges stand out as the light moves. The shadows grow longer as the lamp lowers and shrink again when the sheet is laid flat."
+        },
+        {
+          "id": "cootie-diagonal-fold-line",
+          "title": "Cootie Diagonal Fold Line",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "animation"],
+          "controls": ["fold-angle", "line-width"],
+          "cue": "A square sheet swings up along its diagonal, and a bright line runs across the paper as the two corners meet. The fold line settles into a sharp edge and the remaining corners lift to form a small triangle."
+        },
+        {
+          "id": "square-base-centre-crease",
+          "title": "Square Base Centre Crease",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "motion"],
+          "controls": ["pulse-rate", "crease-count"],
+          "cue": "A glowing square base folds itself in silence, each crease lighting in turn from the centre outward. When the last crease closes, the shape breathes in and out every few seconds like a slow heartbeat."
+        },
+        {
+          "id": "paper-crease-dust-trail",
+          "title": "Paper Crease Dust Trail",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-count", "drift-speed"],
+          "cue": "Sharp creasing sends a few flecks of fine paper dust off the edge of each fold. The flecks hang in the lamp light for a moment, then settle slowly onto the table in a thin grey line."
+        },
+        {
+          "id": "valley-fold-paper-ripple",
+          "title": "Valley Fold Paper Ripple",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "noise"],
+          "controls": ["ripple-spread", "ripple-decay"],
+          "cue": "A fingertip presses a valley fold and a soft ripple runs out across the nearby paper. The ripple spreads and weakens across the square, and the sheet settles flat once the press is released."
+        },
+        {
+          "id": "sheet-corner-pinch-light",
+          "title": "Sheet Corner Pinch Light",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["corner-count", "edge-light"],
+          "cue": "The four corners of a folded square are pinched together one at a time, and a faint light gathers at each point. The light flows into the centre as the corners meet and goes out when the figure closes."
+        },
+        {
+          "id": "fortune-square-edge-glint",
+          "title": "Fortune Square Edge Glint",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["color", "texture"],
+          "controls": ["edge-width", "shimmer-rate"],
+          "cue": "The folded edge of a fortune square takes on a thin metallic glint that runs along its border in a slow loop. The glint moves faster at the corners, and each lap leaves a faint rainbow tint on the paper."
+        }
+      ]
+    },
+    {
+      "id": "finger-pinch-cycle",
+      "title": "Finger Pinch Cycle",
+      "summary": "Fingers slide under the flaps, open and close the folded shape in turn, and keep the rhythm of the count.",
+      "ideas": [
+        {
+          "id": "fortune-teller-finger-open",
+          "title": "Fortune Teller Finger Open",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "motion"],
+          "controls": ["open-angle", "pinch-speed"],
+          "cue": "Two fingers slide under the folded corners of a paper fortune teller and push them apart in one smooth motion. The shape swings open with a soft snap, showing the inner panels as the fingers come out."
+        },
+        {
+          "id": "thumb-pinch-count-pulse",
+          "title": "Thumb Pinch Count Pulse",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "time"],
+          "controls": ["count-rate", "pulse-size"],
+          "cue": "Each thumb and forefinger squeezes the four corners of the paper toy in an alternating beat. A small pulse of light passes through the corners on every squeeze, and the count shows through the open flaps."
+        },
+        {
+          "id": "open-and-close-chatterbox-loop",
+          "title": "Open and Close Chatterbox Loop",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "depth"],
+          "controls": ["open-speed", "flap-count"],
+          "cue": "The chatterbox opens and closes on a steady loop, its four corners tucking in and springing back out with each beat. The shape keeps turning slightly between beats, and a thin trail of colour follows each opening."
+        },
+        {
+          "id": "slipping-finger-under-flap",
+          "title": "Slipping Finger Under Flap",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fields", "shadows"],
+          "controls": ["flap-lift", "shadow-depth"],
+          "cue": "A fingertip slides under a flap, and the flap lifts on its crease with a tiny shadow that opens beneath it. The shadow shrinks as the flap settles back over the panel."
+        },
+        {
+          "id": "pinch-corner-snap-sparkle",
+          "title": "Pinch Corner Snap Sparkle",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "animation"],
+          "controls": ["spark-count", "snap-force"],
+          "cue": "A paper corner snaps shut under a pinch, and a ring of tiny gold sparks bursts from the point where the fingers meet. The sparks drop away quickly and leave the edge faintly warm."
+        },
+        {
+          "id": "chatterbox-count-stroke-trail",
+          "title": "Chatterbox Count Stroke Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["trails", "typography"],
+          "controls": ["stroke-length", "trail-fade"],
+          "cue": "Each count of the game draws a short stroke of light across the panel, one number after another. The strokes build into a row, and the row fades out once the last count is reached."
+        },
+        {
+          "id": "finger-mirror-pinch-echo",
+          "title": "Finger Mirror Pinch Echo",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["refraction", "depth"],
+          "controls": ["echo-count", "echo-spacing"],
+          "cue": "Two fingers pinch the paper toy and a mirrored echo of the folds shows through the thin paper edge in a double outline. The echoes separate as the fingers spread and merge back into one shape when they meet."
+        },
+        {
+          "id": "pinch-rhythm-paper-wobble",
+          "title": "Pinch Rhythm Paper Wobble",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "time"],
+          "controls": ["wobble-amp", "wobble-rate"],
+          "cue": "A folded paper toy wobbles gently on a flat table each time it is squeezed, its corners rocking in a small rhythm. The wobble shrinks over several beats until the paper settles still again."
+        }
+      ]
+    },
+    {
+      "id": "colour-panel-reveal",
+      "title": "Colour Panel Reveal",
+      "summary": "The coloured panels printed inside the toy, their hues, and how a colour is chosen and shown when a flap lifts.",
+      "ideas": [
+        {
+          "id": "colour-panel-red-wash",
+          "title": "Colour Panel Red Wash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["hue-shift", "wash-strength"],
+          "cue": "A red square panel on the inside of the toy fills with a warm wash of light when the flap opens. The wash spreads evenly to the paper edges and fades slowly into the panel colour."
+        },
+        {
+          "id": "yellow-number-panel-flash",
+          "title": "Yellow Number Panel Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "typography"],
+          "controls": ["digit-size", "flash-count"],
+          "cue": "A yellow panel shows a large number in black, and the digit flashes twice in a bright pulse. Then the panel settles back to its plain yellow and the number holds still."
+        },
+        {
+          "id": "blue-fortune-panel-shimmer",
+          "title": "Blue Fortune Panel Shimmer",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "noise"],
+          "controls": ["shimmer-speed", "tint-depth"],
+          "cue": "A blue panel on the fortune teller shimmers as though light is moving under its surface. The shimmer moves in slow waves across the paper and the blue deepens at each crest."
+        },
+        {
+          "id": "pink-chatterbox-ink-bleed",
+          "title": "Pink Chatterbox Ink Bleed",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fluids"],
+          "controls": ["bleed-spread", "ink-thickness"],
+          "cue": "A wet pink ink line on a creased panel slowly bleeds into the paper fibres at the fold. The colour spreads outward in soft feathers and stops where the crease starts to dry."
+        },
+        {
+          "id": "green-colour-panel-stripe-sweep",
+          "title": "Green Colour Panel Stripe Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["color", "motion"],
+          "controls": ["stripe-count", "sweep-speed"],
+          "cue": "Stripes of green run across a colour panel when a finger touches a corner, sweeping from one edge to the other. The stripes cool to a deep green and stop moving as soon as the touch leaves the paper."
+        },
+        {
+          "id": "orange-panel-rainbow-stop-gradient",
+          "title": "Orange Panel Rainbow Stop Gradient",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "depth"],
+          "controls": ["stop-count", "gradient-tilt"],
+          "cue": "A tall fortune teller shows a rainbow of colour stops across its four panels, each one a different hue. The stops slowly drift across each other, and the gradient holds its shape while the paper is still."
+        },
+        {
+          "id": "purple-colour-choice-highlight",
+          "title": "Purple Colour Choice Highlight",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["color", "masking"],
+          "controls": ["highlight-width", "choice-hold"],
+          "cue": "When a player picks a purple square, the panels around it dim and the chosen square glows with a soft purple halo. The halo holds while the choice is shown and then the other panels return to full brightness."
+        },
+        {
+          "id": "silver-foil-panel-glint-sweep",
+          "title": "Silver Foil Panel Glint Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection"],
+          "controls": ["glint-angle", "foil-sheen"],
+          "cue": "A silver foil square catches the lamp as it is tilted, and a bright band of light sweeps across its surface. The band narrows and fades as the foil lies flat on the table."
+        }
+      ]
+    },
+    {
+      "id": "hidden-fortune-slips",
+      "title": "Hidden Fortune Slips",
+      "summary": "The messages tucked behind each flap, their paper edges, and the way a slip is revealed and then fades away.",
+      "ideas": [
+        {
+          "id": "hidden-fortune-slip-unfold",
+          "title": "Hidden Fortune Slip Unfold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "depth"],
+          "controls": ["slip-length", "unfold-speed"],
+          "cue": "A small slip of paper is tucked under a flap and slides out when the flap is lifted. The slip unfolds in a single soft motion, and its written line rises into view above the panel before the flap closes."
+        },
+        {
+          "id": "chatterbox-fortune-line-reveal",
+          "title": "Chatterbox Fortune Line Reveal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["typography", "masking"],
+          "controls": ["reveal-speed", "line-count"],
+          "cue": "A line of printed fortune text appears from behind a folded flap, letter by letter from left to right. The line stops after the final word and holds in full view, and the flap falls back over it when the game resets."
+        },
+        {
+          "id": "folded-fortune-edge-shadow",
+          "title": "Folded Fortune Edge Shadow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["slip-shadow", "lamp-angle"],
+          "cue": "A fortune slip tucked behind a flap throws a faint shadow along its edge onto the panel below. The shadow lengthens and shortens as the lamp angle changes and keeps its soft outline while the slip stays hidden."
+        },
+        {
+          "id": "fortune-slip-dust-fade",
+          "title": "Fortune Slip Dust Fade",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["fleck-count", "fade-time"],
+          "cue": "A slip of old paper gives off a few pale flecks when it is slid out from its pocket. The flecks drift down the table and fade to nothing within a few seconds, leaving the slip clean and bright."
+        },
+        {
+          "id": "paper-fortune-ink-smudge",
+          "title": "Paper Fortune Ink Smudge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["distortion", "texture"],
+          "controls": ["smudge-width", "paper-grain"],
+          "cue": "Ink on a fortune slip smudges slightly along its fibres when a thumb rubs across the words. The smudge spreads a little, then the grain of the paper holds the blur steady in a faint grey streak."
+        },
+        {
+          "id": "future-slip-seal-stamp-glow",
+          "title": "Future Slip Seal Stamp Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "decals"],
+          "controls": ["seal-glow", "stamp-size"],
+          "cue": "A red seal stamp on the back of a fortune slip warms to a pale glow when the slip is opened. The glow spreads out from the stamp to the corners of the paper and fades into a clean page."
+        },
+        {
+          "id": "chatterbox-hidden-message-wipe",
+          "title": "Chatterbox Hidden Message Wipe",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "compositing"],
+          "controls": ["wipe-angle", "wipe-softness"],
+          "cue": "A bright wipe sweeps across a hidden message panel, revealing the words written beneath the flap. The wipe runs from the corner toward the centre, and the words sit still once the whole panel is clear."
+        },
+        {
+          "id": "fortune-slip-brass-clip-clink",
+          "title": "Fortune Slip Brass Clip Clink",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "sprites"],
+          "controls": ["clip-spin", "slip-drift"],
+          "cue": "A small brass clip holds the fortune slip to the inside of the toy and springs free with a bright flash. The clip flips over in the air, and the slip floats down to rest on the table."
+        }
+      ]
+    },
+    {
+      "id": "playground-chatter-round",
+      "title": "Playground Chatter Round",
+      "summary": "A schoolyard game of guessing, counting and taking turns, shown through its shared rhythm and the children gathered round.",
+      "ideas": [
+        {
+          "id": "playground-chatterbox-count-circle",
+          "title": "Playground Chatterbox Count Circle",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "instancing"],
+          "controls": ["circle-radius", "player-count"],
+          "cue": "A ring of children crouch around a paper toy and tap it in time, one count per tap. Small pulses of light move around the circle as each child takes a turn, and the ring tightens as the count goes up."
+        },
+        {
+          "id": "guessing-round-fortune-flicker",
+          "title": "Guessing Round Fortune Flicker",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "time"],
+          "controls": ["flicker-rate", "guess-hold"],
+          "cue": "A child guesses a colour and the paper toy flickers through its four panels before stopping on one. The flicker slows down as the guess nears the answer and the chosen panel brightens."
+        },
+        {
+          "id": "schoolyard-paper-toy-glow",
+          "title": "Schoolyard Paper Toy Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "instancing"],
+          "controls": ["toy-count", "glow-warmth"],
+          "cue": "A dozen paper toys lie spread across the asphalt, each one glowing faintly with its own colour. The glow stays steady through the break, and the toys dim one by one when the bell rings."
+        },
+        {
+          "id": "fortune-teller-tally-marks",
+          "title": "Fortune Teller Tally Marks",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["typography", "trails"],
+          "controls": ["mark-count", "mark-spacing"],
+          "cue": "Tally marks are drawn in chalk across the panel one stroke at a time as the players keep score. The strokes gather into groups of five, and each group flashes once as it is completed."
+        },
+        {
+          "id": "cootie-catcher-choosing-spin",
+          "title": "Cootie Catcher Choosing Spin",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "geometry"],
+          "controls": ["spin-speed", "arm-count"],
+          "cue": "A paper toy spins on the table as the players take turns choosing a panel. Its four points turn in a slow loop and tip toward the next choice before the spinning comes to rest."
+        },
+        {
+          "id": "chatter-round-shout-ripple",
+          "title": "Chatter Round Shout Ripple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["distortion", "motion"],
+          "controls": ["ripple-width", "shout-strength"],
+          "cue": "A burst of laughter from a circle of players sends a ripple across the paper toy lying on the grass. The ripple warps the panels briefly and smooths out as the laughter dies away."
+        },
+        {
+          "id": "fortune-round-chair-halo",
+          "title": "Fortune Round Chair Halo",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["halo-size", "halo-tint"],
+          "cue": "A halo of warm light surrounds the player whose turn it is, while the others sit in the shade. The halo stays with the player as they move around the group and shrinks when the turn passes."
+        },
+        {
+          "id": "playground-paper-chatterbox-confetti",
+          "title": "Playground Paper Chatterbox Confetti",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["confetti-count", "drop-speed"],
+          "cue": "When the game ends, a shower of small paper squares falls from the toy and scatters across the playground. The squares tumble in the breeze and settle onto the grass in a loose pattern."
+        }
+      ]
+    },
+    {
+      "id": "paper-toy-weather",
+      "title": "Paper Toy Weather",
+      "summary": "How a folded paper toy changes with damp air, sun, wind, rain and dew, and how its creases soften over time.",
+      "ideas": [
+        {
+          "id": "damp-paper-crease-softening",
+          "title": "Damp Paper Crease Softening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "texture"],
+          "controls": ["damp-level", "soften-rate"],
+          "cue": "Damp air soaks into a folded paper toy and its creases slowly soften, losing their sharp edges. The panels sag a little and their colour darkens along the folds."
+        },
+        {
+          "id": "sun-warmed-chatterbox-curl",
+          "title": "Sun Warmed Chatterbox Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["curl-amount", "warmth-glow"],
+          "cue": "Sunlight warms a paper toy on a sill and its corners curl gently upward, pulling away from the table. The curl eases as the sun moves off the windowsill and the corners drift back down."
+        },
+        {
+          "id": "wind-lifted-fortune-flap",
+          "title": "Wind Lifted Fortune Flap",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "displacement"],
+          "controls": ["gust-strength", "flap-lift"],
+          "cue": "A breeze lifts the flaps of a paper toy on a garden table and the panels flutter open in turn. Each flap beats up and down a few times before the gust passes and the flaps settle."
+        },
+        {
+          "id": "rain-stained-fortune-ripple",
+          "title": "Rain Stained Fortune Ripple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "color"],
+          "controls": ["stain-spread", "rain-rate"],
+          "cue": "Raindrops hit a paper toy left out on a wall and small dark stains spread through its panels. The stains grow in rings, and then the paper dries in pale, uneven patches."
+        },
+        {
+          "id": "morning-dew-paper-bloom",
+          "title": "Morning Dew Paper Bloom",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "growth"],
+          "controls": ["bead-count", "bloom-size"],
+          "cue": "Morning dew beads up on the corners of a paper toy and each bead reflects a small rainbow. The beads grow slowly and run together along the crease lines before drying off in the sun."
+        },
+        {
+          "id": "dry-heat-crease-crackle",
+          "title": "Dry Heat Crease Crackle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-count", "heat-level"],
+          "cue": "A dry heat causes hairline cracks to form along the deepest creases of a folded paper toy. The cracks catch the light as thin white lines that widen slowly and then stop growing."
+        },
+        {
+          "id": "fog-softened-paper-edges",
+          "title": "Fog Softened Paper Edges",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "depth"],
+          "controls": ["fog-density", "edge-blur"],
+          "cue": "A fog rolls over a paper toy left on a windowsill and softens its edges until the folds blur into the mist. The shape comes back into focus as the fog thins and burns away."
+        },
+        {
+          "id": "paper-toy-moth-dusk",
+          "title": "Paper Toy Moth Dusk",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["motion", "lighting"],
+          "controls": ["moth-count", "dusk-tint"],
+          "cue": "At dusk the folded paper toy on a porch seems to stir as small moths of light gather around its corners. The moths circle the toy in a loop and drift off into the dark as the last light fades."
+        }
+      ]
+    },
+    {
+      "id": "tear-and-snap-moments",
+      "title": "Tear and Snap Moments",
+      "summary": "Short dramatic moments when a flap tears, a fold snaps, a fortune is torn up or a panel shatters.",
+      "ideas": [
+        {
+          "id": "flap-tear-along-crease",
+          "title": "Flap Tear Along Crease",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "motion"],
+          "controls": ["tear-length", "tear-speed"],
+          "cue": "A flap tears along a crease with a quick ripping line that runs from the edge toward the centre. The torn corner curls up and the tear stops at the point where the crease ends."
+        },
+        {
+          "id": "chatterbox-split-panel-crack",
+          "title": "Chatterbox Split Panel Crack",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fracture", "depth"],
+          "controls": ["split-width", "crack-depth"],
+          "cue": "A panel of a paper toy splits down its middle with a sharp crack, leaving a bright line of light through the gap. The halves drift slightly apart and then settle still."
+        },
+        {
+          "id": "fortune-slip-torn-shards",
+          "title": "Fortune Slip Torn Shards",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles"],
+          "controls": ["shard-count", "scatter-radius"],
+          "cue": "A fortune slip is torn into a handful of pale shards that scatter across the table. Each shard spins as it falls and comes to rest with its torn edge pointing up."
+        },
+        {
+          "id": "fold-snap-sudden-spark",
+          "title": "Fold Snap Sudden Spark",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "flash-length"],
+          "cue": "A fold snaps flat under too much pressure and a quick bright spark flashes along the crease. The spark dies at once, leaving a faint warm line that fades over a few seconds."
+        },
+        {
+          "id": "cootie-corner-tearaway",
+          "title": "Cootie Corner Tearaway",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["displacement", "trails"],
+          "controls": ["tear-curl", "trail-length"],
+          "cue": "A corner of the paper toy is ripped off by a sudden tug and it flies off in a curved trail. The trail of light behind it shortens and fades as the corner drops away."
+        },
+        {
+          "id": "paper-toy-crumple-wave",
+          "title": "Paper Toy Crumple Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["distortion", "noise"],
+          "controls": ["crumple-depth", "wave-speed"],
+          "cue": "A paper toy is crushed in a hand and its panels crumple in a wave that runs from one corner to the other. The wrinkles spread across the surface and hold their shape when the hand is released."
+        },
+        {
+          "id": "fortune-ash-burn-edge",
+          "title": "Fortune Ash Burn Edge",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "growth"],
+          "controls": ["burn-speed", "ember-glow"],
+          "cue": "A fortune slip curls at its edges as a small flame creeps in, turning each edge to a bright glowing ember. The burn spreads slowly across the slip and leaves a dark ash outline behind."
+        },
+        {
+          "id": "cracked-colour-panel-shatter",
+          "title": "Cracked Colour Panel Shatter",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "color"],
+          "controls": ["shatter-count", "panel-tint"],
+          "cue": "A coloured panel cracks in a fan of thin lines and its colour breaks into fragments of light. The fragments hang for a moment and then fade out together."
+        }
+      ]
+    },
+    {
+      "id": "quiet-fold-workbench",
+      "title": "Quiet Fold Workbench",
+      "summary": "The quiet ambience of folding at a table: a sheet being creased, light through the paper, finished toys waiting and the evening lamps going down.",
+      "ideas": [
+        {
+          "id": "workbench-lamp-paper-glow",
+          "title": "Workbench Lamp Paper Glow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["lamp-warmth", "shadow-length"],
+          "cue": "A desk lamp lights a half-folded square on a wooden bench, its paper glowing from behind. The glow dims slowly as the lamp is turned down and the folds grow dark in the shadow."
+        },
+        {
+          "id": "fold-table-fingertip-trail",
+          "title": "Fold Table Fingertip Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["trails", "animation"],
+          "controls": ["trail-length", "trail-fade"],
+          "cue": "A fingertip moves across the table, leaving a faint trail of light along the paper as it sets each crease. The trail fades away quickly behind the fingertip and the crease stays visible in the paper."
+        },
+        {
+          "id": "chatterbox-sheet-light-through-paper",
+          "title": "Chatterbox Sheet Light Through Paper",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["translucence", "glow-spread"],
+          "cue": "A thin sheet of coloured paper is held up to a window and the light passes through, showing its folds as bright and dark bands. The bands shift when the sheet is tilted and stay steady when it is still."
+        },
+        {
+          "id": "stacked-fortune-toys-pastel-haze",
+          "title": "Stacked Fortune Toys Pastel Haze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "fields"],
+          "controls": ["haze-density", "pastel-mix"],
+          "cue": "A stack of finished paper toys sits on a shelf, their colours blending into a soft pastel haze in the lamp light. The haze thickens in the corners and thins out where the light reaches the top of the stack."
+        },
+        {
+          "id": "paper-dust-settle-afternoon",
+          "title": "Paper Dust Settle Afternoon",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "time"],
+          "controls": ["dust-count", "settle-speed"],
+          "cue": "Afternoon sunlight falls across the table and shows fine dust drifting slowly down onto a finished paper toy. The dust settles in soft grey layers along the panels and the light fades to a warm evening tone."
+        },
+        {
+          "id": "waiting-fortune-teller-breathing",
+          "title": "Waiting Fortune Teller Breathing",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["depth", "shadows"],
+          "controls": ["breath-rate", "shadow-width"],
+          "cue": "A finished paper toy rests on a shelf and its shadow slowly widens and narrows as if it is breathing. The shadow darkens around its edges, then the paper settles back to a steady shape."
+        },
+        {
+          "id": "crease-scoring-bone-tool-mark",
+          "title": "Crease Scoring Bone Tool Mark",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["texture", "lighting"],
+          "controls": ["mark-depth", "tool-glint"],
+          "cue": "A bone folding tool scores a line along a crease, leaving a faint pale mark in the paper fibres. A small glint catches on the mark for a moment and fades, leaving the crease sharper than before."
+        },
+        {
+          "id": "evening-fold-table-dimming",
+          "title": "Evening Fold Table Dimming",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time"],
+          "controls": ["dim-speed", "lamp-count"],
+          "cue": "As the evening falls, the lamps over the fold table are turned down one by one, and the paper toys dim with them. The room darkens slowly until only the last lamp shows a small pool of warm light on the table."
+        }
+      ]
+    }
+  ]
+}

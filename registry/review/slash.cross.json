@@ -1,0 +1,17 @@
+{
+  "id": "slash.cross",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/slash/cross.ts": "0fc80cf659a9a89921442f248d47f190c6f6609542a0229926884cad8f3da44b",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/cross-cut.ts": "5ba1fb68ae85cb0adebd7e55f96fb82e35c648777a092003e3ff46f0780f301a",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "b247f2fbd81dcba5f74262af1d0b05af8c9a863e00c06909a85b8711d52409df",
+  "at": "2026-12-14T12:34:51.796Z",
+  "history": []
+}

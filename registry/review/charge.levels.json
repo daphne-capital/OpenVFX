@@ -1,0 +1,17 @@
+{
+  "id": "charge.levels",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/charge/levels.ts": "bbc96b116f5faab85fe381633f8e664ee478ae2bacd27771632ffed105e93287",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/charge-levels.ts": "3a1a0bd498d0f468c17619f320b3d69b835eb59a663b2a903aa3f87182f38163",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "b0f4a212bd94ca1795d637dd5cef54b0ca274fea0e524b1b8c716b7f6c20c523",
+  "at": "2026-12-14T22:26:24.881Z",
+  "history": []
+}

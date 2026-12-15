@@ -1,0 +1,15 @@
+{
+  "id": "earth.quake",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/quake.ts": "d273e5bf6895becbed46194e0b9af4bb1c7607519abd87dc0527edf8c0c26c5a",
+    "shapes/quake.ts": "e4135161a60b37e3319c6355c9b9c94c50a1b360a999307d3dc0b32c240864ce"
+  },
+  "sheet": "85b35d4cdaca89ca812b61ac9dad9117dcfc14cfb2af099a6824807d67849c99",
+  "at": "2026-12-14T07:30:18.260Z",
+  "history": []
+}

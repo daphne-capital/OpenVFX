@@ -1,0 +1,703 @@
+{
+  "id": "heat-radiator-fin-fields",
+  "title": "Heat Radiator Fin Fields",
+  "summary": "Rows of thin frost-edged radiator fins on far-future ridges, with slow coolant pulses, warm shimmer above the plates and low sun glints running along their edges.",
+  "families": [
+    {
+      "id": "fin-stack-rows",
+      "title": "Fin Stack Rows",
+      "summary": "Long rows of thin radiator fins are laid out in stacks along ridges and terraces, each plate set a little off from the one before.",
+      "ideas": [
+        {
+          "id": "ossery-fin-stack-ripple",
+          "title": "Ossery Fin Stack Ripple",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "motion"],
+          "controls": ["ripple-speed", "fin-spacing", "stack-height"],
+          "cue": "A slow wave of light travels down a stack of radiator fins on the Ossery ridge, one plate brightening as the wave passes. The wave returns to the base, so the whole stack seems to breathe in a steady rhythm."
+        },
+        {
+          "id": "brannoc-fin-comb-shadow",
+          "title": "Brannoc Fin Comb Shadow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["shadows", "masking", "depth"],
+          "controls": ["shadow-length", "fin-gap", "dusk-tint"],
+          "cue": "Long comb-shaped shadows fall across the Brannoc plateau from a row of tall radiator fins. As the light sinks, the shadows stretch over the scree and fade into the blue of evening."
+        },
+        {
+          "id": "veyl-terrace-fin-count",
+          "title": "Veyl Terrace Fin Count",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["geometry", "animation", "texture"],
+          "controls": ["fin-count", "unfold-rate", "terrace-step"],
+          "cue": "The fins of a Veyl terrace unfold one row at a time, each plate sliding out of a dark slot with a faint ring of light. When the last row locks into place, the terrace gives one low hum and settles."
+        },
+        {
+          "id": "halmir-fin-grid-sweep",
+          "title": "Halmir Fin Grid Sweep",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["geometry", "motion", "post"],
+          "controls": ["sweep-angle", "grid-density", "sweep-trail"],
+          "cue": "A scanning bar crosses a grid of Halmir fin tiles on a control panel and lights each tile edge as the bar passes over it. The sweep leaves a faint afterglow that fades before the bar reaches the far corner."
+        },
+        {
+          "id": "tuvask-fin-bundle-tilt",
+          "title": "Tuvask Fin Bundle Tilt",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["geometry", "depth", "motion"],
+          "controls": ["tilt-angle", "bundle-width", "spring-back"],
+          "cue": "A bundle of Tuvask radiator fins tilts a little when a gust strikes its mount, then springs back into its row. Each return sends a faint ring through the plates, and the motion dies away within a few beats."
+        },
+        {
+          "id": "ilmora-fin-slot-glow",
+          "title": "Ilmora Fin Slot Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "masking"],
+          "controls": ["glow-tint", "slot-width", "edge-hardness"],
+          "cue": "The slots between Ilmora fin plates hold a dull red warmth where the metal has been running hot for hours. The glow sits in each gap like a thin seam of coal and softens at the rim."
+        },
+        {
+          "id": "quorin-fin-lattice-drop",
+          "title": "Quorin Fin Lattice Drop",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "motion", "particles"],
+          "controls": ["drop-height", "lattice-size", "settle-time"],
+          "cue": "A lattice of Quorin fins drops from a gantry and falls in a clean square, each plate swinging out with a thin metal sigh. The plates land in rows that catch the light, and a fine dust lifts from the base."
+        },
+        {
+          "id": "vaskeld-fin-saw-edge",
+          "title": "Vaskeld Fin Saw Edge",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["geometry", "lighting", "texture"],
+          "controls": ["tooth-count", "edge-bright", "pulse-rate"],
+          "cue": "The serrated edge of a Vaskeld fin plate is traced with a thin blue line that runs from tooth to tooth. The line pulses slowly, so the sawtooth edge seems to gleam in turn along the length of the plate."
+        }
+      ]
+    },
+    {
+      "id": "coolant-pulse-lines",
+      "title": "Coolant Pulse Lines",
+      "summary": "Slow pulses of coolant move through narrow lines that feed the fin rows, lighting each tube in turn as it passes.",
+      "ideas": [
+        {
+          "id": "dessan-coolant-pulse-trickle",
+          "title": "Dessan Coolant Pulse Trickle",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "lighting", "trails"],
+          "controls": ["pulse-period", "flow-width", "tint-shift"],
+          "cue": "A thin trickle of coolant runs down a feed line beside the fins and brightens in short bursts every few seconds. Each burst leaves a pale trail that slides down the tube and vanishes at the joint."
+        },
+        {
+          "id": "ruthel-manifold-surge",
+          "title": "Ruthel Manifold Surge",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement", "depth"],
+          "controls": ["surge-size", "valve-count", "return-delay"],
+          "cue": "When a Ruthel manifold opens a valve, a surge of coolant pushes out along the header and bulges each connected line. The bulge travels back to the manifold after a short delay, and the lines settle one by one."
+        },
+        {
+          "id": "calvane-pipe-heartbeat",
+          "title": "Calvane Pipe Heartbeat",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "lighting", "animation"],
+          "controls": ["beat-rate", "pipe-width", "pulse-glow"],
+          "cue": "A Calvane coolant pipe beats like a slow heart, swelling with pale blue light and then draining back to a dim tube. The rhythm carries from one pipe to the next, so the whole run seems to keep time."
+        },
+        {
+          "id": "ombrey-coolant-bloom-valve",
+          "title": "Ombrey Coolant Bloom Valve",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "color", "sprites"],
+          "controls": ["bloom-size", "valve-speed", "color-stops"],
+          "cue": "An Ombrey valve opens with a soft bloom of coolant that spreads out from its brass collar in a round, cloudy flower. The bloom drifts across the nearest fins, cooling their tint to a clear pale green before it fades."
+        },
+        {
+          "id": "surel-line-wave-drain",
+          "title": "Surel Line Wave Drain",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "time"],
+          "controls": ["drain-rate", "wave-length", "refract-depth"],
+          "cue": "Coolant drains slowly from a row of Surel lines and leaves a long wave that bends the light behind it. The wave lengthens as the level drops, and the view through the fins wobbles more the lower the line sits."
+        },
+        {
+          "id": "nethra-loop-return-flow",
+          "title": "Nethra Loop Return Flow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fluids", "feedback", "trails"],
+          "controls": ["loop-length", "return-gain", "trail-fade"],
+          "cue": "Coolant leaves a Nethra fin bank, runs around a closed loop of pipe and comes back to the start in a slow circle of light. Each pass lays down a faint trail that fades as the next pulse arrives."
+        },
+        {
+          "id": "hobrin-pump-stutter",
+          "title": "Hobrin Pump Stutter",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "procedural", "audio"],
+          "controls": ["stutter-count", "pump-pitch", "gap-length"],
+          "cue": "A Hobrin coolant pump stutters when its intake clogs, pushing a few hard pulses with a short gap between each. The pulses sound like a low knock on the pipe and the lines light up briefly at each knock."
+        },
+        {
+          "id": "morrent-line-cold-bleed",
+          "title": "Morrent Line Cold Bleed",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fluids", "depth", "color"],
+          "controls": ["bleed-rate", "cold-tint", "line-count"],
+          "cue": "A cold blue bleed creeps out of a Morrent line and into the warm coolant around it, turning the flow a shade paler at each step. The bleed spreads through the line count you set, then the whole run settles to one steady tint."
+        }
+      ]
+    },
+    {
+      "id": "frost-edged-metal",
+      "title": "Frost Edged Metal",
+      "summary": "Frost gathers along the edges of cold fins, turning sharp metal into lace and then letting it melt back to bare plate.",
+      "ideas": [
+        {
+          "id": "skarn-frost-lace-edge",
+          "title": "Skarn Frost Lace Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "sprites", "lighting"],
+          "controls": ["frost-coverage", "edge-width", "lace-density"],
+          "cue": "A fine white lace of frost forms along the edge of a Skarn fin where the metal has gone below freezing. The lace thickens along the rim and catches the light in tiny points that stay still."
+        },
+        {
+          "id": "pellow-hoarfrost-fin",
+          "title": "Pellow Hoarfrost Fin",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "texture", "depth"],
+          "controls": ["crystal-count", "growth-speed", "rim-size"],
+          "cue": "Tiny hoarfrost crystals push out from the rim of a Pellow fin in a single quick burst, each one a short needle of white. The needles grow to full length in a few seconds and then stop, leaving a dusted edge."
+        },
+        {
+          "id": "crevann-rime-spread",
+          "title": "Crevann Rime Spread",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["growth", "texture", "masking"],
+          "controls": ["spread-rate", "rime-depth", "plate-reach"],
+          "cue": "Rime spreads across a row of Crevann fins from the cold side toward the warm side, whitening one plate after another. The front of the rime moves slowly, and the warm plates stay bare until the frost reaches them."
+        },
+        {
+          "id": "ardane-frost-thaw-line",
+          "title": "Ardane Frost Thaw Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "color", "time"],
+          "controls": ["thaw-speed", "drip-count", "edge-glow"],
+          "cue": "A thaw line creeps across an Ardane fin as the first warm coolant reaches the frost, leaving clean dark metal behind it. Beads of water gather along the lower rim and a faint glow forms where the frost is melting."
+        },
+        {
+          "id": "venhaus-frost-crack",
+          "title": "Venhaus Frost Crack",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "sprites", "audio"],
+          "controls": ["crack-count", "crack-sound", "flake-size"],
+          "cue": "A sudden crack runs through the frost on a Venhaus fin, and a fan of thin white flakes is thrown off the plate. Each flake falls with a small bright tick against the metal below, and the crack stays visible as a dark line."
+        },
+        {
+          "id": "ketwin-frost-bloom-pattern",
+          "title": "Ketwin Frost Bloom Pattern",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["procedural", "texture", "lighting"],
+          "controls": ["bloom-scale", "pattern-seed", "shimmer-rate"],
+          "cue": "A ring of frost blooms across a Ketwin fin in a repeating fern pattern, with each frond catching the light at a slightly different time. The pattern draws itself again from the start every loop, with the same shape but a new shimmer."
+        },
+        {
+          "id": "orvane-frost-breath-fog",
+          "title": "Orvane Frost Breath Fog",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["scattering", "fields", "depth"],
+          "controls": ["fog-density", "breath-rate", "fin-bias"],
+          "cue": "A low fog breathes out of the frosted fins of an Orvane ridge and spreads along the ground in slow waves. The fog thins where the fins are bare and thickens above the cold rows, so the rows look like they are exhaling."
+        },
+        {
+          "id": "lisket-frozen-fin-tip",
+          "title": "Lisket Frozen Fin Tip",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sprites", "lighting", "geometry"],
+          "controls": ["tip-size", "sparkle-count", "fade-speed"],
+          "cue": "The tip of a Lisket fin is capped with a small hard point of ice that flashes once when the light strikes it. A handful of sparkles spin off the point and fade out before they touch the plate below."
+        }
+      ]
+    },
+    {
+      "id": "warm-shimmer-above-fins",
+      "title": "Warm Shimmer Above Fins",
+      "summary": "Warm air rises off the fin rows, bending the view behind them into slow ripples of colour and light.",
+      "ideas": [
+        {
+          "id": "pell-heat-haze-column",
+          "title": "Pell Heat Haze Column",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "distortion", "fields"],
+          "controls": ["haze-height", "bend-strength", "air-speed"],
+          "cue": "A column of heat haze rises from the warm fins of the Pell valley and wobbles the ridge behind it. The haze stretches into a thin plume as it climbs, and the distant rock bends more the higher the plume reaches."
+        },
+        {
+          "id": "eskor-shimmer-ribbon",
+          "title": "Eskor Shimmer Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "distortion", "color"],
+          "controls": ["ribbon-count", "shimmer-rate", "ribbon-tint"],
+          "cue": "Thin ribbons of warm shimmer curl up from an Eskor fin row and bend the air in long soft waves. Each ribbon twists at its own speed, and the colour inside it shifts from amber to a faint rose as it rises."
+        },
+        {
+          "id": "mavrin-thermal-column-spiral",
+          "title": "Mavrin Thermal Column Spiral",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "refraction"],
+          "controls": ["spiral-tightness", "rise-speed", "noise-scale"],
+          "cue": "A thermal column above the Mavrin fins winds upward in a tight spiral and warps the sky behind it. The noise in the spiral slowly changes shape, so the refraction never repeats exactly from one moment to the next."
+        },
+        {
+          "id": "caddon-glow-ripple-over-fins",
+          "title": "Caddon Glow Ripple over Fins",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "lighting", "post"],
+          "controls": ["ripple-count", "warm-gain", "edge-blur"],
+          "cue": "A ring of warm light ripples out from the top of a Caddon fin and distorts the plates just beneath it. Each ring is softer than the last, and the post pass blurs the outer edge until it blends into the air."
+        },
+        {
+          "id": "hallis-noon-shimmer-sheet",
+          "title": "Hallis Noon Shimmer Sheet",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "time", "scattering"],
+          "controls": ["sheet-height", "shimmer-speed", "hue-drift"],
+          "cue": "At noon a sheet of shimmer hangs above the Hallis fin fields and scatters the light into a faint white haze. The sheet slowly drifts in hue from white toward pale gold, and it thins out at the far edge of the field."
+        },
+        {
+          "id": "teurn-shimmer-vortex-stack",
+          "title": "Teurn Shimmer Vortex Stack",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["fields", "feedback", "depth"],
+          "controls": ["vortex-count", "feedback-gain", "drift-speed"],
+          "cue": "A stack of small shimmer vortices turns above a Teurn fin ridge, each one feeding a little warm air into the vortex above it. The stack loops steadily, so the warm air seems to climb through the same column again and again."
+        },
+        {
+          "id": "soravel-hot-air-wake",
+          "title": "Soravel Hot Air Wake",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "trails", "motion"],
+          "controls": ["wake-length", "gust-response", "fade-time"],
+          "cue": "When a gust passes a Soravel fin, a wake of hot air trails off the plate and bends the light behind it. The wake stretches with the gust, then fades in a long soft tail as the wind drops."
+        },
+        {
+          "id": "arrin-dusk-haze-tint",
+          "title": "Arrin Dusk Haze Tint",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "depth", "post"],
+          "controls": ["tint-warmth", "haze-density", "sunset-blend"],
+          "cue": "As dusk falls over the Arrin fin fields, the warm haze above the plates takes on a deep orange tint and thickens over the rows. The haze then blends into the sunset colour of the sky, and the rows vanish into it."
+        }
+      ]
+    },
+    {
+      "id": "low-sun-glints",
+      "title": "Low Sun Glints",
+      "summary": "A low sun strikes the fin edges at a shallow angle, sending short glints of white and amber along each row.",
+      "ideas": [
+        {
+          "id": "gallent-fin-edge-glint",
+          "title": "Gallent Fin Edge Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "sprites", "reflection"],
+          "controls": ["glint-count", "glint-length", "angle-bias"],
+          "cue": "A short white glint flashes along the top edge of a Gallent fin whenever the low sun catches it at the right angle. Each glint is a thin streak that lasts only a moment before the next one lights further along the plate."
+        },
+        {
+          "id": "mirrel-row-sweep-flash",
+          "title": "Mirrel Row Sweep Flash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["reflection", "motion", "lighting"],
+          "controls": ["flash-speed", "row-count", "flash-width"],
+          "cue": "A flash of sun runs along a Mirrel fin row from one end to the other in a single sweep. Each plate lights up as the flash reaches it and dims again once the flash has passed."
+        },
+        {
+          "id": "ghedra-sun-glint-ladder",
+          "title": "Ghedra Sun Glint Ladder",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["ladder-steps", "glint-brightness", "horizon-tilt"],
+          "cue": "A ladder of sun glints climbs the Ghedra fin ridge toward the low horizon, with each step a little brighter than the one below. The ladder holds steady while the sun stays low and sinks away with it."
+        },
+        {
+          "id": "vorsk-glint-storm-at-dawn",
+          "title": "Vorsk Glint Storm at Dawn",
+          "realm": "imagined",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["particles", "lighting", "post"],
+          "controls": ["spark-count", "dawn-tint", "storm-spread"],
+          "cue": "At dawn a storm of tiny glints blows across the Vorsk fin fields and catches on every plate it passes. The glints thin out as the sun climbs and the storm settles into a faint gold dust over the rows."
+        },
+        {
+          "id": "pallen-glint-lens-flare",
+          "title": "Pallen Glint Lens Flare",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "post", "refraction"],
+          "controls": ["flare-size", "streak-length", "flare-count"],
+          "cue": "A bright flare bursts from the sharpest fin edge in a Pallen field as the sun passes the frame. Thin streaks fan out from the flare and fade across the lens, one streak for each flare in the set."
+        },
+        {
+          "id": "tirenne-sun-shadow-flicker",
+          "title": "Tirenne Sun Shadow Flicker",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "animation"],
+          "controls": ["flicker-rate", "shadow-depth", "glint-gap"],
+          "cue": "A walker passes beside a Tirenne fin rack and the low sun flickers across their shoulders in a steady loop. Each fin edge sends a sharp glint and a dark bar of shadow down the walker's back, one after the other."
+        },
+        {
+          "id": "quessel-reflected-sun-pool",
+          "title": "Quessel Reflected Sun Pool",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "fields", "color"],
+          "controls": ["pool-size", "reflect-strength", "pool-tint"],
+          "cue": "A pool of reflected sunlight lies on the ground below the Quessel fins, bright where the plates face the sun. The pool spreads wider as the sun drops and takes on a warm honey tint along its rim."
+        },
+        {
+          "id": "ybril-glint-chime-strip",
+          "title": "Ybril Glint Chime Strip",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["sprites", "audio", "animation"],
+          "controls": ["chime-pitch", "strip-length", "glint-rate"],
+          "cue": "A strip of Ybril fins chimes softly each time a glint crosses it, with a bright sprite flashing at the same spot. The glints repeat at a steady rate, and the chimes rise a little in pitch as the strip grows longer."
+        }
+      ]
+    },
+    {
+      "id": "fin-maintenance-crews",
+      "title": "Fin Maintenance Crews",
+      "summary": "Crews in heat-proof suits clean, brace and replace fins, and their tools throw small bright marks across the rows.",
+      "ideas": [
+        {
+          "id": "cassivar-crew-wire-brush",
+          "title": "Cassivar Crew Wire Brush",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "sprites", "motion"],
+          "controls": ["spark-count", "brush-speed", "rust-flake-size"],
+          "cue": "A crew member works a wire brush down a Cassivar fin and throws off a spray of small orange sparks and rust flakes. The brush sweeps back and forth in a steady loop, and each stroke leaves the plate a little cleaner."
+        },
+        {
+          "id": "yorrin-fin-replacement-lift",
+          "title": "Yorrin Fin Replacement Lift",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["geometry", "motion", "depth"],
+          "controls": ["lift-height", "lift-speed", "fin-count"],
+          "cue": "A lift carries a new Yorrin fin up to an empty slot in the rack, moving slowly past the old plates. When the fin seats, the crew releases the clamp and the lift drops back down the rack's side."
+        },
+        {
+          "id": "hesk-torch-weld-seam",
+          "title": "Hesk Torch Weld Seam",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "lighting", "color"],
+          "controls": ["spark-size", "weld-heat", "seam-length"],
+          "cue": "A torch lays a bright weld seam along the base of a Hesk fin and throws a fan of hot sparks off the bead. The seam cools from white through orange to dark grey, and the sparks fall away before they settle."
+        },
+        {
+          "id": "dorvane-patch-spray-cloud",
+          "title": "Dorvane Patch Spray Cloud",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "scattering"],
+          "controls": ["spray-density", "cloud-life", "patch-size"],
+          "cue": "A crew sprays a dark patch coat onto a damaged Dorvane fin and a cloud of fine mist drifts off the nozzle. The mist settles onto the plate and the patch dries to a matte finish over a few seconds."
+        },
+        {
+          "id": "imrath-crew-lantern-swing",
+          "title": "Imrath Crew Lantern Swing",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "motion", "shadows"],
+          "controls": ["swing-arc", "lantern-glow", "shadow-length"],
+          "cue": "A crew member on an Imrath rack swings a lantern in a slow arc along the fin rows. The light sweeps across the plates and throws long shadows that stretch and shorten with each pass."
+        },
+        {
+          "id": "talvin-fin-tap-check",
+          "title": "Talvin Fin Tap Check",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["audio", "ribbons", "geometry"],
+          "controls": ["tap-pitch", "ring-decay", "check-count"],
+          "cue": "A crew member taps each Talvin fin with a steel rod and the plate rings back at a pitch that tells them if it is sound. A thin ribbon of light follows each ring out along the plate and dies away at the edge."
+        },
+        {
+          "id": "quesne-bracket-gauge-read",
+          "title": "Quesne Bracket Gauge Read",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["typography", "data", "color"],
+          "controls": ["gauge-range", "needle-speed", "warning-tint"],
+          "cue": "A Quesne bracket gauge shows the load on each fin mount as a needle swinging across a painted scale. The needle turns amber as it nears the warning mark and red when it reaches the top."
+        },
+        {
+          "id": "bessory-crew-shift-changeover",
+          "title": "Bessory Crew Shift Changeover",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["motion", "depth", "compositing"],
+          "controls": ["crew-count", "lantern-trail", "fade-length"],
+          "cue": "At the Bessory fin rows the night crew walks out as the day crew walks in, passing lanterns down the line. Lantern trails cross each other on the path and fade as each group moves out of view."
+        }
+      ]
+    },
+    {
+      "id": "wind-and-dust-over-fins",
+      "title": "Wind and Dust Over Fins",
+      "summary": "Dust and wind pass over the fin rows, combing the air between the plates and leaving fine grit on the metal.",
+      "ideas": [
+        {
+          "id": "ruvane-dust-comb-gust",
+          "title": "Ruvane Dust Comb Gust",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "motion"],
+          "controls": ["gust-strength", "dust-density", "comb-spacing"],
+          "cue": "A gust rolls across the Ruvane fin fields and combs a fine dust out of the gaps between the plates. The dust lines up in thin rows that follow the fins and falls away behind the gust."
+        },
+        {
+          "id": "ilvarra-grit-sheet-fall",
+          "title": "Ilvarra Grit Sheet Fall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "displacement", "depth"],
+          "controls": ["grit-amount", "sheet-speed", "fall-angle"],
+          "cue": "A sheet of grit slides slowly off the top of an Ilvarra fin rack and pours down its face. The grit piles along each lower plate in a soft ridge and keeps falling while the wind holds."
+        },
+        {
+          "id": "osmund-wind-whistle-fin",
+          "title": "Osmund Wind Whistle Fin",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "fields", "motion"],
+          "controls": ["whistle-pitch", "gust-rate", "fin-count"],
+          "cue": "Wind through an Osmund fin stack makes a thin whistle that rises and falls with each gust. The whistle sits at a steady pitch between gusts, and the plates shiver very slightly as the sound passes."
+        },
+        {
+          "id": "pravetta-sandstorm-wall",
+          "title": "Pravetta Sandstorm Wall",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "transition",
+          "methods": ["particles", "noise", "compositing"],
+          "controls": ["wall-height", "grain-size", "storm-tint"],
+          "cue": "A wall of sand rises over the Pravetta ridge and rolls toward the fin rows, hiding the plates one by one. The storm's edge is ragged, and its colour shifts from ochre to brown as the grains thicken."
+        },
+        {
+          "id": "corvanne-dust-devil-spin",
+          "title": "Corvanne Dust Devil Spin",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fields", "particles", "trails"],
+          "controls": ["spin-speed", "devil-height", "debris-count"],
+          "cue": "A dust devil forms in the open ground beside the Corvanne fin rows and spins up a funnel of grit. The funnel carries loose debris around its base and sets it down in trails along the plate edges before collapsing."
+        },
+        {
+          "id": "haldrey-fine-grit-sheen",
+          "title": "Haldrey Fine Grit Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "shadows"],
+          "controls": ["grit-density", "sheen-strength", "wipe-angle"],
+          "cue": "A thin layer of fine grit gives the Haldrey fin plates a dull sheen that catches the light unevenly. Each wipe clears a diagonal stripe through the grit and leaves the metal bright beneath."
+        },
+        {
+          "id": "murreth-wind-pressure-bend",
+          "title": "Murreth Wind Pressure Bend",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "motion", "depth"],
+          "controls": ["bend-amount", "recovery-time", "pressure-scale"],
+          "cue": "A strong wind presses a Murreth fin plate back toward the rack and it bends a little under the load. When the wind drops, the plate springs upright and settles over the course of a few swings."
+        },
+        {
+          "id": "lisvane-evening-dust-drift",
+          "title": "Lisvane Evening Dust Drift",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "scattering", "color"],
+          "controls": ["drift-speed", "dust-tint", "haze-depth"],
+          "cue": "Fine dust drifts through the Lisvane fin rows in the evening and scatters the last light into a soft amber haze. The drift repeats each evening as the air cools, and the haze thins as the sky goes dark."
+        }
+      ]
+    },
+    {
+      "id": "overheat-moments",
+      "title": "Overheat Moments",
+      "summary": "When the coolant falters, the fins warm too far, and the rows show the strain in colour, light and sound before the flow returns.",
+      "ideas": [
+        {
+          "id": "varnoch-overheat-blush",
+          "title": "Varnoch Overheat Blush",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["blush-depth", "spread-speed", "fade-time"],
+          "cue": "A red blush spreads across a Varnoch fin from the root outward as the coolant falters and the metal runs hot. The colour deepens over the plate and fades back to grey once the flow returns."
+        },
+        {
+          "id": "soldrenn-alarm-bloom",
+          "title": "Soldrenn Alarm Bloom",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "color", "post"],
+          "controls": ["bloom-size", "alarm-rate", "text-size"],
+          "cue": "A Soldrenn overheat alarm blooms across the panel as a soft red glow and a short block of warning text. The bloom pulses a few times and then fades out in a clean dim."
+        },
+        {
+          "id": "drathen-fin-scorch-line",
+          "title": "Drathen Fin Scorch Line",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "fracture", "lighting"],
+          "controls": ["scorch-length", "crack-count", "ember-glow"],
+          "cue": "A dark scorch line runs along a Drathen fin where the metal has cracked under the heat. Small embers glow along the crack and slowly go out as the plate cools."
+        },
+        {
+          "id": "velmane-flow-restore-surge",
+          "title": "Velmane Flow Restore Surge",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "lighting", "camera"],
+          "controls": ["surge-size", "restore-speed", "cool-flash"],
+          "cue": "When the Velmane coolant returns, a surge of cold light floods back through the lines and along the fin rows. The camera pulls back as the surge spreads, and the glow settles into the steady tint of a healthy rack."
+        },
+        {
+          "id": "ostvene-bent-fin-warp",
+          "title": "Ostvene Bent Fin Warp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "texture", "depth"],
+          "controls": ["warp-amount", "bend-speed", "color-tint"],
+          "cue": "An Ostvene fin has bent slightly out of line after days of heat, and its edge now sits a finger's width off the row. The warp stays put while the plate runs hot, and its metal takes on a dull bronze tint along the bend."
+        },
+        {
+          "id": "ruddock-tremble-pulse",
+          "title": "Ruddock Tremble Pulse",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "audio", "motion"],
+          "controls": ["tremble-rate", "tremble-amount", "hum-pitch"],
+          "cue": "A Ruddock fin rack trembles in a slow pulse as the overheated plates push against their brackets. The hum rises with each tremble and drops back to a low note when the pulse settles."
+        },
+        {
+          "id": "gerrant-cooling-shutdown-fade",
+          "title": "Gerrant Cooling Shutdown Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth", "color"],
+          "controls": ["dim-speed", "last-glow", "cool-tint"],
+          "cue": "The Gerrant fin rows dim one at a time as the cooling system shuts down for repair. The last glow lingers on the hottest plate and turns a cool blue as it goes out."
+        },
+        {
+          "id": "ambrec-hot-rail-ember",
+          "title": "Ambrec Hot Rail Ember",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "sprites"],
+          "controls": ["ember-count", "glow-life", "rail-length"],
+          "cue": "A hot rail on the Ambrec rack glows a deep red and throws off a few glowing embers that drift up and vanish. The rail stays warm for a long while after the embers are gone, lighting the bracket beneath it."
+        }
+      ]
+    }
+  ]
+}

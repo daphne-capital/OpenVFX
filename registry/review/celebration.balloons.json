@@ -1,0 +1,15 @@
+{
+  "id": "celebration.balloons",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/celebration/balloons.ts": "9a22c54a37c4cec11be4e1420503273e5ef24e84f56879fc66985ca814dec972",
+    "shapes/balloons.ts": "a12f3306b41d2434ca47d92cfe73f5caa0190bf1ede24d8f14592f44acf7c4af"
+  },
+  "sheet": "1fb2c82c309a9ed2acba0d934733c898aa57f96ad348d9a26970c9ccff46277c",
+  "at": "2026-12-14T14:21:15.756Z",
+  "history": []
+}

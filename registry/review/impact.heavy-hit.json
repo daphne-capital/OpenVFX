@@ -1,0 +1,15 @@
+{
+  "id": "impact.heavy-hit",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/heavy-hit.ts": "990701d64b34e11be67cdb66a070ab4a81f6b6a5ecba17f87d6e1b20f75cc3c0",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "165c9460c02358375ca71e6008a9696ba96a7d5b03f5ba3783285360098f3463",
+  "at": "2026-12-14T07:51:23.311Z",
+  "history": []
+}

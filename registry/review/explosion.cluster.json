@@ -1,0 +1,16 @@
+{
+  "id": "explosion.cluster",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/explosion/cluster.ts": "03337c4089c15c1f5b35eb9fda795133d8632ce2b96b7b2a43db05cd421f1141",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "0f76eb6f239c4ac888ba7066d6df6ca06eff76cff7e383bf73484bb532e93910",
+  "at": "2026-12-14T07:20:01.194Z",
+  "history": []
+}

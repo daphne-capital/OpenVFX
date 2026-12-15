@@ -1,0 +1,703 @@
+{
+  "id": "comb-jelly-rainbow-ripple",
+  "title": "Comb Jelly Rainbow Ripple",
+  "summary": "Comb-row swimmers of invented alien seas, whose rows throw rainbow bands along their bodies as ripples run from head to tail and light bends through their glassy water.",
+  "families": [
+    {
+      "id": "mirrowen-tidal-reach",
+      "title": "Mirrowen Tidal Reach",
+      "summary": "Swimmers in the shallow tidal reach of Mirrowen, a moon that keeps one face toward its red sun, with bands of light sliding along their bodies at dusk.",
+      "ideas": [
+        {
+          "id": "mirrowen-band-slide-dusk",
+          "title": "Mirrowen Dusk Band Slide",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "color", "motion"],
+          "controls": ["band-speed", "red-tint", "row-count"],
+          "cue": "At the dusk line of Mirrowen, a swimmer's eight comb rows throw thin bands of rose and green light along its body. The bands slide from the bell to the trailing lobes in a steady wave and fade out at the tips."
+        },
+        {
+          "id": "mirrowen-reef-lantern-walk",
+          "title": "Mirrowen Reef Lantern Walk",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["walker-count", "lantern-glow", "reef-depth"],
+          "cue": "A line of swimmers drifts over a reef of pale mineral stalks in the thin tide of Mirrowen. Each swimmer lights its comb rows in turn, so a glimmering lane runs across the reef like footsteps in dust."
+        },
+        {
+          "id": "mirrowen-tide-pull-ripple",
+          "title": "Mirrowen Tide Pull Ripple",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "motion", "displacement"],
+          "controls": ["tide-pull", "ripple-gap", "swell-height"],
+          "cue": "When the Mirrowen tide begins to pull, a ripple of rainbow light runs across the flats as the swimmers turn into the current. The ripple rolls ahead of the water and breaks against the reef in a fan of coloured sparks."
+        },
+        {
+          "id": "mirrowen-terminator-comb-flare",
+          "title": "Mirrowen Terminator Comb Flare",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "refraction", "color"],
+          "controls": ["flare-length", "tint-shift", "edge-sharpness"],
+          "cue": "A single swimmer rides the bright line where day meets night on Mirrowen, and its comb rows flare white before splitting into a full rainbow. The flare runs once from head to tail and collapses into a thin glow along the spine."
+        },
+        {
+          "id": "mirrowen-red-sun-bell-glass",
+          "title": "Mirrowen Red Sun Bell Glass",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "depth"],
+          "controls": ["bell-clarity", "sun-angle", "glass-haze"],
+          "cue": "The bell of a Mirrowen swimmer bends the low red sunlight into a soft glass pattern that moves over the water beneath it. As the sun slips toward the horizon, the pattern stretches and turns from red to amber."
+        },
+        {
+          "id": "mirrowen-lock-tide-shoal-sweep",
+          "title": "Mirrowen Lock Tide Shoal Sweep",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "particles", "trails"],
+          "controls": ["shoal-width", "sweep-period", "trail-fade"],
+          "cue": "A wide shoal of swimmers sweeps back and forth across the Mirrowen tidal reach, following the faint pull of the moon's far side. Each pass leaves a fading trail of coloured bands that hangs over the water for a few seconds."
+        },
+        {
+          "id": "mirrowen-frozen-tide-trace",
+          "title": "Mirrowen Frozen Tide Trace",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "color", "masking"],
+          "controls": ["trace-length", "freeze-hold", "fade-speed"],
+          "cue": "When the Mirrowen tide stops, a swimmer's rainbow bands freeze in the water and leave a long shimmering trace on the wet sand. The trace fades from its brightest line to a faint outline as the next tide creeps in."
+        },
+        {
+          "id": "mirrowen-slow-comb-breath",
+          "title": "Mirrowen Slow Comb Breath",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "distortion", "color"],
+          "controls": ["breath-period", "band-count", "colour-range"],
+          "cue": "A Mirrowen swimmer breathes in and out with a slow pulse that opens its comb rows into a wide arc of bands and then closes them again. Each breath shifts the colours of the bands a little further from blue toward violet."
+        }
+      ]
+    },
+    {
+      "id": "pellusk-violet-shallows",
+      "title": "Pellusk Violet Shallows",
+      "summary": "Swimmers in the shallow water of Pellusk, lit by a violet dwarf star that gives their rainbow bands a cool and unusual range.",
+      "ideas": [
+        {
+          "id": "pellusk-violet-band-shift",
+          "title": "Pellusk Violet Band Shift",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "lighting", "refraction"],
+          "controls": ["hue-drift", "band-gap", "violet-depth"],
+          "cue": "Under the violet light of Pellusk, each comb row throws a band that moves from indigo through teal to a pale mint. The shift follows the beat of the rows and settles back to indigo at the end of each stroke."
+        },
+        {
+          "id": "pellusk-dwarf-star-glare-sheet",
+          "title": "Pellusk Dwarf Star Glare Sheet",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["glare-width", "sheet-tilt", "shadow-depth"],
+          "cue": "A sheet of violet glare lies over the Pellusk shallows, and each swimmer casts a thin banded shadow onto it. The shadows wobble with the beat of the comb rows and stretch longer as the star sinks."
+        },
+        {
+          "id": "pellusk-cool-spectrum-fan",
+          "title": "Pellusk Cool Spectrum Fan",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["color", "ribbons", "motion"],
+          "controls": ["fan-spread", "spectrum-cut", "ribbon-count"],
+          "cue": "When a swimmer on Pellusk is startled, its comb rows fan open into ribbons that carry only the cool end of the spectrum. The ribbons collapse back into the bell within a second and the glow settles to a soft blue."
+        },
+        {
+          "id": "pellusk-shallow-prism-rill",
+          "title": "Pellusk Shallow Prism Rill",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "particles", "fields"],
+          "controls": ["rill-width", "prism-count", "drift-rate"],
+          "cue": "Rippled sand bars on Pellusk split the violet light into small prism rills that run across the shallows. Swimmers passing through the rills pick up the colours and carry them along as thin bands."
+        },
+        {
+          "id": "pellusk-glimmer-comb-drift",
+          "title": "Pellusk Glimmer Comb Drift",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "lighting", "motion"],
+          "controls": ["glimmer-rate", "drift-speed", "comb-gap"],
+          "cue": "A small swimmer on Pellusk drifts along with its comb rows flicking off glimmers of pale violet. Each glimmer hangs in the water for a moment before it dims and falls away like dust."
+        },
+        {
+          "id": "pellusk-tidal-band-curtain",
+          "title": "Pellusk Tidal Band Curtain",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "masking", "depth"],
+          "controls": ["curtain-height", "band-count", "veil-softness"],
+          "cue": "A curtain of banded light hangs between two reefs on Pellusk as a school of swimmers passes through it. The curtain thins and thickens with the current and stays visible behind the swimmers as they move on."
+        },
+        {
+          "id": "pellusk-star-storm-flicker",
+          "title": "Pellusk Star Storm Flicker",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["post", "color", "noise"],
+          "controls": ["flicker-level", "storm-tint", "grain-amount"],
+          "cue": "A violet flare from the Pellusk dwarf star washes over the screen, and the swimmers' bands flicker in a haze of grain. The flicker dies down over a few seconds and the bands return one comb row at a time."
+        },
+        {
+          "id": "pellusk-band-sediment-settle",
+          "title": "Pellusk Band Sediment Settle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "color", "fields"],
+          "controls": ["settle-speed", "speck-count", "band-tint"],
+          "cue": "Fine violet sediment lifts off the Pellusk floor where a swimmer's comb rows have stirred it, and catches the light as small bands of colour. The specks settle back to the sand one by one until the water is clear."
+        }
+      ]
+    },
+    {
+      "id": "quorrin-brine-vents",
+      "title": "Quorrin Brine Vents",
+      "summary": "Swimmers that feed around the hot brine vents of Quorrin, where rising heat bends their comb-row bands and mineral crusts glint in the surge.",
+      "ideas": [
+        {
+          "id": "quorrin-vent-band-heat",
+          "title": "Quorrin Vent Band Heat",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "distortion"],
+          "controls": ["heat-shimmer", "band-warmth", "vent-glow"],
+          "cue": "A swimmer hovering above a Quorrin brine vent has its comb rows bent by the rising heat, so the bands wobble and shimmer. The wobble warms from pale gold to deep orange as the vent surges."
+        },
+        {
+          "id": "quorrin-chimney-comb-ring",
+          "title": "Quorrin Chimney Comb Ring",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "geometry", "lighting"],
+          "controls": ["ring-radius", "ring-count", "chimney-glow"],
+          "cue": "A swimmer coils around a black Quorrin chimney, and its comb rows form a ring of bands that circles the stack. Each lap lights the chimney's mineral crust briefly in a rainbow sheen before the ring loosens."
+        },
+        {
+          "id": "quorrin-brine-plume-ribbon",
+          "title": "Quorrin Brine Plume Ribbon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "ribbons", "color"],
+          "controls": ["plume-density", "ribbon-length", "brine-salt"],
+          "cue": "When a hot brine plume from a Quorrin vent lifts a swimmer, its bands stretch into long ribbons that trail behind in the rising water. The ribbons flatten at the surface and spread into a thin rainbow film."
+        },
+        {
+          "id": "quorrin-vent-bloom-flare",
+          "title": "Quorrin Vent Bloom Flare",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["sprites", "lighting", "growth"],
+          "controls": ["bloom-size", "flare-colour", "petal-count"],
+          "cue": "A Quorrin vent opens like a bloom of glass petals, and each petal catches a band of comb-row light from a swimmer nearby. The bloom closes slowly over a minute and its petals tint the water a fading gold."
+        },
+        {
+          "id": "quorrin-salt-crust-glint",
+          "title": "Quorrin Salt Crust Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "sdf"],
+          "controls": ["glint-count", "crust-gloss", "band-sweep"],
+          "cue": "Salt crust along the rim of a Quorrin vent catches the bands from swimmers' comb rows and glints in a quick line of colour. The glints slide along the rim as the swimmers pass and then go still."
+        },
+        {
+          "id": "quorrin-hydrothermal-shimmer-field",
+          "title": "Quorrin Hydrothermal Shimmer Field",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "refraction"],
+          "controls": ["shimmer-amplitude", "field-radius", "heat-noise"],
+          "cue": "A broad shimmer field rises over a Quorrin vent field and bends the view of every swimmer that passes through it. Bands of light inside the field ripple in slow waves and fade where the heat thins."
+        },
+        {
+          "id": "quorrin-brine-dive-comb-plume",
+          "title": "Quorrin Brine Dive Comb Plume",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "color", "trails"],
+          "controls": ["dive-depth", "plume-tint", "row-spacing"],
+          "cue": "A swimmer dives into the dense brine of Quorrin, and its comb rows release a plume of tiny bright specks. The plume sinks away from the swimmer in a long trail whose colours fade from gold to brown."
+        },
+        {
+          "id": "quorrin-thermal-band-spiral",
+          "title": "Quorrin Thermal Band Spiral",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion", "distortion"],
+          "controls": ["spiral-pitch", "band-count", "warmth-range"],
+          "cue": "A Quorrin swimmer rises in a slow spiral on a column of warm water, and its bands twist around its body in a tight helix. The helix unwinds at the top and the bands fall back into a flat rainbow ripple."
+        }
+      ]
+    },
+    {
+      "id": "oumbra-ice-ceiling",
+      "title": "Oumbra Ice Ceiling",
+      "summary": "Swimmers in the dark sea beneath the frozen roof of Oumbra, where a few skylights and cold blue glows give their comb rows a hushed light.",
+      "ideas": [
+        {
+          "id": "oumbra-ice-skylight-bands",
+          "title": "Oumbra Ice Skylight Bands",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction", "depth"],
+          "controls": ["skylight-width", "band-tilt", "ice-clarity"],
+          "cue": "Light from a thin patch in the Oumbra ice ceiling falls straight down onto a swimmer and splits in its comb rows. The skylight bands tilt across the water as the ice drifts overhead."
+        },
+        {
+          "id": "oumbra-cold-under-ice-glow",
+          "title": "Oumbra Cold Under Ice Glow",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "color", "scattering"],
+          "controls": ["cold-tint", "glow-width", "pulse-rate"],
+          "cue": "On the underside of the Oumbra ice, a swimmer's comb rows glow a cold blue that scatters off the ceiling. The glow pulses slowly as the rows beat and fades to a pale ring at its edges."
+        },
+        {
+          "id": "oumbra-ceiling-ripple-return",
+          "title": "Oumbra Ceiling Ripple Return",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["reflection", "fields", "animation"],
+          "controls": ["echo-gap", "ripple-speed", "ceiling-tilt"],
+          "cue": "A ripple of bands from a swimmer's rows strikes the Oumbra ice ceiling and bounces back as a faint echo. The echo returns to the swimmer as a second wave of colour that is dimmer and slightly wider."
+        },
+        {
+          "id": "oumbra-brine-crack-comb-line",
+          "title": "Oumbra Brine Crack Comb Line",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "lighting", "trails"],
+          "controls": ["crack-length", "line-glow", "shatter-delay"],
+          "cue": "A crack runs through the Oumbra ice, and a swimmer passing beneath it leaves a line of rainbow bands along the fracture. The line fades from its centre outward as the crack settles and seals."
+        },
+        {
+          "id": "oumbra-frost-lattice-shimmer",
+          "title": "Oumbra Frost Lattice Shimmer",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["sdf", "geometry", "color"],
+          "controls": ["lattice-pitch", "shimmer-rate", "frost-tint"],
+          "cue": "Frost forms a lattice on the Oumbra ceiling, and each cell catches a flicker of rainbow light from a passing swimmer. The lattice flickers in a slow sweep and goes dark cell by cell."
+        },
+        {
+          "id": "oumbra-hush-lantern-drop",
+          "title": "Oumbra Hush Lantern Drop",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "time"],
+          "controls": ["drop-speed", "hush-depth", "lantern-hold"],
+          "cue": "A bright lantern-coloured swimmer drops from the Oumbra ice into a hushed pool, and its bands go dark one by one. The pool settles into a deep quiet and a single row of light lingers above the water."
+        },
+        {
+          "id": "oumbra-under-ice-current-ribbon",
+          "title": "Oumbra Under Ice Current Ribbon",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["ribbons", "fields", "motion"],
+          "controls": ["ribbon-length", "current-speed", "ribbon-hue"],
+          "cue": "A current runs beneath the Oumbra ice and carries a long ribbon of comb-row light along its surface. The ribbon bends with the ice contours and slides out of view past the far wall."
+        },
+        {
+          "id": "oumbra-thaw-band-melt",
+          "title": "Oumbra Thaw Band Melt",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "particles", "lighting"],
+          "controls": ["melt-rate", "band-spread", "meltwater-tint"],
+          "cue": "When the Oumbra ice begins to melt, a swimmer's rainbow bands spread into the thawing patches and mix with the meltwater. The bands soften into a broad pastel wash that drifts down and fades."
+        }
+      ]
+    },
+    {
+      "id": "halcyra-glass-sea",
+      "title": "Halcyra Glass Sea",
+      "summary": "Swimmers on the still, glassy sea of Halcyra, where two suns mirror their comb rows and every movement leaves a clear reflection on the surface.",
+      "ideas": [
+        {
+          "id": "halcyra-still-sea-reflection",
+          "title": "Halcyra Still Sea Reflection",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["reflection", "lighting", "depth"],
+          "controls": ["mirror-strength", "sun-count", "band-echo"],
+          "cue": "On the glassy Halcyra sea, two suns mirror a swimmer's comb rows on the still surface beneath it. The reflections sit a little apart and blend into a soft double rainbow."
+        },
+        {
+          "id": "halcyra-double-sun-band-split",
+          "title": "Halcyra Double Sun Band Split",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["refraction", "color", "lighting"],
+          "controls": ["split-gap", "sun-tint", "row-tilt"],
+          "cue": "Two suns above Halcyra split each comb-row band into a pair of thin stripes that run along the swimmer's body. The stripes drift apart and rejoin as the swimmer turns slowly in the light."
+        },
+        {
+          "id": "halcyra-sea-skin-ripple-ring",
+          "title": "Halcyra Sea Skin Ripple Ring",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "displacement", "animation"],
+          "controls": ["ring-count", "ring-spacing", "skin-tension"],
+          "cue": "When a Halcyra swimmer breaks the sea skin, a series of concentric rings spreads outward with a faint rainbow edge. Each ring lifts the glassy surface a little and then lets it lie flat again."
+        },
+        {
+          "id": "halcyra-glass-sea-sprite-school",
+          "title": "Halcyra Glass Sea Sprite School",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["sprites", "instancing", "color"],
+          "controls": ["school-size", "sprite-scale", "hue-spread"],
+          "cue": "A school of tiny swimmers on the Halcyra glass sea forms a shimmering cluster of sprites, each one carrying a band of rainbow light. The school tilts and turns as one body, and its colours slide through the cluster."
+        },
+        {
+          "id": "halcyra-mirror-blink-burst",
+          "title": "Halcyra Mirror Blink Burst",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["post", "lighting", "compositing"],
+          "controls": ["burst-brightness", "blink-count", "mirror-fade"],
+          "cue": "A quick burst of light from a Halcyra swimmer blinks off the sea and fills the screen with a flash of mirrored bands. The flash clears in two blinks and the surface returns to a calm mirror."
+        },
+        {
+          "id": "halcyra-sun-angle-comb-shift",
+          "title": "Halcyra Sun Angle Comb Shift",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["refraction", "color", "time"],
+          "controls": ["angle-sweep", "spectrum-width", "shift-rate"],
+          "cue": "As the Halcyra suns slide across the sky, a swimmer's comb-row bands shift steadily from warm red to cool violet. The shift completes over a long transition, and the bands settle into their new colours."
+        },
+        {
+          "id": "halcyra-vertical-glass-column",
+          "title": "Halcyra Vertical Glass Column",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["volumes", "refraction", "depth"],
+          "controls": ["column-height", "column-clarity", "band-thickness"],
+          "cue": "A tall column of clear water rises beneath a Halcyra swimmer and holds the bands of its comb rows in a bright vertical stack. The column softens near the top, and the bands thin out into the open sea."
+        },
+        {
+          "id": "halcyra-caustic-net-under-bell",
+          "title": "Halcyra Caustic Net Under Bell",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "geometry"],
+          "controls": ["net-density", "caustic-speed", "bell-shadow"],
+          "cue": "Caustic nets of light dance on the sea floor beneath a Halcyra bell, and each net is crossed by a band of comb-row colour. The nets sway as the bell pulses and dim quietly at the edges."
+        }
+      ]
+    },
+    {
+      "id": "dessaru-methane-lakes",
+      "title": "Dessaru Methane Lakes",
+      "summary": "Swimmers in the cold, oily lakes of Dessaru, where hydrocarbon films and frozen shores turn their comb-row bands into slow, amber-tinted sheens.",
+      "ideas": [
+        {
+          "id": "dessaru-cold-lake-band-glow",
+          "title": "Dessaru Cold Lake Band Glow",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["scattering", "lighting", "color"],
+          "controls": ["cold-glow", "band-tint", "lake-haze"],
+          "cue": "A swimmer in a cold Dessaru lake has its comb rows glowing a dim amber that scatters through the oily haze. The glow sits low over the lake and thins into a pale mist at the edges."
+        },
+        {
+          "id": "dessaru-hydrocarbon-film-rainbow",
+          "title": "Dessaru Hydrocarbon Film Rainbow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "reflection", "shadows"],
+          "controls": ["film-thickness", "sheen-speed", "rainbow-spread"],
+          "cue": "A thin film of hydrocarbon on the Dessaru lake throws a rainbow sheen that moves with the swimmer's wake. The sheen thickens and thins as the film drifts, and the colours wander across the surface."
+        },
+        {
+          "id": "dessaru-lake-shore-comb-trail",
+          "title": "Dessaru Lake Shore Comb Trail",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["trails", "fields", "color"],
+          "controls": ["trail-length", "shore-glow", "wake-fade"],
+          "cue": "When a swimmer comes ashore on Dessaru, its comb-row bands leave a long trail across the wet frozen shingle. The trail fades along the shore and leaves only a faint shimmer on the stones."
+        },
+        {
+          "id": "dessaru-slow-tide-drift-veil",
+          "title": "Dessaru Slow Tide Drift Veil",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "noise", "depth"],
+          "controls": ["veil-drift", "veil-thickness", "band-hue"],
+          "cue": "A veil of drifting bands forms around a Dessaru swimmer as the slow tide carries it through the lake. The veil rolls and folds with the current and clears gradually once the swimmer leaves the bank."
+        },
+        {
+          "id": "dessaru-freezing-band-trace",
+          "title": "Dessaru Freezing Band Trace",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["fracture", "color", "sdf"],
+          "controls": ["freeze-speed", "trace-tint", "crystal-size"],
+          "cue": "Cold air freezes a swimmer's comb-row bands into a faint crystal trace on the surface of a Dessaru pool. The crystals catch the light and fade one by one as the pool warms."
+        },
+        {
+          "id": "dessaru-cryo-bell-wobble",
+          "title": "Dessaru Cryo Bell Wobble",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["distortion", "motion", "lighting"],
+          "controls": ["wobble-rate", "bell-stiffness", "glow-bias"],
+          "cue": "A Dessaru bell wobbles slowly in the cold, and its comb-row light quivers with each jerk of the body. The wobble settles into a regular beat and the glow evens out across the bell."
+        },
+        {
+          "id": "dessaru-lake-plume-spark",
+          "title": "Dessaru Lake Plume Spark",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "depth", "color"],
+          "controls": ["spark-count", "plume-length", "spark-fade"],
+          "cue": "A plume of fine sparks rises from a Dessaru swimmer that has been startled into a sudden dive. The sparks spread into a short arc and fall back to the lake floor, each leaving a thin amber line."
+        },
+        {
+          "id": "dessaru-methane-rainbow-curtain",
+          "title": "Dessaru Methane Rainbow Curtain",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "refraction", "masking"],
+          "controls": ["curtain-tilt", "rainbow-width", "lake-clarity"],
+          "cue": "A curtain of rainbow light hangs above the methane lake on Dessaru where swimmers have dipped their comb rows. The curtain sways slowly in the wind and parts at the edges to show the dark water beneath."
+        }
+      ]
+    },
+    {
+      "id": "lumevane-storm-swell",
+      "title": "Lumevane Storm Swell",
+      "summary": "Swimmers caught in the storm swells of Lumevane, where spray, lightning and foam carry their comb-row bands into arcs, flashes and falling glints.",
+      "ideas": [
+        {
+          "id": "lumevane-spray-rainbow-arc",
+          "title": "Lumevane Spray Rainbow Arc",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "particles", "color"],
+          "controls": ["spray-density", "arc-width", "spectrum-cut"],
+          "cue": "Storm spray on the Lumevane sea catches the bands from swimmers' comb rows and throws a rainbow arc over the waves. The arc breaks up as the spray falls, and the colours slide down the wave face."
+        },
+        {
+          "id": "lumevane-swell-band-crest",
+          "title": "Lumevane Swell Band Crest",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["displacement", "color", "motion"],
+          "controls": ["crest-height", "band-brightness", "swell-period"],
+          "cue": "Each swell that rolls across Lumevane lifts a crest of swimmers, and their bands run along the top in a bright line. The crest falls, and the bands fade into the trough behind it."
+        },
+        {
+          "id": "lumevane-lightning-comb-flash",
+          "title": "Lumevane Lightning Comb Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "post", "color"],
+          "controls": ["flash-strength", "band-count", "afterglow"],
+          "cue": "A bolt of lightning over the Lumevane storm lights every swimmer's comb rows for an instant and turns the bands white. The flash fades to a short afterglow that lingers in the rows and then goes out."
+        },
+        {
+          "id": "lumevane-foam-streak-bands",
+          "title": "Lumevane Foam Streak Bands",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "lighting", "color"],
+          "controls": ["streak-length", "foam-whiteness", "band-drop"],
+          "cue": "White foam streaks run down the Lumevane waves, and swimmers' bands sink into them, leaving rainbow traces in the froth. The streaks dissolve as the foam settles and the bands drop back into the water."
+        },
+        {
+          "id": "lumevane-storm-swimmer-dive",
+          "title": "Lumevane Storm Swimmer Dive",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "depth", "fields"],
+          "controls": ["dive-depth", "pressure-glow", "band-stretch"],
+          "cue": "A swimmer dives out of the storm surface of Lumevane, and its comb rows stretch into long bands under the pressure. The bands compress as it sinks, and the glow fades to a dim ring around the bell."
+        },
+        {
+          "id": "lumevane-hail-of-glints",
+          "title": "Lumevane Hail of Glints",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "sprites", "lighting"],
+          "controls": ["glint-rate", "hail-speed", "glint-size"],
+          "cue": "Hail falls over a Lumevane swimmer, and each stone strikes a glint of comb-row light from the swimmer's rows. The glints thin out as the hail stops, and the bands return to a steady colour."
+        },
+        {
+          "id": "lumevane-cloud-glow-curtain",
+          "title": "Lumevane Cloud Glow Curtain",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["curtain-density", "glow-tint", "cloud-speed"],
+          "cue": "Dense storm cloud over Lumevane is lit from below by swimmers' comb-row bands, forming a glowing curtain. The curtain shifts with the cloud, and its colours bleed into the grey."
+        },
+        {
+          "id": "lumevane-wave-rainbow-lattice",
+          "title": "Lumevane Wave Rainbow Lattice",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["geometry", "color", "instancing"],
+          "controls": ["lattice-cell", "wave-count", "rainbow-step"],
+          "cue": "A lattice of rainbow bands hangs across the face of a Lumevane wave, with each cell lit by a swimmer below. The lattice grows and falls with the swell, and its cells flicker out one at a time."
+        }
+      ]
+    },
+    {
+      "id": "thessel-night-archipelago",
+      "title": "Thessel Night Archipelago",
+      "summary": "Swimmers in the dark channels of the Thessel archipelago, where lamp-like comb rows light reefs, island edges and the moon's glints on the water.",
+      "ideas": [
+        {
+          "id": "thessel-reef-lamp-band",
+          "title": "Thessel Reef Lamp Band",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "masking"],
+          "controls": ["lamp-spacing", "band-hue", "reef-dark"],
+          "cue": "Lamp-like swimmers gather over a Thessel reef, and each one throws a band of coloured light from its comb rows onto the rock. The bands cycle slowly around the reef and fade where the rock turns black."
+        },
+        {
+          "id": "thessel-archipelago-channel-ripple",
+          "title": "Thessel Archipelago Channel Ripple",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "color", "motion"],
+          "controls": ["channel-width", "ripple-spread", "island-count"],
+          "cue": "A channel between the Thessel islands carries a ripple of comb-row light from one swimmer to the next. The ripple crosses the strait, lights each island edge in turn, and dies out at the far shore."
+        },
+        {
+          "id": "thessel-night-swimmer-wake",
+          "title": "Thessel Night Swimmer Wake",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["trails", "lighting", "color"],
+          "controls": ["wake-length", "wake-hue", "night-dark"],
+          "cue": "A swimmer moves through the dark Thessel water and leaves a wake of rainbow bands behind it. The wake fades from its brightest point near the swimmer to a faint blue haze at its tail."
+        },
+        {
+          "id": "thessel-lantern-shoal-drop",
+          "title": "Thessel Lantern Shoal Drop",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "depth"],
+          "controls": ["drop-count", "shoal-size", "lantern-glow"],
+          "cue": "A shoal of lantern swimmers drops from the Thessel surface in a long slanting line and lights up each depth it passes. The shoal disperses at the sea floor, and the glow fades to a few scattered points."
+        },
+        {
+          "id": "thessel-dim-ripple-rainbow-veil",
+          "title": "Thessel Dim Ripple Rainbow Veil",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["post", "color", "compositing"],
+          "controls": ["veil-opacity", "ripple-dimness", "rainbow-mix"],
+          "cue": "A dim veil of rainbow ripples settles over the Thessel screen as the night swimmers slow down and dim their rows. The veil lifts gradually and reveals the dark water beneath, then goes still."
+        },
+        {
+          "id": "thessel-moon-glint-comb-lines",
+          "title": "Thessel Moon Glint Comb Lines",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "instancing"],
+          "controls": ["glint-line-count", "moon-angle", "line-fade"],
+          "cue": "Moonlight glints on the Thessel water in thin lines where a swimmer's comb rows break the surface. The lines repeat in a regular row and slowly drift as the moon crosses the sky."
+        },
+        {
+          "id": "thessel-reef-shadow-lattice",
+          "title": "Thessel Reef Shadow Lattice",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["lattice-density", "shadow-softness", "reef-lamp"],
+          "cue": "A lattice of shadows from a Thessel reef falls across the water, with each lattice bar outlined by a swimmer's rainbow bands. The lattice shifts as the current moves the swimmers and softens where the reef thins out."
+        },
+        {
+          "id": "thessel-archipelago-ember-comb",
+          "title": "Thessel Archipelago Ember Comb",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["color", "particles", "animation"],
+          "controls": ["ember-rate", "comb-speed", "ember-fade"],
+          "cue": "A swimmer disturbed in the Thessel channel sheds small ember-coloured specks from its comb rows as it turns. The specks drift upward, fade in turn, and leave the rows glowing in a steady rainbow once the disturbance passes."
+        }
+      ]
+    }
+  ]
+}

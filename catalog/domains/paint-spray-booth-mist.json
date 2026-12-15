@@ -1,0 +1,703 @@
+{
+  "id": "paint-spray-booth-mist",
+  "title": "Paint Spray Booth Mist",
+  "summary": "A generic industrial spray-painting booth, shown through fine colour mist, extraction fans, fluorescent booth glow, car panel sheen and filter shimmer.",
+  "families": [
+    {
+      "id": "booth-fluorescent-glow",
+      "title": "Booth Fluorescent Glow",
+      "summary": "The tube lights along a spray booth ceiling, and how their flat white light turns to a warm haze when paint mist hangs in the air.",
+      "ideas": [
+        {
+          "id": "tube-row-ceiling-haze",
+          "title": "Tube Row Ceiling Haze",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "volumes"],
+          "controls": ["haze-density", "tube-flicker", "glow-warmth"],
+          "cue": "Long fluorescent tubes hang in a row above an open spray booth, and their white light softens into a faint milky band where paint mist hangs. Each tube gives a slight flicker as its ballast cycles, so the band seems to breathe along the ceiling."
+        },
+        {
+          "id": "booth-strip-light-startup",
+          "title": "Booth Strip Light Startup",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["warm-up-time", "start-stutter", "light-level"],
+          "cue": "When the booth power comes on, the tube lights stutter pale blue and then settle to a steady cool white over about two seconds. The floor below picks up each change a beat later, like a slow ripple of brightness moving toward the door."
+        },
+        {
+          "id": "amber-glow-through-booth-glass",
+          "title": "Amber Glow Through Booth Glass",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "refraction", "depth"],
+          "controls": ["glass-tint", "glow-pulse", "frame-width"],
+          "cue": "A booth wall of tinted glass glows amber from the inside, and the window frames throw thin dark bars across the outside walkway. The amber brightens and dims in a slow loop, as if a warm lamp were moving behind the glass."
+        },
+        {
+          "id": "fluorescent-hum-shimmer-booth",
+          "title": "Fluorescent Hum Shimmer Booth",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "noise", "animation"],
+          "controls": ["hum-rate", "shimmer-depth", "tube-count"],
+          "cue": "A single tube above the booth door shows a fast, fine shimmer that rides on a steady electrical hum. The shimmer rises and falls with the mains rhythm, and its ripple passes lightly over the door frame."
+        },
+        {
+          "id": "booth-door-light-wash",
+          "title": "Booth Door Light Wash",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["door-width", "wash-spread", "shadow-length"],
+          "cue": "A worker steps through the booth door and a wedge of fluorescent light spills across the floor in front of them. Their shadow stretches back into the booth, and the wedge narrows again as the door swings shut."
+        },
+        {
+          "id": "sodium-lamp-spray-yard",
+          "title": "Sodium Lamp Spray Yard",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "depth"],
+          "controls": ["lamp-spacing", "sodium-tint", "fog-level"],
+          "cue": "Outdoor sodium lamps line the yard beside a row of spray booths, and their orange light scatters in the damp night air. The glow forms wide soft halos that grow denser toward the booth exhaust stacks."
+        },
+        {
+          "id": "booth-light-sweep-test",
+          "title": "Booth Light Sweep Test",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "motion", "geometry"],
+          "controls": ["sweep-speed", "beam-width", "sweep-angle"],
+          "cue": "A narrow bright beam of inspection light sweeps slowly across a panel in the booth, sliding from one edge to the other. Each pass shows a fresh stripe of wet colour, and then the beam fades out at the far wall."
+        },
+        {
+          "id": "ultraviolet-check-lamp-booth",
+          "title": "Ultraviolet Check Lamp Booth",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "color", "texture"],
+          "controls": ["uv-strength", "bloom-size", "tint-shift"],
+          "cue": "A handheld check lamp is switched on and the clear coat on a fresh panel glows a faint violet under it. Dust specks and faint sanding marks light up as tiny bright points, then dim again when the lamp is switched off."
+        }
+      ]
+    },
+    {
+      "id": "extraction-fan-draw",
+      "title": "Extraction Fan Draw",
+      "summary": "Air pulled through the booth by roof fans, bending the mist and carrying it toward the filter wall.",
+      "ideas": [
+        {
+          "id": "exhaust-fan-mist-pull",
+          "title": "Exhaust Fan Mist Pull",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["pull-strength", "mist-density", "fan-speed"],
+          "cue": "A ceiling extraction fan begins to turn, and the fine colour mist in the booth leans toward its opening. The drift becomes a steady stream that slides up the wall and vanishes into the roof duct."
+        },
+        {
+          "id": "booth-downdraft-curtain",
+          "title": "Booth Downdraft Curtain",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "ribbons", "refraction"],
+          "controls": ["curtain-width", "draft-speed", "ribbon-count"],
+          "cue": "Air is pulled down from the booth ceiling and forms a faint curtain of moving air that sweeps past the painter's arms. Thin ribbons of mist trail down the curtain edges and bend slightly wherever the air thickens."
+        },
+        {
+          "id": "intake-louvre-breeze",
+          "title": "Intake Louvre Breeze",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fields", "distortion", "particles"],
+          "controls": ["louvre-gap", "breeze-strength", "dust-load"],
+          "cue": "Fresh air enters through a slatted louvre in the back wall of the booth and makes the nearby mist ripple in short, regular puffs. Dust specks ride the puffs and flash briefly as they cross the warm light."
+        },
+        {
+          "id": "duct-throat-swirl-spray",
+          "title": "Duct Throat Swirl Spray",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fields", "trails", "geometry"],
+          "controls": ["swirl-tightness", "throat-width", "trail-fade"],
+          "cue": "Mist gathers at the mouth of a round exhaust duct and winds into a tight, slow spiral before it disappears inside. The spiral tightens as the fan speeds up, and its trail fades at the duct rim."
+        },
+        {
+          "id": "fan-blade-flicker-shadow",
+          "title": "Fan Blade Flicker Shadow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation", "lighting"],
+          "controls": ["blade-count", "flicker-rate", "shadow-softness"],
+          "cue": "The shadow of a turning ceiling fan sweeps across the booth floor in a repeated strobing pattern. Each blade's passing dims the mist below in a brief dark flash."
+        },
+        {
+          "id": "mist-pressure-wave-booth",
+          "title": "Mist Pressure Wave Booth",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "fields", "particles"],
+          "controls": ["wave-size", "pressure-speed", "mist-pull"],
+          "cue": "A sudden pressure change in the booth pushes a rounded wave of mist outward from the spray zone. The wave expands, thins as it reaches the walls, and is then pulled back toward the fan opening."
+        },
+        {
+          "id": "airflow-tracer-lines-booth",
+          "title": "Airflow Tracer Lines Booth",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["trails", "geometry", "data"],
+          "controls": ["line-count", "trace-length", "line-tint"],
+          "cue": "Thin tracer lines are drawn through the air of the booth, each showing the path of a small draft from the floor to the roof. The lines bend around the painter and the car panel, then join in a single bundle at the duct."
+        },
+        {
+          "id": "stalled-exhaust-silence",
+          "title": "Stalled Exhaust Silence",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["fields", "depth", "motion"],
+          "controls": ["stall-time", "slow-drift", "haze-hold"],
+          "cue": "When the extraction fan stops, the air in the booth goes still and the moving mist slows to a near halt. The haze hangs in place for a moment, then settles slowly toward the floor in a soft layer."
+        }
+      ]
+    },
+    {
+      "id": "overspray-mist-drift",
+      "title": "Overspray Mist Drift",
+      "summary": "Fine colour mist that leaves the gun, drifts through the booth and settles on surfaces as a faint film.",
+      "ideas": [
+        {
+          "id": "overspray-cloud-bloom",
+          "title": "Overspray Cloud Bloom",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "scattering", "volumes"],
+          "controls": ["mist-density", "droplet-size", "colour-mix"],
+          "cue": "Each pass of the spray gun sends out a rounded cloud of fine coloured droplets that spreads through the booth. The cloud thickens near the panel, then becomes a light, even veil as it drifts."
+        },
+        {
+          "id": "metallic-flake-mist-spray",
+          "title": "Metallic Flake Mist Spray",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "color", "lighting"],
+          "controls": ["flake-count", "flake-glint", "mist-tint"],
+          "cue": "Tiny metallic flakes in the mist catch the booth light and flash silver as they turn in the air. Most of them drift down slowly, while a few rise on the draft and glint for a moment before fading."
+        },
+        {
+          "id": "pearl-mist-shift-booth",
+          "title": "Pearl Mist Shift Booth",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["color", "scattering", "noise"],
+          "controls": ["pearl-shift", "mist-cycle", "hue-range"],
+          "cue": "A pearl-finish mist shifts from pale green to lilac and back again as it moves across the booth. The shift follows the rhythm of the spray passes, so each cloud carries a slightly different tone."
+        },
+        {
+          "id": "settling-film-dust-booth",
+          "title": "Settling Film Dust Booth",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "depth", "decals"],
+          "controls": ["settle-rate", "film-thickness", "dust-fade"],
+          "cue": "Droplets from the mist settle onto the cool metal of a panel and spread into a faint, even film. The film thickens slowly over several seconds until its surface looks smooth and wet."
+        },
+        {
+          "id": "gun-plume-edge-softness",
+          "title": "Gun Plume Edge Softness",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "distortion", "fields"],
+          "controls": ["plume-edge", "plume-reach", "drift-jitter"],
+          "cue": "The spray plume from a handheld gun has a soft ragged edge where fine droplets scatter outward. The edge wobbles slightly while the trigger is held, and it thins to a wisp when the trigger is released."
+        },
+        {
+          "id": "mist-bridge-over-fender",
+          "title": "Mist Bridge Over Fender",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["bridge-width", "mist-lift", "fender-tint"],
+          "cue": "Mist from a pass arches over the curved edge of a car fender and hangs there like a faint bridge. Light shines through the thinner part of the bridge, and its colour deepens where the mist piles up."
+        },
+        {
+          "id": "overspray-lost-droplets",
+          "title": "Overspray Lost Droplets",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "trails", "time"],
+          "controls": ["drop-count", "fall-time", "trail-length"],
+          "cue": "A cluster of stray droplets breaks away from the main cloud and drifts toward a clean wall at the edge of the booth. Each droplet leaves a short fading trail, and the droplets fall one by one onto the floor."
+        },
+        {
+          "id": "mist-gradient-fade-booth",
+          "title": "Mist Gradient Fade Booth",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "transition",
+          "methods": ["color", "fields", "depth"],
+          "controls": ["gradient-stops", "fade-length", "depth-cut"],
+          "cue": "A colour fade runs through the booth mist, moving from one hue to the next across the whole room. The transition is smooth and wide, and the depth of each layer shows in how softly it blends into the next."
+        }
+      ]
+    },
+    {
+      "id": "panel-clearcoat-sheen",
+      "title": "Panel Clearcoat Sheen",
+      "summary": "The gloss on a finished car panel, and how it catches the booth light and shows every ripple in the paint.",
+      "ideas": [
+        {
+          "id": "clearcoat-mirror-sweep",
+          "title": "Clearcoat Mirror Sweep",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["reflection", "lighting", "motion"],
+          "controls": ["sweep-speed", "gloss-level", "reflection-width"],
+          "cue": "A bright reflection of the booth lights slides slowly across a freshly coated car door. The reflection stays sharp and clean where the clear coat is even, and it bends slightly over any low spot."
+        },
+        {
+          "id": "orange-peel-ripple-glint",
+          "title": "Orange Peel Ripple Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "displacement", "texture"],
+          "controls": ["peel-scale", "glint-count", "ripple-depth"],
+          "cue": "Tiny raised dimples in the clear coat catch the light in a fine pattern of bright specks. The pattern shifts as the viewing angle changes, and the specks dim where the coat is smoothest."
+        },
+        {
+          "id": "wet-coat-highlight-roll",
+          "title": "Wet Coat Highlight Roll",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "fluids", "lighting"],
+          "controls": ["wetness", "roll-speed", "highlight-width"],
+          "cue": "A wet coat of clear lacquer on a panel forms a broad soft highlight that rolls slowly toward the lower edge. The highlight thins where the film is drying and fades into a dull sheen."
+        },
+        {
+          "id": "fender-edge-sheen-track",
+          "title": "Fender Edge Sheen Track",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "geometry", "reflection"],
+          "controls": ["edge-radius", "sheen-speed", "track-width"],
+          "cue": "A thin line of sheen follows the curved edge of a car fender as the light moves around it. The line brightens at the crease and fades on the flat, so the shape of the panel reads clearly."
+        },
+        {
+          "id": "panel-gloss-reading-booth",
+          "title": "Panel Gloss Reading Booth",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["lighting", "data", "post"],
+          "controls": ["gloss-scale", "reading-depth", "grid-tint"],
+          "cue": "A gloss meter view overlays a panel with a soft grid, and each cell shows its sheen level as a shade of blue. The shade rises where the coat is glossy and drops where the surface looks flat."
+        },
+        {
+          "id": "metallic-sheen-shift-panel",
+          "title": "Metallic Sheen Shift Panel",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "reflection", "lighting"],
+          "controls": ["shift-angle", "sheen-tint", "shift-range"],
+          "cue": "A metallic panel shows a colour shift that moves from gold at one angle to deep green at another. As the viewpoint sweeps past, the colour travels across the panel in a smooth band."
+        },
+        {
+          "id": "dust-nib-sheen-break",
+          "title": "Dust Nib Sheen Break",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "reflection", "depth"],
+          "controls": ["nib-count", "nib-size", "sheen-break"],
+          "cue": "A single speck of dust on a wet panel breaks the sheen into a small dark spot with a bright ring around it. The ring spreads slowly outward, and then the spot fades as the surface levels out."
+        },
+        {
+          "id": "curing-panel-gloss-gain",
+          "title": "Curing Panel Gloss Gain",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "color", "time"],
+          "controls": ["gain-curve", "start-matte", "gloss-target"],
+          "cue": "A panel that started flat and matte slowly gains a clear, deep gloss over several minutes. Its reflections sharpen from soft smears into a crisp mirror image as the film hardens."
+        }
+      ]
+    },
+    {
+      "id": "filter-bank-shimmer",
+      "title": "Filter Bank Shimmer",
+      "summary": "Filter panels on the booth wall shimmer as air moves through them, and they catch the mist as it passes.",
+      "ideas": [
+        {
+          "id": "pleated-filter-shimmer",
+          "title": "Pleated Filter Shimmer",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["noise", "lighting", "texture"],
+          "controls": ["pleat-count", "shimmer-rate", "filter-tint"],
+          "cue": "A pleated filter panel on the booth wall shows a soft shimmer as air moves through its folds. Each pleat catches a faint light, and the shimmer runs in waves from the top of the panel to the bottom."
+        },
+        {
+          "id": "filter-bank-light-ripple",
+          "title": "Filter Bank Light Ripple",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "distortion", "shadows"],
+          "controls": ["ripple-speed", "bank-depth", "shadow-gap"],
+          "cue": "A bank of filter panels along the booth ceiling makes a ripple in the light beneath it. The ripple moves slowly across the floor, and the shadows between panels stretch and shrink with each pulse."
+        },
+        {
+          "id": "mist-load-filter-darkening",
+          "title": "Mist Load Filter Darkening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "color", "depth"],
+          "controls": ["load-level", "darkening-rate", "filter-tint"],
+          "cue": "As mist builds up in a filter panel, its fibres slowly take on a darker tint from the colour they capture. The panel dims over several minutes until its surface is visibly loaded and dusted grey."
+        },
+        {
+          "id": "filter-frame-air-ripple",
+          "title": "Filter Frame Air Ripple",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["distortion", "fields", "refraction"],
+          "controls": ["ripple-count", "frame-width", "ripple-bend"],
+          "cue": "Air passing a filter frame bends the light behind it into a series of soft wavy lines. The lines rise and fall with the draft and spread across the nearby wall."
+        },
+        {
+          "id": "filter-sparkle-from-mist",
+          "title": "Filter Sparkle From Mist",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "noise"],
+          "controls": ["sparkle-count", "catch-rate", "sparkle-size"],
+          "cue": "Fine mist droplets caught in a filter panel flash bright as they strike the fibres. Each flash lasts a fraction of a second, and the sparkles grow more frequent when the fan speeds up."
+        },
+        {
+          "id": "screen-mesh-moire-filter",
+          "title": "Screen Mesh Moire Filter",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["noise", "lighting", "texture"],
+          "controls": ["mesh-spacing", "moire-strength", "drift-speed"],
+          "cue": "A fine metal screen behind the filter creates a faint moire pattern when the camera or the light moves across it. The interference pattern slides slowly and softens when the screen is partly clogged."
+        },
+        {
+          "id": "filter-wall-heat-haze",
+          "title": "Filter Wall Heat Haze",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["refraction", "scattering", "volumes"],
+          "controls": ["haze-depth", "heat-rise", "wall-length"],
+          "cue": "Warm air from the drying oven rises along the length of the filter wall and bends the view behind it. A soft heat haze hangs over the wall and gently wobbles as the air rises."
+        },
+        {
+          "id": "filter-change-flash-bank",
+          "title": "Filter Change Flash Bank",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["animation", "typography", "geometry"],
+          "controls": ["flash-length", "count-size", "panel-tint"],
+          "cue": "When a clogged filter is swapped, a bright outline flashes around the empty frame and a small counter ticks down beside it. The outline fades after two seconds, and the new panel slides in clean and light."
+        }
+      ]
+    },
+    {
+      "id": "spray-gun-pulses",
+      "title": "Spray Gun Pulses",
+      "summary": "The gun trigger and each spray pass, shown as a pulse of colour, flow and mist.",
+      "ideas": [
+        {
+          "id": "trigger-pull-mist-burst",
+          "title": "Trigger Pull Mist Burst",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "motion", "lighting"],
+          "controls": ["burst-size", "trigger-speed", "mist-count"],
+          "cue": "The painter squeezes the trigger and a short burst of colour mist jets from the nozzle. The burst spreads outward in a fan and thins to nothing within a second of the trigger being released."
+        },
+        {
+          "id": "stroke-pass-trail-booth",
+          "title": "Stroke Pass Trail Booth",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "particles", "depth"],
+          "controls": ["stroke-length", "trail-fade", "pass-count"],
+          "cue": "A steady side-to-side pass of the gun leaves a visible band of mist that marks the stroke's path. Each pass fades slowly, and the next pass lays a fresh band over the last."
+        },
+        {
+          "id": "nozzle-pressure-ring",
+          "title": "Nozzle Pressure Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fields", "animation"],
+          "controls": ["ring-count", "pressure-level", "ring-speed"],
+          "cue": "A ring of pressure forms just outside the gun nozzle and pushes the nearby mist outward in a thin circle. The ring grows and fades faster as the air pressure is raised."
+        },
+        {
+          "id": "gun-fan-width-shift",
+          "title": "Gun Fan Width Shift",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "particles", "motion"],
+          "controls": ["fan-width", "shift-time", "spread-angle"],
+          "cue": "The spray fan at the gun tip changes from a narrow stripe to a wide oval as the width setting is turned. The mist edge slides smoothly to its new shape, and the old outline fades in a few frames."
+        },
+        {
+          "id": "lacquer-drip-thread",
+          "title": "Lacquer Drip Thread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "trails", "lighting"],
+          "controls": ["drip-rate", "thread-length", "sag-amount"],
+          "cue": "A thin thread of lacquer hangs from the lower edge of a panel and grows heavier as it sags. Light runs down the thread, and when it breaks, a small drop falls and splashes into a bright ring."
+        },
+        {
+          "id": "pass-counter-pulse-booth",
+          "title": "Pass Counter Pulse Booth",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "animation", "time"],
+          "controls": ["pulse-speed", "counter-size", "pulse-tint"],
+          "cue": "A digital counter beside the booth door gives a soft pulse each time a spray pass is logged. The number flips in a short fade, and the pulse rings out briefly across the edge of the screen."
+        },
+        {
+          "id": "feathered-edge-blend-gun",
+          "title": "Feathered Edge Blend Gun",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "masking", "color"],
+          "controls": ["feather-width", "blend-steps", "edge-tint"],
+          "cue": "The edge of a colour band is feathered by a gun pass that lays mist in lighter and lighter layers. The feather blends from one tint into the next, and the soft seam shifts when the gun moves closer."
+        },
+        {
+          "id": "gun-nozzle-stutter",
+          "title": "Gun Nozzle Stutter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "animation", "noise"],
+          "controls": ["stutter-rate", "flow-jitter", "spit-size"],
+          "cue": "When the gun runs low on paint, the nozzle stutters and spits uneven bursts of mist that look rough and patchy. The stutter grows worse until the cup is refilled and the spray evens out."
+        }
+      ]
+    },
+    {
+      "id": "flash-off-and-oven-cure",
+      "title": "Flash Off and Oven Cure",
+      "summary": "Panels after the spray, first flashing off in the open air and then curing in the oven as the light changes.",
+      "ideas": [
+        {
+          "id": "flash-off-shimmer-rack",
+          "title": "Flash Off Shimmer Rack",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "distortion", "animation"],
+          "controls": ["shimmer-depth", "rack-count", "rise-speed"],
+          "cue": "Freshly painted panels on a drying rack shimmer as solvent rises from the wet film. The shimmer waves gently upward across each panel and fades as the film sets."
+        },
+        {
+          "id": "solvent-vapour-plume-flash",
+          "title": "Solvent Vapour Plume Flash",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "scattering", "volumes"],
+          "controls": ["vapour-density", "plume-height", "rise-rate"],
+          "cue": "A faint vapour plume climbs from a row of flash-off panels and bends toward the extraction ceiling. The plume thickens in the warm air, then breaks into thin wisps near the top."
+        },
+        {
+          "id": "curing-oven-ember-glow",
+          "title": "Curing Oven Ember Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "noise"],
+          "controls": ["ember-glow", "pulse-rate", "heat-tint"],
+          "cue": "The inside of a curing oven glows a dull orange through its small window and pulses faintly with the burner cycle. Hot streaks of light drift across the panels inside and fade as the heating stops."
+        },
+        {
+          "id": "oven-door-heat-gate",
+          "title": "Oven Door Heat Gate",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "refraction", "masking"],
+          "controls": ["gate-width", "heat-shimmer", "door-speed"],
+          "cue": "The oven door opens and a wedge of hot light spills out across the floor, while heat shimmer rises past the frame. The door then swings shut and the light narrows to a thin line before going dark."
+        },
+        {
+          "id": "cure-ramp-colour-walk",
+          "title": "Cure Ramp Colour Walk",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "time", "lighting"],
+          "controls": ["ramp-length", "walk-speed", "end-tint"],
+          "cue": "A panel's colour drifts slowly through a ramp of warm tones as the cure temperature climbs. Each stage holds a short moment before the next tone takes over, and the finish ends in a stable shade."
+        },
+        {
+          "id": "oven-fan-air-swirl",
+          "title": "Oven Fan Air Swirl",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["swirl-speed", "dust-count", "fan-tilt"],
+          "cue": "A fan inside the curing oven turns and sends a slow swirl of warm air around the racks. Specks of dust in the air ride the swirl and show its path as faint spirals."
+        },
+        {
+          "id": "cool-down-matte-fade",
+          "title": "Cool Down Matte Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["reflection", "color", "time"],
+          "controls": ["fade-rate", "matte-level", "cool-tint"],
+          "cue": "As a cured panel cools, its warm gloss softens into a slightly matte finish across several minutes. The reflection in the surface fades in steps, leaving a calm, even tone."
+        },
+        {
+          "id": "oven-vent-vapour-thread",
+          "title": "Oven Vent Vapour Thread",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fluids", "distortion", "trails"],
+          "controls": ["thread-count", "vent-heat", "thread-curl"],
+          "cue": "A few thin threads of warm vapour rise from the vent of a curing oven and curl in the cooler air above. Each thread wavers and breaks apart near the top, and then a new thread begins to form."
+        }
+      ]
+    },
+    {
+      "id": "masking-tape-cleanup",
+      "title": "Masking Tape and Cleanup",
+      "summary": "The quieter moments in the booth: peeling masking tape, wiping panels, sweeping the floor and shutting down at the end of a shift.",
+      "ideas": [
+        {
+          "id": "masking-tape-edge-peel",
+          "title": "Masking Tape Edge Peel",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "masking", "motion"],
+          "controls": ["peel-length", "tape-width", "peel-speed"],
+          "cue": "A strip of masking tape is peeled from a panel edge and curls back in a slow, even arc. The painted line beneath shows crisp and clean where the tape lifts away."
+        },
+        {
+          "id": "rag-wipe-clear-arc",
+          "title": "Rag Wipe Clear Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "masking", "particles"],
+          "controls": ["wipe-speed", "arc-width", "dust-lift"],
+          "cue": "A cleaning rag wipes a clear arc through the film of mist on a panel. The arc shows bare metal beneath, and the wiped mist drifts up in a few thin specks."
+        },
+        {
+          "id": "booth-floor-sweep-dust",
+          "title": "Booth Floor Sweep Dust",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["sweep-width", "dust-count", "floor-tint"],
+          "cue": "A broom moves across the booth floor and lifts a low cloud of dust and paint specks. The cloud rolls ahead of the broom and settles in a pale layer along the walls."
+        },
+        {
+          "id": "solvent-cup-rinse-swirl",
+          "title": "Solvent Cup Rinse Swirl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "color", "motion"],
+          "controls": ["swirl-speed", "rinse-tint", "cup-depth"],
+          "cue": "A cup of rinse solvent is swirled, and the paint it holds streams off in long coloured threads. The threads blend into a murky cloud, then run clear once the solvent is changed."
+        },
+        {
+          "id": "booth-night-shutdown",
+          "title": "Booth Night Shutdown",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "time"],
+          "controls": ["dim-rate", "shadow-spread", "lamp-count"],
+          "cue": "At the end of a shift the tube lights switch off one row at a time and long shadows pool across the booth floor. The last lamp holds a faint glow, then goes dark and leaves the room still."
+        },
+        {
+          "id": "quiet-fan-coast-down",
+          "title": "Quiet Fan Coast Down",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["motion", "audio", "time"],
+          "controls": ["coast-time", "hum-level", "fan-pitch"],
+          "cue": "After the extraction fan is switched off, its hum falls in pitch over several seconds and the blades slow to a stop. A faint tone lingers in the room before silence takes over."
+        },
+        {
+          "id": "paint-can-lid-snap",
+          "title": "Paint Can Lid Snap",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["audio", "animation", "geometry"],
+          "controls": ["snap-volume", "lid-speed", "ring-size"],
+          "cue": "A paint can lid is pressed back on and clicks shut with a short metallic snap. A thin ring of light flickers around the rim and fades as the sound dies away."
+        },
+        {
+          "id": "clean-booth-reset-glow",
+          "title": "Clean Booth Reset Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "post", "feedback"],
+          "controls": ["reset-glow", "sweep-period", "bloom-size"],
+          "cue": "Once the booth is cleaned and the filters changed, a slow white glow passes along the walls like a reset sweep. The glow repeats every few seconds and grows softer each time it passes."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "screen.damage-direction",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/damage-direction.ts": "38498458fbf880a4481a57e1cabb8c232746a2079957320c23a31804e008be35",
+    "shapes/damage-direction.ts": "0ef1f26af9ba77863424e5844e0a54bdcf38d1fa0381cd255410992a5afc26a7"
+  },
+  "sheet": "19576334ee46ce380ef525a43cd62b287b8b34cb488ea1b7e252169fe5838ed0",
+  "at": "2026-12-14T13:12:05.261Z",
+  "history": []
+}

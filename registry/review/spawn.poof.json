@@ -1,0 +1,15 @@
+{
+  "id": "spawn.poof",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/spawn/poof.ts": "c5bd9fc2c7c74446428bcd1e716217e8d72c987b56021827d79da99ed219df5c",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "b7cece5ddf6c1b7719b7784ad1958dbdbc8cddf5cdb33b8350eb4b313de3e896",
+  "at": "2026-12-14T10:48:14.589Z",
+  "history": []
+}

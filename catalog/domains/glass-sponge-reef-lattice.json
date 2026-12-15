@@ -1,0 +1,703 @@
+{
+  "id": "glass-sponge-reef-lattice",
+  "title": "Glass Sponge Reef Lattice",
+  "summary": "A cold deep reef built from pale silica lattice, where shafts of light pass through the mesh and plankton motes drift through still, dark water.",
+  "families": [
+    {
+      "id": "silica-skeleton-growth",
+      "title": "Silica Skeleton Growth",
+      "summary": "Watch pale glassy lattice thicken one fine strut at a time over the seabed, then slowly weather or repair.",
+      "ideas": [
+        {
+          "id": "glass-sponge-spicule-weave",
+          "title": "Glass Sponge Spicule Weave",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["growth", "geometry", "particles"],
+          "controls": ["strut-thickness", "weave-density", "pale-tint"],
+          "cue": "Thin needles of silica slide out from a single growing point and cross one another in a tight grid. Each new strand locks in place with a faint bright tick, and the weave slowly turns from translucent to a milky white."
+        },
+        {
+          "id": "lattice-dome-accretion",
+          "title": "Lattice Dome Accretion",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["growth", "geometry", "lighting"],
+          "controls": ["dome-radius", "build-rate", "glint-gain"],
+          "cue": "A rounded lattice dome slowly fills in from the base upward as tiny strands are laid down. When the rim closes, a brief glint runs around the top edge and the dome settles into a steady pale shine."
+        },
+        {
+          "id": "imagined-lattice-cathedral-bloom",
+          "title": "Imagined Lattice Cathedral Bloom",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["growth", "geometry", "depth"],
+          "controls": ["spire-count", "bloom-speed", "arch-height"],
+          "cue": "A forest of glass spires unfolds from the seabed like a flower opening in slow motion. Arches grow between the spires and the whole structure rises into the dark water until its tallest point catches the light."
+        },
+        {
+          "id": "glass-sponge-branch-fork",
+          "title": "Glass Sponge Branch Fork",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["growth", "animation", "sdf"],
+          "controls": ["fork-chance", "branch-angle", "growth-pause"],
+          "cue": "When a current touches a growing tip, the silica branch splits into two thinner forks that angle apart. The forks then pause and resume growing in a rhythm set by how strong the flow is."
+        },
+        {
+          "id": "silica-lattice-repair-seam",
+          "title": "Silica Lattice Repair Seam",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["sdf", "color", "animation"],
+          "controls": ["seam-width", "mend-glow", "repair-time"],
+          "cue": "A cracked strut opens a thin dark seam that fills with fresh pale silica from both sides. The seam closes in a short bright line that fades into the surrounding glass until no break is visible."
+        },
+        {
+          "id": "sponge-ribbed-lattice-spin",
+          "title": "Sponge Ribbed Lattice Spin",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "motion", "instancing"],
+          "controls": ["spin-rate", "rib-count", "tilt-angle"],
+          "cue": "A slow ribbed lattice vase turns in place on an invisible axis, its ribs catching light as each one passes the same angle. Small copies of the rib pattern repeat along its surface and keep turning in step."
+        },
+        {
+          "id": "glass-sponge-silica-tide",
+          "title": "Glass Sponge Silica Tide",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["depth", "lighting", "color"],
+          "controls": ["tide-period", "silica-tint", "shade-depth"],
+          "cue": "Silica deposits along a lattice shift their colour between milky white and faint blue with the slow rhythm of the water. The change runs along the struts like a wave and returns to its start with each cycle."
+        },
+        {
+          "id": "lattice-scaffold-dissolving",
+          "title": "Lattice Scaffold Dissolving",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fracture", "particles", "time"],
+          "controls": ["dissolve-speed", "shard-size", "fall-length"],
+          "cue": "An old lattice scaffold loses its weakest joints and breaks into small pale shards. The shards drift down slowly and settle on the seabed, leaving the upper frame standing with an open hole where it used to be."
+        }
+      ]
+    },
+    {
+      "id": "light-through-the-mesh",
+      "title": "Light Through the Mesh",
+      "summary": "Sunlight and bright water-light pass down through the lattice and paint shafts, caustics and shadow lace across the reef.",
+      "ideas": [
+        {
+          "id": "glass-sponge-light-shaft",
+          "title": "Glass Sponge Light Shaft",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "volumes", "scattering"],
+          "controls": ["shaft-width", "shaft-brightness", "haze-amount"],
+          "cue": "Pale light enters the top of the reef and passes through the open mesh of the sponge, forming soft shafts that slant downward. Each shaft widens with depth and scatters into a faint haze that hangs over the lattice."
+        },
+        {
+          "id": "lattice-mesh-caustic-dance",
+          "title": "Lattice Mesh Caustic Dance",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "refraction", "noise"],
+          "controls": ["caustic-scale", "wobble-speed", "ripple-depth"],
+          "cue": "Rippling bands of light sweep across the lattice and bend through each hexagonal cell as the surface above moves. The bright patterns slide over the glass strands and repeat with the slow wobble of the water."
+        },
+        {
+          "id": "mesh-shadow-on-sand-ribbon",
+          "title": "Mesh Shadow on Sand Ribbon",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "texture"],
+          "controls": ["shadow-softness", "lattice-density", "sand-tint"],
+          "cue": "The dark lace shadow of the lattice falls across the grey sand below, with each hole showing as a small pool of light. The pattern softens as the shadow spreads, and the bright holes stay sharp in the centre."
+        },
+        {
+          "id": "imagined-sunspool-through-lattice",
+          "title": "Imagined Sunspool Through Lattice",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "trails", "compositing"],
+          "controls": ["spool-length", "beam-count", "trail-fade"],
+          "cue": "A single spool of golden light falls through the top of a glass sponge and unwinds into a thread that lights the lattice from inside. Each strut it touches glows and leaves a short trail that drifts downward and dies out."
+        },
+        {
+          "id": "glass-sponge-refraction-lens",
+          "title": "Glass Sponge Refraction Lens",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["refraction", "distortion", "lighting"],
+          "controls": ["lens-strength", "ripple-count", "edge-glow"],
+          "cue": "A thick glass sponge wall bends the view behind it into a set of stretched, rippled cells. When a passing mote moves close, the bend tightens and a sharp bright edge sweeps across the cells."
+        },
+        {
+          "id": "lattice-light-wash-dawn",
+          "title": "Lattice Light Wash Dawn",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "compositing", "post"],
+          "controls": ["wash-hue", "wash-speed", "bloom-amount"],
+          "cue": "The full screen warms from deep blue to a pale teal as the morning light reaches the reef. The change passes through the mesh overlay in soft waves and settles into a calm, bright tint."
+        },
+        {
+          "id": "sponge-mesh-glint-sweep",
+          "title": "Sponge Mesh Glint Sweep",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "geometry", "animation"],
+          "controls": ["glint-speed", "glint-width", "strand-count"],
+          "cue": "A single bright glint travels along the lattice, flashing as it crosses each strand junction. Each junction keeps a small after-glow for a moment, so the sweep leaves a dotted line of light behind it."
+        },
+        {
+          "id": "glass-sponge-light-dim-fall",
+          "title": "Glass Sponge Light Dim Fall",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "volumes", "depth"],
+          "controls": ["dusk-rate", "shaft-count", "depth-cut"],
+          "cue": "As the sun drops, the shafts of light thin out from the top and move lower on the lattice. Each shaft shortens, dims, and finally leaves the reef in deep blue shade."
+        }
+      ]
+    },
+    {
+      "id": "plankton-motes",
+      "title": "Plankton Motes",
+      "summary": "Tiny drifting plankton catch the light, hang in the current, gather around the lattice and settle onto its struts.",
+      "ideas": [
+        {
+          "id": "glass-sponge-plankton-drift",
+          "title": "Glass Sponge Plankton Drift",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fields", "lighting"],
+          "controls": ["mote-count", "drift-speed", "glow-size"],
+          "cue": "Thousands of tiny plankton drift slowly through the lattice, each one catching a flash of light as it turns. The motes move in loose clouds that rise and fall with the current, then slip out through the open mesh."
+        },
+        {
+          "id": "lattice-mote-halo",
+          "title": "Lattice Mote Halo",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "texture"],
+          "controls": ["halo-radius", "mote-brightness", "halo-density"],
+          "cue": "A ring of motes gathers around one sponge strand and forms a soft pale halo that follows the strand's shape. The halo flickers gently as each mote drifts in and out of the light."
+        },
+        {
+          "id": "imagined-silica-mote-choir",
+          "title": "Imagined Silica Mote Choir",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "particles", "motion"],
+          "controls": ["chime-pitch", "mote-count", "swell-speed"],
+          "cue": "Each mote gives off a faint high chime when it passes a strut, and the chimes build into a slow, soft melody across the reef. The motes swell and fade in step with the chimes until the sound and the glow die away together."
+        },
+        {
+          "id": "plankton-mote-spiral-wake",
+          "title": "Plankton Mote Spiral Wake",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "trails", "fields"],
+          "controls": ["spiral-tightness", "wake-length", "trail-glow"],
+          "cue": "A moving tip of the sponge stirs the water, pulling the nearby plankton into a tight spiral. The spiral leaves a glowing wake behind it that slowly unwinds back into loose drifting motes."
+        },
+        {
+          "id": "glass-sponge-mote-snow",
+          "title": "Glass Sponge Mote Snow",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "scattering"],
+          "controls": ["snow-density", "fall-speed", "mote-size"],
+          "cue": "Plankton falls down through the reef like fine snow, catching light at different depths and scattering in soft bands. The farther the motes sink, the dimmer and smaller they look, until they vanish into the dark water."
+        },
+        {
+          "id": "lattice-mote-bloom-at-dusk",
+          "title": "Lattice Mote Bloom at Dusk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "color", "lighting"],
+          "controls": ["bloom-hue", "bloom-count", "dusk-timing"],
+          "cue": "As the light fades, a patch of plankton gives off a faint blue shine that spreads across the glass strands. The bloom grows for a few minutes, then softens and drifts away with the current."
+        },
+        {
+          "id": "sponge-mote-sorting-breeze",
+          "title": "Sponge Mote Sorting Breeze",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "particles", "motion"],
+          "controls": ["breeze-strength", "sort-lane-count", "lane-spacing"],
+          "cue": "A gentle current sorts the motes into thin parallel lanes that run across the lattice. The lanes shift position on each pass and then merge again, forming a repeating pattern of moving light."
+        },
+        {
+          "id": "glass-sponge-mote-settle",
+          "title": "Glass Sponge Mote Settle",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["settle-speed", "mote-spread", "final-glow"],
+          "cue": "Plankton motes slow down and settle onto a sponge strut one by one, each leaving a small bright dot. Once the strut is covered, the dots dim to a steady pale glow that stays on the lattice."
+        }
+      ]
+    },
+    {
+      "id": "deep-cold-currents",
+      "title": "Deep Cold Currents",
+      "summary": "Cold water moves slowly over the reef, carrying silt, heat shimmer and changing light across the lattice.",
+      "ideas": [
+        {
+          "id": "lattice-cold-current-ribbon",
+          "title": "Lattice Cold Current Ribbon",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["ribbons", "fields", "color"],
+          "controls": ["ribbon-width", "flow-speed", "cold-tint"],
+          "cue": "A pale blue ribbon of cold water rolls over the reef and bends around each sponge column. Its edges stay soft while the centre runs faster, and the ribbon keeps its shape as it moves across the seabed."
+        },
+        {
+          "id": "glass-sponge-thermocline-shimmer",
+          "title": "Glass Sponge Thermocline Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "refraction", "noise"],
+          "controls": ["shimmer-strength", "layer-count", "wave-slowness"],
+          "cue": "A layer of cold water and warmer water above it bends the view of the lattice into wavy, shifting shapes. The bands of shimmer drift up and down with the current and never settle into one place."
+        },
+        {
+          "id": "imagined-cold-lattice-breath",
+          "title": "Imagined Cold Lattice Breath",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fields", "particles", "time"],
+          "controls": ["breath-period", "mist-density", "fade-length"],
+          "cue": "The reef gives off a slow pale breath of cold mist from its mesh each time the current pulses past. The mist spreads across the top of the lattice, thins and disappears before the next breath."
+        },
+        {
+          "id": "sponge-reef-upwelling-column",
+          "title": "Sponge Reef Upwelling Column",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "particles", "trails"],
+          "controls": ["column-height", "upwelling-speed", "plume-count"],
+          "cue": "When cold water rises from the deep, it pushes a narrow column of silt and small particles upward through the lattice. The column bends at the top and spreads out where the water is calmer."
+        },
+        {
+          "id": "glass-sponge-silt-veil",
+          "title": "Glass Sponge Silt Veil",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fields", "scattering"],
+          "controls": ["veil-thickness", "settle-rate", "veil-tint"],
+          "cue": "A fine veil of grey silt is stirred up from the seabed and drifts across the lattice. As the water clears, the veil thins, settles and shows the pale strands again through the haze."
+        },
+        {
+          "id": "lattice-current-ripple-field",
+          "title": "Lattice Current Ripple Field",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["noise", "displacement", "motion"],
+          "controls": ["ripple-scale", "displacement-depth", "speed-jitter"],
+          "cue": "A field of soft ripples moves across the surface of the lattice and gently pushes each strut sideways. The strands return to rest after each ripple passes, so the whole structure seems to sway without breaking."
+        },
+        {
+          "id": "deep-cold-glass-sponge-freeze",
+          "title": "Deep Cold Glass Sponge Freeze",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "texture"],
+          "controls": ["frost-spread", "tint-depth", "frost-speed"],
+          "cue": "A thin pale frost spreads from the base of a sponge column up its strands, turning each joint a cold blue-white. When the frost reaches the top, it holds for a moment and then melts back toward the base."
+        },
+        {
+          "id": "lattice-current-hush",
+          "title": "Lattice Current Hush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["fields", "motion", "audio"],
+          "controls": ["hush-duration", "quiet-level", "flow-decay"],
+          "cue": "The current slows to a stop over the reef, and a low hushed rumble of water fades away into silence. The silt stops moving and the lattice sits still in a long, calm pause."
+        }
+      ]
+    },
+    {
+      "id": "reef-residents-at-rest",
+      "title": "Reef Residents at Rest",
+      "summary": "Quiet, non-predatory reef life moves softly through the lattice: cleaner shrimp, anemones, brittle stars, hermit crabs and small fish.",
+      "ideas": [
+        {
+          "id": "glass-sponge-shrimp-cleaning",
+          "title": "Glass Sponge Shrimp Cleaning",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "particles", "motion"],
+          "controls": ["shrimp-count", "sway-amplitude", "clean-glint"],
+          "cue": "A pair of small cleaner shrimp pick at the lattice edges and leave tiny glints of cleaned silica behind. They move in short, careful hops that return to the same spot over and over."
+        },
+        {
+          "id": "lattice-anemone-sway",
+          "title": "Lattice Anemone Sway",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["displacement", "motion", "noise"],
+          "controls": ["sway-period", "tentacle-count", "tip-glow"],
+          "cue": "A cluster of anemone tentacles waves slowly at the base of a sponge column. Each tentacle bends with the current and its tip gives off a faint pale glow when it rests."
+        },
+        {
+          "id": "imagined-lattice-shoal-threading",
+          "title": "Imagined Lattice Shoal Threading",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["shoal-size", "turn-rate", "flash-strength"],
+          "cue": "A slow shoal of silver fish turns together inside a glass sponge's mesh, moving through the holes in unison. Each fish flashes a thin strip of light as it turns, and the shoal flows through the lattice like thread."
+        },
+        {
+          "id": "brittle-star-glass-crawl",
+          "title": "Brittle Star Glass Crawl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "motion", "texture"],
+          "controls": ["crawl-speed", "arm-count", "dust-trail"],
+          "cue": "A brittle star slowly moves over the lattice, its thin arms lifting and setting down one at a time. A small trail of silk-pale dust falls from each arm and settles on the struts."
+        },
+        {
+          "id": "sponge-hermit-crab-walk",
+          "title": "Sponge Hermit Crab Walk",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["animation", "shadows", "texture"],
+          "controls": ["shell-size", "step-rate", "shadow-length"],
+          "cue": "A small hermit crab carries its spiral shell along a lattice strut, stopping at each junction to test the way ahead. Its shadow stretches across the glass and shrinks as the crab moves into the light."
+        },
+        {
+          "id": "lattice-sea-star-unfolding",
+          "title": "Lattice Sea Star Unfolding",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["animation", "color", "geometry"],
+          "controls": ["arm-spread", "unfold-speed", "tip-warmth"],
+          "cue": "A sea star unfolds its arms slowly over the lattice, lifting each tip toward the light. Its colour warms from pale orange at the centre to a brighter tone at the tips, then fades as it folds back in."
+        },
+        {
+          "id": "lattice-fan-worm-rhythm",
+          "title": "Lattice Fan Worm Rhythm",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["animation", "fields", "displacement"],
+          "controls": ["plume-count", "pulse-rate", "plume-spread"],
+          "cue": "Feathery fan plumes poke out of tiny tubes on the sponge surface and wave gently in the current. Each plume folds back into its tube at the slightest shadow, then unfurls again when the light returns."
+        },
+        {
+          "id": "sponge-reef-wrasse-dart",
+          "title": "Sponge Reef Wrasse Dart",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["dart-length", "trail-fade", "scale-shine"],
+          "cue": "A small reef fish darts between two strands and stops in a pool of light. Its scales flash as it turns, and a short trail of glints follows it along the lattice until the trail fades."
+        }
+      ]
+    },
+    {
+      "id": "sediment-squalls",
+      "title": "Sediment Squalls",
+      "summary": "Rare churning weather over the reef: grit squalls, surge waves and the slow settling and clearing that follows.",
+      "ideas": [
+        {
+          "id": "lattice-sediment-squall",
+          "title": "Lattice Sediment Squall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fields", "displacement"],
+          "controls": ["squall-strength", "grit-density", "gust-length"],
+          "cue": "A sudden surge of current lifts fine grit off the seabed and sweeps it across the lattice in a dense cloud. The cloud pushes each strut slightly and rolls over the top before thinning out behind."
+        },
+        {
+          "id": "glass-sponge-surge-wave",
+          "title": "Glass Sponge Surge Wave",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "displacement", "lighting"],
+          "controls": ["surge-height", "wave-speed", "lattice-flex"],
+          "cue": "A long surge wave rolls across the reef and bends the lattice toward the sand. The struts spring back one after another as the wave passes, sending small ripples of light along the framework."
+        },
+        {
+          "id": "imagined-silica-thunder-pulse",
+          "title": "Imagined Silica Thunder Pulse",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["post", "distortion", "audio"],
+          "controls": ["pulse-strength", "rumble-depth", "flash-length"],
+          "cue": "A low pulse of sound rolls through the reef, bending the screen slightly as a deep shudder passes. The lattice gives off a brief flash of pale light that spreads outward and fades into the water."
+        },
+        {
+          "id": "lattice-snowfall-after-storm",
+          "title": "Lattice Snowfall After Storm",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "depth", "scattering"],
+          "controls": ["settle-density", "fall-speed", "clearing-rate"],
+          "cue": "After the squall, the last of the sediment falls slowly through the lattice in soft, pale flakes. The flakes thin out as they sink and the water becomes clearer over the course of a few minutes."
+        },
+        {
+          "id": "glass-sponge-grit-eddy",
+          "title": "Glass Sponge Grit Eddy",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fields", "trails", "particles"],
+          "controls": ["eddy-radius", "grit-count", "eddy-spin"],
+          "cue": "A small eddy forms behind a thick sponge column and pulls grit into a ring that spins around the base. The ring grows brighter where the grit is thickest and breaks up when the eddy weakens."
+        },
+        {
+          "id": "silica-dust-sheet-drift",
+          "title": "Silica Dust Sheet Drift",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "shadows", "lighting"],
+          "controls": ["sheet-width", "sheet-speed", "shadow-dark"],
+          "cue": "A thin sheet of pale silica dust drifts across the reef, casting a faint shadow on the sand below. The sheet moves slowly, splitting around each sponge and rejoining in the open water."
+        },
+        {
+          "id": "glass-sponge-sand-ripple-rise",
+          "title": "Glass Sponge Sand Ripple Rise",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "texture", "animation"],
+          "controls": ["ripple-count", "rise-height", "ripple-speed"],
+          "cue": "Sand ripples shift and rise in slow waves along the seabed next to the lattice. Each ripple lifts a little grit as it crests and drops it again behind, so the pattern keeps moving."
+        },
+        {
+          "id": "lattice-storm-calm-return",
+          "title": "Lattice Storm Calm Return",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "color", "lighting"],
+          "controls": ["calm-speed", "tint-shift", "light-return"],
+          "cue": "When the storm passes, the water grows still and its colour shifts from murky grey back to clear blue. Light returns down the lattice in a slow wave, lighting each strut as it arrives."
+        }
+      ]
+    },
+    {
+      "id": "survey-instruments-on-the-reef",
+      "title": "Survey Instruments on the Reef",
+      "summary": "Marine survey gear and monitoring tools that trace the lattice in light, sound and data overlays.",
+      "ideas": [
+        {
+          "id": "lattice-survey-probe-sweep",
+          "title": "Lattice Survey Probe Sweep",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting", "trails"],
+          "controls": ["sweep-speed", "probe-glow", "trail-length"],
+          "cue": "A thin survey probe moves slowly along the lattice, lighting each strut in a soft line as it passes. The trail behind the probe fades quickly, leaving only a faint outline of the path."
+        },
+        {
+          "id": "glass-sponge-sonar-ping",
+          "title": "Glass Sponge Sonar Ping",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["audio", "fields", "geometry"],
+          "controls": ["ping-interval", "ring-count", "ring-speed"],
+          "cue": "A sonar ping sends a pale ring of light outward from the reef and the ring expands across the lattice. Where it touches the struts, the frame lights up briefly, then the ring fades and the next ping begins."
+        },
+        {
+          "id": "imagined-reef-lattice-drone",
+          "title": "Imagined Reef Lattice Drone",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["motion", "lighting", "shadows"],
+          "controls": ["hover-height", "drone-glow", "shadow-length"],
+          "cue": "A small drone hovers above the lattice on a steady path, its light casting a moving circle of brightness on the glass. As it moves, the shadow stretches and shrinks across the sponge column."
+        },
+        {
+          "id": "sponge-tag-marker-blink",
+          "title": "Sponge Tag Marker Blink",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "sdf", "animation"],
+          "controls": ["blink-rate", "tag-size", "marker-glow"],
+          "cue": "A small tag marker on a sponge strut gives a slow blink each few seconds. Its light outlines the tag's shape in a bright edge that softens and brightens for a moment before it dims."
+        },
+        {
+          "id": "lattice-data-grid-scan",
+          "title": "Lattice Data Grid Scan",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "sustained",
+          "methods": ["data", "geometry", "color"],
+          "controls": ["grid-spacing", "scan-speed", "cell-tint"],
+          "cue": "A fine overlay grid is drawn across the lattice as a scan line sweeps slowly from one side to the other. Each cell lights in a soft colour as the scan passes, and the colours fade out behind the line."
+        },
+        {
+          "id": "glass-sponge-camera-frame",
+          "title": "Glass Sponge Camera Frame",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["camera", "depth", "post"],
+          "controls": ["frame-zoom", "vignette-amount", "focus-depth"],
+          "cue": "The view slowly pulls back from a close shot of one sponge strut into a wide view of the whole reef. Foreground struts blur as the frame moves, and the far lattice sharpens into focus at the end."
+        },
+        {
+          "id": "sponge-reef-probe-calibrate",
+          "title": "Sponge Reef Probe Calibrate",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["sdf", "lighting", "texture"],
+          "controls": ["pulse-speed", "grid-tint", "edge-width"],
+          "cue": "A calibration pattern of pale rings flashes over a reef strut and lines up its edges. The rings shrink to fit the strut, then fade into a steady mark that stays on the glass."
+        },
+        {
+          "id": "lattice-probe-tether-sway",
+          "title": "Lattice Probe Tether Sway",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "animation", "ribbons"],
+          "controls": ["tether-length", "sway-amplitude", "line-glow"],
+          "cue": "A thin tether line runs from a survey probe to a buoy at the surface, swaying in the current. The line gives off a faint glow where it touches the lattice and dims as the probe moves away."
+        }
+      ]
+    },
+    {
+      "id": "spawning-nights-and-stillness",
+      "title": "Spawning Nights and Stillness",
+      "summary": "Quiet dramatic moments on the reef: a milky spawning release, a night of soft glow, and deep stillness before dawn.",
+      "ideas": [
+        {
+          "id": "glass-sponge-spawning-cloud",
+          "title": "Glass Sponge Spawning Cloud",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "fields", "color"],
+          "controls": ["cloud-density", "release-rate", "cloud-tint"],
+          "cue": "On a calm night, a milky cloud of tiny cells rises from the lattice in slow pulses, spreading into the open water. The cloud drifts upward with the current and thins as it rises past the top of the reef."
+        },
+        {
+          "id": "lattice-night-glow-spread",
+          "title": "Lattice Night Glow Spread",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "noise"],
+          "controls": ["glow-spread", "night-tint", "pulse-period"],
+          "cue": "A faint pale glow rises slowly from the lattice after dark and spreads across the reef in soft patches. The patches pulse gently and fade into the deep blue water over the course of the night."
+        },
+        {
+          "id": "imagined-silica-moon-lantern",
+          "title": "Imagined Silica Moon Lantern",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "volumes", "depth"],
+          "controls": ["lantern-size", "moon-glow", "shaft-count"],
+          "cue": "A large pale lantern of light rises slowly over the reef, like a moon seen through deep water. Its light falls down through the lattice in long soft columns that spread across the sand."
+        },
+        {
+          "id": "glass-sponge-stillness-hush",
+          "title": "Glass Sponge Stillness Hush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "noise", "time"],
+          "controls": ["stillness-depth", "drift-speed", "pause-length"],
+          "cue": "The water over the reef goes almost completely still, and the motes hang in place as if frozen. A slow drift of light moves through them, so the stillness feels full rather than empty."
+        },
+        {
+          "id": "lattice-spawn-release-pulse",
+          "title": "Lattice Spawn Release Pulse",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "animation", "time"],
+          "controls": ["pulse-count", "pulse-strength", "cloud-spread"],
+          "cue": "When the water temperature changes, the sponge releases a short pulse of pale particles that bursts outward from the lattice. The pulse spreads, dims, and leaves the water clear again within moments."
+        },
+        {
+          "id": "glass-sponge-dawn-hush",
+          "title": "Glass Sponge Dawn Hush",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "color", "compositing"],
+          "controls": ["dawn-speed", "warm-tint", "light-edge"],
+          "cue": "The first light of morning turns the deep water from black to a cool grey-blue over the reef. The lattice lights up one strut at a time as the glow reaches it, and the colour settles into a steady pale shine."
+        },
+        {
+          "id": "silica-lattice-memory-flash",
+          "title": "Silica Lattice Memory Flash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["feedback", "compositing", "post"],
+          "controls": ["echo-count", "echo-fade", "flash-strength"],
+          "cue": "A brief lattice outline appears across the screen and repeats in fading echoes, each one a little smaller than the last. The echoes slow down until the outline finally settles into the frame and stays there."
+        },
+        {
+          "id": "glass-sponge-deep-quiet-fade",
+          "title": "Glass Sponge Deep Quiet Fade",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["depth", "fields", "lighting"],
+          "controls": ["quiet-depth", "fade-length", "last-glint"],
+          "cue": "The reef slowly sinks into the deep dark, its lit struts dimming one by one from the top downward. The last few glints hold on the lowest strut before going out, leaving the water still and cold."
+        }
+      ]
+    }
+  ]
+}

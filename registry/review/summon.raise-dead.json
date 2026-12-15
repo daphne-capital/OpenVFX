@@ -1,0 +1,16 @@
+{
+  "id": "summon.raise-dead",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/summon/raise-dead.ts": "c8083fcb9dd12c97783f9097f7ac466074539a569b315e74588bc00c5a84d2a9",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/raise-dead.ts": "7e595b0aeff60306f9cd22aee7ee001ae9d790fb1d0a0af7bea34eb41bf7552e"
+  },
+  "sheet": "38990365b2551f6ce51d5b3827e3c021ec03c1b4401543ceb983a6d7d96c5335",
+  "at": "2026-12-14T14:13:02.552Z",
+  "history": []
+}

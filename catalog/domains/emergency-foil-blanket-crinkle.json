@@ -1,0 +1,703 @@
+{
+  "id": "emergency-foil-blanket-crinkle",
+  "title": "Emergency Foil Blanket Crinkle",
+  "summary": "Calm daily life aboard a space station, seen through the silver emergency foil blankets: sleep pods, practice drills, galley meals, dome-window nights, airlock upkeep and the dimmed power cycle.",
+  "families": [
+    {
+      "id": "bunk-pod-tucking",
+      "title": "Bunk Pod Tucking",
+      "summary": "Crew wrap and tuck silver sheets inside narrow sleep pods, and every fold and crinkle marks the end of a shift.",
+      "ideas": [
+        {
+          "id": "ring-habitat-bunk-tuck",
+          "title": "Ring Habitat Bunk Tuck",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["meshes", "animation", "lighting"],
+          "controls": ["tuck-speed", "fold-count", "crinkle-amount"],
+          "cue": "A crew member pulls a silver sheet up over a narrow sleep pod in a ring habitat. Its edges fold in at the corners with a soft crinkle, and the lamp above the pod ripples light across each new crease."
+        },
+        {
+          "id": "pod-corner-mitre-fold",
+          "title": "Pod Corner Mitre Fold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["meshes", "reflection", "displacement"],
+          "controls": ["corner-radius", "fold-depth", "tuck-gap"],
+          "cue": "The loose corner of a foil sheet is folded into a neat mitre and pressed flat against a bunk frame. The fold rises slightly, then settles while small glints slide along its ridge."
+        },
+        {
+          "id": "sleep-cycle-foil-breath",
+          "title": "Sleep Cycle Foil Breath",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["displacement", "lighting", "noise"],
+          "controls": ["breath-rate", "ripple-depth", "sheen-speed"],
+          "cue": "A sleeping crew member's breathing lifts and drops a sheet of foil over their chest. Each slow rise sends a faint ring of reflected light across the crinkled surface, and then the sheen goes still."
+        },
+        {
+          "id": "tuck-edge-lamp-spill",
+          "title": "Tuck Edge Lamp Spill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["spill-width", "edge-sharpness", "lamp-warmth"],
+          "cue": "A dim cabin lamp shines onto the tucked edge of a foil blanket and throws a thin bright line along the hem. The line stays steady while the lamp hums, flickering only when the cooling fan turns."
+        },
+        {
+          "id": "foil-cocoon-hatch-rim",
+          "title": "Foil Cocoon Hatch Rim",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["texture", "motion", "trails"],
+          "controls": ["cocoon-speed", "trail-length", "rim-glow"],
+          "cue": "A wrapped crew member slides through a hatch rim, and the foil around them unfurls in a slow wave. Thin silver trails follow the wrap as it lengthens, then close behind into a neat cocoon."
+        },
+        {
+          "id": "dream-pod-blanket-drift",
+          "title": "Dream Pod Blanket Drift",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "noise", "color"],
+          "controls": ["drift-speed", "sparkle-count", "hue-shift"],
+          "cue": "Tiny motes of light drift above a sleeping pod wrapped in foil, catching the glint from a far window. The motes trace slow loops over the blanket and dim one by one as the cabin lights are lowered."
+        },
+        {
+          "id": "crew-sleeve-foil-stow",
+          "title": "Crew Sleeve Foil Stow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "shadows", "depth"],
+          "controls": ["stow-tightness", "sheet-size", "fold-stripes"],
+          "cue": "A folded foil sheet is squeezed into a small wall pouch with a faint rustle of stiff material. The pouch flattens as the last corner slides in, and the stripe along its seal lights briefly before going dark."
+        },
+        {
+          "id": "pod-hatch-latch-foil-ripple",
+          "title": "Pod Hatch Latch Foil Ripple",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "trails", "sdf"],
+          "controls": ["latch-glow", "fold-lag", "sheen-bloom"],
+          "cue": "When a pod hatch latches shut, the foil inside sheds a small sheet of reflected light across the hatch rim. Each ripple runs outward and fades before it reaches the edge of the frame."
+        }
+      ]
+    },
+    {
+      "id": "foil-sheet-ripples",
+      "title": "Foil Sheet Ripples",
+      "summary": "Light moves across crinkled silver sheeting, with reflected ripples, tiny glints and the rustle patterns each fold makes.",
+      "ideas": [
+        {
+          "id": "crumpled-foil-glint-field",
+          "title": "Crumpled Foil Glint Field",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "noise", "lighting"],
+          "controls": ["glint-density", "ripple-speed", "crinkle-scale"],
+          "cue": "Light from a single overhead bulb strikes a crumpled sheet of silver foil and scatters into thousands of small glints. The glints wander across the crinkles as the sheet slowly shifts on its frame, then settle into a still pattern."
+        },
+        {
+          "id": "ring-habitat-reflected-ripple",
+          "title": "Ring Habitat Reflected Ripple",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["reflection", "distortion", "time"],
+          "controls": ["ripple-count", "ripple-width", "fade-time"],
+          "cue": "Light bounced off a foil wall sends a ripple along the curved ring of a habitat corridor. Each ripple widens, bends around the corners and fades out before it reaches the far hatch."
+        },
+        {
+          "id": "foil-sheet-pulse-screen",
+          "title": "Foil Sheet Pulse Screen",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "distortion", "post"],
+          "controls": ["pulse-period", "wave-amplitude", "hue-tint"],
+          "cue": "The screen edges shimmer with a faint silver wave that rolls inward from the corners every few seconds. The wave softens toward the centre and leaves a pale tint that drifts back out to the edges."
+        },
+        {
+          "id": "crinkle-rustle-line-pattern",
+          "title": "Crinkle Rustle Line Pattern",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["audio", "geometry", "trails"],
+          "controls": ["line-count", "line-thickness", "rustle-gain"],
+          "cue": "Thin pale lines flick across the screen each time a foil sheet rustles, matching the crackle pattern in shape and length. Each line fades within a fraction of a second and leaves the next one slightly offset."
+        },
+        {
+          "id": "foil-fold-crease-highlight",
+          "title": "Foil Fold Crease Highlight",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry", "shadows"],
+          "controls": ["crease-depth", "highlight-width", "shadow-soft"],
+          "cue": "Each crease in a folded sheet of silver foil catches a thin bright highlight that runs along its ridge. The highlights hold their place while the lamp glows and sharpen where the folds press tightest."
+        },
+        {
+          "id": "mirror-sheet-slow-turn",
+          "title": "Mirror Sheet Slow Turn",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "motion", "camera"],
+          "controls": ["turn-rate", "mirror-tilt", "sheen-length"],
+          "cue": "A foil sheet hanging from a rail slowly turns, and its reflection sweeps across the walls like a lighthouse beam. The sweep brightens as the sheet faces the lamp and dims as it turns away."
+        },
+        {
+          "id": "crinkled-foil-dust-motes",
+          "title": "Crinkled Foil Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting", "fields"],
+          "controls": ["mote-count", "mote-size", "drift-field"],
+          "cue": "Tiny flecks of foil shed from a crumpled sheet float slowly through the cabin air. Each fleck catches the lamp in turn and blinks, then drifts out of view toward the vent."
+        },
+        {
+          "id": "foil-wrap-layer-depth",
+          "title": "Foil Wrap Layer Depth",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["depth", "displacement", "shadows"],
+          "controls": ["layer-count", "wrap-curl", "shadow-depth"],
+          "cue": "A stack of foil layers slowly reveals its depth as the top sheet curls back, showing the faint ridges beneath. Each layer casts a shadow across the one below before the stack settles flat again."
+        }
+      ]
+    },
+    {
+      "id": "hatch-seal-drills",
+      "title": "Hatch Seal Drills",
+      "summary": "Routine practice of sealing hatches and wrapping crew in emergency foil, shown through lights, timers and the calm movement of hands.",
+      "ideas": [
+        {
+          "id": "airlock-hatch-seal-sequence",
+          "title": "Airlock Hatch Seal Sequence",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "meshes"],
+          "controls": ["seal-speed", "ring-glow", "hatch-gap"],
+          "cue": "A round hatch door swings shut and a ring of amber light travels around its rim until the seal locks. The light turns a steady green, and a thin band of foil tape sticks along the closed gap."
+        },
+        {
+          "id": "drill-foil-wrap-timer",
+          "title": "Drill Foil Wrap Timer",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "time", "trails"],
+          "controls": ["wrap-time", "timer-glow", "sheet-length"],
+          "cue": "During a practice drill, a crew member wraps a foil sheet around a partner in a count of thirty. A soft countdown ring glows on the wall and empties as each fold lands."
+        },
+        {
+          "id": "gloved-hand-tape-strip",
+          "title": "Gloved Hand Tape Strip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "decals", "lighting"],
+          "controls": ["tape-width", "tear-glow", "hand-tremor"],
+          "cue": "A gloved hand tears a strip of silver tape from the roll with a short rasp. The strip curls in the air for a moment before it is pressed flat across a seam and smoothed out."
+        },
+        {
+          "id": "alarm-lamp-foil-rotation",
+          "title": "Alarm Lamp Foil Rotation",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["color", "lighting", "motion"],
+          "controls": ["lamp-rate", "lamp-hue", "alarm-spread"],
+          "cue": "A rotating amber lamp on the wall sends its beam across rows of folded foil packs. Each pass lights the packs in turn, and the beam dims as it reaches the far end of the corridor."
+        },
+        {
+          "id": "hatch-gasket-check-ripple",
+          "title": "Hatch Gasket Check Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["reflection", "trails", "data"],
+          "controls": ["ripple-speed", "gap-warning", "glow-fade"],
+          "cue": "When a crew member runs a finger along a hatch gasket, a faint ripple of light follows the touch across the rubber edge. The ripple stops at any gap, where it flickers and then holds steady in a warning colour."
+        },
+        {
+          "id": "emergency-cabinet-door-swing",
+          "title": "Emergency Cabinet Door Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "shadows", "lighting"],
+          "controls": ["swing-arc", "door-weight", "light-spill"],
+          "cue": "A small wall cabinet door swings open and a stack of silver blankets slides a little toward the gap. A narrow strip of light spills across the shelf before the door eases back shut."
+        },
+        {
+          "id": "drill-whistle-foil-rustle",
+          "title": "Drill Whistle Foil Rustle",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "reactive",
+          "methods": ["audio", "geometry"],
+          "controls": ["whistle-pitch", "rustle-count", "pulse-gap"],
+          "cue": "A short whistle note starts a drill and a fan of thin foil-coloured bars appears across the screen. Each bar rustles down in turn with the pulse of the whistle, then all of them fold away together."
+        },
+        {
+          "id": "crew-line-up-seal-drill",
+          "title": "Crew Line Up Seal Drill",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["meshes", "motion", "depth"],
+          "controls": ["line-spacing", "stride-speed", "pause-length"],
+          "cue": "Crew members walk in a neat line down a corridor, each one holding a folded foil pack at chest height. They stop in step at a painted mark, and the line falls quiet as the packs are opened."
+        }
+      ]
+    },
+    {
+      "id": "galley-foil-warmth",
+      "title": "Galley Foil Warmth",
+      "summary": "Meals and warm drinks in the small galley, where foil sheets serve as windbreaks, shoulder wraps and heat-sealed ration packs.",
+      "ideas": [
+        {
+          "id": "galley-tray-foil-steam",
+          "title": "Galley Tray Foil Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "lighting"],
+          "controls": ["steam-rise", "steam-curl", "tray-glow"],
+          "cue": "Steam rises off a hot tray of rehydrated soup and bends through a thin foil sheet laid over the tray edge. The bent steam shimmers in silver streaks that wobble gently as they climb toward the vent."
+        },
+        {
+          "id": "cup-warmth-blanket-halo",
+          "title": "Cup Warmth Blanket Halo",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "scattering", "depth"],
+          "controls": ["halo-radius", "warm-pulse", "foil-drape"],
+          "cue": "A crew member drapes a foil sheet over their shoulders at the galley table, and a warm halo of lamp light spreads around the cup in their hands. The halo breathes slowly with each sip, growing a little brighter and then easing back."
+        },
+        {
+          "id": "galley-table-napkin-fold",
+          "title": "Galley Table Napkin Fold",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "animation", "geometry"],
+          "controls": ["fold-steps", "napkin-size", "fold-speed"],
+          "cue": "A square of foil is folded into a stiff napkin in four neat steps and laid beside a tray. Each step gives a small crisp snap of light as the corner flips over the last."
+        },
+        {
+          "id": "ration-pack-heat-glow",
+          "title": "Ration Pack Heat Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "fields"],
+          "controls": ["heat-glow", "pack-warmth", "fade-time"],
+          "cue": "A self-heating ration pack wrapped in foil begins to warm, and a faint orange glow spreads from its seam. The glow settles into a steady amber once the pack is hot, and the foil wrapping goes slightly dull."
+        },
+        {
+          "id": "water-bulb-foil-sip",
+          "title": "Water Bulb Foil Sip",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["fluids", "refraction", "trails"],
+          "controls": ["bulb-squeeze", "sip-ripple", "drip-glint"],
+          "cue": "A soft water pouch squeezes in a crew member's hand, and a clear bead rises through the foil-lined straw. Each sip sends a small ripple of silver light down the straw wall, then the pouch sags back to its usual shape."
+        },
+        {
+          "id": "galley-shelf-foil-stack",
+          "title": "Galley Shelf Foil Stack",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "reflection", "depth"],
+          "controls": ["stack-height", "glint-rate", "shelf-tilt"],
+          "cue": "A shelf of stacked foil packets catches light from a porthole and reflects it across the galley wall. The reflections slide along the stack in a slow loop while a fan hums nearby."
+        },
+        {
+          "id": "meal-hour-lamp-dim",
+          "title": "Meal Hour Lamp Dim",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["dim-level", "warm-tint", "meal-length"],
+          "cue": "The overhead lamps in the galley slowly lower to a warm amber as the meal hour begins. Foil sheets hung on the rail catch the softer light and gleam in a gentle gold."
+        },
+        {
+          "id": "spoon-foil-clink-spark",
+          "title": "Spoon Foil Clink Spark",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["audio", "particles", "sdf"],
+          "controls": ["spark-count", "spark-lift", "clink-gain"],
+          "cue": "A metal spoon taps a foil tray and a small flash of silver light blooms from the contact point. The flash splits into a few tiny sparks that drift up and vanish before they reach the lamp."
+        }
+      ]
+    },
+    {
+      "id": "observation-dome-nights",
+      "title": "Observation Dome Nights",
+      "summary": "Quiet evenings under a dome window, where foil-wrapped crew watch the slow turn of stars and the reflected light of the hull.",
+      "ideas": [
+        {
+          "id": "dome-window-star-reflection",
+          "title": "Dome Window Star Reflection",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["reflection", "refraction", "scattering"],
+          "controls": ["star-count", "reflect-strength", "glass-tint"],
+          "cue": "The stars outside a dome window slowly drift past, and their pale reflections slide across a foil sheet draped over a nearby chair. Each reflection swells when the station turns to face a brighter stretch of sky."
+        },
+        {
+          "id": "dome-glass-frost-foil",
+          "title": "Dome Glass Frost Foil",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "growth", "lighting"],
+          "controls": ["frost-spread", "frost-clarity", "glass-cold"],
+          "cue": "Frost creeps slowly across the cold inner side of a dome window while a foil blanket hangs close by. The frost grows in thin feathers that bend the light where they meet the silver edges."
+        },
+        {
+          "id": "hull-sunrise-glow-wall",
+          "title": "Hull Sunrise Glow Wall",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "color"],
+          "controls": ["sunrise-speed", "light-arc", "hull-warmth"],
+          "cue": "Morning light comes around the curved hull and slides across a wall of folded foil packs. The light warms from blue to gold over several minutes, then fades as the far side of the station turns into shade."
+        },
+        {
+          "id": "comet-tail-dome-sweep",
+          "title": "Comet Tail Dome Sweep",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["trails", "fields", "color"],
+          "controls": ["tail-length", "sweep-speed", "tail-hue"],
+          "cue": "A pale comet streaks across the dome window and leaves a long silver tail behind it. The tail curls slightly as it fades, and a faint edge of foil-coloured light traces its path across the glass."
+        },
+        {
+          "id": "meteor-shower-dome-watch",
+          "title": "Meteor Shower Dome Watch",
+          "realm": "designed",
+          "scale": "cosmic",
+          "timing": "reactive",
+          "methods": ["particles", "lighting", "time"],
+          "controls": ["streak-rate", "streak-length", "watch-glow"],
+          "cue": "A small meteor shower streaks silently across the window while the crew sits still, wrapped in silver sheets. Each streak flashes and fades, and the brief reflections on the foil fold line up with each new trail."
+        },
+        {
+          "id": "earth-limb-nightfall-band",
+          "title": "Earth Limb Nightfall Band",
+          "realm": "observed",
+          "scale": "planetary",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["band-width", "band-glow", "night-line"],
+          "cue": "A thin bright band of planetary light runs along the edge of the window as the station passes into night. The band slides across the foil sheets draped over chairs and narrows to a line before it disappears."
+        },
+        {
+          "id": "dome-quiet-foil-sigh",
+          "title": "Dome Quiet Foil Sigh",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["audio", "noise", "post"],
+          "controls": ["sigh-length", "hush-level", "breath-gain"],
+          "cue": "The dome falls almost silent, and the only sound is a faint rustle when a foil sheet shifts against a sleeping arm. A soft grey haze settles across the screen with each slow rustle, then lifts again."
+        },
+        {
+          "id": "reading-lamp-window-sill",
+          "title": "Reading Lamp Window Sill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction", "depth"],
+          "controls": ["lamp-size", "lens-width", "sill-depth"],
+          "cue": "A small reading lamp sits on a sill beside the dome, and its light passes through the glass and onto a folded foil sheet. The sheet throws a dim double image onto the window, which shifts whenever the lamp is nudged."
+        }
+      ]
+    },
+    {
+      "id": "airlock-dust-and-tools",
+      "title": "Airlock Dust and Tools",
+      "summary": "Small tools, dust and upkeep rituals around the airlock, where foil wraps guard gear against grit and static.",
+      "ideas": [
+        {
+          "id": "airlock-foil-dust-shake",
+          "title": "Airlock Foil Dust Shake",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "shadows", "motion"],
+          "controls": ["dust-count", "shake-force", "settle-speed"],
+          "cue": "A crew member shakes a foil sheet out in the airlock, and a cloud of grey dust bursts into the lamp light. The dust drifts downward in slow spirals and settles on the hatch seal, where it glints for a moment."
+        },
+        {
+          "id": "tool-kit-foil-wrap-glint",
+          "title": "Tool Kit Foil Wrap Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "reflection", "texture"],
+          "controls": ["wrap-tightness", "glint-size", "kit-count"],
+          "cue": "A toolbox is wrapped snugly in foil, and its corners sharpen into neat folds as the sheet is pressed flat. A few bright glints run down each edge before the box is set on its shelf."
+        },
+        {
+          "id": "static-spark-foil-glove",
+          "title": "Static Spark Foil Glove",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["sdf", "lighting", "particles"],
+          "controls": ["spark-count", "spark-reach", "glove-charge"],
+          "cue": "A static charge jumps from a gloved hand to the edge of a foil sheet, leaving a thin blue spark. The spark flickers along the crinkled edge, then vanishes and leaves a faint ring of silver dust behind."
+        },
+        {
+          "id": "vacuum-hose-foil-dust-pull",
+          "title": "Vacuum Hose Foil Dust Pull",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "distortion"],
+          "controls": ["pull-strength", "hose-ripple", "dust-density"],
+          "cue": "A small vacuum hose draws grey specks off a foil sheet and bends the sheet inward at its mouth. The specks stream along the hose in a thin ribbon, and the foil slowly flattens as they are drawn away."
+        },
+        {
+          "id": "patch-kit-foil-tape-mend",
+          "title": "Patch Kit Foil Tape Mend",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["decals", "animation", "geometry"],
+          "controls": ["tape-length", "mend-speed", "patch-size"],
+          "cue": "A torn corner of a foil sheet is covered with a square patch and pressed down with a flat tool. The patch smooths outward from its centre, and the tear line fades under a bright silver seam."
+        },
+        {
+          "id": "airlock-wall-label-fade",
+          "title": "Airlock Wall Label Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["typography", "lighting", "depth"],
+          "controls": ["label-fade", "label-glow", "wear-amount"],
+          "cue": "A printed label on the airlock wall lists a row of checks, and the ink has faded at the edges from years of handling. A thin light passes over the label and makes the worn lettering flicker in and out."
+        },
+        {
+          "id": "suit-rack-foil-hang",
+          "title": "Suit Rack Foil Hang",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["meshes", "motion", "shadows"],
+          "controls": ["sway-amount", "rack-spacing", "hang-length"],
+          "cue": "A row of suits hangs on a rack with foil sheets folded over each hook. The sheets sway very slightly as the air circulates, and their shadows slide across the wall in a slow pattern."
+        },
+        {
+          "id": "brush-scrape-foil-maintenance",
+          "title": "Brush Scrape Foil Maintenance",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["particles", "trails", "depth"],
+          "controls": ["brush-speed", "scrape-count", "dust-trail"],
+          "cue": "A stiff brush scrapes across a dusty foil sheet and leaves a clean streak behind it. Loose specks lift off into the air along the stroke and fall back in a pale trail."
+        }
+      ]
+    },
+    {
+      "id": "corridor-rustle-lines",
+      "title": "Corridor Rustle Lines",
+      "summary": "Foil sheets carried or dragged down corridors, leaving rustling traces, soft wind lines and the slow passing of crew.",
+      "ideas": [
+        {
+          "id": "corridor-rustle-wind-line",
+          "title": "Corridor Rustle Wind Line",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["trails", "distortion", "audio"],
+          "controls": ["line-length", "wind-speed", "rustle-gain"],
+          "cue": "A gust of air rushes down a long corridor and drags a loose foil sheet along the wall. Thin rustle lines trail behind the sheet and bend around each doorway as the sound dies away."
+        },
+        {
+          "id": "carried-sheet-hall-streak",
+          "title": "Carried Sheet Hall Streak",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["ribbons", "motion", "lighting"],
+          "controls": ["streak-width", "carry-pace", "hall-glow"],
+          "cue": "A crew member carries a folded foil sheet down a narrow hall, and its edge leaves a faint silver streak on the wall. The streak fades behind them as they walk, lighting each panel for a moment before it dims."
+        },
+        {
+          "id": "hatch-draft-foil-flutter",
+          "title": "Hatch Draft Foil Flutter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fields", "motion", "noise"],
+          "controls": ["draft-speed", "flutter-rate", "edge-wobble"],
+          "cue": "A draft from an open hatch lifts the corner of a foil sheet and makes it flutter in quick, nervous beats. Each beat sends a rustle of light down the sheet's edge until the draft drops and the sheet falls quiet."
+        },
+        {
+          "id": "ceiling-vent-foil-ribbon",
+          "title": "Ceiling Vent Foil Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["ribbons", "fields", "color"],
+          "controls": ["ribbon-count", "ribbon-width", "vent-pull"],
+          "cue": "Foil ribbons hang from a ceiling vent and rise slowly in the warm air from below. Each ribbon sways in turn and catches a glint of light before it drifts back down toward the floor."
+        },
+        {
+          "id": "footstep-rustle-line-trail",
+          "title": "Footstep Rustle Line Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "trails", "geometry"],
+          "controls": ["step-gain", "line-decay", "trail-count"],
+          "cue": "Each footstep along a corridor sends a short rustle line across the floor where a foil sheet lies. The lines fan out from the step, bend around the rail and fade before the next crew member passes."
+        },
+        {
+          "id": "corridor-foil-sheet-slide",
+          "title": "Corridor Foil Sheet Slide",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "shadows", "motion"],
+          "controls": ["slide-length", "friction-drag", "sheet-thickness"],
+          "cue": "A foil sheet slides slowly across a smooth corridor floor after a careless push. It catches the light as it moves, and its shadow stretches along the wall before the sheet comes to rest against a bulkhead."
+        },
+        {
+          "id": "linen-cart-foil-trail",
+          "title": "Linen Cart Foil Trail",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["meshes", "trails", "shadows"],
+          "controls": ["cart-speed", "cart-load", "line-fade"],
+          "cue": "A supply cart rolls down the corridor with folded foil packs stacked high. Its wheels leave a faint trail of rustle lines on the floor that fades slowly as the cart moves on toward the next hatch."
+        },
+        {
+          "id": "corridor-curtain-foil-part",
+          "title": "Corridor Curtain Foil Part",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "distortion", "lighting"],
+          "controls": ["curtain-gap", "part-speed", "light-edge"],
+          "cue": "A hanging curtain of foil strips parts as a crew member walks through, and each strip rustles back into place behind them. Light slips through the gap in a thin bright wedge that closes as the last strip settles."
+        }
+      ]
+    },
+    {
+      "id": "power-dim-cycle",
+      "title": "Power Dim Cycle",
+      "summary": "Night lighting schedules and low-power periods, where foil sheets catch the dimmed lamps and shift the mood of each room.",
+      "ideas": [
+        {
+          "id": "night-cycle-lamp-fade",
+          "title": "Night Cycle Lamp Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "post"],
+          "controls": ["fade-length", "night-tint", "lamp-count"],
+          "cue": "At the start of the night cycle the cabin lamps fade from white to a deep blue over a slow count. Foil sheets hung on the walls keep a faint silver edge as the light slips away."
+        },
+        {
+          "id": "low-power-foil-brownout",
+          "title": "Low Power Foil Brownout",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "noise", "shadows"],
+          "controls": ["flicker-count", "brownout-depth", "recover-speed"],
+          "cue": "A brief power dip makes the cabin lights stutter and dim, and the foil sheets lose their sheen one by one. When power returns, a wave of light climbs back across each sheet from the nearest lamp."
+        },
+        {
+          "id": "dim-lamp-foil-glow-patch",
+          "title": "Dim Lamp Foil Glow Patch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "masking"],
+          "controls": ["patch-size", "glow-pulse", "mask-soft"],
+          "cue": "A single emergency lamp on a wall throws a soft, pulsing glow onto a foil sheet tacked beneath it. The glow appears as a rounded patch that breathes slowly and never quite reaches the edges."
+        },
+        {
+          "id": "power-meter-foil-needle",
+          "title": "Power Meter Foil Needle",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["data", "animation", "color"],
+          "controls": ["needle-speed", "zone-width", "warn-tint"],
+          "cue": "A small power meter on the wall shows a needle that sweeps slowly toward its lower range. Each change in the needle sends a faint silver tint over the nearby foil sheet, which shifts colour as the reading falls."
+        },
+        {
+          "id": "crew-sleep-dim-timer",
+          "title": "Crew Sleep Dim Timer",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["lighting", "depth", "motion"],
+          "controls": ["timer-length", "dim-curve", "sleep-glow"],
+          "cue": "As the sleep timer counts down, the lamp above a bunk dims to a dull red and the foil blanket on the bunk loses its sheen. The room slips into darkness one step at a time, and the blanket's crinkles are the last thing to fade."
+        },
+        {
+          "id": "emergency-strip-light-chase",
+          "title": "Emergency Strip Light Chase",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["animation", "lighting", "trails"],
+          "controls": ["chase-speed", "strip-count", "chase-length"],
+          "cue": "A row of low emergency strip lights runs along the floor and chases a bright dot down the corridor. The dot leaves a short trail across the foil-wrapped handrail before it reaches the far end and starts again."
+        },
+        {
+          "id": "fan-noise-foil-flicker",
+          "title": "Fan Noise Foil Flicker",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["noise", "lighting", "audio"],
+          "controls": ["fan-speed", "flicker-depth", "hum-gain"],
+          "cue": "A cooling fan spins up in the wall and sets off a soft flicker across a foil sheet pinned above the vent. The flicker keeps time with the fan's hum and slowly eases once the fan settles to its low speed."
+        },
+        {
+          "id": "dusk-hour-foil-blanket-fade",
+          "title": "Dusk Hour Foil Blanket Fade",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "lighting", "time"],
+          "controls": ["dusk-length", "blanket-tint", "fade-curve"],
+          "cue": "At dusk the cabin shifts slowly from gold to violet, and the silver blankets across the bunks take on each new colour in turn. The shift lasts a long, quiet stretch before the room settles into full night."
+        }
+      ]
+    }
+  ]
+}

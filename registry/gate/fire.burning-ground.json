@@ -1,0 +1,55 @@
+{
+  "id": "fire.burning-ground",
+  "gate": 2,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/fire/burning-ground.ts": "aa718cadd1e6474debd5cbe88ba6de87ca16710fb22006bfaaef52f064603edd",
+    "shapes/burning-ground.ts": "806bbf2aba39eb57712316f4fb285a55247f57bea78778b76de5028da799e81a"
+  },
+  "warned": [],
+  "numbers": {
+    "particles": 46,
+    "particlesAtMax": 125,
+    "ribbonVertices": 0,
+    "drawCalls": 2,
+    "reachMax": 3.97,
+    "layers": 10,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "whoosh",
+      "rain",
+      "pop"
+    ],
+    "parts": [
+      "embers",
+      "flames",
+      "ground",
+      "light",
+      "smoke"
+    ],
+    "variants": [
+      "napalm",
+      "wildfire",
+      "smoulder",
+      "hellfire",
+      "campfire"
+    ],
+    "variantReach": {
+      "napalm": 3.102,
+      "wildfire": 3.474,
+      "smoulder": 2.296,
+      "hellfire": 2.296,
+      "campfire": 1.366
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.634
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAABhCHhAAAAAmcYaLPQgAADCnn7Z2KQAAQrSkoax9AABMtJK1iFYAABBbdGk4EAAAAAAUCAAAAAAAAAAAAAAAAAAXQhoQAAAAJXiFjkIIAAAlkJaodCcAADuhjJScbAAASrKSn3dEAAAVVXNfLAgAAAAAFAgAAAAAAAAAAAAAAAAAGEQaDgAAACd5iZ9NCAAAKKCOuIEwAAA3uKyftXwAAEicoLKLVAAAEE93bj4IAAAAABIIAAAAAAAAAAAAAAAAABhDHQsAAAAmcYWAOwgAACeanbF+KAAAP5yLnKBzAABKp4Kve00AABBZdXE4CAAAAAAUCwAAAAAAAAAAAAAAAAAYQiIYAAAAJXSLpEoIAAAqmKC3cycAAECgsKijeQAATLqmpIVNAAAUW3VhMQsAAAAAFAgAAAAAAAAAAAAAAAAAF0MXCwAAACd6goU/CAAAJqSGq3krAAA4pJGOpnsAAEiji6GDSwAAEk90ZDQIAAAAABIIAAAAAAAAAAAAAAAAABhEHQgAAAAndIWcTQgAACaUjLGHJwAAOpyfpaN2AABInpa2eEsAABBTdntAAAAAAAASCwAAAAAAAAAAAAAAAAAOKA4AAAAAHENNOyAAAAAOVEJPOhgAAB47MEJJPAAAJ0s3Rj0lAAAINEIwCwAAAAAACwAAAAAAAAAAAAAAAAAAAAcGBQAAAAUKEBgJAAAACyIQLhEGAAAJKCIxKhIAAAYUGSIVCwAAAwgPDgoEAAAAAAQDAAAAAAAAAAAAAAAAAAAGBgYAAAAEDA8aDQAAABUaHiYXCAAACyYgIikSAAAGFBcaDQYAAAQKDgsGAAAAAAADAAAAAAAAAAAAAAAAAAAACAYEAAAABQwZGg4AAAAJFiMpERcAAAgoNCQjDAAABA0WHA8HAAADBg8QCwMAAAAAAAAAAAAAAAAAAAAAAAAAAAYGAwAAAAMIEBADAAAAEBwiIhQFAAARJRYmJxIAAAUUDBARCAAAAwgNDQcEAAAAAAQDAAAAAAAAAAAAAAAAAAAHBgMAAAAEDBAPBwAAABAaGiMTBgAACCAuKisZAAAHDg8YFQ4AAAQJDQsKBAAAAAADAAAAAAAAAAAAAAAAAAADBwMAAAAACgsNFA0AAAAJIxQ2FQwAABEmLCUrGAAABRMUHRgMAAAEBw8OCgMAAAAAAwAAAAAAAAAAAAAAAAAAAAgFBAAAAAQKERsWAwAAGCQTIREEAAAKIyg0IBgAAAcPGRcSCAAAAwgPDgkAAAAAAAMDAAAAAAAAAAAAAAAAAAcQBgMAAAAZGh0XDgMAAAclGiIbDgAADRsVGi4gAAAQIRUbIBIAAAQUGhMFAAAAAAAGAwAAAA=="
+}

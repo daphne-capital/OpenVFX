@@ -1,0 +1,15 @@
+{
+  "id": "ambient.embers",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/embers.ts": "e98b4e3216782a03c109cc1a39a293a1cfcdc7b4e758f61e2e686fb73b741bf0",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "c03fc37cede1ac8e2c4c2c93ff4c298b4a855f17958315d4ac497a610ba3357b",
+  "at": "2026-12-14T06:17:25.232Z",
+  "history": []
+}

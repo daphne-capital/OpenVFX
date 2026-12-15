@@ -1,0 +1,703 @@
+{
+  "id": "jacquard-punch-card-loom",
+  "title": "Jacquard Punch Card Loom",
+  "summary": "Punched card chains, rising hooks that lift the warp, and the patterned weave that slowly appears in the cloth, shown through looms, workshops, dye yards and the weather of a weaving room.",
+  "families": [
+    {
+      "id": "card-chain-feeding",
+      "title": "Card Chain Feeding",
+      "summary": "Stiff punched cards are laced end to end into a long chain that advances one card at a time over a drum.",
+      "ideas": [
+        {
+          "id": "jacquard-card-chain-tie",
+          "title": "Jacquard Card Chain Tie",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "geometry", "texture"],
+          "controls": ["card-pitch", "chain-speed", "tie-knot-size"],
+          "cue": "Rectangular cards laced together with short cord loops travel across the frame in a slow ribbon. Each card passes beneath a small glow as it advances, and the loop at each joint pulls taut before the next card follows."
+        },
+        {
+          "id": "punch-card-hole-confetti",
+          "title": "Punch Card Hole Confetti",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "motion"],
+          "controls": ["hole-count", "drop-rate", "tumble-spin"],
+          "cue": "Small round holes drop out of a stiff card and drift like paper confetti onto a wooden floor. Each hole tumbles slowly and catches the light before settling into a loose scatter."
+        },
+        {
+          "id": "card-cylinder-roll-shadows",
+          "title": "Card Cylinder Roll Shadows",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "shadows", "lighting"],
+          "controls": ["roll-speed", "shadow-depth", "cylinder-radius"],
+          "cue": "A cardboard chain wraps around a brass cylinder and rolls over it with a soft clatter. Shadows of the punched holes slide across the curved surface as each card turns past the lamp."
+        },
+        {
+          "id": "card-feed-jam-bend",
+          "title": "Card Feed Jam Bend",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "animation"],
+          "controls": ["bend-amount", "jam-force", "card-stiffness"],
+          "cue": "A card snags on the feed rollers and bends sideways into a soft crease. Once the jam is cleared, the bent edge springs back with a small shiver and the chain moves on."
+        },
+        {
+          "id": "card-chain-splice-seam-glow",
+          "title": "Card Chain Splice Seam Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["compositing", "lighting", "geometry"],
+          "controls": ["splice-glow", "seam-width", "fade-time"],
+          "cue": "Two card chains are joined with a short strip of tape that glows faintly along the seam. The old chain fades out at the join while the new one slides in, and the glow dies away once the seam sets."
+        },
+        {
+          "id": "punch-card-paper-dust-ring",
+          "title": "Punch Card Paper Dust Ring",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-amount", "drift-speed", "ring-width"],
+          "cue": "Fine paper dust lifts from the edge of a card each time a hole is punched. The specks circle slowly above the feed table and settle back in a soft ring around the machine."
+        },
+        {
+          "id": "card-tower-sway-ribbon",
+          "title": "Card Tower Sway Ribbon",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "geometry", "motion"],
+          "controls": ["stack-height", "sway-amplitude", "draft-strength"],
+          "cue": "A tall stack of punched cards bends gently like a ribbon in a warm draft. Each card carries a faint pattern of holes that flickers across the sway as the stack tilts and then returns upright."
+        },
+        {
+          "id": "punch-card-lantern-chain",
+          "title": "Punch Card Lantern Chain",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "depth", "trails"],
+          "controls": ["lantern-gap", "chain-length", "glow-pulse"],
+          "cue": "A long chain of paper cards stretches across a dark valley, and each card holds a small lamp behind one of its holes. The lamps pulse in sequence as the chain winds along, then dim one by one."
+        }
+      ]
+    },
+    {
+      "id": "hooks-lifting-warp",
+      "title": "Hooks Lifting the Warp",
+      "summary": "Rows of hooks rise through the harness to lift chosen warp threads and open a shed for the weft.",
+      "ideas": [
+        {
+          "id": "jacquard-hook-rise-wave",
+          "title": "Jacquard Hook Rise Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "motion", "displacement"],
+          "controls": ["hook-count", "rise-height", "lift-rate"],
+          "cue": "A row of thin steel hooks rises one after another in a steady wave. Each hook that meets a punched hole catches its warp thread and lifts it up into the air."
+        },
+        {
+          "id": "warp-thread-lift-shed",
+          "title": "Warp Thread Lift Shed",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "depth", "shadows"],
+          "controls": ["shed-gap", "thread-tension", "lift-count"],
+          "cue": "Lifted warp threads separate from the rest and open a bright tunnel of space between two sheets of yarn. The shadow of each raised thread falls across the lower layer and stays put until the shed closes."
+        },
+        {
+          "id": "harness-cord-pull-glint",
+          "title": "Harness Cord Pull Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["motion", "fields", "geometry"],
+          "controls": ["cord-slack", "pull-strength", "return-speed"],
+          "cue": "Cords run from the hooks down to the warp and pull hard whenever a card calls for a lift. Each cord goes taut with a thin glint, then slackens and drops back as the card moves on."
+        },
+        {
+          "id": "jacquard-needle-bank-stir",
+          "title": "Jacquard Needle Bank Stir",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["particles", "motion", "shadows"],
+          "controls": ["needle-count", "bank-spacing", "stir-speed"],
+          "cue": "Rows of needles sit in a flat bank and push forward together, catching on the holes of the card in front of them. Those that slip through lift a single thread, and the rest slide back into their slots."
+        },
+        {
+          "id": "jacquard-hook-shadow-lattice",
+          "title": "Jacquard Hook Shadow Lattice",
+          "realm": "imagined",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["lattice-scale", "shadow-soften", "hook-glint"],
+          "cue": "A grid of hooks casts a soft lattice of shadows across a dim wall. As the hooks lift in turn, the bars of light rearrange themselves into new shapes."
+        },
+        {
+          "id": "jacquard-warp-thread-snap-recoil",
+          "title": "Jacquard Warp Thread Snap Recoil",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "animation", "displacement"],
+          "controls": ["snap-force", "recoil-length", "fray-count"],
+          "cue": "A taut warp thread gives way with a sharp sound and whips back toward the hook that held it. Its loose end curls and frays as it swings, then hangs slack beside its neighbours."
+        },
+        {
+          "id": "cold-morning-warp-dew-bead",
+          "title": "Cold Morning Warp Dew Bead",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["lighting", "refraction", "particles"],
+          "controls": ["bead-size", "dew-clarity", "lift-cool"],
+          "cue": "Cold morning dew on a lifted warp thread gathers into beads that slide along the yarn as it rises. Each bead catches a sliver of light, then rolls back down when the thread drops."
+        },
+        {
+          "id": "jacquard-hook-rest-row",
+          "title": "Jacquard Hook Rest Row",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["rest-glow", "row-fade", "idle-sway"],
+          "cue": "Idle hooks hang in a long row above the loom, dim and still. A faint highlight moves along the row as if a breeze had touched them, then the row falls back into shadow."
+        }
+      ]
+    },
+    {
+      "id": "weave-pattern-emerging",
+      "title": "Weave Pattern Emerging",
+      "summary": "Cloth grows its motif one row at a time as the weft passes through the lifted warp.",
+      "ideas": [
+        {
+          "id": "jacquard-motif-row-build",
+          "title": "Jacquard Motif Row Build",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["growth", "color", "procedural"],
+          "controls": ["row-speed", "motif-scale", "pick-count"],
+          "cue": "A pattern begins at the bottom edge of a fresh cloth. Each pass of the weft adds a new row of coloured threads, and the motif climbs upward until the whole design is visible."
+        },
+        {
+          "id": "brocade-flower-surfacing",
+          "title": "Brocade Flower Surfacing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking", "depth"],
+          "controls": ["surface-speed", "flower-count", "sheen-level"],
+          "cue": "A sheen of gold weft lies hidden under plain cloth until it rises through the gaps. Flower shapes surface one petal at a time and then sink back under the plain surface."
+        },
+        {
+          "id": "jacquard-grid-lock-weave",
+          "title": "Jacquard Grid Lock Weave",
+          "realm": "observed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "color", "animation"],
+          "controls": ["grid-cell", "lock-rate", "cross-hue"],
+          "cue": "Warp and weft lines cross in a fine grid, and each crossing flashes as one thread goes over while the next goes under. The flashes travel in diagonal waves across the cloth and never stop."
+        },
+        {
+          "id": "selvage-edge-weave-glow",
+          "title": "Selvage Edge Weave Glow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "depth"],
+          "controls": ["edge-width", "glow-life", "thread-thickness"],
+          "cue": "The tightly woven edge of a finished cloth catches light along its border as the weaver passes. The glow fades into the body of the cloth and settles into a soft sheen."
+        },
+        {
+          "id": "damask-figure-reveal",
+          "title": "Damask Figure Reveal",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["masking", "compositing", "color"],
+          "controls": ["reveal-width", "figure-size", "tone-shift"],
+          "cue": "A damask figure appears in a single sweep from left to right across a plain panel. Its tone shifts from pale to deep as the sweep crosses it, leaving the finished figure sharply defined."
+        },
+        {
+          "id": "ikat-dye-bleed-motif",
+          "title": "Ikat Dye Bleed Motif",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "distortion", "fields"],
+          "controls": ["dye-bleed", "blur-radius", "pattern-scale"],
+          "cue": "Dye spreads softly along the tied threads before weaving, blurring the edges of a motif. Once the cloth is woven, the blurred edges sharpen into a clear design."
+        },
+        {
+          "id": "punch-card-pixel-mosaic",
+          "title": "Punch Card Pixel Mosaic",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "color", "instancing"],
+          "controls": ["mosaic-cell", "tint-shift", "cell-gap"],
+          "cue": "A dense mosaic of small square cells fills a panel, and each cell stands for one weft crossing coloured by a punched hole. The mosaic slowly reshuffles its colours while keeping the same overall shape."
+        },
+        {
+          "id": "tapestry-hill-scene-forming",
+          "title": "Tapestry Hill Scene Forming",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["growth", "procedural", "depth"],
+          "controls": ["scene-depth", "layer-count", "form-speed"],
+          "cue": "A hillside and a river appear in a woven tapestry, one layer of weft at a time. Each layer builds the far hills first and the foreground last, until the whole landscape is set into the cloth."
+        }
+      ]
+    },
+    {
+      "id": "loom-machinery-motion",
+      "title": "Loom Machinery Motion",
+      "summary": "Shuttle, beater, treadle, bobbin and card drive move through each pick of the weaving cycle.",
+      "ideas": [
+        {
+          "id": "jacquard-shuttle-flight-arc",
+          "title": "Jacquard Shuttle Flight Arc",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["shuttle-speed", "arc-height", "trail-length"],
+          "cue": "A wooden shuttle flies across the open shed in a low arc, trailing a thin line of weft. It drops into the box at the far side and the line goes slack as the shuttle comes to rest."
+        },
+        {
+          "id": "reed-beater-beat-up-swing",
+          "title": "Reed Beater Beat-Up Swing",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["motion", "displacement", "animation"],
+          "controls": ["beat-force", "swing-arc", "row-density"],
+          "cue": "The beater swings forward and presses the newest weft row against the cloth edge. Each swing packs the threads closer together, and the reed shines briefly as it returns to rest."
+        },
+        {
+          "id": "weaver-treadle-foot-pulse",
+          "title": "Weaver Treadle Foot Pulse",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "animation", "time"],
+          "controls": ["treadle-rate", "pedal-travel", "cord-tension"],
+          "cue": "A weaver's foot presses a wooden treadle down and releases it in an even rhythm. Each press pulls cords that lift a set of harnesses, and the shed opens and closes with every beat."
+        },
+        {
+          "id": "jacquard-bobbin-winding-spin",
+          "title": "Jacquard Bobbin Winding Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "trails", "texture"],
+          "controls": ["spin-speed", "yarn-wind-rate", "bobbin-size"],
+          "cue": "A bobbin spins on a metal spindle and draws yarn from a loose skein in an even wind. The wound layers grow thicker and smoother as the spool rotates."
+        },
+        {
+          "id": "harness-frame-clatter-beat",
+          "title": "Harness Frame Clatter Beat",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["audio", "displacement", "motion"],
+          "controls": ["clatter-volume", "frame-bounce", "impact-rate"],
+          "cue": "Each time the harness frame drops, it knocks against the loom posts and sends a ripple through the wooden frame. The ripple fades quickly, and the next drop follows at the rhythm of the weave."
+        },
+        {
+          "id": "warp-beam-yarn-unwinding",
+          "title": "Warp Beam Yarn Unwinding",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["motion", "texture", "depth"],
+          "controls": ["beam-turn", "warp-slack", "sheet-width"],
+          "cue": "A large beam at the back of the loom slowly releases its warp, a long even sheet of yarn running toward the front. The sheet tightens and loosens as the beam turns in short steps."
+        },
+        {
+          "id": "shadow-loom-frame-shifting",
+          "title": "Shadow Loom Frame Shifting",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "geometry"],
+          "controls": ["frame-count", "sun-angle", "shadow-sway"],
+          "cue": "The shadow of a whole loom frame sweeps slowly across a bare floor as the light changes. Each bar of the frame casts a long stripe that stretches and shortens with the hours."
+        },
+        {
+          "id": "punch-card-chain-drive-gears",
+          "title": "Punch Card Chain Drive Gears",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "geometry", "motion"],
+          "controls": ["gear-teeth", "drive-speed", "chain-tension"],
+          "cue": "A set of gears turns a chain of punched cards past a reading point. Each gear tooth clicks into place, and the card links slide over the drum in a steady rhythm."
+        }
+      ]
+    },
+    {
+      "id": "coloured-weft-and-yarn",
+      "title": "Coloured Weft and Yarn",
+      "summary": "Dyed threads of many colours are picked, lined up and blended before they reach the warp.",
+      "ideas": [
+        {
+          "id": "indigo-weft-bath-ripple",
+          "title": "Indigo Weft Bath Ripple",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "color", "refraction"],
+          "controls": ["dip-depth", "indigo-tone", "ripple-speed"],
+          "cue": "A skein of weft yarn is lowered into a vat of indigo. Ripples spread across the dye surface, and the yarn comes out green at first, then darkens to a deep blue as the air touches it."
+        },
+        {
+          "id": "punch-card-colour-pick-order",
+          "title": "Punch Card Colour Pick Order",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "data", "procedural"],
+          "controls": ["colour-count", "pick-order", "hue-spread"],
+          "cue": "Thread colours are chosen one after another from a row of spools and laid across the warp. Each pick lights its spool in turn, and the chosen colours stack into a fixed pattern order."
+        },
+        {
+          "id": "gilt-weft-metallic-glint",
+          "title": "Gilt Weft Metallic Glint",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "texture"],
+          "controls": ["glint-count", "metal-sheen", "pass-speed"],
+          "cue": "A gold metallic thread catches the light as it passes under a lamp and flashes a bright point along its length. Its glints slide across the cloth as the weaver moves, then fade in the shade."
+        },
+        {
+          "id": "wool-fibre-carding-drift",
+          "title": "Wool Fibre Carding Drift",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "fields", "noise"],
+          "controls": ["fibre-length", "air-drift", "fluff-density"],
+          "cue": "Loose fibres of carded wool lift from a comb and float in a soft drift. The fibres catch the warm light and settle in layers over a wooden table."
+        },
+        {
+          "id": "madder-root-dye-steam",
+          "title": "Madder Root Dye Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "color", "particles"],
+          "controls": ["steam-rate", "hue-depth", "vat-bubble"],
+          "cue": "A dye pot of madder root simmers with a slow boil. Steam rises in pale red wisps and curls over the rim before dissipating into the air."
+        },
+        {
+          "id": "yarn-colour-blend-gradient",
+          "title": "Yarn Colour Blend Gradient",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "compositing", "fields"],
+          "controls": ["blend-width", "hue-mix", "transition-time"],
+          "cue": "Two dyed threads placed side by side slowly blend their colours at the join. The new colour fades in from both sides until the two threads read as one continuous tone."
+        },
+        {
+          "id": "silk-thread-spirit-ribbon",
+          "title": "Silk Thread Spirit Ribbon",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "lighting", "color"],
+          "controls": ["ribbon-length", "shimmer-rate", "hue-cycle"],
+          "cue": "A silk thread lifts from a spool and trails behind a dancer in a shimmering ribbon. Its colour cycles slowly through the spectrum, then settles back to the first shade."
+        },
+        {
+          "id": "mordant-bath-colour-shift",
+          "title": "Mordant Bath Colour Shift",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["color", "fluids", "time"],
+          "controls": ["shift-speed", "mordant-tone", "bath-depth"],
+          "cue": "A pale yarn dipped into a mordant bath turns from cream to a rich colour within seconds. The colour spreads from the dipped end toward the dry end until the whole skein has changed."
+        }
+      ]
+    },
+    {
+      "id": "weavers-at-the-frame",
+      "title": "Weavers at the Frame",
+      "summary": "The hands and tools of the weaver as they feed cards, test threads, sketch patterns and mend what tears.",
+      "ideas": [
+        {
+          "id": "weaver-hand-card-feed",
+          "title": "Weaver Hand Card Feed",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["hand-pace", "card-feed-rate", "finger-rest"],
+          "cue": "A weaver's hand slides a fresh punch card into the feeder with a practised flick. The card snaps into place, and the hand returns to the frame for the next pick."
+        },
+        {
+          "id": "warp-tension-thrum-check",
+          "title": "Warp Tension Thrum Check",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting", "texture"],
+          "controls": ["pluck-force", "return-speed", "glint-life"],
+          "cue": "A weaver plucks a taut warp thread with one finger to test its tension. The thread thrums and shivers, and a faint glint runs along it before the vibration dies away."
+        },
+        {
+          "id": "graph-paper-pattern-sketch",
+          "title": "Graph Paper Pattern Sketch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "trails", "animation"],
+          "controls": ["sketch-speed", "square-size", "graphite-dry"],
+          "cue": "A graph-paper grid is filled in square by square with pencil marks, one for each hole the card will carry. Each mark leaves a faint graphite trace that dries into a dark dot before the next square is filled."
+        },
+        {
+          "id": "weaver-glance-at-the-cloth",
+          "title": "Weaver Glance at the Cloth",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "camera"],
+          "controls": ["spot-width", "glance-speed", "motif-glow"],
+          "cue": "A weaver bends over the cloth and checks the pattern against the card in hand. A soft spotlight moves along the row as the eye follows each motif from left to right."
+        },
+        {
+          "id": "loom-room-afternoon-quiet",
+          "title": "Loom Room Afternoon Quiet",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "time"],
+          "controls": ["lamp-warmth", "dust-haze", "silence-length"],
+          "cue": "During a tea break the loom stands still while light from a high window falls across the frame. Dust hangs in the beam of light and slowly drifts as the afternoon passes."
+        },
+        {
+          "id": "card-library-shelf-glow",
+          "title": "Card Library Shelf Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["depth", "masking", "lighting"],
+          "controls": ["shelf-length", "card-tag-glow", "fetch-speed"],
+          "cue": "Rows of stored punch cards sit on a long shelf, each tagged with a different motif. A single card lights up when it is called, then dims as the next card is fetched."
+        },
+        {
+          "id": "card-repair-mend-stitch",
+          "title": "Card Repair Mend Stitch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["animation", "lighting", "texture"],
+          "controls": ["patch-size", "stitch-speed", "glow-fade"],
+          "cue": "A torn punch card is mended with a strip of tape and a needle of thread. The mended hole glows faintly before the patch settles flat against the card."
+        },
+        {
+          "id": "shuttle-carving-wood-shavings",
+          "title": "Shuttle Carving Wood Shavings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "motion", "depth"],
+          "controls": ["shaving-curl", "chip-count", "lathe-speed"],
+          "cue": "A craftsman carves a new wooden shuttle on a lathe, and curls of pale wood fall away from the blade. Each shaving lands on the bench in a soft pile."
+        }
+      ]
+    },
+    {
+      "id": "loom-room-weather",
+      "title": "Loom Room Weather",
+      "summary": "Light, damp, dust and draughts shape the loom and its cloth through the day.",
+      "ideas": [
+        {
+          "id": "humidity-warp-yarn-swell",
+          "title": "Humidity Warp Yarn Swell",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fields", "texture", "lighting"],
+          "controls": ["humidity-level", "swell-amount", "dry-rate"],
+          "cue": "On a damp morning the warp yarn draws water from the air and thickens slightly. The threads gain a soft sheen and grip each other more tightly until the afternoon dries them out."
+        },
+        {
+          "id": "sunbeam-through-loose-weft",
+          "title": "Sunbeam Through Loose Weft",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "scattering", "texture"],
+          "controls": ["beam-angle", "weave-gap", "glow-warmth"],
+          "cue": "A low sun shines through the open weave of a loose cloth and scatters into a soft glow on the far wall. The light breaks into tiny bright spots wherever the threads leave gaps."
+        },
+        {
+          "id": "loom-draught-thread-fluff",
+          "title": "Loom Draught Thread Fluff",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields", "noise"],
+          "controls": ["draught-strength", "fluff-count", "settle-time"],
+          "cue": "A draught from an open door sweeps across the loom and lifts loose fluff from the warp. The fluff swirls in a short ribbon and drops slowly onto the floorboards."
+        },
+        {
+          "id": "workshop-skylight-rain-streaks",
+          "title": "Workshop Skylight Rain Streaks",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "refraction", "depth"],
+          "controls": ["streak-speed", "rain-density", "bend-strength"],
+          "cue": "Rain runs down a glass skylight above the loom and bends the light into wavy shapes across the warp. The streaks slide slowly and lighten as the storm passes."
+        },
+        {
+          "id": "lamplit-cloth-warmth",
+          "title": "Lamplit Cloth Warmth",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "color", "shadows"],
+          "controls": ["lamp-flicker", "warm-tone", "shadow-length"],
+          "cue": "A small oil lamp sits beside the frame and warms the cloth with an amber glow. Its flame flickers, and the shadows of the threads stretch and shrink in time with it."
+        },
+        {
+          "id": "madder-dye-yard-morning-mist",
+          "title": "Madder Dye Yard Morning Mist",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["fluids", "fields", "depth"],
+          "controls": ["mist-density", "lift-speed", "yarn-reveal"],
+          "cue": "Mist rolls across a yard where hanging skeins dry in the open air. The mist thins as the sun rises, revealing rows of coloured yarn one line at a time."
+        },
+        {
+          "id": "frost-crawling-loom-frame",
+          "title": "Frost Crawling Loom Frame",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "lighting", "refraction"],
+          "controls": ["frost-spread", "crystal-size", "glint-rate"],
+          "cue": "Frost creeps along the wooden frame of a cold loom and forms fine white feathers. Each feather catches the light as it grows, then softens to dew when the room warms."
+        },
+        {
+          "id": "storm-wind-loom-threads",
+          "title": "Storm Wind Loom Threads",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "displacement", "ribbons"],
+          "controls": ["gust-force", "thread-count", "snap-back"],
+          "cue": "A storm wind rushes through an open shed, and the warp threads stretch out like harp strings in a sudden gale. Each thread bends and then snaps back into line when the gust passes."
+        }
+      ]
+    },
+    {
+      "id": "loom-drama-moments",
+      "title": "Loom Drama Moments",
+      "summary": "Tangles, breaks, flashes and reveals that mark the turning points of a weaving.",
+      "ideas": [
+        {
+          "id": "warp-tangle-knot-spread",
+          "title": "Warp Tangle Knot Spread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fields", "texture"],
+          "controls": ["knot-tightness", "tangle-spread", "pull-tension"],
+          "cue": "Warp threads that cross out of place tangle into a tight knot in the shed. The knot pulls on its neighbours, and a ripple of tugged threads spreads outward before the weaver stops the frame."
+        },
+        {
+          "id": "jacquard-shuttle-stuck-flash",
+          "title": "Jacquard Shuttle Stuck Flash",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "time", "animation"],
+          "controls": ["flash-strength", "freeze-time", "halt-shake"],
+          "cue": "A shuttle jams mid-flight and the whole loom freezes for a single frame. A brief white flash marks the halt, then the shuttle eases back and the loom resumes its beat."
+        },
+        {
+          "id": "card-hole-tear-burst",
+          "title": "Card Hole Tear Burst",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "particles", "motion"],
+          "controls": ["tear-length", "burst-count", "paper-thickness"],
+          "cue": "A punched card splits along a weak line of holes with a sharp crack. Small paper flakes fly outward in an arc, and the two halves drift apart and settle on the floor."
+        },
+        {
+          "id": "storm-warp-lightning-arc",
+          "title": "Storm Warp Lightning Arc",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "ribbons", "distortion"],
+          "controls": ["arc-branches", "glow-length", "fade-tail"],
+          "cue": "A bolt of lightning strikes a row of warp threads strung across a field. The threads glow along their length, then the arc jumps from thread to thread and fades into the dark."
+        },
+        {
+          "id": "brocade-pattern-final-reveal",
+          "title": "Brocade Pattern Final Reveal",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["color", "masking", "compositing"],
+          "controls": ["sweep-speed", "motif-count", "settle-sheen"],
+          "cue": "The last row of a long cloth is woven and the complete pattern appears in a single sweep of light. Every motif brightens at once, then the light settles to a steady sheen over the finished cloth."
+        },
+        {
+          "id": "misaligned-card-chain-glitch",
+          "title": "Misaligned Card Chain Glitch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "time", "noise"],
+          "controls": ["offset-amount", "glitch-rate", "recover-time"],
+          "cue": "A card in the chain slips out of line and the pattern shifts sideways for a few rows. Each row after it jumps slightly as the chain stutters, until the card is pulled back into place."
+        },
+        {
+          "id": "arachne-thread-web-loom",
+          "title": "Arachne Thread Web Loom",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["ribbons", "growth", "lighting"],
+          "controls": ["web-density", "thread-glow", "growth-rate"],
+          "cue": "A web of fine threads grows across a loom in a dim hall, and each thread glows as it is drawn tight. A thin silver light spreads through the whole web as it is finished."
+        },
+        {
+          "id": "finished-cloth-roll-up",
+          "title": "Finished Cloth Roll Up",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "depth", "texture"],
+          "controls": ["roll-diameter", "roll-speed", "fold-shadow"],
+          "cue": "The finished cloth is rolled off the loom onto a wooden beam. Its layers stack into a thick roll, and the last edge settles into place with a soft thump."
+        }
+      ]
+    }
+  ]
+}

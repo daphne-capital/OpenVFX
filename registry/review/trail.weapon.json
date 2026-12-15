@@ -1,0 +1,15 @@
+{
+  "id": "trail.weapon",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/weapon.ts": "8aa03246f4bc397c98e028ebcf651f24f6e47349da5f2177f958e03dcc6e60dd",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  },
+  "sheet": "d5f46240496fd51667d340239f17fade51dc060bf9f9fcd46e561902e6385310",
+  "at": "2026-12-14T14:01:26.761Z",
+  "history": []
+}

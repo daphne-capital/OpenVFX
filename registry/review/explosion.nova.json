@@ -1,0 +1,16 @@
+{
+  "id": "explosion.nova",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/explosion/nova.ts": "c9437a6a6c67fd83a1c992dd1c6fe6cf777e1e1b9b133007522a1f69e26a30ab",
+    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "shapes/nova.ts": "cb008eda127ef7d53ccec4c357c4740b90a18997cfcb557079a2ec3d48398c04"
+  },
+  "sheet": "190132805e045ced6c65563a20a8b2dc704c7e4b4475668fb038e65f63c487dd",
+  "at": "2026-12-14T07:33:08.908Z",
+  "history": []
+}

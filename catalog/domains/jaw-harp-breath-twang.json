@@ -1,0 +1,703 @@
+{
+  "id": "jaw-harp-breath-twang",
+  "title": "Jaw Harp Breath Twang",
+  "summary": "A small steel frame and its tongue-shaped lamella, with the player's breath shaping the mouth, the air around it and a quiet intimate glow.",
+  "families": [
+    {
+      "id": "lamella-plucks",
+      "title": "Lamella Plucks",
+      "summary": "The thin steel lamella is the part a finger sets moving, and each pluck shows how far it bends and how it settles.",
+      "ideas": [
+        {
+          "id": "lamella-finger-flick-arc",
+          "title": "Lamella Finger Flick Arc",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["animation", "trails"],
+          "controls": ["flick-arc-width", "arc-fade-speed"],
+          "cue": "A fingertip hooks the free end of a steel lamella and releases it. A thin arc of pale light follows the tip out to its farthest swing, then trails back toward the rest line in shrinking steps."
+        },
+        {
+          "id": "lamella-overswing-echo-copies",
+          "title": "Lamella Overswing Echo Copies",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["motion", "trails", "lighting"],
+          "controls": ["overswing-count", "echo-tint"],
+          "cue": "After release the lamella overshoots its rest line twice, and each overshoot leaves a faint copy of its outline. The copies shift from warm copper to cool silver as they fade away."
+        },
+        {
+          "id": "lamella-held-bow-glow",
+          "title": "Lamella Held Bow Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["meshes", "lighting"],
+          "controls": ["tension-glow", "bend-depth"],
+          "cue": "A lamella held down at one end glows along its bent length like a drawn bow. The glow brightens toward the pinched spot and dims toward the free tip for as long as the hold stays in place."
+        },
+        {
+          "id": "lamella-pluck-air-ring-ripple",
+          "title": "Lamella Pluck Air Ring Ripple",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["distortion", "depth"],
+          "controls": ["ring-count", "ring-spacing"],
+          "cue": "Each pluck of the lamella throws a ring of bent air outward from its tip, and the air inside the ring wobbles like warm glass. The rings grow farther apart as they travel and stop when they reach the edge of the frame."
+        },
+        {
+          "id": "lamella-drag-spark-line",
+          "title": "Lamella Drag Spark Line",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "trails"],
+          "controls": ["spark-count", "trail-length"],
+          "cue": "A fingernail drags across the lamella and the contact throws a short line of white sparks. The sparks drop in a row, stretching into thin trails that fade before they land on the table."
+        },
+        {
+          "id": "lamella-resting-tip-shimmer",
+          "title": "Lamella Resting Tip Shimmer",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["noise", "lighting"],
+          "controls": ["hush-grain", "tip-glow"],
+          "cue": "The tip of a lamella that has come to rest gives off a faint grainy shimmer, like heat above a dark stone. The shimmer slowly thins until only a tiny pale dot remains at the end of the steel."
+        },
+        {
+          "id": "lamella-strum-wave-train",
+          "title": "Lamella Strum Wave Train",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "fields"],
+          "controls": ["wave-period", "wave-depth"],
+          "cue": "A lamella strummed in a slow repeat draws a travelling wave of lines down its length. Each wave runs from base to tip in a steady loop, and the lines sharpen at the crest and blur at the trough."
+        },
+        {
+          "id": "lamella-rust-fleck-shed",
+          "title": "Lamella Rust Fleck Shed",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "depth"],
+          "controls": ["fleck-count", "fleck-size"],
+          "cue": "A dried flake of rust on the lamella shakes loose when the steel is plucked hard. The flake spins off as a tiny speck, trailing a dust line that catches the light before it falls out of view."
+        }
+      ]
+    },
+    {
+      "id": "breath-flicker-cavity",
+      "title": "Breath Flicker Cavity",
+      "summary": "The mouth is a small chamber, and the shape of the breath inside it changes both the tone and the glow.",
+      "ideas": [
+        {
+          "id": "mouth-chamber-breath-flicker",
+          "title": "Mouth Chamber Breath Flicker",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["flicker-rate", "chamber-glow"],
+          "cue": "A soft light sits inside the mouth and flickers as the breath moves in and out. The flicker quickens on each inhale and slows on the exhale, so the glow seems to breathe with the player."
+        },
+        {
+          "id": "vowel-shape-breath-cloud",
+          "title": "Vowel Shape Breath Cloud",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["volumes", "scattering"],
+          "controls": ["vowel-width", "cloud-density"],
+          "cue": "A cloud of warm breath takes on the shape of an open vowel as it leaves the lips. The cloud widens into a rounded oval and tightens into a narrow slit as the mouth shape changes."
+        },
+        {
+          "id": "palate-dome-echo-glow",
+          "title": "Palate Dome Echo Glow",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["palate-glow", "echo-fade"],
+          "cue": "The roof of the mouth lights up in a dome of faint amber when a single note is struck. The dome dims in a few even steps as the echo dies inside the cavity."
+        },
+        {
+          "id": "cheek-swell-breath-puff",
+          "title": "Cheek Swell Breath Puff",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement"],
+          "controls": ["puff-size", "pressure-gain"],
+          "cue": "The cheeks swell slightly as the player pushes air through the frame, and the skin bulges in a soft wave. A small puff of breath leaves the lips and bends the nearby light."
+        },
+        {
+          "id": "tongue-pilot-breath-flame",
+          "title": "Tongue Pilot Breath Flame",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["animation", "lighting"],
+          "controls": ["pilot-size", "pilot-jitter"],
+          "cue": "A tiny blue pilot flame sits on the tongue and bends with each slow breath that passes over it. When the breath stops, the flame stands straight and sinks back into a low, steady blue."
+        },
+        {
+          "id": "nostril-breath-wisp-pair",
+          "title": "Nostril Breath Wisp Pair",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["trails", "motion"],
+          "controls": ["wisp-count", "wisp-curl"],
+          "cue": "Two thin grey wisps leave the nostrils with each breath and curl in opposite directions. They drift in a loop and join again at the chin before dispersing into the air."
+        },
+        {
+          "id": "lip-seal-breath-ring-close",
+          "title": "Lip Seal Breath Ring Close",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["masking", "compositing"],
+          "controls": ["seal-width", "ring-soften"],
+          "cue": "A soft ring of light closes around the lips as the player seals them against the frame. The ring tightens to a narrow line, then opens again when the breath is let go and the lips part."
+        },
+        {
+          "id": "deep-inhale-lens-bend",
+          "title": "Deep Inhale Lens Bend",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["hollow-depth", "flicker-speed"],
+          "cue": "The air inside a deep inhale bends the light behind the mouth like a shallow lens. The bend deepens as the lungs fill and relaxes in a steady ripple when the breath slowly leaves."
+        }
+      ]
+    },
+    {
+      "id": "air-ripple-rings",
+      "title": "Air Ripple Rings",
+      "summary": "A pluck pushes the air outward, and its ripples move through the room, the grass, the dust and the things nearby.",
+      "ideas": [
+        {
+          "id": "frame-air-halo-ripple",
+          "title": "Frame Air Halo Ripple",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["distortion", "lighting"],
+          "controls": ["halo-radius", "ripple-speed"],
+          "cue": "The air around a metal frame bends in a thin halo after it is struck once. The halo spreads outward and fades, leaving the light behind the frame slightly out of place."
+        },
+        {
+          "id": "room-dust-ripple-sheet",
+          "title": "Room Dust Ripple Sheet",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "particles"],
+          "controls": ["dust-density", "sheet-width"],
+          "cue": "A pluck sends a low ripple across a dusty room, and motes of dust fall into a thin sheet that lines the ripple. The sheet thins and settles back down as the ripple passes the far wall."
+        },
+        {
+          "id": "candle-flame-air-bend",
+          "title": "Candle Flame Air Bend",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["bend-strength", "flame-sway"],
+          "cue": "Each pluck pushes a faint wave of air across a nearby candle, and the flame bends away in a short arc. The flame springs back upright in two quick wobbles and holds steady again."
+        },
+        {
+          "id": "meadow-grass-ring-wave",
+          "title": "Meadow Grass Ring Wave",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["displacement", "motion"],
+          "controls": ["ring-radius", "grass-lean"],
+          "cue": "A ring of bent grass rolls outward from the player after a single pluck, with each blade bowing in turn. The ring grows wider than the field and fades out at the edge of the horizon."
+        },
+        {
+          "id": "pond-reflection-ring-break",
+          "title": "Pond Reflection Ring Break",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["reflection", "distortion"],
+          "controls": ["ripple-count", "reflect-sharpness"],
+          "cue": "A still pond beside the player wrinkles in rings each time the lamella sounds, and the reflected sky breaks into bands. The rings flatten and the reflection clears as the water calms."
+        },
+        {
+          "id": "hanging-cloth-air-sway",
+          "title": "Hanging Cloth Air Sway",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["displacement", "masking"],
+          "controls": ["sway-period", "curtain-stiffness"],
+          "cue": "A thin cloth hanging in the room sways in a slow wave whenever a note is held. The wave moves from the cloth's top edge downward and eases to stillness as the note fades."
+        },
+        {
+          "id": "lamp-smoke-ring-tighten",
+          "title": "Lamp Smoke Ring Tighten",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "trails"],
+          "controls": ["curl-tightness", "smoke-thickness"],
+          "cue": "A slow curl of lamp smoke tightens into a ring when a pluck passes through it. The ring stretches, thins and dissolves into the rest of the smoke in a few short turns."
+        },
+        {
+          "id": "glass-pane-air-glint",
+          "title": "Glass Pane Air Glint",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["refraction", "lighting"],
+          "controls": ["edge-shimmer", "glint-width"],
+          "cue": "A pluck makes the edge of a glass pane near the player shimmer for a moment. A thin glint runs along the edge and disappears as the ripple reaches the far corner of the frame."
+        }
+      ]
+    },
+    {
+      "id": "overtone-shapes",
+      "title": "Overtone Shapes",
+      "summary": "The shape of the mouth selects overtones, and each one is drawn as a simple geometric figure that appears and fades.",
+      "ideas": [
+        {
+          "id": "overtone-rung-ladder-spine",
+          "title": "Overtone Rung Ladder Spine",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "lighting"],
+          "controls": ["rung-count", "rung-glow"],
+          "cue": "A short vertical line of glowing rungs appears beside the lamella, one rung for each overtone that sounds. The rungs light up from the bottom in order and fade from the top as the note dies away."
+        },
+        {
+          "id": "overtone-petal-lobe-bloom",
+          "title": "Overtone Petal Lobe Bloom",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["geometry", "color"],
+          "controls": ["lobe-count", "bloom-spread"],
+          "cue": "Soft petals of light open around the mouth, each petal matching a single overtone. The petals rotate slowly in a loop, and their colors change as the vowel shape shifts."
+        },
+        {
+          "id": "overtone-triangle-vowel-sweep",
+          "title": "Overtone Triangle Vowel Sweep",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["geometry", "motion"],
+          "controls": ["sweep-speed", "triangle-size"],
+          "cue": "A pale triangle sweeps across the frame of the instrument as the vowel changes. Its three corners stretch and settle, and it holds still whenever the mouth is steady."
+        },
+        {
+          "id": "overtone-polygon-pluck-trace",
+          "title": "Overtone Polygon Pluck Trace",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "trails"],
+          "controls": ["side-count", "polygon-fade"],
+          "cue": "A small polygon of light sketches itself around the lamella during one hard pluck. Its corners appear one at a time and join up, then the lines fade from the edges inward."
+        },
+        {
+          "id": "overtone-ribbon-stack-hum",
+          "title": "Overtone Ribbon Stack Hum",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["ribbon-count", "ribbon-gap"],
+          "cue": "Thin ribbons of light stack above the frame, each one a different overtone of the same note. They sway together and separate slightly as the player changes vowel."
+        },
+        {
+          "id": "overtone-glitter-point-grid",
+          "title": "Overtone Glitter Point Grid",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["instancing", "color"],
+          "controls": ["grid-density", "glitter-size"],
+          "cue": "A small grid of glitter points hangs in the air over the frame, and different points glow when different overtones sound. The lit points spread across the grid and then drop back into the dark."
+        },
+        {
+          "id": "mouth-outline-overtone-wave",
+          "title": "Mouth Outline Overtone Wave",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["data", "geometry"],
+          "controls": ["line-frequency", "line-thickness"],
+          "cue": "A thin wavy line is drawn inside the mouth outline, bending up and down at the rate of the overtone. The line flattens when the note stops and resumes its wave on the next pluck."
+        },
+        {
+          "id": "overtone-tip-sparkle-order",
+          "title": "Overtone Tip Sparkle Order",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["particles", "time"],
+          "controls": ["sparkle-rate", "sparkle-life"],
+          "cue": "Each overtone gives off a few sparkles at the tips of the lamella. The sparkles come in a short pattern and vanish in order from the highest pitch to the lowest."
+        }
+      ]
+    },
+    {
+      "id": "frame-tarnish-glints",
+      "title": "Frame Tarnish Glints",
+      "summary": "The small metal frame catches light, tarnishes, and shows its wear over time.",
+      "ideas": [
+        {
+          "id": "frame-tarnish-bronze-bloom",
+          "title": "Frame Tarnish Bronze Bloom",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["tarnish-tint", "bloom-speed"],
+          "cue": "A dull bronze frame goes through a slow change as tarnish spreads from its joints. The tint darkens in a thin band and creeps across the metal until the frame is streaked with brown."
+        },
+        {
+          "id": "frame-cloth-swipe-stripe",
+          "title": "Frame Cloth Swipe Stripe",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["reflection", "motion"],
+          "controls": ["swipe-speed", "swipe-width"],
+          "cue": "A soft cloth swipes across the arm of a metal frame and leaves a clean bright stripe. The stripe fades behind the cloth, and the dull metal around it catches the light for a moment."
+        },
+        {
+          "id": "frame-hairline-crack-trace",
+          "title": "Frame Hairline Crack Trace",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["fracture", "lighting"],
+          "controls": ["crack-length", "crack-glow"],
+          "cue": "A hairline crack runs along the inner arm of the frame when it is plucked too hard. A thin line of pale light traces the crack and then dims to a fine dark seam."
+        },
+        {
+          "id": "frame-engraved-scroll-slide",
+          "title": "Frame Engraved Scroll Slide",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["depth", "lighting"],
+          "controls": ["engrave-depth", "scroll-speed"],
+          "cue": "Fine engraved curls on the frame's outer arm hold a faint light that slides slowly along the grooves. The light turns each curl into a bright thread and then moves on to the next."
+        },
+        {
+          "id": "frame-nickel-sheen-tilt",
+          "title": "Frame Nickel Sheen Tilt",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["reflection", "color"],
+          "controls": ["sheen-hue", "shift-rate"],
+          "cue": "A nickel-plated frame shows a sheen that moves as the player tilts it. The sheen slides from silver to a faint blue and back again, following the angle of the light."
+        },
+        {
+          "id": "frame-arm-flex-rebound",
+          "title": "Frame Arm Flex Rebound",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["flex-amount", "rebound-count"],
+          "cue": "The arm of a thin metal frame flexes inward when pressed and bends a shallow line of light along its length. When the pressure is released, the arm rebounds and the light runs back along the arm."
+        },
+        {
+          "id": "frame-dew-bead-cluster",
+          "title": "Frame Dew Bead Cluster",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "refraction"],
+          "controls": ["bead-count", "bead-size"],
+          "cue": "Tiny droplets of dew gather on a cold metal frame and sit like small glass beads along its arms. Each bead bends the light behind it, and the beads shrink and merge as the metal warms."
+        },
+        {
+          "id": "frame-patina-branch-growth",
+          "title": "Frame Patina Branch Growth",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["growth", "texture"],
+          "controls": ["growth-rate", "patina-spread"],
+          "cue": "A pale grey patina grows over the inside of the frame in a fine network of branching lines. The network spreads slowly from the base and stops when it reaches the tips of the arms."
+        }
+      ]
+    },
+    {
+      "id": "intimate-glow-pockets",
+      "title": "Intimate Glow Pockets",
+      "summary": "Close, small lights that stay near the player and make a private space around the instrument.",
+      "ideas": [
+        {
+          "id": "glow-pocket-under-chin",
+          "title": "Glow Pocket Under Chin",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "depth"],
+          "controls": ["pocket-radius", "glow-warmth"],
+          "cue": "A low, warm light pools under the chin of a player and lights the edge of the frame from below. The pool stays close to the face and softens into the dark as the player changes position."
+        },
+        {
+          "id": "glow-pocket-hand-cup-leak",
+          "title": "Glow Pocket Hand Cup Leak",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["lighting", "shadows"],
+          "controls": ["cup-gap", "hand-glow"],
+          "cue": "A cupped hand holds a small glow around the instrument, and light leaks between the fingers in thin lines. The lines widen when the hand opens and shrink again when it closes."
+        },
+        {
+          "id": "glow-pocket-breath-lantern-pulse",
+          "title": "Glow Pocket Breath Lantern Pulse",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "fields"],
+          "controls": ["lantern-size", "breath-sync"],
+          "cue": "A small lantern of light rises and falls around the player's head with each breath. Its edges sharpen on the inhale and soften on the exhale, so the lantern seems to pulse gently in place."
+        },
+        {
+          "id": "glow-pocket-table-candle-pool",
+          "title": "Glow Pocket Table Candle Pool",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["candle-height", "table-pool"],
+          "cue": "A candle set on a wooden table throws a warm pool across the instrument and the player's hands. The pool shrinks when the candle burns low and the shadows lengthen around the frame."
+        },
+        {
+          "id": "glow-pocket-window-sill-patch",
+          "title": "Glow Pocket Window Sill Patch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "lighting"],
+          "controls": ["sill-width", "light-fade"],
+          "cue": "Light from a window falls across a sill, and the instrument rests inside the bright patch. The patch slides away as the sun moves, leaving the frame in a dim gap of shade."
+        },
+        {
+          "id": "glow-pocket-moth-lamp-ring",
+          "title": "Glow Pocket Moth Lamp Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["sprites", "lighting"],
+          "controls": ["moth-count", "circle-tightness"],
+          "cue": "A few small moths circle the lamp near the player, and each one leaves a short streak of light. The moths drift in a loose ring that tightens and widens in a slow repeat."
+        },
+        {
+          "id": "glow-pocket-dim-edge-fold",
+          "title": "Glow Pocket Dim Edge Fold",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["compositing", "masking"],
+          "controls": ["dim-amount", "edge-soft"],
+          "cue": "The edges of the picture slowly darken around the player until only the instrument and the hands remain bright. When the player stops, the dark edges lift back to the full picture."
+        },
+        {
+          "id": "glow-pocket-amber-breath-tint",
+          "title": "Glow Pocket Amber Breath Tint",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["color", "lighting"],
+          "controls": ["tint-hue", "tint-depth"],
+          "cue": "A warm amber tint sits around the mouth of a player who is breathing slowly. The tint lightens and darkens with the breath, and it shifts cooler when the player holds still."
+        }
+      ]
+    },
+    {
+      "id": "player-hand-and-cloth",
+      "title": "Player Hand and Cloth",
+      "summary": "Fingers, sleeves and the cloth of a case move with the instrument and make small shapes of light.",
+      "ideas": [
+        {
+          "id": "thumb-stroke-frame-trail",
+          "title": "Thumb Stroke Frame Trail",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["trails", "motion"],
+          "controls": ["stroke-length", "trail-fade"],
+          "cue": "A thumb slides along the side of a steel frame and leaves a thin light trail where the skin passes over the metal. The trail fades in a few steps once the thumb lifts away."
+        },
+        {
+          "id": "sleeve-cloth-breeze-trail",
+          "title": "Sleeve Cloth Breeze Trail",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["fields", "displacement"],
+          "controls": ["sleeve-swing", "cloth-tint"],
+          "cue": "A loose sleeve sways as the player lifts the instrument, and the cloth gives off faint light along its folds. The folds fade in order from the cuff up to the elbow."
+        },
+        {
+          "id": "glove-finger-spark-edge",
+          "title": "Glove Finger Spark Edge",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["edge-spark", "finger-count"],
+          "cue": "The tip of each glove finger flashes in turn as the player reaches for the lamella. Each flash throws a tiny spark that drops off the fingertip and disappears on the table."
+        },
+        {
+          "id": "palm-shadow-cheek-frame",
+          "title": "Palm Shadow Cheek Frame",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting"],
+          "controls": ["palm-size", "shadow-soft"],
+          "cue": "The palm of a hand sits beside the cheek and casts a soft shadow across the frame. The shadow softens and sharpens as the palm moves a little closer to or farther from the face."
+        },
+        {
+          "id": "finger-snap-glint-spray",
+          "title": "Finger Snap Glint Spray",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["sprites", "lighting"],
+          "controls": ["spray-size", "snap-count"],
+          "cue": "A fingersnap near the instrument releases a small cluster of glints that trail off the fingers. The glints fall in a loose spray and vanish within a brief moment."
+        },
+        {
+          "id": "hand-tap-lamella-dot-grid",
+          "title": "Hand Tap Lamella Dot Grid",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["data", "geometry"],
+          "controls": ["beat-count", "grid-pulse"],
+          "cue": "A small grid of dots lights up on the back of the hand in time with the player's taps on the lamella. Each tap lights one dot and the grid fades back over a short beat."
+        },
+        {
+          "id": "scarf-collar-breath-wrap",
+          "title": "Scarf Collar Breath Wrap",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["collar-width", "wrap-glow"],
+          "cue": "A soft collar of light sits around the throat of a player who is wearing a high scarf. The glow wraps the cloth in a loose band that brightens on the exhale and dims on the inhale."
+        },
+        {
+          "id": "case-clasp-click-flash",
+          "title": "Case Clasp Click Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "animation"],
+          "controls": ["clasp-size", "flash-decay"],
+          "cue": "A small case opens with a click, and a short flash runs along the clasp before the lid swings wide. The flash fades in the hinge while the lid settles into place."
+        }
+      ]
+    },
+    {
+      "id": "quiet-room-ambience",
+      "title": "Quiet Room Ambience",
+      "summary": "A small private room in the evening, where one soft note from the instrument is one quiet presence among the furniture.",
+      "ideas": [
+        {
+          "id": "window-nook-dust-stillness",
+          "title": "Window Nook Dust Stillness",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["fields", "time"],
+          "controls": ["drift-rate", "nook-light"],
+          "cue": "Motes of dust hang in a window nook where a steel frame has been set down. They drift in a slow loop and brighten briefly each time the light changes, then settle back into the still air."
+        },
+        {
+          "id": "evening-room-quiet-sweep",
+          "title": "Evening Room Quiet Sweep",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "masking"],
+          "controls": ["sweep-width", "room-dim"],
+          "cue": "The room dims in a slow sweep from the far corner toward the instrument, leaving the lamp's ring of light around it. The sweep reverses once the instrument is set down."
+        },
+        {
+          "id": "attic-rafter-hum-glow",
+          "title": "Attic Rafter Hum Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["glow-spread", "hum-match"],
+          "cue": "A wooden rafter in an attic gives off a faint glow that matches the hum of a plucked lamella. The glow spreads along the beam and fades from the nearest end first."
+        },
+        {
+          "id": "shelf-bottle-echo-shine",
+          "title": "Shelf Bottle Echo Shine",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "reflection"],
+          "controls": ["echo-count", "bottle-shine"],
+          "cue": "Glass bottles on a shelf catch a faint shine each time the lamella sounds. Each shine is a short flash that bends through the glass and dies away on the wall."
+        },
+        {
+          "id": "dusk-window-breath-haze",
+          "title": "Dusk Window Breath Haze",
+          "realm": "inferred",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "post"],
+          "controls": ["window-tint", "haze-spread"],
+          "cue": "The window glass takes on a faint blue haze that rises when the player breathes out against it. The haze fades in steady stages as the evening grows darker."
+        },
+        {
+          "id": "stair-landing-echo-trail",
+          "title": "Stair Landing Echo Trail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "depth"],
+          "controls": ["trail-steps", "echo-gap"],
+          "cue": "A short echo trail runs down a narrow stairwell, one step at a time, after a single note. Each step lights and fades in turn until the trail reaches the landing and goes dark."
+        },
+        {
+          "id": "blanket-fold-soft-lift",
+          "title": "Blanket Fold Soft Lift",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["displacement", "shadows"],
+          "controls": ["fold-count", "lift-height"],
+          "cue": "A folded blanket near the player rises slightly in soft creases when a note is struck. The creases settle back into place as the shadows under the fabric deepen."
+        },
+        {
+          "id": "closing-breath-ember-fade",
+          "title": "Closing Breath Ember Fade",
+          "realm": "imagined",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "time"],
+          "controls": ["ember-count", "fade-curve"],
+          "cue": "A last small ember glows on the tip of the lamella after the final pluck and breathes slowly with the player's exhale. The ember dims in steps and the frame goes dark."
+        }
+      ]
+    }
+  ]
+}

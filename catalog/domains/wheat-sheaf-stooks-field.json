@@ -1,0 +1,703 @@
+{
+  "id": "wheat-sheaf-stooks-field",
+  "title": "Wheat Sheaf Stooks Field",
+  "summary": "A cut wheat field in gold light: sheaves leaned into stooks in rows, the stubble around them, the people who gather the loose ears, the binding, threshing and carting of the grain, the small creatures that move through the stubble, and the quiet of the evening after the work.",
+  "families": [
+    {
+      "id": "stook-rows",
+      "title": "Stook Rows in the Field",
+      "summary": "Wheat sheaves leaned in pairs and rows to dry, shown as they stand, sway in the wind and throw long shadows across the cut ground.",
+      "ideas": [
+        {
+          "id": "wheat-stook-row-at-sundown",
+          "title": "Wheat Stook Row at Sundown",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows", "geometry"],
+          "controls": ["stook-count", "shadow-length", "light-warmth"],
+          "cue": "A long row of wheat stooks stands on the stubble, each pair leaning together like a small tent. As the sun drops, their shadows stretch across the field and the cut gold of the straw warms toward amber."
+        },
+        {
+          "id": "leaning-tent-stook-pair",
+          "title": "Leaning Tent Stook Pair",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "shadows"],
+          "controls": ["lean-angle", "sheaf-count"],
+          "cue": "Two sheaves of wheat are propped against each other at the top, forming a peaked tent over a dry hollow. Loose ears at the crown tremble as a breeze passes, and a few grains slide down the sides to the stubble below."
+        },
+        {
+          "id": "dew-beads-on-stook-tops",
+          "title": "Dew Beads on Stook Tops",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "particles"],
+          "controls": ["dew-amount", "morning-glow", "drip-rate"],
+          "cue": "Morning dew sits on the twisted tops of a line of stooks and catches the low light in tiny beads. As the sun climbs, the beads dim one by one and rise as thin vapour, leaving the straw pale and dry."
+        },
+        {
+          "id": "stook-row-after-a-shower",
+          "title": "Stook Row After a Shower",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "meshes"],
+          "controls": ["rain-rate", "runoff-speed", "steam-amount"],
+          "cue": "A short shower patters on a row of stooks, and water runs down the sheaves into the stubble. When the rain stops, the wet sheaves steam gently as the sun comes back over the hedge."
+        },
+        {
+          "id": "stook-shadow-comb-sweep",
+          "title": "Stook Shadow Comb Sweep",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["sweep-period", "stook-gap", "shadow-softness"],
+          "cue": "The shadows of a stook row slide slowly across the field in a steady comb pattern. The sweep then loops back to its start while the gaps between stooks flicker with passing light."
+        },
+        {
+          "id": "gust-through-stook-gaps",
+          "title": "Gust Through Stook Gaps",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "trails"],
+          "controls": ["gust-strength", "chaff-count", "trail-length"],
+          "cue": "A gust moves through the gaps between stooks and lifts a scatter of chaff and loose straw. The flecks ride the air over the stubble and settle into the furrows behind the row."
+        },
+        {
+          "id": "golden-wipe-over-stook-rows",
+          "title": "Golden Wipe Over Stook Rows",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["wipe-speed", "band-width", "gold-depth"],
+          "cue": "A band of warm gold wipes across the screen from left to right and reveals the stook rows one after another. When the wipe reaches the last sheaf, the whole picture settles into a steady full-screen gold."
+        },
+        {
+          "id": "lone-stook-on-the-ridge",
+          "title": "Lone Stook on the Ridge",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting", "depth"],
+          "controls": ["glow-spread", "ridge-slope", "depth-fade"],
+          "cue": "A single stook stands on the top of a ridge and gives off a faint glow, as if the grain inside still holds the day's warmth. The glow spreads a little down the slope and then fades into the grey of dusk."
+        }
+      ]
+    },
+    {
+      "id": "stubble-ground-at-dusk",
+      "title": "Stubble Ground at Dusk",
+      "summary": "The cut ground between the rows: bristling stubble, furrows, frost and heat, and the slow turn of light over bare earth.",
+      "ideas": [
+        {
+          "id": "stubble-glint-at-dusk",
+          "title": "Stubble Glint at Dusk",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "noise"],
+          "controls": ["glint-count", "dusk-speed", "stubble-density"],
+          "cue": "Thousands of cut stalk ends in a stubble field catch the last low light and glint in scattered points. As dusk comes on, the glints thin out row by row until only the nearest stalks keep their shine."
+        },
+        {
+          "id": "furrow-water-mirror-strips",
+          "title": "Furrow Water Mirror Strips",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["reflection", "fluids"],
+          "controls": ["puddle-count", "sky-tint", "ripple-speed"],
+          "cue": "Shallow water fills the furrows of a cut field and holds the pale sky in long thin strips. When the wind drops, the strips flatten into mirror lines until a bird lands and breaks them apart."
+        },
+        {
+          "id": "frost-crown-on-stubble",
+          "title": "Frost Crown on Stubble",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["frost-cover", "sunrise-speed", "crystal-size"],
+          "cue": "White frost lies on the cut stalks of a stubble field before dawn, each stalk tipped with a tiny crystal. As the sun rises over the hedge, the frost draws back from the stalks and melts into dark wet ground."
+        },
+        {
+          "id": "rake-marks-in-the-stubble-soil",
+          "title": "Rake Marks in the Stubble Soil",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "shadows"],
+          "controls": ["furrow-depth", "rake-speed", "mark-count"],
+          "cue": "A wooden rake drags across the bare soil and leaves a set of parallel furrows with small raised ridges. The shadow of each tine lies in its mark until the sun shifts and the furrows seem to lengthen across the field."
+        },
+        {
+          "id": "stubble-heat-shimmer-waves",
+          "title": "Stubble Heat Shimmer Waves",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-strength", "heat-height", "wave-period"],
+          "cue": "Warm air rises off the bare stubble in the afternoon and bends the view of the far hedge. The shimmer climbs in slow waves, then thins out as the air cools toward evening."
+        },
+        {
+          "id": "clod-crumble-in-the-furrow",
+          "title": "Clod Crumble in the Furrow",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fracture"],
+          "controls": ["clod-size", "dust-puff", "roll-distance"],
+          "cue": "A clod of dry earth in a furrow crumbles when a boot presses on it and throws up a small puff of fine dust. The pieces roll down into the stubble and come to rest among the cut straw ends."
+        },
+        {
+          "id": "long-dusk-fade-over-bare-earth",
+          "title": "Long Dusk Fade Over Bare Earth",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "compositing"],
+          "controls": ["fade-length", "tint-depth", "grey-lift"],
+          "cue": "The whole frame slowly shifts from warm gold to a cool blue-grey as the field falls into dusk. A soft grey lift then holds the bare earth in view until the last colour leaves the sky."
+        },
+        {
+          "id": "stubble-path-of-lit-stalks",
+          "title": "Stubble Path of Lit Stalks",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["lighting", "growth"],
+          "controls": ["lit-count", "glow-warmth", "cycle-length"],
+          "cue": "Cut stalks along a field path light up one by one with a soft amber glow as evening comes. When every stalk is lit, the glow dims back down to dark stubble and the cycle begins again."
+        }
+      ]
+    },
+    {
+      "id": "gleaners-in-the-stubble",
+      "title": "Gleaners in the Stubble",
+      "summary": "People walking the cut field to gather the ears left behind, shown as the figures, baskets and small heaps that grow as they work.",
+      "ideas": [
+        {
+          "id": "gleaner-basket-filling-with-ears",
+          "title": "Gleaner Basket Filling with Ears",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "animation"],
+          "controls": ["ear-count", "basket-fill", "drop-height"],
+          "cue": "A gleaner bends to the stubble and drops a loose ear into a woven basket with a small soft tap. Over the afternoon the basket fills with pale ears until it sits heavy on the hip."
+        },
+        {
+          "id": "gleaner-apron-loose-grain-pocket",
+          "title": "Gleaner Apron Loose Grain Pocket",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "depth"],
+          "controls": ["grain-count", "apron-sway", "pocket-depth"],
+          "cue": "A gleaner's apron pulls up at the front and gathers a pocket of loose grain as the worker stoops. When the worker stands, the grain slides down into the cloth and settles with a faint rustle."
+        },
+        {
+          "id": "gleaner-line-across-the-stubble",
+          "title": "Gleaner Line Across the Stubble",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["motion", "depth"],
+          "controls": ["line-spacing", "stride-speed", "figure-count"],
+          "cue": "A line of gleaners moves slowly across a wide stubble field, each figure bending and rising in turn. The line reaches the far hedge and turns back, so the figures repeat their steps from the opposite side."
+        },
+        {
+          "id": "ear-sparkle-pickup-trace",
+          "title": "Ear Sparkle Pickup Trace",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["trails", "lighting"],
+          "controls": ["sparkle-rate", "trace-life", "pick-radius"],
+          "cue": "A small sparkle appears on each ear as a gleaner's hand reaches for it near the ground. A thin trace follows the hand to the basket, then fades out as the ear disappears into the weave."
+        },
+        {
+          "id": "gleaner-shadow-across-furrow-lines",
+          "title": "Gleaner Shadow Across Furrow Lines",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shadow-length", "step-rate", "furrow-count"],
+          "cue": "The long shadow of a gleaner stretches across the furrow lines and bends over the ridges. With each step the shadow shortens and lengthens again, and it stays with the figure as the worker moves through the field."
+        },
+        {
+          "id": "gleaner-sack-sway-on-a-shoulder",
+          "title": "Gleaner Sack Sway on a Shoulder",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "ribbons"],
+          "controls": ["sack-weight", "sway-period", "cloth-stiffness"],
+          "cue": "A cloth sack hangs from a gleaner's shoulder and swings with each step across the stubble. The sway slows as the sack fills, and the cloth folds along the shoulder in soft ridges."
+        },
+        {
+          "id": "gleaner-rest-at-the-hedge-line",
+          "title": "Gleaner Rest at the Hedge Line",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["depth", "lighting"],
+          "controls": ["rest-length", "hedge-shade", "light-fade"],
+          "cue": "A gleaner sets the basket down in the shade of the hedge and sits back for a moment. The light over the stubble behind is slowly drawn out across the field as the shade lengthens over the figure."
+        },
+        {
+          "id": "gleaned-heap-growing-at-the-headland",
+          "title": "Gleaned Heap Growing at the Headland",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "geometry"],
+          "controls": ["heap-height", "grain-rate", "heap-spread"],
+          "cue": "A small heap of gleaned ears grows at the headland where the baskets are emptied. Each basket adds a fresh layer until the heap rises into a rounded mound that holds its shape."
+        }
+      ]
+    },
+    {
+      "id": "sheaf-binding-work",
+      "title": "Sheaf Binding Work",
+      "summary": "The hands and tools that gather cut straw into bound sheaves: the swing of the cradle scythe, the twist of the twine and the band around each sheaf.",
+      "ideas": [
+        {
+          "id": "cradle-scythe-swing-arc",
+          "title": "Cradle Scythe Swing Arc",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["swing-speed", "arc-width", "cut-spray"],
+          "cue": "A cradle scythe swings in a wide half-circle and lays a row of cut wheat stalks against its wooden fingers. The arc sweeps out and comes back in a steady rhythm, and each stroke leaves a small spray of loose straw."
+        },
+        {
+          "id": "twine-knot-on-a-sheaf-band",
+          "title": "Twine Knot on a Sheaf Band",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "animation"],
+          "controls": ["knot-tightness", "twine-length", "loop-count"],
+          "cue": "A length of twine winds twice around a bundle of wheat and is pulled tight into a flat knot. The loose ends curl a little and then lie still against the straw."
+        },
+        {
+          "id": "sheaf-band-wrap-spiral",
+          "title": "Sheaf Band Wrap Spiral",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["meshes", "depth"],
+          "controls": ["wrap-turns", "band-width", "tension"],
+          "cue": "A straw band spirals around a sheaf from the bottom upward, with each turn sitting tight against the last. When the band reaches the top, it tucks under itself and the whole sheaf is held firm."
+        },
+        {
+          "id": "cut-stalk-fall-from-the-blade",
+          "title": "Cut Stalk Fall from the Blade",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["stalk-count", "fall-speed", "lean-spread"],
+          "cue": "A stalk of wheat is cut at the root and tips slowly over the blade, then falls into the cut row. Its ear turns once as it drops and comes to rest across the others."
+        },
+        {
+          "id": "binder-reel-slat-clatter",
+          "title": "Binder Reel Slat Clatter",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "geometry"],
+          "controls": ["reel-speed", "slat-count", "clatter-rate"],
+          "cue": "The slats of a reel turn over the cutting bar and sweep the standing wheat toward the knotting arm. Each passing slat gives a click, and the clicks settle into a steady clatter that matches the reel's turns."
+        },
+        {
+          "id": "tally-notch-on-a-binding-stick",
+          "title": "Tally Notch on a Binding Stick",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["geometry", "lighting"],
+          "controls": ["notch-count", "mark-depth", "stick-length"],
+          "cue": "Each finished sheaf is counted with a small notch cut into a wooden stick held by the binder. The notch catches the light for a moment and then sits quietly in the grain of the wood."
+        },
+        {
+          "id": "sheaf-bundle-squeeze-and-lift",
+          "title": "Sheaf Bundle Squeeze and Lift",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["squeeze-depth", "lift-height", "bundle-girth"],
+          "cue": "A worker presses a loose armful of straw together and lifts it with both arms, and the bundle bulges at the middle. As it rises the straw settles into a neat tied sheaf with its ears pointing upward."
+        },
+        {
+          "id": "imagined-golden-binding-thread",
+          "title": "Imagined Golden Binding Thread",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["thread-glow", "thread-count", "shimmer-speed"],
+          "cue": "A thread of warm light winds around a bundle of wheat and binds it into a sheaf. The light thread shimmers faintly along its length and dims to a soft glow once the knot is set."
+        }
+      ]
+    },
+    {
+      "id": "flail-and-winnowing-dust",
+      "title": "Flail and Winnowing Dust",
+      "summary": "Threshing and winnowing grain: the rhythm of the flail, the throw of the winnowing fan and the chaff that drifts off while the grain falls.",
+      "ideas": [
+        {
+          "id": "flail-arc-over-the-threshing-floor",
+          "title": "Flail Arc over the Threshing Floor",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["ribbons", "motion"],
+          "controls": ["arc-height", "beat-rate", "swing-width"],
+          "cue": "A wooden flail swings up in a loop and comes down with a dull thump on a bed of sheaves. The swing repeats in an even beat, and each strike sends a few grains skipping across the floor."
+        },
+        {
+          "id": "winnowing-fan-chaff-throw",
+          "title": "Winnowing Fan Chaff Throw",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "trails"],
+          "controls": ["chaff-amount", "throw-height", "drift-speed"],
+          "cue": "A winnowing fan lifts a heap of threshed wheat and tosses it into the air. The light chaff blows away over the floor while the heavier grain falls back in a steady arc."
+        },
+        {
+          "id": "grain-pour-through-a-sieve",
+          "title": "Grain Pour Through a Sieve",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "depth"],
+          "controls": ["pour-rate", "sieve-mesh", "grain-count"],
+          "cue": "Threshed grain runs down through a wooden sieve in a thin golden stream and collects in a clean heap below. Bits of husk stay behind on the mesh and are gently shaken out at the end."
+        },
+        {
+          "id": "barn-slat-dust-motes",
+          "title": "Barn Slat Dust Motes",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["scattering", "lighting"],
+          "controls": ["mote-count", "beam-angle", "drift-speed"],
+          "cue": "Light comes through the gaps in a barn's wooden walls and falls in slanted beams across the threshing floor. Fine dust motes drift through the beams and rise slowly toward the rafters."
+        },
+        {
+          "id": "flail-thud-beat-rhythm",
+          "title": "Flail Thud Beat Rhythm",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["audio", "post"],
+          "controls": ["beat-tempo", "ripple-width", "thud-strength"],
+          "cue": "A ring of soft ripples pulses across the screen in time with each flail thud. The ripple rhythm slows and speeds with the work, and the pulses fade to still water between strikes."
+        },
+        {
+          "id": "chaff-float-in-the-doorway",
+          "title": "Chaff Float in the Doorway",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["particles", "fields"],
+          "controls": ["breeze-strength", "chaff-count", "float-height"],
+          "cue": "A breeze comes in through the barn doorway and lifts a scatter of chaff into the light. The flecks hang for a moment and then drift out over the yard and settle on the grass."
+        },
+        {
+          "id": "grain-heap-settling-on-the-floor",
+          "title": "Grain Heap Settling on the Floor",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "particles"],
+          "controls": ["heap-height", "settle-time", "spread-width"],
+          "cue": "A tall heap of loose grain sinks and spreads out as the last sheaves are beaten and thrown. The top flattens and the edges slide out until the heap forms a low, smooth mound."
+        },
+        {
+          "id": "imagined-sunbeam-wheat-dust-column",
+          "title": "Imagined Sunbeam Wheat Dust Column",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "lighting"],
+          "controls": ["column-width", "dust-density", "glow-tint"],
+          "cue": "A column of golden dust rises in a single shaft of light above the threshing floor. The column thickens and thins with each beat of the flails, glowing softly against the dark timber."
+        }
+      ]
+    },
+    {
+      "id": "field-creatures-of-the-stubble",
+      "title": "Field Creatures of the Stubble",
+      "summary": "The small creatures that move through the cut field and among the stooks, from voles and hares to rooks, partridges and swallows.",
+      "ideas": [
+        {
+          "id": "field-vole-run-under-stooks",
+          "title": "Field Vole Run Under Stooks",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["trails", "distortion"],
+          "controls": ["run-speed", "stook-gap", "rustle-strength"],
+          "cue": "A field vole darts under the bottom of a stook and leaves a faint rustle in the straw. The rustle trails behind it for a moment and then the straw settles back still."
+        },
+        {
+          "id": "rook-flock-lift-off-the-stubble",
+          "title": "Rook Flock Lift Off the Stubble",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["flock-size", "lift-height", "wing-beat"],
+          "cue": "A scattered flock of rooks rises off the stubble all at once with a wave of black wings. The flock swings over the stooks, then settles back into the cut field in a loose spread."
+        },
+        {
+          "id": "hare-run-through-the-stubble",
+          "title": "Hare Run Through the Stubble",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["trails", "animation"],
+          "controls": ["run-speed", "zigzag-depth", "dust-kick"],
+          "cue": "A hare runs across the cut field in long zigzag bounds and kicks up small puffs of dust. The puffs hang behind it and drift away as the hare vanishes into the far hedge."
+        },
+        {
+          "id": "partridge-covey-burst",
+          "title": "Partridge Covey Burst",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["bird-count", "burst-speed", "scatter-spread"],
+          "cue": "A covey of partridges bursts up from the stubble at a footstep and scatters in short fast flights. The birds fan out and then drop back one by one into the cut straw."
+        },
+        {
+          "id": "swallow-dive-over-the-stook-row",
+          "title": "Swallow Dive over the Stook Row",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["motion", "trails"],
+          "controls": ["dive-depth", "loop-count", "trail-length"],
+          "cue": "Swallows dip and dive over a row of stooks, leaving thin trails in the evening air. Each bird turns sharply at the end of its dive and climbs back toward the next loop."
+        },
+        {
+          "id": "sparrow-pecking-spilled-grain",
+          "title": "Sparrow Pecking Spilled Grain",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["animation", "particles"],
+          "controls": ["peck-rate", "spill-count", "flutter-strength"],
+          "cue": "A group of sparrows hop among the spilled ears at the foot of a stook and peck at the grains. A brief flutter lifts one bird up and it lands again among the straw."
+        },
+        {
+          "id": "stubble-grasshopper-leap-arc",
+          "title": "Stubble Grasshopper Leap Arc",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["animation", "trails"],
+          "controls": ["leap-height", "hop-rate", "leg-spread"],
+          "cue": "A grasshopper springs out of the dry stubble in a short arc and lands with a quick clatter of legs. Each hop leaves a faint line of disturbed dust that clears as the insect settles."
+        },
+        {
+          "id": "imagined-field-owl-wing-glow",
+          "title": "Imagined Field Owl Wing Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "trails"],
+          "controls": ["wing-glow", "owl-count", "glow-life"],
+          "cue": "A barn owl glides low over the stubble and a pale glow runs along the edges of its wings. The glow fades from the wingtips inward as the owl turns toward the hedge."
+        }
+      ]
+    },
+    {
+      "id": "last-sheaf-and-wagon-home",
+      "title": "Last Sheaf and Wagon Home",
+      "summary": "The turning points of a day's work in the field: the last standing wheat cut down, the last sheaf lifted, the first load on the wagon and the team heading home.",
+      "ideas": [
+        {
+          "id": "last-standing-wheat-falls-to-the-scythe",
+          "title": "Last Standing Wheat Falls to the Scythe",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "motion"],
+          "controls": ["patch-size", "fall-speed", "cut-count"],
+          "cue": "The last patch of standing wheat in the field sways and then falls as the scythe sweeps through it. The cut stalks lean outward in a fan and lie down in a neat row."
+        },
+        {
+          "id": "last-sheaf-lifted-onto-the-cart",
+          "title": "Last Sheaf Lifted onto the Cart",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["animation", "motion"],
+          "controls": ["lift-height", "sheaf-weight", "cart-sway"],
+          "cue": "A worker lifts the final sheaf of the field with both arms and swings it up onto a wooden cart. The cart rocks a little under the weight and then steadies as the sheaf settles."
+        },
+        {
+          "id": "first-wagon-load-across-the-stubble",
+          "title": "First Wagon Load across the Stubble",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["shadows", "motion"],
+          "controls": ["load-height", "wagon-speed", "shadow-stretch"],
+          "cue": "A wagon piled with sheaves rolls slowly across the stubble toward the farmyard gate. Its long shadow stretches over the cut rows and shortens as the wagon nears the gate."
+        },
+        {
+          "id": "team-of-horses-turning-at-the-headland",
+          "title": "Team of Horses Turning at the Headland",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["motion", "shadows"],
+          "controls": ["turn-radius", "team-size", "dust-lift"],
+          "cue": "A team of horses turns at the edge of the field and pulls the wagon round in a wide arc. Dust lifts from the stubble under their hooves and drifts slowly down the headland."
+        },
+        {
+          "id": "field-cleared-dust-bloom",
+          "title": "Field Cleared Dust Bloom",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "compositing"],
+          "controls": ["bloom-strength", "dust-tint", "fade-speed"],
+          "cue": "A soft brown-gold bloom spreads over the screen as the last sheaf leaves the field. The bloom fades to a clear warm tone and the empty rows become visible again."
+        },
+        {
+          "id": "imagined-bell-ring-over-cleared-rows",
+          "title": "Imagined Bell Ring over Cleared Rows",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "depth"],
+          "controls": ["ring-count", "glow-spread", "fade-length"],
+          "cue": "A ring of pale light spreads out over the cleared field as an imagined bell rings once across the rows. The ring thins and fades, leaving the stubble lit faintly from above."
+        },
+        {
+          "id": "gate-closing-at-the-field-edge",
+          "title": "Gate Closing at the Field Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["motion", "shadows"],
+          "controls": ["swing-angle", "latch-speed", "shadow-length"],
+          "cue": "A wooden field gate swings shut behind the last wagon with a slow creak. Its shadow falls across the path and then lengthens as the sun lowers behind the hedge."
+        },
+        {
+          "id": "wagon-bed-filling-with-loose-ears",
+          "title": "Wagon Bed Filling with Loose Ears",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "geometry"],
+          "controls": ["ear-count", "bed-depth", "sway-amount"],
+          "cue": "Loose ears of wheat drop onto the bed of a wagon and pile into a loose golden layer. As the load grows the ears settle deeper and the top of the pile sways a little with each bump in the track."
+        }
+      ]
+    },
+    {
+      "id": "quiet-field-evening",
+      "title": "Quiet Field Evening",
+      "summary": "The stillness after the work: smoke rising from a far cottage chimney, the moon over the stooks, dew settling and the sheaves at rest.",
+      "ideas": [
+        {
+          "id": "smoke-thread-from-a-far-cottage-chimney",
+          "title": "Smoke Thread from a Far Cottage Chimney",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "noise"],
+          "controls": ["smoke-thickness", "wind-drift", "rise-height"],
+          "cue": "A thin thread of grey smoke rises from a cottage chimney beyond the hedge. The thread bends slowly in the breeze and thins out into the evening air above the field."
+        },
+        {
+          "id": "moon-rise-over-stook-field",
+          "title": "Moon Rise over Stook Field",
+          "realm": "observed",
+          "scale": "cosmic",
+          "timing": "once",
+          "methods": ["lighting", "reflection"],
+          "controls": ["moon-size", "rise-speed", "glow-spread"],
+          "cue": "The moon lifts over the horizon behind a row of stooks and throws a pale light across the stubble. As it climbs, the light sharpens on the sheaf tops and the shadows fall back toward the hedge."
+        },
+        {
+          "id": "sheaves-at-rest-slow-breath",
+          "title": "Sheaves at Rest Slow Breath",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["displacement", "animation"],
+          "controls": ["breath-depth", "breath-period", "sway-limit"],
+          "cue": "A row of sheaves gently swells and sinks in a slow rhythm like breathing. The swell is small and never lifts the sheaves from the ground, and the rhythm eases to stillness as the night deepens."
+        },
+        {
+          "id": "owl-call-ring-over-the-stubble",
+          "title": "Owl Call Ring over the Stubble",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["audio", "post"],
+          "controls": ["call-strength", "ring-count", "ring-spread"],
+          "cue": "An owl's call sounds from the far hedge and sends a faint ring of light out across the field. The ring grows wider and dimmer until it disappears into the dark stubble."
+        },
+        {
+          "id": "dew-settling-on-the-empty-field",
+          "title": "Dew Settling on the Empty Field",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["dew-density", "settle-speed", "shine-level"],
+          "cue": "Dew forms slowly across the empty field, touching each stalk end with a tiny point of light. The points spread into a fine sheen over the whole ground as the night cools."
+        },
+        {
+          "id": "lantern-glow-from-the-farmyard-door",
+          "title": "Lantern Glow from the Farmyard Door",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows"],
+          "controls": ["glow-radius", "flicker-rate", "door-width"],
+          "cue": "A lantern glows in the farmyard doorway and throws a warm fan of light across the cobbles. The glow flickers gently with a slow rhythm and its shadows shift along the wall."
+        },
+        {
+          "id": "imagined-silver-haze-over-the-stooks",
+          "title": "Imagined Silver Haze over the Stooks",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["color", "scattering"],
+          "controls": ["haze-density", "silver-tint", "haze-height"],
+          "cue": "A silver haze drifts over the rows of stooks and softens the outline of every sheaf. The haze hangs low over the stubble and slowly thins until the sheaves stand clear in the moonlight."
+        },
+        {
+          "id": "field-hush-at-the-last-light",
+          "title": "Field Hush at the Last Light",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["color", "post"],
+          "controls": ["hush-strength", "vignette-depth", "fade-length"],
+          "cue": "The screen slowly darkens from the corners inward as the last light leaves the sky. The darkening stops at a soft centre where the stooks still hold a faint warmth."
+        }
+      ]
+    }
+  ]
+}

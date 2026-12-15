@@ -1,0 +1,703 @@
+{
+  "id": "footbag-kick-circle",
+  "title": "Footbag Kick Circle",
+  "summary": "A small weighted pouch kept aloft by a ring of players, shown through the glow of the ring, the pouch's arcs and trails, the rhythm of the taps, and the quiet park lawn around the play.",
+  "families": [
+    {
+      "id": "ring-of-players",
+      "title": "Ring of Players",
+      "summary": "The loose circle of players, the lit spots where they stand, and the way the pouch passes from one person to the next around the rim.",
+      "ideas": [
+        {
+          "id": "kick-circle-huddle-glow",
+          "title": "Kick Circle Huddle Glow",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles"],
+          "controls": ["ring-radius", "glow-warmth"],
+          "cue": "Players stand in a loose ring on a grass square, and a soft light rests on each pair of shoes. The light brightens for the player holding the pouch and dims once the next kick is in the air."
+        },
+        {
+          "id": "rotating-handoff-lantern-ring",
+          "title": "Rotating Handoff Lantern Ring",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fields", "lighting"],
+          "controls": ["turn-speed", "lantern-count"],
+          "cue": "Each player in the ring passes a glowing marker to the one on the left as the pouch changes hands. The marker leaves a short arc of light between the two players that fades before the next pass."
+        },
+        {
+          "id": "circle-gap-closing-shimmer",
+          "title": "Circle Gap Closing Shimmer",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fields", "distortion"],
+          "controls": ["gap-width", "shimmer-rate"],
+          "cue": "When a player steps back, the gap in the ring opens with a thin shimmer of heat haze along its edge. The gap closes slowly as the others shuffle in and the shimmer dies out."
+        },
+        {
+          "id": "ring-tally-tick-marks",
+          "title": "Ring Tally Tick Marks",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["typography", "geometry"],
+          "controls": ["tick-size", "tick-count"],
+          "cue": "Small tally marks appear around the rim of the ring, one for each kick kept aloft without a drop. Each mark is drawn as a thin bright line in the grass and stays lit until the rally ends."
+        },
+        {
+          "id": "standing-ring-foot-stamp",
+          "title": "Standing Ring Foot Stamp",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["displacement", "particles"],
+          "controls": ["stamp-force", "dust-count"],
+          "cue": "Players stamp in place as the pouch rises, and each stamp throws a small ring of loose grass and dust outward. The ring spreads thin in the air and falls back over the feet."
+        },
+        {
+          "id": "spotter-stance-crescent-shadow",
+          "title": "Spotter Stance Crescent Shadow",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["crescent-width", "shadow-depth"],
+          "cue": "A player crouched at the rim of the ring casts a long crescent shadow across the turf, ready to dive for a missed pouch. The crescent slides with the player's weight and stays dark until they straighten up."
+        },
+        {
+          "id": "chalk-circle-outline-on-turf",
+          "title": "Chalk Circle Outline on Turf",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["decals", "geometry"],
+          "controls": ["line-width", "chalk-fade"],
+          "cue": "A chalk circle is traced onto the grass in a few quick strokes, and the line sets as a pale band that marks where the players stand. Over several minutes the chalk smears at the points where feet have crossed it."
+        },
+        {
+          "id": "sideline-wave-ripple-round-the-ring",
+          "title": "Sideline Wave Ripple Round the Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["distortion", "motion"],
+          "controls": ["ripple-count", "wave-speed"],
+          "cue": "Watchers on the sidelines lift their arms in a slow wave that rolls around the outside of the circle. The ripple bends the air above the ring and drifts back to the start as the wave passes."
+        }
+      ]
+    },
+    {
+      "id": "kicking-feet",
+      "title": "Kicking Feet",
+      "summary": "The contact points of the feet on the pouch, from the instep and toe to the heel, shin and knee, each with its own mark on the air.",
+      "ideas": [
+        {
+          "id": "instep-clip-spark-burst",
+          "title": "Instep Clip Spark Burst",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "burst-size"],
+          "cue": "The instep meets the pouch with a crisp clip and a small burst of sparks leaves the point of contact. The sparks scatter in a fan and go out within a few tenths of a second."
+        },
+        {
+          "id": "toe-flick-crescent-rise",
+          "title": "Toe Flick Crescent Rise",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["ribbons", "lighting"],
+          "controls": ["flick-arc", "ribbon-length"],
+          "cue": "A quick toe flick sends a thin crescent of light up from the shoe, curling over the top of the pouch. The crescent narrows and rises as the pouch climbs, then vanishes at its peak."
+        },
+        {
+          "id": "outside-heel-roll-ember-line",
+          "title": "Outside Heel Roll Ember Line",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["particles", "trails"],
+          "controls": ["ember-count", "roll-speed"],
+          "cue": "The outside of the heel rolls across the pouch and leaves a line of embers that follows the curve of the foot. The embers fall in a loop and wink out one by one as the heel rolls back."
+        },
+        {
+          "id": "knee-bounce-rhythm-pulse",
+          "title": "Knee Bounce Rhythm Pulse",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["lighting", "animation"],
+          "controls": ["pulse-rate", "knee-glow"],
+          "cue": "Each knee bounce throws a pale pulse of light down the shin and into the grass. The pulses come in a steady beat and stop when the knee stops moving."
+        },
+        {
+          "id": "shin-lift-pebble-chip",
+          "title": "Shin Lift Pebble Chip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["chip-count", "lift-height"],
+          "cue": "A shin lifts the pouch and a few small pebbles chip free from the gravel under the foot. The pebbles bounce away in short hops and settle among the grass blades."
+        },
+        {
+          "id": "behind-leg-swing-air-wake",
+          "title": "Behind Leg Swing Air Wake",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["ribbons", "distortion"],
+          "controls": ["swing-width", "wake-strength"],
+          "cue": "A leg swings behind the body and drags a warm wake of air across the grass. The wake bends the blades in a shallow arc and relaxes back to stillness within a second."
+        },
+        {
+          "id": "sole-stomp-shadow-stretch",
+          "title": "Sole Stomp Shadow Stretch",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["shadows", "masking"],
+          "controls": ["shadow-length", "sole-darkness"],
+          "cue": "A sole lands on the turf and throws a short dark shadow that stretches back toward the watcher. The shadow shortens and lifts off as the foot springs back from the ground."
+        },
+        {
+          "id": "two-foot-tap-chime-ring",
+          "title": "Two Foot Tap Chime Ring",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["audio", "lighting"],
+          "controls": ["chime-pitch", "tap-rate"],
+          "cue": "Each alternating tap of the two feet sounds a soft chime and sends a faint ring of light out from the shoe. The chime and the ring repeat in step with the tap rhythm until the player changes stance."
+        }
+      ]
+    },
+    {
+      "id": "pouch-flight",
+      "title": "Pouch Flight",
+      "summary": "The weighted pouch in the air, tracing its arcs, spins, hangs at the top of a climb, bounces on the grass and drifts with the breeze.",
+      "ideas": [
+        {
+          "id": "pouch-parabola-glow-line",
+          "title": "Pouch Parabola Glow Line",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "lighting"],
+          "controls": ["arc-height", "trail-length"],
+          "cue": "A small weighted pouch climbs in a smooth parabola over the lawn, leaving a thin glowing line behind it. The line hangs in the air at the top of the arc and slowly drops out as the pouch falls."
+        },
+        {
+          "id": "pouch-spin-panel-flicker",
+          "title": "Pouch Spin Panel Flicker",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "color"],
+          "controls": ["spin-rate", "panel-count"],
+          "cue": "The pouch spins in the air and its coloured panels flicker as they turn into view. The flicker quickens at the peak of the arc and slows again as the pouch drops back toward the ring."
+        },
+        {
+          "id": "pouch-sun-dapple-oval-shadow",
+          "title": "Pouch Sun Dapple Oval Shadow",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "depth"],
+          "controls": ["shadow-soft", "sun-angle"],
+          "cue": "The pouch passes through the sun and casts a dark oval that slides across the grass beneath it. The oval grows as the pouch falls and sharpens into a dot as it meets a foot."
+        },
+        {
+          "id": "loose-seam-wobble-flutter",
+          "title": "Loose Seam Wobble Flutter",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "noise"],
+          "controls": ["wobble-amount", "seam-tremor"],
+          "cue": "A pouch with a loose seam wobbles as it flies, its outline rippling along the stitching. The ripple dies down as the pouch steadies into a smooth spin."
+        },
+        {
+          "id": "pouch-top-hover-pause-glow",
+          "title": "Pouch Top Hover Pause Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["time", "lighting"],
+          "controls": ["hover-time", "glow-decay"],
+          "cue": "At the top of its climb the pouch seems to hang for a moment, its glow holding steady while the rest of the scene slows. The glow dims as the pouch resumes its fall toward a waiting foot."
+        },
+        {
+          "id": "pouch-grass-bounce-blade-rings",
+          "title": "Pouch Grass Bounce Blade Rings",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles"],
+          "controls": ["bounce-count", "ring-spread"],
+          "cue": "When the pouch strikes the grass it bounces twice and throws a small ring of loose blades outward each time. The rings grow fainter with each bounce and the pouch comes to rest on its side."
+        },
+        {
+          "id": "pouch-crosswind-leaning-arc",
+          "title": "Pouch Crosswind Leaning Arc",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "trails"],
+          "controls": ["drift-speed", "wind-gust"],
+          "cue": "A breeze pushes the pouch sideways as it climbs, and its arc bends into a long leaning curve. The curve settles back into a smooth parabola once the breeze drops away over the lawn."
+        },
+        {
+          "id": "pouch-height-sine-timing-trace",
+          "title": "Pouch Height Sine Timing Trace",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "time"],
+          "controls": ["trace-amplitude", "trace-period"],
+          "cue": "A faint sine trace is drawn across the air to mark the height of the pouch over each kick. The trace repeats at the rhythm of the play and fades out once the pouch comes to rest."
+        }
+      ]
+    },
+    {
+      "id": "fleeting-trails",
+      "title": "Fleeting Trails",
+      "summary": "The short-lived marks a moving pouch leaves behind, from smeared light and ghost copies to ribbons, dust veils and threads that vanish within a breath.",
+      "ideas": [
+        {
+          "id": "kicked-pouch-light-smear",
+          "title": "Kicked Pouch Light Smear",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "color"],
+          "controls": ["trail-length", "trail-fade"],
+          "cue": "The bright trail of a kicked pouch smears across the frame for a moment before it fades. The smear stretches longer at high speed and is gone within a short breath."
+        },
+        {
+          "id": "pouch-ghost-copy-stack",
+          "title": "Pouch Ghost Copy Stack",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["trails", "feedback"],
+          "controls": ["ghost-count", "ghost-gap"],
+          "cue": "Faint copies of the pouch stack up behind it as it flies, each a little dimmer than the last. The copies thin out in order as the pouch slows and lands on the grass."
+        },
+        {
+          "id": "pouch-tail-ribbon-comet-curl",
+          "title": "Pouch Tail Ribbon Comet Curl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["ribbons", "motion"],
+          "controls": ["curl-tightness", "tail-width"],
+          "cue": "A ribbon of light trails from the pouch and curls behind it like the tail of a comet. The curl tightens when the pouch spins and flattens out as the spin slows."
+        },
+        {
+          "id": "pouch-path-motion-blur-band",
+          "title": "Pouch Path Motion Blur Band",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["motion", "post"],
+          "controls": ["blur-strength", "band-width"],
+          "cue": "A soft band of motion blur runs along the path of the pouch and thickens with its speed. The band thins at the top of the arc and clears completely once the pouch lands."
+        },
+        {
+          "id": "pouch-path-sparkle-bead-row",
+          "title": "Pouch Path Sparkle Bead Row",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["dot-count", "dot-life"],
+          "cue": "Tiny sparkle dots are left at intervals along the path of the pouch, like a row of lit beads. Each dot dims in turn and the row shortens as the pouch comes down."
+        },
+        {
+          "id": "kick-dust-veil-trail",
+          "title": "Kick Dust Veil Trail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["particles", "fields"],
+          "controls": ["veil-density", "veil-drift"],
+          "cue": "The pouch leaves a thin veil of kicked-up dust along its flight that hangs in the still air. The veil drifts sideways and breaks into pieces as the breeze moves over it."
+        },
+        {
+          "id": "light-thread-stitch-trail",
+          "title": "Light Thread Stitch Trail",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["geometry", "texture"],
+          "controls": ["thread-density", "stitch-tension"],
+          "cue": "A pale thread of light is stitched through the air along the pouch's flight, forming a fine weave. The weave tightens with each kick and loosens back into a single line when the rally pauses."
+        },
+        {
+          "id": "pouch-trail-reverse-rewind",
+          "title": "Pouch Trail Reverse Rewind",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "trails"],
+          "controls": ["rewind-speed", "trail-hold"],
+          "cue": "The trail of the pouch rewinds back along its own path as if run in reverse, collapsing into the foot that kicked it. The collapse happens quickly and leaves the lawn clear."
+        }
+      ]
+    },
+    {
+      "id": "tap-count-tempo",
+      "title": "Tap Count Tempo",
+      "summary": "The count of kept kicks and the beat of the taps, shown as numerals, pulses, bars, a drumroll, a waveform and a grid of lit dots.",
+      "ideas": [
+        {
+          "id": "keep-up-count-pulse-numerals",
+          "title": "Keep-Up Count Pulse Numerals",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "time"],
+          "controls": ["numeral-size", "pulse-rate"],
+          "cue": "A rising count of kept kicks appears as a numeral on the edge of the screen. Each new count pops in with a small pulse and the numeral grows slightly before it settles."
+        },
+        {
+          "id": "tap-tempo-ring-metronome",
+          "title": "Tap Tempo Ring Metronome",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["tempo-bpm", "ring-flash"],
+          "cue": "A ring of light around the players flashes on each beat of the tapping rhythm. The flash fades quickly, leaving the ring dimmer until the next beat lands."
+        },
+        {
+          "id": "streak-length-bar-fill",
+          "title": "Streak Length Bar Fill",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["geometry", "color"],
+          "controls": ["bar-length", "fill-speed"],
+          "cue": "A bar at the top of the screen fills with each kick kept aloft in the streak. The bar changes colour at set marks and drains back to empty when the pouch hits the ground."
+        },
+        {
+          "id": "pouch-count-drumroll-shake",
+          "title": "Pouch Count Drumroll Shake",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["audio", "displacement"],
+          "controls": ["roll-speed", "shake-amount"],
+          "cue": "A drumroll gathers as the count climbs, and the screen shakes a little with each beat of the roll. The shake eases off and the roll ends in a single sharp hit when the rally ends."
+        },
+        {
+          "id": "circle-tap-waveform-ribbon",
+          "title": "Circle Tap Waveform Ribbon",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["data", "ribbons"],
+          "controls": ["wave-amp", "wave-speed"],
+          "cue": "A thin waveform ribbon traces the rhythm of the taps around the rim of the ring. Its height follows each tap, and the ribbon runs smooth again when the taps stop."
+        },
+        {
+          "id": "keep-up-streak-medal-flash",
+          "title": "Keep-Up Streak Medal Flash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["medal-glow", "flash-count"],
+          "cue": "A small medal lights up when the streak reaches a set count, with a flash and a short shower of sparks. The sparks drift down and the medal dims to a steady glow."
+        },
+        {
+          "id": "rally-tension-slow-motion-stretch",
+          "title": "Rally Tension Slow Motion Stretch",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "motion"],
+          "controls": ["slow-factor", "stretch-length"],
+          "cue": "When the rally gets tense the scene slows so the pouch seems to hang in the air over each kick. The slowness lifts after a beat and the timing returns to normal speed."
+        },
+        {
+          "id": "tap-count-dot-grid-lights",
+          "title": "Tap Count Dot Grid Lights",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["geometry", "color"],
+          "controls": ["grid-size", "dot-color"],
+          "cue": "A grid of small dots lights in sequence to show how many taps have landed in the rally. Each new tap lights the next dot, and the grid clears when the pouch is caught."
+        }
+      ]
+    },
+    {
+      "id": "park-lawn-ambience",
+      "title": "Park Lawn Ambience",
+      "summary": "The quiet park around the game, with grass in the breeze, a sprinkler, shade and lamp light, moths and the warm haze of an afternoon.",
+      "ideas": [
+        {
+          "id": "lawn-clover-blade-sway",
+          "title": "Lawn Clover Blade Sway",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "texture"],
+          "controls": ["sway-amplitude", "gust-rate"],
+          "cue": "Long grass on the lawn sways slowly in a warm breeze while the players keep the pouch in play. Each gust bends the blades in a long wave that runs across the ring and fades toward the far hedge."
+        },
+        {
+          "id": "lawn-sprinkler-arc-spray",
+          "title": "Lawn Sprinkler Arc Spray",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "fluids"],
+          "controls": ["spray-reach", "mist-density"],
+          "cue": "A lawn sprinkler swings across the far side of the park and throws a fan of fine spray over the grass. The mist catches the sun and drifts slowly back down onto the blades."
+        },
+        {
+          "id": "picnic-umbrella-shade-patch",
+          "title": "Picnic Umbrella Shade Patch",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["shadows", "masking"],
+          "controls": ["shade-radius", "edge-softness"],
+          "cue": "A striped umbrella throws a round patch of shade across one side of the ring, and the players move in and out of it. The shade edge stays soft as the sun slides and the patch shifts slowly across the grass."
+        },
+        {
+          "id": "playground-swing-shadow-sweep",
+          "title": "Playground Swing Shadow Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation"],
+          "controls": ["sweep-speed", "shadow-length"],
+          "cue": "A playground swing passes back and forth at the edge of the park and its shadow sweeps over the turf. The sweep repeats with the swing's rhythm and slows as the swing comes to rest."
+        },
+        {
+          "id": "dusk-lamp-post-warm-halo",
+          "title": "Dusk Lamp Post Warm Halo",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["lighting", "depth"],
+          "controls": ["halo-size", "lamp-warmth"],
+          "cue": "A lamp post switches on at dusk and a warm halo grows around its top. The halo spreads down over the paths and settles into a steady pool of light on the grass."
+        },
+        {
+          "id": "moth-flutter-above-the-ring",
+          "title": "Moth Flutter Above the Ring",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["moth-count", "flutter-rate"],
+          "cue": "Moths drift in a loose cloud above the ring and flutter in and out of the lamp light. Their wings catch the glow in short flashes as they circle back over the players."
+        },
+        {
+          "id": "gravel-path-heel-print-dust",
+          "title": "Gravel Path Heel Print Dust",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["decals", "displacement"],
+          "controls": ["print-depth", "print-fade"],
+          "cue": "Footprints pressed into a gravel path fill with pale dust as the players walk past. The prints sink and fade slowly over the next minute as the dust settles."
+        },
+        {
+          "id": "park-bench-afternoon-heat-haze",
+          "title": "Park Bench Afternoon Heat Haze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fields", "color"],
+          "controls": ["haze-depth", "haze-tint"],
+          "cue": "A warm afternoon haze hangs over the park benches and softens the far trees. The haze lifts in patches as a cloud passes and then settles back into an even glow over the grass."
+        }
+      ]
+    },
+    {
+      "id": "dropped-rallies",
+      "title": "Dropped Rallies",
+      "summary": "The moments a rally breaks, when the pouch hits the grass, a foot slips, players collide or the last kick goes wide, and the scene answers with a sharp effect.",
+      "ideas": [
+        {
+          "id": "missed-pouch-ground-thump",
+          "title": "Missed Pouch Ground Thump",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["displacement", "particles"],
+          "controls": ["thump-force", "dust-spread"],
+          "cue": "A missed pouch hits the turf with a dull thump, and a low ring of dust throws out from the impact. The ring fades within a second and the pouch rolls to a stop on its side."
+        },
+        {
+          "id": "dropped-pouch-slow-fall-fade",
+          "title": "Dropped Pouch Slow Fall Fade",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["time", "lighting"],
+          "controls": ["fall-slowdown", "fade-curve"],
+          "cue": "The pouch slips out of reach and falls in slow motion, its glow flickering as it descends. The glow fades to nothing just before the grass takes its weight."
+        },
+        {
+          "id": "rally-breaker-spark-scatter",
+          "title": "Rally Breaker Spark Scatter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["spark-count", "scatter-radius"],
+          "cue": "The rally ends and a loose ring of sparks scatters from the spot where the pouch fell. The sparks spread out, cool, and go dark in the grass within a few seconds."
+        },
+        {
+          "id": "wet-grass-foot-slip-skid",
+          "title": "Wet Grass Foot Slip Skid",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["trails", "particles"],
+          "controls": ["skid-length", "clump-count"],
+          "cue": "A foot slips on wet grass and skids forward, throwing up a short trail of torn blades. The trail hangs for a moment and falls back as the player steadies."
+        },
+        {
+          "id": "mid-air-catch-hand-flash",
+          "title": "Mid Air Catch Hand Flash",
+          "realm": "designed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "displacement"],
+          "controls": ["flash-sharpness", "air-settle"],
+          "cue": "A hand closes around the pouch in mid air and a short white flash marks the catch. The flash is sharp and fades quickly, and the air around the hand settles back to stillness."
+        },
+        {
+          "id": "shoulder-bump-shock-ring",
+          "title": "Shoulder Bump Shock Ring",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["displacement", "lighting"],
+          "controls": ["shock-radius", "shock-speed"],
+          "cue": "Two players bump shoulders in the ring and a faint shockwave runs out across the grass. The wave weakens with distance and dies out before it reaches the rim."
+        },
+        {
+          "id": "last-kick-wide-ring-collapse",
+          "title": "Last Kick Wide Ring Collapse",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["particles", "fracture"],
+          "controls": ["shard-count", "collapse-speed"],
+          "cue": "When the last kick goes wide, the glowing ring breaks into a row of pieces that drift inward and fade. The pieces scatter in short arcs before they vanish from the lawn."
+        },
+        {
+          "id": "fallen-pouch-fetch-dash-blur",
+          "title": "Fallen Pouch Fetch Dash Blur",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "transition",
+          "methods": ["motion", "trails"],
+          "controls": ["blur-length", "dash-speed"],
+          "cue": "A player sprints across the ring to fetch the fallen pouch, and a blur of light trails behind. The trail narrows as the player slows and vanishes once the pouch is picked up."
+        }
+      ]
+    },
+    {
+      "id": "worn-pouch-details",
+      "title": "Worn Pouch Details",
+      "summary": "The small parts of the pouch itself, its stitched hem, filling, frayed edges, damp cloth, loose tails, inner core, colour panels and patches.",
+      "ideas": [
+        {
+          "id": "pouch-hem-thread-glint",
+          "title": "Pouch Hem Thread Glint",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "texture"],
+          "controls": ["glint-rate", "thread-count"],
+          "cue": "A bright glint runs along the stitched hem of the pouch each time it turns in the light. The glints come in a steady line around the seam and stop when the pouch comes to rest."
+        },
+        {
+          "id": "pouch-filling-grain-spill",
+          "title": "Pouch Filling Grain Spill",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "displacement"],
+          "controls": ["spill-count", "grain-size"],
+          "cue": "A seam splits and a few pale grains of pouch filling spill out in a thin stream. The grains roll away across the turf and come to rest in small piles around the pouch."
+        },
+        {
+          "id": "pouch-fabric-fray-edge",
+          "title": "Pouch Fabric Fray Edge",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "displacement"],
+          "controls": ["fray-amount", "fade-rate"],
+          "cue": "The edge of a fraying pouch lifts in tiny threads that stir in the breeze. The fibres curl and settle back down over the seams as the wind drops."
+        },
+        {
+          "id": "pouch-morning-damp-shine",
+          "title": "Pouch Morning Damp Shine",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "fluids"],
+          "controls": ["damp-level", "shine-strength"],
+          "cue": "Damp from the morning grass darkens the cloth of the pouch, and beads of wet catch the light. The shine eases as the cloth dries and the beads run off in thin lines."
+        },
+        {
+          "id": "pouch-tail-knot-unfurl",
+          "title": "Pouch Tail Knot Unfurl",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["ribbons", "animation"],
+          "controls": ["unfurl-speed", "tail-length"],
+          "cue": "The loose tail of a pouch unknots and unrolls in a slow ribbon that swings out from the seam. The tail settles straight once it reaches its full length."
+        },
+        {
+          "id": "pouch-core-pulse-warmth",
+          "title": "Pouch Core Pulse Warmth",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "volumes"],
+          "controls": ["core-warmth", "pulse-depth"],
+          "cue": "A warm core glows faintly inside the pouch and pulses in time with each kick. The pulse softens as the glow spreads outward through the cloth."
+        },
+        {
+          "id": "pouch-colour-panel-mosaic",
+          "title": "Pouch Colour Panel Mosaic",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["geometry", "color"],
+          "controls": ["tile-count", "panel-hue"],
+          "cue": "The colour panels of a pouch split into small mosaic tiles and then rejoin into the full pattern. The tiles slide into place from the seams in a short sequence."
+        },
+        {
+          "id": "pouch-patch-repair-stitch-glow",
+          "title": "Pouch Patch Repair Stitch Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["geometry", "decals"],
+          "controls": ["stitch-count", "thread-glow"],
+          "cue": "A new patch is sewn onto a worn pouch with a quick line of stitches that glows as it goes in. The stitches tighten and the glow fades once the patch is fully fixed."
+        }
+      ]
+    }
+  ]
+}

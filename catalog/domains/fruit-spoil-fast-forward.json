@@ -1,0 +1,703 @@
+{
+  "id": "fruit-spoil-fast-forward",
+  "title": "Fruit Spoiling Fast-Forward",
+  "summary": "A bowl of fruit on a kitchen sill, followed over days in fast-forward: colour creeping, skins softening and wrinkling, and a time counter ticking in the corner.",
+  "families": [
+    {
+      "id": "bowl-by-the-window",
+      "title": "Bowl by the Window",
+      "summary": "A single fruit bowl watched through the changing light of day, the cool of night and the small details of its surface.",
+      "ideas": [
+        {
+          "id": "sill-bowl-dawn-sweep",
+          "title": "Sill Bowl Dawn Sweep",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "shadows", "time"],
+          "controls": ["sun-angle", "shadow-length", "warmth-gain"],
+          "cue": "Morning sun slides across a kitchen sill and lays a slow band of warm light over a bowl of mixed fruit. As the beam moves, the shadows of the fruit stretch across the tablecloth and shorten again toward noon."
+        },
+        {
+          "id": "pantry-bowl-dusk-cool",
+          "title": "Pantry Bowl Dusk Cool",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "color", "depth"],
+          "controls": ["cool-tint", "glaze-sheen", "dusk-depth"],
+          "cue": "As evening falls, the fruit in a glazed clay bowl loses its daytime warmth and settles into a cooler, deeper tone. A faint sheen along each skin fades as the room darkens around it."
+        },
+        {
+          "id": "fridge-drawer-humidity-fog",
+          "title": "Fridge Drawer Humidity Fog",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["fog-density", "drawer-chill", "droplet-count"],
+          "cue": "Cold air in an open crisper drawer clouds the glass and beads fine droplets on the skins of the fruit. The fog thickens and thins with each opening of the door and leaves a faint ring on the drawer rim."
+        },
+        {
+          "id": "bowl-rim-dust-settle",
+          "title": "Bowl Rim Dust Settle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fields"],
+          "controls": ["dust-count", "settle-speed", "rim-width"],
+          "cue": "Fine dust motes drift onto the rim of a fruit bowl over the days and settle into a thin pale line. When the bowl is lifted, the line lifts with it and drops back into a clean curve."
+        },
+        {
+          "id": "heirloom-bowl-glaze-crazing",
+          "title": "Heirloom Bowl Glaze Crazing",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "displacement"],
+          "controls": ["crack-density", "crack-depth", "glaze-tone"],
+          "cue": "Fine hairline cracks spread through the old glaze of a bowl as the seasons change, forming a web of pale lines. Each crack deepens a little and the glaze under the web takes on a warmer tone."
+        },
+        {
+          "id": "windowsill-shadow-walk",
+          "title": "Windowsill Shadow Walk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "time", "lighting"],
+          "controls": ["walk-speed", "shadow-softness", "day-count"],
+          "cue": "The shadow of a window frame walks across the bowl from one day to the next, moving a little further each time. The edges of the shadow soften as the days pass and the sill goes into shade."
+        },
+        {
+          "id": "finger-print-apple-smudge",
+          "title": "Finger Print Apple Smudge",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["decals", "fluids"],
+          "controls": ["smudge-size", "fade-speed", "oil-gain"],
+          "cue": "A finger rests on an apple and leaves a faint print in the skin's natural oil. The print softens over the next hours, spreading into a gentle sheen that catches the light."
+        },
+        {
+          "id": "empty-bowl-last-light",
+          "title": "Empty Bowl Last Light",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "fields"],
+          "controls": ["afterglow-length", "bowl-width", "fade-speed"],
+          "cue": "After the fruit has been taken away, a faint warm light lingers in the empty bowl for a few moments. The afterglow circles the bowl's rim and then fades into the grain of the wood."
+        }
+      ]
+    },
+    {
+      "id": "banana-freckle-clock",
+      "title": "Banana Freckle Clock",
+      "summary": "A banana on a shelf turns from green to gold and then to freckles, peel curl and a slow syrup drip over several days.",
+      "ideas": [
+        {
+          "id": "banana-peel-green-to-gold",
+          "title": "Banana Peel Green to Gold",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "texture", "time"],
+          "controls": ["hue-shift", "ripe-speed", "peel-sheen"],
+          "cue": "A green banana on a shelf turns slowly to yellow over a few days, beginning at the stem and creeping toward the tip. Each day the colour edge moves further until the whole peel glows evenly."
+        },
+        {
+          "id": "banana-sugar-freckle-spread",
+          "title": "Banana Sugar Freckle Spread",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "color"],
+          "controls": ["freckle-count", "freckle-size", "sugar-gain"],
+          "cue": "Tiny brown freckles appear on a yellow banana peel and grow in number day by day. Each freckle widens into a soft spot that spreads and blends into its neighbours."
+        },
+        {
+          "id": "banana-stem-darkening-ring",
+          "title": "Banana Stem Darkening Ring",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["ring-width", "stem-tone", "spread-rate"],
+          "cue": "The cut end of a banana stem darkens first and forms a thin brown ring that creeps up toward the peel. The ring stops at a clean line where the flesh still keeps its pale colour."
+        },
+        {
+          "id": "banana-bunch-ripen-cascade",
+          "title": "Banana Bunch Ripen Cascade",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["animation", "time", "instancing"],
+          "controls": ["ripen-delay", "bunch-spread", "haze-cloud"],
+          "cue": "One ripe banana in a hanging bunch gives off a faint haze, and the fruit beside it starts to turn sooner than the rest. The ripening runs along the bunch like a slow wave from one fruit to the next."
+        },
+        {
+          "id": "banana-peel-curl-open",
+          "title": "Banana Peel Curl Open",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["curl-angle", "peel-speed", "lip-width"],
+          "cue": "Over a long day the dark tip of a banana peel loosens, curls back and opens into a soft flap. The flap bends slowly toward the table and stops where the weight of the fruit holds it."
+        },
+        {
+          "id": "banana-flesh-softening-sheen",
+          "title": "Banana Flesh Softening Sheen",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["sheen-gain", "gloss-speed", "flesh-tone"],
+          "cue": "Under the peel, the banana flesh loses its firm pale look and takes on a glossy, cream-soft sheen. The gloss deepens slowly as the fruit gives under a light touch."
+        },
+        {
+          "id": "banana-overripe-syrup-drip",
+          "title": "Banana Overripe Syrup Drip",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles"],
+          "controls": ["drip-rate", "drop-size", "syrup-gain"],
+          "cue": "A split dark peel on an overripe banana lets out a thick golden drop that gathers and slides down the side. Each drop leaves a faint sticky trail that catches the light before it dries."
+        },
+        {
+          "id": "banana-shelf-day-counter",
+          "title": "Banana Shelf Day Counter",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "time"],
+          "controls": ["day-speed", "digit-size", "fade-speed"],
+          "cue": "A small numeric counter ticks over in the corner of the frame while a banana on a shelf turns from green to yellow. Each tick of the counter matches a visible step in the fruit's colour."
+        }
+      ]
+    },
+    {
+      "id": "stone-fruit-slump",
+      "title": "Stone Fruit Slump",
+      "summary": "Peaches, plums, apricots, nectarines and cherries soften in the warm air, their fuzz thinning, skins wrinkling and flesh blushing.",
+      "ideas": [
+        {
+          "id": "orchard-peach-down-thinning",
+          "title": "Orchard Peach Down Thinning",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["fuzz-density", "fuzz-sheen", "shed-rate"],
+          "cue": "The soft down on a ripening peach thins over the days, and the skin takes on a smoother, warmer sheen. Loose hairs lift off into the air and drift away when the fruit is turned in the hand."
+        },
+        {
+          "id": "plum-skin-wrinkle-wave",
+          "title": "Plum Skin Wrinkle Wave",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "texture"],
+          "controls": ["wrinkle-depth", "wave-count", "skin-slack"],
+          "cue": "Fine wrinkles spread across the taut skin of a plum as it loses water. The creases run in slow waves from the stalk end and settle into soft folds."
+        },
+        {
+          "id": "apricot-flesh-blush-rise",
+          "title": "Apricot Flesh Blush Rise",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "fields"],
+          "controls": ["blush-tone", "rise-speed", "cut-depth"],
+          "cue": "When a ripening apricot is cut open, a faint orange blush rises from the stone outward into the flesh. The colour fills the cut face slowly and deepens from gold toward amber."
+        },
+        {
+          "id": "nectarine-shoulder-slump",
+          "title": "Nectarine Shoulder Slump",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "animation"],
+          "controls": ["slump-depth", "sag-speed", "shoulder-width"],
+          "cue": "The rounded shoulder of a nectarine slowly sinks as the flesh inside softens. Over a few days the skin dimples inward and the outline of the fruit becomes a little lopsided."
+        },
+        {
+          "id": "plum-seam-split-open",
+          "title": "Plum Seam Split Open",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "fluids"],
+          "controls": ["split-width", "seam-glow", "split-speed"],
+          "cue": "The seam along one side of an overripe plum parts slowly, showing a line of darker flesh inside. The split widens by a few millimetres each day and juice beads along its edge."
+        },
+        {
+          "id": "stone-fruit-scent-haze",
+          "title": "Stone Fruit Scent Haze",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["particles", "lighting"],
+          "controls": ["haze-density", "haze-glow", "warm-tint"],
+          "cue": "A thin, warm haze of released fruit scent hangs above a bowl of stone fruit and catches the lamplight. The haze thickens through the afternoon and thins again after dusk."
+        },
+        {
+          "id": "cherry-stalk-tip-browning",
+          "title": "Cherry Stalk Tip Browning",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["stalk-tone", "brown-spread", "stalk-length"],
+          "cue": "The green stalk of a cherry turns brown from its tip inward, taking on the colour of old paper. The change stops where the stalk meets the fruit and leaves a crisp dark end."
+        },
+        {
+          "id": "stone-fruit-crate-turnover",
+          "title": "Stone Fruit Crate Turnover",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["instancing", "time", "animation"],
+          "controls": ["crate-fill", "turn-speed", "ripe-mix"],
+          "cue": "A crate of peaches and plums tips so that the fruit rolls, one by one, from the top layer to the bottom. Each fruit shows a different stage of softening, so the crate reads as a ripening sequence."
+        }
+      ]
+    },
+    {
+      "id": "pear-and-avocado-softening",
+      "title": "Pear and Avocado Softening",
+      "summary": "Pears give at the neck first, while avocados darken at the cut and their stalks and skins change slowly over the week.",
+      "ideas": [
+        {
+          "id": "pear-neck-first-softening",
+          "title": "Pear Neck First Softening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "color"],
+          "controls": ["soft-spread", "neck-tone", "press-depth"],
+          "cue": "The narrow neck of a pear turns slightly darker and gives under pressure before the rest of the fruit does. The soft patch spreads down the body over a few days and grows rounder."
+        },
+        {
+          "id": "pear-thumb-dent-recovery",
+          "title": "Pear Thumb Dent Recovery",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "lighting"],
+          "controls": ["dent-depth", "recover-speed", "skin-gloss"],
+          "cue": "A thumb presses a dent into a pear's skin, and the dent slowly lifts back out over several seconds. The skin around the dent catches a little light as it springs back."
+        },
+        {
+          "id": "avocado-pit-ring-darkening",
+          "title": "Avocado Pit Ring Darkening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["ring-width", "dark-tone", "spread-rate"],
+          "cue": "A fresh avocado half is cut, and the flesh around the stone slowly dims into a brown ring. The ring grows outward through the green flesh as the hours pass."
+        },
+        {
+          "id": "avocado-skin-blackening-patch",
+          "title": "Avocado Skin Blackening Patch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture"],
+          "controls": ["patch-count", "patch-tone", "bloom-size"],
+          "cue": "Dark patches appear across the green skin of an avocado and slowly enlarge over several days. Each patch grows until it joins its neighbours and the whole skin darkens to a near-black."
+        },
+        {
+          "id": "pear-juice-bead-glisten",
+          "title": "Pear Juice Bead Glisten",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "lighting"],
+          "controls": ["bead-count", "glisten-speed", "bead-size"],
+          "cue": "Tiny beads of juice rise through the pale skin of a pear wherever a bruise has formed. Each bead catches the light for a moment before it slowly flattens out."
+        },
+        {
+          "id": "pear-stem-sag-dial",
+          "title": "Pear Stem Sag Dial",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "animation"],
+          "controls": ["sag-angle", "stem-speed", "stem-length"],
+          "cue": "The stalk of a ripe pear bends slowly downward as the fruit's weight pulls on it over the days. The curve of the stalk ends in a hook when it reaches its lowest point."
+        },
+        {
+          "id": "avocado-ripeness-gradient-dial",
+          "title": "Avocado Ripeness Gradient Dial",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["color", "data"],
+          "controls": ["gradient-spread", "dial-speed", "tone-range"],
+          "cue": "A ripening avocado is shown with a colour gradient across its flesh, from firm green near the skin to soft dark near the stone. The gradient deepens as the fruit ages, and its darkest patch widens each day."
+        },
+        {
+          "id": "pear-basket-golden-glow",
+          "title": "Pear Basket Golden Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "depth"],
+          "controls": ["glow-strength", "glow-pulse", "basket-depth"],
+          "cue": "A basket of pears gives off a faint golden glow, brightest in the fruit that is about to ripen. The glow dims and brightens in slow turns as the fruit ages through the week."
+        }
+      ]
+    },
+    {
+      "id": "citrus-peel-shrink",
+      "title": "Citrus Peel Shrink",
+      "summary": "Oranges, lemons, limes and mandarins dull, pucker and loosen as their peel and pith slowly give up moisture.",
+      "ideas": [
+        {
+          "id": "orange-peel-pore-pucker",
+          "title": "Orange Peel Pore Pucker",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "displacement"],
+          "controls": ["pore-size", "pucker-depth", "peel-tone"],
+          "cue": "The dimpled skin of an orange slowly puckers as the fruit loses moisture, and the pores sink into small shadowed pits. The change starts at the stalk and moves outward toward the middle over several days."
+        },
+        {
+          "id": "lemon-rind-matte-fade",
+          "title": "Lemon Rind Matte Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["rind-gloss", "matte-tone", "sheen-width"],
+          "cue": "The bright rind of a lemon loses its shine and dulls to a matte, slightly chalky finish. Its tiny oil glands fade into a faint speckle as the fruit ages on the shelf."
+        },
+        {
+          "id": "lime-yellow-blend-patch",
+          "title": "Lime Yellow Blend Patch",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["yellow-spread", "green-hold", "blend-softness"],
+          "cue": "A green lime on a windowsill slowly takes on yellow patches that blend into the green along soft edges. Over the days the yellow grows and the green lingers only in the shaded creases."
+        },
+        {
+          "id": "mandarin-peel-loosening-gap",
+          "title": "Mandarin Peel Loosening Gap",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "fracture"],
+          "controls": ["gap-width", "loosen-speed", "pith-tone"],
+          "cue": "The peel of a mandarin slowly lifts away from its segments and leaves a thin pale gap along the pith. The gap widens over several days until the rind sits loose in a crinkled ring."
+        },
+        {
+          "id": "grapefruit-membrane-clouding",
+          "title": "Grapefruit Membrane Clouding",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "fields"],
+          "controls": ["cloud-density", "membrane-tone", "haze-drift"],
+          "cue": "Inside a cut grapefruit, the thin membranes between the segments cloud over with a pale haze that spreads across the section. The haze thickens each day and drifts slowly toward the rind."
+        },
+        {
+          "id": "citrus-oil-haze-pulse",
+          "title": "Citrus Oil Haze Pulse",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "lighting"],
+          "controls": ["mist-count", "pulse-rate", "haze-tint"],
+          "cue": "Each time a peel is pressed, a fine cloud of bright oil droplets lifts from the rind and hangs in the air. The cloud fades in a pulse and the air settles back to clear light."
+        },
+        {
+          "id": "lemon-basket-shrink-ripple",
+          "title": "Lemon Basket Shrink Ripple",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["instancing", "displacement"],
+          "controls": ["shrink-amount", "basket-fill", "ripple-speed"],
+          "cue": "A basket of lemons slowly shrinks as each fruit loses its plump round shape and begins to sag. The fruit at the back of the basket shrinks first, in a slow ripple that moves forward through the rows."
+        },
+        {
+          "id": "kumquat-sugar-frost-film",
+          "title": "Kumquat Sugar Frost Film",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["particles", "lighting"],
+          "controls": ["frost-spread", "sugar-glint", "frost-tint"],
+          "cue": "A faint frost of crystallised sugar forms on the skin of a kumquat that has been left out. The frost spreads as a thin white film that sparkles for a moment before it sets."
+        }
+      ]
+    },
+    {
+      "id": "berry-bloom-and-stain",
+      "title": "Berry Bloom and Stain",
+      "summary": "Berries soften and dull in their baskets, their bloom thinning, their stems browning and their juice spreading onto the paper below.",
+      "ideas": [
+        {
+          "id": "strawberry-cap-softening",
+          "title": "Strawberry Cap Softening",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["displacement", "color"],
+          "controls": ["soft-tone", "cap-curl", "juice-sheen"],
+          "cue": "The green cap of a strawberry curls upward while the red flesh beneath it darkens and softens. A thin sheen of juice rises across the surface as the berry gives under the fingers."
+        },
+        {
+          "id": "blueberry-dusty-bloom-fade",
+          "title": "Blueberry Dusty Bloom Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "lighting"],
+          "controls": ["bloom-density", "bloom-fade", "bloom-tint"],
+          "cue": "The pale dusty bloom on a blueberry thins where fingers have rubbed it, leaving a darker, glossy patch. Over the days the bloom fades across the whole berry and the skin takes on a deeper blue sheen."
+        },
+        {
+          "id": "raspberry-fuzz-spread",
+          "title": "Raspberry Fuzz Spread",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["growth", "texture"],
+          "controls": ["fuzz-spread", "fuzz-tint", "speck-count"],
+          "cue": "A fine grey-white fuzz appears on the crumbling surface of a raspberry and spreads outward in soft, fine threads. Each day the fuzz covers a little more of the top layer in the basket."
+        },
+        {
+          "id": "grape-stem-dry-browning",
+          "title": "Grape Stem Dry Browning",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["stem-tone", "dry-spread", "stem-sheen"],
+          "cue": "The stalk of a bunch of grapes dries from green to tan and then to dark brown, one stalk at a time. The change moves from the cut end toward each grape's attachment point, and the fruit stays unchanged for a while."
+        },
+        {
+          "id": "fig-skin-split-syrup",
+          "title": "Fig Skin Split Syrup",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fracture", "fluids"],
+          "controls": ["split-length", "syrup-drip", "split-speed"],
+          "cue": "The skin of a ripe fig splits open in a star shape, and a small bead of syrup forms along the lips of the split. Over a day the split widens, the syrup thickens and a few sugar crystals catch the light."
+        },
+        {
+          "id": "blackberry-juice-stain-spread",
+          "title": "Blackberry Juice Stain Spread",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["fluids", "decals"],
+          "controls": ["stain-spread", "stain-tone", "paper-width"],
+          "cue": "A dark purple stain of juice spreads slowly across the paper beneath a basket of blackberries. Its edge creeps outward in a soft ring as the fruit gives up its juice."
+        },
+        {
+          "id": "cranberry-shrivel-count",
+          "title": "Cranberry Shrivel Count",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["displacement", "instancing"],
+          "controls": ["shrivel-count", "shrink-amount", "berry-tone"],
+          "cue": "Plump cranberries on a tray shrink and wrinkle one by one, and their red deepens to a darker maroon. Each shrivelled berry sits among the plump ones until the tray is dotted with puckered red beads."
+        },
+        {
+          "id": "gooseberry-translucent-flush",
+          "title": "Gooseberry Translucent Flush",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting", "color"],
+          "controls": ["glow-translucency", "flush-tone", "skin-thin"],
+          "cue": "The skin of a gooseberry thins and turns translucent, so the seeds inside show as faint shadows when held up to the light. Its colour warms from pale green to a rosy flush over several days."
+        }
+      ]
+    },
+    {
+      "id": "melon-tomato-and-tropical-ripening",
+      "title": "Melon, Tomato and Tropical Ripening",
+      "summary": "Tomatoes, melons, kiwis, mangoes, papayas and persimmons change colour, texture and inner jelly as they ripen and slip from their stalks.",
+      "ideas": [
+        {
+          "id": "tomato-green-shoulder-blush",
+          "title": "Tomato Green Shoulder Blush",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "masking"],
+          "controls": ["blush-spread", "shoulder-green", "blush-tone"],
+          "cue": "The green shoulders of a tomato blush first at the blossom end and then creep toward the stalk. Across the days the red spreads evenly over the fruit's round body."
+        },
+        {
+          "id": "melon-rind-netting-crack",
+          "title": "Melon Rind Netting Crack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fracture", "texture"],
+          "controls": ["crack-count", "net-depth", "rind-tone"],
+          "cue": "The netted rind of a ripening melon takes on fine cracks that follow the raised lines of the net. Each crack lengthens slowly and the pale green between them warms to a golden tone."
+        },
+        {
+          "id": "kiwi-brown-fuzz-rub",
+          "title": "Kiwi Brown Fuzz Rub",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "displacement"],
+          "controls": ["fuzz-loss", "rub-depth", "skin-tone"],
+          "cue": "The brown fuzz on a kiwi rubs off where a thumb has pressed, leaving a smooth bare patch. The bare patch slowly softens and dims as the fruit gives under the thumb."
+        },
+        {
+          "id": "mango-cheek-blush-gloss",
+          "title": "Mango Cheek Blush Gloss",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["blush-tone", "gloss-level", "cheek-width"],
+          "cue": "A green mango turns golden on the cheek where the sun has touched it, and a soft blush spreads from that spot. Its skin gains a gloss that catches the light as the colour deepens over the week."
+        },
+        {
+          "id": "papaya-skin-speckle-field",
+          "title": "Papaya Skin Speckle Field",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "particles"],
+          "controls": ["speckle-density", "speck-tone", "field-size"],
+          "cue": "Dark speckles appear across the skin of a papaya and spread into a loose field over a week. The specks join at their edges into larger patches as the fruit turns from green to yellow."
+        },
+        {
+          "id": "persimmon-flesh-jelly-set",
+          "title": "Persimmon Flesh Jelly Set",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "lighting"],
+          "controls": ["jelly-tone", "flush-speed", "skin-gloss"],
+          "cue": "Inside a ripe persimmon the firm flesh loosens into a clear orange jelly that glows when held to a lamp. The jelly spreads from the centre outward as the fruit softens."
+        },
+        {
+          "id": "melon-seed-cavity-lantern",
+          "title": "Melon Seed Cavity Lantern",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "refraction"],
+          "controls": ["lantern-glow", "cavity-size", "seed-count"],
+          "cue": "A hollowed melon becomes a dim lantern whose seed cavity glows softly from within. The glow brightens for a few moments and then slowly fades as the flesh around the cavity dries."
+        },
+        {
+          "id": "melon-vine-slip-wilt",
+          "title": "Melon Vine Slip Wilt",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["displacement", "animation"],
+          "controls": ["stalk-tilt", "slip-speed", "wilt-tone"],
+          "cue": "The short vine that holds a ripe melon browns and bends until the melon slowly slips free of its stalk. It drops onto the straw with a slow tilt that ends in a settled rest."
+        }
+      ]
+    },
+    {
+      "id": "time-lapse-overlay-screens",
+      "title": "Time-Lapse Overlay Screens",
+      "summary": "On-screen counters, stamps, meters and timelines that mark how far the fruit has aged as the fast-forward runs.",
+      "ideas": [
+        {
+          "id": "fruit-bowl-day-counter-overlay",
+          "title": "Fruit Bowl Day Counter Overlay",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "time"],
+          "controls": ["digit-size", "tick-rate", "corner-inset"],
+          "cue": "A small clock-like counter in the corner of the frame ticks through the days while the bowl beneath it changes. Each day the digits flip with a short fade, and the counter holds for a moment before the next step."
+        },
+        {
+          "id": "time-lapse-fruit-skip-blend",
+          "title": "Time Lapse Fruit Skip Blend",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "animation"],
+          "controls": ["skip-step", "frame-blend", "flicker-amount"],
+          "cue": "Frames of the bowl play in quick skips, with each day shown as a single brief step. A slight flicker and cross-blend between steps hides the gap so the fruit seems to change smoothly."
+        },
+        {
+          "id": "day-stamp-fade-across-screen",
+          "title": "Day Stamp Fade Across Screen",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "compositing"],
+          "controls": ["stamp-size", "stamp-fade", "stamp-tint"],
+          "cue": "A large faint date stamp fades in over the middle of the screen and out again as the fruit below changes stage. The stamp carries a thin rule that draws itself from left to right before it dims."
+        },
+        {
+          "id": "ripeness-meter-overlay-bar",
+          "title": "Ripeness Meter Overlay Bar",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["geometry", "color", "data"],
+          "controls": ["bar-length", "fill-speed", "bar-tint"],
+          "cue": "A slim meter along the bottom of the frame fills as the fruit ripens and shows how far along it has come. Its colour shifts from green through yellow to brown, and each marked stage lights up as it is reached."
+        },
+        {
+          "id": "spoil-timeline-scrubber-bar",
+          "title": "Spoil Timeline Scrubber Bar",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "reactive",
+          "methods": ["time", "data"],
+          "controls": ["scrub-speed", "tick-spacing", "handle-size"],
+          "cue": "A horizontal timeline shows the days of the fruit's life with small tick marks, and a handle moves along it as the footage plays. A tap on a tick jumps the fruit to that day, and the tick lights in the bar's warm tone."
+        },
+        {
+          "id": "night-lapse-speed-ramp",
+          "title": "Night Lapse Speed Ramp",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["time", "motion"],
+          "controls": ["ramp-length", "skip-speed", "dusk-darken"],
+          "cue": "Playback speeds up from a slow crawl into a fast skip as the scene passes from morning into night and back again. Each night segment darkens and the skip rate eases back to slow at dawn."
+        },
+        {
+          "id": "counter-roll-number-scroll",
+          "title": "Counter Roll Number Scroll",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["typography", "motion"],
+          "controls": ["roll-speed", "digit-count", "roll-blur"],
+          "cue": "Digits in an odometer-style counter roll upward in a blur and settle onto each new day. The motion blur is heaviest at the start of each step and eases to a crisp numeral."
+        },
+        {
+          "id": "fruit-stage-caption-card",
+          "title": "Fruit Stage Caption Card",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["typography", "compositing"],
+          "controls": ["card-width", "caption-fade", "card-tone"],
+          "cue": "A caption card appears beside the fruit to name its stage, such as firm, turning or soft, and holds for a beat. The card fades out as the next stage begins and the fruit slides into view."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "id": "wolf-spider-eyeshine-lawn",
+  "title": "Wolf Spider Eyeshine on a Lawn",
+  "summary": "Wolf spiders on a dark lawn at night, shown through pinpoint eye glints under torchlight, spiders moving through dew-wet grass, silk draglines and the quiet of dawn.",
+  "families": [
+    {
+      "id": "eyeshine-glints",
+      "title": "Eyeshine Glints",
+      "summary": "Tiny reflective eyes catch torchlight and flash out of the dark grass, one pinprick at a time.",
+      "ideas": [
+        {
+          "id": "wolf-spider-eyeshine-pinpoint",
+          "title": "Wolf Spider Eyeshine Pinpoint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "particles"],
+          "controls": ["glint-size", "glint-count", "glint-fade"],
+          "cue": "A single pair of tiny green-white points flares in the grass when a torch beam crosses them. The glints shrink to dots and wink out one after another as the light moves on."
+        },
+        {
+          "id": "wolf-spider-eyeshine-torch-flash",
+          "title": "Wolf Spider Eyeshine Torch Flash",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "sprites"],
+          "controls": ["flash-strength", "flash-delay", "eye-spacing"],
+          "cue": "When the torch sweeps across a patch of grass, a row of paired eye glints flashes back at the light. Each pair brightens for a moment and then dims, leaving the patch dark again."
+        },
+        {
+          "id": "wolf-spider-eight-eye-ring",
+          "title": "Wolf Spider Eight Eye Ring",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["geometry", "lighting"],
+          "controls": ["ring-radius", "eye-pulse", "ring-tilt"],
+          "cue": "The eight eyes of a wolf spider show as two rows of glints arranged in a small curved ring on the head. The ring slowly tilts and brightens each time the head turns toward the light."
+        },
+        {
+          "id": "wolf-spider-eyeshine-colour-shift",
+          "title": "Wolf Spider Eyeshine Colour Shift",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["color", "lighting"],
+          "controls": ["hue-start", "hue-end", "shift-rate"],
+          "cue": "Eyeshine begins as a cool white glint and slides through a warm amber to a soft green as the torch angle changes. Each glint settles on its final tint and holds it until the light leaves."
+        },
+        {
+          "id": "eyeshine-blink-across-lawn",
+          "title": "Eyeshine Blink Across Lawn",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["instancing", "lighting", "time"],
+          "controls": ["blink-density", "blink-period", "field-spread"],
+          "cue": "Across a dark lawn, dozens of small eye glints open and close in a slow rolling wave. The blinking runs from one edge of the grass to the other and then starts again from the beginning."
+        },
+        {
+          "id": "wolf-spider-eyeshine-fade-in-dark",
+          "title": "Wolf Spider Eyeshine Fade in Dark",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "masking"],
+          "controls": ["fade-radius", "glint-hold", "edge-softness"],
+          "cue": "A group of eyeshine points holds steady inside a fading circle of torchlight at the edge of a lawn. As the circle shrinks, the glints dim one by one while the nearest ones stay visible the longest."
+        },
+        {
+          "id": "wolf-spider-tapetum-shimmer",
+          "title": "Wolf Spider Tapetum Shimmer",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "refraction"],
+          "controls": ["shimmer-depth", "tapetum-tint", "shimmer-speed"],
+          "cue": "The reflective layer behind a wolf spider's eyes throws back the light as a soft shimmer rather than a hard dot. The shimmer bends slightly as the spider shifts its head, so the glint seems to move inside the eye."
+        },
+        {
+          "id": "eyeshine-constellation-on-the-lawn",
+          "title": "Eyeshine Constellation on the Lawn",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["instancing", "depth", "lighting"],
+          "controls": ["star-count", "constellation-drift", "star-size"],
+          "cue": "Scattered eye glints across the grass gather into loose star patterns that hang over the dark lawn. The patterns drift slowly, and a few glints slip out of their shapes and join others nearby."
+        }
+      ]
+    },
+    {
+      "id": "night-stalk-walk",
+      "title": "Night Stalk Walk",
+      "summary": "Wolf spiders move low and patient through the grass, pausing, stepping and making short sudden runs.",
+      "ideas": [
+        {
+          "id": "wolf-spider-stalk-through-blades",
+          "title": "Wolf Spider Stalk Through Blades",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["motion", "displacement", "particles"],
+          "controls": ["blade-sway", "stalk-speed", "leg-spread"],
+          "cue": "A wolf spider creeps low through a clump of grass, its legs parting the blades one pair at a time. Each step bends the nearby stems and sends a few dew drops skidding down the leaves."
+        },
+        {
+          "id": "wolf-spider-dash-and-pause",
+          "title": "Wolf Spider Dash and Pause",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "motion", "trails"],
+          "controls": ["dash-length", "pause-length", "trail-fade"],
+          "cue": "The spider holds still with its legs folded, then bursts into a short fast run across the lawn. A faint trail of disturbed grass stays behind for a moment before it settles back down."
+        },
+        {
+          "id": "wolf-spider-leg-tap-ripple",
+          "title": "Wolf Spider Leg Tap Ripple",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["fields", "displacement"],
+          "controls": ["tap-rate", "ripple-reach", "ripple-decay"],
+          "cue": "Each leg tip touches the ground in a steady rhythm and sends a small ripple through the soil and the moss. The ripples spread outward in rings and fade before the next step lands."
+        },
+        {
+          "id": "wolf-spider-cross-the-path",
+          "title": "Wolf Spider Cross the Path",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["trails", "depth"],
+          "controls": ["path-width", "crossing-speed", "dust-trail"],
+          "cue": "A wolf spider walks slowly across a worn garden path that runs through the lawn. Behind it a faint line of dust and pollen traces its route, and the line fades as the spider reaches the grass on the far side."
+        },
+        {
+          "id": "lawn-spider-night-patrol",
+          "title": "Lawn Spider Night Patrol",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["instancing", "trails", "lighting"],
+          "controls": ["patrol-count", "route-length", "lamp-reach"],
+          "cue": "Several wolf spiders move in separate loops across the dark lawn, each leaving a thin glowing trail where the grass is brushed. The trails overlap and break apart as the spiders change direction."
+        },
+        {
+          "id": "wolf-spider-leg-fan-stretch",
+          "title": "Wolf Spider Leg Fan Stretch",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["geometry", "motion"],
+          "controls": ["fan-angle", "stretch-time", "joint-bend"],
+          "cue": "The spider opens its legs slowly into a wide fan, each joint unfolding in turn. Once the legs reach full spread, they fold back in the same order until the body sits low again."
+        },
+        {
+          "id": "wolf-spider-jump-arc-on-grass",
+          "title": "Wolf Spider Jump Arc on Grass",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["motion", "trails", "camera"],
+          "controls": ["jump-height", "arc-trail", "landing-shake"],
+          "cue": "A wolf spider leaps from a grass stem in a short arc, with a thin silk line trailing behind it. It lands on the lawn with a small bounce that flattens the blades under its feet."
+        },
+        {
+          "id": "wolf-spider-eight-step-gait",
+          "title": "Wolf Spider Eight Step Gait",
+          "realm": "designed",
+          "scale": "abstract",
+          "timing": "loop",
+          "methods": ["animation", "time", "procedural"],
+          "controls": ["gait-speed", "step-overlap", "stride-length"],
+          "cue": "The eight legs of a wolf spider move in an overlapping rhythm, each leg lifting and setting down a fraction of a beat after its neighbour. The pattern repeats smoothly, and its speed changes with the stride."
+        }
+      ]
+    },
+    {
+      "id": "dew-on-the-lawn",
+      "title": "Dew on the Lawn",
+      "summary": "Cold night dew gathers on blades, legs and spider backs, catching the torch and sliding off in drops.",
+      "ideas": [
+        {
+          "id": "lawn-dew-bead-catch",
+          "title": "Lawn Dew Bead Catch",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction", "lighting"],
+          "controls": ["bead-size", "bead-count", "glint-strength"],
+          "cue": "Dew beads sit along the edges of the grass and catch the torchlight as tiny clear lenses. Each bead throws a small bright point onto the blade beneath it."
+        },
+        {
+          "id": "dew-drop-line-on-spider-legs",
+          "title": "Dew Drop Line on Spider Legs",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction"],
+          "controls": ["drop-spacing", "leg-shine", "drop-weight"],
+          "cue": "Fine drops of dew line the hairs of a wolf spider's legs like beads on a string. The drops gleam in the torch beam and wobble gently whenever the spider takes a step."
+        },
+        {
+          "id": "lawn-dew-sheet-under-torchlight",
+          "title": "Lawn Dew Sheet Under Torchlight",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["fluids", "reflection", "lighting"],
+          "controls": ["sheet-thickness", "reflect-strength", "sheet-ripple"],
+          "cue": "A thin film of dew covers the lawn and mirrors the torch as a broad soft sheen. Where a spider moves across the grass, the film breaks into a small dark wake that slowly closes again."
+        },
+        {
+          "id": "dew-fall-on-dark-grass",
+          "title": "Dew Fall on Dark Grass",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["particles", "fields"],
+          "controls": ["fall-rate", "drop-size", "wind-drift"],
+          "cue": "Fine dew drops form slowly on the upper ends of the grass and drop off in a gentle, steady patter. Each drop catches the light for a moment before it reaches the soil."
+        },
+        {
+          "id": "wolf-spider-dew-film-shine",
+          "title": "Wolf Spider Dew Film Shine",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["refraction", "lighting"],
+          "controls": ["film-cover", "shine-level", "film-drip"],
+          "cue": "A thin layer of dew coats the top of a wolf spider's body and gives its back a wet, glassy look. The shine shifts as the spider turns, and small drips run off its sides."
+        },
+        {
+          "id": "dew-spill-from-bending-blade",
+          "title": "Dew Spill from Bending Blade",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement"],
+          "controls": ["spill-volume", "bend-angle", "splash-spread"],
+          "cue": "When a spider's weight bends a grass blade, the dew on its tip runs down in a quick bead and falls. The blade springs back, and the drop lands on the soil with a small ring of splash."
+        },
+        {
+          "id": "dew-breath-mist-over-lawn",
+          "title": "Dew Breath Mist over Lawn",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "noise", "scattering"],
+          "controls": ["mist-density", "breath-drift", "mist-height"],
+          "cue": "A low grey mist lifts slowly off the lawn in soft folds, as if the dew itself is breathing out. The mist scatters the torchlight into a warm haze that thins toward the top."
+        },
+        {
+          "id": "dew-bead-chime-on-blade",
+          "title": "Dew Bead Chime on Blade",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["audio", "particles", "time"],
+          "controls": ["chime-pitch", "chime-loudness", "bead-spacing"],
+          "cue": "Each dew bead that slides off a grass tip gives off a small clear chime, pitched by the bead's size. The chimes come in a loose scatter that quiets as the dew runs out."
+        }
+      ]
+    },
+    {
+      "id": "torchlight-sweep",
+      "title": "Torchlight Sweep",
+      "summary": "A torch beam moves across the lawn and reveals what the dark was hiding, then leaves an afterglow behind.",
+      "ideas": [
+        {
+          "id": "torch-sweep-finds-eyeshine",
+          "title": "Torch Sweep Finds Eyeshine",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "shadows", "masking"],
+          "controls": ["beam-width", "sweep-speed", "reveal-edge"],
+          "cue": "A torch beam sweeps slowly across the grass and turns the dark into a lit band. Eye glints hidden in the blades appear at the edge of the beam and fade back once the light has passed."
+        },
+        {
+          "id": "torch-flicker-on-lawn-glints",
+          "title": "Torch Flicker on Lawn Glints",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["flicker-depth", "flicker-rate", "glint-hold"],
+          "cue": "A flickering torch sends uneven light across the lawn, so the eye glints brighten and dim out of step with each other. The flicker keeps the whole patch of grass in a slow unsteady rhythm."
+        },
+        {
+          "id": "torch-arc-leaves-afterglow",
+          "title": "Torch Arc Leaves Afterglow",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["lighting", "trails", "post"],
+          "controls": ["arc-length", "afterglow-time", "glow-tint"],
+          "cue": "The torch swings in one wide arc across the lawn and leaves a soft glowing afterimage in its path. The afterglow fades from warm to cool as it drifts over the grass and goes dark."
+        },
+        {
+          "id": "torch-smoke-veil-over-grass",
+          "title": "Torch Smoke Veil over Grass",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting", "scattering"],
+          "controls": ["smoke-density", "veil-drift", "glow-scatter"],
+          "cue": "Thin smoke from a torch hangs low over the grass and spreads the light into a soft veil. The eye glints show through the haze as faint, blurred points."
+        },
+        {
+          "id": "torch-shadow-of-grass-blades",
+          "title": "Torch Shadow of Grass Blades",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "displacement"],
+          "controls": ["shadow-length", "blade-count", "sway-rate"],
+          "cue": "Long thin shadows of grass blades stretch across the lawn away from the torch. As a breeze moves the blades, the shadows sweep back and forth and cover and uncover the eye glints."
+        },
+        {
+          "id": "torch-cone-spotlight-hunt",
+          "title": "Torch Cone Spotlight Hunt",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["masking", "lighting", "camera"],
+          "controls": ["cone-angle", "cone-softness", "follow-lag"],
+          "cue": "A bright cone of light follows a wolf spider slowly across the lawn, and the rest of the grass falls into deeper dark. The cone tightens and eases as the spider pauses or moves on."
+        },
+        {
+          "id": "torch-heat-shimmer-over-lawn",
+          "title": "Torch Heat Shimmer over Lawn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting"],
+          "controls": ["shimmer-strength", "heat-rise", "shimmer-wave"],
+          "cue": "The warm air above a flaming torch wavers and bends the view of the grass behind it. Through the shimmer, the lawn looks as if it is moving slightly, and the eye glints ripple along with it."
+        },
+        {
+          "id": "lantern-glass-eyeshine-flare",
+          "title": "Lantern Glass Eyeshine Flare",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "geometry"],
+          "controls": ["flare-size", "flare-streak", "lens-tint"],
+          "cue": "A lantern glass catches the light and throws a short starburst across the grass that picks out a spider's eyes in one bright flash. The flare shrinks back into the glass and leaves only a faint warm ring."
+        }
+      ]
+    },
+    {
+      "id": "silk-and-burrow",
+      "title": "Silk and Burrow",
+      "summary": "Silk draglines, lined burrows and egg sacs that show how wolf spiders live and move in the grass.",
+      "ideas": [
+        {
+          "id": "wolf-spider-dragline-silk-jump",
+          "title": "Wolf Spider Dragline Silk Jump",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["trails", "lighting"],
+          "controls": ["line-thickness", "line-shine", "line-fade"],
+          "cue": "A fine silk dragline trails from a wolf spider as it jumps, the safety line catching the torchlight as a thin bright thread. The thread slowly loses its shine and blends into the grass."
+        },
+        {
+          "id": "wolf-spider-dragline-glints-in-torch",
+          "title": "Wolf Spider Dragline Glints in Torch",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["lighting", "geometry"],
+          "controls": ["thread-count", "thread-shine", "thread-sag"],
+          "cue": "Several draglines lie across the lawn and catch the torch as faint straight lines between stems. The lines sag a little under dew and shine more where the dew sits thickest."
+        },
+        {
+          "id": "wolf-spider-burrow-silk-lining",
+          "title": "Wolf Spider Burrow Silk Lining",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["masking", "lighting", "depth"],
+          "controls": ["lining-glow", "tunnel-depth", "silk-density"],
+          "cue": "The inside of a shallow burrow in the soil is lined with pale silk that shows faintly when a torch reaches into the opening. The lining glows softly and fades toward the dark bottom of the tunnel."
+        },
+        {
+          "id": "wolf-spider-burrow-doorway-in-roots",
+          "title": "Wolf Spider Burrow Doorway in Roots",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["depth", "masking", "texture"],
+          "controls": ["doorway-size", "root-tangle", "edge-wear"],
+          "cue": "A round doorway opens between two grass roots at the edge of the lawn. As the torch moves past, the doorway goes from a dark hole to a lit ring and then sinks back into shadow."
+        },
+        {
+          "id": "silk-lined-tunnel-breath",
+          "title": "Silk Lined Tunnel Breath",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fields", "lighting"],
+          "controls": ["breath-rate", "tunnel-glow", "air-drift"],
+          "cue": "Air moves slowly in and out of a silk-lined tunnel, and the loose silk on the inside lifts and settles with each breath. A faint light moves with the movement and brightens at the top of each breath."
+        },
+        {
+          "id": "wolf-spider-egg-sac-silk-glow",
+          "title": "Wolf Spider Egg Sac Silk Glow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "texture", "depth"],
+          "controls": ["sac-glow", "sac-size", "silk-weave"],
+          "cue": "A round egg sac of tight pale silk hangs from a wolf spider's rear, and the torch picks out its fine woven texture. The sac glows gently and keeps its soft shape as the spider walks."
+        },
+        {
+          "id": "silk-dragline-sway-in-breeze",
+          "title": "Silk Dragline Sway in Breeze",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["ribbons", "displacement"],
+          "controls": ["sway-amplitude", "breeze-gust", "line-slack"],
+          "cue": "A loose dragline lies over the grass and lifts a little in each breeze, swinging like a fine ribbon. When the breeze drops, the line settles back down and goes still on the blades."
+        },
+        {
+          "id": "wolf-spider-silk-thread-beads",
+          "title": "Wolf Spider Silk Thread Beads",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction"],
+          "controls": ["bead-spacing", "bead-glint", "thread-length"],
+          "cue": "Dew gathers at small spaced points along a silk thread and makes it look like a string of tiny lenses. The beads hold their places in the torchlight and shrink as the dew slowly evaporates."
+        }
+      ]
+    },
+    {
+      "id": "grass-and-wind",
+      "title": "Grass and Wind",
+      "summary": "The lawn itself moves with the night breeze, bending stems, shifting shadows and lifting seeds into the air.",
+      "ideas": [
+        {
+          "id": "lawn-blade-bend-under-spider",
+          "title": "Lawn Blade Bend under Spider",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "motion"],
+          "controls": ["bend-depth", "spring-back", "blade-count"],
+          "cue": "The grass blades under a walking wolf spider bow down and spring back one after another as it passes. The bending spreads outward a short distance from the spider's path before the blades settle."
+        },
+        {
+          "id": "lawn-grass-tip-sway-night-breeze",
+          "title": "Lawn Grass Tip Sway Night Breeze",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "noise", "fields"],
+          "controls": ["sway-speed", "breeze-gust", "tip-flex"],
+          "cue": "A soft breeze moves through the lawn and bends the tips of the grass in slow rolling waves. The waves pass across the whole field and make the glints in the grass rise and fall together."
+        },
+        {
+          "id": "lawn-seed-drift-over-grass",
+          "title": "Lawn Seed Drift over Grass",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["particles", "fields"],
+          "controls": ["seed-count", "drift-speed", "seed-size"],
+          "cue": "Light grass seeds lift off the seed heads and drift low over the lawn in no hurry. Where they pass through the torch beam they show as tiny specks that vanish when they drop into the dark."
+        },
+        {
+          "id": "clover-leaf-fold-at-dusk",
+          "title": "Clover Leaf Fold at Dusk",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["animation", "geometry"],
+          "controls": ["fold-speed", "leaf-count", "fold-angle"],
+          "cue": "The clover leaves on the lawn fold up slowly as the last light goes, each three-part leaf closing around its stem. By full night the clover is shut tight and the grass around it stands bare and dark."
+        },
+        {
+          "id": "lawn-stripe-pattern-under-torch",
+          "title": "Lawn Stripe Pattern under Torch",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["texture", "color"],
+          "controls": ["stripe-width", "stripe-tint", "stripe-fade"],
+          "cue": "Cut stripes on the lawn show as alternating bands of light and dark grass under the torch. The bands fade one at a time from the near edge, leaving the lawn plain and even."
+        },
+        {
+          "id": "grass-blade-shadow-lattice",
+          "title": "Grass Blade Shadow Lattice",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "lighting", "procedural"],
+          "controls": ["lattice-density", "shadow-soft", "lattice-drift"],
+          "cue": "Crossing shadows of many grass blades form a fine lattice over the ground when a torch is held low. The lattice shifts slightly with every gust, and the eye glints appear and vanish in its gaps."
+        },
+        {
+          "id": "lawn-moss-patch-glow",
+          "title": "Lawn Moss Patch Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "texture"],
+          "controls": ["moss-glow", "patch-size", "glow-breath"],
+          "cue": "A patch of moss at the lawn's edge gives off a faint green glow that rises and falls like slow breathing. A wolf spider resting on the moss is outlined by the glow until it moves away."
+        },
+        {
+          "id": "night-breeze-field-wash",
+          "title": "Night Breeze Field Wash",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["noise", "fields", "color"],
+          "controls": ["wash-speed", "wash-hue", "wash-contrast"],
+          "cue": "A soft wash of cool and warm tones moves slowly across the whole screen in the rhythm of a night breeze. The colours blend along the edges of each wave and fade back to dark between passes."
+        }
+      ]
+    },
+    {
+      "id": "dawn-retreat",
+      "title": "Dawn Retreat",
+      "summary": "As night ends the spiders withdraw, the dew lifts and the lawn goes quiet in the first grey light.",
+      "ideas": [
+        {
+          "id": "dawn-wolf-spider-retreat",
+          "title": "Dawn Wolf Spider Retreat",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "depth", "time"],
+          "controls": ["retreat-speed", "return-distance", "dawn-timing"],
+          "cue": "As the sky greys, wolf spiders walk back from the open lawn toward the grass roots and their burrows. Their movement slows and stops one by one until only the nearest one is still moving."
+        },
+        {
+          "id": "dawn-eyeshine-fade-out",
+          "title": "Dawn Eyeshine Fade Out",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "transition",
+          "methods": ["lighting", "time", "color"],
+          "controls": ["fade-start", "fade-tint", "fade-length"],
+          "cue": "The eye glints across the lawn lose their brightness as the grey light grows. Each glint shifts from a cool white to a dull grey before it disappears into the daylight."
+        },
+        {
+          "id": "grey-dawn-dew-lift",
+          "title": "Grey Dawn Dew Lift",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fluids", "time", "color"],
+          "controls": ["lift-rate", "mist-thin", "dew-warmth"],
+          "cue": "The dew on the lawn slowly turns to thin vapour in the early light and rises off the grass. The field grows clearer from the bottom up until the blades are fully dry."
+        },
+        {
+          "id": "wolf-spider-midnight-hush",
+          "title": "Wolf Spider Midnight Hush",
+          "realm": "designed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["audio", "fields"],
+          "controls": ["hush-level", "hush-spread", "calm-depth"],
+          "cue": "The lawn falls into a deep quiet with only the faint sound of dew and grass around it. The hush spreads from the centre of the field outward and stays steady until the first birds start to move."
+        },
+        {
+          "id": "sunrise-dew-prism-lawn",
+          "title": "Sunrise Dew Prism Lawn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["refraction", "color", "scattering"],
+          "controls": ["prism-strength", "rainbow-spread", "bead-sparkle"],
+          "cue": "Low sunlight hits the dew on the lawn and splits into faint colours in each bead. The colours spread across the grass and fade as the sun rises above the blades."
+        },
+        {
+          "id": "first-light-on-spider-back",
+          "title": "First Light on Spider Back",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["lighting", "color"],
+          "controls": ["light-warmth", "back-sheen", "light-spread"],
+          "cue": "The first warm light of morning crosses a wolf spider's back and gives its brown markings a soft gold edge. The light moves over its body in one slow sweep and then stays fixed."
+        },
+        {
+          "id": "dawn-wolf-spider-rest-curl",
+          "title": "Dawn Wolf Spider Rest Curl",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["animation", "motion"],
+          "controls": ["curl-depth", "rest-breath", "leg-fold"],
+          "cue": "A wolf spider settles into a low resting pose at the base of a grass clump, its legs tucked in close. It breathes in slow steady swells until the light is fully up."
+        },
+        {
+          "id": "dawn-eyeshine-hush-after-rain",
+          "title": "Dawn Eyeshine Hush after Rain",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["audio", "particles", "time"],
+          "controls": ["drip-rate", "hush-depth", "glint-tail"],
+          "cue": "After a light night rain the lawn drips softly in the quiet, and the last few eye glints blink slowly in the grey. Each drip sets off a faint shimmer as it lands on a blade."
+        }
+      ]
+    },
+    {
+      "id": "mothers-and-spiderlings",
+      "title": "Mothers and Spiderlings",
+      "summary": "A mother wolf spider carries her young on her back and tends them across the lawn.",
+      "ideas": [
+        {
+          "id": "spiderling-ride-on-mother-back",
+          "title": "Spiderling Ride on Mother Back",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "sustained",
+          "methods": ["particles", "instancing", "motion"],
+          "controls": ["spiderling-count", "cluster-spread", "ride-bob"],
+          "cue": "A mother wolf spider carries a dense cluster of tiny spiderlings on her back as she walks. The young shift and settle in place with every step, so the cluster bobs but does not come loose."
+        },
+        {
+          "id": "mother-egg-sac-carry-stride",
+          "title": "Mother Egg Sac Carry Stride",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["motion", "animation", "depth"],
+          "controls": ["carry-weight", "stride-length", "sac-sway"],
+          "cue": "A mother wolf spider walks with her egg sac held under her body, moving at an even pace through the grass. The sac swings a little with each stride and keeps its shape."
+        },
+        {
+          "id": "spiderling-scatter-from-mother-back",
+          "title": "Spiderling Scatter from Mother Back",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "once",
+          "methods": ["particles", "motion", "trails"],
+          "controls": ["scatter-reach", "scatter-count", "trail-fade"],
+          "cue": "When the mother stops on the lawn, the spiderlings climb off her back one by one and spread out in small trails. Each young one leaves a faint line on the grass as it walks away."
+        },
+        {
+          "id": "mother-guard-ring-of-lights",
+          "title": "Mother Guard Ring of Lights",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["instancing", "lighting", "geometry"],
+          "controls": ["ring-size", "light-count", "ring-pulse"],
+          "cue": "A ring of small eye glints circles a resting mother spider as she guards her young. The ring of lights pulses gently in time with the mother's breathing and dims when she turns."
+        },
+        {
+          "id": "spiderling-cluster-warm-glow",
+          "title": "Spiderling Cluster Warm Glow",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "instancing", "color"],
+          "controls": ["cluster-warmth", "glow-radius", "young-count"],
+          "cue": "A cluster of spiderlings on a grass stem gives off a warm amber glow that seems to come from the group as a whole. The glow is strongest at the centre of the cluster and softens toward the edges."
+        },
+        {
+          "id": "mother-wolf-spider-lullaby-hum",
+          "title": "Mother Wolf Spider Lullaby Hum",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["audio", "fields"],
+          "controls": ["hum-pitch", "hum-loudness", "hum-sway"],
+          "cue": "A low soft hum fills the still space around a mother wolf spider while she rests with her young. The hum rises and falls gently and fades into silence whenever the wind picks up."
+        },
+        {
+          "id": "spiderling-fan-out-on-lawn",
+          "title": "Spiderling Fan Out on Lawn",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["instancing", "trails", "motion"],
+          "controls": ["fan-angle", "fan-speed", "fan-trail"],
+          "cue": "A line of spiderlings leaves the mother's grass tuft and fans out across the lawn in a wide spread. The trails of each spiderling curve apart and slowly fade as the young reach the far grass."
+        },
+        {
+          "id": "eyeshine-family-light-procession",
+          "title": "Eyeshine Family Light Procession",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["instancing", "trails", "lighting"],
+          "controls": ["procession-length", "light-spacing", "trail-glow"],
+          "cue": "A line of eye glints moves across the lawn in a slow procession, with the mother's glints at the front and the young glints following close behind. The procession loops back when it reaches the far edge of the grass."
+        }
+      ]
+    }
+  ]
+}

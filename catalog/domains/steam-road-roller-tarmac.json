@@ -1,0 +1,703 @@
+{
+  "id": "steam-road-roller-tarmac",
+  "title": "Steam Road Roller Tarmac",
+  "summary": "A peaceful 1850 to 1980 road-building scene: an iron steam roller pressing hot tarmac, with its steam plume, firebox glow, marker flags and the crew who work beside it.",
+  "families": [
+    {
+      "id": "iron-drum-passes",
+      "title": "Iron Drum Passes",
+      "summary": "The heavy iron drum rolling slowly over fresh tarmac, pressing grit flat and turning at the end of each strip.",
+      "ideas": [
+        {
+          "id": "tarmac-roller-first-pass",
+          "title": "Tarmac Roller First Pass",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "displacement", "trails"],
+          "controls": ["drum-width", "pass-speed", "flatten-depth"],
+          "cue": "A heavy iron drum rolls slowly across a fresh black strip of tarmac and presses loose grit flat behind it. Pale chips sink under the rim and the surface closes into a smooth dark sheet."
+        },
+        {
+          "id": "roller-turnabout-arc",
+          "title": "Roller Turnabout Arc on Tarmac",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["motion", "trails", "shadows"],
+          "controls": ["turn-radius", "shadow-length", "wheel-lag"],
+          "cue": "At the end of the strip the roller swings round in a wide arc and its shadow sweeps across the road beside it. Overlapping ovals of pressed track stay on the tarmac where the drum turned."
+        },
+        {
+          "id": "roller-drum-rim-glint",
+          "title": "Roller Drum Rim Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "texture"],
+          "controls": ["rim-polish", "iron-tint", "wet-gloss"],
+          "cue": "Light slides across the curved iron rim as the drum turns, leaving a bright band that travels around its edge. A few grains of dust cling to the polished iron and flash each time they pass the sun."
+        },
+        {
+          "id": "roller-drum-hum-ripple",
+          "title": "Roller Drum Hum Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["audio", "displacement", "fields"],
+          "controls": ["hum-pitch", "ripple-reach", "hum-volume"],
+          "cue": "A low steady hum rolls out from the iron drum, and each slow revolution sends a faint ripple across the soft tar ahead of it. The ripple dies out a few metres down the road, where the surface has already begun to set."
+        },
+        {
+          "id": "gravel-crunch-under-drum",
+          "title": "Gravel Crunch Under Drum",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "audio", "fracture"],
+          "controls": ["chip-count", "crunch-gain", "chip-size"],
+          "cue": "Each time the drum meets a loose stone, the chip cracks into a few pale fragments that scatter and sink into the hot tarmac. The crunch repeats in a steady rhythm for as long as the roller keeps moving over the loose gravel."
+        },
+        {
+          "id": "drum-weight-sag-dent",
+          "title": "Drum Weight Sag Dent",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["displacement", "depth", "lighting"],
+          "controls": ["dent-depth", "sag-recovery", "shadow-soft"],
+          "cue": "A drum passing over a soft patch leaves a shallow dent that its weight presses deeper. The sides of the dent slowly rise back as the surface cools, and a bright lip of tar shows along the edge."
+        },
+        {
+          "id": "wide-drum-sweep-pattern",
+          "title": "Wide Drum Sweep Pattern",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "color", "motion"],
+          "controls": ["sweep-width", "colour-fade", "path-count"],
+          "cue": "A tracing of the roller's overlapping passes spreads across a whole village road, drawn as faint lines in lamplight. Each lap glows a little warmer before it fades into the dark tarmac."
+        },
+        {
+          "id": "sunrise-drum-hill-roll",
+          "title": "Sunrise Drum Hill Roll",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["color", "motion", "lighting"],
+          "controls": ["sun-tint", "hill-slope", "ray-count"],
+          "cue": "An iron drum rolls up a long grassy hill and leaves a dark road behind it, where the sunrise paints its rim gold. The road rises ahead of the drum like a ribbon unrolling over the crest."
+        }
+      ]
+    },
+    {
+      "id": "hot-tarmac-sheen",
+      "title": "Hot Tarmac Sheen",
+      "summary": "The surface of the freshly laid road, its heat shimmer, rain pools, chip glitter and the slow cooling of the black skin.",
+      "ideas": [
+        {
+          "id": "tarmac-sheen-heat-shimmer",
+          "title": "Tarmac Sheen Heat Shimmer",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["distortion", "lighting", "noise"],
+          "controls": ["shimmer-height", "heat-strength", "sheen-tint"],
+          "cue": "Rising heat bends the air above a freshly laid black road so the far end wobbles like water. A soft oily sheen moves across the surface as the sun shifts, and the shimmer thins out at the edges."
+        },
+        {
+          "id": "tarmac-pool-glimmer-patches",
+          "title": "Tarmac Pool Glimmer Patches",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "masking"],
+          "controls": ["patch-count", "glimmer-speed", "wet-depth"],
+          "cue": "Shallow pools of rain cling to the low dips in a fresh road and mirror the sky in thin bright patches. Each patch brightens and dims slowly as clouds drift overhead, then sinks away as the tar dries."
+        },
+        {
+          "id": "fresh-tarmac-breath-curl",
+          "title": "Fresh Tarmac Breath Curl",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "scattering", "noise"],
+          "controls": ["curl-rate", "mist-density", "cool-rate"],
+          "cue": "Thin white wisps lift from the warm black surface behind the roller and curl sideways in the morning air. The wisps thin as the road cools, leaving a faint dull grey film that clings to the tar."
+        },
+        {
+          "id": "tarmac-chip-glitter-field",
+          "title": "Tarmac Chip Glitter Field",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "color", "instancing"],
+          "controls": ["chip-sparkle", "chip-density", "chip-hue"],
+          "cue": "Crushed granite chips pressed into the road catch the low sun and glint like tiny mica flecks. The glints ripple along the road as the viewer moves and never repeat the same pattern twice."
+        },
+        {
+          "id": "tarmac-seam-hairline-close",
+          "title": "Tarmac Seam Hairline Close",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fracture", "depth", "color"],
+          "controls": ["seam-length", "seam-width", "dark-depth"],
+          "cue": "A thin hairline crack runs across the new road and is slowly closed by the hot tar that the drum pushes into it. The seam fades from black to the same dull grey as the surrounding surface and disappears."
+        },
+        {
+          "id": "bitumen-haze-over-tarmac",
+          "title": "Bitumen Haze Over Tarmac",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["volumes", "scattering", "lighting"],
+          "controls": ["haze-thickness", "haze-warmth", "sun-angle"],
+          "cue": "A faint brown haze hangs over the freshly laid bitumen, thickest where the roller has just passed. The haze drifts sideways with the breeze and thins as the sun climbs and warms the road."
+        },
+        {
+          "id": "roller-tread-imprint-ring",
+          "title": "Roller Tread Imprint Ring",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["decals", "displacement", "animation"],
+          "controls": ["ring-size", "imprint-depth", "ring-fade"],
+          "cue": "Each revolution of the drum leaves a faint circular print on the tar, a ring of fine shiny lines where the iron pressed hardest. The rings fade slowly behind the roller until the road looks smooth again."
+        },
+        {
+          "id": "tarmac-night-sealing-glow",
+          "title": "Tarmac Night Sealing Glow",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "loop",
+          "methods": ["lighting", "post", "color"],
+          "controls": ["glow-hue", "glow-bloom", "pulse-rate"],
+          "cue": "A soft amber glow seeps up from under a newly laid road at night, as if the tarmac held a slow fire inside it. The glow pulses faintly with each pass of the roller and then fades back into a dark sheen."
+        }
+      ]
+    },
+    {
+      "id": "steam-plume-column",
+      "title": "Steam Plume Column",
+      "summary": "The tall white plume from the boiler stack, its whistle puffs, its drift in the wind and the way sunlight moves through it.",
+      "ideas": [
+        {
+          "id": "steam-plume-column-rise",
+          "title": "Steam Plume Column Rise",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["volumes", "fluids", "scattering"],
+          "controls": ["plume-height", "plume-width", "puff-rate"],
+          "cue": "A tall white column of steam rises from the boiler stack and spreads into a soft cloud high above the road. Its edges thin out in the sunlight and the column keeps wavering slowly as the air moves."
+        },
+        {
+          "id": "whistle-puff-steam-burst",
+          "title": "Whistle Puff Steam Burst",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["particles", "fluids", "audio"],
+          "controls": ["puff-size", "whistle-pitch", "burst-gap"],
+          "cue": "A short whistle sounds and a round white puff bursts from the steam valve, then rolls outward in a loose ball. Each puff leaves a few fine droplets that catch the light before they evaporate."
+        },
+        {
+          "id": "plume-drift-across-fields",
+          "title": "Plume Drift Across Fields",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["fields", "noise", "displacement"],
+          "controls": ["wind-push", "drift-length", "plume-tilt"],
+          "cue": "When a breeze picks up, the steam plume bends over and streams sideways across the nearby hedge. The drift stretches the plume into a long pale ribbon that thins as it reaches the field edge."
+        },
+        {
+          "id": "sunbeam-shafts-through-steam",
+          "title": "Sunbeam Shafts Through Steam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "scattering", "shadows"],
+          "controls": ["beam-count", "beam-spread", "mist-gain"],
+          "cue": "Low sunlight slants through the rising steam and forms bright shafts that sway with the plume. Each shaft lights a patch of the road and fades as the steam thins out above the roller."
+        },
+        {
+          "id": "steam-plume-cloud-bubble",
+          "title": "Steam Plume Cloud Bubble",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["volumes", "color", "depth"],
+          "controls": ["bubble-count", "bubble-glow", "bubble-life"],
+          "cue": "Small rounded bubbles of steam form inside the main plume and drift upward at different speeds. Each bubble swells, glows faintly white against the sky, and then breaks softly into the air."
+        },
+        {
+          "id": "valve-hiss-plume-ring",
+          "title": "Valve Hiss Plume Ring",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "motion", "audio"],
+          "controls": ["ring-count", "hiss-level", "ring-speed"],
+          "cue": "A ring of steam floats out of the boiler valve, as if the engine were blowing smoke rings for fun. The rings glide along the road in a line, and each one melts into the sky once it is far enough away."
+        },
+        {
+          "id": "screen-wide-steam-haze",
+          "title": "Screen Wide Steam Haze",
+          "realm": "observed",
+          "scale": "screen",
+          "timing": "sustained",
+          "methods": ["compositing", "scattering", "color"],
+          "controls": ["haze-opacity", "sky-tint", "haze-reach"],
+          "cue": "A pale stain of steam spreads across the sky above the road and dims the blue. The haze slowly warms in tint as the sun lowers, then fades out after the roller has moved away."
+        },
+        {
+          "id": "kettle-song-steam-rise",
+          "title": "Kettle Song Steam Rise",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "particles", "time"],
+          "controls": ["song-tempo", "steam-count", "rise-speed"],
+          "cue": "A low kettle-like note rises from the boiler and steam beats out a slow rhythm in time with it. Each beat lifts a small puff of steam that sails up over the hedges and breaks apart in the breeze."
+        }
+      ]
+    },
+    {
+      "id": "firebox-glow-and-coal",
+      "title": "Firebox Glow and Coal",
+      "summary": "The warm light and quiet activity inside the firebox, from coal glow and embers to the boiler hum and the chimney smoke.",
+      "ideas": [
+        {
+          "id": "firebox-coal-glow-door",
+          "title": "Firebox Coal Glow Door",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "color", "shadows"],
+          "controls": ["coal-heat", "door-gap", "flicker-rate"],
+          "cue": "Red coals glow behind the open firebox door and throw a warm light across the iron deck. The light flickers softly as fresh coal shifts, and the shadows of the valve gear move with it."
+        },
+        {
+          "id": "firebox-ember-drift-stream",
+          "title": "Firebox Ember Drift Stream",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["particles", "depth", "motion"],
+          "controls": ["ember-count", "ember-lift", "cooling-rate"],
+          "cue": "Tiny orange embers lift from the firebox and float up toward the smokebox in a slow stream. Each ember cools from bright orange to grey before it drops onto the road."
+        },
+        {
+          "id": "coal-shovel-arc-scatter",
+          "title": "Coal Shovel Arc Scatter",
+          "realm": "inferred",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["animation", "particles", "lighting"],
+          "controls": ["shovel-swing", "coal-spill", "glow-burst"],
+          "cue": "A fireman swings a shovel of coal and the load scatters into the firebox in a bright arc of sparks. The glow flares briefly and then settles back to a steady red as the new coal catches."
+        },
+        {
+          "id": "water-gauge-lamp-reflection",
+          "title": "Water Gauge Lamp Reflection",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["reflection", "lighting", "texture"],
+          "controls": ["gauge-glow", "water-level", "glass-tint"],
+          "cue": "A glass water gauge on the boiler catches the firelight and shows a pale green line of water inside. The line rises and falls very slightly with each breath of the engine."
+        },
+        {
+          "id": "ash-pan-ember-fade",
+          "title": "Ash Pan Ember Fade",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["color", "lighting", "fields"],
+          "controls": ["ash-glow", "fade-length", "ember-crust"],
+          "cue": "Under the grate, the ash pan holds a pile of embers that slowly turns from orange to dull grey. The last sparks crust over and the light drains out of the pan as the boiler cools."
+        },
+        {
+          "id": "firebox-plate-dream-heat",
+          "title": "Firebox Plate Dream Heat",
+          "realm": "imagined",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["color", "lighting", "procedural"],
+          "controls": ["heat-pulse", "plate-hue", "pulse-depth"],
+          "cue": "The iron plate at the back of the firebox glows with a slow heartbeat of red light, as though a warm animal slept inside it. Each beat sends a soft ripple of heat across the metal and then dims again."
+        },
+        {
+          "id": "coal-smoke-curl-stack",
+          "title": "Coal Smoke Curl Stack",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["volumes", "fields", "noise"],
+          "controls": ["smoke-tint", "curl-tightness", "smoke-speed"],
+          "cue": "Dark coal smoke climbs from the chimney top in a loose twist and slowly lightens to grey as it rises. The smoke bends with the wind and dissolves into the steam plume beside it."
+        },
+        {
+          "id": "boiler-hum-pulse-glow",
+          "title": "Boiler Hum Pulse Glow",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["audio", "lighting", "depth"],
+          "controls": ["hum-tone", "pulse-rate", "glow-depth"],
+          "cue": "A steady low hum from the boiler shakes the brass fittings and makes the light around them pulse in time. Each pulse brightens a ring of rivets along the boiler and then softly lets go."
+        }
+      ]
+    },
+    {
+      "id": "flag-marker-line",
+      "title": "Flag Marker Line",
+      "summary": "The row of small flags and pennants that mark the edge of the new road, with their shadows, dust, chalk line and brass caps.",
+      "ideas": [
+        {
+          "id": "flag-marker-line-wave",
+          "title": "Flag Marker Line Wave",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["displacement", "animation", "color"],
+          "controls": ["flag-count", "flutter-speed", "flag-colour"],
+          "cue": "A row of small flags on wooden poles marks the edge of the new road and flutters in the breeze. Each flag ripples from its pole outward, so the whole line seems to wave in turn."
+        },
+        {
+          "id": "flag-pole-shadow-sway",
+          "title": "Flag Pole Shadow Sway",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["shadows", "animation", "lighting"],
+          "controls": ["shadow-length", "sway-amount", "sun-height"],
+          "cue": "The shadows of the flag poles stretch across the smooth road as the sun moves low in the afternoon. They sway slightly with the wind and shrink back as the light climbs."
+        },
+        {
+          "id": "pennant-snap-flutter",
+          "title": "Pennant Snap Flutter",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "reactive",
+          "methods": ["meshes", "displacement", "audio"],
+          "controls": ["snap-force", "pennant-length", "snap-volume"],
+          "cue": "A gust catches a small triangular pennant and it snaps out with a crisp sound that rings over the road. The cloth settles back in a soft wave once the gust has passed."
+        },
+        {
+          "id": "marker-flag-stripe-wash",
+          "title": "Marker Flag Stripe Wash",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["color", "texture", "lighting"],
+          "controls": ["stripe-hue", "stripe-width", "wash-level"],
+          "cue": "The stripes on each marker flag shift slowly through their colours as light passes over the cloth at different angles. The colour wash changes gently along the line and is brightest where the flags face the sun."
+        },
+        {
+          "id": "marker-flag-dust-ring",
+          "title": "Marker Flag Dust Ring",
+          "realm": "inferred",
+          "scale": "micro",
+          "timing": "transition",
+          "methods": ["particles", "fields", "depth"],
+          "controls": ["dust-ring-size", "dust-count", "settle-speed"],
+          "cue": "A ring of road dust lifts around the base of a marker flag each time a breeze hits the pole. The dust hangs in the air for a moment and then drifts down onto the edge of the tarmac."
+        },
+        {
+          "id": "stake-line-chalk-trail",
+          "title": "Stake Line Chalk Trail",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["trails", "lighting", "masking"],
+          "controls": ["trail-length", "trail-fade", "stake-gap"],
+          "cue": "A pale line of chalk marks runs between the wooden stakes that hold the flags and leads the eye along the planned road. The line fades from bright chalk to dull grey as the road is paved over it."
+        },
+        {
+          "id": "flag-pole-brass-crown-glint",
+          "title": "Flag Pole Brass Crown Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "reflection", "shadows"],
+          "controls": ["crown-gloss", "glint-rate", "pole-tint"],
+          "cue": "A small brass cap on top of each pole catches the morning light and throws a tiny bright point across the grass. The glint blinks slowly as the wind turns the flag and then steadies once the air is still."
+        },
+        {
+          "id": "flag-marker-sky-banner",
+          "title": "Flag Marker Sky Banner",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["color", "motion", "depth"],
+          "controls": ["banner-length", "banner-hue", "banner-fade"],
+          "cue": "A long painted banner of coloured cloth unrolls in the sky above the road, as if the marker flags had grown into one great ribbon. It drifts slowly away and thins to a faint line before it vanishes."
+        }
+      ]
+    },
+    {
+      "id": "smooth-road-ribbon",
+      "title": "Smooth Road Ribbon",
+      "summary": "The finished road itself: the laid ribbon of surface, its camber, painted edges, verges, puddles and milestone.",
+      "ideas": [
+        {
+          "id": "road-ribbon-laid-sheet",
+          "title": "Road Ribbon Laid Sheet",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["meshes", "depth", "texture"],
+          "controls": ["ribbon-width", "lay-speed", "sheen-strength"],
+          "cue": "A fresh ribbon of black surface unrolls behind the paver and stretches along the valley floor. Its edges sharpen as it sets, and the sheen across the surface spreads gently toward the horizon."
+        },
+        {
+          "id": "road-crown-slope-shade",
+          "title": "Road Crown Slope Shade",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["lighting", "shadows", "depth"],
+          "controls": ["crown-height", "slope-shade", "camber-width"],
+          "cue": "A gentle camber rises in the middle of the road and throws a soft shade down each side. The shade sharpens as the sun moves, and the road gradually reads as a smooth arched back."
+        },
+        {
+          "id": "white-edge-line-ribbon",
+          "title": "White Edge Line Ribbon",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["decals", "color", "masking"],
+          "controls": ["line-brightness", "line-thickness", "line-run"],
+          "cue": "A thin white line is painted along the new road's edge and runs out ahead of the roller into the distance. The line dries from wet white to a matte chalk shade and remains as a clean border."
+        },
+        {
+          "id": "culvert-bridge-road-dip",
+          "title": "Culvert Bridge Road Dip",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["displacement", "depth", "shadows"],
+          "controls": ["dip-depth", "dip-width", "shadow-run"],
+          "cue": "Where the road crosses a small culvert, the surface dips slightly and a shadow pools in the hollow. The dip smooths out as the road is laid over it and the shadow shrinks to a thin dark line."
+        },
+        {
+          "id": "grass-verge-blend-edge",
+          "title": "Grass Verge Blend Edge",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["masking", "texture", "color"],
+          "controls": ["verge-width", "blend-softness", "grass-tint"],
+          "cue": "Where the tarmac meets the grass verge, the black edge softens into green-dusted soil. Blades of grass poke through the blend in a feathered fringe that fades out toward the middle of the road."
+        },
+        {
+          "id": "road-ribbon-puddle-mirror",
+          "title": "Road Ribbon Puddle Mirror",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["reflection", "refraction", "lighting"],
+          "controls": ["mirror-clarity", "ripple-size", "sky-tint"],
+          "cue": "A shallow puddle on the new road reflects the blue sky and the bright passing clouds. Small ripples cross the mirror whenever a breeze touches it, and the reflection breaks up into shimmering patches."
+        },
+        {
+          "id": "trailing-sheen-run",
+          "title": "Trailing Sheen Run",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["trails", "lighting", "animation"],
+          "controls": ["sheen-length", "sheen-speed", "run-count"],
+          "cue": "A bright sheen runs down the length of the new road like a slow wave of light. It starts at the roller and travels ahead to the far horizon, then begins again on a steady loop."
+        },
+        {
+          "id": "milestone-mark-road-post",
+          "title": "Milestone Mark Road Post",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["meshes", "lighting", "color"],
+          "controls": ["stone-glow", "mark-size", "sun-warmth"],
+          "cue": "A carved milestone stands at the road's edge and is brushed with fresh grey paint for the first time. Its numbers catch the sun, and the paint dries from wet white to chalky white."
+        }
+      ]
+    },
+    {
+      "id": "morning-crew-ambience",
+      "title": "Morning Crew Ambience",
+      "summary": "The quiet working life beside the roller: the crew's tea, shovels, lunch bell, handcart, kettle and the village lantern at dawn.",
+      "ideas": [
+        {
+          "id": "crew-breakfast-tin-steam",
+          "title": "Crew Breakfast Tin Steam",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["particles", "lighting", "fluids"],
+          "controls": ["tin-steam", "kettle-size", "dawn-warmth"],
+          "cue": "A tin mug of tea steams on a flat stone while the road crew wait for the roller to warm up. The steam curls up into the cool dawn light and disappears in short wisps."
+        },
+        {
+          "id": "shovel-stack-rhythm-dust",
+          "title": "Shovel Stack Rhythm Dust",
+          "realm": "observed",
+          "scale": "body",
+          "timing": "loop",
+          "methods": ["animation", "particles", "audio"],
+          "controls": ["shovel-rhythm", "dust-cloud", "stack-height"],
+          "cue": "Workers stack shovelfuls of loose gravel in a steady rhythm, sending small clouds of dust into the early light. Each cloud drifts sideways and settles on the boots and the tarmac nearby."
+        },
+        {
+          "id": "lunch-bell-echo-field",
+          "title": "Lunch Bell Echo Field",
+          "realm": "inferred",
+          "scale": "landscape",
+          "timing": "once",
+          "methods": ["audio", "fields", "depth"],
+          "controls": ["bell-volume", "echo-length", "echo-fade"],
+          "cue": "A hand bell rings at the end of the morning shift and the sound rolls out across the open fields. Each echo fades a little further away until the last faint tone dies in the hedges."
+        },
+        {
+          "id": "tool-cart-wheel-spin",
+          "title": "Tool Cart Wheel Spin",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["animation", "motion", "shadows"],
+          "controls": ["wheel-spin", "cart-load", "shadow-sweep"],
+          "cue": "A small handcart of tools rolls slowly along the verge, its wooden wheels turning in a steady spin. The shadow of the cart rocks across the grass in step with each slow turn."
+        },
+        {
+          "id": "boiler-rim-tea-kettle",
+          "title": "Boiler Rim Tea Kettle",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "reflection", "color"],
+          "controls": ["rim-warmth", "kettle-gleam", "light-spread"],
+          "cue": "A tea kettle sits on the warm rim of the boiler and its polished lid gleams with reflected firelight. The gleam spreads softly across the nearby tools and fades as the kettle cools."
+        },
+        {
+          "id": "village-watch-lantern-glow",
+          "title": "Village Watch Lantern Glow",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "compositing", "depth"],
+          "controls": ["lantern-warmth", "watch-radius", "glow-fade"],
+          "cue": "A lantern is lit at the edge of a small village where the road crew sleep, and its warm light drifts toward the roller. The glow fades out slowly as the morning brightens over the rooftops."
+        },
+        {
+          "id": "sunrise-lunchbox-glint",
+          "title": "Sunrise Lunchbox Glint",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "reflection", "texture"],
+          "controls": ["tin-gleam", "box-tint", "sunrise-angle"],
+          "cue": "A tin lunchbox sits on a low wall and catches the first red light of sunrise. The metal glints and then dulls as the sun climbs and the warm tone fades to plain daylight."
+        },
+        {
+          "id": "gate-whistle-crew-note",
+          "title": "Gate Whistle Crew Note",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "reactive",
+          "methods": ["audio", "trails", "motion"],
+          "controls": ["note-length", "note-trail", "whistle-gain"],
+          "cue": "A short whistle calls the crew to the gate and a thin trail of light follows the sound across the field. The trail bends toward each worker in turn, then dissolves as the crew walks back to the road."
+        }
+      ]
+    },
+    {
+      "id": "dusk-cooling-road",
+      "title": "Dusk Cooling Road",
+      "summary": "The end of the working day: the road cooling from warm brown to grey, the lamp line, the parked roller in silhouette and the evening sky.",
+      "ideas": [
+        {
+          "id": "cooling-road-dusk-sheen",
+          "title": "Cooling Road Dusk Sheen",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["color", "lighting", "fields"],
+          "controls": ["cooling-hue", "sheen-fade", "dusk-depth"],
+          "cue": "As the sun sinks, the warm black road shifts from a glossy dark brown to a cool grey. The fading sheen slowly spreads across the surface until the whole road looks matte in the dusk."
+        },
+        {
+          "id": "dusk-lamp-line-tarmac",
+          "title": "Dusk Lamp Line Tarmac",
+          "realm": "designed",
+          "scale": "landscape",
+          "timing": "sustained",
+          "methods": ["lighting", "masking", "shadows"],
+          "controls": ["lamp-count", "lamp-warmth", "shadow-length"],
+          "cue": "A line of small oil lamps is lit along the new road as the evening sets in. Each lamp throws a warm pool onto the tarmac, and the pools join into one soft path."
+        },
+        {
+          "id": "parked-roller-dusk-silhouette",
+          "title": "Parked Roller Dusk Silhouette",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["shadows", "lighting", "depth"],
+          "controls": ["silhouette-edge", "glow-rim", "sky-gradient"],
+          "cue": "The steam roller stands parked on the finished road with its drum outlined against the orange evening sky. The silhouette stays sharp while the sky above it slowly shifts through violet into deep blue."
+        },
+        {
+          "id": "dusk-bat-swoop-tarmac",
+          "title": "Dusk Bat Swoop Over Tarmac",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["particles", "trails", "motion"],
+          "controls": ["swoop-count", "trail-length", "dusk-dark"],
+          "cue": "A few small bats flick low over the new road and dart after moths in quick zigzags. Each swoop leaves a faint trail that fades before the next bat turns back."
+        },
+        {
+          "id": "cool-breath-evening-mist",
+          "title": "Cool Breath Evening Mist",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["volumes", "scattering", "fields"],
+          "controls": ["mist-depth", "mist-cool", "mist-spread"],
+          "cue": "A low evening mist settles over the cooled road and gathers in the dips and along the verge. The mist thickens slowly, then thins and lifts when the first stars appear."
+        },
+        {
+          "id": "pennant-fold-dusk-stop",
+          "title": "Pennant Fold Dusk Stop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["animation", "meshes", "color"],
+          "controls": ["fold-speed", "pennant-hue", "fold-depth"],
+          "cue": "At the end of the day the crew folds the marker flags and each pennant is gathered into a neat bundle. The bright colours dull to deep shades as the last light leaves the cloth."
+        },
+        {
+          "id": "star-lamp-field-over-road",
+          "title": "Star Lamp Field Over Road",
+          "realm": "imagined",
+          "scale": "cosmic",
+          "timing": "loop",
+          "methods": ["lighting", "instancing", "time"],
+          "controls": ["star-count", "lamp-drift", "twinkle-rate"],
+          "cue": "Small points of light drift up from the road like sparks, and each one settles into the sky as a faint star. The stars twinkle slowly in a loop above the road that the roller left behind."
+        },
+        {
+          "id": "last-steam-whisper-dusk",
+          "title": "Last Steam Whisper Dusk",
+          "realm": "imagined",
+          "scale": "screen",
+          "timing": "once",
+          "methods": ["compositing", "fluids", "time"],
+          "controls": ["whisper-length", "fade-rate", "screen-tint"],
+          "cue": "A last thin wisp of steam drifts across the whole screen in a single slow sweep, as if the day were breathing out. The wisp thins to nothing and the screen returns to the still dark road."
+        }
+      ]
+    }
+  ]
+}

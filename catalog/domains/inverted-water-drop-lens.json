@@ -1,0 +1,703 @@
+{
+  "id": "inverted-water-drop-lens",
+  "title": "Inverted Scene in a Water Drop",
+  "summary": "A water drop on glass or a leaf acts as a tiny lens that flips and magnifies the scene behind it, and also gathers light into bright focal spots and caustic lines.",
+  "families": [
+    {
+      "id": "drop-birth-on-glass",
+      "title": "Drop Birth on Glass",
+      "summary": "Drops form, swell, stretch and settle on clean glass and other smooth surfaces.",
+      "ideas": [
+        {
+          "id": "dew-bead-swelling-on-pane",
+          "title": "Dew Bead Swelling on Pane",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction"],
+          "controls": ["bead-growth", "pane-chill"],
+          "cue": "Moist air cools against a window pane and tiny beads of water appear at scattered points. Each bead swells slowly and catches the light until it grows heavy enough to roll down the glass."
+        },
+        {
+          "id": "tap-nozzle-drop-pinch-off",
+          "title": "Tap Nozzle Water Drop Pinch-Off",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "displacement"],
+          "controls": ["neck-stretch", "drop-weight"],
+          "cue": "A drop hangs from a glass tap nozzle and stretches into a thin neck. The neck snaps, and the round drop falls onto a glass sheet where it lands with a small flat splash."
+        },
+        {
+          "id": "drop-spreading-into-glass-disc",
+          "title": "Water Drop Spreading Into Glass Disc",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "geometry"],
+          "controls": ["spread-radius", "wetting-rate"],
+          "cue": "A fallen drop meets a clean glass sheet and spreads outward into a flattened disc. Its rim stays dark while the middle thins, and the disc stops once it reaches its final width."
+        },
+        {
+          "id": "lens-drop-settling-on-coaster",
+          "title": "Lens Drop Settling on Coaster",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "refraction"],
+          "controls": ["settle-time", "coaster-tint"],
+          "cue": "A drop slides off a glass and settles on a wooden coaster, rounding itself into a dome. As it sits, the dome becomes a small lens that begins to show the coaster grain through its middle."
+        },
+        {
+          "id": "pearl-drop-on-lacquer",
+          "title": "Pearl Water Drop on Lacquer",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "lighting"],
+          "controls": ["pearl-sheen", "lacquer-gloss"],
+          "cue": "A water drop rests on a dark lacquered tray and shows a soft pearly sheen across its dome. The sheen slides from one side to the other whenever the tray is slowly tilted."
+        },
+        {
+          "id": "spider-silk-dew-bead-chain",
+          "title": "Spider Silk Dew Bead Chain",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "sustained",
+          "methods": ["particles", "refraction", "geometry"],
+          "controls": ["bead-spacing", "silk-sag"],
+          "cue": "Dew gathers along a spider silk thread and forms a line of evenly spaced beads. Each bead holds a tiny flipped picture of the meadow behind it, and the thread sags a little under the weight."
+        },
+        {
+          "id": "speaker-cone-droplet-ripple",
+          "title": "Speaker Cone Droplet Ripple",
+          "realm": "inferred",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "displacement"],
+          "controls": ["cone-frequency", "ripple-count"],
+          "cue": "A drop of water sits on a loudspeaker cone that is playing a low steady tone. The surface of the drop shivers in a regular pattern, flattening and bulging as the cone moves beneath it."
+        },
+        {
+          "id": "pin-head-drop-balance",
+          "title": "Pin Head Water Drop Balance",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["fluids", "lighting"],
+          "controls": ["pin-width", "balance-tilt"],
+          "cue": "A drop clings to the tip of a steel pin and holds a bright dot of reflected light. A slight tilt makes it wobble, and then it slides to one side before it gathers again."
+        }
+      ]
+    },
+    {
+      "id": "inverted-scene-in-drop",
+      "title": "Inverted Scene in the Drop",
+      "summary": "A drop shows the scene behind it upside down and enlarged, and the flipped picture moves as the drop moves.",
+      "ideas": [
+        {
+          "id": "inverted-grass-field-in-drop",
+          "title": "Inverted Grass Field in Water Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["refraction", "distortion"],
+          "controls": ["flip-amount", "zoom-level"],
+          "cue": "A drop rests on a glass sheet with a tiny grass field behind it. Inside the drop the grass appears upside down and enlarged, and the flipped blades shift as the drop slides a little."
+        },
+        {
+          "id": "dew-drop-inverted-street-lamp",
+          "title": "Dew Drop Inverted Street Lamp",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "lighting"],
+          "controls": ["lamp-brightness", "image-scale"],
+          "cue": "A dew drop on a windowpane picks up a distant street lamp and shows it upside down in the middle. When a car passes behind the glass, the inverted lamp dims and sweeps across the drop."
+        },
+        {
+          "id": "ant-crossing-inverted-drop-image",
+          "title": "Ant Crossing Inverted Drop Image",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["refraction", "animation"],
+          "controls": ["ant-speed", "drop-zoom"],
+          "cue": "A small ant walks along a leaf under a water drop and shows up in the drop as a tiny upside-down shape. Its legs seem to move the wrong way round as it crosses the middle of the drop."
+        },
+        {
+          "id": "sunset-flipped-in-bench-bead",
+          "title": "Sunset Flipped in Bench Bead",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["color", "refraction"],
+          "controls": ["horizon-tilt", "sun-size"],
+          "cue": "A bead of water on a bench shows a whole evening sky inside it, with the horizon flipped to the top. As the sun sinks, the bright disc in the bead slides down and out past the bottom edge."
+        },
+        {
+          "id": "reversed-letters-in-droplet-lens",
+          "title": "Reversed Letters in Droplet Lens",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["typography", "refraction"],
+          "controls": ["letter-size", "flip-angle"],
+          "cue": "A printed word on a page is seen through a drop of water and appears reversed and enlarged. The letters flip one by one as the drop is nudged across the page."
+        },
+        {
+          "id": "candle-flame-inverted-in-bead",
+          "title": "Candle Flame Inverted in Bead",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["refraction", "lighting", "particles"],
+          "controls": ["flame-flicker", "bead-size"],
+          "cue": "A candle flame seen through a round water bead on a table appears upside down, flickering inside the bead. Small sparks drift off the tip of the flame and fall past the edge of the bead."
+        },
+        {
+          "id": "windscreen-drop-inverted-mountain",
+          "title": "Windscreen Drop Inverted Mountain",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "loop",
+          "methods": ["refraction", "depth"],
+          "controls": ["ridge-height", "drop-pan"],
+          "cue": "A rain drop on a car windscreen shows a distant mountain ridge flipped upside down in its centre. As the car moves, the ridge slides through the drop and reappears from the other side."
+        },
+        {
+          "id": "waving-hand-reversed-through-bead",
+          "title": "Waving Hand Reversed Through Bead",
+          "realm": "imagined",
+          "scale": "body",
+          "timing": "reactive",
+          "methods": ["refraction", "motion"],
+          "controls": ["wave-speed", "bead-focus"],
+          "cue": "A hand waves in front of a water bead and shows up flipped and enlarged in the middle of it. The reversed fingers lag slightly behind the real hand, so the flipped motion trails across the bead."
+        }
+      ]
+    },
+    {
+      "id": "caustic-focal-light",
+      "title": "Caustic and Focal Light",
+      "summary": "Drops gather sunlight into bright focal spots and throw curved caustic lines and sparkles onto the surface below.",
+      "ideas": [
+        {
+          "id": "caustic-crescent-under-oak-drop",
+          "title": "Caustic Crescent Under Oak Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["focus-spread", "light-intensity"],
+          "cue": "A drop sitting on an oak table focuses sunlight into a bright spot with a thin curved edge. The curved edge shimmers and breathes as the drop's shape rounds and flattens."
+        },
+        {
+          "id": "focal-spot-sliding-along-oak-grain",
+          "title": "Focal Spot Sliding Along Oak Grain",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["lighting", "shadows"],
+          "controls": ["spot-size", "sun-angle"],
+          "cue": "A clear water drop on an oak table gathers sunlight into a small, very bright spot. As the sun moves across the room, the spot slides along the grain and grows softer at its edges."
+        },
+        {
+          "id": "drop-array-caustic-web-wall",
+          "title": "Drop Array Caustic Web on Wall",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "refraction", "fields"],
+          "controls": ["web-density", "shimmer-rate"],
+          "cue": "A scatter of drops on a sunlit sill casts a web of bright curved lines across the wall. Each line brightens and dims as the drops tremble in a light breeze."
+        },
+        {
+          "id": "drop-caustic-dance-on-pebbles",
+          "title": "Drop Caustic Dance on Pebbles",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "noise"],
+          "controls": ["wave-chop", "pebble-tint"],
+          "cue": "Light from a bright lamp shines through a row of drops onto a pebble floor. Their combined bright lines wobble over the stones as the drops shiver against the glass."
+        },
+        {
+          "id": "droplet-sunspot-scorching-dry-leaf",
+          "title": "Droplet Sunspot Scorching Dry Leaf",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "color", "fracture"],
+          "controls": ["spot-heat", "leaf-curl"],
+          "cue": "A drop on a dry leaf gathers the midday sun into a tiny hot spot. The leaf under the spot darkens, curls at the edge and then sends out a thin wisp of smoke."
+        },
+        {
+          "id": "sparkle-net-over-kitchen-counter",
+          "title": "Sparkle Net Over Kitchen Counter",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "sprites"],
+          "controls": ["sparkle-count", "counter-gloss"],
+          "cue": "Sunlight through a jar of water sends a net of small bright sparkles over a kitchen counter. The sparkles jitter and drift in slow waves whenever the jar is brushed."
+        },
+        {
+          "id": "breathing-focal-dot-on-dewdrop-stone",
+          "title": "Breathing Focal Dot on Dewdrop Stone",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "time"],
+          "controls": ["breath-period", "spot-glow"],
+          "cue": "A dewdrop on a pale stone holds a bright focal dot that swells and fades in a slow rhythm, like a soft breath. Each swell lifts a faint shadow line out of the stone's surface."
+        },
+        {
+          "id": "tea-tray-caustic-ribbon",
+          "title": "Tea Tray Caustic Ribbon",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["lighting", "ribbons"],
+          "controls": ["ribbon-length", "tray-speed"],
+          "cue": "A clear glass of water on a bright tea tray lays a flickering ribbon of light across the metal. When someone lifts the glass, the ribbon whips sideways and breaks into small curls."
+        }
+      ]
+    },
+    {
+      "id": "drop-rolling-sliding",
+      "title": "Rolling and Sliding Drops",
+      "summary": "Drops roll, skid, wobble and merge as they move over tilted, greased or hot surfaces.",
+      "ideas": [
+        {
+          "id": "windscreen-drop-rolling-trail",
+          "title": "Windscreen Drop Rolling Trail",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction", "motion"],
+          "controls": ["roll-speed", "wind-drag"],
+          "cue": "A drop slides down a tilted windscreen and leaves a short wet trail on the glass behind it. Wind blowing across the glass bends the drop's path and speeds it up on one side."
+        },
+        {
+          "id": "leaf-rolling-drop-spinning-scene",
+          "title": "Leaf Rolling Drop Spinning Scene",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "motion"],
+          "controls": ["spin-rate", "image-flip"],
+          "cue": "A drop rolls along a leaf and the scene inside it turns as the drop turns, so the flipped image seems to spin in place. The picture stays sharp while the drop rotates through a full turn."
+        },
+        {
+          "id": "greased-glass-drop-wobble",
+          "title": "Greased Glass Drop Wobble",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "displacement"],
+          "controls": ["wobble-freq", "grease-slip"],
+          "cue": "A drop on greased glass wobbles back and forth like jelly when the table is tapped. Each wobble shifts its round outline and then settles back into a dome."
+        },
+        {
+          "id": "pane-drop-chain-merging",
+          "title": "Pane Drop Chain Merging",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles"],
+          "controls": ["merge-rate", "chain-length"],
+          "cue": "Several small drops on a pane run into each other as they slide down. Where two meet they merge into one bigger drop that speeds up and clears a wider track."
+        },
+        {
+          "id": "drop-skidding-off-glass-lip",
+          "title": "Drop Skidding Off Glass Lip",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["fluids", "motion"],
+          "controls": ["edge-angle", "release-speed"],
+          "cue": "A drop reaches the lip of a glass and hangs for a moment before it skids off. It falls in a short arc and lands on a wooden tray with a soft tap."
+        },
+        {
+          "id": "sand-track-behind-rolling-drop",
+          "title": "Sand Track Behind Rolling Drop",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "displacement"],
+          "controls": ["sand-grain", "drop-mass"],
+          "cue": "A drop rolls across a dry sandy floor and carves a thin curved track behind it. The track fills with a dark wet line that dries lighter as the drop moves on."
+        },
+        {
+          "id": "hot-plate-skating-drop",
+          "title": "Hot Plate Skating Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "loop",
+          "methods": ["fluids", "particles", "lighting"],
+          "controls": ["plate-heat", "hover-height"],
+          "cue": "A drop lands on a very hot metal plate and skates over a thin cushion of its own vapour. It darts in quick loops, throwing off faint steam puffs that catch the light."
+        },
+        {
+          "id": "fern-tip-drop-swaying",
+          "title": "Fern Tip Drop Swaying",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["displacement", "fluids"],
+          "controls": ["sway-amp", "drop-weight"],
+          "cue": "A drop hangs from the tip of a fern frond and swings when a gust bends the leaf. Its weight drags the frond back down, and the drop trembles before it falls."
+        }
+      ]
+    },
+    {
+      "id": "drying-drop-fade",
+      "title": "Drying Drops and Fading Images",
+      "summary": "Drops shrink, leave stains, fog and glints behind as the water goes, and the flipped picture inside them sharpens or fades with them.",
+      "ideas": [
+        {
+          "id": "drying-drop-shrinks-under-lamp",
+          "title": "Drying Drop Shrinks Under Lamp",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "lighting"],
+          "controls": ["shrink-rate", "lamp-heat"],
+          "cue": "A drop on a warm glass tabletop shrinks as its water evaporates in the lamp light. The inverted scene inside it grows sharper with each step, and the edge pulls tighter until only a faint circle remains."
+        },
+        {
+          "id": "dried-edge-stain-from-drop",
+          "title": "Dried Edge Stain From Drop",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["fluids", "texture"],
+          "controls": ["edge-darkness", "dry-time"],
+          "cue": "As a drop on a dusty glass dries, the water drags dust toward its outer edge. The rim darkens into a crisp stain while the middle clears, leaving a pale centre inside the mark."
+        },
+        {
+          "id": "warm-glass-fog-from-cold-drop",
+          "title": "Warm Glass Fog From Cold Drop",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "noise"],
+          "controls": ["fog-density", "fade-speed"],
+          "cue": "A cold drop on warm glass leaves a misty fog patch that thins outward. The fog fades bit by bit, and the inverted view through the last thick patch clears last."
+        },
+        {
+          "id": "final-glint-of-drying-pearl",
+          "title": "Final Glint of Drying Pearl",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "once",
+          "methods": ["lighting", "sprites"],
+          "controls": ["glint-size", "last-breath"],
+          "cue": "The last bead of water on a stalk shrinks to a single pearl with one bright glint. The glint flickers a few times and goes out as the bead vanishes."
+        },
+        {
+          "id": "hot-coin-drop-vanishing-in-steam",
+          "title": "Hot Coin Drop Vanishing in Steam",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["particles", "fluids", "fields"],
+          "controls": ["steam-volume", "coin-heat"],
+          "cue": "A drop of water lands on a hot brass coin and hisses into a cloud of steam. The steam rises in a soft plume, and the drop shrinks to nothing within a few beats."
+        },
+        {
+          "id": "slate-dew-shadow-drying",
+          "title": "Slate Dew Shadow Drying",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["shadows", "lighting"],
+          "controls": ["shadow-depth", "dry-speed"],
+          "cue": "Dew beads on a slate patio and the stone under each bead looks darker. As the morning sun warms the slate, the darker patches shrink and vanish one by one."
+        },
+        {
+          "id": "dusty-drop-dries-into-fern-pattern",
+          "title": "Dusty Drop Dries Into Fern Pattern",
+          "realm": "designed",
+          "scale": "object",
+          "timing": "transition",
+          "methods": ["texture", "fields"],
+          "controls": ["dust-count", "pattern-curl"],
+          "cue": "A drop on a dusty tabletop dries outward and drags dust into curling strands. The strands spread along the wet edge and set into a pale fern-like pattern when the last water goes."
+        },
+        {
+          "id": "desert-wind-drop-drying-trail",
+          "title": "Desert Wind Drop Drying Trail",
+          "realm": "imagined",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "particles", "displacement"],
+          "controls": ["wind-speed", "drop-size"],
+          "cue": "A drop on dry desert sand is dragged by a hot wind and shrinks as it streams across the ground. Dust puffs off its edge and the drop's last glint is carried away into the air."
+        }
+      ]
+    },
+    {
+      "id": "window-rain-lenses",
+      "title": "Window Rain as Lenses",
+      "summary": "Rain on windows, gutters, awnings and greenhouse roofs turns every drop into a small flipping lens.",
+      "ideas": [
+        {
+          "id": "rain-drop-lenses-showing-street",
+          "title": "Rain Drop Lenses Showing Street",
+          "realm": "inferred",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "particles", "lighting"],
+          "controls": ["drop-density", "scene-scale"],
+          "cue": "Rain drops on a city window each hold a tiny upside-down view of the street. As the rain thickens, the flipped street scenes multiply across the glass and blur together into a shimmer."
+        },
+        {
+          "id": "storm-glass-drop-lens-grid",
+          "title": "Storm Glass Drop Lens Grid",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["refraction", "geometry", "depth"],
+          "controls": ["grid-spacing", "drop-size"],
+          "cue": "Small drops arranged on a storm window act as a grid of tiny lenses, each showing a slice of a distant lighthouse beam. The beam sweeps across the grid and lights each lens in turn."
+        },
+        {
+          "id": "gutter-rain-drop-sheet",
+          "title": "Gutter Rain Drop Sheet",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["fluids", "particles", "motion"],
+          "controls": ["sheet-speed", "gutter-tilt"],
+          "cue": "Heavy rain runs down a window and gathers into a sheet of drops that slides into a gutter. The drops in the sheet flash bright and dark as they pass a street lamp outside."
+        },
+        {
+          "id": "tram-window-drop-race",
+          "title": "Tram Window Drop Race",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["motion", "refraction"],
+          "controls": ["race-speed", "tram-bump"],
+          "cue": "Drops on a tram window race sideways when the tram lurches, each carrying its own flipped view of the passing houses. The fastest drop overtakes the rest and leaves a clean line behind."
+        },
+        {
+          "id": "night-rain-drops-glowing-inside",
+          "title": "Night Rain Drops Glowing Inside",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "refraction"],
+          "controls": ["glow-tint", "drop-count"],
+          "cue": "A room light shines behind a wet windowpane and each rain drop glows from within. Each drop shows the lamp inverted in its middle, so the pane looks like a field of small hanging lamps."
+        },
+        {
+          "id": "umbrella-edge-drip-flashes",
+          "title": "Umbrella Edge Drip Flashes",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "particles"],
+          "controls": ["drip-rate", "fall-angle"],
+          "cue": "Water drips off the edge of an umbrella in a steady line of drops. Each drop swells, hangs and falls, and every drop flashes briefly as it catches the light."
+        },
+        {
+          "id": "greenhouse-roof-lens-drops",
+          "title": "Greenhouse Roof Lens Drops",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "fields"],
+          "controls": ["moisture-level", "sun-angle"],
+          "cue": "Inside a greenhouse the glass roof is covered with small drops that each show a patch of the garden inverted. When the sun moves, the bright patches of inverted garden slide across the panes."
+        },
+        {
+          "id": "frozen-drop-lens-winter-pane",
+          "title": "Frozen Drop Lens on Winter Pane",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["texture", "lighting", "refraction"],
+          "controls": ["frost-spread", "drop-freeze"],
+          "cue": "A drop on a winter window freezes into a clear bead with a crust of ice around its rim. The ice spreads outward slowly, and the inverted scene inside the bead becomes blurred and cloudy."
+        }
+      ]
+    },
+    {
+      "id": "dawn-dew-meadow",
+      "title": "Dawn Dew on the Meadow",
+      "summary": "Dew beads on grass, leaves, gates and pond plants catch the first light and hold flipped pictures of the morning.",
+      "ideas": [
+        {
+          "id": "dew-bead-row-on-grass-blade",
+          "title": "Dew Bead Row on Grass Blade",
+          "realm": "observed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["refraction", "particles"],
+          "controls": ["bead-count", "grass-sway"],
+          "cue": "Morning dew sits along a grass blade as a row of beads, each showing a tiny flipped picture of the meadow. A breeze bends the blade and the beads slide and shiver along the green."
+        },
+        {
+          "id": "sunrise-dew-glint-field",
+          "title": "Sunrise Dew Glint Field",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["lighting", "texture", "fields"],
+          "controls": ["sun-height", "dew-thickness"],
+          "cue": "A meadow at dawn is covered with dew beads, each catching the first sun as a bright inverted glint. As the sun rises, the glints brighten and spread across the field until the whole grass glitters."
+        },
+        {
+          "id": "cabbage-leaf-water-beads",
+          "title": "Cabbage Leaf Water Beads",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "sustained",
+          "methods": ["fluids", "refraction"],
+          "controls": ["bead-size", "leaf-tilt"],
+          "cue": "Water collects on a broad cabbage leaf and forms big round beads that do not soak in. Each bead shows the window behind it inverted, and tilting the leaf rolls the beads together."
+        },
+        {
+          "id": "dawn-drop-clock-on-gate-rail",
+          "title": "Dawn Drop Clock on Gate Rail",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "transition",
+          "methods": ["lighting", "time", "shadows"],
+          "controls": ["drop-fade", "sun-rise"],
+          "cue": "Dew beads along an iron gate rail evaporate in order, one after another, as the sun climbs. Each bead that vanishes lets a small shadow of the gate bar appear on the ground below it."
+        },
+        {
+          "id": "bird-shape-inverted-in-dew-bead",
+          "title": "Bird Shape Inverted in Dew Bead",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "animation"],
+          "controls": ["bird-speed", "bead-focus"],
+          "cue": "A blackbird lands on a branch next to a dewdrop, and its small shape appears upside down inside the bead. When the bird flutters its wings, the inverted silhouette flaps in the bead's centre."
+        },
+        {
+          "id": "early-mist-lifting-over-lawn",
+          "title": "Early Mist Lifting Over Lawn",
+          "realm": "observed",
+          "scale": "landscape",
+          "timing": "transition",
+          "methods": ["fields", "depth"],
+          "controls": ["mist-thickness", "lift-speed"],
+          "cue": "Thin mist lies over a lawn before sunrise, and each dew bead stays visible through it. As the mist lifts, the beads come into focus one by one and their inverted images sharpen."
+        },
+        {
+          "id": "moss-cushion-drop-glow",
+          "title": "Moss Cushion Drop Glow",
+          "realm": "designed",
+          "scale": "micro",
+          "timing": "loop",
+          "methods": ["lighting", "refraction", "color"],
+          "controls": ["glow-hue", "moss-depth"],
+          "cue": "A drop sits in a moss cushion and bends the green stalks inside it into a tiny upside-down forest. The moss glows softly as the drop catches the daylight at a low angle."
+        },
+        {
+          "id": "lily-pad-dew-dome-overflow",
+          "title": "Lily Pad Dew Dome Overflow",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "reactive",
+          "methods": ["fluids", "displacement"],
+          "controls": ["dome-height", "pad-tilt"],
+          "cue": "A drop on a lily pad rests as a tall dome and overflows at one edge when the pad is pushed. The overflow runs into the pond and sends out a few small ripples."
+        }
+      ]
+    },
+    {
+      "id": "ritual-drop-moments",
+      "title": "Quiet and Ritual Drop Moments",
+      "summary": "Quiet, dramatic and ceremonial moments in which a single drop magnifies, reflects or carries a flipped picture of light.",
+      "ideas": [
+        {
+          "id": "pipette-drop-magnifying-print",
+          "title": "Pipette Drop Magnifying Print",
+          "realm": "observed",
+          "scale": "object",
+          "timing": "once",
+          "methods": ["refraction", "typography"],
+          "controls": ["magnify-amount", "drop-ease"],
+          "cue": "A glass pipette releases a single drop onto a printed page and the tiny letters below swell into large inverted shapes. The magnified letters slowly shrink back as the drop spreads and flattens."
+        },
+        {
+          "id": "temple-basin-drip-lamp-bead",
+          "title": "Temple Basin Drip Lamp Bead",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "lighting", "audio"],
+          "controls": ["lamp-flicker", "drip-interval"],
+          "cue": "A slow drip falls from a stone spout into a temple basin and forms a bead on the rim that holds a flipped view of a lamp. Each drip makes the bead swell and break, and the lamp inside it flickers out and back."
+        },
+        {
+          "id": "lightning-flash-inverted-in-drops",
+          "title": "Lightning Flash Inverted in Drops",
+          "realm": "observed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "refraction", "shadows"],
+          "controls": ["flash-brightness", "drop-count"],
+          "cue": "A distant lightning flash lights a field of drops on a glass roof and each drop shows the bolt upside down. The flash fades and the inverted bolts remain for an instant before the drops go dark."
+        },
+        {
+          "id": "seer-bowl-drop-vision",
+          "title": "Seer Bowl Drop Vision",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "reactive",
+          "methods": ["refraction", "color", "time"],
+          "controls": ["vision-depth", "mist-thickness"],
+          "cue": "A seer drops a bead of water into a bowl and a faint picture forms inside it, inverted as if seen through a lens. The picture drifts and sharpens, then clouds over with grey mist and resets."
+        },
+        {
+          "id": "rainy-bead-curtain-sunlight-shower",
+          "title": "Rainy Bead Curtain Sunlight Shower",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["lighting", "particles", "refraction"],
+          "controls": ["bead-count", "sun-shift"],
+          "cue": "Sunlight passes through a curtain of water beads hung on a porch and throws a shower of tiny bright spots across the floor. Each spot shows a small inverted view of the porch and shifts slowly as a breeze moves the curtain."
+        },
+        {
+          "id": "night-garden-drop-moon",
+          "title": "Night Garden Drop Moon",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "sustained",
+          "methods": ["lighting", "depth", "masking"],
+          "controls": ["moon-glow", "drop-spacing"],
+          "cue": "At night a garden is quiet and only a few drops on a stone bench catch moonlight. Each drop shows a small inverted moon in its middle, and the moonlit points dim slowly as clouds pass."
+        },
+        {
+          "id": "drop-cluster-lamp-kaleidoscope",
+          "title": "Drop Cluster Lamp Kaleidoscope",
+          "realm": "imagined",
+          "scale": "scene",
+          "timing": "loop",
+          "methods": ["refraction", "geometry", "motion"],
+          "controls": ["facet-count", "turn-rate"],
+          "cue": "A cluster of drops on a glass tabletop splits a single lamp into a turning pattern of inverted copies. As the table is turned, the copies rotate and merge into a soft star."
+        },
+        {
+          "id": "dusk-windowsill-drop-lamp-fade",
+          "title": "Dusk Windowsill Drop Lamp Fade",
+          "realm": "designed",
+          "scale": "scene",
+          "timing": "once",
+          "methods": ["lighting", "time", "fields"],
+          "controls": ["dusk-speed", "lamp-glow"],
+          "cue": "At dusk a single drop on a windowsill holds a bright lamp inverted in its middle. As the light outside drains away, the lamp inside the drop slowly dims until only its outline remains."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "text.game-over",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/text/game-over.ts": "ee57d03003cb48acf4d4cb856de89f91ee52632c3c625f7ead9d1b5f23dd719e",
+    "shapes/game-over.ts": "de6052782d0334cc5f89b0bf90f8d2f8fccc460266bf9cb37ed72a188d109349"
+  },
+  "sheet": "d52377741b260479088e03dfe83b973106b402022e0d20a5b082c8b1c2a7ff45",
+  "at": "2026-12-14T13:03:38.142Z",
+  "history": []
+}
