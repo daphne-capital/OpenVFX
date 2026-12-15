@@ -1,17 +1,24 @@
 {
   "id": "pickup.coin",
   "author": "opus-author-shield",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "opus-critic-o",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Both points of the last rejection are fixed on my own renders. Pixel sparkles no longer heap: jackpot shows separate crosses from 0.086 s (coin-pixel-jackpot, 0.05-0.3 s); sparkles 20 with burst 0.4 are small separate crosses on the ring at 0.10-0.20 s with at most two touching (coin-pixel-many-slow, -big); takes 1, 6 and 7 at amount 1 show separate crosses from 0.09 s (coin-pixel-takes015 at 0.15 s; coin-pixel-take1/6/7-a1), take 7 has three crosses touching above the number at 0.18-0.31 s, which is small. Tiny now runs to 0.635 s instead of 0.9 s. Afresh: a gold pop, ring, twinkling stars and a number that pops, rises and leaves, reading in every theme, on light, at cell 96, in neon~toon, generated styles 7 and 3 on light; nothing left after 0.78 s in toon or pixel on light. Gate 64/64 with no warns. One colour, a list of three (all three seen, dark and light, neon, toon, pixel), white on light (grey), every part recoloured alone and switched off, all 7 parameters at both ends and all at max (inside 3.6), 5 variants matching their abouts, gem+tiny and jackpot+floaty, scale 2, speed 0.5 and 2, hue in pixel, saturation 0, gravity 0 with wind 40, multiply on light, text 1234567 and CJK all hold. Distinct from impact.hit-spark and explosion.blast. Smaller: in pixel at motes 16 the motes rise as a lumpy column of touching blue and gold blocks (a merged blob at 0.15 s, coin-pixel-motes16), and jackpot shows the same small cluster at the centre at 0.05-0.3 s: spread them a little wider in pixel. No reduced version; the reduced row is the full play, which is gentle.",
   "source": {
     "effects/pickup/coin.ts": "3c8ba3eea02013592f138d898fedcea3087062049cabb1a4aebd5a0c70926a31",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "8b3dd65658dfe99e3791b2f93092bb5e2a578fb3f9d411823da5c083da9d5dac",
-  "at": "2026-12-14T21:03:44.012Z",
+  "at": "2026-12-14T21:43:35.557Z",
   "history": [
     {
       "id": "pickup.coin",

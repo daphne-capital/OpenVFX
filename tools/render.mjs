@@ -279,7 +279,7 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
   const { openPage } = await import('./lib/browser.mjs');
   const only = [...new Set(variants.map((v) => fileOfEffect(v.effect)))];
   const script = await bundle('tools/stage/stage.ts', { only });
-  const { page, problems, close } = await openPage({ script, software });
+  const { page, problems, warnings, close } = await openPage({ script, software });
   try {
     const url = grid
       ? await page.evaluate(gridSheet, [variants, grid.time, cell, grid.title, variants.map((v) => v.label ?? labelOf(v)), grid.columns])
@@ -287,6 +287,8 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
       ? await page.evaluate(windowSheet, [variants, times, cell, variants.map((v) => v.label ?? labelOf(v))])
       : await page.evaluate(([v, f, c]) => window.__stage.sheet(v, f, c), [variants, frames, cell]);
     if (problems.length > 0) throw new Error(`Browser reported problems:\n${problems.join('\n')}`);
+    // An option the library ignored is not in the picture: say so, or the picture is taken for what was asked.
+    for (const w of warnings) console.error(`warning  ${w}`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));
     return out;

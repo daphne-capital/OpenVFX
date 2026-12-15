@@ -4,18 +4,18 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/rain.ts": "9ecd0d91f95981416b602d6053d858c98eb2c43cdf72a452a62c377316ff02f7"
+    "effects/weather/rain.ts": "7325007a934a8c5c33ea62e4695d2acdc14bb59847697e986d9984f27ff67de8"
   },
-  "core": "267dcda",
+  "core": "eccdce89+changes",
   "warned": [
     "flash-stacked"
   ],
   "numbers": {
-    "particles": 217,
-    "particlesAtMax": 630,
+    "particles": 220,
+    "particlesAtMax": 640,
     "ribbonVertices": 0,
     "drawCalls": 1,
-    "reachMax": 13.882,
+    "reachMax": 13.9,
     "layers": 5,
     "kinds": [
       "sprites"
@@ -36,11 +36,11 @@
       "fullScreen"
     ],
     "variantReach": {
-      "drizzle": 5.893,
-      "storm": 5.717,
-      "acid": 5.875,
+      "drizzle": 5.901,
+      "storm": 5.796,
+      "acid": 5.888,
       "sleet": 5.864,
-      "fullScreen": 13.873
+      "fullScreen": 13.899
     },
     "closest": {
       "id": "portal.swirl",

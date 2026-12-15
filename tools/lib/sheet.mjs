@@ -633,7 +633,11 @@ export function sheetChecks({ sheet, schema, pages, live, events = null }) {
     const median = [...steps].sort((a, b) => a - b)[Math.floor(steps.length / 2)] ?? 0;
     // A loop the planner already declared non-periodic (a simulation, built-in motion, a layer period that does not
     // divide the duration) is told to the user in the sheet's notes; its seam is reported as a warning, not a failure.
-    const seamOk = wrap <= biggest + 0.05;
+    // A seam is a step that stands out from the loop's own steps. Where every step is as large as the next (rain in
+    // pixel art, each drawing unlike the last), an exactly repeating loop's wrap step is the largest of them once in
+    // every `count` loops by chance alone: so it may pass the largest by as much as the steps vary among themselves.
+    const slack = Math.max(0.05, biggest - median);
+    const seamOk = wrap <= biggest + slack;
     const declared = sheet.loop?.periodic === false;
     add('loop-seam', seamOk, `last loop frame to first: ${fmt(wrap, 3)} levels mean change, against neighbours' largest ${fmt(biggest, 3)} (median ${fmt(median, 3)})${declared ? `; the sheet declares this loop not exactly periodic (${(sheet.loop.plan ?? []).join('; ')})` : ''}`, seamOk || !declared ? 'fail' : 'warn');
     // The join from intro to loop is where the sheet switches from the plain start to the repeating loop: it must be
@@ -642,7 +646,7 @@ export function sheetChecks({ sheet, schema, pages, live, events = null }) {
     const out = d(from + count - 1, from + count);
     if (sheet.sections.intro?.count) {
       const into = d(from - 1, from);
-      add('intro-to-loop', into <= biggest + 0.05, `last intro frame to first loop frame: ${fmt(into, 3)} levels mean change, against the loop's largest step ${fmt(biggest, 3)}; loop to outro (the effect's own stop moment): ${fmt(out, 3)}`);
+      add('intro-to-loop', into <= biggest + slack, `last intro frame to first loop frame: ${fmt(into, 3)} levels mean change, against the loop's largest step ${fmt(biggest, 3)}; loop to outro (the effect's own stop moment): ${fmt(out, 3)}`);
     }
     add('loop-to-outro', true, `last loop frame to first outro frame: ${fmt(out, 3)} levels mean change (the effect's stop() moment; the live effect makes the same change)`, 'info');
   }

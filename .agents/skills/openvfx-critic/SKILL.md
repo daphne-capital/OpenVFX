@@ -36,7 +36,7 @@ Then look at what the matrix shows badly or not at all:
 ```
 node tools/render.mjs <id> --theme toon --bg mid --reduced    # reduced motion in a flat theme (the matrix has neon only)
 node tools/render.mjs <id> --theme pixel --bg light           # pixel art on a light background (not in the matrix)
-node tools/render.mjs <id> --cell 96                          # at a small size: does it still read?
+node tools/render.mjs <id> --matrix --cell 96                 # at a small size, in every theme: does it still read?
 node tools/render.mjs <id> --theme toon --from 0.05 --to 0.25 # one stretch of time, each frame labelled with its time
 ```
 

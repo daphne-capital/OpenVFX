@@ -531,7 +531,8 @@ class System {
   warn(message: string): void {
     if (this.warned.has(message)) return;
     this.warned.add(message);
-    this.options.on?.warn?.(message);
+    if (this.options.on?.warn) this.options.on.warn(message);
+    else console.warn(message);
   }
 
   /** A combo of that name (VfxOptions.combos), unless an effect has the name. */

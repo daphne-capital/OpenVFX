@@ -39,7 +39,7 @@ node tools/render.mjs <id> --theme toon --from 0.1 --to 0.3   # 8 frames spread 
 node tools/render.mjs <id> --squash 0.45                      # ground layers as a side view shows them
 node tools/render.mjs <id> --reduced
 node tools/render.mjs <id> --scene                            # over a test picture, so a warp runs, not its fallback
-node tools/render.mjs <id> --cell 96                          # at a small size
+node tools/render.mjs <id> --matrix --cell 96                 # at a small size, in every theme
 node tools/render.mjs <id> --style '{"colors":"#ff2d95"}'     # restyled as a game can (Styling in core/types.ts), as JSON
 node tools/render.mjs <id> --param <name>=max --extent <extentMax>   # framed on another half-size, in units
 node tools/render.mjs <id> --style '{"vary":7}'               # take 7: every parameter moved inside its range
@@ -49,6 +49,9 @@ node tools/render.mjs <id> --theme-seed 7 --element-seed 7    # in generated sty
 node tools/render.mjs <id> --matrix --elements all            # the matrix with every named element (or a list: water,holy)
 node tools/render.mjs <id> --text 1234567                     # an effect that draws text: a long number, or --text 暴击
 ```
+
+A line starting `warning  OpenVFX:` under a render means an option was ignored (a misspelled name): the picture does
+not show what you asked for. A theme or element named inside `--style` that does not exist stops the render.
 
 For a looping or sustained effect, `--from` and `--to` may be past `duration`; the sheet calls `stop()` at the
 time its first line prints. A `speed`, `delay` or `hold` in `--style`, or in a variant it names, stretches or shifts

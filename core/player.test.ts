@@ -210,6 +210,29 @@ describe('seeking equals stepping', () => {
   });
 });
 
+describe('a warning is never silent', () => {
+  // The docs tell a game's author to look for an OpenVFX warning on the console: with no `on.warn` given, a mistake
+  // (a wrong effect name, a misspelled option) must show there, once, and a game's own function replaces it.
+  test('with no warn callback each message goes to console.warn once; a callback takes them instead', () => {
+    const said: string[] = [];
+    const real = console.warn;
+    console.warn = (...a: unknown[]) => { said.push(a.map(String).join(' ')); };
+    try {
+      const plain = createVfx({ theme: neon, effects: [] });
+      for (let i = 0; i < 3; i += 1) { plain.play('x.y'); plain.cue('hit.light'); }
+      assert.equal(said.length, 2, said.join(' | '));
+      assert.ok(said[0]?.startsWith('OpenVFX: effect "x.y"') && said[1]?.startsWith('OpenVFX: no installed effect'), said.join(' | '));
+      const own: string[] = [];
+      const mine = createVfx({ theme: neon, effects: [], on: { warn: (m) => own.push(m) } });
+      mine.play('x.y');
+      assert.equal(own.length, 1);
+      assert.equal(said.length, 2, 'the game\'s own callback replaces the console');
+      createVfx({ theme: neon, effects: [], on: { warn() {} } }).play('x.y');
+      assert.equal(said.length, 2, 'a callback that does nothing mutes them');
+    } finally { console.warn = real; }
+  });
+});
+
 describe('play and cue never throw', () => {
   test('unknown effects and events return a dead handle and warn once each', () => {
     const { vfx, log } = system(EFFECTS);
@@ -224,7 +247,7 @@ describe('play and cue never throw', () => {
       assert.equal(vfx.cue('no.such.event').alive, false);
     }
     assert.equal(log.warnings.length, 2, log.warnings.join(' | '));
-    const silent = createVfx({ theme: neon, effects: [] });
+    const silent = createVfx({ theme: neon, effects: [], on: { warn() {} } });
     assert.doesNotThrow(() => {
       silent.play('x.y');
       silent.cue('hit.light');

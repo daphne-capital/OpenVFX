@@ -809,7 +809,10 @@ export interface HostCallbacks {
   soundStop?(id: number): void;
   feel?(e: FeelEvent): void;
   signal?(e: SignalEvent): void;
-  /** Called once per message: an unknown effect or event name, an effect that fails to build or throws while playing. */
+  /**
+   * Called once per message: an unknown effect, event or option name, an effect that fails to build or throws while
+   * playing. Default: console.warn, so a mistake is never silent. Give a function that does nothing to mute them.
+   */
   warn?(message: string): void;
 }
 

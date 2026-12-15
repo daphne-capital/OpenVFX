@@ -91,10 +91,18 @@ export default defineEffect({
     // list's third colour takes, is the edge, the blade's tip and the sparks' hot heads in soft light, and the glints
     // as they appear. Flat themes paint the blade in the main colour alone, since a flat blend of two far-apart colours
     // turns to mud. No part paints the theme's contrast colour (accent): on a slash it read as stray dots of another
-    // effect. A part the game recolours on its own (one colour, a list or stops, the rest of the effect left as it is)
-    // paints in that colour where it would paint the hot core, which one colour makes nearly white: so the whole
-    // part takes the colour asked.
-    const hot = (part: string): Role => (fx.recoloured(part) && !fx.recoloured() ? 'primary' : 'core');
+    // effect.
+    //
+    // A part given colours of its own (one colour, a list or stops, alone or on top of a recolour of the whole effect:
+    // fx.recoloured(part, true)) is painted in its first colour wherever it would paint the hot core, which one colour
+    // makes nearly white, and in its second where it would cool: so it shows as the colour asked along most of it, and
+    // each colour of a list of its own is seen. Each part then paints, from its start to its end:
+    //   blade   soft: second, main, main (else second, main, core); flat: main alone, as ever
+    //   edge    second, main, main, main: the start of the swing only, early on (else main, core, core)
+    //   sparks  main, main, second over their life (else core then main in soft light, the second in flat themes)
+    //   glints  main, then second (else core, then second)
+    const own = (part: string): boolean => fx.recoloured(part, true);
+    const hot = (part: string): Role => (own(part) ? 'primary' : 'core');
     fx.ribbon({
       name: 'blade', dur: BODY, path: arc(() => 0), head, tail, width: bodyWidth,
       color: soft ? ['secondary', 'primary', hot('blade')] : 'primary', alpha: fall(0.7), glow: 0.7, segments: 28,
@@ -109,7 +117,7 @@ export default defineEffect({
     }
     fx.ribbon({
       name: 'edge', dur: EDGE, path: edgePath, head, tail: edgeTail, width: edgeWidth(0),
-      color: ['primary', hot('edge'), hot('edge')], alpha: fall(0.65), glow: 1, segments: 28,
+      color: own('edge') ? ['secondary', 'primary', 'primary', 'primary'] : ['primary', 'core', 'core'], alpha: fall(0.65), glow: 1, segments: 28,
     });
 
     // Sparks and glints are shed from the path behind the blade's leading end, never ahead of it: the path is cut
@@ -146,7 +154,7 @@ export default defineEffect({
         name: 'sparks', sprite: 'spark', count: n * fx.intensity, at: p.at, emit: p.emit, life: [Math.min(0.14, last * 0.6), Math.min(0.3, last)],
         from: { shape: 'arc', r: reach * p.hooked + 0.4 * w, a0: p.from, a1: p.to }, spread: fx.p.spread,
         speed: [2 * k * fling, 6 * k * fling], drag: 5, size: pixel ? [0.035 * ks, 0.055 * ks] : soft ? [0.045 * ks, 0.08 * ks] : [0.065 * ks, 0.11 * ks],
-        aspect: [1 + 1.5 * stretch, 1 + 3.5 * stretch], sizeOver: fall(0.3), color: soft ? [hot('sparks'), 'primary'] : hot('sparks') === 'primary' ? 'primary' : 'secondary', glow: 1,
+        aspect: [1 + 1.5 * stretch, 1 + 3.5 * stretch], sizeOver: fall(0.3), color: own('sparks') ? ['primary', 'primary', 'secondary'] : soft ? ['core', 'primary'] : 'secondary', glow: 1,
       });
     });
     // Glints twinkle along the path just after the blade has passed: they swell in, drift outward and shrink away.

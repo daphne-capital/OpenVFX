@@ -34,6 +34,11 @@ node tools/vfx.mjs verify --to ../my-game       # every installed file still mat
 sha256). The files are TypeScript that import each other with `.ts` paths, so bundle the game with a
 TypeScript-aware bundler such as esbuild.
 
+A game with no build step, such as one HTML file, needs no bundler: `add --js` installs the same files as plain
+JavaScript modules, and a registry published with its prebuilt files serves the library to plain script tags.
+[docs/PLAIN-JS.md](docs/PLAIN-JS.md) has both, and [examples/no-build/](examples/no-build/) is a game written that
+way.
+
 Then, with the `canvas` host (this is the example from the header of `hosts/canvas.ts`; it type-checks and bundles
 against the files the command above installs):
 
@@ -221,4 +226,5 @@ zlib. See [LICENSE](LICENSE).
 - [docs/TESTING.md](docs/TESTING.md): checking a game's effects in its own tests, with no browser.
 - [docs/WARM-UP.md](docs/WARM-UP.md): shader warm-up, so a first play does not stall.
 - [docs/PORTABILITY.md](docs/PORTABILITY.md): whether the shapes convert to WGSL, for a WebGPU renderer.
+- [docs/PLAIN-JS.md](docs/PLAIN-JS.md): the library as plain JavaScript, for a game with no build step.
 - [Issue tracker](https://github.com/open-era/OpenVFX/issues)

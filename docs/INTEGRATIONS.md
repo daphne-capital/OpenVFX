@@ -67,7 +67,8 @@ stops, and exact colour roles leave it. `shapes`, `sounds`, `params` and `font` 
 `parts` go part by part and option by option: numbers multiply, `hue`, `delay`, `offset` and `rotation` add, and
 `sprite` and `blend` take the nearest. A value of the wrong kind is ignored, and so is a part name the effect does
 not have. An unknown variant or parameter name warns once through `on.warn`, and so does an option name that is
-not one, on the play or on a part (`color` for `colors`), with the name most likely meant.
+not one, on the play or on a part (`color` for `colors`), with the name most likely meant. With no `on.warn` given,
+every warning goes to `console.warn`, so a mistake is never silent; `on: { warn() {} }` mutes them.
 
 What a colour reaches: one colour, or a list, is laid in turn on the colour roles the effect really paints: the main
 colour (`primary`, with `good`, `bad` and `gold`), then `secondary`, `accent` and `core`, skipping any it does not
@@ -556,6 +557,13 @@ events. A sheet is a recording of one seed, one theme and one set of parameters.
 lights are left out. Playback is checked in Phaser 4.2.1 and 3.90.0 by `tools/bake-check.mjs`; Unity and Godot
 import is untested. [SPRITE-SHEETS.md](SPRITE-SHEETS.md) has the format and the import notes, and
 [examples/sprite-sheet/](../examples/sprite-sheet/) plays sheets in Phaser.
+
+## A page with no build step
+
+A game that is one HTML file, with no bundler, uses the library as plain JavaScript. `node vfx.mjs add ... --js`
+installs the same files with `.js` paths, for `<script type="module">`. A registry published with its prebuilt
+files also serves the library to script tags: a runtime that defines the global `OpenVFX`, with every host, theme
+and element under the names used on this page, and one script for each effect. [PLAIN-JS.md](PLAIN-JS.md) has both, with sizes.
 
 ## Video files
 

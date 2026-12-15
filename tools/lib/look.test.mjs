@@ -232,20 +232,20 @@ const PICTURES = [
   // keeps the glow, unmarked) lights the whole game screen and fades: one real flash.
   ['impact.fx-giant-shape', ['in-bounds', 'in-frame', 'reduced-no-flash'], ['flash-stacked']],
   // A glow whose radius is larger than its quad: cut off in a square by its own quad.
-  // Its ring fades by alpha: flat-fades warns. It paints primary, accent and core, each of which a list of three
-  // colours now reaches (core/style.ts slotsOf), so colours-all-seen passes.
-  ['impact.fx-clipped-glow', ['quad-clipped'], ['flat-fades']],
+  // The glow is soft light, which a flat theme can only draw see-through: flat-fades fails too. It paints primary,
+  // accent and core, each of which a list of three colours now reaches (core/style.ts slotsOf), so colours-all-seen passes.
+  ['impact.fx-clipped-glow', ['flat-fades', 'quad-clipped'], []],
   // Generated below from screen.fx-warp-param: the warp's strength is 0, so given a scene image it bends nothing.
   // Without a scene image it draws the same fallback as fx-warp-param, checked in the same run: a copy of it.
   ['screen.fx-warp-still', ['not-a-copy', 'param-works', 'warp-draws'], []],
   // Its frame data recolours, so the offline style-kept passes; its GLSL writes its own orange, which the pixels show.
-  // Its disc, most of what it draws, is that fixed orange, so a list's colours change too little of it, and its ring
-  // fades by alpha (a ghost in flat themes): colours-all-seen and flat-fades warn too.
-  ['impact.fx-glsl-colour', ['recolour-seen'], ['colours-all-seen', 'flat-fades']],
+  // Its disc, most of what it draws, is that fixed orange, so a list's colours change too little of it:
+  // colours-all-seen fails too. (Its ring fades by alpha, which the core now draws in flat themes without a ghost.)
+  ['impact.fx-glsl-colour', ['colours-all-seen', 'recolour-seen'], []],
   // Painted in light and ink: neither the frame data nor the pixels change colour when it is recoloured, so its
   // recolour variant draws the plain effect too.
-  // Its ring, like fx-glsl-colour's, fades by alpha, and it paints only light and ink, which no colour of a list reaches.
-  ['impact.fx-light-paint', ['recolour-seen', 'style-kept', 'variant-works'], ['colours-all-seen', 'flat-fades', 'recolour-everywhere']],
+  // It paints only light and ink, which no colour of a list reaches.
+  ['impact.fx-light-paint', ['colours-all-seen', 'recolour-everywhere', 'recolour-seen', 'style-kept', 'variant-works'], []],
 ];
 /**
  * A transition whose wavy variant, and its wave parameter near the top of its range, leave a wedge of cover in a
@@ -255,15 +255,16 @@ const PICTURES = [
 const WEDGE = 'transition.fx-corner-wedge';
 /**
  * fx-clean with one look mistake each, generated: its ring and flares painted only in primary and accent, so a list's
- * third colour has no role left to go to and is never seen; its ring faded by alpha, which flat themes draw as a grey
- * ghost ring or, in pixel art, a checker ring; a soft branch and a flat branch with nothing between, so under a theme
+ * third colour has no role left to go to and is never seen; a soft glow under it, which flat themes can only draw as a
+ * see-through ghost or, in pixel art, a checker; a soft branch and a flat branch with nothing between, so under a theme
  * whose edge lies between the named themes' (a mix of two, a generated style) it draws nothing; and a variant drawn as
- * added light, which cannot brighten a light background and so vanishes there. All four are warnings until the
- * effects they find are fixed (tools/check.mjs).
+ * added light, which cannot brighten a light background and so vanishes there. All four fail the gate since its
+ * version 6 (tools/check.mjs).
  */
 const LOOKS = [
   ['impact.fx-two-tone', (s) => s.replace("color2: 'secondary', glow: 0.8", "color2: 'primary', glow: 0.8").replace("color: ['primary', 'secondary', 'accent']", "color: ['primary', 'accent']"), 'colours-all-seen'],
-  ['impact.fx-ghost-ring', (s) => s.replace("color2: 'secondary', glow: 0.8,", "color2: 'secondary', glow: 0.8, alpha: (u) => 1 - u,").replace('width: (u) => width(u) * close(u), bloom: close', 'width'), 'flat-fades'],
+  // (A ring faded by alpha was the mistake here until the core drew such a fade in flat themes without a ghost.)
+  ['impact.fx-ghost-ring', (s) => s.replace("import { ring } from '../../shapes/basic.ts';", "import { glow, ring } from '../../shapes/basic.ts';").replace('    const k = Math.sqrt(fx.intensity);', "    const k = Math.sqrt(fx.intensity);\n    fx.shape(glow, { name: 'glow', dur: 0.5, size: 1, color: 'primary', color2: 'core', alpha: (u) => 1 - u, glow: 0.6, p: { radius: 0.7 } });"), 'flat-fades'],
   ['impact.fx-edge-gap', (s) => s.replace('    const k = Math.sqrt(fx.intensity);', '    if (fx.look.edge > 0.1 && fx.look.edge < 0.8) return;\n    const k = Math.sqrt(fx.intensity);'), 'mix-holds'],
   ['impact.fx-added-variant', (s) => s.replace('    toxic: {', "    glare: { about: 'Pure added light, for night scenes.', blend: 'add' },\n    toxic: {"), 'variants-visible'],
 ];
@@ -279,7 +280,8 @@ const EVADE_ALL = [
 const unsourced = (s) => s.replace(/\n\s*source: '[^']*',/, '');
 const COPIES = [
   ['impact.fx-copy-bytes', (s) => s],
-  ['impact.fx-copy-recolour', (s) => s.replaceAll("'primary'", "'gold'").replaceAll("'secondary'", "'accent'")],
+  // Painted in gold, which a recolour does not reach, its recolouring variants show too little: variants-visible fails too.
+  ['impact.fx-copy-recolour', (s) => s.replaceAll("'primary'", "'gold'").replaceAll("'secondary'", "'accent'"), ['variants-visible']],
   // The first drag 2% lower. Anchored on what every effect has, not on one number, as hit-spark is still being edited.
   ['impact.fx-copy-number', (s) => s.replace(/drag: (\d+(?:\.\d+)?)/, (_, d) => `drag: ${Number((Number(d) * 0.98).toFixed(4))}`)],
 ];
@@ -363,9 +365,9 @@ describe('the picture checks in a real browser', async () => {
   test('transition-clean names each way of playing a transition that leaves something on the screen, and passes the rest', { skip }, () => {
     const r = results.get(WEDGE);
     const v = verdict(r);
-    assert.deepEqual(v.fails, ['transition-clean'], details(r, v.fails));
     // Its cover is painted in one colour, so a list's other colours are not seen either; that is not its point.
-    assert.deepEqual(v.warns.filter((id) => id !== 'distinct' && id !== 'colours-all-seen'), [], details(r, v.warns));
+    assert.deepEqual(v.fails.filter((id) => id !== 'colours-all-seen'), ['transition-clean'], details(r, v.fails));
+    assert.deepEqual(v.warns.filter((id) => id !== 'distinct'), [], details(r, v.warns));
     const text = details(r, ['transition-clean']);
     assert.match(text, /variant dream: up to \d+ pixels on its first frame and up to \d+ at its end, in every theme on dark and light/);
     assert.match(text, /wave 0\.12: up to \d+ pixels/);
@@ -373,11 +375,11 @@ describe('the picture checks in a real browser', async () => {
   });
 
   for (const [id, , check] of LOOKS) {
-    test(`${id} warns ${check}, and nothing else`, { skip }, () => {
+    test(`${id} fails ${check}, and nothing else`, { skip }, () => {
       const r = results.get(id);
       const v = verdict(r);
-      assert.deepEqual(v.fails, [], details(r, v.fails));
-      assert.deepEqual(v.warns, [check], details(r, v.warns));
+      assert.deepEqual(v.fails, [check], details(r, v.fails));
+      assert.deepEqual(v.warns, [], details(r, v.warns));
     });
   }
 
@@ -392,7 +394,7 @@ describe('the picture checks in a real browser', async () => {
     // A look that draws nothing is named once, not again for each backdrop its picture is blank on.
     assert.match(gap, /neon~pixel 0\.75 draws nothing; style 12 draws nothing; style 27 draws nothing$/);
     assert.doesNotMatch(gap, /toon~pixel|style 13 |style 40 /);
-    assert.match(details(results.get('impact.fx-added-variant'), ['variants-visible']), /^variants-visible \[warn\]: glare is clear over dark \([\d.]+%\) but not over light, its colours vanish there: neon on light: at most 0\.0% of the picture is visibly changed \(needs 1\.5%\), toon on light: at most 0\.0%/);
+    assert.match(details(results.get('impact.fx-added-variant'), ['variants-visible']), /^variants-visible \[fail\]: glare is clear over dark \([\d.]+%\) but not over light, its colours vanish there: neon on light: at most 0\.0% of the picture is visibly changed \(needs 1\.5%\), toon on light: at most 0\.0%/);
   });
 
   test('the measured signature is an opaque string, compared only through similarity()', { skip }, () => {
@@ -405,10 +407,10 @@ describe('the picture checks in a real browser', async () => {
   // copy adds. It is caught against hit-spark's record when that is current, and against its drawing in this run when
   // not, so these run either way.
   const inherited = (level) => verdict(results.get('impact.hit-spark'))[level].filter((c) => c !== 'not-a-copy' && c !== 'distinct');
-  for (const [id] of COPIES) {
+  for (const [id, , more = []] of COPIES) {
     test(`${id} fails not-a-copy against impact.hit-spark`, { skip }, () => {
       const r = results.get(id);
-      assert.deepEqual(verdict(r).fails, [...new Set([...inherited('fails'), 'not-a-copy'])].sort(), details(r, verdict(r).fails));
+      assert.deepEqual(verdict(r).fails, [...new Set([...inherited('fails'), 'not-a-copy', ...more])].sort(), details(r, verdict(r).fails));
     });
   }
 

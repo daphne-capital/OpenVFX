@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
+import { prebuiltBase } from './prebuilt.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
 
@@ -427,9 +428,10 @@ export function warningsOf(data) {
 
 /**
  * Build every generated file in memory. Keys are repository paths; values are the exact text to write.
- * `sources` lists every source file the registry names, for the --out copy.
+ * `sources` lists every source file the registry names, for the --out copy. With `js`, llms.txt also says how to use
+ * the library with no build step: only a registry published with its plain JavaScript files (--out <dir> --js) says so.
  */
-export async function buildRegistry() {
+export async function buildRegistry({ js = false } = {}) {
   const data = await collect();
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   const outputs = new Map();
@@ -465,7 +467,7 @@ export async function buildRegistry() {
   outputs.set('registry/runtime.json', runtimeText);
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
-  outputs.set('registry/llms.txt', llmsText(data, index, runtime));
+  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js }));
   return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
 
@@ -1110,7 +1112,45 @@ function endlessSection(data) {
   ];
 }
 
-export function llmsText(data, index, runtime) {
+/**
+ * "No build step": the two ways to use the library with no bundler. The prebuilt files (tools/prebuilt.mjs) are loaded
+ * by a script tag and nothing is installed; the plain JavaScript install (node vfx.mjs add --js, from the mirror
+ * tools/plain.mjs writes) copies the same files as the TypeScript install. Only a registry published with both
+ * (node tools/registry.mjs --out <dir> --js) prints this section. tools/vfx.test.mjs and tools/prebuilt.test.mjs run
+ * the command and both examples exactly as printed here.
+ */
+function noBuildSection(index) {
+  const dist = prebuiltBase(index.registry, index.version);
+  return [
+    '## No build step', '',
+    'For a game with no bundler, such as one web page. There are two ways, and both give the same effects as the TypeScript files.', '',
+    '**Script tags, nothing installed.** `openvfx.js` defines the global `OpenVFX`: every host, theme and element and the event bindings. Each effect is one more script, and `OpenVFX.EFFECTS` lists the ones loaded. It works in a page opened from disk.',
+    '```html',
+    '<canvas width="640" height="360"></canvas>',
+    `<script src="${dist}openvfx.js"></script>`,
+    `<script src="${dist}classic/effects/explosion/blast.js"></script>`,
+    '<script>',
+    'const { mountCanvas, neon, EFFECTS } = OpenVFX;',
+    "const host = mountCanvas(document.querySelector('canvas'), { theme: neon, effects: EFFECTS });",
+    "host.start(); host.vfx.play('explosion.blast', { x: 320, y: 180 });",
+    '</script>',
+    '```',
+    `The script of an effect is \`classic/effects/<category>/<name>.js\` for the id \`<category>.<name>\`: add one tag for each effect the game plays, after \`openvfx.js\` and before mounting a host. \`${dist}openvfx.all.js\` is the runtime with all ${index.counts.effects} effects in one file, for trying things out: it grows with every effect the library gains. The same files are ES modules at the paths of the source files: \`import { mountCanvas } from '${dist}hosts/canvas.js'\`, \`import blast from '${dist}effects/explosion/blast.js'\`. \`${dist}manifest.json\` lists every file with its size. The folder is rewritten by each release, so do not pin its files with \`integrity\`.`, '',
+    '**Installed files.** Add `--js` and the same files are installed as plain JavaScript, converted from the TypeScript when the registry was built. Every path then ends in `.js` (`vfx/effects/index.js`, `./vfx/core/player.js`), so read `.js` for `.ts` in the import lines of this file. Load them with `<script type="module">` and serve the page over http: a browser does not load modules from a file opened directly.',
+    'Install: `node vfx.mjs add explosion.blast --to . --host canvas --theme neon --js`',
+    '```js',
+    "import { mountCanvas } from './vfx/hosts/canvas.js';",
+    "import { neon } from './vfx/themes/neon.js';",
+    "import { EFFECTS } from './vfx/effects/index.js';",
+    "const host = mountCanvas(document.querySelector('canvas'), { theme: neon, effects: EFFECTS });",
+    "host.start(); host.vfx.play('explosion.blast', { x: 320, y: 180 });",
+    '```',
+    'A `vfx/` folder holds TypeScript or JavaScript, never both. `vfx/vfx.lock.json` records which, so later `add`, `update` and `verify` commands there need no flag. The JavaScript comes with no type declarations.',
+    '',
+  ];
+}
+
+export function llmsText(data, index, runtime, { js = false } = {}) {
   const typesSrc = readFileSync(join(ROOT, 'core/types.ts'), 'utf8');
   const playerSrc = readFileSync(join(ROOT, 'core/player.ts'), 'utf8');
   const vocabSrc = readFileSync(join(ROOT, 'events/vocabulary.ts'), 'utf8');
@@ -1137,6 +1177,7 @@ export function llmsText(data, index, runtime) {
   L.push(`Hosts (\`--host\`, comma-separated for more than one): ${hostList}. Themes (\`--theme\`, comma-separated too): ${index.themes.join(', ')}, all. \`--events\` adds the event bindings (needed for \`fx.cue\`), \`--elements\` the elements.`);
   L.push('The files are TypeScript and import each other with `.ts` paths: bundle your game with a TypeScript-aware bundler such as esbuild (`esbuild game.ts --bundle --outfile=game.js`). Paths below assume your code sits next to the `vfx/` folder.');
   L.push(`From a clone of ${REPO}, run \`node tools/vfx.mjs\` with the same commands; it reads the checkout and needs no network.`, '');
+  if (js) L.push(...noBuildSection(index));
 
   L.push(...customiseSection(data, table));
 
