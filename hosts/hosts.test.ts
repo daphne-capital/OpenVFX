@@ -9,12 +9,14 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import * as THREE from 'three';
-import { defineEffect } from '../core/define.ts';
+import { defineEffect, defineShape } from '../core/define.ts';
 import { programsOf } from '../core/describe.ts';
 import type { ClipArea, Frame } from '../core/frame.ts';
 import { createVfx } from '../core/player.ts';
 import type { Vfx } from '../core/player.ts';
+import type { ProgramUse } from '../core/glsl.ts';
 import type { EffectDef, Fx, Handle, SoundEvent, Timing } from '../core/types.ts';
+import { createGl2Renderer } from '../render/gl2/renderer.ts';
 import { ring } from '../shapes/basic.ts';
 import { neon } from '../themes/neon.ts';
 import { createOpenGamesBridge } from './opengames2d.ts';
@@ -477,12 +479,88 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
   });
 });
 
+describe('shader warm-up of a very large game (render/gl2/renderer.ts)', () => {
+  const COMPLETION_STATUS = 0x91b1;
+  const LINK_STATUS = 0x8b82;
+  /**
+   * Just enough of a WebGL2 context for a warm-up, with KHR_parallel_shader_compile: a program is ready the third
+   * time it is asked about. It counts the programs sent to be built whose result nobody has read yet.
+   */
+  function fakeGl(loseAfter = Infinity): { gl: WebGL2RenderingContext; state: { linked: number; most: number; waiting: number } } {
+    const state = { linked: 0, most: 0, waiting: 0 };
+    const asks = new Map<object, number>();
+    const own: Record<string, unknown> = {
+      getExtension: (name: string) => (name === 'KHR_parallel_shader_compile' ? {} : null),
+      isContextLost: () => state.linked >= loseAfter,
+      createShader: () => ({}),
+      createProgram: () => ({}),
+      linkProgram: (program: object) => {
+        state.linked += 1;
+        state.waiting += 1;
+        state.most = Math.max(state.most, state.waiting);
+        asks.set(program, 0);
+      },
+      getProgramParameter: (program: object, what: number) => {
+        if (what === COMPLETION_STATUS) {
+          asks.set(program, (asks.get(program) ?? 0) + 1);
+          return (asks.get(program) ?? 0) >= 3;
+        }
+        if (what === LINK_STATUS) state.waiting -= 1;
+        return true;
+      },
+      LINK_STATUS,
+    };
+    const gl = new Proxy(own, { get: (target, key) => (key in target ? target[key as string] : typeof key === 'string' && key === key.toUpperCase() ? 1 : () => null) });
+    return { gl: gl as unknown as WebGL2RenderingContext, state };
+  }
+  // 300 programs: more than any one game's effects need, and what a page that loads the whole library asks for.
+  const uses: ProgramUse[] = Array.from({ length: 300 }, (_, i) => ({
+    kind: 'shape', shape: defineShape({ name: `warm-many-${i}`, about: 'A shape that exists only for this test.', params: {}, glsl: 'vec4 shape(vec2 uv) { return vec4(1.0); }' }),
+  }));
+
+  test('hundreds of programs are all built, at most 32 being built at once', async () => {
+    const { gl, state } = fakeGl();
+    const renderer = createGl2Renderer(gl);
+    const report = await renderer.warm(uses);
+    assert.equal(report.asked, 300);
+    assert.equal(report.built, 300);
+    assert.deepEqual(report.failed, []);
+    assert.equal(report.lost, undefined);
+    assert.equal(state.linked, 300);
+    assert.equal(state.waiting, 0, 'every result was read');
+    assert.ok(state.most <= 32, `${state.most} programs were being built at once`);
+    assert.ok(state.most >= 16, `only ${state.most} at once: the warm-up of a large game would take needlessly long`);
+    assert.equal(renderer.unprimed, 300);
+  });
+
+  test('a context lost on the way ends the warm-up, says so in the report and warns once', async () => {
+    const { gl } = fakeGl(40);
+    const renderer = createGl2Renderer(gl);
+    const warned: string[] = [];
+    const warn = console.warn;
+    console.warn = (text: string) => void warned.push(String(text));
+    let report;
+    try {
+      report = await renderer.warm(uses);
+    } finally {
+      console.warn = warn;
+    }
+    assert.equal(report.lost, true);
+    assert.ok(report.asked >= 40 && report.asked < 300, `${report.asked} asked for`);
+    assert.equal(warned.length, 1);
+    assert.match(warned[0] ?? '', /^OpenVFX: the WebGL context was lost while the shaders were warming up, after \d+ of them were asked for \(being built then: shape:warm-many-/);
+  });
+});
+
 describe('shader warm-up in a real browser (tools/warm-check.mjs)', () => {
   // OPENVFX_NO_BROWSER=1 turns the browser checks off, as it does for the gate's picture checks.
   const off = process.env.OPENVFX_NO_BROWSER === '1' ? 'OPENVFX_NO_BROWSER=1: browser checks skipped' : false;
 
-  test('after the warm-up, playing every installed effect builds no program', { skip: off, timeout: 900_000 }, (t) => {
-    const run = spawnSync(process.execPath, [join('tools', 'warm-check.mjs'), '--accept'], {
+  // A sample of the installed effects (all of them, when there are 24 or fewer): this test is about the warm-up, and
+  // the full run takes 10 minutes with 400 effects. Whether each single effect's shaders build on a given machine, and
+  // what the whole library costs on one host, is for the full run: node tools/warm-check.mjs --accept.
+  test('after the warm-up, playing an installed effect builds no program', { skip: off, timeout: 900_000 }, (t) => {
+    const run = spawnSync(process.execPath, [join('tools', 'warm-check.mjs'), '--accept', '--sample', '24', '--no-library'], {
       cwd: join(import.meta.dirname, '..'), encoding: 'utf8', timeout: 840_000,
     });
     if (run.status === 3) {

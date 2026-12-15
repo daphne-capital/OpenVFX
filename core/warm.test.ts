@@ -131,10 +131,12 @@ describe('programsOf (core/describe.ts)', () => {
 
   test('a blend the game is seen to ask for is listed, for the effect it asks it for', () => {
     const plain = keys(programsOf({ theme: neon, effects: EFFECTS }));
-    assert.equal(plain.filter((k) => k.includes('|')).length, 0, 'no effect asks for a blend of its own in the plain style');
-    const styled = keys(programsOf({ theme: neon, effects: EFFECTS, styles: { 'weather.rain': { blend: 'screen' } } }));
+    // Some effects ask for a blend of their own in a layer or a variant: those programs are listed with or without the style.
+    const own = plain.filter((k) => k.includes('|'));
     const rain = keys(programsOf({ theme: neon, effects: EFFECTS.filter((e) => e.id === 'weather.rain') }));
-    assert.deepEqual(styled.filter((k) => k.includes('|')).sort(), rain.map((k) => `${k}|VFX_SCREEN`).sort());
+    assert.equal(rain.filter((k) => k.includes('|')).length, 0, 'weather.rain asks for no blend of its own');
+    const styled = keys(programsOf({ theme: neon, effects: EFFECTS, styles: { 'weather.rain': { blend: 'screen' } } }));
+    assert.deepEqual(styled.filter((k) => k.includes('|') && !own.includes(k)).sort(), rain.map((k) => `${k}|VFX_SCREEN`).filter((k) => !own.includes(k)).sort());
     // And what the core then draws is on the list.
     const def = EFFECTS.find((e) => e.id === 'weather.rain');
     assert.ok(def);
@@ -152,12 +154,16 @@ describe('programsOf (core/describe.ts)', () => {
   test('blends asked for by name are added to every program but a warp', () => {
     const base = keys(programsOf({ theme: neon, effects: EFFECTS, sceneImage: true }));
     const all = keys(programsOf({ theme: neon, effects: EFFECTS, sceneImage: true }, { blends: ['multiply', 'screen'] }));
-    const plainOnes = base.filter((k) => !k.startsWith('warp:'));
-    assert.equal(all.length, base.length + 2 * plainOnes.length);
-    for (const k of plainOnes) {
-      assert.ok(all.includes(`${k}|VFX_MULTIPLY`), `${k} in multiply`);
-      assert.ok(all.includes(`${k}|VFX_SCREEN`), `${k} in screen`);
+    // Each program as it is listed, and the same layer or shape in both blends. One an effect already asks for in a
+    // blend of its own is not listed in that blend twice.
+    const wanted = new Set(base);
+    for (const k of base.filter((x) => !x.startsWith('warp:'))) {
+      const plainKey = k.split('|')[0] ?? k;
+      wanted.add(`${plainKey}|VFX_MULTIPLY`);
+      wanted.add(`${plainKey}|VFX_SCREEN`);
     }
+    assert.equal(all.length, wanted.size);
+    for (const k of wanted) assert.ok(all.includes(k), `${k} is listed`);
     assert.equal(all.filter((k) => k.startsWith('warp:') && k.includes('|')).length, 0);
     // Also for a game whose own styles already put every effect in another blend.
     const screened = { theme: neon, effects: EFFECTS, styles: { '*': { blend: 'screen' as const } } };
