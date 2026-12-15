@@ -25,7 +25,8 @@ frames, a quarter of a second. `host.renderer.unprimed` is 0 when none is left (
 
 `warmed` resolves with a report: `{ asked, built, failed, parallel, ms }`. `failed` lists programs that did not
 build (each is reported on the console once). `parallel` says whether the browser built them off the page's own
-thread.
+thread. The WebGL2 hosts add `lost: true` when the WebGL context was lost before the warm-up was over, which ends
+it there; the console then names the programs that were being built (see [Limits](#limits)).
 
 | Host | Warms | The promise | Notes |
 | --- | --- | --- | --- |
@@ -65,6 +66,33 @@ A blend that appears in `styles`, a binding or a combo is found by itself. A ble
 
 **Never**: what only a single play can say and no option names: another theme for one play, or a part redrawn with
 another shape. Those programs are built at their first draw, as before the warm-up existed.
+
+## A game with hundreds of effects
+
+A game installs the effects it plays, a few to a few dozen, and the warm-up builds a few dozen programs in a
+quarter of a second. A page that installs the whole library (`effects: EFFECTS` from `openvfx.all.js`, or from an
+install of every effect) asks for hundreds: 685 programs for 403 effects. The warm-up still builds all of them, and
+a first play still builds none. It takes seconds, beside the game. Measured on 15 December 2026 in headless Chrome,
+twice on the GPU (without the one effect named under [Limits](#limits)) and once in software rendering (all 404
+effects, 687 programs):
+
+| Rendering | Renderer | Mount to built | Page thread held at a time | First draws afterwards |
+| --- | --- | --- | --- | --- |
+| GPU | `render/gl2` | 3.3 s | 43 to 48 ms | 685 frames |
+| GPU | `render/three` | 4.4 to 4.6 s | 590 to 1,230 ms | 676 frames |
+| Software | `render/gl2` | 6.6 s | 15 ms | 687 frames |
+| Software | `render/three` | 0.5 s | 105 ms | 678 frames |
+
+- The WebGL2 renderer has at most 32 programs being built at once. Each look at whether they are ready asks about
+  every one still waiting, so all 685 at once held the page's thread for up to 129 ms in one piece, against 37 ms
+  with 32, in the same 3.3 s overall. Fewer at once only takes longer (8.1 s with 8).
+- The three.js renderer hands every mesh to three's `compileAsync` in one call, which holds the thread for about a
+  second with this many (see the table). It is not spread out yet. In software rendering three reports the build
+  done after 0.5 s; where the rest of that work goes was not measured.
+- Each program gets its first draw one frame at a time, so the last of them has drawn about 11 seconds after the
+  build at 60 frames a second. An effect played earlier draws with its programs at once, as ever.
+- A game that plays a known few of them should install those: `effects: [hitSpark, blast]`, or a list filtered from
+  `EFFECTS`. `warm: false` builds nothing ahead.
 
 ## three.js
 
@@ -149,13 +177,30 @@ run to run, and the picture does not.
 - **A game that changes its scene's lights or fog** under three.js after mounting must call `host.warm(renderer)`
   again, as described above.
 - The warm-up needs time: a play that starts in the same instant as the mount builds its own programs as before.
+- **A shader the graphics driver cannot take** costs the page its WebGL context, with or without a warm-up: without
+  one at the effect's first play, with one at mount, for every effect on that host. The report then has
+  `lost: true` and the console names the programs that were being built. `node tools/warm-check.mjs --accept` finds
+  such an effect by mounting each alone. On 15 December 2026 it found one among 404: `status.haste-icon`, whose
+  `status-haste-icon-haste-chevrons` shape loses the context on ANGLE over Direct3D 11 (an AMD Radeon 8060S) and
+  builds in software rendering. Compiled alone with one change at a time, it builds once `sdChevron` no longer
+  returns early (`if (sc < 0.05) return 2.0;`) while it is called inside the `if` of a `for` loop.
 
 ## Checks
 
 - `node tools/warm-check.mjs` times the first play of every installed effect before and after, on both renderers,
   and then runs the acceptance check: after the warm-up, playing every installed effect from start to end builds
   no program. `--accept` runs the acceptance check alone; `--software` uses software rendering.
+  - Each effect is measured on a host that has that effect alone installed, so a result does not depend on the size
+    of the library and one effect's fault is not charged to another.
+  - The whole library is then mounted on one host per renderer: every program must build and the context must
+    live, and the cost is printed (`--no-library` skips it).
+  - An effect that loses the WebGL context is named as a failure, and the check goes on in a new page.
+  - `--accept` plays every effect in two renderers and three themes: 9.5 minutes for 404 effects here. `--sample 40`
+    takes that many effects evenly from the list, the same ones every run: about a minute. A sample checks the
+    warm-up; only the full run can say that every effect's shaders build on the machine it runs on.
+  - `--only a.b,c.d` measures the named effects.
 - `core/warm.test.ts` checks the list in Node: every program the core draws in a plain play is on it, for every
   installed effect and theme, and the list for the first twelve effects is the one written down there.
-- `hosts/hosts.test.ts` follows the three.js warm-up with a stand-in renderer, and runs the acceptance check in a
-  browser where there is one.
+- `hosts/hosts.test.ts` follows the three.js warm-up with a stand-in renderer, checks with a stand-in context that
+  300 programs are all built with at most 32 at once and that a lost context ends the warm-up and is reported, and
+  runs the acceptance check on a sample of 24 effects in a browser where there is one.
