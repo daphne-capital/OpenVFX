@@ -1,0 +1,15 @@
+{
+  "id": "ambient.rust-flake-joint-loosen",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/rust-flake-joint-loosen.ts": "c59ec37ec6a0fb5f3b2b9bd769b74c195d3e7052a1e318e59d308dc3fe3e08c1",
+    "shapes/ambient-rust-flake-joint-loosen.ts": "da0200c9b51e8f5975c391a24f5ee53c8f1852fa51cd79e883b337d452af4e40"
+  },
+  "sheet": "bab398e5d396f0189c3ba4978977bda8a417446161fe8e03b864bfb460bac4b7",
+  "at": "2026-12-15T12:43:59.816Z",
+  "history": []
+}

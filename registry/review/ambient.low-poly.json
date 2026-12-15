@@ -1,0 +1,16 @@
+{
+  "id": "ambient.low-poly",
+  "author": "sonnet-87",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/low-poly.ts": "0c73383b808e4f5f694a5aca2cbab9bb7dfe803172bf57cf5075ce1acaaffb51",
+    "shapes/ambient-low-poly.ts": "e1a961e32e25430a42e573f016cc7efc74e9ae9ed473f6932a34028ee0dafd77",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "5b76f2733b888f008182177f0225f54b0a9c3fbe1ded666d4b01b03f2680c227",
+  "at": "2026-12-15T16:53:09.200Z",
+  "history": []
+}

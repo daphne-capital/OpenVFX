@@ -1,0 +1,16 @@
+{
+  "id": "light.molluscs",
+  "author": "sonnet-188",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/molluscs.ts": "7320e36d0fcea392dfd8ed277864a14148dd392d3b3fe8deb53469d0df776355",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-molluscs.ts": "396855e213d285a8b335fda5cb76f60e4e0964d8f8306b678287a45ae6ed7c52"
+  },
+  "sheet": "f02f00e3c1fecef07a04b0fb5e25cbd74322f2e9b6592e5ac3deea7abbae53c0",
+  "at": "2026-12-15T20:14:04.814Z",
+  "history": []
+}

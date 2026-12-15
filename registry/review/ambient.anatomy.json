@@ -1,0 +1,15 @@
+{
+  "id": "ambient.anatomy",
+  "author": "sonnet-58",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/anatomy.ts": "6970ad07d9b6a904527cf5688409e58e9f609d9bc2d63285c79bc1d1f66659b6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "14beb070cbf0709c86349487f13de78582d1d317d8572d2afab67deee4d095ec",
+  "at": "2026-12-15T14:57:00.963Z",
+  "history": []
+}

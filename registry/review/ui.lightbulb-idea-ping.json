@@ -1,0 +1,17 @@
+{
+  "id": "ui.lightbulb-idea-ping",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/lightbulb-idea-ping.ts": "e0303cf830de2e39e3cf03cdd483f7fa7375031b925c81cba5e555dc2807bcd1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/ui-lightbulb-idea-ping.ts": "119e470978dd9c4f3910c200b0f9700a4eed8ba79f93aff9b31da5e035e6689d"
+  },
+  "sheet": "0ef4caeab6cfc4f531a068c4ae6b32b9264bb2c4d46a91b3ac186d2742a610bb",
+  "at": "2026-12-14T23:13:43.397Z",
+  "history": []
+}

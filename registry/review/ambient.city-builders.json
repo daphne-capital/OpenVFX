@@ -1,0 +1,16 @@
+{
+  "id": "ambient.city-builders",
+  "author": "sonnet-102",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/city-builders.ts": "2dea657c5e2152ed6179b4322e0c3712a43f0582a7096b0ed523cc48cf2c1a10",
+    "shapes/ambient-zoning.ts": "2fd87293df41afb5ff2e7c50eec504c2fb5d132dde94dae40ac4830178f83f39",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "a0b85fb9d95ad183e7c8ee93ccbf9270ca449247c825b50311a3be281d6d2eae",
+  "at": "2026-12-15T17:11:26.545Z",
+  "history": []
+}

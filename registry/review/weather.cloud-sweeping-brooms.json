@@ -1,0 +1,15 @@
+{
+  "id": "weather.cloud-sweeping-brooms",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/cloud-sweeping-brooms.ts": "f778aa576997729cda081ad18b81e04634df69cdce6b562f57d0c061e59d976d",
+    "shapes/weather-cloud-sweeping-brooms.ts": "5df65179474b88ac9ca7cfc69df8e8f9fbbf432da340c20cb81b4eae2e5f0387"
+  },
+  "sheet": "68b6de1687c6766e1250c2900b9a23e9b1b49ee90847f9c70676ecd96dd505e2",
+  "at": "2026-12-15T12:50:57.518Z",
+  "history": []
+}

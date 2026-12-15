@@ -1,0 +1,15 @@
+{
+  "id": "ambient.terrain",
+  "author": "sonnet-02",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/terrain.ts": "1c018f231dd51ab2cef0c758a07c62338b6fedff8530c4b82a037f22ecc9546b",
+    "shapes/ambient-clay-print.ts": "58de4aaa82bc037c7894b9516af49e28bfeb279371231588014ea9585f160022"
+  },
+  "sheet": "8701c259ec4b9e515c5bc08b6cd3e15fc8a6a40a53b044a8fd94c69ae5c4ac12",
+  "at": "2026-12-15T22:17:27.356Z",
+  "history": []
+}

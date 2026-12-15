@@ -1,0 +1,15 @@
+{
+  "id": "ambient.sweets",
+  "author": "sonnet-76",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sweets.ts": "fbd75b13a83c6fb88778bd6ff412b689166313f35ffd5a37a69ab112ca555cb1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "206fa74ed78d595d81adaea21dccf03f5b140e0fa85aed6924e563a9a827b0ac",
+  "at": "2026-12-15T15:17:04.419Z",
+  "history": []
+}

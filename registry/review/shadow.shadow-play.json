@@ -1,0 +1,15 @@
+{
+  "id": "shadow.shadow-play",
+  "author": "sonnet-90",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/shadow-play.ts": "2b6c2f0840288d02ceff6ec8ddfb1484def3bb952f543601ef9eab6d89238d36",
+    "shapes/shadow-figure.ts": "889884da8e9f171f7e0cdf5532e68aeceff8ff0f8ce2b01893f61ca1b2dbac0b"
+  },
+  "sheet": "782602caf247eca9bca92c835009d25eb52686919bc805684bbd250f99121ef7",
+  "at": "2026-12-15T21:55:22.152Z",
+  "history": []
+}

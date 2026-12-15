@@ -1,0 +1,15 @@
+{
+  "id": "ambient.superpowers",
+  "author": "sonnet-87",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/superpowers.ts": "d51a4b9a1c554aaa78512ae5dc0ca84d4eb4e10585029273c20653f38f1f9909",
+    "shapes/ambient-superpowers.ts": "d4747904912ebf3a5e2efbee9c74167f1336602de5bb2daea583460b085d222e"
+  },
+  "sheet": "c94b67c104e35a1338f27f9eb59456ac888401ff528e58db82d208b62cb636bb",
+  "at": "2026-12-15T16:18:27.980Z",
+  "history": []
+}

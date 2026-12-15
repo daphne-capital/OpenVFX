@@ -1,0 +1,16 @@
+{
+  "id": "light.sunrise-egg-cracking",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/sunrise-egg-cracking.ts": "cd162ac5e63e3cdb73d684fbc7eaa262a39d11e182c4bb2ff470cecb0e5b3d3f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-sunrise-egg-cracking.ts": "756c815750d4f36316ae3e517bede23f4a3b80a9903423819fa2f0e277102311"
+  },
+  "sheet": "ac6e090396f8dafdd6a7aa28ef258092fa5ca4faa1f78fdffa10b2097c5982ee",
+  "at": "2026-12-15T12:46:33.053Z",
+  "history": []
+}

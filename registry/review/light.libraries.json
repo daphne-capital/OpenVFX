@@ -1,0 +1,15 @@
+{
+  "id": "light.libraries",
+  "author": "sonnet-215",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/libraries.ts": "207c4413af0c76f31bfa541fd00b5c8ede49da4e4e9090be8cbc100773174485",
+    "shapes/light-libraries.ts": "5e3776d27fb1003fe4682890c1223640c2edea24635e4798d3142a9da93e3f13"
+  },
+  "sheet": "6d34b9bac148ec921bc5732658bb3e5f03b67257de5bcaa9a9c2866bd073a5a1",
+  "at": "2026-12-15T22:18:25.506Z",
+  "history": []
+}

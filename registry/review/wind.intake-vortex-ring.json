@@ -1,0 +1,15 @@
+{
+  "id": "wind.intake-vortex-ring",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/intake-vortex-ring.ts": "c4c2e382709d74b6f019d1576e4bdbf15fcf4d3f88b3bac70e0a4b0b32c301f6",
+    "shapes/wind-intake-vortex-ring.ts": "585f480f7cbca7f386326eaa34e8f14c627be7a38a81085e6e5ef726ac0263d3"
+  },
+  "sheet": "c5906f3eac0978c5e6cbd5eb42b6551ca68844a6dbbd10a6bad374a11f5bc20e",
+  "at": "2026-12-15T19:59:29.182Z",
+  "history": []
+}

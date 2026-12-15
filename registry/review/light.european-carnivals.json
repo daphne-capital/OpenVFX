@@ -1,0 +1,15 @@
+{
+  "id": "light.european-carnivals",
+  "author": "sonnet-150",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/european-carnivals.ts": "f657ae56ac028acf5fd8820638fc3966e34c8cf10739ba336983e272f6c49cf9",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "a701631f2401abb8afddc3036a08fd922d2f6f807dd0853b4af7f487213d7c3c",
+  "at": "2026-12-15T18:46:07.585Z",
+  "history": []
+}

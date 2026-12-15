@@ -1,0 +1,16 @@
+{
+  "id": "light.training-weapon-rack-glints",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/training-weapon-rack-glints.ts": "10e022cab79a3cef0b2ee4d93a3b47427ba9c58e88a517d5d0d85d9be424a839",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-training-weapon-rack-glints.ts": "b443f8e853381c7a207f27788130055cd94d28aaa99d8fa565ffaf3038cb647f"
+  },
+  "sheet": "7b27555341149742c6b1312ac1e4bf66053b52e7c8c3e1414b71f2e19a13641a",
+  "at": "2026-12-15T20:39:59.685Z",
+  "history": []
+}

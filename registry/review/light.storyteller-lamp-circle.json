@@ -1,0 +1,15 @@
+{
+  "id": "light.storyteller-lamp-circle",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/storyteller-lamp-circle.ts": "edeb8adc836a28357d69107397ecc14621f47f3ddd5bbb5e959bd3c2b469e43b",
+    "shapes/light-storyteller-lamp-circle.ts": "499a720cb36d3901d5deed4370794a0a190e27176ef06eeadc0d9412d0a7405d"
+  },
+  "sheet": "fbab80f283ba95620d5ac189a0a8f611c1ee5faab649091b271e5f31bae71fd3",
+  "at": "2026-12-15T17:49:32.546Z",
+  "history": []
+}

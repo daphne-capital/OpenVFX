@@ -1,0 +1,15 @@
+{
+  "id": "ambient.chairlift-cable-sway",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/chairlift-cable-sway.ts": "6934a694f34346a03a24d3c614f39769a46d51bc05431a21dacecb9251193562",
+    "shapes/ambient-chairlift-cable-sway.ts": "b426207600647c87e67d69462119213b61ae8c65ae1d42ae0aa0ceefa44b077b"
+  },
+  "sheet": "3fa4522ac28b75b70caaca504101eeebe38fbbfdccb3676b67a9c9fccc7a51aa",
+  "at": "2026-12-15T07:58:54.025Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.construction",
+  "author": "sonnet-91",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/construction.ts": "963b1f72c79e7e43c3b298443ef49537847a974cd6fe6f7c333840dde5d3cdc5",
+    "shapes/ambient-construction.ts": "cd851a879372a6cff884333c992faa6fe8e090493eca11eb31128b47ec541148",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "2607887ee916ac880d5973b12098cc21842125246d7765c506a66bdefd752073",
+  "at": "2026-12-15T22:15:06.775Z",
+  "history": []
+}

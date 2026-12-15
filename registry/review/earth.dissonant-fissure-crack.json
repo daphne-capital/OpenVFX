@@ -1,0 +1,16 @@
+{
+  "id": "earth.dissonant-fissure-crack",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/dissonant-fissure-crack.ts": "352327aaa7426e514a5f4928a62d7b07c2fbc4cf3e2b782e4224906899953e78",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/earth-dissonant-fissure-crack.ts": "43b3f578469fef3bd294e60ea08b2eeb72efade5e3d66c9e96a77ac5a9ee27d4"
+  },
+  "sheet": "8551be7423558a696420c96f6bddd124e6cf6774d986c7f3676483a2a6600643",
+  "at": "2026-12-15T12:31:24.852Z",
+  "history": []
+}

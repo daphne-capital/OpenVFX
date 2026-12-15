@@ -1,0 +1,17 @@
+{
+  "id": "ambient.tundra",
+  "author": "sonnet-203",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/tundra.ts": "2f21322d5048013a0a6c7f7dda568ca575a8f7b1cf5b920f734eea3d597e116a",
+    "shapes/ambient-tundra.ts": "35f5f35e1c444d529e6e390d193f291eec35b5997f0d9390aed0059f78f85267",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "e800115e096861cca9fc17f1582c4426923b9a03229efdcad272f16e57d42cc4",
+  "at": "2026-12-15T22:17:33.597Z",
+  "history": []
+}

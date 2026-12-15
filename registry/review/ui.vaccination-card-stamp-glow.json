@@ -1,0 +1,15 @@
+{
+  "id": "ui.vaccination-card-stamp-glow",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/vaccination-card-stamp-glow.ts": "6e339f865fc3ad721be1435f79fd504571b3320954ca248501455ffc1cd1a16c",
+    "shapes/ui-vaccination-card-stamp-glow.ts": "3ce853329772f85d7b5ccfa44b53167c3e421b6e4063b51b700128d71ea17002"
+  },
+  "sheet": "70b01a56268c94d928f809d22f6460dce8cebc953c72fdbf6d7963e7442fcfd7",
+  "at": "2026-12-15T19:04:50.847Z",
+  "history": []
+}

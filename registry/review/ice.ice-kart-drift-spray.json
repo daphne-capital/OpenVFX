@@ -1,0 +1,15 @@
+{
+  "id": "ice.ice-kart-drift-spray",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/ice-kart-drift-spray.ts": "47063069563b0a9a6f0682d306a08f09aee2025ddc916bb901c84ba54c2694e1",
+    "shapes/ice-ice-kart-drift-spray.ts": "f5619abc129734de619a3825c1759ef5122d429ecee1f31a8fdbf3587dd413b3"
+  },
+  "sheet": "78b73427f9c699431f98f6346e084f55c2aeb831f2b4e259ffd573a45a6e174a",
+  "at": "2026-12-15T08:00:11.272Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ui.heart-monitor-trace-line",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/heart-monitor-trace-line.ts": "cc709478e6fd81c1f031b6bc9ad153e7161bc9fcb924e6e5e384c9f9558e03fd",
+    "shapes/ui-heart-monitor-trace-line.ts": "2a82f686b613062cc83f3cc3f033e1dd63d99f6a99eafe1043589939f176cb52"
+  },
+  "sheet": "b12d4a6df53b25c9c0d1fe291815a65052a8ba409bdf41a584e33da8f65ba5b4",
+  "at": "2026-12-15T19:22:16.925Z",
+  "history": []
+}

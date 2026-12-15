@@ -1,0 +1,15 @@
+{
+  "id": "ambient.wetlands",
+  "author": "sonnet-69",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/wetlands.ts": "af36936c3b6dedf6be4aebbcea688b4a187b376ca07b3ce3772a01a15d5a3493",
+    "shapes/ambient-wetlands.ts": "4c3f2fc25781f7ebd2845afec9f7cd6526076e68d9e6f3589306f3c720eea79b"
+  },
+  "sheet": "c97972f02dd0dbd037edaef48f4a521987d165ff1224f517255fc980ed3f998a",
+  "at": "2026-12-15T15:16:53.973Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.african-folklore",
+  "author": "sonnet-126",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/african-folklore.ts": "e5c4f715e377fc2cd2e42130da0a46c2e001f99b8c2d786343a119eea6c7a4c6",
+    "shapes/ambient-thread.ts": "a6abb3989d01ebe9fc0bfafce340c7da68cb7691cfa5cc29c74ee032cd67d60c"
+  },
+  "sheet": "99c1f2fe4ac34d2db6c494d9cd40d855b5e9fdfd0df54023af5f12b7a50af554",
+  "at": "2026-12-15T19:38:22.160Z",
+  "history": []
+}

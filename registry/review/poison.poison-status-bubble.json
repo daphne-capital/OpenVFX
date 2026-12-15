@@ -1,0 +1,15 @@
+{
+  "id": "poison.poison-status-bubble",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/poison/poison-status-bubble.ts": "e1cfbe5d9ede457a5441599fb774a323364a87688f2d2d8c9bfea1d0a30bfdb4",
+    "shapes/poison-poison-status-bubble.ts": "9d480dfb597082b66b4a30bac3612bbfd79452ad87623b205cb115fd46abc930"
+  },
+  "sheet": "744d621c1295eba7037f70780df24785343d862532639b396d5e6021f6c3b581",
+  "at": "2026-12-14T23:41:37.952Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "water.first-rain-barren-ground",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/first-rain-barren-ground.ts": "77d3b8a42426fc536bc1c4fce7f5e524099712acfb9f5146929daecf529f4015",
+    "shapes/water-first-rain-barren-ground.ts": "cd65929bb4e9039680aaab77fdbe871ac58042dd18f11871411d0623659726fd"
+  },
+  "sheet": "dc39e020ef9cb4238bb16e0bb6e4b83f3abaf562b5fed533695f9cfaee783c54",
+  "at": "2026-12-15T13:46:40.141Z",
+  "history": []
+}

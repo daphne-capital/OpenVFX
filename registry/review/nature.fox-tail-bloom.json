@@ -1,0 +1,15 @@
+{
+  "id": "nature.fox-tail-bloom",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/fox-tail-bloom.ts": "154021c5a3474c29ddfebd8fc7ce0ce01f7c13c01e5231f9a3bde0e646464f03",
+    "shapes/nature-fox-tail-bloom.ts": "08dd14134fc4e87859ceff2ba7c3970cc0acea99dd32bb5b2543cbd4ade9c9b6"
+  },
+  "sheet": "cbfa3ba9812477ed2810668ef549d8e0ba3f57bbd56bb057022965aeea78aa66",
+  "at": "2026-12-15T07:56:54.462Z",
+  "history": []
+}

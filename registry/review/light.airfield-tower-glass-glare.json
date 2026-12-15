@@ -1,0 +1,15 @@
+{
+  "id": "light.airfield-tower-glass-glare",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/airfield-tower-glass-glare.ts": "65ba12a1c1ed9b33a7858cded7b674442ac9221c68f746a13b8a7f9f5adfa3a9",
+    "shapes/light-airfield-tower-glass-glare.ts": "fcb0cfa57c4aa0a4b6dcd1b9d494c4e3b368b5392afa9fe9026712e8d259b03f"
+  },
+  "sheet": "5e3243ce3bb4f10238990c9414c7c104a3ea9ab28b86d397893e677b2142f323",
+  "at": "2026-12-15T20:17:31.887Z",
+  "history": []
+}

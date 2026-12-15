@@ -1,0 +1,15 @@
+{
+  "id": "ambient.goth",
+  "author": "sonnet-188",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/goth.ts": "5bda44d893432de6f76737a5b6cd9d59cd12fe59496e040d3898014c10a1d558",
+    "shapes/ambient-goth.ts": "adbed881f840b376c7fb7cb566e12adf04af5a0f7cf596b25cfda7e2a938ccaa"
+  },
+  "sheet": "60defceaacc77763b2a37b950e4bf8fc3cb8af8d1ea936a9f4736ed5e38e3c4a",
+  "at": "2026-12-15T19:28:34.310Z",
+  "history": []
+}

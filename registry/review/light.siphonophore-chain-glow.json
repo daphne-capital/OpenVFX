@@ -1,0 +1,15 @@
+{
+  "id": "light.siphonophore-chain-glow",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/siphonophore-chain-glow.ts": "3a9bcbc71989c00c59376ee5ffe39036992cd5f8266734f80ccaf938eb8b7005",
+    "shapes/light-siphonophore-chain-glow.ts": "7941eb416804b878ab482d2812e66f32460e74def48111c6814eef65a01f2750"
+  },
+  "sheet": "81cf75eb1b06542e1a55e16d4b3cb2d889e45111e6abbe2eecd921ea18f9c12d",
+  "at": "2026-12-14T23:21:06.655Z",
+  "history": []
+}

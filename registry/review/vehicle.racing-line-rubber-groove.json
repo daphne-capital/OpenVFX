@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.racing-line-rubber-groove",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/racing-line-rubber-groove.ts": "1e8604da6c1d9848182fab57750411bcfdb56ab1581d4830b5b41c16091b864c",
+    "shapes/vehicle-racing-line-rubber-groove.ts": "46a3d44dc9d4d79db90575ef1f267c3ccc26b7bb18531c383fef37e460fedcd8"
+  },
+  "sheet": "755020e1bdbf710b60699bc4109d1783558bf839dab3f96ece56c3718207e132",
+  "at": "2026-12-15T07:19:02.553Z",
+  "history": []
+}

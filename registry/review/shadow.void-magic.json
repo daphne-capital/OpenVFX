@@ -1,0 +1,16 @@
+{
+  "id": "shadow.void-magic",
+  "author": "sonnet-29",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/void-magic.ts": "05747ebba3a7b75c3bddd465459be25d8032321b6a309c0ff9920c2df469d8e8",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shadow-hand.ts": "7464bf55179450d618f3deb09c8769716e43de2c04360bc927c08507c77a13c4"
+  },
+  "sheet": "7e7efd128cef1bfb25c6d2404ea0b67f7e45c36fa5a933ab456622d924c92887",
+  "at": "2026-12-15T22:19:01.740Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "water.pedalo-wake-lines",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/pedalo-wake-lines.ts": "201480048eea95299152616fbc0a1bc75d8bef6e8a65828fc4511968e992e1c7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/water-pedalo-wake-lines.ts": "cefa05fd4a448dc656334fcd5984ded21e02fdf2a1cefdecc82ed7af84bcdf7d"
+  },
+  "sheet": "96a0203dd87881e245bc60e3d118f771dd2a7dd307a445e1372acca05ac007f3",
+  "at": "2026-12-15T21:15:45.771Z",
+  "history": []
+}

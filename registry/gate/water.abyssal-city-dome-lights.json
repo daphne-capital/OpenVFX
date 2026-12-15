@@ -1,0 +1,58 @@
+{
+  "id": "water.abyssal-city-dome-lights",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/water/abyssal-city-dome-lights.ts": "d6413ab0d9ac8f29bd8922373f60dfd4aa6cf2983b1b07e7aa368e3e81ac6f25",
+    "shapes/water-abyssal-city-dome-lights.ts": "b284eb483b5af958d34f4df4089e0175c3c4fded01bae02f5c4d2c5cfb8914f2"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 17,
+    "particlesAtMax": 44,
+    "ribbonVertices": 0,
+    "drawCalls": 5,
+    "reachMax": 3.519,
+    "layers": 12,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "shield",
+      "portal",
+      "whoosh"
+    ],
+    "parts": [
+      "bubbles",
+      "domeFrame",
+      "glassDome",
+      "glints",
+      "light",
+      "pulseRing",
+      "rimHalo"
+    ],
+    "variants": [
+      "nightWatch",
+      "amberHaven",
+      "surgeAlert",
+      "bioluminescent",
+      "outpost"
+    ],
+    "variantReach": {
+      "nightWatch": 1.92,
+      "amberHaven": 1.92,
+      "surgeAlert": 1.92,
+      "bioluminescent": 1.92,
+      "outpost": 1.12
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.651
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAALCwAAAAAVeJOTeBUAAG3M3t7MbQAAldLY19OVAAA7jqKijjsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYS0sYAAAANaXHx6U1AACQ097d0ZAACLHU19fWsggAYKq7vKthAAAAABQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAJk1NJgAAADyt1tatPAALmOHo6eGYCxi55Ofn47kYAGaxwsKxZgAAABUoKBUAAAAAAAAAAAAAAAAAAAAAAAAAAAgmJggAAAAajLy8ixoAAHTM2NnLdAAAns/R0tCbAABClKiolEIAAAAACAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAIKSkIAAAAHJG6u5IcAAB/xtXWx3sAAKDJy8vIoAAASJqrq5pIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJlJSJgAAAD+u09SuPwAImd7m5t+ZCBe64eXl4boXAGmywsOzaQAAABInJxIAAAAAAAAAAAAAAAAAAAAAAAAAABo7OxoAAAAsn8zMnywACIjZ4+LaiwgQrdzf39ysEABVpbi3o1UAAAAQHBwQAAAAAAAAAAAAAAAAAAAAAAAAAAAACAgAAAAACAgkJAgIAAAIOnZ2OggAAAhKdXRKCAAACAgODggIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwkJAwAAAAUhMDAgBAAAFigoKCYSAAAeJyknJRoAAAwaHygfCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgSEggAAAANGhgWGg0AABofGhYXGAAEGRcXFhsZBAAUGxoYGRQAAAAECAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAGDAwGAAAACQ4MDQ4JAAAOFwsXDw4AAw0RCwwRDwMADA8TExEMAAAAAwcHAwAAAAAAAAAAAAAAAAAAAAAAAAAABgsLBgAAAAkVFRYUCQAAEhoTFhkUAAQZGBUaGxkEAA0TFBQVDgAAAAQHBwQAAAAAAAAAAAAAAAAAAAAAAAAAAAMODgMAAAAKHRwcHQoAACUZExQXGwAAHRIaFhEbAAAUGxwbGxQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDg4IAAAACxIQFhILAAMSEBcYFRQDBRMRGhIVFAUAEBUWExIPAAAABQgIBQAAAAAAAAAAAAAAAAAAAAAAAAAACA0NCAAAAAsUFRQVCwADExgWFR0dAwUUFhUUGBUFABATFBgVEAAAAAQICAQAAAAAAAAAAAAAAAAAAAAAAAAAAAUODgUAAAALEikpEAsAAA8zNzg0DwAADz8/Pz8PAAAOEBoaEA4AAAAAAwMAAAAAAAAAAAAAAA=="
+}

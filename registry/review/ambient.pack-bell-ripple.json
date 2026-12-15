@@ -1,0 +1,15 @@
+{
+  "id": "ambient.pack-bell-ripple",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/pack-bell-ripple.ts": "3ae560222e7f16bf87496a4ffe98c03b4a7ba5bb560c0d859bf811d1e3b6fee6",
+    "shapes/ambient-pack-bell-ripple.ts": "da855961322dc421835724ae61565a17e4c459cdd5979221b7878a99a69048ec"
+  },
+  "sheet": "09c99e52ee35fa6efb4fa4ed3e98f6373891603cfc5e0b094d9a03694060e13a",
+  "at": "2026-12-15T17:51:35.292Z",
+  "history": []
+}

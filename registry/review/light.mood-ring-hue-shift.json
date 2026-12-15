@@ -1,0 +1,15 @@
+{
+  "id": "light.mood-ring-hue-shift",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/mood-ring-hue-shift.ts": "715aea7e4474fb9da0d29f0403accc5c2dec79c7ca4872310fa709e427402161",
+    "shapes/light-mood-ring-hue-shift.ts": "6cf00eb8faca9cba84d56d99554c0d94e8f69b1322dba4119f7140776d890e7d"
+  },
+  "sheet": "ce509c1d57acd09119500da09978ad28adecbe6a2e5b94ba4a577d19a4765c55",
+  "at": "2026-12-15T15:55:29.725Z",
+  "history": []
+}

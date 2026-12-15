@@ -1,0 +1,15 @@
+{
+  "id": "water.transonic-vapour-cone",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/transonic-vapour-cone.ts": "11af3c11005e63a95db92676785eb02df2e3d200ec23c93e4dbf933c41141417",
+    "shapes/water-transonic-vapour-cone.ts": "7b74d9b5af18ce25b1d37ef5b393ade66bba943c430c366e8002c952aaa74a77"
+  },
+  "sheet": "7b47621256a785f74c30d1f8eb9fd08aa852459c76d027783bc5b92aa5401443",
+  "at": "2026-12-15T20:16:06.265Z",
+  "history": []
+}

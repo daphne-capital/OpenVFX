@@ -1,0 +1,17 @@
+{
+  "id": "light.optics",
+  "author": "sonnet-16",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/optics.ts": "68652641859103850cdd6903e381df7e03cc89d4ae8cf1c319f6d3db2e162c5e",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-optics.ts": "161eb5f0b0c8b830c90b4381df3ec8264e4b6d2b7a1aa0c76ed48e931ba51d22",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "984a5a95106d10fd3531ac82ccb7c042dad890591c005285636859db42a4a47b",
+  "at": "2026-12-15T22:18:25.925Z",
+  "history": []
+}

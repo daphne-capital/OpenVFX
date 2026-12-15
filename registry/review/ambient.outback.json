@@ -1,0 +1,15 @@
+{
+  "id": "ambient.outback",
+  "author": "sonnet-193",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/outback.ts": "b769f5f3336935dff19d0ad903d284b4fde6b1a2e0672e5408c76b11277da795",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d198239e25913c79d9e21fe616b4fa76455b6f5a6333850b08de6653838eb918",
+  "at": "2026-12-15T22:16:31.775Z",
+  "history": []
+}

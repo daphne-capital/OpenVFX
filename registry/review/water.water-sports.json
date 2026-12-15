@@ -1,0 +1,16 @@
+{
+  "id": "water.water-sports",
+  "author": "sonnet-104",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/water-sports.ts": "2542fccfae7264d3fb7be118799767cdcf17a9b615e5d5e3a7d42667efc643ba",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/water-barrel.ts": "0a84d248586b393bad3c1847cc22a1006f881256220d6311a61f004773e8a67d"
+  },
+  "sheet": "7639e4818dd927ca77d35f6b1ee75de063aa10b6ca3fa8b0ef47bfd7c081f05b",
+  "at": "2026-12-15T22:19:57.733Z",
+  "history": []
+}

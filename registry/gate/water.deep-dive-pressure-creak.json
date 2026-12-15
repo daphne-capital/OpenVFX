@@ -1,0 +1,58 @@
+{
+  "id": "water.deep-dive-pressure-creak",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/water/deep-dive-pressure-creak.ts": "d24d6e6b5acdb4aa6fb1ca16abb5120d9a9256e54228634148c21ccb7d5e5ae4",
+    "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458",
+    "shapes/water-deep-dive-pressure-creak.ts": "b38504e731d4139a07f81df9fee57e8998370cd2a9709c0719af13eb80de5ba3"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 21,
+    "particlesAtMax": 58,
+    "ribbonVertices": 0,
+    "drawCalls": 5,
+    "reachMax": 3.193,
+    "layers": 13,
+    "kinds": [
+      "shape",
+      "light",
+      "post",
+      "sprites"
+    ],
+    "sounds": [
+      "heavy",
+      "charge",
+      "whoosh"
+    ],
+    "parts": [
+      "bubbles",
+      "flakes",
+      "plateStress",
+      "ripples",
+      "rivetLine"
+    ],
+    "variants": [
+      "abyssal",
+      "critical",
+      "faint",
+      "bulkhead",
+      "clean"
+    ],
+    "variantReach": {
+      "abyssal": 2.678,
+      "critical": 1.854,
+      "faint": 1.236,
+      "bulkhead": 2.514,
+      "clean": 2.266
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.673
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAND9ES0E0AAA4houJhzUAAGSLfHWMYwAAY455fYllAAA1h4mLhjgAADRBS0Q/NAAAAAAAAAAAAAAAAAAAAAAAAD9HVFZIPwAAUYSBgYRPAABpe32DeGkAAGuFjYyDawAAT4R+f4RRAAA/SFZURz8AAAAAAAAAAAAAAAAAAAAAAABCVmVlVkIAAGWQg4WPZAAAdYCCgod1AAB4ipKZkHgAAGSPg4OPZQAAQlZlZVZCAAAAAAAAAAAAAAAAAAAAAAAAOF9fX144AABaY2FkZVsACGNkcWpnYwgIZW95dXFkCABbY2JhY1oAADheX19fOAAAAAAAAAAAAAAAAAgAAAAAADxqaWdoPAAAZGxtcGpmAAtug5GPem4LC2+DmZmDbwsAZmpwbGtkAAA8aGdpajwAAAAAAAgAAAAAAAAUDgAAAABGVEdJUkYAAFiAm56AWQAUW6ihoKRbFxderrCvsl4UAFmAnpuAWAAARlJJR1RGAAAAAA4UAAAAAAAADggAAAAAPldKS1U/AABRfoyNfVIAC2KLjYWQYQ4OYpmTkpJkCwBSfYyMflEAAD9VS0pXPgAAAAAIDgAAAAAAAAAAAAAAAAAeJigdAAAAHzEsKzEeAAAwISoqIi8AAC8iLS0hMAAAHjErLDEfAAAAHSgmHgAAAAAAAAAAAAAAAAAAAAAAAAAECR4iDAQAABY+Qj89EwAAKz40MEArAAArPSotOysAABM9P0I+FgAABAwiHgkEAAAAAAAAAAAAAAAAAAAAAAAACh0tLB0KAAAeNDIxNCAAAywsGygoLQMDLSscGScsAwAgNC4wNB4AAAodLC0dCgAAAAAAAAAAAAAAAAAAAAAAAAkhMi8fCQAAIjUsLjQlAAAtKxkYMy4AAC4oEh8qLQAAJTQqLTQiAAAJHy8yIQkAAAAAAAAAAAAAAAAAAAAAAAALIisoHwsAAB8lHiUoIgAGJRolGR8mBgYmIBwVHyUGACImHR4lHwAACx8oKyILAAAAAAAAAAAAAAAABAMAAAAACyIsKB4MAAAaKi8xJR8ABSU/RkQ7JQYGJTtFRDwlBQAfJTEvJBoAAAweKCwiCwAAAAADBAAAAAAAAAgGAAAAAAcaISAZCAAAFyc9QCcYAAUeSUZFRh4FBR5GRURHHgUAGCdAPScXAAAIGSAhGgcAAAAABggAAAAAAAADAAAAAAAMGB8eGAwAABkxPT4wGQAEJD04Mj4jBAQjPDEwOyQEABkwPT0xGQAADBgeHxgMAAAAAAADAAAAAAAABAQAAAAABBUeHhUFAAAVKi8uKRYABCEnJCQoIQQEISgmJighBAAWKS4vKhUAAAUVHh4VBAAAAAAEBAAAAA=="
+}

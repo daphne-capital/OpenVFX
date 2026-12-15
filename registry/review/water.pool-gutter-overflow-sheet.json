@@ -1,0 +1,15 @@
+{
+  "id": "water.pool-gutter-overflow-sheet",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/pool-gutter-overflow-sheet.ts": "41ec381b38a49f42b13a1282f1f7f5ed616ee05bee6d4f75b32fb0e310c4a205",
+    "shapes/water-pool-gutter-overflow-sheet.ts": "2ee775634401daaaa63885766134e2a2243da07f6e773605843f432e3c210e96"
+  },
+  "sheet": "d8808e30fa327c1bd05d0db2e345e87259bd895e6c33b6b9c0796d0567180eab",
+  "at": "2026-12-15T21:15:02.637Z",
+  "history": []
+}

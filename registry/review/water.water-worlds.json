@@ -1,0 +1,16 @@
+{
+  "id": "water.water-worlds",
+  "author": "sonnet-97",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/water-worlds.ts": "8cb18b5c08113012146217adf9813631e6da32ffca083d105ee324fe5257f99f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/water-planet.ts": "b6bf1d58a09a534ac0fc4549180df4d55bfc00ab8a4e5b5d943e28ef88b72c94"
+  },
+  "sheet": "35510509de0ab8addb7b9af3cf1cc64ce2b0f433ab5fa830d626e8cf136bec8c",
+  "at": "2026-12-15T22:20:03.082Z",
+  "history": []
+}

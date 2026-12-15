@@ -1,0 +1,17 @@
+{
+  "id": "tech.wire-wrap-post-coil",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/wire-wrap-post-coil.ts": "d837ec9cc7844c489c70edd07d0631fc48f4f163b3280f48c4fff397b3fd45cc",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-wire-wrap-post-coil.ts": "0f5f340b7e10bf56e1a9c88ca984b822b59382f8465044b207e6ce57657aa336"
+  },
+  "sheet": "c95699fa9a7939d677f3a386ea56305e000183ce88da08a40dd8a5b3e999bb60",
+  "at": "2026-12-15T03:59:17.882Z",
+  "history": []
+}

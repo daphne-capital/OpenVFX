@@ -1,0 +1,16 @@
+{
+  "id": "vehicle.dune-buggy-sand-jumps",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/dune-buggy-sand-jumps.ts": "bcfcc71ec68c3e351cc4277e18be2cc829d3c438cb9694354a8e70d9b2acc1f2",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/vehicle-dune-buggy-sand-jumps.ts": "a71889595c28229239242ff641a8bc2d064fa3ae208b3558a6a7f20aec81173d"
+  },
+  "sheet": "883ad8c7b46803577c75907ed4734ca7271d7156176e276a979e1ba4e6ea724e",
+  "at": "2026-12-14T22:56:12.492Z",
+  "history": []
+}

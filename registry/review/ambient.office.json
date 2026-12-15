@@ -1,0 +1,17 @@
+{
+  "id": "ambient.office",
+  "author": "sonnet-71",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/office.ts": "d3feaf5446a7c0ad341a68143b8fbdbff52ebea9350f655809e62294e9a62bd3",
+    "shapes/ambient-office.ts": "eda7c487caf9a2ef37a2b071f560b1dd862a9a752f4c675730860c86bfc3d52d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "ad7806e360bb1f07c0f73a9d7e5daf5e6bc20ac1533aedc6877668f26b04889c",
+  "at": "2026-12-15T22:16:31.850Z",
+  "history": []
+}

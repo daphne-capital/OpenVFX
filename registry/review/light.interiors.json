@@ -1,0 +1,15 @@
+{
+  "id": "light.interiors",
+  "author": "sonnet-24",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/interiors.ts": "dae846ff5e67f214e5419b47904df57d3dc14daf52862119abb592488f65e454",
+    "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
+  },
+  "sheet": "35c1fb8e1dad4a7e43b2776e9663e9e163d88d7dbc2c6390d31d73cb6726b77c",
+  "at": "2026-12-15T14:51:01.216Z",
+  "history": []
+}

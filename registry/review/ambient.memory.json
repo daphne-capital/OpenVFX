@@ -1,0 +1,17 @@
+{
+  "id": "ambient.memory",
+  "author": "sonnet-72",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/memory.ts": "edf5e884db38a0aa3ca8427a6c6bb00a7b527ada0612ab36a94c9c5dbfd97827",
+    "shapes/ambient-memory.ts": "33c0baf00f65acbd548a9ed4080a986385b47f2574eda865f77dd739a58613e6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "5a77800cca68a99f45b3d6c42983551b8c8409c36e3771890413626e5a90bdef",
+  "at": "2026-12-15T16:07:15.447Z",
+  "history": []
+}

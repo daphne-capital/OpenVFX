@@ -1,0 +1,15 @@
+{
+  "id": "tech.lens-grinding-pitch-laps",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/lens-grinding-pitch-laps.ts": "67c72d73b7d8172dbf0558f229782d87b62593d4755ae627847b2af65a7ae830",
+    "shapes/tech-lens-grinding-pitch-laps.ts": "4d5a18fcb104ba2e5730f201bf66f83004fd07a8738833085726f7976957a861"
+  },
+  "sheet": "a0600768a33ae57209aa5e6be70f451ca634bed7c936869cd8026c35c59eeb28",
+  "at": "2026-12-15T18:41:27.577Z",
+  "history": []
+}

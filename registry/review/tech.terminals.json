@@ -1,0 +1,16 @@
+{
+  "id": "tech.terminals",
+  "author": "sonnet-129",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/terminals.ts": "ee10d748325f0952c837be5dfac70f049b33543c7cdda186d1370e5f0acfbce9",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-caret.ts": "747e589f775207ae390e213b2c4d1676335dbc5b3cd3e1a017a0c9dddff28ffb"
+  },
+  "sheet": "3bfed0fc6b791ee45527b94f8810a630ea27d5e7c0d996bd21182097a4d8873e",
+  "at": "2026-12-15T21:55:33.492Z",
+  "history": []
+}

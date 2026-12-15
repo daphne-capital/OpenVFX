@@ -1,0 +1,15 @@
+{
+  "id": "light.light-shows",
+  "author": "sonnet-78",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/light-shows.ts": "53ec7d0e20173ad9f257cbf4657baf78d8791ed490e24650f5299380ef288a7d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "4c01ffc6b62da27e7463e2bf5a075d06ad6c47f45ce592b4063b6a962b258e4c",
+  "at": "2026-12-15T16:13:54.964Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.finance",
+  "author": "sonnet-181",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/finance.ts": "db9c9ef86382f2762e53fc562896c93a9337f996db5be8f64743308501ad0bb4",
+    "shapes/ambient-coin-spin.ts": "6ce94af9d74b23c5feeee60d870dc2d7cacaeb3b5528f3cbbc5e3f524a1b208d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "962979541f1cb5879cc757c145d76f2ef0b94d16814f783424fcf19763ec47e9",
+  "at": "2026-12-15T22:15:27.381Z",
+  "history": []
+}

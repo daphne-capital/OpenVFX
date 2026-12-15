@@ -1,0 +1,16 @@
+{
+  "id": "weather.whistle-spiral-gust",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/whistle-spiral-gust.ts": "51d14624006718786a27f4eb3802872a9ae0ff1728eddaffcf816bf0c7e1d2d1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/weather-whistle-spiral-gust.ts": "db7f210dad2509056bd415279047e9ddcedae10a84eab7511f8ba54a1de2740c"
+  },
+  "sheet": "05516da9db4ecfd98c4d7a71640cf9d1367389beb02d180feddbd5991929e222",
+  "at": "2026-12-15T12:15:24.887Z",
+  "history": []
+}

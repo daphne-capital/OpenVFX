@@ -1,0 +1,15 @@
+{
+  "id": "tech.skate-sharpening-sparks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/skate-sharpening-sparks.ts": "7f9b65d0526e80922b07c7a9cf55b1f9c03a8a2bb498c0cbd48a99d03b4fe722",
+    "shapes/tech-skate-sharpening-sparks.ts": "52c9b4b8ba5d8e2e4633ef64e40f900298c6fb52a674ac23b968058b73f5ceb5"
+  },
+  "sheet": "ac911ca423b198e61dc668a84f1fde5875b1633cdc02d846542666534752dd0f",
+  "at": "2026-12-15T07:36:04.919Z",
+  "history": []
+}

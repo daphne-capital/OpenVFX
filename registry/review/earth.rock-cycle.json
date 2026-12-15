@@ -1,0 +1,15 @@
+{
+  "id": "earth.rock-cycle",
+  "author": "sonnet-194",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/rock-cycle.ts": "53d6d259546ceb34b99f71e93fae5604bfa2b8d9c69401da1ee3a8ae493f4e21",
+    "shapes/earth-silt.ts": "ff8ebc3ef10a12cdda0162e728252c2e66fa967b6575d76aee95ac2f86edf951"
+  },
+  "sheet": "80867b67f8ac99f8d87e8a47e2308c3a4c6177cdb0d2d82d7a4bd8d9f47b2058",
+  "at": "2026-12-15T22:18:04.411Z",
+  "history": []
+}

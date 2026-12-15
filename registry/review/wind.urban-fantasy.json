@@ -1,0 +1,15 @@
+{
+  "id": "wind.urban-fantasy",
+  "author": "sonnet-177",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/urban-fantasy.ts": "ff44922ea71608f4774e122aaa0db6e1960bf1cd4cf693de47ca3f7f7d54b7f6",
+    "shapes/wind-stalls.ts": "ee3d08c5276b0ce177be0cec7d2fbd4392142f83a7224b0f730b7a63c2a9d255"
+  },
+  "sheet": "4dc4c41c0705d202232b668b91f09ae723717a8a380f63bc33d86245d8e4d649",
+  "at": "2026-12-15T22:20:11.393Z",
+  "history": []
+}

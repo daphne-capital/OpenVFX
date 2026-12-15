@@ -1,0 +1,15 @@
+{
+  "id": "earth.deserts",
+  "author": "sonnet-67",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/deserts.ts": "61764f5e2c401cf4df93382290eeb5b5d08b0a5b5ff0d810a3e2317023cd6bfe",
+    "shapes/earth-deserts.ts": "da6a6e69077724af9fb08d8c9b7d93e9f280936ba50dd163b1404498390750fa"
+  },
+  "sheet": "481ab17b8d86df965c8b6c53700b2702c6f8e2ce3c350a34447eecb0b3622f4a",
+  "at": "2026-12-15T16:13:36.912Z",
+  "history": []
+}

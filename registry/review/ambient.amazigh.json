@@ -1,0 +1,16 @@
+{
+  "id": "ambient.amazigh",
+  "author": "sonnet-232",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/amazigh.ts": "1f5b94e7d59d63fee79c8f53da074822e2b208d4532aaddb789a88d1b09b8b1e",
+    "shapes/ambient-tabia.ts": "7c265c5a3917639368d8e3a31882332a10278683f0a385011df29fe9519e9d64",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "5d89e1fcecddbee1b2c6448eac0d45a8476bf0912eaffd5856a3a998a9d73bbf",
+  "at": "2026-12-15T21:08:11.000Z",
+  "history": []
+}

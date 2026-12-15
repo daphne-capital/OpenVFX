@@ -1,0 +1,15 @@
+{
+  "id": "nature.healing-herb-garden-growth",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/healing-herb-garden-growth.ts": "e390a0300a0affd537975829eafb3c1b41f8312f2ca9231d45b9211ea2b7e5ee",
+    "shapes/nature-healing-herb-garden-growth.ts": "6baefc2ac9757f6bbcfb7a596a93d1e1fa81ac874467a92f02b38422492ac7ff"
+  },
+  "sheet": "345d8ff89fe2441e8da7d06d2567e6202b1531aa1f5ca81033b98f341ac679c6",
+  "at": "2026-12-15T18:56:35.835Z",
+  "history": []
+}

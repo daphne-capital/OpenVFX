@@ -1,0 +1,15 @@
+{
+  "id": "water.salt-leaching-flush-channels",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/salt-leaching-flush-channels.ts": "fecefd994a638f02d278a2893a97b7d5239eec0d3dd4654a24387de100240464",
+    "shapes/water-salt-leaching-flush-channels.ts": "9182ec9fcf10f9e06963bb77e0533dc1f7473f6b172ed3534e3e52fc92a5314f"
+  },
+  "sheet": "765008a34844ef654b6701f17f8c7e66a2a10089b21432dda58f81076f6c4130",
+  "at": "2026-12-15T13:51:01.600Z",
+  "history": []
+}

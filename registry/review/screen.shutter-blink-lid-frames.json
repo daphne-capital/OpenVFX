@@ -1,0 +1,15 @@
+{
+  "id": "screen.shutter-blink-lid-frames",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/shutter-blink-lid-frames.ts": "e230e72554ef6645563f92c1e0a64ce9a4a96517b07c7790bd6d1675fecb9257",
+    "shapes/screen-shutter-blink-lid-frames.ts": "7967241cbef04313e6a6498e1db01e8929f9d1720d5dc2b764ef33f1e16a02da"
+  },
+  "sheet": "40b88ce566c8ca631a836dd8354016b9cbcd6ff49049cbe3e4d6112bc7944908",
+  "at": "2026-12-15T21:55:13.835Z",
+  "history": []
+}

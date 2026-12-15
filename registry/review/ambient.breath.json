@@ -1,0 +1,15 @@
+{
+  "id": "ambient.breath",
+  "author": "sonnet-116",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/breath.ts": "9d6307ad8bf513c44495243a2f3080d6ca81d1b2a66dbe955fae33a3ff15767d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "70cfd11e63083f766f9d55d1dcc72d0070256e0d2e92475d55dd0a42772e232b",
+  "at": "2026-12-15T22:14:47.620Z",
+  "history": []
+}

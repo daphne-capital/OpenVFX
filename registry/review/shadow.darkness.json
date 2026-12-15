@@ -1,0 +1,16 @@
+{
+  "id": "shadow.darkness",
+  "author": "sonnet-74",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/darkness.ts": "e2bc53871f39d11d22d04bfb2b14cf4790083c2a745036f7cb8a83b14dc48ce2",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shadow-beam.ts": "161af9285ec32f278f9cae926c798242edbe348b8c84fa2299b7dfa175491f85"
+  },
+  "sheet": "a15d46ac95c1bd3809e34fd81a4363b79c40e92a00ca34cac2c79039c8fe8ed3",
+  "at": "2026-12-15T15:43:08.060Z",
+  "history": []
+}

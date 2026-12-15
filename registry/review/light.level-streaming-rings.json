@@ -1,0 +1,17 @@
+{
+  "id": "light.level-streaming-rings",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/level-streaming-rings.ts": "94dacf5c4ba89ca8a0f9869f925a855e17cbe0f6ad52f653df23787131b28f78",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-level-streaming-rings.ts": "d36544c27719992176c68279e2d342fc95a941a8b3ed7bfcac7f564e57d85c82",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "ea3ef18d78da1597689502cf223e0a9a80be90b73c393d4ed9ad5c4cb51ccfce",
+  "at": "2026-12-15T21:54:44.746Z",
+  "history": []
+}

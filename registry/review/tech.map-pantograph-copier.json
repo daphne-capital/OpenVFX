@@ -1,0 +1,15 @@
+{
+  "id": "tech.map-pantograph-copier",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/map-pantograph-copier.ts": "0b82eee0306f3d8a524d00cc14179292fedc45ce74d5f5da633e9193755ce863",
+    "shapes/tech-map-pantograph-copier.ts": "ae9f754426cce0e3aab003893520721d89d8188ce72458d8b5663101bf09e1b6"
+  },
+  "sheet": "7bdb39e70a71e1ac554f424833f6610b44d82514dd9918a30a5d7b416ae106f0",
+  "at": "2026-12-15T18:22:44.158Z",
+  "history": []
+}

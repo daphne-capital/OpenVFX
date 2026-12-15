@@ -1,0 +1,15 @@
+{
+  "id": "earth.bioluminescence",
+  "author": "sonnet-123",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/bioluminescence.ts": "15d027fb771d66818a51a8ae0ae5d8691ffc28cf6cb334aeca4aa909f3ceb0aa",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "c859df99a934f9bc1aacf1ec61e04645f68a7fc30f2495d4b2232315d9069a91",
+  "at": "2026-12-15T17:30:56.781Z",
+  "history": []
+}

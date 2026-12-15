@@ -1,0 +1,58 @@
+{
+  "id": "ambient.disco",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ambient/disco.ts": "ce184e0e5596045fd22a7c9613f63c83753f68c61a57bf44c8daa36dd9a70b6d",
+    "shapes/ambient-mirrorball.ts": "5477989e317eadd33b0efbcea5d7245e27abea0b3cad6e1872694f566ea3f014",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "core": "dd695054",
+  "warned": [],
+  "numbers": {
+    "particles": 89,
+    "particlesAtMax": 258,
+    "ribbonVertices": 144,
+    "drawCalls": 6,
+    "reachMax": 4.995,
+    "layers": 7,
+    "kinds": [
+      "ribbon",
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "sparkle",
+      "sweep"
+    ],
+    "parts": [
+      "ball",
+      "beam",
+      "glints",
+      "halo",
+      "light",
+      "specks"
+    ],
+    "variants": [
+      "gold",
+      "swirl",
+      "lounge",
+      "giant",
+      "dark"
+    ],
+    "variantReach": {
+      "gold": 3.163,
+      "swirl": 3.194,
+      "lounge": 3.103,
+      "giant": 4.991,
+      "dark": 3.194
+    },
+    "closest": {
+      "id": "spawn.cicada-husk-shed",
+      "similarity": 0.72
+    }
+  },
+  "signature": "v2:CB4AAAAAAAALTh4UAAAAAAAeUjs0FAAAGgg+oJEuGgALEDjEwjULAAAAIkNDIAsAAAAeIxIIGgAAAAAAABsAAAAbCwAAAAAACEkiFQgpFAAIIVYuMQ4AAAsUQaCNLygACCE1vsM4CwAeHSE8PSEdCAAAIBgLJAAAAAAAACgAAAAAHQALAAAAAAtNHS0lAAAAACpXQTImPQ4ACEKhkDAYAAAXN8HANyIAAB4uQkkuHhQACCAfFwAQAAAAAAAgAAAAABsAAAAAAAAISyAUGg4AAAASUC02MS0aKBU4oI0vEh0APDfBxDUiAAAkHD5AHggAABUALyMdKgAAAB8XFwAAAAAcAAAlAAAAC1A1IyMQAAAAIlo1LxIAAAAcO5+SKwsACxo/wsJDCAAAHyZHRiUfFQAACzgQFwgAAAAaGgAAAAAAHAAQAAAAAAtMMAgXFQAAABBWNzIrJAAAIDuhjjMcAAsuO8TANB0aCAsfP0IiCxwAKhUODjwAAAAAABwyDgAAABsAAAAAAAAISyAoFQ4AAAAkTy8kMysAFws/npAsAAAAIjvAwDcUAAAcMlRBLQ4bACIYDhQLKAAAAAAIEgAAAAALAAgAAAAAAC8SAAAAAAAACzcQCAgAAAAOGoN2CwAAAAASr7AQAAAIAAgbGwgAAAAIAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAEEg8DAAAAABcGEhQAAAAUAAMjHAMXAA8LBDYqBAAAAAADCgoDCgAAABcZAAgYAAAAAAAAGAAAAAMMAAAAAAAABRkVCyIRAAYbHgsWCgAACxAXLSQQHgQKHRE3MhoMABUZEQ8NEBoIAAgZEAAaAAAAAAAAIAMAAAADAAwAAAAAAwYSJR4AAAAAIhUhFBoxEQAEECAjDRUABRIHLDENGwAAGxgLFxkaEAALHRoNAw8AAAAAABoAAAAABAAABQAAAAMGGQ0aDAAAAAcMCRwlJBYmFwkkHhIRGwMqDzIvEhkAAB4GCAwMBwAAFwQhHRUlAAAAFxYTAAAAAAQABRsAAAAAFikaIREAAAAZHxUPBwAABxgIIyEHCgANFBk2KRkDAAAZDxQWERwRAAANKwoVBgAAABkVAAQAAAAEABAAAAAAAwglCRMYAAAAAxUSFxsaAwAeCCQmFRkEDSARJzQNGBYJCgcKERARFwAiEgQELgAAAAAAGiIPAAAABAAAAAAAAAAHGSAVDgQAABoGDQclJgASCBUgIg4AAAAYFyorFBMAABcgJBIZDxsAIBgGDQgmAAAAAA0RAAAAAAYACAAAAAAAERIAAAAAAAAJEQoHDgkAAA4MLycMCAAFAAw/MgsKAwgADA8QCAMAAA0AAAMHBAAAAAAACgAAAA=="
+}

@@ -1,0 +1,16 @@
+{
+  "id": "weather.monsoon",
+  "author": "sonnet-234",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/monsoon.ts": "828c7940b05319a10c5be373ed7f68717839baa1daf988b3d43487bd103f7b29",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/weather-wetfield.ts": "d63ebb3090d2bc3f3373ed2b11a7c6e9331117eb398edaca12166426ea9e7799"
+  },
+  "sheet": "4cb22b73c29b6e0cd6caf2e0756c98a5b3c303c9d28fc8f2dea92d6ed271fd93",
+  "at": "2026-12-15T22:20:04.763Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.atmosphere",
+  "author": "sonnet-03",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/atmosphere.ts": "fae9f100652b3ca0b9aa7162868a82f6a854aae7275ef57df621621e412a60eb",
+    "shapes/ambient-earthshadow.ts": "06416e35b41f404d40e306277e1b9b63bcb5751d89216d35e632a39db8360a35"
+  },
+  "sheet": "96f553932a2ca1431ff36a5561ebe907e06274c6da4cae0b26ed88c14a8c9e98",
+  "at": "2026-12-15T14:19:47.397Z",
+  "history": []
+}

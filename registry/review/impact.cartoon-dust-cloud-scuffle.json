@@ -1,0 +1,17 @@
+{
+  "id": "impact.cartoon-dust-cloud-scuffle",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/cartoon-dust-cloud-scuffle.ts": "ae66aa35b2b36d820002c007d5d01b41a54de0443c7ccff7ec1cc751528b693d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/impact-cartoon-dust-cloud-scuffle.ts": "78df85adbfee6f84d8928274a04b92f85bfb0a2d4feb3836f4ba8ae76ed0cbb9",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "9eb4745788160ead8570c08a2962961b310ba638db810898695b9e699e282e79",
+  "at": "2026-12-14T22:51:31.121Z",
+  "history": []
+}

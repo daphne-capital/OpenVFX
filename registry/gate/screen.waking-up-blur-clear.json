@@ -1,0 +1,49 @@
+{
+  "id": "screen.waking-up-blur-clear",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/screen/waking-up-blur-clear.ts": "798b105b058181e95c3a7e809a14f826e5cd552e11f0dcf04202c9ad04979e15",
+    "shapes/screen-waking-up-blur-clear.ts": "a967f90aa007280e4c90935d659a0d9769be8597ccf5c07ac1d881e5eeb5e7bb"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 0,
+    "particlesAtMax": 0,
+    "ribbonVertices": 0,
+    "drawCalls": 3,
+    "reachMax": 0,
+    "layers": 3,
+    "kinds": [
+      "post"
+    ],
+    "sounds": [
+      "sweep",
+      "rise"
+    ],
+    "parts": [
+      "crescentRim",
+      "eyelids",
+      "sleepVeil"
+    ],
+    "variants": [
+      "dawn",
+      "groggy",
+      "startled",
+      "dreamMist"
+    ],
+    "variantReach": {
+      "dawn": 0,
+      "groggy": 0,
+      "startled": 0,
+      "dreamMist": 0
+    },
+    "closest": {
+      "id": "transition.iris",
+      "similarity": 0.412
+    }
+  },
+  "signature": "v2:eWliX2BkboFkTkVDRElZaElCQEBAQkVSQD9BRERCQUI9P0JEREE+O0NCQkFBQD8+YVJLSUhHSUlzcG1paGhqbI2NjY2NjY2Ki4uLi4uLi4iIiIiIiIiIhYeHh4eHh4eFh4eHh4eHh4WIiIiIiIiIhYuLi4uLi4uIi4uLi4uLi4iNjY2NjY2NiouLi4uLi4uIiIiIiIiIiIV5cm1qa291ent4d3V1dXZ1iIiIiIiIiIWLi4uLi4uLiIuLi4uLi4uIjY2NjY2NjYuLi4uLi4uLiYiGgoCBhIeGd2leW1xicHh3dXBtbGxvc4iIh4eHh4eFi4uLi4uLi4iLi4uLi4uLiI2LioiJioyLioFxb254hoh2aGFWXGRtf2BKRUVGR1RoXkxKSklHRk10c25raWlrbYmIhYOBgoOEiomIiIiIiIaAbWJdX2d0hWZMOzc4P1lsPzMwMDAyN08wLi8xMjAwNC4vMDIyMC4tNjQzMjIyMjBjW0w/Pj5BUntycXJvcHNtGxcXFRUXGh0QEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQDg4QEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1XktFR1FoeVk3LCgpMEVlMygkJCUoLT8pJSQlJSUnLCcmJicmJSQlLSspKCcnKChTPTQxMDAxNHZza2ViY2dsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKSoqKysqKScfICAgICAgHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMEBAQEBAQAAwMEAAQEBAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBQYJCAQGBgwGCAoJBgkNDREdIiAYDQ4iMkFFRDwpGCUnMDc6OTU1CwoJCwwMCgkLCAcEAAAFBwYGBAQEBAQFEhcYGhkYFQ0YLD1QSDcgFjtZVUVOWFEpUiUaGBkdPVNVPSMeHR4fOkFXYmBfYGFeGBsjKi0tKCAUFRcXFxcXFiZKVlVWVzcaUDgaFxgfTEMjExEREREWOxESEhAODxATERAQEBAQEREXFBISERISEldURzktLzxMKzNEUFZVTTsgHBoYGRseIhAQEBAQEBERDg8QEBAQDQ0QCxAQEBAKEBAKDxERDwoQDwoABgYADA8PDw8PDw4ODRsaGRgYGBgZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

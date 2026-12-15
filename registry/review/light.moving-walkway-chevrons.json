@@ -1,0 +1,16 @@
+{
+  "id": "light.moving-walkway-chevrons",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/moving-walkway-chevrons.ts": "ada09f6920fcad733acf84d3d8e0a888c5f286acc8d23d92d7db3c54179ff070",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-moving-walkway-chevrons.ts": "a47fb54013d13c1467f6b43350eb75e729e96733d3169504d4965d747a45018e"
+  },
+  "sheet": "b36303c53bc7475ab0760ae2f2626eec276a54716295392cb2aaebb02cdfaa44",
+  "at": "2026-12-15T06:34:03.657Z",
+  "history": []
+}

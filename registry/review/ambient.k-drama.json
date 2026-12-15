@@ -1,0 +1,15 @@
+{
+  "id": "ambient.k-drama",
+  "author": "sonnet-160",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/k-drama.ts": "ee205523d3884393649b9e2cbc79dbf0fbea9bc1cde66ea72b0d586af662a364",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "0243549e23d18aba4a5d35eeaa0772242be2a6865f6495f6bfad6aad69ebbe6d",
+  "at": "2026-12-15T18:36:10.360Z",
+  "history": []
+}

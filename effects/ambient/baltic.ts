@@ -1,0 +1,186 @@
+import { bump, clamp01, defineEffect, ease, fade, keys } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { glow } from '../../shapes/basic.ts';
+import { amberGlints, amberLumps, tideSheet } from '../../shapes/ambient-tide.ts';
+
+type Param = 'stormHeight' | 'sunAngle' | 'foamDepth' | 'lumps' | 'lumpSize' | 'lineLength' | 'glint' | 'foam' | 'spray';
+
+/** Length of the whole play, in seconds. */
+const D = 3.4;
+/** Where the amber lies: height of the tide line, in units. */
+const LINE = 0;
+/** The sea's quad: its centre height and half-height, in units. */
+const SEA_Y = -0.5;
+const SEA_H = 1.6;
+/** Below the beach, out of the sea's quad: where the water waits. */
+const OUT = -2.6;
+/** Thickness of the water band, as a share of the quad's half-height. */
+const BAND = 0.9;
+
+/** The edge of the sea over time, in units: a first wave that reaches the tide line and draws back, then a bigger one that covers it. */
+function seaLevel(t: number, cover: number): number {
+  const lerp = (a: number, b: number, k: number): number => a + (b - a) * k;
+  if (t < 0.15) return OUT;
+  if (t < 0.85) return lerp(OUT, LINE - 0.04, ease.outCubic((t - 0.15) / 0.7));
+  if (t < 1.05) return LINE - 0.04 + 0.02 * Math.sin((t - 0.85) * 16);
+  if (t < 1.95) return lerp(LINE - 0.04, OUT, ease.inOut((t - 1.05) / 0.9));
+  if (t < 2.2) return OUT;
+  if (t < 2.8) return lerp(OUT, cover, ease.outCubic((t - 2.2) / 0.6));
+  if (t < 3.0) return cover;
+  return lerp(cover, OUT, ease.inOut(clamp01((t - 3.0) / 0.4)));
+}
+
+/**
+ * The tide line. `calm` is the reduced-motion version: the same two waves and the same glints, without the spray and the
+ * puffs of foam thrown up, and with the sea's edge held nearly straight.
+ */
+function tide(fx: Fx<Param>, calm: boolean): void {
+  const n = fx.intensity;
+  const storm = fx.p.stormHeight;
+  const half = 2.2 * fx.p.lineLength;
+  const flat = fx.look.solid > 0;
+  const soft = fx.look.edge > 0.2;
+  const lumps = Math.max(1, Math.round(fx.p.lumps));
+  // Direction to the low sun, from the left, a little above the line.
+  const elevation = (fx.p.sunAngle * Math.PI) / 180;
+  const toSun = Math.PI - elevation;
+  const cover = 0.55 + 0.2 * storm;
+  const seconds = (u: number): number => u * D;
+  // Every layer that lasts the whole play leaves with the end of it.
+  const leaving = (u: number): number => 1 - ease.in(clamp01((seconds(u) - 3.0) / (D - 3.0)));
+
+  // ---- the low sun on the beach (soft themes), then the amber and its glints
+
+  if (soft) {
+    fx.shape(glow, {
+      name: 'sun', pos: [-0.55 * half, 0.3 + 0.9 * Math.sin(elevation)], size: [0.8 * half, 0.8 + 0.5 * Math.sin(elevation)],
+      color: 'accent', color2: 'core', glow: 1,
+      alpha: (u) => 0.4 * ease.smooth(clamp01((seconds(u) - 0.3) / 0.8)) * leaving(u), p: { power: 1.8 },
+    });
+  }
+
+  const row = { n: lumps, scale: fx.p.lumpSize, sun: toSun };
+  fx.shape(amberLumps, {
+    name: 'amber', pos: [0, LINE + 0.05], size: [half, 0.7], color: 'accent', color2: 'secondary', color3: 'core', glow: 0.15,
+    alpha: (u) => 1 - ease.in(clamp01((seconds(u) - 2.5) / 0.4)),
+    p: { ...row, show: (u) => ease.out(clamp01((seconds(u) - 0.45) / 0.5)) * (1 - ease.in(clamp01((seconds(u) - 2.45) / 0.35))) },
+  });
+  fx.shape(amberGlints, {
+    name: 'glints', at: 1.15, dur: 1.4, pos: [0, LINE + 0.05], size: [half, 0.7], color: 'core', color2: 'accent', glow: 1,
+    alpha: keys([0, 1], [0.92, 1], [1, 0]),
+    p: { ...row, show: 1, glint: fx.p.glint },
+  });
+
+  // ---- the sea: the first wave brings the amber in on its foam, the second covers it
+
+  const edge = {
+    pos: [0, SEA_Y] as [number, number], size: [half, SEA_H] as [number, number],
+    alpha: (u: number) => 1 - ease.in(clamp01((seconds(u) - 3.1) / 0.2)),
+  };
+  const front = (u: number): number => (seaLevel(seconds(u), cover) - SEA_Y) / SEA_H;
+  const wander = calm ? 0.02 : 0.03 + 0.04 * storm;
+  fx.shape(tideSheet, {
+    ...edge, name: 'sea', color: 'primary', color2: 'core', color3: 'secondary',
+    p: { front, amp: wander, foam: 0.01, depth: BAND },
+  });
+  // The shallows along the sea's edge, warm in the low sun, with the foam lace on top.
+  fx.shape(tideSheet, {
+    ...edge, name: 'shallows', color: 'accent', color2: 'core', color3: 'accent',
+    p: { front, amp: wander, foam: 0.06 + 0.07 * fx.p.foamDepth, depth: 0.22 },
+  });
+
+  // Foam thrown up where each wave arrives, and spray that falls back.
+  if (!calm && fx.p.foam >= 1) {
+    const puffs = (at: number, line: number, last: number): void => {
+      fx.sprites({
+        name: 'foam', sprite: 'puff', at, count: fx.p.foam * n * last, emit: 0.3, life: [0.4, 0.7],
+        from: { shape: 'line', from: [-0.9 * half, line], to: [0.9 * half, line] }, dir: Math.PI / 2, spread: 0.8,
+        speed: [0.3, 1.1 * (0.6 + 0.4 * storm)], drag: 2, size: [0.1, 0.2 + 0.05 * fx.p.foamDepth],
+        sizeOver: keys([0, 0.4], [0.3, 1], [0.75, 0.9], [1, 0]), rot: [0, 6.28],
+        alphaOver: flat ? undefined : fade(0.1, 0.5), color: ['core', 'primary', 'core'], glow: 0.3,
+      });
+    };
+    puffs(0.5, LINE - 0.3, 1);
+    puffs(2.2, LINE - 0.05, 1.2);
+  }
+  if (!calm && fx.p.spray >= 1) {
+    const spray = (at: number, line: number, power: number): void => {
+      fx.sprites({
+        name: 'spray', sprite: 'mote', at, count: fx.p.spray * n * power, emit: 0.2, life: [0.4, 0.8],
+        from: { shape: 'line', from: [-0.9 * half, line], to: [0.9 * half, line] }, dir: Math.PI / 2, spread: 0.9,
+        speed: [1.2 * storm, 3 * storm], gravity: 6, drag: 0.6, size: [0.05, 0.1], sizeOver: keys([0, 0.4], [0.2, 1], [0.8, 1], [1, 0]),
+        alphaOver: flat ? undefined : fade(0.05, 0.4), color: ['core', 'primary'], glow: 0.7,
+      });
+    };
+    spray(0.65, LINE - 0.1, 1);
+    spray(2.3, LINE, 1.4);
+  }
+
+  fx.light({
+    name: 'light', at: 0.9, dur: 1.7, pos: [-0.4 * half, LINE + 0.4], color: 'accent',
+    intensity: bump(0.45), radius: 2.5 * half,
+  });
+
+  fx.sound('whoosh', { at: 0.2, volume: 0.45 });
+  fx.sound('sparkle', { at: calm ? 1.2 : 1.3, volume: 0.45 });
+  fx.sound('whoosh', { at: 2.2, volume: 0.6 });
+}
+
+export default defineEffect({
+  id: 'ambient.baltic',
+  title: 'Amber tide line',
+  category: 'ambient',
+  use: 'A beach after a storm: a wave rolls in and leaves a line of amber lumps that glint in the low sun before the next wave covers them. Play it along the shore line of a scene.',
+  find: {
+    en: ['amber', 'tide line', 'beach', 'shore', 'waves', 'foam', 'storm aftermath', 'sea glass', 'baltic', 'coast'],
+    zh: ['琥珀', '海滩', '潮汐', '海浪', '海岸', '泡沫'],
+  },
+  events: ['item.drop', 'pickup.gem', 'reward.big'],
+  timing: 'once',
+  duration: D,
+  extent: 2.6,
+  center: [0, -0.5],
+  extentMax: 4.6,
+  source: 'baltic/storm-tide-line',
+  params: {
+    stormHeight: { default: 1, min: 0.5, max: 2, about: 'How hard the sea runs: the foam, the spray and the last wave that covers the amber all grow with it.' },
+    sunAngle: { default: 35, min: 10, max: 80, about: 'Height of the sun above the horizon in degrees: a low one lights the sides of the amber, a high one its tops.' },
+    foamDepth: { default: 1, min: 0.3, max: 2, about: 'How wide the band of foam lace is along the edge of each wave.' },
+    lumps: { default: 7, min: 3, max: 12, about: 'How many pieces of amber lie on the line. Rounded to a whole number.' },
+    lumpSize: { default: 1, min: 0.6, max: 1.6, about: 'Size of the pieces of amber.' },
+    lineLength: { default: 1, min: 0.6, max: 1.6, about: 'Length of the stretch of shore the effect covers; 1 is about four and a half units.' },
+    glint: { default: 1, min: 0.4, max: 1.8, about: 'How big the glints that flash on the amber are.' },
+    foam: { default: 18, min: 0, max: 48, about: 'Puffs of foam thrown up as each wave arrives; 0 for none.' },
+    spray: { default: 14, min: 0, max: 40, about: 'Droplets thrown up with each wave that fall back down; 0 for none.' },
+  },
+  variants: {
+    amberCoast: {
+      about: 'The real thing: grey-green Baltic sea, pale foam and honey amber under a low gold sun.',
+      colors: { primary: '#4a8a96', secondary: '#1f4a5c', accent: '#f0b03c', core: '#fff3d8' },
+    },
+    stormy: {
+      about: 'Just after the gale: a heavy dark sea, a lot of foam and spray, and big waves.',
+      colors: { primary: '#35566a', secondary: '#162c3a', accent: '#e8a62e', core: '#eef6fa' },
+      params: { stormHeight: 2, foam: 40, spray: 34, foamDepth: 1.8 },
+    },
+    quiet: {
+      about: 'A calm morning: small waves, a thin line of foam and a high pale sun.',
+      colors: { primary: '#7fc3d4', secondary: '#3f8199', accent: '#f6cf6a', core: '#fffbe8' },
+      params: { stormHeight: 0.5, foam: 6, spray: 3, foamDepth: 0.4, sunAngle: 70 },
+    },
+    hoard: {
+      about: 'A rich find: twelve large pieces of amber with bright glints along a long shore.',
+      params: { lumps: 12, lumpSize: 1.3, glint: 1.7, lineLength: 1.5 },
+    },
+    sunset: {
+      about: 'A red low sun: warm pink water and long, deep amber glints from the side.',
+      colors: ['#c4475e', '#ff9a4a', '#ffe2b0'], params: { sunAngle: 12, glint: 1.4 },
+    },
+  },
+  build(fx) {
+    tide(fx, false);
+  },
+  reduced(fx) {
+    tide(fx, true);
+  },
+});

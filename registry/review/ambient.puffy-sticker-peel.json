@@ -1,0 +1,16 @@
+{
+  "id": "ambient.puffy-sticker-peel",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/puffy-sticker-peel.ts": "c4d0c1bdee5cb0b368ad5fcbe05b7ad10c433117f9a41d984e3db3ec9b2ea4a9",
+    "shapes/ambient-puffy-sticker-peel.ts": "11258b188a980f73f328f498bcb84a3a38a861faa9cd3fe5ea1cb5b2989507d7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "53c84d629b56c20ff3aad9928462dac4d9d2550673923e00b45445b293f78d4b",
+  "at": "2026-12-15T17:19:33.314Z",
+  "history": []
+}

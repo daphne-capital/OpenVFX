@@ -1,0 +1,17 @@
+{
+  "id": "tech.fusee-chain-winding",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/fusee-chain-winding.ts": "e3e11227d0e408dc2dcbf5b397312b8b25bf2f46023bdd9a9085ceb1b293d319",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-fusee-chain-winding.ts": "8deb5ba3cab2a88b0dbe31421e72d9ece6082d61ae6f5a2f9d6e3f3df61d7179"
+  },
+  "sheet": "808477d02338b6c1ac39904164b5b74e50a96798b40234c7dd3e1a7784bfcf2b",
+  "at": "2026-12-15T18:27:33.246Z",
+  "history": []
+}

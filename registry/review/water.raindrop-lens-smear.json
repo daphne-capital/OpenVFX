@@ -1,0 +1,16 @@
+{
+  "id": "water.raindrop-lens-smear",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/raindrop-lens-smear.ts": "09aa1b5839311dead08958486c4ccac84f5a2fc977da260a8814df85e6217695",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/water-raindrop-lens-smear.ts": "f96d5ade8cf2342134fe6f8b0e127f49f7a3a2477622538aeb7f1b47d9e8e90a"
+  },
+  "sheet": "5af400eb4498d4c71de3e3b1547e16ae5b595ea3834ca3f124b84d206e72ef6a",
+  "at": "2026-12-15T21:55:56.167Z",
+  "history": []
+}

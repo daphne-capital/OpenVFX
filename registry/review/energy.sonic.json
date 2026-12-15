@@ -1,0 +1,15 @@
+{
+  "id": "energy.sonic",
+  "author": "sonnet-144",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/sonic.ts": "dda4930cfc27a0c95c89e90e85bf03b3711ed2e6adcc70f9668b00de5a289a04",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "50470db831250615e328eb7b6d47a081280e0d1c2dc3102b2cd7a768ad32ab4e",
+  "at": "2026-12-15T17:34:25.973Z",
+  "history": []
+}

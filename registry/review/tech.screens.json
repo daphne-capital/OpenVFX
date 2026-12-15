@@ -1,0 +1,14 @@
+{
+  "id": "tech.screens",
+  "author": "sonnet-64",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/screens.ts": "6165f76f1fcbf01e01f7e0883f464a19d1df6c89e0961563f29072337a919776"
+  },
+  "sheet": "f2a25fbee4dccb13c16c319f4cf48d90d4ff85a7d724bc83b3b7853739984e14",
+  "at": "2026-12-15T15:12:34.939Z",
+  "history": []
+}

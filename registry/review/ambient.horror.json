@@ -1,0 +1,16 @@
+{
+  "id": "ambient.horror",
+  "author": "sonnet-81",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/horror.ts": "7b811882014dc329ee9dae0640d505806a468b48813029a8aa389dcc848933a1",
+    "shapes/ambient-ink.ts": "59a2d16b9a82b3b52a6d226423a4f521b45b446861857d3f6f2f56fbca793a14",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "9618daf702a2068122b90db2913cfcc2031be3b692626c6256b0f40859bbbe99",
+  "at": "2026-12-15T16:15:09.227Z",
+  "history": []
+}

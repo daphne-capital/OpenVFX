@@ -1,0 +1,15 @@
+{
+  "id": "light.cel-animation-backlight",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/cel-animation-backlight.ts": "5376153769278c1773e6af7cec1f8ae1f68639f7c6de1d57c2cfede51948db6e",
+    "shapes/light-cel-animation-backlight.ts": "f980c4e549eb34dbda1d639a99de347b6162343c1ef1815adc4b1b13e22f0ac0"
+  },
+  "sheet": "6ac9ca20b4e34db1a50992dbbdaa14ea812787fce46e1fa8f5656b3efc43da4e",
+  "at": "2026-12-15T03:51:04.288Z",
+  "history": []
+}

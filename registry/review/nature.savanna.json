@@ -1,0 +1,16 @@
+{
+  "id": "nature.savanna",
+  "author": "sonnet-218",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/savanna.ts": "a70010b95bf4d0360e34d0b357fd618a4e076ddea6bb873aa3ea68e5bcee248f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/nature-acacia.ts": "858a5c05c36e37c8f062a109fef3fa97a4af2a33ec7c9f51dce4655f7b5b1854"
+  },
+  "sheet": "236c75d42bdb6abb75daabfc11d3a8382f0fed1740adcb68945081aa42f29b85",
+  "at": "2026-12-15T20:28:36.228Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "weather.sunbreak-cloth-pull",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sunbreak-cloth-pull.ts": "1df43f1c1f2228c2c85197497f03b34ca00af05ef1a708f3a74d6df3a20158fb",
+    "shapes/weather-sunbreak-cloth-pull.ts": "3d682348017e88d4b1191a49cf5c6f1b4ddc966387457451c886188c85ab628c"
+  },
+  "sheet": "09a15b977fca0b0e147544645ef0c44c3b45901120e2863736e140ff6a42a1ff",
+  "at": "2026-12-15T12:53:41.640Z",
+  "history": []
+}

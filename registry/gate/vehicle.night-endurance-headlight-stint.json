@@ -1,0 +1,58 @@
+{
+  "id": "vehicle.night-endurance-headlight-stint",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/vehicle/night-endurance-headlight-stint.ts": "7b644815d4f69f4fbf2d16e28388d20cb79c8226d7ddc36fb501117442cfb7a5",
+    "shapes/vehicle-night-endurance-headlight-stint.ts": "68bdb28a0c3b332d7df9661f83b5d6b240cccc977d3e2f622f6f2b4afe797bff"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 30,
+    "particlesAtMax": 81,
+    "ribbonVertices": 384,
+    "drawCalls": 6,
+    "reachMax": 3.208,
+    "layers": 11,
+    "kinds": [
+      "sprites",
+      "shape",
+      "light",
+      "ribbon"
+    ],
+    "sounds": [
+      "rise",
+      "whoosh",
+      "sweep"
+    ],
+    "parts": [
+      "beams",
+      "fogBanks",
+      "lamps",
+      "moths",
+      "rainNeedles",
+      "roadSheen"
+    ],
+    "variants": [
+      "gtYellow",
+      "xenonSprint",
+      "heavyHollowFog",
+      "dippedLowBeam",
+      "cyberNightRun"
+    ],
+    "variantReach": {
+      "gtYellow": 2.377,
+      "xenonSprint": 2.884,
+      "heavyHollowFog": 2.377,
+      "dippedLowBeam": 2.377,
+      "cyberNightRun": 2.644
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.423
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAHEFGNA4ALrbBxppUEgAuucPBpFMSAAAkGkJJMgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACRHVDwOACemzsCVWxAAJ6PEv4hYEgAAGkcwMysLAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUMj4sCwArsbq4l1cQACuwwK2TTxAAAAAkSVNACwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFzE+RAsAKqrLx51tEgAqrsnKmGkSAAAAJUtPOQ4AAAAAACEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFGVjgOACi1zrioaBIAKLDOuJtsEAAAABUrOC4LAAAiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcPUg2GwAtqrW9ilYbAC2ur7iQRxAAAAAXO0MsCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVFCg4NwgAJqvNuJhiJwAmp9C5kFcSAAAcJVNXPQ4AACEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqAAAAAAAAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCwwIAwAEGRcXHhIEAAQbFSMiEQQAABkFHwwIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAwMBgMABRQgIR4fCAAFESsYIhMEAAAVKgsGDwAAAAAAAAATAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUOCwkDAAcTIR8eFQAABxEjGRkVAwAACBcdISADAAAACwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCg4fAwAHExsaLSkFAAcZJBYfGwQAAAASHBERAwAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQgLCAAABhYZIx8jCAAGGx0gKiQAAAAIBAYKBwAAAB0AAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYKEQwLAAYVHhgbFgoABhkVLhwNAwAAAAUdFwgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEBQYRAAAAGhgnGxkVAAAXIxodDAUAABsEIx4HAwAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAABCAAAAAAAAAEHwAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

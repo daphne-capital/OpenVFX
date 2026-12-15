@@ -1,0 +1,16 @@
+{
+  "id": "portal.bedtime",
+  "author": "sonnet-01",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/portal/bedtime.ts": "397cef0a9deb0329b979e687eefb115d6a0ddb8d2f31bba6cc69249a1b357ae7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/portal-bedtime.ts": "1b84781d2cb434359db0cf2c58c40a661c52d508cdc15942abf229012f762ec3"
+  },
+  "sheet": "8eae55cf3b60240331d5f1989b9e3fff00818aea55caf6da8e932dcf8aac3407",
+  "at": "2026-12-15T21:55:04.556Z",
+  "history": []
+}

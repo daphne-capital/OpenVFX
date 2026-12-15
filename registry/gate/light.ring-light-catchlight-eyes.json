@@ -1,0 +1,59 @@
+{
+  "id": "light.ring-light-catchlight-eyes",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/light/ring-light-catchlight-eyes.ts": "6758e3cb041e774415e787e55e43cb62b744aeabe78c4d8e3e475c24e79cfbd2",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-ring-light-catchlight-eyes.ts": "6f45596238891c4336fb1a27cac7f11f821ac5733b0034b6fe24dd73aa216883"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 18,
+    "particlesAtMax": 49,
+    "ribbonVertices": 312,
+    "drawCalls": 3,
+    "reachMax": 3.57,
+    "layers": 11,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "sparkle",
+      "shield",
+      "pop"
+    ],
+    "parts": [
+      "catchlight",
+      "glints",
+      "iris",
+      "light",
+      "sheen",
+      "wash"
+    ],
+    "variants": [
+      "studioWhite",
+      "amberGaze",
+      "cyberScan",
+      "dimRoom",
+      "emeraldCloseUp"
+    ],
+    "variantReach": {
+      "studioWhite": 2.116,
+      "amberGaze": 2.176,
+      "cyberScan": 2.618,
+      "dimRoom": 1.504,
+      "emeraldCloseUp": 3.142
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.741
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAALCwAAAAAAK35+KwAAABCUvL+UEAAAFaqUmKoVAAALYru6YwsAAAAOJycOAAAAAAAAAAAAAAAAAAAAAAAAAAAADg4AAAAACCx9fisIAAAalKOwkxIAABepbHupFwAADmGxsWAOAAAAECkoEAAAAAAAAAAAAAAAAAAAAAAAAAAAEg4OCwAAAAgrfX0rCAAAFJKVopMbAAAfpFtvpRcAAA5gqKhgDgAAABAoKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAALCwAAAAAIK31+KwAAABqUtLqUEgAAF6qHjKoXAAALYbi3aQsAAAAOKCgOAAAAAAAAAAAAAAAAAAAAAAAAAAAACxsAAAAAAC5+fisAAAASlLa8lBIAABWqjJCrFQAAC2G5uGELAAAADisoDgAAAAAAAAAAAAAAAAAAAAAAAAAACA4OCAAAAAgrfX0tCAAAFJKapZMUAAAXpVpwpR0AAA5iqalgDgAAABAoKBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODgAAAAAIK359MAgAABSUoqyTFAAAF6hod6kXAAAOYq+uYA4AAAAQKCgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5LSw4AAAAAZ77AZwAAAACGnqCGAAAAADOfnzMAAAAAAAsLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwsLAwAAAAQaICIaBAAAECAgJiEQAAAUICQkIBMAAAsjIR0jCwAAAA0aGg0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgoKBQAAAA0NHiYMAwAAABMiGxAAAAAABxkbBwAAAAADCwMDAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAIAAAAAAAHBwAAAAAACRUWCg8AAA0NDRAPAAAAAAUNFAwAAAAAAAMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcDCAgDAAAAEwsaHAoDAAADDSAZDQMAAAMGFRIbAwAAAAMDAwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAADDwcHAwMAAAAKGBsJAAAAAwwhGBEDAAADBRERDAMAAAADCwUDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMICAkAAAAACxobCwAAAAAUExIOCwAAAA4QEwwAAAAAAAMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDwoRAAAAAw8gHg8DAAAAEh4YEQAAAAANFhUIAAAAAAMDAwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADi8vDgAAAAU2RkU2BQAABzxEQTwHAAADJEFBJAMAAAAEDQ0EAAAAAAAAAAAAAA=="
+}

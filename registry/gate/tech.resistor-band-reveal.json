@@ -1,0 +1,61 @@
+{
+  "id": "tech.resistor-band-reveal",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/tech/resistor-band-reveal.ts": "92eebd37b782bb547a559be02ebecf999d1c32f3abbd17eb5c3013d562c80d5f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-resistor-band-reveal.ts": "d84fedaf4c59c5cb5b334010c76c9de1e4ed1dd7ffa51e0ecc379851705a4f80"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 21,
+    "particlesAtMax": 57,
+    "ribbonVertices": 384,
+    "drawCalls": 6,
+    "reachMax": 3.516,
+    "layers": 15,
+    "kinds": [
+      "shape",
+      "light",
+      "ribbon",
+      "sprites"
+    ],
+    "sounds": [
+      "rise",
+      "sparkle",
+      "sweep"
+    ],
+    "parts": [
+      "bands",
+      "benchShadow",
+      "glints",
+      "lampPool",
+      "motes",
+      "resistor",
+      "scanArcs"
+    ],
+    "variants": [
+      "carbonClassic",
+      "metalFilmPrecision",
+      "overloadHeat",
+      "cleanBench",
+      "neonSchematic"
+    ],
+    "variantReach": {
+      "carbonClassic": 2.565,
+      "metalFilmPrecision": 2.63,
+      "overloadHeat": 2.952,
+      "cleanBench": 2.565,
+      "neonSchematic": 2.83
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.599
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAgMAgAAAAAa3GKgggAAD2j2MysNwAIP4OUf3g/CB+BpJiSYnYfAC5VVlZVLgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEl2PgWsIAAA4nefNmUIACEeDoIJzRwgngZakkXCAJwA1XFxcXDUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAABpQcqhsEAAAOJfT5po3AAtLfomYfEsLK4R9mZ+ChCsAOF9fX184AAAAAAAAAAAAAAAAAAAAAAAAAAAACAgXAAAAVmqgkwgAADiVzdS/OwAIQXmCiZdCCCF5aZWSm3whADBWWFhWMAAAAAAAAAAAAAAAAAAAAAAAAAAACC8bAAAAAHt/d2oIAAA4q+HHnTgACEKQpXtvQgghfaeZkGh5IQAwV1lZVzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQkIVoCAAAOZjm05s3AAtLf56IeUsLK4SHpZR5hCsAOV9fX185AAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAVG+keggAADiXzuKnNwAIRnuBk4RHCCd/cpabj4AnADVbXFxbNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYJwAAAAAAFWJbEAAAAAALIR4LAAAAADRIPy4AAAAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEwBgAAAAAaJxIZAwAADRYWExgGAAADETA0GQMAAxQxMjIXBgMABAQEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKFiQfEAAAAAQYJxwRDAADCBUjFg0IAwcNGhkGDQwHAAgKCQkKCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwAAERAZHhIMAAAGFhsfEwQAAwcMFBkVBwMFCQ4TGg4KBQAFCAcHCAUAAAAAAAAAAAAAAAAAAAAAAAAAAAQGAxIAAAASGRkQAAAABBQVGBMLAAAHDRcdHQgABgsPCA0ZDQYABgkICAkGAAAAAAAAAAAAAAAAAAAAAAAAAAAFGBMAAAAAEx0QDgAAAAUVGhUXCAADBxUcGhMMAwYOHA8HDgwGAAYICQkIBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEcHAwAAAAGGh0hGQcAAAYPGhQRBgAFCg8bFA0JBQAFBwYGBwUAAAAAAAAAAAAAAAAAAAAAAAAACAAAAwAAAAAXHScZAAAAAxUSJx0DAAAJDBEfHAkABgwOBxcXDQYABwoKCgoHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxUeBAAAAAAWMzUYAAAAAA4dFw4AAAADKyMiJAMAAAAFEhIFAAAAAAAAAAAAAA=="
+}

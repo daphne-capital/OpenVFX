@@ -1,0 +1,15 @@
+{
+  "id": "energy.taut-string-web-twang",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/taut-string-web-twang.ts": "5ced93486c0c8b9e3eac60b3cd8d742c00215d7756d2db1c1b0c8c5a9cb28283",
+    "shapes/energy-taut-string-web-twang.ts": "36132ffef64da9f1a22cd647f0924de8f520a2eb1e9745dd6e4025cb61edaa77"
+  },
+  "sheet": "0809a18c8f6dc011b3a34938b327f3271401064e066b4e362737566f55ed971b",
+  "at": "2026-12-15T12:18:29.846Z",
+  "history": []
+}

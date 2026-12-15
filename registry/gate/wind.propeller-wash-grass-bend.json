@@ -1,0 +1,56 @@
+{
+  "id": "wind.propeller-wash-grass-bend",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/wind/propeller-wash-grass-bend.ts": "7454a9a4f10cb38ea26b9a75ec6776c3ce8009ca2e8851877fbdb627832d3f65",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/wind-propeller-wash-grass-bend.ts": "1facd7c21edf0d994fa80459ab2ac81aaa80b06032526f8f0b7199cd386cbb14"
+  },
+  "core": "dd695054",
+  "warned": [],
+  "numbers": {
+    "particles": 9,
+    "particlesAtMax": 26,
+    "ribbonVertices": 1008,
+    "drawCalls": 5,
+    "reachMax": 2.489,
+    "layers": 12,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "whoosh",
+      "sweep"
+    ],
+    "parts": [
+      "blurDisc",
+      "hub",
+      "slipstream",
+      "sunLight",
+      "sunRim",
+      "washMotes"
+    ],
+    "variants": [
+      "sunsetCruise",
+      "idleCrank",
+      "highAltitude",
+      "compactProp"
+    ],
+    "variantReach": {
+      "sunsetCruise": 1.907,
+      "idleCrank": 1.637,
+      "highAltitude": 1.862,
+      "compactProp": 1.086
+    },
+    "closest": {
+      "id": "water.whirlpool",
+      "similarity": 0.854
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAADtsUBwAAAAvrX6Cih0AAGasmqexWQAAW7GonaxdAAAdiYJ9iyYAAAAcS1goAAAAAAAAAAAAAAAAAAAAAAAAAAAhT0wdAAAAKYN9mJUfAABjmI+ysmEAAFuzspCedwAAHZaXgKRLAAAAHVJZKwAAAAAAAAAAAAAAAAAAAAAAAAAAH09bHQAAAC6CibOWIAAAjX6NtqhhAAB2qLaMeGMAACeYtIZ2JQAAAB1XTh0AAAAAAAAAAAAAAAAAAAAAAAAAABxXWyMAAAAedKe3ojgAAFZ0k66SjwAAYYWvlXRrAAAomLepdCIAAAAfXFcdAAAAAAAAAAAAAAAAAAAAAAAAAAAdWV0jAAAAHYO2tY8sAABVdqGhdl0AAHJ7oqN2TAAARa+0tYUcAAAAK2JaIQAAAAAAAAAAAAAAAAAAAAAAAAAAHmF2RgAAAB2Ut6KhKwAATJCxj3RXAABPdJCzkE0AACKAn7eVHgAAACxmWygAAAAAAAAAAAAAAAAAAAAAAAAAACBhYyUAAAAdlq6Ddh0AAFqvtot/UAAATn+Lt65WAAAfgYqwmx4AAAAuknYmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBMPhgAAAAASmdVQQAAAABBVmlJAAAAABc5RR0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIDwsDAAAAB5cPz9IBwAALjlFQzIMAAAVM0JDMB4AAAZHOz1GFAAAAAYcLQ4AAAAAAAAAAAAAAAAAAAAAAAAAAA4eEgQAAAAJMCE9HgkAABw1IS4bHQAAEhYtIjUuAAAFKDszSyYAAAAOKC0UAAAAAAAAAAAAAAAAAAAAAAAAAAAMFiQAAAAAFzQsMxcKAAA8MCUrLB0AAC8tLRwnHQAADyQtMyYNAAAABRUUBwAAAAAAAAAAAAAAAAAAAAAAAAAABBMQDQAAAAsmNyc1HgAAJBIhLztEAAAYMy0iGzEAAA4rGz4oEAAAAAgaEwUAAAAAAAAAAAAAAAAAAAAAAAAAAAQNGQwAAAAIMCsmMxAAACgaKywhJQAAMi8wKxcUAAAhRCkrNQQAAAASHQ0RAAAAAAAAAAAAAAAAAAAAAAAAAAAHHSwiAAAABiMoNkkUAAARNC4iFykAACMTIS00EwAADi08HiUIAAAAEiUSJgAAAAAAAAAAAAAAAAAAAAAAAAAACh0fDQAAAAMaNSwqCwAAHisrHCcfAAAWKB4tKhUAAAw0PzMtCgAAABlDLw8AAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAMldNKAAAAABRQTFDAAAAAEMxQVEAAAAAJkJOMAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

@@ -1,0 +1,16 @@
+{
+  "id": "light.halloween",
+  "author": "sonnet-186",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/halloween.ts": "0094b73dbe4e5c3333d66bc52b0402f0a802f74f7053b924252e507103251a10",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-pumpkin.ts": "ec9ea4865adc12a0551c342f4456b9835c2ee6984462f7343b8b35cbc83e37cd"
+  },
+  "sheet": "02bfe6ba7292bc9fcc2a45fcdd8fc0473cdcfbded6b197889f0967b16aad9a48",
+  "at": "2026-12-15T19:52:04.499Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.trill-colour-flicker",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/trill-colour-flicker.ts": "5a039bf6f4293401195ee5d76aaaa22365d7a5ec21baa4e8d84e9d77a0a2dea1",
+    "shapes/ambient-trill-colour-flicker.ts": "32893fb5f3a188a5818b743e066971c8ee3fb7872a3c5a9a23dae2b0df2a9633",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "2bce17153151c8f20d49135526db4c8d52a39983fe0a8b11169d1ab8be7e6ee1",
+  "at": "2026-12-15T12:08:50.510Z",
+  "history": []
+}

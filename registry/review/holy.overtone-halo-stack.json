@@ -1,0 +1,15 @@
+{
+  "id": "holy.overtone-halo-stack",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/holy/overtone-halo-stack.ts": "c3a28e3d2c56f67a0ce7fd33b421ef61a2abab6e37196554aba9b15e44a01d5e",
+    "shapes/holy-overtone-halo-stack.ts": "d4f4ab0de8f0cf2b3b12c10d4854b565251d11c1c7a023534a05126f89cea883"
+  },
+  "sheet": "d474990bbc39e15fd4f0b70df3019ff8f1475631a4bf19dcf6d0ceb33f31e2a3",
+  "at": "2026-12-15T12:47:13.394Z",
+  "history": []
+}

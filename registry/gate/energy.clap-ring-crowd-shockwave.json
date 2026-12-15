@@ -1,0 +1,59 @@
+{
+  "id": "energy.clap-ring-crowd-shockwave",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/energy/clap-ring-crowd-shockwave.ts": "ffa9f57d6336604aa1e0fcd3c8eb3f3dafe10e031e46cb271b5e03f76fabf9e1",
+    "shapes/energy-clap-ring-crowd-shockwave.ts": "1d0c7946affa29da4f29472533896aa8782138b0ecdd5f81c96e3908be5fb203"
+  },
+  "core": "8787fafe",
+  "warned": [],
+  "numbers": {
+    "particles": 40,
+    "particlesAtMax": 69,
+    "ribbonVertices": 288,
+    "drawCalls": 4,
+    "reachMax": 3.62,
+    "layers": 7,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "hit",
+      "sparkle",
+      "whoosh"
+    ],
+    "parts": [
+      "benchAfterglow",
+      "clapLight",
+      "clapRing",
+      "clapSparks",
+      "confettiBits",
+      "echoArc",
+      "palmFlash"
+    ],
+    "variants": [
+      "veshFirstClap",
+      "grandEncore",
+      "hushedSolo",
+      "bardicResonance",
+      "stageSnap"
+    ],
+    "variantReach": {
+      "veshFirstClap": 2.77,
+      "grandEncore": 3.52,
+      "hushedSolo": 2.07,
+      "bardicResonance": 2.77,
+      "stageSnap": 2.02
+    },
+    "closest": {
+      "id": "impact.hit-spark",
+      "similarity": 0.425
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAAEUsAAAAAAA1ycI0AAAAACnBuxsAAAAAAEErAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAHHIxmkAAAAo47+33hgAACC7mJ23FQAAAD2PizgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKnJzJQAAAE/Z4N/WSQAAtdN1cteqAACMnjhBp4cAACOXoKCUEgAAAAAyJAAAAAAAAAAAAAAAAAAAAAAAAAAAAFOUlkgAAAB207y703EACMipYWOswgAArlkUJmCtAABkmWBmnFYAAAA8eHI8AAAAAAAAAAAAAAAAAAAAAAAAAAtPhINMCAAAbaednqZmAB2jl1hbl6EVHXlEDhpFehQAV1AfIVNTAAAIRFtbQQAAAAAAAAAAAAAAAAAAAAAAAAAAEj89EAAAAChiZGRgJAAAVmA3OmBVAAAwKwgOKy4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHhIAAAAAAClwdCkAAAAAI3BwFwAAAAAAGhMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPCAAAAAAAO2NkOAAAABdvYFxuEAAAEnNmaHEMAAAAKl9cKAAAAAAADAYAAAAAAAAAAAAAAAAAAAAAAAAAAAANJSkLAAAAG1hbXVQbAABKVS4rWT0AAERfKzViRAAAGlhnZ1gPAAAABCMbBAAAAAAAAAAAAAAAAAAAAAAAAAAAJDY7IAAAADBMPz5LLgAISTQXDjdHAARPMwweOEwEADFQPEBQLQAAAB88Ox4AAAAAAAAAAAAAAAAAAAAAAAAABCIyMiAEAAMsNScmNykACDgjFRUjOAcINhYEEBc2BgMnMBkaMCYAAAQdLS4bAwAAAAAAAAAAAAAAAAAAAAAAAAAJHh0IAAAAEy4wMC0RAAAqLhsdLikAABYSBQsTFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

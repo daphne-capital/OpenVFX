@@ -1,0 +1,17 @@
+{
+  "id": "ambient.vibrato-heat-wobble",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/vibrato-heat-wobble.ts": "136daea7f8ee3b9001c6a27728797aef6a0f60349be11a4109eb6b9e6ad3ea00",
+    "shapes/ambient-vibrato-heat-wobble.ts": "0e898f581b89f65b59db8e7a8e283b288e35dd3ddc99ce2f24aa739f8e6b3690",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "e71f9d05dd4ce9f17209ee7a5fbc2130d5d819a35f28320876e4563d33fd4d79",
+  "at": "2026-12-15T12:29:10.637Z",
+  "history": []
+}

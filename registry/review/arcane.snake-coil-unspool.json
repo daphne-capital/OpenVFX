@@ -1,0 +1,15 @@
+{
+  "id": "arcane.snake-coil-unspool",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/snake-coil-unspool.ts": "642fe0bdb66036140f3834182aa2d9f6a89216c59558cec20b812a11e225cb01",
+    "shapes/arcane-snake-coil-unspool.ts": "4f63a22541d209ad9ba817d20b917280c8715b565dfa1c99b3d209181a77320e"
+  },
+  "sheet": "ed3389a5fa71e3dddd89a06f0ed2524bfa548697a94e2c33e2fc0a73c5d9ee76",
+  "at": "2026-12-15T12:24:43.316Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tech.giallo",
+  "author": "sonnet-176",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/giallo.ts": "c1529f17c1695deaf43f0c7c12f884fd16bef868618bb86c953fb9e5e819b873",
+    "shapes/tech-giallo.ts": "a7a477934aad40ba63be2905f7f3fd12b97b44abade112114ebda75563215c12"
+  },
+  "sheet": "35647c87f6a3e59d877cec718e56446bfabc78194604ef0f56654a528108696a",
+  "at": "2026-12-15T19:06:20.433Z",
+  "history": []
+}

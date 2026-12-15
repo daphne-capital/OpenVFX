@@ -1,0 +1,17 @@
+{
+  "id": "ui.combo-counter-climb",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/combo-counter-climb.ts": "e81a136ddb67f62c2b713a6df3f1e2c8d055953ed9d93424e3c3b88e5ce8f6c9",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/ui-combo-counter-climb.ts": "c939b1b83f28daa338cd30b065d0dc66f3a54119d4f5458c014e8ae434d255ad"
+  },
+  "sheet": "f4021d11c72d6512da8c98b11720f0d5b54968d9c3684aaf29803ee072a90335",
+  "at": "2026-12-14T23:31:06.470Z",
+  "history": []
+}

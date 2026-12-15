@@ -1,0 +1,15 @@
+{
+  "id": "nature.moss-drizzle-catchers",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/moss-drizzle-catchers.ts": "b3bf1dfadab7d6c5215e6c7bbd86336753c5de9b2dd759c15aa1ce4969f1a937",
+    "shapes/nature-moss-drizzle-catchers.ts": "718c79c131d7d8f761edb139a637ce1a58cff7b86dd00860a62766b86c0d4d06"
+  },
+  "sheet": "abe21d008bf91dd298877c9437b8601c7630654b4f168e696ac6e28d0b76c2b3",
+  "at": "2026-12-15T12:44:26.384Z",
+  "history": []
+}

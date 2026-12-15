@@ -1,0 +1,15 @@
+{
+  "id": "ambient.gold-beating-stacks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/gold-beating-stacks.ts": "86dcfa683cfdc0b7385169a3a71ba93ffd85c63407a4c49ee7cc31e2edc7a661",
+    "shapes/ambient-gold-beating-stacks.ts": "8b913962107e2b5dfa96c0b36beca5fea277d9748813b3256c805bb8e4f3c3d7"
+  },
+  "sheet": "e61bf338a6a6e72f4b1f6cf29147e04a6c4e9f183f7fe454441016b41ab20ab8",
+  "at": "2026-12-15T18:30:22.743Z",
+  "history": []
+}

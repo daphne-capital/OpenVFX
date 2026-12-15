@@ -1,0 +1,14 @@
+{
+  "id": "water.ocean-science",
+  "author": "sonnet-195",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/ocean-science.ts": "6a99d89561f1f3b2f5bc0ef6dabe4622461243acf2ca84e1122db8ba4ce1d527"
+  },
+  "sheet": "bef710e2991c4ee746c5388223147a3304370325887c329379fc7cf7441e5401",
+  "at": "2026-12-15T22:19:57.102Z",
+  "history": []
+}

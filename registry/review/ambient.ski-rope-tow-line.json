@@ -1,0 +1,16 @@
+{
+  "id": "ambient.ski-rope-tow-line",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ski-rope-tow-line.ts": "77aa9a2551f68ce39b23ce96146b05696e78452da2d0b483f29e6b3748ad1631",
+    "shapes/ambient-ski-rope-tow-line.ts": "f5ee7189e6a84742ad79cdf7126504fedf60199653f87ebb6bb4413fcc0f8f87",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "81a1ed48a0765dc7d399aed673cdd3d390e4eee72dea73a365d223ce625a1a03",
+  "at": "2026-12-15T07:43:58.293Z",
+  "history": []
+}

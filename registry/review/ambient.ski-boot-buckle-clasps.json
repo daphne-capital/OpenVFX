@@ -1,0 +1,15 @@
+{
+  "id": "ambient.ski-boot-buckle-clasps",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ski-boot-buckle-clasps.ts": "801c9d0c3d2270c4a2c564b33d0ab8e1600c5998888d4da6f399941d5757f573",
+    "shapes/ambient-ski-boot-buckle-clasps.ts": "0705bd78991d0e06ba00c81af2d471586fdffcf5883f2d25ff5acba40dec4f84"
+  },
+  "sheet": "fb062cde9fa5c2def4327d354819cda062147469c3dbae3226a7dae96e19b293",
+  "at": "2026-12-15T07:59:35.560Z",
+  "history": []
+}

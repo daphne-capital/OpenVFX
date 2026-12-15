@@ -1,0 +1,16 @@
+{
+  "id": "earth.canyons",
+  "author": "sonnet-77",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/canyons.ts": "c14e2e38a9075ccf8fb5d8de8102c140d2740801f984753edd8cf68f81a42d83",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/earth-canyons.ts": "52756830756ab0cc7a48d8512a645dcf292a0780c57b5304d2cb697abd7bc551"
+  },
+  "sheet": "62754fb7127b10c8de6fac469a66d83c43a351876865e2a0eca51d0e9a160cef",
+  "at": "2026-12-15T22:17:58.897Z",
+  "history": []
+}

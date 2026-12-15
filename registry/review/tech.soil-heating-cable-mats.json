@@ -1,0 +1,15 @@
+{
+  "id": "tech.soil-heating-cable-mats",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/soil-heating-cable-mats.ts": "8689f13e18f993dacf959b79671e548176a2ee87762349228740efd7593d1aae",
+    "shapes/tech-soil-heating-cable-mats.ts": "4b96b8682aaad7dad649b4179b26800a9b8567dbe2e25e307c630555d856f044"
+  },
+  "sheet": "7a245eaedc63fd32096fd8594c744c310294b9aafafeff467bda158d0164c876",
+  "at": "2026-12-15T13:07:21.978Z",
+  "history": []
+}

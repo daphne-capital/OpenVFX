@@ -1,0 +1,15 @@
+{
+  "id": "ambient.citrus-peel-spiral",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/citrus-peel-spiral.ts": "b62f84639f32e5a06a04206c44191ce7e8fb8e4fee38b280425eaa0a68195f5a",
+    "shapes/ambient-citrus-peel-spiral.ts": "cd355dd7b02c4b9f2c59a4a6d5975fad4578f32ff12c3ac394b743f31fc2da5a"
+  },
+  "sheet": "37a71d6576e0bf785ddeac3baab784d47d69b186df7742e4e3ec6e8067298fec",
+  "at": "2026-12-15T16:01:16.381Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.suburbs",
+  "author": "sonnet-59",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/suburbs.ts": "a9f2586047fc4df27f959ae90f6c9e8187f58ca0086330a37735e4852c370001",
+    "shapes/ambient-sprinkler.ts": "16008e8fb27b9a668092896a8fefc74de4800758f29b6fd0b8fb642e1d6fec7e"
+  },
+  "sheet": "ebebb31158ff7f18fa89a478626cf49e21e6d8fd9ea3f769ce204f6e374f4e68",
+  "at": "2026-12-15T22:17:15.928Z",
+  "history": []
+}

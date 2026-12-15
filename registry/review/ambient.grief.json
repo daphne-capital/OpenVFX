@@ -1,0 +1,15 @@
+{
+  "id": "ambient.grief",
+  "author": "sonnet-80",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/grief.ts": "20b9cf8d7627a7bdafed2debb994a0f870482fe59bd80868e53b8e265ccea90b",
+    "shapes/ambient-candle.ts": "0b1df33757d2a6ea5a78439660f0ed6f4e327ad6326d72309127dd72dd48c2af"
+  },
+  "sheet": "097163ec714912c5268f4057605d9af69f5052fc5fa6ab71c2f27a86e4bd8391",
+  "at": "2026-12-15T16:09:09.084Z",
+  "history": []
+}

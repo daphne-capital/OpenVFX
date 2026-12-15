@@ -1,0 +1,15 @@
+{
+  "id": "ambient.seabirds",
+  "author": "sonnet-196",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/seabirds.ts": "efdad47a04d506f1e7732288d032d4d2c05deea656454e6c747168a4e223b607",
+    "shapes/ambient-seabirds.ts": "327be8abbed63940095e01045cbb57b66651692c07410245372fc8f9f64e9bb1"
+  },
+  "sheet": "a9b4ce9b86619b1ad752ff0d7060572e02697199ccce286a9bf04b40b9fb373b",
+  "at": "2026-12-15T21:08:35.969Z",
+  "history": []
+}

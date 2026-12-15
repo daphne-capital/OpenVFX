@@ -1,0 +1,15 @@
+{
+  "id": "ambient.duty-free-perfume-shelves",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/duty-free-perfume-shelves.ts": "bcae099a83914ee6f1b7b8be5c8f46fa8d500f319428054684a9ca1170761acb",
+    "shapes/ambient-duty-free-perfume-shelves.ts": "5cbbdd5821b63fe055962c3d8b4b4dd1873897e995857247ddaf8ab07d6638a0"
+  },
+  "sheet": "0df769f7508c1286caef5798ae4ae593d282b34ecf4a5dd67e4abb1d12be664a",
+  "at": "2026-12-15T07:03:03.934Z",
+  "history": []
+}

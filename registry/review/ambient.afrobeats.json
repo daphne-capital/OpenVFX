@@ -1,0 +1,15 @@
+{
+  "id": "ambient.afrobeats",
+  "author": "sonnet-186",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/afrobeats.ts": "9a547bff9765ad92d8b2e1b81c67d6ee9a4ee88c92ffaa7c268f77c62b674394",
+    "shapes/ambient-brass.ts": "a4d8b390ef00eee052fd12d747a823bb6c7ad28bf52c27ac964b8679024900aa"
+  },
+  "sheet": "cbe0a5ec3d10cf1bd825d90f00a64ee32baeb5b46e39963cf30f19b36b511ba1",
+  "at": "2026-12-15T19:19:54.391Z",
+  "history": []
+}

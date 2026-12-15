@@ -1,0 +1,15 @@
+{
+  "id": "light.staff-spin-motion-trails",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/staff-spin-motion-trails.ts": "7bbfd4f822b141ca5a843ec5caa03ea72b94836f926d33c37117948a051b21a6",
+    "shapes/light-staff-spin-motion-trails.ts": "0c828fa52e948e7b7bfeac836b947e8583f9c8f0137ec182a20411f19b96b03c"
+  },
+  "sheet": "4b794de38340fad3f41458cf211fd3f552b1790e6e54573539e4f771f4708968",
+  "at": "2026-12-15T21:11:52.191Z",
+  "history": []
+}

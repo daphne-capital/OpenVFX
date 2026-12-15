@@ -1,0 +1,15 @@
+{
+  "id": "ice.figure-skate-edge-tracings",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/figure-skate-edge-tracings.ts": "33231782dad1448d9cafa3b95693dd239c236152a1959830ee8e3cd2ad0342b2",
+    "shapes/ice-figure-skate-edge-tracings.ts": "92f43a41a3954200517b9d7d34dc8194112361ea43cd1f7dec1aa4da6ed21405"
+  },
+  "sheet": "ac1c6cf242716f8acb932537334bb49d1972387a4ec0ae4d90af59af6c302433",
+  "at": "2026-12-15T10:45:27.792Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.shonen-battle",
+  "author": "sonnet-142",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/shonen-battle.ts": "1f2b751aa41016eba0af75485bf948ef9b9e8f5f8732b10aafb24e559257d29d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "28e04130205a8987135aaa83604d86a858d5ca124497cd60ca60b98c63bc4202",
+  "at": "2026-12-15T19:10:02.610Z",
+  "history": []
+}

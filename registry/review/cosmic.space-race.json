@@ -1,0 +1,16 @@
+{
+  "id": "cosmic.space-race",
+  "author": "sonnet-133",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/space-race.ts": "441ee5fccb32b7503ea25357f2c00b0e32f4e89baed198f182ef6c4c8b6fd861",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/cosmic-flap.ts": "f337dcd00dbd458c2640d7277b6677a1257df200aedf2ab0afd9c07f1eeaee20"
+  },
+  "sheet": "9ffccf5fcbefb81eb71e46ea9ca97280323198162c001b0eeb44d255886d61a2",
+  "at": "2026-12-15T18:35:47.645Z",
+  "history": []
+}

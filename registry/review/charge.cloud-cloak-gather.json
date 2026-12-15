@@ -1,0 +1,15 @@
+{
+  "id": "charge.cloud-cloak-gather",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/charge/cloud-cloak-gather.ts": "ad27f625c2291c22da8f03d088f399b73f443aa8428be84e232d0d0f75aaa6bd",
+    "shapes/charge-cloud-cloak-gather.ts": "97332292f45231d59cf31a86048d2eb8903bbf64b9c5f1f6c6db6e815a9fb12b"
+  },
+  "sheet": "e53224cf895128fec7c851e96c0478980dabeabbf25134abda950a50740ffd5f",
+  "at": "2026-12-15T12:12:39.984Z",
+  "history": []
+}

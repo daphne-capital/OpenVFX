@@ -1,0 +1,15 @@
+{
+  "id": "liquid.fixer-bath-clearing",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/fixer-bath-clearing.ts": "87eae5d084a01c61a9c1d20e75cb74e9a6841da9433d7c217e83316f6f7bbbef",
+    "shapes/liquid-fixer-bath-clearing.ts": "bdcdca21e902e762f0e066f05eb5b293d3ba2c8a03e05be7b65902560badc39e"
+  },
+  "sheet": "4772881f79a56c8aafb4d7234aa2f205ad2026e066435d42e6ff559bb94ff646",
+  "at": "2026-12-15T03:49:08.625Z",
+  "history": []
+}

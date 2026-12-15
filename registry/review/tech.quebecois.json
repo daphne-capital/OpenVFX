@@ -1,0 +1,16 @@
+{
+  "id": "tech.quebecois",
+  "author": "sonnet-232",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/quebecois.ts": "4200053e5caa8d56c504a5f6d268db28ff611364888707f194c949f4d3af28ff",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-sap.ts": "3d89123f92e79f7e4346f09dc40160e389ac58e68a1a18f70aa5772712a0f871"
+  },
+  "sheet": "cc78a17398b370c16e627671b18828686517c84f591de1083dccd49c496e6b80",
+  "at": "2026-12-15T20:45:30.359Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.farmland",
+  "author": "sonnet-65",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/farmland.ts": "da4deac5be01f6c1768b181818436a23d52dfb1026047f459bb746c7982b407c",
+    "shapes/ambient-farmland.ts": "c500aeb788f4bf5aa13d13db98864d812e62e6cf42da816d98fef2f43b697836"
+  },
+  "sheet": "d69a676313557b82fd5dd71c53a3ff5590b3d16ab748448a3e23d9776ba04951",
+  "at": "2026-12-15T22:15:27.653Z",
+  "history": []
+}

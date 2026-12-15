@@ -1,0 +1,16 @@
+{
+  "id": "tech.cassette-futurism",
+  "author": "sonnet-154",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/cassette-futurism.ts": "806188f0037794d35db826bb357e2822feda5136fd90f842f0c41805e21281e1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-crt.ts": "3ee169e1303c100dab5dcfde6e96ce12074750e6e9f2a66232954dfac2b08538"
+  },
+  "sheet": "5f1f37fc908acd7192b4a0829c7a18dd99811484d528f1cc63a23d1957df60a8",
+  "at": "2026-12-15T18:56:42.845Z",
+  "history": []
+}

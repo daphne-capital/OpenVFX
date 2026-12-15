@@ -1,0 +1,17 @@
+{
+  "id": "light.uppercut-rising-light-column",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/uppercut-rising-light-column.ts": "2252c5cb72966dcd8be25dd137b12ff3e674b1b9781b10927e3aae18342d3e3c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-uppercut-rising-light-column.ts": "0bc203e6b30602ac738c7403854607e3b00044ab04f5beb847ae85ebb7ca3801",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "13495b7d70317718979d42288b6b17987ceb9cbf020fdab3a8611976991d26d5",
+  "at": "2026-12-15T20:29:57.124Z",
+  "history": []
+}

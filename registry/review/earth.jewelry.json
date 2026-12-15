@@ -1,0 +1,16 @@
+{
+  "id": "earth.jewelry",
+  "author": "sonnet-108",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/jewelry.ts": "ad85cbb7e852055953d7231f47a257b272270320772b74c113670537a42af6a4",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/earth-gem.ts": "e2a4a58c05ee27d8385056528088aff02e376d0fad3625c2454dbdc8ce209edc"
+  },
+  "sheet": "36cb4164454d231c10683a64f82eafd521df1f786fae53e5449216fa88e9d8fa",
+  "at": "2026-12-15T22:18:04.316Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.circus",
+  "author": "sonnet-78",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/circus.ts": "7a2ac2f8c5af5119b0e7d7555f8648fa3360c1665d35bf4aa757bd72f9396aaf",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "32388b64f4dcffa039dc1acefdf05b4707e1acf271c797421b8c4f5236e3b9df",
+  "at": "2026-12-15T22:14:57.919Z",
+  "history": []
+}

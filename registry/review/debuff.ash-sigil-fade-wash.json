@@ -1,0 +1,15 @@
+{
+  "id": "debuff.ash-sigil-fade-wash",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/ash-sigil-fade-wash.ts": "2de7380a2e527428a08095c923605644271e3c2ec39165e21ae0cdeaf78b772a",
+    "shapes/debuff-ash-sigil-fade-wash.ts": "973bb4967fd8c1b302766164118e386553bbf2831f3900660d48ee61eda2077a"
+  },
+  "sheet": "d71c8a4ce6722a8712e5b0234ddc9aeb12a7b1caa506aca77fe1c6fbbaa83dfe",
+  "at": "2026-12-14T22:54:06.459Z",
+  "history": []
+}

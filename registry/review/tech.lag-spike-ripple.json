@@ -1,0 +1,15 @@
+{
+  "id": "tech.lag-spike-ripple",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/lag-spike-ripple.ts": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5",
+    "shapes/tech-lag-spike-ripple.ts": "078b36125d840cc74ae6618613830d5a2fe065b4c38634c72b34c134ab957c41"
+  },
+  "sheet": "c389d7d1bab3404f43753a53d62c657a23dd5dad78f8d2a941355eeafc8e658a",
+  "at": "2026-12-15T14:14:16.296Z",
+  "history": []
+}

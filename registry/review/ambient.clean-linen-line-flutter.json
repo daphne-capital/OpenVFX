@@ -1,0 +1,15 @@
+{
+  "id": "ambient.clean-linen-line-flutter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/clean-linen-line-flutter.ts": "df6b4610cd9494b89a1e70fe16190075fb3d0b0f6f0266adcf83637b748d6f99",
+    "shapes/ambient-clean-linen-line-flutter.ts": "456d3bfed8393e1fc30125e32d43adf4ee8fa60cc3737e04d8aaa51e95eaefa1"
+  },
+  "sheet": "3b1a088081905d11f8715c42cab1a6f2d05735588dd638b794e4e77e50be998c",
+  "at": "2026-12-15T18:51:29.406Z",
+  "history": []
+}

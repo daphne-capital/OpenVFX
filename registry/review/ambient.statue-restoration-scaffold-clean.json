@@ -1,0 +1,15 @@
+{
+  "id": "ambient.statue-restoration-scaffold-clean",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/statue-restoration-scaffold-clean.ts": "1e5211c8b9f0935218a5eb853d24d8e329e83b64ab1fb0ce6532d6d431e16084",
+    "shapes/ambient-statue-restoration-scaffold-clean.ts": "a26981bce20378cd9e993a0e196389b3ce31ccd4fdecf1f24fc2dc2c03be126d"
+  },
+  "sheet": "84b1bd840375b421573205a2b0d1ef2d3de8d86d79e88ac1d680874cbce06bd6",
+  "at": "2026-12-15T12:39:53.923Z",
+  "history": []
+}

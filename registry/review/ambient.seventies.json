@@ -1,0 +1,16 @@
+{
+  "id": "ambient.seventies",
+  "author": "sonnet-148",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/seventies.ts": "ae0439bb951817cb6c4d415b2bf4103559162e65ba5fff2316b8e5c0ab5a5ea8",
+    "shapes/ambient-seventies.ts": "67d0d9e14b5b4b912856233fda485d01d8b4dadccf20bdd514bf745c49ae861d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "f8e87cb12b790bcbfa00c0c3b68c3f3dc2867e61d2d6844a8964b702dd67db63",
+  "at": "2026-12-15T22:17:05.795Z",
+  "history": []
+}

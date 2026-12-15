@@ -1,0 +1,15 @@
+{
+  "id": "ice.polar-cap-dark-spot-spread",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/polar-cap-dark-spot-spread.ts": "18f7fc6cac77bc78965f9ef62d23b98e8a5a1e38d2b1eef32957c3471ac422ef",
+    "shapes/ice-polar-cap-dark-spot-spread.ts": "1c4d5565e2d935557bd26ae099dd2c90825f554573abb85237159a37b1aa8288"
+  },
+  "sheet": "f3ef1fab33f799e347ce8bf7196051ec5db810cfdde052d44217c4039d5f01e4",
+  "at": "2026-12-15T13:49:32.435Z",
+  "history": []
+}

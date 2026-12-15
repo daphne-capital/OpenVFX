@@ -1,0 +1,16 @@
+{
+  "id": "shield.sonic-barrier-air-dome",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shield/sonic-barrier-air-dome.ts": "02d31f4950d534d414104b7d9936c2bf05feac0c5e937e2478d1602b4d73683c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shield-sonic-barrier-air-dome.ts": "fcfeaffb21e3e77fc8b51092c92cd67750655160a9a8aafa2c139d42e0913983"
+  },
+  "sheet": "7979251cee89ba7a2e55851c5591db20202a07ce17197e0346e4fa26175283f2",
+  "at": "2026-12-15T12:24:44.313Z",
+  "history": []
+}

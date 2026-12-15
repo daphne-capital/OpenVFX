@@ -1,0 +1,15 @@
+{
+  "id": "earth.gravel-trap-runoff",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/gravel-trap-runoff.ts": "185a58c0e9fa5fe374a1d4c6c1d7b7a880bab9646eeb6abb29c2d24e4e07a79b",
+    "shapes/earth-gravel-trap-runoff.ts": "298b2965ba7e11e267332f7ce41c50b658b4503ba8ba327c61b1c920e1590e79"
+  },
+  "sheet": "a5a0433c89e55acbb365148891078025191597ac6e7aed77dcd9c799d83b7e16",
+  "at": "2026-12-15T07:17:13.413Z",
+  "history": []
+}

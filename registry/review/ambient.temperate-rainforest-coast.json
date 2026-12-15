@@ -1,0 +1,15 @@
+{
+  "id": "ambient.temperate-rainforest-coast",
+  "author": "sonnet-198",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/temperate-rainforest-coast.ts": "a7a861dcdf8e1566fc2717905ee2ee1949e9ab5ec11a3e008c08f9044e2e2682",
+    "shapes/ambient-cedar.ts": "d84fe9462885a953776dfb62fb886475f9698baadaddc2eb71045126f192b44e"
+  },
+  "sheet": "de47340649ff986ad0f3d279abba8e42e1149c0fe0ab6750ca6e5534f5ed7c54",
+  "at": "2026-12-15T22:17:25.873Z",
+  "history": []
+}

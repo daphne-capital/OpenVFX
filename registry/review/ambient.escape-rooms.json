@@ -1,0 +1,15 @@
+{
+  "id": "ambient.escape-rooms",
+  "author": "sonnet-140",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/escape-rooms.ts": "8105a686da048bd875a04d53ca7077f62a9ece192bbec30ac1a1644b5ad77ea3",
+    "shapes/ambient-digit-tubes.ts": "a82ff952b06caeef811a41d1216c62ec5bb85e0a113d53e4de4b37b8512472d8"
+  },
+  "sheet": "0276ac434385deb420181a83ccfaf4b580612d28e3d418cc7eda2c79799085a9",
+  "at": "2026-12-15T17:31:15.276Z",
+  "history": []
+}

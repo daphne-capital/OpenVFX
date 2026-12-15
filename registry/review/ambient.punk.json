@@ -1,0 +1,15 @@
+{
+  "id": "ambient.punk",
+  "author": "sonnet-168",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/punk.ts": "b1f3dff552ee2fdd5a15b9485ce4e3d993ab385953a945152f7e0b7a960351f6",
+    "shapes/ambient-scrap.ts": "a6f7ef72fe8b65d1d72b77c2c2a23cc2965f35807ad0516bd8665e1ca0c484a1"
+  },
+  "sheet": "05df767a0fb8975d57ef982aa9e569a02d40a44c3de360d6c90ef0fd730cd402",
+  "at": "2026-12-15T22:16:56.071Z",
+  "history": []
+}

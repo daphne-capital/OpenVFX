@@ -1,0 +1,16 @@
+{
+  "id": "ambient.andean",
+  "author": "sonnet-160",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/andean.ts": "5e6d4b02ba682aae344fdd570d723e89259ec1a05f8b76896eccfe88a854c88e",
+    "shapes/ambient-warpfan.ts": "c4b2ba50eb65b1934989fbd0236eab4636c152fe11ab0e7578ff1ec01ad918d3",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "721d70b62e5fb2f74574de28388359edc1d89f9f54e09c9f128298d92e80ccc4",
+  "at": "2026-12-15T18:09:52.126Z",
+  "history": []
+}

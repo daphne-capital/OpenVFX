@@ -1,0 +1,17 @@
+{
+  "id": "water.oxygen-pond-bubble-mats",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/oxygen-pond-bubble-mats.ts": "fc0189d72a3313b04d5da79a4afbccdb943330431697ac17e361ee7bfae49e6a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/water-oxygen-pond-bubble-mats.ts": "79de59ed065f602f178aedb5e019ee18757dd8d11bd997d8ccfdcb0c0b4c70ef"
+  },
+  "sheet": "95e3cacb87cbf6b07278b0abc9bd71be983173d231abdcf72f1d97d9fdc089d8",
+  "at": "2026-12-15T13:58:55.614Z",
+  "history": []
+}

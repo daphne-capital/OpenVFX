@@ -1,0 +1,16 @@
+{
+  "id": "ice.ice-shelf-heat-pillars",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/ice-shelf-heat-pillars.ts": "3ddee452baea1ce542286950e3ca98e7d8df007cb0215e5090eef3a86e0189aa",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ice-ice-shelf-heat-pillars.ts": "c5ec3ca1613c0408a3a919a0e01e1f505a6d8b746f0ae6aee85ed476557f7f6e"
+  },
+  "sheet": "9d6eb2ccce263c2445a34077e040894531892aefc3e4ceb65c5f0abdb7b98704",
+  "at": "2026-12-15T13:49:30.665Z",
+  "history": []
+}

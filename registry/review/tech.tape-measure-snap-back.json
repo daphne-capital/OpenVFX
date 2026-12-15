@@ -1,0 +1,17 @@
+{
+  "id": "tech.tape-measure-snap-back",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/tape-measure-snap-back.ts": "cc34ffffcc5f24d4cde5ffbef3f194d6507e2042e22e36dc9cf953382238278b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-tape-measure-snap-back.ts": "5dc8675c4fbcf1e74688b12571073857359085f7a5628898e2caebf71242a266"
+  },
+  "sheet": "2b39d4b56fc87c191f6176137426f713f29670a11710c687bfd698235dfe0114",
+  "at": "2026-12-15T14:37:21.184Z",
+  "history": []
+}

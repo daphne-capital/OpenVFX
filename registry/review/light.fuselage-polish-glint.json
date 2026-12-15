@@ -1,0 +1,15 @@
+{
+  "id": "light.fuselage-polish-glint",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/fuselage-polish-glint.ts": "f06df7649c7140d68784bdc837307e07af835afd47c0e6ff5e326f8e45694281",
+    "shapes/light-fuselage-polish-glint.ts": "48260e783b5349d3f165039587f65b5325e97cf8b7370d00ebd01f55b714caf8"
+  },
+  "sheet": "a5e72a67cd58d1e8c775515ff5e3c1cb59a5704ef7e9b98dcfab4c7e758419ae",
+  "at": "2026-12-15T20:02:00.381Z",
+  "history": []
+}

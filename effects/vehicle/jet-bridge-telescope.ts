@@ -1,0 +1,285 @@
+import { clamp01, defineEffect, ease, fade, keys, ramp } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
+import { ring } from '../../shapes/basic.ts';
+import { solidRing } from '../../shapes/solid.ts';
+import { jetBridgeTube } from '../../shapes/vehicle-jet-bridge-telescope.ts';
+
+type Params =
+  | 'extendSpeed'
+  | 'tubeLength'
+  | 'lampSpacing'
+  | 'tubeHeight'
+  | 'railGlow'
+  | 'sealPuffs'
+  | 'clampSparks'
+  | 'railWidth';
+
+const UP = Math.PI / 2;
+const DOWN = -Math.PI / 2;
+// Total one-shot docking choreography in seconds.
+const DUR = 1.6;
+// Extra quad margin for soft rings so bloom never clips against quad borders.
+const RING_ROOM = 1.25;
+
+/** Shared builder for full and reduced-motion versions. */
+function make(fx: Fx<Params>, calm: boolean): void {
+  const speed = fx.p.extendSpeed;
+  const len = fx.p.tubeLength;
+  const lamps = Math.round(fx.p.lampSpacing);
+  const hScale = fx.p.tubeHeight;
+  const rGlow = fx.p.railGlow;
+  const k = fx.intensity;
+
+  const soft = fx.look.edge > 0.2;
+  const flat = fx.look.solid > 0;
+  const pix = fx.look.theme.pixel > 0;
+  const onLight = fx.look.backdrop === 'light';
+  const chunk = fx.look.chunk;
+
+  const hot: Role = onLight ? 'accent' : 'core';
+  const sparkPaint: readonly Role[] = onLight ? ['accent', 'primary'] : ['core', 'accent'];
+  const puffPaint: readonly Role[] = onLight ? ['accent', 'primary'] : ['core', 'accent', 'primary'];
+  const dustPaint: readonly Role[] = ['secondary', 'accent', 'primary'];
+  const railPaint: readonly Role[] = onLight ? ['secondary', 'accent', 'primary'] : ['secondary', 'accent', 'core'];
+
+  // Subtle per-play apron elevation/angle jitter so different seeds vary cleanly.
+  const shiftY = (fx.rand.next() - 0.5) * 0.14;
+  const pitch = calm ? 0 : (fx.rand.next() - 0.5) * 0.08;
+
+  // Timing: smooth slide out until dockAt, soft clunk lock + lamp confirmation sweep, then clean exit.
+  const dockAt = Math.max(0.26, Math.min(0.84, (0.44 / speed) * DUR));
+  const tubeDur = DUR * 0.93;
+  const quadW = len * 1.15;
+  const quadH = hScale * 1.05;
+  // Right-hand aircraft docking nose world X position when fully extended (leftX = -0.58, nose = -0.58 + 1.38 = +0.80).
+  const noseX = 0.8 * quadW;
+  const leftX = -0.58 * quadW;
+  const noseY = shiftY + 0.08 * quadH;
+  const bogieY = shiftY - 0.48 * quadH;
+
+  // Flat themes enter & exit cleanly by scale (zero semi-transparent grey ghosts or pixel checkers).
+  const flatScale = (u: number): number => {
+    const enter = 0.35 + 0.65 * ease.outCubic(clamp01(u / 0.1));
+    const leave = 1 - ease.inCubic(clamp01((u - 0.78) / 0.16));
+    const s = enter * leave;
+    return flat && s < 0.28 ? 0 : s;
+  };
+  const softFade = keys([0, 0], [0.06, 1], [0.76, 1], [0.95, 0], [1, 0]);
+
+  // ---- 1. Apron-light glide streaks catching the upper & lower rails as the bridge lengthens ----
+  const rW = fx.p.railWidth;
+  if (rW > 0) {
+    const streakDur = Math.min(DUR - 0.22, dockAt + 0.34);
+    for (const side of [-1, 1] as const) {
+      const yOff = shiftY + side * 0.32 * quadH;
+      fx.ribbon({
+        name: 'railStreaks', at: 0.04, dur: streakDur,
+        path: (s, u) => {
+          const prog = ease.inOut(clamp01((u * streakDur) / Math.max(dockAt, 0.15)));
+          const xNow = leftX + 0.15 * quadW + s * (noseX - leftX - 0.18 * quadW) * (0.28 + 0.72 * prog);
+          return [xNow, yOff];
+        },
+        head: (u) => ease.outCubic(clamp01(u / 0.55)),
+        tail: (u) => ease.inCubic(clamp01((u - 0.44) / 0.52)),
+        width: (u) => 0.11 * rW * hScale * keys([0, 0], [0.16, 1], [0.72, 0.75], [0.95, 0], [1, 0])(u),
+        taper: (s) => Math.sin(s * Math.PI),
+        color: railPaint,
+        alpha: 0.92,
+        glow: soft ? 0.92 : 0,
+        segments: 16,
+      });
+    }
+  }
+
+  // ---- 2. The 3-section telescoping jet bridge sliding smoothly out along +x and locking ----
+  fx.shape(jetBridgeTube, {
+    name: 'bridge', dur: tubeDur, pos: [0, shiftY],
+    size: [
+      (u) => quadW * (flat ? flatScale(u) : 0.92 + 0.08 * ease.outCubic(clamp01(u / 0.1))),
+      (u) => quadH * (flat ? flatScale(u) : 0.92 + 0.08 * ease.outCubic(clamp01(u / 0.1))),
+    ],
+    rot: pitch,
+    color: 'primary', color2: 'secondary', color3: 'accent',
+    glow: soft ? 0.52 : 0,
+    alpha: flat ? 1 : softFade,
+    p: {
+      extend: (u) => {
+        const t = u * tubeDur;
+        const p = clamp01(t / Math.max(dockAt, 0.12));
+        if (p < 1) return ease.inOut(p);
+        // Subtle damped mechanical clunk settle right when the bellows meets the fuselage.
+        const after = clamp01((t - dockAt) / 0.2);
+        const clunk = calm ? 0 : Math.sin(after * Math.PI * 2) * (1 - after) * 0.035;
+        return 1 + clunk;
+      },
+      locked: (u) => ease.outCubic(clamp01((u * tubeDur - dockAt) / 0.34)),
+      lamps,
+      glow: rGlow,
+      bloom: soft ? 0.85 : 0,
+    },
+  });
+
+  // ---- 3. Crisp docking air-seal lock ring snapping out at the right aircraft nose ----
+  const ringDur = Math.min(DUR - 0.14 - dockAt, 0.38);
+  const ringSize = 0.62 * hScale;
+  const ringFlatW = Math.max(0.085 * chunk, pix ? 0.11 / Math.max(ringSize, 0.35) : 0);
+  if (flat) {
+    fx.shape(solidRing, {
+      name: 'dockRing', at: dockAt, dur: ringDur, pos: [noseX, noseY],
+      size: ringSize, color: 'accent', color2: 'primary', glow: 0,
+      p: { radius: ramp(0.24, 0.94, ease.outCubic), width: ramp(ringFlatW, 0) },
+    });
+  } else {
+    fx.shape(ring, {
+      name: 'dockRing', at: dockAt, dur: ringDur, pos: [noseX, noseY],
+      size: ringSize * RING_ROOM, color: 'accent', color2: hot, glow: 1,
+      alpha: keys([0, 0], [0.14, 0.95], [0.76, 0], [1, 0]),
+      p: {
+        radius: ramp(0.22 / RING_ROOM, 0.92 / RING_ROOM, ease.outCubic),
+        width: ramp(0.15 / RING_ROOM, 0.035 / RING_ROOM, ease.out),
+        bloom: 0.85,
+      },
+    });
+  }
+
+  // ---- 4. Pressurised bellows-seal air puffs venting up & down when the nose docks ----
+  const puffN = Math.round(fx.p.sealPuffs * k);
+  if (puffN > 0) {
+    const pLife = Math.min(0.42, Math.max(0.2, DUR - 0.16 - dockAt));
+    for (const dirY of [UP, DOWN] as const) {
+      fx.sprites({
+        name: 'sealHiss', at: dockAt, sprite: 'puff', count: Math.max(3, Math.round(puffN * 0.5)), emit: 0.06,
+        life: [pLife * 0.55, pLife],
+        from: { shape: 'line', from: [noseX - 0.04, noseY - 0.24 * quadH], to: [noseX - 0.04, noseY + 0.24 * quadH] },
+        dir: dirY, spread: 0.55, speed: [1.4 * hScale, 2.7 * hScale], gravity: 1.8, drag: 2.5,
+        size: [0.095 * hScale, 0.165 * hScale],
+        sizeOver: pix ? keys([0, 0.45], [0.22, 1], [0.75, 0.85], [1, 0]) : keys([0, 0.35], [0.22, 1], [0.8, 1.2], [1, 0]),
+        alpha: pix ? 1 : 0.88, alphaOver: pix ? undefined : fade(0.06, 0.42),
+        color: puffPaint, glow: soft ? 0.78 : 0,
+      });
+    }
+  }
+
+  // ---- 5. Metallic docking-latch sparks & bright floor-strip confirmation flares ----
+  const sparkN = Math.round(fx.p.clampSparks * k);
+  if (sparkN > 0) {
+    const sLife = Math.min(0.36, Math.max(0.18, DUR - 0.16 - dockAt));
+    fx.sprites({
+      name: 'clampSparks', at: dockAt, sprite: 'spark', count: Math.max(4, Math.round(sparkN * 0.65)), emit: 0.05,
+      life: [sLife * 0.55, sLife],
+      from: { shape: 'line', from: [noseX, noseY - 0.26 * quadH], to: [noseX, noseY + 0.26 * quadH] },
+      dir: Math.PI, spread: 2.2, speed: [1.4, 3.0], gravity: 6.5, drag: 2.5,
+      size: [0.055 * Math.sqrt(rGlow), 0.095 * Math.sqrt(rGlow)], aspect: [1.8, 3.0], rot: 'velocity',
+      sizeOver: pix ? keys([0, 0.6], [0.22, 1], [0.75, 0.7], [1, 0]) : keys([0, 0.4], [0.18, 1], [1, 0]),
+      alpha: pix ? 1 : 0.96, alphaOver: pix ? undefined : fade(0.05, 0.42),
+      color: sparkPaint, glow: soft ? 1 : 0,
+    });
+    // Row of bright white-hot floor-strip confirmation glints lighting along the locked corridor.
+    fx.sprites({
+      name: 'clampSparks', at: dockAt + 0.04, sprite: 'flare', count: Math.max(4, Math.round(sparkN * 0.35)), emit: 0.14,
+      life: [sLife * 0.5, sLife * 0.9],
+      from: { shape: 'line', from: [leftX + 0.18 * quadW, shiftY - 0.07 * quadH], to: [noseX - 0.15 * quadW, shiftY - 0.07 * quadH] },
+      dir: UP, spread: 0.6, speed: [0.25, 0.55], gravity: 1.5, drag: 2.2,
+      size: [0.065 * Math.sqrt(rGlow), 0.11 * Math.sqrt(rGlow)],
+      sizeOver: pix ? keys([0, 0.5], [0.22, 1], [1, 0]) : keys([0, 0.35], [0.2, 1], [1, 0]),
+      alpha: pix ? 1 : 0.95, alphaOver: pix ? undefined : fade(0.06, 0.42),
+      color: sparkPaint, glow: soft ? 1 : 0,
+    });
+  }
+
+  // ---- 6. Rolling wheel-bogie tarmac dust puffs kicked up beneath the moving bridge ----
+  // Uses real downward gravity so a game's gravity/wind/floor options naturally steer the dust.
+  const dustEmit = Math.max(0.18, dockAt * 0.82);
+  const dustLife = Math.min(0.46, Math.max(0.24, DUR - 0.18 - dustEmit));
+  fx.sprites({
+    name: 'apronDust', at: 0.06, sprite: 'mote', count: Math.max(8, Math.round(14 * k)), emit: dustEmit,
+    life: [dustLife * 0.55, dustLife],
+    from: { shape: 'line', from: [leftX + 0.3 * quadW, bogieY], to: [noseX - 0.22 * quadW, bogieY] },
+    dir: UP + 0.4, spread: 0.85, speed: [0.6, 1.4], gravity: 3.8, drag: 2.0,
+    size: [0.055, 0.098],
+    sizeOver: pix ? keys([0, 0.45], [0.22, 1], [0.75, 0.8], [1, 0]) : keys([0, 0.35], [0.2, 1], [0.78, 0.7], [1, 0]),
+    alpha: pix ? 1 : 0.86, alphaOver: pix ? undefined : fade(0.08, 0.42),
+    color: dustPaint, glow: soft ? 0.6 : 0,
+  });
+
+  // ---- 7. Apron docking light, soft clunk feel and mechanical docking audio ----
+  fx.light({
+    name: 'light', at: dockAt, dur: Math.min(DUR - 0.12 - dockAt, 0.5),
+    pos: [noseX * 0.65, noseY], color: 'primary',
+    intensity: keys([0, 0], [0.15, 1.1 * Math.sqrt(rGlow)], [1, 0]),
+    radius: len * 1.8 + 0.8,
+  });
+  fx.feel({ shake: 0.1, zoom: 0.016 });
+  fx.sound('whoosh', { at: 0.04, volume: 0.45 });
+  fx.sound('heavy', { at: dockAt, volume: 0.6 });
+  fx.sound('sparkle', { at: dockAt + 0.06, volume: 0.45 });
+}
+
+export default defineEffect({
+  id: 'vehicle.jet-bridge-telescope',
+  title: 'Jet Bridge Telescoping',
+  category: 'vehicle',
+  source: 'jet-bridge-telescope/jet-bridge-outer-tube-extend',
+  use: 'A three-section telescoping jet bridge slides out along +x, locking onto an aircraft with a bellows hiss and floor-lamp sweep. Place at an airport gate or sci-fi airlock.',
+  find: {
+    en: [
+      'jet bridge', 'telescoping', 'boarding bridge', 'airlock dock', 'gangway', 'airport gate',
+      'docking tube', 'corridor extend', 'bellows seal', 'aircraft dock', 'umbilical',
+    ],
+    zh: ['登机桥', '廊桥', '伸缩通道', '对接', '机场登机口', '气闸', '密封波纹管'],
+  },
+  events: ['spawn', 'ui.ready', 'checkpoint'],
+  timing: 'once',
+  duration: DUR,
+  attack: 0.14,
+  extent: 2.3,
+  extentMax: 3.6,
+  elemental: true,
+  params: {
+    extendSpeed: { default: 1, min: 0.55, max: 1.75, about: 'How briskly the telescoping corridor slides out to meet the aircraft.' },
+    tubeLength: { default: 1.62, min: 0.95, max: 2.2, about: 'Extended reach of the telescoping jet bridge along +x, in units.' },
+    lampSpacing: { default: 5, min: 2, max: 9, about: 'Number of illuminated floor and window guidance lamps along the corridor.' },
+    tubeHeight: { default: 1.24, min: 0.75, max: 1.6, about: 'Vertical thickness of the corridor tunnel, bellows and rotunda.' },
+    railGlow: { default: 1, min: 0.3, max: 2, about: 'Brightness of the apron rail light, guidance lamps and lock confirmation sweep.' },
+    sealPuffs: { default: 16, min: 0, max: 40, about: 'Pressurised air puffs venting from the rubber bellows seal on dock; 0 for none.' },
+    clampSparks: { default: 14, min: 0, max: 36, about: 'Metallic lock-click glints snapping off the docking latches; 0 for none.' },
+    railWidth: { default: 1, min: 0, max: 2, about: 'Width of the apron-light glide streaks along the upper and lower rails; 0 for none.' },
+  },
+  variants: {
+    amberApron: {
+      about: 'A dusk airport boarding bridge with steel hull, warm amber floor strips and a crisp seal hiss.',
+      colors: ['#9fb6c9', '#3f5166', '#ffb43b'],
+      glow: 1.2,
+      params: { lampSpacing: 6, railGlow: 1.55, sealPuffs: 24 },
+    },
+    starportAirlock: {
+      about: 'A long, fast-extending orbital docking umbilical in glowing cyan and magenta with bright clamp sparks.',
+      colors: ['#45e8ff', '#312678', '#ff54c9'],
+      speed: 1.25,
+      params: { tubeLength: 1.9, extendSpeed: 1.45, clampSparks: 32, railWidth: 1.6 },
+    },
+    heavyCargo: {
+      about: 'A wide, slow-moving industrial freight gangway venting heavy bellows pressure puffs on lock.',
+      colors: ['#e0883a', '#4a3a30', '#ffe473'],
+      speed: 0.78,
+      params: { tubeHeight: 1.4, extendSpeed: 0.68, sealPuffs: 36, lampSpacing: 4 },
+    },
+    nightStand: {
+      about: 'A quiet midnight gate docking in deep navy and silver with no sparks or glide streaks.',
+      colors: ['#7aa4d6', '#24344d', '#d6ecff'],
+      speed: 0.85,
+      params: { clampSparks: 0, railWidth: 0, sealPuffs: 10, lampSpacing: 7 },
+    },
+    shortGate: {
+      about: 'A compact regional commuter jet bridge snapping briskly onto a nearby cabin door.',
+      speed: 1.3,
+      params: { tubeLength: 0.95, tubeHeight: 0.8, lampSpacing: 3, sealPuffs: 10 },
+    },
+  },
+  build(fx) {
+    make(fx, false);
+  },
+  reduced(fx) {
+    make(fx, true);
+  },
+});

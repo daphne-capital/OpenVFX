@@ -1,0 +1,16 @@
+{
+  "id": "ice.ice-race-studded-tyres",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/ice-race-studded-tyres.ts": "307e3c008359432b081079803113790396aee91ab0371f23412789896bb9ef87",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ice-ice-race-studded-tyres.ts": "d894bfcbaaf0858511843657fdd6587bd0ef011473ae6f7fdda684a60b49a87c"
+  },
+  "sheet": "7e862cc60fa1c670d973218116407316822d292ccc823fef5ed8ad8bd65cfb65",
+  "at": "2026-12-15T07:31:09.309Z",
+  "history": []
+}

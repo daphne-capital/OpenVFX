@@ -1,0 +1,16 @@
+{
+  "id": "weather.skyscrapers",
+  "author": "sonnet-189",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/skyscrapers.ts": "f5dbab540c2ee2cd6b49466c1f416642e799735c9eafd72bc65ec328272210e0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/weather-glasstower.ts": "befabf3d261472ad758a80a65b399ae8cd4b92ed40e415271e9ff89dcbf7fa3a"
+  },
+  "sheet": "128529a773adcbd4261d170d6efe381c91e20190cb5644cc2bcb0fca9dce7e10",
+  "at": "2026-12-15T20:07:16.603Z",
+  "history": []
+}

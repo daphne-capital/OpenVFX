@@ -1,0 +1,15 @@
+{
+  "id": "nature.folding-fan-making",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/folding-fan-making.ts": "bcd797a9410cf6b32ab47eacc674f3e41ec45bd2d2ca3d6b0b0b294dcd812aba",
+    "shapes/nature-folding-fan-making.ts": "3a13c4d0bb47d7393ae8fcd402cbd41973991361c9958abcc5175f1585467655"
+  },
+  "sheet": "3ac5b5e53e23e1d966d89a6b336b0e2c8b308df1cb020b414eaae1b31e5c6347",
+  "at": "2026-12-15T18:14:27.352Z",
+  "history": []
+}

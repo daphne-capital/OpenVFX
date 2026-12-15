@@ -1,0 +1,15 @@
+{
+  "id": "tech.process-fork-bloom",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/process-fork-bloom.ts": "d5559cc538268aefa4e9c46f92d76d70c419b8afc50144917841d45b7c5e7f6c",
+    "shapes/tech-process-fork-bloom.ts": "86fc4229e0f429ad20097c57cd91ab004427ad5eb567e3b923d128a233110831"
+  },
+  "sheet": "73808ff68c4e07f04a1718e97fcdbedf9e96f0ccd024506f29ddfe5d8e3a8606",
+  "at": "2026-12-15T14:46:10.232Z",
+  "history": []
+}

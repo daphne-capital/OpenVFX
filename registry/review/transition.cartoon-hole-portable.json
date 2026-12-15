@@ -1,0 +1,15 @@
+{
+  "id": "transition.cartoon-hole-portable",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/transition/cartoon-hole-portable.ts": "1f54372bc4b1a64e7aab7900d2b1a383972af7b66931c8fc00678b8e569f47d1",
+    "shapes/transition-cartoon-hole-portable.ts": "1923ca5c86dbbc95f93f005af08bb7a90685f9d94f33700fac4333ffa581fba0"
+  },
+  "sheet": "0274a936e54d7f8010a59efd877afa9b605e4a1805bca140e3b5f34e2d394744",
+  "at": "2026-12-14T23:01:26.123Z",
+  "history": []
+}

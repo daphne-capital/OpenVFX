@@ -1,0 +1,16 @@
+{
+  "id": "vehicle.dragon-boat-mid-autumn",
+  "author": "sonnet-155",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/dragon-boat-mid-autumn.ts": "17b755245c365a8736e05132f383c3a4bdd8849f90a20c46df9429b7ac4f3aa0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/vehicle-drum-ripple.ts": "343e8c84451477ae871250807a003b3e003dfe91312addcbd119fbfa4936ded3"
+  },
+  "sheet": "ba6ab223343544a209c5c794854d6b8f86341740cd00935c59b5f81b6e33ffd5",
+  "at": "2026-12-15T22:19:56.174Z",
+  "history": []
+}

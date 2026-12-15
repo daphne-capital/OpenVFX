@@ -1,0 +1,16 @@
+{
+  "id": "liquid.painterly",
+  "author": "sonnet-179",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/painterly.ts": "d1a08550d7ad8d0ffddd1b6ddaa7efedacc3add658ae241b9e4b750a0f8e2976",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/liquid-impasto.ts": "4cbb88d5234c269b8cd9cc48800371e221c7da7897681411e8a3ea33d6700e17"
+  },
+  "sheet": "bdf3554307888400a15ad3d972127bd9fd52edf322753b5130c8a4afcce63054",
+  "at": "2026-12-15T22:18:37.852Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "light.speaker-bass-pool-ripples",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/speaker-bass-pool-ripples.ts": "590c8c7ab20aec0128576c674139a49bbfa474192b59dfff47ed59d2cac29c15",
+    "shapes/light-speaker-bass-pool-ripples.ts": "f26ad7af254ebfd84a96e280fff73dc71f4d2c943076751b37f5d934ab053cd5"
+  },
+  "sheet": "c041ab2246e8f00b6f5405c588c98d5b3f452f90762b11877c79b9240447925c",
+  "at": "2026-12-15T21:18:28.759Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "impact.heel-stomp-floor-tremor",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/heel-stomp-floor-tremor.ts": "cbbd9bd97ce8ba3c5aad20f0189667b4f47252de43ca3ed794c326177bbf20c6",
+    "shapes/impact-heel-stomp-floor-tremor.ts": "e562160bcbeb34e095d1dfa2672b57ee7d25fd0adf87313ffd41e7c86815cb89"
+  },
+  "sheet": "d61b933c2f294e8a2792711ff2cdf0ef01b2b776cc7452ed5a8d971bc5c5761e",
+  "at": "2026-12-15T20:32:38.105Z",
+  "history": []
+}

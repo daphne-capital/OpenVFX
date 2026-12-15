@@ -1,0 +1,58 @@
+{
+  "id": "nature.vegetation-front-advance",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/nature/vegetation-front-advance.ts": "092aafb9eb9f8317f920107b5f152803de844089be4bf8fc1b7d0c4d05a099af",
+    "shapes/nature-vegetation-front-advance.ts": "63ec79c4a73bd700294dd75d84486e0ebe8eb1f3e0c393b474abb4de84e62ed5"
+  },
+  "core": "8787fafe",
+  "warned": [],
+  "numbers": {
+    "particles": 22,
+    "particlesAtMax": 63,
+    "ribbonVertices": 744,
+    "drawCalls": 5,
+    "reachMax": 2.43,
+    "layers": 13,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "whoosh",
+      "sparkle"
+    ],
+    "parts": [
+      "dewGlints",
+      "knifeSeam",
+      "light",
+      "plainPatch",
+      "pollenSpore",
+      "sproutRow",
+      "tendrilCreep"
+    ],
+    "variants": [
+      "emeraldTide",
+      "mossCreep",
+      "biolumFront",
+      "autumnBracken",
+      "quietSeam"
+    ],
+    "variantReach": {
+      "emeraldTide": 1.839,
+      "mossCreep": 1.84,
+      "biolumFront": 1.84,
+      "autumnBracken": 1.839,
+      "quietSeam": 1.314
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.579
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACR4fKpzIAAAduHl79ZsAACDs7PCqn4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAkd6epbB8AAHnf6+zObAAAhbK2wal9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBAAAAAAJHh5sXkfAAB24uLx2moAAIKzssSsfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAACR3rppsHQAAed/t5tFsAACFscCzq3sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgAAAAAkeXq4eh8AAHbi4/HabgAAgbSyxa18AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAJHegnmogAAB53+znznEAAIWyw7CqegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIXAAAAACR4irl0HwAAd+Dm8NdtAACCs7PErHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIUGyDRwgAADu9zNmyNAAATouTkoNJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwggOBoAAAAVJis+LRcAABgbIz8iBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMOAAAAAAAUNzURAAAAFSczPioIAAAKHik8FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAPEwAAAAAAEBs3FwQAABUmKzgrGAAACCIfPRULAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAxUpKBEAAAATKys2KAgAAAgnKigUEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQRAAAAAAMPGDcbAAAAFywnKy0AAAAQIh0gFhIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAADQAAAAAAETIxFQAAABorLSgsDwAAFyEcGhQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAExYAAAAAAw4pQhoAAAAVKjA1MA0AABseHTARFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAwPEEsDQAAOk1IRFA1AAA+PkhDRzoAAAAAAAAAAAAAAAAAAAAAAA=="
+}

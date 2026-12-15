@@ -1,0 +1,15 @@
+{
+  "id": "impact.speed-lines-impact-burst",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/speed-lines-impact-burst.ts": "f68b2e6db274220353e0506b4b1a4f0ca1ea1f95ff2c9d8ad87df558558ac88b",
+    "shapes/impact-speed-lines-impact-burst.ts": "6b08608e98e6b75e6a80addb8091155362e94082788a48f283622f1126eff36c"
+  },
+  "sheet": "2e9188d79e9ade0d6c85b2d23891ca37402d396f9b73f725de7daf01384b968f",
+  "at": "2026-12-15T21:04:45.084Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "nature.birds",
+  "author": "sonnet-92",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/birds.ts": "0bc8c286bd1a7fdf442693d5c6e454f38da1c2f7aa11de3f66c6b16d9a5bb171",
+    "shapes/nature-birds.ts": "83024ac31200e22cb253b93168307df3b143a1906b23684c022db38a37b791a4"
+  },
+  "sheet": "1243e0eb60bc62193ca2b9f8f0cd3389773bf215027296bd78d0957e27dd88f9",
+  "at": "2026-12-15T22:18:50.445Z",
+  "history": []
+}

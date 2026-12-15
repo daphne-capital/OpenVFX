@@ -1,0 +1,15 @@
+{
+  "id": "ambient.scent",
+  "author": "sonnet-93",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/scent.ts": "5057416159fd1a21aeaadf8f9616793074901873201d12ee481081a05255117b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "7f85d4a68d664728c17c470618ca54b14e0cb8583ecb40129b891da5804d0978",
+  "at": "2026-12-15T16:43:46.753Z",
+  "history": []
+}

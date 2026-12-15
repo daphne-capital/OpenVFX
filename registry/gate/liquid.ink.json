@@ -1,0 +1,54 @@
+{
+  "id": "liquid.ink",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/liquid-ink.ts": "0d7aa230f48025f8d60162d0217795c8fcce57f3ae6f2753dd4560fb6a358e40"
+  },
+  "core": "dd695054",
+  "warned": [],
+  "numbers": {
+    "particles": 10,
+    "particlesAtMax": 30,
+    "ribbonVertices": 1680,
+    "drawCalls": 5,
+    "reachMax": 6,
+    "layers": 13,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites"
+    ],
+    "sounds": [
+      "pop"
+    ],
+    "parts": [
+      "drop",
+      "halo",
+      "ring",
+      "splash",
+      "threads",
+      "water"
+    ],
+    "variants": [
+      "crimson",
+      "mini",
+      "slowBloom",
+      "pure"
+    ],
+    "variantReach": {
+      "crimson": 4,
+      "mini": 2.4,
+      "slowBloom": 5.973,
+      "pure": 4
+    },
+    "closest": {
+      "id": "liquid.drinks",
+      "similarity": 0.796
+    }
+  },
+  "signature": "v2:AAAOGhoOAAAAGkBXV0AaAA5AZmdnZkAOGldoZmVoVxoaV2hoaGhXGg5AZmhoZkAOABpAV1dAGgAAAA4aGg4AAAAAFCkpFAAAAChliYplKAAUZZ6Fh59lFCmJfHV5hIkpKYmDdHSEiSkUZZ+Dg6BlFAAoZYmJZSgAAAAUKSkUAAAAABgsLBgAAAArZnp9ZSsAGGSGhYeHZRgsdn6YnoR6LCx8gJeYiHcsGGWJhYGHYxgAK2V3fmUrAAAAGCwsGAAAAAscLi4cCwALLWV7fGEtCxxfiJWaiWQcLnmRo6OZeS4udpijoZd7LhxkiJiVi18cCy1jeHhiLQsACxwuLhwLAAAQHS4uHRAAEC5mg4VkLhAdY5afn5ZlHS6EnqSknoQuLoChpKSggi4dZZahn5djHRAuZYGCZC4QABAdLi4dEAAIEB0uLh0QCBAtZoqKZi0QHWaipKSiZh0uiqSkpKSKLi6KpKSkpIouHWaipKSiZh0QLWaKimYtEAgQHS4uHRAIAA4XJCQXDgAOI1FublEjDhdRgYODgVEXJG6Dg4ODbiQkboODg4NuJBdRgYODgVEXDiNRbm5RIw4ADhckJBcOAAAACBQUCAAAABQwQUEwFAAIMExNTUwwCBRBTU1NTUEUFEFNTU1NQRQIMExNTUwwCAAUMEFBMBQAAAAIFBQIAAAAAAUJCQUAAAAJExgYEwkABRMbJCMbEwUJGBwkIhwYCQkYHBwcHBgJBRMbHBwbEwUACRMYGBMJAAAABQkJBQAAAAAABAQAAAAABAYJBgYEAAAGESInDwYABAklLCokCAQECSMtKycIBAAGDyUkDQYAAAQGCQcGBAAAAAAEBAAAAAADBggIBgMAAwgJFhUKCAMGCx0jJBwKBggYIRUQJRQICBMiFxckFQgGCh0iJBwMBgMIChkSCggDAAMGCAgGAwAABQcICAcFAAUGBhATCgYFBwkZFBIXBgcIERcIBxMRCAgRFQkKFBIIBwcYExUWCgcFBgcUEQcGBQAFBwgIBwUAAAQEBAQEBAAEBAYQDgkEBAQKFQ8NFAcEBBAPAAAOEAQEEQ0AAwwQBAQHFQsPEwoEBAQHEhEIBAQABAQEBAQEAAAEBQUFBQQABAYGAwMGBgQFBgAAAAAGBQUDAAAAAAMFBQMAAAAAAwUFBgAAAAAGBQQGBgMDBgYEAAQFBQUFBAAABAgKCggEAAQKEBQUEAoECBAWFxcWEAgKFBcXFxcUCgoUFxcXFxQKCBAWFxcWEAgEChAUFBAKBAAECAoKCAQAAAAECAgEAAAACBAUFBAIAAQQFhcXFhAECBQXFxcXFAgIFBcXFxcUCAQQFhcXFhAEAAgQFBQQCAAAAAQICAQAAA=="
+}

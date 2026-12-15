@@ -1,0 +1,58 @@
+{
+  "id": "nature.regen-buff-leaf-spiral",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/nature/regen-buff-leaf-spiral.ts": "0262ddb4fd00c08a4c433f697e0da19c09fa77c7159fe41bea1936da5eedb838",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/nature-regen-buff-leaf-spiral.ts": "3f304f203f10a95b56734ec9e661fbef7f0c52a837de1718f4e4ec0efe423595",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 22,
+    "particlesAtMax": 61,
+    "ribbonVertices": 2496,
+    "drawCalls": 5,
+    "reachMax": 2.684,
+    "layers": 12,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "rise",
+      "heal",
+      "sparkle"
+    ],
+    "parts": [
+      "leaves",
+      "light",
+      "motes",
+      "pulse",
+      "ribbons",
+      "sprout"
+    ],
+    "variants": [
+      "goldenHerb",
+      "cherryBlossom",
+      "whisperSprout",
+      "briarVortex"
+    ],
+    "variantReach": {
+      "goldenHerb": 1.806,
+      "cherryBlossom": 1.543,
+      "whisperSprout": 1.292,
+      "briarVortex": 2.595
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.796
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAIEAAAAAAAQnp4QgAAAB9zp5l5CwAAInmVhHEaAAAARHp7RAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAIKzIIAAAACFKMklgIAAAhlsfEmhcAABeWurKTFwAACFGPjFcIAAAACC4rCAAAAAAAAAAAAAAAAAAAAAAAAAAADjExDgAAAA5snp5nDgAAQp3I2Y1CAABFjsHFkUIAAA5nnKVrDgAAAA4xMQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAg7LwgAAAAITnN8TQgAAB2Ep7KIEgAAGoqctoMSAAAVS351SggAAAALLTgIAAAAAAAAAAAAAAAAAAAAAAAAAAAIEBUIAAAACEyFfkwIAAAufZKudzMAADJ4qq9/IgAAF1B8hEsIAAAACBIQCAAAAAAAAAAAAAAAAAAAAAAAAAAACy4mCwAAAAtvoqZqCwAAKJ7BvKIeAAAeos/UoSUAAAtppZxsCwAAAAsmLgsAAAAAAAAAAAAAAAAAAAAAAAAAAA4oNA4AAAAOXJGKXA4AACePvLCPKAAAK5HJuZwmAAAQXomOXA4AAAAOMSgOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC5VUi4AAAAbTYeFURIAABBRcHNNFwAAACtSVS4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkRAAAAAAArPDolAAAAIjpJSTUKAAAfOUNAMxoAAAAjPjsrAAAAAAADCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAMdIAMAAAADGixEJQMAAB06PTw3BgAABjM6NjEGAAADIjEtJQMAAAADGB0DAAAAAAAAAAAAAAAAAAAAAAAAAAAEDQ0EAAAACCwuMyAEAAAbPDZBKBsAACgtNjgqGgAABCM0NCcEAAAABA0NBAAAAAAAAAAAAAAAAAAAAAAAAAAAAx0VAwAAAAMpLS0jAwAAHDE2OjAHAAAZNTg8NAcAAB0mNSwhAwAAAA0VHAMAAAAAAAAAAAAAAAAAAAAAAAAAAAgFCwAAAAAAKS8qJQAAACkvODw8GAAAHjQ1PDUOAAAZLSouIwAAAAAABwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgwAAAAAADQ9NyIAAAAXMjY2NgkAAAkvPUQ0EQAAACA5MyoAAAAAAAwOAAAAAAAAAAAAAAAAAAAAAAAAAAAABA4bBAAAAAQgMDQnBAAAEy07Ny0PAAAbNT04SQwAAAgvLy0hBAAAAAQWDgQAAAAAAAAAAAAAAAAAAAAAAAAAAAADAwAAAAAAHisoFwAAABMmSUwmFAAAEyc5RCYRAAAAGiktHAAAAAAAAwMAAAAAAAAAAAAAAA=="
+}

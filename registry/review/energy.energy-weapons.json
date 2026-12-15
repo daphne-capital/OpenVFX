@@ -1,0 +1,15 @@
+{
+  "id": "energy.energy-weapons",
+  "author": "sonnet-28",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/energy/energy-weapons.ts": "6bf5c244ecbeb1497d2c5e6811622ff56e418ee46481455e7309640f805287f6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "8819e61cd6b7f600f44064590e8327ab308ec0a7472db8218df4fe7956ffd74e",
+  "at": "2026-12-15T14:55:42.293Z",
+  "history": []
+}

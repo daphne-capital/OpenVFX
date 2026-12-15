@@ -1,0 +1,15 @@
+{
+  "id": "ambient.craft",
+  "author": "sonnet-11",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/craft.ts": "114f136390dedb837b735d4ee4ed64afc208ed45a53cbfb8268c8b1dce972050",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "708cca154272ec5db3ae253204e25219c7098ccc7ec8a4159a2defbce04c284a",
+  "at": "2026-12-15T14:26:14.594Z",
+  "history": []
+}

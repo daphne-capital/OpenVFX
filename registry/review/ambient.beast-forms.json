@@ -1,0 +1,17 @@
+{
+  "id": "ambient.beast-forms",
+  "author": "sonnet-66",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/beast-forms.ts": "62344184fe760abdd666a7f16d3397ac0d25873232837cb25c4e38b8499fa8ee",
+    "shapes/ambient-beast-forms.ts": "b0789bfa3336e61b069b239c8ba43167d57fdd3fe108402026532753b411e2ee",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "6e64b9b9ac235aec4a482fa7f9a851d81bb0ff2eb35cfd96628597880705b9fb",
+  "at": "2026-12-15T16:38:11.157Z",
+  "history": []
+}

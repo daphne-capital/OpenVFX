@@ -1,0 +1,17 @@
+{
+  "id": "light.lantern-choir-harmony",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/lantern-choir-harmony.ts": "b4171e1e26847c95635ad7cba5b6f3c452f5df184ead0a0692241bde1e65b09d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-lantern-choir-harmony.ts": "e8b356537ddd3f74b516c2ec747279dc237c9e5405d95256900a2b3f55bf9c82",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "9bfa094d3eb9c460c4080a08483f47ecf5b96353baca7d159ce69951db548002",
+  "at": "2026-12-15T21:54:41.764Z",
+  "history": []
+}

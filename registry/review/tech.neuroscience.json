@@ -1,0 +1,15 @@
+{
+  "id": "tech.neuroscience",
+  "author": "sonnet-179",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/neuroscience.ts": "3730642776139b4fdcfa606f43672a64c7c4e01a5f30560f49707749a9f92c67",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "651b8a995f52c10364b10093b2662ef151e5abc044ed905b01e779f156b21d08",
+  "at": "2026-12-15T19:36:51.421Z",
+  "history": []
+}

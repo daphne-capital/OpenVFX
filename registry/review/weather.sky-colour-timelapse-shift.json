@@ -1,0 +1,15 @@
+{
+  "id": "weather.sky-colour-timelapse-shift",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sky-colour-timelapse-shift.ts": "b5b684872f11a47d37561ddc227f2dfb5c347def25405b6ee32671fa0cc85df6",
+    "shapes/weather-sky-colour-timelapse-shift.ts": "91d147b3546a6d06d11716a5e8709c529e2696bfe048a37f17267bd82818e92a"
+  },
+  "sheet": "d46e6f8c00cad24b0cd5dd9bf4f6e10c2cf64861eda6bfbbf639015c29087e8f",
+  "at": "2026-12-15T13:51:19.276Z",
+  "history": []
+}

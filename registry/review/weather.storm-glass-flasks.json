@@ -1,0 +1,16 @@
+{
+  "id": "weather.storm-glass-flasks",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/storm-glass-flasks.ts": "789f1dbfcde349abbe8d18a54b7d18ba2cb2245b74aba98b02be1f38be526d17",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/weather-storm-glass-flasks.ts": "2c41263307e4c24e93b6ed7588dc4baac262d75d9ba0d7003f827cb7a625c2db"
+  },
+  "sheet": "bb3569d876f468db4bf55ce0612a3b4edd153300c731ce89caefefdb676b97e7",
+  "at": "2026-12-15T12:49:13.700Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tech.railways",
+  "author": "sonnet-34",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/railways.ts": "d4a31f86171885d7866340ff335cf028cea53e28fa4f98c879bf5ef06509ee28",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "4f12e5f546bf07274f91c4248b44e8208a633c1679b035d8476b30c0acba78c3",
+  "at": "2026-12-15T14:49:19.154Z",
+  "history": []
+}

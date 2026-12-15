@@ -1,0 +1,15 @@
+{
+  "id": "arcane.blades",
+  "author": "sonnet-75",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/blades.ts": "df611d83e844467f6237a06a431bbe25c5a3f9a34a40085f50539b3819bbdc22",
+    "shapes/arcane-blade.ts": "6ccb331683eebcece495a0fd08980d2b4eb58479d5257d453e34dbd5adea66be"
+  },
+  "sheet": "82a8b438d18ba013dad4e0fafb2f1dc47d4f7be69cec519a9755b2317e59b081",
+  "at": "2026-12-15T22:17:43.455Z",
+  "history": []
+}

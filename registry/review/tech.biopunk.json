@@ -1,0 +1,15 @@
+{
+  "id": "tech.biopunk",
+  "author": "sonnet-190",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/biopunk.ts": "c8946087688bc482e8ad1419bdbf002422c5576bfcb6f0bed6e18b2d011b5194",
+    "shapes/tech-vent-wall.ts": "413270047c917a8b081fe2c14d28149fe39d6f5bd4bafb97485da1fd21d46440"
+  },
+  "sheet": "bf6f2a074a3ef8f320699a98343613b65983970e7c5dc3d5d7154d9c9c412eb4",
+  "at": "2026-12-15T19:56:39.139Z",
+  "history": []
+}

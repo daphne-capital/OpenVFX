@@ -1,0 +1,15 @@
+{
+  "id": "smoke.herbal-tea-steam-swirl",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/herbal-tea-steam-swirl.ts": "399cae4c0422f0b8b3776c5991e9f190eae953ec92abf1ee78e06d9f212a79d0",
+    "shapes/smoke-herbal-tea-steam-swirl.ts": "87f87de5c9001889cfdafcc2a2f4699a9bc004e828d421c43ab1bcf0df47e504"
+  },
+  "sheet": "d6187d6cd83224386cdde9f679fb1fc35d5da7057a0d32195fd6f729ce1ed9df",
+  "at": "2026-12-15T19:13:01.101Z",
+  "history": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ambient.infrastructure",
+  "author": "sonnet-61",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/infrastructure.ts": "9e77474dd4dd8d674f1255cc05d693ab6b27e8da7846a52d600c238a374f4e25"
+  },
+  "sheet": "19738073b7d9bf59a653ecafc0446524cbb47b0b9f83e3ef7df498c2a9058009",
+  "at": "2026-12-15T22:15:47.308Z",
+  "history": []
+}

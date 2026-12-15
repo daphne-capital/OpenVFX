@@ -1,0 +1,16 @@
+{
+  "id": "ambient.generative",
+  "author": "sonnet-33",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/generative.ts": "fef47add93498d7827db0e1e5fc7eabb3da600da541328aa6debf6f9e999cdb1",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "818f472662fb20e1e9d20b0499a8631d7348645b66a9691f52a59e7e45704e2b",
+  "at": "2026-12-15T14:46:55.001Z",
+  "history": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ui.mood-weather-dial",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/mood-weather-dial.ts": "588aea4c02db173dc01058be3fa88f29c8a5ee6aa55047a720ce36ed88679e27",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/ui-mood-weather-dial.ts": "a6cbf083256f9f6013287df244204d02d677373b4f358ffa825c9fb834c9f3f8"
+  },
+  "sheet": "91955a5523e56fa86a80aaf2fed266fd8c78644ad036e56593a44068195d009b",
+  "at": "2026-12-15T19:00:33.386Z",
+  "history": []
+}

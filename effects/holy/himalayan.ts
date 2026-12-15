@@ -1,0 +1,122 @@
+import { defineEffect, ease, fade, keys, ramp } from '../../core/index.ts';
+import type { Role } from '../../core/index.ts';
+import { flagLine, prayerFlags } from '../../shapes/holy-flags.ts';
+
+/** One period: three seconds, a whole number of drawings at 12 and 15 a second, so stepped themes loop exactly. */
+const PERIOD = 3;
+/** The five colours of a string, in their order: blue, white, red, green, yellow in the theme's own colours. */
+const FIVE: readonly Role[] = ['primary', 'core', 'accent', 'secondary', 'gold'];
+
+export default defineEffect({
+  id: 'holy.himalayan',
+  title: 'Prayer flags',
+  category: 'holy',
+  use: 'A string of prayer flags on a ridge, a shrine or a camp: gusts run along it and the flags snap out one after another. Play it over the place; it runs until stopped, and the game can set "gust" live to blow harder.',
+  find: {
+    en: ['prayer flags', 'himalayan', 'monastery flags', 'wind', 'gust', 'flags on a string', 'bunting', 'shrine', 'mountain pass', 'tibetan flags'],
+    zh: ['经幡', '风马旗', '喜马拉雅', '阵风', '旗帜', '彩旗', '寺院'],
+  },
+  events: ['objective', 'ambient.dust'],
+  timing: 'reactive',
+  duration: PERIOD,
+  release: 0.6,
+  attack: 0.25,
+  extent: 3.9,
+  center: [0, -0.4],
+  // Ten flags at the widest spacing and full size make a string 11 units long, and a gust throws the last one out past
+  // its end; the threads it frays reach a little further.
+  extentMax: 8.6,
+  params: {
+    flagCount: { default: 6, min: 4, max: 10, about: 'How many flags hang on the string. Rounded to a whole number.' },
+    flagSpacing: { default: 0.95, min: 0.6, max: 1.2, about: 'Distance between neighbouring flags along the string, in units.' },
+    flagSize: { default: 0.8, min: 0.6, max: 1, about: 'How wide and tall each flag is, as a share of the spacing.' },
+    gustSpeed: { default: 9, min: 6, max: 16, about: 'How fast the gust runs along the string, in flags per second.' },
+    swing: { default: 1.2, min: 0.5, max: 1.38, about: 'How far a flag is thrown out by the gust, in radians: 0.5 lifts it a little, 1.38 snaps it nearly flat.' },
+    breeze: { default: 0.25, min: 0, max: 0.5, about: 'How far the flags sway in the steady breeze between gusts, in radians; 0 hangs them straight.' },
+    ripple: { default: 1, min: 0, max: 1.6, about: 'How much the cloth ripples as it settles; 0 keeps it smooth.' },
+    fray: { default: 0.4, min: 0, max: 1, about: 'How ragged the hanging edges are; 0 for clean edges.' },
+    sag: { default: 0.3, min: 0, max: 0.8, about: 'How far the string sags in the middle, in units; 0 for a taut line.' },
+    scraps: { default: 1, min: 0, max: 3, about: 'How many threads and scraps of cloth the gust tears loose; 0 for none.' },
+  },
+  variants: {
+    storm: {
+      about: 'A gale over the pass: fast gusts that throw every flag flat, deep ripples and many torn scraps.',
+      params: { gustSpeed: 16, swing: 1.38, breeze: 0.45, ripple: 1.6, fray: 0.8, scraps: 2.6 },
+    },
+    still: {
+      about: 'A calm day: a slow, gentle gust, smooth cloth and clean edges, with nothing torn loose.',
+      params: { gustSpeed: 6, swing: 0.55, breeze: 0.1, ripple: 0.3, fray: 0, scraps: 0, sag: 0.45 },
+    },
+    weathered: {
+      about: 'Old, sun-bleached flags: faded colours, badly frayed edges and plenty of loose threads.',
+      colors: ['#9fb0c4', '#e4dccb', '#bd7e6e', '#86a283', '#cdb870'], params: { fray: 1, scraps: 2.2, ripple: 0.7 },
+    },
+    festival: {
+      about: 'A feast-day string: ten bright flags hung close together on a deep, swaying line.',
+      colors: ['#ff8a1f', '#ffe14a', '#ff3f6c', '#2ec4b6', '#7b5cff'], params: { flagCount: 10, flagSpacing: 0.6, sag: 0.55, breeze: 0.35 },
+    },
+    dawn: {
+      about: 'First light on the ridge: warm gold and rose flags in a slow, steady gust.',
+      colors: ['#ffb347', '#ffe9a8', '#ff7a59', '#ffd166'], params: { gustSpeed: 7, swing: 0.9, ripple: 0.8 },
+    },
+  },
+  source: 'himalayan/five-colours-in-order',
+  build(fx) {
+    const n = Math.max(4, Math.round(fx.p.flagCount));
+    const sp = fx.p.flagSpacing;
+    const size = sp * fx.p.flagSize;
+    const sag = fx.p.sag;
+    const rate = fx.p.gustSpeed;
+    const soft = fx.look.edge > 0.2;
+    const pix = fx.look.theme.pixel > 0;
+    const chunk = fx.look.chunk;
+    const half = (n * sp) / 2;
+    // The quad: wide enough for the string and the last flag swung out beyond it, and as tall as the flags hang below
+    // the line's ends. Its middle sits just under the line.
+    const halfW = half + 1.15 * size + 0.3;
+    const halfH = 0.5 * (size + sag + 0.3);
+    const midY = 0.15 - halfH;
+    const top = halfH - 0.15;
+    const crossing = (n - 1) / rate;
+    const common = { n, spacing: sp, flag: size, sag, top };
+
+    // The cord the flags hang from, with a knot at each flag. It stays solid to the end, then thins away.
+    fx.shape(flagLine, {
+      name: 'string', pos: [0, midY], size: [halfW, halfH], color: 'core', glow: 0,
+      p: { ...common, width: Math.max(0.035 * chunk, pix ? 0.09 : 0), over: 0.25 },
+      close: { size: keys([0, 1], [0.55, 1], [1, 0]) },
+    });
+
+    // The flags: one layer for each of the five colours, every fifth flag in each. The gust runs along the string from
+    // the first knot to the last; the game can blow harder at any time with handle.set('gust', n).
+    FIVE.forEach((role, group) => {
+      fx.shape(prayerFlags, {
+        name: 'flags', pos: [0, midY], size: [halfW, halfH], color: role, color2: 'core', glow: 0,
+        p: {
+          ...common, time: ramp(0, PERIOD), rate, swing: fx.p.swing, breeze: fx.p.breeze, ripple: fx.p.ripple, fray: fx.p.fray,
+          gust: () => fx.input('gust', 1), group,
+        },
+        close: { size: keys([0, 1], [0.55, 1], [1, 0]) },
+      });
+    });
+
+    // Threads and scraps torn loose as the gust passes, drifting on downwind and sinking.
+    const hang = -0.35 - sag * 0.6;
+    fx.sprites({
+      name: 'scraps', sprite: 'shard', count: Math.round(14 * fx.p.scraps * (0.4 + fx.p.fray) * fx.intensity), emit: crossing + 0.3, life: [0.7, 1.3],
+      from: { shape: 'line', from: [-half, hang], to: [half, hang] }, dir: 0, spread: 1.4, speed: [0.4, 1.3], gravity: 0.7, drag: 0.6,
+      size: [0.035, 0.07], sizeOver: pix ? keys([0, 1], [0.7, 1], [1, 0]) : keys([0, 0], [0.12, 1], [1, 0.2]), alphaOver: pix ? undefined : fade(0.1, 0.4),
+      rot: [0, 6.28], spin: [-5, 5], color: ['primary', 'core', 'accent', 'secondary'], glow: 0,
+    });
+
+    // The gust itself: a few streaks of wind racing along the string with it.
+    fx.sprites({
+      name: 'gust', sprite: 'spark', count: Math.round(9 * fx.intensity), emit: crossing + 0.15, life: [0.25, 0.45],
+      from: { shape: 'line', from: [-half, hang * 0.4], to: [half, hang * 0.4] }, dir: 0, spread: 0.12, speed: [3.5, 5.5], drag: 1.2,
+      size: [0.02, 0.045], aspect: [4, 8], sizeOver: pix ? keys([0, 1], [0.8, 1], [1, 0]) : ease.out, alphaOver: pix ? undefined : fade(0.15, 0.5), alpha: 0.7,
+      color: ['core', 'primary', 'accent'], glow: soft ? 1 : 0,
+    });
+
+    fx.sound('whoosh', { loop: true, volume: 0.25 });
+  },
+});

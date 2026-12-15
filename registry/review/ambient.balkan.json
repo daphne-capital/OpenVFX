@@ -1,0 +1,16 @@
+{
+  "id": "ambient.balkan",
+  "author": "sonnet-152",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/balkan.ts": "db1ca863d70322355f5cec0772476698414a5097e3269cbf00250882f939a4fe",
+    "shapes/ambient-balkan.ts": "f8c33c9072dcd33da045317161d3e45ad6353078fc0a6bffe4b51dff78fdf245",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "c45cbdc9355a713e1f65301c2c27e656b57c57d0cfbd8428297540da736521ac",
+  "at": "2026-12-15T18:34:21.845Z",
+  "history": []
+}

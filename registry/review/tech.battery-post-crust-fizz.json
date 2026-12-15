@@ -1,0 +1,17 @@
+{
+  "id": "tech.battery-post-crust-fizz",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/battery-post-crust-fizz.ts": "e28b06aa15c8b8dae5456096f05298c02cd67675721fa8de88220db6d28a3bfc",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-battery-post-crust-fizz.ts": "5aceacd40e4f28ed7ebbdf1855b6ffe4ca8978fcc86c02f9aed1dc1eff11effb"
+  },
+  "sheet": "5d0038fb1b93f3e4dd8fe6d0e7c4ee60ecb38506b5ca3b0eb29641e0f1449af8",
+  "at": "2026-12-14T23:00:44.482Z",
+  "history": []
+}

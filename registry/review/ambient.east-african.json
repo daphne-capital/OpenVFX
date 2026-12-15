@@ -1,0 +1,15 @@
+{
+  "id": "ambient.east-african",
+  "author": "sonnet-144",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/east-african.ts": "ed37bb383ceee26f7ff6a33dce3409ad6cbbcfc42366851d6067d0557836b6e2",
+    "shapes/ambient-relief.ts": "faafaa962675e0d6860f77a8e21008e45931e7bcc7e7ea8f7dde4959bab131b2"
+  },
+  "sheet": "a4a74557b3140225c83204117aad292aaf88b280f67acd47aca44eedb02e421d",
+  "at": "2026-12-15T22:15:18.374Z",
+  "history": []
+}

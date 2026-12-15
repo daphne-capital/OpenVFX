@@ -1,0 +1,17 @@
+{
+  "id": "wind.fantasy-mounts",
+  "author": "sonnet-223",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/fantasy-mounts.ts": "9196b40930de479153b446b8671198886eb638c1caeeec7c18f635919a355419",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/wind-girth.ts": "cc3381617a96b62716af2e8843b5ece8feaf09e1518144b23a2ba7968fde6b28"
+  },
+  "sheet": "0bf86fe5d3a710d8580f0ff1bd6d237b5a771164dfaedbd158138d3e5143b1ad",
+  "at": "2026-12-15T20:27:05.494Z",
+  "history": []
+}

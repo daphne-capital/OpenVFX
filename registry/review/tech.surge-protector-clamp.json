@@ -1,0 +1,15 @@
+{
+  "id": "tech.surge-protector-clamp",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/surge-protector-clamp.ts": "9fa7e425b5d4fe7884e163f738c9b3f7520c2cdfe556195f2466f17ce894d00e",
+    "shapes/tech-surge-protector-clamp.ts": "cb1b1cef9b1f4ed7164a48b101a1de78a623512fe7a74efdfe6e53ba38c3aeab"
+  },
+  "sheet": "a442936c48e7f26cefe3cbab2269298412712adeea593bc4a451462dcf762d9e",
+  "at": "2026-12-15T04:37:08.502Z",
+  "history": []
+}

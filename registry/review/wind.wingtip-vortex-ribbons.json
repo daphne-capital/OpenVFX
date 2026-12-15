@@ -1,0 +1,15 @@
+{
+  "id": "wind.wingtip-vortex-ribbons",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/wingtip-vortex-ribbons.ts": "96e3ef302ab977a9a7a8c0db8b64b6c94981563110877e01a94eb12467a5563c",
+    "shapes/wind-wingtip-vortex-ribbons.ts": "00939878ffeafab5cebfbebe551cccd975145aacf3fa74fe4023b72c948b7dee"
+  },
+  "sheet": "0c65c9b797a98c3aba963f82a629ecda15cb4ead59a98c943d449900928107c4",
+  "at": "2026-12-15T20:27:58.104Z",
+  "history": []
+}

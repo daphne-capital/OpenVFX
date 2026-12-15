@@ -1,0 +1,16 @@
+{
+  "id": "nature.treehouses",
+  "author": "sonnet-119",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/treehouses.ts": "f28ed34668bf1bd29d0f63d8ef31d89cecaafd4ab622c252ae0abb67b4a6a40b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/nature-ladder.ts": "3f56ff4ba848f20a051abf9d840fd3a1c6b67de489de15c745dc71aef0bd7546"
+  },
+  "sheet": "26804a58ff9ead62fa547bf549542957e24e392f9219f8c2fa1a0f2fb68035eb",
+  "at": "2026-12-15T17:19:47.990Z",
+  "history": []
+}

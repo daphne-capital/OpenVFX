@@ -1,0 +1,16 @@
+{
+  "id": "ui.hud",
+  "author": "sonnet-31",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/hud.ts": "0c17cd23935385e4ad083a350991d8adb47960e4e9b526aa45f8bc1534b11969",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ui-ink-tube.ts": "f392b2d2a7ca2351e8ca54f3caece2830ed891ecb627fb589c8f01943197b950"
+  },
+  "sheet": "a305922f64b20a5acbfc8eff72314e662281b807523bdf76e019e87ca6d98563",
+  "at": "2026-12-15T22:19:47.466Z",
+  "history": []
+}

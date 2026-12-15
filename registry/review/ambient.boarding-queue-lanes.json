@@ -1,0 +1,15 @@
+{
+  "id": "ambient.boarding-queue-lanes",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/boarding-queue-lanes.ts": "b07c5a9724b3e73d53cdd05825a3347a82876cdba77abce149514e1405f1aa00",
+    "shapes/ambient-boarding-queue-lanes.ts": "79ed5160471d5049dcfc3794009393f27e8f5120d7e878d222b3c522302f78a5"
+  },
+  "sheet": "0bd3e0bfa9060e5bb4aafb81a0ef09d8225c12db1c4f5c317732a2a515b92549",
+  "at": "2026-12-15T06:43:27.106Z",
+  "history": []
+}

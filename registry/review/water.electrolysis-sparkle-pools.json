@@ -1,0 +1,15 @@
+{
+  "id": "water.electrolysis-sparkle-pools",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/electrolysis-sparkle-pools.ts": "21b425e565ec2911aba636911b1778d34d1518286f4d54d33ac38c82f3acffab",
+    "shapes/water-electrolysis-sparkle-pools.ts": "3e2dc380895b3234f9b5096a446e042cc07ae0bf33c70b8f8799fd7736fcce71"
+  },
+  "sheet": "702396f71229c7549a4857aae20fa4f47ce7eb6e04ecdc7d94eea96c13aa9a89",
+  "at": "2026-12-15T13:48:00.817Z",
+  "history": []
+}

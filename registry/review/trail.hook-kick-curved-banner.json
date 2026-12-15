@@ -1,0 +1,17 @@
+{
+  "id": "trail.hook-kick-curved-banner",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/hook-kick-curved-banner.ts": "85993b459ac5f58ae3e0a7d834127bd989d7e63e22b17cd27e235acadfde1c36",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/trail-hook-kick-curved-banner.ts": "595ae3bdd7f9520e75457d4c845e2dfd2335b41475a4a7f94e58346316c0b54d"
+  },
+  "sheet": "420cd0f930fd18be61a105f9dca2b8df8dd4061ddb02516472a2ca9f6e4fb9fe",
+  "at": "2026-12-15T20:42:49.855Z",
+  "history": []
+}

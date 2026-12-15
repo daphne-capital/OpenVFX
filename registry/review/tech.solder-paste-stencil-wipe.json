@@ -1,0 +1,15 @@
+{
+  "id": "tech.solder-paste-stencil-wipe",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/solder-paste-stencil-wipe.ts": "2a7322a83bff4eae1b413aed1410f61948e38f7c511c72027e4c098c87bc3bd6",
+    "shapes/tech-solder-paste-stencil-wipe.ts": "4da94ad5bca214db1111148f47b5a3daa5038849788d22d6e39624740555bcf8"
+  },
+  "sheet": "5070595446d779b9dbf8e816ecfc86feeb0b3790c251ee1a95e618e0360494b9",
+  "at": "2026-12-15T04:40:11.380Z",
+  "history": []
+}

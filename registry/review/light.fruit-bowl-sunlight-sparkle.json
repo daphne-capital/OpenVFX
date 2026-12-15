@@ -1,0 +1,15 @@
+{
+  "id": "light.fruit-bowl-sunlight-sparkle",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/fruit-bowl-sunlight-sparkle.ts": "bf9ae3a29a536c791c0bcc852aa0379a4f72a65f297a0404ad0161689821f4b0",
+    "shapes/light-fruit-bowl-sunlight-sparkle.ts": "c964706100080a9550245b199a139723573bc23dc8688114d69d66bf11551716"
+  },
+  "sheet": "c68431878ed6a1788b38516776cf7ccd79349e31574539624927087e692714e1",
+  "at": "2026-12-15T18:46:37.994Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "smoke.rooftop-cooking-smoke",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/rooftop-cooking-smoke.ts": "cf51299444d2208877e8b7bf58861cd771494b73d60f7745884fda0e7b0d7253",
+    "shapes/smoke-rooftop-cooking-smoke.ts": "639553ab07fec96986d8a4a4f1c5f4a2f0d74d8d5a3532b912c12f32d549a0ee"
+  },
+  "sheet": "9dad3dbb67e99a37e910a494015887488c3809383abcce68d57f5469ecd8f0ca",
+  "at": "2026-12-15T17:54:10.955Z",
+  "history": []
+}

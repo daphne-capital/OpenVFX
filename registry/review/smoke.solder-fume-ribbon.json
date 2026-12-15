@@ -1,0 +1,15 @@
+{
+  "id": "smoke.solder-fume-ribbon",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/solder-fume-ribbon.ts": "b3c336cc32d52781f7cfb2254672731181643961cac555ab839f4b2315b5d03f",
+    "shapes/smoke-solder-fume-ribbon.ts": "c916a2d1b0583a63cb69dad186711a4d5fce96429d60fee9597d2a658d8436cf"
+  },
+  "sheet": "ae4b84ae09d9442372042181c7c94fc787918712d9be3104d02092a1796db9b5",
+  "at": "2026-12-15T04:37:37.200Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "arcane.alchemy",
+  "author": "sonnet-102",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/alchemy.ts": "0635a389c43be4f9cd46ffa61634894b99fc4e4302c71ce6525d4d38d6098b66",
+    "shapes/arcane-tempered-bar.ts": "d927ed125aef8e1aedb707decad7c629a51b83f6db1b3d954eac37a7cb8e0b06",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d3e89f1bdc40d3e9578a6587e43508cc5cf16bdca9c7188eaee0e7a3d294bfb8",
+  "at": "2026-12-15T16:13:00.602Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.tissue-box-flutter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/tissue-box-flutter.ts": "12f2b0cfbdef7e29af39fe340b5713d320b4bd07662fe6101b247d16444caad8",
+    "shapes/ambient-tissue-box-flutter.ts": "39aa30d9423d0c64297cb1f61c24980547419e72b69978c02e6f5866411bd661"
+  },
+  "sheet": "bce32ce91923a7a0bad8d424bef7eac26ea998bd06d3ed15f6aeecf2cc3b52ae",
+  "at": "2026-12-15T19:13:37.406Z",
+  "history": []
+}

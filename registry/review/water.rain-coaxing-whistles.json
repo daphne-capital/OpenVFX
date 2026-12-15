@@ -1,0 +1,15 @@
+{
+  "id": "water.rain-coaxing-whistles",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rain-coaxing-whistles.ts": "4681120422cfb81eab933bcf616120029107f84eac83cbe148a84df2ec42f361",
+    "shapes/water-rain-coaxing-whistles.ts": "39e403c997b43a1661cad846cd901b554a88e5e3e5df354dd005fe3a315c2835"
+  },
+  "sheet": "61ba13c170dcff34a723bb66ce3ac1aefbaf64b1a5a20fb2f39de403ffb094a7",
+  "at": "2026-12-15T13:00:28.142Z",
+  "history": []
+}

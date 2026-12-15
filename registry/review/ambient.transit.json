@@ -1,0 +1,16 @@
+{
+  "id": "ambient.transit",
+  "author": "sonnet-96",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/transit.ts": "fc96cccca4272b6f480ae6cb1d57d3e56551014a6370b161360477f700c2b6ae",
+    "shapes/ambient-tiles.ts": "82ee7400302585707215661a73bf390e0736652b8b0bc98fb2fcccd529e432b3",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "8b5c4fd04f16b2fa72c69d26e6332ed9d55b96590893f90803bfc096acdfb22c",
+  "at": "2026-12-15T22:17:27.585Z",
+  "history": []
+}

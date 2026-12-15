@@ -1,0 +1,15 @@
+{
+  "id": "ambient.cold-war",
+  "author": "sonnet-208",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/cold-war.ts": "5b464a97f34e518c6f638672777789abda25c67ea5d13622f778668ae6e2f0c1",
+    "shapes/ambient-cold-war.ts": "22c1fb1e68671b4491185ccc616ffd3f5be7d03ff8bae22d373ee0ae78daca07"
+  },
+  "sheet": "a52d7ff6990fbab4e5b86ebdaff42fbbe0376462bfb3a2fef8b1e17a3cc8b7f4",
+  "at": "2026-12-15T20:18:00.035Z",
+  "history": []
+}

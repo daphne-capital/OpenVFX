@@ -1,0 +1,16 @@
+{
+  "id": "ambient.candles",
+  "author": "sonnet-131",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/candles.ts": "a54eeea0d36f591e40e4cdbcd4b45298f39074a3fc61c4ed69b129768cccd389",
+    "shapes/ambient-candles.ts": "0a5b9cce4774b8e606f603a619a245461221433680f2a41506d7959008b37f59",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d2a558ec236ce87494f9f9d9d82b571b7cccb44378c1b59c915c5e914ef60bca",
+  "at": "2026-12-15T22:14:52.044Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.alien-worlds",
+  "author": "sonnet-44",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/alien-worlds.ts": "ee6e840960a8cac3667a417039fb2cada4da000a07fef53d104b367deba6b649",
+    "shapes/ambient-shaft.ts": "0b616a29fe73ee33a3fda073a389414cf225c2debebf99ba1bb2353ab05efd06",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "4d967f399a7bcb230de4ce49fc51a9da3c9990964601bc43f0ff54ff173d3c8e",
+  "at": "2026-12-15T22:14:37.865Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "light.overhead-projector-transparency",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/overhead-projector-transparency.ts": "2825932be3165f92d202b29e34c7eecc9fc39454818b470f00093961438f7fa4",
+    "shapes/light-overhead-projector-transparency.ts": "dcfe37396235fb9a5369ea26adad47bf170db3f9ea85bb21f98e03ede1077083"
+  },
+  "sheet": "b3a280ead78407b375545ce7b62b63f63e32625bf4b02042742587f5d2e1d807",
+  "at": "2026-12-15T15:32:56.178Z",
+  "history": []
+}

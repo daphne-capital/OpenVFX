@@ -1,0 +1,17 @@
+{
+  "id": "tech.resistor-band-reveal",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/resistor-band-reveal.ts": "92eebd37b782bb547a559be02ebecf999d1c32f3abbd17eb5c3013d562c80d5f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-resistor-band-reveal.ts": "d84fedaf4c59c5cb5b334010c76c9de1e4ed1dd7ffa51e0ecc379851705a4f80"
+  },
+  "sheet": "a3e1521fe65ba0c5ee1e177b028dd2d659e0acbd3e706beec9aabd9cab55b3de",
+  "at": "2026-12-15T04:38:15.730Z",
+  "history": []
+}

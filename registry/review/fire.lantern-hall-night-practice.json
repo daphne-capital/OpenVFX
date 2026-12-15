@@ -1,0 +1,15 @@
+{
+  "id": "fire.lantern-hall-night-practice",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/lantern-hall-night-practice.ts": "33bfcda8ff8bcd6d2fff065062b4ee952ed6a5bc398f0cc41a5e6f68c7d1a0a8",
+    "shapes/fire-lantern-hall-night-practice.ts": "45f2dd6c3d2543c733e91f129d3a7dfdf2a034cf43b7d153aaee22f20a54e088"
+  },
+  "sheet": "4a06f9b01d05c34d37ca4ddc7cfacfc0e546318a76d1cddac0e38cb7eeb3a2eb",
+  "at": "2026-12-15T20:46:41.006Z",
+  "history": []
+}

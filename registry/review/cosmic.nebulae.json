@@ -1,0 +1,16 @@
+{
+  "id": "cosmic.nebulae",
+  "author": "sonnet-184",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/nebulae.ts": "43c1c2e4520bd6bccdd49c31ec6e4c4965a0476b6e758b8510b8ed7c047048c8",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/cosmic-pillar.ts": "87b1b9faaf64d245ed0d24891bfe564c9ab147d9062916bbd84e7db9cfe2145a"
+  },
+  "sheet": "a187e49e2c202412e515fb7cf08ba845953482817f1f470e0420cf6e8cc509f8",
+  "at": "2026-12-15T19:26:18.081Z",
+  "history": []
+}

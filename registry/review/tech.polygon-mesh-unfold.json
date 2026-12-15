@@ -1,0 +1,16 @@
+{
+  "id": "tech.polygon-mesh-unfold",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/polygon-mesh-unfold.ts": "92e2cfd21d6cfe5c7416a2a5edd2f44c005a41b218d2ebaf05c6ef3b867e5df0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-polygon-mesh-unfold.ts": "c756d2919f81849bcac901aa6445e80adf9dd083e1e56c0569e061682b8ab347"
+  },
+  "sheet": "a871b7586b24b322b62b53f8826241473b36ffee7ec5ef8238271666be4f8956",
+  "at": "2026-12-15T14:20:18.202Z",
+  "history": []
+}

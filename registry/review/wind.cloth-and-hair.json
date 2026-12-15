@@ -1,0 +1,16 @@
+{
+  "id": "wind.cloth-and-hair",
+  "author": "sonnet-25",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/cloth-and-hair.ts": "4fd847217f7ac9cfee97b6e60770fa1c969b44ec6d9bae82e2283053126fb909",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/wind-cloth-sheet.ts": "4331ad318b37f4a8475bbfb24abd5b8fc5e9593de5db18a8775bad2bc079b396"
+  },
+  "sheet": "efd774ce5b958762b3c4e6bab2dfb52b7b21977a779e2fe80e32f3ed758ce525",
+  "at": "2026-12-15T22:20:08.021Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "light.body-scan-outline-ripple",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/body-scan-outline-ripple.ts": "7e4997bb11bd4903be91b4dc4135dbdbf7985f57c58172dbdca035b4a8147157",
+    "shapes/light-body-scan-outline-ripple.ts": "c927adb27ca5f6c9520aa0796cb9c0e0115517763c4acd943902b83a850d7ad2"
+  },
+  "sheet": "e12698700d49fd17da8c89834493fad21e6d0c53a4fd3908bfbefdf23171369c",
+  "at": "2026-12-15T19:08:31.409Z",
+  "history": []
+}

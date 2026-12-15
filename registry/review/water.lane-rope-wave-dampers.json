@@ -1,0 +1,15 @@
+{
+  "id": "water.lane-rope-wave-dampers",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/lane-rope-wave-dampers.ts": "4fb923e97b066d765b4145e3bf0b38d250c28ca0edf4dd70197bd58335ffd7c9",
+    "shapes/water-lane-rope-wave-dampers.ts": "7144f27e6cbd45248efe090ba6011e01d2aff6c26177a305713573f1b4ebd6ad"
+  },
+  "sheet": "d976fd50788b116c1f663a13057e3feb85897079e8f9c7822f91225989ee1c11",
+  "at": "2026-12-15T21:13:51.352Z",
+  "history": []
+}

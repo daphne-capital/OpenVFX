@@ -1,0 +1,15 @@
+{
+  "id": "ambient.materials",
+  "author": "sonnet-18",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/materials.ts": "1f6f92a447becaa5afe3cc23ba1f243d2b2d0c0f2bed55b97155cbba271618ef",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "a9038285293524c88628e970189c5d9ac499b67391f06f43e485c87f9ae81e62",
+  "at": "2026-12-15T14:15:34.665Z",
+  "history": []
+}

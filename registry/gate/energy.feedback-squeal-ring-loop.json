@@ -1,0 +1,59 @@
+{
+  "id": "energy.feedback-squeal-ring-loop",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/energy/feedback-squeal-ring-loop.ts": "915d5c0ed4e83acc571b3b4c391e6aa0183eb090f5751d1b65ce99dcdff86e21",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/energy-feedback-squeal-ring-loop.ts": "2464f1620a5854765e04f0fccec5b1570bab850dd3811638e46b1d48e8b14b0f"
+  },
+  "core": "8787fafe",
+  "warned": [],
+  "numbers": {
+    "particles": 13,
+    "particlesAtMax": 36,
+    "ribbonVertices": 480,
+    "drawCalls": 5,
+    "reachMax": 2.011,
+    "layers": 8,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "charge",
+      "sparkle",
+      "pop"
+    ],
+    "parts": [
+      "acousticMotes",
+      "capsuleLight",
+      "feedbackArcs",
+      "grilleSparks",
+      "micCapsule",
+      "pickupRings"
+    ],
+    "variants": [
+      "stageHowl",
+      "subwooferHum",
+      "compactClip",
+      "synthSiren",
+      "mutedNotch"
+    ],
+    "variantReach": {
+      "stageHowl": 1.387,
+      "subwooferHum": 1.864,
+      "compactClip": 0.796,
+      "synthSiren": 1.775,
+      "mutedNotch": 1.137
+    },
+    "closest": {
+      "id": "heal.aura",
+      "similarity": 0.759
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAhIwgAAAAASWtoSgAAACRkv79mHwAAIGqqqmkjAAAATXl4TQAAAAAIJB8IAAAAAAAAAAAAAAAAAAAAAAAAAAAAJyAAAAAAAFeAgVkAAAAieMvMdCQAACR5s7B7JgAAAFx9elsAAAAAACMkAAAAAAAAAAAAAAAAAAAAAAAAAAAAADo+AAAAAABadnZYAAAAN3jIx3Q8AAA9abCwbDsAAABYbGxbAAAAAAA6OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsqLQsAAAAIT2xrTQgAAC1ny8tnKwAAK2e4tmUqAAAITnd6UgsAAAAILigIAAAAAAAAAAAAAAAAAAAAAAAAAAAAJB8AAAAAAFZ7fVYAAAAfd83OdyMAACR5tbV7IAAAAFmBf1kAAAAAACAjAAAAAAAAAAAAAAAAAAAAAAAAAAAAADs6AAAAAABZe3tYAAAANnXHx3Y0AAA3b6+scTcAAABZb25ZAAAAAAA3NQAAAAAAAAAAAAAAAAAAAAAAAAAAAAgyMgsAAAAIUmlmUAgAADNny8tnMAAAM2O2uGcxAAALUG1xVAgAAAAINDAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAENDAAAAAAAAPDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw0OAwAAAAMgLiwgAAAADitDQiwNAAANMD48MA4AAAMlNTQjAwAAAAAODQQAAAAAAAAAAAAAAAAAAAAAAAAAAAATDQAAAAAAJjQwJAAAAA8xHyAxEgAAETEiITEQAAAAKTc1JwAAAAAADhIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRoAAAAAACUxMCMAAAAVOS0nNRgAABgpLSspGQAAACMsLCMDAAAAABYXAwAAAAAAAAAAAAAAAAAAAAAAAAAABBIWBAAAAAQiMishAwAAFSgqJyoTAAAUKyksKhUAAAMmLzAmBgAAAAMWEgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAODQAAAAAAJTAwIQAAAA0yGxswDgAADjIhIzENAAADJTQ4JwAAAAADDQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRcAAAAAACEwLiIAAAAUMiklMRYAABcuKyotEwAAACItLCIAAAAAABQUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxQVBgAAAAQjLSsjBgAAFjEqKy8UAAAWJyouMhgAAAUjKy0lAwAAAAQWFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJAAAAAAAIPDwIAAAAAAg6OggAAAAAAAgIAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

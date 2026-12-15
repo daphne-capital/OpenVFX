@@ -1,0 +1,16 @@
+{
+  "id": "ui.bug-report-pin-board",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/bug-report-pin-board.ts": "ef975ba5071e01287e0ef786641d174ea5d21514dc786c65975d37e24fb78bd3",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ui-bug-report-pin-board.ts": "f3bf0d6694b407eb754f788af0d00a37fd9af180d6669447000b54ec8435ad11"
+  },
+  "sheet": "6c8c900d45d8909661def8c91e0b60aaa42b8daebd7a2507779c1a02f4bc05eb",
+  "at": "2026-12-15T14:11:39.380Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wind.propeller-wash-grass-bend",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/wind/propeller-wash-grass-bend.ts": "7454a9a4f10cb38ea26b9a75ec6776c3ce8009ca2e8851877fbdb627832d3f65",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/wind-propeller-wash-grass-bend.ts": "1facd7c21edf0d994fa80459ab2ac81aaa80b06032526f8f0b7199cd386cbb14"
+  },
+  "sheet": "61359a346e8ceef4339e04c1e37fabe425d6a2cc49b0ee23cf3b64a77c7cf878",
+  "at": "2026-12-15T21:56:04.675Z",
+  "history": []
+}

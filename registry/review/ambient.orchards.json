@@ -1,0 +1,14 @@
+{
+  "id": "ambient.orchards",
+  "author": "sonnet-217",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/orchards.ts": "6fb28a663d9b437e6eec239e2aafd24572bd19f7ac0e0d43f2e2e20f486b605f"
+  },
+  "sheet": "7ad570082f261aa63d0f973597bd6d43bdf07aabde10e82725dd7b4854afbd96",
+  "at": "2026-12-15T22:16:31.762Z",
+  "history": []
+}

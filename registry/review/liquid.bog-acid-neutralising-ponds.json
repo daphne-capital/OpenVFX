@@ -1,0 +1,15 @@
+{
+  "id": "liquid.bog-acid-neutralising-ponds",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/bog-acid-neutralising-ponds.ts": "49466723d39639500d6ab1d3fb0524c0cf84467bdae8bb2c7fc04d0a416e8ffd",
+    "shapes/liquid-bog-acid-neutralising-ponds.ts": "7356b7c7682439ff11204dd98e0f7ddb659c3cf1de74ad5bede9d778d2adb318"
+  },
+  "sheet": "a1cc2a1bb1ca9c68642b4ef846b65b8d3b6ffcd7e25b83492d199c57fc9b382a",
+  "at": "2026-12-15T13:46:47.999Z",
+  "history": []
+}

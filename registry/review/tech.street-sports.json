@@ -1,0 +1,15 @@
+{
+  "id": "tech.street-sports",
+  "author": "sonnet-100",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/street-sports.ts": "5df31a64aae51a909f29b1062d00d330ee4ff35977fa46d7577c6e508cdb3c90",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "90eeece4823602b1785b155a88fde875df208b6f40b53eaf9345170878dd07ae",
+  "at": "2026-12-15T16:41:06.052Z",
+  "history": []
+}

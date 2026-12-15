@@ -1,0 +1,16 @@
+{
+  "id": "ambient.paddock-awning-tents",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/paddock-awning-tents.ts": "3f59856d19cb406e2f1afe49328f37c5f49b3c21f8a0fbc361fda1b1a5eac2f7",
+    "shapes/ambient-paddock-awning-tents.ts": "e41b6d6e45a5bc2c98a41e169c3c73b1d170f9856014d6989e037e97627db566",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "bc7e8ba0cd5207cd5d452d0508a02e4140793f7ac7d7e2009524af65d92d4852",
+  "at": "2026-12-15T06:21:48.008Z",
+  "history": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "shield.sonic-barrier-air-dome",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/shield/sonic-barrier-air-dome.ts": "02d31f4950d534d414104b7d9936c2bf05feac0c5e937e2478d1602b4d73683c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shield-sonic-barrier-air-dome.ts": "fcfeaffb21e3e77fc8b51092c92cd67750655160a9a8aafa2c139d42e0913983"
+  },
+  "core": "8787fafe",
+  "warned": [],
+  "numbers": {
+    "particles": 28,
+    "particlesAtMax": 75,
+    "ribbonVertices": 0,
+    "drawCalls": 5,
+    "reachMax": 1.718,
+    "layers": 8,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "shield",
+      "sparkle",
+      "pop"
+    ],
+    "parts": [
+      "chimes",
+      "dome",
+      "dust",
+      "groundRim",
+      "light",
+      "ripples",
+      "string"
+    ],
+    "variants": [
+      "wardenGrey",
+      "cathedralBell",
+      "crystalHarmonic",
+      "stillCloak",
+      "stormBulwark"
+    ],
+    "variantReach": {
+      "wardenGrey": 1.21,
+      "cathedralBell": 1.549,
+      "crystalHarmonic": 1.21,
+      "stillCloak": 0.958,
+      "stormBulwark": 1.646
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.715
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAgHAAAAAAAVMnJVwAAAACsqqisAAAAGtPFytYbAAAsqbOzqi0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBcAAAAAAE29vlYAAAAAp6GkogAAABXOwsDSGAAAK62zsq0sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEaAAAAAABRwMVYAAAAALCrqKsAAAAc1MXD0xsAACypsrKpLgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnIQAAAAAAWM3MXQAAAACsp6WtAAAAHdbJzNogAAAtrri3ry4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx0AAAAAAFW8wVMAAAAAqKipqgAAABjRw8TRGAAALamys6osAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwoAAAAAABdycpTAAAAAKunqrIIAAAg1s7K2BsAAC6stLatLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYHgAAAAAAVr29UQAAAACmqailAAAAGs/Aw9EXAAAtq7KzqywAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICwAAAAAAAJGTAAAAAAAAfX0AAAAAAAA7PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIAAAAAAAQJSgQAAAAACUtLSAAAAAGKztENQYAAAgcHh8dCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKBAAAAAAADigmFwAAAAArJyghAAAABCg5NiwHAAAIHSAgHgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgQAAAAAAAgfLQ4AAAAALywpJgAAAA0vQTwtBAAABRkeHhkFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0IAAAAAAASMDIYAAAAACUrIycAAAAHNEFKNwoAAAoeICAeCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBwAAAAAAECIuDgAAAAAjJCoqAAAABSo0NiYGAAAHGh4eGgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAYAAAAAAA4kIxUAAAAAITEuJAUAAAY3REY4BgAACB0eHxoHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMFAAAAAAARHiAMAAAAACQoKR0AAAAEJTI0JAQAAAQZHh4aBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsgAAAAAAAAX18AAAAAAAtmZwgAAAAAAEpKAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

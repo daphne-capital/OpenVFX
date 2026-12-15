@@ -1,0 +1,15 @@
+{
+  "id": "water.courtyard-rain-training-puddles",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/courtyard-rain-training-puddles.ts": "b9f511e12255da125de9a74431c0a741ccf2b8d2388793a321fe3defe0c48574",
+    "shapes/water-courtyard-rain-training-puddles.ts": "e89778b58a029bbd46156c9cd5a1e37880cbbc3c26bb30ade19682ea8e97b593"
+  },
+  "sheet": "c7ff361ac679af6dc199d0d3706306a888b01b0a97afcf6321e0d1fef79a5876",
+  "at": "2026-12-15T20:33:19.779Z",
+  "history": []
+}

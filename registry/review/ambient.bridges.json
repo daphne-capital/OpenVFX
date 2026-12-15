@@ -1,0 +1,15 @@
+{
+  "id": "ambient.bridges",
+  "author": "sonnet-175",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/bridges.ts": "791a5c516c206c969081078297052f0dd6f40f65dcd22448130cb09ef48e087b",
+    "shapes/ambient-bridge.ts": "8e5f0e288e38e5846c35e7f1d1b7799fb9ee8da21723c109becbee0a968a4a0f"
+  },
+  "sheet": "d8e5c4b2b6abe88d4759a5b7ee93625c8e6c3911b24a39a6b7a17cc0caf7c3cf",
+  "at": "2026-12-15T22:14:47.620Z",
+  "history": []
+}

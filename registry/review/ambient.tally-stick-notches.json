@@ -1,0 +1,15 @@
+{
+  "id": "ambient.tally-stick-notches",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/tally-stick-notches.ts": "9a02954330282ae781e6eff38d467f09ab6854de8e6bae4deb137d8decbed903",
+    "shapes/ambient-tally-stick-notches.ts": "4f9e895314f6d04bc5993b24852ee145539af3636c77ef0dc06333f721453af7"
+  },
+  "sheet": "06a66ac9d68d48015f12b382a6beec50e0376babd647afc76e9e745bf7f887a8",
+  "at": "2026-12-15T18:00:56.161Z",
+  "history": []
+}

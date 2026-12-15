@@ -1,0 +1,17 @@
+{
+  "id": "impact.anvil-drop-comic-thud",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/anvil-drop-comic-thud.ts": "b2beefe4c44af7bae5fd6aa88e6bd6eea9a64c6daa4d6cee2e5290f32a9de428",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/impact-anvil-drop-comic-thud.ts": "4a1c470153ce65b150b401822d4229101aca028fb87a1e04486f41d1aeff7874",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "4b16cc12bd7c183f6661735acfdab01f1996228d5b173304943b93440a3bbdae",
+  "at": "2026-12-14T23:00:33.572Z",
+  "history": []
+}

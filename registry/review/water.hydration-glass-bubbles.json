@@ -1,0 +1,15 @@
+{
+  "id": "water.hydration-glass-bubbles",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/hydration-glass-bubbles.ts": "f06a1870a39ea13c995cd7ef69fcdd27b8b824e10f4ceb060b71fe417de72a6a",
+    "shapes/water-hydration-glass-bubbles.ts": "03a365a54a6971c84f9b56c1ec57d626a6128f93b80e640723609f92f53d1dac"
+  },
+  "sheet": "3b08b7d84ebd0f1faf7f83f71f1243856adaddcee6ced8d943ccd210402addd1",
+  "at": "2026-12-15T19:18:50.683Z",
+  "history": []
+}

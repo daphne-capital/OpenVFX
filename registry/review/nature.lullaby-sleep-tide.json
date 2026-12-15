@@ -1,0 +1,15 @@
+{
+  "id": "nature.lullaby-sleep-tide",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/lullaby-sleep-tide.ts": "64921aac21c145d68ca7fd6bfc5c4109a739d48dfc339d6a5c50ba39cdd727e0",
+    "shapes/nature-lullaby-sleep-tide.ts": "e36bacbe6344fd772c6d858b01dc0d043e009cd2d5e62c1b200fc2f8c613ad76"
+  },
+  "sheet": "e41e1f5aef7b2be9aa6deb933640eabc4400875c08cd66b1b8d14ac291540b2f",
+  "at": "2026-12-15T12:52:13.656Z",
+  "history": []
+}

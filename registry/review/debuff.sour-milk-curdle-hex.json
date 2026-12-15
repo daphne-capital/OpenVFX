@@ -1,0 +1,15 @@
+{
+  "id": "debuff.sour-milk-curdle-hex",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/debuff/sour-milk-curdle-hex.ts": "ca7a529e71ed6f1a401b1fdb37b7a5cf855383f802116bd0bf65783b85ad0b5c",
+    "shapes/debuff-sour-milk-curdle-hex.ts": "ee834102e730abf358a967e1b77d833af255d918f191c93551909a394c884889"
+  },
+  "sheet": "bffb6b42a14320fcf4b0b3fe9e444a7a7f6e84e5a3fc2584b9038379c736d201",
+  "at": "2026-12-15T13:09:08.391Z",
+  "history": []
+}

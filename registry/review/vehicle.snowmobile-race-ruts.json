@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.snowmobile-race-ruts",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/snowmobile-race-ruts.ts": "5b6b73914692f83c188de270e58af5fe734e2f9304f448b3f29be8a498e666c6",
+    "shapes/vehicle-snowmobile-race-ruts.ts": "c991bc297022ef83c1bdb8d044a66545d73a918464543b67b210ff1681855848"
+  },
+  "sheet": "4bcfe6efee5737d908b7349391a3a5787dff7c7b2cf2ee19123c2ef3e71e2a36",
+  "at": "2026-12-15T06:57:08.135Z",
+  "history": []
+}

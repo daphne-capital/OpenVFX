@@ -1,0 +1,15 @@
+{
+  "id": "cosmic.star-wipe-transition",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/cosmic/star-wipe-transition.ts": "9dd83314a631b8fe92b22d44147effcdeec6021e5e1a2188b65fe236be42a025",
+    "shapes/cosmic-star-wipe-transition.ts": "c78509d0ae80242b7b2d6d63dfcee1a5705edc774b6ee226391801789f941e90"
+  },
+  "sheet": "2479aefbfd42d8966bbd561566e073af8d095eed9c8281baed2e73e67256e4d6",
+  "at": "2026-12-15T04:06:28.832Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.elephants-bears",
+  "author": "sonnet-176",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/elephants-bears.ts": "5e1436ebd9aa3242d5ac1249da88ad3e564ce2d7a29e4987a7b3644a540556ae",
+    "shapes/ambient-elephants-bears.ts": "17819db513cb9ed0dfb63e0407322e0def64f0bff1461a04a2a8f7beffbc9fc4",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "72ed3c97b31253b4e34acff712d9f376e7bb4070cabfd93def5ee1d97cf3d7b0",
+  "at": "2026-12-15T21:52:39.739Z",
+  "history": []
+}

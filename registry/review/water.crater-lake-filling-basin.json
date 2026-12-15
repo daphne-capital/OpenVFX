@@ -1,0 +1,17 @@
+{
+  "id": "water.crater-lake-filling-basin",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/crater-lake-filling-basin.ts": "c9d6bc725ff13b32336b7337f04e45e96882cd57dc1ce9d24bfb5c1d5ba95cc6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/water-crater-lake-filling-basin.ts": "87172c21a4c2f2c14a62e6e4510797ce292e688b5a0100986a2f8b3181d8a76b"
+  },
+  "sheet": "ec1cc4390e8f672017554823d8378c3fcc5bb2125ca0d0a91d2e2e56a90d9fc4",
+  "at": "2026-12-15T14:03:32.735Z",
+  "history": []
+}

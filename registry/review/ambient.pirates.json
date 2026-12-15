@@ -1,0 +1,15 @@
+{
+  "id": "ambient.pirates",
+  "author": "sonnet-59",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/pirates.ts": "a3fe43f62641a9decb2bbf876546d3dfc0c09d508de33ca2998ebf893711f6c6",
+    "shapes/ambient-parchment.ts": "2b9c50398fb8cd5982906bc7dd178a460744db11b84574cb8a3fd3e223b1ab86"
+  },
+  "sheet": "d8c5f3d89705df08710fdcb15a3f1695592ff185dc142af7f19d0ada15d0f60f",
+  "at": "2026-12-15T21:53:34.328Z",
+  "history": []
+}

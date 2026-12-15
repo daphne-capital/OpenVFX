@@ -1,0 +1,15 @@
+{
+  "id": "trail.scene-painter-flats",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/scene-painter-flats.ts": "cbbbf3d0591fc361b502c37c149cc3c71a6a67668c7255bbea562ab852245ebf",
+    "shapes/trail-scene-painter-flats.ts": "f0c9d60d60de8ccf70e57bbf4f868c206265bb4589b4719d3706498393e2de67"
+  },
+  "sheet": "24630d10f3d33abcc4eabe6eba72fce54ea5789bb79dbd08a3357645a21c6a9d",
+  "at": "2026-12-15T18:28:47.991Z",
+  "history": []
+}

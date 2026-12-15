@@ -1,0 +1,17 @@
+{
+  "id": "ambient.crane-shot-descent",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/crane-shot-descent.ts": "ec12a573d25d1c807f16080e0281acda5f913c06e11421336ce48c74e1e2d014",
+    "shapes/ambient-crane-shot-descent.ts": "06ca4bc888f767f04cba776242ca3ac3a461155de231f9bb81543ec77f1abd32",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "59ebabdd6f6a0dea5380f52f216352132ddc4cd7d1034684bfc222d33902024a",
+  "at": "2026-12-15T04:00:50.583Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "smoke.fog-wall-raising",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/fog-wall-raising.ts": "2bfb13844d91d47904952dc7d61a9501d7b13dac911b1d620c75d9b48514049c",
+    "shapes/smoke-fog-wall-raising.ts": "738c87ecf65199b0c8865382d3352fa0a062a8e733744676bf9d6068c51f3704"
+  },
+  "sheet": "68639f26c7d17816de3ec52692ef851f310ed7a5abea60709541a2f102d6bd40",
+  "at": "2026-12-15T13:04:28.565Z",
+  "history": []
+}

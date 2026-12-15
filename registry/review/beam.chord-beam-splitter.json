@@ -1,0 +1,17 @@
+{
+  "id": "beam.chord-beam-splitter",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/beam/chord-beam-splitter.ts": "952c71b9900915962127fb35291205b2aa0e1d0eec7b177491bdb88a39bfa106",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/beam-chord-beam-splitter.ts": "b7e13509bf91f9edc0ca8ff7678888ddd06cbfe0eb3532d1840b7c73be53c26f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "cb4c2776b25f4427447c24debaff3bb07ea3df13f4c03145ade5d3a2f9f65668",
+  "at": "2026-12-15T12:39:41.858Z",
+  "history": []
+}

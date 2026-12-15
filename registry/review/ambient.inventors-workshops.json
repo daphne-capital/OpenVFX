@@ -1,0 +1,15 @@
+{
+  "id": "ambient.inventors-workshops",
+  "author": "sonnet-206",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/inventors-workshops.ts": "2261e5070849d676e9d2c40b3611a70e827cce1a779fb571f48163faf3dce365",
+    "shapes/ambient-workshop.ts": "482a8f862aae8b24d1a24f12d72827c7a78ea6528d1f0765bf6ceba2d9d4f4b3"
+  },
+  "sheet": "9b61140e8b76e10833f990f235336bd9fa711a111be03d6914b113cad5ae3890",
+  "at": "2026-12-15T20:49:08.883Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.monster-hunters",
+  "author": "sonnet-197",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/monster-hunters.ts": "f9655fbb1fa58119a7c47484603970870394984f1f9dbaafada8762b55b5c7df",
+    "shapes/ambient-prints.ts": "1298d52094420e5f246e2652a9793fca386423cea9ae64b41e1640fe0d755226",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "9a88cf434c640cce471915676f3446a44b92deabcc2b54e931c2963d82af33dc",
+  "at": "2026-12-15T22:16:22.104Z",
+  "history": []
+}

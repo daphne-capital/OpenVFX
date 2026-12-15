@@ -1,0 +1,15 @@
+{
+  "id": "ambient.life",
+  "author": "sonnet-06",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/life.ts": "0b1fa722cd01f54347a2e3eba2c81a8d843f7be58b638c6104e5711e01d459cb",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d49f1108d292f87db2c5273abbdafbcae6d4c047d2d4b16ce61dabf37e9a1b26",
+  "at": "2026-12-15T14:15:27.556Z",
+  "history": []
+}

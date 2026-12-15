@@ -1,0 +1,15 @@
+{
+  "id": "ambient.wing-tuft-streamers",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/wing-tuft-streamers.ts": "37d5e0366611fcf154e5b6600e4065b9a533e1a8e47e0c13d9f976669300e3d2",
+    "shapes/ambient-wing-tuft-streamers.ts": "74b965b7f0dbd3d4fdb196365bf14808cc3fbc0828029d2015b6191fe60d7e87"
+  },
+  "sheet": "0f867b6fa2db9711982b421f256821dd7af8e536e4b9d00f9c083b3c3de0f291",
+  "at": "2026-12-15T20:14:31.024Z",
+  "history": []
+}

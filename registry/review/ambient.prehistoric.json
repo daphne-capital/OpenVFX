@@ -1,0 +1,15 @@
+{
+  "id": "ambient.prehistoric",
+  "author": "sonnet-49",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/prehistoric.ts": "54d579ea3283925ea295861ede7659cd6fd9b474df223e86b2aca78432275741",
+    "shapes/ambient-prehistoric.ts": "c37fe1cf69bcc71cf9e1b866f30b32f589f58b22ff55c3bc6a5e0e6ae4b668d9"
+  },
+  "sheet": "1f1fcd3c3abb5560346271f123610acd5cbf826980df66c2de306aad73a21e32",
+  "at": "2026-12-15T14:42:07.732Z",
+  "history": []
+}

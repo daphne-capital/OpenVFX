@@ -1,0 +1,16 @@
+{
+  "id": "ambient.backdrop-paper-roll",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/backdrop-paper-roll.ts": "2c5c593f2471376d1fee4c19b046ae289d34f4f654bb151785f0164eb969b0df",
+    "shapes/ambient-backdrop-paper-roll.ts": "12e5d01aa6df29732c813c2d5fb908c67d2710de8787af198e438613bb2b734b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "a9603c1cc43ef0f965b5a80552c7d4e50dc53fa74f3f9f7b97513b12e9db3788",
+  "at": "2026-12-14T23:48:09.430Z",
+  "history": []
+}

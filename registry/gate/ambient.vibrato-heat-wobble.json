@@ -1,0 +1,61 @@
+{
+  "id": "ambient.vibrato-heat-wobble",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ambient/vibrato-heat-wobble.ts": "136daea7f8ee3b9001c6a27728797aef6a0f60349be11a4109eb6b9e6ad3ea00",
+    "shapes/ambient-vibrato-heat-wobble.ts": "0e898f581b89f65b59db8e7a8e283b288e35dd3ddc99ce2f24aa739f8e6b3690",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "core": "8787fafe",
+  "warned": [],
+  "numbers": {
+    "particles": 40,
+    "particlesAtMax": 119,
+    "ribbonVertices": 720,
+    "drawCalls": 5,
+    "reachMax": 3.714,
+    "layers": 9,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "heavy",
+      "whoosh",
+      "sparkle"
+    ],
+    "parts": [
+      "drumskin",
+      "dustEddies",
+      "heatBands",
+      "light",
+      "mirageArcs",
+      "shimmerMotes",
+      "shockRing"
+    ],
+    "variants": [
+      "sunbakedDrum",
+      "desertMirage",
+      "gongTremor",
+      "sonicHaze",
+      "reedWhisper"
+    ],
+    "variantReach": {
+      "sunbakedDrum": 2.786,
+      "desertMirage": 2.786,
+      "gongTremor": 3.515,
+      "sonicHaze": 2.786,
+      "reedWhisper": 1.925
+    },
+    "closest": {
+      "id": "lightning.strike",
+      "similarity": 0.485
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXYl4OAAAAAFTVz0wAAAAAQ7ezOgAAAAAALisAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtGMQAAAAAAYLGpWwAAABqPy86IEAAAEn7DwHcLAAAAOXFxNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeUVwoAAAAEoC/v3MOAAAptMvOsiUAACOoureqIAAAAE+gnUwAAAAAABgXAAAAAAAAAAAAAAAAAAAAAAAAAAAAK4p7JgAAABqqmaGlAAAAQqt/e6s4AABAtGBcrzoAAABzsrF8AAAAAAAXCwAAAAAAAAAAAAAAAAAAAAAAAAAAADOMkjMAAAAYlTs7jykAAHlPFwBiYwAAWnAADnhOAAAIiouDgg4AAAAAJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgOTwhAAAAIzYACDsOAAA4CwgAEDQAADgSAAAnKwAADj0nNDwAAAAAACsdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABU+Ow4AAAAANmlpMwAAAAAuYFwpAAAAAAAlIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACzcgAwAAAABCaGUzAAAAE1p3dVQNAAANSnt3TAgAAAAhP0YfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgtSh8AAAAJTXx6QQcAABNzeXt0EgAAEW16emgPAAADJWNeKQAAAAAACgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAqT0sjAAAADl9bZGIFAAAiZEZJZBQAACNoOjdwJQAAAztjbjYAAAAAAAsIAAAAAAAAAAAAAAAAAAAAAAAAAAAAGlVQLAAAAAhGKC1JDwAAMTonIjsrAAAaPRkcOx4AAARHRENCBAAAAAMNHgMAAAAAAAAAAAAAAAAAAAMAAAAAABYtJhcAAAATJgMEKgQAACgKBgAMIAAAIBIABxogAAAGKyAkKgMAAAADFxEDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

@@ -1,0 +1,15 @@
+{
+  "id": "weather.dawn-first-tracks-piste",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/dawn-first-tracks-piste.ts": "0fdac3d12d5fb0efce9a38f4541008156a17e336efc1e5834eb139f9bc4118ee",
+    "shapes/weather-dawn-first-tracks-piste.ts": "90c7b0b95a1432e70bde36a610fd0e74fe9f386b8934c671686b35195ac31465"
+  },
+  "sheet": "c255b91b13803cb77c33cef9a6ac54a747d8fd042945c379c0c32aafdfc2f28c",
+  "at": "2026-12-15T07:28:15.428Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.weird-west",
+  "author": "sonnet-172",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/weird-west.ts": "3b024ef5ff22087901737f6d54cae276e74a886990a153478508bfb66e178647",
+    "shapes/ambient-dust-holster.ts": "adedf9ef82504ba505ae1e7686246a4902a5cb6db8a71827b28bcbeabc38c623",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "4b537d601a5051b549fd58cbed56a5ff9cc59d9005358776d7830d764b0d9975",
+  "at": "2026-12-15T18:35:52.472Z",
+  "history": []
+}

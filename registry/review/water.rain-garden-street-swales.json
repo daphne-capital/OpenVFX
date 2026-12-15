@@ -1,0 +1,15 @@
+{
+  "id": "water.rain-garden-street-swales",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rain-garden-street-swales.ts": "50809c6d08bca96c194f7c442c4555fad65dccbe5cafed98650165f8089732ec",
+    "shapes/water-rain-garden-street-swales.ts": "f4d039889f26081e8448a52b94e60401c0f9f22b2a3c1db98937c482d645db83"
+  },
+  "sheet": "bcfdf3e254bcf9ae5ca3b731c99e40337245d3f44d4befef3273a27c60b4663c",
+  "at": "2026-12-15T13:52:14.034Z",
+  "history": []
+}

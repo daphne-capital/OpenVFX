@@ -1,0 +1,17 @@
+{
+  "id": "ui.boarding-pass-stub-tear",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/boarding-pass-stub-tear.ts": "964a5314926258d210a7e7af9bd8c6a5b7eaac4e11f0281e236fb09a0595a47a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/ui-boarding-pass-stub-tear.ts": "cdad9b02edf85af53783a6cabd77c089a3842e0894beb29d6077b8a008522525"
+  },
+  "sheet": "81b0e193ec265e9790a84b44b07c725473a23a4edde0bfcffb39da3edba639c0",
+  "at": "2026-12-15T05:53:07.689Z",
+  "history": []
+}

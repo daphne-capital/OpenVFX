@@ -1,0 +1,15 @@
+{
+  "id": "ice.frost-seal-stamping",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/frost-seal-stamping.ts": "20a1b3ef5fdd1e956150edcdbcda4b27b4123c304ce57274ae80786e66aecb48",
+    "shapes/ice-frost-seal-stamping.ts": "dc2852d6ff90cf225da013ed3dab63147fa851288a04c17df144dd07c341c446"
+  },
+  "sheet": "d5fce96d9e0a9a5502f1caeee9f5c95fcaa90ac5d230121ee109cf8e96aa0ca6",
+  "at": "2026-12-15T13:08:08.297Z",
+  "history": []
+}

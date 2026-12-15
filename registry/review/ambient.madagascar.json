@@ -1,0 +1,16 @@
+{
+  "id": "ambient.madagascar",
+  "author": "sonnet-163",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/madagascar.ts": "1b1b6cc73e0ef899d50a61d56402654b3aa7a42dcf10a413a5ecca9fdd326ea8",
+    "shapes/ambient-baobab.ts": "a6743f2fd236ea62ef0bedd4c720f11b6b52434c76943bf0cbac1c2edb7d238d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "136598c17d4b333d851a200da2c7bdc4d886c99609409650c4cfc5b46bd077f9",
+  "at": "2026-12-15T20:07:19.393Z",
+  "history": []
+}

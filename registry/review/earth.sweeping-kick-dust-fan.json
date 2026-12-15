@@ -1,0 +1,15 @@
+{
+  "id": "earth.sweeping-kick-dust-fan",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/sweeping-kick-dust-fan.ts": "b153589660256089324a964c2345addc90e894622e9fae0ec2795e6c1f6596e4",
+    "shapes/earth-sweeping-kick-dust-fan.ts": "48a1e82fcbd969ea3dc372759948528e98ba31407dea648615866dc70fbebd67"
+  },
+  "sheet": "8e23fa0be8aab9ba68311eb78e771b7472dc38342b68dd90c4cc2d7afc5b91fc",
+  "at": "2026-12-15T21:05:23.226Z",
+  "history": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "weather.sky-islands",
+  "author": "sonnet-44",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/sky-islands.ts": "c18c47c3aa2c1aa8075f13dccbc52fd01aa8f500de0390adae0fc0ce46e6fcca",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/weather-sheet.ts": "d7eb671209e7cccb8d0847a92261b4f60275829c1104599566618c74cd4bc51a"
+  },
+  "sheet": "60dc7d3563eeb69727fd74f8681256e9d6d7a42bd46f0cb7b691d227b6d2d0bf",
+  "at": "2026-12-15T22:20:05.371Z",
+  "history": []
+}

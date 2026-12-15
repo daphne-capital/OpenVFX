@@ -1,0 +1,15 @@
+{
+  "id": "screen.whip-pan-smear",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/whip-pan-smear.ts": "dbf8c71c7a809e4690e40c9c4bb2bb0bb183594a56c55e49e3ccd282df8189ee",
+    "shapes/screen-whip-pan-smear.ts": "1cf8a30ea1e85da20f047d53ddeedae9e9f320220420fc374cdb54fbb17a85bd"
+  },
+  "sheet": "30f11ab1834084058710a767ece7e221b699684bfd4110905ff9bd7e842de7a1",
+  "at": "2026-12-15T03:50:09.872Z",
+  "history": []
+}

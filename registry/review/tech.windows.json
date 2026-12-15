@@ -1,0 +1,17 @@
+{
+  "id": "tech.windows",
+  "author": "sonnet-15",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/windows.ts": "084732c4da401399306f1a84dc102ab81e29719cce92a72fd2a6eeb2bdd9ed18",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-windows.ts": "c487368e08078b46e7fa0c90d1119bdcb524f9f924cde95cc87b98c6ab51c987"
+  },
+  "sheet": "dfdee473fa6bc3bdce8648b443d539d217ea02fc3f82ffd271cf017fad3758bc",
+  "at": "2026-12-15T15:03:18.536Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "light.green-screen-spill-edge",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/green-screen-spill-edge.ts": "aee6d19f6432f2d2f326a59234edf4328195e06e6e211cdcc6ee07658f97aa74",
+    "shapes/light-green-screen-spill-edge.ts": "b00d1fcef1fcca1e8a22e0371aad0b8f38ee2e5c1504decb8a9547660ead4d5a"
+  },
+  "sheet": "628ec416451a08703830eb60322a5b659ea11cc47b371761c8d23d04b07e3910",
+  "at": "2026-12-15T03:46:58.705Z",
+  "history": []
+}

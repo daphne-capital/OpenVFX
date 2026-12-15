@@ -1,0 +1,16 @@
+{
+  "id": "tech.potentiometer-ring-sweep",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/potentiometer-ring-sweep.ts": "988ce0738620ce6c6125c0144539e010a92bc31081f96b438c9ddfd46b893451",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/tech-potentiometer-ring-sweep.ts": "9043f699cdceade4859c184128a298a304a769d2f9ff03abfcb18032e8d67fde"
+  },
+  "sheet": "b0fb8e79a457e3b4510e78c56180ad274a6fe55c9d448cfa18c7ce7b61f9754e",
+  "at": "2026-12-15T04:33:54.154Z",
+  "history": []
+}

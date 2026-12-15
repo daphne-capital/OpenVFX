@@ -1,0 +1,15 @@
+{
+  "id": "ambient.tassel-fringe-sway",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/tassel-fringe-sway.ts": "2dc905bc14c223d4db30c357e89d8240cc0bc77ae7bd50d682422b14f4e52b9e",
+    "shapes/ambient-tassel-fringe-sway.ts": "686af5707ca74026fc2fda1c6ad33c67f9f984da8d6f9b95876a0a7535528668"
+  },
+  "sheet": "85f4f50dd1777104c970600fda09e2f7733909c37fa234dbfff371d29e3fa6d1",
+  "at": "2026-12-15T16:02:12.534Z",
+  "history": []
+}

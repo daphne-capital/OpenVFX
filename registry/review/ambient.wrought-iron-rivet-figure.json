@@ -1,0 +1,16 @@
+{
+  "id": "ambient.wrought-iron-rivet-figure",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/wrought-iron-rivet-figure.ts": "e25bdb4d65d080d2207c652a9a036ae82ad7bfb79bc6fc7da27261d0b8077083",
+    "shapes/ambient-wrought-iron-rivet-figure.ts": "581486a6e166cc91b9cbf3ab6b8c079b51bef8ed5ae52a552bab1ddd624dc731",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "4ec61dbb8203d6b40c2c210a70d5957bb6a1e867ce63d695ec541f40f3bca99b",
+  "at": "2026-12-15T12:43:21.672Z",
+  "history": []
+}

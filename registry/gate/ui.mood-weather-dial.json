@@ -1,0 +1,60 @@
+{
+  "id": "ui.mood-weather-dial",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ui/mood-weather-dial.ts": "588aea4c02db173dc01058be3fa88f29c8a5ee6aa55047a720ce36ed88679e27",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/ui-mood-weather-dial.ts": "a6cbf083256f9f6013287df244204d02d677373b4f358ffa825c9fb834c9f3f8"
+  },
+  "core": "109f58a6",
+  "warned": [],
+  "numbers": {
+    "particles": 8,
+    "particlesAtMax": 14,
+    "ribbonVertices": 240,
+    "drawCalls": 5,
+    "reachMax": 2.946,
+    "layers": 13,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "light",
+      "sprites"
+    ],
+    "sounds": [
+      "coin",
+      "sparkle",
+      "pop"
+    ],
+    "parts": [
+      "card",
+      "clickRing",
+      "dial",
+      "dragArc",
+      "pointer",
+      "sparks"
+    ],
+    "variants": [
+      "barometer",
+      "pastel",
+      "stormy",
+      "mini",
+      "minimal"
+    ],
+    "variantReach": {
+      "barometer": 2.034,
+      "pastel": 1.936,
+      "stormy": 1.935,
+      "mini": 1.212,
+      "minimal": 1.936
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.79
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAeqinpJ5wAACo3N7a05cAAKbh2dbdmAAAodfP7O2UAACaztjdzogAAG2TlZKHYgAAAAAAAAAAAAAAAAAAAAAAAHqop6SecAAAqNze2dGXAACm4dnU2pgAAKHXz+zrlAAAms7Y3c+IAABtk5WSh2IAAAAAAAAAAAAAAAAAAAAAAAB6qKeknnAAAKjc3tnRlwAApuPW2NmYAACh6uzR2ZQAAJrQ29rNiAAAbZOVkodiAAAAAAAAAAAAAAAAAAAAAAAAeqmopZ5wAACo3Ovm0ZgAAKbh4t3ZmQAAotfT09mUAACaz9jazYgAAG2TlpOIYgAAAAAAAAAAAAAAAAAAAAAAAHqrq6ihcAAAqt3e2dKaAACq4drV250AAKbXz+ztmQAAndDY3dKPAABtlpqXi2IAAAAAAAAAAAAAAAAAAAAAAAB6qrSxoHAAAKrq4dzhmQAAs+bX2NynAACx7+3S3KMAAJ3i39zdiwAAbZWloopiAAAAAAAAAAAAAAAAAAAAAAAAeqinpJ5wAACo3eji0ZcAAKbj4trZmAAAodjP19mUAACaztjazYgAAG2TlZKHYgAAAAAAAAAAAAAAAAAAAAAAAAAIJCQIAAAACHKXkmoIAAAkluDcjCQAACSQ1NeGJAAACGiKhV4IAAAACCQkCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABERAAAAAAA6KB0AAAAAAB5SUgAAAAAAAB0RAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANxAMAAAAAAAERyoAAAAAAAAWKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwwRCwAAAAsGCAcGCwAADAAEBQAMAAAMAAUFAAwAAAsGAAAGCwAAAAsMDAsAAAAAAAAAAAAAAAAAAAAAAAAAABQbGxUAAAAUFgAAFhUAABsABwYEGwAAGwAECwwbAAAVFgAGKh0AAAAVGxsVAAAAAAAAAAAAAAAAAAAAAAAAAAAULS4VAAAAFD4pKj8VAAAtKxESKS4AADE0HwsoLgAAF0Y1KD4VAAAAFS4uFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgYUoAAAAAABVkRwAAAAAAEQtBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUFAQAAAAEeYaEcAQAABSGbGWBFAAAFINrd4MUAAAEbYGDYwQAAAAEFBQEAAAAAAAAAAAAAA=="
+}

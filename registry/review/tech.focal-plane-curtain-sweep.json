@@ -1,0 +1,17 @@
+{
+  "id": "tech.focal-plane-curtain-sweep",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/focal-plane-curtain-sweep.ts": "4b56d70d094928f6088295006ae621917bc8ad1253a96cfb3310d0174acc3636",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/tech-focal-plane-curtain-sweep.ts": "6fffd5ab3ad2ad9470848f6a7b80de3729106019cb49cb344db56cb48043669b"
+  },
+  "sheet": "e62e46f78d20091205c6418bc238610afdd22e241b69c26915a3268c5e549f52",
+  "at": "2026-12-14T23:49:50.780Z",
+  "history": []
+}

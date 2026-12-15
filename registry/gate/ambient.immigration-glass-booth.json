@@ -1,0 +1,58 @@
+{
+  "id": "ambient.immigration-glass-booth",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ambient/immigration-glass-booth.ts": "bfc09d3167d7eb33e7d065a450c57a6522ee6f967651c26332826e2ea1eae799",
+    "shapes/ambient-immigration-glass-booth.ts": "ed49d6e27b21bd401feaea9931afd43998da36d56806e979985995e4ceadba47",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "core": "b8d2d7d3",
+  "warned": [],
+  "numbers": {
+    "particles": 20,
+    "particlesAtMax": 56,
+    "ribbonVertices": 144,
+    "drawCalls": 5,
+    "reachMax": 2.477,
+    "layers": 13,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "pop",
+      "portal",
+      "whoosh"
+    ],
+    "parts": [
+      "bevelGlints",
+      "deskLamp",
+      "dustMotes",
+      "glareSweep",
+      "glassPane",
+      "lampGhost",
+      "light"
+    ],
+    "variants": [
+      "nightShift",
+      "coldFluorescent",
+      "customsJade",
+      "closingDusk"
+    ],
+    "variantReach": {
+      "nightShift": 1.71,
+      "coldFluorescent": 1.799,
+      "customsJade": 2.106,
+      "closingDusk": 1.282
+    },
+    "closest": {
+      "id": "portal.swirl",
+      "similarity": 0.696
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAAIHi8AAAA6cXt+eQgAADyMt6OAIwAAI4GXm4I8AAAIeYF7cToAAAAvHggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUzAAAAOWp9gHQAAABAiLiriR4AAB6ClZeEQAAAAHWCeGo5AAAAMyUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXKAAAADZxe398CAAAN4+/p4MfAAAfhJ2cgDcAAAh6gnxwNgAAACgXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEh8AAAA0cnp+fAsAADOMvpKBIAAAIIWdlIQzAAALfIF6cjQAAAAfEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACExAAAAOWx9fnUAAAA+iLWmgh4AAB6BkpeFPgAAAHWBeG05AAAAMSEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgMAAAADhtfX92AAAAPYu+sYIeAAAegpechT0AAAB2gnttOAAAADAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEh4AAAA0cnt+fAsAADONxJWCIAAAIIafloAzAAALfIJ7cjQAAAAeEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAERYYUkAAAAAcZuGYQAAAABhgIFpAAAAAElhVkQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRFAAAABUYGRQaCAAAFRUTFhMTAAATExIZGBUAAAgaFRwYFQAAABQRBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwQAAAADBAgGBAAAAAQFExgKAAAAAAgPEwoEAAAABwgGBAMAAAAEAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYIAAAACBEJBw8EAAAHHSQkDAQAAAQNHBkFBwAABAwKDhAIAAAACAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBgAAAAYIBwgIBAAABREYEQgEAAAEEhsUGQUAAAQIDQkKBgAAAAYEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgcAAAAHDRIGCgAAAAcKGCYRBAAABAgRGxsHAAAACggJEAcAAAAHBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYHAAAABw4RBwkAAAAHDx4tCwMAAAMGCh0bBwAAAAkJGBEHAAAABwYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBQAAAAYIBgcIBAAABhMaEwoEAAAEDxgPBgYAAAQIDAgIBgAAAAUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMC4uMQAAAAA3Kx8xAAAAADEkIzAAAAAAMS8xMAAAAAAAAAAAAAAAAAAAAAAAAA=="
+}

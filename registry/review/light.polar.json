@@ -1,0 +1,14 @@
+{
+  "id": "light.polar",
+  "author": "sonnet-69",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/polar.ts": "58c76cc4ceb44356db995100ec3b01f567a93df56e744603a89aa0d4e4df2acf"
+  },
+  "sheet": "1ea573e7f8d50382f890af64d8ded27ee8b05c8c0e0c5fc7966146e9ce0300b4",
+  "at": "2026-12-15T15:36:16.460Z",
+  "history": []
+}

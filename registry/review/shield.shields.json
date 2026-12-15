@@ -1,0 +1,16 @@
+{
+  "id": "shield.shields",
+  "author": "sonnet-56",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shield/shields.ts": "f42ed6daca3b38be10d7b7ed716ce62f395db9e0eec7cb23af599acf84d83472",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shield-hexfield.ts": "e9c87d74ee4608f8fd9fd59e0fab3fa03826fa779895c7c6b252310366f333d0"
+  },
+  "sheet": "20edf15e94e5112002d053314332d7bfa220b1217269bf00c4b48e6bbab45e8e",
+  "at": "2026-12-15T22:19:09.546Z",
+  "history": []
+}

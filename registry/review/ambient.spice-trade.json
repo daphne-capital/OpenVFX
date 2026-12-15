@@ -1,0 +1,17 @@
+{
+  "id": "ambient.spice-trade",
+  "author": "sonnet-237",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/spice-trade.ts": "ae52aa4cf8c8bbf01e2e45bc852b20f49d492dd95a79e3e0c97b5733f486b724",
+    "shapes/ambient-spice-trade.ts": "437915c6782bab5cf4b9e0a12d0ed7c5d10c2f6e4645e5861a4272174fe60704",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "a60b78419b9020012c726949a54cf8c5b6edfca1e3500fe7c009228c369d1571",
+  "at": "2026-12-15T21:16:02.400Z",
+  "history": []
+}

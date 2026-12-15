@@ -1,0 +1,16 @@
+{
+  "id": "ambient.observatories",
+  "author": "sonnet-104",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/observatories.ts": "55a50ac4f43d954ceac19eb6366e9ffadf552a6acbf337673e8e0e6e76ded900",
+    "shapes/ambient-dome.ts": "8fb7976bf665e2bb7b0817859ff4b73e478bae90d191d7722e3386e760082716",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "747fea9046543cf3ed2eef6713205a81575dc9f945c9ab9b98630541bcc74712",
+  "at": "2026-12-15T22:16:31.954Z",
+  "history": []
+}

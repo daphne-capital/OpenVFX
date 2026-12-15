@@ -1,0 +1,15 @@
+{
+  "id": "trail.contrail-sunset-fade",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/contrail-sunset-fade.ts": "ff6257571f404cbe47b23d7f5906bd21f0d0a19b1e4d63df55be07ffb6ba310f",
+    "shapes/trail-contrail-sunset-fade.ts": "a8906a52bc7cd99b035f9e280218f395100f9adb2114a05f4da00d53959b63b2"
+  },
+  "sheet": "1f6689e3b1ba7a24458f76df5a4ac69244c5e749a36d5092cf5f8d006cd5e553",
+  "at": "2026-12-15T20:26:40.218Z",
+  "history": []
+}

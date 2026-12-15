@@ -1,0 +1,15 @@
+{
+  "id": "ambient.french-traditions",
+  "author": "sonnet-174",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/french-traditions.ts": "22d092dcb770c182691a2dadf02be2b2461597a9db0df3e5a647ccb4be661b76",
+    "shapes/ambient-scored-loaf.ts": "ee513a087b14042e761547d0a9b4bad6c00928854b1be6c8bf6ef4d37f68729a"
+  },
+  "sheet": "9d473495c29ac25f5f932d2177aff20ed10577848e65a6fbd4e4b0ffb69c51d7",
+  "at": "2026-12-15T19:54:06.966Z",
+  "history": []
+}

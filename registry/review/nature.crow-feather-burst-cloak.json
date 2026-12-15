@@ -1,0 +1,15 @@
+{
+  "id": "nature.crow-feather-burst-cloak",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/crow-feather-burst-cloak.ts": "841c25699058cfd5d218caf8d85b274da305687e4d51bb141a1eb9c755db0f9c",
+    "shapes/nature-crow-feather-burst-cloak.ts": "d69002fa9d580c17174ac00a1a49cc1c30afc55978ca899fd2e59dab37776659"
+  },
+  "sheet": "94d798304935edcfabd2f2dca00f789fd9564f575d6bf84b1851b917dcc0627d",
+  "at": "2026-12-15T07:59:54.314Z",
+  "history": []
+}

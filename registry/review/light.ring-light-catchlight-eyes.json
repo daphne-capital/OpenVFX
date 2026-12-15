@@ -1,0 +1,16 @@
+{
+  "id": "light.ring-light-catchlight-eyes",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/ring-light-catchlight-eyes.ts": "6758e3cb041e774415e787e55e43cb62b744aeabe78c4d8e3e475c24e79cfbd2",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-ring-light-catchlight-eyes.ts": "6f45596238891c4336fb1a27cac7f11f821ac5733b0034b6fe24dd73aa216883"
+  },
+  "sheet": "0c2711caabad01a9ca71232f03d801969f7311af4ae050c73bcf603113e6231d",
+  "at": "2026-12-14T23:45:43.927Z",
+  "history": []
+}

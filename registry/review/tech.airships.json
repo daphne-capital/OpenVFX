@@ -1,0 +1,16 @@
+{
+  "id": "tech.airships",
+  "author": "sonnet-183",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/airships.ts": "0ccde924de2dcab7ee27d5bb4ff8cb0855cbc22c97ae663489ba2ad6329fd63f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "75deda2fc3df793c0527d31da32b56bc10ef42960d439e8ae710733e870e5fe5",
+  "at": "2026-12-15T22:19:13.498Z",
+  "history": []
+}

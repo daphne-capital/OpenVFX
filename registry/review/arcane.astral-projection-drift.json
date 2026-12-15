@@ -1,0 +1,17 @@
+{
+  "id": "arcane.astral-projection-drift",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/astral-projection-drift.ts": "7914cf381456b22390a972c691340cf9394265981dd3736473d551a46bb07ded",
+    "shapes/arcane-astral-projection-drift.ts": "ef8bef390f607c119f0713b938fea3be5ad487b653f214495b8c6acf0b0d4e2a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "f622f5d83154801324a58758c1ffd1389e2eddcc9404a3fe136269d4b46606e1",
+  "at": "2026-12-14T22:58:57.687Z",
+  "history": []
+}

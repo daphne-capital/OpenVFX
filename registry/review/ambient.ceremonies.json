@@ -1,0 +1,14 @@
+{
+  "id": "ambient.ceremonies",
+  "author": "sonnet-63",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ceremonies.ts": "225598e6c1626f91665d9d741de3fbebab7fb523f789334e7849458562c38f62"
+  },
+  "sheet": "f6ef5c04770a641556ef6000a97106f27823f7e01e8ab435e95900ee66fa42ee",
+  "at": "2026-12-15T15:35:55.512Z",
+  "history": []
+}

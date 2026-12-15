@@ -1,0 +1,16 @@
+{
+  "id": "ambient.decals",
+  "author": "sonnet-130",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/decals.ts": "fc45df285ddc6aa5be5a96fb644229d47d9c3ef6090c74f0e9b2c1950b88c7c9",
+    "shapes/ambient-brand.ts": "1c6891b1208c915aa2d9b1fc7692b80cb8f4c4cc183922c5d792222c290d63b7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "69fe1d5c73cd4228f4772cd52db844c5b88e4be52574ba0bc9615fd904732154",
+  "at": "2026-12-15T22:15:06.971Z",
+  "history": []
+}

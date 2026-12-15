@@ -1,0 +1,14 @@
+{
+  "id": "impact.weapon-impacts",
+  "author": "sonnet-32",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/weapon-impacts.ts": "721af47f27ebcae9e88e7fada429803abf8a869c9933a1e3bff6709c2b87628b"
+  },
+  "sheet": "3114b80c95b7ab7556d47762aea80903c622d0cb8a5ebec4b2346ee76afaeda5",
+  "at": "2026-12-15T14:24:43.695Z",
+  "history": []
+}

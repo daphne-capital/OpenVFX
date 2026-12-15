@@ -1,0 +1,15 @@
+{
+  "id": "screen.handheld-wobble-shake",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/handheld-wobble-shake.ts": "13822aa7d8f0f58c6d067fff9f23e5bcb614151cec91946cac7c30a225fe73a8",
+    "shapes/screen-handheld-wobble-shake.ts": "66bca347cd2ac83ff99a94bfff256fe0207db1798c84ee64a0e9c9822ad58837"
+  },
+  "sheet": "c0cbdf4a268e27d2212340f9edf99ed049da265e4ae2e5e38619d28eca32de79",
+  "at": "2026-12-14T23:48:22.440Z",
+  "history": []
+}

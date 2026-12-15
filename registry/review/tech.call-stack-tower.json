@@ -1,0 +1,15 @@
+{
+  "id": "tech.call-stack-tower",
+  "author": "neon",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/call-stack-tower.ts": "39685df3e4ee005fe4f5cd33e6b12023293376d4d5f587e532708931d94d1c83",
+    "shapes/tech-call-stack-tower.ts": "508c1a48f77c5e2962f8c794b1c56517c56a929f5d3106352aece94c89c8de74"
+  },
+  "sheet": "fc34d05bff79cab3fc16c36531ebca47a96f456fb74ef45c4024fed4db88195b",
+  "at": "2026-12-15T14:43:22.721Z",
+  "history": []
+}
