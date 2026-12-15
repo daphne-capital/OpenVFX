@@ -1,5 +1,5 @@
 import { defineEffect, ease, fade, keys, ramp } from '../../core/index.ts';
-import type { Fx, Role } from '../../core/index.ts';
+import type { Fx, Particle, Role } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
 
@@ -29,15 +29,21 @@ function make(fx: Fx<Params>, calm: boolean): void {
     ? { size: keys([0, 1], [0.3, 0]) }
     : { size: keys([0, 1], [0.4, 0]), alpha: keys([0, 1], [0.4, 0]) };
 
-  // Main puff colour shifts with `darkness` through theme roles so recolours reach every puff.
+  // Shade the applied colours as soot accumulates, including when a part has its own palette.
+  const soot = (p: Particle): void => {
+    const shade = 1 - dark * (0.2 + 0.55 * ease.in(p.u));
+    p.rgb[0] *= shade;
+    p.rgb[1] *= shade;
+    p.rgb[2] *= shade;
+  };
   const puffColor: readonly Role[] = dark < 0.25
     ? ['core', 'primary', 'primary', 'secondary']
     : dark < 0.72
-      ? ['primary', 'primary', 'secondary', 'secondary', 'dark']
-      : ['primary', 'secondary', 'dark', 'dark'];
+      ? ['primary', 'primary', 'secondary', 'secondary']
+      : ['primary', 'secondary', 'secondary'];
   const revColor: readonly Role[] = dark < 0.3
     ? ['primary', 'secondary', 'secondary']
-    : ['secondary', 'secondary', 'dark'];
+    : ['secondary', 'secondary', 'primary'];
   const wispColor: readonly Role[] = ['accent', 'accent', 'secondary'];
 
   // Subtle tailpipe heat glow on soft themes, pulsing twice per second with the engine beat.
@@ -109,7 +115,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, 6.28],
     spin: calm ? [-0.25, 0.25] : [-1.2, 1.2],
     wobble: { amp: calm ? 0.03 : 0.07, freq: 2.2 },
-    color: puffColor,
+    color: puffColor, each: soot,
     alpha: flat ? 1 : 0.86 + 0.12 * dark,
     alphaOver: puffAlphaOver,
     glow: flat ? 0 : 0.42 * (1 - 0.5 * dark),
@@ -137,7 +143,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, 6.28],
       spin: calm ? [-0.2, 0.2] : [-0.9, 0.9],
       wobble: { amp: calm ? 0.025 : 0.06, freq: 1.7 },
-      color: revColor,
+      color: revColor, each: soot,
       alpha: flat ? 1 : 0.9 + 0.1 * dark,
       alphaOver: revAlphaOver,
       glow: flat ? 0 : 0.28 * (1 - 0.55 * dark),
@@ -211,7 +217,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       ? keys([0, 0.45], [0.3, 0.95], [0.75, 0.55], [1, 0])
       : keys([0, 0.4], [0.35, 1.05], [1, 1.15]),
     rot: [0, 6.28],
-    color: puffColor,
+    color: puffColor, each: soot,
     alpha: flat ? 1 : 0.75,
     alphaOver: flat ? 1 : fade(0.08, 0.55),
     glow: flat ? 0 : 0.25,

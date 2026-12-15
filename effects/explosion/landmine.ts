@@ -34,10 +34,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const puffScale = 1 / Math.sqrt(chunk);
 
-  // ---- 1. Dark scorch disc on the ground (`scorch`): snaps open at detonation, holds through the rain, erodes cleanly.
+  // Dark scorch disc on the ground (`scorch`): snaps open at detonation, holds through the rain, erodes cleanly.
   fx.shape(scorchDisc, {
     name: 'scorch', space: 'ground', dur: 1.08,
-    size: scorchSize * 1.18 * k, color: 'dark', color2: 'secondary', color3: 'primary', glow: 0.04,
+    size: scorchSize * 1.18 * k, color: fx.recoloured('scorch') ? 'accent' : 'dark', color2: 'secondary', color3: 'primary', glow: 0.04,
     alpha: soft ? keys([0, 0.95], [0.74, 0.9], [1, 0]) : 1,
     p: {
       radius: keys([0, 0.25], [0.06, 0.78], [0.78, 0.78], [1, 0.72]),
@@ -46,52 +46,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
-  // ---- 2. Short flash at floor level (`flash`): brief, low and earthy — very little fire.
-  if (flash > 0.01) {
-    const f = Math.min(2, flash);
-    if (!calm) {
-      fx.shape(burst, {
-        name: 'flash', dur: 0.11, pos: [0, 0.16 * k],
-        size: [ramp(0.55 * W * f, 1.15 * W * f, ease.outExpo), ramp(0.28 * W * f, 0.58 * W * f, ease.outExpo)],
-        rot: fx.rand.range(-0.2, 0.2), color: 'primary', color2: 'core', glow: soft ? 0.92 : 0.15,
-        alpha: soft ? fall(0.25, ease.out) : 1,
-        p: {
-          radius: flat ? keys([0, 0.3], [0.25, 0.86], [0.85, 0.05], [1, 0]) : 0.85,
-          spikes: 7, sharp: 1.8, inner: 0.26, jitter: 0.4,
-        },
-      });
-    }
-    if (soft) {
-      fx.shape(glow, {
-        name: 'flash', dur: 0.14, pos: [0, 0.14 * k],
-        size: [ramp(0.75 * W * f, 1.45 * W * f, ease.outCubic), ramp(0.36 * W * f, 0.72 * W * f, ease.outCubic)],
-        color: 'primary', color2: 'core', glow: 0.85,
-        alpha: keys([0, calm ? 0.45 : 0.85], [0.35, calm ? 0.32 : 0.5], [1, 0]), p: { radius: 0.9, power: 1.8 },
-      });
-    }
-    // Tight low shock ring along the ground where the charge broke the crust.
-    if (flat) {
-      fx.shape(solidRing, {
-        name: 'flash', space: 'ground', at: 0.01, dur: 0.2, size: scorchSize * 1.42 * k,
-        color: 'secondary', color2: 'primary', glow: 0,
-        p: { radius: ramp(0.25, 0.86, ease.outCubic), width: ramp(0.13 * Math.min(1.4, f), 0) },
-      });
-    } else {
-      fx.shape(ring, {
-        name: 'flash', space: 'ground', at: 0.01, dur: 0.22, size: scorchSize * 1.48 * k,
-        color: 'secondary', color2: 'primary', glow: 0.42, alpha: fall(0.25, ease.out),
-        p: { radius: ramp(0.22, 0.84, ease.outCubic), width: ramp(0.13 * Math.min(1.4, f), 0.03, ease.out), bloom: 0.35 },
-      });
-    }
-  }
+  // Draw the floor flash last, but sample its rotation before the debris seed, even at zero.
+  const flashAngle = fx.rand.range(-0.2, 0.2);
 
-  // ---- 3. Tall vertical column of dirt and dark smoke (`column`), thrown straight up in 0.2 s, narrower than high.
+  // Tall vertical column of dirt and dark smoke (`column`), thrown straight up in 0.2 s, narrower than high.
   // Procedural vertical earthen fountain core that rockets up in 0.18 s and breaks up cleanly.
   fx.shape(dirtColumn, {
     name: 'column', at: 0.01, dur: 0.94,
     pos: [0, H * 0.48],
     size: [W * 1.05, H * 0.56],
-    color: 'secondary', color2: 'dark', color3: 'primary', glow: 0.05,
+    color: 'secondary', color2: fx.recoloured('column') ? 'accent' : 'dark', color3: 'primary', glow: 0.05,
     alpha: soft ? keys([0, 0.95], [0.6, 0.8], [1, 0]) : 1,
     p: {
       rise: keys([0, 0.18], [0.18, 1], [1, 1]),
@@ -110,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.28 * W * puffScale, 0.54 * W * puffScale],
     sizeOver: keys([0, 0.42], [0.22, 1.05], [0.7, 1.18], [1, 0.12]),
     rot: [0, TAU], spin: calm ? 0 : [-1.2, 1.2],
-    color: ['secondary', 'secondary', 'dark', 'dark'],
+    color: fx.recoloured('column') ? ['secondary', 'accent', 'primary'] : ['secondary', 'secondary', 'dark', 'dark'],
     alpha: soft ? 0.92 : 1, alphaOver: fade(0.06, 0.44), glow: 0.08,
   });
 
@@ -122,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.065 * clodSize, 0.115 * clodSize], aspect: [1.1, 1.8],
     rot: [0, TAU], spin: calm ? 0 : [-8, 8],
     sizeOver: fall(0.58), alphaOver: fall(0.55),
-    color: ['primary', 'secondary', 'secondary', 'dark'], glow: 0.04,
+    color: ['primary', 'secondary', 'secondary', fx.recoloured('column') ? 'accent' : 'dark'], glow: 0.04,
   });
 
   // ---- 4 & 5. Arcing clods & stones (`debris`) that rain back down for ~1 s, each kicking a tiny puff (`dust`) where it lands.
@@ -144,7 +108,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const estFlight = (2 * vy) / gravBase;
         const targetX = side * throwSpread * k * frac;
         const vx = targetX / Math.max(0.3, estFlight);
-        const floorY = s.rng.range(-0.2, 0.12) * scorchSize;
+        const ground = s.rng.range(-0.2, 0.12) * scorchSize;
+        const floorY = io.floor?.y ?? ground;
         s.clods.push({
           x: s.rng.range(-W * 0.3, W * 0.3),
           y: s.rng.range(0.08, 0.32),
@@ -191,7 +156,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           c.y = c.floorY;
           c.landed = true;
           c.landAge = 0;
-          c.vx *= 0.25;
+          c.vx *= 1 - (io.floor?.friction ?? 0.75);
           c.vy = 0;
           // Kick a distinct little cluster of dust puffs right where this clod struck the ground.
           const puffCount = pixel ? 2 : 3;
@@ -221,7 +186,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       if (p.age >= p.life) {
         s.puffs.splice(i, 1);
       } else {
-        p.vx += io.wind * 0.4 * dt;
+        p.vx += io.wind * dt;
         p.vx *= Math.max(0, 1 - 3.2 * dt);
         p.vy *= Math.max(0, 1 - 2.6 * dt);
         p.x += p.vx * dt;
@@ -262,7 +227,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         if (sz > 0.015 && fadeOut > 0.04) {
           pen.mark({
             x: p.x, y: p.y, size: sz, rot: p.r * TAU, sprite: 'puff',
-            color: p.dark ? 'dark' : 'secondary',
+            color: p.dark ? (fx.recoloured('dust') ? 'accent' : 'dark') : 'secondary',
             alpha: soft ? 0.82 * fadeOut : 1, glow: 0.04, rand: p.r,
           });
         }
@@ -270,7 +235,47 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
-  // ---- 6. Brief floor-level light (`light`) ----
+  // Brief floor-level light (`light`) ----
+  // Short flash at floor level (`flash`): brief, low and earthy — very little fire.
+  if (flash > 0) {
+    // A low setting still has a narrow, legible circle on a coarse grid.
+    const f = flash < 1 ? (pixel ? 0.55 : 0.32) + (pixel ? 0.45 : 0.68) * flash : flash;
+    if (!calm) {
+      fx.shape(burst, {
+        name: 'flash', dur: 0.11, pos: [0, 0.16 * k],
+        size: [ramp(0.55 * W * f, 1.15 * W * f, ease.outExpo), ramp(0.28 * W * f, 0.58 * W * f, ease.outExpo)],
+        rot: flashAngle, color: 'primary', color2: 'core', glow: soft ? 0.92 : 0.15,
+        alpha: soft ? fall(0.25, ease.out) : 1,
+        p: {
+          radius: flat ? keys([0, 0.3], [0.25, 0.86], [0.85, 0.05], [1, 0]) : 0.85,
+          spikes: 7, sharp: 1.8, inner: 0.26, jitter: 0.4,
+        },
+      });
+    }
+    if (soft) {
+      fx.shape(glow, {
+        name: 'flash', dur: 0.14, pos: [0, 0.14 * k],
+        size: [ramp(0.75 * W * f, 1.45 * W * f, ease.outCubic), ramp(0.36 * W * f, 0.72 * W * f, ease.outCubic)],
+        color: 'primary', color2: 'core', glow: 0.85,
+        alpha: keys([0, calm ? 0.45 : 0.85], [0.35, calm ? 0.32 : 0.5], [1, 0]), p: { radius: 0.9, power: 1.8 },
+      });
+    }
+    // Tight low shock ring along the ground where the charge broke the crust.
+    if (flat) {
+      fx.shape(solidRing, {
+        name: 'flash', space: 'ground', at: 0.01, dur: 0.2, size: scorchSize * 1.42 * k,
+        color: 'secondary', color2: 'primary', glow: 0,
+        p: { radius: ramp(0.25, 0.86, ease.outCubic), width: ramp((pixel ? 0.34 : 0.12) + 0.06 * Math.min(1.4, f), 0) },
+      });
+    } else {
+      fx.shape(ring, {
+        name: 'flash', space: 'ground', at: 0.01, dur: 0.22, size: scorchSize * 1.48 * k,
+        color: 'secondary', color2: 'primary', glow: 0.42, alpha: fall(0.25, ease.out),
+        p: { radius: ramp(0.22, 0.84, ease.outCubic), width: ramp(0.13 * Math.min(1.4, f), 0.03, ease.out), bloom: 0.35 },
+      });
+    }
+  }
+
   fx.light({
     name: 'light', dur: 0.22, pos: [0, 0.2], color: 'primary', radius: 4 * k,
     intensity: keys([0, calm ? 0.8 : 1.7], [0.22, calm ? 0.55 : 1.1], [1, 0]),

@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { gateBulge, gateFrame, gateSurface } from '../../shapes/ring-gate.ts';
 
 type Params = 'radius' | 'ripple' | 'waves' | 'tilt' | 'rimWidth' | 'bulge' | 'glints' | 'glintSpeed' | 'droplets';
@@ -33,30 +33,27 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const n = fx.intensity;
   const waves = Math.round(fx.p.waves);
   const flow = calm ? 0 : 2;
-  const glintTurns = calm ? 0 : 1;
+  const glintTurns = calm || fx.p.glints === 0 ? 0 : Math.round(fx.p.glintSpeed);
+  const rimLight = fx.recoloured('frame') ? 'accent' : 'core';
+  const crest = fx.recoloured('surface') ? 'accent' : 'core';
+  const frameClose = soft
+    ? { alpha: keys([0, 1], [0.4, 0.86], [0.82, 0]) }
+    : { p: { width: keys([0, 1], [0.48, 1], [0.78, 0]) }, size: keys([0, 1], [0.76, 1], [0.8, 0]) };
+  const sheetClose = { size: drainSize, p: { ripple: ramp(1, 1.5) } };
 
-  // ---- 1. Opening (0..0.6 s): upright ring appears, liquid sheet fills rim-inward, bulges out along +x, settles back.
-  fx.shape(gateFrame, {
-    name: 'frame', loop: false, dur: OPEN,
-    size: (u) => quad * (0.74 + 0.26 * ease.outCubic(clamp01(u / 0.26))),
-    color: 'primary', color2: 'core', color3: 'secondary',
-    alpha: soft ? fade(0.12, 0) : 1,
-    glow: soft ? 0.85 : 0.08,
-    p: { radius: DISC, tilt, width: (u) => rimW * (0.8 + 0.2 * ease.outCubic(clamp01(u / 0.24))), glint: 0 },
-  });
-
-  // Opening liquid surface: fills from the rim inward (hole 1 -> 0 over 0.08..0.40 s), then settles into standing ripples at 0.6 s.
+  // The upright frame and filling sheet each keep one running clock. A part can
+  // change speed or use its own picture without a gap between opening and holding.
   fx.shape(gateSurface, {
-    name: 'surface', loop: false, at: 0.08, dur: OPEN - 0.08, size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary',
-    alpha: soft ? fade(0.14, 0) : 1,
-    glow: soft ? 0.55 : 0.08,
-    p: {
-      radius: DISC - rimW * 0.38, tilt,
-      hole: (u) => 1 - ease.outCubic(clamp01(u / 0.54)),
-      ripple: (u) => fx.p.ripple * (1 + 0.4 * Math.sin(clamp01((u - 0.35) / 0.65) * Math.PI)),
-      waves, flow: calm ? 0 : 1,
-    },
+    name: 'surface', at: 0.08, size: quad,
+    color: 'primary', color2: crest, color3: 'secondary', glow: soft ? 0.55 : 0.08,
+    p: { radius: DISC - rimW * 0.38, tilt, fillTime: OPEN - 0.08, ripple: fx.p.ripple, waves, flow },
+    close: sheetClose,
+  });
+  fx.shape(gateFrame, {
+    name: 'frame', size: quad,
+    color: 'primary', color2: rimLight, color3: 'secondary', glow: soft ? 0.85 : 0.08,
+    p: { radius: DISC, tilt, width: rimW, glint: glintTurns, openTime: OPEN * 0.26 },
+    close: frameClose,
   });
 
   // Opening liquid bulge along +x: erupts out as the sheet seals at the centre and settles completely back by 0.56 s.
@@ -84,8 +81,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // Opening liquid droplets: tossed forward along +x by the surging bulge and arcing down under real gravity.
-  const dropCount = Math.round(fx.p.droplets * Math.sqrt(n));
-  if (dropCount > 0 && bulgeAmt > 0) {
+  const dropCount = fx.p.droplets * Math.sqrt(n);
+  if (dropCount > 0) {
     fx.sprites({
       name: 'droplets', loop: false, at: 0.25, sprite: 'mote', count: calm ? Math.max(2, Math.round(dropCount * 0.4)) : dropCount,
       emit: 0.12, life: [0.24, 0.42],
@@ -98,57 +95,41 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- 2. Standing loop (at OPEN = 0.6 s): gently rippling liquid surface, upright ring frame, orbiting rim glints.
-  fx.shape(gateSurface, {
-    name: 'surface', at: OPEN, size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary',
-    alpha: 1, glow: soft ? 0.55 : 0.08,
-    p: { radius: DISC - rimW * 0.38, tilt, hole: 0, ripple: fx.p.ripple, waves, flow },
-    close: {
-      size: drainSize,
-      p: { ripple: ramp(1, 1.5) },
-    },
-  });
+  // Each short, crossed glint follows the actual rim. The two tapered arms grow and shrink
+  // at the same point so a light can travel at any speed and still wrap without a jump.
+  if (fx.p.glints > 0) {
+    const count = Math.max(1, Math.round(fx.p.glints * Math.sqrt(n) * (calm ? 0.5 : 1)));
+    const omega = fx.p.glintSpeed * (calm ? 0.22 : 1.45);
+    for (let i = 0; i < count; i += 1) {
+      const start = (i + fx.rand.next()) / count;
+      const phase = fx.rand.angle();
+      const length = fx.rand.range(0.09, 0.17) * Math.sqrt(R / 1.25);
+      const life = fx.rand.range(0.62, 0.94);
+      const pulse = (u: number): number => Math.sin(Math.PI * clamp01(u / life)) ** 0.65;
+      for (const arm of [0, 1]) {
+        fx.ribbon({
+          name: 'glints', at: OPEN * 0.35 + start, dur: 1, segments: 2,
+          path: (s, u) => {
+            const angle = phase + omega * u;
+            const axis = angle + arm * Math.PI * 0.5;
+            const reach = (2 * s - 1) * pulse(u) * length * (arm ? 1.12 : 0.76);
+            return [Math.cos(angle) * R * tilt + reach * Math.cos(axis), Math.sin(angle) * R + reach * Math.sin(axis)];
+          },
+          width: (u) => length * (soft ? 0.8 : 0.62) * pulse(u),
+          color: ['primary', 'core', 'accent'], glow: soft ? 0.95 : 0.12,
+          alpha: pulse, close: { alpha: keys([0, 1], [0.38, 0]) },
+        });
+      }
+    }
 
-  fx.shape(gateFrame, {
-    name: 'frame', at: OPEN, size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary',
-    alpha: 1, glow: soft ? 0.85 : 0.08,
-    p: { radius: DISC, tilt, width: rimW, glint: glintTurns },
-    close: soft
-      ? { alpha: keys([0, 1], [0.4, 0.86], [0.82, 0]) }
-      : { p: { width: keys([0, 1], [0.48, 1], [0.78, 0]) }, size: keys([0, 1], [0.76, 1], [0.8, 0]) },
-  });
-
-  // Small bright glints running smoothly around the upright elliptical rim. Max life 1 s divides PERIOD = 2 s cleanly.
-  const glintRate = fx.p.glints * n;
-  if (glintRate > 0) {
-    const omega = (calm ? 0.15 : fx.p.glintSpeed) * 1.45;
+    // A closing pinch where the last of the liquid drains away.
     fx.sprites({
-      name: 'glints', at: OPEN * 0.35, sprite: 'flare', rate: glintRate, life: [0.55, 1],
-      from: { shape: 'point' }, speed: 0,
-      size: soft ? [0.1, 0.17] : pixel ? [0.065, 0.1] : [0.08, 0.125],
-      sizeOver: keys([0, 0.2], [0.22, 1], [0.78, 0.9], [1, 0]),
-      alphaOver: fade(0.16, 0.32),
-      color: ['core', 'primary', 'accent'], glow: soft ? 0.95 : 0.12,
-      close: { size: keys([0, 1], [0.38, 0]) },
-      each: (p: Particle) => {
-        const ang = p.r[0] * TAU + omega * p.age;
-        const radialJit = 0.96 + 0.08 * p.r[1];
-        p.x = Math.cos(ang) * R * tilt * radialJit;
-        p.y = Math.sin(ang) * R * radialJit;
-        p.rot = soft ? ang + Math.PI * 0.5 : 0;
-      },
+      name: 'glints', when: 'stop', at: RELEASE * 0.52, sprite: 'flare', count: Math.max(1, Math.round(count * 0.4)),
+      emit: 0.05, life: [0.16, 0.24], from: { shape: 'disc', r: R * 0.12 },
+      speed: [0.2, 0.7], drag: 3, size: [0.075, 0.13], sizeOver: fall(0.25),
+      alphaOver: fade(0.08, 0.4), color: ['core', 'primary'], glow: soft ? 0.92 : 0.1,
     });
   }
-
-  // ---- 3. Closing pinch on stop(): a brief shimmer at the centre right as the liquid sheet finishes draining shut.
-  fx.sprites({
-    name: 'glints', when: 'stop', at: RELEASE * 0.52, sprite: 'flare', count: Math.max(3, Math.round(5 * Math.sqrt(n))),
-    emit: 0.05, life: [0.16, 0.24], from: { shape: 'disc', r: R * 0.12 },
-    speed: [0.2, 0.7], drag: 3, size: [0.075, 0.13], sizeOver: fall(0.25),
-    alphaOver: fade(0.08, 0.4), color: ['core', 'primary'], glow: soft ? 0.92 : 0.1,
-  });
 
   // ---- 4. Soft light from the gate surface for lit hosts.
   fx.light({
@@ -194,7 +175,7 @@ export default defineEffect({
     bulge: { default: 1, min: 0, max: 1.8, about: 'How far the liquid sheet bulges outward along +x during the 0.6 s opening before settling back; 0 opens flat.' },
     glints: { default: 12, min: 0, max: 32, about: 'Small bright glints running around the rim per second; 0 leaves a plain rim.' },
     glintSpeed: { default: 1, min: -2.5, max: 2.5, about: 'Speed and direction of the glints travelling around the rim; negative reverses direction, 0 holds them in place.' },
-    droplets: { default: 10, min: 0, max: 28, about: 'Shimmering droplets tossed forward when the opening liquid sheet bulges and settles.' },
+    droplets: { default: 10, min: 0, max: 28, about: 'Shimmering droplets tossed forward when the opening liquid sheet bulges and settles. Use 0 for none.' },
   },
   variants: {
     water: {

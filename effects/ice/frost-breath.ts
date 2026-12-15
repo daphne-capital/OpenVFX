@@ -1,4 +1,4 @@
-import { clamp01, defineEffect, ease, fade, keys, ramp, TAU } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, hash01, keys, TAU } from '../../core/index.ts';
 import type { Fx, Role, SimIo } from '../../core/index.ts';
 import { frostCone, frostRime } from '../../shapes/frost-breath.ts';
 
@@ -6,7 +6,7 @@ type Params = 'range' | 'coneWidth' | 'sink' | 'billow' | 'mist' | 'flakes' | 'g
 
 // Two seconds: a whole number of frames at both 15 fps (toon) and 12 fps (pixel), so stepped themes loop cleanly.
 const PERIOD = 2;
-// Seconds for the breath to unfurl out to full range on start before handing off to the standing cone.
+// Seconds for the breath to unfurl out to full range on start.
 const OPEN = 0.28;
 // Release after stop(): mist rolls onward a little, sinks gently and settles while floor frost lingers then melts.
 const RELEASE = 0.75;
@@ -49,13 +49,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const frostScale = fx.p.frost;
   const flat = fx.look.solid > 0;
   const solid = flat ? 1 : 0;
-  const k = Math.sqrt(fx.intensity);
 
   // Quad sizing for the billowing frost cone: generous margins so widening, sinking billows never clip the border.
   const coneHalfX = range / SPAN;
   const coneHalfY = (1.1 + 0.52 * width + 0.32 * sink) * (0.68 + 0.11 * range);
   const coneSpread = clamp01(0.38 + 0.18 * width);
-  const coneSink = clamp01(0.16 + 0.12 * sink);
+  // Local down flips when the caster turns left and vanishes when aiming vertically.
+  const coneSink = (): number => (0.16 + 0.12 * sink) * Math.cos(aimOf(fx.target))
+    * Math.max(-1.25, Math.min(1.25, fx.look.gravity));
   // Shift quad right so uv.x = -0.78 lands right at the caster's origin (0, 0).
   const coneCenterDist = 0.78 * coneHalfX;
   const conePos = (): readonly [number, number] => {
@@ -73,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const frostPos = (): readonly [number, number] => {
     const a = aimOf(fx.target);
     const d = range * 0.58;
-    return [Math.cos(a) * d + Math.sin(a) * frostDrop, Math.sin(a) * d - Math.cos(a) * frostDrop];
+    return [Math.cos(a) * d, Math.sin(a) * d - frostDrop];
   };
 
   // On stop(), p_open drops from 1 to 0 while spread shrinks smoothly to 0.06, so the rolling mist detaches from the
@@ -90,261 +91,128 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: keys([0, 1], [0.8, 1], [0.92, 0]),
     p: { grow: keys([0, 1], [0.38, 1], [0.82, 0]) },
   };
-  const spriteAlpha = flat ? 1 : fade(0.14, 0.38);
-  const spriteClose = { size: keys([0, 1], [0.35, 0]) };
   const flatGlow = (g: number): number => (flat ? 0 : g);
 
   // ---- 1. Floor frost patches: form beneath the sinking cone as the cold mist hits the floor, linger on stop.
   if (frostScale > 0) {
     const frostOpenAt = 0.14;
-    const frostOpenDur = 0.34;
     fx.shape(frostRime, {
-      name: 'frost', loop: false, at: frostOpenAt, dur: frostOpenDur, pos: frostPos, rot: coneRot,
+      name: 'frost', at: frostOpenAt, pos: frostPos, rot: coneRot,
       size: [frostHalfX, frostHalfY], color: 'secondary', color2: 'accent', color3: 'core', glow: flatGlow(0.48),
-      p: { grow: ramp(0.08, 1, ease.outCubic), shimmer: calm ? 0.4 : 1, solid },
-      close: closeFrost,
-    });
-    fx.shape(frostRime, {
-      name: 'frost', at: frostOpenAt + frostOpenDur, pos: frostPos, rot: coneRot,
-      size: [frostHalfX, frostHalfY], color: 'secondary', color2: 'accent', color3: 'core', glow: flatGlow(0.48),
-      p: { grow: 1, shimmer: calm ? 0.4 : 1, solid },
+      p: { grow: 1, opening: 0.34, shimmer: calm ? 0.4 : 1, solid },
       close: closeFrost,
     });
   }
 
   // ---- 2. Billowing freezing vapour cone: unfurls smoothly from origin and billows forward while sinking.
   fx.shape(frostCone, {
-    name: 'cone', loop: false, dur: OPEN, pos: conePos, rot: coneRot, size: [coneHalfX, coneHalfY],
+    name: 'cone', pos: conePos, rot: coneRot, size: [coneHalfX, coneHalfY],
     color: 'primary', color2: 'secondary', color3: 'core', glow: flatGlow(0.72),
-    p: { reach: ramp(0.16, 1, ease.outCubic), open: 1, spread: coneSpread, sink: coneSink, billow, flow: flowSpeed, solid },
-    close: closeCone,
-  });
-  fx.shape(frostCone, {
-    name: 'cone', at: OPEN, pos: conePos, rot: coneRot, size: [coneHalfX, coneHalfY],
-    color: 'primary', color2: 'secondary', color3: 'core', glow: flatGlow(0.72),
-    p: { reach: 1, open: 1, spread: coneSpread, sink: coneSink, billow, flow: flowSpeed, solid },
+    p: { opening: OPEN, open: 1, spread: coneSpread, sink: coneSink, billow, flow: flowSpeed, solid },
     close: closeCone,
   });
 
-  // ---- 3. Heavy sinking cold mist puffs (fx.sim): follow live aim across the FULL cone, billow and sink under
-  // real gravity, slide along io.floor when present, and roll onward gently on stop.
-  const mistRate = fx.p.mist;
-  if (mistRate > 0) {
-    fx.sim<StreamState>({
-      name: 'mist',
-      init: () => ({ grains: [], acc: 0 }),
-      step(state, dt, _t, rng, io: SimIo) {
-        const a = aimOf(io.target);
-        const ca = Math.cos(a);
-        const sa = Math.sin(a);
-        const spreadAng = 0.28 * width;
-        const speedBase = range * 1.15;
-        const grav = 1.25 * sink * io.gravity;
-        const drag = Math.exp(-0.78 * dt);
+  // Emit all three streams along the current aim. Once released, each grain keeps its own
+  // velocity so turning the caster leaves a wake, and stopping never creates a new spray.
+  const stream = (name: 'mist' | 'flakes' | 'glitter'): void => {
+    const rate = fx.p[name];
+    if (rate <= 0) return;
+    const mist = name === 'mist';
+    const glitter = name === 'glitter';
+    const spread = (mist ? 0.28 : glitter ? 0.25 : 0.34) * width;
+    const drag = mist ? 0.78 : glitter ? 0.85 : 0.7;
+    const swirl = mist ? 0 : calm ? 0.3 : 1.7;
+    const sprite = mist ? 'puff' : glitter ? 'mote' : 'flare';
+    const glow = flatGlow(mist ? 0.35 : glitter ? 1 : 0.95);
+    const opacity = fade(mist ? 0.14 : 0.12, mist ? 0.45 : 0.35);
 
-        if (!io.stopped) {
-          state.acc += mistRate * io.intensity * io.density * dt;
-          while (state.acc >= 1) {
-            state.acc -= 1;
-            const ang = a + (rng.next() - 0.5) * spreadAng * 2;
-            const spd = speedBase * rng.range(0.72, 1.2);
-            const life = rng.range(0.75, 1.15);
-            const size = rng.range(0.17, 0.32) * (0.72 + 0.28 * billow) * (flat ? 0.62 : 1);
-            state.grains.push({
-              x: ca * rng.range(0.08, 0.35),
-              y: sa * rng.range(0.08, 0.35) + rng.range(-0.08, 0.08),
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 0.1 * sink,
-              age: 0,
-              life,
-              size,
-              rot: rng.angle(),
-              spin: calm ? 0 : rng.range(-1.2, 1.2),
-              phase: rng.angle(),
-              role: rng.next() < 0.62 ? 'secondary' : 'primary',
-              rand: rng.next(),
-            });
-          }
-        }
-        let write = 0;
-        for (let i = 0; i < state.grains.length; i += 1) {
-          const g = state.grains[i];
-          if (g) {
-            g.age += dt;
-            if (g.age < g.life) {
-              g.vx = (g.vx + io.wind * dt) * drag;
-              g.vy = (g.vy - grav * dt) * drag;
-              g.x += g.vx * dt;
-              g.y += g.vy * dt;
-              g.rot += g.spin * dt;
-              if (io.floor && g.y < io.floor.y) {
-                g.y = io.floor.y;
-                g.vy = Math.abs(g.vy) * io.floor.bounce * 0.25;
-                g.vx *= io.floor.friction;
-              }
-              state.grains[write] = g;
-              write += 1;
-            }
-          }
-        }
-        state.grains.length = write;
-      },
-      draw(state, pen, _t, io: SimIo) {
-        // On flat themes, simLayer fades alpha over release: shrink sim marks cleanly out before env drops below 0.85
-        // while the when:'stop' settling mist sprites roll onward solidly with zero ghost or checker.
-        const stopScale = !io.stopped ? 1 : flat ? clamp01(1 - io.sinceStop / 0.085) : clamp01(1 - io.sinceStop / (RELEASE * 0.85));
-        if (stopScale <= 0.01) return;
-        for (let i = 0; i < state.grains.length; i += 1) {
-          const g = state.grains[i];
-          if (g) {
-            const u = g.age / g.life;
-            const growCurve = flat
-              ? (u < 0.16 ? 0.35 + 0.65 * (u / 0.16) : u < 0.72 ? 1 + 0.35 * ((u - 0.16) / 0.56) : 1.35 * (1 - (u - 0.72) / 0.28))
-              : (0.45 + 0.95 * ease.out(u));
-            const sz = g.size * growCurve * stopScale;
-            if (sz > 0.004) {
-              const alpha = flat ? 1 : 0.72 * fade(0.14, 0.45)(u);
-              pen.mark({
-                x: g.x, y: g.y, size: sz, sprite: 'puff', color: g.role,
-                alpha, rot: g.rot, glow: flatGlow(0.35), rand: g.rand,
-              });
-            }
-          }
-        }
-      },
-    });
-    // Settling roll-on mist on stop(): glides forward and sinks softly, shrinking cleanly to 0 in all themes.
-    fx.sprites({
-      name: 'mist', when: 'stop', sprite: 'puff', count: Math.max(5, mistRate * 0.5) * k, emit: 0.08,
-      life: [0.36, 0.58], from: { shape: 'line', from: [range * 0.25, -0.06 * sink], to: [range * 0.88, -0.34 * sink] },
-      dir: -0.18, spread: 0.42, speed: [range * 0.24, range * 0.5], drag: 2.2, gravity: 0.95 * sink,
-      size: [0.16 * (flat ? 0.62 : 1), 0.29 * (flat ? 0.62 : 1)],
-      sizeOver: flat ? keys([0, 0.75], [0.25, 1.05], [0.72, 0.85], [1, 0]) : keys([0, 0.65], [0.3, 1.1], [1, 0.4]),
-      alphaOver: flat ? 1 : fade(0.08, 0.5), color: ['primary', 'secondary'], glow: flatGlow(0.35),
-    });
-  }
-
-  // ---- 4. Swirling snowflakes (fx.sim): follow live aim across the whole cone, flutter, sink under gravity and settle.
-  const flakeRate = fx.p.flakes;
-  if (flakeRate > 0) {
     fx.sim<StreamState>({
-      name: 'flakes',
+      name,
       init: () => ({ grains: [], acc: 0 }),
       step(state, dt, t, rng, io: SimIo) {
-        const a = aimOf(io.target);
-        const ca = Math.cos(a);
-        const sa = Math.sin(a);
-        const spreadAng = 0.34 * width;
-        const speedBase = range * 1.25;
-        const grav = 1.05 * sink * io.gravity;
-        const drag = Math.exp(-0.7 * dt);
-        const swirl = calm ? 0.3 : 1.7;
-
+        const grav = (mist ? 1.25 : 1.05) * sink * io.gravity;
+        const damp = Math.exp(-(io.stopped ? 2.8 : drag) * dt);
         if (!io.stopped) {
-          state.acc += flakeRate * io.intensity * io.density * dt;
+          const a = aimOf(io.target);
+          state.acc += rate * io.intensity * io.density * dt;
           while (state.acc >= 1) {
             state.acc -= 1;
-            const ang = a + (rng.next() - 0.5) * spreadAng * 2;
-            const spd = speedBase * rng.range(0.7, 1.22);
-            const life = rng.range(0.75, 1.18);
-            const size = rng.range(0.145, 0.235) * (flat ? 0.68 : 1);
+            const ang = a + rng.range(-spread, spread);
+            const spd = range * (mist ? rng.range(0.83, 1.38) : rng.range(0.88, 1.52));
+            const life = glitter ? rng.range(0.6, 1) : rng.range(0.75, 1.15);
+            const size = mist ? rng.range(0.17, 0.32) * (0.72 + 0.28 * billow) * (flat ? 0.62 : 1)
+              : glitter ? rng.range(0.078, 0.13) * (flat ? 0.72 : 1) : rng.range(0.145, 0.235) * (flat ? 0.68 : 1);
+            const start = rng.range(0.08, 0.35);
+            const across = rng.range(-0.08, 0.08);
             state.grains.push({
-              x: ca * rng.range(0.08, 0.35),
-              y: sa * rng.range(0.08, 0.35) + rng.range(-0.08, 0.08),
+              x: Math.cos(a) * start - Math.sin(a) * across,
+              y: Math.sin(a) * start + Math.cos(a) * across,
               vx: Math.cos(ang) * spd,
               vy: Math.sin(ang) * spd,
-              age: 0,
-              life,
-              size,
+              age: 0, life, size,
               rot: rng.angle(),
-              spin: calm ? rng.range(-1, 1) : rng.range(-4.5, 4.5),
+              spin: calm ? rng.range(-1, 1) : mist ? rng.range(-1.2, 1.2) : rng.range(-4.5, 4.5),
               phase: rng.angle(),
-              role: 'accent',
+              role: mist ? (rng.next() < 0.62 ? 'secondary' : 'primary') : 'accent',
               rand: rng.next(),
             });
           }
         }
+
         let write = 0;
-        for (let i = 0; i < state.grains.length; i += 1) {
-          const g = state.grains[i];
-          if (g) {
-            g.age += dt;
-            if (g.age < g.life) {
-              const flutter = Math.sin(t * 6.5 + g.phase) * swirl;
-              g.vx = (g.vx + io.wind * dt) * drag;
-              g.vy = (g.vy + (flutter - grav) * dt) * drag;
-              g.x += g.vx * dt;
-              g.y += g.vy * dt;
-              g.rot += g.spin * dt;
-              if (io.floor && g.y < io.floor.y) {
-                g.y = io.floor.y;
-                g.vy = Math.abs(g.vy) * io.floor.bounce * 0.2;
-                g.vx *= io.floor.friction;
-              }
-              state.grains[write] = g;
-              write += 1;
+        for (const g of state.grains) {
+          g.age += dt;
+          if (g.age < g.life) {
+            const flutter = Math.sin(t * (glitter ? 12 : 6.5) + g.phase) * swirl;
+            g.vx = (g.vx + io.wind * dt) * damp;
+            g.vy = (g.vy + (flutter + fx.look.lift - grav) * dt) * damp;
+            g.x += g.vx * dt;
+            g.y += g.vy * dt;
+            g.rot += g.spin * dt;
+            if (io.floor && g.y < io.floor.y) {
+              g.y = io.floor.y;
+              g.vy = Math.abs(g.vy) * io.floor.bounce * 0.2;
+              g.vx *= 1 - io.floor.friction;
             }
+            state.grains[write++] = g;
           }
         }
         state.grains.length = write;
       },
-      draw(state, pen, _t, io: SimIo) {
-        const stopScale = !io.stopped ? 1 : flat ? clamp01(1 - io.sinceStop / 0.085) : clamp01(1 - io.sinceStop / (RELEASE * 0.82));
-        if (stopScale <= 0.01) return;
-        for (let i = 0; i < state.grains.length; i += 1) {
-          const g = state.grains[i];
-          if (g) {
-            const u = g.age / g.life;
-            const curve = u < 0.14 ? 0.3 + 0.7 * (u / 0.14) : u < 0.76 ? 1 : 1 - (u - 0.76) / 0.24;
-            const sz = g.size * curve * stopScale;
-            if (sz > 0.004) {
-              const alpha = flat ? 1 : fade(0.12, 0.35)(u);
-              pen.mark({
-                x: g.x, y: g.y, size: sz, sprite: 'flare', color: g.role,
-                alpha, rot: g.rot, glow: flatGlow(0.95), rand: g.rand,
-              });
-            }
+      draw(state, pen, t, io: SimIo) {
+        const tick = Math.floor(t * 24 + 1e-6);
+        const jitter = fx.look.jitter * 0.24;
+        const coast = io.stopped ? clamp01(1 - io.sinceStop / (RELEASE * 0.82)) : 1;
+        if (coast <= 0) return;
+        for (const g of state.grains) {
+          const u = g.age / g.life;
+          const bloom = mist ? 0.45 + 0.95 * ease.out(u) : 0.3 + 0.7 * clamp01(u / 0.14);
+          const size = g.size * bloom * coast * (flat || !mist ? clamp01((1 - u) / 0.26) : 1);
+          if (size > 0.004) {
+            // Seed from the grain so removing an older one never shifts the rest.
+            const key = Math.floor(g.rand * 0x7fffffff);
+            const x = g.x + (jitter ? (hash01(key, 0, 0, tick) - 0.5) * jitter : 0);
+            const y = g.y + (jitter ? (hash01(key, 1, 0, tick) - 0.5) * jitter : 0);
+            pen.mark({
+              x, y: io.floor ? Math.max(io.floor.y, y) : y, size, sprite, color: g.role, rot: g.rot, glow, rand: g.rand,
+              alpha: flat ? 1 : (mist ? 0.72 : 1) * opacity(u),
+            });
           }
         }
       },
     });
-    // Settling snowflakes on stop(): drift gently downward and shrink away cleanly in all themes.
-    fx.sprites({
-      name: 'flakes', when: 'stop', sprite: 'flare', count: Math.max(5, flakeRate * 0.45) * k, emit: 0.08,
-      life: [0.34, 0.56], from: { shape: 'line', from: [range * 0.22, 0.05], to: [range * 0.9, -0.3 * sink] },
-      dir: -0.18, spread: 0.52, speed: [range * 0.2, range * 0.44], drag: 2.2, gravity: 1.05 * sink,
-      size: [0.09 * (flat ? 0.66 : 1), 0.15 * (flat ? 0.66 : 1)], spin: calm ? [-1, 1] : [-4, 4],
-      sizeOver: keys([0, 0.85], [0.2, 1], [0.74, 0.8], [1, 0]), alphaOver: spriteAlpha,
-      color: 'accent', glow: flatGlow(0.95),
-    });
-  }
-
-  // ---- 5. Glittering frost motes (fx.sprites): sparkling ice dust dancing all along the widening cone.
-  // Longest life 1 s divides PERIOD (2 s) cleanly so the stream repeats with zero seam.
-  const glitterRate = fx.p.glitter;
-  if (glitterRate > 0) {
-    fx.sprites({
-      name: 'glitter', sprite: 'mote', rate: glitterRate * fx.intensity, life: [0.6, 1],
-      from: { shape: 'box', w: 0.32, h: 0.24, at: [0.25, 0] }, dir: -0.05 * sink, spread: 0.5 * width,
-      speed: [range * 0.95, range * 1.55], drag: 0.85, gravity: 1.05 * sink,
-      wobble: calm ? undefined : { amp: 0.15, freq: 2.4 },
-      size: [0.078 * (flat ? 0.72 : 1), 0.13 * (flat ? 0.72 : 1)],
-      sizeOver: keys([0, 0.4], [0.16, 1], [0.74, 0.8], [1, 0]), alphaOver: spriteAlpha,
-      color: 'accent', glow: flatGlow(1), close: spriteClose,
-    });
-    fx.sprites({
-      name: 'glitter', when: 'stop', sprite: 'mote', count: Math.max(4, glitterRate * 0.45) * k, emit: 0.08,
-      life: [0.3, 0.52], from: { shape: 'line', from: [range * 0.25, 0], to: [range * 0.9, -0.3 * sink] },
-      dir: -0.2, spread: 0.6, speed: [range * 0.18, range * 0.42], drag: 2.4, gravity: 1.05 * sink,
-      size: [0.075 * (flat ? 0.72 : 1), 0.12 * (flat ? 0.72 : 1)],
-      sizeOver: keys([0, 0.8], [0.2, 1], [0.7, 0.75], [1, 0]), alphaOver: spriteAlpha,
-      color: 'accent', glow: flatGlow(1),
-    });
-  }
+  };
+  stream('mist');
+  stream('flakes');
+  stream('glitter');
 
   // ---- 6. Ambient icy light following the breath cone.
   fx.light({
-    name: 'light', color: 'primary', pos: [range * 0.48, -0.15 * sink], radius: range * 1.35,
+    name: 'light', color: 'primary', radius: range * 1.35,
+    get pos(): readonly [number, number] {
+      const a = aimOf(fx.target);
+      return [Math.cos(a) * range * 0.48, Math.sin(a) * range * 0.48 - 0.15 * sink * fx.look.gravity];
+    },
     intensity: (u) => 0.8 + 0.15 * Math.cos(u * TAU),
     close: { alpha: keys([0, 1], [0.65, 0]) },
   });

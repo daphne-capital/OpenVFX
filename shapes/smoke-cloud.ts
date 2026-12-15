@@ -1,4 +1,4 @@
-// A billowing, slowly churning rounded smoke cloud for smoke.bomb. Loops seamlessly on U (never reads T or SEED)
+// A billowing, slowly churning rounded smoke cloud for smoke.bomb. Opens once on T, loops on U
 // and thins inward from its curling edges when `thin` is scaled up during release.
 import { defineShape } from '../core/define.ts';
 
@@ -14,10 +14,12 @@ export const smokeCloud = defineShape({
     density: 0.92,
     /** How strongly the lobes roll and edges curl (0 holds still, 1 gentle churn). */
     churn: 1,
-    /** Whole churn cycles per layer period U (keep whole for seamless loops; 0 for intros). */
+    /** Whole churn cycles per layer period U. */
     turn: 1,
-    /** Extra churn phase offset in turns (animate into 0 for seamless intro hand-off). */
+    /** Churn phase offset in turns. */
     phase: 0,
+    /** Seconds for the dome to billow up from the canister. */
+    open: 0.56,
     /** Release thin-out sentinel: 0.001 while standing; scale up to 1000 via close.p to erode from the edges. */
     thin: 0.001,
   },
@@ -30,8 +32,10 @@ vec4 shape(vec2 uv) {
   float thin = clamp((p_thin - 0.002) / 0.998, 0.0, 1.0);
   if (p_scale <= 0.01 || thin >= 0.995) return vec4(c1, 0.0);
 
-  // Drift gently upward as the cloud thins away on stop.
-  vec2 q = (uv - vec2(0.0, thin * 0.28)) / max(p_scale, 0.05);
+  // Rise from the canister, then drift upward again as the cloud thins.
+  float grow = 1.0 - pow(1.0 - clamp(T / max(0.01, p_open), 0.0, 1.0), 3.0);
+  float offset = thin * 0.28 - 0.3225 * (1.0 - grow);
+  vec2 q = (uv - vec2(0.0, offset)) / max(p_scale * (0.18 + 0.82 * grow), 0.05);
   float ang = 6.2831853 * (p_turn * U + p_phase);
   float cAmp = p_churn * 0.058;
   float plump = 0.78 + 0.22 * clamp(p_density, 0.0, 1.0);

@@ -10,12 +10,15 @@ export const mushroomStem = defineShape({
   params: {
     /** Height of the stem top above the ground, in effect units. */
     top: 3.2,
+    /** Half-width available for the stem where it meets the centre of the cap. */
+    shoulder: 0.85,
     /** Base half-width of the stem in effect units. */
     width: 0.62,
     /** How strongly the middle waist pinches narrower (0..1). */
     narrow: 1,
-    /** Ground pad below y = 0 inside the quad, in effect units. */
-    pad: 0.3,
+    /** Local half-extents before the player resizes this part. */
+    halfW: 2.5,
+    halfH: 3.5,
     /** Upward convective roll offset. */
     roll: 0,
     /** 0 = blazing fire core, 1 = cooled smoky column with hot inner glow. */
@@ -25,8 +28,8 @@ export const mushroomStem = defineShape({
   },
   glsl: `vec4 shape(vec2 uv) {
   if (p_top <= 0.03 || p_thin >= 0.99) return vec4(0.0);
-  float x = uv.x * SIZE.x;
-  float y = uv.y * SIZE.y + (SIZE.y - p_pad);
+  float x = uv.x * p_halfW;
+  float y = uv.y * p_halfH;
   float top = max(p_top, 0.05);
   float h = clamp(y / top, 0.0, 1.0);
 
@@ -46,13 +49,16 @@ export const mushroomStem = defineShape({
   float billow = (n1 * 0.62 + n2 * 0.38 - 0.47) * p_width * 0.68;
   float erode = p_thin * p_width * (0.35 + 1.45 * (0.55 * n1 + 0.45 * n2));
 
-  float dx = abs(xs) - (halfW + billow) + erode;
+  // A broad base can support a very narrow cap. Keep the joint inside the dome as both rise.
+  float span = halfW + billow;
+  span = mix(span, min(span, p_shoulder), smoothstep(0.54, 0.93, h));
+  float dx = abs(xs) - span + erode;
   float dy = max(-y, y - top);
   float du = length(vec2(max(dx, 0.0), max(dy, 0.0))) + min(max(dx, dy), 0.0);
-  float d = du / max(SIZE.y, 0.25);
+  float d = du / max(p_halfH, 0.25);
 
   float bodyA = fill(d);
-  float coreHeat = smoothstep(halfW * 0.95, 0.0, abs(xs)) * (1.0 - 0.66 * p_cool) * (0.48 + 0.52 * h) * (1.0 - 0.72 * p_thin);
+  float coreHeat = (1.0 - smoothstep(0.0, halfW * 0.95, abs(xs))) * (1.0 - 0.66 * p_cool) * (0.48 + 0.52 * h) * (1.0 - 0.72 * p_thin);
   float haloA = EDGE * 0.45 * (0.3 + 0.7 * coreHeat) * halo(max(d, 0.0), 0.12) * step(-0.08, y);
   float a = clamp(max(bodyA, haloA), 0.0, 1.0);
 
@@ -78,8 +84,9 @@ export const mushroomCap = defineShape({
     rx: 1.5,
     /** Vertical half-height of the dome/cap in effect units. */
     ry: 1.1,
-    /** Ground pad below y = 0 inside the quad, in effect units. */
-    pad: 0.3,
+    /** Local half-extents before the player resizes this part. */
+    halfW: 2.5,
+    halfH: 3.5,
     /** 0 = hemispherical ground fire dome, 1 = full curled mushroom cap with tucked underside. */
     curl: 0,
     /** Toroidal convective roll phase. */
@@ -91,8 +98,8 @@ export const mushroomCap = defineShape({
   },
   glsl: `vec4 shape(vec2 uv) {
   if (p_rx <= 0.03 || p_ry <= 0.03 || p_thin >= 0.99) return vec4(0.0);
-  float x = uv.x * SIZE.x;
-  float y = uv.y * SIZE.y + (SIZE.y - p_pad);
+  float x = uv.x * p_halfW;
+  float y = uv.y * p_halfH + p_cy;
   float rx = max(p_rx, 0.1);
   float ry = max(p_ry, 0.1);
   float qx = x / rx;
@@ -113,7 +120,7 @@ export const mushroomCap = defineShape({
   // Plump, rounded mushroom crown with broad shoulders and gently curled toroidal underside lobes.
   float arch = p_curl * 0.20 * exp(-ax * ax * 3.2);
   float lipDroop = p_curl * 0.22 * exp(-pow((ax - 0.68) / 0.34, 2.0));
-  float qyShaped = qy - arch + lipDroop * smoothstep(0.25, -0.45, qy);
+  float qyShaped = qy - arch + lipDroop * (1.0 - smoothstep(-0.45, 0.25, qy));
 
   // Broad majestic dome top (superellipse shoulders) rather than a narrow pointed peak.
   float yScale = mix(1.18 + 0.12 * p_curl, 0.92, smoothstep(-0.35, 0.3, qyShaped));
@@ -134,11 +141,11 @@ export const mushroomCap = defineShape({
   // Break the thinning cap into airy smoke wisps across its whole width (not collapsing into a lone central dot).
   float wispNoise = 0.48 * n1 + 0.52 * n2;
   dUnits += p_thin * min(rx, ry) * (0.18 + 1.62 * wispNoise);
-  float d = dUnits / max(SIZE.y, 0.25);
+  float d = dUnits / max(p_halfH, 0.25);
 
   // Underside lit by the hot core, upper crown cooling into billowing cauliflower smoke.
-  float under = smoothstep(0.38, -0.42, qy + 0.22 * ax * ax);
-  float cracks = smoothstep(0.56, 0.22, n1) * (0.42 + 0.58 * under) * (1.0 - 0.52 * p_cool);
+  float under = 1.0 - smoothstep(-0.42, 0.38, qy + 0.22 * ax * ax);
+  float cracks = (1.0 - smoothstep(0.22, 0.56, n1)) * (0.42 + 0.58 * under) * (1.0 - 0.52 * p_cool);
   float heat = clamp(mix(1.0, under * 0.95 + cracks * 0.4, p_cool) * (1.0 - 0.6 * p_thin), 0.0, 1.0);
 
   float bodyA = fill(d);

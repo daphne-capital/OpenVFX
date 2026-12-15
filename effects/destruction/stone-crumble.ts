@@ -65,7 +65,8 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
   const puffS = S / Math.sqrt(fx.look.chunk);
 
   // ---- 1. Back thick dust cloud (behind the heavy chunks so the rubble always reads clearly in front).
-  // Painted in the light and dark roles so it reads as real stone dust across every theme, not fire.
+  // Keep untinted dust neutral. Custom palettes colour the lit plume and its rolling shadow.
+  const tint = fx.recoloured('dust');
   // Flat themes shrink puffs cleanly while staying solid so pixel art never dithers into a checkerboard.
   const dustAvail = Math.max(0.5, DURATION - breakAt - 0.16);
   const dustLifeMin = Math.min(0.62, dustAvail * 0.7);
@@ -79,7 +80,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
   const rollSpeed: readonly [number, number] = [1.65 * S * dustSpread * (calm ? 0.65 : 1), 3.35 * S * dustSpread * (calm ? 0.65 : 1)];
   const softBoost = soft ? 1.18 : 1;
 
-  if (fx.p.dust >= 1) {
+  if (fx.p.dust > 0) {
     const sideCount = Math.max(1, fx.p.dust * 0.34) * n;
     const centerCount = Math.max(1, fx.p.dust * 0.28) * n;
 
@@ -102,7 +103,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
       rot: [0, TAU],
       spin: [-0.8, 0.8],
       wobble: { amp: 0.06 * S, freq: 1.1 },
-      color: ['light', 'core', 'dark', 'dark'],
+      color: tint ? ['accent', 'primary', 'secondary'] : ['light', 'core', 'dark', 'dark'],
       alpha: soft ? 0.74 : 1,
       alphaOver: dustAlphaCurve,
       glow: soft ? 0.1 : 0.02,
@@ -128,7 +129,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
         rot: [0, TAU],
         spin: [-1.4, 1.4],
         wobble: { amp: 0.05 * S, freq: 1.4 },
-        color: ['light', 'core', 'dark'],
+        color: tint ? ['primary', 'accent', 'secondary'] : ['light', 'core', 'dark'],
         alpha: soft ? 0.78 : 1,
         alphaOver: dustAlphaCurve,
         glow: soft ? 0.12 : 0.02,
@@ -177,7 +178,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
       width: keys([0, crackW * 0.65], [splitU * 0.6, crackW], [splitU, crackW * 1.2], [1, 0]),
       rays: 6,
       split: calm ? 0.25 : keys([0, 0], [splitU * 0.65, 0.25], [splitU, 1], [1, 1]),
-      plate: pixel ? 1 : 0.72,
+      plate: soft ? 0.72 : 1,
       bloom: soft ? 0.7 : 0,
     },
   });
@@ -254,13 +255,13 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
           c.rot += c.omega * dt;
 
           if (io.gravity > 0.05) {
-            const restY = floorY + c.size * 0.56 * fx.look.chunk;
+            const restY = (io.floor?.y ?? floorY) + c.size * 0.56 * fx.look.chunk;
             if (c.y <= restY && c.vy < 0) {
               c.y = restY;
               if (c.bounces < 2 && Math.abs(c.vy) > 1.15 * S) {
                 // Heavy stone bounce: low restitution, quick energy loss, short tumble.
-                c.vy = -c.vy * (calm ? 0.14 : 0.18 + 0.08 * c.r);
-                c.vx *= 0.5;
+                c.vy = -c.vy * (io.floor?.bounce ?? (calm ? 0.14 : 0.18 + 0.08 * c.r));
+                c.vx *= 1 - (io.floor?.friction ?? 0.5);
                 c.omega *= 0.45;
                 c.bounces += 1;
               } else {
@@ -356,7 +357,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 5. Small pebbles skipping visibly outward along the floor past the heavy rubble + falling grit spray.
-  if (fx.p.pebbles >= 1) {
+  if (fx.p.pebbles > 0) {
     const pebbleSeed = fx.rand.int(0x7fffffff);
     const pebbleAvail = Math.max(0.45, DURATION - breakAt - 0.18);
     const simPebbles = Math.max(1, Math.round(fx.p.pebbles * 0.65));
@@ -402,7 +403,8 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
           if (p.age >= p.life) {
             state.items.splice(i, 1);
           } else {
-            p.vx += io.wind * dt;
+            // Light grit sheds speed in flight and loses more on each bounce.
+            p.vx = (p.vx + io.wind * dt) * Math.exp(-1.35 * dt);
             p.vy -= g * dt;
             if (Math.abs(io.gravity) <= 0.05) {
               const drag = Math.max(0, 1 - 3.2 * dt);
@@ -415,12 +417,12 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
             p.rot += p.omega * dt;
 
             if (io.gravity > 0.05) {
-              const restY = floorY + p.size * 0.55 * fx.look.chunk;
+              const restY = (io.floor?.y ?? floorY) + p.size * 0.55 * fx.look.chunk;
               if (p.y <= restY && p.vy < 0) {
                 p.y = restY;
                 if (Math.abs(p.vy) > 0.7 * S) {
-                  p.vy = -p.vy * (calm ? 0.25 : 0.44 + 0.12 * p.r);
-                  p.vx *= 0.76;
+                  p.vy = -p.vy * (io.floor?.bounce ?? (calm ? 0.25 : 0.44 + 0.12 * p.r));
+                  p.vx *= 1 - (io.floor?.friction ?? 0.24);
                   p.omega *= 0.72;
                 } else {
                   p.vy = 0;
@@ -481,7 +483,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 6. Low foreground floor-skimming dust puffs rolling past the outer edges of the rubble.
-  if (fx.p.dust >= 1) {
+  if (fx.p.dust > 0) {
     const frontCount = Math.max(1, fx.p.dust * 0.12) * n;
     const frontSpeed: readonly [number, number] = [1.85 * S * dustSpread * (calm ? 0.65 : 1), 3.4 * S * dustSpread * (calm ? 0.65 : 1)];
     for (const side of [-1, 1] as const) {
@@ -502,7 +504,7 @@ function crumble(fx: Fx<Param>, calm: boolean): void {
         sizeOver: dustSizeCurve,
         rot: [0, TAU],
         spin: [-1.8, 1.8],
-        color: ['core', 'dark'],
+        color: tint ? ['accent', 'secondary'] : ['core', 'dark'],
         alpha: soft ? 0.6 : 1,
         alphaOver: dustAlphaCurve,
         glow: soft ? 0.08 : 0.02,
@@ -541,8 +543,8 @@ export default defineEffect({
   duration: DURATION,
   extent: 2.4,
   center: [0, 0.02],
-  // At size 2, tumble 2.2, dustSpread 2 and chunkSize 1.7, skipping pebbles and rolling dust reach up to ~6.0 units.
-  extentMax: 6.0,
+  // Allow for the longest skips when size and tumble are raised together.
+  extentMax: 7.6,
   elemental: true,
   params: {
     chunks: { default: 7, min: 3, max: 16, about: 'How many heavy stone chunks the block breaks into.' },
@@ -550,7 +552,7 @@ export default defineEffect({
     dust: { default: 16, min: 0, max: 36, about: 'How many puffs make the floor-rolling dust cloud; 0 leaves dry rubble.' },
     crackTime: { default: 0.1, min: 0.06, max: 0.28, about: 'Seconds the cracks shoot across the stone before it breaks apart.' },
     chunkSize: { default: 1, min: 0.5, max: 1.7, about: 'Relative heft of each falling stone chunk: 0.5 small masonry blocks, 1.7 massive boulders.' },
-    pebbles: { default: 14, min: 0, max: 32, about: 'How many small pebbles and grit chips spill and skip outward along the floor.' },
+    pebbles: { default: 14, min: 0, max: 32, about: 'How many small pebbles and grit chips spill and skip outward along the floor, 0 for none.' },
     tumble: { default: 1, min: 0.2, max: 2.2, about: 'How far the chunks and pebbles bounce and roll outward: 0.2 drops almost straight down, 2.2 scatters wider.' },
     dustSpread: { default: 1, min: 0.4, max: 2, about: 'How far the thick dust cloud rolls outward along the floor.' },
   },

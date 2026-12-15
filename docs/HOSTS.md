@@ -72,6 +72,11 @@ function frame(dt: number): void {
 ```
 
 Proven by `node tools/hosts-check.mjs --only canvas2d`: every line of the table above, plus the camera two ways.
+
+`node tools/bridge-check.mjs` also exercises the [Canvas 2D fallback](INTEGRATIONS.md#a-canvas-2d-game).
+It blocks WebGL2 with both a null context and an exception and checks visible output, camera coordinates,
+clipping, pictures, canvas state, empty frames and warm-up. It also uses `WEBGL_lose_context` after a real
+WebGL2 draw to check both a play in progress and the next play.
 Limits: in the pixel theme, the bridge's own camera path makes the art pixels grow with the camera zoom (it reads
 the pixel ratio from the whole transform), while the overlays keep them one screen pixel; the camera-two-ways rows
 show it (`bridgeOk` false, pixel theme only). Copying the WebGL picture into the 2D canvas every frame costs a

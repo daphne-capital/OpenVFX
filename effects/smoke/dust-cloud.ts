@@ -18,6 +18,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const hang = fx.p.hang;
   const tumble = fx.p.tumble * (calm ? 0.22 : 1);
   const pixel = fx.look.theme.pixel > 0;
+  const soft = fx.look.edge > 0.2;
+  const billow = soft ? 'disc' : 'puff';
   // Soft themes blur puff edges so puffs need a fuller radius to blend into cohesive billowing clouds; flat themes
   // moderate chunk so clouds keep the same overall footprint.
   const P = (fx.p.puffSize * (1 + 0.42 * fx.look.edge)) / Math.sqrt(fx.look.chunk);
@@ -30,7 +32,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
 
   // ---- 1. Fast low leading ground-skimming dust surge racing out ahead of the heavy billows
-  const waveCount = Math.round(16 * fx.p.wave * n);
+  const waveCount = 16 * fx.p.wave * n;
   if (waveCount > 0) {
     fx.sprites({
       name: 'groundWave',
@@ -57,7 +59,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sprites({
     name: 'shadow',
     space: 'ground',
-    sprite: 'puff',
+    sprite: billow,
     at: 0.01,
     count: Math.max(8, 24 * n),
     emit: calm ? 0.18 : 0.08,
@@ -71,7 +73,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     spin: [-2.4 * tumble, 2.4 * tumble],
     alpha: pixel ? 0.92 : 0.58,
     alphaOver: fade(0.08, 0.46),
-    color: ['secondary', 'dark', 'dark'],
+    color: fx.recoloured('shadow') ? ['secondary', 'primary', 'secondary'] : ['secondary', 'dark', 'dark'],
     glow: 0,
   });
 
@@ -79,7 +81,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sprites({
     name: 'front',
     space: 'ground',
-    sprite: 'puff',
+    sprite: billow,
     at: 0,
     count: Math.max(10, 30 * n),
     emit: calm ? 0.16 : 0.07,
@@ -98,9 +100,32 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 4. Rising tumbling billows bursting low left/right and lifting into a dense hanging cloud
+  // A rolling bank beneath the smaller tufts. Its lobes spread together from
+  // the impact, so a wide cloud with sparse detail still has a continuous body.
+  const lobe = (0.34 * R + 0.24 * fx.p.puffSize) * (soft ? 1.45 : 1) / Math.sqrt(fx.look.chunk);
+  for (let i = -3; i <= 3; i++) {
+    const side = i / 3;
+    const x = side * R * (calm ? 1.1 : 1.42);
+    const arch = 1 - Math.abs(side);
+    const y = 0.26 * H + (0.48 * H + 0.29 * R) * arch * fx.rand.range(0.72, 1.28);
+    const at = 0.03 + 0.03 * Math.abs(i);
+    fx.sprites({
+      name: 'billows', sprite: billow, count: 1, at,
+      life: lifeOf(at, 0, 2.38, 2.72),
+      from: { shape: 'disc', r: 0.14 * lobe, at: [0.12 * R * side, 0.08] },
+      dir: Math.atan2(y, x), speed: Math.hypot(x, y), spread: 0.08,
+      drag: 2.35, gravity: -0.42 * H,
+      size: lobe * (0.74 + 0.3 * arch) * fx.rand.range(0.92, 1.13), aspect: [0.9, 1.15],
+      sizeOver: keys([0, 0.15], [0.22, 0.92], [0.59, 1.15], [0.82, 0.84], [1, 0]),
+      rot: [-0.24, 0.24], spin: [-0.5 * tumble, 0.5 * tumble],
+      alpha: soft ? 0.42 + 0.15 * fx.p.density : 0.93,
+      alphaOver: fade(0.12, 0.42),
+      color: ['core', 'primary', 'secondary'], glow: 0.04,
+    });
+  }
   fx.sprites({
     name: 'billows',
-    sprite: 'puff',
+    sprite: billow,
     at: 0.03,
     count: Math.max(10, 30 * n),
     emit: calm ? 0.24 : 0.15,
@@ -148,7 +173,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 6. Kicked-up dust grit and fine specks spraying low off the front and settling under real gravity
-  const gritCount = Math.round(28 * fx.p.grit * n);
+  const gritCount = 28 * fx.p.grit * n;
   if (gritCount > 0) {
     fx.sprites({
       name: 'grit',
@@ -201,10 +226,10 @@ export default defineEffect({
   events: ['break.stone', 'land.heavy'],
   timing: 'once',
   duration: DURATION,
-  extent: 5.2,
+  extent: 6.4,
   center: [0, 0.35],
-  // At radius 7 and height 4.5, the leading wave and rolling billows reach ~8.3 units from centre.
-  extentMax: 8.8,
+  // Allow for tumbling billows at the end of the widest expanding wave.
+  extentMax: 12.8,
   params: {
     radius: { default: 4, min: 2, max: 7, about: 'How far the rolling dust front spreads across the ground before slowing, in units.' },
     height: { default: 2.2, min: 0.8, max: 4.5, about: 'How high the hanging dust cloud lifts after the front slows, in units.' },

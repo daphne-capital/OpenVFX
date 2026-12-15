@@ -27,6 +27,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // 1. Heavy billowing gunsmoke: drawn behind the blinding muzzle flash and pellet streaks so the blast lights it
   // from inside; rolls forward along +x and rises gently under negative gravity, hanging cleanly until ~0.64 s.
+  const ash = fx.recoloured('smoke') ? 'primary' : 'dark';
   const smokeTotal = fx.p.smoke * fx.intensity;
   const leadCount = Math.max(2, Math.round(smokeTotal * 0.55));
   const trailCount = Math.max(2, Math.round(smokeTotal * 0.45));
@@ -38,7 +39,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.22 * smSize * P, 0.46 * smSize * P],
     sizeOver: keys([0, 0.4], [0.22, 1.05], [0.76, 1.28], [1, 0.25]),
     alpha: flat ? 1 : 0.86, alphaOver: fade(0.08, 0.44),
-    color: ['primary', 'secondary', 'secondary', 'dark'], glow: 0.75,
+    color: fx.recoloured('smoke') ? ['accent', 'accent', 'secondary', ash] : ['primary', 'secondary', 'secondary', ash], glow: 0.75,
     each: cooling,
   });
   fx.sprites({
@@ -50,7 +51,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.26 * smSize * P, 0.5 * smSize * P],
     sizeOver: keys([0, 0.45], [0.25, 1.12], [0.78, 1.32], [1, 0.3]),
     alpha: flat ? 1 : 0.76, alphaOver: fade(0.1, 0.46),
-    color: ['secondary', 'secondary', 'dark', 'dark'], glow: 0.22,
+    color: ['secondary', 'secondary', ash, ash], glow: 0.22,
     each: cooling,
   });
 
@@ -60,7 +61,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const quadH = 0.96 * fWid;
   fx.shape(blastCone, {
     name: 'flame', dur: 0.13, pos: [quadW * 0.55, 0], size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: flat ? 0.2 : 0.95,
+    color: 'primary', color2: fx.recoloured('flame') ? 'accent' : 'core', color3: 'secondary', glow: flat ? 0.2 : 0.95,
     alpha: flat ? 1 : keys([0, 0.95], [0.34, 1], [0.8, 0.65], [1, 0]),
     p: {
       // Hits peak opening at ~0.04 s (u = 0.31 of 0.13 s), holds briskly through 0.09 s, then snaps shut to 0.
@@ -77,7 +78,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'flame', dur: 0.12, pos: [0.3 * fLen, 0], size: [0.62 * fLen, 0.76 * fWid],
-      color: 'primary', color2: 'core', glow: 1,
+      color: 'primary', color2: fx.recoloured('flame') ? 'accent' : 'core', glow: 1,
       alpha: ramp(calm ? 0.55 : 0.92, 0, ease.out),
       p: { power: 1.7 },
     });
@@ -95,7 +96,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // 4. Hot powder cinders spraying slightly wider than the pellets and falling under real gravity.
-  if (fx.p.cinders >= 1) {
+  if (fx.p.cinders > 0) {
     fx.sprites({
       name: 'cinders', at: 0.01, sprite: 'spark', count: fx.p.cinders * fx.intensity, emit: 0.025,
       life: [0.2, 0.36], from: { shape: 'box', w: 0.22, h: 0.38 * fWid, at: [0.24, 0] },
@@ -138,7 +139,7 @@ export default defineEffect({
     pelletReach: { default: 1, min: 0.55, max: 1.65, about: 'How far the pellet streaks shoot forward along +x.' },
     smoke: { default: 14, min: 4, max: 30, about: 'How many heavy smoke puffs roll forward and rise after the shot.' },
     smokeSize: { default: 1, min: 0.55, max: 1.7, about: 'Size of the rolling gunsmoke cloud.' },
-    cinders: { default: 10, min: 0, max: 26, about: 'How many hot powder cinders spray out and fall through the smoke.' },
+    cinders: { default: 10, min: 0, max: 26, about: 'How many hot powder cinders spray out and fall through the smoke. Use 0 for none.' },
   },
   variants: {
     sawedOff: {
@@ -156,10 +157,10 @@ export default defineEffect({
       params: { cone: 0.26, flameWidth: 0.85, flameLength: 1.55, pellets: 5, pelletReach: 1.55, smoke: 7, smokeSize: 0.7 },
     },
     plasmaScatter: {
-      about: 'A sci-fi energy scattergun: electric cyan-and-violet plasma cone and sixteen fast streaks with no gunsmoke.',
+      about: 'Electric cyan and violet streaks break into a cloud of cooling plasma motes.',
       colors: ['#45f0ff', '#6b38ff', '#d6ffff'],
-      parts: { smoke: { off: true } },
-      params: { cone: 0.85, pellets: 16, cinders: 14 },
+      parts: { smoke: { sprite: 'star', glow: 1.4, opacity: 0.82 } },
+      params: { cone: 0.85, pellets: 16, cinders: 14, smokeSize: 0.67, smoke: 23 },
     },
   },
   build(fx) {

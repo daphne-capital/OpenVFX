@@ -12,7 +12,7 @@ core; the same file draws in every art style and every host. Read this page befo
 | Make a new effect | `.agents/skills/openvfx-author/SKILL.md`, then `docs/AUTHORING.md` | One effect file, its own new shape file, its two records, its queue item |
 | Judge someone's effect | `.agents/skills/openvfx-critic/SKILL.md` | `registry/review/<id>.json`, through `tools/review.mjs` only |
 | Work on openvfx.ai | Site build instructions in the private website repository | Site UI, templates, metadata, build and site tests. These need no contract proposal or owner approval. Keep website source out of the public library repository. |
-| Change the core, a renderer, a host, a theme, the gate or library tools | `docs/ARCHITECTURE.md` | Write the proposal below and get the owner's go-ahead. |
+| Maintain the library | `docs/ARCHITECTURE.md` | Proceed independently unless the change breaks the shared core contract or weakens a required core check. See [Changing the contract](#changing-the-contract). |
 
 ## Hard rules
 
@@ -82,7 +82,7 @@ customisable in terms of color, size, combination of colors, intensity etc, ever
 5. **Enforced.** The gate checks it for every effect and a reviewer scores it. An effect that fails is not
    accepted, and neither is a change that makes any effect less customisable.
 6. **A gap is a defect.** When a game cannot change something about an effect, fix it: an option in the core if
-   it makes sense for every effect (by the proposal below), otherwise a parameter or a named part in that effect.
+   it makes sense for every effect (see [Changing the contract](#changing-the-contract)), otherwise a parameter or a named part in that effect.
 
 `shake`, `zoom` and `hitstop` are three separate options: `shake` scales the camera shake only.
 
@@ -154,6 +154,14 @@ browser; set `OPENVFX_SOFTWARE=1` on a machine with no GPU).
 
 ## Changing the contract
 
-The core is what every effect is written against, so a change there can break hundreds of files. If you need
-one: open an issue titled `Contract: <what>` with the effect that needs it, the smallest change that would do,
-what it costs existing effects, and a test. Do not make the change until the owner agrees.
+Agents can maintain the library without an owner request, proposal or approval. This includes compatible
+changes inside `core/`, renderers, hosts, themes, elements, events, shared shapes, tools, tests, docs and packaging.
+
+Only the following changes require a proposal and explicit owner approval.
+
+- Breaking the shared core API or behaviour that existing effects, games or hosts rely on.
+- Weakening or bypassing a required check that protects that contract or the effect gate.
+
+For either change, open a `Contract: <what>` issue describing the need, the smallest change, its impact and a
+test. Wait for the owner's approval before making that change. Continue independent work in the meantime.
+Effect authors still follow rules 1 to 5. Rules 6 to 11 still apply to everyone, including the separate permission to push.

@@ -1,4 +1,4 @@
-import { bump, defineEffect, ease, fade, keys, pulse, TAU } from '../../core/index.ts';
+import { bump, defineEffect, fade, keys, pulse, TAU } from '../../core/index.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { wispFlame } from '../../shapes/wisp.ts';
@@ -8,10 +8,7 @@ type Params = 'count' | 'radius' | 'height' | 'wispSize' | 'tailLength' | 'tailW
 // Three seconds: a whole number of drawings in both stepped themes (45 at 15 fps toon, 36 at 12 fps pixel) and
 // unhurried enough for lazy, drifting spirit loops.
 const PERIOD = 3;
-// Opening materialisation, slightly longer than attack (0.2 s) so looping shapes hand off at full rise = 1 with no
-// half-alpha fade in flat themes.
-const OPEN = 0.26;
-// Release after stop(): wisps rise upward and fade away cleanly before the release finishes.
+// The orbit settles into one last pulse while the last embers lift away.
 const RELEASE = 0.8;
 
 interface WispTrack {
@@ -31,10 +28,6 @@ interface WispTrack {
   pulsePhase: number;
   calmX: number;
   calmY: number;
-  stopX: number;
-  stopY: number;
-  stopRise: number;
-  stopSway: number;
 }
 
 /** Build deterministic per-wisp trajectories seeded by fx.rand, staggered around the character at varied heights. */
@@ -48,8 +41,6 @@ function makeTracks(fx: Fx<Params>, count: number): WispTrack[] {
     const dir = i % 3 === 1 ? -1 : 1;
     // Spread base heights across the body so each wisp occupies a distinct tier.
     const yFrac = Math.min(0.95, Math.max(0.08, slot + fx.rand.range(-0.1, 0.1)));
-    const stopAng = (p0 + 0.17 * i) * TAU;
-    const stopRad = fx.rand.range(0.45, 0.95);
     tracks.push({
       dir,
       p0,
@@ -67,10 +58,6 @@ function makeTracks(fx: Fx<Params>, count: number): WispTrack[] {
       pulsePhase: fx.rand.next(),
       calmX: Math.cos(p0 * TAU) * fx.rand.range(0.55, 0.95),
       calmY: yFrac,
-      stopX: Math.cos(stopAng) * stopRad,
-      stopY: yFrac,
-      stopRise: fx.rand.range(0.65, 0.95),
-      stopSway: fx.rand.range(-0.2, 0.2),
     });
   }
   return tracks;
@@ -110,7 +97,7 @@ function tailPoint(
   const wavePhase = TAU * (2 * tau + t.p3) + lag * 4.8;
   const amp = waveAmp * (lag ** 1.15);
   const wx = amp * 0.13 * Math.sin(wavePhase);
-  const wy = amp * 0.08 * Math.cos(wavePhase * 0.9 + 1.2);
+  const wy = amp * 0.08 * Math.cos(wavePhase + 1.2);
   return [pt[0] + wx, Math.max(0.08, pt[1] - headOffset * (1 - lag) + wy)];
 }
 
@@ -129,15 +116,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pix = fx.look.theme.pixel > 0;
   const tracks = makeTracks(fx, count);
 
-  const openFrac = OPEN / PERIOD;
-  // Standing wisps and tails close cleanly by e = 0.06 (0.048 s), right before the rising stop wisps start at 0.05 s,
-  // avoiding any simultaneous double-draw overlap and keeping draw items well within budget even at count = 6.
-  const closeHead = flat
-    ? { size: keys([0, 1], [0.055, 0.85], [0.06, 0]) }
-    : { size: keys([0, 1], [0.055, 0.85], [0.06, 0]), alpha: keys([0, 1], [0.055, 0.9], [0.06, 0]) };
-  const closeTail = flat
-    ? { size: keys([0, 1], [0.055, 0.8], [0.06, 0]), alpha: keys([0, 1], [0.06, 1], [0.062, 0]) }
-    : { size: keys([0, 1], [0.055, 0.8], [0.06, 0]), alpha: keys([0, 1], [0.055, 0.85], [0.06, 0]) };
+  // Continue the live orbit through release. Shrink in place so a stop at
+  // any point in the loop keeps the flame joined to its own ribbon.
+  const closeHead = {
+    size: keys([0, 1], [0.14, 1.08], [0.56, 0.63], [0.87, 0]),
+    alpha: flat ? 1 : keys([0, 1], [0.28, 0.92], [0.86, 0]),
+  };
+  const closeTail = {
+    size: keys([0, 1], [0.13, 0.98], [0.72, 0]),
+    alpha: flat ? keys([0, 1], [0.6, 1], [0.72, 0]) : keys([0, 1], [0.24, 0.8], [0.7, 0]),
+  };
   const closeSprites = { size: keys([0, 1], [0.22, 0]) };
 
   const pulseAt = (t: WispTrack, tau: number): number =>
@@ -147,11 +135,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     const breathe = pulse(1);
     fx.shape(glow, {
-      name: 'halo', loop: false, dur: OPEN, pos: [0, 0.35 + 0.5 * H], size: [0.85 * R + 0.25, 0.72 * H + 0.3],
-      color: 'secondary', color2: 'primary', glow: 0.9, alpha: (u) => 0.18 * ease.out(u), p: { power: 1.7 },
-    });
-    fx.shape(glow, {
-      name: 'halo', at: OPEN, pos: [0, 0.35 + 0.5 * H], size: [0.85 * R + 0.25, 0.72 * H + 0.3],
+      name: 'halo', pos: [0, 0.35 + 0.5 * H], size: [0.85 * R + 0.25, 0.72 * H + 0.3],
       color: 'secondary', color2: 'primary', glow: 0.9,
       alpha: (u) => 0.16 + 0.08 * pulseAmp * breathe(u), p: { power: 1.7 },
       close: { alpha: keys([0, 1], [0.55, 0]) },
@@ -161,28 +145,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Tails: long, wavering, tail-heavy ribbons behind every wisp. Emitted together so they batch cleanly.
   const ribbonTaper = (s: number): number => (s ** 0.72) * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, s * 0.94)));
   const tailWidth = 0.24 * fx.p.wispSize * (flat ? 1.08 : 1.02);
-  // Opening tails grow smoothly out to meet the standing loop at OPEN.
-  for (let i = 0; i < count; i += 1) {
-    const tr = tracks[i]!;
-    const widthScale = tailWidth * tr.sizeScale;
-    fx.ribbon({
-      name: 'tails', loop: false, dur: OPEN, segments: 14,
-      path: (s, u) => tailPoint(tr, s, u * openFrac, R, H, tailSpan * ease.out(u), waveAmp, calm),
-      width: (u) => widthScale * ease.out(u),
-      taper: ribbonTaper,
-      color: ['secondary', 'secondary', 'primary', 'core'],
-      alpha: flat ? 1 : (u) => 0.88 * ease.out(u),
-      glow: 0.75,
-    });
-  }
   // Standing looping tails: continuous, lazy, tail-heavy spectral bands.
   for (let i = 0; i < count; i += 1) {
     const tr = tracks[i]!;
     const widthScale = tailWidth * tr.sizeScale;
     fx.ribbon({
-      name: 'tails', at: OPEN, segments: 24,
-      path: (s, u) => tailPoint(tr, s, openFrac + u, R, H, tailSpan, waveAmp, calm),
-      width: (u) => widthScale * (1 + 0.14 * pulseAmp * (pulseAt(tr, openFrac + u) - 0.5)),
+      name: 'tails', segments: 24,
+      path: (s, u) => tailPoint(tr, s, u, R, H, tailSpan, waveAmp, calm),
+      width: (u) => widthScale * (1 + 0.14 * pulseAmp * (pulseAt(tr, u) - 0.5)),
       taper: ribbonTaper,
       color: ['secondary', 'secondary', 'primary', 'core'],
       alpha: flat ? 1 : 0.88,
@@ -196,22 +166,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const tr = tracks[i]!;
     const headBase = wispBase * tr.sizeScale;
     fx.shape(wispFlame, {
-      name: 'wisps', loop: false, dur: OPEN,
-      pos: (u) => trackPos(tr, u * openFrac, R, H, calm),
-      size: (u) => headBase * (0.15 + 0.85 * ease.outBack(u)),
-      color: 'primary', color2: 'core', color3: 'accent', glow: 0.8,
-      alpha: flat ? 1 : fade(0.15, 0),
-      p: { body: 1, flicker: calm ? 0.35 : 1, pulse: 0.5, phase: tr.pulsePhase, bloom: 1 },
-    });
-    fx.shape(wispFlame, {
-      name: 'wisps', at: OPEN,
-      pos: (u) => trackPos(tr, openFrac + u, R, H, calm),
-      size: (u) => headBase * (1 + 0.16 * pulseAmp * (pulseAt(tr, openFrac + u) - 0.5)),
+      name: 'wisps',
+      pos: (u) => trackPos(tr, u, R, H, calm),
+      size: (u) => headBase * (1 + 0.16 * pulseAmp * (pulseAt(tr, u) - 0.5)),
       color: 'primary', color2: 'core', color3: 'accent', glow: 0.8,
       p: {
         body: 1,
         flicker: calm ? 0.35 : 1,
-        pulse: (u) => Math.max(0.05, Math.min(1, 0.45 + 0.5 * pulseAmp * (pulseAt(tr, openFrac + u) - 0.5))),
+        pulse: (u) => Math.max(0.05, Math.min(1, 0.45 + 0.5 * pulseAmp * (pulseAt(tr, u) - 0.5))),
         phase: tr.pulsePhase,
         bloom: 1,
       },
@@ -256,48 +218,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     close: { alpha: keys([0, 1], [0.65, 0]) },
   });
 
-  // ---- On stop: the wisps lift off upward with trailing tails and rising embers, fading cleanly before release ends.
-  const stopAt = 0.05;
-  const stopDur = RELEASE * 0.76 - stopAt;
-  const stopHeadPos = (tr: WispTrack, u: number): Vec2 => {
-    const startY = 0.42 + tr.stopY * H * 0.88;
-    const climb = tr.stopRise * (0.6 + 0.3 * H) * ease.outCubic(u);
-    const sway = (calm ? 0.25 : 1) * tr.stopSway * Math.sin(u * Math.PI * 1.8 + tr.p1 * TAU);
-    return [tr.stopX * R + sway, startY + climb];
-  };
-  for (let i = 0; i < count; i += 1) {
-    const tr = tracks[i]!;
-    const widthScale = tailWidth * tr.sizeScale * 0.92;
-    fx.ribbon({
-      name: 'tails', when: 'stop', at: stopAt, dur: stopDur, segments: 12,
-      path: (s, u) => {
-        const uLag = Math.max(0, u - 0.34 * fx.p.tailLength * (1 - s));
-        const pt = stopHeadPos(tr, uLag);
-        const wv = waveAmp * 0.08 * (1 - s) * Math.sin(u * TAU * 1.5 + (1 - s) * 4 + tr.p3 * TAU);
-        return [pt[0] + wv, Math.max(0.12, pt[1] - 0.22 * (1 - s) * (1 - u * 0.7))];
-      },
-      tail: keys([0, 0], [0.7, 0], [0.92, 1]),
-      width: (u) => widthScale * keys([0, 0.75], [0.14, 1], [0.58, 0.72], [0.9, 0])(u),
-      taper: ribbonTaper,
-      color: ['secondary', 'secondary', 'primary', 'core'],
-      alpha: flat ? 1 : keys([0, 0.85], [0.14, 0.92], [0.55, 0.65], [0.92, 0]),
-      glow: 0.75,
-    });
-  }
-  for (let i = 0; i < count; i += 1) {
-    const tr = tracks[i]!;
-    const headBase = wispBase * tr.sizeScale;
-    fx.shape(wispFlame, {
-      name: 'wisps', when: 'stop', at: stopAt, dur: stopDur,
-      pos: (u) => stopHeadPos(tr, u),
-      size: (u) => headBase * keys([0, 0.85], [0.14, 1.04], [0.55, 0.78], [0.9, 0])(u),
-      color: 'primary', color2: 'core', color3: 'accent', glow: 0.85,
-      alpha: flat ? 1 : keys([0, 0.88], [0.14, 1], [0.55, 0.78], [0.92, 0]),
-      p: { body: 1, flicker: calm ? 0.3 : 1.15, pulse: 0.65, phase: tr.pulsePhase, bloom: 1 },
-    });
-  }
+  // The final embers lift through the fading wisps.
   fx.sprites({
-    name: 'embers', when: 'stop', sprite: 'mote', count: Math.round((4 + fx.p.embers * 0.5) * k), emit: 0.14,
+    name: 'embers', when: 'stop', sprite: 'mote', count: fx.p.embers * k, emit: 0.14,
     life: [0.3, 0.46],
     from: { shape: 'box', w: R * 1.35, h: H * 0.72, at: [0, 0.35 + 0.45 * H] },
     dir: Math.PI / 2, spread: 0.55, speed: [0.7, 1.4], gravity: -2.0, drag: 0.6,
@@ -370,8 +293,8 @@ export default defineEffect({
       params: { count: 6, radius: 0.85, height: 1.5, pulse: 1.9, embers: 24 },
     },
     quiet: {
-      about: 'Three small, calm wisps with short smooth tails and no embers or sparkles, for a subtle passive spirit bond.',
-      params: { count: 3, radius: 0.75, wispSize: 0.75, tailLength: 0.55, tailWave: 0.25, embers: 0 },
+      about: 'Three calm wisps with short smooth tails and no embers or sparkles, for a subtle passive spirit bond.',
+      params: { count: 3, radius: 0.75, wispSize: 0.96, tailLength: 0.74, tailWave: 0.16, pulse: 0.3, embers: 0 },
       parts: { halo: { off: true } },
       volume: 0.5,
     },

@@ -116,23 +116,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 2. Opening tear (loop: false, hands off seamlessly at OPEN)
   fx.shape(blackHoleDisc, {
-    name: 'accretion', loop: false, dur: OPEN, size: (u) => discQuad * introDiscGrow(u),
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.72 : 0.15,
+    name: 'accretion', loop: false, dur: OPEN, size: (u) => u >= 1 - 1e-8 ? 0 : discQuad * introDiscGrow(u),
+    color: 'primary', color2: fx.recoloured('accretion') ? 'accent' : 'core', color3: 'secondary', glow: soft ? 0.72 : 0.15,
     alpha: fade(0.14, 0), p: { ...discParams, spin: 0, turn: introTurn, side: -1 },
   });
   fx.shape(blackHoleCore, {
-    name: 'horizon', loop: false, dur: OPEN, size: (u) => coreQuad * introGrow(u),
+    name: 'horizon', loop: false, dur: OPEN, size: (u) => u >= 1 - 1e-8 ? 0 : coreQuad * introGrow(u),
     color: 'primary', color2: 'secondary', color3: 'dark', glow: 0,
     p: { radius: CORE_R },
   });
   fx.shape(blackHolePhoton, {
-    name: 'horizon', loop: false, dur: OPEN, size: (u) => photonQuad * introGrow(u),
-    color: 'primary', color2: 'core', glow: soft ? 0.92 : 0.2,
+    name: 'horizon', loop: false, dur: OPEN, size: (u) => u >= 1 - 1e-8 ? 0 : photonQuad * introGrow(u),
+    color: fx.recoloured('horizon') ? 'accent' : 'primary', color2: 'core', glow: soft ? 0.92 : 0.2,
     p: { ...photonParams, spin: 0, turn: introTurn },
   });
   fx.shape(blackHoleDisc, {
-    name: 'accretion', loop: false, dur: OPEN, size: (u) => discQuad * introDiscGrow(u),
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.78 : 0.15,
+    name: 'accretion', loop: false, dur: OPEN, size: (u) => u >= 1 - 1e-8 ? 0 : discQuad * introDiscGrow(u),
+    color: fx.recoloured('accretion') ? 'accent' : 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.78 : 0.15,
     alpha: fade(0.14, 0), p: { ...discParams, spin: 0, turn: introTurn, side: 1 },
   });
   if (soft) {
@@ -151,7 +151,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Standing black hole: back accretion disc -> dark event horizon -> photon ring -> front accretion disc
   fx.shape(blackHoleDisc, {
     name: 'accretion', at: OPEN, size: discQuad,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.72 : 0.15,
+    color: 'primary', color2: fx.recoloured('accretion') ? 'accent' : 'core', color3: 'secondary', glow: soft ? 0.72 : 0.15,
     p: { ...discParams, spin, turn: 1, side: -1 },
     close: { size: discClose, p: { turn: slowDown } },
   });
@@ -163,13 +163,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
   fx.shape(blackHolePhoton, {
     name: 'horizon', at: OPEN, size: photonQuad,
-    color: 'primary', color2: 'core', glow: soft ? 0.92 : 0.2,
+    color: fx.recoloured('horizon') ? 'accent' : 'primary', color2: 'core', glow: soft ? 0.92 : 0.2,
     p: { ...photonParams, spin, turn: 1 },
     close: { size: horizonClose, p: { turn: slowDown, width: keys([0, 1], [0.55, 1.8], [POP_FRAC, 2.2]) } },
   });
   fx.shape(blackHoleDisc, {
     name: 'accretion', at: OPEN, size: discQuad,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.78 : 0.15,
+    color: fx.recoloured('accretion') ? 'accent' : 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.78 : 0.15,
     p: { ...discParams, spin, turn: 1, side: 1 },
     close: { size: discClose, p: { turn: slowDown } },
   });
@@ -182,13 +182,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const starRate = fx.p.stars * fx.intensity;
 
   /**
-   * Gives each infalling particle radial depth spread, exact tangent alignment along its curving inward spiral,
+   * Aligns each infalling particle with the tangent of its curving inward spiral,
    * tidal spaghettification (stretching longer as it accelerates inward), and clean disappearance at the horizon.
    */
   const infall = (omegaScale: number, stretchGain: number): ((p: Particle) => void) => (p) => {
-    const spread = 0.76 + 0.28 * p.r[3];
-    p.x *= spread;
-    p.y *= spread;
     const r = Math.hypot(p.x, p.y);
     const a = Math.atan2(p.y, p.x);
     const u = p.u;
@@ -211,7 +208,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (dustRate > 0) {
     fx.sprites({
       name: 'dust', sprite: 'spark', rate: dustRate, life: [0.55, 1],
-      from: { shape: 'ring', r: pullReach }, speed: 0,
+      from: { shape: 'ring', r: pullReach }, speed: [-0.32 * pullReach, 0],
       orbit: calm ? 0 : [baseOmega * 0.9, baseOmega * 1.5],
       pull: { to: [0, 0], over: drain },
       size: [0.048, 0.075], aspect: [2.1, 3.5],
@@ -226,7 +223,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (starRate > 0) {
     fx.sprites({
       name: 'stars', sprite: 'flare', rate: starRate, life: [0.65, 1],
-      from: { shape: 'ring', r: pullReach * 1.02 }, speed: 0,
+      from: { shape: 'ring', r: pullReach * 1.02 }, speed: [-0.35 * pullReach, 0],
       orbit: calm ? 0 : [baseOmega * 0.72, baseOmega * 1.25],
       pull: { to: [0, 0], over: drain },
       size: [0.062, 0.105], aspect: [1.2, 1.8],
@@ -249,7 +246,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (dustRate > 0) {
     fx.sprites({
       name: 'dust', when: 'stop', sprite: 'spark', count: Math.max(6, Math.round(fx.p.dust * 0.45 * k)),
-      emit: 0.18, life: [0.24, 0.34], from: { shape: 'ring', r: pullReach * 0.82 }, speed: 0,
+      emit: 0.18, life: [0.24, 0.34], from: { shape: 'ring', r: pullReach * 0.82 }, speed: [-0.65 * pullReach, 0],
       orbit: calm ? 0 : [baseOmega * 0.5, baseOmega * 0.8], pull: { to: [0, 0], over: drain },
       size: [0.035, 0.058], aspect: [1.8, 3.0],
       sizeOver: keys([0, 0.3], [0.2, 1], [0.85, 0.6], [1, 0]),
@@ -332,8 +329,8 @@ export default defineEffect({
     discTilt: { default: 0.36, min: 0.18, max: 0.85, about: 'Apparent flatness of the swirling accretion disc: 0.18 is nearly edge-on, 0.85 nearly face-on.' },
     photonRing: { default: 1, min: 0.3, max: 2.5, about: 'Thickness and brightness of the glowing photon ring hugging the event horizon edge.' },
     arms: { default: 3, min: 1, max: 6, about: 'Number of glowing plasma spiral streams winding inward through the accretion disc; rounded to a whole number.' },
-    dust: { default: 22, min: 0, max: 56, about: 'Streaks of glowing dust pulled inward along curving paths per second.' },
-    stars: { default: 10, min: 0, max: 28, about: 'Bright star flares drawn in from all sides and stretched as they fall per second.' },
+    dust: { default: 22, min: 0, max: 56, about: 'Streaks of glowing dust pulled inward along curving paths per second, 0 for none.' },
+    stars: { default: 10, min: 0, max: 28, about: 'Bright star flares drawn in from all sides and stretched as they fall per second, 0 for none.' },
   },
   variants: {
     quasar: {

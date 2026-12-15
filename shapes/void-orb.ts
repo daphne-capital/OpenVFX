@@ -9,7 +9,7 @@ import { defineShape } from '../core/define.ts';
 export const voidSphere = defineShape({
   name: 'void-sphere',
   about: 'A dark turbulent sphere of nothingness shading deeply into its centre, drawn without glow.',
-  params: { radius: 0.72, swirl: 1.2, throb: 0 },
+  params: { radius: 0.72, swirl: 1.2, throb: 0, tint: 0 },
   glsl: `vec4 shape(vec2 uv) {
   float on = step(0.012, p_radius);
   float r = length(uv);
@@ -22,6 +22,11 @@ export const voidSphere = defineShape({
   vec3 abyss = c0 * 0.09;
   vec3 edgeShade = mix(c0 * 0.48, c1 * 0.72, smoothstep(0.68, 1.0, rn));
   vec3 col = mix(abyss, edgeShade, smoothstep(0.45, 0.98, rn) * (0.72 + 0.45 * n));
+  // Keep the pupil dark while carrying the player's second colour through
+  // the swirling mantle, all the way out to the brighter accent rim.
+  float mantle = smoothstep(0.08, 0.64, rn + 0.18 * n);
+  vec3 dye = mix(c0, c1, smoothstep(0.74, 1.0, rn)) * (0.14 + mantle * (0.43 + 0.22 * n));
+  col = mix(col, dye, p_tint);
   // Subtle shadow-crescent shading gives spherical volume.
   float sphereShade = 0.84 + 0.16 * clamp(dot(uv / max(p_radius, 0.01), vec2(-0.55, 0.65)), -1.0, 1.0);
   col *= sphereShade + p_throb * 0.12 * smoothstep(0.6, 1.0, rn);

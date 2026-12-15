@@ -48,7 +48,7 @@ float ccSeg(vec2 p, vec2 a, vec2 b) {
 }
 
 float ccStroke(float d, float w, float pxFloor, float solidMode, float aa) {
-  float minW = PIXEL > 0.0 ? max(0.005, pxFloor * 0.42) : (solidMode > 0.5 ? 0.004 : 0.0015);
+  float minW = PIXEL > 0.0 ? 0.002 : (solidMode > 0.5 ? 0.004 : 0.0015);
   float on = step(minW, w);
   float we = max(w, pxFloor);
   if (PIXEL > 0.0) return step(abs(d), we) * on;
@@ -176,8 +176,8 @@ vec4 shape(vec2 uv) {
   float coreRev = smoothstep(0.55, 0.95, p_draw) * (1.0 - smoothstep(0.15, 0.55, p_fade)) * step(PIXEL, 0.035);
 
   float cOut = ccStroke(dOut, wOut, pxRadial, S, uvPx) * reveal;
-  float cIn = ccStroke(dIn, wIn, pxRadial * 0.9, S, uvPx) * reveal;
-  float cStar = ccStroke(dStar, wStar, pxIso * 0.9, S, uvPx) * inRev;
+  float cIn = ccStroke(dIn, wIn, pxRadial * 0.9, S, uvPx) * reveal * step(pxIso, 0.17);
+  float cStar = ccStroke(dStar, wStar, pxIso * 0.9, S, uvPx) * inRev * step(pxIso, 0.12);
   float cCore = ccStroke(dCore, wIn * 0.9, pxRadial, S, uvPx) * coreRev;
 
   // Soft arcane bloom on glowing themes, fading cleanly inside the quad so edges never clip.
@@ -206,7 +206,7 @@ vec4 shape(vec2 uv) {
   col = mix(col, coreCol, cCore);
 
   // Crisp ink outline on the outer rim only (scaled so thin rims never turn all ink).
-  float dRimSigned = dOut - wOut;
+  float dRimSigned = dOut - max(wOut, pxRadial);
   float inkD = dRimSigned * max(1.0, 0.065 / max(wOut, 1e-4));
   vec3 rimInked = inked(col, inkD);
   col = mix(col, rimInked, cOut);
@@ -259,14 +259,14 @@ vec4 shape(vec2 uv) {
   float wMain = p_width * (0.82 + 0.36 * crest);
   float wEcho = p_width * 0.42 * (1.0 - p_breakup);
 
-  float minW = PIXEL > 0.0 ? max(0.005, pxRadial * 0.42) : (S > 0.5 ? 0.004 : 0.0015);
+  float minW = PIXEL > 0.0 ? 0.002 : (S > 0.5 ? 0.004 : 0.0015);
   float weM = max(wMain, pxRadial);
   float weE = max(wEcho, pxRadial * 0.85);
 
   float cMain = (PIXEL > 0.0 ? step(dMain, weM)
               : (S > 0.5 ? 1.0 - smoothstep(weM - uvPx, weM + uvPx, dMain) : stroke(dMain, weM))) * step(minW, wMain) * arcMask;
   float cEcho = (PIXEL > 0.0 ? step(dEcho, weE)
-              : (S > 0.5 ? 1.0 - smoothstep(weE - uvPx, weE + uvPx, dEcho) : stroke(dEcho, weE))) * step(minW, wEcho) * 0.7 * arcMask;
+              : (S > 0.5 ? 1.0 - smoothstep(weE - uvPx, weE + uvPx, dEcho) : stroke(dEcho, weE))) * step(minW, wEcho) * 0.7 * arcMask * step(PIXEL, 0.08);
 
   float quadFade = 1.0 - smoothstep(0.86, 0.98, r);
   float glowA = (1.0 - S) * EDGE * p_bloom * 0.7 * halo(max(dMain - weM, 0.0), weM * 3.5 + 0.07) * quadFade * arcMask;

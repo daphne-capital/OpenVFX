@@ -1,25 +1,25 @@
 {
   "id": "shield.bubble",
-  "author": "opus-author-shield",
-  "verdict": "reject",
-  "reviewer": "opus-critic-o",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Rainfall",
   "scores": {
-    "reads": 2,
-    "timing": 4,
+    "reads": 4,
+    "timing": 5,
     "style": 4,
-    "distinct": 4,
+    "distinct": 5,
     "complete": 4,
     "customisable": 4
   },
-  "notes": "Both points of the last rejection are fixed on my own renders. Soft themes now shatter: lattice and highlight gone by 4.13 s, the rim flares with the stop ring and thins away, only shards after 4.2 s, nothing of the sphere by 4.28 s, in neon on dark and light (s-break-neon, s-break-neon-light), fortress, 96 px, neon~toon, generated style 3 on light and multiply on light; stops at 0.1 s and 1.3 s break the same. The pixel stop flash is a solid band with no seam at 4.01-4.06 s, dark and light (s-pixel-stopflash, -light). MUST FIX (one point): in pixel art at a small size the standing bubble loses its rim, so it is a rimless blotch or not drawn at all. At --cell 96 the plain effect's pixel row is a ragged orange blotch of lattice with no rim from 0.58 s to 3.98 s and becomes a bubble only in the stop flash at 4.06 s (s-matrix-96, row 3; toon and neon keep their rims). The shipped holy variant (pattern 0) in pixel at --cell 96 draws no bubble at all while it holds, only twinkle crosses at 1.00-3.98 s (s-pixel-holy-96); holy+mini at --cell 160 the same (s-pixel-holy-mini-160); take 7 at amount 1 (radius 0.63, pattern 0.02) is three specks on --takes 8 --theme pixel --bg light at 4 s and only twinkle specks for its whole hold at --extent 4.1 --cell 240 (s-pixel-take7-small). Cause, shapes/shield.ts: rimOn = step(mix(1e-4, 0.75*px, S), rimW) cuts the solid rim, and with it the outer edge band (outA * rimOn), whenever the band is under 0.75 of an art pixel, which for a small standing bubble is always. Fix: while the dome stands, hold the solid rim and its outer edge at about 1.5 art pixels at least, as the hot line and outer edge already intend, and cut it only as the close thins it (test the closing's rim factor, not the absolute width), so holy at --cell 96 --theme pixel shows a gold ring with its highlight from 0.2 s to 4.0 s and the plain pixel row at 96 px shows a rimmed bubble. The approved portal.swirl reads at 96 px in pixel (nb-portal-pixel-96). Everything else holds: gate 69/69, opening layered (ring overshoots onto the rim, sparks at 0.11 s), loop seamless at 2.0 s, toon and pixel on light empty by 4.51 s, all 7 parts switch off and recolour alone, a list of three shows all three on dark and light in neon, toon and pixel, 10 parameters visible at both ends and all at max inside 4.1, 5 variants match their abouts, toxic+mini and holy+fortress stack, takes, scale, speed, hue, grey, gravity 0 with wind 40, reduced motion, intensity 2, generated style 7. Smaller: twinkles recoloured alone turn a pale mint rather than the colour asked; at twinkleSize 2 in pixel the turned crosses are large ragged blocks that overlap the rim.",
+  "notes": "The pixel rim holds at 96 px even with holy or the thinnest plain shell, and in take 7 on light. The layered snap, seamless hold and clean shatter read in all three themes. I switched off and recoloured all seven parts individually, tested one and three colours, blends, forces, scale, speed, all five variants and stacks, both ends of ten parameters and twelve takes. The weakest detail is twinkleSize 2 in pixel on light, where oversized plus signs crowd the upper rim at 1.43 to 1.8 s. The mesh and silhouette remain clear.",
   "source": {
-    "effects/shield/bubble.ts": "010d41fbf54ee0631add2073eda24ded3fc15d26cbbc79495436fd4f248856f9",
+    "effects/shield/bubble.ts": "c17d453cbc456e769d7db8399a4c9de7029874135332fb2a4ed7a23168970cc0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
-    "shapes/shield.ts": "26a137a1c648396eb04bc7f776dd9751a56594c9e360f32f710f471176fe07bb",
+    "shapes/shield.ts": "d0d806f7ec0a8c5673d476035f416c5f6c54bb6b0cc27dcfed454e4ddfd2516f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "a97107b0451b7251ae40f8bf5a167dd6e3ce369b3c5830a106ae475e1b4bafdb",
-  "at": "2026-12-14T22:43:30.517Z",
+  "sheet": "b8166f035f4f8e8f3bd402cd2e396c968c6063de546b649aad67d13b3279c773",
+  "at": "2026-12-15T10:50:37.528Z",
   "history": [
     {
       "id": "shield.bubble",
@@ -86,6 +86,29 @@
       },
       "sheet": "2b72ad0e07d7e3f9e2c8838a4957e6e0d46658eb3a59b39820c83ec09fc8b256",
       "at": "2026-12-14T20:21:30.549Z"
+    },
+    {
+      "id": "shield.bubble",
+      "author": "opus-author-shield",
+      "verdict": "reject",
+      "reviewer": "opus-critic-o",
+      "scores": {
+        "reads": 2,
+        "timing": 4,
+        "style": 4,
+        "distinct": 4,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "Both points of the last rejection are fixed on my own renders. Soft themes now shatter: lattice and highlight gone by 4.13 s, the rim flares with the stop ring and thins away, only shards after 4.2 s, nothing of the sphere by 4.28 s, in neon on dark and light (s-break-neon, s-break-neon-light), fortress, 96 px, neon~toon, generated style 3 on light and multiply on light; stops at 0.1 s and 1.3 s break the same. The pixel stop flash is a solid band with no seam at 4.01-4.06 s, dark and light (s-pixel-stopflash, -light). MUST FIX (one point): in pixel art at a small size the standing bubble loses its rim, so it is a rimless blotch or not drawn at all. At --cell 96 the plain effect's pixel row is a ragged orange blotch of lattice with no rim from 0.58 s to 3.98 s and becomes a bubble only in the stop flash at 4.06 s (s-matrix-96, row 3; toon and neon keep their rims). The shipped holy variant (pattern 0) in pixel at --cell 96 draws no bubble at all while it holds, only twinkle crosses at 1.00-3.98 s (s-pixel-holy-96); holy+mini at --cell 160 the same (s-pixel-holy-mini-160); take 7 at amount 1 (radius 0.63, pattern 0.02) is three specks on --takes 8 --theme pixel --bg light at 4 s and only twinkle specks for its whole hold at --extent 4.1 --cell 240 (s-pixel-take7-small). Cause, shapes/shield.ts: rimOn = step(mix(1e-4, 0.75*px, S), rimW) cuts the solid rim, and with it the outer edge band (outA * rimOn), whenever the band is under 0.75 of an art pixel, which for a small standing bubble is always. Fix: while the dome stands, hold the solid rim and its outer edge at about 1.5 art pixels at least, as the hot line and outer edge already intend, and cut it only as the close thins it (test the closing's rim factor, not the absolute width), so holy at --cell 96 --theme pixel shows a gold ring with its highlight from 0.2 s to 4.0 s and the plain pixel row at 96 px shows a rimmed bubble. The approved portal.swirl reads at 96 px in pixel (nb-portal-pixel-96). Everything else holds: gate 69/69, opening layered (ring overshoots onto the rim, sparks at 0.11 s), loop seamless at 2.0 s, toon and pixel on light empty by 4.51 s, all 7 parts switch off and recolour alone, a list of three shows all three on dark and light in neon, toon and pixel, 10 parameters visible at both ends and all at max inside 4.1, 5 variants match their abouts, toxic+mini and holy+fortress stack, takes, scale, speed, hue, grey, gravity 0 with wind 40, reduced motion, intensity 2, generated style 7. Smaller: twinkles recoloured alone turn a pale mint rather than the colour asked; at twinkleSize 2 in pixel the turned crosses are large ragged blocks that overlap the rim.",
+      "source": {
+        "effects/shield/bubble.ts": "010d41fbf54ee0631add2073eda24ded3fc15d26cbbc79495436fd4f248856f9",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/shield.ts": "26a137a1c648396eb04bc7f776dd9751a56594c9e360f32f710f471176fe07bb",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "a97107b0451b7251ae40f8bf5a167dd6e3ce369b3c5830a106ae475e1b4bafdb",
+      "at": "2026-12-14T22:43:30.517Z"
     }
   ]
 }

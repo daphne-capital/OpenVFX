@@ -34,13 +34,16 @@ export const gateFrame = defineShape({
     width: 0.055,
     /** Whole glint turns per period U; 0 holds still in reduced motion. */
     glint: 1,
+    openTime: 0.16,
   },
   glsl: `${ELLIPSE_GLSL}
 vec4 shape(vec2 uv) {
   if (p_width <= 0.002) return vec4(0.0);
-  vec2 ab = vec2(max(0.12, p_radius * p_tilt), max(0.12, p_radius));
+  float intro = 1.0 - clamp(T / p_openTime, 0.0, 1.0);
+  float radius = p_radius * (1.0 - 0.26 * intro * intro * intro);
+  vec2 ab = vec2(max(0.12, radius * p_tilt), max(0.12, radius));
   float ed = sdEllipse(uv, ab);
-  float hw = max(p_width * 0.5, PIXEL * 0.65);
+  float hw = max(p_width * (0.5 - 0.1 * intro), PIXEL * 0.65);
   float d = abs(ed) - hw;
   float ang = atan(uv.y, uv.x / max(p_tilt, 0.2));
   float turns = floor(p_glint + 0.5);
@@ -70,7 +73,7 @@ vec4 shape(vec2 uv) {
 
 /**
  * The shimmering liquid sheet inside the standing ring frame.
- * Supports rim-inward fill via `hole` (1 -> 0) and organic outward concentric water ripples via `flow` cycles per period U.
+ * Supports rim-inward fill over `fillTime` (1 -> 0) and organic outward concentric water ripples via `flow` cycles per period U.
  * c0: liquid body (primary), c1: shimmering specular crests (core), c2: deeper water troughs (secondary).
  */
 export const gateSurface = defineShape({
@@ -80,7 +83,7 @@ export const gateSurface = defineShape({
     radius: 0.76,
     tilt: 0.65,
     /** Inner empty hole fraction 0..1; animate 1 -> 0 to fill from the rim inward. */
-    hole: 0,
+    fillTime: 0.52,
     /** Ripple contrast and wave visibility, 0.15..2.2. */
     ripple: 1,
     /** Concentric ripple rings across the surface. */
@@ -93,8 +96,10 @@ vec4 shape(vec2 uv) {
   vec2 ab = vec2(max(0.1, p_radius * p_tilt), max(0.1, p_radius));
   float dOut = sdEllipse(uv, ab);
   float d = dOut;
-  if (p_hole > 0.004) {
-    float dHole = -sdEllipse(uv, ab * min(0.99, p_hole));
+  float opening = clamp(T / p_fillTime, 0.0, 1.0);
+  float hole = pow(1.0 - clamp(opening / 0.54, 0.0, 1.0), 3.0);
+  if (hole > 0.004) {
+    float dHole = -sdEllipse(uv, ab * min(0.99, hole));
     d = max(dOut, dHole);
   }
   vec2 norm = uv / ab;
@@ -102,7 +107,8 @@ vec4 shape(vec2 uv) {
   float ang = atan(norm.y, norm.x);
   float wCount = max(1.0, floor(p_waves + 0.5));
   float cycles = floor(p_flow + 0.5);
-  float rip = clamp(p_ripple, 0.0, 2.5);
+  float surge = sin(3.14159265 * clamp((opening - 0.35) / 0.65, 0.0, 1.0));
+  float rip = clamp(p_ripple * (1.0 + 0.4 * surge), 0.0, 2.5);
 
   // Organic liquid surface wobble (exact integer cycles per U -> zero loop seam).
   float uPhase = 6.2831853 * cycles * U;
@@ -121,7 +127,7 @@ vec4 shape(vec2 uv) {
   // Subtle depth gradient across the water mirror (slightly brighter top-right, deeper bottom-left).
   float slope = clamp(0.5 + 0.35 * norm.x + 0.28 * norm.y, 0.0, 1.0);
   // Bright meniscus along the advancing rim-inward fill edge.
-  float fillEdge = p_hole > 0.004 ? exp(-pow(max(0.0, rn - p_hole) / 0.11, 2.0)) : 0.0;
+  float fillEdge = hole > 0.004 ? exp(-pow(max(0.0, rn - hole) / 0.11, 2.0)) : 0.0;
   float rimMeniscus = smoothstep(0.76, 0.99, rn);
 
   if (EDGE > 0.2) {

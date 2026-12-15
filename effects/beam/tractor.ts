@@ -9,7 +9,7 @@ type Params = 'width' | 'height' | 'liftSpeed' | 'rings' | 'ringWidth' | 'rays' 
 const UP = Math.PI / 2;
 // Two seconds: 30 drawings at 15 fps (toon) and 24 at 12 fps (pixel), so stepped themes loop cleanly.
 const PERIOD = 2;
-// Opening duration: just past `attack` (0.2 s) so standing layers hand off at full opacity with no flat-theme fade.
+// The cone extends before the loose debris begins to rise.
 const OPEN = 0.24;
 // Release duration after stop(): cone narrows to a line, floor circle contracts shut, then the line retracts upward.
 const RELEASE = 0.6;
@@ -71,6 +71,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const floorH = floorW * FLOOR_TILT;
 
   const sharedCone = {
+    opening: OPEN,
     topW: TOP_W,
     botW: BOT_W,
     topY: TOP_Y,
@@ -90,6 +91,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     tilt: 0.2,
   };
   const floorParams = {
+    opening: OPEN * 0.58,
     radius: 1 / FLOOR_ROOM,
     width: (flat ? 0.12 * Math.sqrt(chunk) : 0.1) * fx.p.ringWidth,
     inner: 0.54,
@@ -97,42 +99,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     solid: flat ? 1 : 0,
   };
 
-  // ---- Opening (0..OPEN): the emitter lights up, the beam shoots downward to the floor and widens into a cone,
-  // and the bright elliptical floor circle snaps open.
-  const openReach = (u: number): number => ease.outCubic(u);
-  const openPinch = (u: number): number => 0.22 + 0.78 * ease.outCubic(u);
-  const openEmitSize = (u: number): number => W * 0.28 * (0.25 + 0.75 * ease.outBack(u));
-
-  fx.shape(tractorCone, {
-    name: 'cone', loop: false, dur: OPEN, pos: conePos, size: coneSize,
-    color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
-    p: { ...coneParams, reach: openReach, pinch: openPinch },
-  });
-  fx.shape(tractorRings, {
-    name: 'rings', loop: false, dur: OPEN, pos: conePos, size: coneSize,
-    color: 'accent', color2: 'core', color3: 'primary', glow: soft ? 0.95 : 0,
-    p: { ...ringParams, reach: openReach, pinch: openPinch },
-  });
-  fx.shape(disc, {
-    name: 'emitter', loop: false, dur: OPEN, pos: [0, 0], size: openEmitSize,
-    color: 'primary', color2: 'core', glow: soft ? 0.95 : 0,
-    p: { radius: 0.8, bloom: soft ? 1 : 0 },
-  });
-  if (soft) {
-    fx.shape(glow, {
-      name: 'emitter', loop: false, dur: OPEN, pos: [0, 0], size: (u) => W * 0.58 * ease.out(u),
-      color: 'accent', color2: 'core', glow: 1, alpha: keys([0, 0.2], [0.4, 0.9], [1, 0.6]), p: { power: 1.6 },
-    });
-  }
-
-  // Floor ring snaps open as the beam touches down halfway through the opening.
+  // Carry the same four shapes from the opening through the hold and release.
+  // Swapping a part for a picture or changing its speed keeps one continuous target.
   const touchAt = OPEN * 0.42;
-  const touchDur = OPEN - touchAt;
+  const coneClose = { size: closeConeQuad, p: { pinch: closePinch, reach: closeReach } };
   fx.shape(tractorFloor, {
-    name: 'floorRing', loop: false, at: touchAt, dur: touchDur, pos: floorPos,
-    size: [(u) => floorW * (0.2 + 0.8 * ease.outBack(u)), (u) => floorH * (0.2 + 0.8 * ease.outBack(u))],
+    name: 'floorRing', at: touchAt, pos: floorPos, size: [floorW, floorH],
     color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
-    p: floorParams,
+    p: floorParams, close: { size: closeFloor },
   });
   if (flat) {
     fx.shape(solidRing, {
@@ -156,33 +130,25 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: ['core', 'accent', 'primary'], glow: 1,
   });
 
-  // ---- Standing (at: OPEN, looping seamlessly every PERIOD = 2 s)
-  const coneClose = { size: closeConeQuad, p: { pinch: closePinch, reach: closeReach } };
-
-  fx.shape(tractorFloor, {
-    name: 'floorRing', at: OPEN, pos: floorPos, size: [floorW, floorH],
-    color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
-    p: floorParams, close: { size: closeFloor },
-  });
   fx.shape(tractorCone, {
-    name: 'cone', at: OPEN, pos: conePos, size: coneSize,
+    name: 'cone', pos: conePos, size: coneSize,
     color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
     p: { ...coneParams, reach: 1, pinch: 1 }, close: coneClose,
   });
   fx.shape(tractorRings, {
-    name: 'rings', at: OPEN, pos: conePos, size: coneSize,
+    name: 'rings', pos: conePos, size: coneSize,
     color: 'accent', color2: 'core', color3: 'primary', glow: soft ? 0.95 : 0,
     p: { ...ringParams, reach: 1, pinch: 1 }, close: coneClose,
   });
   fx.shape(disc, {
-    name: 'emitter', at: OPEN, pos: [0, 0], size: W * 0.28,
+    name: 'emitter', pos: [0, 0], size: W * 0.28,
     color: 'primary', color2: 'core', glow: soft ? 0.95 : 0,
     p: { radius: (u) => 0.78 + (calm ? 0 : 0.06 * Math.sin(u * TAU)), bloom: soft ? 1 : 0 },
     close: { size: closeEmitter },
   });
   if (soft) {
     fx.shape(glow, {
-      name: 'emitter', at: OPEN, pos: [0, 0], size: W * 0.58,
+      name: 'emitter', pos: [0, 0], size: W * 0.58,
       color: 'accent', color2: 'core', glow: 1,
       alpha: (u) => 0.6 + (calm ? 0 : 0.14 * Math.sin(u * TAU)),
       p: { power: 1.6 }, close: { size: closeEmitter, alpha: keys([0, 1], [0.68, 1.1], [0.86, 0]) },
@@ -273,7 +239,7 @@ export default defineEffect({
   timing: 'sustained',
   duration: PERIOD,
   release: RELEASE,
-  attack: 0.2,
+  attack: 0.055,
   extent: 2.15,
   center: [0, -1.4],
   extentMax: 4.0,
@@ -282,7 +248,7 @@ export default defineEffect({
     width: { default: 1.1, min: 0.55, max: 1.9, about: 'Radius of the tractor cone and bright ring at the floor, in units; 1.1 frames a character.' },
     height: { default: 2.8, min: 1.6, max: 4.2, about: 'Distance from the overhead emitter at the origin down to the floor circle, in units.' },
     liftSpeed: { default: 1, min: 0.5, max: 1.6, about: 'How fast the horizontal rings, motes and debris rise up the cone; 0.5 is a gentle float, 1.6 a brisk pull.' },
-    rings: { default: 4, min: 2, max: 7, about: 'Number of horizontal rings travelling upward inside the cone; rounded to a whole number.' },
+    rings: { default: 4, min: 2, max: 7, about: 'Number of rising rings, rounded to a whole number. Small pixel grids show fewer to keep them separate.' },
     ringWidth: { default: 1, min: 0.5, max: 2, about: 'Thickness of the rising horizontal rings and the bright floor ring.' },
     rays: { default: 0.85, min: 0, max: 1.4, about: 'Strength of the inner rays streaming down inside the cone; 0 for none.' },
     motes: { default: 14, min: 0, max: 36, about: 'Glowing motes rising and swaying inside the beam per second; 0 for none.' },

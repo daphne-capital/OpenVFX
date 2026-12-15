@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Rgb, Role, Vec2 } from '../../core/index.ts';
+import type { Fx, Rgb, Role, SpritesSpec, Vec2 } from '../../core/index.ts';
 
 type Params = 'radius' | 'leaves' | 'speed' | 'tilt' | 'wave' | 'leafSize' | 'windWidth' | 'strays';
 
@@ -36,54 +36,31 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const n = fx.intensity;
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  // Soft themes blur edges without the flat-theme chunk boost, and 'petal' is a slender lens; boost soft leaf weight
-  // so leaves and petals read as plump, unmistakable foliage rather than thin needles in neon.
-  const sizeWeight = lSize * (soft ? 1.85 : 1.08);
+  // A lens needs enough width to catch a full art pixel as it turns edge-on.
+  const sizeWeight = lSize * (soft ? 1.85 : fx.look.theme.pixel > 0 ? 1.56 : 1.3);
 
   // Angular velocity in radians per second: whole turns per 2 s period so loops join with zero seam.
   const spinTurns = calm ? Math.sign(turns) * Math.min(1, Math.abs(turns)) : turns;
-  const omega = (TAU * spinTurns) / PERIOD;
   const dirSign = spinTurns < 0 ? -1 : 1;
 
   // Keep highlights crisp on both dark and light backgrounds (where neon turns 'core' deep blue).
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
   const leafHot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
 
-  // Project orbiting particles from the flat circle onto the wide tilted undulating ring, plus 3D tumbling flutter.
-  const projectOrbit = (bandSpread: number, tumbleSpeed: number) => (p: Particle): void => {
-    const ang = Math.atan2(p.y, p.x);
-    const rad = Math.hypot(p.x, p.y) * (1 - bandSpread * 0.5 + bandSpread * p.r[0]);
-    const pt = ringPoint(ang, rad, tilt, wave * 1.12, p.r[1] * TAU, (p.r[2] - 0.5) * 0.36);
-    p.x = pt[0];
-    p.y = pt[1];
-    if (!calm) {
-      const flip = 0.58 + 0.42 * Math.abs(Math.cos(p.age * (tumbleSpeed + 3.5 * p.r[3]) + p.r[2] * TAU));
-      p.aspect *= flip;
-    }
-  };
-
-  // For the stop fly-apart burst: start right on the tilted banked ellipse at u = 0, relaxing outward as leaves scatter
-  // while leaving gravity's vertical pull intact (multiplier stays strictly >= tilt > 0.24).
-  const projectScatter = (p: Particle): void => {
-    const yScale = tilt + (1 - tilt) * 0.45 * ease.out(p.u);
-    const bx = p.x;
-    const by = p.y * yScale;
-    p.x = bx * BANK_COS - by * BANK_SIN;
-    p.y = bx * BANK_SIN + by * BANK_COS;
-    if (!calm) {
-      const flip = 0.58 + 0.42 * Math.abs(Math.cos(p.age * (6 + 4 * p.r[3]) + p.r[2] * TAU));
-      p.aspect *= flip;
-    }
-  };
+  // The vortex is banked in view space. Keep its leaves on the same path as
+  // the wind ribbons and let loose leaves inherit the game's full forces.
+  const green: Role = fx.recoloured('leaves') ? 'primary' : 'good';
+  const blossom: Role = fx.recoloured('petals') ? 'secondary' : 'accent';
+  const air: Role = fx.recoloured('breeze') ? 'accent' : hot;
 
   // Standing ring particles hand off smoothly to the outward stop burst over the first 0.16 of release.
-  const handoffClose = { size: keys([0, 1], [0.16, 0]) };
+  const handoffClose = { size: keys([0, 1], [0.16, 0]), alpha: keys([0, 1], [0.16, 1], [0.2, 0]) };
   const strayClose = { size: keys([0, 1], [0.55, 0]) };
   const stopShrink = keys([0, 0.72], [0.16, 1], [0.76, 0.88], [1, 0]);
 
   // ---- 1. Streaks of wind winding between the leaves (3 smooth helical ribbons)
 
-  if (windW > 0.005) {
+  if (windW > 0) {
     const basePhi = fx.rand.next() * TAU;
     const ribbonClose = {
       size: keys([0, 1], [0.18, 1.15], [0.48, 0]),
@@ -109,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           },
           width: w,
           taper: (s) => Math.sin(clamp01(s) * Math.PI) ** 0.75,
-          color: b.col,
+          color: fx.recoloured('wind') ? ['secondary', 'accent', 'accent'] : b.col,
           alpha: flat ? 1 : 0.56,
           glow: soft ? 0.85 : 0.12,
           close: ribbonClose,
@@ -118,192 +95,90 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
   }
 
-  // ---- 2. Swirling leaves spinning around the tilted ring, rising & falling, tumbling individually
-
-  const leafRate = leafCount * 0.65 * n;
-  const petalRate = leafCount * 0.35 * n;
-  // Stream life = 1 s divides PERIOD = 2 s cleanly for an exact seamless loop.
-  fx.sprites({
-    name: 'leaves',
-    sprite: 'petal',
-    rate: leafRate,
-    life: [0.85, 1.0],
-    from: { shape: 'ring', r: R },
-    speed: 0,
-    orbit: omega,
-    size: [0.115 * sizeWeight, 0.18 * sizeWeight],
-    aspect: [1.35, 1.9],
-    rot: [0, TAU],
-    spin: calm ? [-1.5, 1.5] : [-8.5, 8.5],
-    sizeOver: keys([0, 0.3], [0.14, 1], [0.86, 1], [1, 0]),
-    alpha: soft ? 0.96 : 1,
-    alphaOver: fade(0.08, 0.12),
-    color: ['good', 'good', leafHot],
-    glow: soft ? 0.72 : 0.12,
-    each: projectOrbit(0.32, 4.5),
-    close: handoffClose,
-  });
-
-  // ---- 3. Bright petals interleaving with the leaves around the ring
-
-  fx.sprites({
-    name: 'petals',
-    sprite: 'petal',
-    rate: petalRate,
-    life: [0.8, 1.0],
-    from: { shape: 'ring', r: R * 1.03 },
-    speed: 0,
-    orbit: omega,
-    size: [0.095 * sizeWeight, 0.148 * sizeWeight],
-    aspect: [1.35, 1.9],
-    rot: [0, TAU],
-    spin: calm ? [-1.8, 1.8] : [-10.5, 10.5],
-    sizeOver: keys([0, 0.3], [0.14, 1], [0.86, 1], [1, 0]),
-    alpha: soft ? 0.96 : 1,
-    alphaOver: fade(0.08, 0.12),
-    color: ['accent', 'primary', hot],
-    glow: soft ? 0.88 : 0.14,
-    each: projectOrbit(0.36, 5.5),
-    close: handoffClose,
-  });
-
-  // ---- 4. Breeze motes catching the airflow along the tilted swirl
-
-  fx.sprites({
-    name: 'breeze',
-    sprite: 'mote',
-    rate: (8 + leafCount * 0.4) * n,
-    life: [0.65, 1.0],
-    from: { shape: 'ring', r: R * 0.96 },
-    speed: 0,
-    orbit: omega * 1.25,
-    size: [0.055 * (soft ? 1.35 : 1), 0.088 * (soft ? 1.35 : 1)],
-    sizeOver: keys([0, 0.25], [0.18, 1], [0.82, 0.88], [1, 0]),
-    alphaOver: fade(0.1, 0.25),
-    color: [hot, 'primary', 'good'],
-    glow: soft ? 0.95 : 0.18,
-    each: projectOrbit(0.42, 3),
-    close: { size: keys([0, 1], [0.35, 0]) },
-  });
-
-  // ---- 5. Stray leaves breaking off the outer edge of the ring and blowing away under real gravity & wind
-
-  if (strayRate > 0) {
-    fx.sprites({
-      name: 'strays',
-      sprite: 'petal',
-      rate: strayRate * n,
-      life: [0.65, 1.0],
-      from: { shape: 'ring', r: R * 0.98 },
-      speed: [1.0, 1.95],
-      drag: 1.7,
-      gravity: 1.35,
-      size: [0.1 * sizeWeight, 0.155 * sizeWeight],
-      aspect: [1.5, 2.15],
-      rot: [0, TAU],
-      spin: calm ? [-2, 2] : [-9.5, 9.5],
-      sizeOver: keys([0, 0.3], [0.16, 1], [0.78, 0.9], [1, 0]),
-      alphaOver: fade(0.08, 0.25),
-      wobble: calm ? undefined : { amp: 0.14, freq: 2.6 },
-      color: ['good', 'primary', 'accent'],
-      glow: soft ? 0.78 : 0.12,
-      close: strayClose,
+  // ---- 2. Each leaf is a curved, tapering strip. The broad face rolls
+  // edge-on and opens again a whole number of times per turn of the clock.
+  const leafTotal = Math.max(4, Math.round(leafCount * Math.sqrt(n) * (calm ? 0.72 : 1)));
+  const breezeTotal = Math.round((6 + leafTotal * 0.32) * (calm ? 0.6 : 1));
+  const crown = fx.rand.angle();
+  const scatter: SpritesSpec[] = [];
+  for (let i = 0; i < leafTotal + breezeTotal; i++) {
+    const mote = i >= leafTotal;
+    const petal = !mote && i % 3 === 1;
+    const part = mote ? 'breeze' : petal ? 'petals' : 'leaves';
+    const phase = crown + TAU * ((mote ? i - leafTotal : i) + fx.rand.range(-0.4, 0.4)) / (mote ? breezeTotal : leafTotal);
+    const radius = R * fx.rand.range(0.84, 1.16);
+    const heave = fx.rand.angle();
+    const yOff = fx.rand.range(-0.18, 0.18);
+    const flip = fx.rand.angle();
+    const rolls = calm ? 1 : 2 + fx.rand.int(3);
+    const length = mote ? (soft ? 0.2 : 0.13) : sizeWeight * fx.rand.range(0.29, 0.45) * (petal ? 0.82 : 1);
+    const ink = mote ? air : petal ? blossom : green;
+    const tip = fx.recoloured(part) ? ink : mote ? 'primary' : petal ? hot : leafHot;
+    fx.ribbon({
+      name: part, dur: PERIOD, segments: mote ? 2 : 4,
+      path: (s, u) => {
+        const angle = phase + TAU * spinTurns * u;
+        const pos = ringPoint(angle, radius, tilt, wave, heave, yOff);
+        const turn = flip + u * TAU * rolls;
+        const yaw = angle + (calm ? 0.16 : 0.88) * Math.sin(turn) + heave;
+        const dx = Math.cos(yaw), dy = Math.sin(yaw);
+        const along = (s - 0.5) * length;
+        const bend = mote ? 0 : length * s * (1 - s) * 0.44 * Math.cos(turn);
+        return [pos[0] + dx * along - dy * bend, pos[1] + dy * along + dx * bend];
+      },
+      width: u => length * (mote ? 0.94 : 0.52) * (calm ? 0.88 : 0.46 + 0.54 * Math.abs(Math.cos(flip + TAU * rolls * u))),
+      taper: s => Math.sin(s * Math.PI) ** 0.72,
+      color: [ink, ink, tip],
+      alpha: soft ? 0.96 : 1,
+      glow: soft ? (petal || mote ? 0.86 : 0.66) : 0.12,
+      close: handoffClose,
     });
+
+    // Release on the same ellipse as the standing band. Spread the launch
+    // points around it so even a stop between turns has a continuous outline.
+    if (!mote) {
+      const start = ringPoint(phase, radius, tilt, wave, heave, yOff);
+      scatter.push({
+        name: part, when: 'stop', sprite: 'petal', count: 1,
+        life: [0.32, 0.46], from: { shape: 'point', at: start },
+        dir: Math.atan2(start[1], start[0]), spread: 0.4,
+        speed: calm ? [1.2, 2] : [2, 3.3], drag: 2.6, gravity: petal ? 1.35 : 1.5,
+        size: 0.4 * length, aspect: [1.35, 1.9], rot: [0, TAU],
+        spin: calm ? [-2, 2] : [-12, 12],
+        sizeOver: stopShrink, alphaOver: fade(0.03, 0),
+        wobble: calm ? undefined : { amp: 0.1, freq: 3.4 },
+        color: [ink, ink, tip], glow: soft ? 0.76 : 0.12,
+      });
+    }
   }
 
-  // ---- 6. Opening swirl-in (loop: false): immediate crisp leaves & petals so frame 0 reads clearly
+  // Keep the airborne pass together above the bank of leaves.
+  for (const burst of scatter) fx.sprites(burst);
 
-  fx.sprites({
-    name: 'leaves',
-    loop: false,
-    sprite: 'petal',
-    count: Math.max(8, Math.round(leafCount * 0.5)) * n,
-    emit: 0.04,
-    life: [0.3, 0.44],
-    from: { shape: 'ring', r: R },
-    speed: 0,
-    orbit: omega,
-    size: [0.115 * sizeWeight, 0.175 * sizeWeight],
-    aspect: [1.5, 2.15],
-    rot: [0, TAU],
-    spin: calm ? [-1.5, 1.5] : [-8, 8],
-    sizeOver: keys([0, 0.65], [0.18, 1], [0.8, 0.9], [1, 0]),
-    alphaOver: fade(0.03, 0.18),
-    color: ['good', leafHot],
-    glow: soft ? 0.75 : 0.12,
-    each: projectOrbit(0.32, 4.5),
-  });
+  // ---- 3. Stray leaves detach at different times along the outer edge.
+  if (strayRate > 0) {
+    const streams = Math.max(1, Math.min(8, Math.round(strayRate * n)));
+    for (let i = 0; i < streams; i++) {
+      const theta = crown + TAU * i / streams;
+      const start = ringPoint(theta, R * 1.04, tilt, wave, crown, 0);
+      fx.sprites({
+        name: 'strays', sprite: 'petal', at: fx.rand.range(0, 0.6),
+        rate: strayRate * n / streams, life: [0.65, 1],
+        from: { shape: 'point', at: start },
+        dir: Math.atan2(start[1], start[0]) + dirSign * 0.62, spread: 0.72,
+        speed: [1, 1.95], drag: 1.7, gravity: 1.35,
+        size: [0.1 * sizeWeight, 0.155 * sizeWeight], aspect: [1.5, 2.15],
+        rot: [0, TAU], spin: calm ? [-2, 2] : [-9.5, 9.5],
+        sizeOver: keys([0, 0.3], [0.16, 1], [0.78, 0.9], [1, 0]),
+        alphaOver: fade(0.08, 0.25),
+        wobble: calm ? undefined : { amp: 0.14, freq: 2.6 },
+        color: fx.recoloured('strays') ? ['primary', 'secondary', 'accent'] : ['good', 'primary', 'accent'],
+        glow: soft ? 0.78 : 0.12, close: strayClose,
+      });
+    }
+  }
 
-  fx.sprites({
-    name: 'petals',
-    loop: false,
-    sprite: 'petal',
-    count: Math.max(5, Math.round(leafCount * 0.28)) * n,
-    emit: 0.04,
-    life: [0.28, 0.42],
-    from: { shape: 'ring', r: R * 1.03 },
-    speed: 0,
-    orbit: omega,
-    size: [0.095 * sizeWeight, 0.145 * sizeWeight],
-    aspect: [1.35, 1.9],
-    rot: [0, TAU],
-    spin: calm ? [-1.8, 1.8] : [-10, 10],
-    sizeOver: keys([0, 0.65], [0.18, 1], [0.8, 0.9], [1, 0]),
-    alphaOver: fade(0.03, 0.18),
-    color: ['accent', 'primary', hot],
-    glow: soft ? 0.88 : 0.14,
-    each: projectOrbit(0.36, 5.5),
-  });
-
-  // ---- 7. Ending (when: 'stop'): the tilted ring flies apart outward, scattering leaves & petals under real gravity
-
-  fx.sprites({
-    name: 'leaves',
-    when: 'stop',
-    sprite: 'petal',
-    count: Math.max(10, Math.round(leafCount * 0.72)) * n,
-    emit: 0.05,
-    life: [0.32, 0.46],
-    from: { shape: 'ring', r: R },
-    speed: calm ? [1.2, 2.0] : [2.0, 3.3],
-    drag: 2.6,
-    gravity: 1.5,
-    size: [0.115 * sizeWeight, 0.18 * sizeWeight],
-    aspect: [1.35, 1.9],
-    rot: [0, TAU],
-    spin: calm ? [-2, 2] : [-12, 12],
-    sizeOver: stopShrink,
-    alphaOver: fade(0.03, 0),
-    wobble: calm ? undefined : { amp: 0.1, freq: 3.4 },
-    color: ['good', 'good', leafHot],
-    glow: soft ? 0.76 : 0.12,
-    each: projectScatter,
-  });
-
-  fx.sprites({
-    name: 'petals',
-    when: 'stop',
-    sprite: 'petal',
-    count: Math.max(6, Math.round(leafCount * 0.42)) * n,
-    emit: 0.05,
-    life: [0.3, 0.44],
-    from: { shape: 'ring', r: R * 1.02 },
-    speed: calm ? [1.3, 2.1] : [2.2, 3.6],
-    drag: 2.5,
-    gravity: 1.35,
-    size: [0.095 * sizeWeight, 0.148 * sizeWeight],
-    aspect: [1.35, 1.9],
-    rot: [0, TAU],
-    spin: calm ? [-2, 2] : [-13, 13],
-    sizeOver: stopShrink,
-    alphaOver: fade(0.03, 0),
-    wobble: calm ? undefined : { amp: 0.1, freq: 3.8 },
-    color: ['accent', 'primary', hot],
-    glow: soft ? 0.9 : 0.14,
-    each: projectScatter,
-  });
-
-  // ---- 8. Soft breeze light around the origin
+  // ---- 4. Soft breeze light around the origin
 
   fx.light({
     name: 'light',
@@ -339,7 +214,7 @@ export default defineEffect({
   timing: 'sustained',
   duration: PERIOD,
   release: RELEASE,
-  attack: 0.14,
+  attack: 0.08,
   extent: 2.65,
   extentMax: 4.5,
   params: {
@@ -353,7 +228,7 @@ export default defineEffect({
     wave: { default: 0.32, min: 0, max: 0.75, about: 'How high and low the leaves and wind streaks rise and fall as they circle, in units.' },
     leafSize: { default: 1, min: 0.55, max: 1.8, about: 'Size of the swirling leaves, petals and stray leaves.' },
     windWidth: { default: 1, min: 0, max: 2.2, about: 'Thickness of the wind streaks weaving between the leaves; 0 leaves bare leaves.' },
-    strays: { default: 8, min: 0, max: 24, about: 'Loose leaves per second breaking off the ring and blowing away.' },
+    strays: { default: 8, min: 0, max: 24, about: 'Loose leaves per second breaking off the ring and blowing away. Use 0 for none.' },
   },
   variants: {
     sakura: {

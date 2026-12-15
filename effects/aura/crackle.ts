@@ -9,7 +9,7 @@ type Params = 'arcRate' | 'reach' | 'arcs' | 'rim' | 'jag' | 'grounding' | 'mote
 const UP = Math.PI / 2;
 /** Two seconds: a whole number of drawings at 15 fps (toon) and 12 fps (pixel), so stepped loops never stutter. */
 const PERIOD = 2;
-/** Seconds the opening solid rim takes in flat themes before handing off cleanly to the standing rim. */
+/** Seconds for the solid rim to expand into place. */
 const OPEN = 0.16;
 /** Seconds the release takes after stop(): enough room for the final upward arc to leap and thin away cleanly. */
 const RELEASE = 0.5;
@@ -43,6 +43,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const rimHh = bodyRy * 1.12 + rimHalo + 0.22;
   const rimSpec = {
     hw: rimHw, hh: rimHh, rx: bodyRx, ry: bodyRy, width: rimWidth,
+    opening: flat ? OPEN : 0, tint: fx.recoloured('rim') ? 1 : 0,
     shimmer: (calm ? 0.008 : 0.024 * jitterBoost) * R,
     halo: rimHalo, glow: 0.78,
   };
@@ -54,22 +55,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const closeGround = { size: keys([0, 1], [0.24, 1], [0.3, 0]), p: { width: keys([0, 1], [0.22, 0]) } };
   const closeParticles = { size: keys([0, 1], [0.32, 0]) };
 
-  // ---- 1. Opening ground snap ring + solid rim intro (on flat themes)
-  if (flat) {
-    const grow = (u: number): number => 0.55 + 0.45 * ease.outBack(u);
-    fx.shape(staticRim, {
-      name: 'rim', loop: false, dur: OPEN, pos: [0, bodyMidY],
-      size: [(u) => rimHw * grow(u), (u) => rimHh * grow(u)],
-      color: 'core', color2: 'primary', color3: 'secondary', glow: 0.6,
-      p: { ...rimSpec, width: ramp(rimWidth * 1.35, rimWidth) },
-      close: { size: closeRimSize, p: { width: closeRimWidth } },
-    });
+  // ---- 1. Opening floor contact follows the grounding control.
+  const groundScale = fx.p.grounding;
+  if (flat && groundScale > 0) {
     fx.shape(solidRing, {
       name: 'groundArc', loop: false, space: 'ground', dur: 0.26, size: 1.05 * R * RING_ROOM,
       color: 'primary', color2: 'core', glow: 0,
       p: { radius: ramp(0.28 / RING_ROOM, 0.88 / RING_ROOM, ease.outCubic), width: ramp(0.14 / RING_ROOM, 0) },
     });
-  } else {
+  } else if (groundScale > 0) {
     fx.shape(ring, {
       name: 'groundArc', loop: false, space: 'ground', dur: 0.3, size: 1.05 * R * RING_ROOM,
       color: 'primary', color2: 'core', glow: 0.85, alpha: fall(0.22, ease.out),
@@ -79,8 +73,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 2. Standing thin bright rim glowing around the body
   fx.shape(staticRim, {
-    name: 'rim', at: flat ? OPEN : 0, pos: [0, bodyMidY], size: [rimHw, rimHh],
-    color: 'core', color2: 'primary', color3: 'secondary', glow: 0.8,
+    name: 'rim', pos: [0, bodyMidY], size: [rimHw, rimHh],
+    color: fx.recoloured('rim') ? 'secondary' : 'core', color2: 'primary', color3: 'secondary', glow: 0.8,
     p: rimSpec,
     close: { size: closeRimSize, p: { width: closeRimWidth } },
   });
@@ -95,7 +89,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const arcSlots = calm ? 2 : Math.round(fx.p.arcRate);
   fx.shape(staticArcs, {
     name: 'arcs', at: flat ? OPEN : 0, pos: [0, bodyMidY], size: [arcHw, arcHh],
-    color: 'core', color2: 'primary', color3: 'accent', glow: 0.95,
+    color: fx.recoloured('arcs') ? 'accent' : 'core', color2: fx.recoloured('arcs') ? 'accent' : 'primary', color3: 'accent', glow: 0.95,
     p: {
       hw: arcHw, hh: arcHh, rx: bodyRx, ry: bodyRy, reach: R,
       count: arcCount, slots: arcSlots, width: arcWidth, jag, halo: arcHalo, glow: 0.9,
@@ -104,10 +98,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 4. Occasional grounding arcs snapping down to the floor + gravity-driven floor sparks
-  const groundScale = fx.p.grounding;
   const gxL = -R * fx.rand.range(0.76, 1.08);
   const gxR = R * fx.rand.range(0.76, 1.08);
-  if (groundScale > 0.01) {
+  if (groundScale > 0) {
     const startY = 0.48 * H;
     const gMidY = startY * 0.5 + 0.08;
     const gJag = 0.15 * fx.p.jag * Math.sqrt(R);
@@ -150,7 +143,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
 
     // Opening sparks around feet + floor sparks at each grounding touchdown, all falling under real gravity.
-    const burstCount = Math.round(8 * groundScale * k);
+    const burstCount = Math.max(1, Math.round(8 * groundScale * k));
     fx.sprites({
       name: 'floorSparks', loop: false, at: 0.01, sprite: 'spark', count: burstCount, emit: 0.05,
       life: [0.16, 0.34], from: { shape: 'ring', r: 0.56 * R, at: [0, 0.04] },
@@ -171,7 +164,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 5. Small bright motes rising around the charged body (buoyant negative gravity, max life 1 s divides PERIOD)
   fx.sprites({
-    name: 'motes', sprite: 'mote', rate: fx.p.motes * n, life: [0.55, 1],
+    name: 'motes', sprite: 'mote', rate: (fx.p.motes > 0 ? Math.max(1, fx.p.motes) : 0) * n, life: [0.55, 1],
     from: { shape: 'box', w: 1.48 * R, h: 0.82 * H, at: [0, bodyMidY] },
     dir: UP, spread: 0.42, speed: [0.45, 0.95], gravity: -1.4, drag: 0.45,
     size: [0.062, 0.105], sizeOver: keys([0, 0.22], [0.16, 1], [0.76, 0.85], [1, 0]),
@@ -282,7 +275,7 @@ export default defineEffect({
     },
     motes: {
       default: 12, min: 0, max: 32,
-      about: 'Small bright static motes rising around the body per second.',
+      about: 'Small bright static motes rising around the body per second. Use 0 for none.',
     },
     height: {
       default: 1.8, min: 1.1, max: 2.6,

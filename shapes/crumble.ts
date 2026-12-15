@@ -102,14 +102,14 @@ vec4 shape(vec2 uv) {
   dOuter = min(dOuter, chipD);
   dCore = min(dCore, chipD + chipR * (0.42 - 0.24 * p_split));
 
-  // Fractured octagonal stone-block silhouette behind the cracks, staying solid (>= 0.8) on pixel themes
+  // Fractured octagonal stone-block silhouette behind the cracks, staying solid on flat themes
   // so it never dithers into a checkerboard, and shrinking to zero as baseW closes.
   vec2 bp = abs(uv * vec2(1.06, 0.94));
   float corner = (bp.x + bp.y) * 0.72;
   float blockScale = smoothstep(0.0, 0.3, reach) * smoothstep(0.0, 0.02, baseW);
   float blockD = max(max(bp.x, bp.y), corner * 0.92) - (0.56 + 0.08 * p_split) * blockScale;
   float plateVis = p_plate * step(0.004, baseW) * (1.0 - smoothstep(0.82, 0.95, length(uv)));
-  float plateGain = PIXEL > 0.0 ? 1.0 : mix(0.66, 0.42, EDGE);
+  float plateGain = p_bloom > 0.0 ? mix(0.66, 0.42, EDGE) : 1.0;
   float plateA = fill(blockD) * plateVis * plateGain;
 
   // Keep everything strictly inside the quad so no border ever clips.

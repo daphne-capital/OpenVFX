@@ -1,15 +1,22 @@
 {
   "id": "nature.vines",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
-  "source": {
-    "effects/nature/vines.ts": "54bbecdd3ce3d85fdaa827ff3c54045bbdd1f266d14b4a622419ad0bc8a170a0",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Ivy",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
   },
-  "sheet": "b88889bad93c2e410129518abf755df5895040552231b5d974db2cb47bd6838b",
-  "at": "2026-12-14T08:56:20.259Z",
+  "notes": "Leafy coils tighten around a clear opening and shed debris cleanly on release, though the smallest pixel view loses some leaf detail. Single and mixed colours, all seven part controls, both blends, five variants and stacks, range endpoints and twelve takes held together. Flex at zero stops the cinch but retains a slight sway.",
+  "source": {
+    "effects/nature/vines.ts": "84e7eed7b9b8802dc4712a012650811b54d0bbb025bebc674267bf4e7ab92ad8",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "af904514bffc3e9c24245fcf329553a4f57a15a064c4348f36a2a5a0cf131793",
+  "at": "2026-12-15T09:34:57.600Z",
   "history": []
 }

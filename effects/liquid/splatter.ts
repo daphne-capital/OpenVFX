@@ -51,7 +51,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(liquidSplat, {
     name: 'splat', space: 'ground', at: 0, dur: splatDur,
     pos: [quadShiftX, 0], size: quad,
-    color: 'primary', color2: 'core', color3: 'secondary',
+    color: 'primary', color2: fx.recoloured('splat') ? 'accent' : 'core', color3: 'secondary',
     glow: soft ? 0.35 + 0.2 * Math.min(1.5, gloss) : 0.04,
     // Soft themes fade smoothly out; flat themes stay solid and dry/shrink away via `dry` so no grey smudge/checker forms.
     alpha: soft
@@ -75,7 +75,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(splatCollar, {
       name: 'ring', space: 'ground', at: 0, dur: 0.2,
       pos: [0.08 * S * fwd, 0], size: S * 1.16 * k,
-      color: 'primary', color2: 'core', glow: soft ? 0.55 : 0.05,
+      color: 'primary', color2: fx.recoloured('ring') ? 'accent' : 'core', glow: soft ? 0.55 : 0.05,
       alpha: soft ? keys([0, 0.85], [0.25, 0.75], [1, 0]) : keys([0, 1], [0.85, 1], [0.92, 0]),
       p: {
         radius: ramp(0.28, 0.92, ease.outCubic),
@@ -85,25 +85,33 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- 3. Longer directional paint/ink streaks shooting ahead along +x and sticking on the floor (space: 'ground')
-  const streakCount = Math.round((3 + 3 * fwd) * fx.intensity);
-  if (streakCount >= 1 && fwd >= 0.05) {
-    const streakSpeed = (4.2 + 5.2 * fwd) * Math.sqrt(S) * spread * (calm ? 0.5 : 1);
-    fx.sprites({
-      name: 'streaks', sprite: 'drop', space: 'ground', flat: true, at: 0, emit: 0.02,
-      count: streakCount, life: [splatDur * 0.78, splatDur * 0.88],
-      from: { shape: 'arc', r: S * 0.56, a0: -0.58, a1: 0.58 },
-      dir: 0, spread: 0.9, speed: [streakSpeed * 0.6, streakSpeed], drag: 8.5,
-      size: [0.068 * Math.sqrt(S), 0.11 * Math.sqrt(S)],
-      aspect: [1.9 + 0.6 * fwd, 2.8 + 0.9 * fwd],
-      rot: 'velocity',
-      sizeOver: soft
-        ? keys([0, 0.4], [0.05, 1], [0.7, 1], [1, 0.7])
-        : keys([0, 0.45], [0.06, 1], [0.68, 1], [1, 0]),
-      alphaOver: soft ? keys([0, 1], [0.65, 1], [1, 0]) : keys([0, 1], [0.9, 1], [1, 0]),
-      color: ['primary', 'primary', 'secondary'],
-      glow: soft ? 0.4 : 0.04,
-    });
+  // ---- 3. Surface streaks spread along the floor, leaving a bead behind each tip.
+  // These are wet brush marks. Airborne spray can blow across them without moving the stain.
+  if (fwd > 0) {
+    const count = Math.max(1, Math.round((3 + 3 * fwd) * fx.intensity));
+    const base = S * 0.48;
+    for (let i = 0; i < count; i++) {
+      const angle = ((i + fx.rand.range(0.12, 0.88)) / count - 0.5) * 1.28;
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      const reach = (0.65 + 0.64 * fwd) * Math.sqrt(S) * spread * fx.rand.range(0.65, 1) * (calm ? 0.6 : 1);
+      const width = fx.rand.range(0.12, 0.19) * Math.sqrt(S);
+      const duration = splatDur * fx.rand.range(0.78, 0.88);
+      const wet = (calm ? 0.24 : 0.18) / duration;
+      fx.ribbon({
+        name: 'streaks', space: 'ground', dur: duration, segments: 9,
+        path: (s, u) => {
+          const front = ease.outCubic(Math.min(1, u / wet));
+          const radius = base + reach * front * (0.44 * front + s * (1 - 0.44 * front));
+          return [dx * radius, dy * radius];
+        },
+        width: keys([0, width * 0.32], [wet, width], [0.66, width], [1, 0]),
+        taper: s => 1.3 * Math.pow(s, 0.8) * Math.sqrt(1 - Math.pow(s, 10)),
+        color: ['secondary', 'primary', fx.recoloured('streaks') ? 'accent' : 'primary'],
+        alpha: soft ? keys([0, 1], [0.65, 1], [1, 0]) : 1,
+        glow: soft ? 0.4 : 0.04,
+      });
+    }
   }
 
   // ---- 4. Arcing droplets that fly outward under gravity and land on the floor (space: 'ground') as lingering small dots
@@ -121,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       step(s, dt, t, rng, io: SimIo) {
         if (!s.ready) {
           s.ready = true;
-          const count = Math.max(1, Math.round(dropGoal * io.intensity * io.density));
+          const count = io.density > 0 ? Math.max(1, Math.round(dropGoal * io.intensity * io.density)) : 0;
           for (let i = 0; i < count; i += 1) {
             // Bias slightly toward +x in the travel direction while keeping a full ring of flung droplets all round.
             const baseAng = ((i + rng.range(0.1, 0.9)) / count) * TAU;
@@ -130,7 +138,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
             const vx = Math.cos(baseAng) * spd + fwdPush * spd * 0.52;
             const vy = Math.sin(baseAng) * spd * 0.84;
             const pickRole = rng.next();
-            const role: Role = pickRole < 0.58 ? 'primary' : pickRole < 0.88 ? 'secondary' : 'core';
+            const role: Role = fx.recoloured('droplets')
+              ? pickRole < 0.32 ? 'primary' : pickRole < 0.64 ? 'secondary' : 'accent'
+              : pickRole < 0.58 ? 'primary' : pickRole < 0.88 ? 'secondary' : 'core';
             const baseSize = rng.range(0.055, 0.105) * Math.sqrt(S) * (pixel ? 0.95 : 1);
             s.drops.push({
               spawnT: rng.range(0, 0.03),
@@ -149,39 +159,33 @@ function make(fx: Fx<Params>, calm: boolean): void {
           }
         }
         const g = 20 * io.gravity;
-        const maxReach = S * (1.1 + 0.72 * spread + 0.3 * fwd);
+        const drag = Math.exp(-(g === 0 ? 6.5 : 1.8) * dt);
         for (const p of s.drops) {
           if (t >= p.spawnT && !p.landed) {
-            if (io.gravity > 0) {
-              p.vx += io.wind * dt;
-              p.vh -= g * dt;
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.h += p.vh * dt;
-              if (p.h <= 0) {
-                p.h = 0;
-                p.vx = 0;
-                p.vy = 0;
-                p.vh = 0;
-                p.landed = true;
-              }
+            p.vx = (p.vx + io.wind * dt) * drag;
+            p.vy *= drag;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (g === 0) {
+              // A top-down spill loses momentum to the surface even in a steady wind.
+              p.h = 0;
+              p.vh = 0;
+              p.landed = t - p.spawnT >= 0.26 + p.r * 0.14;
             } else {
-              // Top-down / zero-gravity mode: droplets glide radially under fluid drag and stick as dots.
-              p.vx = (p.vx + io.wind * dt) * Math.max(0, 1 - 6.5 * dt);
-              p.vy *= Math.max(0, 1 - 6.5 * dt);
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.h = Math.max(0, p.h - dt * 0.3);
-              if (Math.hypot(p.vx, p.vy) < 0.25) {
+              p.vh -= g * dt;
+              p.h += p.vh * dt;
+              const floor = io.floor;
+              if (floor && p.y + p.h <= floor.y && p.vy + p.vh < 0) {
+                p.y = floor.y;
+                p.h = 0;
+                p.vh = -(p.vy + p.vh) * floor.bounce;
+                p.vy = 0;
+                p.vx *= 1 - floor.friction;
+                p.landed = p.vh < Math.abs(g) * dt;
+              } else if (!floor && p.h <= 0) {
                 p.h = 0;
                 p.landed = true;
               }
-            }
-            const dist = Math.hypot(p.x, p.y);
-            if (dist > maxReach) {
-              const sc = maxReach / dist;
-              p.x *= sc;
-              p.y *= sc;
             }
           }
         }
@@ -200,7 +204,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
                   pen.mark({
                     x: p.x,
                     y: p.y + p.h,
-                    z: p.h,
                     size: sz,
                     aspect: p.landed ? 1 : 1.55,
                     rot,
@@ -257,13 +260,14 @@ export default defineEffect({
   duration: DUR,
   extent: 2.5,
   center: [0.45, 0],
-  extentMax: 4.2,
+  // Droplet arcs combine the puddle radius, directional throw and scatter.
+  extentMax: 7.5,
   elemental: true,
   params: {
     size: { default: 1.25, min: 0.6, max: 2.3, about: 'Radius of the main ragged floor splat in units; flung droplets scale in proportion.' },
     droplets: { default: 22, min: 4, max: 48, about: 'How many liquid droplets arc outward and land as small dots around the splat.' },
     linger: { default: 0.78, min: 0.3, max: 1, about: 'How long the flat stain holds before fading out, as a share of the 2.4 s clip.' },
-    forward: { default: 1, min: 0, max: 2, about: 'How strongly the splat and streaks shoot forward along +x in the travel direction: 0 is straight down, 2 a hard glancing hit.' },
+    forward: { default: 1, min: 0, max: 2, about: 'How strongly the splat and streaks shoot forward along +x in the travel direction: 0 for no forward streaks, 2 for a hard glancing hit.' },
     ragged: { default: 1, min: 0.25, max: 1.8, about: 'How deep and jagged the star-shaped splash fingers reach around the edge.' },
     lobes: { default: 8, min: 5, max: 12, about: 'Number of ragged splash arms radiating from the puddle; rounded to a whole number.' },
     spread: { default: 1, min: 0.5, max: 1.8, about: 'How far the flung droplets and directional streaks scatter past the main stain.' },

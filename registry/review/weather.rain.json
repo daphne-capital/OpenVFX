@@ -1,15 +1,22 @@
 {
   "id": "weather.rain",
-  "author": "opus-author-batch2",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
-  "source": {
-    "effects/weather/rain.ts": "7325007a934a8c5c33ea62e4695d2acdc14bb59847697e986d9984f27ff67de8"
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Cirque",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
   },
-  "sheet": "03039ec626de55e146a81546f2ca63a34b3a9be866504dca3efe3821af229a22",
-  "at": "2026-12-14T22:07:42.800Z",
+  "notes": "In toon at 0.724 s, every flat splash stays at y=-3.91 with wind 40, lift 30 or both, and late impacts clear by 2.60 s. All three parts switch off and recolour independently, eight controls work at both ends, storm and acid stack cleanly, and both blends and zero gravity work. The narrowest column keeps drops with either wind sign. Take 6 is faint in the grid but shows distinct fine streaks at game scale.",
+  "source": {
+    "effects/weather/rain.ts": "9f5ceb59f5c4000c23a73967f58a5da1e55551eb236880d7768a529f3d050d74"
+  },
+  "sheet": "9338127ae43395a147bff375754729f598a3cfbcc0cabbdb5a520d04449a7bdf",
+  "at": "2026-12-15T12:41:14.718Z",
   "history": [
     {
       "id": "weather.rain",
@@ -68,6 +75,46 @@
       },
       "sheet": "f69f8a7c7937c6bc89cef88c4ae1508bacc4f86b2369d39db2b9c597edaa9d56",
       "at": "2026-12-14T19:33:39.318Z"
+    },
+    {
+      "id": "weather.rain",
+      "author": "codex-repair",
+      "verdict": "reject",
+      "reviewer": "Nimbus",
+      "scores": {
+        "reads": 4,
+        "timing": 3,
+        "style": 4,
+        "distinct": 5,
+        "complete": 2,
+        "customisable": 2
+      },
+      "notes": "Neon loses both rain layers with --params area=min,wind=max,length=max,thickness=max --extent 5. Only floor splashes are visible from 0.50 to 1.98 s. Full variation seeds 259 and 2463 also erase the near streaks and leave barely visible far rain. In clip(), the horizontal reach of every streak can exceed the half-width even at the centre. Shorten the marks to fit the available width and height before testing outer and head, leave room for the edge fade and use the adjusted reach for landing time. Retest both wind signs. Separately, with hold 0.03, stop splashes appear at 0.129 s while drops are still high. Tie those splashes to the first possible landing. The ordinary loop clears by 2.605 s, with crisp toon and pixel edges. All eight controls work individually, each part switches off and recolours, and palettes, stacked variants, scale, speed, blends and zero gravity behave as expected.",
+      "source": {
+        "effects/weather/rain.ts": "5d09611c7105e694ca07414674d606d5ca901ad582baf426928e16b8e063e853"
+      },
+      "sheet": "de13918216f9498a1e274c90d13889c9f7180c86439de660f454b57f5a31257b",
+      "at": "2026-12-15T12:09:42.491Z"
+    },
+    {
+      "id": "weather.rain",
+      "author": "codex-repair",
+      "verdict": "reject",
+      "reviewer": "Zonda",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 2
+      },
+      "notes": "The three parts recolour and switch off independently, storm and acid stack cleanly, and zero gravity stops the fall. In toon at 0.724 s with seed 1, lift 30 moves all 11 flat splashes from the floor at y=-4 to y=-2.56 through -0.23, and wind 40 alone sends some past the rain edge at x=6 to x=8.41. The delayed sprites drift before they open. Anchor the flat marks to the landing plane inside the rain width with shapes or fixed simulation marks, keeping the spray droplets responsive to forces and preserving the late impacts after stop.",
+      "source": {
+        "effects/weather/rain.ts": "a134b09471f85999d057607457ea0d9e5dc7c056792db6e56af4957c94b64f5d"
+      },
+      "sheet": "698598719d7d0c3ad622c3f7a60351c0bc4ad2f06359b112cb889eb27591fd38",
+      "at": "2026-12-15T12:29:56.225Z"
     }
   ]
 }

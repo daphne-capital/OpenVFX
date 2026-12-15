@@ -184,7 +184,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 3. Cloud of small wobbling bubbles streaming upward from the cavity to the water surface.
-  const bubbleCount = fx.p.bubbles;
+  const bubbleCount = fx.p.bubbles > 0 ? Math.max(1, Math.round(fx.p.bubbles)) : 0;
   const bubbleSeed = fx.rand.int(0x7fffffff);
   if (bubbleCount > 0) {
     fx.sim<BubbleState>({
@@ -301,7 +301,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 5. Bursting column of spray erupting from the dome and falling back down in a ring onto the surface.
-  const sprayCount = fx.p.spray;
+  const sprayCount = fx.p.spray > 0 ? Math.max(1, Math.round(fx.p.spray)) : 0;
   const spraySeed = fx.rand.int(0x7fffffff);
   if (sprayCount > 0) {
     fx.sim<SprayState>({
@@ -326,7 +326,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
           // Central tall foaming plume + outer umbrella crown of jets that fall back in a ring around [0, depth].
           const vx = side * (mist ? rng.range(0.28, 1.4) : rng.range(0.85, 2.4)) * spreadFrac * (0.76 + 0.2 * R);
           const vyBase = mist ? rng.range(3.3, 5.5) : rng.range(4.1, 6.7);
-          const vy = (calm ? vyBase * 0.62 : vyBase) * sprayHeight * (0.8 + 0.16 * R);
+          // Height is proportional to launch energy. Apply the square root
+          // to velocity so the tall plume still crests before it disperses.
+          const vy = (calm ? vyBase * 0.62 : vyBase) * Math.sqrt(sprayHeight) * (0.8 + 0.16 * R);
           let sy = depth + rng.range(0.05, 0.35 * R * domeHeight);
           if (floor && sy < floor.y) sy = floor.y;
           const sLife = Math.min(mist ? rng.range(0.5, 0.85) : rng.range(0.65, 1.08), maxLife);
@@ -490,8 +492,10 @@ export default defineEffect({
   events: ['explode.small', 'water.splash'],
   timing: 'once',
   duration: TOTAL_DUR,
-  extent: 3.25,
-  center: [0, 1.45],
+  // Centre on the waterline so both the subsurface cavity and the
+  // highest plume of the deep-water variant fit in the same shot.
+  extent: 3.85,
+  center: [0, 1.85],
   extentMax: 5.8,
   elemental: true,
   params: {

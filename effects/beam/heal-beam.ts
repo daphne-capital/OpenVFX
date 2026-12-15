@@ -1,5 +1,5 @@
-import { bump, defineEffect, ease, fade, keys, lerp, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Rgb, Role, Vec2 } from '../../core/index.ts';
+import { bump, defineEffect, ease, fade, keys, ramp, TAU } from '../../core/index.ts';
+import type { Fx, Rgb, Role, Vec2 } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { healTether } from '../../shapes/heal-beam.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -45,7 +45,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Use core for the hot inner highlight when it is pale and lighter than the healing green; over light backdrops
   // some themes turn core into a dark ink or vivid amber, where good itself stays fresh and cohesive.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) && chroma(fx.look.rgb.core) < 0.45 ? 'core' : 'good';
-  const healGrad: readonly Role[] = [hot, 'good', 'good'];
+  const rim: Role = fx.recoloured('rings') ? 'secondary' : 'good';
+  const filament: Role = fx.recoloured('ribbon') ? 'accent' : hot;
+  const crest: Role = fx.recoloured('ribbon') ? 'secondary' : hot;
+  const healing = (part: string): readonly Role[] =>
+    fx.recoloured(part) ? ['accent', 'secondary', 'good'] : [hot, 'good', 'good'];
 
   // Live endpoint resolution: follows handle.aim() when the game passes a target, else reaches +x by `length`.
   const targetVec = (): readonly [number, number, number, number, number, number] => {
@@ -100,7 +104,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Opening copy extends smoothly from healer to ally and meets the standing copy's exact wave phase and speed.
   fx.shape(healTether, {
     name: 'ribbon', loop: false, dur: OPEN, pos: beamCenter, size: [beamHalfW, bandHalfH], rot: beamRot,
-    color: 'good', color2: hot, color3: hot, glow: 0.72,
+    color: 'good', color2: filament, color3: crest, glow: 0.72,
     p: {
       len: beamLen, width: width * chunk ** 0.25, wave: waviness, waves,
       sway: swayCycles * openRatio, phase: basePhase - swayCycles * openRatio,
@@ -112,7 +116,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // clearly while still having body (sag 1 -> 2 over first 70%), then thins smoothly to nothing before release ends.
   fx.shape(healTether, {
     name: 'ribbon', at: OPEN, size: [beamHalfW, bandHalfH], pos: beamCenter, rot: beamRot,
-    color: 'good', color2: hot, color3: hot, glow: 0.72,
+    color: 'good', color2: filament, color3: crest, glow: 0.72,
     p: {
       len: beamLen, width: width * chunk ** 0.25, wave: waviness, waves,
       sway: swayCycles, phase: basePhase, flow: flowCycles, flowOff,
@@ -148,12 +152,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'strand', loop: false, dur: OPEN, path: strandPath(openRatio, -openRatio),
     head: ramp(0.05, 1, ease.outCubic), tail: 0, width: strandW,
     taper: (s) => 0.35 + 0.65 * Math.sin(Math.PI * s) ** 0.7,
-    color: ['good', 'good', hot], alpha: soft ? 0.55 : 0.85, glow: 0.75, segments: 28,
+    color: fx.recoloured('strand') ? ['secondary', 'accent'] : ['good', 'good', hot], alpha: soft ? 0.55 : 0.85, glow: 0.75, segments: 28,
   });
   fx.ribbon({
     name: 'strand', at: OPEN, path: strandPath(1, 0),
     width: strandW, taper: (s) => 0.35 + 0.65 * Math.sin(Math.PI * s) ** 0.7,
-    color: ['good', 'good', hot], alpha: soft ? 0.55 : 0.85, glow: 0.75, segments: 28,
+    color: fx.recoloured('strand') ? ['secondary', 'accent'] : ['good', 'good', hot], alpha: soft ? 0.55 : 0.85, glow: 0.75, segments: 28,
     close: { size: keys([0, 1], [0.38, 0]), alpha: keys([0, 1], [0.38, 1], [0.42, 0]) },
   });
 
@@ -183,11 +187,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Healer ring (origin): opens immediately, breathes gently while held.
   fx.shape(ring, {
     name: 'rings', loop: false, dur: OPEN, pos: [0, 0], size: (u) => healerQuad * (0.25 + 0.75 * ease.outBack(u)),
-    color: 'good', color2: hot, glow: ringGlow,
+    color: rim, color2: fx.recoloured('rings') ? 'accent' : hot, glow: ringGlow,
     p: { radius: ringRadius, width: ringW * 1.15, bloom: 0.85 },
   });
   fx.shape(ring, {
-    name: 'rings', at: OPEN, pos: [0, 0], size: healerQuad, color: 'good', color2: hot, glow: ringGlow,
+    name: 'rings', at: OPEN, pos: [0, 0], size: healerQuad, color: rim, color2: fx.recoloured('rings') ? 'accent' : hot, glow: ringGlow,
     p: {
       radius: (u) => ringRadius * (0.94 + 0.06 * Math.sin(u * TAU * 2)),
       width: ringW,
@@ -200,11 +204,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(ring, {
     name: 'rings', loop: false, at: OPEN * 0.5, dur: OPEN * 0.5, pos: allyPos,
     size: (u) => allyQuad * (0.2 + 0.8 * ease.outBack(u)),
-    color: 'good', color2: hot, glow: ringGlow,
+    color: rim, color2: fx.recoloured('rings') ? 'accent' : hot, glow: ringGlow,
     p: { radius: ringRadius, width: ringW * 1.2, bloom: 1 },
   });
   fx.shape(ring, {
-    name: 'rings', at: OPEN, pos: allyPos, size: allyQuad, color: 'good', color2: hot, glow: ringGlow,
+    name: 'rings', at: OPEN, pos: allyPos, size: allyQuad, color: rim, color2: fx.recoloured('rings') ? 'accent' : hot, glow: ringGlow,
     p: {
       radius: (u) => ringRadius * (0.92 + 0.1 * (0.5 + 0.5 * Math.cos((u * 5 + flowOff) * TAU))),
       width: (u) => ringW * (0.95 + 0.25 * (0.5 + 0.5 * Math.cos((u * 5 + flowOff) * TAU))),
@@ -214,28 +218,27 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 5 & 6. Plus signs ('crosses') and motes ('motes') flowing along the tether, speeding up near the ally
-  // Each flowing mark travels along s(u) = 0.04 + 0.92 * (0.38 * u + 0.62 * u^2.3), gentle out of the healer and
+  // Each flowing mark travels along s(u) = 0.04 + 0.96 * (0.38 * u + 0.62 * u^2.3), gentle out of the healer and
   // visibly accelerating into the ally's end.
   const shrinkOut = { size: keys([0, 1], [0.34, 0]) };
-  const alongBeam = (bandSpread: number, edgeBias: number) => (p: Particle): void => {
-    const [, , len, ux, uy] = targetVec();
-    const nx = -uy;
-    const ny = ux;
-    const u = p.u;
-    const s = 0.04 + 0.92 * (0.38 * u + 0.62 * u ** 2.3);
-    const pin = Math.sin(s * Math.PI);
-    const wavePhase = s * TAU * waves + (p.r[0] - 0.5) * 1.4 + basePhase * TAU;
-    const sway = calm ? 0 : pin * waviness * 0.68 * Math.sin(wavePhase);
-    // Offset slightly above or below the bright ribbon core when edgeBias > 0 so plus signs read cleanly.
-    const side = p.r[1] < 0.5 ? -1 : 1;
-    const dist = edgeBias + Math.abs(p.r[1] * 2 - 1) * (1 - edgeBias);
-    const lane = side * dist * (width * bandSpread + 0.16) * (0.45 + 0.55 * pin);
-    const droop = -pin * sagDepth * 0.1;
-    const off = sway + lane + droop;
-    const along = s * len;
-    p.x = ux * along + nx * off;
-    p.y = uy * along + ny * off;
+  // Pick an origin across the healer's end, then let the core pull the drifting
+  // marks toward the live ally. Forces act on the free flight before that pull.
+  const point = (s: number, side: number): Vec2 => {
+    const [tx, ty, , ux, uy] = targetVec();
+    return [tx * s - uy * side, ty * s + ux * side];
   };
+  const stream = (lane: number) => ({
+    from: {
+      shape: 'line' as const,
+      get from() { return point(0.04, -lane); },
+      get to() { return point(0.04, lane); },
+    },
+    pull: {
+      get to() { return allyPos(); },
+      over: (u: number) => 0.38 * u + 0.62 * u ** 2.3,
+    },
+    wobble: calm ? undefined : { amp: waviness * 0.65, freq: waves * 2 },
+  });
 
   // Plus signs stay upright and bold enough to read clearly at game scale and 96 px thumbnails.
   const plusScale = (1 + 0.35 * fx.look.edge) * crossSize;
@@ -244,7 +247,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: 0, size: [0.145 * plusScale, 0.21 * plusScale],
     sizeOver: keys([0, 0.25], [0.14, 1], [0.82, 0.95], [1, 0.15]),
     alphaOver: fade(0.08, 0.18), rot: [-0.12, 0.12],
-    color: healGrad, glow: 0.95, each: alongBeam(0.75, 0.42), close: shrinkOut,
+    color: healing('crosses'), glow: 0.95, ...stream(width + 0.24), close: shrinkOut,
   });
 
   // Flowing motes stream along the tether alongside the plus signs.
@@ -253,24 +256,21 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: 0, size: [0.06, 0.105],
     sizeOver: keys([0, 0.2], [0.15, 1], [0.85, 0.8], [1, 0.15]),
     alphaOver: fade(0.08, 0.22),
-    color: healGrad, glow: 1, each: alongBeam(0.95, 0.1), close: shrinkOut,
+    color: healing('motes'), glow: 1, ...stream(width * 0.85 + 0.16), close: shrinkOut,
   });
 
   // Gentle buoyant motes drifting upward off the tether under real negative gravity (so gravity: 0 and wind work).
   fx.sprites({
     name: 'motes', at: OPEN, sprite: 'mote', rate: Math.max(2, flow * 0.25) * n, life: [0.6, 1],
-    from: { shape: 'line', from: [0.25, 0], to: [Math.max(0.4, defaultLen - 0.25), 0] },
+    from: {
+      shape: 'line',
+      get from() { return point(0.08, 0); },
+      get to() { return point(0.92, 0); },
+    },
     dir: Math.PI / 2, spread: 0.6, speed: [0.15, 0.45], gravity: -0.95, drag: 0.6,
     size: [0.055, 0.09], sizeOver: bump(0.28), alphaOver: fade(0.12, 0.35),
     wobble: calm ? undefined : { amp: 0.07, freq: 1.4 },
-    color: healGrad, glow: 0.9, close: shrinkOut,
-    each: fx.target ? (p) => {
-      const [, , len, ux, uy] = targetVec();
-      const s = p.r[0];
-      const dx = p.x - lerp(0.25, Math.max(0.4, defaultLen - 0.25), s);
-      p.x = ux * (s * len) + dx;
-      p.y = uy * (s * len) + p.y;
-    } : undefined,
+    color: healing('motes'), glow: 0.9, close: shrinkOut,
   });
 
   // ---- 7. Soft sparkle popping at the ally's end every 0.6 s as health lands (part: 'sparkles')
@@ -291,38 +291,32 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // Sparkle flares and buoyant healing motes popping at the ally's end every 0.6 s (real negative gravity).
-  const shiftToAlly = (p: Particle): void => {
-    const [tx, ty] = targetVec();
-    p.x += tx;
-    p.y += ty;
-  };
   fx.sprites({
     name: 'sparkles', at: FIRST_PULSE, dur: PULSE, loop: true, sprite: 'flare',
     count: Math.max(2, Math.round(sparkles * 0.6)) * k, emit: 0.05, life: [0.28, 0.48],
-    from: { shape: 'ring', r: ringR * 0.92 }, spread: 0.45,
+    from: { shape: 'ring', r: ringR * 0.92, get at() { return allyPos(); } }, spread: 0.45,
     speed: calm ? [0.3, 0.6] : [0.75, 1.65], drag: 3.0, gravity: -0.8,
     size: [0.11, 0.185], sizeOver: keys([0, 0.2], [0.18, 1], [0.76, 0.72], [1, 0]),
     alphaOver: fade(0.06, 0.28), spin: calm ? 0 : [-2.5, 2.5],
-    color: healGrad, glow: 1, each: shiftToAlly, close: shrinkOut,
+    color: healing('sparkles'), glow: 1, close: shrinkOut,
   });
   fx.sprites({
     name: 'sparkles', at: FIRST_PULSE + 0.02, dur: PULSE, loop: true, sprite: 'mote',
     count: Math.max(2, Math.round(sparkles * 0.45)) * k, emit: 0.06, life: [0.28, 0.48],
-    from: { shape: 'disc', r: ringR * 0.72 }, dir: Math.PI / 2, spread: 1.5,
+    from: { shape: 'disc', r: ringR * 0.72, get at() { return allyPos(); } }, dir: Math.PI / 2, spread: 1.5,
     speed: calm ? [0.25, 0.55] : [0.6, 1.35], drag: 2.2, gravity: -1.15,
     size: [0.06, 0.1], sizeOver: bump(0.25), alphaOver: fade(0.08, 0.32),
-    color: healGrad, glow: 1, each: shiftToAlly, close: shrinkOut,
+    color: healing('sparkles'), glow: 1, close: shrinkOut,
   });
 
   // ---- 8. Lights at healer and ally ends (part: 'light')
-  const [initTx, initTy] = targetVec();
   const lightClose = { alpha: keys([0, 1], [0.8, 0]) };
   fx.light({
     name: 'light', pos: [0, 0], color: 'good',
     intensity: (u) => 0.55 + 0.15 * Math.sin(u * TAU * 2), radius: ringR * 4 + 1, close: lightClose,
   });
   fx.light({
-    name: 'light', at: OPEN * 0.5, pos: [initTx, initTy], color: 'good',
+    name: 'light', at: OPEN * 0.5, get pos() { return allyPos(); }, color: 'good',
     intensity: (u) => 0.65 + 0.3 * (0.5 + 0.5 * Math.cos((u * 5 + flowOff) * TAU)), radius: ringR * 4.5 + 1.2, close: lightClose,
   });
 

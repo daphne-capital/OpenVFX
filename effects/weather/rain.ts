@@ -1,4 +1,4 @@
-import { clamp01, defineEffect, ease, fade, keys, parseColor, ramp } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, hash01, keys, parseColor } from '../../core/index.ts';
 import type { Fx, Particle, Rgb, Role } from '../../core/index.ts';
 
 type Params = 'density' | 'wind' | 'area' | 'height' | 'length' | 'thickness' | 'far' | 'splashes';
@@ -79,7 +79,11 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
   const stretch = Math.hypot(1, wind);
   // Drops are born beyond the top edge, shifted upwind by how far the wind carries them on the way down, and are
   // clipped softly to the area: they fade in at the top, out at the sides, and vanish where they land.
-  const drift = wind * 2 * top;
+  // A raised game floor shortens the falling column. Use the same landing
+  // plane for emission, streak clipping and the time of the first splash.
+  const bottom = up > 0 ? Math.max(-top, fx.look.floor?.y ?? -top) : -top;
+  const height = Math.max(0, top - bottom);
+  const drift = wind * height;
   const spawnW = fx.p.area + Math.abs(drift);
   // Pixel themes draw a see-through mark as a dither, which breaks a thin far streak into loose dots: there only the
   // nearest depth is drawn (depths are listed far to near), solid. Where such a theme also steps, every drop jumps
@@ -95,16 +99,22 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
   // as dark specks: there each drop is a short inked oval. Not a teardrop: its point is narrower than two outlines, so
   // it is drawn all ink and leaves a dark speck at the top of every drop at game size.
   const inked = fx.look.outline > 0;
-  const fat = inked ? 1.1 : 1;
+  // Compensate for the theme's size boost on small marks. A rain streak
+  // already spans several art cells, unlike an individual spark.
+  const fat = inked ? 1.2 / Math.sqrt(fx.look.chunk) : 1;
   // On a pixel grid a drop keeps its full length: the grid already draws it as a run of solid blocks. The ink at the
   // two ends of an oval stretches with it, so in inked themes a longer drop grows by the square root of `length`:
   // long ovals would otherwise end in dark caps that read as specks.
-  const short = inked && !coarse ? 3 : 1;
+  const short = inked && !coarse ? 3 : stepped ? 1.75 : 1;
   const long = inked && !coarse ? Math.sqrt(fx.p.length) : fx.p.length;
   // Soft themes fade a streak's edge, so they get slightly wider streaks to keep the same weight.
-  const wide = (1 + 0.3 * fx.look.edge) * fx.p.thickness;
+  const wide = (1 + 0.3 * fx.look.edge) * fx.p.thickness / (coarse ? Math.sqrt(fx.look.chunk) : 1);
   // Heavy drops are shorter as well as wider, so a thick streak reads as a fat drop and not as a long smear.
   const heavy = Math.sqrt(Math.max(1, fx.p.thickness));
+  // Limit the projected streak before clipping. Leave space to travel through the
+  // side fade even when the full sheet is narrower than a long slanting drop.
+  const fit = (length: number, x: number, y: number): number =>
+    Math.min(length, half * 0.38 / Math.max(0.001, Math.abs(x)), height * 0.23 / Math.max(0.001, Math.abs(y)));
   // How each depth falls under the game's gravity, and where its drops are born.
   const plan = (d: Depth) => {
     // On a pixel grid a streak thinner than the near rain breaks into steps with gaps, so none is drawn thinner.
@@ -116,9 +126,10 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
     const v0 = d.fall[1] * stretch * pace * pull;
     const speed = ((d.fall[0] + d.fall[1]) / 2) * stretch * pace;
     // When the fastest drop reaches the floor, along its slanted path, under the game's gravity.
-    const reach = size[1] * fx.look.chunk * aspect[1] * 0.9;
-    const path = Math.max(0, 2 * top + 0.2 - reach) * stretch;
-    const went = (s: number, v = v0): number => pull * speed * s + (v - pull * speed) * (1 - Math.exp(-DRAG * s)) / DRAG;
+    const reach = fit(size[1] * fx.look.chunk * aspect[1] * 0.9, Math.cos(dir), Math.sin(dir)) / stretch;
+    const path = Math.max(0, height + 0.2 - reach) * stretch;
+    const terminal = pull * speed - up * fx.look.lift * stretch / DRAG;
+    const went = (s: number, v = v0): number => terminal * s + (v - terminal) * (1 - Math.exp(-DRAG * s)) / DRAG;
     let t = 0;
     while (t <= d.life && went(t) < path) t += 1 / 240;
     // How much of the way to the floor the slowest drop born above the rain gets in its life: past 1 at full gravity.
@@ -127,33 +138,44 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
     // through the rain and the band above it that a drop falls through in its life, so slow rain still fills the
     // area evenly, from top to floor; at gravity 0 every drop is born there and hangs still.
     const fromTop = ease.smooth(clamp01((cover - 0.85) / 0.15));
-    const fallV = pull * (speed / stretch) * d.life;
+    const fallV = Math.max(0, went(d.life, pull * speed) / stretch);
     // How far the game's wind (Styling.wind) carries a drop sideways in its life: those born inside start upwind.
     const sway = (fx.look.wind / DRAG) * (d.life - (1 - Math.exp(-DRAG * d.life)) / DRAG);
     const across = fx.p.area + Math.abs(wind * fallV) + Math.abs(sway);
     // How many more drops are born inside than above, so the rain is as thick as at full gravity: a drop born above
     // is seen for the time it takes to cross the rain; one born inside for the share of its life it spends in the
     // rain and not fading in or out (about 0.7).
-    const dense = Math.min(d.life, (2 * top * stretch) / speed) * (2 * top + 0.4 + fallV) / (d.life * 2 * top * 0.7);
+    const dense = Math.min(d.life, (height * stretch) / speed) * (height + 0.4 + fallV) / (d.life * Math.max(0.1, height) * 0.7);
     return { d, size, aspect, v0, speed, cover, fromTop, fallV, sway, across, dense, t };
   };
   const plans = drawn.map(plan);
   const inAir = plans.reduce((sum, { d, fromTop, across, dense }) =>
     sum + d.perUnit * amount(d) * pace * d.life * (spawnW * fromTop + across * dense * (1 - fromTop)), 0) * fx.p.density * fx.intensity;
-  const k = fx.p.density * fx.intensity * Math.min(1, MOST / Math.max(1e-6, inAir));
+  // In stepped styles a falling streak jumps to a fresh position each
+  // frame. Leave more open sky around the much wider blocks and inked ovals,
+  // especially where a dark silhouette crosses a light background.
+  const spacing = stepped ? (fx.look.backdrop === 'light' ? 0.7 : 0.76) : inked ? 0.83 : 1;
+  const k = fx.p.density * fx.intensity * Math.min(spacing, MOST / Math.max(1e-6, inAir));
   // Past twice the default flow of drops (a downpour, a storm played harder, wide streaks) the streaks get fainter
   // as they get more: full-strength streaks that thick make the whole picture flicker, which WCAG 2.3.1 counts as
   // flashing. Wider streaks also keep the light of a default one, spread over more width: a wide bright streak
   // sweeping past changes a spot's brightness enough to count as a flash on its own.
   const faint = Math.min(1, Math.sqrt(2 / (k * pace * Math.max(1, fx.p.thickness) ** 1.5)));
+  // Leave room for overlapping sheets. A white, additive foreground
+  // streak crossing another used to pulse much brighter than the rain.
+  const wetGlass = 1 - 0.22 * fx.look.edge;
   const thin = Math.min(1, 1 / Math.sqrt(fx.p.thickness));
   // The top and sides fade over a wide band so the rain has no hard box edge; the bottom is the floor. The sides and
   // the floor are judged at the streak's ends, so long slanted streaks never poke out of the area.
   const side = Math.min(1.4, half * 0.6);
-  // The stepped pixel shade: the part's own colour, darkened, unless the game gave the part its colours.
+  // On dark backdrops the stepped pixel shade is darkened, unless the game gave the part its colours.
   const shade = (part: string) => {
-    const dim = stepped && !fx.recoloured(part) ? DIM : 1;
+    const dim = stepped && fx.look.backdrop !== 'light' && !fx.recoloured(part) ? DIM : 1;
+    const glass = stepped && fx.look.backdrop === 'light' && !fx.recoloured(part);
     return (p: Particle): void => {
+      // Simulate transmitted light without dithering each moving pixel.
+      // Retain the game's blend, including a completely unlit palette.
+      if (glass) p.glow = Math.min(0.32, 1.95 * Math.sqrt(p.glow));
       p.rgb[0] *= dim; p.rgb[1] *= dim; p.rgb[2] *= dim;
     };
   };
@@ -177,11 +199,12 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
       p.aspect = Math.max(Math.min(was, 1.2), was * clamp01(moving / (0.8 * speed)));
       p.size *= (was / p.aspect) ** 0.35;
       if (moving < 0.25 * speed) p.rot = Math.atan2(p.vy + fy0, p.vx + fx0);
-      const len = p.size * p.aspect * 0.9;
+      const len = fit(p.size * p.aspect * 0.9, Math.cos(p.rot), Math.sin(p.rot));
+      p.aspect = len / Math.max(1e-6, p.size * 0.9);
       const y = up * p.y;
       const head = up * (p.y + Math.sin(p.rot) * len);
       const outer = Math.abs(p.x) + Math.abs(Math.cos(p.rot)) * len;
-      p.alpha *= ease.smooth(clamp01((top + 0.4 - y) / 1.6)) * clamp01((head + top) / 0.35)
+      p.alpha *= ease.smooth(clamp01((top + 0.4 - y) / 1.6)) * clamp01((head - bottom) / 0.35)
         * ease.smooth(clamp01((half - outer) / side));
     };
   };
@@ -217,7 +240,7 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
   for (const { d, size, aspect, v0, speed, cover, fromTop, fallV, sway, across, dense, t } of plans) {
     const reaches = t <= d.life;
     // Drops born inside the rain reach the floor in proportion to how far they fall in their life.
-    const share = (reaches ? fromTop : 0) + (1 - fromTop) * Math.min(1, (across / spawnW) * dense * fallV / (2 * top + 0.4 + fallV));
+    const share = (reaches ? fromTop : 0) + (1 - fromTop) * Math.min(1, (across / spawnW) * dense * fallV / (height + 0.4 + fallV));
     if (reaches && fromTop > 0) landAt = Math.min(landAt, t);
     if (fromTop < 1 && fallV > 0) landAt = Math.min(landAt, 0.15 * d.life);
     landing += d.perUnit * amount(d) * share;
@@ -229,7 +252,7 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
       drag: DRAG, gravity: [Math.cos(dir) * speed * DRAG * up, Math.sin(dir) * speed * DRAG * up] as const,
       size, aspect, rot: 'velocity' as const, color: paint(d),
       // Full strength for the whole life: clip() does all the fading, by position.
-      alpha: coarse ? 1 : d.alpha * faint * thin, alphaOver: 1, glow: d.glow, close: ending,
+      alpha: coarse ? 1 : d.alpha * faint * thin * wetGlass, alphaOver: 1, glow: d.glow * wetGlass, close: ending,
     };
     if (fromTop > 0) {
       fx.sprites({
@@ -240,7 +263,7 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
     if (fromTop < 1) {
       fx.sprites({
         ...drops, rate: rate * across * dense * (1 - fromTop),
-        from: { shape: 'box', w: across, h: 2 * top + 0.4 + fallV, at: [-(wind * fallV + sway) / 2, up * (0.4 + fallV) / 2] },
+        from: { shape: 'box', w: across, h: height + 0.4 + fallV, at: [-(wind * fallV + sway) / 2, up * (top + bottom + 0.4 + fallV) / 2] },
         each: clip(d.name, speed, 0, true),
       });
     }
@@ -250,25 +273,49 @@ function rain(fx: Fx<Params>, depths: readonly Depth[]): void {
   // dash in pixel art) and a few droplets hopping off them. A 'ring' mark would be blurred away in soft themes and
   // turn to solid ink in toon at this size. They follow the drops: as many more as the drops have, from the moment
   // the first one lands, and only as many as land.
-  const lands = total > 0 ? landing / total : 0;
+  const lands = height > 0 && total > 0 ? landing / total : 0;
   const splashRate = 5 * fx.p.area * pace * k * fx.p.splashes * lands;
-  const floor = { shape: 'box' as const, w: fx.p.area - side, h: 0.5, at: [0, up * (-top + 0.15)] as const };
-  const splash = {
-    // View space with a flattened mark: the splash sits where the drops end in every host, top-down or side view.
-    name: 'splashes', sprite: 'mote' as const, life: [0.18, 0.25] as const, from: floor,
-    size: [0.07 * wide, 0.11 * wide] as const, sizeOver: ramp(0.35, 1, ease.outCubic), aspect: 2.6, rot: 0,
-    color: splashed ? 'secondary' as const : onDark && !stepped ? 'core' as const : water, alpha: coarse ? 1 : 0.6, alphaOver: fade(0, 0.7), glow: 0.5, each: shade('splashes'),
-  };
+  const floor = { shape: 'box' as const, w: fx.p.area - side, h: 0.3, at: [0, up * (bottom + 0.15)] as const };
   if (splashRate > 0) {
-    // A splash already open finishes; none starts after stop() (the 'stop' layer below takes over).
-    fx.sprites({ ...splash, at: landAt, rate: splashRate, close: {} });
+    // A wet patch belongs to the floor. Schedule a repeating set of contacts
+    // from the first possible landing. After stop the last falling drops can
+    // still arrive, but a short shower never splashes ahead of them.
+    const seed = fx.rand.int(0x7fffffff);
+    const fadeSpot = fade(0, 0.7);
+    const tone = splashed ? 'secondary' : onDark && !stepped ? 'core' : water;
+    const glow = stepped && !onDark && !splashed ? 0.32 : 0.5;
+    fx.sim<null>({
+      name: 'splashes', at: landAt,
+      init: () => null,
+      step() {},
+      draw(_s, pen, t, io) {
+        const count = io.density > 0 ? Math.max(1, Math.round(splashRate * io.density)) : 0;
+        const last = io.stopped ? t - io.sinceStop + Math.min(landAt, 0.3) : t;
+        for (let i = 0; i < count; ++i) {
+          const phase = (i + hash01(seed, i, 0)) / count;
+          const contact = Math.floor(t - phase) + phase;
+          const u = (t - contact) / (0.18 + 0.07 * hash01(seed, i, 1));
+          if (contact >= 0 && contact <= last && u < 1) {
+            const open = 0.35 + 0.65 * ease.outCubic(u);
+            const fadeOut = fadeSpot(u);
+            const base = (0.07 + 0.04 * hash01(seed, i, 2)) * wide * (stepped && onDark && !splashed ? 0.8 : 1);
+            const size = base * open * (fx.look.solid > 0 ? Math.sqrt(fadeOut) : 1);
+            const room = Math.min(floor.w * 0.5, Math.max(0, half - 2.6 * base * fx.look.chunk));
+            pen.mark({
+              x: (hash01(seed, i, 3) * 2 - 1) * room, y: up * (bottom + 0.09),
+              sprite: 'mote', aspect: 2.6, size, color: tone, glow,
+              alpha: fx.look.solid > 0 ? 1 : 0.6 * fadeOut,
+            });
+          }
+        }
+      },
+    });
+    // Free spray springs off the same plane and takes the game's forces.
     fx.sprites({
       name: 'splashes', at: landAt, sprite: 'mote', rate: splashRate / 2, life: [0.2, 0.25], from: floor,
       dir: up * Math.PI / 2, spread: 1.4, speed: [0.8, 1.8], gravity: 10, size: [0.05, 0.075],
       color: splashed ? 'accent' : water, alpha: coarse ? 1 : 0.7, alphaOver: fade(0, 0.5), glow: 0.6, close: {}, each: shade('splashes'),
     });
-    // After stop() the drops still in the air keep landing for a moment, so the splashes thin out with them.
-    fx.sprites({ ...splash, when: 'stop', count: splashRate * 0.45, emit: 0.45 });
   }
 
   fx.sound('rain', { loop: true, volume: Math.min(1, 0.45 + 0.35 * fx.p.density) });
@@ -303,7 +350,7 @@ export default defineEffect({
   variants: {
     drizzle: {
       about: 'A light drizzle: sparse, short drops and few splashes.',
-      params: { density: 0.55, length: 0.75, thickness: 1, splashes: 0.6 },
+      params: { density: 0.72, length: 0.86, thickness: 1, splashes: 0.6 },
     },
     storm: {
       about: 'A driving storm: dense, long streaks slanting hard in the wind.',

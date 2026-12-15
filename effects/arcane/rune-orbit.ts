@@ -8,7 +8,7 @@ type Params = 'glyphs' | 'radius' | 'glyphSize' | 'spin' | 'tilt' | 'wobble' | '
 
 // Two seconds: exact whole frames in both toon (30 at 15 fps) and pixel (24 at 12 fps), so loops never stutter.
 const PERIOD = 2;
-// Seconds the opening expansion takes; the standing loop starts right where the opening finishes.
+// The orbit expands once at the start of the loop.
 const OPEN = 0.28;
 // Seconds the stop snap-in takes after stop().
 const RELEASE = 0.48;
@@ -45,50 +45,30 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pix = fx.look.theme.pixel > 0;
 
   // Size the shared orbital quad from radius and glyph size so glyphs, outer ring and halos never clip the quad edges.
-  const gUnit = (0.25 + 0.05 * R) * fx.p.glyphSize * (pix ? 1.14 : flat ? 1.08 : 1);
+  // Reserve the centre and the space between neighbours. Keep the whole control active even on a small,
+  // nearly edge-on orbit. At that angle the apparent height limits the symbols more than their spacing.
+  const room = R * Math.min(tilt, Math.sin(Math.PI / glyphs));
+  const base = Math.min(0.74 * room, (0.25 + 0.05 * R) * (pix ? 1.14 : flat ? 1.08 : 1));
+  const gUnit = fx.p.glyphSize <= 1 ? base * fx.p.glyphSize :
+    base + (fx.p.glyphSize - 1) * Math.min(base, (room - base) / 0.6);
   const quad = R * 1.1 + gUnit * 1.55 + 0.24;
   const ringUv = R / quad;
   const glyphUv = gUnit / quad;
   const ringWidth = ((pix ? 0.022 : flat ? 0.019 : 0.016) * Math.min(1.3, R / 1.15 + 0.2)) / quad * 1.5;
-  const linkWidth = fx.p.linkWidth > 0 ? ((pix ? 0.014 : flat ? 0.011 : 0.009) * fx.p.linkWidth) / quad * 1.5 : 0;
+  const linkWidth = fx.p.linkWidth > 0 ? ((pix ? 0.014 : flat ? 0.011 : 0.009) * (0.28 + 0.72 * fx.p.linkWidth)) / quad * 1.5 : 0;
   const stroke = pix ? 0.185 : flat ? 0.175 : 0.128;
 
   const orbit = {
-    ringR: ringUv, glyphs, spin, turn: 1, phase, tilt, roll, wobble, solid: flat ? 1 : 0,
+    ringR: ringUv, glyphs, spin, turn: 1, opening: OPEN, winding: spin === 0 ? 0 : Math.sign(spin) * 0.22, phase, tilt, roll, wobble, solid: flat ? 1 : 0,
   };
-
-  // Opening curves: arrive at exact standing size, angle and phase at u = 1 (t = OPEN) with zero seam.
-  const openScale = (u: number): number => 0.28 + 0.72 * ease.outBack(u);
-  const openTurn = (u: number): number => spin * (u - 1) * (OPEN / PERIOD) - (calm ? 0 : 0.22 * (1 - u) ** 2);
-  const openAlpha = flat ? 1 : fade(0.16, 0);
 
   // Closing curves over RELEASE: tighten ring, accelerate spin, flare glyphs hot, then vanish cleanly after SNAP.
   const closeSpin = (e: number): number => 1 + (calm ? 0 : (spin === 0 ? 0.35 : spin * 0.45) * ease.in(Math.min(1, e / SNAP)));
   const closeQuad = keys([0, 1], [SNAP + 0.08, 1], [SNAP + 0.14, 0]);
   const closeRingW = keys([0, 1], [0.22, 1.2], [SNAP, 0]);
-  const closeFlare = keys([0, 0], [0.2, 0.25], [SNAP - 0.04, 1], [SNAP + 0.06, 0]);
+  const closeFlare = keys([0, 1], [0.2, 1.25], [SNAP - 0.04, 2], [SNAP + 0.06, 1]);
 
-  // ---- Opening (0..OPEN): the tilted rune ring, links and glyphs unfurl cleanly around the target.
-  fx.shape(runeOrbitRing, {
-    name: 'ring', loop: false, dur: OPEN, size: quad, color: 'secondary', color2: 'primary', color3: 'accent',
-    glow: 0.55, alpha: openAlpha,
-    p: { ...orbit, spin: 0, wobble: 0, turn: openTurn, ringR: (u) => ringUv * openScale(u), width: (u) => ringWidth * (0.45 + 0.55 * ease.out(u)) },
-  });
-  if (linkWidth > 0) {
-    fx.shape(runeOrbitLinks, {
-      name: 'links', loop: false, dur: OPEN, size: quad, color: 'secondary', color2: 'accent', color3: 'core',
-      glow: 0.55, alpha: openAlpha,
-      p: { ...orbit, spin: 0, wobble: 0, turn: openTurn, ringR: (u) => ringUv * openScale(u), width: (u) => linkWidth * (0.4 + 0.6 * ease.out(u)) },
-    });
-  }
-  fx.shape(runeOrbitGlyphs, {
-    name: 'glyphs', loop: false, dur: OPEN, size: quad, color: 'primary', color2: 'core', color3: 'accent',
-    glow: 0.9, alpha: openAlpha,
-    p: {
-      ...orbit, spin: 0, wobble: 0, turn: openTurn, ringR: (u) => ringUv * openScale(u),
-      glyphR: (u) => glyphUv * (0.32 + 0.68 * ease.outBack(u)), stroke, flare: ramp(0.6, 0, ease.out),
-    },
-  });
+  // A short opening flash punctuates the expansion of the three continuous shapes.
   if (soft) {
     fx.shape(glow, {
       name: 'flash', loop: false, dur: 0.20, size: R * 0.78, color: 'primary', color2: 'core', glow: 1,
@@ -97,33 +77,34 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
   fx.light({ name: 'light', loop: false, dur: 0.35, color: 'primary', intensity: ramp(1.4, 0, ease.out), radius: R * 3.2 });
 
-  // ---- Standing (at: OPEN, repeating every PERIOD): glyphs circle on the tilted wobbling ring with connecting lines.
+  // ---- The orbit (repeating every PERIOD): glyphs circle on the tilted wobbling ring with connecting lines.
   fx.shape(runeOrbitRing, {
-    name: 'ring', at: OPEN, size: quad, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0.55,
+    name: 'ring', size: quad, color: 'secondary', color2: 'primary', color3: 'accent', glow: 0.55,
     p: { ...orbit, width: ringWidth },
     close: { size: closeQuad, p: { ringR: snapRadius, turn: closeSpin, width: closeRingW } },
   });
   if (linkWidth > 0) {
     fx.shape(runeOrbitLinks, {
-      name: 'links', at: OPEN, size: quad, color: 'secondary', color2: 'accent', color3: 'core', glow: 0.55,
+      name: 'links', size: quad, color: 'secondary', color2: 'accent', color3: 'core', glow: 0.55,
       p: { ...orbit, width: linkWidth },
       close: { size: closeQuad, p: { ringR: snapRadius, turn: closeSpin, width: closeRingW } },
     });
   }
   fx.shape(runeOrbitGlyphs, {
-    name: 'glyphs', at: OPEN, size: quad, color: 'primary', color2: 'core', color3: 'accent', glow: 0.9,
-    p: { ...orbit, glyphR: glyphUv, stroke, flare: 0 },
+    name: 'glyphs', size: quad, color: 'primary', color2: 'core', color3: 'accent', glow: 0.9,
+    p: { ...orbit, glyphR: glyphUv, stroke, flare: 1 },
     close: { size: closeQuad, p: { ringR: snapRadius, turn: closeSpin, glyphR: snapGlyph, flare: closeFlare } },
   });
 
   // Buoyant arcane motes drifting up off the orbiting ring; real negative gravity so gravity/wind options steer them.
   const moteRate = fx.p.motes * fx.intensity;
+  const grain = Math.min(1, Math.sqrt(R / 1.15), 0.4 + room * 1.4);
   const moteShrink = { size: keys([0, 1], [0.30, 0]) };
   fx.sprites({
     name: 'motes', sprite: 'mote', rate: moteRate, life: [0.55, 1],
     from: { shape: 'box', w: R * 1.9, h: R * tilt * 1.5 }, dir: Math.PI / 2, spread: 0.45,
     speed: [0.32, 0.68], gravity: -1.1, drag: 0.55,
-    size: [0.05, 0.085], sizeOver: flat ? keys([0, 0.45], [0.16, 1], [0.72, 0.75], [1, 0]) : keys([0, 0.2], [0.18, 1], [1, 0.25]),
+    size: [0.05 * grain, 0.085 * grain], sizeOver: flat ? keys([0, 0.45], [0.16, 1], [0.72, 0.75], [1, 0]) : keys([0, 0.2], [0.18, 1], [1, 0.25]),
     alphaOver: flat ? undefined : fade(0.14, 0.35),
     wobble: calm ? undefined : { amp: 0.08, freq: 1.4 },
     color: ['core', 'accent', 'primary'], glow: 1, close: moteShrink,
@@ -214,7 +195,7 @@ export default defineEffect({
   params: {
     glyphs: { default: 6, min: 4, max: 8, about: 'Number of arcane rune symbols circling the ring; rounded to a whole number.' },
     radius: { default: 1.15, min: 0.65, max: 2.2, about: 'Radius of the horizontal rune ring in units; 1.15 fits around a character at chest height.' },
-    glyphSize: { default: 1, min: 0.6, max: 1.6, about: 'Size of each floating glyph symbol, as a share of the default size.' },
+    glyphSize: { default: 1, min: 0.6, max: 1.6, about: 'Size of each floating symbol. Large glyphs ease into the available space as the orbit tilts or fills up.' },
     spin: {
       default: 1, min: -3, max: 3,
       about: 'Full turns the glyphs make every 2 s; negative turns the other way, 0 holds them still. Rounded to a whole number so the loop has no jump.',
@@ -243,7 +224,7 @@ export default defineEffect({
     },
     mini: {
       about: 'A tight target mark: four compact runes hugging a small target with no drifting motes.',
-      params: { glyphs: 4, radius: 0.72, glyphSize: 0.85, motes: 0 },
+      params: { glyphs: 4, radius: 0.78, glyphSize: 0.94, tilt: 0.48, motes: 0 },
       parts: { motes: { off: true } },
       volume: 0.7,
       shake: 0.5,

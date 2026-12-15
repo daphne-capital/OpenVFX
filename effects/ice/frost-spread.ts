@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, keys, TAU } from '../../core/index.ts';
-import type { Fx, Particle } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { frostWeb } from '../../shapes/frost-spread.ts';
 
 type Params = 'radius' | 'branches' | 'twigs' | 'sheen' | 'crystals' | 'crystalSize' | 'mist' | 'spreadTime';
@@ -51,8 +51,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: 0,
     dur: MELT_END,
     size: webSize,
-    color: 'primary',
-    color2: 'core',
+    color: fx.recoloured('sheen') ? 'secondary' : 'primary',
+    color2: fx.recoloured('sheen') ? 'primary' : 'core',
     color3: 'secondary',
     glow: soft ? 0.38 : 0,
     alpha: 1,
@@ -77,7 +77,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: MELT_END,
     size: webSize,
     color: 'primary',
-    color2: 'core',
+    color2: fx.recoloured('veins') ? 'accent' : 'core',
     color3: 'secondary',
     glow: soft ? 0.88 : 0.12,
     alpha: 1,
@@ -95,48 +95,42 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 3. Small angular ice crystals standing up from the frosted floor surface.
-  // Positioned in ground space (so they follow the floor ellipse in side-view and 3D) while facing the camera upright.
-  // Each crystal pops up as the frost front passes under it and melts back down from the outer edges inward.
-  if (fx.p.crystals >= 1) {
-    const cScale = fx.p.crystalSize * Math.sqrt(R / 3) / Math.pow(chunk, 0.5);
-    fx.sprites({
-      name: 'crystals',
-      space: 'ground',
-      at: 0,
-      sprite: 'shard',
-      count: fx.p.crystals * n,
-      emit: 0,
-      life: MELT_END,
-      from: { shape: 'disc', r: R * 0.76 },
-      speed: 0,
-      rot: [UP - 0.24, UP + 0.24],
-      size: [0.14 * cScale, 0.25 * cScale],
-      aspect: [1.95, 3],
-      color: ['core', 'core', 'primary', 'accent'],
-      glow: soft ? 0.85 : 0.14,
-      each: (p: Particle) => {
-        const dist = Math.min(1, Math.hypot(p.x, p.y) / Math.max(0.1, R * 0.84));
-        const tBorn = 0.06 + spreadTime * dist * 0.9;
-        const tMeltEnd = meltStart + (MELT_END - meltStart) * (1 - dist * 0.82);
-        const tMeltStart = Math.max(tBorn + 0.16, tMeltEnd - 0.3);
-        const t = p.age;
-        if (t < tBorn || t >= tMeltEnd) {
-          p.size = 0;
-          p.alpha = 0;
-        } else if (t < tBorn + 0.15) {
-          const g = (t - tBorn) / 0.15;
-          p.size *= calm ? ease.out(g) : ease.outBack(g);
-        } else if (t > tMeltStart) {
-          const m = (t - tMeltStart) / Math.max(0.05, tMeltEnd - tMeltStart);
-          p.size *= 1 - ease.in(m);
-          if (!flat) p.alpha *= 1 - m * 0.85;
-        }
-      },
-    });
+  // Tapered facets rooted in the same ground plane as their veins. Only loose mist and motes drift.
+  if (fx.p.crystals > 0) {
+    const count = Math.max(1, Math.round(fx.p.crystals * n));
+    const scale = fx.p.crystalSize * Math.sqrt(R * chunk / 3);
+    const facet: readonly Role[] = fx.recoloured('crystals') ? ['secondary', 'primary', 'accent'] : ['primary', 'core', 'accent'];
+    for (let i = 0; i < count; i += 1) {
+      const ang = fx.rand.angle();
+      const r = Math.sqrt(fx.rand.next()) * R * 0.64;
+      const x = Math.cos(ang) * r;
+      const y = Math.sin(ang) * r;
+      const lean = fx.rand.range(-0.28, 0.28);
+      const h = scale * fx.rand.range(0.26, 0.52);
+      const w = scale * fx.rand.range(0.105, 0.18);
+      const dist = r / (0.77 * R);
+      const born = 0.06 + spreadTime * dist * 0.9;
+      const gone = meltStart + (MELT_END - meltStart) * (1 - dist * 0.91);
+      const dur = gone - born;
+      const growth = (u: number): number => {
+        const rise = Math.min(1, u * dur / 0.15);
+        const melt = Math.max(0, 1 - (1 - u) * dur / 0.3);
+        return (calm ? ease.out(rise) : ease.outBack(rise)) * (1 - ease.in(melt));
+      };
+      fx.ribbon({
+        name: 'crystals', space: 'ground', at: born, dur, segments: 4,
+        path: (s, u) => {
+          const height = h * s * growth(u);
+          return [x + height * lean, y + height];
+        },
+        width: (u) => w * growth(u), taper: keys([0, 0.45], [0.25, 1], [0.75, 0.52], [1, 0]),
+        color: facet, alpha: (u) => u >= 1 || u <= 0 ? 0 : 1, glow: soft ? 0.85 : 0.14,
+      });
+    }
   }
 
   // ---- 4. Light cold mist and frosty motes hanging low over the frozen ground.
-  if (fx.p.mist >= 1) {
+  if (fx.p.mist > 0) {
     const mistCount = fx.p.mist;
     // Soft themes get delicate translucent ground mist wisps drifting gently upward off the already-frozen ice.
     if (soft) {
@@ -145,7 +139,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         space: 'ground',
         at: 0.26,
         sprite: 'puff',
-        count: Math.max(5, Math.round(mistCount * 0.5)) * n,
+        count: mistCount * 0.5 * n,
         emit: 0.85,
         life: [0.78, 1.2],
         from: { shape: 'disc', r: R * 0.66 },
@@ -251,9 +245,9 @@ export default defineEffect({
     branches: { default: 8, min: 4, max: 14, about: 'Density of main radial ice veins creeping out from the centre; rounded to a whole number.' },
     twigs: { default: 1, min: 0.3, max: 2, about: 'Density of the fern-like side frost branches sprouting off each main vein.' },
     sheen: { default: 1, min: 0.2, max: 1.8, about: 'Strength of the pale frosted ice sheen filling in behind the spreading lines.' },
-    crystals: { default: 14, min: 0, max: 32, about: 'Number of small ice crystals standing up from the frozen surface.' },
+    crystals: { default: 14, min: 0, max: 32, about: 'Number of small ice crystals standing up from the frozen surface, 0 for none.' },
     crystalSize: { default: 1, min: 0.5, max: 2, about: 'Height and thickness of the upright ice crystals standing on the frost.' },
-    mist: { default: 18, min: 0, max: 40, about: 'Amount of light cold mist and rising frost motes hanging low over the floor.' },
+    mist: { default: 18, min: 0, max: 40, about: 'Amount of light cold mist and rising frost motes hanging low over the floor, 0 for none.' },
     spreadTime: { default: 0.8, min: 0.25, max: 1.3, about: 'Seconds the frost takes to creep outward to full radius before holding and melting.' },
   },
   variants: {

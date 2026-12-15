@@ -22,11 +22,14 @@ export const spikeRing = defineShape({
     flicker: 1,
     flare: 1,
     phase: 0,
+    openTime: 0.25,
     solid: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);
+  float growth = smoothstep(0.0, p_openTime, T);
+  uv = uv / (0.25 + 0.75 * growth + 0.12 * sin(growth * 3.14159265));
   float r = length(uv);
   float ang = atan(uv.y, uv.x);
   float n = max(3.0, floor(p_spikes + 0.5));
@@ -47,7 +50,7 @@ export const spikeRing = defineShape({
   float beats = max(1.0, floor(p_beats + 0.5));
   float bt = fract(U * beats);
   float kick = exp(-bt * 6.5) * sin(min(bt * 16.0, 1.5708)) * 0.36 * p_pulse;
-  float spLen = min(0.92 - p_radius, p_spikeLen * (flick + kick) * p_flare);
+  float spLen = min(0.92 - p_radius, p_spikeLen * (0.25 + 0.75 * growth) * (flick + kick) * p_flare);
 
   // Base ring and sharp triangular tooth joined into one continuous SDF.
   // On pixel themes keep the ring band at least 1.5 art pixels wide so diagonals never break into dots.
@@ -93,11 +96,14 @@ export const spikeCrown = defineShape({
     flicker: 1,
     flare: 1,
     phase: 0,
+    openTime: 0.25,
     solid: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);
+  float growth = smoothstep(0.0, p_openTime, T);
+  uv = vec2(uv.x / (0.25 + 0.75 * growth + 0.12 * sin(growth * 3.14159265)), uv.y);
   float n = clamp(floor(p_spikes + 0.5), 4.0, 12.0);
   float halfSpan = 0.86;
   float cell = (2.0 * halfSpan) / n;
@@ -116,7 +122,7 @@ export const spikeCrown = defineShape({
   float beats = max(1.0, floor(p_beats + 0.5));
   float bt = fract(U * beats);
   float kick = exp(-bt * 6.0) * sin(min(bt * 15.0, 1.5708)) * 0.48 * p_pulse;
-  float h = min(0.88 - baseY, p_height * flank * (flick + kick) * p_flare);
+  float h = min(0.88 - baseY, p_height * (0.05 + 0.95 * growth) * flank * (flick + kick) * p_flare);
 
   // Hide cleanly once sunk into the floor.
   if (h < 0.05 || min(SIZE.x, SIZE.y) < 0.08) return vec4(0.0);
@@ -136,7 +142,7 @@ export const spikeCrown = defineShape({
 
   float up = clamp(ly / max(h, 0.01), 0.0, 1.0);
   float spine = (1.0 - clamp(lx / max(w * (1.0 - up * 0.75), 0.008), 0.0, 1.0)) * (1.0 - up * 0.65);
-  vec3 fillRgb = mix(c0, c2, smoothstep(0.60, 1.0, up) * 0.5);
+  vec3 fillRgb = mix(c0, c2, smoothstep(0.60, 1.0, up) * 0.35);
   fillRgb = mix(fillRgb, c1, clamp(spine * 0.8 + (1.0 - up) * 0.35, 0.0, 1.0));
   // Thin crisp ink outline in toon so bright spike colour fills the blade cleanly.
   float inkD = d * max(1.85, 0.12 / max(w, 1e-4));

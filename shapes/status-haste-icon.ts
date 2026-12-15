@@ -32,11 +32,11 @@ export const hasteChevrons = defineShape({
   },
   glsl: `${SEG_GLSL}
 float sdChevron(vec2 p, float cx, float sc, float thick) {
-  if (sc < 0.05) return 2.0;
   vec2 q = vec2(p.x - cx, abs(p.y));
   float depth = 0.28 * sc;
   float armY = 0.39 * sc;
   float t = thick * sc;
+  // Both callers already cull tiny scales. A second branch here can break ANGLE/D3D11 in the relay loop.
   return sdSeg(q, vec2(depth * 0.55, 0.0), vec2(-depth * 0.45, armY)) - t;
 }
 float relayScale(float ph) {

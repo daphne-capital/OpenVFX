@@ -1,6 +1,6 @@
 import { bump, defineEffect, ease, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
-import { glow, ring } from '../../shapes/basic.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
+import { disc, glow, ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
 
 type Params = 'count' | 'spread' | 'curve' | 'reach' | 'flight' | 'headSize' | 'trail' | 'impact';
@@ -135,17 +135,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   // LAUNCH FAN BURST AT ORIGIN
   // ====================================================================
-  const [ox0, oy0] = getEndpoints();
+  const origin = (): Vec2 => [getEndpoints()[0], getEndpoints()[1]];
+  const target = (): Vec2 => [getEndpoints()[2], getEndpoints()[3]];
+  const arrival = (m: MissilePlan): Vec2 => {
+    const [x, y] = target();
+    return [x + m.hitOffX, y + m.hitOffY];
+  };
   if (soft) {
     fx.shape(glow, {
-      name: 'launch', dur: 0.16, pos: () => [getEndpoints()[0], getEndpoints()[1]],
+      name: 'launch', dur: 0.16, pos: origin,
       size: ramp(headSize * 2.4, headSize * 5.2, ease.outExpo), color: 'primary', color2: 'core',
       alpha: fall(0.15, ease.out), glow: 1, p: { power: 1.7 },
     });
   }
   fx.sprites({
     name: 'launch', sprite: 'spark', count: (calm ? 4 : 8) * k, emit: 0.06, life: [0.14, 0.24],
-    from: { shape: 'point', at: [ox0, oy0] }, dir: 0, spread: Math.min(spread, 3.6),
+    from: { shape: 'point', get at() { return origin(); } }, dir: 0, spread: Math.min(spread, 3.6),
     speed: [2.2, 4.6], drag: 6, gravity: 1.5,
     size: [0.045, 0.075], aspect: soft ? [2.2, 3.8] : pixel ? 1 : [1.5, 2.4],
     sizeOver: fall(0.25), alphaOver: fall(0.35), color: ['core', 'primary', 'secondary'], glow: soft ? 1 : 0,
@@ -188,38 +193,25 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ====================================================================
-  // GLOWING SEEKER HEADS (batched consecutive marks riding each ribbon tip)
-  // ====================================================================
-  for (let i = 0; i < plans.length; i += 1) {
-    const m = plans[i]!;
-    const ride = (p: Particle): void => {
-      const [x, y, vx, vy] = sampleMissile(m, pathProgress(p.u));
-      p.x = x;
-      p.y = y;
-      p.rot = Math.atan2(vy, vx);
-    };
-    if (soft) {
-      fx.sprites({
-        name: 'heads', at: m.tStart, sprite: 'glow', count: 1, life: m.flightDur,
-        size: headSize * 2.8, sizeOver: keys([0, 0.5], [0.1, 1], [0.92, 1.1], [1, 0.2]),
-        color: 'primary', alpha: 0.72, alphaOver: keys([0, 0.7], [0.9, 1], [1, 0]), each: ride,
-      });
-    }
-    fx.sprites({
-      name: 'heads', at: m.tStart, sprite: pixel ? 'mote' : 'spark', count: 1, life: m.flightDur,
-      size: headSize * (pixel ? 0.95 : 1.0), aspect: pixel ? 1 : soft ? 2.0 : 1.8,
-      sizeOver: keys([0, 0.5], [0.1, 1], [0.9, 1.12], [1, 0.15]),
-      color: soft ? 'core' : 'primary', alphaOver: flat ? 1 : keys([0, 1], [0.92, 1], [1, 0]),
-      glow: soft ? 1 : 0, each: ride,
+  // Draw a small luminous ellipse tangent to each live trail. The head and
+  // its ring occupy successive intervals, leaving room even at full count.
+  for (const m of plans) {
+    const size = keys([0, 0.55], [0.1, 1], [0.92, 1.1], [1, 0.32]);
+    const R = headSize * (soft ? 1.85 : 1.35);
+    fx.shape(disc, {
+      name: 'heads', at: m.tStart, dur: m.flightDur,
+      pos: u => {
+        const [x, y] = sampleMissile(m, pathProgress(u));
+        return [x, y];
+      },
+      rot: u => {
+        const [, , dx, dy] = sampleMissile(m, pathProgress(u));
+        return Math.atan2(dy, dx);
+      },
+      size: [u => R * (pixel ? 1.15 : 1.85) * size(u), u => R * size(u)],
+      color: 'primary', color2: 'core', glow: soft ? 1 : 0,
+      p: { radius: soft ? 0.53 : 0.76, bloom: soft ? 1.6 : 0 },
     });
-    if (!soft && !pixel) {
-      // Toon bright hot nose highlight inside the inked seeker dart.
-      fx.sprites({
-        name: 'heads', at: m.tStart, sprite: 'mote', count: 1, life: m.flightDur,
-        size: headSize * 0.48, sizeOver: keys([0, 0.5], [0.1, 1], [0.9, 1], [1, 0.1]),
-        color: 'core', alphaOver: 1, glow: 0, each: ride,
-      });
-    }
   }
 
   // ====================================================================
@@ -227,10 +219,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   for (let i = 0; i < plans.length; i += 1) {
     const m = plans[i]!;
-    const hitPos = (): Vec2 => {
-      const [, , tx, ty] = getEndpoints();
-      return [tx + m.hitOffX, ty + m.hitOffY];
-    };
+    const hitPos = (): Vec2 => arrival(m);
     const rem = Math.max(0.14, DURATION - m.tHit - 0.06);
     const ringDur = Math.min(0.2, rem);
     const ringSize = (0.68 + 0.18 * (i / Math.max(1, plans.length - 1))) * popScale * ROOM;
@@ -257,40 +246,40 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
   }
 
-  // Arrival pop flashes & starburst flares (consecutive marks batch cleanly into one item).
-  for (let i = 0; i < plans.length; i += 1) {
-    const m = plans[i]!;
+  // Crossed tapered rays open at the ring centre and fold back into it.
+  // Both arms use the live target, even when it moves after launch.
+  for (const m of plans) {
     const rem = Math.max(0.12, DURATION - m.tHit - 0.06);
     const popLife = Math.min(0.15, rem);
-    const placePop = (p: Particle): void => {
-      const [, , tx, ty] = getEndpoints();
-      p.x = tx + m.hitOffX;
-      p.y = ty + m.hitOffY;
-    };
-    if (soft) {
-      fx.sprites({
-        name: 'pops', at: m.tHit, sprite: 'glow', count: 1, life: popLife,
-        size: 0.52 * popScale, sizeOver: ramp(0.4, 1.3, ease.outExpo),
-        color: 'primary', alpha: 0.88, alphaOver: fall(0.1), each: placePop,
+    const orientation = fx.rand.angle();
+    const peak = bump(0.24);
+    for (let j = 0; j < 2; j++) {
+      const length = (j === 0 ? 0.53 : 0.34) * popScale;
+      fx.ribbon({
+        name: 'pops', at: m.tHit, dur: popLife, segments: 4,
+        path: (s, u) => {
+          const [x, y] = arrival(m);
+          const angle = orientation + j * Math.PI / 2 + (calm ? 0 : 0.6 * u);
+          const d = (2 * s - 1) * length * peak(u);
+          return [x + Math.cos(angle) * d, y + Math.sin(angle) * d];
+        },
+        width: u => (soft ? 0.37 : 0.23) * popScale * peak(u),
+        taper: s => Math.sin(Math.PI * s) ** 3,
+        color: ['primary', 'core', 'primary'],
+        glow: soft ? 1 : 0, alpha: flat ? 1 : fall(0.3),
       });
     }
-    fx.sprites({
-      name: 'pops', at: m.tHit, sprite: 'flare', count: 1, life: popLife,
-      size: 0.3 * popScale, sizeOver: bump(0.22), rot: [0, 6.28], spin: calm ? 0 : [-5, 5],
-      color: ['core', 'primary'], alphaOver: flat ? 1 : fall(0.3), glow: soft ? 1 : 0, each: placePop,
-    });
   }
 
   // Arrival directional impact sparks (real gravity + wind for crisp physics and forces-kept).
   const sparksPerHit = Math.max(2, Math.round((calm ? 2 : 5) * k));
   for (let i = 0; i < plans.length; i += 1) {
     const m = plans[i]!;
-    const [, , tx, ty] = getEndpoints();
     const rem = Math.max(0.14, DURATION - m.tHit - 0.06);
     const sparkMax = Math.min(0.22, rem);
     fx.sprites({
       name: 'sparks', at: m.tHit, sprite: 'spark', count: sparksPerHit, life: [sparkMax * 0.58, sparkMax],
-      from: { shape: 'point', at: [tx + m.hitOffX, ty + m.hitOffY] },
+      from: { shape: 'point', get at() { return arrival(m); } },
       speed: [3.2 * popScale, 6.8 * popScale], drag: 4.8, gravity: 4.5,
       size: [0.055, 0.09], aspect: soft ? [2.4, 4.0] : pixel ? 1 : [1.6, 2.4],
       sizeOver: fall(0.3), alphaOver: fall(0.4), color: ['core', 'primary', 'secondary'], glow: soft ? 1 : 0,
@@ -304,7 +293,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const lastHit = plans[plans.length - 1]!.tHit;
   const lightDur = Math.min(DURATION - 0.06, lastHit + 0.22);
   fx.light({
-    name: 'light', dur: lightDur, pos: [getEndpoints()[2], getEndpoints()[3]], color: 'primary',
+    name: 'light', dur: lightDur, get pos() { return target(); }, color: 'primary',
     radius: 2.5 + popScale * 1.4,
     intensity: (u) => {
       const t = u * lightDur;
@@ -331,7 +320,7 @@ export default defineEffect({
   id: 'projectile.homing-missiles',
   title: 'Homing missiles',
   category: 'projectile',
-  use: 'A volley of glowing seekers fans out from the origin, swings wide on curling trails and dives into the target from different sides in rapid staggered hits. Pass target to home onto a foe.',
+  use: 'Glowing seekers fan out on curling trails and converge in staggered bursts. Play at the origin with target, or at the midpoint of a flight along +x.',
   find: {
     en: ['homing missiles', 'seeker volley', 'magic missiles', 'swarm missiles', 'homing projectiles', 'curving missiles', 'itano circus', 'lock on'],
     zh: ['追踪导弹', '追踪弹幕', '齐射飞弹', '制导导弹', '弧线飞弹', '魔法飞弹群'],
@@ -370,7 +359,7 @@ export default defineEffect({
     },
     micro: {
       about: 'A quick cluster of tiny needle seekers: four fast pinpoint darts on tight arcs with light pops.',
-      params: { count: 4, spread: 1.2, curve: 0.45, flight: 0.34, headSize: 0.09, impact: 0.6 },
+      params: { count: 4, spread: 1.2, curve: 0.45, flight: 0.37, headSize: 0.115, trail: 0.74, impact: 0.76 },
       volume: 0.7,
       pitch: 1.3,
     },

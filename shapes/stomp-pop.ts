@@ -44,7 +44,7 @@ export const stompBurst = defineShape({
   float bodyA = max(fillw(d, 0.22), fill(r - p_inner * p_radius * 0.72));
   float glowA = (1.0 - opaque) * EDGE * 0.65 * halo(max(d, 0.0), 0.14);
   float edgeMask = 1.0 - smoothstep(0.90, 0.99, r);
-  float vis = mix(1.0, step(3.5 * px, p_radius), opaque);
+  float vis = mix(1.0, step(0.7 * px, p_radius), opaque);
   float cov = clamp(max(bodyA, glowA), 0.0, 1.0) * edgeMask * vis;
 
   float coreMix = 1.0 - smoothstep(mix(0.32, 0.42, opaque), mix(0.56, 0.46, opaque), rel);
@@ -78,14 +78,15 @@ export const stompRing = defineShape({
   float r = length(uv);
   float opaque = clamp(p_solid, 0.0, 1.0);
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  float w = p_width * 0.5;
-  float dr = r - p_radius;
+  // Give the compressed axis enough coverage for one solid row.
+  float w = max(0.5 * p_width, opaque * min(min(0.22, 0.7 * px), p_width * 3.2));
+  float dr = r - min(p_radius, 0.947 - w);
   float d = abs(dr) - w;
 
   // Flat/pixel themes stay 100% opaque while thick enough to read unbroken, then vanish cleanly.
-  float hardOn = step(max(0.55 * px, 0.65 * PIXEL), w);
+  float hardOn = step(0.008, p_width);
   float softA = max(fillw(d, 0.2), EDGE * 0.62 * halo(max(d, 0.0), w * 2.2 + 0.03));
-  float flatA = stroke(dr, max(w, 0.75 * PIXEL)) * hardOn;
+  float flatA = stroke(dr, w) * hardOn;
   float edgeMask = 1.0 - smoothstep(0.92, 0.99, r);
   float cov = clamp(mix(softA, flatA, opaque), 0.0, 1.0) * edgeMask * step(0.002, w);
 
@@ -125,13 +126,14 @@ export const stompArc = defineShape({
   float ang = abs(atan(uv.x, uv.y + 1e-6));
   float t = clamp(ang / max(p_span, 0.05), 0.0, 1.0);
   // Taper smoothly to pointed comic crescent tips at t = 1.
-  float w = p_width * 0.5 * (1.0 - t * t);
+  float band = max(0.5 * p_width, opaque * min(0.7 * px, p_width * 3.2));
+  float w = min(0.21, band) * (1.0 - t * t);
   float dr = r - p_radius;
   float dRadial = abs(dr) - w;
   float dAng = (ang - p_span) * max(r, 0.05);
   float d = max(dRadial, dAng);
 
-  float hardOn = step(max(0.52 * px, 0.62 * PIXEL), w) * step(ang, p_span);
+  float hardOn = step(0.008, p_width) * step(ang, p_span);
   float softA = max(fillw(d, 0.18), EDGE * 0.58 * halo(max(d, 0.0), p_width * 1.4 + 0.025)) * (1.0 - smoothstep(p_span, p_span + 0.12, ang));
   float flatA = fillw(d, 0.1) * hardOn;
   float edgeMask = 1.0 - smoothstep(0.92, 0.99, r);

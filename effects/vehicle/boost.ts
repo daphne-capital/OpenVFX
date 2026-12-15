@@ -183,8 +183,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 6. Hot exhaust sparks streaming out past the flame along +x with real gravity (arcs gently downward)
-  if (fx.p.sparks >= 1) {
-    const sparkCount = Math.round(fx.p.sparks * fx.intensity);
+  if (fx.p.sparks > 0) {
+    const sparkCount = fx.p.sparks * fx.intensity;
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.02, emit: 0.92, count: sparkCount,
       life: [0.22, 0.36], from: { shape: 'line', from: [0.35, -coneW * 0.34], to: [0.35, coneW * 0.34] },
@@ -195,8 +195,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 7. Dying puff of exhaust smoke coughed out as the flame flickers out after 1.0 s (buoyant upward drift)
-  if (fx.p.smoke >= 1) {
-    const smokeCount = Math.round(fx.p.smoke * fx.intensity);
+  if (fx.p.smoke > 0) {
+    const smokeCount = fx.p.smoke * fx.intensity;
     const puffScale = Math.max(0.28, Math.min(0.54, coneW * 0.52)) / Math.sqrt(fx.look.chunk);
     fx.sprites({
       name: 'smoke', sprite: 'puff', at: 1.03, emit: 0.12, count: smokeCount,
@@ -205,7 +205,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [puffScale * 0.9, puffScale * 1.4],
       sizeOver: flat ? keys([0, 0.55], [0.28, 1.18], [0.76, 0.70], [1, 0]) : ramp(0.55, 1.42, ease.outCubic),
       rot: [0, 6.28], spin: [-1.4, 1.4],
-      color: ['secondary', 'dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'accent'] : ['secondary', 'dark', 'dark'],
       alpha: flat ? 1 : 0.84,
       alphaOver: fade(0.10, 0.46),
       glow: soft ? 0.38 : 0.05, each: cool,
@@ -222,7 +222,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
   fx.sound('whoosh', { pitch: 1.04, volume: 0.85 });
-  if (fx.p.smoke >= 1) fx.sound('pop', { at: 1.02, pitch: 0.62, volume: 0.32 });
+  if (fx.p.smoke > 0) fx.sound('pop', { at: 1.02, pitch: 0.62, volume: 0.32 });
   if (!calm) fx.feel({ shake: 0.18 });
 }
 

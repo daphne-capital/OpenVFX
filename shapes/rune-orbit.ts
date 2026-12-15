@@ -2,8 +2,7 @@
 // lines connecting the glyphs (`runeOrbitLinks`), and 4 to 8 readable glowing rune symbols
 // (`runeOrbitGlyphs`) that stay upright facing the viewer and dim as they pass behind the target.
 //
-// Every animated term reads U (layer time 0..1) and repeats a whole number of times per layer period,
-// never T or SEED, so sustained loops close seamlessly. All loops use fixed integer bounds (<= 8) with
+// T controls just the opening. Every motion that follows uses full turns of U. Fixed loop bounds with
 // no break or continue, keeping every shader WGSL-safe and derivative-clean across GPUs.
 import { defineShape } from '../core/define.ts';
 
@@ -11,6 +10,9 @@ import { defineShape } from '../core/define.ts';
 const ORBIT_PARAMS = {
   /** Glyph orbit radius as a share of the quad half-size; leave margin for glyph size and halo. */
   ringR: 0.60,
+  /** Seconds to open and the initial wind-up, in turns. */
+  opening: 0.28,
+  winding: 0,
   /** Number of evenly spaced glyphs around the ring, 4..8. Rounded to a whole number. */
   glyphs: 6,
   /** Full turns around the ring per layer period. Rounded to a whole number so loops never jump. */
@@ -47,6 +49,20 @@ float runeSeg(vec2 p, vec2 a, vec2 b) {
   return length(pa - ba * h);
 }
 
+float orbitStart() {
+  return clamp(T / max(p_opening, 1e-4), 0.0, 1.0) - 1.0;
+}
+
+float orbitGrow() {
+  float b = orbitStart();
+  return 1.0 + 0.72 * b * b * (2.70158 * b + 1.70158);
+}
+
+float orbitTurns() {
+  float b = orbitStart();
+  return p_spin * U + p_turn + p_phase - p_winding * b * b;
+}
+
 vec2 orbitAngles() {
   float rl = p_roll + 0.11 * p_wobble * sin(RUNE_TAU * U);
   float tl = clamp(p_tilt + 0.055 * p_wobble * (sin(RUNE_TAU * U + 0.6) - sin(0.6)), 0.16, 0.78);
@@ -54,10 +70,10 @@ vec2 orbitAngles() {
 }
 
 vec3 orbitPoint(int idx, float cnt, float rl, float tl) {
-  float ang = (float(idx) / cnt + p_spin * U + p_turn + p_phase) * RUNE_TAU;
+  float ang = (float(idx) / cnt + orbitTurns()) * RUNE_TAU;
   float cx = cos(ang);
   float sz = sin(ang);
-  vec2 rawP = vec2(cx * p_ringR, -sz * p_ringR * tl);
+  vec2 rawP = vec2(cx, -sz * tl) * p_ringR * orbitGrow();
   return vec3(rot2(rl) * rawP, sz);
 }
 `;
@@ -137,14 +153,14 @@ vec4 shape(vec2 uv) {
   float rEl = length(ep);
   float grad = length(vec2(ep.x, ep.y / tl)) / max(rEl, 1e-4);
   // Frame slightly outside the glyph orbit so the inscribed polygonal links read clearly inside it.
-  float outerR = p_ringR * 1.08;
+  float outerR = p_ringR * orbitGrow() * 1.08;
   float dOuter = (rEl - outerR) / max(grad, 1e-4);
 
   float depth = clamp(-p.y / max(outerR * tl, 1e-4), -1.0, 1.0);
   float front = 0.5 + 0.5 * depth;
   float theta = atan(-ep.y, ep.x);
   float cnt = max(4.0, floor(p_glyphs + 0.5));
-  float rotAng = (p_spin * U + p_turn + p_phase) * RUNE_TAU;
+  float rotAng = orbitTurns() * RUNE_TAU;
   float ticks = 0.5 + 0.5 * cos((theta - rotAng) * cnt * 2.0);
   float glint = pow(0.5 + 0.5 * cos(theta - rotAng), 3.0);
 
@@ -182,7 +198,7 @@ vec4 shape(vec2 uv) {
   float S = clamp(p_solid, 0.0, 1.0);
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
   float edgeFade = 1.0 - smoothstep(0.90, 0.98, max(abs(uv.x), abs(uv.y)));
-  float onAll = step(0.03, p_ringR) * step(0.002, p_width);
+  float onAll = step(0.03, p_ringR) * step(1e-5, p_width);
   float cnt = clamp(floor(p_glyphs + 0.5), 4.0, 8.0);
   int iCnt = int(cnt + 0.5);
 
@@ -221,7 +237,7 @@ vec4 shape(vec2 uv) {
   }
 
   float wLine = p_width * mix(0.75, 1.05, chordFront);
-  float wLineS = max(wLine, max(0.65 * px, 0.75 * PIXEL));
+  float wLineS = length(vec2(wLine, max(0.55 * px, 0.65 * PIXEL)));
   float aLine = mix(
     max(stroke(dChord, wLine), EDGE * 0.42 * halo(dChord, wLine * 3.0 + 0.012)) * mix(0.35, 0.78, chordFront),
     stroke(dChord, wLineS),
@@ -229,7 +245,7 @@ vec4 shape(vec2 uv) {
   );
 
   float rNode = p_width * 2.4 * mix(0.72, 1.1, nodeFront);
-  float rNodeS = max(rNode, max(1.0 * px, 1.1 * PIXEL));
+  float rNodeS = length(vec2(rNode, max(0.8 * px, 0.92 * PIXEL)));
   float dNodeB = dNode - mix(rNode, rNodeS, S);
   float aNode = mix(
     max(fillw(dNodeB, rNode * 2.0), EDGE * 0.55 * halo(max(dNodeB, 0.0), rNode * 2.0)) * mix(0.45, 0.9, nodeFront),
@@ -255,8 +271,8 @@ export const runeOrbitGlyphs = defineShape({
     glyphR: 0.165,
     /** Stroke half-thickness as a share of glyphR. */
     stroke: 0.145,
-    /** 0 normal colours, 1 white-hot c1 flare as the glyphs snap into the target. */
-    flare: 0,
+    /** 1 normal colours, 2 white-hot c1 flare as the glyphs snap into the target. */
+    flare: 1,
   },
   glsl: `${ORBIT_GLSL}${GLYPH_GLSL}
 vec4 shape(vec2 uv) {
@@ -279,8 +295,8 @@ vec4 shape(vec2 uv) {
     float depth = gp.z;
     float front = 0.5 + 0.5 * depth;
 
-    float gRad = p_glyphR * mix(0.68, 1.10, front);
-    float sizeOn = onGlyph * step(mix(0.012, max(0.016, 2.2 * px), S), gRad);
+    float gRad = p_glyphR * orbitGrow() * mix(0.68, 1.10, front);
+    float sizeOn = onGlyph * step(0.003, gRad);
 
     // Upright facing the viewer with a gentle levitation bob and subtle perspective turn at the flanks.
     float bob = 0.016 * p_wobble * sin(RUNE_TAU * U + float(i) * 1.9);
@@ -293,7 +309,7 @@ vec4 shape(vec2 uv) {
     float dSym = runeSymbol(q, gid);
     float dUv = dSym * gRad;
 
-    float sw = max(gRad * p_stroke, max(0.70 * px, 0.78 * PIXEL));
+    float sw = max(gRad * p_stroke, min(gRad * 0.4, max(0.63 * px, 0.72 * PIXEL)));
     float dBody = dUv - sw;
 
     // Crisp luminous rune stroke with restrained halo so every symbol stays razor-sharp in neon, toon and pixel.
@@ -310,7 +326,7 @@ vec4 shape(vec2 uv) {
     vec3 flatBase = baseCol * mix(0.62, 1.0, front);
     vec3 bodyCol = mix(baseCol, flatBase, S);
     bodyCol = mix(bodyCol, c1, spine * (0.24 + 0.56 * front) * mix(1.0, 0.62, S));
-    bodyCol = mix(bodyCol, c1, clamp(p_flare, 0.0, 1.0));
+    bodyCol = mix(bodyCol, c1, clamp(p_flare - 1.0 + 0.6 * orbitStart() * orbitStart(), 0.0, 1.0));
     // Keep toon ink thin around the rune strokes so the bright glyph colour fills every stroke cleanly.
     float inkD = dBody * max(1.0, 0.075 / max(sw, 1e-4));
     vec3 finalCol = mix(baseCol, inked(bodyCol, inkD), clamp(aCore / max(aGlyph, 1e-4), 0.0, 1.0));

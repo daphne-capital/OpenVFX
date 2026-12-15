@@ -1,8 +1,7 @@
 import { defineEffect, ease, fade, keys, ramp, TAU } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
-import { powerColumn } from '../../shapes/powerup.ts';
-import { solidRing } from '../../shapes/solid.ts';
+import { chargeHalo, powerColumn } from '../../shapes/powerup.ts';
 
 type Params = 'ringSize' | 'starCount' | 'starSize' | 'columnHeight' | 'columnWidth' | 'sparks' | 'spiral' | 'burst';
 
@@ -30,7 +29,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Signature contracting ring (0..0.20 s): appears wide and bright around the player and accelerates
   // inward onto the body, trailed cleanly by a slender outer echo ring for unmistakable inward motion.
   if (flat) {
-    fx.shape(solidRing, {
+    fx.shape(chargeHalo, {
       name: 'ring', dur: LAND + 0.015, size: ringQuad,
       color: 'primary', color2: 'core', glow: 0,
       p: {
@@ -38,7 +37,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         width: keys([0, 0.055 * Math.sqrt(chunk)], [0.65, 0.1 * Math.sqrt(chunk)], [0.95, 0.05 * Math.sqrt(chunk)], [1, 0]),
       },
     });
-    fx.shape(solidRing, {
+    fx.shape(chargeHalo, {
       name: 'ring', at: 0.04, dur: LAND - 0.02, size: ringQuad,
       color: 'accent', color2: 'core', glow: 0,
       p: {

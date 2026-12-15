@@ -39,7 +39,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
   if (!calm && fx.look.backdrop !== 'light') {
     fx.post(screenTint, {
       name: 'flash', dur: 0.08, flash: true, color: 'core',
-      alpha: keys([0, 0.28], [0.35, 0.14], [1, 0]),
+      alpha: keys([0, 0.12], [0.35, 0.06], [1, 0]),
     });
   }
   if (soft) {
@@ -51,7 +51,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
   if (!calm) {
     fx.shape(burst, {
       name: 'flash', space: 'ground', dur: 0.24,
-      size: flat ? keys([0, 0.42 * R], [0.35, 0.54 * R], [1, 0]) : ramp(0.3 * R, 0.48 * R, ease.outExpo),
+      size: flat ? keys([0, 0.3 * R], [0.35, 0.4 * R], [1, 0]) : ramp(0.24 * R, 0.38 * R, ease.outExpo),
       rot: fx.rand.angle(), color: 'primary', color2: 'accent',
       alpha: flat ? 1 : keys([0, 0.52], [0.48, 0.36], [1, 0]), glow: glowAmt * 0.55,
       p: { spikes: 12, sharp: 2.6, inner: ramp(0.3, 0.12), jitter: 0.6 },
@@ -68,8 +68,8 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
   fx.shape(thunderRing, {
     name: 'ring', space: 'ground', dur: RING_DUR, size: ringQuad,
     color: 'core', color2: 'primary', color3: 'secondary',
-    alpha: flat ? 1 : fall(0.55, ease.out),
-    glow: glowAmt * 0.92,
+    alpha: flat ? 1 : keys([0, 0.76], [0.22, 0.85], [0.55, 0.68], [1, 0]),
+    glow: glowAmt * 0.66,
     p: {
       radius: (u) => primaryRadiusAt(u * RING_DUR, R) / ringQuad,
       width: flat
@@ -79,14 +79,14 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
       segs: 20,
       crackle: calm ? 0 : 20,
       strand: 0.85,
-      bloom: 1,
+      bloom: 0.58,
       solid: solidFlag,
       phase: ringPhase,
     },
   });
 
   // ---- 3. Second, fainter ring following behind the primary surge (painted with accent & secondary).
-  if (fx.p.echo > 0.02) {
+  if (fx.p.echo > 0) {
     const echoDur = 0.34;
     const echoAt = 0.09;
     const echoQuad = R * QUAD_ROOM;
@@ -97,7 +97,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
       name: 'echoRing', space: 'ground', at: echoAt, dur: echoDur, size: echoQuad,
       color: 'core', color2: 'accent', color3: 'secondary',
       alpha: flat ? 1 : keys([0, 0], [0.14, 0.82 * Math.min(1.2, echoScale)], [0.65, 0.52 * Math.min(1.2, echoScale)], [1, 0]),
-      glow: glowAmt * 0.78,
+      glow: glowAmt * 0.52,
       p: {
         radius: ramp(0.14 / QUAD_ROOM, 0.98 / QUAD_ROOM, ease.outCubic),
         width: flat
@@ -107,7 +107,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
         segs: 14,
         crackle: calm ? 0 : 14,
         strand: 0.65,
-        bloom: 0.75,
+        bloom: 0.42,
         solid: solidFlag,
         phase: (ringPhase + 0.37) % 1,
       },
@@ -116,7 +116,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
 
   // ---- 4. Short bolts jumping up and down from the ring's edge at a dozen points (or `bolts` parameter).
   // Kept in ground space so every bolt stays locked onto the floor ring in both top-down and side-view perspectives.
-  const boltCount = Math.round(fx.p.bolts);
+  const boltCount = fx.p.bolts > 0 ? Math.max(1, Math.round(fx.p.bolts)) : 0;
   const boltWidthBase = (0.12 + 0.28 * fx.p.ringWidth) * (soft ? 1.18 : chunk) * Math.min(1.25, k);
   const jumpHeight = fx.p.boltHeight;
   const boltJag = fx.p.jag * 1.15;
@@ -198,7 +198,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
 
   // ---- 5. Sparks rain: fountain of sparks bursting up from the slam zone and raining down under real gravity,
   // plus ground-hugging electric crackle motes shimmering along the ring rim.
-  if (fx.p.sparks >= 1) {
+  if (fx.p.sparks > 0) {
     const speedScale = Math.sqrt(R / 2.2);
     const sparkCount = fx.p.sparks * n;
     fx.sprites({
@@ -226,7 +226,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 6. Thin ring of smoke left on the floor around the outer edge of the lightning ring.
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     const puffScale = Math.min(1.25, Math.sqrt(R / 2.2)) / Math.sqrt(chunk);
     fx.sprites({
       name: 'smoke', sprite: 'puff', space: 'ground', at: 0.13, count: fx.p.smoke * n, emit: 0.14,
@@ -235,7 +235,7 @@ function buildThunderclap(fx: Fx<Param>, calm: boolean): void {
       size: flat ? [0.22 * puffScale, 0.34 * puffScale] : [0.28 * puffScale, 0.44 * puffScale],
       sizeOver: flat ? keys([0, 0.35], [0.18, 1], [0.7, 0.82], [1, 0]) : keys([0, 0.45], [0.25, 1.05], [1, 1.3]),
       rot: [0, TAU], spin: [-0.8, 0.8],
-      color: ['secondary', 'secondary', 'dark'],
+      color: ['secondary', 'secondary', fx.recoloured('smoke') ? 'primary' : 'dark'],
       alpha: flat ? 1 : 0.68,
       alphaOver: flat ? undefined : keys([0, 0], [0.18, 1], [0.6, 0.74], [1, 0]),
       glow: flat ? 0 : 0.12,

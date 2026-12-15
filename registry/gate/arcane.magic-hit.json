@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/magic-hit.ts": "3f4c4971d010e18ccb5bea0da38bdb430692dfa10c1438783ea43cb337b951a0",
+    "effects/arcane/magic-hit.ts": "6688f5bd1be8c8678c08abdeba62748c34e0f6c22538e9bb7bfd95cf0b1cb5d5",
     "shapes/arcane-magic-hit.ts": "4db766c821c78e08a718a01758eacd89188d39605a8217b99fae22db86de1433",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "eccdce89",
+  "core": "a7bdac8b",
   "warned": [],
   "numbers": {
     "particles": 23,

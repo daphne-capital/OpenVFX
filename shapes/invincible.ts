@@ -31,6 +31,7 @@ export const invincibleOutline = defineShape({
     slow: 1,
     phase: 0,
     half: 0,
+    open: 0,
     ripple: 1,
     bloom: 1,
   },
@@ -46,9 +47,13 @@ vec4 shape(vec2 uv) {
     ? mix(c0, c1, localT * 2.0)
     : mix(c1, c2, (localT - 0.5) * 2.0);
 
-  float dCap = invContour(uv, p_rad, p_halfH, ph, p_ripple);
-  float w = p_width * 0.5;
-  float vis = inHalf * step(0.75 * px, w);
+  // Spring on once in flat styles. Keep the whole perimeter at least one
+  // art pixel wide instead of dropping the silhouette on small hosts.
+  float t = p_open > 0.0 ? clamp(T / max(p_open, 0.001), 0.0, 1.0) - 1.0 : 0.0;
+  float grow = 1.0 + 0.75 * t * t * (2.70158 * t + 1.70158);
+  float dCap = invContour(uv / grow, p_rad, p_halfH, ph, p_ripple) * grow;
+  float w = p_width * 0.5 * grow + min(px * 0.48, 0.1);
+  float vis = inHalf * step(0.0001, p_width);
   float dRim = abs(dCap) - w;
 
   float body = stroke(dCap, max(w, 0.75 * PIXEL)) * vis * edgeMask;
@@ -96,14 +101,14 @@ vec4 shape(vec2 uv) {
 
   // In flat themes turn the shimmer into crisp sliding bright arcs (no translucent grey smudge).
   float wFlat = p_width * 0.62 * smoothstep(0.42, 0.94, crest) * min(p_strength, 1.5);
-  float flatA = stroke(dCap, max(wFlat, 0.75 * PIXEL)) * step(0.75 * px, wFlat);
+  float flatA = stroke(dCap, wFlat + min(0.58 * px, 0.13)) * step(0.0001, wFlat);
 
   // In soft themes draw a silky glowing sheen gliding around the outline.
   float wSoft = p_width * 0.6;
   float softA = (stroke(dCap, wSoft) * 0.85 + 0.62 * halo(max(abs(dCap) - wSoft, 0.0), 0.09)) * crest * 0.82 * p_strength;
 
   float useSoft = smoothstep(0.15, 0.35, EDGE);
-  float a = mix(flatA, softA, useSoft) * step(0.02, p_strength) * edgeMask;
+  float a = mix(flatA, softA, useSoft) * step(0.0001, p_strength) * edgeMask;
   vec3 rgb = mix(c1, c0, clamp(crest * 1.15, 0.0, 1.0));
   return vec4(rgb, clamp(a, 0.0, 1.0));
 }`,

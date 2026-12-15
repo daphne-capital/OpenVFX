@@ -38,7 +38,7 @@ export interface Gl2Renderer {
    * has KHR_parallel_shader_compile they are built off the page's thread; elsewhere one is built at a time, a turn of
    * the page's event loop apart. The list is read a little at a time, and no GL state is touched. draw() works all the while: a program
    * it needs that is not ready yet is finished on the spot, as it was before there was a warm-up. Programs already
-   * built or being built are skipped, so calling this again costs nothing. Never rejects.
+   * built are reused. An overlapping call waits for the builds it shares without starting a second copy. Never rejects.
    *
    * A driver leaves part of its work to a program's first draw. So after this, each draw() also draws once with one
    * warmed program that has not drawn yet: a draw of nothing, in the state and into the target of that draw(), which
@@ -193,6 +193,9 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     const asked = new Set<string>();
     /** The programs this warm-up began and has still to see ready. */
     const mine: Pending[] = [];
+    // Only the caller that started a link polls the driver and primes the first draw.
+    const shared = new Set<string>();
+    const limit = parallel ? WARM_AHEAD : 1;
     let listed = false;
     return new Promise((resolve) => {
       const done = (): void => {
@@ -228,15 +231,24 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           mine.splice(i, 1);
           i -= 1;
         }
-        // Read the list and start programs for a few milliseconds: listing what an effect needs builds the effect.
+        for (const key of shared) {
+          if (pending.has(key)) continue;
+          if (!programs.get(key)) report.failed.push(key);
+          shared.delete(key);
+        }
+        // The whole renderer shares a single budget, including concurrent calls from multiple players.
         const until = now() + WARM_SLICE;
-        while (!listed && mine.length < WARM_AHEAD && now() < until) {
+        while (!listed && pending.size < limit && now() < until) {
           let next: IteratorResult<ProgramUse>;
           try {
             next = list.next();
           } catch (error) {
             console.warn(`OpenVFX: the list of programs to warm up stopped early: ${error instanceof Error ? error.message : String(error)}`);
             next = { done: true, value: undefined };
+          }
+          if (disposed) {
+            done();
+            return;
           }
           if (next.done) {
             listed = true;
@@ -246,12 +258,19 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           if (asked.has(key)) continue;
           asked.add(key);
           report.asked += 1;
-          if (programs.has(key) || pending.has(key)) continue;
+          if (programs.has(key)) {
+            if (!programs.get(key)) report.failed.push(key);
+            continue;
+          }
+          if (pending.has(key)) {
+            shared.add(key);
+            continue;
+          }
           mine.push(begin(key, next.value));
           if (!parallel) break;
         }
-        if (listed && mine.length === 0) done();
-        else setTimeout(step, parallel && (listed || mine.length >= WARM_AHEAD) ? WARM_POLL : 0);
+        if (listed && mine.length === 0 && shared.size === 0) done();
+        else setTimeout(step, parallel && (listed || pending.size >= limit) ? WARM_POLL : 0);
       };
       // Not in the caller's own turn: mounting a host costs nothing, and the game goes on setting itself up.
       setTimeout(step, 0);
@@ -591,6 +610,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
 
   const draw = (frame: Frame, o: DrawOptions): void => {
     calls = 0;
+    if (disposed) return;
     pass += 1;
     if (frame.items.length === 0 && unprimed.length === 0) return;
     const saved = o.isolate
@@ -702,6 +722,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
     },
     get calls() { return calls; },
     dispose() {
+      if (disposed) return;
       disposed = true;
       unprimed.length = 0;
       for (const p of pending.values()) {

@@ -39,6 +39,7 @@ import type { Vfx } from '../core/player.ts';
 import type { VfxOptions } from '../core/types.ts';
 import { createGl2Renderer } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
+import { frameClock } from './lib/clock.ts';
 
 /** A 2D affine map, screen = [a c e; b d f] x world: the layout of Canvas 2D's setTransform, Phaser's and PixiJS's matrices. */
 export interface Affine { a: number; b: number; c: number; d: number; e: number; f: number }
@@ -325,7 +326,10 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
   const cs = getComputedStyle(target);
   let laidOut = '';
   let drewLast = false;
-  let disposed = false;
+  const clock = frameClock((dt) => {
+    if (!host.paused) host.update(dt);
+    host.render();
+  });
 
   const host: OverlayHost = {
     vfx, renderer, canvas, target, box, warmed,
@@ -400,7 +404,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       vfx.update(dt);
     },
     render() {
-      if (disposed) return;
+      if (clock.disposed) return;
       host.sync();
       if (box.width < 1 || box.height < 1) return;
       const frame = vfx.frame();
@@ -416,23 +420,13 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       renderer.draw(frame, { viewProj, width: box.bufferWidth, height: box.bufferHeight, pixelRatio: box.pixelRatio });
       drewLast = frame.items.length > 0;
     },
-    start() {
-      let last = performance.now();
-      let raf = 0;
-      const loop = (now: number): void => {
-        if (!host.paused) host.update(Math.min(0.1, (now - last) / 1000));
-        last = now;
-        host.render();
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-      return () => cancelAnimationFrame(raf);
-    },
+    start: clock.start,
     dispose() {
-      if (disposed) return;
-      disposed = true;
+      if (clock.disposed) return;
+      clock.dispose();
       vfx.clear();
       renderer.dispose();
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       canvas.remove();
     },
   };

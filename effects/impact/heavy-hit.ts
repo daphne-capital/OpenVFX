@@ -35,7 +35,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: calm ? 0.18 : 0.15,
       size: calm ? ramp(0.9 * S, 1.55 * S, ease.outCubic) : keys([0, 1.7 * S], [0.35, 1.85 * S], [1, 1.15 * S]),
       color: 'primary',
-      color2: 'core',
+      color2: fx.recoloured('burst') ? 'accent' : 'core',
       glow: 0.9,
       alpha: calm ? keys([0, 0], [0.22, 0.55], [1, 0]) : keys([0, 0.85], [0.38, 0.75], [1, 0]),
       p: { radius: 0.9, power: 1.9 },
@@ -51,7 +51,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       ? (u) => 1.15 * S * keys([0, 0.5], [0.3, 1], [1, 0])(u)
       : (u) => 1.58 * S * keys([0, 0.96], [0.42, 1.04], [0.75, 0.62], [1, 0])(u),
     color: 'primary',
-    color2: 'core',
+    color2: fx.recoloured('burst') ? 'accent' : 'core',
     glow: soft ? 0.92 : 0.25,
     alpha: soft ? keys([0, 1], [0.45, 0.95], [1, 0]) : 1,
     p: {
@@ -70,7 +70,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.09,
       size: (u) => 0.62 * S * keys([0, 0.95], [0.55, 1], [1, 0])(u),
       color: 'primary',
-      color2: 'core',
+      color2: fx.recoloured('burst') ? 'accent' : 'core',
       glow: soft ? 1 : 0.3,
       alpha: soft ? keys([0, 1], [0.55, 0.9], [1, 0]) : 1,
       p: { radius: 0.82, bloom: soft ? 0.6 : 0 },
@@ -95,7 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: calm ? 0.34 : soft ? 0.28 : 0.2,
     size: ringR * ROOM,
     color: 'primary',
-    color2: soft ? 'primary' : 'core',
+    color2: fx.recoloured('rings') ? 'accent' : soft ? 'primary' : 'core',
     glow: soft ? 1 : 0.2,
     alpha: soft ? keys([0, 0.96], [0.25, 0.85], [0.7, 0.35], [1, 0]) : 1,
     p: {
@@ -138,7 +138,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 3. Contact dust puff: dark smoke swelling at the impact point and hanging until ~0.7 s.
-  if (fx.p.dust >= 1) {
+  if (fx.p.dust > 0) {
     fx.sprites({
       name: 'dust',
       at: ringStart,
@@ -156,7 +156,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.38], [0.2, 1.12], [0.72, 1.26], [1, 0.12]),
       rot: [0, TAU],
       spin: [-0.8, 0.8],
-      color: ['secondary', 'secondary', 'dark', 'dark'],
+      color: fx.recoloured('dust') ? ['secondary', 'secondary', 'primary'] : ['secondary', 'secondary', 'dark', 'dark'],
       alpha: soft ? 0.72 : 0.88,
       alphaOver: keys([0, 0.12], [0.16, 0.95], [0.62, 0.72], [0.92, 0.1], [1, 0]),
       glow: 0.18,
@@ -183,12 +183,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: 'velocity',
     sizeOver: keys([0, 0.78], [0.12, 1.15], [0.65, 0.76], [1, 0.08]),
     alphaOver: fall(0.55, ease.out),
-    color: ['core', 'primary', 'secondary'],
+    color: [fx.recoloured('sparks') ? 'accent' : 'core', 'primary', 'secondary'],
     glow: soft ? 0.95 : 0.25,
   });
 
   // ---- 5. Chunky tumbling shards knocked off along +x, dropping hard under gravity.
-  if (fx.p.shards >= 1) {
+  if (fx.p.shards > 0) {
     fx.sprites({
       name: 'shards',
       at: ringStart,
@@ -208,7 +208,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? [-4, 4] : [-11, 11],
       sizeOver: keys([0, 0.75], [0.15, 1.05], [0.72, 0.85], [1, 0.08]),
       alphaOver: fade(0.04, 0.35),
-      color: ['core', 'primary', 'secondary', 'dark'],
+      color: ['core', 'primary', 'secondary', fx.recoloured('shards') ? 'accent' : 'dark'],
       glow: soft ? 0.65 : 0.15,
     });
   }
@@ -240,11 +240,11 @@ export default defineEffect({
   params: {
     size: { default: 1, min: 0.5, max: 1.8, about: 'Overall scale of the heavy hit: starburst, rings, dust puff and debris throw.' },
     sparks: { default: 14, min: 4, max: 32, about: 'Number of heavy directional sparks thrown along +x.' },
-    shards: { default: 7, min: 0, max: 18, about: 'Number of chunky tumbling shards knocked off the target.' },
+    shards: { default: 7, min: 0, max: 18, about: 'Number of chunky tumbling shards knocked off the target, 0 for none.' },
     spread: { default: 2.3, min: 0.5, max: 4.2, about: 'Width of the spark and shard cone in radians; 0.5 is a tight jet, 4.2 a wide blast.' },
     ringSize: { default: 2, min: 1, max: 3.2, about: 'Radius the primary fat shock ring snaps out to at size 1, in units.' },
     ringDelay: { default: 0.05, min: 0.02, max: 0.12, about: 'Seconds between the fat primary shock ring and the fainter echo ring behind it.' },
-    dust: { default: 8, min: 0, max: 18, about: 'Number of dark dust puffs that swell at the contact point and hang until 0.7 s.' },
+    dust: { default: 8, min: 0, max: 18, about: 'Number of dark dust puffs that swell at the contact point and hang until 0.7 s, 0 for none.' },
     weight: { default: 1, min: 0.3, max: 2, about: 'How heavily sparks and shards drop under gravity: 0.3 flies far, 2 arcs sharply down.' },
   },
   variants: {

@@ -1,15 +1,22 @@
 {
   "id": "ambient.embers",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
-  "source": {
-    "effects/ambient/embers.ts": "e98b4e3216782a03c109cc1a39a293a1cfcdc7b4e758f61e2e686fb73b741bf0",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Hearth",
+  "scores": {
+    "reads": 4,
+    "timing": 5,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
   },
-  "sheet": "c03fc37cede1ac8e2c4c2c93ff4c298b4a855f17958315d4ac497a610ba3357b",
-  "at": "2026-12-14T06:17:25.232Z",
+  "notes": "Fast streaks rise through slower tumbling cinders and cool to pinpoints across the loop, with no residue on light toon or pixel after stop. Recolouring and disabling each part, both blends, all eight ranges, twelve takes and five variants including two stacks held up, though the upper neon specks are faint at 96 px on light and the brief star flares are easy to miss.",
+  "source": {
+    "effects/ambient/embers.ts": "925b3a7915f136f29237a74c9a584236b067599c4153791b60bf9f534969dc47",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "bd9c37d6f1615f3233717dba4192158eae1065663a7bc27580cc6fcc0c8cbe93",
+  "at": "2026-12-15T10:31:54.038Z",
   "history": []
 }

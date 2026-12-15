@@ -1,17 +1,24 @@
 {
   "id": "beam.drain",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Delphinium",
+  "scores": {
+    "reads": 4,
+    "timing": 5,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The broken target ring feeds a twisting thread and each arrival pulses at the caster, with a clean snap on release. Single and three-colour palettes, part toggles and tints, eight parameter ranges, blends and stacked variants held together, though tiny motes merge into the bright core at 96 px in pixel art.",
   "source": {
-    "effects/beam/drain.ts": "d10e63643254690a7f8197411d23e5ebaf3cce1c51c0ed54ba8c8b123ffcf343",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/drain.ts": "6f049ccf701d3d09dde6316a0c2f7e70fe92ffeb24b882521952acb166b39fa4",
+    "effects/beam/drain.ts": "559b5774d9e8e2f7859c4f8601e986198f6b737a857c1c73e524e0ee0603d029",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/drain.ts": "5d11a77c715a5ff0056f1d5090593e4e885e43cdcb5f1fdfeda352e68af96d5b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "6fbf29ca1c37d8c507c980e3bd7dfecb4556000edf63cdc853c93fdef60af11b",
-  "at": "2026-12-14T06:33:04.054Z",
+  "sheet": "9eef7f601f1a99ccb5aa78cc6c81ebe3f464da78d2081aef4f701ad4e26ea273",
+  "at": "2026-12-15T13:00:12.918Z",
   "history": []
 }

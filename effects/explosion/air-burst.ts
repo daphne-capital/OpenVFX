@@ -86,6 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // rising fireball, slowly widening and gently drifting in mid-air while thinning out until 2 s.
   // On soft themes puffs thin smoothly by alpha; on flat themes (solid > 0) they stay 100% opaque and thin out
   // cleanly by shrinking apart, eliminating grey ghosts in toon and checkerboards in pixel.
+  const tinted = fx.recoloured('smoke');
   const smokeN = fx.p.smoke * n;
   const drift = fx.p.drift;
   const wobble = drift > 0 ? { amp: (calm ? 0.05 : 0.14) * drift * R, freq: calm ? 0.42 : 0.72 } : undefined;
@@ -105,7 +106,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.34 * P, 0.52 * P],
     sizeOver: flat ? keys([0, 0.35], [0.16, 1], [0.7, 0.85], [1, 0]) : keys([0, 0.35], [0.16, 1], [0.75, 1.05], [1, 0.2]),
     rot: [0, TAU], spin: calm ? [-0.1, 0.1] : [-0.35, 0.35],
-    color: ['primary', 'secondary', 'dark'],
+    color: ['primary', 'secondary', tinted ? 'accent' : 'dark'],
     alpha: flat ? 1 : 0.88, alphaOver: flat ? 1 : keys([0, 0.3], [0.12, 1], [0.65, 0.6], [1, 0]), glow: 0.16,
   });
 
@@ -118,7 +119,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble,
     size: [0.46 * P, 0.72 * P], sizeOver: smokeScale,
     rot: [0, TAU], spin: calm ? [-0.14, 0.14] : [-0.42, 0.42],
-    color: ['secondary', 'dark'],
+    color: tinted ? ['primary', 'secondary', 'accent'] : ['secondary', 'dark'],
     alpha: flat ? 1 : 0.94, alphaOver: smokeFade, glow: 0.08,
   });
 
@@ -132,7 +133,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.22 * P, 0.36 * P],
     sizeOver: flat ? keys([0, 0.24], [0.12, 1], [0.68, 1.05], [0.88, 0.5], [1, 0]) : keys([0, 0.24], [0.12, 1], [0.7, 1.22], [1, 0.12]),
     rot: [0, TAU], spin: calm ? [-0.14, 0.14] : [-0.48, 0.48],
-    color: ['accent', 'secondary', 'dark'],
+    color: ['accent', 'secondary', tinted ? 'primary' : 'dark'],
     alpha: flat ? 1 : 0.8, alphaOver: flat ? 1 : keys([0, 0], [0.09, 0.92], [0.56, 0.68], [1, 0]), glow: 0.07,
   });
 
@@ -146,7 +147,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.35 * P, 0.56 * P],
     sizeOver: flat ? keys([0, 0.22], [0.09, 0.95], [0.52, 1.1], [0.78, 0.85], [1, 0]) : keys([0, 0.22], [0.09, 0.95], [0.52, 1.16], [1, 0.16]),
     rot: [0, TAU], spin: calm ? [-0.12, 0.12] : [-0.35, 0.35],
-    color: ['dark', 'dark'],
+    color: tinted ? ['accent', 'primary', 'secondary'] : 'dark',
+    each(p) {
+      if (tinted) p.rgb = [p.rgb[0] * 0.58, p.rgb[1] * 0.58, p.rgb[2] * 0.58];
+    },
     alpha: flat ? 1 : 0.88, alphaOver: smokeFade, glow: 0,
   });
 

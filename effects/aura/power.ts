@@ -10,7 +10,7 @@ const UP = Math.PI / 2;
 // Two seconds: 30 drawings at 15 fps (toon) and 24 at 12 fps (pixel), and 3 surges per period lands every 0.667 s.
 const PERIOD = 2;
 const SURGE_PERIOD = PERIOD / 3;
-// Seconds the rapid ignition takes before handing off cleanly to the standing blaze.
+// Seconds the standing blaze takes to rise.
 const OPEN = 0.2;
 // Seconds the ending takes after stop(): flares up once, then drops away cleanly to zero.
 const RELEASE = 0.6;
@@ -73,7 +73,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const coreWidth = 0.22 + 0.14 * fx.p.core;
   const coreHeight = FLAME_H * (0.5 + 0.1 * Math.min(fx.p.core, 1.6));
 
+  const minTone = Math.max(0.42, 0.86 - 0.22 * flare);
   const flameShared = {
+    opening: OPEN,
+    startTone: minTone,
     width: 0.6,
     height: FLAME_H,
     tongues,
@@ -97,6 +100,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     phase: (phase + 0.37) % 1,
   };
   const ringShared = {
+    opening: OPEN,
+    startTone: minTone,
     radius: 0.68,
     width: 0.095 * Math.sqrt(chunk),
     teeth: tongues,
@@ -109,7 +114,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
 
   // On stop: the blaze flares upward and flashes hot, then drops away cleanly into the feet before the release ends.
-  const minTone = Math.max(0.42, 0.86 - 0.22 * flare);
   const flareTone = keys([0, 1], [0.16, minTone], [0.46, 1]);
   const flameClose = {
     size: keys([0, 1], [0.8, 1], [0.88, 0]),
@@ -121,15 +125,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
   const shrinkOut = { size: keys([0, 1], [0.2, 1.18], [0.42, 0]) };
   const surgeBeat = pulse(3);
-  const openTone = ramp(minTone, 1, ease.out);
 
   // ---- Ground layers first: every floor ring and shockwave sits cleanly underneath the rising flames.
 
   // Opening floor ring and shockwave.
   fx.shape(powerRing, {
-    name: 'ring', loop: false, space: 'ground', dur: OPEN, size: 1.24 * R,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
-    p: { ...ringShared, radius: ramp(0.28, 0.68, ease.outBack), flow: 0, surges: 0, tone: openTone },
+    name: 'ring', space: 'ground', size: 1.24 * R,
+    color: fx.recoloured('ring') ? 'secondary' : 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
+    p: ringShared, close: ringClosing,
   });
   const openRingDur = 0.32;
   if (flat) {
@@ -145,13 +148,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       p: { radius: ramp(0.3 / ROOM, 0.94 / ROOM, ease.outCubic), width: ramp(0.11 / ROOM, 0.025 / ROOM, ease.out), bloom: 0.75 * Math.min(flare, 1.5) },
     });
   }
-
-  // Standing blazing floor ring at the feet.
-  fx.shape(powerRing, {
-    name: 'ring', at: OPEN, space: 'ground', size: 1.24 * R,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
-    p: ringShared, close: ringClosing,
-  });
 
   // Expanding surge shock ripple every 0.667 s (SURGE_PERIOD divides PERIOD cleanly 3x).
   if (!calm && surge > 0.05) {
@@ -202,7 +198,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Soft outer body halo behind the flames (soft themes only so flat themes stay crisp and un-dithered).
   if (soft) {
     fx.shape(glow, {
-      name: 'core', at: OPEN, pos: [0, H * 0.4], size: [R * (0.9 + 0.3 * fx.p.core), H * 0.6],
+      name: 'core', pos: [0, H * 0.4], size: [R * (0.9 + 0.3 * fx.p.core), H * 0.6],
       color: 'primary', color2: 'core', glow: 0.85,
       alpha: (u) => (0.16 + 0.11 * fx.p.core) * (0.8 + 0.28 * surge * surgeBeat(u)),
       p: { power: 1.9 },
@@ -210,31 +206,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // Opening ignition flames and core that hand off cleanly at OPEN.
-  const openH = (u: number): number => FLAME_H * (0.24 + 0.76 * ease.outCubic(u));
-  const openW = (u: number): number => 0.6 * (0.5 + 0.5 * ease.outBack(u));
-  fx.shape(powerFlames, {
-    name: 'flames', loop: false, dur: OPEN, pos: flamePos, size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.55,
-    p: { ...flameShared, height: openH, width: openW, flow: 0, surges: 0, tone: openTone },
-  });
-  fx.shape(powerFlames, {
-    name: 'core', loop: false, dur: OPEN, pos: flamePos, size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.72, alpha: flat ? 1 : 0.68,
-    p: { ...coreShared, height: (u) => coreHeight * (0.25 + 0.75 * ease.outCubic(u)), width: (u) => coreWidth * (0.45 + 0.55 * ease.outBack(u)), flow: 0, surges: 0, tone: openTone },
-  });
-
   // Standing outer engulfing flame teardrop of roaring upward energy tongues.
   fx.shape(powerFlames, {
-    name: 'flames', at: OPEN, pos: flamePos, size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.55,
+    name: 'flames', pos: flamePos, size: [quadW, quadH],
+    color: 'primary', color2: fx.recoloured('flames') ? 'accent' : 'core', color3: 'secondary', glow: 0.55,
     p: flameShared, close: flameClose,
   });
 
   // Standing tight hot inner core hugging the body.
   fx.shape(powerFlames, {
-    name: 'core', at: OPEN, pos: flamePos, size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.72, alpha: flat ? 1 : 0.68,
+    name: 'core', pos: flamePos, size: [quadW, quadH],
+    color: fx.recoloured('core') ? 'secondary' : 'primary',
+    color2: fx.recoloured('core') ? 'accent' : 'core', color3: 'secondary', glow: 0.72, alpha: flat ? 1 : 0.68,
     p: coreShared, close: flameClose,
   });
 
@@ -242,21 +225,21 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Opening ignition bursts.
   fx.sprites({
-    name: 'streaks', loop: false, sprite: 'spark', count: (7 + 6 * flare) * k, emit: 0.14, life: [0.24, 0.42],
+    name: 'streaks', loop: false, sprite: 'spark', count: fx.p.streaks > 0 ? (7 + 6 * flare) * k : 0, emit: 0.14, life: [0.24, 0.42],
     from: { shape: 'box', w: R * 1.35, h: 0.35, at: [0, 0.15] }, dir: UP, spread: 0.14,
     speed: [H * 0.9, H * 1.45], gravity: -H * 1.65, drag: 0.65,
     size: [0.044, 0.068], aspect: [2.8, 4.4], rot: 'velocity', sizeOver: bump(0.25), alphaOver: fade(0.08, 0.35),
     color: ['core', 'primary', 'primary'], glow: 1,
   });
   fx.sprites({
-    name: 'sparks', loop: false, sprite: 'spark', count: (10 * flare) * k, emit: 0.12, life: [0.28, 0.46],
+    name: 'sparks', loop: false, sprite: 'spark', count: fx.p.sparks > 0 ? (10 * flare) * k : 0, emit: 0.12, life: [0.28, 0.46],
     from: { shape: 'ring', r: R * 1.04 }, dir: UP, spread: 1.6,
     speed: [2.1, 3.8], gravity: 11.5, drag: 1.4,
     size: [0.055, 0.088], aspect: [1.5, 2.5], rot: 'velocity', sizeOver: fall(0.35), alphaOver: fade(0.05, 0.3),
     color: ['core', 'primary', 'accent'], glow: 1,
   });
   fx.sprites({
-    name: 'pebbles', loop: false, sprite: 'shard', count: (7 * flare) * k, emit: 0.12, life: [0.32, 0.48],
+    name: 'pebbles', loop: false, sprite: 'shard', count: fx.p.pebbles > 0 ? (7 * flare) * k : 0, emit: 0.12, life: [0.32, 0.48],
     from: { shape: 'ring', r: R * 1.08 }, dir: UP, spread: 1.5,
     speed: [2.1, 3.6], gravity: 13.5, drag: 0.85,
     size: [0.078, 0.125], aspect: [1.0, 1.45], rot: [0, TAU], spin: calm ? 0 : [-11, 11],
@@ -307,7 +290,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Stop-flare upward bursts (streaks, sparks, pebbles).
   fx.sprites({
-    name: 'streaks', when: 'stop', sprite: 'spark', count: (7 + 7 * flare) * k, emit: 0.12, life: [0.22, 0.36],
+    name: 'streaks', when: 'stop', sprite: 'spark', count: fx.p.streaks > 0 ? (7 + 7 * flare) * k : 0, emit: 0.12, life: [0.22, 0.36],
     from: { shape: 'box', w: R * 1.38, h: 0.45, at: [0, 0.18] }, dir: UP, spread: 0.18,
     speed: [H * 1.05, H * 1.65], gravity: -H * 1.5, drag: 0.7,
     size: [0.048, 0.074], aspect: [2.8, 4.4], rot: 'velocity',
@@ -315,7 +298,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: ['core', 'primary', 'primary'], glow: 1,
   });
   fx.sprites({
-    name: 'sparks', when: 'stop', sprite: 'spark', count: (10 * flare) * k, emit: 0.1, life: [0.24, 0.38],
+    name: 'sparks', when: 'stop', sprite: 'spark', count: fx.p.sparks > 0 ? (10 * flare) * k : 0, emit: 0.1, life: [0.24, 0.38],
     from: { shape: 'ring', r: R * 1.06 }, dir: UP, spread: 1.5,
     speed: [2.1, 3.7], gravity: 12, drag: 1.3,
     size: [0.055, 0.088], aspect: [1.5, 2.6], rot: 'velocity',
@@ -323,7 +306,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: ['core', 'primary', 'accent'], glow: 1,
   });
   fx.sprites({
-    name: 'pebbles', when: 'stop', sprite: 'shard', count: (6 * flare) * k, emit: 0.08, life: [0.26, 0.4],
+    name: 'pebbles', when: 'stop', sprite: 'shard', count: fx.p.pebbles > 0 ? (6 * flare) * k : 0, emit: 0.08, life: [0.26, 0.4],
     from: { shape: 'ring', r: R * 1.1 }, dir: UP, spread: 1.4,
     speed: [1.9, 3.2], gravity: 14, drag: 0.9,
     size: [0.076, 0.12], aspect: [1.0, 1.45], rot: [0, TAU], spin: calm ? 0 : [-10, 10],
@@ -374,9 +357,9 @@ export default defineEffect({
     radius: { default: 0.98, min: 0.55, max: 1.6, about: 'Radius of the floor ring and width of the engulfing blaze around the body, in units.' },
     surge: { default: 1, min: 0, max: 2.2, about: 'Strength of the 0.66 s upward energy surges and floor ripples; 0 holds the blaze steady.' },
     tongues: { default: 1, min: 0.25, max: 2, about: 'Wildness of the flame-shaped tongues licking off the sides and crown; 0.25 is sleek, 2 is ragged roaring fire.' },
-    streaks: { default: 22, min: 0, max: 50, about: 'Fast vertical energy streaks racing upward inside the blaze per second.' },
-    sparks: { default: 18, min: 0, max: 45, about: 'Sparks hopping off the floor ring and shedding off the blaze per second.' },
-    pebbles: { default: 12, min: 0, max: 32, about: 'Small pebbles hopping and tumbling on the floor around the feet per second.' },
+    streaks: { default: 22, min: 0, max: 50, about: 'Fast vertical energy streaks racing upward inside the blaze per second, 0 for none.' },
+    sparks: { default: 18, min: 0, max: 45, about: 'Sparks hopping off the floor ring and shedding off the blaze per second, 0 for none.' },
+    pebbles: { default: 12, min: 0, max: 32, about: 'Small pebbles hopping and tumbling on the floor around the feet per second, 0 for none.' },
     core: { default: 1, min: 0.3, max: 1.8, about: 'Width and heat of the bright inner core hugging the body.' },
     flare: { default: 1, min: 0.2, max: 2, about: 'Strength of the opening ignition and the final flare-up when the aura stops.' },
   },

@@ -23,7 +23,7 @@ export const darkFlames = defineShape({
     /** Strength of the dull periodic pulse throbbing up through the flames (0..2). */
     pulse: 1,
     /** 1 to animate upward flicker, 0 for calm reduced-motion breathing. */
-    motion: 1,
+    motion: 1, tint: 0,
   },
   glsl: `float waveNoise(vec2 p, float phase) {
   // Periodic in phase (0..2*pi) so U=0 and U=1 match exactly with zero loop seam.
@@ -96,6 +96,12 @@ vec4 shape(vec2 uv) {
   vec3 shadowBase = mix(c1 * 0.52, c2 * 0.22, 0.34);
   vec3 shadowMid = mix(c1 * 0.78, c0 * 0.3, 0.34);
   vec3 interior = mix(shadowBase, shadowMid, smokeTex * 0.52 + pulseBand * 0.48);
+  // In opaque styles, depth comes from reflected light in the smoke.
+  interior = mix(interior, c2 * (0.56 + 0.26 * smokeTex), max(0.0, 0.85 - p_darkness));
+  interior *= 1.0 - 1.8 * max(0.0, p_darkness - 0.85);
+  // Let a custom palette run up the tongues while preserving a dark root.
+  vec3 dye = mix(c1, c2, smoothstep(0.32, 0.86, yn + 0.14 * smokeTex));
+  interior = mix(interior, dye * (1.0 - 0.47 * p_darkness + 0.16 * smokeTex), p_tint);
   vec3 rimCol = mix(c0, c2, 0.18);
 
   float rimMix = clamp(rimLine * 0.95 + pulseBand * 0.42 * smoothstep(0.18, -0.05, d), 0.0, 1.0);
@@ -120,7 +126,7 @@ export const darkPool = defineShape({
     darkness: 0.85,
     rim: 1,
     pulse: 1,
-    motion: 1,
+    motion: 1, tint: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
@@ -144,6 +150,11 @@ export const darkPool = defineShape({
   // Deep shadowy vortex core: stays genuinely dark in toon/pixel/neon while taking a subtle tint on recolour.
   float swirl = 0.5 + 0.5 * sin(ang * 3.0 - phase + r * 5.0);
   vec3 coreCol = mix(c1 * 0.48, c2 * 0.24, 0.36 + 0.18 * swirl);
+  coreCol = mix(coreCol, c2 * (0.5 + 0.24 * swirl), max(0.0, 0.85 - p_darkness));
+  coreCol *= 1.0 - 1.8 * max(0.0, p_darkness - 0.85);
+  // Separate the swirling floor from the hotter boundary on a light scene.
+  vec3 dye = mix(c1, c2, smoothstep(0.4, 1.0, swirl) * 0.56);
+  coreCol = mix(coreCol, dye * (1.0 - 0.48 * p_darkness + 0.12 * swirl), p_tint);
   vec3 rimCol = mix(c0, c2, 0.2);
 
   float rimFactor = clamp(rimLine * 0.82 + throb * 0.22 * smoothstep(rad * 0.3, rad, r), 0.0, 1.0);

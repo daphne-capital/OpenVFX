@@ -1,7 +1,6 @@
-import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
+import { bump, defineEffect, fade, keys, TAU } from '../../core/index.ts';
 import type { Fx, Role } from '../../core/index.ts';
-import { glow } from '../../shapes/basic.ts';
-import { fireCurtain, scorchLine } from '../../shapes/fire-wall.ts';
+import { fireCurtain, scorchLine, wallAura } from '../../shapes/fire-wall.ts';
 import { haze } from '../../shapes/warp.ts';
 
 type Params = 'length' | 'height' | 'tongues' | 'flicker' | 'arch' | 'scorch' | 'embers' | 'smoke';
@@ -35,7 +34,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const bloom = soft ? (lightBg ? 0.6 : 1) : 0;
 
   const emberColors: readonly Role[] = ['core', 'primary', 'secondary'];
-  const smokeColors: readonly Role[] = ['secondary', 'dark'];
+  const smokeColors: readonly Role[] = fx.recoloured('smoke') ? ['secondary', 'primary'] : ['secondary', 'dark'];
 
   // Quad framing: place `baseY` (uv.y = -0.89) right inside the scorch line at y = -0.03 for every wall height H.
   const wallHalfW = L * 0.56;
@@ -44,62 +43,44 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const scorchHalfH = Math.min(0.55, 0.24 * scorchW + 0.14);
   const scorchBand = Math.min(0.68, 0.36 * scorchW);
 
-  // Intro phase ramps from -OPEN/PERIOD up to 0, handing off seamlessly to the standing layer at U = 0.
-  const introPhase = ramp(-OPEN / PERIOD, 0);
-  const introReveal = ramp(0.14, FULL_REVEAL, ease.outCubic);
+  // One clock per part throughout ignition and the standing loop. Freeze the opening
+  // on release, including when a short hold ends before the fire has fully spread.
+  const opening = { opening: OPEN, cooling: 1 };
+  const cooling = (end: number): number => 1 + end * RELEASE;
   const flameCommon = { tongues, flicker, arch, calm: calm ? 1 : 0, bloom };
 
   // Closing curves: flames collapse from ends inward (`reveal` -> 0 by 0.65), then quad size zeroes cleanly.
   const flameClose = {
-    p: { reveal: keys([0, 1], [0.64, 0]) },
+    p: { cooling, reveal: keys([0, 1], [0.64, 0]) },
     size: keys([0, 1], [0.66, 1], [0.68, 0]),
   };
-  const introClose = {
-    p: { reveal: keys([0, 1], [0.42, 0]) },
-    size: keys([0, 1], [0.44, 1], [0.46, 0]),
-  };
+  const glowClose = { p: { cooling }, alpha: keys([0, 1], [0.68, 0]), size: keys([0, 1], [0.7, 0]) };
   // Scorch cools slightly after the flames drop, also from ends inward.
   const scorchClose = {
-    p: { reveal: keys([0, 1], [0.15, 0.95], [0.8, 0]) },
+    p: { cooling, reveal: keys([0, 1], [0.15, 0.95], [0.8, 0]) },
     size: keys([0, 1], [0.82, 1], [0.84, 0]),
   };
   const shrinkOut = { size: keys([0, 1], [0.38, 0]) };
 
   // ---- 1. Glowing scorch line along the floor (opening ripple + standing pulse + ends-in cooldown).
   fx.shape(scorchLine, {
-    name: 'scorch', loop: false, space: 'ground', dur: OPEN,
+    name: 'scorch', space: 'ground',
     pos: [0, 0], size: [wallHalfW, scorchHalfH],
     color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.75 : 0.1,
-    p: { reveal: introReveal, width: scorchBand, loop: 0, phase: introPhase, bloom },
-    close: introClose,
-  });
-  fx.shape(scorchLine, {
-    name: 'scorch', at: OPEN, space: 'ground',
-    pos: [0, 0], size: [wallHalfW, scorchHalfH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.75 : 0.1,
-    p: { reveal: FULL_REVEAL, width: scorchBand, loop: 1, phase: 0, bloom },
+    p: { reveal: FULL_REVEAL, width: scorchBand, ...opening, bloom },
     close: scorchClose,
   });
 
   // ---- 2. Soft radiant firelight aura behind the wall (soft themes only).
   if (soft) {
     const glowScale = lightBg ? 0.48 : 1;
-    fx.shape(glow, {
-      name: 'glow', loop: false, dur: OPEN,
-      pos: [0, H * 0.44],
-      size: [(u) => wallHalfW * (0.28 + 0.84 * ease.outCubic(u)), (u) => H * (0.35 + 0.45 * ease.outCubic(u))],
-      color: 'primary', color2: 'core', glow: 0.9,
-      alpha: (u) => 0.36 * glowScale * ease.out(u),
-      p: { power: 2.0 },
-      close: { alpha: fall(0, ease.out), size: keys([0, 1], [0.5, 0]) },
-    });
-    fx.shape(glow, {
-      name: 'glow', at: OPEN,
+    fx.shape(wallAura, {
+      name: 'glow',
       pos: [0, H * 0.44], size: [wallHalfW * 1.12, H * 0.8],
       color: 'primary', color2: 'core', glow: 0.9,
       alpha: (u) => (0.36 + (calm ? 0.02 : 0.06 * Math.sin(u * TAU * 3))) * glowScale,
-      p: { power: 2.0 },
-      close: { alpha: keys([0, 1], [0.68, 0]), size: keys([0, 1], [0.7, 0]) },
+      p: opening,
+      close: glowClose,
     });
   }
 
@@ -127,7 +108,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'smoke', at: 0.18, sprite: 'puff',
       rate: smokeRate * fx.intensity, life: [0.65, 1.0],
       from: { shape: 'box', w: L * 0.84, h: H * 0.28, at: [0, H * 0.76] },
-      dir: UP, spread: 0.42, speed: [0.35 * H, 0.75 * H], gravity: -1.1 * H, drag: 0.55,
+      dir: UP, spread: 0.42, speed: [0.35 * H, 0.75 * H], gravity: -1.1 * H, drag: 1.5,
       size: pix ? [0.11, 0.19] : [0.16 * smokeScale, 0.3 * smokeScale],
       sizeOver: pix ? keys([0, 0.35], [0.25, 1], [0.76, 0.75], [1, 0]) : keys([0, 0.35], [0.3, 1], [0.85, 1.15], [1, 0.85]),
       rot: pix ? 0 : [0, TAU], spin: calm || pix ? 0 : [-1.2, 1.2],
@@ -140,17 +121,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 5. The tall, dense standing wall of fire (centre-out ripple intro -> seamless looping wall -> ends-in close).
   fx.shape(fireCurtain, {
-    name: 'flames', loop: false, dur: OPEN,
+    name: 'flames',
     pos: wallPos, size: [wallHalfW, wallHalfH],
     color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.82 : 0.12,
-    p: { ...flameCommon, reveal: introReveal, loop: 0, phase: introPhase },
-    close: introClose,
-  });
-  fx.shape(fireCurtain, {
-    name: 'flames', at: OPEN,
-    pos: wallPos, size: [wallHalfW, wallHalfH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.82 : 0.12,
-    p: { ...flameCommon, reveal: FULL_REVEAL, loop: 1, phase: 0 },
+    p: { ...flameCommon, reveal: FULL_REVEAL, ...opening },
     close: flameClose,
   });
 
@@ -171,9 +145,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     // ---- 6. Standing stream of rising embers (max life 1.0 divides PERIOD = 2.0 cleanly).
     fx.sprites({
       name: 'embers', at: 0.1, sprite: 'mote',
+      // Rising flecks slow in the air above the flame tips, even on very tall walls.
       rate: emberRate * fx.intensity, life: [0.55, 1.0],
       from: { shape: 'box', w: L * 0.88, h: H * 0.45, at: [0, H * 0.48] },
-      dir: UP, spread: 0.38, speed: [0.5 * H, 1.05 * H], gravity: -1.9 * H, drag: 0.35,
+      dir: UP, spread: 0.38, speed: [0.5 * H, 1.05 * H], gravity: -1.4 * H, drag: 1.65,
       size: [0.065 * sparkScale, 0.115 * sparkScale],
       sizeOver: keys([0, 0.3], [0.18, 1], [0.75, 0.75], [1, 0]),
       alphaOver: pix ? fade(0.05, 0) : fade(0.08, 0.3),
@@ -236,8 +211,8 @@ export default defineEffect({
     flicker: { default: 1, min: 0.2, max: 2, about: 'How wildly the flame tongues leap and flicker in height.' },
     arch: { default: 0.42, min: 0, max: 0.65, about: 'How much taller the middle is than the ends: 0 is a level wall, 0.65 a steep peak.' },
     scorch: { default: 1, min: 0.4, max: 2, about: 'Width of the glowing scorch line burning along the floor.' },
-    embers: { default: 24, min: 0, max: 56, about: 'Glowing embers streaming upward from the flames per second.' },
-    smoke: { default: 10, min: 0, max: 24, about: 'Smoke wisps drifting up above the flames per second.' },
+    embers: { default: 24, min: 0, max: 56, about: 'Glowing embers streaming upward from the flames per second, 0 for none.' },
+    smoke: { default: 10, min: 0, max: 24, about: 'Smoke wisps drifting up above the flames per second, 0 for none.' },
   },
   variants: {
     inferno: {

@@ -105,7 +105,15 @@ BalloonPose balloonPose(int idx, float batch, float count, float radius, float s
   pos += (d2 / max(len2, 0.001)) * push2;
   bumpTilt += (d2.x / max(len2, 0.001)) * push2 * 2.2;
 
-  b.pos = clamp(pos, vec2(-0.82), vec2(0.82));
+  // Keep each full silhouette, including the tilted knot, inside the clear
+  // portion of the quad. Ease into the margin so a bump never pins a balloon.
+  float safeX = max(0.2, 0.90 - radius * 1.12 * 1.10);
+  float safeHigh = max(0.2, 0.90 - radius * 1.12 * 1.12);
+  float safeLow = max(0.2, 0.90 - radius * 1.12 * 1.31);
+  vec2 limit = vec2(safeX, pos.y < 0.0 ? safeLow : safeHigh);
+  vec2 rim = max(abs(pos) / limit - 0.78, vec2(0.0));
+  vec2 inside = min(abs(pos) / limit, vec2(0.78)) + rim / (1.0 + rim / 0.22);
+  b.pos = sign(pos) * limit * inside;
   b.tilt = clamp(baseTilt + bumpTilt, -0.38, 0.38);
   return b;
 }
@@ -115,9 +123,11 @@ float sdBalloonBody(vec2 q, float r) {
   vec2 p = q / max(r, 1e-4);
   float taper = 1.0 - 0.16 * clamp(-p.y, 0.0, 1.2);
   float dBody = length(vec2(p.x / max(taper, 0.55), p.y / 1.14)) - 0.96;
-  vec2 kp = vec2(abs(p.x), p.y + 1.18);
+  vec2 kp = vec2(abs(p.x), p.y + 1.14);
   float kW = 0.065 + 0.115 * clamp(-kp.y / 0.1 + 0.5, 0.0, 1.0);
-  float dKnot = max(abs(kp.y) - 0.085, kp.x - kW);
+  float dKnot = max(abs(kp.y) - 0.135, kp.x - kW);
+  // Overlap the cinched neck with the body so antialiasing keeps the tie attached.
+  dKnot = min(dKnot, max(abs(kp.y - 0.12) - 0.15, kp.x - 0.082));
   return min(dBody, dKnot) * r;
 }
 `;
@@ -136,26 +146,31 @@ vec4 shape(vec2 uv) {
   float border = 1.0 - smoothstep(0.87, 0.96, max(abs(uv.x), abs(uv.y)));
   float sumA = 0.0;
   float flatCover = 0.0;
-  float strOn = step(0.01, p_stringLen);
+  float strOn = step(0.00001, p_stringLen);
 
   for (int i = 0; i < 8; i++) {
     BalloonPose b = balloonPose(i, p_batch, p_count, p_radius, p_spread, p_rise, p_sway, p_grav, p_wind, p_solid);
     // Match the balloon body cutoff so strings disappear on the exact same frame as their balloon.
     float show = b.used * strOn * step(max(px * 1.1, PIXEL * 0.85), b.rad) * step(0.005, b.env);
     vec2 knot = b.pos + rot2(b.tilt) * vec2(0.0, -b.rad * 1.24);
-    float len = b.rad * p_stringLen;
-    float t = clamp((knot.y - uv.y) / max(len, 0.005), 0.0, 1.0);
-    float amp = b.rad * (0.12 + 0.14 * t) * (0.45 + 0.55 * clamp(p_sway * 5.0, 0.0, 1.5));
+    // Feed the string out beneath the knot as the balloon lifts. Both the
+    // curl and the wind offset vanish at the tie and with the string length.
+    float len = min(b.rad * p_stringLen, max(0.0, knot.y + 0.915));
+    float t = clamp((knot.y - uv.y) / max(len, 0.00001), 0.0, 1.0);
+    float amp = min(0.28 * b.rad, 0.22 * len) * (0.45 + 0.55 * clamp(p_sway * 5.0, 0.0, 1.5));
     float arg = t * 5.6 - U * 15.0 + b.phase * 6.2831853;
-    float sx = knot.x + sin(arg) * amp - p_wind * 0.16 * t * t;
+    float drift = clamp(p_wind * 0.16, -len * 0.45, len * 0.45);
+    float sx = knot.x + sin(arg) * amp * t - drift * t * t;
     float sy = knot.y - t * len;
-    // Correct line distance by curve slope so the wavy string keeps uniform thickness.
-    float dsdx = (cos(arg) * 5.6 * amp) / max(len, 0.005);
-    float dStr = length(uv - vec2(sx, sy)) / sqrt(1.0 + dsdx * dsdx * 0.5);
+    // The rounded endpoints use their true distance. Projecting past the
+    // ends of a nearly horizontal tangent would leave an oversized cap.
+    float slope = ((cos(arg) * 5.6 * t + sin(arg)) * amp - 2.0 * drift * t) / max(len, 0.00001);
+    float interior = smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.9, 1.0, t));
+    float dStr = length(uv - vec2(sx, sy)) / sqrt(1.0 + slope * slope * interior);
 
     if (p_solid >= 0.5) {
       float hw = PIXEL > 0.0 ? 0.45 * PIXEL : max(b.rad * 0.048, px * 0.85);
-      float line = stroke(dStr, hw) * show * step(0.018, len);
+      float line = stroke(dStr, hw) * show * step(0.45 * px, len);
       flatCover = max(flatCover, line);
     } else {
       float hw = max(b.rad * 0.045, px * 0.9);

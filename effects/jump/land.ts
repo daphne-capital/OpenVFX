@@ -26,7 +26,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // 1. Faint organic ground ring spreading outward along the floor and breaking into wisps as it thins.
   fx.shape(dustRing, {
     name: 'ring', space: 'ground', dur: 0.28, size: ringQuad,
-    color: 'primary', color2: 'core', color3: 'secondary',
+    color: fx.recoloured('ring') ? 'secondary' : 'primary',
+    color2: fx.recoloured('ring') ? 'accent' : 'core', color3: 'secondary',
     glow: soft ? 0.48 : 0.05,
     alpha: flat ? 1 : keys([0, 0.62], [0.22, 0.52], [0.76, 0.16], [1, 0]),
     p: {
@@ -83,7 +84,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: puffSpeed, drag: 4.3, gravity: puffGravity,
       size: puffSizeRange, sizeOver: puffSizeCurve,
       rot: [0, 6.28], spin: calm ? 0 : [side * -3.0, side * -0.9],
-      color: dustColors, alpha: soft ? 0.84 : 0.96, alphaOver: puffAlphaCurve, glow: 0.38,
+      color: fx.recoloured('puffs') ? ['primary', 'primary', 'accent'] : dustColors, alpha: soft ? 0.84 : 0.96, alphaOver: puffAlphaCurve, glow: 0.38,
     });
   }
 
@@ -110,8 +111,8 @@ export default defineEffect({
   timing: 'once',
   duration: DURATION,
   extent: 1.5,
-  // At size 2.2 the ground ring reaches 3.06 units (and with spread 1.8 as well, about 5.4).
-  extentMax: 4.2,
+  // At size 2.2 the ground ring reaches 3.06 units (and with spread 1.8 as well, about 5.5).
+  extentMax: 5.6,
   params: {
     size: { default: 1, min: 0.45, max: 2.2, about: 'Overall radius and scale of the landing dust ring and side puffs; 1 suits a character one unit wide.' },
     amount: { default: 14, min: 4, max: 36, about: 'Number of dust grains spreading outward along the floor ring.' },
@@ -141,7 +142,7 @@ export default defineEffect({
     },
     lightStep: {
       about: 'A nimble soft landing or brisk footstep: a small, quiet ring with just a whisper of dust.',
-      params: { size: 0.55, amount: 6, puffs: 1, puffSize: 0.65, ringWidth: 0.6 },
+      params: { size: 0.76, amount: 8, puffs: 2, puffSize: 0.8, ringWidth: 0.85 },
       volume: 0.5, pitch: 1.35,
     },
     splash: {

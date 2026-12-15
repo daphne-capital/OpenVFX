@@ -11,7 +11,68 @@ the same frames and sends the same events from the JavaScript as from the TypeSc
 | A folder of files, no bundler | `add --js` | `import ... from './vfx/hosts/canvas.js'` in a `<script type="module">` |
 | A bundler that reads TypeScript | `add` | `import ... from './vfx/hosts/canvas.ts'` ([README](../README.md)) |
 
+## Quick setup
+
+Run `node tools/quick.mjs --out <game folder>` to install four files under `vendor/` in a game. Without
+`--out`, the tool prints a versioned folder under `dist/quick/` that you can copy. Running it again with the
+same files is safe. It leaves other assets alone and stops if a destination file has different contents.
+
+Open [the short example](QUICK.md) or read `vendor/llms.txt`. From the game folder, run
+`node vendor/find.mjs rain heal "hit spark"` to search by word or phrase. Each query returns up to three
+results. Ask for an exact ID with `node vendor/find.mjs explosion.blast` to see parameter defaults, ranges
+and variants. The search reads the matching local bundle and works offline.
+
+To paste calls into a game, run `node vendor/find.mjs --code "blue dash" "gold coin" rain`.
+The lookup uses only the installed effects and includes a sample target, text or hold time when needed.
+You can ask for colours and styles in the same query. For example, `"golden hit spark"` adds a gold
+palette and `"cartoon rain"` requests the toon theme. With Node you can also import the search function
+from the same file.
+
+```js
+import { search } from './vendor/find.mjs';
+const hits = search('blue dash', { limit: 2 });
+for (const hit of hits) console.log(hit.id, hit.code);
+```
+
+The default limit is three. Each result has an ID, title, timing, duration in seconds and a play call.
+Use `search('*', { limit: 1000 })` to list up to 1,000 installed effects. The calls assume a player named
+`fx`, a position `x, y` and the OpenVFX browser script. Include each ID when creating your player.
+Replace any example target or text. Each result also gives the named parts, extent in effect units and the
+attack and release times. For loops, sustained effects and reactive effects, duration is one period. The call
+holds for one period of game time and then fades out. At a constant play speed, the fade takes
+`release / speed` seconds. An ordinary one-shot lasts `duration / speed` seconds regardless of hold.
+These times exclude delays and assume a play starting at age zero.
+
+The game loads only `vendor/openvfx.all.js`. Filtering IDs limits shader preparation. The download still
+includes the full script. To ship fewer bytes, switch to the runtime and individual effect scripts below.
+
+### View matches without a server
+
+Run `node tools/quick.mjs --preview --out <game folder>` to include a fifth file, `vendor/preview.html`.
+Open it directly to search the installed effects, compare three frames, replay a match or copy the same
+call as `--code`. Use `?q=blue+dash` for a specific search. Multiple `q` parameters show the top result
+for each query, up to eight. The game still loads just the browser script.
+
+With `playwright-core` available to the game, a single command prints the calls and captures the frames
+in headless Chrome. Use a new PNG name for each sheet. Set `OPENVFX_BROWSER` to the path of another
+Chromium browser if needed.
+
+```
+node vendor/find.mjs --code --view looks.png "blue dash" "gold coin" rain
+```
+
+The sheet waits for shader setup before capturing three frames per play. The final sample for a loop
+shows its release. On Windows the screenshot process uses software GL for consistent results across
+drivers. This setting applies only to the headless preview.
+The preview uses a fixed grid behind each effect and scales it to fit. Your game's art and scale change
+the final appearance. The local page and plain searches work without Playwright.
+
 ## Script tags
+
+For a game opened from disk, the [offline Canvas 2D example](OFFLINE.md) uses local scripts,
+an existing game loop and the built-in sound synthesiser. Every prebuilt folder includes `llms.txt` beside
+`openvfx.js`. It contains that example and a searchable index of every effect in the build, grouped by category.
+Copy it alongside the scripts for offline reference. The page only loads the scripts.
 
 ```html
 <canvas width="640" height="360"></canvas>
@@ -34,9 +95,20 @@ runtime first, then the effect scripts, then mount a host: a host takes its effe
 the wrong order, loaded twice, or loaded after `openvfx.all.js` fails with a message that says what to change.
 Classic scripts need no server and no header, so the page works opened from disk.
 
-`openvfx.all.js` is the runtime with every effect of the library already in `EFFECTS`. One tag is enough, which is
-handy for trying things out. It grows with every effect the library gains: 294 kB with 12 effects, and 4.7 MB
-measured with the 404 effects of the first two waves. A game loads the runtime and the effects it plays.
+`openvfx.all.js` includes the runtime and every effect. One script tag is enough. With that file, choose the
+effects the player will use before creating it. Otherwise the first warm-up prepares shaders for the whole catalog.
+
+```js
+const ids = new Set(['explosion.blast', 'heal.aura']);
+const effects = OpenVFX.EFFECTS.filter(effect => ids.has(effect.id));
+const fx = OpenVFX.createVfx({ effects, theme: OpenVFX.neon, unit: 40, yDown: true });
+const bridge = OpenVFX.createCanvas2dBridge();
+bridge.warm(fx);
+```
+
+In an async loading function, use `await bridge.warm(fx)` to wait for the shaders. Include effects used by
+event bindings and combos in the selection. Filtering reduces shader preparation. To reduce the
+download as well, ship `openvfx.js` and the individual scripts for those IDs.
 
 **Modules.** The same folder holds each file as an ES module at the path of its source file, sharing one copy of
 the core. A page downloads only what it names:
@@ -55,16 +127,16 @@ host.start(); host.vfx.play('explosion.blast', { x: 320, y: 180 });
 site answers with `access-control-allow-origin`, and never from a page's own folder on disk. That is why the classic
 scripts exist.
 
-**Sizes** (`node tools/prebuilt.mjs` prints them for the current tree). The runtime does not grow with the
-number of effects:
+**Sizes** measured from the 404-effect manifest, with the smaller development catalog for comparison.
+One KiB is 1,024 bytes. `node tools/prebuilt.mjs` reports sizes for the current tree.
 
 | A page loads | Files | Minified | Gzipped |
 |---|---|---|---|
-| `openvfx.js` and one effect script | 2 | 203 to 223 kB | 76 to 83 kB |
-| Each further effect script | 1 | 5 to 27 kB | 2 to 9 kB |
-| Modules: canvas host, neon, bindings, one effect | 12 to 14 | 138 to 158 kB | 55 to 61 kB |
-| `openvfx.all.js`, 12 effects | 1 | 294 kB | 108 kB |
-| `openvfx.all.js`, 404 effects | 1 | 4.7 MB | 1.6 MB |
+| `openvfx.js` and one effect script | 2 | 209.3 to 231.6 KiB | 78.8 to 86.0 KiB |
+| Each further effect script | 1 | 4.5 to 26.7 KiB | 2.1 to 9.3 KiB |
+| Modules with the canvas host, neon, bindings and one effect | 12 to 15 | 135.8 to 158.0 KiB | 53.9 to 62.1 KiB |
+| `openvfx.all.js`, 12 effects | 1 | 302.3 KiB | 111.0 KiB |
+| `openvfx.all.js`, 404 effects | 1 | 4749.5 KiB | 1560.7 KiB |
 
 `manifest.json` in the folder lists every file with its size, its sha256 and, for a module, the files it loads.
 

@@ -240,7 +240,7 @@ addEventListener('resize', () => {
 
 let last = performance.now();
 function loop(now: number): void {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
   last = now;
   if (!proof) {
     clock += dt;

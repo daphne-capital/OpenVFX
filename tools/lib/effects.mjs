@@ -1,5 +1,5 @@
 // Finds effect files and writes effects/index.ts, the one list every tool and the gallery imports.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
@@ -24,6 +24,41 @@ export function effectFiles() {
 export function fileOfEffect(id) {
   const [category, name] = id.split('.');
   return `effects/${category}/${name}.ts`;
+}
+
+/** Resolve only the requested sources. Do not walk unrelated directories or interpolate arbitrary paths into imports. */
+export function selectedEffectFiles(requested, root = ROOT) {
+  const categories = new Map();
+  const files = [];
+  for (const file of new Set(requested)) {
+    if (typeof file !== 'string') continue;
+    const match = /^effects\/([a-z]+)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.ts$/.exec(file);
+    if (!match || match[2] === 'index') continue;
+    const category = match[1];
+    if (!categories.has(category)) {
+      const dir = lstatSync(join(root, 'effects', category), { throwIfNoEntry: false });
+      categories.set(category, dir?.isDirectory());
+    }
+    if (categories.get(category) && lstatSync(join(root, file), { throwIfNoEntry: false })?.isFile()) files.push(file);
+  }
+  return files.sort();
+}
+
+/** Decide what to bundle before starting a browser. Only a sample needs a complete, sorted list of names. */
+export function warmSelection(args, list = effectFiles) {
+  const whole = args.library === true || (!args.only && args['no-library'] !== true);
+  const sample = args.sample === undefined ? 0 : Math.max(1, Math.floor(Number(args.sample)));
+  if (!Number.isFinite(sample)) throw new Error('--sample needs a number');
+  if (args.only) {
+    const ids = String(args.only).split(',');
+    return { whole, ids, only: whole ? undefined : ids.map(fileOfEffect) };
+  }
+  if (!sample) return { whole };
+  const files = list();
+  const count = Math.min(files.length, sample);
+  const picked = Array.from({ length: count }, (_, i) => files[Math.floor(i * files.length / count)]);
+  const ids = picked.map((file) => file.slice('effects/'.length, -3).replace('/', '.'));
+  return { whole, ids, only: whole ? undefined : picked, total: files.length };
 }
 
 export function effectIndexSource(files) {

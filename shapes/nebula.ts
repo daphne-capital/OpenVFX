@@ -112,7 +112,13 @@ vec4 shape(vec2 uv) {
   float isPatch = step(1.5, p_kind);
 
   // Sculpted field strength per layer kind.
-  float gasField = cloud * bandMask * p_density * mix(1.0, swellBoost, 0.35);
+  // Low-density gas still has a continuous luminous filament. Bend it with
+  // the periodic flow so even quiet phases hold a wispy, connected shape.
+  float filamentY = bandUv.y + wy * 0.43 - wx * 0.16;
+  float taper = 1.0 - smoothstep(0.24, 0.78, abs(bandUv.x));
+  float filament = 1.0 - smoothstep(0.015, 0.12 + 0.24 * cloud, abs(filamentY));
+  float ridge = filament * taper * edgeFade * (0.66 + 0.18 * wisp);
+  float gasField = max(cloud * bandMask, ridge) * p_density * mix(1.0, swellBoost, 0.35);
   float laneField = lane * smoothstep(0.14, 0.58, cloud) * bandMask * p_density * 0.96;
   float patchField = pow(clamp(cloud * 1.12, 0.0, 1.0), 1.6) * (0.55 + 0.68 * breath * clamp(p_swell, 0.0, 2.0)) * bandMask * p_density;
   float field = mix(mix(gasField, laneField, isLane), patchField, isPatch);

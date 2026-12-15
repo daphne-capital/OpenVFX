@@ -90,7 +90,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'ring', r: 0.14 * P }, dir: BACK, spread: Math.min(2.0, spread * 1.45 + 0.16),
     speed: [0.72 * L, 1.12 * L], drag: DRAG * 0.92, gravity: wispGravity, wobble: wispWobble,
     size: [0.66 * P, 0.98 * P], sizeOver: wispSizeCurve, rot: [0, TAU], spin: calm ? 0 : [-1.25, 1.25],
-    color: ['accent', 'accent', 'secondary', 'dark'],
+    color: ['accent', 'accent', 'secondary', fx.recoloured('wisps') ? 'primary' : 'dark'],
     alpha: flat ? 1 : 0.88, alphaOver: wispAlphaCurve, glow: soft ? 0.48 : 0, each: cool, close: smokeClose,
   });
 
@@ -100,7 +100,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'disc', r: 0.08 * P }, dir: BACK, spread, speed: [0.82 * L, 1.18 * L], drag: DRAG,
     gravity: smokeGravity, wobble: smokeWobble,
     size: [0.82 * P, 1.18 * P], sizeOver: puffSizeCurve, rot: [0, TAU], spin,
-    color: ['primary', 'secondary', 'dark', 'dark'],
+    color: fx.recoloured('smoke') ? ['primary', 'secondary', 'accent'] : ['primary', 'secondary', 'dark', 'dark'],
     alpha: flat ? 1 : 0.92, alphaOver: puffAlphaCurve, glow: soft ? 0.42 : 0, each: cool, close: smokeClose,
   });
 
@@ -119,7 +119,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
     // Brief ignition burst on start so the first frame already shows smoke venting cleanly.
     fx.sprites({
-      name: 'hotCore', loop: false, sprite: 'puff', count: Math.round(7 * Math.min(1.5, heat) * rateScale * n), emit: 0.12,
+      name: 'hotCore', loop: false, sprite: 'puff', count: 7 * Math.min(1.5, heat) * rateScale * n, emit: 0.12,
       life: [0.35, 0.65], world: true, from: { shape: 'disc', r: 0.08 * P }, dir: BACK, spread: spread * 0.65,
       speed: [0.9 * L, 1.35 * L], drag: DRAG * 1.4, gravity: smokeGravity,
       size: [0.46 * P * hScale, 0.72 * P * hScale], sizeOver: coreSizeCurve, rot: [0, TAU], spin,
@@ -218,7 +218,7 @@ export default defineEffect({
     },
     wisp: {
       about: 'A faint, thin ribbon of smoke from a smouldering arrow or spent shell: light small puffs with no wisps or embers.',
-      params: { rate: 12, puffSize: 0.24, length: 2.2, spread: 0.14, growth: 1.35, heat: 0.35, embers: 0 },
+      params: { rate: 16, puffSize: 0.31, length: 2.8, spread: 0.14, growth: 1.65, heat: 0.35, embers: 0 },
       parts: { wisps: { off: true }, light: { off: true } },
     },
   },

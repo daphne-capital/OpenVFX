@@ -48,6 +48,62 @@ try {
   add('feel comes to rest', f.restAt > 0 && f.restAt < 90, `at rest after ${f.restAt} frames`);
   add('feel is repeatable', f.same, f.same ? 'the same seed gives the same shake' : 'two helpers with one seed differed');
   add('feel is still in reduced motion', f.calmPeak === 0, `largest shake ${f.calmPeak} with reduced motion on`);
+  // Simulate both browser behaviours without changing the WebGL2 checks above.
+  for (const mode of ['null', 'throw']) {
+    const { result, coords } = await page.evaluate(async (mode) => {
+      const proto = HTMLCanvasElement.prototype;
+      const original = proto.getContext;
+      proto.getContext = function (kind, ...args) {
+        if (kind !== 'webgl2') return original.call(this, kind, ...args);
+        if (mode === 'throw') throw new DOMException('WebGL2 blocked', 'SecurityError');
+        return null;
+      };
+      try {
+        const result = await window.__bridge.fallback();
+        const coords = window.__bridge.coordinates('pickup.coin', 'pixel', 0.2);
+        return { result, coords };
+      } finally {
+        proto.getContext = original;
+      }
+    }, mode);
+    const id = `Canvas 2D fallback (${mode})`;
+    save(`fallback.${mode}.png`, result.picture);
+    add(`${id} draws`, result.calls > 0 && result.count > 50, `${result.count} visible pixels in ${result.calls} calls`);
+    for (const key of ['state', 'warm', 'empty', 'clipped', 'moved', 'masked', 'covered']) {
+      add(`${id} ${key}`, result[key], String(result[key]));
+    }
+    for (const way of ['scaled', 'camera', 'plain']) {
+      const d = coords[way];
+      add(`${id} ${way}`, d.mean <= 0.01 && d.over8 <= 0.0002, `mean difference ${d.mean}, largest ${d.max} of 255`);
+    }
+  }
+  const loss = await page.evaluate(async () => {
+    const proto = HTMLCanvasElement.prototype;
+    const original = proto.getContext;
+    let gl;
+    proto.getContext = function (kind, ...args) {
+      const ctx = original.call(this, kind, ...args);
+      if (kind === 'webgl2') gl = ctx;
+      return ctx;
+    };
+    try {
+      return await window.__bridge.loss(() => {
+        const extension = gl?.getExtension('WEBGL_lose_context');
+        if (!extension) throw new Error('Need WEBGL_lose_context to exercise context loss');
+        extension.loseContext();
+        if (!gl.isContextLost()) throw new Error('The context was not lost');
+      });
+    } finally {
+      proto.getContext = original;
+    }
+  });
+  add('WebGL2 before loss', loss.built > 0 && loss.before.count > 50, `${loss.built} shaders, ${loss.before.count} pixels`);
+  for (const phase of ['after', 'replay']) {
+    const r = loss[phase];
+    add(`Canvas 2D on context loss (${phase})`, r.count > 50 && r.calls > 0 && r.preserved, `${r.count} pixels in ${r.calls} calls`);
+  }
+  add('empty frame after context loss', !loss.empty.count && !loss.empty.calls, `${loss.empty.count} pixels`);
+  add('warm after context loss', loss.warm, String(loss.warm));
   add('no browser errors', problems.length === 0, problems.slice(0, 3).join(' | ') || 'none');
 } finally {
   await close();

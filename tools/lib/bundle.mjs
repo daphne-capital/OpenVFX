@@ -2,7 +2,7 @@
 // `only` limits effects/index.ts to the named effect files, so a half-written effect elsewhere cannot break a render.
 import { build } from 'esbuild';
 import { join } from 'node:path';
-import { ROOT, effectFiles, effectIndexSource, writeEffectIndex } from './effects.mjs';
+import { ROOT, selectedEffectFiles, effectIndexSource, writeEffectIndex } from './effects.mjs';
 
 export async function bundle(entry, { minify = false, format = 'iife', globalName, only } = {}) {
   if (!only) writeEffectIndex();
@@ -12,7 +12,7 @@ export async function bundle(entry, { minify = false, format = 'iife', globalNam
         setup(b) {
           b.onResolve({ filter: /effects\/index\.ts$/ }, () => ({ path: join(ROOT, 'effects', 'index.ts'), namespace: 'subset' }));
           b.onLoad({ filter: /.*/, namespace: 'subset' }, () => ({
-            contents: effectIndexSource(effectFiles().filter((f) => only.includes(f))),
+            contents: effectIndexSource(selectedEffectFiles(only)),
             resolveDir: join(ROOT, 'effects'),
             loader: 'ts',
           }));

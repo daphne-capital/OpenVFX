@@ -44,7 +44,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const chunk = fx.look.chunk;
   const flicker = calm ? 0 : fx.p.flicker;
   const phase = fx.rand.next();
-  const ringCount = Math.round(fx.p.rings);
+  const ringCount = fx.p.rings > 0 ? Math.max(1, Math.round(fx.p.rings)) : 0;
   const popCount = fx.p.popBurst;
 
   const orbBase = {
@@ -76,7 +76,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'rings',
         dur: ringDur,
         size: ringQuad,
-        color: 'primary',
+        color: fx.recoloured('rings') ? 'secondary' : 'primary',
         color2: 'core',
         glow: 0,
         p: {
@@ -94,7 +94,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'rings',
         dur: ringDur,
         size: ringQuad,
-        color: 'primary',
+        color: fx.recoloured('rings') ? 'secondary' : 'primary',
         color2: 'core',
         glow: 0.85,
         alpha: keys([0, 0], [0.16, 0.56], [0.8, 0.72], [1, 0]),
@@ -117,21 +117,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sprite: 'spark',
     rate: fx.p.streakRate * fx.intensity,
     life: [0.34, 0.5],
+    // Start at the outer edge with varied inward velocities. The core adds wind
+    // and lift to each path, then draws the accelerating stream into the orb.
     from: { shape: 'ring', r: gatherR },
-    speed: 0,
+    speed: [-0.72 * gatherR, 0],
     pull: { to: [0, 0], over: streakPull },
     size: soft ? [0.052, 0.08] : [0.042, 0.066],
     aspect: [3.3 * lenScale, 5.6 * lenScale],
     sizeOver: keys([0, 0.2], [0.14, 1], [0.76, 0.92], [1, 0]),
     alphaOver: fade(0.1, 0.18),
-    color: ['primary', 'core', 'core'],
+    color: fx.recoloured('streaks') ? ['secondary', 'secondary', 'accent'] : ['primary', 'core', 'core'],
     glow: 1,
     close: streamClose,
     each: (p: Particle) => {
-      // Stagger spawn radius inward (0.7..1.0 of gatherRadius) so streaks emerge from a field, not a thin hoop.
-      const spreadR = 0.7 + 0.3 * p.r[0];
-      p.x *= spreadR;
-      p.y *= spreadR;
       // Point head-first along the straight line into the origin, stretching longer as speed increases.
       p.rot = Math.atan2(-p.y, -p.x);
       p.aspect *= 0.72 + (calm ? 0.35 : 0.95) * p.u;
@@ -146,19 +144,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rate: fx.p.moteRate * fx.intensity,
     life: [0.55, 1],
     from: { shape: 'ring', r: gatherR },
-    speed: 0,
+    speed: [-0.58 * gatherR, 0],
     pull: { to: [0, 0], over: motePull },
     size: [0.055, 0.1],
     sizeOver: keys([0, 0.2], [0.16, 1], [0.8, 0.85], [1, 0]),
     alphaOver: fade(0.1, 0.2),
-    color: ['primary', 'core'],
+    color: fx.recoloured('motes') ? ['secondary', 'primary'] : ['primary', 'core'],
     glow: 1,
     close: streamClose,
-    each: (p: Particle) => {
-      const spreadR = 0.56 + 0.44 * p.r[0];
-      p.x *= spreadR;
-      p.y *= spreadR;
-    },
   });
 
   // ---- Central glowing ball: grows smoothly over the first 1 s, then holds and flickers until stopped.
@@ -173,7 +166,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       color: 'primary',
       color2: 'core',
       glow: 1,
-      alpha: (u) => 0.24 + 0.38 * ease.outCubic(u),
+      alpha: (u) => u >= 1 - 1e-8 ? 0 : 0.24 + 0.38 * ease.outCubic(u),
       p: { power: 2 },
       close: glowClose,
     });
@@ -195,9 +188,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'ball',
     loop: false,
     dur: GROW,
-    size: (u) => quad * (0.2 + 0.8 * ease.outCubic(u)),
+    size: (u) => u >= 1 - 1e-8 ? 0 : quad * (0.2 + 0.8 * ease.outCubic(u)),
     color: 'primary',
-    color2: 'core',
+    color2: fx.recoloured('ball') ? 'accent' : 'core',
     color3: 'secondary',
     glow: soft ? 0.85 : 0,
     p: { ...orbBase, cycles: 1, cool: 1 },
@@ -208,7 +201,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: GROW,
     size: quad,
     color: 'primary',
-    color2: 'core',
+    color2: fx.recoloured('ball') ? 'accent' : 'core',
     color3: 'secondary',
     glow: soft ? 0.85 : 0,
     p: { ...orbBase, cycles: 2, cool: 1 },
@@ -221,7 +214,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     loop: false,
     dur: GROW,
     color: 'primary',
-    intensity: ramp(0.25, 1.4, ease.outCubic),
+    intensity: (u) => u >= 1 - 1e-8 ? 0 : 0.25 + 1.15 * ease.outCubic(u),
     radius: gatherR * 1.8 + ballR * 2,
     close: { alpha: keys([0, 1], [0.2, 1.6], [0.55, 0]) },
   });
@@ -355,9 +348,9 @@ export default defineEffect({
   elemental: true,
   params: {
     gatherRadius: { default: 2, min: 1, max: 3.5, about: 'Distance in units from which streaks, motes and rings are pulled inward.' },
-    streakRate: { default: 32, min: 0, max: 60, about: 'Thin energy streaks converging toward the ball per second.' },
+    streakRate: { default: 32, min: 0, max: 60, about: 'Thin energy streaks converging toward the ball per second, 0 for none.' },
     ballSize: { default: 0.42, min: 0.2, max: 0.9, about: 'Full radius of the central glowing ball in units once grown.' },
-    moteRate: { default: 18, min: 0, max: 45, about: 'Glowing motes pulled straight into the ball per second.' },
+    moteRate: { default: 18, min: 0, max: 45, about: 'Glowing motes pulled straight into the ball per second, 0 for none.' },
     rings: {
       default: 3, min: 0, max: 6,
       about: 'Contracting rings snapping onto the ball per 2 s cycle; 3 is one every 0.66 s, 0 turns them off. Rounded to a whole number.',

@@ -32,16 +32,21 @@ export async function openPage({ script, html = '', software = false, prefer, wi
     ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
     : [`--use-angle=${gpu}`, '--ignore-gpu-blocklist', '--enable-gpu'];
   const browser = await chromium.launch({ executablePath: findBrowser(prefer), headless: true, args });
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-  const problems = [];
-  // What the library itself warned about (a misspelled option, an unknown name): not a failure, but never to be lost.
-  const warnings = [];
-  page.on('pageerror', (error) => problems.push(String(error)));
-  page.on('console', (message) => {
-    if (message.type() === 'error') problems.push(message.text());
-    else if (message.type() === 'warning' && message.text().startsWith('OpenVFX:') && !warnings.includes(message.text())) warnings.push(message.text());
-  });
-  await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">${html}</body>`);
-  if (script) await page.addScriptTag({ content: script });
-  return { page, problems, warnings, close: () => browser.close() };
+  try {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const problems = [];
+    const warnings = [];
+    page.on('pageerror', (error) => problems.push(String(error)));
+    page.on('console', (message) => {
+      if (message.type() === 'error') problems.push(message.text());
+      else if (message.type() === 'warning' && message.text().startsWith('OpenVFX:') && !warnings.includes(message.text())) warnings.push(message.text());
+    });
+    await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">${html}</body>`);
+    if (script) await page.addScriptTag({ content: script });
+    return { page, problems, warnings, close: () => browser.close() };
+  } catch (error) {
+    // The caller never received a close handle. Preserve the setup error even if the browser disconnected.
+    await browser.close().catch(() => {});
+    throw error;
+  }
 }

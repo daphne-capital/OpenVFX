@@ -79,8 +79,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Use core for luminous shoot tips on dark backdrops; on light backdrops core turns blue or yellow-orange.
   const hot: Role = fx.look.backdrop === 'dark' && lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
-  const vinePaint: readonly Role[] = ['good', 'good', hot];
-  const leafPaint: readonly Role[] = [hot, 'good', 'good'];
+  const vinePaint: readonly Role[] = fx.recoloured('vines') ? ['secondary', 'primary', 'accent'] : ['good', 'good', hot];
+  const leafPaint: readonly Role[] = fx.recoloured('leaves') ? ['accent', 'primary', 'secondary'] : [hot, 'good', 'good'];
+  const soil: Role = fx.recoloured('soil') ? 'secondary' : 'dark';
+  const bark: Role = fx.recoloured('debris') ? 'secondary' : 'dark';
 
   const specs: VineSpec[] = [];
   for (let i = 0; i < count; i += 1) {
@@ -98,7 +100,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // vines also drop alpha to 0 once width hits 0 so no 0-width ribbon vertices remain submitted at the end.
   const vineClose = { size: keys([0, 1], [0.16, 0.92], [0.54, 0]), alpha: keys([0, 1], [0.54, 1], [0.56, 0]) };
   const rootClose = { size: keys([0, 1], [0.14, 1.06], [0.52, 0]) };
-  const leafClose = { size: keys([0, 1], [0.38, 0]) };
+  const leafClose = { size: keys([0, 1], [0.38, 0]), alpha: keys([0, 1], [0.38, 1], [0.42, 0]) };
 
   // ---- 1. Flattened floor root ring & soft mossy glow sitting right around the vine bases.
   if (soft) {
@@ -125,34 +127,34 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 2. Opening burst of soil clods & puffs as the vines erupt from the floor in 0.3 s.
-  if (fx.p.soil >= 1) {
+  if (fx.p.soil > 0) {
     fx.sprites({
       name: 'soil', loop: false, sprite: 'shard', count: fx.p.soil * k, emit: 0.08, life: [0.28, 0.48],
       from: { shape: 'box', w: R * 1.75, h: R * 0.34, at: [0, 0] }, dir: UP, spread: 1.35, speed: [2.6, 5.2], drag: 2.2, gravity: 11,
       size: soft ? [0.075, 0.125] : [0.052, 0.088], aspect: [1.1, 1.8], rot: [0, TAU], spin: [-8, 8],
       sizeOver: keys([0, 0.5], [0.15, 1], [0.76, 0.75], [1, 0]), alphaOver: fade(0.04, 0.3),
-      color: ['good', 'dark'], glow: soft ? 0.45 : 0.15,
+      color: ['good', soil], glow: soft ? 0.45 : 0.15,
     });
     fx.sprites({
       name: 'soil', loop: false, sprite: 'puff', count: Math.max(4, Math.round(fx.p.soil * 0.6)) * k, emit: 0.1,
       life: [0.28, 0.5], from: { shape: 'box', w: R * 1.65, h: R * 0.3, at: [0, 0] }, dir: UP, spread: 1.6, speed: [1.3, 3.0],
       drag: 4.0, gravity: 1.8, size: soft ? [0.13, 0.22] : [0.085, 0.14], sizeOver: keys([0, 0.35], [0.2, 1], [0.74, 0.8], [1, 0]),
       rot: [0, TAU], spin: [-2.5, 2.5], alpha: soft ? 0.68 : 0.9, alphaOver: fade(0.08, 0.45),
-      color: ['good', 'dark'], glow: soft ? 0.35 : 0.1,
+      color: ['good', soil], glow: soft ? 0.35 : 0.1,
     });
   }
 
-  // ---- 3. The grasping vines: shoot up & curl inward in 0.3 s, then hold and flex every 2 s.
+  // ---- 3. A fast growing ridge rides the opening stem as it thickens.
+  // Keep the standing stem on one clock through the handoff, including at custom part speeds.
   const ribbonW = W * (soft ? 1.05 : Math.sqrt(chunk));
   for (let i = 0; i < count; i += 1) {
     const v = specs[i];
     if (v) {
-      // Opening shoot-up: head races from 0 to 1 in 0.3 s, arriving at the exact standing start pose.
       fx.ribbon({
         name: 'vines', loop: false, dur: OPEN, segments: 20,
-        path: (s, u) => vinePoint(v, s, H, 0, (u - 1) * (OPEN / PERIOD), calm),
+        path: (s, u) => vinePoint(v, s, H, 0, u * (OPEN / PERIOD), calm),
         head: ramp(0.04, 1, ease.outCubic), tail: 0,
-        width: (u) => ribbonW * (0.75 + 0.25 * ease.outCubic(u)), taper: stemTaper,
+        width: keys([0, 0.84 * ribbonW], [0.32, ribbonW], [1, 0]), taper: stemTaper,
         color: vinePaint, alpha: 1, glow: soft ? 0.55 : 0.15,
       });
     }
@@ -162,7 +164,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     if (v) {
       // Standing hold: flexes and tightens inward once every 2 s, withering shut on stop.
       fx.ribbon({
-        name: 'vines', at: OPEN, segments: 20,
+        name: 'vines', segments: 20,
         path: (s, u) => vinePoint(v, s, H, clamp01(flexAmt * flexCurve(u)), u, calm),
         head: 1, tail: 0,
         width: (u) => ribbonW * (1 + 0.14 * flexAmt * flexCurve(u)), taper: stemTaper,
@@ -172,47 +174,35 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 4. Sprouted leaves growing along the vines and flexing with them, plus small falling leaves.
-  const sproutCount = Math.round(fx.p.leaves * k);
-  const sproutSize: readonly [number, number] = soft ? [0.095, 0.145] : [0.056, 0.088];
+  const sproutCount = fx.p.leaves > 0 ? Math.max(1, Math.round(fx.p.leaves * k)) : 0;
   const fallLeafSize: readonly [number, number] = soft ? [0.072, 0.11] : [0.048, 0.074];
-  if (sproutCount >= 1) {
-    // Opening pop-in of leaves along the freshly grown vines.
-    fx.sprites({
-      name: 'sprouts', loop: false, at: OPEN * 0.45, dur: OPEN * 0.55, sprite: 'petal',
-      count: sproutCount, life: OPEN * 0.55, from: { shape: 'point' }, speed: 0,
-      size: sproutSize, aspect: [1.45, 2.0], alphaOver: 1, color: [hot, 'good'], glow: soft ? 0.75 : 0.15,
-      each(p) {
-        const v = specs[p.i % count];
-        if (!v) return;
-        const sNode = 0.2 + 0.68 * hash01(playSeed, p.i + 100, 1);
-        const side = hash01(playSeed, p.i + 100, 2) < 0.5 ? -1 : 1;
-        const swayU = (p.u - 1) * ((OPEN * 0.55) / PERIOD);
-        const pt = vinePoint(v, sNode, H, 0, swayU, calm);
-        p.x += pt[0] + side * (W * 0.68);
-        p.y += pt[1];
-        p.rot = side * (0.45 + 0.6 * hash01(playSeed, p.i + 100, 3));
-        p.size *= ease.outBack(clamp01(p.u));
-      },
-    });
-
-    // Standing leaves pinned to the vine stems: steady role colour so they never flash when the 2 s period wraps.
-    fx.sprites({
-      name: 'sprouts', at: OPEN, sprite: 'petal', count: sproutCount, life: PERIOD,
-      from: { shape: 'point' }, speed: 0, size: sproutSize, aspect: [1.45, 2.0],
-      alphaOver: 1, color: 'good', glow: soft ? 0.75 : 0.15, close: leafClose,
-      each(p) {
-        const v = specs[p.i % count];
-        if (!v) return;
-        const sNode = 0.2 + 0.68 * hash01(playSeed, p.i + 100, 1);
-        const side = hash01(playSeed, p.i + 100, 2) < 0.5 ? -1 : 1;
-        const cinch = clamp01(flexAmt * flexCurve(p.u));
-        const pt = vinePoint(v, sNode, H, cinch, p.u, calm);
-        p.x += pt[0] + side * (W * 0.68);
-        p.y += pt[1];
-        const flutter = calm ? 0 : Math.sin(p.u * TAU * 2 + p.i * 1.7) * 0.18 + cinch * side * 0.25;
-        p.rot = side * (0.45 + 0.6 * hash01(playSeed, p.i + 100, 3)) + flutter;
-      },
-    });
+  if (sproutCount > 0) {
+    // A living leaf shares its stem's node and flex. Only detached foliage drifts.
+    for (let i = 0; i < sproutCount; i++) {
+      const v = specs[i % count];
+      if (v) {
+        const node = 0.2 + 0.68 * hash01(playSeed, i + 100, 1);
+        const side = hash01(playSeed, i + 100, 2) < 0.5 ? -1 : 1;
+        const angle = 0.45 + 0.6 * hash01(playSeed, i + 100, 3);
+        const length = (soft ? 0.36 : 0.26 * Math.sqrt(chunk)) * (0.8 + 0.4 * hash01(playSeed, i + 100, 4));
+        fx.ribbon({
+          name: 'sprouts', segments: 4,
+          path(s, u) {
+            const cinch = clamp01(flexAmt * flexCurve(u));
+            const pt = vinePoint(v, node, H, cinch, u, calm);
+            const flutter = calm ? 0 : Math.sin(u * TAU * 2 + i * 1.7) * 0.18 + cinch * side * 0.25;
+            const a = angle + flutter;
+            const x = side * s * (length + W * 0.24) * Math.cos(a);
+            const y = s * length * (Math.sin(a) + (1 - s) * 0.38);
+            return [pt[0] + x, pt[1] + y];
+          },
+          width: length * 0.44,
+          taper: s => Math.sin(Math.PI * s) ** 0.72,
+          color: fx.recoloured('sprouts') ? ['primary', 'accent', 'accent'] : ['good', 'good', hot],
+          glow: soft ? 0.75 : 0.15, close: leafClose,
+        });
+      }
+    }
 
     // Small leaves detaching and drifting down under real gravity while the vines hold.
     fx.sprites({
@@ -234,7 +224,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: UP, spread: 2.8, speed: calm ? [0.6, 1.4] : [1.2, 2.8], drag: 1.8, gravity: 9.5,
     size: soft ? [0.068, 0.12] : [0.048, 0.084], aspect: [1.4, 2.4], rot: [0, TAU], spin: calm ? [-2, 2] : [-9, 9],
     sizeOver: keys([0, 1], [0.74, 0.85], [1, 0]), alphaOver: fade(0.04, 0.28),
-    color: ['good', 'dark'], glow: 0.3,
+    color: ['good', bark], glow: 0.3,
   });
   if (fx.p.leaves >= 1) {
     fx.sprites({
@@ -275,7 +265,7 @@ export default defineEffect({
   timing: 'sustained',
   duration: PERIOD,
   release: RELEASE,
-  attack: 0.12,
+  attack: OPEN,
   // Origin is at the target's feet; vines climb to height 1.65, so centre halfway up the legs.
   center: [0, 0.9],
   extent: 1.7,
@@ -289,7 +279,7 @@ export default defineEffect({
     curl: { default: 0.85, min: 0.3, max: 1.5, about: 'How tightly the vines spiral round the legs: 0.3 gentle arches, 1.5 tight coils.' },
     flex: { default: 1, min: 0, max: 2, about: 'How strongly the vines cinch inward every 2 s; 0 holds them still.' },
     leaves: { default: 14, min: 0, max: 32, about: 'Sprouted leaves clinging to the vines and small leaves drifting down; 0 leaves bare stems.' },
-    soil: { default: 14, min: 0, max: 32, about: 'Soil clods thrown up as the vines burst out of the floor, and cracked debris dropped on stop.' },
+    soil: { default: 14, min: 0, max: 32, about: 'Soil clods and dust thrown up as the vines burst out of the floor. Use 0 for none.' },
   },
   variants: {
     briar: {

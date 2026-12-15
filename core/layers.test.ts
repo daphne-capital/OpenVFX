@@ -506,6 +506,57 @@ describe('sims', () => {
     assert.ok(Math.abs(y - (vfx.time - stopT)) < 1 / 60 + 1e-9, `sinceStop ${y} at ${vfx.time - stopT} s after the stop`);
   });
 
+  test('stopping on a held frame preserves the aim and live inputs of earlier sim steps', () => {
+    const def = probe({
+      timing: 'sustained', duration: 1, release: 1,
+      build: (fx) => fx.sim<{ x: number; y: number }[]>({
+        init: () => [],
+        step(points, _dt, _t, _rng, io) {
+          if (!io.stopped) points.push({ x: io.target[0], y: io.input('height', -1) });
+        },
+        draw(points, pen, _t, io) {
+          for (const p of points) pen.mark({ ...p, size: 0.1, sprite: 'disc', color: 'primary' });
+          pen.mark({ x: io.target[0], y: io.input('height', -1), size: 0.2, sprite: 'disc', color: 'primary' });
+        },
+      }),
+    });
+    const run = (drawFirst: boolean, rewind = false) => {
+      const { vfx, handle } = start(def, {}, { theme: toon });
+      vfx.setTime(0.2);
+      vfx.frame();
+      handle.aim(1, 0);
+      handle.set('height', 2);
+      vfx.setTime(0.4);
+      vfx.frame();
+      handle.aim(2, 0);
+      handle.set('height', 3);
+      if (rewind) {
+        vfx.setTime(0.6);
+        vfx.frame();
+        vfx.setTime(0.4);
+        vfx.frame();
+      }
+      handle.style({ colors: '#22ee99' });
+      // At the start of a 15 fps frame the held drawing has already simulated two more steps.
+      vfx.setTime(8 / 15);
+      if (drawFirst) vfx.frame();
+      handle.stop();
+      vfx.frame();
+      handle.aim(3, 0);
+      handle.set('height', 4);
+      vfx.setTime(0.65);
+      return marksOf(vfx.frame()).map(({ x, y }) => [x, y]);
+    };
+    const expected = run(false);
+    assert.equal(expected.length, 33);
+    assert.deepEqual(expected[0], [0, -1]);
+    assert.deepEqual(expected[14], [1, 2]);
+    assert.deepEqual(expected[26], [2, 3]);
+    assert.deepEqual(expected[32], [3, 4], 'draw sees the latest controls');
+    assert.deepEqual(run(true), expected, 'a release must not move earlier particles');
+    assert.deepEqual(run(true, true), expected, 'rewinding and restyling keep earlier controls');
+  });
+
   test('a stopped sim seeked equals the sim stepped, even when the stop becomes known after later steps ran', () => {
     const { vfx: a, handle } = start(shedDef);
     let stopT = 0;

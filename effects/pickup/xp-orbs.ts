@@ -15,6 +15,8 @@ const TAIL_STEP = 1;
 const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 interface Orb {
+  /** Stable tint slot, even if another part is more densely populated. */
+  slot: number;
   /** Scatter destination offset from origin (units). */
   sx: number;
   sy: number;
@@ -22,6 +24,7 @@ interface Orb {
   hx: number;
   hy: number;
   pullStarted: boolean;
+  rebounding: boolean;
   /** Current position and velocity. */
   x: number;
   y: number;
@@ -63,7 +66,7 @@ interface State {
 function make(fx: Fx<Params>, calm: boolean): void {
   const { scatterRadius, pullDelay, distance, orbSize, ringSize } = fx.p;
   const arcAmt = fx.p.arc * (calm ? 0.22 : 1);
-  const tailLen = Math.round(fx.p.tail);
+  const tailLen = fx.p.tail > 0 ? Math.max(1, Math.round(fx.p.tail)) : 0;
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   const pixel = fx.look.theme.pixel > 0;
@@ -71,6 +74,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Luminance guard: on light backgrounds `core` can darken to ink; keep `good` as the bright highlight there.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
+
+  // Repeat all three swatches even in the smallest pickup. Keep the same tint on each orb in flight.
+  const tint = (part: string, i: number, fallback: Role): Role =>
+    fx.recoloured(part) ? (i % 3 === 0 ? 'primary' : i % 3 === 1 ? 'secondary' : 'accent') : fallback;
 
   // Live target in effect units: follows handle.aim() / PlayOptions.target, falling back to +x at `distance`.
   const targetPos = (): Vec2 => fx.target ?? [distance, 0];
@@ -118,7 +125,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 2. Shared deterministic simulation for orbs, comet tails, and per-arrival blinks.
   // Three sims share one seed drawn from fx.rand so `orbs`, `tails`, and `blinks` are independent named parts.
   const simSeed = fx.rand.int(0x7fffffff);
-  const orbCount = Math.round(fx.p.count * Math.sqrt(fx.intensity));
+  const orbCount = Math.max(3, Math.round(fx.p.count * Math.sqrt(fx.intensity)));
+  // Choose a nested subset of paths. Keep the final arrival, then the first, and
+  // subdivide the intervening gaps to cover both sides of the scatter at low density.
+  const priority = [orbCount - 1, 0];
+  for (let divisions = 2; priority.length < orbCount; divisions *= 2) {
+    for (let j = 1; j < divisions; j += 2) {
+      const slot = Math.round(j * (orbCount - 1) / divisions);
+      if (!priority.includes(slot)) priority.push(slot);
+    }
+  }
 
   const init = (): State => ({ rng: new Rng(simSeed), orbs: [], blinks: [], ticks: 0, ready: false });
 
@@ -129,18 +145,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     if (!s.ready) {
       s.ready = true;
-      const n = Math.max(3, Math.round(orbCount * io.density));
+      if (io.density <= 0) return;
+      const count = Math.max(1, Math.round(orbCount * io.density));
+      // Sample whole batches so changing the tail budget cannot move a single head.
+      const n = orbCount * Math.ceil(count / orbCount);
       const baseAngle = s.rng.angle();
       for (let i = 0; i < n; i += 1) {
         // Organic scatter around the origin: varied radii and angles so it reads as a lively burst, not a stiff ring.
-        const frac = n > 1 ? i / (n - 1) : 0.5;
-        const a = baseAngle + (i / n) * TAU + s.rng.range(-0.42, 0.42);
+        const slot = i % orbCount;
+        const frac = slot / (orbCount - 1);
+        const a = baseAngle + (slot / orbCount) * TAU + s.rng.range(-0.42, 0.42);
         const rad = scatterRadius * (0.26 + 0.78 * s.rng.next());
         const sx = Math.cos(a) * rad;
         const sy = Math.sin(a) * rad;
 
         // Stagger pull start and arrival cleanly across the 0.42..0.86 s arrival window; last orb hits latestArrive.
-        const order = i === n - 1 ? 1 : clamp01(frac * 0.88 + s.rng.range(0, 0.12));
+        const order = slot === orbCount - 1 ? 1 : clamp01(frac * 0.88 + s.rng.range(0, 0.12));
         const pullAt = SCATTER_TIME + pullDelay * (0.68 + 0.55 * order);
         const arriveAt = lerp(earliestArrive, latestArrive, order);
 
@@ -150,25 +170,31 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const side = perp >= 0 ? 1 : -1;
         const curve = side * (0.45 + 0.58 * s.rng.next()) * Math.max(0.55, txLen * 0.36) * arcAmt;
 
-        s.orbs.push({
-          sx,
-          sy,
-          hx: sx,
-          hy: sy,
-          pullStarted: false,
-          x: 0,
-          y: 0,
-          vx: 0,
-          vy: 0,
-          pullAt,
-          arriveAt,
-          curve,
-          scale: s.rng.range(0.76, 1.22),
-          rand: s.rng.next(),
-          tx: [],
-          ty: [],
-          landed: false,
-        });
+        const scale = s.rng.range(0.76, 1.22);
+        const rand = s.rng.next();
+        if (i - slot + priority.indexOf(slot) < count) {
+          s.orbs.push({
+            slot: i,
+            sx,
+            sy,
+            hx: sx,
+            hy: sy,
+            pullStarted: false,
+            rebounding: false,
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            pullAt,
+            arriveAt,
+            curve,
+            scale,
+            rand,
+            tx: [],
+            ty: [],
+            landed: false,
+          });
+        }
       }
     }
 
@@ -177,6 +203,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     // Gentle real-world gravity sag and wind drift while orbs scatter and hang (zeroed cleanly when gravity: 0).
     const gravY = -0.38 * io.gravity;
     const windX = 0.28 * io.wind;
+    const drag = Math.exp(-3 * dt / SCATTER_TIME);
 
     for (let i = 0; i < s.orbs.length; i += 1) {
       const o = s.orbs[i]!;
@@ -184,7 +211,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const prevX = o.x;
         const prevY = o.y;
 
-        if (t < SCATTER_TIME) {
+        const floor = io.floor;
+        if (o.rebounding && t < o.pullAt) {
+          // Once the outward throw hits the floor, carry its remaining momentum into the hang.
+          o.x += (o.vx * drag + windX * dt) * dt;
+          o.y += (o.vy * drag + gravY * dt) * dt;
+        } else if (t < SCATTER_TIME) {
           const u = ease.outCubic(clamp01(t / SCATTER_TIME));
           o.x = o.sx * u + 0.5 * windX * t * t;
           o.y = o.sy * u + 0.5 * gravY * t * t;
@@ -209,7 +241,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
           const dist = Math.hypot(dx, dy) || 1;
           const nx = -dy / dist;
           const ny = dx / dist;
-          const bend = Math.sin(prog * Math.PI) * o.curve;
+          // Curve back into the playable half-plane. An explicit target beneath the floor still wins.
+          let bend = Math.sin(prog * Math.PI) * o.curve;
+          if (floor && tgy >= floor.y && ny * bend < 0) {
+            const clearance = lerp(o.hy, tgy, prog) - floor.y;
+            bend *= Math.min(1, Math.max(0, clearance) / (-ny * bend));
+          }
           o.x = lerp(o.hx, tgx, prog) + nx * bend;
           o.y = lerp(o.hy, tgy, prog) + ny * bend;
 
@@ -231,9 +268,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
         o.vx = (o.x - prevX) / dt;
         o.vy = (o.y - prevY) / dt;
 
+        if (!o.pullStarted && floor && o.y < floor.y) {
+          o.rebounding = true;
+          o.y = floor.y;
+          o.vx *= 1 - floor.friction;
+          o.vy = Math.max(0, -o.vy * floor.bounce);
+        }
+
         if (recordTail && o.pullStarted && !o.landed) {
-          o.tx.unshift(o.x);
-          o.ty.unshift(o.y);
+          // Keep prior positions only. A one-sample tail belongs behind the head, even in pixel art.
+          o.tx.unshift(prevX);
+          o.ty.unshift(prevY);
           if (o.tx.length > tailLen) {
             o.tx.pop();
             o.ty.pop();
@@ -255,18 +300,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Draw comet tails behind accelerating orbs.
   const drawTails = (s: State, pen: Pen, t: number): void => {
-    if (tailLen <= 1) return;
+    if (tailLen === 0) return;
     const endFade = clamp01((DURATION - 0.06 - t) / 0.08);
     if (endFade <= 0.01) return;
     for (let i = 0; i < s.orbs.length; i += 1) {
       const o = s.orbs[i]!;
       const len = o.tx.length;
-      if (len >= 2) {
+      if (len > 0) {
         const speed = Math.hypot(o.vx, o.vy);
         const rot = Math.atan2(o.vy, o.vx);
         const drawCount = pixel ? Math.max(1, len - 1) : len;
-        for (let k = 1; k < drawCount; k += 1) {
-          const f = 1 - k / tailLen;
+        for (let k = 0; k < drawCount; k += 1) {
+          const f = 1 - (k + 1) / (tailLen + 1);
           const x = o.tx[k]!;
           const y = o.ty[k]!;
           if (soft) {
@@ -277,7 +322,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
               aspect: Math.min(2.8, 1.2 + speed * 0.15),
               rot,
               sprite: 'mote',
-              color: k === 1 ? hot : 'good',
+              color: tint('tails', o.slot, k === 0 ? hot : 'good'),
               alpha: 0.78 * f * f * endFade,
               glow: 0.92,
               rand: o.rand,
@@ -288,7 +333,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
               y,
               size: Math.max(0.032, 0.056 * o.scale * orbSize * f) * endFade,
               sprite: 'mote',
-              color: 'good',
+              color: tint('tails', o.slot, 'good'),
               alpha: 1,
               glow: 0,
               rand: o.rand,
@@ -299,7 +344,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
               y,
               size: 0.072 * o.scale * orbSize * f * endFade,
               sprite: 'mote',
-              color: 'good',
+              color: tint('tails', o.slot, 'good'),
               alpha: 1,
               glow: 0,
               rand: o.rand,
@@ -327,7 +372,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             y: o.y,
             size: baseR * 2.55,
             sprite: 'glow',
-            color: 'good',
+            color: tint('orbs', o.slot, 'good'),
             alpha: (darkBg ? 0.66 : 0.5) * clamp01(t / 0.05),
             glow: 0.9,
             rand: o.rand,
@@ -339,7 +384,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             aspect: o.pullStarted ? Math.min(2.5, 1 + speed * 0.12) : 1,
             rot,
             sprite: 'disc',
-            color: hot,
+            color: tint('orbs', o.slot, hot),
             alpha: 0.98,
             glow: 1,
             rand: o.rand,
@@ -350,7 +395,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             y: o.y,
             size: baseR * 0.82,
             sprite: 'mote',
-            color: o.pullStarted ? hot : 'good',
+            color: tint('orbs', o.slot, o.pullStarted ? hot : 'good'),
             alpha: 1,
             glow: 0,
             rand: o.rand,
@@ -363,7 +408,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             aspect: o.pullStarted ? Math.min(1.7, 1 + speed * 0.06) : 1,
             rot,
             sprite: 'mote',
-            color: 'good',
+            color: tint('orbs', o.slot, 'good'),
             alpha: 1,
             glow: 0,
             rand: o.rand,
@@ -373,7 +418,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             y: o.y,
             size: baseR * 0.44,
             sprite: 'disc',
-            color: hot,
+            color: tint('orbs', o.slot, hot),
             alpha: 1,
             glow: 0,
             rand: o.rand,
@@ -435,7 +480,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Final arrival ring on the player when the last orb lands (finishes cleanly before DURATION).
   const ringAt = latestArrive;
   const ringDur = 0.24;
-  const ringQuad = ringSize * 1.18;
+  const ringQuad = ringSize * (pixel ? 1.45 : 1.18);
 
   if (flat) {
     fx.shape(solidRing, {
@@ -447,7 +492,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       color: 'good',
       color2: hot,
       glow: 0,
-      p: { radius: ramp(0.14, 0.84, ease.outCubic), width: keys([0, 0.26], [0.55, 0.16], [0.84, 0]) },
+      p: { radius: ramp(0.14, 0.84, ease.outCubic), width: pixel ? keys([0, 0.36], [0.62, 0.24], [0.9, 0]) : keys([0, 0.26], [0.55, 0.16], [0.84, 0]) },
     });
   } else {
     fx.shape(ring, {
@@ -468,7 +513,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: 'glow',
       count: 1,
       life: ringDur * 0.82,
-      from: { shape: 'point', at: targetPos() },
+      from: { shape: 'point', get at() { return targetPos(); } },
       size: ringSize * 0.98,
       sizeOver: ramp(0.4, 1, ease.out),
       color: 'good',
@@ -482,7 +527,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'light',
     at: earliestArrive * 0.85,
     dur: DURATION - earliestArrive * 0.85 - 0.05,
-    pos: targetPos(),
+    get pos() { return targetPos(); },
     color: 'good',
     intensity: keys([0, 0], [0.25, 0.45], [0.72, 1.05], [1, 0]),
     radius: ringSize * 2.8 + 1.2,
@@ -518,7 +563,7 @@ export default defineEffect({
     distance: { default: 2.3, min: 1.0, max: 3.8, about: 'Distance along +x to the player when the game passes no target, in units.' },
     orbSize: { default: 1, min: 0.6, max: 1.7, about: 'Size of each experience orb and its arrival blink.' },
     arc: { default: 1, min: 0.2, max: 2, about: 'How widely the orbs swing in curved arcs toward the player: 0.2 flies nearly straight, 2 swings wide loops.' },
-    tail: { default: 5, min: 1, max: 8, about: 'Length of each orb\'s comet tail: 1 draws no tail, 8 a long glowing streak.' },
+    tail: { default: 5, min: 0, max: 8, about: 'Length of each orb\'s comet tail: 0 for none, 1 for a short trail and 8 for a long glowing streak.' },
     ringSize: { default: 0.72, min: 0.35, max: 1.3, about: 'Radius of the small ring that pops on the player when the last orb arrives, in units.' },
   },
   variants: {
@@ -545,8 +590,8 @@ export default defineEffect({
       parts: { pop: { off: true } },
     },
     mini: {
-      about: 'A small trickle of eight tiny orbs for a weak enemy, with no comet tails and a compact final ring.',
-      params: { count: 8, scatterRadius: 0.65, orbSize: 0.72, ringSize: 0.45 },
+      about: 'A small trickle of eight small orbs for a weak enemy, with no comet tails and a compact final ring.',
+      params: { count: 8, scatterRadius: 0.78, orbSize: 0.89, ringSize: 0.54 },
       parts: { tails: { off: true } },
     },
   },

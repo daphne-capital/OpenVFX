@@ -48,19 +48,21 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const bodyPulse = calm
     ? keys([0, 0.3], [0.22, 0.85], [0.76, 0.7], [1, 0])
     : keys([0, 0.5], [0.14, 1.0], [0.45, 0.38], [0.74, 0.95], [0.88, 0.42], [1, 0]);
-  const quadW = Math.max(W * 1.38, H * 0.68);
-  const quadH = Math.max(H * 0.66, W * 1.35);
-  const capRad = (W * 0.82) / quadW;
-  const capSeg = Math.max(0.05, (H * 0.46 - W * 0.65) / quadH);
+  // Fit the capsule to the same half-axes as the arcs. The segment changes the curvature
+  // of the ends, never the height of the silhouette.
+  const capSeg = Math.max(0.04, Math.min(0.26, 0.36 - 0.46 * W / H));
+  const capRad = 0.62 - capSeg;
+  const quadW = 0.88 * W / capRad;
+  const quadH = 0.46 * H / (capRad + capSeg);
 
   fx.shape(shockBody, {
     name: 'bodyGlow', dur: shockDur, pos: [0, midY], size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary',
+    color: 'primary', color2: fx.recoloured('bodyGlow') ? 'accent' : 'core', color3: 'secondary',
     glow: soft ? 0.85 : 0.15,
     alpha: flat ? 1 : fall(0.84),
     p: {
-      rad: Math.min(0.68, capRad),
-      seg: Math.min(0.55, capSeg),
+      rad: capRad,
+      seg: capSeg,
       pulse: bodyPulse,
       jag: calm ? 0.15 : Math.min(1, 0.3 + fx.p.jag * 1.6),
       solid: flat ? 1 : 0,
@@ -102,7 +104,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
         tail: (u) => (u < 0.66 ? 0 : ease.in((u - 0.66) / 0.34)),
         width: arcWidthCurve,
         taper: (s) => 0.32 + 0.68 * Math.sin(s * Math.PI),
-        color: j === 0 ? ['core', 'primary', 'core'] : ['primary', 'core', 'accent'],
+        color: fx.recoloured('arcs') ? ['accent', 'secondary', 'accent']
+          : j === 0 ? ['core', 'primary', 'core'] : ['primary', 'core', 'accent'],
         alpha: flat ? 1 : fall(0.75),
         glow: soft ? 1 : 0.25,
         path: (s, u) => {
@@ -131,7 +134,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 3. Ground arcs: jagged bolts jumping down from the lower body to the floor with crisp floor spark bursts.
-  const gCount = Math.round(fx.p.groundArcs);
+  const gCount = fx.p.groundArcs > 0 ? Math.max(1, Math.round(fx.p.groundArcs)) : 0;
   for (let i = 0; i < gCount; i += 1) {
     const gDur = Math.min(shockDur * 0.45, Math.max(0.12, shockDur * 0.34));
     const gAt = ((i + 0.25) / (gCount + 0.5)) * Math.max(0.02, shockDur - gDur * 0.7);
@@ -148,7 +151,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       tail: (u) => (u < 0.62 ? 0 : ease.in((u - 0.62) / 0.38)),
       width: (u) => ribbonW * 0.94 * (u < 0.7 ? 1 : 1 - ease.in((u - 0.7) / 0.3)),
       taper: (s) => 0.38 + 0.62 * (1 - s * 0.4),
-      color: ['core', 'primary', 'core'],
+      color: fx.recoloured('groundArcs') ? ['secondary', 'accent', 'primary'] : ['core', 'primary', 'core'],
       alpha: flat ? 1 : fall(0.72),
       glow: soft ? 1 : 0.25,
       path: (s, u) => {
@@ -200,7 +203,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 5. Puff of smoke rising from the top of the target as the shock ends (real buoyant negative gravity).
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     const smokeAt = shockDur * 0.8;
     const smokeEmit = 0.08;
     const maxSmokeLife = Math.max(0.18, Math.min(0.36, TOTAL_DUR - smokeAt - smokeEmit - 0.04));
@@ -217,7 +220,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       rot: [0, TAU], spin: [-1.4, 1.4],
       alpha: soft ? 0.72 : 0.92,
       alphaOver: flat ? 1 : fade(0.14, 0.48),
-      color: ['primary', 'secondary', 'dark'], glow: 0,
+      color: ['primary', 'secondary', fx.recoloured('smoke') ? 'secondary' : 'dark'], glow: 0,
     });
   }
 

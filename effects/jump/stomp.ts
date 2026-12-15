@@ -11,7 +11,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const S = fx.p.size;
   const k = Math.sqrt(fx.intensity);
   const bounce = calm ? fx.p.bounce * 0.68 : fx.p.bounce;
-  const squash = fx.p.squash;
+  // Allow a second row of cells for the smallest flattened poses.
+  const squash = fx.look.theme.pixel > 0 ? 0.16 + 0.78 * fx.p.squash : fx.p.squash;
   const spikes = Math.round(fx.p.spikes);
   const rw = fx.p.ringWidth;
   const starS = fx.p.starSize;
@@ -73,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Small stars popping up and out along an upper semicircle fan with real gravity and cartoon spin.
   // Omitting `dir` launches radially outward from the upper arc (left, up, right) so even 3 stars separate cleanly.
   // Uses the themed 'flare' sprite (star in neon/toon, pixel cross-star in pixel) so custom game pictures reach it too.
-  const starCount = Math.round(fx.p.stars) * k;
+  const starCount = fx.p.stars * k;
   fx.sprites({
     name: 'stars', at: 0.015, sprite: 'flare', count: starCount, emit: 0.012, life: [0.23, 0.275],
     from: { shape: 'arc', r: 0.38 * S, a0: 0.4, a1: Math.PI - 0.4, at: [0, 0.04] },
@@ -131,7 +132,7 @@ export default defineEffect({
     stars: { default: 3, min: 0, max: 10, about: 'Small stars popping up and out from the stomp; 0 for none. Rounded to a whole number.' },
     starSize: { default: 1, min: 0.5, max: 1.8, about: 'Size of the flying bounce stars; 1.8 makes chunky comic stars.' },
     bounce: { default: 1, min: 0.6, max: 1.7, about: 'How high the stars, rebound arc and streaks spring upward off the stomp.' },
-    squash: { default: 0.42, min: 0.24, max: 0.58, about: 'Vertical flattening of the starburst and ring: 0.24 is pancake-flat, 0.58 plumper.' },
+    squash: { default: 0.42, min: 0.24, max: 0.58, about: 'Vertical flattening of the starburst and ring: 0.24 is flat, 0.58 plumper.' },
     spikes: { default: 9, min: 5, max: 14, about: 'Number of pointed spikes around the cartoony starburst; rounded to a whole number.' },
     ringWidth: { default: 1, min: 0.45, max: 2, about: 'Thickness of the quick horizontal bounce ring and rebound arc; 2 makes bold comic bands.' },
     sparks: { default: 8, min: 0, max: 20, about: 'Quick upward impact streaks popping out around the stomp; 0 for none.' },

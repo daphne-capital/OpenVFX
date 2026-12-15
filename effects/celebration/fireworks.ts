@@ -38,7 +38,7 @@ function planShells(fx: Fx<Params>, calm: boolean): readonly Shell[] {
   const halfW = fx.p.area * 0.5;
   const climb = fx.p.climb;
   const bottomY = -2.25 * climb;
-  const crackleCount = Math.round(count * fx.p.crackle);
+  const crackleCount = fx.p.crackle > 0 ? Math.max(1, Math.round(count * fx.p.crackle)) : 0;
 
   // Seeded permutation of horizontal lanes so consecutive shells fill the sky without piling on one spot.
   const lanes: number[] = [];
@@ -131,7 +131,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const totalClimb = sh.burstAt - sh.launchAt;
     const dT = Math.max(0.05, (1 - Math.exp(-CLIMB_DRAG * totalClimb)) / CLIMB_DRAG);
     const gT = (totalClimb - dT) / CLIMB_DRAG;
-    return [sh.burstX + fx.look.wind * gT, sh.burstY + ROCKET_GRAV * (1 - fx.look.gravity) * gT];
+    return [sh.burstX + fx.look.wind * gT, sh.burstY + (ROCKET_GRAV * (1 - fx.look.gravity) + fx.look.lift) * gT];
   };
 
   for (const sh of shells) {
@@ -254,43 +254,46 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     // 2. Fizzing rocket trail: sparks emitted along the climbing path, fanning backward and falling under real gravity.
     // The core already halves density in reduced motion, so counts are not thinned a second time here.
-    const trailCount = Math.round(30 * k);
-    fx.sprites({
-      name: 'trails',
-      at: sh.launchAt,
-      dur: PERIOD,
-      sprite: 'spark',
-      count: trailCount,
-      emit: sh.climbDur,
-      life: [0.18, 0.34],
-      from: { shape: 'point', at: [0, 0] },
-      dir: climbDir + Math.PI,
-      spread: 0.9,
-      speed: [0.65, 2.0],
-      drag: 3.4,
-      gravity: 3.2,
-      size: soft ? [0.08, 0.12] : pixel ? [0.06, 0.085] : [0.072, 0.105],
-      aspect: soft ? [1.8, 2.8] : pixel ? [1, 1.25] : [1.4, 2.1],
-      sizeOver: keys([0, 0.85], [0.25, 1], [1, 0.12]),
-      alphaOver: fade(0.05, 0.55),
-      color: [hot, 'gold', sh.role],
-      glow: 0.9,
-      each: (p: Particle) => {
-        // Offset each spark's spawn point to the rocket's exact climbing position under drag, gravity and wind.
-        const f = (p.i + 0.5) / Math.max(1, p.n);
-        const tBirth = f * sh.climbDur;
-        const dB = (1 - Math.exp(-CLIMB_DRAG * tBirth)) / CLIMB_DRAG;
-        const gB = (tBirth - dB) / CLIMB_DRAG;
-        p.x += sh.launchX + vx0 * dB + fx.look.wind * gB;
-        p.y += sh.bottomY + vy0 * dB - ROCKET_GRAV * fx.look.gravity * gB;
-        if (!calm && p.u > 0.35) {
-          const flick = 0.65 + 0.35 * Math.sin(p.age * 32 + p.r[0] * TAU);
-          if (soft) p.alpha *= flick;
-          else p.size *= 0.8 + 0.2 * flick;
-        }
-      },
-      close: closeMark,
-    });
+    // Split the climb into short emission windows. Each cloud starts at the
+    // head's position, then drifts independently under the game's forces.
+    const windows = 10;
+    const interval = sh.climbDur / windows;
+    for (let i = 0; i < windows; i += 1) {
+      const t = (i + 0.5) * interval;
+      const distance = (1 - Math.exp(-CLIMB_DRAG * t)) / CLIMB_DRAG;
+      const accel = (t - distance) / CLIMB_DRAG;
+      const x = sh.launchX + vx0 * distance + fx.look.wind * accel;
+      const y = sh.bottomY + vy0 * distance + (fx.look.lift - ROCKET_GRAV * fx.look.gravity) * accel;
+      fx.sprites({
+        name: 'trails',
+        at: sh.launchAt + i * interval,
+        dur: PERIOD,
+        sprite: 'spark',
+        count: 30 * k / windows,
+        emit: interval,
+        life: [0.18, 0.34],
+        from: { shape: 'point', at: [x, y] },
+        dir: climbDir + Math.PI,
+        spread: 0.9,
+        speed: [0.65, 2.0],
+        drag: 3.4,
+        gravity: 3.2,
+        size: soft ? [0.08, 0.12] : pixel ? [0.06, 0.085] : [0.072, 0.105],
+        aspect: soft ? [1.8, 2.8] : pixel ? [1, 1.25] : [1.4, 2.1],
+        sizeOver: keys([0, 0.85], [0.25, 1], [1, 0.12]),
+        alphaOver: fade(0.05, 0.55),
+        color: [hot, 'gold', sh.role],
+        glow: 0.9,
+        each: (p: Particle) => {
+          if (!calm && p.u > 0.35) {
+            const flick = 0.65 + 0.35 * Math.sin(p.age * 32 + p.r[0] * TAU);
+            if (soft) p.alpha *= flick;
+            else p.size *= 0.8 + 0.2 * flick;
+          }
+        },
+        close: closeMark,
+      });
+    }
 
     // 3. Peony sphere burst: 40 to 80 stars (at default params) in one role per shell.
     // Split into an outer spherical dome (~70%) and inner volumetric stars (~30%) so the 2D projection reads as a
@@ -372,53 +375,58 @@ function make(fx: Fx<Params>, calm: boolean): void {
     if (sh.crackles) {
       const crackleDelay = 0.56 * hang;
       const crackleAt = sh.burstAt + crackleDelay;
-      const dC = (1 - Math.exp(-STAR_DRAG * crackleDelay)) / STAR_DRAG;
-      const spreadAtCrackle = burstSpeed * 0.86 * dC;
-      const gFactor = (crackleDelay - dC) / STAR_DRAG;
-      const sagY = starGravity * fx.look.gravity * gFactor;
-      const driftX = fx.look.wind * gFactor;
-      const crackleCount = Math.round(34 * k);
-
-      fx.sprites({
-        name: 'crackle',
-        at: crackleAt,
-        dur: PERIOD,
-        sprite: soft ? 'mote' : 'spark',
-        count: crackleCount,
-        emit: calm ? 0.3 : 0.24,
-        life: [0.22, 0.38],
-        from: { shape: 'disc', r: spreadAtCrackle * 0.94, at: [bx + driftX, by - sagY] },
-        speed: [0.7, 2.2],
-        drag: 4.4,
-        gravity: starGravity * 1.15,
-        size: soft ? [0.08, 0.125] : pixel ? [0.056, 0.082] : [0.068, 0.098],
-        aspect: soft ? 1 : pixel ? 1 : [1.1, 1.6],
-        rot: soft ? 0 : 'velocity',
-        sizeOver: keys([0, 0.25], [0.2, 1.25], [0.65, 0.65], [1, 0.05]),
-        alphaOver: keys([0, 0.4], [0.15, 1], [0.65, 0.88], [1, 0]),
-        color: [hot, 'gold', sh.role],
-        glow: soft ? 0.95 : 0.3,
-        each: (p: Particle) => {
-          if (!calm) {
-            const pop = 0.5 + 0.5 * Math.sin(p.age * 40 + p.r[0] * TAU);
-            if (soft) p.alpha *= pop;
-            else p.size *= 0.76 + 0.24 * pop;
-          }
-        },
-        close: closeMark,
-      });
-    }
-
-    // 5. Timed sound & subtle camera feel for each shell.
-    fx.sound('whoosh', { at: sh.launchAt, volume: 0.24, pitch: 1.25 + (sh.sizeScale - 1) * 0.4 });
-    fx.sound('pop', { at: sh.burstAt, volume: 0.52 * sh.sizeScale, pitch: 0.88 + (1.15 - sh.sizeScale) * 0.6 });
-    if (sh.crackles) {
-      fx.sound('sparkle', { at: sh.burstAt + 0.56 * hang, volume: 0.36, pitch: 1.15 });
-    }
-    if (!calm) {
-      fx.feel({ at: sh.burstAt, shake: 0.1 * sh.sizeScale });
+      // Follow the stars through the whole pop. Each group inherits the
+      // velocity of the cloud as well as its displacement at emission.
+      const steps = 6;
+      const step = (calm ? 0.3 : 0.24) / steps;
+      const ax = fx.look.wind;
+      const ay = fx.look.lift - starGravity * fx.look.gravity;
+      for (let j = 0; j < steps; j += 1) {
+        const age = crackleDelay + (j + 0.5) * step - (calm ? 0.03 : 0.01);
+        const d = (1 - Math.exp(-STAR_DRAG * age)) / STAR_DRAG;
+        const g = (age - d) / STAR_DRAG;
+        const drift = Math.hypot(ax, ay) * d;
+        const spreadAtCrackle = burstSpeed * 0.86 * d;
+        fx.sprites({
+          name: 'crackle',
+          at: crackleAt + j * step,
+          dur: PERIOD,
+          sprite: soft ? 'mote' : 'spark',
+          count: 34 * k / steps,
+          emit: step,
+          life: [0.22, 0.38],
+          from: { shape: 'disc', r: spreadAtCrackle * 0.94, at: [bx + ax * g, by + ay * g] },
+          dir: Math.atan2(ay, ax),
+          spread: 2 * Math.atan2(2, drift) + Math.PI / (1 + drift * drift),
+          speed: [Math.max(0.4, drift - 1.2), drift + 1.5],
+          drag: STAR_DRAG,
+          gravity: starGravity,
+          size: soft ? [0.08, 0.125] : pixel ? [0.056, 0.082] : [0.068, 0.098],
+          aspect: soft ? 1 : pixel ? 1 : [1.1, 1.6],
+          rot: soft ? 0 : 'velocity',
+          sizeOver: keys([0, 0.25], [0.2, 1.25], [0.65, 0.65], [1, 0.05]),
+          alphaOver: keys([0, 0.4], [0.15, 1], [0.65, 0.88], [1, 0]),
+          color: [hot, 'gold', sh.role],
+          glow: soft ? 0.95 : 0.3,
+          each: (p: Particle) => {
+            if (!calm) {
+              const pop = 0.5 + 0.5 * Math.sin(p.age * 40 + p.r[0] * TAU);
+              if (soft) p.alpha *= pop;
+              else p.size *= 0.76 + 0.24 * pop;
+            }
+          },
+          close: closeMark,
+        });
+      }
     }
   }
+
+  // Timed cues are one-shots. Accent the launch, then keep a quiet shimmer
+  // under the full display. The host releases it as soon as the show stops.
+  fx.sound('whoosh', { volume: 0.24, pitch: 1.2 });
+  fx.sound('pop', { volume: 0.24, pitch: 0.9 });
+  fx.sound('sparkle', { loop: true, volume: 0.09 + 0.08 * fx.p.crackle, pitch: 0.86 + 0.15 * fx.p.rate });
+  if (!calm) fx.feel({ shake: 0.06 });
 }
 
 export default defineEffect({
@@ -463,7 +471,8 @@ export default defineEffect({
     },
     mini: {
       about: 'Small backyard rockets: compact, quick pops in a tight area with fewer stars and softer sound.',
-      params: { area: 2.5, burstSize: 0.6, climb: 0.65, stars: 32, hang: 0.75 },
+      params: { area: 2.5, burstSize: 0.76, climb: 0.65, stars: 44, hang: 0.85 },
+      parts: { stars: { size: 1.3 }, trails: { size: 1.16 } },
       volume: 0.65,
     },
     pastel: {

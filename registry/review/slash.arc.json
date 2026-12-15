@@ -1,15 +1,22 @@
 {
   "id": "slash.arc",
-  "author": "opus-author-custom3",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
-  "source": {
-    "effects/slash/arc.ts": "5a9381de0d27d12ed0a09d62086d2a564a349f368e13f68289df2dae2f0b1af1"
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Amber",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
   },
-  "sheet": "739f7a2e3b1e92df683d664a46637b4a823bcfb59acf2d2a895c34b3c4665e47",
-  "at": "2026-12-14T22:06:01.953Z",
+  "notes": "At 96 px the crescent sweeps cleanly and the seed 9 uncurled swing now keeps every spark inside extent 5.6 from 0.13 to 0.19 s, matching the wider comparison. All four parts toggle and recolour independently, the orange edge holds over a blue palette, and heavy plus spectral retains its slower violet trail, though dense toon sparks briefly resemble teeth in takes 3 and 6.",
+  "source": {
+    "effects/slash/arc.ts": "e9ce4d46b6a79cf5461ff7a0383bdabfe3057c6a0fcce4bb5f6d2e16eb4a0282"
+  },
+  "sheet": "ee33c443272df51f749503fbbc36b9f7b8b14af85bc9b9f99bfb805ea82a93ee",
+  "at": "2026-12-15T10:50:23.802Z",
   "history": [
     {
       "id": "slash.arc",
@@ -70,6 +77,26 @@
       },
       "sheet": "739f7a2e3b1e92df683d664a46637b4a823bcfb59acf2d2a895c34b3c4665e47",
       "at": "2026-12-14T21:44:36.708Z"
+    },
+    {
+      "id": "slash.arc",
+      "author": "opus-author-custom3",
+      "verdict": "reject",
+      "reviewer": "Crescent",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 5,
+        "complete": 2,
+        "customisable": 4
+      },
+      "notes": "The crescent reads at 96 px, all four parts recolour and switch off independently, and heavy plus spectral keeps the violet glints and slower sweep. Neon seed 9 with reach=3,sweep=5.5,width=1.2,sparks=36,spread=0,fling=1.6 and default curl clips bright spark tips at the top and right from 0.13 to 0.19 s even at extentMax 5. Raise extentMax to 7 to contain the 6.78-unit reach measured on this uncurled swing, then compare the same window at both extents.",
+      "source": {
+        "effects/slash/arc.ts": "5a9381de0d27d12ed0a09d62086d2a564a349f368e13f68289df2dae2f0b1af1"
+      },
+      "sheet": "739f7a2e3b1e92df683d664a46637b4a823bcfb59acf2d2a895c34b3c4665e47",
+      "at": "2026-12-15T10:27:42.402Z"
     }
   ]
 }

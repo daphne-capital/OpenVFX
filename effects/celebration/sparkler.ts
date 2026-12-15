@@ -436,8 +436,8 @@ export default defineEffect({
     },
     mini: {
       about: 'A small, delicate handheld wand tip with a tight spray, fine sparks and a quiet fizz.',
-      scale: 0.72,
-      params: { spraySize: 0.2, density: 34, branches: 1.8, sparkSize: 0.78, coreSize: 0.07, embers: 3 },
+      scale: 0.91,
+      params: { spraySize: 0.235, density: 52, branches: 2.15, sparkSize: 1.06, coreSize: 0.093, embers: 3 },
       volume: 0.6,
     },
     emerald: {

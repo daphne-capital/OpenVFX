@@ -50,6 +50,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBrowser, openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
+import { warmSelection } from './lib/effects.mjs';
 import { parseArgs } from './render.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -74,32 +75,22 @@ const median = (list) => {
 };
 const ms = (n) => Number(n.toFixed(1));
 
-const script = await bundle('tools/stage/warm-stage.ts', { globalName: 'WarmStage' });
+const selection = warmSelection(args);
+const script = await bundle('tools/stage/warm-stage.ts', { globalName: 'WarmStage', only: selection.only });
 let view = null;
 const problems = [];
-/** A new page with the stage in it. What the old one reported is kept. */
-const reopen = async () => {
-  if (view) {
-    problems.push(...view.problems);
-    await view.close();
-  }
-  view = await openPage({ software });
-  await view.page.addScriptTag({ content: script });
+const close = async () => {
+  if (!view) return;
+  const previous = view;
+  view = null;
+  problems.push(...previous.problems);
+  await previous.close();
 };
-await reopen();
-const all = await view.page.evaluate(() => WarmStage.ids());
-const sample = args.sample === undefined ? 0 : Math.max(1, Math.floor(Number(args.sample)));
-if (args.sample !== undefined && !Number.isFinite(sample)) throw new Error('--sample needs a number');
-const ids = args.only ? String(args.only).split(',')
-  : sample > 0 && sample < all.length ? Array.from({ length: sample }, (_, i) => all[Math.floor((i * all.length) / sample)])
-    : all;
-const unknown = ids.filter((id) => !all.includes(id));
-if (unknown.length > 0) {
-  console.log(`Unknown effect(s): ${unknown.join(', ')}`);
-  await view.close();
-  process.exit(2);
-}
-const whole = args.library === true || (!args.only && args['no-library'] !== true);
+/** Replacing a lost context must release the old browser before starting another. */
+const reopen = async () => {
+  await close();
+  view = await openPage({ software, script });
+};
 
 let salted = 0;
 const newSalt = () => {
@@ -160,181 +151,200 @@ const blank = (m, what, finds = false) => {
 };
 const report = { software, parallel: null, rounds, themes, timing: [], summary: {}, acceptance: [], cases: [] };
 
-// ---------------------------------------------------------------- timing: the first play, before and after
+async function check() {
+  await reopen();
+  const all = await view.page.evaluate(() => WarmStage.ids());
+  const ids = selection.ids ?? all;
+  const total = selection.total ?? all.length;
+  const available = new Set(all);
+  const unknown = ids.filter((id) => !available.has(id));
+  if (unknown.length > 0) {
+    console.log(`Unknown effect(s): ${unknown.join(', ')}`);
+    return 2;
+  }
+  if (ids.length === 0) throw new Error('No effects to warm up.');
 
-if (!acceptOnly) {
-  const rows = [];
-  for (const theme of themes) {
-    for (const renderer of renderers) {
-      for (const id of ids) {
-        const before = [];
-        const after = [];
-        for (let r = 0; r < rounds && !lostIds.has(id); r += 1) {
-          const b = await measure(id, renderer, { theme, warm: false });
-          const a = b && await measure(id, renderer, { theme, warm: true, idle });
-          if (b && a) {
-            before.push(b);
-            after.push(a);
+  // ---------------------------------------------------------------- timing: the first play, before and after
+
+  if (!acceptOnly) {
+    const rows = [];
+    for (const theme of themes) {
+      for (const renderer of renderers) {
+        for (const id of ids) {
+          const before = [];
+          const after = [];
+          for (let r = 0; r < rounds && !lostIds.has(id); r += 1) {
+            const b = await measure(id, renderer, { theme, warm: false });
+            const a = b && await measure(id, renderer, { theme, warm: true, idle });
+            if (b && a) {
+              before.push(b);
+              after.push(a);
+            }
           }
+          if (lostIds.has(id) || before.length === 0) continue;
+          report.parallel = before[0].parallel;
+          const b = stallOver(before, (m) => m.first);
+          const a = stallOver(after, (m) => m.first);
+          const row = {
+            theme, renderer, effect: id,
+            programs: before[0].programsFirst,
+            'before: stall ms': ms(b.worst),
+            'after: stall ms': ms(a.worst),
+            'control ms': ms(stallOver([...before, ...after], (m) => m.control).worst),
+            'before: all frames ms': ms(b.sum),
+            'after: all frames ms': ms(a.sum),
+            'later worst frame ms': ms(median(before.map((m) => Math.max(...m.later)))),
+            'built after warm-up': Math.max(...after.map((m) => m.programsFirst + m.programsLater)),
+            'warm-up ms': ms(median(after.map((m) => m.warmMs))),
+            'longest block ms': ms(median(after.map((m) => m.warmBlockMs))),
+            'warmed programs': after[0].programsBefore,
+          };
+          rows.push(row);
+          if (before.some((m) => m.programsFirst === 0)) failures.push(`${renderer} ${id} (${theme}): a first play without warm-up built no program, so the count of programs proves nothing`);
+          for (const m of after) blank(m, `${renderer} ${id} (${theme})`);
+          if (idle && row['built after warm-up'] > 0) failures.push(`${renderer} ${id} (${theme}): ${row['built after warm-up']} program(s) built during a play after the warm-up`);
         }
-        if (lostIds.has(id) || before.length === 0) continue;
-        report.parallel = before[0].parallel;
-        const b = stallOver(before, (m) => m.first);
-        const a = stallOver(after, (m) => m.first);
-        const row = {
-          theme, renderer, effect: id,
-          programs: before[0].programsFirst,
-          'before: stall ms': ms(b.worst),
-          'after: stall ms': ms(a.worst),
-          'control ms': ms(stallOver([...before, ...after], (m) => m.control).worst),
-          'before: all frames ms': ms(b.sum),
-          'after: all frames ms': ms(a.sum),
-          'later worst frame ms': ms(median(before.map((m) => Math.max(...m.later)))),
-          'built after warm-up': Math.max(...after.map((m) => m.programsFirst + m.programsLater)),
-          'warm-up ms': ms(median(after.map((m) => m.warmMs))),
-          'longest block ms': ms(median(after.map((m) => m.warmBlockMs))),
-          'warmed programs': after[0].programsBefore,
-        };
-        rows.push(row);
-        if (before.some((m) => m.programsFirst === 0)) failures.push(`${renderer} ${id} (${theme}): a first play without warm-up built no program, so the count of programs proves nothing`);
-        for (const m of after) blank(m, `${renderer} ${id} (${theme})`);
-        if (idle && row['built after warm-up'] > 0) failures.push(`${renderer} ${id} (${theme}): ${row['built after warm-up']} program(s) built during a play after the warm-up`);
       }
     }
-  }
-  report.timing = rows;
-  console.table(rows);
-  console.log('stall: what a frame of the first play took more than the same frame of a later play (median over the rounds), for the worst frame. all frames: every frame\'s stall over 1 ms, added up. control: a later play measured the same way.');
-  for (const renderer of renderers) {
-    const mine = rows.filter((r) => r.renderer === renderer);
-    const s = {
-      effects: mine.length,
-      beforeMedian: ms(median(mine.map((r) => r['before: stall ms']))), beforeWorst: ms(Math.max(...mine.map((r) => r['before: stall ms']))),
-      afterMedian: ms(median(mine.map((r) => r['after: stall ms']))), afterWorst: ms(Math.max(...mine.map((r) => r['after: stall ms']))),
-      controlMedian: ms(median(mine.map((r) => r['control ms']))), controlWorst: ms(Math.max(...mine.map((r) => r['control ms']))),
-      warmMedian: ms(median(mine.map((r) => r['warm-up ms']))), blockMedian: ms(median(mine.map((r) => r['longest block ms']))),
-      blockWorst: ms(Math.max(...mine.map((r) => r['longest block ms']))),
-    };
-    report.summary[renderer] = s;
-    console.log(`${renderer}: stall of the first play over ${s.effects} rows, median (worst): before ${s.beforeMedian} ms (${s.beforeWorst} ms), after ${s.afterMedian} ms (${s.afterWorst} ms), control ${s.controlMedian} ms (${s.controlWorst} ms). `
-      + `Warm-up: ${s.warmMedian} ms from mount to built, the page's thread held for at most ${s.blockMedian} ms at a time (worst ${s.blockWorst} ms).`);
-  }
-}
-
-// ---------------------------------------------------------------- acceptance: no program is built in a play after the warm-up
-
-{
-  // The control: without a warm-up a first play must build programs, or the counter below counts nothing.
-  for (const renderer of renderers) {
-    const first = ids.find((id) => !lostIds.has(id)) ?? ids[0];
-    const cold = await measure(first, renderer, { theme: themes[0], warm: false, later: 0, quick: true });
-    if (!cold) continue;
-    report.parallel = cold.parallel;
-    if (cold.programsFirst === 0) failures.push(`${renderer}: ${first} built no program in a first play without warm-up, so the count of programs proves nothing`);
-  }
-  let plays = 0;
-  let built = 0;
-  // After a full timing run every effect has already been played after a warm-up, in the themes timed.
-  const todo = acceptOnly || !idle ? themes : [];
-  for (const theme of todo) {
+    report.timing = rows;
+    console.table(rows);
+    console.log('stall: what a frame of the first play took more than the same frame of a later play (median over the rounds), for the worst frame. all frames: every frame\'s stall over 1 ms, added up. control: a later play measured the same way.');
     for (const renderer of renderers) {
-      for (const id of ids) {
-        if (lostIds.has(id)) continue;
-        const m = await measure(id, renderer, { theme, warm: true, later: 0, quick: true });
-        if (!m) continue;
-        const n = m.programsFirst + m.programsLater;
-        plays += 1;
-        built += n;
-        report.acceptance.push({ theme, renderer, effect: id, warmed: m.programsBefore, built: n });
-        blank(m, `${renderer} ${id} (${theme})`);
-        if (m.programsBefore === 0) failures.push(`${renderer} ${id} (${theme}): the warm-up built nothing`);
-        if (n > 0) failures.push(`${renderer} ${id} (${theme}): ${n} program(s) built during a play after the warm-up`);
+      const mine = rows.filter((r) => r.renderer === renderer);
+      const s = {
+        effects: mine.length,
+        beforeMedian: ms(median(mine.map((r) => r['before: stall ms']))), beforeWorst: ms(Math.max(...mine.map((r) => r['before: stall ms']))),
+        afterMedian: ms(median(mine.map((r) => r['after: stall ms']))), afterWorst: ms(Math.max(...mine.map((r) => r['after: stall ms']))),
+        controlMedian: ms(median(mine.map((r) => r['control ms']))), controlWorst: ms(Math.max(...mine.map((r) => r['control ms']))),
+        warmMedian: ms(median(mine.map((r) => r['warm-up ms']))), blockMedian: ms(median(mine.map((r) => r['longest block ms']))),
+        blockWorst: ms(Math.max(...mine.map((r) => r['longest block ms']))),
+      };
+      report.summary[renderer] = s;
+      console.log(`${renderer}: stall of the first play over ${s.effects} rows, median (worst): before ${s.beforeMedian} ms (${s.beforeWorst} ms), after ${s.afterMedian} ms (${s.afterWorst} ms), control ${s.controlMedian} ms (${s.controlWorst} ms). `
+        + `Warm-up: ${s.warmMedian} ms from mount to built, the page's thread held for at most ${s.blockMedian} ms at a time (worst ${s.blockWorst} ms).`);
+    }
+  }
+
+  // ---------------------------------------------------------------- acceptance: no program is built in a play after the warm-up
+
+  {
+    // The control: without a warm-up a first play must build programs, or the counter below counts nothing.
+    for (const renderer of renderers) {
+      const first = ids.find((id) => !lostIds.has(id)) ?? ids[0];
+      const cold = await measure(first, renderer, { theme: themes[0], warm: false, later: 0, quick: true });
+      if (!cold) continue;
+      report.parallel = cold.parallel;
+      if (cold.programsFirst === 0) failures.push(`${renderer}: ${first} built no program in a first play without warm-up, so the count of programs proves nothing`);
+    }
+    let plays = 0;
+    let built = 0;
+    // After a full timing run every effect has already been played after a warm-up, in the themes timed.
+    const todo = acceptOnly || !idle ? themes : [];
+    for (const theme of todo) {
+      for (const renderer of renderers) {
+        for (const id of ids) {
+          if (lostIds.has(id)) continue;
+          const m = await measure(id, renderer, { theme, warm: true, later: 0, quick: true });
+          if (!m) continue;
+          const n = m.programsFirst + m.programsLater;
+          plays += 1;
+          built += n;
+          report.acceptance.push({ theme, renderer, effect: id, warmed: m.programsBefore, built: n });
+          blank(m, `${renderer} ${id} (${theme})`);
+          if (m.programsBefore === 0) failures.push(`${renderer} ${id} (${theme}): the warm-up built nothing`);
+          if (n > 0) failures.push(`${renderer} ${id} (${theme}): ${n} program(s) built during a play after the warm-up`);
+        }
       }
     }
-  }
-  if (!acceptOnly && idle) {
-    plays = report.timing.length * rounds;
-    built = report.timing.reduce((a, r) => a + r['built after warm-up'], 0);
+    if (!acceptOnly && idle) {
+      plays = report.timing.length * rounds;
+      built = report.timing.reduce((a, r) => a + r['built after warm-up'], 0);
+    }
+
+    // What a game can set up differently. Two effects are enough: one with a scene warp and one with text.
+    const some = args.only ? ids : ids.filter((id) => id === 'explosion.blast' || id === 'pickup.coin');
+    const cases = [
+      { name: 'a blend asked for by name, played in multiply', renderer: 'gl2', options: { blends: ['multiply', 'screen'], blend: 'multiply' } },
+      { name: 'a blend asked for by name, played in screen', renderer: 'gl2', options: { blends: ['multiply', 'screen'], blend: 'screen' } },
+      { name: 'a blend asked for by name, played in multiply', renderer: 'three', options: { blends: ['multiply', 'screen'], blend: 'multiply' } },
+      { name: 'a blend asked for by name, played in screen', renderer: 'three', options: { blends: ['multiply', 'screen'], blend: 'screen' } },
+      { name: 'not handed the WebGLRenderer', renderer: 'three', options: { given: false }, finds: true },
+      { name: 'drawn into a render target the host was told of', renderer: 'three', options: { target: 'said' } },
+      { name: 'drawn into a render target the host had to find', renderer: 'three', options: { target: 'found' }, finds: true },
+      { name: 'effects light the scene', renderer: 'three', options: { lights: true } },
+      { name: 'effects light the scene, not handed the WebGLRenderer', renderer: 'three', options: { lights: true, given: false }, finds: true },
+    ].filter((c) => renderers.includes(c.renderer));
+    const caseRows = [];
+    for (const c of cases) {
+      let n = 0;
+      let warmed = 0;
+      let late = 0;
+      for (const id of some) {
+        if (lostIds.has(id)) continue;
+        const m = await measure(id, c.renderer, { theme: themes[0], warm: true, later: 0, quick: true, ...c.options });
+        if (!m) continue;
+        n += m.programsFirst + m.programsLater;
+        warmed = m.programsBefore;
+        late = Math.max(late, m.programsBefore - m.programsWarmed);
+        blank(m, `${c.renderer}, ${c.name}`, c.finds === true);
+      }
+      caseRows.push({
+        renderer: c.renderer, case: c.name, effects: some.length, 'programs before a play': warmed,
+        'of those built in idle frames': c.finds ? `${late} (as it must)` : late, 'built in the plays': n, ok: n === 0 && (c.finds === true || late === 0),
+      });
+      if (n > 0) failures.push(`${c.renderer}, ${c.name}: ${n} program(s) built during a play after the warm-up`);
+    }
+    report.cases = caseRows;
+    if (caseRows.length > 0) console.table(caseRows);
+    console.log(`KHR_parallel_shader_compile: ${report.parallel ? 'present' : 'absent'}. Rendering: ${software ? 'software (SwiftShader)' : 'GPU'}.`);
+    console.log(`Acceptance: ${plays} first plays after a warm-up (${ids.length} effects${ids.length < total ? ` of ${total}` : ''}, ${renderers.join(' and ')}, themes ${themes.join(', ')}) built ${built} program(s).`);
+    if (lostIds.size > 0) console.log(`Lost the WebGL context: ${[...lostIds].join(', ')}.`);
   }
 
-  // What a game can set up differently. Two effects are enough: one with a scene warp and one with text.
-  const some = args.only ? ids : ids.filter((id) => id === 'explosion.blast' || id === 'pickup.coin');
-  const cases = [
-    { name: 'a blend asked for by name, played in multiply', renderer: 'gl2', options: { blends: ['multiply', 'screen'], blend: 'multiply' } },
-    { name: 'a blend asked for by name, played in screen', renderer: 'gl2', options: { blends: ['multiply', 'screen'], blend: 'screen' } },
-    { name: 'a blend asked for by name, played in multiply', renderer: 'three', options: { blends: ['multiply', 'screen'], blend: 'multiply' } },
-    { name: 'a blend asked for by name, played in screen', renderer: 'three', options: { blends: ['multiply', 'screen'], blend: 'screen' } },
-    { name: 'not handed the WebGLRenderer', renderer: 'three', options: { given: false }, finds: true },
-    { name: 'drawn into a render target the host was told of', renderer: 'three', options: { target: 'said' } },
-    { name: 'drawn into a render target the host had to find', renderer: 'three', options: { target: 'found' }, finds: true },
-    { name: 'effects light the scene', renderer: 'three', options: { lights: true } },
-    { name: 'effects light the scene, not handed the WebGLRenderer', renderer: 'three', options: { lights: true, given: false }, finds: true },
-  ].filter((c) => renderers.includes(c.renderer));
-  const caseRows = [];
-  for (const c of cases) {
-    let n = 0;
-    let warmed = 0;
-    let late = 0;
-    for (const id of some) {
-      if (lostIds.has(id)) continue;
-      const m = await measure(id, c.renderer, { theme: themes[0], warm: true, later: 0, quick: true, ...c.options });
-      if (!m) continue;
-      n += m.programsFirst + m.programsLater;
-      warmed = m.programsBefore;
-      late = Math.max(late, m.programsBefore - m.programsWarmed);
-      blank(m, `${c.renderer}, ${c.name}`, c.finds === true);
+  // ---------------------------------------------------------------- the whole library on one host
+
+  if (selection.whole) {
+    const rows = [];
+    for (const renderer of renderers) {
+      const run = async (without) => {
+        const m = await inPage(([r, o]) => WarmStage.library(r, o), [renderer, { theme: themes[0], salt: newSalt(), without }]);
+        if (m.lost) await reopen();
+        return m;
+      };
+      let m = await run([]);
+      if (m.lost) {
+        failures.push(`${renderer}: a host with all ${m.effects} effects lost the WebGL context in its warm-up, after ${m.asked} programs were asked for. ${lostIds.size > 0 ? `These effects lose it alone: ${[...lostIds].join(', ')}.` : 'Run without --sample to find the effect whose shader does it.'}`);
+        // What the rest of the library costs, without the effects known to be at fault.
+        if (lostIds.size > 0) m = await run([...lostIds]);
+        if (m.lost && lostIds.size > 0) failures.push(`${renderer}: and without ${[...lostIds].join(', ')} it is lost as well: another effect does the same`);
+      }
+      if (m.failed.length > 0) failures.push(`${renderer}: with every effect installed, ${m.failed.length} program(s) failed to build: ${m.failed.slice(0, 8).join(', ')}`);
+      if (!m.lost && m.built < m.asked - m.failed.length && renderer === 'gl2') failures.push(`${renderer}: with every effect installed the warm-up built ${m.built} of ${m.asked} programs`);
+      rows.push({ renderer, effects: m.effects, 'programs asked': m.asked, built: m.built, failed: m.failed.length, 'warm-up ms': ms(m.warmMs), 'longest block ms': ms(m.blockMs), 'idle frames': m.idleFrames, 'context lost': m.lost });
     }
-    caseRows.push({
-      renderer: c.renderer, case: c.name, effects: some.length, 'programs before a play': warmed,
-      'of those built in idle frames': c.finds ? `${late} (as it must)` : late, 'built in the plays': n, ok: n === 0 && (c.finds === true || late === 0),
-    });
-    if (n > 0) failures.push(`${c.renderer}, ${c.name}: ${n} program(s) built during a play after the warm-up`);
+    report.library = rows;
+    console.table(rows);
+    console.log('The whole library on one host: what a page pays that installs every effect. The warm-up runs beside the game; "longest block" is the longest the page\'s thread was held in one piece.');
   }
-  report.cases = caseRows;
-  if (caseRows.length > 0) console.table(caseRows);
-  console.log(`KHR_parallel_shader_compile: ${report.parallel ? 'present' : 'absent'}. Rendering: ${software ? 'software (SwiftShader)' : 'GPU'}.`);
-  console.log(`Acceptance: ${plays} first plays after a warm-up (${ids.length} effects${ids.length < all.length ? ` of ${all.length}` : ''}, ${renderers.join(' and ')}, themes ${themes.join(', ')}) built ${built} program(s).`);
-  if (lostIds.size > 0) console.log(`Lost the WebGL context: ${[...lostIds].join(', ')}.`);
+
+  await close();
+  // A lost context also makes the page say that shaders did not compile: that is the same failure, already named.
+  const said = lostIds.size > 0 || (report.library ?? []).some((row) => row['context lost'])
+    ? problems.filter((line) => !/failed to (compile|link)|context was lost|CONTEXT_LOST|THREE\.WebGLProgram|Program Info Log|Material (Name|Type)/.test(line)) : problems;
+  if (said.length > 0) failures.push(`the page reported: ${said.slice(0, 5).join(' | ')}`);
+
+  report.failures = failures;
+  const out = join(root, '.preview', 'warm');
+  mkdirSync(out, { recursive: true });
+  const file = join(out, software ? 'report-software.json' : 'report.json');
+  writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
+  for (const f of failures) console.log(`FAILED: ${f}`);
+  console.log(`Report: .preview/warm/${software ? 'report-software.json' : 'report.json'}. ${failures.length === 0 ? 'All checks passed.' : `${failures.length} check(s) failed.`}`);
+  return failures.length === 0 ? 0 : 1;
 }
 
-// ---------------------------------------------------------------- the whole library on one host
-
-if (whole) {
-  const rows = [];
-  for (const renderer of renderers) {
-    const run = async (without) => {
-      const m = await inPage(([r, o]) => WarmStage.library(r, o), [renderer, { theme: themes[0], salt: newSalt(), without }]);
-      if (m.lost) await reopen();
-      return m;
-    };
-    let m = await run([]);
-    if (m.lost) {
-      failures.push(`${renderer}: a host with all ${m.effects} effects lost the WebGL context in its warm-up, after ${m.asked} programs were asked for. ${lostIds.size > 0 ? `These effects lose it alone: ${[...lostIds].join(', ')}.` : 'Run without --sample to find the effect whose shader does it.'}`);
-      // What the rest of the library costs, without the effects known to be at fault.
-      if (lostIds.size > 0) m = await run([...lostIds]);
-      if (m.lost && lostIds.size > 0) failures.push(`${renderer}: and without ${[...lostIds].join(', ')} it is lost as well: another effect does the same`);
-    }
-    if (m.failed.length > 0) failures.push(`${renderer}: with every effect installed, ${m.failed.length} program(s) failed to build: ${m.failed.slice(0, 8).join(', ')}`);
-    if (!m.lost && m.built < m.asked - m.failed.length && renderer === 'gl2') failures.push(`${renderer}: with every effect installed the warm-up built ${m.built} of ${m.asked} programs`);
-    rows.push({ renderer, effects: m.effects, 'programs asked': m.asked, built: m.built, failed: m.failed.length, 'warm-up ms': ms(m.warmMs), 'longest block ms': ms(m.blockMs), 'idle frames': m.idleFrames, 'context lost': m.lost });
-  }
-  report.library = rows;
-  console.table(rows);
-  console.log('The whole library on one host: what a page pays that installs every effect. The warm-up runs beside the game; "longest block" is the longest the page\'s thread was held in one piece.');
+try {
+  process.exitCode = await check();
+} finally {
+  await close();
 }
-
-problems.push(...view.problems);
-await view.close();
-// A lost context also makes the page say that shaders did not compile: that is the same failure, already named.
-const said = lostIds.size > 0 || (report.library ?? []).some((row) => row['context lost'])
-  ? problems.filter((line) => !/failed to (compile|link)|context was lost|CONTEXT_LOST|THREE\.WebGLProgram|Program Info Log|Material (Name|Type)/.test(line)) : problems;
-if (said.length > 0) failures.push(`the page reported: ${said.slice(0, 5).join(' | ')}`);
-
-report.failures = failures;
-const out = join(root, '.preview', 'warm');
-mkdirSync(out, { recursive: true });
-const file = join(out, software ? 'report-software.json' : 'report.json');
-writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
-for (const f of failures) console.log(`FAILED: ${f}`);
-console.log(`Report: .preview/warm/${software ? 'report-software.json' : 'report.json'}. ${failures.length === 0 ? 'All checks passed.' : `${failures.length} check(s) failed.`}`);
-process.exit(failures.length === 0 ? 0 : 1);

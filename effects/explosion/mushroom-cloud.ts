@@ -31,19 +31,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Large puffs already read in flat themes; keep part of chunk so toon/pixel billows stay well-proportioned.
   const P = S / Math.sqrt(chunk);
 
-  // Quad covering the ground (with pad below y = 0) up past the highest risen mushroom cap.
-  const pad = 0.35 * S;
-  const topReach = H + capW * 0.72 + 0.55 * S;
-  const quadH = (topReach + pad) * 0.5;
-  const quadW = Math.max(capW * 1.28, stemW * 2.2) + 0.45 * S;
-  const cloudPos: readonly [number, number] = [0, quadH - pad];
+  // Use the foot and the moving crown as the two resize origins. Each shader works
+  // in its own original units so scaling a part also scales its internal detail.
+  const stemHalfW = 2.25 * stemW + 0.42 * S;
+  const stemHalfH = 1.23 * H + 0.34 * S;
+  const capHalfW = 1.46 * capW;
+  const capHalfH = 1.08 * capW;
 
   // ---- 1. Ignition wash (0..0.24 s): one brief whole-screen bright pulse + ground flash burst.
-  // Painted in `core` (not `light`) so a recoloured blast tints its own flash wash; skipped in reduced motion and on light backdrops.
+  // A tinted wash carries the main hue. Keep the white-hot highlights local to the fireball.
   if (!calm && fx.look.backdrop !== 'light') {
     fx.post(screenTint, {
-      name: 'flash', dur: 0.24, flash: true, color: 'core',
-      alpha: keys([0, 0.42], [0.22, 0.26], [1, 0]),
+      name: 'flash', dur: 0.24, flash: true, color: fx.recoloured('flash') ? 'primary' : 'core',
+      alpha: keys([0, 0.24], [0.22, 0.15], [1, 0]),
     });
   }
   if (!calm && soft) {
@@ -96,7 +96,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 3. Dust skirt circling the base (0.12..3.1 s): wide ring of dust & smoke hugging the ground.
-  if (fx.p.skirt > 0.02) {
+  if (fx.p.skirt > 0) {
     const sk = fx.p.skirt;
     const skirtR = Math.min(waveR * 0.68, (1.65 + 0.65 * sk) * S);
     if (soft) {
@@ -107,61 +107,24 @@ function make(fx: Fx<Params>, calm: boolean): void {
         p: { radius: ramp(0.28, 0.88, ease.outCubic), width: ramp(0.24, 0.12, ease.out), bloom: 0.55 },
       });
     }
-    fx.sprites({
-      name: 'skirt', at: 0.12, sprite: 'puff', count: Math.max(8, Math.round(20 * sk)) * n, emit: 0.4,
-      life: [1.35, 2.45], from: { shape: 'ring', r: 1.05 * S, at: [0, 0.14 * S] },
-      speed: [1.15 * S * Math.sqrt(sk), 2.4 * S * Math.sqrt(sk)], drag: 1.35, gravity: -0.22 * S,
-      size: [0.46 * P * (0.7 + 0.3 * sk), 0.78 * P * (0.7 + 0.3 * sk)],
-      sizeOver: keys([0, 0.35], [0.2, 1.05], [0.75, 1.25], [1, 0]),
-      rot: [0, TAU], spin: calm ? 0 : [-0.7, 0.7],
-      color: ['primary', 'secondary', 'secondary'],
-      alpha: soft ? 0.62 : 0.9, alphaOver: fade(0.1, 0.35), glow: 0.2, each: (p: Particle) => {
-        cooling(p);
-        // Flatten radial ring vertically so the dust hugs the ground as a wide circular skirt.
-        p.y = Math.max(0.02 * S, p.y * 0.34);
-      },
-    });
+    // Low outward fans form a skirt at the foot of the column. A breeze
+    // or a lifting force can carry the dust away from that initial plane.
+    for (const side of [-1, 1]) {
+      fx.sprites({
+        name: 'skirt', at: 0.12, sprite: 'puff', count: Math.max(4, Math.round(10 * sk)) * n, emit: 0.4,
+        life: [1.35, 2.45], from: { shape: 'box', w: 0.92 * S, h: 0.18 * S, at: [side * 0.65 * S, 0.12 * S] },
+        dir: side < 0 ? Math.PI - 0.08 : 0.08, spread: 0.18,
+        speed: [0.85 * S * Math.sqrt(sk), 2.4 * S * Math.sqrt(sk)], drag: 1.35, gravity: -0.09 * S,
+        size: [0.46 * P * (0.7 + 0.3 * sk), 0.78 * P * (0.7 + 0.3 * sk)],
+        sizeOver: keys([0, 0.35], [0.2, 1.05], [0.75, 1.25], [1, 0]),
+        rot: [0, TAU], spin: calm ? 0 : [-0.7, 0.7],
+        color: ['primary', 'secondary', 'secondary'],
+        alpha: soft ? 0.62 : 0.9, alphaOver: fade(0.1, 0.35), glow: 0.2, each: cooling,
+      });
+    }
   }
 
-  // ---- 4. Rising narrowing stem (0.2..3.3 s): fire column lifts the cap and narrows through its waist, then thins out.
-  const stemDur = 3.25;
-  const st = (sec: number): number => sec / stemDur;
-  const stemTop = (u: number): number => {
-    const t = u * stemDur + 0.18;
-    // Tracks right under the rising cap centre from 0.2 s to 3.4 s.
-    const climb = ease.outCubic(Math.min(1, t / 2.2));
-    const drift = Math.max(0, (t - 2.2) / 1.8) * 0.22;
-    return H * (0.14 + 0.78 * climb + drift) * 0.92;
-  };
-  fx.shape(mushroomStem, {
-    name: 'stem', at: 0.18, dur: stemDur, pos: cloudPos, size: [quadW, quadH],
-    color: 'primary', color2: 'secondary', color3: 'core', glow: 0.35,
-    p: {
-      top: stemTop,
-      width: stemW,
-      narrow: keys([0, 0.05], [st(0.6), 0.75], [st(1.6), 1], [1, 1]),
-      pad,
-      roll: calm ? ramp(0, 0.9) : ramp(0, 3.2),
-      cool: keys([0, 0.08], [st(1.1), 0.45], [st(2.2), 0.78], [1, 0.92]),
-      thin: keys([0, 0], [st(1.9), 0], [st(2.65), 0.48], [st(3.15), 1], [1, 1]),
-    },
-    alpha: keys([0, 0], [st(0.14), 1], [st(3.05), 1], [1, 0]),
-  });
-
-  // Rising stem billows (using real negative gravity so Styling.gravity & wind act on the rising column).
-  const billowCount = fx.p.billows;
-  fx.sprites({
-    name: 'stem', at: 0.22, sprite: 'puff', count: Math.max(4, Math.round(billowCount * 0.65)) * n, emit: 1.45,
-    life: [1.1, 1.85], from: { shape: 'box', w: stemW * 1.15, h: 0.45 * S, at: [0, 0.35 * S] },
-    dir: Math.PI / 2, spread: 0.3, speed: [0.6 * S, 1.35 * S], gravity: -1.75 * (H / 4.2), drag: 0.85,
-    size: [0.3 * P, 0.52 * P], sizeOver: keys([0, 0.3], [0.2, 0.95], [0.72, 1.1], [1, 0]),
-    rot: [0, TAU], spin: calm ? 0 : [-0.9, 0.9], wobble: { amp: 0.08 * S, freq: 1.3 },
-    color: ['core', 'primary', 'secondary', 'secondary'], alpha: soft ? 0.78 : 0.9,
-    alphaOver: fade(0.1, 0.32), glow: 0.5, each: cooling,
-  });
-
-  // ---- 5. Fire dome -> rolling mushroom cap (0..3.92 s): swells on ground, rises over 2 s, rolls over into cap,
-  // underside lit hot, top cooling to smoke, keeps rising and thinning until 4 s.
+  // Shared centre and radii keep the rising stem inside even the narrowest crown.
   const capDur = 3.92;
   const ct = (sec: number): number => sec / capDur;
 
@@ -186,6 +149,40 @@ function make(fx: Fx<Params>, calm: boolean): void {
     return capW * (0.66 - 0.04 * settle + 0.05 * Math.max(0, (t - 2.0) / 1.92));
   };
 
+  // ---- 4. Rising narrowing stem (0.2..3.3 s): fire column lifts the cap and narrows through its waist, then thins out.
+  const stemDur = 3.25;
+  const st = (sec: number): number => sec / stemDur;
+  const domeTime = (u: number): number => ct(u * stemDur + 0.18);
+  fx.shape(mushroomStem, {
+    name: 'stem', at: 0.18, dur: stemDur, pos: [0, 0], size: [stemHalfW, stemHalfH],
+    color: 'primary', color2: 'secondary', color3: 'core', glow: 0.35,
+    p: {
+      top: (u) => capCy(domeTime(u)),
+      shoulder: (u) => 0.48 * capRx(domeTime(u)),
+      width: stemW,
+      narrow: keys([0, 0.05], [st(0.6), 0.75], [st(1.6), 1], [1, 1]),
+      halfW: stemHalfW, halfH: stemHalfH,
+      roll: calm ? ramp(0, 0.9) : ramp(0, 3.2),
+      cool: keys([0, 0.08], [st(1.1), 0.45], [st(2.2), 0.78], [1, 0.92]),
+      thin: keys([0, 0], [st(1.9), 0], [st(2.65), 0.48], [st(3.15), 1], [1, 1]),
+    },
+    alpha: keys([0, 0], [st(0.14), 1], [st(3.05), 1], [1, 0]),
+  });
+
+  // Rising stem billows (using real negative gravity so Styling.gravity & wind act on the rising column).
+  const billowCount = fx.p.billows;
+  fx.sprites({
+    name: 'stem', at: 0.22, sprite: 'puff', count: Math.max(4, Math.round(billowCount * 0.65)) * n, emit: 1.45,
+    life: [1.1, 1.85], from: { shape: 'box', w: stemW * 1.15, h: 0.45 * S, at: [0, 0.35 * S] },
+    dir: Math.PI / 2, spread: 0.3, speed: [0.6 * S, 1.35 * S], gravity: -1.75 * (H / 4.2), drag: 0.85,
+    size: [0.3 * P, 0.52 * P], sizeOver: keys([0, 0.3], [0.2, 0.95], [0.72, 1.1], [1, 0]),
+    rot: [0, TAU], spin: calm ? 0 : [-0.9, 0.9], wobble: { amp: 0.08 * S, freq: 1.3 },
+    color: ['core', 'primary', 'secondary', 'secondary'], alpha: soft ? 0.78 : 0.9,
+    alphaOver: fade(0.1, 0.32), glow: 0.5, each: cooling,
+  });
+
+  // ---- 5. Fire dome -> rolling mushroom cap (0..3.92 s): swells on ground, rises over 2 s, rolls over into cap,
+  // underside lit hot, top cooling to smoke, keeps rising and thinning until 4 s.
   // Soft warm under-cap glow on soft-light themes, rising with the cap and fading as the fire cools.
   if (soft) {
     fx.shape(glow, {
@@ -196,13 +193,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   fx.shape(mushroomCap, {
-    name: 'cap', dur: capDur, pos: cloudPos, size: [quadW, quadH],
-    color: 'primary', color2: 'secondary', color3: 'core', glow: 0.42,
+    name: 'cap', dur: capDur, pos: (u) => [0, capCy(u)], size: [capHalfW, capHalfH],
+    color: 'primary', color2: 'secondary', color3: fx.recoloured('cap') ? 'accent' : 'core', glow: 0.3,
     p: {
       cy: capCy,
       rx: capRx,
       ry: capRy,
-      pad,
+      halfW: capHalfW, halfH: capHalfH,
       curl: keys([0, 0], [ct(0.32), 0.05], [ct(1.15), 0.78], [ct(2.0), 1], [1, 1]),
       roll: calm ? ramp(0, 0.95) : ramp(0, 3.6),
       cool: keys([0, 0], [ct(0.35), 0.14], [ct(1.3), 0.65], [ct(2.4), 0.92], [1, 1]),
@@ -212,31 +209,29 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // Billowing fire-to-smoke puffs rolling out around the mushroom cap's shoulders and thinning cleanly before 4 s.
-  fx.sprites({
-    name: 'cap', at: 0.35, sprite: 'puff', count: Math.max(5, Math.round(billowCount)) * n, emit: 1.5,
-    life: [1.2, 1.95], from: { shape: 'box', w: capW * 1.05, h: 0.4 * S, at: [0, 0] },
-    dir: Math.PI / 2, spread: 1.6, speed: [0.45 * S, 1.15 * S], gravity: -0.65 * (H / 4.2), drag: 1.35,
-    size: [0.36 * P, 0.62 * P], sizeOver: keys([0, 0.3], [0.22, 1.05], [0.75, 1.18], [1, 0]),
-    rot: [0, TAU], spin: calm ? 0 : [-0.8, 0.8],
-    color: ['core', 'primary', 'secondary', 'secondary'], alpha: soft ? 0.72 : 0.86,
-    alphaOver: fade(0.1, 0.34), glow: 0.45,
-    each: (p: Particle) => {
-      cooling(p);
-      // Place billows near the rising cap's rolling underside & shoulders without wiping out gravity/wind displacement.
-      const birthT = 0.35 + p.r[0] * 1.5;
-      const baseY = capCy(Math.min(1, birthT / capDur)) - 0.18 * capW * (0.4 + 0.6 * p.r[1]);
-      const side = (p.r[2] - 0.5) * 2;
-      p.x += side * capW * 0.45 * ease.outCubic(p.u);
-      p.y += baseY;
-    },
-  });
+  const batches = Math.min(8, Math.round(billowCount));
+  const step = 1.5 / batches;
+  for (let i = 0; i < batches; i += 1) {
+    const birth = 0.35 + (i + 0.5) * step;
+    const y = capCy(ct(birth)) - 0.15 * capW;
+    const count = Math.round((i + 1) * billowCount / batches) - Math.round(i * billowCount / batches);
+    fx.sprites({
+      name: 'cap', at: 0.35 + i * step, sprite: 'puff', count: count * n, emit: step,
+      life: [1.2, 1.95], from: { shape: 'box', w: capRx(ct(birth)) * 1.25, h: 0.4 * S, at: [0, y] },
+      dir: Math.PI / 2, spread: 2.2, speed: [0.45 * S, 1.6 * S], gravity: -0.65 * (H / 4.2), drag: 1.35,
+      size: [0.36 * P, 0.62 * P], sizeOver: keys([0, 0.3], [0.22, 1.05], [0.75, 1.18], [1, 0]),
+      rot: [0, TAU], spin: calm ? 0 : [-0.8, 0.8],
+      color: [fx.recoloured('cap') ? 'primary' : 'core', 'primary', 'secondary', 'secondary'], alpha: soft ? 0.64 : 0.86,
+      alphaOver: fade(0.1, 0.34), glow: 0.45, each: cooling,
+    });
+  }
 
   // ---- 6. Hot embers & ejecta sparks (real gravity: heavy initial ejecta fall, buoyant embers rise up the stem).
-  if (fx.p.embers >= 1) {
+  if (fx.p.embers > 0) {
     const emb = fx.p.embers;
     // Initial detonation sparks flung high and falling under gravity.
     fx.sprites({
-      name: 'embers', at: 0.02, sprite: 'spark', count: Math.max(4, Math.round(emb * 0.55)) * n, emit: 0.06,
+      name: 'embers', at: 0.02, sprite: 'spark', count: emb * 0.55 * n, emit: 0.06,
       life: [0.55, 1.25], from: { shape: 'arc', r: 0.65 * S, a0: 0.15, a1: Math.PI - 0.15, at: [0, 0.15 * S] },
       spread: 0.5, speed: calm ? [1.8 * S, 3.8 * S] : [4.2 * S, 8.8 * S], drag: 2.6, gravity: 7.5 * S,
       size: [0.055 * S, 0.095 * S], aspect: calm ? [1.8, 2.8] : [2.4, 4.2],
@@ -244,7 +239,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
     // Convective embers drawn up the narrowing stem and curling beneath the glowing cap.
     fx.sprites({
-      name: 'embers', at: 0.35, sprite: 'mote', count: Math.max(4, Math.round(emb * 0.8)) * n, emit: 1.65,
+      name: 'embers', at: 0.35, sprite: 'mote', count: emb * 0.8 * n, emit: 1.65,
       life: [1.0, 1.75], from: { shape: 'box', w: stemW * 1.4, h: 0.5 * S, at: [0, 0.4 * S] },
       dir: Math.PI / 2, spread: 0.75, speed: [0.9 * S, 2.2 * S], gravity: -1.85 * (H / 4.2), drag: 0.75,
       size: [0.055 * S, 0.1 * S], sizeOver: bump(0.25), alphaOver: fade(0.08, 0.35),
@@ -302,7 +297,7 @@ export default defineEffect({
     shockwave: { default: 4.2, min: 2.0, max: 5.4, about: 'Radius in units the ground shockwave ring tears out to at size 1.' },
     skirt: { default: 1, min: 0, max: 2, about: 'Density and spread of the dust skirt circling the base; 0 removes the skirt.' },
     billows: { default: 18, min: 4, max: 34, about: 'Rolling fire-to-smoke puffs churning around the cap and rising stem.' },
-    embers: { default: 22, min: 0, max: 44, about: 'Hot sparks flung from the blast and embers drawn upward around the stem.' },
+    embers: { default: 22, min: 0, max: 44, about: 'Hot sparks flung from the blast and embers drawn upward around the stem, 0 for none.' },
   },
   variants: {
     atomic: {

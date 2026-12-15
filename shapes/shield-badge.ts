@@ -14,6 +14,7 @@ export const shieldBadge = defineShape({
   about: 'A heraldic shield badge with a bright rim, optional emblem, sweeping diagonal shine and jagged centre split.',
   params: {
     scale: 0.84,
+    open: 0,
     rim: 0.11,
     emblem: 1,
     shinePos: -1.6,
@@ -44,7 +45,10 @@ float crackX(float y, float seed) {
 }
 
 vec4 shape(vec2 uv) {
-  vec2 p = uv / max(p_scale, 0.1);
+  // One spring at the start of the whole badge. Cracked halves skip the opening.
+  float t = p_open > 0.0 ? clamp(T / max(0.001, p_open), 0.0, 1.0) - 1.0 : 0.0;
+  float scale = p_scale * (1.0 + 0.8 * t * t * (2.70158 * t + 1.70158));
+  vec2 p = uv / max(scale, 0.1);
   float dFull = sdShield(p);
   float cx = crackX(p.y, p_crackSeed);
   float d = dFull;
@@ -60,7 +64,7 @@ vec4 shape(vec2 uv) {
     onSeam = 1.0 - smoothstep(0.0, 0.06, abs(dCut));
   }
 
-  float dUv = d * p_scale;
+  float dUv = d * scale;
   // Crisp metallic badge edge even in soft neon themes, framed by the soft outer halo.
   float body = fillw(dUv, 0.42);
   float edgeFade = 1.0 - smoothstep(0.84, 0.98, max(abs(uv.x), abs(uv.y)));

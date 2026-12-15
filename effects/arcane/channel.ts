@@ -17,7 +17,7 @@ type Params =
 const UP = Math.PI / 2;
 /** 2 s period: 30 drawings at 15 fps (toon) and 24 at 12 fps (pixel), and 3 beats = one pulse every 0.667 s. */
 const PERIOD = 2;
-/** Seconds the rings take to unfold at the start before handing off seamlessly to the standing loop. */
+/** Seconds the rings take to unfold at the start within their continuous loop. */
 const OPEN = 0.28;
 /** Seconds the spin-out and glyph break take after stop(). */
 const RELEASE = 0.65;
@@ -83,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'pulse',
-      size: (u) => R * (0.48 + (0.26 + 0.24 * pulseAmt) * beat(u)),
+      size: (u) => R * (0.48 + 0.5 * pulseAmt * beat(u)),
       color: 'primary',
       color2: 'core',
       glow: 1,
@@ -95,7 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Crisp focal halo ring between the hands so the 0.66 s pulse reads clearly in toon, pixel and on light backgrounds.
   fx.shape(ring, {
     name: 'pulse',
-    size: (u) => R * (0.24 + (0.06 + 0.14 * pulseAmt) * beat(u)),
+    size: (u) => R * (0.24 + 0.2 * pulseAmt * beat(u)),
     color: 'primary',
     color2: 'core',
     glow: soft ? 1 : 0.2,
@@ -129,6 +129,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const lineW = (soft ? 1.0 : 1.05 * chunk) * (0.85 + 0.15 * bandScale);
       const ringParams = {
         radius: RING_R,
+        opening: OPEN,
+        winding: ringSpin === 0 ? 0 : 0.2 * spec.dir,
         width: bandW,
         tilt: ringTilt,
         runes,
@@ -142,34 +144,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
       // Subtle periodic axis rocking so the armillary rings feel alive and suspended; exact match at u = 0 and u = 1.
       const rockAmp = calm ? 0 : 0.065 * spec.dir;
-      const introRot = (u: number): number => spec.roll + rockAmp * Math.sin((u - 1) * TAU * (OPEN / PERIOD));
       const standRot = (u: number): number => spec.roll + rockAmp * Math.sin(u * TAU);
 
-      // Seamless opening: unfolds from the hands and arrives at exact standing angle, angular velocity and size at OPEN.
-      const introTurn = (u: number): number =>
-        ringSpin * (u - 1) * (OPEN / PERIOD) - spec.dir * (calm ? 0 : 0.2) * (1 - u) ** 2;
-      const introSize = (u: number): number => quad * (0.22 + 0.78 * ease.outBack(u));
-
-      fx.shape(runeRing, {
-        name: 'rings',
-        loop: false,
-        dur: OPEN,
-        size: introSize,
-        rot: introRot,
-        color: spec.color,
-        color2: spec.color2,
-        color3: spec.color3,
-        glow: soft ? 0.8 : 0.15,
-        alpha: flat ? 1 : keys([0, 0.28], [0.16, 1], [1, 1]),
-        p: { ...ringParams, spin: 0, turn: introTurn },
-      });
-
+      // A single band carries the opening and the full loop so a custom picture stays on it at every speed.
       // Standing ring: turns continuously; on stop, accelerates outward and fractures as its rim and runes dissolve.
       const spinOut = (e: number): number =>
         1 + (calm ? 0 : (ringSpin !== 0 ? ringSpin : spec.dir) * (RELEASE / PERIOD) * (e + 2.4 * e * e));
       fx.shape(runeRing, {
         name: 'rings',
-        at: OPEN,
         size: quad,
         rot: standRot,
         color: spec.color,
@@ -191,6 +173,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const spiralTurn = streamDir * 2.6;
     for (let arm = 0; arm < 3; arm += 1) {
       const armAngle = basePhase * TAU + (arm * TAU) / 3;
+      // Keep each arm on its own clock. Its half-turn may reset only when both ends meet at zero width.
       const offset = arm / 3;
       const localU = (u: number): number => (u + offset) % 1;
       const ribbonHead = (u: number): number => Math.min(1, localU(u) * 1.45);
@@ -201,7 +184,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         segments: 22,
         path: (s, u) => {
           const rad = R * (1.46 * (1 - s) + 0.10 * s);
-          const ang = armAngle + spiralTurn * s + (calm ? 0 : streamDir * u * TAU * 0.5);
+          const ang = armAngle + spiralTurn * s + (calm ? 0 : streamDir * localU(u) * TAU * 0.5);
           return [Math.cos(ang) * rad, Math.sin(ang) * rad * (0.74 + 0.26 * tiltBase)];
         },
         head: calm ? 0.86 : ribbonHead,

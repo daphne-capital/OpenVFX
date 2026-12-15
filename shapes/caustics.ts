@@ -56,11 +56,19 @@ vec4 shape(vec2 uv) {
   // Softly undulating patch boundary that vanishes well inside uv = ±1 so the quad never clips.
   float edgeWave = 0.04 * sin(ang * 4.0 + ph + PLAY * 6.283) + 0.024 * cos(ang * 7.0 - ph);
   float rMask = r + edgeWave;
-  float softMask = smoothstep(p_radius + 0.06, p_radius * 0.42, rMask);
-  float hardMask = fillw(rMask - p_radius * 0.92, 0.25);
-  float mask = mix(hardMask, softMask, EDGE) * smoothstep(0.99, 0.92, max(abs(uv.x), abs(uv.y)));
+  float softMask = 1.0 - smoothstep(p_radius * 0.42, p_radius + 0.06, rMask);
+  // T belongs to the play, so the boundary opens only once even as U repeats.
+  // Ease the area of the patch over the first few stepped drawings.
+  float spread = p_radius * sqrt(smoothstep(0.0, 0.42, T));
+  float hardMask = fillw(rMask - spread * 0.92, 0.25) * smoothstep(0.0, 0.08, spread);
+  float mask = mix(hardMask, softMask, EDGE) * (1.0 - smoothstep(0.92, 0.99, max(abs(uv.x), abs(uv.y))));
 
-  vec2 q = rot2(p_spin) * uv * p_cells;
+  // When there are only a few pixels per cell, ease the frequency down as well
+  // as keeping a full stroke. A very dense flat net would otherwise become a solid disc.
+  float pixelSpan = max(PIXEL, 0.7071 * length(fwidth(uv)));
+  float density = pixelSpan * p_cells * (1.0 - 0.35 * EDGE);
+  float cells = p_cells / sqrt(1.0 + 49.0 * density * density);
+  vec2 q = rot2(p_spin) * uv * cells;
   // Liquid two-frequency wave warp bends straight cell walls into flowing, organic water caustics.
   float wAmp = p_warp * 0.42;
   vec2 flow = vec2(
@@ -74,11 +82,12 @@ vec4 shape(vec2 uv) {
   float edge = cell.x;
   float knot = cell.y;
 
-  // Pixel floor stays solid down to a clean cutoff so closing lines never break into stray dots in pixel art.
-  float pxCut = PIXEL > 0.5 ? step(0.042, p_width) : 1.0;
-  float pxGuard = PIXEL * p_cells * 0.92;
-  float w = max(p_width, pxGuard);
-  on *= pxCut;
+  // The difference of the two nearest distances changes by up to twice the
+  // travelled distance. Keep a connected ridge even in a tiny hard-edged patch.
+  float lineWeight = mix(0.45 + 0.55 * p_strength, 1.0, EDGE);
+  float brush = p_width * lineWeight;
+  float span = pixelSpan * cells * mix(2.08, 0.88, EDGE);
+  float w = sqrt(brush * brush + span * span);
 
   // Soft themes: glowing wavy filaments with bright hot cores and luminous ridge intersections.
   float softRibbon = pow(clamp(1.0 - edge / max(w * 2.15, 0.001), 0.0, 1.0), 1.85);
@@ -86,15 +95,15 @@ vec4 shape(vec2 uv) {
   float softKnot = pow(clamp(1.0 - knot / max(w * 2.5, 0.001), 0.0, 1.0), 2.1);
 
   // Flat themes (toon & pixel): crisp cel-shaded water-light ribbons with bright core knots, no fog.
-  float flatRibbon = fillw((edge - w * 0.62) / max(p_cells, 1.0), 0.08);
-  float flatCore = fillw((edge - w * 0.26) / max(p_cells, 1.0), 0.06);
-  float flatKnot = fillw((knot - w * 1.1) / max(p_cells, 1.0), 0.08);
+  float flatRibbon = fillw((edge - w * 0.62) / max(cells, 1.0), 0.08);
+  float flatCore = fillw((edge - w * 0.26) / max(cells, 1.0), 0.06);
+  float flatKnot = fillw((knot - w * 1.1) / max(cells, 1.0), 0.08);
 
   float ribbon = mix(flatRibbon, softRibbon, EDGE);
   float core = mix(max(flatCore, flatKnot * 0.9), clamp(softCore + softKnot * 0.75, 0.0, 1.0), EDGE);
   float haloA = EDGE * 0.42 * pow(clamp(1.0 - edge / max(w * 4.0, 0.001), 0.0, 1.0), 2.0);
 
-  float cover = clamp(max(ribbon, haloA) * p_strength, 0.0, 1.0) * mask * on;
+  float cover = clamp(max(ribbon, haloA) * mix(1.0, p_strength, EDGE), 0.0, 1.0) * mask * on;
   vec3 lineRgb = mix(c1, c0, clamp(core / max(ribbon, 0.05), 0.0, 1.0));
   vec3 rgb = mix(c2, lineRgb, clamp(ribbon / max(max(ribbon, haloA), 1e-4), 0.0, 1.0));
   return vec4(rgb, cover);
@@ -115,10 +124,10 @@ export const causticPool = defineShape({
   float ang = atan(uv.y, uv.x);
   float ph = U * 6.2831853 * floor(p_cycles + 0.5);
   float wobble = 0.035 * sin(ang * 4.0 + ph + PLAY * 6.283) + 0.02 * cos(ang * 7.0 - ph);
-  float a = smoothstep(p_radius + 0.08, 0.0, r + wobble)
-          * (0.42 + 0.58 * smoothstep(p_radius, 0.1, r))
-          * 0.34 * p_glow * smoothstep(0.99, 0.90, max(abs(uv.x), abs(uv.y))) * on;
-  vec3 rgb = mix(c1, c0, smoothstep(p_radius, 0.0, r));
+  float a = (1.0 - smoothstep(0.0, p_radius + 0.08, r + wobble))
+          * (0.42 + 0.58 * (1.0 - smoothstep(0.1, p_radius, r)))
+          * 0.34 * p_glow * (1.0 - smoothstep(0.90, 0.99, max(abs(uv.x), abs(uv.y)))) * on;
+  vec3 rgb = mix(c1, c0, 1.0 - smoothstep(0.0, p_radius, r));
   return vec4(rgb, a);
 }`,
 });

@@ -80,17 +80,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
 
   // ---- Opening: the spiky floor ring snaps open, spikes shoot up, and a crisp burst of sparks lifts off the feet.
-  const introGrow = (u: number): number => 0.25 + 0.75 * ease.outBack(u);
+  // Ramp the ring and crown inside their standing layers so part speed and custom pictures span the full play.
   fx.shape(spikeRing, {
-    name: 'ring', loop: false, space: 'ground', dur: OPEN, size: (u) => ringQuad * introGrow(u),
+    name: 'ring', space: 'ground', size: ringQuad,
     color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
-    p: { ...ringSpec, flicker: 0, spikeLen: ramp(0.05, ringSpec.spikeLen, ease.outBack) },
+    p: { ...ringSpec, openTime: OPEN },
     close: { size: ringCloseSize, p: { flare: ringCloseFlare } },
   });
   fx.shape(spikeCrown, {
-    name: 'spikes', loop: false, dur: OPEN, pos: [0, crownH * 0.52], size: [(u) => R * 1.05 * introGrow(u), crownH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.8,
-    p: { ...crownSpec, flicker: 0, height: ramp(0.05, crownSpec.height, ease.outBack) },
+    name: 'spikes', pos: [0, crownH * 0.52], size: [R * 1.05, crownH],
+    color: fx.recoloured('spikes') ? 'secondary' : 'primary', color2: 'core', color3: 'primary', glow: 0.8,
+    p: { ...crownSpec, openTime: OPEN },
     close: { p: { flare: crownCloseFlare, height: crownCloseHeight } },
   });
   if (flat) {
@@ -114,26 +114,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: ['core', 'primary', 'secondary'], glow: 1, close: shrinkFast,
   });
 
-  // ---- Standing: the toothed floor ring, upward-flickering spikes, rhythmic heartbeat pulse, shoulder chevrons, sparks.
-  fx.shape(spikeRing, {
-    name: 'ring', at: OPEN, space: 'ground', size: ringQuad,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
-    p: ringSpec,
-    close: { size: ringCloseSize, p: { flare: ringCloseFlare } },
-  });
-  fx.shape(spikeCrown, {
-    name: 'spikes', at: OPEN, pos: [0, crownH * 0.52], size: [R * 1.05, crownH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.8,
-    p: crownSpec,
-    close: { p: { flare: crownCloseFlare, height: crownCloseHeight } },
-  });
-
   // Soft-theme ambient energy lift behind the heartbeat pulse.
   if (soft) {
     const beatBreath = pulse(beats);
     fx.shape(glow, {
       name: 'pulse', at: OPEN, pos: [0, 0.82 * rise], size: [0.85 * R, 1.05 * rise],
-      color: 'primary', color2: 'core', glow: 0.9,
+      color: fx.recoloured('pulse') ? 'accent' : 'primary', color2: 'core', glow: 0.9,
       alpha: (u) => (0.1 + 0.14 * Math.min(1.5, pulseStr) * beatBreath(u)),
       p: { power: 2.2 },
       close: { alpha: fall(0, ease.out), size: keys([0, 1], [0.35, 0.6]) },
@@ -143,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Rhythmic heartbeat pulse sweeping upward from feet to shoulders every 2 / beats seconds (0.667 s at 3 beats).
   fx.shape(heartbeatPulse, {
     name: 'pulse', at: OPEN, pos: [0, 0.92 * rise], size: [R * 0.98, 1.05 * rise],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.95,
+    color: fx.recoloured('pulse') ? 'accent' : 'primary', color2: fx.recoloured('pulse') ? 'accent' : 'core', color3: 'secondary', glow: 0.95,
     p: pulseSpec,
     close: { size: keys([0, 1], [0.28, 0]), p: { strength: keys([0, 1], [0.25, 0]) } },
   });
@@ -179,7 +165,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const w = windowU(u, slot.a, slot.b);
         return w < 0 ? 0 : chevSize * chevScale(w);
       },
-      color: 'primary', color2: 'core', color3: 'secondary', glow: 0.85,
+      color: fx.recoloured('chevrons') ? 'accent' : 'primary', color2: 'core', color3: 'secondary', glow: 0.85,
       p: { thick: flat ? 0.40 : 0.36, width: 0.54, solid: flat ? 1 : 0 },
       close: shrinkFast,
     });

@@ -1,6 +1,6 @@
-import { bump, defineEffect, ease, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
-import { glow, ring } from '../../shapes/basic.ts';
+import { bump, defineEffect, ease, fall, keys, TAU } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
+import { burst, glow, ring } from '../../shapes/basic.ts';
 import { shieldBadge } from '../../shapes/shield-badge.ts';
 import { solidRing } from '../../shapes/solid.ts';
 
@@ -8,7 +8,7 @@ type Params = 'size' | 'height' | 'rim' | 'emblem' | 'shine' | 'ringReach' | 'gl
 
 // Two seconds: exact whole frames in both stepped themes (30 at 15 fps, 24 at 12 fps), matching the brief's 2 s shine cycle.
 const PERIOD = 2;
-// Seconds the badge takes to pop open; standing layers start here, past `attack` (0.2 s), so there is no hand-off seam.
+// Seconds for the shield to spring open before the first shine.
 const OPEN = 0.24;
 // Seconds the crack-and-fall ending takes after stop().
 const RELEASE = 0.65;
@@ -53,6 +53,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pixel = fx.look.theme.pixel > 0;
 
   const badgeQuad = S / BADGE_SCALE;
+  const phase = (u: number): number => (u + 1 - OPEN / PERIOD) % 1;
   const badgePos = (u: number): Vec2 => [0, H + bobAmp * Math.sin(u * TAU)];
   // Diagonal shine sweeps cleanly across the shield face once every 2 s (u in 0.16..0.46), off-face at period boundaries.
   const shinePos = (u: number): number => {
@@ -83,17 +84,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   // SOFT AMBIENT HALO BEHIND THE BADGE (soft themes only)
   // ====================================================================
+  const shinePulse = (u: number): number => {
+    const t = (phase(u) - 0.14) / 0.42;
+    return t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+  };
   if (soft) {
     fx.shape(glow, {
-      name: 'glow', loop: false, dur: OPEN, pos: [0, H], size: (u) => S * (0.4 + 1.15 * ease.outCubic(u)),
-      color: 'secondary', color2: 'primary', glow: 1, alpha: (u) => 0.42 * ease.out(u), p: { power: 1.7 },
-      close: { size: keys([0, 1], [0.35, 0]), alpha: keys([0, 1], [0.35, 0]) },
-    });
-    fx.shape(glow, {
-      name: 'glow', at: OPEN, pos: badgePos,
-      size: (u) => S * (1.52 + 0.16 * (u > 0.14 && u < 0.56 ? Math.sin(((u - 0.14) / 0.42) * Math.PI) : 0)),
+      name: 'glow', pos: (u) => badgePos(phase(u)),
+      size: (u) => S * (1.52 + 0.16 * shinePulse(u)),
       color: 'secondary', color2: 'primary', glow: 1,
-      alpha: (u) => 0.38 + 0.14 * (u > 0.14 && u < 0.56 ? Math.sin(((u - 0.14) / 0.42) * Math.PI) : 0),
+      alpha: (u) => 0.38 + 0.14 * shinePulse(u),
       p: { power: 1.7 },
       close: { size: keys([0, 1], [0.4, 0]), alpha: keys([0, 1], [0.4, 0]) },
     });
@@ -147,16 +147,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // FLOATING SHIELD BADGE (opening pop + standing 2 s diagonal shine loop)
   // ====================================================================
   fx.shape(shieldBadge, {
-    name: 'badge', loop: false, dur: OPEN, pos: [0, H],
-    size: (u) => badgeQuad * (0.2 + 0.8 * ease.outBack(u)),
+    name: 'badge', pos: (u) => badgePos(phase(u)), size: badgeQuad,
     color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.55 : 0,
-    p: { ...baseBadge, shinePos: -1.6 },
-    close: swapOut,
-  });
-  fx.shape(shieldBadge, {
-    name: 'badge', at: OPEN, pos: badgePos, size: badgeQuad,
-    color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.55 : 0,
-    p: { ...baseBadge, shinePos },
+    p: { ...baseBadge, open: OPEN, shinePos: (u) => shinePos(phase(u)) },
     close: swapOut,
   });
 
@@ -164,19 +157,26 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // EDGE GLINTS RESTING ALONG THE SHIELD'S BRIGHT RIM
   // ====================================================================
   if (glintRate > 0) {
-    // Max life 1.0 divides PERIOD = 2.0 exactly so the stream closes seamlessly with 0% boundary jump.
-    fx.sprites({
-      name: 'glints', at: OPEN * 0.5, sprite: 'flare', rate: glintRate * 1.15 * fx.intensity, life: [0.55, 1.0],
-      speed: 0, size: [0.13 * (S / 0.68), 0.21 * (S / 0.68)],
-      sizeOver: bump(0.45), alphaOver: flat ? 1 : bump(0.45),
-      spin: calm ? 0 : [-1.8, 1.8], color: ['core', 'core', 'primary'], glow: soft ? 1 : 0,
-      close: { size: keys([0, 1], [0.2, 0]) },
-      each: (p: Particle) => {
-        const [rx, ry] = shieldRimPoint(p.r[0]);
-        p.x = rx * S;
-        p.y = H + ry * S;
-      },
-    });
+    // A glint is fixed to metal, including during the bob. Stagger short four-point
+    // flashes around the actual rim so that external forces move only the loose shards.
+    const count = Math.max(1, Math.round(glintRate * PERIOD * fx.intensity));
+    const twinkle = bump(0.45);
+    for (let i = 0; i < count; i++) {
+      const [rx, ry] = shieldRimPoint((i + fx.rand.next()) / count);
+      const start = (i * 0.618034 + fx.rand.range(0, 0.12)) % 1;
+      const span = fx.rand.range(0.26, 0.4);
+      const radius = S * fx.rand.range(0.18, 0.29) * (calm ? 0.82 : 1);
+      const local = (u: number): number => Math.min(1, ((u - start + 1) % 1) / span);
+      fx.shape(burst, {
+        name: 'glints', at: OPEN,
+        pos: (u) => [rx * S, badgePos(u)[1] + ry * S],
+        size: (u) => radius * twinkle(local(u)),
+        rot: (u) => calm ? 0 : 0.7 * local(u),
+        color: 'primary', color2: 'core', glow: soft ? 1 : 0,
+        p: { spikes: 4, inner: 0.18, sharp: 2.5, jitter: 0 },
+        close: { size: keys([0, 1], [0.2, 0]) },
+      });
+    }
   }
 
   // ====================================================================
@@ -238,7 +238,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   fx.light({
     name: 'light', pos: [0, H], color: 'primary', radius: S * 3.6 + 0.8,
-    intensity: (u) => 0.45 + 0.35 * (u > 0.14 && u < 0.56 ? Math.sin(((u - 0.14) / 0.42) * Math.PI) : 0),
+    intensity: (u) => 0.45 + 0.35 * shinePulse(u),
     close: { alpha: keys([0, 1], [0.15, 1.3], [0.7, 0]) },
   });
 
@@ -298,14 +298,14 @@ export default defineEffect({
     },
     mini: {
       about: 'A compact defense pip for crowded combat: a smaller smooth badge sitting lower with no pulse ring.',
-      params: { size: 0.4, height: 0.85, emblem: 0, glints: 2 },
+      params: { size: 0.5, height: 0.85, emblem: 0, glints: 2 },
       parts: { ring: { off: true } },
       volume: 0.65,
     },
     ward: {
       about: 'A mystic emerald barrier sign: a smooth floating jade badge with diamond glints and deeper bob.',
       colors: ['#52ff9a', '#138252', '#e8fff2'],
-      shapes: { flare: 'diamond' },
+      parts: { glints: { sprite: 'diamond' } },
       params: { emblem: 0, bob: 2, ringReach: 2.3, glints: 6 },
     },
   },

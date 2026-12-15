@@ -1,4 +1,4 @@
-import { clamp01, defineEffect, ease, fade, keys, pulse, TAU } from '../../core/index.ts';
+import { clamp01, defineEffect, fade, keys, pulse, TAU } from '../../core/index.ts';
 import type { Fx, Particle } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 
@@ -44,21 +44,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // On stop, no new embers spawn; those already climbing shrink cleanly to 0 before the last stepped frame of release.
   const shrinkOut = { size: keys([0, 1], [0.38, 0.72], [0.78, 0]) };
 
-  // Two-harmonic thermal wavering: ramped in smoothly from birth so embers never jump, plus organic flicker.
-  const waver = (ampScale: number, tilt: boolean, twinkleAmt: number) => (p: Particle): void => {
-    const rampIn = ease.smooth(clamp01(p.u / 0.15));
-    const amp = 0.48 * sway * ampScale * rampIn;
-    if (amp > 1e-4) {
-      const f1 = (calm ? 1.1 : 2.35) + p.r[2] * (calm ? 0.6 : 1.75);
-      const f2 = f1 * 2.18;
-      const ph1 = p.r[0] * TAU;
-      const ph2 = p.r[1] * TAU;
-      p.x += amp * (0.68 * Math.sin(p.age * f1 + ph1) + 0.32 * Math.sin(p.age * f2 + ph2));
-      if (tilt) {
-        const dvx = amp * (0.68 * f1 * Math.cos(p.age * f1 + ph1) + 0.32 * f2 * Math.cos(p.age * f2 + ph2));
-        p.rot = Math.atan2(p.vy, p.vx + dvx);
-      }
-    }
+  // Let the core apply the game's wind, lift and floor to the wandering path.
+  const waver = (amount: number) => ({ amp: 0.42 * sway * amount, freq: calm ? 0.7 : 1.65 });
+  const twinkle = (twinkleAmt: number) => (p: Particle): void => {
     if (twinkleAmt > 0 && flicker > 0) {
       const wave = 0.5 + 0.5 * Math.sin(p.age * (6 + p.r[3] * 8) + p.r[1] * TAU);
       p.size *= 1 + (wave - 0.5) * 0.34 * twinkleAmt * flicker;
@@ -93,7 +81,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       life: emberLife,
       from: fromBand,
       dir: UP,
-      spread: 0.95,
+      spread: 0.95 * Math.min(sway, 1),
       speed: [0.35 * rise * pace, 0.85 * rise * pace],
       gravity: -6.1 * rise * pace,
       drag: DRAG,
@@ -104,9 +92,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.25], [0.12, 1], [0.68, 0.88], [0.92, 0.45], [1, 0.12]),
       alpha: 0.92,
       alphaOver: fade(0.08, 0.26),
-      color: ['core', 'primary', 'secondary', 'secondary', 'dark'],
+      color: ['core', 'primary', 'secondary', 'secondary', fx.recoloured('cinders') ? 'secondary' : 'dark'],
       glow: 0.6,
-      each: waver(1.2, false, 0.5),
+      wobble: waver(1.2), each: twinkle(0.5),
       close: shrinkOut,
     });
   }
@@ -119,7 +107,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     life: emberLife,
     from: fromLow,
     dir: UP,
-    spread: 0.8,
+    spread: 0.8 * Math.min(sway, 1),
     speed: [0.5 * rise * pace, 1.15 * rise * pace],
     gravity: -7.8 * rise * pace,
     drag: DRAG,
@@ -127,9 +115,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.22], [0.1, 1], [0.65, 0.9], [0.9, 0.46], [1, 0.12]),
     alpha: 1,
     alphaOver: fade(0.07, 0.24),
-    color: ['core', 'primary', 'primary', 'secondary', 'dark'],
+    color: ['core', 'primary', 'primary', 'secondary', fx.recoloured('embers') ? 'secondary' : 'dark'],
     glow: 1,
-    each: waver(1.0, false, 1.0),
+    wobble: waver(1.0), each: twinkle(1.0),
     close: shrinkOut,
   });
 
@@ -141,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     life: calm ? [1.2, PERIOD / 2] : [0.75, PERIOD / 3],
     from: fromLow,
     dir: UP,
-    spread: 0.65,
+    spread: 0.65 * Math.min(sway, 1),
     speed: [0.85 * rise * pace, 1.55 * rise * pace],
     gravity: -11.8 * rise * pace,
     drag: DRAG,
@@ -153,7 +141,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fade(0.07, 0.28),
     color: ['core', 'core', 'primary', 'secondary'],
     glow: 1,
-    each: waver(0.85, true, 0.8),
+    wobble: waver(0.85), each: twinkle(0.8),
     close: shrinkOut,
   });
 
@@ -167,7 +155,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       life: [0.95, PERIOD / 2],
       from: fromBand,
       dir: UP,
-      spread: 0.55,
+      spread: 0.55 * Math.min(sway, 1),
       speed: [0.55 * rise * pace, 1.05 * rise * pace],
       gravity: -8.2 * rise * pace,
       drag: DRAG,
@@ -179,8 +167,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: fade(0.07, 0.24),
       color: ['primary', 'core', 'core', 'primary', 'secondary'],
       glow: 1,
+      wobble: waver(0.9),
       each(p) {
-        waver(0.9, false, 0)(p);
         // Brief mid-climb oxygen flare: sharp bright swell lasting ~0.3 s so it reads clearly even at 12 fps.
         const peak = 0.34 + p.r[2] * 0.32;
         const dist = (p.u - peak) / 0.13;
@@ -244,7 +232,7 @@ export default defineEffect({
     campfire: {
       about: 'A quiet campfire column: a narrow, gentle stream of warm amber sparks drifting up lazily.',
       colors: ['#ff9d2e', '#b8320a', '#ffd966'],
-      params: { area: 1.8, density: 0.75, rise: 0.75, sway: 0.7, flares: 0.7, cinders: 0.6 },
+      params: { area: 2.15, density: 1.05, rise: 0.75, sway: 0.7, emberSize: 1.42, flares: 0.7, cinders: 0.6 },
     },
     soulfire: {
       about: 'Ghostly turquoise wisps and sparks meandering slowly upward with no burnt cinders.',

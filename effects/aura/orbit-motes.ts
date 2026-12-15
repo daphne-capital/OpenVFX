@@ -74,9 +74,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const speed = fx.p.speed * (calm ? 0.28 : 1);
   const tilt = fx.p.tilt;
   const moteScale = fx.p.moteSize;
-  const tailLen = calm ? Math.min(Math.round(fx.p.tail), 3) : Math.round(fx.p.tail);
+  const tailLen = fx.p.tail > 0 ? Math.max(1, Math.min(calm ? 3 : 9, Math.round(fx.p.tail))) : 0;
   const ringWidth = fx.p.ringWidth;
-  const coreGlow = fx.p.coreGlow;
+  const coreGlow = fx.p.coreGlow > 0 ? 0.13 + 0.935 * fx.p.coreGlow : 0;
   const flyOff = fx.p.flyOff * (calm ? 0.55 : 1);
   const k = Math.sqrt(fx.intensity);
 
@@ -91,9 +91,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const quad = R / RING_UV;
   // Width in uv units: delicate luminous threads in soft themes, crisp clean arcs in toon and pixel.
-  const baseWidth = (pixel ? 0.028 : flat ? 0.032 : 0.015) * ringWidth;
+  const baseWidth = (pixel ? 0.028 : flat ? 0.032 : 0.017) * (0.23 + 0.77 * ringWidth);
   const ringParams = {
     rings: ringCount,
+    opening: OPEN,
     radius: RING_UV,
     tilt,
     width: baseWidth,
@@ -178,11 +179,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
         }
         // Real game forces: gentle upward buoyancy scaled by io.gravity, plus wind along x.
         m.vx += io.wind * dt;
-        m.vy += 0.9 * io.gravity * dt;
+        m.vy += (0.9 * io.gravity + fx.look.lift) * dt;
         m.vx *= damp;
         m.vy *= damp;
         m.x += m.vx * dt;
         m.y += m.vy * dt;
+        if (io.floor && m.y < io.floor.y) {
+          m.y = io.floor.y;
+          m.vy = Math.abs(m.vy) * io.floor.bounce;
+          m.vx *= 1 - io.floor.friction;
+        }
       }
       // Record path history for curved tails while orbiting and during fly-off.
       m.tx.unshift(m.x);
@@ -251,6 +257,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
   };
 
+  const head: Role = fx.recoloured('motes') ? 'accent' : 'primary';
   const drawMotes = (s: SimState, pen: Pen, t: number, io: SimIo, front: boolean): void => {
     for (const m of s.motes) {
       const onSide = front ? m.z >= 0 : m.z < 0;
@@ -266,7 +273,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           // Bold luminous outer halo + bright hot core light so motes stand out cleanly against the rings.
           pen.mark({
             x: m.x, y: m.y, size: baseSz * 3.1, sprite: 'glow',
-            color: front ? 'primary' : 'secondary', alpha: 0.72 * depthAlpha * life, rand: m.r,
+            color: front ? head : 'secondary', alpha: 0.72 * depthAlpha * life, rand: m.r,
           });
           pen.mark({
             x: m.x, y: m.y, size: baseSz * 1.15, sprite: 'mote',
@@ -274,13 +281,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
           });
         } else if (pixel) {
           // Pixel: crisp bright block, core highlight at front crest, deeper secondary behind, shrinking cleanly on stop.
-          const col: Role = !front ? 'secondary' : depth > 0.72 ? 'core' : 'primary';
+          const col: Role = !front ? 'secondary' : depth > 0.72 ? 'core' : head;
           pen.mark({ x: m.x, y: m.y, size: baseSz * 0.88, sprite: 'mote', color: col, alpha: 1, glow: 0, rand: m.r });
         } else {
           // Toon: bold inked orb with bright inner core dot in front; smaller secondary orb behind.
           pen.mark({
             x: m.x, y: m.y, size: baseSz * 1.05, sprite: 'mote',
-            color: front ? 'primary' : 'secondary', alpha: 1, glow: 0, rand: m.r,
+            color: front ? head : 'secondary', alpha: 1, glow: 0, rand: m.r,
           });
           if (front && baseSz * 0.45 > 0.016) {
             pen.mark({ x: m.x, y: m.y, size: baseSz * 0.45, sprite: 'mote', color: 'core', alpha: 1, glow: 0, rand: m.r });
@@ -295,13 +302,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   if (ringWidth > 0) {
     fx.shape(orbitRings, {
-      name: 'rings', loop: false, dur: OPEN, size: (u) => quad * openGrow(u),
-      color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.75 : 0,
-      p: { ...ringParams, half: -1 }, close: ringClose,
-    });
-    fx.shape(orbitRings, {
-      name: 'rings', at: OPEN, size: quad,
-      color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.75 : 0,
+      name: 'rings', size: quad,
+      color: 'primary', color2: 'secondary', color3: fx.recoloured('rings') ? 'accent' : 'core', glow: soft ? 0.75 : 0,
       p: { ...ringParams, half: -1 }, close: ringClose,
     });
   }
@@ -324,24 +326,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (coreGlow > 0) {
     if (soft) {
       fx.shape(glow, {
-        name: 'core', loop: false, dur: OPEN, size: (u) => coreRadius * (0.2 + 0.8 * ease.outCubic(u)),
-        color: 'primary', color2: 'core', glow: 1, alpha: (u) => 0.34 * Math.min(1, coreGlow) * ease.out(u),
-        p: { power: 1.75 }, close: coreClose,
-      });
-      fx.shape(glow, {
-        name: 'core', at: OPEN, size: (u) => coreRadius * (0.94 + 0.12 * breathe(u)),
+        name: 'core', size: (u) => coreRadius * (0.94 + 0.12 * breathe(u)),
         color: 'primary', color2: 'core', glow: 1, alpha: (u) => (0.28 + 0.12 * breathe(u)) * Math.min(1.4, coreGlow),
         p: { power: 1.75 }, close: coreClose,
       });
     } else {
       // Flat themes: crisp solid pulsing nucleus orb, shrinking cleanly on stop (no alpha ghosts or checkerboards).
       fx.shape(disc, {
-        name: 'core', loop: false, dur: OPEN, size: (u) => coreRadius * (0.15 + 0.85 * ease.outBack(u)),
-        color: 'primary', color2: 'core', glow: 0, alpha: 1,
-        p: { radius: 0.72, hole: 0, bloom: 0 }, close: coreClose,
-      });
-      fx.shape(disc, {
-        name: 'core', at: OPEN, size: (u) => coreRadius * (0.92 + 0.14 * breathe(u)),
+        name: 'core', size: (u) => coreRadius * (0.92 + 0.14 * breathe(u)),
         color: 'primary', color2: 'core', glow: 0, alpha: 1,
         p: { radius: 0.72, hole: 0, bloom: 0 }, close: coreClose,
       });
@@ -353,13 +345,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   if (ringWidth > 0) {
     fx.shape(orbitRings, {
-      name: 'rings', loop: false, dur: OPEN, size: (u) => quad * openGrow(u),
-      color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
-      p: { ...ringParams, half: 1 }, close: ringClose,
-    });
-    fx.shape(orbitRings, {
-      name: 'rings', at: OPEN, size: quad,
-      color: 'primary', color2: 'secondary', color3: 'core', glow: soft ? 0.85 : 0,
+      name: 'rings', size: quad,
+      color: 'primary', color2: 'secondary', color3: fx.recoloured('rings') ? 'accent' : 'core', glow: soft ? 0.85 : 0,
       p: { ...ringParams, half: 1 }, close: ringClose,
     });
   }
@@ -466,7 +453,7 @@ export default defineEffect({
     },
     mini: {
       about: 'A compact charm aura for an item or pickup: two small rings with brisk pinpoint motes and no centre glow.',
-      params: { rings: 2, motes: 3, radius: 0.65, moteSize: 0.75, tail: 3, coreGlow: 0 },
+      params: { rings: 2, motes: 3, radius: 0.84, moteSize: 1.05, tail: 3, ringWidth: 1.25, coreGlow: 0 },
       parts: { core: { off: true } },
       volume: 0.65,
     },

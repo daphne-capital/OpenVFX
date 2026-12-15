@@ -1,5 +1,6 @@
 // Runs in headless Chrome for tools/bridge-check.mjs: proves the Canvas 2D bridge draws in the game's own
 // coordinates, that warps bend the game's picture through it, and that the feel helper and play signals work.
+import { PICTURE_MARK, Place } from '../../core/frame.ts';
 import { createVfx } from '../../core/player.ts';
 import { EFFECTS } from '../../effects/index.ts';
 import { createCanvas2dBridge } from '../../hosts/canvas2d.ts';
@@ -179,7 +180,124 @@ function feel() {
   return { peak: Number(peak.toFixed(2)), frozenFrames: frozen, restAt, same, calmPeak };
 }
 
-const api = { coordinates, warp, signals, feel };
+/** Run with context creation blocked. Use a real play first, then sample individual frame primitives. */
+async function fallback() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 240;
+  canvas.height = 140;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const fx = createVfx({ theme: theme('neon'), effects: EFFECTS, unit: 24, yDown: true, seed: 3 });
+  const bridge = createCanvas2dBridge();
+  const ready = bridge.warm(fx);
+  const report = await ready;
+  const warm = ready === bridge.warm(fx) && report.asked === 0 && report.built === 0 && !report.failed.length;
+  fx.play('pickup.coin', { x: 60, y: 30, text: '+25', seed: 1 });
+  fx.setTime(0.14);
+  ctx.setTransform(1.5, 0, 0, 1.5, 30, 35);
+  ctx.globalAlpha = 0.6;
+  ctx.fillStyle = '#123456';
+  ctx.beginPath();
+  ctx.rect(1, 1, 4, 4);
+  bridge.draw(ctx, fx);
+  const calls = bridge.calls;
+  const m = ctx.getTransform();
+  const state = m.a === 1.5 && m.d === 1.5 && m.e === 30 && m.f === 35 && ctx.fillStyle === '#123456'
+    && ctx.globalAlpha === 0.6 && ctx.isPointInPath(34, 39) && !ctx.isPointInPath(80, 80);
+  const pixels = () => ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const visible = () => pixels().filter((x, i) => i % 4 === 3 && x > 8).length;
+  const count = visible();
+  const picture = canvas.toDataURL();
+  ctx.resetTransform();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  fx.clear();
+  bridge.draw(ctx, fx);
+  const empty = !bridge.calls && !visible();
+
+  // A scene swap must still cover the screen when the GPU shader is unavailable.
+  const iris = EFFECTS.find((e) => e.id === 'transition.iris')!;
+  ctx.globalAlpha = 1;
+  fx.play(iris, { x: 120, y: 70 });
+  fx.setTime(iris.duration / 2);
+  bridge.draw(ctx, fx);
+  const covered = visible() === canvas.width * canvas.height;
+  fx.clear();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // A sprite cut from an atlas, tinted and clipped. Test both the world transform and the fixed form.
+  const atlas = document.createElement('canvas');
+  atlas.width = 4;
+  atlas.height = 2;
+  const src = atlas.getContext('2d')!;
+  src.fillStyle = '#fff';
+  src.fillRect(2, 0, 2, 2);
+  const frame = fx.frame();
+  const still = { ...fx, frame: () => frame };
+  const place = new Place();
+  place.fyy = -1;
+  frame.tex = { image: atlas, region: [2, 0, 2, 2], tint: true };
+  frame.clip = { circle: true, cx: 20, cy: 20, hx: 5, hy: 5, invert: false, soft: 0 };
+  frame.mark(place, 20, 20, 0, 12, 1, 0, PICTURE_MARK, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0);
+  ctx.translate(70, 10);
+  const sample = (x: number, y: number) => ctx.getImageData(x, y, 1, 1).data;
+  bridge.draw(ctx, still, 120, 70, 2);
+  const centre = sample(40, 40);
+  const clipped = centre[0] === 0 && centre[1] === 255 && centre[3] === 255 && sample(56, 40)[3] === 0;
+  ctx.clearRect(-70, -10, canvas.width, canvas.height);
+  frame.clip.invert = true;
+  bridge.draw(ctx, still);
+  const moved = sample(90, 30)[3] === 0 && sample(98, 30)[3] === 255 && sample(40, 40)[3] === 0;
+  ctx.clearRect(-70, -10, canvas.width, canvas.height);
+  frame.clip.invert = false;
+  frame.clip.mask = { image: atlas };
+  frame.clip.soft = 2;
+  bridge.draw(ctx, still);
+  const masked = sample(87, 30)[3] === 0 && sample(93, 30)[3]! > 200;
+  bridge.dispose();
+  bridge.dispose();
+  return { warm, state, empty, count, calls, picture, clipped, moved, masked, covered };
+}
+
+/** Losing the private context must not reset an active play or prevent the next one. */
+async function loss(lose: () => void) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 240;
+  canvas.height = 140;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const effects = EFFECTS.filter(e => e.id === 'pickup.coin');
+  const player = () => createVfx({ theme: theme('neon'), effects, unit: 24, yDown: true, seed: 3 });
+  const fx = player();
+  const bridge = createCanvas2dBridge();
+  const ready = bridge.warm(fx);
+  const built = (await ready).built;
+  const sample = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.translate(30, 15);
+    bridge.draw(ctx, fx);
+    const preserved = ctx.getTransform().e === 30;
+    ctx.resetTransform();
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    return { calls: bridge.calls, count: pixels.filter((x, i) => i % 4 === 3 && x > 8).length, preserved };
+  };
+  const play = () => {
+    fx.play('pickup.coin', { x: 90, y: 75, text: '+25', seed: 1 });
+    fx.update(0.1);
+  };
+  play();
+  const before = sample();
+  lose();
+  const after = sample();
+  const next = player();
+  const fallbackReady = bridge.warm(next);
+  const warm = ready === bridge.warm(fx) && fallbackReady === bridge.warm(next) && (await fallbackReady).asked === 0;
+  fx.clear();
+  const empty = sample();
+  play();
+  const replay = sample();
+  bridge.dispose();
+  return { built, before, after, warm, empty, replay };
+}
+
+const api = { coordinates, warp, signals, feel, fallback, loss };
 declare global {
   interface Window { __bridge: typeof api }
 }

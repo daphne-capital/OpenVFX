@@ -84,9 +84,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: groundSize,
       color: 'primary',
       color2: 'secondary',
-      color3: hot,
+      color3: fx.recoloured('ground') ? 'accent' : hot,
       glow: 0.1,
-      alpha: 1,
+      alpha: (u) => u >= 1 - 1e-8 ? 0 : 1,
       p: { ...groundParams, grow: ramp(0.28, 1, ease.outCubic) },
       close: groundClose,
     });
@@ -100,7 +100,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: groundSize,
     color: 'primary',
     color2: 'secondary',
-    color3: hot,
+    color3: fx.recoloured('ground') ? 'accent' : hot,
     glow: soft ? 0.55 : 0.1,
     alpha: 1,
     p: groundParams,
@@ -113,14 +113,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const emitSpan = calm ? 1.85 : clamp01(1.0 - (crawl - 0.2) * 0.34) * 1.15 + 0.72;
   // Flame tongues point upward with plump base on the floor and tapered tip rising: 'drop' has belly at +x and tip at -x,
   // so adding PI to velocity rotation seats the fat base downward and points the sharp flame tip upward!
-  const makePlaceAtPatch = (coords: readonly (readonly [number, number])[]) => (p: Particle): void => {
-    const slot = coords[p.i % coords.length];
-    if (slot) {
-      p.x += slot[0] + (p.r[0] - 0.5) * 0.3;
-      p.y += slot[1] + (p.r[1] - 0.5) * 0.1 + 0.08;
-    }
-    p.rot += Math.PI;
-  };
+  const pointTipUp = (p: Particle): void => { p.rot += Math.PI; };
+  // The bright foot of a flame lasts through its growth before it
+  // cools from the middle colour to the smoky tip.
+  const tongue: readonly Role[] = fx.recoloured('flames')
+    ? ['accent', 'accent', 'primary', 'secondary']
+    : [hot, 'primary', 'secondary'];
 
   const tonguesPerPatch = 5.5 + 1.5 * Math.min(fH, 1.5);
   const aspectMin = 1.05 + 0.24 * fH;
@@ -128,17 +126,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   for (let g = 0; g < GROUPS; g += 1) {
     const coords = groupPatches[g];
-    if (coords && coords.length > 0) {
+    for (const [x, y] of coords ?? []) {
       const closeGroup = { size: groupClose(g) };
       fx.sprites({
         name: 'flames',
         sprite: 'drop',
         at: g * 0.26,
         dur: PERIOD,
-        count: coords.length * tonguesPerPatch * n,
+        count: tonguesPerPatch * n,
         emit: emitSpan,
         life: [0.3, 0.5],
-        from: { shape: 'point' },
+        from: { shape: 'box', w: 0.3, h: 0.1, at: [x, y + 0.08] },
         dir: UP,
         spread: 0.34,
         speed: [0.42 * fH, 0.92 * fH],
@@ -151,9 +149,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
         alpha: soft ? 0.94 : 1,
         alphaOver: fade(0.08, 0.28),
         wobble: calm ? undefined : { amp: 0.07, freq: 4.5 },
-        color: [hot, 'primary', 'secondary'],
+        color: tongue,
         glow: soft ? 0.9 : 0.16,
-        each: makePlaceAtPatch(coords),
+        each: pointTipUp,
         close: closeGroup,
       });
     }
@@ -162,15 +160,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Opening flicker (loop: false): immediate scattered low tongues so frame 0 reads clearly in every theme
 
   const allPatches = groupPatches.flat();
-  if (allPatches.length > 0) {
+  for (const [x, y] of allPatches) {
     fx.sprites({
       name: 'flames',
       loop: false,
       sprite: 'drop',
-      count: Math.max(6, Math.round(patchCount * 1.8)) * n,
+      count: Math.max(6 / patchCount, 1.8) * n,
       emit: 0.06,
       life: [0.28, 0.44],
-      from: { shape: 'point' },
+      from: { shape: 'box', w: 0.3, h: 0.1, at: [x, y + 0.08] },
       dir: UP,
       spread: 0.36,
       speed: [0.42 * fH, 0.88 * fH],
@@ -181,9 +179,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: 'velocity',
       sizeOver: keys([0, 0.6], [0.2, 1], [0.78, 0.84], [1, 0]),
       alphaOver: fade(0.04, 0.28),
-      color: [hot, 'primary', 'secondary'],
+      color: tongue,
       glow: soft ? 0.9 : 0.16,
-      each: makePlaceAtPatch(allPatches),
+      each: pointTipUp,
     });
   }
 
@@ -239,7 +237,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 5. Thin smoke rising and drifting above the burning patches
 
-  if (smokeStr > 0.005) {
+  if (smokeStr > 0) {
     // Pixel themes turn alpha 0.2..0.6 into a coarse checkerboard; keep pixel smoke solid (>= 0.85) and smaller,
     // leaving cleanly by size instead of alpha so there is zero dithering over the flames.
     fx.sprites({
@@ -262,7 +260,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: calm ? 0 : [-0.8, 0.8],
       wobble: calm ? undefined : { amp: 0.12, freq: 1.4 },
-      color: ['secondary', 'dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'secondary'] : ['secondary', 'dark', 'dark'],
       glow: 0,
       close: { size: keys([0, 1], [0.46, 0]) },
     });
@@ -314,7 +312,7 @@ export default defineEffect({
     flameHeight: { default: 1, min: 0.45, max: 2.0, about: 'Height of the low dancing flames: 0.45 is smouldering low tongues, 2 is lively knee-high fire.' },
     flameSize: { default: 1, min: 0.5, max: 1.8, about: 'Thickness and size of each licking flame tongue.' },
     crawl: { default: 1, min: 0.2, max: 2.0, about: 'How strongly the scattered patches flare up and die down on their own rhythms.' },
-    embers: { default: 20, min: 0, max: 50, about: 'Glowing embers drifting upward across the burning area per second.' },
+    embers: { default: 20, min: 0, max: 50, about: 'Glowing embers drifting upward across the burning area per second, 0 for none.' },
     smoke: { default: 1, min: 0, max: 2.2, about: 'Amount of thin smoke rising and drifting off the burning ground; 0 leaves clean flames.' },
     glowFloor: { default: 1, min: 0, max: 2, about: 'Brightness of the scorched glowing floor and ember fissures between the patches; 0 hides the scorched bed.' },
   },

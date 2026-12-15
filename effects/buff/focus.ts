@@ -1,8 +1,7 @@
 import { defineEffect, ease, fade, keys, pulse, ramp } from '../../core/index.ts';
 import type { Fx } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
-import { focusBrackets } from '../../shapes/focus.ts';
-import { solidRing } from '../../shapes/solid.ts';
+import { focusBrackets, focusGlints, focusPulse } from '../../shapes/focus.ts';
 
 type Params = 'bracketSize' | 'pulseRate' | 'armLength' | 'thickness' | 'glints' | 'motes' | 'pulseWidth';
 
@@ -44,20 +43,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     close: { alpha: keys([0, 1], [0.75, 0]) },
   });
 
-  // ---- Opening: four thin brackets glide inward and settle precisely around the head.
-  const openSpan = calm ? standSpan : ramp(0.78, standSpan, ease.outCubic);
-  const openThick = flat
-    ? keys([0, 0.001], [0.16, baseThick], [1, baseThick])
-    : baseThick;
-  fx.shape(focusBrackets, {
-    name: 'brackets', loop: false, dur: OPEN, size: quad,
-    color: 'accent', color2: 'primary', color3: 'secondary',
-    glow: flat ? 0 : 0.7,
-    alpha: flat ? 1 : fade(0.22, 0),
-    p: { span: openSpan, arm, thick: openThick, ticks: 0.16, breath: 0, solid: flat ? 1 : 0 },
-  });
-
-  // ---- Standing brackets: quiet, poised around the head; on stop they open outward and thin/fade away cleanly.
+  // One shape locks in and stays in place through the hold and release. The corners stay quiet, poised around the head; on stop they open outward and thin/fade away cleanly.
   // On flat themes, thick thins to 0 by e = 0.72 and then size shuts cleanly to 0 so no empty quad lingers at the end.
   const closeBrackets = flat
     ? {
@@ -66,10 +52,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
     : { alpha: keys([0, 1], [0.85, 0]), p: { span: ramp(1, 1.32, ease.outCubic), thick: keys([0, 1], [0.85, 0.2], [1, 0]) } };
   fx.shape(focusBrackets, {
-    name: 'brackets', at: OPEN, dur: PERIOD, size: quad,
+    name: 'brackets', dur: PERIOD, size: quad,
     color: 'accent', color2: 'primary', color3: 'secondary',
     glow: flat ? 0 : 0.7,
-    p: { span: standSpan, arm, thick: baseThick, ticks: 0.16, breath: calm ? 0 : 0.016, solid: flat ? 1 : 0 },
+    p: { span: standSpan, opening: OPEN, travel: calm ? 0 : 0.22, arm, thick: baseThick, ticks: 0.16, breath: calm ? 0 : 0.016, solid: flat ? 1 : 0 },
     close: closeBrackets,
   });
 
@@ -77,7 +63,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pulseDur = PERIOD / (calm ? 1 : pulses);
   const pw = fx.p.pulseWidth;
   if (flat) {
-    fx.shape(solidRing, {
+    fx.shape(focusPulse, {
       name: 'pulse', dur: pulseDur, size: S * 1.45,
       color: 'primary', color2: 'secondary', glow: 0,
       p: {
@@ -104,24 +90,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Two brief glints flashing calmly at eye height as each breath focuses inward.
   if (fx.p.glints > 0) {
-    const gSize = 0.21 * S * fx.p.glints * (flat ? 0.95 : 1.15);
-    const eyeY = 0.09 * S;
-    const eyeX = 0.25 * S;
-    const glintSpec = (side: -1 | 1) => ({
-      name: 'glints', at: 0.54 * PERIOD, dur: PERIOD, sprite: 'flare' as const,
-      count: 1, life: calm ? 0.44 : 0.36,
-      from: { shape: 'point' as const, at: [side * eyeX, eyeY] as const },
-      speed: 0, rot: 0, aspect: 1.65,
-      size: gSize,
-      sizeOver: keys([0, 0], [0.22, 1], [0.55, 0.85], [1, 0]),
-      alpha: flat ? 1 : 0.95,
-      alphaOver: flat ? 1 : keys([0, 0], [0.18, 1], [0.65, 0.85], [1, 0]),
-      color: ['core', 'accent', 'primary'] as const,
-      glow: flat ? 0 : 0.95,
-      close: { size: keys([0, 1], [0.28, 0]) },
+    // Both eyes share one fixed frame. Wind and lift still move the loose motes.
+    const end = 0.54 + (calm ? 0.44 : 0.36) / PERIOD;
+    const peak = fx.p.glints ** 0.72 * (flat ? 0.95 : 1.15);
+    fx.shape(focusGlints, {
+      name: 'glints', dur: PERIOD, pos: [0, 0.09 * S], size: [0.95 * S, 0.42 * S],
+      color: 'core', color2: 'accent', glow: flat ? 0 : 0.95,
+      p: { flash: keys([0, 0], [0.54, 0], [0.60, peak], [0.68, 0.85 * peak], [end, 0], [1, 0]) },
+      close: { p: { flash: keys([0, 1], [0.28, 0]) }, size: keys([0, 1], [0.29, 1], [0.32, 0]) },
     });
-    fx.sprites(glintSpec(-1));
-    fx.sprites(glintSpec(1));
   }
 
   // ---- Calm inward-drifting focus motes: drawn gently toward the centre with light upward buoyancy.

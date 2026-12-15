@@ -2,6 +2,21 @@
 // Painted with c0 (main heart outline), c1 (hot highlight / sheen) and c2 (inner heart badge).
 import { defineShape } from '../core/define.ts';
 
+// Hold one crisp band as the two heartbeat ripples travel outwards.
+export const lifePulse = defineShape({
+  name: 'life-pulse',
+  about: 'A two-tone ripple with a bright inner rim that closes as the heartbeat subsides.',
+  params: { radius: 0.6, width: 0.16 },
+  glsl: `vec4 shape(vec2 uv) {
+  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
+  float w = min(0.21, max(p_width * 0.5, min(0.74 * px, 3.5 * p_width)));
+  float r = length(uv) - p_radius;
+  float d = abs(r) - w;
+  vec3 col = mix(c1, c0, smoothstep(-0.58 * w - 0.001, 0.42 * w, r));
+  return vec4(inked(col, d * max(1.0, 0.12 / max(0.001, w))), fill(d) * step(0.004, p_width));
+}`,
+});
+
 export const lifeToken = defineShape({
   name: 'life-token',
   about: 'A heart-outline extra-life token: bold c0 heart rim, c2 nested inner heart badge and c1 specular glint.',

@@ -44,6 +44,13 @@ The option is `warm`, on every host above (for the Canvas 2D bridge: `createCanv
 - `warm: { blends: ['multiply', 'screen'] }`: the same, and every one of them again in each blend named.
 - `warm: false`: nothing ahead. Each program is built at its first draw, as before.
 
+## Releasing a host
+
+Call `dispose()` when removing a host. It cancels the automatic canvas or overlay clock and detaches the
+meshes immediately. A pending three.js compile keeps its materials until the last compile settles. Private
+WebGL canvases release their contexts when the browser supports it. Canvases and contexts supplied by the
+game stay available to the game.
+
 ## What is built
 
 **By default**, for every installed effect, under the game's theme, element and backdrop:
@@ -83,7 +90,8 @@ effects, 687 programs):
 | Software | `render/gl2` | 6.6 s | 15 ms | 687 frames |
 | Software | `render/three` | 0.5 s | 105 ms | 678 frames |
 
-- The WebGL2 renderer has at most 32 programs being built at once. Each look at whether they are ready asks about
+- Concurrent warm-ups on one WebGL2 renderer share a limit of 32 builds. A second call waits for any programs
+  it shares with the first. Each look at whether they are ready asks about
   every one still waiting, so all 685 at once held the page's thread for up to 129 ms in one piece, against 37 ms
   with 32, in the same 3.3 s overall. Fewer at once only takes longer (8.1 s with 8).
 - The three.js renderer hands every mesh to three's `compileAsync` in one call, which holds the thread for about a
@@ -198,7 +206,8 @@ run to run, and the picture does not.
   - `--accept` plays every effect in two renderers and three themes: 9.5 minutes for 404 effects here. `--sample 40`
     takes that many effects evenly from the list, the same ones every run: about a minute. A sample checks the
     warm-up; only the full run can say that every effect's shaders build on the machine it runs on.
-  - `--only a.b,c.d` measures the named effects.
+  - `--only a.b,c.d` reads and bundles just the named effects. Add `--library` to include the whole-library pass.
+    With `--sample 24 --no-library`, the tool lists the available names but bundles only the 24 chosen files.
 - `core/warm.test.ts` checks the list in Node: every program the core draws in a plain play is on it, for every
   installed effect and theme, and the list for the first twelve effects is the one written down there.
 - `hosts/hosts.test.ts` follows the three.js warm-up with a stand-in renderer, checks with a stand-in context that

@@ -65,6 +65,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const liveAim = (): number => aimAngle(fx.target);
 
   // ---- 1. Smoke: billowing dark smoke curling off the top and far end of the fire cone (drawn behind the fire).
+  // Inherit the cooler end of a supplied palette, or use the smoke's own tint when given.
+  const smokeColor: Role = fx.recoloured('smoke', true) ? 'primary' : fx.recoloured() ? 'secondary' : 'dark';
   const smokeSeed = fx.rand.int(0x7fffffff);
   const smokeInit = (): StreamState => ({ rng: new Rng(smokeSeed), items: [], owed: 0, opened: false, t: 0 });
   const smokeStep = (s: StreamState, dt: number, t: number, io: SimIo): void => {
@@ -136,7 +138,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             y: p.y + p.vy * rem,
             size: pixel ? size * 0.78 : size,
             sprite: 'puff',
-            color: 'dark',
+            color: smokeColor,
             alpha: soft ? 0.44 * fadeIn * fadeOut : 1,
             rot: p.rot + p.spin * rem,
             glow: 0,
@@ -150,6 +152,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 2. Flames: dense widening cone of fire puffs that start small & hot at the nozzle, then expand, slow, rise & cool.
   const flameSeed = fx.rand.int(0x7fffffff);
+  const hot: Role = fx.recoloured('flames') ? 'accent' : 'core';
   const flameInit = (): StreamState => ({ rng: new Rng(flameSeed), items: [], owed: 0, opened: false, t: 0 });
   const flameStep = (s: StreamState, dt: number, t: number, io: SimIo): void => {
     const rng = s.rng;
@@ -240,8 +243,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
           const px = p.x + p.vx * rem;
           const py = p.y + p.vy * rem;
           const pr = p.rot + p.spin * rem;
-          // Cool from white-hot core at the nozzle -> blazing primary mid-stream -> deeper secondary at the wide far end.
-          const role: Role = u < 0.22 ? 'core' : u < 0.6 ? 'primary' : 'secondary';
+          // A band of hot accent separates the pilot from the body when the game supplies a palette.
+          const role: Role = u < 0.34 ? hot : u < 0.64 ? 'primary' : 'secondary';
           if (soft) {
             const a = Math.min(1, u / 0.08) * (u > 0.56 ? 1 - ease.in((u - 0.56) / 0.44) : 1);
             const velRot = Math.atan2(p.vy, p.vx);
@@ -253,7 +256,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
               size: rawSize * 1.25,
               sprite: 'mote',
               color: role,
-              alpha: (role === 'core' ? 0.52 : role === 'primary' ? 0.48 : 0.44) * a,
+              alpha: (role === hot ? 0.52 : role === 'primary' ? 0.48 : 0.44) * a,
               glow: role === 'secondary' ? 0.5 : 0.78,
               rand: p.r,
             });
@@ -265,7 +268,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
               rot: velRot,
               sprite: 'disc',
               color: role,
-              alpha: (role === 'core' ? 0.76 : role === 'primary' ? 0.66 : 0.54) * a,
+              alpha: (role === hot ? 0.76 : role === 'primary' ? 0.66 : 0.54) * a,
               glow: role === 'secondary' ? 0.42 : 0.72,
               rand: p.r,
             });
@@ -316,7 +319,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: () => liveAim(),
     size: [jetQuadX, jetQuadY],
     color: 'primary',
-    color2: 'core',
+    color2: fx.recoloured('jet') ? 'accent' : 'core',
     color3: 'secondary',
     glow: soft ? 0.8 : 0,
     alpha: soft ? 0.92 : 1,
@@ -497,8 +500,8 @@ export default defineEffect({
     puffSize: { default: 1, min: 0.55, max: 1.6, about: 'Size of the expanding fire and smoke puffs along the stream.' },
     rise: { default: 2.2, min: 0.4, max: 4.2, about: 'Upward thermal buoyancy on fire puffs, embers and smoke, multiplied by game gravity.' },
     turbulence: { default: 1, min: 0, max: 2, about: 'Billowing curl and wobble at the widening far end of the fire cone; 0 streams cleanly straight.' },
-    embers: { default: 22, min: 0, max: 55, about: 'Bright sparks and embers peeling off the top of the flame cone per second.' },
-    smoke: { default: 14, min: 0, max: 36, about: 'Dark smoke puffs trailing off the upper edge and far tip of the fire per second.' },
+    embers: { default: 22, min: 0, max: 55, about: 'Bright sparks and embers peeling off the top of the flame cone per second, 0 for none.' },
+    smoke: { default: 14, min: 0, max: 36, about: 'Smoke puffs trailing off the upper edge and far tip of the fire per second, 0 for none.' },
     pilot: { default: 1, min: 0.3, max: 2, about: 'Size of the flickering pilot flame and pressurized jet core at the nozzle mouth.' },
   },
   variants: {

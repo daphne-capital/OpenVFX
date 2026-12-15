@@ -13,7 +13,6 @@ const RELEASE = 0.6;
 function make(fx: Fx<Params>, calm: boolean): void {
   const area = fx.p.area;
   const density = fx.p.density;
-  const starSize = fx.p.starSize;
   const drift = fx.p.drift * (calm ? 0.45 : 1);
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
@@ -21,12 +20,21 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const onLight = fx.look.backdrop === 'light';
   // Pixel crosses stay upright on the art-pixel grid so their four points never break into jagged diagonal chunks.
   const spin = calm || pix ? 0 : fx.p.spin;
-  const k = density * fx.intensity;
+  // Share the available space between the layers. In a small, busy field,
+  // trade some of the extra count for room between stars, then ease their
+  // radii toward that spacing. Both controls keep increasing independently.
+  const fill = 0.4 + 0.24 * fx.p.glints + 0.22 * fx.p.shimmer + 0.14 * fx.p.motes;
+  const requested = density * fx.intensity;
+  const crowd = requested * fill * (1.8 / area) ** 2;
+  const k = requested / Math.max(1, crowd / (pix ? 1 : 1.8)) ** 0.48;
+  const footprint = fx.p.starSize * Math.sqrt(k * fill) * (1.8 / area);
+  const shrink = Math.max(1, footprint / (pix ? 1 : 1.35)) ** 0.78;
+  const starSize = fx.p.starSize / shrink;
   // Soft themes feather thin four-point arms and do not get the flat themes' chunk boost, so scale stars up by edge
   // softness to keep equal visual weight across neon, toon and pixel; keep drifting motes delicate beside the stars.
   const starWeight = (1 + 0.85 * fx.look.edge) * starSize;
   const shimmerWeight = (1 + 0.55 * fx.look.edge) * starSize;
-  const moteWeight = (1 + 0.45 * fx.look.edge) / Math.sqrt(fx.look.chunk);
+  const moteWeight = (1 + 0.45 * fx.look.edge) / Math.sqrt(fx.look.chunk * shrink);
   // Flat themes (toon, pixel) draw solid opaque paint rather than additive light, so keep glow moderate there while
   // letting soft themes shine at full light.
   const lightGlow = flat ? 0.45 : 1;
@@ -45,7 +53,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: 0,
       size: [0.42 * starSize, 0.8 * starSize],
       sizeOver: keys([0, 0.35], [0.35, 1], [1, 0.45]),
-      alpha: calm ? 0.22 : 0.24,
+      alpha: (calm ? 0.22 : 0.24) / Math.sqrt(shrink),
       alphaOver: keys([0, 0], [0.3, 1], [1, 0]),
       color: ['secondary', 'primary'],
       glow: 1,
@@ -179,7 +187,7 @@ export default defineEffect({
   params: {
     density: { default: 1, min: 0.25, max: 2.5, about: 'How many sparkles twinkle at once: 0.25 is a sparse shimmer, 1 a gentle glitter, 2.5 a dense enchanted field.' },
     area: { default: 1.8, min: 0.6, max: 4.5, about: 'Radius of the glittering area in units; 1.8 covers an enchanted patch, 4.5 a wide clearing.' },
-    starSize: { default: 1, min: 0.5, max: 2, about: 'Size of the twinkling four-point stars and glints; 2 is twice as big.' },
+    starSize: { default: 1, min: 0.5, max: 2, about: 'Size of the four-point stars and glints. In a crowded field they grow more slowly so the tips stay separate.' },
     glints: { default: 1, min: 0, max: 2.5, about: 'How many angled accent four-point glints flash between the main stars; 0 for none.' },
     shimmer: { default: 1, min: 0, max: 2.5, about: 'How many secondary diamond shimmer specks twinkle across the field; 0 for none.' },
     motes: { default: 1, min: 0, max: 2.5, about: 'How many slow buoyant motes drift between the twinkling stars; 0 for none.' },
@@ -204,9 +212,9 @@ export default defineEffect({
       params: { area: 2.8, density: 1.5, spin: 2.2, drift: 1.6 },
     },
     subtle: {
-      about: 'A quiet, sparse shimmer: small slow-paced sparkles with no accent glints, for gentle background magic.',
+      about: 'A quiet, sparse shimmer: slow-paced floating stars with no accent glints, for gentle background magic.',
       speed: 0.7,
-      params: { density: 0.45, starSize: 0.75, glints: 0, motes: 0.6 },
+      params: { density: 0.63, starSize: 1.16, glints: 0, motes: 0.75, drift: 0.55, spin: 0.2 },
     },
     dense: {
       about: 'A rich glittering cloud: packed with large twinkling stars, bright glints and lively rising motes.',

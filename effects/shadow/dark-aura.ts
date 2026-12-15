@@ -44,12 +44,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     space: 'ground',
     size: R * 1.28 * k,
     color: 'bad',
-    color2: 'dark',
-    color3: 'secondary',
+    color2: fx.recoloured('pool') ? 'secondary' : 'dark',
+    color3: fx.recoloured('pool') ? 'accent' : 'secondary',
     glow: 0,
     alpha: 1,
     p: {
       radius: 0.74,
+      tint: fx.recoloured('pool') ? 1 : 0,
       darkness,
       rim,
       pulse: pulseAmt,
@@ -61,7 +62,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 2. Periodic dull throb pulsing outward through the pool once per 2 s cycle (clean un-inked ring).
-  if (pulseAmt > 0.02) {
+  if (pulseAmt > 0) {
     fx.shape(darkPulseRing, {
       name: 'pulse',
       space: 'ground',
@@ -90,12 +91,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: [0, flameH * 0.84],
     size: [flameW, flameH],
     color: 'bad',
-    color2: 'dark',
+    color2: fx.recoloured('flames') ? 'accent' : 'dark',
     color3: 'secondary',
     glow: soft ? 0.18 : 0,
     alpha: 1,
     p: {
       tongues,
+      tint: fx.recoloured('flames') ? 1 : 0,
       darkness,
       rim,
       rise: 1,
@@ -128,7 +130,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: soft ? 0.72 * darkness : 0.9,
     alphaOver: fade(0.14, 0.38),
     wobble: { amp: calm ? 0.05 : 0.18, freq: 1.4 },
-    color: ['bad', 'dark', 'dark', 'dark'],
+    color: fx.recoloured('wisps') ? ['primary', 'secondary', 'accent'] : ['bad', 'dark', 'dark', 'dark'],
     glow: 0,
     close: SHRINK_FAST,
   });
@@ -156,7 +158,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 5. Small motes drawn DOWN into the ground pool, as if light is being drained.
-  if (fx.p.motes >= 1) {
+  if (fx.p.motes > 0) {
     const moteRate = fx.p.motes * (calm ? 0.55 : 1) * fx.intensity;
     fx.sprites({
       name: 'motes',
@@ -201,7 +203,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: sinkShrink,
     alpha: soft ? 0.75 * darkness : 0.9,
     alphaOver: fade(0.05, 0),
-    color: ['dark', 'dark', 'bad'],
+    color: fx.recoloured('wisps') ? ['accent', 'secondary', 'primary'] : ['dark', 'dark', 'bad'],
     glow: 0,
   });
   fx.sprites({

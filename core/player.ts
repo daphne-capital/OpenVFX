@@ -858,6 +858,9 @@ export interface Vfx {
 export type VfxPlayer = Vfx & Required<Pick<Vfx, 'setOptions' | 'sequence' | 'compose'>>;
 
 export function createVfx(options: VfxOptions): VfxPlayer {
+  // JavaScript callers do not get the TypeScript check on the two required options.
+  if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
+  if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
   const sys = new System(options);
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {

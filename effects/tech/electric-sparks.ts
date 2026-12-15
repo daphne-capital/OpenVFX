@@ -49,9 +49,9 @@ function planBursts(fx: Fx<Params>, calm: boolean): readonly ShortBurst[] {
   const step = span / count;
   const list: ShortBurst[] = [];
   for (let i = 0; i < count; i += 1) {
-    // Keep burst 0 past t = 0.14 and the last burst by 1.52 so loop boundaries stay smooth and no fresh burst pops after stop().
-    const jitter = i === 0 ? fx.rand.range(0, 0.06) : fx.rand.range(-0.2, 0.2) * step;
-    const at = Math.max(0.14, Math.min(1.52, 0.14 + i * step + jitter));
+    // A short charging buzz leads into the first arc after a quiet seam.
+    const jitter = fx.rand.range(-0.2, 0.2) * step;
+    const at = i === 0 ? 0.075 : Math.min(1.52, 0.14 + i * step + jitter);
     const dur = calm ? fx.rand.range(0.22, 0.28) : fx.rand.range(0.2, 0.28);
     const strength = fx.rand.range(0.84, 1.18);
     // Main spray cone aims roughly outward/upward with erratic seeded tilt per burst.
@@ -81,119 +81,85 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const closeMark = soft
     ? { alpha: keys([0, 1], [0.55, 0]), size: keys([0, 1], [0.75, 0.2]) }
     : { size: keys([0, 1], [0.3, 0]) };
-  const closeShape = soft
-    ? { alpha: keys([0, 1], [0.22, 0]) }
-    : { size: keys([0, 1], [0.16, 0]) };
-  const closeLight = { alpha: keys([0, 1], [0.35, 0]) };
+  const cutPower = { size: 0, alpha: 0 };
 
-  // ---- 1. Blinking fault light & glow halo at the origin during each erratic burst, then quiet between bursts.
-  for (const b of bursts) {
-    const glowDur = b.dur * 1.25;
-    const glowFrac = Math.min(0.45, glowDur / PERIOD);
-
-    if (soft) {
-      const peakAlpha = calm ? 0.42 : lightBg ? 0.58 : 0.84;
-      fx.shape(glow, {
-        name: 'blink',
-        at: b.at,
-        dur: PERIOD,
-        size: (u) => {
-          const t = u / glowFrac;
-          if (t >= 1) return 0;
-          const flick = calm ? 1 : 0.76 + 0.24 * Math.sin(t * 28);
-          return (0.82 + 0.38 * b.strength) * k * flick * keys([0, 0.55], [0.16, 1], [0.65, 0.78], [1, 0])(t);
-        },
-        color: 'primary',
-        color2: 'core',
-        glow: 1,
-        alpha: (u) => {
-          const t = u / glowFrac;
-          if (t >= 1) return 0;
-          const flick = calm ? 1 : 0.7 + 0.3 * Math.sin(t * 34);
-          return peakAlpha * flick * keys([0, 0.35], [0.14, 1], [0.62, 0.68], [1, 0])(t);
-        },
-        p: { radius: 0.9, power: 1.85 },
-        close: closeShape,
-      });
-    } else {
-      // Flat themes (toon, pixel): crisp blinking starburst core at the fault that shrinks shut solidly.
-      const popFrac = Math.min(0.35, (b.dur * 0.95) / PERIOD);
-      fx.shape(burst, {
-        name: 'blink',
-        at: b.at,
-        dur: PERIOD,
-        rot: fx.rand.angle(),
-        size: (u) => {
-          const t = u / popFrac;
-          if (t >= 1) return 0;
-          const flick = calm ? 1 : 0.78 + 0.22 * Math.sin(t * 26);
-          return 0.52 * b.strength * k * flick * keys([0, 0.45], [0.22, 1], [0.72, 0.62], [1, 0])(t);
-        },
-        color: 'primary',
-        color2: 'core',
-        glow: 0.3,
-        alpha: 1,
-        p: { radius: 0.85, spikes: 7, sharp: 1.9, inner: 0.3, jitter: 0.45 },
-        close: closeShape,
-      });
+  // Show one electrical discharge at a time. The core replaces a named
+  // shape with a picture once, so use one clock for all of its flashes.
+  const current = (u: number): ShortBurst => {
+    for (let i = bursts.length - 1; i > 0; i--) {
+      const b = bursts[i]!;
+      if (u * PERIOD >= b.at) return b;
     }
+    return bursts[0]!;
+  };
+  const elapsed = (u: number, b = current(u)): number => u * PERIOD < b.at ? 2 : (u * PERIOD - b.at) / b.dur;
+  const peakAlpha = calm ? 0.42 : lightBg ? 0.58 : 0.84;
 
-    // Dynamic blinking point light at the origin.
-    fx.light({
+  // ---- 1. Flash and matching point light. Both shut off on repair.
+  if (soft) {
+    fx.shape(glow, {
       name: 'blink',
-      at: b.at,
-      dur: PERIOD,
-      color: 'primary',
-      radius: 3.4 * k,
-      intensity: (u) => {
-        const t = u / glowFrac;
-        if (t >= 1) return 0;
-        const flick = calm ? 1 : 0.6 + 0.4 * Math.sin(t * 32);
-        return (calm ? 0.9 : 1.9) * b.strength * flick * keys([0, 0.2], [0.15, 1], [0.65, 0.6], [1, 0])(t);
+      size: (u) => {
+        const b = current(u);
+        const t = elapsed(u, b) / 1.25;
+        const flick = calm ? 1 : 0.76 + 0.24 * Math.sin(t * 28);
+        return (0.82 + 0.38 * b.strength) * k * flick * keys([0, 0.55], [0.16, 1], [0.65, 0.78], [1, 0])(t);
       },
-      close: closeLight,
+      color: 'primary', color2: 'core', glow: 1,
+      alpha: (u) => {
+        const t = elapsed(u) / 1.25;
+        const flick = calm ? 1 : 0.7 + 0.3 * Math.sin(t * 34);
+        return peakAlpha * flick * keys([0, 0.35], [0.14, 1], [0.62, 0.68], [1, 0])(t);
+      },
+      p: { radius: 0.9, power: 1.85 },
+      close: cutPower,
+    });
+  } else {
+    fx.shape(burst, {
+      name: 'blink', rot: (u) => current(u).dir,
+      size: (u) => {
+        const b = current(u);
+        const t = elapsed(u, b) / 0.95;
+        const flick = calm ? 1 : 0.78 + 0.22 * Math.sin(t * 26);
+        return 0.52 * b.strength * k * flick * keys([0, 0.45], [0.22, 1], [0.72, 0.62], [1, 0])(t);
+      },
+      color: 'primary', color2: 'core', glow: 0.3,
+      p: { radius: 0.85, spikes: 7, sharp: 1.9, inner: 0.3, jitter: 0.45 },
+      close: cutPower,
     });
   }
+  fx.light({
+    name: 'blink', color: 'primary', radius: 3.4 * k,
+    intensity: (u) => {
+      const b = current(u);
+      const t = elapsed(u, b) / 1.25;
+      const flick = calm ? 1 : 0.6 + 0.4 * Math.sin(t * 32);
+      return (calm ? 0.9 : 1.9) * b.strength * flick * keys([0, 0.2], [0.15, 1], [0.65, 0.6], [1, 0])(t);
+    },
+    close: cutPower,
+  });
 
-  // ---- 2. Short erratic zigzag electric arcs snapping out from the fault during each burst.
-  for (let bi = 0; bi < bursts.length; bi += 1) {
-    const b = bursts[bi]!;
-    const arcFrac = Math.min(0.45, b.dur / PERIOD);
-    const quad = (arcReach * b.strength) / 0.72;
-    fx.shape(shortArcs, {
-      name: 'arcs',
-      at: b.at,
-      dur: PERIOD,
-      size: (u) => (u < arcFrac ? quad : 0),
-      color: 'core',
-      color2: bi % 3 === 1 ? 'accent' : 'primary',
-      color3: 'secondary',
-      glow: soft ? 0.95 : 0.3,
-      alpha: soft
-        ? (u) => {
-            const t = u / arcFrac;
-            if (t >= 1) return 0;
-            return keys([0, 0.4], [0.12, 1], [0.72, 0.9], [1, 0])(t);
-          }
-        : 1,
-      p: {
-        count: calm ? Math.max(1, Math.min(2, arcCount)) : arcCount,
-        width: (u) => {
-          const t = u / arcFrac;
-          if (t >= 1) return 0;
-          const baseW = soft ? 0.05 : pixel ? 0.058 : 0.082;
-          return baseW * keys([0, 0.55], [0.14, 1], [0.76, 0.82], [1, 0])(t);
-        },
-        jag: calm ? 0.12 : 0.19,
-        snap: calm ? 0 : 20,
-        reach: 0.72,
-      },
-      close: closeShape,
-    });
-  }
+  // ---- 2. Short zigzags snap out from the fault as the flash ignites.
+  const baseW = soft ? 0.05 : pixel ? 0.058 : 0.082;
+  fx.shape(shortArcs, {
+    name: 'arcs',
+    size: (u) => elapsed(u) < 1 ? arcReach * current(u).strength / 0.72 : 0,
+    rot: (u) => current(u).dir,
+    color: 'core', color2: 'accent', color3: 'secondary',
+    glow: soft ? 0.95 : 0.3,
+    alpha: soft ? (u) => keys([0, 0.4], [0.12, 1], [0.72, 0.9], [1, 0])(elapsed(u)) : 1,
+    p: {
+      count: calm ? Math.min(2, arcCount) : arcCount,
+      width: (u) => baseW * keys([0, 0.55], [0.14, 1], [0.76, 0.82], [1, 0])(elapsed(u)),
+      jag: calm ? 0.12 : 0.19,
+      snap: calm ? 0 : 20,
+      reach: 0.72,
+    },
+    close: cutPower,
+  });
 
   // ---- 3. Wisps of burnt electrical smoke curling up from the fault after each burst.
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     for (const b of bursts) {
       fx.sprites({
         name: 'smoke',
@@ -216,7 +182,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           : keys([0, 0.25], [0.22, 1.0], [0.7, 1.05], [1, 0]),
         rot: [0, TAU],
         spin: [-0.9, 0.9],
-        color: ['secondary', 'dark', 'dark'],
+        color: fx.recoloured('smoke') ? ['primary', 'accent', 'secondary'] : ['secondary', 'dark', 'dark'],
         alpha: soft ? 0.48 : 1,
         alphaOver: soft ? keys([0, 0], [0.18, 0.85], [0.65, 0.55], [1, 0]) : 1,
         glow: 0.18,
@@ -270,7 +236,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const fricK = extFloor ? extFloor.friction : 0.72;
       const grav = (calm ? 7.5 : 13.5) * io.gravity;
 
-      if (!io.stopped) {
+      if (!io.stopped && io.density > 0) {
         const burstRng = new Rng(simSeed + cycle * 997);
         for (let bi = 0; bi < bursts.length; bi += 1) {
           const b = bursts[bi]!;
@@ -373,14 +339,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
-  // ---- 6. Timed zap/sparkle sounds and subtle electrical jolt feel on each burst.
-  for (const b of bursts) {
-    fx.sound('zap', { at: b.at, volume: 0.55 * b.strength, pitch: 1.05 + (b.strength - 1) * 0.5 });
-    fx.sound('sparkle', { at: b.at + 0.05, volume: 0.28 * b.strength, pitch: 1.35 });
-    if (!calm) {
-      fx.feel({ at: b.at, shake: 0.08 * b.strength });
-    }
-  }
+  // Start cues fire only once, even on a loop. Keep a faint electrical
+  // buzz until repair and leave the release to the sparks already falling.
+  const first = bursts[0]!.strength;
+  fx.sound('sparkle', { volume: 0.32 * first, pitch: 1.35 });
+  fx.sound('zap', { loop: true, volume: 0.24 * first, pitch: 0.9 });
+  if (!calm) fx.feel({ shake: 0.08 * first });
 }
 
 export default defineEffect({
@@ -420,9 +384,10 @@ export default defineEffect({
       volume: 1.25,
     },
     dying: {
-      about: 'A sputtering low-power fault: one infrequent amber short per loop with a handful of low-bouncing sparks.',
+      about: 'A sputtering low-power fault: two short amber flickers with a handful of low-bouncing sparks and a lingering puff of smoke.',
       colors: ['#ffb833', '#d95b16', '#fff2b2'],
-      params: { bursts: 1, sparks: 8, arcReach: 0.55, arcCount: 1, spread: 0.65, smoke: 2 },
+      params: { bursts: 2, sparks: 11, arcReach: 0.72, arcCount: 2, spread: 0.8, smoke: 4, bounce: 0.3 },
+      parts: { smoke: { size: 1.45 }, embers: { size: 1.25 }, sparks: { size: 1.15 } },
       volume: 0.65,
     },
     welder: {

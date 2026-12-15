@@ -30,7 +30,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: flat
       ? [(u) => 0.34 * scorchS * scorchFlat(u), (u) => 0.44 * scorchS * scorchFlat(u)]
       : [ramp(0.26 * scorchS, 0.38 * scorchS, ease.outCubic), ramp(0.32 * scorchS, 0.48 * scorchS, ease.outCubic)],
-    color: 'secondary', color2: 'core', color3: 'dark', glow: 0,
+    color: 'secondary', color2: 'core', color3: fx.recoloured('scorch') ? 'primary' : 'dark', glow: 0,
     alpha: flat ? 1 : keys([0, 0.96], [0.48, 0.90], [1, 0]),
     p: { radius: 0.58, heat: calm ? 0 : keys([0, 0.95], [0.16, 0]), phase, solid: flat ? 1 : 0 },
   });
@@ -72,7 +72,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: 0.06, spread: 1.05, speed: [1.4 * dustScale, 4.2 * dustScale], drag: 2.8, gravity: -0.5,
     size: [0.22 * dustScale, 0.38 * dustScale], sizeOver: puffSizeCurve,
     rot: [0, TAU], spin: calm ? [-0.5, 0.5] : [-1.8, 1.8],
-    color: ['dark', 'secondary', 'dark'], alpha: flat ? 0.95 : 0.74,
+    color: fx.recoloured('dust') ? ['secondary', 'secondary', 'primary'] : ['dark', 'secondary', 'dark'], alpha: flat ? 0.95 : 0.74,
     alphaOver: puffAlphaCurve, glow: 0.02,
   });
   fx.sprites({
@@ -82,7 +82,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble: { amp: 0.06, freq: 2.2 },
     size: [0.22 * dustScale, 0.44 * dustScale], sizeOver: puffSizeCurve,
     rot: [0, TAU], spin: calm ? [-0.4, 0.4] : [-1.4, 1.4],
-    color: ['light', 'core', 'core', 'primary', 'dark'], alpha: flat ? 0.96 : 0.82,
+    color: fx.recoloured('dust') ? ['accent', 'primary', 'secondary'] : ['light', 'core', 'core', 'primary', 'dark'], alpha: flat ? 0.96 : 0.82,
     alphaOver: puffAlphaCurve, glow: 0.05,
   });
 
@@ -95,7 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.095 * chipS, 0.155 * chipS], aspect: [1.15, 1.85], rot: [0, TAU],
     spin: calm ? [-3, 3] : [-14, 14],
     sizeOver: keys([0, 0.9], [0.14, 1], [0.78, 0.85], [1, 0]), alphaOver: fall(0.78),
-    color: ['core', 'light', 'primary', 'secondary'], glow: 0.12,
+    color: ['core', fx.recoloured('chips') ? 'accent' : 'light', 'primary', 'secondary'], glow: 0.12,
   });
   fx.sprites({
     name: 'chips', sprite: 'shard', at: 0.01, count: Math.max(2, Math.round(chipN * 0.65)), emit: 0.03, life: [0.22, 0.44],
@@ -104,11 +104,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.06 * chipS, 0.095 * chipS], aspect: [1.0, 1.35], rot: [0, TAU],
     spin: calm ? [-2, 2] : [-11, 11],
     sizeOver: keys([0, 0.9], [0.75, 0.8], [1, 0]), alphaOver: fall(0.75),
-    color: ['light', 'core', 'primary', 'dark'], glow: 0.08,
+    color: fx.recoloured('chips') ? ['accent', 'primary', 'secondary'] : ['light', 'core', 'primary', 'dark'], glow: 0.08,
   });
 
   // ---- 5. Almost no sparks by default (2 brief glint flecks); games can dial up for metal or off for stone/wood.
-  if (fx.p.sparks >= 1) {
+  if (fx.p.sparks > 0) {
     fx.sprites({
       name: 'sparks', sprite: 'spark', count: fx.p.sparks * n, emit: 0.015, life: [0.14, 0.24],
       from: { shape: 'point', at: [0.06, 0] },
@@ -150,7 +150,7 @@ export default defineEffect({
     chipSpeed: { default: 6.5, min: 3.0, max: 12.0, about: 'Top kickback speed of the chips along +x in units per second; faster chips arc further.' },
     spread: { default: 1.15, min: 0.4, max: 2.2, about: 'Width of the chip spray cone in radians around +x.' },
     scorch: { default: 1.0, min: 0.4, max: 2.0, about: 'Size of the pitted dark scorch mark left on the surface.' },
-    sparks: { default: 2, min: 0, max: 10, about: 'Tiny brief glint flecks at the strike point; 2 is almost none, 10 suits metal.' },
+    sparks: { default: 2, min: 0, max: 10, about: 'Tiny brief glint flecks at the strike point; 0 for none, 10 suits metal.' },
   },
   variants: {
     concrete: {

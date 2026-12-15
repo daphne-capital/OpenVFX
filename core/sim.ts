@@ -15,6 +15,32 @@ const SIM_STEP = 1 / 60;
  */
 const SIM_MAX_STEPS = 36000;
 
+// A stepped theme can draw past the time of a subsequent stop. Replaying those steps with the latest aim
+// would move every particle emitted before the turn. Store changes only, in the sim's own step numbers.
+interface Controls {
+  from: number;
+  target: Vec2;
+  inputs: ReadonlyMap<string, number>;
+}
+const DEFAULT_CONTROLS: Controls = { from: 0, target: [0, 0], inputs: new Map() };
+
+function remember(mem: SimMem, from: number, run: Run): void {
+  const last = mem.controls?.at(-1) ?? DEFAULT_CONTROLS;
+  const [x, y] = run.target ?? DEFAULT_CONTROLS.target;
+  const sameAim = last.target[0] === x && last.target[1] === y;
+  let sameInputs = last.inputs.size === run.inputs.size;
+  if (sameInputs) {
+    for (const [key, value] of run.inputs) {
+      if (last.inputs.get(key) !== value) { sameInputs = false; break; }
+    }
+  }
+  if (sameAim && sameInputs) return;
+  const controls = mem.controls ??= [];
+  // At most one change per step. Trim in batches so continuous aim updates have bounded cost.
+  if (controls.length >= SIM_MAX_STEPS + 512) controls.splice(0, 512);
+  controls.push({ from, target: sameAim ? last.target : [x, y], inputs: sameInputs ? last.inputs : new Map(run.inputs) });
+}
+
 /**
  * What a sim has worked out so far. It is kept apart from the layer so a play restyled while it runs
  * (handle.style) can hand it to the rebuilt layer, and the sim goes on from where it is under the new forces.
@@ -27,6 +53,7 @@ export interface SimMem {
   stopSeen: number;
   /** Its random numbers, which go on from where the steps so far left them. */
   rng: Rng;
+  controls?: Controls[];
 }
 
 /**
@@ -45,10 +72,11 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
   const ground = spec.space === 'ground';
   const mem: SimMem = { state: null, steps: 0, seed: -1, stopSeen: Infinity, rng: new Rng(1) };
   let current: Run | null = null;
+  let replay: Controls | null = null;
   let place: Place | null = null;
   const io: SimIo = {
-    input: (name, fallback) => current?.inputs.get(name) ?? fallback,
-    get target(): Vec2 { return current?.target ?? [0, 0]; },
+    input: (name, fallback) => (replay ?? current)?.inputs.get(name) ?? fallback,
+    get target(): Vec2 { return (replay ?? current)?.target ?? [0, 0]; },
     get intensity(): number { return current?.intensity ?? 1; },
     density,
     gravity: look.gravity,
@@ -100,6 +128,12 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
       const stopAt = (run.stopAge - start - mods.delay) * mods.rate;
       const restop = run.stopAge !== mem.stopSeen && (mem.steps - 1) * SIM_STEP >= (Math.min(run.stopAge, mem.stopSeen) - start - mods.delay) * mods.rate;
       mem.stopSeen = run.stopAge;
+      const previous = mem.seed === run.seed ? mem.steps : 0;
+      if (mem.seed !== run.seed) delete mem.controls;
+      // A backward seek discards the future. The next new steps use the game's live controls.
+      if (mem.controls && want < previous) {
+        while ((mem.controls.at(-1)?.from ?? -1) >= want) mem.controls.pop();
+      }
       if (mem.state === null || want < mem.steps || mem.seed !== run.seed || restop) {
         mem.seed = run.seed;
         rng.reset(hash(run.seed, index, 0x51));
@@ -111,14 +145,27 @@ export function simLayer<S>(spec: SimSpec<S>, look: Look, index: number, density
         mem.state = spec.init(rng);
         mem.steps = want - SIM_MAX_STEPS;
       }
+      const firstNew = Math.max(previous, mem.steps);
+      if (want > firstNew && (mem.controls || run.target || run.inputs.size)) remember(mem, firstNew, run);
       const state = mem.state as S;
+      let change = 0;
+      replay = mem.steps < previous ? DEFAULT_CONTROLS : null;
+      let next = replay ? mem.controls?.[0] : undefined;
       while (mem.steps < want) {
+        if (replay) {
+          if (mem.steps >= previous) replay = null;
+          else while (next && next.from <= mem.steps) {
+            replay = next;
+            next = mem.controls?.[++change];
+          }
+        }
         const t = mem.steps * SIM_STEP;
         io.stopped = t >= stopAt;
         io.sinceStop = io.stopped ? t - stopAt : 0;
         spec.step(state, SIM_STEP, t, rng, io);
         mem.steps += 1;
       }
+      replay = null;
       io.stopped = lt >= stopAt;
       io.sinceStop = io.stopped ? lt - stopAt : 0;
       place = placed(run, ground, false, mods);

@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, hash01, keys, lerp, TAU } from '../../core/index.ts';
-import type { Closing, Fx, Particle, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Rgb, Role } from '../../core/index.ts';
 
 type Params = 'count' | 'area' | 'height' | 'blinkRate' | 'wander' | 'size' | 'glow' | 'darts';
 
@@ -141,240 +141,131 @@ function sampleFirefly(
   out.scale = 0.76 + 0.42 * h(13);
 }
 
-/** Staggered closing curves so each cohort of fireflies winks out in turn well before the release ends. */
-function cohortClose(index: number, total: number, soft: boolean): Closing {
-  const start = (index / total) * 0.52;
-  const end = Math.min(0.8, start + 0.28);
-  const shrink = keys([0, 1], [start, 1], [end, 0]);
-  return soft ? { size: keys([0, 1], [start, 1], [end, 0.3]), alpha: shrink } : { size: shrink };
-}
+/** Displacement of the meadow lights as they compensate for a gust and settle back into their paths. */
+interface Gust { x: number; y: number; vx: number; vy: number }
 
-/** Shared builder for full and reduced-motion versions so both stay in sync. */
 function make(fx: Fx<Params>, calm: boolean): void {
   const halfW = fx.p.area * 0.5;
   const halfH = fx.p.height * 0.5;
-  const wander = fx.p.wander;
-  const blinkRate = fx.p.blinkRate;
-  const sizeMul = fx.p.size;
-  const glowMul = fx.p.glow;
-  const dartShare = calm ? 0 : fx.p.darts;
+  const { wander, blinkRate, glow: glowMul, darts } = fx.p;
   const soft = fx.look.edge > 0.2;
   const pixel = fx.look.theme.pixel > 0;
   const onDark = fx.look.backdrop === 'dark';
-
-  // Use core for peak-blink glints where it is brighter than gold; on light neon backdrops core turns deep blue.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  // One fixed play seed so all layers (halos, bodies, glints, streaks) lock onto the exact same fireflies.
-  const playSeed = Math.floor(fx.rand.next() * 0x7fffffff) + 1;
+  const playSeed = fx.rand.int(0x7fffffff);
+  const total = Math.max(2, Math.round(fx.p.count * fx.intensity));
+  const dartCount = calm || darts === 0 ? 0 : Math.max(1, Math.min(total - 1, Math.round(total * darts * 0.85)));
+  // Size the lights against the mean spacing, preserving individual blinks and clear
+  // gaps even in a short, crowded meadow. Compression is gradual so both size and
+  // glow still change the appearance at the dense end of the range.
+  const spacing = Math.sqrt(4 * halfW * halfH / total);
+  const fill = (0.62 + 0.09 * glowMul) * fx.p.size / spacing;
+  const room = (1 + fill ** 4) ** -0.20;
+  const sizeMul = fx.p.size * room;
+  // On a coarse grid even the dimmest resting light occupies an entire cell.
+  // In packed swarms let the least luminous insects blink fully off between peaks.
+  const night = pixel && !calm ? Math.max(0, 0.86 - room) : 0;
+  const bodySize = (soft ? 0.132 : pixel ? 0.092 : 0.133) * sizeMul;
+  const haloReach = (0.32 + 0.2 * glowMul) * sizeMul * (0.7 + 0.3 * room);
+  const glintBoost = soft ? 1.75 : pixel ? 1.8 + 0.45 * glowMul : 2.1 + 0.5 * glowMul;
+  type Part = 'farFireflies' | 'halos' | 'fireflies' | 'darters' | 'glints';
 
-  const total = Math.max(6, Math.round(fx.p.count * fx.intensity));
-  const dartCount = Math.round(total * dartShare * 0.85);
-  const mainCount = Math.max(4, total - dartCount);
-  const farCount = Math.max(4, Math.round(total * 0.45));
-
-  // Sized to read clearly in every medium: soft themes add radial glow halos; flat & pixel use bolder bodies and star/cross glints.
-  const bodySize = (soft ? 0.105 : pixel ? 0.088 : 0.112) * sizeMul;
-  const haloReach = (0.31 + 0.2 * glowMul) * sizeMul;
-  const glintBoost = soft ? 1.85 : pixel ? 1.9 + 0.45 * glowMul : 2.25 + 0.5 * glowMul;
-  const state: FireflyState = { x: 0, y: 0, vx: 0, vy: 0, blink: 0, dart: 0, scale: 1 };
-
-  // Brighten the firefly's own resolved colour toward warm white at peak blink on dark backdrops.
-  const ignite = (p: Particle, b: number, strength: number): void => {
-    if (!onDark) return;
-    const lift = strength * b * b;
-    p.rgb[0] = lerp(p.rgb[0], 1, lift);
-    p.rgb[1] = lerp(p.rgb[1], 1, lift);
-    p.rgb[2] = lerp(p.rgb[2], 1, lift * 0.85);
+  // Every layer uses the same flight index, gust response and stop clock. A dimmed or thinned layer leaves the
+  // remaining glints, halos and dart streaks attached to their own insects. Keep the gust within the meadow.
+  const group = (name: Part, count: number, first: number, dart: boolean): void => {
+    if (!count) return;
+    const far = name === 'farFireflies';
+    const custom = fx.recoloured(name);
+    const hues: readonly Role[] = custom ? ['primary', 'secondary', 'accent', 'core'] : ['gold'];
+    const sample: FireflyState = { x: 0, y: 0, vx: 0, vy: 0, blink: 0, dart: 0, scale: 1 };
+    fx.sim<Gust>({
+      name,
+      init: () => ({ x: 0, y: 0, vx: 0, vy: 0 }),
+      step(s, dt, _t, _rng, io) {
+        const ax = io.wind - 12 * s.x - 6 * s.vx;
+        const ay = fx.look.lift + 0.35 * (1 - io.gravity) - 12 * s.y - 6 * s.vy;
+        s.vx += ax * dt;
+        s.vy += ay * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+      },
+      draw(s, pen, t, io) {
+        if (io.density <= 0) return;
+        const n = Math.max(1, Math.round(count * io.density));
+        const dx = s.x / (1 + Math.abs(s.x) / (0.25 * halfW));
+        const dy = s.y / (1 + Math.abs(s.y) / (0.25 * halfH));
+        const u = (t / PERIOD) % 1;
+        const opening = ease.outCubic(clamp01(t / 0.4));
+        for (let i = 0; i < n; ++i) {
+          const id = first + i;
+          const start = (id % COHORTS) * 0.11;
+          const leave = io.stopped ? 1 - ease.smooth(clamp01((io.sinceStop / RELEASE - start) / 0.32)) : 1;
+          if (leave > 0) {
+            sampleFirefly(playSeed, id, u, halfW, halfH, far ? wander * 0.7 : wander,
+              far ? blinkRate * 0.8 : blinkRate, dart, calm, sample);
+            // One offset per insect keeps its halo, glint and tail attached as it crackles.
+            const tick = Math.floor(t * 24 + 1e-6);
+            const jitter = 0.24 * fx.look.jitter;
+            const jx = jitter ? jitter * (hash01(playSeed, id, 41, tick) - 0.5) : 0;
+            const jy = jitter ? jitter * (hash01(playSeed, id, 42, tick) - 0.5) : 0;
+            const x = sample.x + dx + jx;
+            const y = Math.max(io.floor?.y ?? -Infinity, sample.y + dy + jy);
+            const b = sample.blink;
+            const d = sample.dart;
+            const blink = night > 0 ? ease.smooth(clamp01((b - night * (far ? 1.05 : 0.86)) / 0.12)) : 1;
+            const size = bodySize * sample.scale * opening * leave * blink;
+            const role = hues[i % hues.length] ?? 'primary';
+            if (size > 0 && name === 'halos') {
+              pen.mark({ x, y, sprite: 'glow', color: role, glow: 1,
+                size: haloReach * sample.scale * (0.42 + 0.68 * b) * opening * leave,
+                alpha: (0.045 + (0.32 + 0.28 * glowMul) * b) * (0.5 + 0.5 * room) * (onDark ? 1 : 0.86) });
+            } else if (size > 0 && name === 'glints') {
+              const threshold = (soft ? 0.56 : 0.38) + 0.2 * (1 - room);
+              const crest = clamp01((b - threshold) / (1 - threshold));
+              if (crest > 0.05) {
+                pen.mark({ x, y, sprite: 'flare', color: custom ? role : hot,
+                  size: size * glintBoost * (0.7 + 0.3 * room) * (0.45 + 0.78 * ease.outCubic(crest)),
+                  alpha: soft ? (onDark ? 0.92 : 0.95) * crest : 1,
+                  rot: pixel ? 0 : hash01(playSeed, id, 21) * 0.6 - 0.3, glow: 1 });
+              }
+            } else if (size > 0) {
+              const angle = Math.atan2(sample.vy, sample.vx);
+              if (dart && d > 0.12) {
+                const lag = 0.22 * sizeMul * d;
+                pen.mark({ x: x - Math.cos(angle) * lag, y: Math.max(io.floor?.y ?? -Infinity, y - Math.sin(angle) * lag),
+                  sprite: 'spark', rot: angle, aspect: 2 + 3 * d, size: size * (0.33 + 0.5 * d),
+                  alpha: soft ? 0.88 * d : 1, color: role, glow: 0.95 });
+              }
+              const swell = 0.5 + 0.64 * b * (0.85 + 0.15 * glowMul);
+              const alpha = far ? (onDark ? 0.14 : 0.24) + 0.55 * b : (onDark ? 0.23 : 0.34) + 0.75 * b;
+              pen.mark({ x, y, sprite: 'mote', color: role, size: size * swell * (far ? 0.72 : dart ? 1.06 : 1),
+                alpha: soft ? Math.min(1, alpha) : 1, rot: d > 0.12 ? angle : 0, aspect: 1 + 1.25 * d,
+                glow: far ? 0.8 : 1, rand: hash01(playSeed, id, 6) });
+            }
+          }
+        }
+      },
+    });
   };
 
-  // ---- 1. Distant fireflies deeper in the meadow for soft atmospheric depth (2 staggered cohorts).
-  for (let c = 0; c < 2; c += 1) {
-    const n = Math.floor((farCount + c) / 2);
-    if (n > 0) {
-      const close = cohortClose(c * 2 + 1, COHORTS, soft);
-      const idBase = 5000 + c * 500;
-      fx.sprites({
-        name: 'farFireflies', sprite: 'mote', count: n, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: bodySize * (soft ? 0.72 : 0.7), alphaOver: 1, color: 'gold', glow: 0.8, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW * 1.02, halfH * 1.02, wander * 0.7, blinkRate * 0.8, false, calm, state);
-          p.x += state.x;
-          p.y += state.y;
-          const b = state.blink;
-          if (soft) {
-            p.size *= state.scale * (0.55 + 0.52 * b);
-            p.alpha = (onDark ? 0.14 : 0.24) + (onDark ? 0.56 : 0.52) * b;
-          } else {
-            p.size *= state.scale * (b > 0.12 ? 0.55 + 0.5 * b : 0.38);
-            p.alpha = b > 0.12 ? 0.92 : (pixel ? 0 : 0.85);
-          }
-          ignite(p, b, 0.3);
-        },
-      });
-    }
-  }
-
-  // ---- 2. Soft glow halos around each blinking firefly on soft-edged themes, staggered to fade one by one.
+  group('farFireflies', Math.round(total * 0.45), 5000, false);
   if (soft) {
-    const emitHaloCohort = (
-      c: number,
-      count: number,
-      idBase: number,
-      isDarter: boolean,
-    ): void => {
-      if (count <= 0) return;
-      const close = cohortClose(c, COHORTS, true);
-      fx.sprites({
-        name: 'halos', sprite: 'glow', count, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: haloReach, alphaOver: 1, color: 'gold', glow: 1, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW, halfH, wander, blinkRate, isDarter, calm, state);
-          p.x += state.x;
-          p.y += state.y;
-          const b = state.blink;
-          const strength = clamp01(0.32 + 0.28 * glowMul);
-          p.size *= state.scale * (0.42 + 0.68 * b);
-          p.alpha = (0.04 + strength * b) * (onDark ? 1 : 0.62);
-        },
-      });
-    };
-
-    for (let c = 0; c < COHORTS; c += 1) {
-      emitHaloCohort(c, Math.floor((mainCount + c) / COHORTS), 1000 + c * 200, false);
-    }
-    for (let c = 0; c < 2; c += 1) {
-      emitHaloCohort(c * 2 + 1, Math.floor((dartCount + c) / 2), 3000 + c * 200, true);
-    }
+    group('halos', total - dartCount, 1000, false);
+    group('halos', dartCount, 3000, true);
   }
+  group('fireflies', total - dartCount, 1000, false);
+  group('darters', dartCount, 3000, true);
+  group('glints', total - dartCount, 1000, false);
 
-  // ---- 3. Main wandering fireflies: slow curving paths, rhythmic half-second blinks, dimming almost to nothing.
-  for (let c = 0; c < COHORTS; c += 1) {
-    const n = Math.floor((mainCount + c) / COHORTS);
-    if (n > 0) {
-      const close = cohortClose(c, COHORTS, soft);
-      const idBase = 1000 + c * 200;
-      fx.sprites({
-        name: 'fireflies', sprite: 'mote', count: n, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: bodySize, alphaOver: 1, color: 'gold', glow: 0.95, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW, halfH, wander, blinkRate, false, calm, state);
-          p.x += state.x;
-          p.y += state.y;
-          const b = state.blink;
-          if (soft) {
-            p.size *= state.scale * (0.52 + 0.64 * b);
-            p.alpha = (onDark ? 0.2 : 0.34) + (onDark ? 0.8 : 0.66) * b;
-          } else {
-            // Shrink cleanly to a tiny quiet dot between blinks instead of semi-transparent dithering.
-            const swell = 0.5 + 0.64 * b * (0.85 + 0.15 * glowMul);
-            p.size *= state.scale * swell;
-            p.alpha = 1;
-          }
-          ignite(p, b, 0.78);
-        },
-      });
-    }
-  }
-
-  // ---- 4. Darting fireflies: mostly drift and blink, with sudden short curved bursts and trailing motion streaks.
-  for (let c = 0; c < 2; c += 1) {
-    const n = Math.floor((dartCount + c) / 2);
-    if (n > 0) {
-      const close = cohortClose(c * 2 + 1, COHORTS, soft);
-      const idBase = 3000 + c * 200;
-
-      // Velocity-aligned dart streak trailing just behind the firefly during its burst.
-      fx.sprites({
-        name: 'darters', sprite: 'spark', count: n, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: bodySize * (soft ? 0.72 : 0.84), alphaOver: 1, color: 'gold', glow: 0.95, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW, halfH, wander, blinkRate, true, calm, state);
-          const speed = Math.hypot(state.vx, state.vy);
-          const dirX = speed > 1e-4 ? state.vx / speed : 1;
-          const dirY = speed > 1e-4 ? state.vy / speed : 0;
-          const d = state.dart;
-          const lag = 0.22 * sizeMul * d;
-          p.x += state.x - dirX * lag;
-          p.y += state.y - dirY * lag;
-          p.rot = Math.atan2(dirY, dirX);
-          p.aspect = 2.0 + 3.0 * d;
-          if (d < 0.12) {
-            p.size = 0;
-            p.alpha = 0;
-          } else {
-            p.size *= state.scale * (0.48 + 0.72 * d);
-            p.alpha = soft ? 0.88 * d : 1;
-            ignite(p, d, 0.55);
-          }
-        },
-      });
-
-      // The darting firefly body itself.
-      fx.sprites({
-        name: 'darters', sprite: 'mote', count: n, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: bodySize * 1.06, alphaOver: 1, color: 'gold', glow: 1, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW, halfH, wander, blinkRate, true, calm, state);
-          p.x += state.x;
-          p.y += state.y;
-          const b = state.blink;
-          const d = state.dart;
-          const stretch = 1 + 1.25 * d;
-          p.aspect = stretch;
-          p.rot = !pixel || stretch >= 1.25 ? Math.atan2(state.vy, state.vx) : 0;
-          if (soft) {
-            p.size *= state.scale * (0.55 + 0.62 * b);
-            p.alpha = (onDark ? 0.22 : 0.36) + (onDark ? 0.78 : 0.64) * b;
-          } else {
-            p.size *= state.scale * (0.52 + 0.64 * b);
-            p.alpha = 1;
-          }
-          ignite(p, Math.max(b, d), 0.8);
-        },
-      });
-    }
-  }
-
-  // ---- 5. Crisp peak-blink star/cross glints on the brightest blinks.
-  for (let c = 0; c < COHORTS; c += 1) {
-    const n = Math.floor((mainCount + c) / COHORTS);
-    if (n > 0) {
-      const close = cohortClose(c, COHORTS, soft);
-      const idBase = 1000 + c * 200;
-      fx.sprites({
-        name: 'glints', sprite: 'flare', count: n, life: PERIOD, from: { shape: 'point' }, speed: 0, drag: 1.5,
-        size: bodySize * glintBoost, alphaOver: 1, color: hot, glow: 1, close,
-        each(p) {
-          sampleFirefly(playSeed, idBase + p.i, p.u, halfW, halfH, wander, blinkRate, false, calm, state);
-          p.x += state.x;
-          p.y += state.y;
-          const threshold = soft ? 0.56 : 0.38;
-          const crest = clamp01((state.blink - threshold) / (1 - threshold));
-          if (crest <= 0.05) {
-            p.size = 0;
-            p.alpha = 0;
-            return;
-          }
-          p.size *= state.scale * (0.45 + 0.78 * ease.outCubic(crest));
-          p.alpha = soft ? (onDark ? 0.92 : 0.76) * crest : 1;
-          // Keep pixel crosses upright on the grid; gently tilt soft/toon stars.
-          p.rot = pixel ? 0 : hash01(playSeed, idBase + p.i, 21) * 0.6 - 0.3;
-        },
-      });
-    }
-  }
-
-  // ---- 6. Warm ambient light softly breathing over the meadow for hosts with lighting.
+  // Warm ambient light softly breathing over the meadow for hosts with lighting.
   fx.light({
     name: 'light', color: 'gold', radius: Math.max(halfW, halfH) * 1.8 + 1.5,
     intensity: (u) => (0.45 + 0.18 * Math.sin(u * TAU * 2) + 0.1 * Math.cos(u * TAU * 3)) * Math.min(1.6, 0.55 + 0.45 * glowMul),
     close: { alpha: keys([0, 1], [0.2, 0.85], [0.9, 0]) },
   });
 
-  // Gentle night-meadow twinkles across the loop and a soft fading chime on stop.
-  fx.sound('sparkle', { at: 0.12, volume: 0.22, pitch: 1.15 });
-  fx.sound('sparkle', { at: 2.35, volume: 0.16, pitch: 1.32 });
-  fx.sound('sparkle', { at: 4.45, volume: 0.18, pitch: 1.02 });
+  // Chime at the first glow and again as the lights wink out.
+  fx.sound('sparkle', { volume: 0.22, pitch: 1.15 });
   fx.sound('sparkle', { when: 'stop', volume: 0.18, pitch: 0.85 });
 }
 
@@ -410,7 +301,7 @@ export default defineEffect({
     swamp: {
       about: 'Ghostly blue-green marsh lights drifting slowly low over a bog, with wide soft halos and no darting.',
       colors: ['#45ffd2', '#0b6e58', '#d4fff5'],
-      params: { area: 7, height: 1.6, count: 16, blinkRate: 0.6, wander: 0.6, glow: 1.8, darts: 0 },
+      params: { area: 7, height: 1.6, count: 18, size: 1.22, blinkRate: 0.6, wander: 0.6, glow: 1.8, darts: 0 },
       parts: { glints: { off: true } },
     },
     swarm: {
@@ -435,7 +326,7 @@ export default defineEffect({
     emberFlies: {
       about: 'Hot crimson-orange cinder flies zipping in frantic darting bursts with tight halos.',
       colors: ['#ff4f24', '#8f1100', '#ffda57'],
-      params: { count: 28, area: 5.5, height: 3.5, size: 0.85, glow: 0.55, blinkRate: 1.8, wander: 1.5, darts: 1 },
+      params: { count: 28, area: 5.5, height: 3.5, size: 1.08, glow: 0.75, blinkRate: 1.8, wander: 1.5, darts: 1 },
       parts: { halos: { opacity: 0.6 } },
     },
   },

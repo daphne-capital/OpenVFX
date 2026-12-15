@@ -53,7 +53,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     p.alpha *= cut;
   };
 
-  if (fx.p.streaks >= 0.5) {
+  if (fx.p.streaks > 0) {
     fx.sprites({
       name: 'streaks', at: 0.06, dur: 0.74, sprite: 'spark', rate: fx.p.streaks * 1.35 * n,
       life: [0.24, 0.34], from: { shape: 'ring', r: pullR * 0.94 }, speed: [-0.95, 0.95], drag: 5.5,
@@ -64,7 +64,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       each: swallowStreak,
     });
   }
-  if (fx.p.motes >= 0.5) {
+  if (fx.p.motes > 0) {
     fx.sprites({
       name: 'motes', at: 0.06, dur: 0.72, sprite: 'mote', rate: fx.p.motes * 1.35 * n,
       life: [0.26, 0.36], from: { shape: 'ring', r: pullR * 0.92 }, speed: [-0.9, 0.9], drag: 5.5,
@@ -115,11 +115,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'orb', dur: COLLAPSE, size: orbQuad,
     color: 'secondary', color2: 'accent', glow: 0,
     alpha: flat ? 1 : keys([0, 0.4], [0.06, 1], [0.96, 1], [1, 0]),
-    p: { radius: orbRadius, swirl, throb: orbThrob },
+    p: { radius: orbRadius, swirl, throb: orbThrob, tint: fx.recoloured('orb') ? 1 : 0 },
   });
   fx.shape(voidRim, {
     name: 'orb', dur: COLLAPSE, size: orbQuad,
-    color: 'accent', color2: 'core', color3: 'secondary', glow: 0.92,
+    color: 'accent', color2: fx.recoloured('orb') ? 'primary' : 'core', color3: 'secondary', glow: 0.92,
     alpha: flat ? 1 : keys([0, 0.5], [0.06, 1], [0.96, 1], [1, 0]),
     p: {
       radius: orbRadius, width: rimW,
@@ -181,7 +181,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? 0 : [-11, 11],
     sizeOver: keys([0, 0.82], [0.16, 1.1], [0.78, 0.88], [1, 0]),
     alphaOver: flat ? fade(0.04, 0.05) : keys([0, 1], [0.68, 0.92], [1, 0]),
-    color: flat ? ['bad', 'dark', 'dark', 'dark', 'dark'] : ['bad', 'secondary', 'dark', 'dark'],
+    color: fx.recoloured('shards')
+      ? ['primary', 'accent', 'secondary', 'secondary']
+      : flat ? ['bad', 'dark', 'dark', 'dark', 'dark'] : ['bad', 'secondary', 'dark', 'dark'],
     glow: flat ? 0.1 : 0.38,
   });
   fx.sprites({

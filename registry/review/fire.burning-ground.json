@@ -1,15 +1,22 @@
 {
   "id": "fire.burning-ground",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Corin",
+  "scores": {
+    "reads": 3,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Low flames dance across a cracked bed, then the ground breaks into islands and the last embers clear by 4.65 s. Single and mixed colours, individual part controls, both parameter extremes and stacked variants worked, though the flame tips are hard to separate from the pale neon floor on light backgrounds.",
   "source": {
-    "effects/fire/burning-ground.ts": "aa718cadd1e6474debd5cbe88ba6de87ca16710fb22006bfaaef52f064603edd",
+    "effects/fire/burning-ground.ts": "66571297412110ddd2d56cf44f8fceeccaf33b3e006a2b570b0f3c4936f30120",
     "shapes/burning-ground.ts": "806bbf2aba39eb57712316f4fb285a55247f57bea78778b76de5028da799e81a"
   },
-  "sheet": "681133b1dbb20eae6520ab7bfe59b1fd57d28b3b960c8b0d34905db74fa209b1",
-  "at": "2026-12-14T07:36:20.002Z",
+  "sheet": "361be1abea30a4391595a8de076c009eb6c6790c3107df22b4747b62505c3618",
+  "at": "2026-12-15T08:43:23.704Z",
   "history": []
 }

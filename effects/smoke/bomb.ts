@@ -77,37 +77,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
     intensity: fall(0, ease.out), radius: 1.8 + 0.6 * popS,
   });
 
-  // ---- 2. The main rounded billowing cloud:
-  //         Intro grows smoothly from canister core into exact standing cloud state at OPEN (0.6 s).
-  const introPhase = (u: number): number => (calm ? 0 : -0.18 * (1 - u) * (1 - u));
+  // Grow, hold and disperse on one clock, including when the game replaces the cloud with a picture.
   fx.shape(smokeCloud, {
-    name: 'cloud', loop: false, at: 0.04, dur: OPEN - 0.04,
-    pos: (u) => [0, cloudPos[1] * (0.14 + 0.86 * ease.outCubic(u))],
-    size: [cloudHalfW, cloudHalfH],
-    color: 'primary', color2: 'secondary', color3: 'dark', glow: 0,
-    alpha: flat ? 1 : fade(0.14, 0),
-    p: {
-      scale: (u) => 0.18 + 0.82 * ease.outCubic(u),
-      density: op,
-      churn,
-      turn: 0,
-      phase: introPhase,
-      thin: 0.001,
-    },
-  });
-
-  // Standing cloud: loops seamlessly every 2 s; on stop, `close.p.thin` erodes inward from the edges over 1.5 s.
-  fx.shape(smokeCloud, {
-    name: 'cloud', at: OPEN,
+    name: 'cloud', at: 0.04,
     pos: cloudPos,
     size: [cloudHalfW, cloudHalfH],
-    color: 'primary', color2: 'secondary', color3: 'dark', glow: 0,
+    color: 'primary', color2: 'secondary', color3: fx.recoloured('cloud') ? 'accent' : 'dark', glow: 0,
     p: {
       scale: 1,
       density: op,
       churn,
       turn: calm ? 0 : 1,
-      phase: 0,
+      phase: calm ? 0 : -(OPEN - 0.04) / PERIOD,
+      open: OPEN - 0.04,
       thin: 0.001,
     },
     close: {
@@ -136,7 +118,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [-3, 3], spin: calm ? [-0.3, 0.3] : [-1.2, 1.2],
     alpha: soft ? Math.min(0.46, 0.2 + 0.26 * op) : Math.min(1, 0.65 + 0.35 * op),
     alphaOver: fade(0.1, 0.42),
-    color: ['accent', 'primary', 'secondary', 'dark'],
+    color: ['accent', 'primary', 'secondary', fx.recoloured('gush') ? 'primary' : 'dark'],
     glow: 0,
   });
 
@@ -159,7 +141,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [-3, 3], spin: calm ? [-0.2, 0.2] : [-0.9 * churn, 0.9 * churn],
     alpha: soft ? Math.min(0.42, 0.18 + 0.24 * op) : Math.min(1, 0.52 + 0.4 * op),
     alphaOver: fade(0.22, 0.42),
-    color: ['primary', 'accent', 'secondary', 'dark'],
+    color: ['primary', 'accent', 'secondary', fx.recoloured('puffs') ? 'secondary' : 'dark'],
     glow: 0,
     close: shrinkOut,
   });
@@ -167,7 +149,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // On stop: soft outer-rim wisps peel off the thinning cloud and drift upward & away over the 1.5 s release.
   fx.sprites({
     name: 'puffs', when: 'stop', sprite: puffMark, at: 0, emit: 0.32,
-    count: Math.round(fx.p.puffs * 0.6 * fx.intensity),
+    count: fx.p.puffs * 0.6 * fx.intensity,
     life: [0.55, 0.92],
     from: { shape: 'arc', r: 0.72 * R * Math.min(1.15, H), a0: 0.05, a1: Math.PI - 0.05, at: [0, 0.22 * R * H] },
     dir: UP, spread: 1.5,
@@ -180,7 +162,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [-3, 3], spin: calm ? [-0.2, 0.2] : [-0.7, 0.7],
     alpha: soft ? Math.min(0.32, 0.12 + 0.2 * op) : Math.min(0.9, 0.44 + 0.36 * op),
     alphaOver: fade(0.14, 0.55),
-    color: ['secondary', 'dark', 'primary'],
+    color: ['secondary', fx.recoloured('puffs') ? 'accent' : 'dark', 'primary'],
     glow: 0,
   });
 
@@ -198,7 +180,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [-3, 3], spin: calm ? 0 : [-0.65, 0.65],
     alpha: soft ? Math.min(0.36, 0.14 + 0.22 * op) : Math.min(1, 0.45 + 0.38 * op),
     alphaOver: fade(0.2, 0.42),
-    color: ['secondary', 'dark', 'primary'],
+    color: ['secondary', fx.recoloured('floorRoll') ? 'accent' : 'dark', 'primary'],
     glow: 0,
     close: shrinkOut,
   });

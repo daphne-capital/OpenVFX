@@ -14,6 +14,7 @@ const BLADE = {
   tipX: 1,
   /** Active enchanted length 0..1 from base to tip: ramps 0->1 on ignite, drains 1->0 on stop. */
   reach: 1,
+  openTime: 0.33,
   /** Half-thickness of the clinging sheath along the blade, in uv.y units. */
   width: 0.34,
   /** Energy wave cycles crawling base-to-tip per period. Rounded to a whole number for seamless loops. */
@@ -68,7 +69,7 @@ struct BladeCoord {
 BladeCoord bladeCoord(vec2 uv) {
   BladeCoord b;
   b.p = vec2(uv.x * ASPECT, uv.y);
-  float r = clamp(p_reach, 0.0, 1.0);
+  float r = clamp(p_reach, 0.0, 1.0) * (1.0 - 0.94 * pow(1.0 - clamp(T / p_openTime, 0.0, 1.0), 3.0));
   b.live = smoothstep(0.015, 0.09, r) * step(0.015, r);
   float span = max(p_tipX - p_baseX, 1e-4);
   b.curTip = mix(p_baseX, p_tipX, r);
@@ -138,7 +139,7 @@ vec4 shape(vec2 uv) {
   vec3 bodyCol = inked(fillCol, dist * max(1.0, 0.15 / max(localW, 0.04)));
 
   float cover = max(bodyA * mix(0.88, 1.0, S), haloA);
-  vec3 haloCol = mix(c0, c1, tipHot * 0.45);
+  vec3 haloCol = mix(mix(c2, c0, smoothstep(0.04, 0.5, b.sn)), c1, tipHot * 0.48);
   vec3 rgb = mix(haloCol, bodyCol, clamp(bodyA / max(cover, 1e-4), 0.0, 1.0));
   return vec4(rgb, cover * b.live);
 }`,

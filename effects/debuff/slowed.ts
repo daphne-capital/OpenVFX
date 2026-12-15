@@ -52,8 +52,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const H = fx.p.dripHeight;
   const thick = fx.p.dripThickness;
   const ooze = fx.p.ooze;
-  const dripCount = Math.round(fx.p.drips);
-  const ringCount = Math.round(fx.p.rings);
+  const dripCount = fx.p.drips > 0 ? Math.max(1, Math.round(fx.p.drips)) : 0;
+  const ringCount = fx.p.rings > 0 ? Math.max(1, Math.round(fx.p.rings)) : 0;
   const k = Math.sqrt(fx.intensity);
   const quad = R / DISC;
   const soft = fx.look.edge > 0.2;
@@ -63,13 +63,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Keep three distinct contrast roles on both dark and light backdrops: core is the bright wet sheen on dark
   // backgrounds and deep ink-contrast highlight on light backgrounds (or accent if core is too close to primary).
-  const sheenRole: Role = Math.abs(lum(fx.look.rgb.core) - lum(fx.look.rgb.primary)) > 0.08 ? 'core' : 'accent';
+  const sheenRole: Role = fx.recoloured('puddle') ? 'accent' : Math.abs(lum(fx.look.rgb.core) - lum(fx.look.rgb.primary)) > 0.08 ? 'core' : 'accent';
   const puddlePhase = fx.rand.next();
   const puddleParams = {
     radius: DISC,
     ooze,
     creep: calm ? 0 : 1,
-    rim: 0.12 * Math.sqrt(chunk),
+    rim: 0.14 * Math.sqrt(chunk),
     sheen: 1,
     phase: puddlePhase,
     solid: flat ? 1 : 0,
@@ -86,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Sticky floor puddle: spreads lazily on onset, oozes slowly while held, shrinks shut on stop.
   // The intro copy ends at OPEN at full size and phase U = 0, matching the standing puddle seamlessly.
-  const spreadIn = (u: number): number => quad * (0.14 + 0.86 * ease.outCubic(u));
+  const spreadIn = (u: number): number => u >= 1 - 1e-8 ? 0 : quad * (0.14 + 0.86 * ease.outCubic(u));
   fx.shape(stickyPuddle, {
     name: 'puddle', loop: false, space: 'ground', dur: OPEN, size: spreadIn,
     color: 'primary', color2: sheenRole, color3: 'secondary', glow: 0.2,
@@ -103,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (fx.p.bubbles > 0) {
     fx.sprites({
       name: 'bubbles', at: 0.3, space: 'ground', sprite: 'mote', rate: fx.p.bubbles * fx.intensity, life: [1.0, 1.5],
-      from: { shape: 'disc', r: R * 0.62 }, speed: 0,
+      from: { shape: 'disc', r: R * 0.62 }, speed: 0, drag: 8,
       size: [0.08 * Math.sqrt(R), 0.145 * Math.sqrt(R)],
       sizeOver: keys([0, 0.14], [0.58, 1], [0.84, 1.14], [1, 0]),
       alphaOver: fade(0.12, 0.18), color: ['primary', 'secondary', sheenRole], glow: 0.32,
@@ -228,7 +228,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const sagY = lerp(yTop, st.tipY, s);
         return [sagX, sagY];
       },
-      color: ['primary', 'primary', 'secondary'],
+      color: ['secondary', 'primary', 'accent'],
       alpha: 1,
       glow: 0.28,
       // On stop, the drips let go and shrink solid to zero width by e = 0.3, then drop alpha to 0 once already gone.
@@ -252,7 +252,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- Stop release: remaining drops let go cleanly as the sticky puddle shrinks away.
-  const releaseCount = Math.max(2, Math.round((dripCount + fx.p.droplets * 0.5) * k));
+  const releaseCount = fx.p.droplets > 0 ? Math.max(1, Math.round((dripCount + fx.p.droplets * 0.5) * k)) : 0;
   fx.sprites({
     name: 'droplets', when: 'stop', sprite: 'drop', count: releaseCount, emit: 0.1, life: [0.2, 0.32],
     from: { shape: 'box', w: R * 0.85, h: H * 0.45, at: [0, H * 0.48] },
@@ -291,7 +291,7 @@ export default defineEffect({
   duration: PERIOD,
   release: RELEASE,
   attack: 0.2,
-  extent: 2.1,
+  extent: 2.3,
   center: [0, 0.25],
   // At puddleSize 2.2 the puddle quad reaches 3.67 units below 0 (3.92 from center [0, 0.25]).
   extentMax: 4.0,
@@ -304,7 +304,7 @@ export default defineEffect({
     rings: { default: 3, min: 0, max: 5, about: 'Weighted rings sinking slowly around the ankles; 0 leaves none. Rounded to a whole number.' },
     ooze: { default: 0.16, min: 0, max: 0.28, about: 'How lobed and uneven the puddle edge is: 0 is a round pool, 0.28 deep oozing lobes.' },
     bubbles: { default: 5, min: 0, max: 16, about: 'Sticky bubbles swelling slowly on the puddle surface per second; 0 for a still surface.' },
-    droplets: { default: 6, min: 0, max: 18, about: 'Heavy falling drops detaching from the body down into the puddle per second.' },
+    droplets: { default: 6, min: 0, max: 18, about: 'Heavy falling drops detaching from the body down into the puddle per second, 0 for none.' },
   },
   variants: {
     tar: {

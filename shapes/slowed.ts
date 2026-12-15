@@ -81,7 +81,11 @@ vec4 shape(vec2 uv) {
   float dSpec = (length(sp / vec2(0.24 * p_radius, 0.075 * p_radius)) - 1.0) * 0.075 * p_radius;
   float dDot = length(uv - (vec2(0.12, 0.3) - vec2(driftX, driftY)) * p_radius) - 0.062 * p_radius;
   float spec = max(fillw(dSpec, 0.14), fillw(dDot, 0.1)) * body * p_sheen;
-  vec3 col = mix(base, c1, spec * mix(0.8, 0.92, S));
+  // A broad reflection curls around the raised inner lip. Keep it wide
+  // enough to read even when the small specular flecks fall between pixels.
+  float lip = abs(d + 1.55 * p_rim) - 0.38 * p_rim;
+  float shine = fillw(lip, 0.18) * smoothstep(-0.8, 0.35, uv.y - uv.x) * p_sheen;
+  vec3 col = mix(base, c1, max(spec, shine) * mix(0.8, 0.92, S));
 
   // Subtle wet lip catch-light in soft themes plus a gentle outer halo that tapers cleanly before the quad edge.
   float rimHot = (1.0 - S) * EDGE * 0.38 * smoothstep(-p_rim * 0.85, -p_rim * 0.12, d) * (1.0 - smoothstep(-0.02, 0.02, d));

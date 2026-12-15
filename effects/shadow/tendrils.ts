@@ -36,7 +36,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(shadowPool, {
     name: 'pool', space: 'ground', pos: [0, 0], dur: poolDur,
     size: (u) => poolQuad * poolScale(u),
-    color: 'secondary', color2: 'bad', color3: 'dark',
+    color: 'secondary', color2: 'bad', color3: fx.recoloured('pool') ? 'accent' : 'dark',
     glow: soft ? 0.22 : 0,
     alpha: flat ? 1 : keys([0, 0.3], [0.1, 0.96], [0.85, 0.96], [1, 0]),
     p: { radius: 0.78, churn: calm ? 0 : 1, lobes: 0.12 },
@@ -126,7 +126,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         tail: 0,
         width: widthCurve,
         taper: (s) => Math.max(0.02, (1 - s * 0.94) ** 0.65),
-        color: ['dark', 'dark', 'bad', 'secondary'],
+        color: fx.recoloured('tendrils') ? ['accent', 'secondary', 'primary', 'accent'] : ['dark', 'dark', 'bad', 'secondary'],
         alpha: flat ? 1 : keys([0, 0.94], [0.88, 0.94], [1, 0]),
         glow: soft ? 0.2 : 0,
       });
@@ -152,9 +152,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 4. Dark shadowy wisps peeling off the writhing tendrils and rising away.
-  const wispCount = Math.round(fx.p.wisps * fx.intensity);
+  const wispCount = fx.p.wisps * fx.intensity;
   const wispScale = flat ? 0.68 / Math.sqrt(fx.look.chunk) : 1.05;
-  if (wispCount >= 1) {
+  if (wispCount > 0) {
     fx.sprites({
       name: 'wisps', sprite: 'puff', at: 0.18, count: wispCount, emit: 0.88, life: [0.34, 0.48],
       from: { shape: 'box', w: poolR * 1.5, h: H * 0.74, at: [0, H * 0.42] },
@@ -162,14 +162,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       wobble: { amp: 0.11, freq: 1.8 },
       size: [0.28 * wispScale, 0.46 * wispScale], sizeOver: bump(0.28),
       rot: [0, TAU], spin: calm ? 0 : [-1.8, 1.8],
-      color: ['dark', 'secondary', 'dark'], alpha: soft ? 0.68 : 1, alphaOver: fade(0.15, 0.45), glow: 0,
+      color: fx.recoloured('wisps') ? ['secondary', 'primary', 'accent'] : ['dark', 'secondary', 'dark'], alpha: soft ? 0.68 : 1, alphaOver: fade(0.15, 0.45), glow: 0,
     });
   }
 
   // ---- 5. Sinister motes in the `bad` role peeling off the lashing tendrils and drifting upward.
-  const moteCount = Math.round(fx.p.motes * fx.intensity);
+  const moteCount = fx.p.motes * fx.intensity;
   const moteScale = flat ? 0.8 / Math.sqrt(fx.look.chunk) : 1.05;
-  if (moteCount >= 1) {
+  if (moteCount > 0) {
     fx.sprites({
       name: 'motes', sprite: 'mote', at: 0.15, count: moteCount, emit: 0.92, life: [0.34, 0.48],
       from: { shape: 'box', w: poolR * 1.6, h: H * 0.85, at: [0, H * 0.46] },
@@ -220,8 +220,8 @@ export default defineEffect({
     thickness: { default: 0.4, min: 0.2, max: 0.62, about: 'Base thickness of each tapering shadow tendril, in units.' },
     curl: { default: 1.0, min: 0.3, max: 1.8, about: 'How tightly the tendril tips hook inward to grab and squeeze the centre.' },
     whip: { default: 1.0, min: 0.2, max: 2.0, about: 'How wildly the tendrils writhe and whip while holding.' },
-    wisps: { default: 20, min: 0, max: 40, about: 'Dark shadowy wisps peeling off the writhing tendrils.' },
-    motes: { default: 28, min: 0, max: 56, about: 'Glowing bad-role motes shedding off the tendrils as they lash and squeeze.' },
+    wisps: { default: 20, min: 0, max: 40, about: 'Dark shadowy wisps peeling off the writhing tendrils. Use 0 for none.' },
+    motes: { default: 28, min: 0, max: 56, about: 'Glowing motes shed by the tendrils as they lash and squeeze. Use 0 for none.' },
   },
   variants: {
     abyss: {

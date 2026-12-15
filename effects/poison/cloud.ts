@@ -24,12 +24,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pSz = fx.p.puffSize;
   const n = fx.intensity;
   const soft = fx.look.edge > 0.2;
-  const coarse = fx.look.theme.pixel > 0;
+  const coarse = fx.look.solid > 0;
   const solid = fx.look.solid;
 
   // Keep highlight near-white on dark/mid backdrops, or main `good` green on light backdrops where core shifts hue.
   const coreRgb = fx.look.rgb.core;
   const hot: Role = lum(coreRgb) > lum(fx.look.rgb.good) && Math.min(coreRgb[0], coreRgb[1], coreRgb[2]) > 0.55 ? 'core' : 'good';
+
+  // On light palettes the bright role falls back to the gas hue. Shade the suspended
+  // droplets in that case, so their rims survive even on a solid bank of the same paint.
+  const shade = (p: Particle): void => {
+    p.rgb[0] *= 0.47;
+    p.rgb[1] *= 0.47;
+    p.rgb[2] *= 0.47;
+  };
+  const shadeBubbles = hot === 'good' && !fx.recoloured('bubbles', true) ? shade : undefined;
+  const shadeMotes = hot === 'good' && !fx.recoloured('motes', true) ? shade : undefined;
 
   // Particle budget cap so combined high density and intensity 3 stay comfortably inside budgets.
   const puffBase = (calm ? 12 : 24) * dens * (R / 2);
@@ -41,13 +51,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const k = n * Math.min(1, cap / Math.max(1e-6, est));
 
   // On stop(): the cloud thins outward and lifts away cleanly before release ends (no ghosts in toon or pixel).
+  const puffPaint: Role | readonly Role[] = fx.recoloured('puffs') ? ['primary', 'secondary', 'accent', 'core'] : 'good';
   const cloudClose = {
     size: keys([0, 1], [0.45, 1.12], [0.84, 0]),
     alpha: soft ? keys([0, 1], [0.18, 0.9], [0.85, 0]) : keys([0, 1], [0.80, 1], [0.86, 0]),
     p: {
       keep: keys([0, 1], [0.78, 0.05], [0.84, 0]),
       spread: ramp(1, 1.32, ease.outCubic),
-      lift: ramp(1, 1000, ease.outCubic),
+      lift: ramp(1, 2, ease.outCubic),
     },
   };
   const groundClose = {
@@ -79,28 +90,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(toxicGround, {
     name: 'ground',
     space: 'ground',
-    loop: false,
-    dur: OPEN,
-    pos: [0, 0.12],
-    size: [R * 1.12, R * 0.54],
-    color: 'good',
-    color2: 'secondary',
-    glow: soft ? 0.48 : 0.08,
-    alpha: soft ? ramp(0.15, 0.7, ease.outCubic) : 1,
-    p: { radius: 0.78, wave: groundWave, keep: ramp(0.2, 1, ease.outCubic) },
-  });
-  fx.shape(toxicGround, {
-    name: 'ground',
-    space: 'ground',
-    at: OPEN,
     dur: PERIOD,
     pos: [0, 0.12],
     size: [R * 1.12, R * 0.54],
-    color: 'good',
-    color2: 'secondary',
+    color: fx.recoloured('ground') ? 'secondary' : 'good',
+    color2: 'primary',
     glow: soft ? 0.48 : 0.08,
     alpha: soft ? (u) => 0.7 + 0.14 * pulse(1)(u) : 1,
-    p: { radius: 0.78, wave: groundWave, keep: 1 },
+    p: { radius: 0.78, wave: groundWave, keep: 1, opening: OPEN, solid: coarse ? 1 : 0 },
     close: groundClose,
   });
 
@@ -111,35 +108,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const cloudBaseAlpha = Math.min(0.92, 0.68 + 0.18 * Math.min(1.5, dens));
   fx.shape(toxicCloud, {
     name: 'cloud',
-    loop: false,
-    dur: OPEN,
-    pos: [0, H * 0.36],
-    size: [cloudW, cloudH],
-    color: 'good',
-    color2: 'secondary',
-    color3: hot,
-    glow: soft ? 0.48 : 0.06,
-    alpha: soft ? ramp(0.15, cloudBaseAlpha * 0.9, ease.outCubic) : 1,
-    p: { churn: 0, billow: cloudBillow, keep: ramp(0.22, 1, ease.outCubic), spread: 1, lift: 0.001 },
-  });
-  fx.shape(toxicCloud, {
-    name: 'cloud',
-    at: OPEN,
     dur: PERIOD,
     pos: [0, H * 0.36],
     size: [cloudW, cloudH],
-    color: 'good',
+    color: fx.recoloured('cloud') ? 'primary' : 'good',
     color2: 'secondary',
-    color3: hot,
+    color3: fx.recoloured('cloud') ? 'accent' : hot,
     glow: soft ? 0.48 : 0.06,
     alpha: soft ? (u) => cloudBaseAlpha * (0.9 + 0.1 * pulse(1)(u)) : 1,
-    p: { churn, billow: cloudBillow, keep: 1, spread: 1, lift: 0.001 },
+    p: { churn, billow: cloudBillow, keep: 1, spread: 1, lift: 1, opening: OPEN, solid: coarse ? 1 : 0 },
     close: cloudClose,
   });
 
   // ---- 3. Heavy rolling puffs churning over each other and spilling slowly at the edges.
   // Lives divide PERIOD = 3 s (1.5 s max -> 2 cycles per period) so the loop closes seamlessly.
   // Soft themes use plush 'disc' + 'puff' cloud volume (avoiding tiny spiky pinwheels); flat themes use themed 'puff'.
+  // A low, crowded bank needs smaller lobes to preserve the crest and the bubbles.
+  const lobeSize = pSz / (1 + 0.33 * Math.max(0, pSz * Math.sqrt(dens / H) - 1));
   const puffSprite = soft ? 'disc' : 'puff';
   fx.sprites({
     name: 'puffs',
@@ -153,50 +138,47 @@ function make(fx: Fx<Params>, calm: boolean): void {
     gravity: -0.42 * Math.max(0.5, H / 1.6),
     drag: 1.35,
     wobble: calm ? undefined : { amp: 0.28 * Math.min(1.6, churn), freq: 0.9 },
-    size: [0.42 * pSz * (soft ? 1.25 : 0.92), 0.72 * pSz * (soft ? 1.25 : 0.92)],
+    size: [0.42 * lobeSize * (soft ? 1.25 : 0.92), 0.72 * lobeSize * (soft ? 1.25 : 0.92)],
     sizeOver: keys([0, 0.3], [0.22, 1], [0.72, 1.08], [1, 0.16]),
     rot: [0, TAU],
     spin: calm ? [-0.35, 0.35] : [-1.3 * churn, 1.3 * churn],
-    color: 'good',
+    color: puffPaint,
     alpha: coarse ? 1 : soft ? 0.34 : 0.9,
     alphaOver: fade(0.2, 0.4),
     glow: soft ? 0.22 : 0.04,
-    depth: 1.2,
     each: clipPuff,
     close: puffClose,
   });
 
   // Heavy gas spilling slowly outward along the low cloud perimeter (ground-hugging box so wide, low fog never forms a high ring).
   if (spillBase > 0) {
-    const spillEach = (p: Particle): void => {
-      // Gently push edge puffs away from centre horizontally as heavy gas spills outward.
-      const push = (p.r[0] < 0.5 ? -1 : 1) * 0.28 * Math.min(1.5, spill) * p.age;
-      p.x += push;
-      clipPuff(p);
-    };
-    fx.sprites({
-      name: 'puffs',
-      sprite: puffSprite,
-      rate: spillBase * k,
-      life: [1.0, 1.5],
-      from: { shape: 'box', w: R * 1.9, h: H * 0.34, at: [0, H * 0.16] },
-      dir: UP,
-      spread: Math.PI * 1.4,
-      speed: [0.22 * Math.min(1.5, spill), 0.52 * Math.min(1.5, spill)],
-      gravity: 0.36,
-      drag: 1.75,
-      wobble: calm ? undefined : { amp: 0.16 * churn, freq: 0.8 },
-      size: [0.34 * pSz * (soft ? 1.2 : 0.86), 0.58 * pSz * (soft ? 1.2 : 0.86)],
-      sizeOver: keys([0, 0.28], [0.2, 1], [0.75, 0.96], [1, 0.12]),
-      rot: [0, TAU],
-      spin: calm ? [-0.3, 0.3] : [-1.0, 1.0],
-      color: 'good',
-      alpha: coarse ? 1 : soft ? 0.28 : 0.84,
-      alphaOver: fade(0.18, 0.44),
-      glow: soft ? 0.18 : 0.04,
-      each: spillEach,
-      close: puffClose,
-    });
+    // Emit from the two sides so the edge flow starts outward while the
+    // particle engine retains the final say over forces and floor contact.
+    for (const side of [-1, 1]) {
+      fx.sprites({
+        name: 'puffs',
+        sprite: puffSprite,
+        rate: spillBase * k * 0.5,
+        life: [1.0, 1.5],
+        from: { shape: 'box', w: R * 0.92, h: H * 0.32, at: [side * R * 0.49, H * 0.16] },
+        dir: side < 0 ? Math.PI : 0,
+        spread: 0.95,
+        speed: [0.3 * spill, 0.85 * spill],
+        gravity: 0.36,
+        drag: 1.75,
+        wobble: calm ? undefined : { amp: 0.16 * churn, freq: 0.8 },
+        size: [0.34 * lobeSize * (soft ? 1.2 : 0.86), 0.58 * lobeSize * (soft ? 1.2 : 0.86)],
+        sizeOver: keys([0, 0.28], [0.2, 1], [0.75, 0.96], [1, 0.12]),
+        rot: [0, TAU],
+        spin: calm ? [-0.3, 0.3] : [-1.0, 1.0],
+        color: puffPaint,
+        alpha: coarse ? 1 : soft ? 0.28 : 0.84,
+        alphaOver: fade(0.18, 0.44),
+        glow: soft ? 0.18 : 0.04,
+        each: clipPuff,
+        close: puffClose,
+      });
+    }
   }
 
   // On stop(): dispersing wisps thin outward and lift away as the toxic bank breaks up.
@@ -213,11 +195,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: [0.85, 1.65],
     gravity: -1.75,
     drag: 1.15,
-    size: [0.3 * pSz * (soft ? 1.2 : 0.84), 0.52 * pSz * (soft ? 1.2 : 0.84)],
+    size: [0.3 * lobeSize * (soft ? 1.2 : 0.84), 0.52 * lobeSize * (soft ? 1.2 : 0.84)],
     sizeOver: keys([0, 0.85], [0.45, 1.12], [0.85, 0.45], [1, 0]),
     rot: [0, TAU],
     spin: [-1.1, 1.1],
-    color: 'good',
+    color: puffPaint,
     alpha: coarse ? 1 : soft ? 0.34 : 0.86,
     alphaOver: fade(0.08, 0.52),
     glow: soft ? 0.24 : 0.04,
@@ -234,7 +216,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: bubbleSprite,
       rate: bubbleBase * k,
       life: [0.72, 1.0],
-      from: { shape: 'box', w: R * 1.5, h: 0.28, at: [0, 0.06] },
+      from: { shape: 'box', w: R * 1.5, h: 0.24, at: [0, 0.12] },
       dir: UP,
       spread: 0.25,
       speed: [0.36, 0.76],
@@ -245,6 +227,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       // Swell up smoothly, puff right before popping, then snap cleanly to 0.
       sizeOver: keys([0, 0.25], [0.18, 0.82], [0.82, 1.08], [0.94, 1.28], [1, 0]),
       color: fx.look.outline > 0.08 ? [hot, hot, 'good'] : [hot, 'good', 'good'],
+      each: shadeBubbles,
       alpha: coarse ? 1 : 0.94,
       alphaOver: fade(0.1, 0.08),
       glow: soft ? 0.84 : 0.12,
@@ -267,6 +250,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         size: [0.05 * pSz, 0.08 * pSz],
         sizeOver: keys([0, 1], [0.65, 0.7], [1, 0]),
         color: [hot, 'good'],
+        each: shadeBubbles,
         alpha: coarse ? 1 : 0.9,
         alphaOver: fade(0.05, 0.4),
         glow: soft ? 0.86 : 0.12,
@@ -292,6 +276,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.07 * (soft ? 1.4 : 1.0), 0.12 * (soft ? 1.4 : 1.0)],
       sizeOver: bump(0.45),
       color: [hot, 'good', 'good'],
+      each: shadeMotes,
       alpha: coarse ? 1 : 0.9,
       alphaOver: fade(0.22, 0.35),
       glow: soft ? 0.95 : 0.18,
@@ -311,8 +296,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Audio: heavy gas roll-in, low simmering loop while active, subtle bubble pop and dispersal sigh on stop.
   fx.sound('whoosh', { at: 0, volume: 0.45, pitch: 0.62 });
-  fx.sound('portal', { at: 0.1, loop: true, volume: Math.min(0.55, 0.22 + 0.12 * dens), pitch: 0.68 });
-  fx.sound('pop', { at: 0.45, volume: 0.3, pitch: 1.35 });
+  fx.sound('portal', { loop: true, volume: Math.min(0.55, 0.22 + 0.12 * dens), pitch: 0.68 });
+  if (bubbleBase > 0) fx.sound('pop', { volume: 0.3, pitch: 1.35 });
   fx.sound('whoosh', { when: 'stop', volume: 0.4, pitch: 0.95 });
 }
 

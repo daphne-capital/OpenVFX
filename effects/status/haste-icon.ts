@@ -103,15 +103,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
       bloom: 1,
     },
   });
-  fx.sprites({
-    name: 'speedLines', when: 'stop', sprite: 'spark',
-    count: Math.max(4, Math.round(fx.p.streaks * 0.45 * n)), emit: 0.04, life: [0.12, 0.22],
-    from: { shape: 'box', w: S * 0.35, h: S * 0.42, at: [S * 0.12, H] },
-    dir: 0, spread: 0.22, speed: [2.6 * S, 5.0 * S], gravity: -0.6, drag: 2.8,
-    size: [0.044 * S, 0.072 * S], aspect: [3.6, 6.0],
-    sizeOver: keys([0, 0.7], [0.2, 1], [1, 0]), alphaOver: fade(0.05, 0.32),
-    color: [hot, 'good'], glow: soft ? 1 : 0.15,
-  });
+  if (streakRate > 0) {
+    fx.sprites({
+      name: 'speedLines', when: 'stop', sprite: 'spark',
+      count: Math.max(1, Math.round(streakRate * 0.45)), emit: 0.04, life: [0.12, 0.22],
+      from: { shape: 'box', w: S * 0.35, h: S * 0.42, at: [S * 0.12, H] },
+      dir: 0, spread: 0.22, speed: [2.6 * S, 5.0 * S], gravity: -0.6, drag: 2.8,
+      size: [0.044 * S, 0.072 * S], aspect: [3.6, 6.0],
+      sizeOver: keys([0, 0.7], [0.2, 1], [1, 0]), alphaOver: fade(0.05, 0.32),
+      color: [hot, 'good'], glow: soft ? 1 : 0.15,
+    });
+  }
 
   // ---- 6. Light above the head and quick airy sounds.
   fx.light({

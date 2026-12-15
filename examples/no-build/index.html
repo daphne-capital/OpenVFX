@@ -112,7 +112,7 @@ addEventListener('keydown', (e) => {
 
 let last = performance.now();
 function frame(now) {
-  const real = Math.min(0.05, (now - last) / 1000);
+  const real = Math.min(0.05, Math.max(0, (now - last) / 1000));
   last = now;
   const f = feel.update(real);
   const dt = f.frozen ? 0 : real;                  // hit-stop: the game and the effects hold still together

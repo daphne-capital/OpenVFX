@@ -15,6 +15,7 @@ export const tractorCone = defineShape({
   name: 'tractor-cone',
   about: 'A widening cone of light from a top emitter down to a floor base, with solid rails in flat themes and soft volumetric glow in glowing themes.',
   params: {
+    opening: 0.24,
     topW: 0.16,
     botW: 0.74,
     topY: 0.89,
@@ -26,18 +27,21 @@ export const tractorCone = defineShape({
     solid: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
-  float live = smoothstep(0.008, 0.035, p_reach) * smoothstep(0.008, 0.035, p_pinch);
+  float opening = 1.0 - pow(1.0 - clamp(T / p_opening, 0.0, 1.0), 3.0);
+  float reach = p_reach * opening;
+  float pinch = p_pinch * mix(0.22, 1.0, opening);
+  float live = smoothstep(0.008, 0.035, reach) * smoothstep(0.008, 0.035, pinch);
   float span = max(p_topY - p_botY, 0.001);
   float ty = (p_topY - uv.y) / span;
   float ct = clamp(ty, 0.0, 1.0);
-  float hw = mix(p_topW, p_botW, ct) * p_pinch;
-  float slope = (p_botW - p_topW) * p_pinch / span;
+  float hw = mix(p_topW, p_botW, ct) * pinch;
+  float slope = (p_botW - p_topW) * pinch / span;
   float invLen = 1.0 / sqrt(1.0 + slope * slope);
 
   // Subtle downward curve at the base so the cone seats naturally into the elliptical floor ring.
-  float nxBase = clamp(abs(uv.x) / max(p_botW * p_pinch, 0.01), 0.0, 1.0);
-  float footDip = 0.055 * sqrt(max(0.0, 1.0 - nxBase * nxBase)) * p_reach * p_pinch;
-  float endY = p_topY - span * p_reach - footDip;
+  float nxBase = clamp(abs(uv.x) / max(p_botW * pinch, 0.01), 0.0, 1.0);
+  float footDip = 0.055 * sqrt(max(0.0, 1.0 - nxBase * nxBase)) * reach * pinch;
+  float endY = p_topY - span * reach - footDip;
   float dTop = uv.y - p_topY;
   float dBot = endY - uv.y;
   float dSide = (abs(uv.x) - hw) * invLen;
@@ -48,20 +52,17 @@ export const tractorCone = defineShape({
 
   // ---- Flat themes (toon, pixel): bold solid outer rails + solid secondary inner rays, zero translucent fill.
   if (p_solid > 0.5) {
-    float wallW = max(0.058 * mix(0.72, 1.0, ct) * mix(0.5, 1.0, p_pinch), 0.9 * PIXEL);
-    float dWall = max(abs(abs(uv.x) - hw) * invLen - wallW, max(dTop, dBot));
-    float wallCov = fillw(dWall, 0.12) * step(0.55 * px, wallW);
-
-    // When narrowed to a line (pinch < 0.32), the two walls merge into one solid beam line.
-    float lineW = max(hw, wallW * 1.05);
-    float dLine = max(abs(uv.x) - lineW, max(dTop, dBot));
-    float lineCov = p_pinch < 0.34 ? fillw(dLine, 0.12) * (1.0 - smoothstep(0.18, 0.34, p_pinch)) : 0.0;
-    float outerCov = max(wallCov, lineCov);
-    float outerD = lineCov > wallCov ? dLine : dWall;
-    float outerW = lineCov > wallCov ? lineW : wallW;
+    float wallW = max(0.058 * mix(0.72, 1.0, ct) * mix(0.5, 1.0, pinch), max(0.9 * PIXEL, 1.25 * fwidth(uv.x)));
+    // Pull the inner edges together as the rails converge. The narrowing gap is
+    // geometry, so every covered pixel stays solid right up to the final line.
+    float innerEdge = mix(-wallW, hw - wallW / invLen, smoothstep(0.18, 0.38, pinch));
+    float outerEdge = hw + wallW / invLen;
+    float outerD = max(max(innerEdge - abs(uv.x), abs(uv.x) - outerEdge) * invLen, max(dTop, dBot));
+    float outerW = wallW;
+    float outerCov = fillw(outerD, 0.12);
 
     // Inner secondary rays fan down inside the cone; hide cleanly as the cone narrows into a line.
-    float rayScale = clamp(p_rays, 0.0, 1.4) * smoothstep(0.24, 0.48, p_pinch);
+    float rayScale = clamp(p_rays, 0.0, 1.4) * smoothstep(0.24, 0.48, pinch);
     float rayW = rayScale > 0.08 ? max(0.05 * mix(0.72, 1.0, ct) * rayScale, 0.85 * PIXEL * smoothstep(0.08, 0.25, rayScale)) : 0.0;
     float dRay = max(abs(abs(uv.x) - hw * 0.42) * invLen - rayW, max(dTop + 0.04, dBot + 0.05));
     float rayCov = step(0.55 * px, rayW) * fillw(dRay, 0.12);
@@ -69,19 +70,19 @@ export const tractorCone = defineShape({
     float inkWall = outerD * max(1.0, 0.11 / max(outerW, 1e-4));
     float inkRay = dRay * max(1.0, 0.11 / max(rayW, 1e-4));
     float throat = 1.0 - smoothstep(0.0, 0.16, ty);
-    vec3 wallRgb = inked(mix(c0, c2, clamp(throat * 0.7 + (1.0 - p_pinch) * 0.45, 0.0, 1.0)), inkWall);
+    vec3 wallRgb = inked(mix(c0, c2, clamp(throat * 0.7 + (1.0 - pinch) * 0.45, 0.0, 1.0)), inkWall);
     vec3 rayRgb = inked(c1, inkRay);
 
-    float cov = max(outerCov, rayCov) * live;
+    float cov = max(outerCov, rayCov) * step(0.5, live);
     vec3 rgb = outerCov >= rayCov ? wallRgb : rayRgb;
     return vec4(rgb, cov);
   }
 
   // ---- Soft themes (neon): volumetric glowing cone with bright sloping walls, rich secondary body and rays.
   float nx = abs(uv.x) / max(hw, 0.002);
-  float topFade = min(0.055, p_reach * 0.35);
-  float botFade = min(0.09, p_reach * 0.45);
-  float endTy = p_reach + footDip / span;
+  float topFade = min(0.055, reach * 0.35);
+  float botFade = min(0.09, reach * 0.45);
+  float endTy = reach + footDip / span;
   float vMask = smoothstep(-0.015, max(topFade, 0.006), ty) * smoothstep(endTy + 0.015, endTy - max(botFade, 0.006), ty);
 
   float body = smoothstep(1.06, 0.80, nx) * vMask;
@@ -90,13 +91,13 @@ export const tractorCone = defineShape({
   float rayBand = (0.5 + 0.5 * cos(nx * 12.56637)) * clamp(p_rays, 0.0, 1.4) * body;
   float outerHalo = EDGE * 0.38 * halo(max(dCone, 0.0), 0.15) * vMask;
 
-  float conc = 1.0 + (1.0 - p_pinch) * 0.85;
+  float conc = 1.0 + (1.0 - pinch) * 0.85;
   float edgeSafe = (1.0 - smoothstep(0.88, 0.98, abs(uv.x))) * (1.0 - smoothstep(0.88, 0.98, abs(uv.y)));
   float rawA = (body * (0.36 + 0.2 * rayBand) + wallGlow * 0.54 + axisGlow * 0.3 + outerHalo) * breath * conc;
   float outA = clamp(rawA, 0.0, 0.96) * edgeSafe * live;
 
   float primMix = clamp(wallGlow * 0.85 + outerHalo * 1.05 + (1.0 - ct) * 0.16, 0.0, 1.0);
-  float coreMix = clamp(axisGlow * 0.42 + (1.0 - smoothstep(0.0, 0.18, ty)) * 0.62 + (1.0 - p_pinch) * 0.55, 0.0, 1.0);
+  float coreMix = clamp(axisGlow * 0.42 + (1.0 - smoothstep(0.0, 0.18, ty)) * 0.62 + (1.0 - pinch) * 0.55, 0.0, 1.0);
   vec3 softRgb = mix(c1, c0, primMix);
   softRgb = mix(softRgb, c2, coreMix);
   return vec4(softRgb, outA);
@@ -113,6 +114,7 @@ export const tractorRings = defineShape({
   name: 'tractor-rings',
   about: 'Horizontal elliptical rings rising seamlessly up inside a widening tractor-beam cone.',
   params: {
+    opening: 0.24,
     topW: 0.16,
     botW: 0.74,
     topY: 0.89,
@@ -126,7 +128,10 @@ export const tractorRings = defineShape({
     solid: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
-  float live = smoothstep(0.008, 0.035, p_reach) * smoothstep(0.008, 0.035, p_pinch);
+  float opening = 1.0 - pow(1.0 - clamp(T / p_opening, 0.0, 1.0), 3.0);
+  float reach = p_reach * opening;
+  float pinch = p_pinch * mix(0.22, 1.0, opening);
+  float live = smoothstep(0.008, 0.035, reach) * smoothstep(0.008, 0.035, pinch);
   float n = clamp(floor(p_count + 0.5), 1.0, 8.0);
   float cyc = max(0.0, floor(p_cycles + 0.5));
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
@@ -134,8 +139,14 @@ export const tractorRings = defineShape({
   float bestA = 0.0;
   vec3 bestRgb = c0;
   float span = max(p_topY - p_botY, 0.001);
+  // Keep at least one clear row between successive arcs. A short beam can
+  // project seven rings onto as few as ten art pixels. Sample fewer complete
+  // hoops in that case, keeping the period and direction of travel intact.
+  float grid = max(PIXEL, 0.001);
+  n = min(n, max(2.0, floor(span / (2.65 * grid))));
+  float pitch = span / n;
   float curTy = clamp((p_topY - uv.y) / span, 0.0, 1.0);
-  float curHw = max(mix(p_topW, p_botW, curTy) * p_pinch, 0.01);
+  float curHw = max(mix(p_topW, p_botW, curTy) * pinch, 0.01);
   // Keep soft ring halos contained inside the cone silhouette and well clear of the quad border.
   float inCone = smoothstep(1.10, 0.96, abs(uv.x) / curHw);
   float edgeSafe = (1.0 - smoothstep(0.86, 0.97, abs(uv.x))) * (1.0 - smoothstep(0.86, 0.97, abs(uv.y)));
@@ -146,10 +157,10 @@ export const tractorRings = defineShape({
     // Decreasing ty moves upward from floor (1) to emitter (0); integer cycles/n wraps cleanly at U=0 and U=1.
     float ty = fract((fi + 0.5 - U * cyc) / n);
     float cy = mix(p_topY, p_botY, ty);
-    float rx = max(mix(p_topW, p_botW, ty) * p_pinch * 0.96, 0.01);
+    float rx = max(mix(p_topW, p_botW, ty) * pinch * 0.96, 0.01);
     float ry = max(rx * p_tilt, 0.016);
 
-    float botEdge = min(1.0, p_reach);
+    float botEdge = min(1.0, reach);
     float env = smoothstep(0.03, 0.16, ty) * smoothstep(botEdge, max(0.0, botEdge - 0.14), ty);
 
     vec2 q = vec2(uv.x, uv.y - cy);
@@ -160,7 +171,7 @@ export const tractorRings = defineShape({
     float dEll = (el - 1.0) * max(el, 0.001) / max(grad, 1e-4);
 
     float front = smoothstep(0.015, -0.015, q.y);
-    float rw = p_thick * env * mix(0.75, 1.0, ty) * mix(0.55, 1.0, p_pinch);
+    float rw = p_thick * env * mix(0.75, 1.0, ty) * mix(0.55, 1.0, pinch);
 
     float rA = 0.0;
     vec3 rRgb = c0;
@@ -168,11 +179,22 @@ export const tractorRings = defineShape({
       // On flat themes draw bold curved front hoops spanning the cone, so they never tangle into wireframe noise
       // and stay crisp and thick even on chunky pixel grids.
       float arcW = rw * mix(0.0, 1.25, front);
-      float sw = max(arcW, 0.95 * PIXEL);
-      float frontClip = step(q.y, 0.012);
-      float show = step(0.2, env) * step(0.22, p_pinch) * frontClip;
-      float dBand = abs(dEll) - sw;
-      rA = stroke(dEll, sw) * step(0.55 * px, sw) * show * used;
+      // Preserve the moving front arc even when a small, shallow ellipse
+      // covers less than one row in the target. Leave space between hoops.
+      float sw = min(max(arcW, 1.16 * px + arcW * 0.25), 0.30 * pitch);
+      float frontClip = step(q.y, max(0.012, 0.35 * px));
+      float show = step(0.2, env) * step(0.22, pinch) * frontClip;
+      float dist = dEll;
+      if (PIXEL > 0.0) {
+        // Snap the front edge to the nearest row. An ellipse's closest-point
+        // distance otherwise includes its back and floods the space above.
+        float x = clamp(uv.x / rx, -1.0, 1.0);
+        dist = q.y + ry * sqrt(max(0.0, 1.0 - x * x));
+        sw = max(0.51 * grid, min(1.25 * rw, 0.235 * pitch));
+        show = step(0.2, env) * step(0.22, pinch) * step(abs(uv.x), rx + 0.16 * grid);
+      }
+      float dBand = abs(dist) - sw;
+      rA = stroke(dist, sw) * show * used;
       float inkD = dBand * max(1.0, 0.11 / max(sw, 1e-4));
       rRgb = inked(mix(c0, c1, 0.25 * (1.0 - abs(uv.x) / max(rx, 0.01))), inkD);
     } else {
@@ -205,6 +227,7 @@ export const tractorFloor = defineShape({
   name: 'tractor-floor',
   about: 'A bright concentric elliptical target ring on the floor beneath a tractor beam.',
   params: {
+    opening: 0.1392,
     radius: 0.8,
     width: 0.12,
     inner: 0.52,
@@ -213,20 +236,21 @@ export const tractorFloor = defineShape({
   },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
-  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  float rad = p_radius + p_pulse * sin(U * 6.2831853);
+  float arrival = clamp(T / p_opening, 0.0, 1.0) - 1.0;
+  float spread = 1.0 + 0.8 * arrival * arrival * (2.7 * arrival + 1.7);
+  float rad = (p_radius + p_pulse * sin(U * 6.2831853)) * spread;
   float wOut = p_width * 0.5;
   float wIn = p_width * 0.36;
   float dOut = abs(r - rad) - wOut;
   float dIn = abs(r - rad * p_inner) - wIn;
 
   if (p_solid > 0.5) {
-    float swOut = max(wOut, 0.9 * PIXEL);
-    float swIn = max(wIn, 0.85 * PIXEL);
-    float covOut = stroke(r - rad, swOut) * step(0.55 * px, wOut);
-    float covIn = stroke(r - rad * p_inner, swIn) * step(0.55 * px, wIn);
-    float inkOut = dOut * max(1.0, 0.12 / max(swOut, 1e-4));
-    float inkIn = dIn * max(1.0, 0.12 / max(swIn, 1e-4));
+    float swOut = max(wOut, max(0.76 * PIXEL, 1.15 * fwidth(uv.y)));
+    float swIn = max(wIn, max(0.58 * PIXEL, 0.95 * fwidth(uv.y)));
+    float covOut = stroke(r - rad, swOut);
+    float covIn = stroke(r - rad * p_inner, swIn) * step(swOut + 0.55 * swIn, rad * (1.0 - p_inner));
+    float inkOut = (abs(r - rad) - swOut) * max(1.0, 0.12 / swOut);
+    float inkIn = (abs(r - rad * p_inner) - swIn) * max(1.0, 0.12 / swIn);
     vec3 colOut = inked(mix(c0, c2, 0.25), inkOut);
     vec3 colIn = inked(c1, inkIn);
     float cov = max(covOut, covIn);

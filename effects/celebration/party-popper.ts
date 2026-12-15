@@ -94,7 +94,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 2. Mouth wisp of smoke: light airy cap-smoke puffs rising gently above the nozzle.
-  if (smokeCount >= 1) {
+  if (smokeCount > 0) {
     fx.sprites({
       name: 'smoke',
       sprite: 'puff',
@@ -115,7 +115,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       rot: [0, TAU],
       spin: calm ? [-0.3, 0.3] : [-1.2, 1.2],
       wobble: { amp: 0.06, freq: 1.9 },
-      color: ['light', 'light', 'dark'],
+      color: fx.recoloured('smoke') ? ['primary', 'accent', 'secondary'] : ['light', 'light', 'dark'],
       alpha: flat ? 0.95 : 0.52,
       alphaOver: flat ? keys([0, 1], [0.85, 1], [1, 0]) : fade(0.1, 0.55),
       glow: 0.08,
@@ -207,11 +207,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 4. Little puff of confetti: crisp tumbling paper bits in primary, secondary and accent.
-  if (confettiCount >= 1) {
-    const perRole = confettiCount / 3;
+  if (confettiCount > 0) {
+    const roleCount = Math.min(CONFETTI_ROLES.length, Math.max(1, Math.round(confettiCount)));
+    const perRole = confettiCount / roleCount;
     const speedScale = 0.62 + 0.38 * (reach / 3.1);
     const confSize = soft ? 1.18 : 0.96;
-    for (let c = 0; c < CONFETTI_ROLES.length; c += 1) {
+    for (let c = 0; c < roleCount; c += 1) {
       const role = CONFETTI_ROLES[c]!;
       fx.sprites({
         name: 'confetti',
@@ -291,7 +292,8 @@ export default defineEffect({
   duration: DURATION,
   extent: 2.5,
   center: [1.45, -0.15],
-  extentMax: 5.2,
+  // At full reach the lowest streamer and falling paper clear the centre by over seven units.
+  extentMax: 7.5,
   params: {
     streamers: { default: 6, min: 3, max: 10, about: 'Number of curling streamers shot from the popper; rounded to a whole number.' },
     cone: { default: 1.05, min: 0.35, max: 2.0, about: 'Width of the fan the streamers and confetti shoot out in, in radians.' },

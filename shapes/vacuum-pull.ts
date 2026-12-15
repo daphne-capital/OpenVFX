@@ -25,11 +25,12 @@ export const vacuumStreaks = defineShape({
     twist: 2.3,
     /** Whole turns per layer period, read from U. Keep whole for a seamless loop. */
     spin: 1,
-    /** Extra angular turn offset, in turns, for seamless opening handoff. */
+    /** Extra angular turn offset, in turns, for the opening phase. */
     turn: 0,
+    opening: 0.26,
     /** Inward flow cycles per layer period, read from U. Keep whole for a seamless loop. */
     flow: 2,
-    /** Extra inward flow slide, for seamless opening handoff. */
+    /** Extra inward flow slide, for the opening phase. */
     slide: 0,
     /** Half-width of the main air streaks in uv units. Scale to 0 in close.p to thin away cleanly on stop. */
     width: 0.02,
@@ -39,6 +40,8 @@ export const vacuumStreaks = defineShape({
     dashes: 1.25,
     /** Strength of the interlaced secondary threads (c2), 0..1. */
     sub: 0.78,
+    /** Let the selected accent flow from the bright head into the body of each main streak. */
+    tips: 0,
     /** Per-play phase seed, 0..1. */
     phase: 0,
   },
@@ -82,35 +85,39 @@ vec3 streakEval(
   float d = perp - w;
 
   float isFlat = step(EDGE, 0.2);
-  float minW = max(0.0045, 0.72 * PIXEL);
-  float solidCov = fillw(d, 0.22) * step(minW, w) * wLive;
+  // On small grids taper the length before narrowing below one art cell.
+  float px = max(0.78 * PIXEL, 0.89 * fwidth(uv.x));
+  float solidW = max(w, px);
+  float solidCov = fillw(perp - solidW, 0.22) * step(0.12, taper * radEnv) * step(0.003, widthVal);
   float haloR = widthVal * 1.85 + 0.012 * wLive;
   float softCov = max(fillw(d, 0.32) * wLive, EDGE * 0.48 * halo(max(d, 0.0), max(haloR, 0.001)) * taper * radEnv * wLive);
   float cov = mix(softCov, solidCov, isFlat);
   // Scaled distance for inked() so outlines hug only the outer ~25% of each streak rather than filling thin lines.
-  float inkD = d * max(1.0, 0.14 / max(w, 0.002));
+  float inkD = (perp - solidW) * max(1.0, 0.14 / max(solidW, 0.002));
   return vec3(clamp(cov, 0.0, 1.0), headGlow * radEnv, inkD);
 }
 
 vec4 shape(vec2 uv) {
+  float opening = 1.0 - pow(1.0 - clamp(T / p_opening, 0.0, 1.0), 3.0);
+  float bandWidth = p_width * opening;
   float r = length(uv);
   float rn = r / max(p_radius, 0.01);
   float ang = atan(uv.y, uv.x);
   float arms = max(2.0, floor(p_arms + 0.5));
   float rot = 6.2831853 * (p_spin * U + p_turn + p_phase);
   float flowShift = p_flow * U + p_slide;
-  float wLive = smoothstep(0.0, 0.0035, p_width);
+  float wLive = smoothstep(0.0, 0.0035, bandWidth);
 
   // Main curved air streaks (c0 with c1 hot leading heads).
   vec3 mainS = streakEval(
-    uv, r, rn, ang, arms, rot, p_twist, flowShift, p_dashes, p_width, p_accel, p_phase, p_inner
+    uv, r, rn, ang, arms, rot, p_twist, flowShift, p_dashes, bandWidth, p_accel, p_phase, p_inner
   );
 
   // Interlaced finer secondary wind threads shifted by half an arm (c2).
   float halfTurn = 3.14159265 / arms;
   vec3 subS = streakEval(
     uv, r, rn, ang + halfTurn, arms, rot, p_twist * 0.9, flowShift + 0.41,
-    p_dashes * 1.12, p_width * p_sub, p_accel, fract(p_phase + 0.53), p_inner * 1.05
+    p_dashes * 1.12, bandWidth * p_sub, p_accel, fract(p_phase + 0.53), p_inner * 1.05
   );
 
   // Subtle broken floor suction pressure arcs on soft themes only (never drawn on flat themes).
@@ -121,7 +128,8 @@ vec4 shape(vec2 uv) {
     * smoothstep(p_inner * 1.2, 0.36, rn) * (1.0 - smoothstep(0.76, 0.98, rn))
     * ringArc * wLive;
 
-  vec3 mainRgb = mix(c0, c1, clamp(mainS.y * (0.48 + 0.36 * EDGE), 0.0, 1.0));
+  float head = mainS.y * (0.48 + 0.36 * EDGE);
+  vec3 mainRgb = mix(c0, c1, mix(head, 0.23 + 0.72 * mainS.y, p_tips));
   vec3 subRgb = mix(c2, c0, 0.2 * subS.y);
   mainRgb = mix(mainRgb, inked(mainRgb, mainS.z), isFlat);
   subRgb = mix(subRgb, inked(subRgb, subS.z), isFlat);
@@ -158,8 +166,9 @@ export const vacuumKnot = defineShape({
     twist: 4.2,
     /** Whole turns per layer period, read from U. Keep whole for a seamless loop. */
     spin: 2,
-    /** Extra turn offset for seamless opening handoff. */
+    /** Extra turn offset for the opening phase. */
     turn: 0,
+    opening: 0.26,
     /** Band thickness in uv units. Scale to 0 in close.p to dissolve cleanly on stop. */
     width: 0.098,
     /** Turbulent noise wobble on the coils, 0..1. */
@@ -169,7 +178,9 @@ export const vacuumKnot = defineShape({
   },
   glsl: `
 vec4 shape(vec2 uv) {
-  float wLive = smoothstep(0.0, 0.006, p_width);
+  float opening = 1.0 - pow(1.0 - clamp(T / p_opening, 0.0, 1.0), 3.0);
+  float bandWidth = p_width * opening;
+  float wLive = smoothstep(0.0, 0.006, bandWidth);
   float r = length(uv);
   float rn = r / max(p_radius, 0.01);
   float ang = atan(uv.y, uv.x);
@@ -189,7 +200,7 @@ vec4 shape(vec2 uv) {
   float perp = abs(dAng) * r / sqrt(1.0 + slope * slope);
 
   float coilEnv = smoothstep(0.12, 0.34, rWob) * (1.0 - smoothstep(0.74, 1.02, rWob));
-  float wMain = p_width * (0.58 + 0.55 * (1.0 - clamp(rWob, 0.0, 1.0))) * coilEnv;
+  float wMain = bandWidth * (0.58 + 0.55 * (1.0 - clamp(rWob, 0.0, 1.0))) * coilEnv;
   float dMain = perp - wMain;
 
   // Secondary whipping accent wisps offset by half a coil, slightly further out.
@@ -197,30 +208,30 @@ vec4 shape(vec2 uv) {
   float dAng2 = mod(uAng2 + cell * 0.5, cell) - cell * 0.5;
   float perp2 = abs(dAng2) * r / sqrt(1.0 + slope * slope);
   float wispEnv = smoothstep(0.22, 0.44, rWob) * (1.0 - smoothstep(0.84, 1.08, rWob));
-  float wSub = p_width * 0.84 * wispEnv;
+  float wSub = bandWidth * 0.84 * wispEnv;
   float dSub = perp2 - wSub;
 
   // Tight spinning central eye-ring (bright core, airy interior — not a dark hole).
   float eyeR = p_radius * 0.23;
-  float eyeW = p_width * 0.56;
+  float eyeW = bandWidth * 0.56;
   float dEye = abs(r - eyeR) - eyeW;
 
   float isFlat = step(EDGE, 0.2);
-  float minW = max(0.011, 0.85 * PIXEL);
+  float minW = min(0.17, max(0.66 * PIXEL, 0.94 * fwidth(uv.y)));
 
   float mainA = mix(
-    max(fillw(dMain, 0.34), EDGE * 0.5 * halo(max(dMain, 0.0), max(p_width * 1.9 + 0.025 * wLive, 0.001)) * coilEnv),
-    fillw(dMain, 0.2) * step(minW, wMain),
+    max(fillw(dMain, 0.34), EDGE * 0.5 * halo(max(dMain, 0.0), max(bandWidth * 1.9 + 0.025 * wLive, 0.001)) * coilEnv),
+    fillw(perp - max(minW, wMain), 0.2) * step(0.16, coilEnv) * step(0.012, bandWidth),
     isFlat
   ) * wLive;
   float subA = mix(
-    max(fillw(dSub, 0.34), EDGE * 0.45 * halo(max(dSub, 0.0), max(p_width * 1.6 + 0.02 * wLive, 0.001)) * wispEnv),
-    fillw(dSub, 0.2) * step(minW, wSub),
+    max(fillw(dSub, 0.34), EDGE * 0.45 * halo(max(dSub, 0.0), max(bandWidth * 1.6 + 0.02 * wLive, 0.001)) * wispEnv),
+    fillw(perp2 - max(minW * 0.72, wSub), 0.2) * step(0.35, wispEnv) * step(0.018, bandWidth) * step(PIXEL, 0.18),
     isFlat
   ) * wLive;
   float eyeA = mix(
-    max(fillw(dEye, 0.3), EDGE * 0.62 * halo(max(dEye, 0.0), max(p_width * 2.0 + 0.03 * wLive, 0.001))),
-    fillw(dEye, 0.2) * step(minW, eyeW),
+    max(fillw(dEye, 0.3), EDGE * 0.62 * halo(max(dEye, 0.0), max(bandWidth * 2.0 + 0.03 * wLive, 0.001))),
+    fillw(abs(r - eyeR) - max(minW, eyeW), 0.2) * step(0.012, bandWidth),
     isFlat
   ) * wLive;
 

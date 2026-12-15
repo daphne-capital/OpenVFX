@@ -29,8 +29,10 @@ export default defineEffect({
   events: ['attack.slash', 'attack.melee', 'attack.heavy'],
   timing: 'once',
   duration: 0.42,
-  extent: 2,
-  extentMax: 5,
+  // Straight, uncurled sparks leave the far rim at full speed.
+  // Include their flight beyond the outer edge of the crescent.
+  extent: 2.05,
+  extentMax: 5.6,
   elemental: true,
   params: {
     reach: { default: 1.3, min: 0.6, max: 3, about: 'Radius of the swing in units; the sparks fly out and the glints grow in proportion.' },
@@ -44,7 +46,7 @@ export default defineEffect({
   },
   variants: {
     heavy: { about: 'A heavy two-handed swing: a bigger, thicker crescent that sweeps slower and throws more sparks.', scale: 1.3, speed: 0.75, params: { width: 1, sparks: 22, fling: 1.3 } },
-    flick: { about: 'A quick dagger flick: a short, narrow, fast arc with only a few sparks.', speed: 1.6, params: { sweep: 1.5, width: 0.34, sparks: 6, glints: 2 } },
+    flick: { about: 'A quick dagger flick: a short, narrow, fast arc with only a few sparks.', speed: 1.6, params: { sweep: 1.78, width: 0.4, sparks: 6, glints: 2 } },
     savage: { about: 'A beast\'s savage swipe: a hooked red slash that leaves no glints behind.', colors: ['#ff4a3d', '#b81c2e'], params: { curl: 0.5, width: 0.4 }, parts: { glints: { off: true } } },
     spectral: { about: 'A ghostly blade: a pale violet crescent with no sparks, trailing a cloud of white glints.', colors: ['#b9a8ff', '#5b3dff', '#ffffff'], opacity: 0.85, parts: { sparks: { off: true } }, params: { glints: 18 } },
     reaper: { about: 'A reaper\'s sweep: the blade swings almost a full circle round the attacker.', params: { sweep: 5.5, reach: 1.5, sparks: 16 } },
@@ -138,7 +140,8 @@ export default defineEffect({
     // thin swing stays a slash rather than a spark spray. They stretch along their flight as far as the shape they
     // are drawn as allows, less in flat themes, where an inked spark born on the blade would stand on it like a thorn,
     // and not at all in pixel themes, where a stretched block is a strip; flat themes draw them a little bigger instead,
-    // as chips. They leave from the blade's outer edge.
+    // as chips. They leave from the blade's outer edge and slow quickly, keeping the hot fringe close to the
+    // moving edge even with a wide swing. At full fling, the longest flight is about 0.53 of the reach.
     const k = reach / 1.3;
     const ks = Math.sqrt(k) * Math.min(1.25, Math.max(0.6, Math.sqrt(w / 0.55)));
     const along = ((reach * sweep) / 3.25) ** 0.7;
@@ -153,7 +156,7 @@ export default defineEffect({
       fx.sprites({
         name: 'sparks', sprite: 'spark', count: n * fx.intensity, at: p.at, emit: p.emit, life: [Math.min(0.14, last * 0.6), Math.min(0.3, last)],
         from: { shape: 'arc', r: reach * p.hooked + 0.4 * w, a0: p.from, a1: p.to }, spread: fx.p.spread,
-        speed: [2 * k * fling, 6 * k * fling], drag: 5, size: pixel ? [0.035 * ks, 0.055 * ks] : soft ? [0.045 * ks, 0.08 * ks] : [0.065 * ks, 0.11 * ks],
+        speed: [2 * k * fling, 6 * k * fling], drag: 14, size: pixel ? [0.035 * ks, 0.055 * ks] : soft ? [0.045 * ks, 0.08 * ks] : [0.065 * ks, 0.11 * ks],
         aspect: [1 + 1.5 * stretch, 1 + 3.5 * stretch], sizeOver: fall(0.3), color: own('sparks') ? ['primary', 'primary', 'secondary'] : soft ? ['core', 'primary'] : 'secondary', glow: 1,
       });
     });

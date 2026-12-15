@@ -15,31 +15,35 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const S = fx.p.size * Math.sqrt(fx.intensity);
   const k = Math.sqrt(fx.intensity);
   const soft = fx.look.edge > 0.2;
-  const fDur = fx.p.flashTime;
+  // Each stepped drawing samples the middle of its frame. Start the decay
+  // from that first drawing so even the shortest star gets a visible pose.
+  const sample = fx.look.theme.fps > 0 ? 0.5 / fx.look.theme.fps : 0;
+  const fDur = fx.p.flashTime + sample;
+  const firstPose = Math.max(0.22, sample / fDur);
   const reach = fx.p.reach;
 
   // Deterministic per-play roll for muzzle-brake side petals: 0 never, 0.5 half of seeds, 1 always.
-  const showBrake = fx.p.brake >= 0.99 ? 1 : fx.p.brake <= 0.01 ? 0 : fx.rand.next() < fx.p.brake ? 1 : 0;
+  const showBrake = fx.p.brake === 1 ? 1 : fx.p.brake === 0 ? 0 : fx.rand.next() < fx.p.brake ? 1 : 0;
 
   // ---- 1. Brief blazing star flash at barrel tip (0.00..flashTime, ~0.05..0.072 s).
   // Stays full size across frames 0-2 (and stepped frame 0 in toon/pixel) then snaps cleanly shut.
-  const flashQuad = 1.08 * S * Math.max(0.85, reach);
+  const flashQuad = 1.08 * S * reach;
   const flashPosX = 0.44 * flashQuad;
   const originUvX = -flashPosX / Math.max(flashQuad, 0.01);
   fx.shape(muzzleStar, {
     name: 'flash', dur: fDur,
     pos: [flashPosX, 0],
-    size: flashQuad,
-    color: 'primary', color2: 'core', color3: 'accent',
+    size: [flashQuad, 1.08 * S * Math.sqrt(reach)],
+    color: 'primary', color2: fx.recoloured('flash') ? 'accent' : 'core', color3: fx.recoloured('flash') ? 'secondary' : 'accent',
     glow: calm ? 0.72 : 1,
     alpha: soft
-      ? keys([0, calm ? 0.85 : 1], [0.62, calm ? 0.78 : 0.95], [1, 0])
-      : keys([0, 1], [0.82, 1], [0.85, 0]),
+      ? keys([0, calm ? 0.85 : 1], [Math.max(0.62, firstPose), calm ? 0.78 : 0.95], [1, 0])
+      : keys([0, 1], [Math.max(0.82, firstPose), 1], [Math.max(0.85, firstPose + 0.02), 0]),
     p: {
       originX: originUvX,
       petals: Math.round(fx.p.petals),
       reach: 1.28,
-      scale: keys([0, 0.95], [0.22, 1], [0.68, 0.9], [1, 0]),
+      scale: keys([0, 0.95], [firstPose, 1], [Math.max(0.68, firstPose + 0.02), 0.9], [1, 0]),
       brake: showBrake,
       bloom: calm ? 0.62 : 1,
     },
@@ -49,7 +53,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'flash', dur: fDur * 1.15,
       pos: [0.22 * S * reach, 0],
       size: ramp(0.75 * S, 1.18 * S * Math.sqrt(reach), ease.outExpo),
-      color: 'primary', color2: 'core',
+      color: 'primary', color2: fx.recoloured('flash') ? 'accent' : 'core',
       alpha: keys([0, calm ? 0.55 : 0.86], [0.45, calm ? 0.4 : 0.62], [1, 0]),
       glow: calm ? 0.72 : 1, p: { power: 1.85 },
     });
@@ -57,7 +61,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
 
   // ---- 2. Hot powder sparks spitting swiftly forward out of the muzzle (0.045..0.25 s).
   // Starts right after stepped frame 0 (toon 0.033 s, pixel 0.042 s) so spark ink never clutters the flash core.
-  if (fx.p.sparks >= 1) {
+  if (fx.p.sparks > 0) {
     const sparkTop = (calm ? 6.8 : 11.5) * (0.55 + 0.45 * S);
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.045, count: fx.p.sparks * fx.intensity, emit: 0.025,
@@ -97,8 +101,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 4. Thin wisp of smoke curling and drifting gently upward from the barrel tip, fading by 0.4 s.
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     // Delicate curling smoke ribbon rising smoothly from the muzzle tip.
+    const ash = fx.recoloured('wisp') ? 'accent' : 'dark';
     const wispAmp = fx.rand.sign() * 0.15 * S;
     const wispPhase = fx.rand.angle();
     const wispHeight = (0.9 + 0.03 * fx.p.smoke) * S;
@@ -113,7 +118,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       tail: keys([0, 0], [0.3, 0], [0.94, 1]),
       width: keys([0, wispThick * 0.65], [0.28, wispThick], [0.72, wispThick * 0.72], [0.94, 0]),
       taper: (s) => Math.sin(s * Math.PI) * 0.9 + 0.1,
-      color: ['primary', 'secondary', 'dark'],
+      color: ['primary', 'secondary', ash],
       alpha: soft ? keys([0, 0], [0.18, 0.6], [0.65, 0.36], [1, 0]) : keys([0, 0.85], [0.76, 0.8], [0.92, 0]),
       glow: soft ? 0.3 : 0.05,
       segments: 16,
@@ -128,12 +133,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
       dir: Math.PI / 2, spread: 0.45,
       speed: [1.2 * S, 2.4 * S], drag: 1.6, gravity: -4.6 * S,
       wobble: calm ? undefined : { amp: 0.12 * S, freq: 2.6 },
-      size: [0.08 * puffScale, 0.145 * puffScale],
+      size: [0.105 * puffScale, 0.175 * puffScale],
       sizeOver: keys([0, 0.35], [0.24, 1], [0.72, 1.15], [1, 0]),
       rot: [0, 6.28], spin: [-1.4, 1.4],
-      alpha: soft ? 0.54 : 0.78,
+      alpha: soft ? 0.66 : 0.84,
       alphaOver: fade(0.1, 0.45),
-      color: ['secondary', 'secondary', 'dark'],
+      color: ['secondary', 'secondary', ash],
       glow: soft ? 0.26 : 0.05,
     });
   }
@@ -172,15 +177,15 @@ export default defineEffect({
     reach: { default: 1, min: 0.55, max: 1.6, about: 'How far the main forward flame tongue stretches along +x relative to size.' },
     brake: { default: 0.5, min: 0, max: 1, about: 'Chance of twin right-angle muzzle-brake side petals per shot: 0 never, 0.5 on half of seeds, 1 always.' },
     flashTime: { default: 0.072, min: 0.045, max: 0.12, about: 'How long the bright star flash stays lit, in seconds; brief flashes read as gunshots rather than explosions.' },
-    sparks: { default: 8, min: 0, max: 24, about: 'Number of hot powder sparks spitting forward out of the barrel.' },
-    smoke: { default: 9, min: 0, max: 22, about: 'Amount of smoke in the thin wisp drifting up from the barrel tip.' },
+    sparks: { default: 8, min: 0, max: 24, about: 'Number of hot powder sparks spitting forward out of the barrel. Use 0 for none.' },
+    smoke: { default: 9, min: 0, max: 22, about: 'Amount of smoke in the thin wisp drifting up from the barrel tip. Use 0 for none.' },
     smokeRing: { default: 1, min: 0.4, max: 1.8, about: 'Size of the little smoke ring puffing forward from the muzzle.' },
   },
   variants: {
     silenced: {
       about: 'A suppressed pistol shot: a small muted blue-grey flash with few sparks and a lingering curl of barrel smoke.',
-      colors: ['#9ec5ff', '#4b5d78', '#dce8ff'],
-      params: { size: 0.55, petals: 3, brake: 0, sparks: 2, smoke: 14 },
+      colors: ['#9ec5ff', '#7788a8', '#dce8ff'],
+      params: { size: 0.72, smokeRing: 1.42, petals: 3, brake: 0, sparks: 2, smoke: 14 },
       volume: 0.45, pitch: 1.5, shake: 0.3,
     },
     magnum: {

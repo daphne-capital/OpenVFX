@@ -1,6 +1,25 @@
 // Puddle splash shape: a brief scalloped liquid crown snapping upward from the floor around a stepping foot.
 import { defineShape } from '../core/define.ts';
 
+/** A ripple can be only a few art pixels across at the scale of a foot. */
+export const puddleRipple = defineShape({
+  name: 'puddle-ripple',
+  about: 'A fine spreading ripple with a bright inner edge, thinning into curved fragments as it settles.',
+  params: { radius: 0.7, width: 0.12 },
+  glsl: `vec4 shape(vec2 uv) {
+  float r = length(uv);
+  float pixel = max(PIXEL, 0.76 * length(fwidth(uv)));
+  float w = max(0.5 * p_width, 0.8 * pixel);
+  float d = r - p_radius;
+  float edge = abs(d) - w;
+  float phase = atan(uv.y, uv.x) * 3.0 + p_radius * 12.0;
+  float part = 0.5 + 0.35 * sin(phase) + 0.15 * sin(phase * 3.0);
+  float end = step(0.002 + 0.034 * part, p_width);
+  vec3 col = mix(c1, c0, smoothstep(-w, 0.2 * w, d));
+  return vec4(inked(col, edge * max(1.0, 0.16 / max(w, 0.001))), stroke(d, w) * end);
+}`,
+});
+
 export const splashCrown = defineShape({
   name: 'puddle-splash-crown',
   about:

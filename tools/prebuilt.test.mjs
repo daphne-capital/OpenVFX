@@ -6,7 +6,7 @@
 // Edge is installed.
 //   node --test tools/prebuilt.test.mjs
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -16,11 +16,12 @@ import { after, before, describe, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
-import { openPage } from './lib/browser.mjs';
+import { findBrowser, openPage } from './lib/browser.mjs';
 import { ROOT } from './lib/effects.mjs';
 import { browserStatus } from './lib/test-kit.mjs';
-import { publish } from './registry.mjs';
+import { publish, windowsLineEndings } from './registry.mjs';
 import { PLAIN_DIR } from './lib/plain.mjs';
+import { installQuick, quickFiles } from './quick.mjs';
 import { GLOBAL, PREBUILT_DIR, beforeRuntimeMessage, buildPrebuilt, costOf, lineOf, prebuiltSources, runClassic, sizesOf, verifyPrebuilt, writePrebuilt } from './lib/prebuilt.mjs';
 
 /** A stand-in for the registry's revision, so the tests need not build the registry. */
@@ -125,7 +126,7 @@ describe('the prebuilt folder', () => {
   test('holds a module at the path of every published source file, and both classic forms', () => {
     const want = [
       ...[...src.core, ...src.hosts, ...src.themes, ...src.elements, ...src.events, ...src.effects].map(jsOf),
-      'effects/index.js', 'openvfx.js', 'openvfx.all.js', 'manifest.json', 'package.json', ...classicScripts(),
+      'effects/index.js', 'openvfx.js', 'openvfx.all.js', 'llms.txt', 'manifest.json', 'package.json', ...classicScripts(),
     ];
     for (const path of want) assert.ok(built.files.has(path), `${path} is missing`);
     const other = [...built.files.keys()].filter((p) => !want.includes(p));
@@ -133,6 +134,128 @@ describe('the prebuilt folder', () => {
     for (const must of ['core/index.js', 'hosts/canvas.js', 'hosts/overlay.js', 'hosts/three.js', 'hosts/sound.js', 'hosts/feel.js', 'hosts/probe.js', 'themes/neon.js', 'themes/index.js', 'elements/index.js', 'events/bindings.js', 'events/vocabulary.js']) {
       assert.ok(built.files.has(must), `${must} is missing`);
     }
+  });
+
+  test('the quick install keeps the original script and leaves game files alone', () => {
+    const root = temp();
+    const files = quickFiles(built);
+    const vendor = installQuick(files, root);
+    assert.deepEqual(readdirSync(vendor).sort(), ['LICENSE', 'find.mjs', 'llms.txt', 'openvfx.all.js']);
+    assert.deepEqual(readFileSync(join(vendor, 'openvfx.all.js')), Buffer.from(built.files.get('openvfx.all.js')));
+    assert.equal(readFileSync(join(vendor, 'llms.txt'), 'utf8'), readFileSync(join(ROOT, 'docs/QUICK.md'), 'utf8').replace(/\r\n?/g, '\n'));
+    writeFileSync(join(vendor, 'asset.txt'), 'keep');
+    assert.equal(installQuick(files, root), vendor);
+    assert.equal(readFileSync(join(vendor, 'asset.txt'), 'utf8'), 'keep');
+    const conflict = temp();
+    mkdirSync(join(conflict, 'vendor'));
+    const existing = join(conflict, 'vendor', 'LICENSE');
+    writeFileSync(existing, 'a game licence');
+    assert.throws(() => installQuick(files, conflict), /Different file/);
+    assert.equal(readFileSync(existing, 'utf8'), 'a game licence');
+    assert.deepEqual(readdirSync(join(conflict, 'vendor')), ['LICENSE']);
+  });
+
+  test('the offline search gives short matches and exact options from the matching script', () => {
+    const vendor = installQuick(quickFiles(built), temp());
+    const find = (...args) => spawnSync(process.execPath, [join(vendor, 'find.mjs'), ...args],
+      { encoding: 'utf8', windowsHide: true, cwd: ROOT });
+    const results = find('rain', 'heal', 'hit spark');
+    assert.equal(results.status, 0, results.stderr);
+    assert.match(results.stdout, /^weather\.rain /m);
+    assert.match(results.stdout, /^heal\.aura /m);
+    assert.match(results.stdout, /^impact\.hit-spark /m);
+    assert.ok(results.stdout.trim().split('\n').length <= 9);
+    const info = find('EXPLOSION.BLAST', 'no-such-effect-here');
+    assert.equal(info.status, 0, info.stderr);
+    const effect = runClassic([['openvfx.all.js', built.files.get('openvfx.all.js')]]).EFFECTS.find(e => e.id === 'explosion.blast');
+    assert.ok(info.stdout.includes(effect.use));
+    for (const [name, v] of Object.entries(effect.params)) assert.ok(info.stdout.includes(`${name}=${v.default} [${v.min},${v.max}]`));
+    for (const variant of Object.keys(effect.variants)) assert.ok(info.stdout.includes(variant));
+    assert.match(info.stdout, /No match/);
+    writeFileSync(join(vendor, 'openvfx.all.js'), 'throw new Error("wrong bundle")');
+    const mismatch = find('rain');
+    assert.equal(mismatch.status, 1);
+    assert.match(mismatch.stderr, /matching openvfx\.all\.js/);
+    assert.doesNotMatch(mismatch.stderr, /wrong bundle/);
+  });
+
+  test('the offline search API returns usable play calls and the command prints the same code', async () => {
+    const vendor = installQuick(quickFiles(built), temp());
+    const file = join(vendor, 'find.mjs');
+    const { search } = await import(pathToFileURL(file).href);
+    const V = runClassic([['openvfx.all.js', built.files.get('openvfx.all.js')]]);
+    const fx = V.createVfx({ effects: V.EFFECTS, theme: V.neon, yDown: true, unit: 32, sceneImage: true });
+    const all = search('*', { limit: V.EFFECTS.length });
+    assert.deepEqual(all.map(hit => hit.id).sort(), Array.from(V.EFFECTS, e => e.id).sort());
+    for (const hit of all) {
+      const [exact] = search(hit.id, { limit: 1 });
+      assert.deepEqual(exact, hit);
+      const effect = V.EFFECTS.find(e => e.id === hit.id);
+      assert.deepEqual(hit.parts, Array.from(V.describeEffect(effect, V.neon).parts));
+      assert.equal(hit.extent, effect.extent);
+      const play = new Function('fx', 'OpenVFX', 'x', 'y', hit.code);
+      play(fx, V, 120, 100);
+      fx.update(1 / 60);
+      assert.ok(fx.active > 0, hit.id);
+      fx.clear();
+    }
+    for (const hit of all) {
+      const speed = 2, hold = 0.75;
+      const end = hit.release ? hold + hit.release / speed : hit.duration / speed;
+      const handle = fx.play(hit.id, { speed, hold });
+      fx.update(end - 0.001);
+      assert.ok(handle.alive, hit.id + ' ended too early');
+      fx.update(0.002);
+      assert.ok(!handle.alive, hit.id + ' ran past its advertised time');
+    }
+    for (const [query, id] of [['gold coin pickup', 'pickup.coin'], ['hit sparks', 'impact.hit-spark'],
+      ['shield activated', 'shield.bubble'], ['pixel fire bolt', 'projectile.bolt']]) {
+      assert.equal(search(query)[0].id, id, query);
+    }
+    assert.match(search('gold coin pickup')[0].code, /text: '\+10'.+colors: \["#ffd700"\]/);
+    assert.match(search('pixel fire bolt')[0].code, /target: .*OpenVFX\.pixel.*OpenVFX\.fire/);
+    // Colour and style adjectives qualify a subject without replacing it.
+    for (const [phrase, plain] of [['golden coin pickup', 'gold coin pickup'],
+      ['cartoon rain', 'toon rain'], ['pixelated hit spark', 'pixel hit spark']]) {
+      assert.deepEqual(search(phrase), search(plain), phrase);
+    }
+    assert.match(search('golden hit spark')[0].code, /hit-spark.*#ffd700/);
+    assert.match(search('turquoise rain')[0].code, /weather\.rain.*#40e0d0/);
+    assert.match(search('pixelated hit spark')[0].code, /OpenVFX\.pixel/);
+    assert.match(search('cartoon rain')[0].code, /weather\.rain.*OpenVFX\.toon/);
+    assert.match(search('electricity hit spark')[0].code, /OpenVFX\.lightning/);
+    assert.equal(search('ráin')[0].id, 'weather.rain');
+    assert.match(search('weather.rain')[0].code, /hold: /);
+    const [rain] = search('weather.rain');
+    const detail = spawnSync(process.execPath, [file, rain.id], { encoding: 'utf8', windowsHide: true });
+    assert.equal(detail.status, 0, detail.stderr);
+    assert.ok(detail.stdout.includes('release ' + rain.release + 's'));
+    for (const part of rain.parts) assert.ok(detail.stdout.includes(part));
+    rain.parts.length = 0;
+    assert.ok(search(rain.id)[0].parts.length > 0);
+    assert.deepEqual(search('no-such-effect-here'), []);
+    assert.throws(() => search('a'.repeat(201)), /200/);
+    assert.throws(() => search('coin', { limit: 0 }), /positive/);
+    const terms = ['gold coin pickup', 'weather.rain', 'pixel fire bolt'];
+    const out = spawnSync(process.execPath, [file, '--code', ...terms], { encoding: 'utf8', windowsHide: true });
+    assert.equal(out.status, 0, out.stderr);
+    assert.deepEqual(out.stdout.trim().split(/\r?\n/), terms.map(q => search(q)[0].code));
+  });
+
+  test('the offline guide indexes every classic effect exactly once and names only local scripts', () => {
+    const guide = text('llms.txt');
+    const heading = `## ${built.manifest.effects.length} effect IDs in openvfx.all.js`;
+    const [example, index] = guide.split(`\n\n${heading}\n\n`);
+    assert.equal(example, readFileSync(join(ROOT, 'docs/OFFLINE.md'), 'utf8').replace(/\r\n?/g, '\n').trimEnd());
+    assert.ok(index, 'missing local effect index');
+    assert.ok(!guide.includes('\r'));
+    const ids = index.trim().split(/\s+/);
+    assert.deepEqual(ids, built.manifest.effects.map(e => e.id).sort());
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) assert.ok(built.files.has(`classic/effects/${id.replace('.', '/')}.js`), id);
+    const scripts = [...example.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(scripts, ['vendor/openvfx.all.js']);
+    assert.ok(built.files.has(scripts[0].slice('vendor/'.length)));
   });
 
   test('a second build gives the same bytes', async () => {
@@ -243,7 +366,7 @@ describe('in a copy of the tree', () => {
   before(async () => {
     rmSync(root, { recursive: true, force: true });
     const keep = (path) => !/\.test\.(?:ts|mjs)$/.test(path);
-    for (const part of ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs']) {
+    for (const part of ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs']) {
       cpSync(join(ROOT, part), join(root, part), { recursive: true, filter: keep });
     }
     copy = await import(pathToFileURL(join(root, 'tools', 'lib', 'prebuilt.mjs')).href);
@@ -274,6 +397,7 @@ describe('in a copy of the tree', () => {
     for (const path of ['hosts/extra.js', 'themes/dusk.js', 'effects/impact/hit-twin.js', 'classic/effects/impact/hit-twin.js']) assert.ok(more.files.has(path), `${path} was not built`);
     assert.ok(more.files.get('effects/index.js').toString('utf8').includes('"./impact/hit-twin.js"'));
     assert.ok(more.manifest.effects.some((e) => e.id === 'impact.hit-twin' && e.classic === 'classic/effects/impact/hit-twin.js'));
+    assert.ok(more.files.get('llms.txt').toString('utf8').split(/\s+/).includes('impact.hit-twin'));
     const all = runClassic([['openvfx.all.js', more.files.get('openvfx.all.js')]]);
     assert.equal(typeof all.mountExtra, 'function');
     assert.equal(all.dusk.id, 'dusk');
@@ -437,6 +561,35 @@ describe('the modules, imported in plain Node', () => {
 describe('the classic scripts, run with no browser', () => {
   const runtime = () => runClassic([['openvfx.js', text('openvfx.js')]]);
 
+  test('missing player options identify the field without printing a minified runtime line', () => {
+    // Node includes the offending source line in an uncaught diagnostic. In a minified
+    // player this line alone used to be tens of kilobytes.
+    const check = (name, args) => {
+      const result = spawnSync(process.execPath, args, { encoding: 'utf8', windowsHide: true });
+      assert.ifError(result.error);
+      assert.equal(result.status, 1);
+      const bytes = Buffer.byteLength(result.stderr);
+      assert.ok(bytes < 4096, `${name} printed ${bytes} bytes for a missing theme`);
+      assert.match(result.stderr, /TypeError: OpenVFX createVfx.*theme.*OpenVFX\.neon/);
+    };
+    for (const name of ['openvfx.js', 'openvfx.all.js']) {
+      const code = [
+        "const vm = require('node:vm'), fs = require('node:fs'), context = {};",
+        "vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), context);",
+        'const V = context.OpenVFX;',
+        'V.createVfx({ effects: V.EFFECTS, unit: 40, yDown: true });',
+      ].join('\n');
+      check(name, ['-e', code, join(dir, name)]);
+    }
+    check('core/index.js', ['--input-type=module', '-e',
+      'const V = await import(process.argv[1]); V.createVfx({ effects: [] });',
+      pathToFileURL(join(dir, 'core/index.js')).href]);
+    const V = runtime();
+    assert.throws(() => V.createVfx({ theme: 'neon', effects: [] }), /theme.*OpenVFX\.neon/);
+    assert.throws(() => V.createVfx({ theme: V.neon }), /effects.*OpenVFX\.EFFECTS/);
+    assert.equal(V.createVfx({ theme: V.neon, effects: [] }).active, 0);
+  });
+
   test('the global holds everything the runtime\'s source files export, and an empty effect list', async () => {
     const global = runtime();
     for (const file of [...src.core, ...src.hosts, ...src.themes, ...src.elements, ...src.events]) {
@@ -592,6 +745,180 @@ async function serve(answer) {
   };
 }
 const typeOf = (path) => (path.endsWith('.js') ? 'text/javascript; charset=utf-8' : path.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');
+
+test('the optional sheet prints matching calls, stays offline and only creates new PNGs', { skip: noBrowser, timeout: 60_000 }, async () => {
+  // Keep the game under the checkout so its optional --view import can resolve playwright-core.
+  const root = mkdtempSync(join(ROOT, '.openvfx-sheet-'));
+  temps.push(root);
+  const files = quickFiles(built, { preview: true });
+  const vendor = installQuick(files, root);
+  assert.deepEqual(readdirSync(vendor).sort(), ['LICENSE', 'find.mjs', 'llms.txt', 'openvfx.all.js', 'preview.html']);
+  for (const [name, bytes] of quickFiles(built)) assert.deepEqual(files.get(name), bytes);
+  const file = join(vendor, 'find.mjs');
+  const { search } = await import(pathToFileURL(file).href);
+  const terms = ['golden hit spark', 'pixel fire bolt', 'rain', 'no-such-effect-here'];
+  const run = (...args) => spawnSync(process.execPath, [file, '--code', '--view', ...args], {
+    encoding: 'utf8', windowsHide: true, cwd: root, timeout: 30_000,
+    env: { ...process.env, OPENVFX_BROWSER: findBrowser() },
+  });
+  const path = join(root, 'preview test.png');
+  const made = run(path, ...terms);
+  assert.equal(made.status, 0, made.stderr || made.error?.message);
+  const lines = made.stdout.trim().split(/\r?\n/);
+  assert.match(lines.pop(), /^\/\/ No match/);
+  assert.deepEqual(lines, terms.slice(0, -1).map(q => search(q)[0].code));
+  const png = readFileSync(path);
+  assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), 920);
+  assert.ok(png.readUInt32BE(20) > 400);
+  assert.equal(run(path, 'rain').status, 1);
+  assert.deepEqual(readFileSync(path), png);
+  assert.equal(run('unsafe.js', 'rain').status, 1);
+  assert.ok(!existsSync(join(root, 'unsafe.js')));
+  assert.equal(run('large.png', ...Array(9).fill('rain')).status, 1);
+  assert.ok(!existsSync(join(root, 'large.png')));
+});
+
+for (const blocked of [false, true]) {
+  test(`the offline effect preview matches Node and shows short effects with WebGL2 ${blocked ? 'disabled' : 'enabled'}`,
+    { skip: noBrowser, timeout: 60_000 }, async () => {
+      const vendor = installQuick(quickFiles(built, { preview: true }), temp());
+      const url = pathToFileURL(join(vendor, 'preview.html'));
+      const { search } = await import(pathToFileURL(join(vendor, 'find.mjs')).href);
+      const { page, close, problems, warnings } = await openPage({ width: 940, height: 720 });
+      try {
+        await page.context().setOffline(true);
+        const requests = [];
+        page.on('request', r => requests.push(r.url()));
+        if (blocked) await page.addInitScript(() => {
+          const proto = HTMLCanvasElement.prototype, context = proto.getContext;
+          proto.getContext = function (type, ...rest) {
+            return type === 'webgl2' ? null : context.call(this, type, ...rest);
+          };
+        });
+        url.searchParams.set('q', 'golden hit spark');
+        await page.goto(url.href);
+        await page.waitForFunction(() => document.documentElement.dataset.status === 'ready');
+        assert.equal(await page.locator('html').getAttribute('data-status'), 'ready');
+        assert.equal(await page.locator('.bar code').textContent(), search('golden hit spark')[0].code);
+        const changes = await page.locator('figure canvas').evaluateAll(list => list.map(canvas => {
+          const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          let count = 0;
+          for (let i = 0; i < pixels.length; i += 4) if (pixels[i] > 30 || pixels[i + 1] > 48 || pixels[i + 2] > 65) count++;
+          return count;
+        }));
+        assert.equal(changes.length, 3);
+        assert.ok(changes.filter(x => x > 10).length >= 2, JSON.stringify(changes));
+        assert.ok(new Set(changes).size > 1, 'three distinct sample times must show motion');
+        // A snapshot taken during shader setup will stay blank even if the bridge recovers.
+        const waiting = await page.evaluate(async () => {
+          const original = bridge.warm;
+          let resume;
+          const hold = new Promise(resolve => { resume = resolve; });
+          try {
+            bridge.warm = async fx => { await hold; return original(fx); };
+            const pending = select();
+            await Promise.resolve();
+            const status = document.documentElement.dataset.status;
+            const count = document.querySelectorAll('figure canvas').length;
+            resume();
+            await pending;
+            return [status, count, document.documentElement.dataset.status];
+          } finally { bridge.warm = original; }
+        });
+        assert.deepEqual(waiting, ['loading', 0, 'ready']);
+        await page.getByRole('button', { name: 'Replay' }).click();
+        await page.locator('article > canvas').waitFor({ state: 'hidden' });
+        await page.setViewportSize({ width: 360, height: 740 });
+        for (const query of ['rain', 'pixel fire bolt', 'pickup.coin']) {
+          await page.fill('#query', query);
+          assert.equal(await page.locator('.bar code').textContent(), search(query)[0].code);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await page.fill('#query', 'no-such-effect-here');
+        assert.equal(await page.locator('.bar code').count(), 0);
+        assert.equal(await page.locator('h2').textContent(), 'No match');
+        assert.deepEqual(requests, [url.href, pathToFileURL(join(vendor, 'openvfx.all.js')).href]);
+        assert.deepEqual(problems, []);
+        assert.deepEqual(warnings, []);
+      } finally { await close(); }
+    });
+}
+
+test('the quick example draws and plays audio from disk with no network', { skip: noBrowser, timeout: 60_000 }, async () => {
+  const root = temp();
+  const vendor = installQuick(quickFiles(built), root);
+  const guide = readFileSync(join(vendor, 'llms.txt'), 'utf8');
+  const script = guide.match(/<script src="[^"]+"><\/script>/)?.[0];
+  const code = guide.match(/```js\n([\s\S]*?)\n```/)?.[1];
+  const play = guide.match(/`(playEffect\('[^`]+\))`/)?.[1];
+  assert.ok(script && code && play, 'missing quick example');
+  const file = join(root, 'index.html');
+  writeFileSync(file, html(`<canvas width="320" height="200"></canvas><button>Start</button>${script}
+    <script>${code}
+    const ctx = document.querySelector('canvas').getContext('2d'), x = 160, y = 100;
+    document.querySelector('button').onclick = () => { sound.resume(); ${play}; drawEffects(ctx, 0.12); };
+    </script>`));
+  const { page, problems, warnings, close } = await openPage({ width: 340, height: 280 });
+  try {
+    await page.context().setOffline(true);
+    const requests = [];
+    page.on('request', r => requests.push(r.url()));
+    await page.goto(pathToFileURL(file).href);
+    await page.evaluate(() => bridge.warm(fx));
+    await page.click('button');
+    await page.waitForFunction(() => bridge.calls > 0 && sound.playing > 0);
+    assert.ok(await page.evaluate(() => ctx.getImageData(0, 0, 320, 200).data.some((n, i) => i % 4 === 3 && n)));
+    assert.deepEqual(requests, [file, join(vendor, 'openvfx.all.js')].map(f => pathToFileURL(f).href));
+    assert.deepEqual(problems, []);
+    assert.deepEqual(warnings, []);
+  } finally {
+    await close();
+  }
+});
+
+for (const blocked of [false, true]) {
+  test(`the offline guide plays from disk with WebGL2 ${blocked ? 'blocked' : 'available'}`, { skip: noBrowser, timeout: 60_000 }, async () => {
+    const root = temp();
+    const example = /```html\n([\s\S]*?)\n```/.exec(text('llms.txt'));
+    assert.ok(example, 'missing HTML example');
+    mkdirSync(join(root, 'vendor'));
+    const bundle = join(root, 'vendor', 'openvfx.all.js');
+    const file = join(root, 'index.html');
+    writeFileSync(bundle, built.files.get('openvfx.all.js'));
+    writeFileSync(file, html(example[1]));
+    const { page, problems, warnings, close } = await openPage({ width: 680, height: 420 });
+    try {
+      await page.context().setOffline(true);
+      const requests = [];
+      page.on('request', r => requests.push(r.url()));
+      if (blocked) await page.addInitScript(() => {
+        const proto = HTMLCanvasElement.prototype;
+        const original = proto.getContext;
+        proto.getContext = function (kind, ...args) {
+          return kind === 'webgl2' ? null : original.call(this, kind, ...args);
+        };
+      });
+      await page.goto(pathToFileURL(file).href);
+      const warm = await page.evaluate(() => bridge.warm(fx));
+      assert.equal(warm.built > 0, !blocked);
+      assert.deepEqual(await page.evaluate(() => effects.map(e => e.id)), ['explosion.blast']);
+      await page.click('#test');
+      await page.waitForFunction(() => bridge.calls > 0 && audio.playing > 0);
+      const pixels = await page.evaluate(() => {
+        const data = ctx.getImageData(0, 0, 640, 360).data;
+        return data.filter((v, i) => i % 4 === 0 && v !== 16).length;
+      });
+      assert.ok(pixels > 100, `${pixels} pixels differ from the background`);
+      await page.waitForFunction(() => !fx.active && !bridge.calls);
+      assert.deepEqual(requests, [pathToFileURL(file).href, pathToFileURL(bundle).href]);
+      assert.deepEqual(problems, []);
+      assert.deepEqual(warnings, []);
+    } finally {
+      await close();
+    }
+  });
+}
 
 describe('the classic scripts and the modules in a browser', { skip: noBrowser }, () => {
   let view;
@@ -980,6 +1307,25 @@ describe('the example pages, run as written with the built files in place of the
     assert.ok(costOf(built.manifest, named).bytes < built.files.get('openvfx.all.js').length, 'four effects as modules cost less than every effect in one file');
   });
 
+  test('the first frame draws unhit lanterns even when its timestamp predates setup', async () => {
+    const page = view.page;
+    // The timestamp belongs to the start of the frame. A page can finish setup much later.
+    await page.addInitScript(() => {
+      const pending = [];
+      window.requestAnimationFrame = (callback) => pending.push(callback);
+      window.drawFirstFrame = () => pending.splice(0).forEach((callback) => callback(0));
+    });
+    for (const name of ['index.html', 'modules.html']) {
+      await page.goto(pathToFileURL(join(EXAMPLES, name)).href);
+      await page.evaluate(installLooks);
+      const count = await page.evaluate((colour) => {
+        window.drawFirstFrame();
+        return window.findAll(...colour).length;
+      }, LANTERN);
+      assert.ok(count > 0, `${name}: the first frame must show orange lanterns before the first hit`);
+    }
+  });
+
   test('the two pages hold the same game, and name files this tree builds in this version\'s folder', () => {
     const index = readFileSync(join(EXAMPLES, 'index.html'), 'utf8');
     const modules = readFileSync(join(EXAMPLES, 'modules.html'), 'utf8');
@@ -1041,6 +1387,16 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
     for (const path of named) assert.ok(existsSync(join(out, ...path.split('/'))), `llms.txt names ${index.registry}${path}, which the folder does not hold`);
     for (const file of ['openvfx.js', 'openvfx.all.js', 'classic/effects/explosion/blast.js', 'manifest.json']) assert.ok(named.includes(`${PREBUILT_DIR}/${lineOf(built.version)}/${file}`), file);
     assert.match(section, /^Install: `node vfx\.mjs add .* --js`$/m);
+  });
+
+  test('a file with Windows line endings is found before it is published: its checksum would not be the commit\'s', () => {
+    const root = temp();
+    mkdirSync(join(root, 'core'), { recursive: true });
+    writeFileSync(join(root, 'core', 'a.ts'), 'export const a = 1;\nexport const b = 2;\n');
+    writeFileSync(join(root, 'core', 'b.ts'), 'export const a = 1;\r\nexport const b = 2;\r\n');
+    assert.deepEqual(windowsLineEndings(['core/a.ts', 'core/b.ts'], root), ['core/b.ts']);
+    // This checkout is LF, which is why the registry published above exists.
+    assert.deepEqual(windowsLineEndings(made.sources), []);
   });
 
   test('every path is one any static host and a checksum list take: plain folder names, a known ending', () => {

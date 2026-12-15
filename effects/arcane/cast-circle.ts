@@ -1,5 +1,5 @@
 import { defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { burst, glow } from '../../shapes/basic.ts';
 import { castCircle, castRing } from '../../shapes/cast-circle.ts';
 
@@ -108,8 +108,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: circleDur,
     pos: circlePos,
     size: [(u) => quad * tilt * circleScale(u), (u) => quad * circleScale(u)],
-    color: 'primary',
-    color2: 'core',
+    color: fx.recoloured('circle') ? 'secondary' : 'primary',
+    color2: fx.recoloured('circle') ? 'primary' : 'core',
     color3: 'secondary',
     alpha: circleAlpha,
     glow: soft ? 0.85 : 0.25,
@@ -122,7 +122,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: circleDur,
     pos: circlePos,
     size: [(u) => quad * tilt * circleScale(u), (u) => quad * circleScale(u)],
-    color: 'accent',
+    color: fx.recoloured('runes') ? 'primary' : 'accent',
     color2: 'core',
     color3: 'primary',
     alpha: circleAlpha,
@@ -159,8 +159,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: ringDur,
     pos: (u) => [offset + launch * (calm ? ease.out(u) : ease.outCubic(u)), 0],
     size: [(u) => ringQuad(u) * tilt, ringQuad],
-    color: 'primary',
-    color2: 'core',
+    color: fx.recoloured('launchRing') ? 'accent' : 'primary',
+    color2: fx.recoloured('launchRing') ? 'primary' : 'core',
     color3: 'secondary',
     alpha: soft ? keys([0, 0.75], [0.12, 1], [0.58, 0.78], [0.94, 0], [1, 0]) : keys([0, 1], [0.9, 1], [1, 0]),
     glow: soft ? 0.95 : 0.3,
@@ -176,23 +176,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 5. Forward cast sparks shooting along +x through the launched ring
-  if (fx.p.sparks >= 1) {
+  if (fx.p.sparks > 0) {
     const kLaunch = 0.55 + 0.45 * (launch / 1.5);
     const sparkSpeed = (calm ? 0.65 : 1) * kLaunch;
-    const onInnerDisk = (p: Particle): void => {
-      const a = p.r[0] * TAU;
-      const rad = R * (0.16 + 0.58 * Math.sqrt(p.r[1]));
-      p.x += Math.cos(a) * rad * tilt;
-      p.y += Math.sin(a) * rad;
-    };
     fx.sprites({
       name: 'sparks',
       at: LAUNCH_AT - 0.01,
       emit: 0.05,
       sprite: 'spark',
-      count: fx.p.sparks * fx.intensity,
+      count: Math.max(1, Math.round(fx.p.sparks)) * fx.intensity,
       life: [0.16, 0.28],
-      from: { shape: 'point', at: [offset, 0] },
+      from: { shape: 'box', w: R * tilt, h: 1.1 * R, at: [offset, 0] },
       dir: 0,
       spread: 0.52,
       speed: [4.2 * sparkSpeed, 7.6 * sparkSpeed],
@@ -204,36 +198,39 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: fade(0.05, 0.25),
       color: ['core', 'primary', 'secondary'],
       glow: 1,
-      each: onInnerDisk,
     });
   }
 
   // ---- 6. Motes spilling off the upright circle rim under real gravity (respects game gravity & wind)
-  const onRim = (p: Particle): void => {
-    const a = p.r[0] * TAU;
-    p.x += Math.cos(a) * R * tilt;
-    p.y += Math.sin(a) * R;
+  // Emit directly from short chords of the tilted rim. Wind, lift and the
+  // floor then act from the real starting point of each mote.
+  const count = Math.round(fx.p.motes * fx.intensity);
+  const segments = Math.min(8, count);
+  const rim = (i: number): [number, number] => {
+    const a = TAU * (seed + i / segments);
+    return [offset + Math.cos(a) * R * tilt, Math.sin(a) * R];
   };
-  fx.sprites({
-    name: 'motes',
-    at: 0.08,
-    emit: 0.12,
-    sprite: 'mote',
-    count: fx.p.motes * fx.intensity,
-    life: [0.22, 0.32],
-    from: { shape: 'point', at: [offset, 0] },
-    dir: 0,
-    spread: 2.1,
-    speed: [0.75 * (0.6 + 0.4 * R), 1.85 * (0.6 + 0.4 * R)],
-    drag: 2.1,
-    gravity: 2.8,
-    size: [0.068, 0.115],
-    sizeOver: keys([0, 0.35], [0.16, 1], [0.74, 0.8], [1, 0]),
-    alphaOver: fade(0.06, 0.25),
-    color: ['core', 'accent', 'primary'],
-    glow: 0.95,
-    each: onRim,
-  });
+  for (let i = 0; i < segments; i += 1) {
+    fx.sprites({
+      name: 'motes',
+      at: 0.08,
+      emit: 0.12,
+      sprite: 'mote',
+      count: Math.floor(count * (i + 1) / segments) - Math.floor(count * i / segments),
+      life: [0.22, 0.32],
+      from: { shape: 'line', from: rim(i), to: rim(i + 1) },
+      dir: 0,
+      spread: 2.1,
+      speed: [0.75 * (0.6 + 0.4 * R), 1.85 * (0.6 + 0.4 * R)],
+      drag: 2.1,
+      gravity: 2.8,
+      size: [0.068, 0.115],
+      sizeOver: keys([0, 0.35], [0.16, 1], [0.74, 0.8], [1, 0]),
+      alphaOver: fade(0.06, 0.25),
+      color: ['core', 'accent', 'primary'],
+      glow: 0.95,
+    });
+  }
 
   // ---- 7. Dynamic light, subtle camera feel, and two-beat cast audio
   fx.light({
@@ -275,7 +272,7 @@ export default defineEffect({
     launch: { default: 1.5, min: 0.5, max: 3.0, about: 'Distance along +x the launched shockwave ring travels out of the circle, in units.' },
     lineWidth: { default: 1.0, min: 0.5, max: 2.0, about: 'Thickness multiplier for the circle rims, inscribed star lines, runes and launch ring.' },
     motes: { default: 14, min: 2, max: 36, about: 'Number of glowing motes spilling from the circle rim as the spell fires.' },
-    sparks: { default: 10, min: 0, max: 28, about: 'Number of forward sparks shooting along +x with the launched ring.' },
+    sparks: { default: 10, min: 0, max: 28, about: 'Number of forward sparks shooting along +x with the launched ring. Use 0 for none.' },
   },
   variants: {
     quick: {

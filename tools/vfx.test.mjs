@@ -514,16 +514,8 @@ describe('customising effects', () => {
       },
     });
     const handle = act(fx);
-    // One frame a sixtieth of a second in, for parts that last only a few frames (a white-hot flash), then 12 steps.
-    for (let i = -1; i < 12; i += 1) {
-      if (i === 8 && release > 0) handle.stop();
-      // `midway(handle)` restyles it while it plays: everything logged before the mark is from before the change.
-      if (i === midwayStep) {
-        log.push('--');
-        midway?.(handle, fx);
-      }
-      // An effect that ends by itself runs half as long again, so what its onEnd starts is seen too.
-      fx.update(i < 0 ? 1 / 60 : i < 8 || release === 0 ? seconds / 8 : release / 4);
+    const sample = (dt) => {
+      fx.update(dt);
       const f = fx.frame();
       const h = createHash('sha256');
       h.update(Buffer.from(f.marks.buffer, f.marks.byteOffset, f.markCount * 20 * 4));
@@ -531,6 +523,20 @@ describe('customising effects', () => {
       h.update(JSON.stringify(f.items, (k, v) => (k === 'def' ? v?.name : ArrayBuffer.isView(v) ? Array.from(v) : v)));
       h.update(JSON.stringify(f.lights));
       log.push(h.digest('hex'));
+    };
+    for (let i = -1; i < 12; i += 1) {
+      if (i === 8 && release > 0) handle.stop();
+      if (i === midwayStep) {
+        log.push('--');
+        midway?.(handle, fx);
+      }
+      // Keep the first frame and the twelve regular samples. A short, delayed flash can start and finish
+      // between the first two frames of a long play. Sample at 100 ms too when that gap reaches past it.
+      const dt = i < 0 ? 1 / 60 : i < 8 || release === 0 ? seconds / 8 : release / 4;
+      if (i === 0 && dt > 5 / 60) {
+        sample(5 / 60);
+        sample(dt - 5 / 60);
+      } else sample(dt);
     }
     return { log: log.join('\n'), warnings };
   }

@@ -1,16 +1,23 @@
 {
   "id": "vehicle.boost",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Exhaust",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The nozzle ring opens into a narrow jet, then a broad pulse and a smoke puff that clears cleanly. Recolours, part switches, both blend modes, seven parameter ranges and five variants held up, including stacks, though toon sparks sometimes cover the Mach diamonds and the shortest wide takes look stubby.",
   "source": {
-    "effects/vehicle/boost.ts": "23725a7abed647ae361ff8db371cf35444334b87c53431cdf8b7e8c494b9424a",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/vehicle/boost.ts": "c91d4111232bd1ed8214878d0b1be483682ceada3c56309b3f42001e1af49218",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/boost-jet.ts": "30e2524cad2b6dab494f7aa32db77ebab62f67f00e718f0bc086faa4fb3acbbd"
   },
-  "sheet": "2b0c6f7cc3ae789880952ed5d34a21e6b9879d31ed7f836e054ce48e3cdc8e48",
-  "at": "2026-12-14T14:18:31.662Z",
+  "sheet": "6b24aa987b4dd4bbfb567c819ac7ff19881d1dea0e1ff7fcf7bceddec4e4556c",
+  "at": "2026-12-15T10:17:13.195Z",
   "history": []
 }

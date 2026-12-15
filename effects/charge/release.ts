@@ -70,7 +70,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     name: 'ring', at: 0.04, dur: calm ? 0.28 : 0.23,
     pos: (u) => [ringShift * ease.outCubic(u), 0],
     size: [ringQuad * ringXScale, ringQuad],
-    color: 'primary', color2: 'core', glow: 0.92,
+    color: fx.recoloured('ring') ? 'accent' : 'primary', color2: 'core', glow: 0.92,
     alpha: soft ? fall(0.35, ease.out) : 1,
     p: {
       radius: ramp(0.18 / ROOM, 0.91 / ROOM, calm ? ease.out : ease.outCubic),
@@ -114,7 +114,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     name: 'cone', at: 0.06, dur: calm ? 0.34 : 0.32,
     pos: [conePosX, 0],
     size: coneQuad,
-    color: 'primary', color2: 'core', color3: 'accent', glow: 0.96,
+    color: 'primary', color2: fx.recoloured('cone') ? 'accent' : 'core', color3: 'accent', glow: 0.96,
     alpha: soft ? fall(0.52, ease.out) : 1,
     p: {
       originX: originUvX,
@@ -159,7 +159,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const fwdCount = totalSparks * fwd;
   const outCount = totalSparks * (1 - fwd);
 
-  if (fwdCount >= 0.5) {
+  if (fwdCount > 0) {
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.04, count: fwdCount, emit: 0.03,
       life: [0.22, 0.37],
@@ -171,7 +171,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       color: ['core', 'primary', 'accent', 'secondary'], glow: 1,
     });
   }
-  if (outCount >= 0.5) {
+  if (outCount > 0) {
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.04, count: outCount, emit: 0.03,
       life: [0.22, 0.37],
@@ -234,8 +234,8 @@ export default defineEffect({
   duration: 0.52,
   extent: 2.65,
   center: [0.45, 0],
-  // Single-parameter max reaches ~6.2 units; combined max (size 2.2, coneLength 1.7, forward 1) stays inside 9.8.
-  extentMax: 9.8,
+  // The forward cone reaches size * coneLength * 2.9. Its padded quad spans 1.24 times that.
+  extentMax: 13.5,
   elemental: true,
   params: {
     size: { default: 1, min: 0.5, max: 2.2, about: 'Overall scale of the release in units; 1 is a character-sized burst reaching about 2.8 units.' },
@@ -244,7 +244,7 @@ export default defineEffect({
     coneLength: { default: 1, min: 0.5, max: 1.7, about: 'Reach of the forward streak cone relative to size: 0.5 is a short punch, 1.7 a long surge.' },
     streaks: { default: 9, min: 4, max: 18, about: 'Number of bright light streaks fanning through the burst; rounded to a whole number.' },
     ringWidth: { default: 1, min: 0.4, max: 2.2, about: 'Thickness of the outward blast ring and floor shock ring: 0.4 is a thin line, 2.2 a heavy band.' },
-    sparks: { default: 22, min: 0, max: 48, about: 'Number of sparks thrown forward and outward by the release.' },
+    sparks: { default: 22, min: 0, max: 48, about: 'Number of sparks thrown forward and outward by the release, 0 for none.' },
     sparkSpeed: { default: 12, min: 5, max: 18, about: 'Top launch speed of the sparks in units per second at size 1; faster sparks fly further.' },
   },
   variants: {

@@ -7,12 +7,10 @@ type Params = 'density' | 'area' | 'height' | 'drift' | 'fall' | 'size' | 'sway'
 const PERIOD = 3;
 /** Seconds after stop() for bits already in the air to flutter down and clear cleanly. */
 const RELEASE = 1.2;
-/** Default half-height in units; wider areas stay at least 0.56 of their width tall so full-screen rain fills 16:9. */
+/** Default half-height in units for the vertical speed. */
 const BASE_TOP = 5.5;
 /** Drag keeping falling paper at a gentle terminal velocity; Styling.gravity scales the downward pull directly. */
 const DRAG = 3.2;
-/** Soft particle cap at intensity 1 (scales up to 2x at intensity 3) to stay cleanly inside frame budgets. */
-const MOST = 1050;
 
 /** Festive paper roles: all reached by Styling.colors, while giving rich multi-colour variety in every theme. */
 const PAPER_ROLES: readonly Role[] = ['primary', 'accent', 'gold', 'good', 'secondary', 'bad'];
@@ -24,7 +22,7 @@ const TWINKLE_ROLES: readonly (readonly Role[])[] = [['core', 'gold'], ['core', 
 /** Shared builder for normal and reduced-motion confetti rain. */
 function make(fx: Fx<Params>, calm: boolean): void {
   const half = fx.p.area / 2;
-  const top = Math.max(fx.p.height / 2, fx.p.area * 0.28);
+  const top = fx.p.height / 2;
   const pace = top / BASE_TOP;
   const up = fx.look.gravity < 0 ? -1 : 1;
   const fallSpeed = 4.9 * pace * fx.p.fall * (calm ? 0.76 : 1);
@@ -36,7 +34,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   // Soft themes blur mark edges inward and keep chunk = 1, so paper bits are scaled up there to hold the same bold
   // graphic weight as toon (chunk 1.7) and pixel (chunk 1.5).
-  const weight = sz * (1 + 0.62 * fx.look.edge) * (calm ? 1.12 : 1);
+  const weight = 0.76 * sz * Math.min(1, Math.sqrt(half / 4)) * (1 + 0.62 * fx.look.edge) * (calm ? 1.12 : 1);
 
   // Horizontal drift across the full height so bits entering upwind fill the area evenly.
   const driftSpan = drift * 2 * top;
@@ -44,39 +42,34 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const side = Math.min(0.95, half * 0.26);
   const margin = 0.34 * sz;
 
-  // Particle budget scaling: keep density and intensity lively while respecting single-frame and max-intensity budgets.
-  const basePaperPerUnit = calm ? 9.2 : 13.5;
-  const baseFoilPerUnit = calm ? 2.8 : 4.2;
-  const baseFarPerUnit = calm ? 0 : 5.0;
-  const baseTwinklePerUnit = calm ? 0 : 2.5;
-  const estMarks = (
-    (basePaperPerUnit + baseFoilPerUnit + baseFarPerUnit) * PERIOD +
-    baseTwinklePerUnit * 0.5
-  ) * spawnW * fx.p.density * fx.intensity;
-  const cap = MOST * Math.min(2, Math.max(1, fx.intensity));
-  const k = fx.p.density * fx.intensity * Math.min(1, cap / Math.max(1e-6, estMarks));
+  // The three paper sizes suggest depth in a single plane. Rate grows sublinearly on very wide stages,
+  // leaving headroom for density and intensity all the way up to a full-screen shower.
+  const basePaperPerUnit = calm ? 4.25 : 5;
+  const baseFoilPerUnit = calm ? 1.25 : 1.6;
+  const baseFarPerUnit = calm ? 0 : 1.4;
+  const baseTwinklePerUnit = calm ? 0 : 1.2;
+  const k = fx.p.density ** 0.8 * Math.sqrt(fx.intensity) * Math.min(1, (16 / spawnW) ** 0.6);
 
   // On stop(), no new bits appear; bits already falling continue down and shrink cleanly before release ends.
   const closeBits = solid > 0
     ? { size: keys([0, 1], [0.52, 0.9], [0.84, 0]) }
     : { alpha: keys([0, 1], [0.52, 1], [0.88, 0]), size: keys([0, 1], [0.66, 1], [0.9, 0]) };
 
-  const dir = Math.atan2(-up, drift);
-  const stretch = Math.hypot(1, drift);
-  const gVec = (v: number): readonly [number, number] => [
-    Math.cos(dir) * v * stretch * DRAG * up,
-    Math.sin(dir) * v * stretch * DRAG * up,
-  ];
+  // Gravity drives the fall. Spread the source across the view as gravity approaches zero so paper
+  // can flutter in place. The core adds the play's wind and lift and handles floor contact.
+  const weightless = 1 - clamp01(Math.abs(fx.look.gravity));
+  const from = { shape: 'box' as const, w: spawnW, h: lerp(0.74, top * 1.8, weightless),
+    at: [-driftSpan * 0.45, up * (top + 0.2) * (1 - weightless)] as const };
+  const gVec = (v: number): readonly [number, number] => [drift * DRAG * v * up, -DRAG * v];
 
   // Soft boundary clipping plus authentic paper sway, 3D tumble foreshortening and flip twinkle.
   const flutter = (swayAmt: number, flipMult: number, glintBoost: number) => (p: Particle): void => {
     const swayFreq = 1.7 + 1.3 * p.r[2];
     const swayPhase = p.age * swayFreq + p.r[0] * TAU;
-    p.x += swayAmt * Math.sin(swayPhase);
-    p.rot += 0.45 * Math.min(1.5, swayScale) * Math.cos(swayPhase);
+    p.rot += swayAmt * Math.cos(swayPhase);
 
-    if (!calm && flipMult > 0) {
-      const flipFreq = (3.6 + 3.2 * p.r[3]) * flipMult;
+    if (!calm && flipMult > 0 && swayScale > 0) {
+      const flipFreq = (3.6 + 3.2 * p.r[3]) * flipMult * Math.sqrt(swayScale);
       const face = Math.abs(Math.cos(p.age * flipFreq + p.r[1] * TAU));
       const minFace = coarse ? 0.52 : soft ? 0.42 : 0.3;
       const f = minFace + (1 - minFace) * face;
@@ -118,10 +111,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         sprite: 'mote',
         rate: farRate,
         life: [2.4, PERIOD],
-        from: { shape: 'box', w: spawnW, h: 0.7, at: [-driftSpan * 0.45, up * (top + 0.2)] },
-        dir,
-        spread: 0.1,
-        speed: [farSpeed * stretch * 0.85, farSpeed * stretch * 1.15],
+        from,
         drag: DRAG,
         gravity: gVec(farSpeed),
         size: [0.095 * weight, 0.135 * weight],
@@ -132,7 +122,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         alpha: coarse ? 1 : 0.68,
         alphaOver: 1,
         glow: 0.4,
-        depth: 1.5,
+        wobble: { amp: 0.24 * swayScale, freq: 0.75 },
         each: farEach,
         close: closeBits,
       });
@@ -140,18 +130,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 2. Long curling ribbons spiralling down among the confetti.
-  const ribbonCount = calm ? Math.min(3, Math.round(fx.p.ribbons)) : Math.round(fx.p.ribbons);
+  const ribbonCount = fx.p.ribbons > 0 ? Math.max(1, Math.round(fx.p.ribbons * (calm ? 0.35 : 1))) : 0;
   const ribbonPace = fx.p.fall / 0.7;
   // Whole passes per 3 s period so fast showers stay full of ribbons while remaining 100% seamless at period edges.
   const ribbonPasses = Math.max(1, Math.floor(ribbonPace));
   const passPace = ribbonPace / ribbonPasses;
   const gMag = Math.abs(fx.look.gravity);
   const windShift = fx.look.wind * 0.14;
-  // Width shrinks to 0 at 0.82 while alpha stays 1 (no grey ghost in toon or checker in pixel); alpha then drops to 0
-  // so no zero-width ribbon vertices remain on the final frame.
+  // Taper off the curls ahead of the paper. Even the fastest coils have
+  // cleared before the next wave can open at the top of the shower.
   const ribbonClose = {
-    size: keys([0, 1], [0.5, 0.85], [0.82, 0]),
-    alpha: keys([0, 1], [0.82, 1], [0.86, 0]),
+    size: keys([0, 1], [0.1, 0.72], [0.22, 0]),
+    alpha: keys([0, 1], [0.22, 1], [0.24, 0]),
   };
   for (let j = 0; j < ribbonCount; j += 1) {
     const lane = (j + 0.5) / ribbonCount - 0.5;
@@ -166,6 +156,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const driftHalf = Math.sign(rawDriftHalf) * Math.min(Math.max(0, half - coilR - margin - 0.55), Math.abs(rawDriftHalf));
     const safeHalf = Math.max(0.2, half - coilR - margin - 0.3 - Math.abs(driftHalf));
     const xBase = clamp01(lane + jitter + 0.5) * 2 * safeHalf - safeHalf;
+    // A weightless curl turns about a fixed height. Its pitch and length
+    // depend on its own visible span, separately from the fall of its centre.
+    const floatY = (phase0 * 2 - 1) * top * 0.69;
+    const travel = clamp01(gMag);
     const baseW = (0.22 + 0.08 * fx.rand.next()) * sz * (soft ? 1.28 : 1.05);
     const role = RIBBON_ROLES[j % RIBBON_ROLES.length] ?? 'accent';
     const paint: Role | readonly Role[] = soft && fx.look.backdrop !== 'light' ? [role, 'core', role, 'core', role] : role;
@@ -195,12 +189,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       taper: (q) => Math.sin(Math.PI * q) ** 0.35 * (0.42 + 0.58 * Math.abs(Math.sin(q * 3.0 * Math.PI))),
       path: (s, u) => {
         const sp = spanOf(u);
-        const travel = lerp(0.15, 1, clamp01(gMag));
-        const y = up * lerp(top - 0.15, top - 0.15 - (2 * top - 0.3) * travel, s);
+        const local = s - (sp.head + sp.tail) * 0.5;
+        const hovering = floatY - local * top * 0.95;
+        const falling = up * (top - 0.15) * (1 - 2 * s);
+        const y = lerp(hovering, falling, travel);
         const angle = s * coils * TAU * spinDir - sp.t * (calm ? 0.55 : 1.35) * TAU * spinDir + phase0 * TAU;
         const xDrift = driftHalf * (2 * s - 1) * travel;
         const x = xBase + xDrift + coilR * Math.cos(angle);
-        return [x, y + coilR * 0.24 * Math.sin(angle)];
+        return [x, Math.max(fx.look.floor?.y ?? -Infinity, y + coilR * 0.24 * Math.sin(angle))];
       },
       color: paint,
       alpha: 1,
@@ -218,21 +214,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: 'square',
       rate: paperRate,
       life: [2.4, PERIOD],
-      from: { shape: 'box', w: spawnW, h: 0.75, at: [-driftSpan * 0.45, up * (top + 0.2)] },
-      dir,
-      spread: 0.14,
-      speed: [fallSpeed * stretch * 0.82, fallSpeed * stretch * 1.18],
+      from,
       drag: DRAG,
       gravity: gVec(fallSpeed),
       size: [0.165 * weight, 0.245 * weight],
       aspect: [1.5, 2.3],
       rot: [0, TAU],
-      spin: calm ? [-0.85, 0.85] : [-3.2 * Math.max(0.35, swayScale), 3.2 * Math.max(0.35, swayScale)],
+      spin: calm ? [-0.85, 0.85] : [-3.2 * swayScale, 3.2 * swayScale],
       color: role,
       alpha: 1,
       alphaOver: 1,
       glow: soft ? 0.56 : 0.06,
-      depth: 1.2,
+      wobble: { amp: 0.46 * swayScale, freq: 0.88 },
       each: paperEach,
       close: closeBits,
     });
@@ -247,21 +240,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: 'shard',
       rate: foilRate,
       life: [2.4, PERIOD],
-      from: { shape: 'box', w: spawnW, h: 0.75, at: [-driftSpan * 0.45, up * (top + 0.2)] },
-      dir,
-      spread: 0.16,
-      speed: [fallSpeed * stretch * 0.88, fallSpeed * stretch * 1.24],
+      from,
       drag: DRAG,
       gravity: gVec(fallSpeed * 1.06),
       size: [0.15 * weight, 0.22 * weight],
       aspect: [1.15, 1.65],
       rot: [0, TAU],
-      spin: calm ? [-0.95, 0.95] : [-4.0 * Math.max(0.35, swayScale), 4.0 * Math.max(0.35, swayScale)],
+      spin: calm ? [-0.95, 0.95] : [-4.0 * swayScale, 4.0 * swayScale],
       color: role,
       alpha: 1,
       alphaOver: 1,
       glow: soft ? 0.72 : 0.12,
-      depth: 1.0,
+      wobble: { amp: 0.38 * swayScale, freq: 1.04 },
       each: foilEach,
       close: closeBits,
     });
@@ -281,9 +271,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
         rate: twinkleRate,
         life: [0.25, 0.5],
         from: { shape: 'box', w: Math.max(1, fx.p.area - 0.8), h: Math.max(1, 2 * top - 0.8), at: [0, 0] },
-        dir,
-        spread: 0.2,
-        speed: [fallSpeed * 0.35, fallSpeed * 0.55],
         drag: DRAG,
         gravity: gVec(fallSpeed * 0.45),
         size: [0.14 * weight, 0.22 * weight],
@@ -326,12 +313,12 @@ export default defineEffect({
   params: {
     density: { default: 1, min: 0.25, max: 2.5, about: 'How thickly the confetti falls: 0.25 is a light sprinkle, 1 a steady shower, 2.5 a dense celebration.' },
     area: { default: 12, min: 4, max: 26, about: 'Width of the confetti shower in units; 26 spans a full 24 by 13.5 unit screen.' },
-    height: { default: 11, min: 5, max: 16, about: 'Height of the falling area in units from top entry to bottom fade; wide areas grow proportionally.' },
+    height: { default: 11, min: 5, max: 16, about: 'Height of the falling area in units from top entry to bottom fade.' },
     drift: { default: 0.18, min: -0.8, max: 0.8, about: 'Sideways breeze slant in horizontal units per unit of fall; negative drifts left.' },
     fall: { default: 1, min: 0.7, max: 1.8, about: 'How fast the confetti and ribbons descend: 0.7 is dreamy slow motion, 1.8 a brisk cascade.' },
     size: { default: 1, min: 0.55, max: 1.8, about: 'Size of the confetti pieces and ribbon width: 0.55 fine glitter, 1.8 chunky paper.' },
     sway: { default: 1, min: 0, max: 2.2, about: 'How widely each piece rocks side to side and tumbles as it flutters; 0 falls straight.' },
-    ribbons: { default: 5, min: 0, max: 10, about: 'Number of long curling ribbons spiralling down among the confetti; 0 leaves paper bits only. Rounded to a whole number.' },
+    ribbons: { default: 5, min: 0, max: 10, about: 'Number of long curling ribbons spiralling down among the confetti; 0 leaves paper bits only. Positive settings round to at least one.' },
   },
   variants: {
     golden: {

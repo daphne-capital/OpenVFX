@@ -1,9 +1,8 @@
 // A shield bubble: a see-through sphere with a bright rim, a hexagon lattice that turns with the sphere, a band
 // of light that sweeps across it, a glint that runs round the rim and a slow shimmer.
 //
-// Every animated term reads U (layer time 0..1) and repeats a whole number of times per layer period. It never
-// reads T (which keeps counting across periods) or SEED (which changes every period of a looping layer), so a
-// sustained or looping effect shows no jump at the seam. Pass per-play variety in as a constant parameter.
+// Only the opening reads elapsed time T. All the motion that follows uses whole turns of U and
+// a constant per-play phase, keeping the orbit and glint continuous through each loop.
 import { defineShape } from '../core/define.ts';
 
 export const shieldBubble = defineShape({
@@ -15,6 +14,10 @@ export const shieldBubble = defineShape({
     radius: 0.8,
     /** Rim band width, in quad half-size units. */
     rim: 0.04,
+    /** Rim coverage. Set to 0 on a lattice alone, thin it with the rim at release. */
+    seal: 1,
+    /** Seconds for the shell to spring open, 0 if already open. */
+    opening: 0,
     /** Tint of the sphere, strongest at the edge (0 is clear). */
     tint: 0.3,
     /** Strength of the hexagon lattice. */
@@ -62,10 +65,14 @@ vec4 shieldOver(vec4 top, vec4 under) {
   vec3 c = (top.rgb * top.a + under.rgb * under.a * (1.0 - top.a)) / max(a, 1e-4);
   return vec4(c, a);
 }
-vec4 shape(vec2 uv) {
+vec4 shape(vec2 point) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);                  // 1: no see-through paint (see the solid input)
   float R = p_radius;
+  float start = p_opening > 0.0 ? clamp(T / max(p_opening, 1e-4), 0.0, 1.0) : 1.0;
+  float back = start - 1.0;
+  float grow = 1.0 + 0.8 * back * back * (2.70158 * back + 1.70158);
+  vec2 uv = point / grow;
   float len = length(uv);
   float d = len - R;                                   // signed distance to the outer edge, negative inside
   vec2 s = uv / R;                                     // unit sphere coordinates
@@ -73,9 +80,9 @@ vec4 shape(vec2 uv) {
   float z = sqrt(1.0 - r2);
   float edge = 1.0 - z;                                // 0 facing the viewer, 1 at the rim
   float body = fill(d);
-  // One pixel in uv units: an art pixel in pixel themes, a screen pixel elsewhere. Solid parts are cut, not drawn,
-  // once they would be thinner than about a pixel: thinner, they break into dots or turn into a faint hairline.
-  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
+  // In the expanding shell's coordinates, including the size of an art pixel in low-resolution themes.
+  float grid = PIXEL / grow;
+  float px = max(grid, 0.7071 * length(fwidth(uv)));
   float shim = 0.5 + 0.5 * cos(TURN * U);              // one slow breath per period
   float breath = 1.0 - 0.25 * p_shimmer * shim * (1.0 - S);
 
@@ -91,9 +98,9 @@ vec4 shape(vec2 uv) {
   float lines = max(stroke(hexD, lw), EDGE * 0.8 * halo(hexD, lw * 2.5));
   // Solid: the pattern's strength and the nearness of the edge set the width, never under about a pixel, and in
   // pixel themes never under one and a half art pixels (a one-pixel curve breaks into dots on its diagonals).
-  // A pattern weaker than 0.15 draws no lines.
+  // The last thread disappears as the lattice collapses.
   float lwS = 0.01 * p_line * p_pattern * (0.5 + edge);
-  float wS = max(lwS, max(0.6 * px, 0.75 * PIXEL));
+  float wS = length(vec2(lwS, max(0.55 * px, 0.65 * grid)));
   // A crisp edge about a pixel wide: stroke()'s soft edge leaves a line this thin half see-through on toon themes.
   float aaS = 0.5 * fwidth(hexD) + 1e-5;
   float linesS = (PIXEL > 0.0 ? stroke(hexD, wS) : 1.0 - smoothstep(wS - aaS, wS + aaS, abs(hexD))) * step(0.15, p_pattern);
@@ -107,7 +114,8 @@ vec4 shape(vec2 uv) {
   // A glint that runs once round the rim each period, only on the rim itself. On hard-edged themes it stops at
   // the edge (past d = 0, inked() would turn it into an ink smudge); fill(d) cannot be the mask, because on soft
   // themes its coverage is already low on the rim.
-  float rimW = p_rim;
+  // At tiny sizes a complete seal still spans a diagonal pixel. Only the release thins this support.
+  float rimW = max(1e-5, length(vec2(p_rim, S * p_seal * min(0.23, 0.86 * px))));
   float ang = atan(s.y, s.x);
   float inside = mix(1.0 - smoothstep(-0.01, 0.0, d), 1.0, EDGE);
   float glint = p_shimmer * pow(max(0.0, cos(ang - TURN * (U + p_phase))), 24.0) * halo(abs(d + rimW), rimW * 3.0) * inside;
@@ -129,20 +137,18 @@ vec4 shape(vec2 uv) {
   // Rim: a band just inside the edge, c0 with a hot c1 line in it, and a soft light round it on glowing themes.
   float dRim = abs(d + rimW) - rimW;
   // The solid band stays fully opaque (a dithered rim breaks up on pixel themes); the shimmer moves its colour.
-  // A rim thinned to nothing is gone (in pixel themes fill() and stroke() would keep a one-pixel line); a solid
-  // one is gone once its band would be thinner than a pixel.
-  float rimOn = step(mix(1e-4, 0.75 * px, S), rimW);
+  float rimOn = step(mix(1e-4, 0.24, S), p_seal) * step(1e-4, p_rim);
   float rimA = max(fill(dRim), (1.0 - S) * EDGE * halo(max(dRim, 0.0), 0.1) * (0.8 + 0.2 * shim * p_shimmer)) * rimOn;
   // In pixel themes the hot line is one and a half art pixels at least: a one-pixel curve breaks into dots.
   float hot = max(stroke(d + rimW, max(rimW * 0.4, 0.75 * PIXEL)), EDGE * halo(abs(d + rimW), rimW * 1.5));
   vec3 rimC = mix(c0, c1, clamp(hot * (0.6 + 0.3 * shim * p_shimmer) + glint, 0.0, 1.0));
-  col = shieldOver(vec4(rimC, clamp(rimA + glint * (1.0 - S), 0.0, 1.0)), col);
+  col = shieldOver(vec4(rimC, clamp(rimA + glint * (1.0 - S) * rimOn, 0.0, 1.0)), col);
 
   // The rim's outer edge in the deeper c2, so the bubble keeps an edge on a light background. It sits inside the
   // edge: anything outside d = 0 is turned to ink by inked() on outlined themes, and would thicken the outline.
   float dOut = d + rimW * 0.25;
   // Solid, in pixel themes: one and a half art pixels at least, so the edge is an unbroken ring at any size.
-  float outW = max(rimW * 0.25, 0.75 * PIXEL * S);
+  float outW = max(rimW * 0.25, min(0.18, 0.65 * grid) * S * p_seal);
   float outA = max(stroke(dOut, outW), (1.0 - S) * EDGE * 0.4 * halo(abs(dOut), 0.06)) * mix(0.8, 1.0, S) * rimOn;
   col = shieldOver(vec4(c2, outA), col);
 
@@ -159,6 +165,6 @@ vec4 shape(vec2 uv) {
   // A thin rim keeps its colour: the ink outline is held to under a third of the rim's band (at the default rim it
   // is narrower than that already), so a thinning rim does not turn into a dark ring.
   float inkD = d * max(1.0, 0.06 / max(rimW, 1e-4));
-  return vec4(inked(mix(c1, col.rgb, clamp(p_tone, 0.0, 1.0)), inkD), col.a);
+  return vec4(inked(mix(c1, col.rgb, clamp(p_tone * start, 0.0, 1.0)), inkD), col.a);
 }`,
 });

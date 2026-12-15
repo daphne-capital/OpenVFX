@@ -6,7 +6,9 @@ import { defineShape } from '../core/define.ts';
 /** Shared orbital parameters for the tilted halo and the charms riding along it. */
 const ORBIT = {
   /** Horizontal orbit radius in uv units; leaves room to spin outward on close. */
-  orbit: 0.56,
+  orbit: 0.48,
+  opening: 0.35,
+  flourish: 0.22,
   /** Vertical squash of the tilted ellipse (0.2 nearly edge-on, 0.65 wide loop). */
   tilt: 0.38,
   /** Diagonal slant angle of the tilted ring, in radians. */
@@ -34,23 +36,27 @@ export const luckyRing = defineShape({
     width: 0.055,
   },
   glsl: `vec4 shape(vec2 uv) {
+  float intro = clamp(1.0 - T / p_opening, 0.0, 1.0);
+  float spring = 1.0 + intro * intro * (1.7 - 2.7 * intro);
+  float orbit = p_orbit * (0.2 + 0.8 * spring);
+  float turn = p_spin * U + p_turn + p_phase - p_flourish * intro * intro;
   float soft = smoothstep(0.1, 0.5, EDGE);
   vec2 q = rot2(-p_slant) * uv;
-  vec2 ab = vec2(max(p_orbit, 0.05), max(p_orbit * p_tilt, 0.04));
+  vec2 ab = vec2(max(orbit, 0.05), max(orbit * p_tilt, 0.04));
   vec2 e = q / ab;
   float k0 = length(e);
   float k1 = length(e / ab);
   float dEll = k0 < 0.001 ? -min(ab.x, ab.y) : k0 * (k0 - 1.0) / max(k1, 0.0001);
 
   // Keep flat/pixel ring at least ~0.75 art pixels half-width while open, and snap off cleanly once p_width closes.
-  float hw = p_width * 0.5;
+  float hw = p_width * 0.5 * (1.0 - intro * intro * intro);
   float openCut = step(0.012, p_width);
   float drawHw = mix(max(hw, 0.65 * PIXEL), hw, soft);
   float d = abs(dEll) - drawHw;
 
   float ang = atan(e.y, e.x);
   float n = max(1.0, floor(p_count + 0.5));
-  float rot = 6.2831853 * (p_spin * U + p_turn + p_phase);
+  float rot = 6.2831853 * (turn);
   float wave = 0.5 + 0.5 * cos(n * (ang - rot));
   float gleam = pow(wave, 3.0);
 
@@ -102,9 +108,13 @@ float sdfLuckyStar(vec2 p) {
 }
 
 vec4 shape(vec2 uv) {
+  float intro = clamp(1.0 - T / p_opening, 0.0, 1.0);
+  float spring = 1.0 + intro * intro * (1.7 - 2.7 * intro);
+  float orbit = p_orbit * (0.2 + 0.8 * spring);
+  float turn = p_spin * U + p_turn + p_phase - p_flourish * intro * intro;
   float soft = smoothstep(0.1, 0.5, EDGE);
   float n = clamp(floor(p_count + 0.5), 1.0, 6.0);
-  float baseRot = 6.2831853 * (p_spin * U + p_turn + p_phase);
+  float baseRot = 6.2831853 * (turn);
   vec3 accCol = c0;
   float accA = 0.0;
   float accZ = -10.0;
@@ -118,7 +128,7 @@ vec4 shape(vec2 uv) {
     float ang = baseRot + 6.2831853 * frac;
     float cs = cos(ang);
     float sn = sin(ang);
-    vec2 orb = rot2(p_slant) * vec2(cs * p_orbit, sn * p_orbit * p_tilt);
+    vec2 orb = rot2(p_slant) * vec2(cs * orbit, sn * orbit * p_tilt);
 
     // Sequential twinkle wave: each charm peaks in turn over the loop period.
     float twWave = 0.5 + 0.5 * cos(6.2831853 * (p_twinkleRate * U - frac));
@@ -126,10 +136,10 @@ vec4 shape(vec2 uv) {
 
     // Slight perspective scale: charms in front (sn < 0) read closer and bigger.
     float depth = -sn;
-    float sz = p_charm * (1.0 + 0.14 * depth) * (1.0 + 0.20 * twk);
+    float sz = p_charm * spring * (1.0 + 0.14 * depth) * (1.0 + 0.20 * twk);
     // Crisp cutoff on flat/pixel themes so closing charms vanish cleanly without shrinking to 1px specks.
-    float minFlat = max(0.042, 1.5 * PIXEL);
-    float visible = on * step(0.014, sz) * mix(step(minFlat, sz), 1.0, soft);
+    float visible = on * step(0.014, sz) * mix(step(0.036, sz), 1.0, soft);
+    sz = max(sz, min(0.21, 1.35 * PIXEL));
 
     // Gentle playful rock as each charm orbits.
     float wobble = 0.20 * sin(ang + fi * 1.7);
@@ -140,6 +150,8 @@ vec4 shape(vec2 uv) {
     float dLocal = mix(sdfClover(lc), sdfLuckyStar(lc), isStar);
     float dUv = dLocal * sz;
 
+    // Keep a solid centre when the four leaves are smaller than an art pixel.
+    dUv = min(dUv, length(uv - orb) - min(0.105, 0.78 * PIXEL));
     float body = fillw(dUv, sz * 0.42) * visible;
     float hub = smoothstep(0.45, 0.0, length(lc));
     vec3 baseRgb = mix(c1, c0, isStar);
@@ -163,7 +175,8 @@ vec4 shape(vec2 uv) {
     glowSum = max(glowSum, g);
   }
 
-  float finalA = max(accA, glowSum);
+  float safeGlow = glowSum * (1.0 - smoothstep(0.88, 0.998, max(abs(uv.x), abs(uv.y))));
+  float finalA = max(accA, safeGlow);
   vec3 finalRgb = mix(glowCol, accCol, clamp(accA / max(finalA, 0.0001), 0.0, 1.0));
   return vec4(finalRgb, finalA);
 }`,

@@ -4,7 +4,7 @@
 import { defineShape } from '../core/define.ts';
 
 /**
- * The wide horizontal banner band. `c0` is secondary, `c1` is dark, `c2` is primary.
+ * The wide horizontal banner band. `c0` is secondary, `c1` is dark or primary, `c2` is accent.
  * In theme colours (`recolour < 0.5`) the body stays deeply in the dark role with subtle secondary flank accents;
  * when recoloured (`recolour >= 0.5`) the body takes a deep shade of c0 so recolours and colour lists read strongly.
  */
@@ -35,7 +35,9 @@ export const stageBand = defineShape({
   float stripe = step(0.76, fract(stripeCoord * 0.55)) * flankMask;
   vec3 darkBase = mix(c1, c0, 0.05 + 0.11 * edgeBand + 0.18 * stripe);
   vec3 tintBase = mix(c0 * 0.44, c0 * 0.76, 0.25 * edgeBand + 0.55 * stripe);
-  tintBase = mix(tintBase, c2 * 0.6, 0.14 * edgeBand);
+  // Let the outer stripe echo the rail colour. Leave a dark centre for text.
+  tintBase = mix(tintBase, c1 * 0.56, stripe * 0.48);
+  tintBase = mix(tintBase, c2 * 0.72, 0.58 * edgeBand);
   vec3 rgb = mix(darkBase, tintBase, step(0.5, p_recolour));
   return vec4(inked(rgb, d), a);
 }`,
@@ -96,22 +98,25 @@ export const stageEmblems = defineShape({
   float invSkew = inversesqrt(1.0 + p_skew * p_skew);
   float dBand = max((abs(p.x - sx) - bandW) * invSkew, abs(p.y) - bandH) / max(bandH, 0.001);
   float embH = bandH * 0.68;
-  float angle = p_skew > 0.02 ? (0.24 + p_skew * 0.5) : 0.0;
+  // Leave the middle of a narrow banner clear even with four bars on each side.
+  float tilt = p_skew > 0.02 ? (0.24 + p_skew * 0.5) : 0.0;
+  float span = 0.66 + tilt * 0.52 + max(0.0, p_count - 1.0) * 0.52;
+  float unitW = min(bandH, p_fullW * 0.43 / span);
+  float angle = tilt * unitW / max(0.001, bandH);
   float invAng = inversesqrt(1.0 + angle * angle);
   float wx = p.x + p_cx;
   float ax = abs(wx);
   float chevX = ax - abs(p.y) * angle;
-  float barW = bandH * 0.3;
-  float stepX = bandH * 0.52;
-  float outerX = p_fullW - bandH * (0.48 + angle * 0.52);
+  float barW = unitW * 0.3;
+  float stepX = unitW * 0.52;
+  float outerX = p_fullW - unitW * (0.48 + tilt * 0.52);
   float dMin = 10.0;
   for (int i = 0; i < 4; i++) {
     float fi = float(i);
     float onBar = step(fi + 0.5, p_count);
     float barX = outerX - fi * stepX;
-    float fit = step(bandH * 0.78, barX);
     float localRev = clamp((p_reveal - fi * 0.12) / max(1.0 - fi * 0.12, 0.1), 0.0, 1.0);
-    float hw = barW * 0.5 * localRev * onBar * fit;
+    float hw = barW * 0.5 * localRev * onBar;
     float dx = (abs(chevX - barX) - hw) * invAng;
     float dy = abs(p.y) - embH * localRev;
     float db = max(dx, dy) / max(bandH, 0.001);

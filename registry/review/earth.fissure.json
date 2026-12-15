@@ -1,16 +1,46 @@
 {
   "id": "earth.fissure",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Obsidian",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The jagged split stays anchored and closes cleanly across themes. Recolours, part switches, blends, speed, scale, gravity and stacked variants work across the eight parameter ranges. At tearTime 0.65 a few toon embers appear ahead of the tip at 0.14 to 0.30 s. Staggering their release along the open seam would tighten the timing.",
   "source": {
-    "effects/earth/fissure.ts": "10b3a82d620845ffbee772b1f222edc316dc42c24683b4820dcd4ac2227ba247",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/earth/fissure.ts": "a940db1e0f6c38e7ff5e911e8833a2293fd9aefa0f57033e6b96ba6b85f7f1eb",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/fissure.ts": "50d42f14588a6b9f751f0cd6990165a618e0decb7c90bf0746801545b82c5c4a"
   },
-  "sheet": "9f6b03ea957679b85bcaf232a34a3e9782364aa9a1cfd12236a5f4305caab20b",
-  "at": "2026-12-14T07:27:11.383Z",
-  "history": []
+  "sheet": "b1a725acf432925dbe9e4aaa333f1708831307bcb586eced7eedc0dfd7997e4f",
+  "at": "2026-12-15T09:48:43.071Z",
+  "history": [
+    {
+      "id": "earth.fissure",
+      "author": "codex-repair",
+      "verdict": "approve",
+      "reviewer": "Onyx",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "The jagged seam races open, sheds rock and closes cleanly even on light backgrounds. Single and mixed palettes, individual part switches and colours, both blends, zero gravity, all eight parameter ranges and five variants including two stacks held together. Dust briefly crowds the seam at 96 px in pixel art, and with tearTime 0.65 a few embers rise ahead of the tip around 0.16 to 0.28 s in toon.",
+      "source": {
+        "effects/earth/fissure.ts": "d5d077de2cdb36eaf9bde59aa2aab678aeb7b870118333206c212b5400ae06b7",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/fissure.ts": "50d42f14588a6b9f751f0cd6990165a618e0decb7c90bf0746801545b82c5c4a"
+      },
+      "sheet": "1ec4f02a2b52687f28aa5b1a6e1c84f692d659bc4f221749298194fc1f7b39ad",
+      "at": "2026-12-15T08:14:52.765Z"
+    }
+  ]
 }

@@ -2,24 +2,24 @@
   "id": "heal.aura",
   "author": "opus-author-portal",
   "verdict": "approve",
-  "reviewer": "opus-critic-k",
+  "reviewer": "Anise",
   "scores": {
     "reads": 4,
     "timing": 4,
-    "style": 4,
+    "style": 3,
     "distinct": 4,
-    "complete": 5,
-    "customisable": 5
+    "complete": 4,
+    "customisable": 4
   },
-  "notes": "Gate PASS 68/68, no flash. Every earlier must-fix checked in my own pictures and fixed: pixel ripples are solid bands (no checker) on dark and light; toon/light opening has no pale grey rings; marks are green on light and cream on dark (no orange or khaki); a three-colour list shows all three in neon, toon and pixel on dark and light; at radius 2 crosses clear the circle; poison sounds whoosh/pop; no octagon ring at the end; stop has a sound. Loop seam clean (neon 1.92-2.02 s, toon); release gone by 3.8 s in neon, toon light, pixel light. All 6 parts recolour and switch off cleanly; all 8 params change it visibly at both ends and fit together at max; 5 variants match their descriptions; stacks poison+mass (toon light) and holy+regen (pixel light) read; mix, theme-seed 7 light, saturation 0, pixel hue 120, multiply on light, scale 2, wind, lift and reduced motion all fine. Distinct from portal.swirl (52.6%): a ground circle with rising plus signs, not a vortex. Smaller, not blocking: (1) the opening's first crosses and motes rise under a unit and then hang in one horizontal row across the top of the circle from about 0.25 to 0.6 s (ha-open-neon, ha-toon-light-open 0.275-0.36 s), reading as a line rather than a lift; stagger their birth or rise. (2) Neon on light: faint grey concentric banding from the glow part at low alpha (3.72-3.84 s and 0.02 s; gone with glow off), probably the core's glow over light. (3) At cell 96 in pixel on light the rim breaks into scattered blocks. (4) At breath 2.5 the circle nearly vanishes at its trough (2.05 s). (5) Under wind 40 the column of crosses blows flat and out of frame within a second, leaving only the circle.",
+  "notes": "The turning ring and rising plus signs clearly signal ongoing healing, loop smoothly and clear by 3.88 s. All six parts switch off and recolour independently, three colours stay distinct, and the eight parameter ranges, 12 takes, five presets and ten pairings hold together. The pixel rim breaks into arcs at 96 px on both backgrounds around 2.03 s. A rim of 2 closes those gaps. Staggering the opening crosses would reduce crowding around 0.35 s.",
   "source": {
-    "effects/heal/aura.ts": "70d4c693641bcb8a934ed4938e9d0f93481fea5efc333f5b489a0fd2d4e23548",
+    "effects/heal/aura.ts": "1d0fca662c1eb3026a691f46dfdbaa6dbf438d76bd205731bedb23211d0c4695",
     "shapes/aura.ts": "7a2bbed8d85a906ec6ebaaa12bc98454ffab29097a6579095f35e729a63c412e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "44d2d5d21952eba16b9abfff7c2f06e23de7bf941557125d70ab2a4aedab3848",
-  "at": "2026-12-14T20:09:50.267Z",
+  "at": "2026-12-15T10:29:13.148Z",
   "history": [
     {
       "id": "heal.aura",
@@ -62,6 +62,29 @@
       },
       "sheet": "b9b138dc7ce79250affec0cfcc0d7145453e6e878a5acfdd4245ba8d35bc8e70",
       "at": "2026-12-14T10:08:14.004Z"
+    },
+    {
+      "id": "heal.aura",
+      "author": "opus-author-portal",
+      "verdict": "approve",
+      "reviewer": "opus-critic-k",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 4,
+        "complete": 5,
+        "customisable": 5
+      },
+      "notes": "Gate PASS 68/68, no flash. Every earlier must-fix checked in my own pictures and fixed: pixel ripples are solid bands (no checker) on dark and light; toon/light opening has no pale grey rings; marks are green on light and cream on dark (no orange or khaki); a three-colour list shows all three in neon, toon and pixel on dark and light; at radius 2 crosses clear the circle; poison sounds whoosh/pop; no octagon ring at the end; stop has a sound. Loop seam clean (neon 1.92-2.02 s, toon); release gone by 3.8 s in neon, toon light, pixel light. All 6 parts recolour and switch off cleanly; all 8 params change it visibly at both ends and fit together at max; 5 variants match their descriptions; stacks poison+mass (toon light) and holy+regen (pixel light) read; mix, theme-seed 7 light, saturation 0, pixel hue 120, multiply on light, scale 2, wind, lift and reduced motion all fine. Distinct from portal.swirl (52.6%): a ground circle with rising plus signs, not a vortex. Smaller, not blocking: (1) the opening's first crosses and motes rise under a unit and then hang in one horizontal row across the top of the circle from about 0.25 to 0.6 s (ha-open-neon, ha-toon-light-open 0.275-0.36 s), reading as a line rather than a lift; stagger their birth or rise. (2) Neon on light: faint grey concentric banding from the glow part at low alpha (3.72-3.84 s and 0.02 s; gone with glow off), probably the core's glow over light. (3) At cell 96 in pixel on light the rim breaks into scattered blocks. (4) At breath 2.5 the circle nearly vanishes at its trough (2.05 s). (5) Under wind 40 the column of crosses blows flat and out of frame within a second, leaving only the circle.",
+      "source": {
+        "effects/heal/aura.ts": "70d4c693641bcb8a934ed4938e9d0f93481fea5efc333f5b489a0fd2d4e23548",
+        "shapes/aura.ts": "7a2bbed8d85a906ec6ebaaa12bc98454ffab29097a6579095f35e729a63c412e",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "44d2d5d21952eba16b9abfff7c2f06e23de7bf941557125d70ab2a4aedab3848",
+      "at": "2026-12-14T20:09:50.267Z"
     }
   ]
 }

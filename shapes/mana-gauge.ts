@@ -14,8 +14,8 @@ export const manaTrack = defineShape({
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
   float hw = p_width * 0.5;
   // Keep at least one art pixel wide in pixel themes while active, then disappear cleanly as width approaches 0.
-  float shown = step(0.008, p_width) * step(0.32 * px, hw);
-  float drawW = max(hw, 0.55 * PIXEL);
+  float shown = step(0.008, p_width);
+  float drawW = max(hw, max(0.68 * PIXEL, 0.92 * px * step(EDGE, 0.2)));
   float dRing = abs(r - p_radius) - drawW;
   float ringFill = fill(dRing) * shown;
 
@@ -72,10 +72,10 @@ export const manaGauge = defineShape({
   float dCenter = (sc.y * q.x < sc.x * q.y) ? abs(length(q) - p_radius) : length(q - p_radius * sc);
   float dFull = abs(r - p_radius);
   dCenter = mix(dCenter, dFull, smoothstep(0.992, 0.999, f));
-  float drawW = max(hw, 0.55 * PIXEL);
+  float drawW = max(hw, max(0.68 * PIXEL, 0.92 * px * step(EDGE, 0.2)));
   float dArc = dCenter - drawW;
 
-  float shown = smoothstep(0.002, 0.018, f) * step(0.008, p_width) * step(0.32 * px, hw);
+  float shown = smoothstep(0.002, 0.018, f) * step(0.008, p_width);
   float arcFill = fill(dArc) * shown;
   float arcBloom = EDGE * p_bloom * 0.6 * halo(max(dArc, 0.0), p_width * 1.85 + 0.05) * (1.0 - smoothstep(0.88, 1.0, r)) * shown;
 
@@ -89,9 +89,9 @@ export const manaGauge = defineShape({
   // Bright leading head orb riding the tip of the clockwise fill.
   float headA = f * 6.2831853;
   vec2 headPos = p_radius * vec2(sin(headA), cos(headA));
-  float headR = max(p_head, 0.0);
+  float headR = max(p_head, 0.93 * PIXEL);
   float dHead = length(uv - headPos) - headR;
-  float headShown = smoothstep(0.005, 0.03, f) * step(0.008, headR) * step(0.42 * px, headR);
+  float headShown = smoothstep(0.005, 0.03, f) * step(0.008, p_head);
   float headFill = fillw(dHead, max(headR * 2.5, 0.18)) * headShown;
   float headBloom = EDGE * p_bloom * 0.85 * halo(max(dHead, 0.0), headR * 2.3 + 0.08) * (1.0 - smoothstep(0.88, 1.0, r)) * headShown;
 

@@ -4,19 +4,19 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shield/bubble.ts": "010d41fbf54ee0631add2073eda24ded3fc15d26cbbc79495436fd4f248856f9",
+    "effects/shield/bubble.ts": "c17d453cbc456e769d7db8399a4c9de7029874135332fb2a4ed7a23168970cc0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
-    "shapes/shield.ts": "26a137a1c648396eb04bc7f776dd9751a56594c9e360f32f710f471176fe07bb",
+    "shapes/shield.ts": "d0d806f7ec0a8c5673d476035f416c5f6c54bb6b0cc27dcfed454e4ddfd2516f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6e3612c",
+  "core": "a7bdac8b",
   "warned": [],
   "numbers": {
     "particles": 32,
     "particlesAtMax": 61,
     "ribbonVertices": 0,
     "drawCalls": 6,
-    "reachMax": 4.11,
+    "reachMax": 4.151,
     "layers": 12,
     "kinds": [
       "shape",
@@ -43,9 +43,9 @@
       "quiet"
     ],
     "variantReach": {
-      "toxic": 1.808,
+      "toxic": 1.812,
       "holy": 1.921,
-      "mini": 0.986,
+      "mini": 1.02,
       "fortress": 3.794,
       "quiet": 1.485
     },

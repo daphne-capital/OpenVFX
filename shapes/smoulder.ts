@@ -68,7 +68,8 @@ CoalSample sampleBed(vec2 uv) {
   float coalWave = 0.5 + 0.5 * cos(6.2831853 * (cyc * U + ph));
   float windWave = 0.5 + 0.5 * sin(6.2831853 * U - uv.x * 2.1 + PLAY * 6.2831853);
   float dyn = mix(coalWave, windWave, 0.28 * p_breeze);
-  float breathMix = mix(0.62, 0.08 + 0.92 * dyn, clamp(p_breath * 0.72, 0.0, 1.0));
+  float swing = 1.5 * p_breath / (1.0 + p_breath);
+  float breathMix = mix(0.62, 0.08 + 0.92 * dyn, swing);
 
   // Warmer toward the centre of the pit, cooler charred ash along the jagged outer edge.
   float radial = 1.0 - smoothstep(0.14 * p_radius, 0.96 * p_radius, r + edgeNoise * 0.45);
@@ -77,7 +78,7 @@ CoalSample sampleBed(vec2 uv) {
   o.chunkD = d1;
   o.coalH = clamp(breathMix * (0.25 + 0.95 * radial) * p_heat, 0.0, 1.45);
   o.glowH = clamp(o.coalH * (0.52 + 0.68 * o.crev), 0.0, 1.45);
-  o.peak = clamp(pow(coalWave, 2.4) * radial * p_heat, 0.0, 1.0);
+  o.peak = clamp(mix(0.28, pow(coalWave, 2.4), swing) * radial * p_heat, 0.0, 1.0);
   return o;
 }`;
 
@@ -88,7 +89,7 @@ CoalSample sampleBed(vec2 uv) {
 export const emberAsh = defineShape({
   name: 'ember-ash',
   about: 'An organic floor bed of charred coals with glowing smouldering crevices that dims to dark ash on stop.',
-  params: { ...BED },
+  params: { ...BED, shade: 1 },
   glsl: `${BED_GLSL}
 vec4 shape(vec2 uv) {
   float soft = smoothstep(0.1, 0.5, EDGE);
@@ -106,7 +107,7 @@ vec4 shape(vec2 uv) {
   float crust = smoothstep(0.18, 0.65, b.crev + 0.36 * b.warmMask) * (0.22 + 0.78 * h);
   float crack = smoothstep(0.42, 0.85, b.crev) * h;
 
-  vec3 col = mix(c1, c0, clamp(crust * 0.94, 0.0, 1.0));
+  vec3 col = mix(c1 * p_shade, c0, clamp(crust * 0.94, 0.0, 1.0));
   col = mix(col, c2, clamp(crack * 0.45, 0.0, 0.55));
 
   vec3 painted = inked(col, b.bedD);

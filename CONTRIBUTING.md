@@ -9,13 +9,12 @@ how a change gets in.
 | --- | --- | --- |
 | A new effect | Through the work queue and the author skill: claim one item, write one file, pass the gate, request a review. | `.agents/skills/openvfx-author/SKILL.md`, then [docs/AUTHORING.md](docs/AUTHORING.md) |
 | A review | Judge an effect someone else wrote with the critic skill, and record the verdict with `tools/review.mjs`. | `.agents/skills/openvfx-critic/SKILL.md` |
-| A change to the core contract | A written proposal first, as AGENTS.md describes. No change until the owner agrees. | [AGENTS.md](AGENTS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Library maintenance | Proceed independently. Only breaking the shared core contract or weakening a required core check needs a proposal and owner approval. | [AGENTS.md](AGENTS.md#changing-the-contract), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 
-The core contract covers `core/`, `render/`, `hosts/`, `themes/`, `elements/`, `events/`, the shared shapes and
-the library tools in `tools/`. Site templates, the website build and its tests are outside the contract.
-Maintain the website separately in its private repository.
+Compatible changes can proceed in any library directory, including `core/`. Effect authors still work within
+the scope of their claimed item. Maintain the website separately in its private repository.
 
-A new option every effect takes is such a change, and it is not finished until a game can find it: place it in a
+When adding an option every effect takes, make it easy for games to find. Place it in a
 group of `OPTION_GROUPS` in `tools/lib/registry.mjs` (`tools/registry.test.mjs` fails on an option in no group),
 give it an example in the "Customise any effect" section that file writes, copy the regenerated `registry/llms.txt`
 examples into docs/INTEGRATIONS.md and the use skill, and say in docs/AUTHORING.md how an effect file could defeat
@@ -57,6 +56,11 @@ effect that scores under 3 on it is rejected, however good it looks (the critic 
 **An author never approves their own effect.** A different person, or a fresh agent that did not write it, does.
 
 ## Before you propose a change
+
+For a change to shared code, `npm run test:foundation` runs a fixed set of tests one file at a time. It checks the
+player, layers, hosts, renderer lifecycle and shared tooling without starting a browser or importing the full effect
+index. It uses synthetic fixtures and a fixed example, so the workload stays the same as the catalogue grows.
+The full suite and the per-effect gate still cover the installed library.
 
 Run these from the repository root. They are the steps of the CI workflow (`.github/workflows/gate.yml`) and the
 scripts in `package.json`. You need Node 22.18 or newer. The gate's picture checks also need Chrome or Edge.

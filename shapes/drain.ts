@@ -6,7 +6,7 @@ const DRAIN_COMMON = `
 const float DRAIN_TAU = 6.2831853;
 
 float drainCenter(float s, float amp, float freq, float flow, float phase) {
-  float env = pow(sin(3.14159265 * clamp(s, 0.0, 1.0)), 0.78);
+  float env = pow(max(0.0, sin(3.14159265 * clamp(s, 0.0, 1.0))), 0.78);
   float w1 = sin(s * freq * DRAIN_TAU + U * flow * DRAIN_TAU + phase * DRAIN_TAU);
   float w2 = 0.34 * sin(s * freq * 1.85 * DRAIN_TAU + U * flow * 2.0 * DRAIN_TAU + phase * 11.3);
   return env * amp * (w1 + w2);
@@ -33,6 +33,7 @@ export const drainRibbon = defineShape({
     ragged: 1,
     /** 0..1 latching reach from caster toward target during opening. */
     reach: 1,
+    openTime: 0.22,
     /** 1..0 remaining share from caster end; shrinking to 0 snaps back toward target and frays. */
     keep: 1,
     /** Per-play random phase 0..1. */
@@ -45,7 +46,7 @@ export const drainRibbon = defineShape({
   glsl: `${DRAIN_COMMON}
 vec4 shape(vec2 uv) {
   float keep = clamp(p_keep, 0.0, 1.0);
-  float reach = clamp(p_reach, 0.0, 1.0);
+  float reach = clamp(p_reach, 0.0, 1.0) * (1.0 - 0.82 * pow(1.0 - smoothstep(0.0, p_openTime, T), 2.0));
   float s0 = 1.0 - keep;
   float s1 = reach;
   if (s1 - s0 < 0.015) return vec4(0.0);
@@ -69,8 +70,8 @@ vec4 shape(vec2 uv) {
   float slope = (cy2s - cy1s) / max(0.001, (min(1.0, sc + ds) - max(0.0, sc - ds)) * len);
   float perp = 1.0 / sqrt(1.0 + min(slope * slope, 1.25));
   float twistP = sc * p_freq * DRAIN_TAU + U * flow * DRAIN_TAU + p_phase * DRAIN_TAU;
-  float env = pow(sin(3.14159265 * sc), 0.78);
-  float endTaper = smoothstep(0.0, 0.08, t) * smoothstep(1.0, 0.90, t);
+  float env = pow(max(0.0, sin(3.14159265 * sc)), 0.78);
+  float endTaper = smoothstep(0.0, 0.08, t) * (1.0 - smoothstep(0.90, 1.0, t));
   float scaleY = max(SIZE.y, 0.2);
 
   if (p_mode > 0.5) {
@@ -78,11 +79,12 @@ vec4 shape(vec2 uv) {
     float cyC = cy + env * p_width * 0.14 * sin(twistP * 1.5 + 0.9);
     float bead = 0.5 + 0.5 * cos(sc * 3.0 * DRAIN_TAU + U * flow * 2.0 * DRAIN_TAU + p_phase * DRAIN_TAU);
     float pulseW = 0.8 + 0.55 * pow(bead, 3.0);
-    float coreHalf = max(0.018, p_width * 0.08 * p_coreW) * endTaper * pulseW * (1.0 - 0.65 * fray);
+    float coreHalf = max(0.018, p_width * 0.106 * p_coreW) * endTaper * pulseW * (1.0 - 0.65 * fray);
     float dyC = abs(py - cyC) * perp - coreHalf;
     float duC = length(vec2(dx, max(dyC, 0.0))) + min(dyC, 0.0);
     float dC = duC / scaleY;
-    float pxPad = PIXEL * 0.45 * endTaper * step(0.05, keep);
+    // Reserve a narrow continuous centreline even when the thread is thinner than a screen pixel.
+    float pxPad = max(PIXEL * 0.45, 0.9 * fwidth((py - cyC) * perp / scaleY)) * endTaper * step(0.05, keep);
     float coreA = fillw(dC - pxPad, 0.12);
     // Keep the neon halo tight so the dark ragged ribbon body around the thread stays clearly dark.
     float glowA = EDGE * 0.75 * halo(max(dC, 0.0), 0.036 * p_coreW + 0.02) * endTaper;
@@ -115,7 +117,7 @@ vec4 shape(vec2 uv) {
   float du1 = length(vec2(dx, max(dy1, 0.0))) + min(dy1, 0.0);
 
   // Second braided tendril twisting around the main ribbon so the twist reads clearly in still frames.
-  float cy2 = cy - env * p_width * 0.44 * sin(twistP * 1.15 + 0.5);
+  float cy2 = cy - env * p_width * 0.44 * sin(twistP + sc * p_freq * 0.15 * DRAIN_TAU + 0.5);
   float hw2 = p_width * 0.16 * endTaper * (0.62 + 0.38 * cos(sc * 11.0 + U * flow * DRAIN_TAU)) * max(0.0, 1.0 - 1.15 * fray);
   float dy2 = abs(py - cy2) * perp - hw2;
   float du2 = length(vec2(dx, max(dy2, 0.0))) + min(dy2, 0.0);
@@ -148,6 +150,7 @@ export const drainRing = defineShape({
   params: {
     /** Ring radius as a fraction of the quad half-size. */
     radius: 0.60,
+    openTime: 0.154,
     /** Band thickness as a fraction of the quad half-size. */
     width: 0.17,
     /** Whole turns per period; 0 holds still for reduced motion. */
@@ -160,8 +163,10 @@ export const drainRing = defineShape({
   glsl: `const float DRING_TAU = 6.2831853;
 vec4 shape(vec2 uv) {
   // Pinch the caster-facing side (-x) toward the tether mouth so the wisps look actively plucked leftward.
-  float pull = smoothstep(0.25, -0.85, uv.x);
-  vec2 q = vec2(uv.x + 0.10 * pull, uv.y * (1.0 + 0.18 * pull));
+  float pull = 1.0 - smoothstep(-0.85, 0.25, uv.x);
+  float ready = clamp(T / p_openTime, 0.0, 1.0);
+  float grow = 0.25 + 0.75 * smoothstep(0.0, 0.85, ready) + 0.1 * sin(ready * 3.14159265);
+  vec2 q = vec2(uv.x + 0.10 * pull * grow, uv.y * (1.0 + 0.18 * pull)) / grow;
   float r = length(q);
   float a = atan(q.y, q.x);
   float spin = floor(p_spin + 0.5);
@@ -178,13 +183,14 @@ vec4 shape(vec2 uv) {
   float gap = smoothstep(0.06, 0.24, w1 + 0.22 * pull);
   float d = abs(r - rad) - bandW * 0.5 * gap;
 
-  float bodyA = fill(d) * step(0.008, p_width);
+  float rim = max(PIXEL * 0.42, fwidth(r - rad) * 0.72) * gap;
+  float bodyA = fillw(d - rim, 0.18) * step(0.008, p_width);
   float haloA = EDGE * 0.52 * halo(max(d, 0.0), p_width * 1.15 + 0.035) * step(0.008, p_width);
   float alpha = clamp(max(bodyA, haloA), 0.0, 1.0);
   // Vivid c0 ('bad') ragged wisps with a deep c1 shadow core and bright c2 tips where wisps pull toward -x.
   vec3 col = mix(c1 * 0.52, c0, smoothstep(-bandW * 0.42, -bandW * 0.14, d));
   col = mix(col, c2, 0.52 * pow(w1, 2.5) * (0.45 + 0.55 * pull));
   col = mix(col, c0, smoothstep(-0.01, 0.02, d));
-  return vec4(inked(col, d * 2.1), alpha);
+  return vec4(inked(col, (d - rim) * 2.1), alpha);
 }`,
 });

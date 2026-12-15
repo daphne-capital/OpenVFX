@@ -26,7 +26,7 @@ const RING_FRAC = RING_DUR / GLYPH_DUR;
 function make(fx: Fx<Params>, calm: boolean): void {
   const R = fx.p.radius;
   const n = fx.intensity;
-  const glyphCount = Math.round(fx.p.glyphs);
+  const glyphCount = fx.p.glyphs > 0 ? Math.max(1, Math.round(fx.p.glyphs)) : 0;
   const glyphSize = fx.p.glyphSize;
   const ringWidth = fx.p.ringWidth;
   const lift = fx.p.lift;
@@ -40,7 +40,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const ringQuad = R / RING_MAX;
   // Thin bright floor ring; slightly bolder in flat themes so pixel/toon lines never break into dots.
-  const baseWidth = Math.min(0.115, (flat ? 0.056 * Math.sqrt(chunk) : 0.048) * ringWidth * (3 / Math.max(1.4, R)) ** 0.35);
+  // Reserve room for the full upper range even on small, heavily outlined seals.
+  const normalWidth = Math.min(0.078, (flat ? 0.056 * Math.sqrt(chunk) : 0.048) * (3 / R) ** 0.35);
+  const baseWidth = ringWidth <= 1 ? normalWidth * ringWidth
+    : normalWidth + (ringWidth - 1) * Math.min(normalWidth, (0.115 - normalWidth) / 1.2);
   const sealQuad = Math.max(0.75, R * 0.36);
 
   // 1. Brief origin cancellation seal: snaps open and collapses as the ring launches, leaving clear air behind.
@@ -73,12 +76,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // 3. Floating arcane glyphs and runes rising in the ring's path, cracking and splitting as the ring passes.
   if (glyphCount > 0) {
     const densityFit = (10 / Math.max(10, glyphCount)) ** 0.35;
-    const runeUvSize = Math.min(0.165, 0.125 * glyphSize * densityFit * (flat ? Math.pow(chunk, 0.2) : 1) * (3 / Math.max(1.6, R)) ** 0.25);
+    const runeUvSize = 0.125 * glyphSize * densityFit * (flat ? Math.pow(chunk, 0.2) : 1) * (3 / Math.max(1.6, R)) ** 0.25;
     const liftUv = (calm ? 0.045 : 0.105) * lift;
-    const crackUv = (calm ? 0.015 : 0.09) * crack;
+    const crackShare = (calm ? 0.08 : 0.39) * crack;
     fx.shape(dispelGlyphs, {
       name: 'glyphs', at: RING_AT, dur: GLYPH_DUR,
-      size: ringQuad,
+      // Allow the outermost rune to float clear of the original floor quad.
+      size: ringQuad * 1.24,
       color: 'primary', color2: 'secondary', color3: 'accent',
       glow: soft ? 0.75 : 0,
       p: {
@@ -89,10 +93,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
           }
           return RING_MAX + 0.34 * ((u - RING_FRAC) / (1 - RING_FRAC));
         },
-        count: glyphCount,
+        pad: 1.24, count: glyphCount,
         size: runeUvSize,
         lift: liftUv,
-        crack: crackUv,
+        crack: crackShare,
         phase,
       },
     });
@@ -196,9 +200,9 @@ export default defineEffect({
   extentMax: 6.1,
   params: {
     radius: { default: 3, min: 1.4, max: 5, about: 'Reach of the sweeping floor dispel ring in units; about 3 clears a small group.' },
-    glyphs: { default: 10, min: 0, max: 18, about: 'Number of floating arcane glyphs and runes that crack as the ring passes; 0 for none. Rounded to a whole number.' },
+    glyphs: { default: 10, min: 0, max: 18, about: 'Number of floating arcane glyphs and runes that crack as the ring passes; 0 for none. Positive values round to at least one.' },
     glyphSize: { default: 1, min: 0.6, max: 1.6, about: 'Size of the floating runes and glyphs, as a multiple of their usual size.' },
-    ringWidth: { default: 1, min: 0.5, max: 2.2, about: 'Thickness of the thin sweeping floor ring, as a multiple of its usual width.' },
+    ringWidth: { default: 1, min: 0.5, max: 2.2, about: 'Thickness of the sweeping floor ring. Above 1, broad rings ease into the available space.' },
     lift: { default: 1, min: 0.2, max: 2, about: 'How high the floating runes rise in the ring path before cracking apart.' },
     crack: { default: 1, min: 0.2, max: 2, about: 'How wide each rune splits apart as the sweeping ring cracks it open.' },
     fragments: { default: 20, min: 0, max: 44, about: 'Total shattered rune fragments breaking off along the ring path; 0 for none.' },

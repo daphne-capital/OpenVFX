@@ -31,12 +31,31 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Smoke puffs are already wide marks; damp the flat-theme chunk boost so they stay a subtle wisp.
   const puffScale = Math.sqrt(kR) / Math.sqrt(chunk);
 
+  // The opaque well sits behind the spiral. A wide well must still show the incoming debris.
+  const coreQuad = fx.p.coreSize * 1.38;
+  const coreRadius = (u: number): number => {
+    const start = 0.74;
+    if (u < 0.12) return start * (0.72 + 0.28 * ease.out(u / 0.12));
+    const t = (u - 0.12) / 0.88;
+    return start * Math.max(0, 1 - ease.inCubic(t));
+  };
+  const rimWidth = (u: number): number => {
+    const base = (flat ? 0.11 * Math.sqrt(chunk) : 0.085) * (0.78 + 0.45 * ease.in(u));
+    return u > 0.94 ? base * Math.max(0, (1 - u) / 0.06) : base;
+  };
+  fx.shape(implosionWell, {
+    name: 'core', dur: COLLAPSE, size: coreQuad,
+    color: 'secondary', color2: 'primary', color3: fx.recoloured('core') ? 'secondary' : 'dark', glow: 0,
+    alpha: keys([0, 0.85], [0.12, 1], [0.95, 1], [1, 0]),
+    p: { radius: coreRadius, twist },
+  });
+
   // ---- 1. Contracting suction ring (+ inward scene warp on hosts that pass the scene picture)
   const pullCurve = calm ? (u: number): number => u ** 1.6 : (u: number): number => u ** 2.15;
   const pullQuad = R * ROOM;
   if (flat) {
     fx.shape(solidRing, {
-      name: 'pullRing', dur: COLLAPSE, size: pullQuad, color: 'primary', color2: 'core', glow: 0,
+      name: 'pullRing', dur: COLLAPSE, size: pullQuad, color: fx.recoloured('pullRing') ? 'secondary' : 'primary', color2: 'core', glow: 0,
       p: {
         radius: ramp(0.92 / ROOM, 0.04 / ROOM, pullCurve),
         width: keys([0, 0.055 / ROOM], [0.55, 0.095 / ROOM], [0.9, 0.08 / ROOM], [1, 0]),
@@ -44,7 +63,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   } else {
     fx.shape(ring, {
-      name: 'pullRing', dur: COLLAPSE, size: pullQuad, color: 'primary', color2: 'core', glow: 0.85,
+      name: 'pullRing', dur: COLLAPSE, size: pullQuad, color: fx.recoloured('pullRing') ? 'secondary' : 'primary', color2: 'core', glow: 0.85,
       alpha: keys([0, 0.25], [0.16, 0.9], [0.9, 1], [1, 0]),
       p: {
         radius: ramp(0.92 / ROOM, 0.05 / ROOM, pullCurve),
@@ -66,60 +85,34 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 2. Ring of streaks and debris sucked into the centre in 0.35 s, accelerating as they go
-  // Spread the starting ring into a rushing band while keeping every particle converging cleanly to (0, 0),
-  // and point streaks head-first inward toward the collapsing core (tilted subtly along any swirl twist).
-  const inwardStreak = (p: { x: number; y: number; rot: number; u: number; r: readonly [number, number, number, number] }): void => {
-    const spread = 0.72 + 0.36 * p.r[0];
-    p.x *= spread;
-    p.y *= spread;
+  // Vary the initial radial velocity so the streaks fan into a band
+  // before the common pull draws them tight against the core.
+  const inwardStreak = (p: { x: number; y: number; rot: number; u: number }): void => {
     const swirlTilt = calm ? 0 : Math.atan2(twist * 0.25 * (1 - p.u), 1);
     p.rot = Math.atan2(-p.y, -p.x) + swirlTilt;
   };
-  const inwardDebris = (p: { x: number; y: number; r: readonly [number, number, number, number] }): void => {
-    const spread = 0.72 + 0.36 * p.r[0];
-    p.x *= spread;
-    p.y *= spread;
-  };
   fx.sprites({
     name: 'streaks', sprite: 'spark', count: Math.round(fx.p.streaks * n), emit: 0.06,
-    life: [0.26, 0.31], from: { shape: 'ring', r: R }, speed: 0,
+    life: [0.26, 0.31], from: { shape: 'ring', r: R }, speed: [-1.8 * R, 0],
     pull: { to: [0, 0], over: pullCurve }, orbit: calm ? 0 : [twist * 0.8, twist * 1.2], rot: 'radial',
     size: [0.056 * Math.sqrt(kR), 0.092 * Math.sqrt(kR)], aspect: [3, 5.4],
     sizeOver: keys([0, 0.45], [0.2, 1], [0.84, 0.95], [1, 0]),
     alphaOver: fade(0.08, 0.06), color: ['secondary', 'primary', 'core'], glow: 1,
     each: inwardStreak,
   });
-  if (fx.p.debris >= 1) {
+  if (fx.p.debris > 0) {
     fx.sprites({
-      name: 'debris', sprite: 'shard', count: Math.round(fx.p.debris * n), emit: 0.06,
-      life: [0.25, 0.3], from: { shape: 'ring', r: R * 0.96 }, speed: [0.15, 0.45],
+      name: 'debris', sprite: 'shard', count: fx.p.debris * n, emit: 0.06,
+      life: [0.25, 0.3], from: { shape: 'ring', r: R * 0.96 }, speed: [-1.4 * R, 0.16 * R],
       pull: { to: [0, 0], over: pullCurve }, orbit: calm ? 0 : [twist * 0.9, twist * 1.4],
       rot: [0, TAU], spin: calm ? 0 : [-9, 9],
       size: [0.074 * Math.sqrt(kR), 0.128 * Math.sqrt(kR)], aspect: [1.1, 1.85],
       sizeOver: keys([0, 0.4], [0.18, 1], [0.84, 0.88], [1, 0]),
       alphaOver: fade(0.08, 0.06), color: ['secondary', 'primary', 'core'], glow: 0.7,
-      each: inwardDebris,
     });
   }
 
-  // ---- 3. Shrinking dark core with a tightening bright rim around it (0 -> 0.35 s)
-  const coreQuad = fx.p.coreSize * 1.38;
-  const coreRadius = (u: number): number => {
-    const start = 0.74;
-    if (u < 0.12) return start * (0.72 + 0.28 * ease.out(u / 0.12));
-    const t = (u - 0.12) / 0.88;
-    return start * Math.max(0, 1 - ease.inCubic(t));
-  };
-  const rimWidth = (u: number): number => {
-    const base = (flat ? 0.11 * Math.sqrt(chunk) : 0.085) * (0.78 + 0.45 * ease.in(u));
-    return u > 0.94 ? base * Math.max(0, (1 - u) / 0.06) : base;
-  };
-  fx.shape(implosionWell, {
-    name: 'core', dur: COLLAPSE, size: coreQuad,
-    color: 'secondary', color2: 'primary', color3: 'dark', glow: 0,
-    alpha: keys([0, 0.85], [0.12, 1], [0.95, 1], [1, 0]),
-    p: { radius: coreRadius, twist },
-  });
+  // ---- 3. Tightening rim catches the streaks as they enter the well.
   fx.shape(implosionRim, {
     name: 'core', dur: COLLAPSE, size: coreQuad,
     color: 'primary', color2: 'core', color3: 'secondary', glow: 0.95,
@@ -176,9 +169,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 5. A few sparks fly out from the pop under real gravity
-  if (fx.p.popSparks >= 1) {
+  if (fx.p.popSparks > 0) {
     fx.sprites({
-      name: 'sparks', at: COLLAPSE, sprite: 'spark', count: Math.round(fx.p.popSparks * k), emit: 0.02,
+      name: 'sparks', at: COLLAPSE, sprite: 'spark', count: fx.p.popSparks * k, emit: 0.02,
       life: [0.2, 0.36], from: { shape: 'point' },
       speed: [2.2 * Math.sqrt(kR) * Math.sqrt(popScale), 4.6 * Math.sqrt(kR) * Math.sqrt(popScale)],
       drag: 4.2, gravity: 7 * kR,
@@ -189,9 +182,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 6. Faint wisp of smoke left behind after the pop ring clears, rising gently and gone before 0.8 s
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     fx.sprites({
-      name: 'smoke', at: COLLAPSE + 0.04, sprite: 'puff', count: Math.round(fx.p.smoke * n), emit: 0.04,
+      name: 'smoke', at: COLLAPSE + 0.04, sprite: 'puff', count: fx.p.smoke * n, emit: 0.04,
       life: [0.24, 0.34], from: { shape: 'disc', r: 0.14 * Math.sqrt(kR) },
       dir: Math.PI / 2, spread: 1.4, speed: [0.55 * Math.sqrt(kR), 1.2 * Math.sqrt(kR)],
       gravity: -1.35 * kR, drag: 2,
@@ -199,7 +192,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.32], [0.22, 1], [0.66, 0.94], [1, 0]),
       rot: [0, TAU], spin: calm ? 0 : [-1.2, 1.2],
       alpha: flat ? 0.72 : 0.62, alphaOver: flat ? fade(0.12, 0.1) : keys([0, 0], [0.18, 1], [0.6, 0.7], [1, 0]),
-      color: ['secondary', 'dark', 'dark'], glow: 0.14,
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'secondary'] : ['secondary', 'dark', 'dark'], glow: 0.14,
     });
   }
 
@@ -241,7 +234,7 @@ export default defineEffect({
     },
     debris: {
       default: 16, min: 0, max: 44,
-      about: 'Number of debris shards sucked inward from the outer ring.',
+      about: 'Number of debris shards sucked inward from the outer ring, 0 for none.',
     },
     streaks: {
       default: 22, min: 4, max: 52,
@@ -261,11 +254,11 @@ export default defineEffect({
     },
     popSparks: {
       default: 9, min: 0, max: 28,
-      about: 'Number of sparks thrown outward by the short final pop.',
+      about: 'Number of sparks thrown outward by the short final pop, 0 for none.',
     },
     smoke: {
       default: 5, min: 0, max: 16,
-      about: 'Number of faint smoke wisps left behind after the pop.',
+      about: 'Number of faint smoke wisps left behind after the pop, 0 for none.',
     },
   },
   variants: {

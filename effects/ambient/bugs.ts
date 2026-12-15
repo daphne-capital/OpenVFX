@@ -1,4 +1,4 @@
-import { bump, defineEffect, ease, fade, keys, Rng, TAU } from '../../core/index.ts';
+import { bump, defineEffect, ease, hash01, keys, Rng, TAU } from '../../core/index.ts';
 import type { Fx, Pen, Role, SimIo, Vec2 } from '../../core/index.ts';
 
 type Params = 'count' | 'cloudSize' | 'jitter' | 'bugSize' | 'drift' | 'wingFlutter' | 'trails' | 'scatter';
@@ -11,12 +11,11 @@ const RELEASE = 0.55;
 const HISTORY = 5;
 /** Gentle downward weight on hovering insects, scaled by io.gravity so gravity: 0 lifts the cloud slightly. */
 const WEIGHT = 0.45;
-/** In flat themes the sim hands off quickly to solid scatter sprites while env stays solid (>0.85). */
-const FLAT_HANDOFF = 0.075;
-/** In soft themes the sim itself scatters the actual insects outward and shrinks them shut before the release ends. */
-const SOFT_SCATTER = 0.4;
+/** End the scatter while there is still enough contrast to see individual bugs. */
+const SCATTER_TIME = 0.38;
 
 interface Bug {
+  rng: Rng;
   x: number;
   y: number;
   vx: number;
@@ -35,9 +34,7 @@ interface Bug {
 }
 
 interface State {
-  rng: Rng;
-  bugs: Bug[];
-  densityScaled: boolean;
+  bugs?: Bug[];
 }
 
 /** Collective cloud drift and stretch at time t; repeats seamlessly every PERIOD seconds. */
@@ -63,12 +60,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const eddyPhaseA = fx.rand.next() * TAU;
   const eddyPhaseB = eddyPhaseA + 2.15;
 
-  // Populate initial bugs in init() so the swarm is immediately present on frame 0 without a blank start.
-  const init = (): State => {
+  const visibleCount = (io: SimIo): number =>
+    io.density > 0 ? Math.max(1, Math.round(baseCount * io.density)) : 0;
+
+  // The play and part densities arrive with SimIo. Build just that many insects, even on the first drawing.
+  // Each insect has its own dart sequence so thinning wings or trails cannot change the survivors' paths.
+  const init = (): State => ({});
+  const swarm = (io: SimIo): Bug[] => {
+    const count = visibleCount(io);
     const rng = new Rng(simSeed);
     const bugs: Bug[] = [];
     const sizeBoost = (soft ? 1.3 : 1) * (calm ? 1.15 : 1);
-    for (let i = 0; i < baseCount; i += 1) {
+    for (let i = 0; i < count; i += 1) {
       const a = rng.angle();
       // Tight cluster with bugs throughout the core and edges so it never hollows into a ring.
       const dist = cloudSize * (0.08 + 0.92 * Math.sqrt(rng.next())) * rng.range(0.45, 0.98);
@@ -77,6 +80,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const speed = calm ? rng.range(0.22, 0.48) : rng.range(1.4, 3.2) * Math.sqrt(jitter);
       const va = rng.angle();
       bugs.push({
+        rng: new Rng(rng.int(0x7fffffff)),
         x: hx,
         y: hy,
         vx: Math.cos(va) * speed,
@@ -94,18 +98,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
         ty: [hy],
       });
     }
-    return { rng, bugs, densityScaled: false };
+    return bugs;
   };
 
   const step = (s: State, dt: number, t: number, _rng: Rng, io: SimIo): void => {
-    const rng = s.rng;
     const floor = io.floor;
     const cloud = cloudMotion(t, drift, driftPhase, calm);
 
-    if (!s.densityScaled) {
-      s.densityScaled = true;
-      const keep = Math.max(3, Math.round(baseCount * io.density));
-      if (s.bugs.length > keep) s.bugs.length = keep;
+    if (!s.bugs) {
+      s.bugs = swarm(io);
       if (floor) {
         for (const b of s.bugs) {
           if (b.y < floor.y) {
@@ -117,12 +118,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
 
     const fall = WEIGHT * io.gravity;
-    const windX = io.wind * 0.55;
+    // Hovering insects steer back into the wind. A gust can displace the
+    // cloud within its home radius. Free flight on release feels all of it.
+    const windX = io.wind / (1 + Math.abs(io.wind) / (8 * cloudSize));
+    const liftY = fx.look.lift / (1 + Math.abs(fx.look.lift) / (8 * cloudSize));
     const leash = cloudSize * 1.12;
     const jSpeed = (1.7 + 1.85 * jitter) * (0.7 + 0.35 * cloudSize);
 
-    for (let i = 0; i < s.bugs.length; i += 1) {
-      const b = s.bugs[i]!;
+    for (const b of s.bugs) {
+      const rng = b.rng;
       if (io.stopped) {
         // Sudden radial flee burst away from the cloud centre when stopped, with slight erratic flutter.
         const dx = b.x - cloud.cx;
@@ -132,8 +136,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const uy = dist > 0.02 ? dy / dist : Math.sin(b.phase);
         const kick = (1.25 + 1.45 * b.r) * scatter;
         const flutter = calm ? 0 : Math.sin(t * 22 + b.phase) * 0.75 * jitter;
-        b.vx += (ux * kick - uy * flutter + windX) * dt * 6;
-        b.vy += (uy * kick + ux * flutter - fall) * dt * 6;
+        b.vx += (6 * (ux * kick - uy * flutter) + io.wind) * dt;
+        b.vy += (6 * (uy * kick + ux * flutter - fall) + fx.look.lift) * dt;
         const drag = Math.max(0, 1 - 3.1 * dt);
         b.vx *= drag;
         b.vy *= drag;
@@ -141,8 +145,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         b.y += b.vy * dt;
       } else if (calm) {
         // Calm reduced-motion mode: gentle slow figure-8 hover around each bug's home spot, still feeling gravity/wind.
-        const targetX = b.homeX + Math.sin(t * 1.5 + b.phase) * cloudSize * 0.14 + windX * 0.12;
-        const targetY = b.homeY + Math.sin(t * 3.0 + b.phase * 1.3) * cloudSize * 0.08 - fall * 0.18;
+        const targetX = b.homeX + Math.sin(t * 1.5 + b.phase) * cloudSize * 0.14 + windX * 0.05;
+        const targetY = b.homeY + Math.sin(t * 3.0 + b.phase * 1.3) * cloudSize * 0.08 - fall * 0.18 + liftY * 0.05;
         b.vx = (targetX - b.x) * 4.5;
         b.vy = (targetY - b.y) * 4.5;
         b.x += b.vx * dt;
@@ -174,7 +178,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const hy = cloud.cy + b.homeY * cloud.sy * 0.55;
         const pull = 2.6 + (dist > leash ? 18 * (dist - leash) : 0);
         const ax = -nx * pull + (hx - b.x) * 1.4 - oy * 0.85 * b.swirl + windX;
-        const ay = -ny * pull + (hy - b.y) * 1.4 + ox * 0.85 * b.swirl - fall;
+        const ay = -ny * pull + (hy - b.y) * 1.4 + ox * 0.85 * b.swirl + liftY - fall;
         b.vx += ax * dt;
         b.vy += ay * dt;
         const drag = Math.max(0, 1 - 2.35 * dt);
@@ -199,11 +203,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
   };
 
-  /** Shrink factor on stop: soft themes scatter the sim bugs cleanly; flat themes hand off while env stays solid. */
+  /** All styles scatter the same live insects, including their wings and trails. */
   const handoff = (io: SimIo): number => {
     if (!io.stopped) return 1;
-    if (flat) return Math.max(0, 1 - io.sinceStop / FLAT_HANDOFF);
-    const p = io.sinceStop / SOFT_SCATTER;
+    const p = io.sinceStop / SCATTER_TIME;
     return p >= 1 ? 0 : 1 - ease.in(p);
   };
 
@@ -211,27 +214,39 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const popIn = (t: number, r: number): number => Math.min(1, 0.65 + 0.35 * Math.max(0, (t + r * 0.04) / 0.08));
 
   // ---- Part 1: dart streaks behind fast-zipping insects
+  // Bodies, wings and trails sample the same keyed displacement, even if
+  // one part is disabled. The next steering step starts from the true path.
+  const position = (b: Bug, t: number): Vec2 => {
+    const tick = Math.floor(t * 24 + 1e-6);
+    const key = Math.floor(b.r * 0x7fffffff);
+    const amount = fx.look.jitter * 0.24;
+    return [
+      b.x + (amount ? amount * (hash01(simSeed, key, 0, tick) - 0.5) : 0),
+      b.y + (amount ? amount * (hash01(simSeed, key, 1, tick) - 0.5) : 0),
+    ];
+  };
+
   const drawTrails = (s: State, pen: Pen, t: number, io: SimIo): void => {
     if (trails <= 0) return;
     const leave = handoff(io);
     if (leave <= 0) return;
     const floorY = io.floor ? io.floor.y : -Infinity;
     const minSpeed = calm ? 0.14 : 0.95;
-    for (let i = 0; i < s.bugs.length; i += 1) {
-      const b = s.bugs[i]!;
+    for (const b of s.bugs ?? swarm(io)) {
+      const [bodyX, bodyY] = position(b, t);
       const grow = popIn(t, b.r) * leave;
       const spd = Math.hypot(b.vx, b.vy);
       if (grow > 0.05 && b.tx.length >= 2 && spd >= minSpeed) {
         const tailIdx = Math.min(b.tx.length - 1, Math.max(1, Math.round(1.4 + trails * 1.4)));
         const qx = b.tx[tailIdx]!;
         const qy = Math.max(floorY, b.ty[tailIdx]!);
-        const len = Math.hypot(b.x - qx, b.y - qy);
+        const len = Math.hypot(bodyX - qx, bodyY - qy);
         if (len >= 0.025) {
           const streakLen = Math.min(len * (0.58 + 0.35 * trails), 0.3 * trails * bugSize);
-          const ux = (b.x - qx) / len;
-          const uy = (b.y - qy) / len;
-          const mx = b.x - ux * streakLen * 0.55;
-          const my = Math.max(floorY, b.y - uy * streakLen * 0.55);
+          const ux = (bodyX - qx) / len;
+          const uy = (bodyY - qy) / len;
+          const mx = bodyX - ux * streakLen * 0.55;
+          const my = Math.max(floorY, bodyY - uy * streakLen * 0.55);
           const rot = Math.atan2(uy, ux);
           const w = (pixel ? 0.024 : soft ? 0.036 : 0.026) * bugSize * grow;
           pen.mark({
@@ -257,8 +272,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const leave = handoff(io);
     if (leave <= 0) return;
     const floorY = io.floor ? io.floor.y : -Infinity;
-    for (let i = 0; i < s.bugs.length; i += 1) {
-      const b = s.bugs[i]!;
+    for (const b of s.bugs ?? swarm(io)) {
+      const [bodyX, bodyY] = position(b, t);
       const grow = popIn(t, b.r) * leave;
       if (grow > 0.05) {
         const heading = Math.hypot(b.vx, b.vy) > 0.05 ? Math.atan2(b.vy, b.vx) : b.phase;
@@ -272,8 +287,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
             // Pixel art: one crisp side-flutter glint per bug alternating sides so tiny insects stay legible blocks.
             const side = Math.sin(t * b.freq + b.phase) >= 0 ? 1 : -1;
             pen.mark({
-              x: b.x + px * wingReach * side * 0.85,
-              y: Math.max(floorY, b.y + py * wingReach * side * 0.85),
+              x: bodyX + px * wingReach * side * 0.85,
+              y: Math.max(floorY, bodyY + py * wingReach * side * 0.85),
               size: wSize,
               aspect: 1,
               rot: 0,
@@ -285,8 +300,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
             });
           } else {
             for (const side of [-1, 1] as const) {
-              const wx = b.x + px * wingReach * side * 0.72 - Math.cos(heading) * b.size * 0.22;
-              const wy = Math.max(floorY, b.y + py * wingReach * side * 0.72 - Math.sin(heading) * b.size * 0.22);
+              const wx = bodyX + px * wingReach * side * 0.72 - Math.cos(heading) * b.size * 0.22;
+              const wy = Math.max(floorY, bodyY + py * wingReach * side * 0.72 - Math.sin(heading) * b.size * 0.22);
               pen.mark({
                 x: wx,
                 y: wy,
@@ -311,8 +326,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const leave = handoff(io);
     if (leave <= 0) return;
     const floorY = io.floor ? io.floor.y : -Infinity;
-    for (let i = 0; i < s.bugs.length; i += 1) {
-      const b = s.bugs[i]!;
+    for (const b of s.bugs ?? swarm(io)) {
+      const [bodyX, bodyY] = position(b, t);
       const grow = popIn(t, b.r) * leave;
       if (grow > 0.05) {
         const spd = Math.hypot(b.vx, b.vy);
@@ -320,8 +335,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         // Sharp diamond/triangle/square insect silhouette stretched slightly along its dart velocity.
         const aspect = pixel ? 1 : 1.25 + Math.min(0.42, spd * 0.075);
         pen.mark({
-          x: b.x,
-          y: Math.max(floorY, b.y),
+          x: bodyX,
+          y: Math.max(floorY, bodyY),
           size: b.size * grow,
           aspect,
           rot,
@@ -374,56 +389,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sim<State>({ name: 'trails', init, step, draw: drawTrails });
   fx.sim<State>({ name: 'wings', init, step, draw: drawWings });
   fx.sim<State>({ name: 'bugs', init, step, draw: drawBugs });
-
-  // ---- Stop scatter for flat themes: solid fleeing specks that dart outward and shrink cleanly to 0 without alpha ghosts
-  if (flat) {
-    const scatterShrink = keys([0, 1], [0.5, 0.82], [1, 0]);
-    fx.sprites({
-      name: 'bugs',
-      when: 'stop',
-      sprite: 'shard',
-      count: baseCount,
-      emit: 0.05,
-      life: [0.2, 0.34],
-      from: { shape: 'disc', r: cloudSize * 0.82 },
-      spread: 0.7,
-      speed: [0.8 * scatter, 2.65 * scatter],
-      drag: 2.7,
-      gravity: WEIGHT,
-      wobble: calm ? undefined : { amp: 0.05 * jitter, freq: 14 },
-      size: [0.048 * bugSize, 0.072 * bugSize],
-      sizeOver: scatterShrink,
-      aspect: pixel ? 1 : [1.15, 1.5],
-      rot: 'velocity',
-      color: ['primary', 'secondary'],
-      alpha: 1,
-      alphaOver: 1,
-      glow: 0,
-    });
-  } else if (trails > 0) {
-    // Soft themes also shed a handful of fast stray flecks on stop for extra darting energy.
-    fx.sprites({
-      name: 'trails',
-      when: 'stop',
-      sprite: 'spark',
-      count: Math.max(3, Math.round(baseCount * 0.45)),
-      emit: 0.04,
-      life: [0.16, 0.28],
-      from: { shape: 'disc', r: cloudSize * 0.72 },
-      spread: 0.8,
-      speed: [1.3 * scatter, 2.8 * scatter],
-      drag: 3.1,
-      gravity: WEIGHT,
-      size: [0.026 * bugSize, 0.042 * bugSize],
-      sizeOver: keys([0, 1], [0.6, 0.7], [1, 0]),
-      aspect: [2, 3.2],
-      rot: 'velocity',
-      color: ['accent', 'primary'],
-      alpha: 0.8,
-      alphaOver: fade(0.05, 0.45),
-      glow: 0.65,
-    });
-  }
 
   // ---- Sound: a faint buzzing hum while hovering, and a quick scatter flutter on stop
   fx.sound('charge', { loop: true, volume: 0.24, pitch: 1.4 });

@@ -3,7 +3,7 @@ import type { Fx, Rgb, Role } from '../../core/index.ts';
 import { screenTint } from '../../shapes/basic.ts';
 import { spotlightCone, spotlightPool } from '../../shapes/spotlight.ts';
 
-type Params = 'coneWidth' | 'darkness' | 'coneHeight' | 'rim' | 'beamOpacity' | 'swing' | 'dust' | 'drift';
+type Params = 'coneWidth' | 'poolDepth' | 'darkness' | 'coneHeight' | 'rim' | 'beamOpacity' | 'swing' | 'dust' | 'drift';
 
 // Two seconds: a whole number of drawings at 15 fps (toon) and 12 fps (pixel), so stepped loops never stutter.
 const PERIOD = 2;
@@ -29,12 +29,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   // Over a light background some themes darken `core`; keep the bright rim highlight warm gold there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  const hot: Role = fx.recoloured() ? 'accent' : lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  // A colour for the stage itself takes precedence over the beam's deeper companion colour.
+  const stage: Role = fx.recoloured('stage', true) ? 'primary' : fx.recoloured() ? 'secondary' : 'dark';
 
   // ---- 1. Soft darkening of the rest of the stage (screen tint held strictly below 40%).
   if (darkness > 0.001) {
     fx.post(screenTint, {
-      name: 'stage', anchored: true, color: 'dark', alpha: darkness,
+      name: 'stage', anchored: true, color: stage, alpha: darkness,
       p: { radial: 0.82 },
       close: { alpha: keys([0, 1], [0.84, 0]) },
     });
@@ -48,13 +50,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const standHx = W * 1.25;
   const introHx = standHx + Math.abs(swingDist) * 0.55;
   const introCx = (u: number): number => introBaseX(u) * 0.5;
+  // The last sample of the swing coincides with the first sample of the hold.
+  // Only the standing beam and pool should draw that frame, even in stepped themes.
+  const introAlpha = (start: number) => (u: number): number =>
+    u >= 1 - 1e-8 ? 0 : flat ? 1 : start + (1 - start) * Math.min(1, u * 4);
 
   fx.shape(spotlightCone, {
     name: 'cone', loop: false, dur: OPEN,
     pos: (u) => [introCx(u), cy],
     size: [introHx, hy],
     color: 'gold', color2: hot, glow: soft ? 0.42 : 0,
-    alpha: flat ? 1 : keys([0, 0.15], [0.25, 1], [1, 1]),
+    alpha: introAlpha(0.15),
     p: {
       baseW: W, topW, height: H, baseX: introBaseX, cx: introCx, cy,
       narrow: (u) => 0.45 + 0.55 * ease.outCubic(u),
@@ -76,19 +82,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 3. Floor ellipse (ground space): swings in over 0.3 s, stands at origin, narrows shut on stop().
   const poolQuad = W / 0.8;
+  // A shallow ellipse leaves the shaft visible even on a short, very wide cone.
+  const poolY = Math.min(W * fx.p.poolDepth, H * 0.34) / 0.8;
+  const unfurl = (u: number): number => 0.45 + 0.55 * ease.outCubic(u);
   const poolFill = Math.min(0.76, fill + 0.1);
   const poolClose = { size: keys([0, 1], [0.8, 0]) };
 
   fx.shape(spotlightPool, {
     name: 'pool', loop: false, space: 'ground', dur: OPEN,
     pos: (u) => [introBaseX(u), 0],
-    size: (u) => poolQuad * (0.45 + 0.55 * ease.outCubic(u)),
+    size: [(u) => poolQuad * unfurl(u), (u) => poolY * unfurl(u)],
     color: 'gold', color2: hot, glow: soft ? 0.45 : 0,
-    alpha: flat ? 1 : keys([0, 0.2], [0.25, 1], [1, 1]),
+    alpha: introAlpha(0.2),
     p: { radius: 0.8, rim, fill: poolFill },
   });
   fx.shape(spotlightPool, {
-    name: 'pool', at: OPEN, space: 'ground', pos: [0, 0], size: poolQuad,
+    name: 'pool', at: OPEN, space: 'ground', pos: [0, 0], size: [poolQuad, poolY],
     color: 'gold', color2: hot, glow: soft ? 0.45 : 0, alpha: 1,
     p: { radius: 0.8, rim, fill: poolFill },
     close: poolClose,
@@ -145,12 +154,13 @@ export default defineEffect({
   extentMax: 5.4,
   params: {
     coneWidth: { default: 1.25, min: 0.55, max: 2.2, about: 'Radius of the spotlight cone and floor ellipse at the base, in units.' },
+    poolDepth: { default: 0.42, min: 0.26, max: 0.75, about: 'Depth of the floor ellipse relative to its width, limited to keep the shaft visible.' },
     darkness: { default: 0.32, min: 0.0, max: 0.38, about: 'How much the rest of the stage darkens under the screen tint (0 none, 0.38 dim).' },
     coneHeight: { default: 3.8, min: 2.4, max: 5.4, about: 'Height of the falling light cone above the origin, in units.' },
     rim: { default: 1.0, min: 0.2, max: 2.2, about: 'Brightness of the crisp highlighted rim along the cone edges and floor ellipse.' },
-    beamOpacity: { default: 0.48, min: 0.25, max: 0.8, about: 'Strength of the cone interior light fill relative to its rim.' },
+    beamOpacity: { default: 0.48, min: 0.25, max: 0.8, about: 'Strength of the interior light, or the width of the solid shaft in flat styles.' },
     swing: { default: 1.1, min: 0.0, max: 2.2, about: 'Distance to one side the spotlight starts before swinging onto the origin in 0.3 s; 0 drops straight down.' },
-    dust: { default: 24, min: 0, max: 56, about: 'Dust specks drifting lazily inside the light cone per second.' },
+    dust: { default: 24, min: 0, max: 56, about: 'Dust specks drifting lazily inside the light cone per second, 0 for none.' },
     drift: { default: 1.0, min: 0.2, max: 2.4, about: 'How lively the dust specks drift and sway inside the beam.' },
   },
   variants: {

@@ -73,7 +73,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     size: keys([0, scorchR * 0.35], [0.07, scorchR * 1.12], [1, scorchR * 1.12]),
     color: 'secondary',
     color2: 'primary',
-    color3: 'dark',
+    color3: fx.recoloured('scorch') ? 'accent' : 'dark',
     alpha: soft
       ? keys([0, 0], [0.06, 0.62], [0.74, 0.44], [1, 0])
       : keys([0, 1], [0.92, 1], [0.98, 0]),
@@ -152,7 +152,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.42], [0.22, 1.08], [0.66, 1.28], [0.9, 0.6], [1, 0]),
     rot: [0, TAU],
     spin: [-2.2, 2.2],
-    color: ['core', 'core', 'primary', 'primary', 'secondary', 'dark'],
+    color: ['core', 'core', 'primary', 'primary', 'secondary', fx.recoloured('fireball') ? 'accent' : 'dark'],
     alphaOver: fade(0.05, 0.35),
     glow: 0.92,
     each: cooling,
@@ -176,7 +176,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.45], [0.24, 1.08], [0.68, 1.22], [0.9, 0.55], [1, 0]),
     rot: [0, TAU],
     spin: [-2.5, 2.5],
-    color: ['primary', 'secondary', 'secondary', 'dark', 'dark'],
+    color: fx.recoloured('fireball') ? ['primary', 'accent', 'secondary'] : ['primary', 'secondary', 'secondary', 'dark', 'dark'],
     alphaOver: fade(0.08, 0.38),
     glow: 0.6,
     each: cooling,
@@ -201,7 +201,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.48], [0.24, 1.1], [0.74, 1.32], [0.92, 0.5], [1, 0]),
     rot: [0, TAU],
     spin: [-1.2, 1.2],
-    color: ['secondary', 'dark', 'dark'],
+    color: fx.recoloured('smoke') ? ['secondary', 'accent', 'primary'] : ['secondary', 'dark', 'dark'],
     alpha: soft ? 0.82 : 0.94,
     alphaOver: fade(0.14, 0.36),
     glow: 0.08,
@@ -224,18 +224,20 @@ function make(fx: Fx<Param>, calm: boolean): void {
         // Scatter clearly around and outside the scorch ring so the landed fires frame the blast zone.
         const distShare = s.rng.range(0.62, 1.05);
         const targetX = Math.cos(ang) * scatter * distShare;
-        const floorY = Math.sin(ang) * scatter * 0.48 * distShare - 0.1;
+        // The projected ground behind the barrel can rise only as far as the top of the launch patch.
+        const floorY = io.floor?.y ?? Math.min(0.4, Math.sin(ang) * scatter * 0.48 * distShare - 0.1);
         const vy0 = s.rng.range(3.8, 5.3) * (calm ? 0.68 : 1);
         const estFlight = (vy0 + Math.sqrt(Math.max(0.2, vy0 * vy0 + 2 * 16.5 * Math.max(0.1, 0.28 - floorY)))) / 16.5;
         const vx0 = (targetX / Math.max(0.25, estFlight)) * 1.18;
         s.blobs.push({
           delay: s.rng.range(0.01, 0.09),
           x: s.rng.range(-0.2, 0.2) * R,
-          y: 0.25 + s.rng.range(0, 0.2),
+          y: Math.max(floorY, 0.25 + s.rng.range(0, 0.2)),
           vx: vx0,
           vy: vy0,
           floorY,
-          maxFlight: 0.46 + s.rng.range(0, 0.12),
+          // A floating ember burns out in flight. Only contact can start a ground fire.
+          maxFlight: (io.gravity > 0 ? 1.28 : 0.57) + s.rng.range(0, 0.12),
           flightAge: 0,
           landed: false,
           landTime: 0,
@@ -257,7 +259,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     for (let i = 0; i < s.blobs.length; i += 1) {
       const b = s.blobs[i]!;
       if (t >= b.delay) {
-        if (!b.landed) {
+        if (!b.landed && b.flightAge < b.maxFlight) {
           b.flightAge += dt;
           b.vx += io.wind * dt;
           b.vy -= grav * dt;
@@ -273,14 +275,13 @@ function make(fx: Fx<Param>, calm: boolean): void {
               b.ty.pop();
             }
           }
-          const hitFloor = io.gravity > 0.1 && b.flightAge > 0.12 && b.vy <= 0 && b.y <= b.floorY;
-          if (hitFloor || b.flightAge >= b.maxFlight) {
-            if (hitFloor) b.y = b.floorY;
+          if (io.gravity > 0 && b.vy <= 0 && b.y <= b.floorY) {
+            b.y = b.floorY;
             b.landed = true;
             b.landTime = t;
             b.burnDur = Math.min(DURATION - 0.12 - t, b.burnDur);
           }
-        } else {
+        } else if (b.landed) {
           b.burnAge += dt;
         }
       }
@@ -290,10 +291,11 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const drawBlobs = (s: BlobState, pen: Pen, t: number): void => {
     for (let i = 0; i < s.blobs.length; i += 1) {
       const b = s.blobs[i]!;
-      if (t >= b.delay && !b.landed) {
+      if (t >= b.delay && !b.landed && b.flightAge < b.maxFlight) {
         const rot = Math.atan2(b.vy, b.vx);
         const speed = Math.hypot(b.vx, b.vy);
-        const sz = (0.14 + 0.04 * b.size) * Math.sqrt(flameSize);
+        const cool = Math.min(1, (b.maxFlight - b.flightAge) / 0.18);
+        const sz = (0.14 + 0.04 * b.size) * Math.sqrt(flameSize) * cool;
         // Trailing fiery tail behind each arcing fuel blob.
         for (let k = 1; k < b.tx.length; k += 1) {
           const f = 1 - k / (b.tx.length + 0.5);
@@ -417,7 +419,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
             y: b.y + 0.13 * fs * env,
             size: (soft ? 0.13 : 0.1) * fs * env * (0.85 + 0.15 * f2),
             sprite: 'mote',
-            color: 'core',
+            color: fx.recoloured('fires') ? 'accent' : 'core',
             alpha: 1,
             glow: soft ? 1 : 0.1,
             rand: b.r,
@@ -432,7 +434,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
               y: b.y + (0.28 + 0.62 * cycle) * fs * env,
               size: 0.065 * fs * sparkEnv * env,
               sprite: 'mote',
-              color: cycle < 0.45 ? 'core' : 'primary',
+              color: cycle < 0.45 ? (fx.recoloured('fires') ? 'accent' : 'core') : 'primary',
               alpha: soft ? sparkEnv * env : 1,
               glow: soft ? 1 : 0.1,
               rand: b.r,

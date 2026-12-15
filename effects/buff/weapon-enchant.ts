@@ -19,7 +19,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pw = fx.p.intensity;
   const tip = fx.p.tipGlow;
   const crawl = calm ? 0 : Math.round(fx.p.crawl);
-  const shines = calm ? 0 : Math.round(fx.p.shines);
+  const shines = calm || fx.p.shines === 0 ? 0 : Math.max(1, Math.round(fx.p.shines));
   const k = Math.sqrt(fx.intensity);
   const pwScale = 0.78 + 0.22 * pw;
   // Soften chunk blow-up on small crawling motes so flat themes draw crisp embers rather than oversized polka dots.
@@ -45,7 +45,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const tipX = (L - cx) / hh;
   const widthUv = w / hh;
 
-  const shared = { baseX, tipX, width: widthUv, tip, power: pw, phase, solid };
+  const shared = { openTime: OPEN, baseX, tipX, width: widthUv, tip, power: pw, phase, solid };
 
   // Closing: the sheath and inner core drain smoothly from tip back into the base (0, 0), staying solid all the way
   // and finishing well before the end of the release so nothing lingers.
@@ -56,10 +56,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const shrinkOut = { size: keys([0, 1], [0.32, 0]) };
 
   // ---- Opening: power ignites from the base (0, 0) and surges out to the tip (L, 0).
-  // Phase arrives at `phase` with the exact slope of the standing loop at age = OPEN, so the hand-off is invisible.
-  const introPhase = (u: number): number => phase + crawl * (u - 1) * (OPEN / PERIOD);
-  const introReach = ramp(0.06, 1, ease.outCubic);
-
+  fx.shape(enchantAura, {
+    name: 'aura', pos, size: quadSize,
+    color: 'primary', color2: fx.recoloured('aura') ? 'accent' : 'core', color3: 'secondary', glow: 0.72,
+    p: { ...shared, reach: 1, crawl },
+    close: drainClose,
+  });
+  fx.shape(enchantCore, {
+    name: 'core', pos, size: quadSize,
+    color: fx.recoloured('core') ? 'accent' : 'core', color2: fx.recoloured('core') ? 'secondary' : 'primary',
+    color3: 'accent', glow: 0.95,
+    p: { ...shared, reach: 1, crawl },
+    close: drainClose,
+  });
   if (soft) {
     fx.shape(glow, {
       name: 'aura', loop: false, dur: OPEN, pos: [L * 0.48, 0], size: [L * 0.65 + 0.22, hh * 0.92],
@@ -67,18 +76,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       p: { power: 1.9 },
     });
   }
-  fx.shape(enchantAura, {
-    name: 'aura', loop: false, dur: OPEN, pos, size: quadSize,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.72,
-    p: { ...shared, reach: introReach, crawl: 0, phase: introPhase },
-    close: drainClose,
-  });
-  fx.shape(enchantCore, {
-    name: 'core', loop: false, dur: OPEN, pos, size: quadSize,
-    color: 'core', color2: 'primary', color3: 'accent', glow: 0.95,
-    p: { ...shared, reach: introReach, crawl: 0, phase: introPhase },
-    close: drainClose,
-  });
   if (soft) {
     fx.shape(glow, {
       name: 'core', loop: false, dur: 0.18, pos: [0, 0], size: Math.max(0.24, w * 1.5),
@@ -107,18 +104,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       close: { alpha: keys([0, 1], [0.7, 0]), size: keys([0, 1], [0.76, 0.2], [0.84, 0]) },
     });
   }
-  fx.shape(enchantAura, {
-    name: 'aura', at: OPEN, pos, size: quadSize,
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.72,
-    p: { ...shared, reach: 1, crawl },
-    close: drainClose,
-  });
-  fx.shape(enchantCore, {
-    name: 'core', at: OPEN, pos, size: quadSize,
-    color: 'core', color2: 'primary', color3: 'accent', glow: 0.95,
-    p: { ...shared, reach: 1, crawl },
-    close: drainClose,
-  });
   if (shines > 0) {
     fx.shape(enchantShine, {
       name: 'shine', at: OPEN, pos, size: quadSize,
@@ -226,9 +211,9 @@ export default defineEffect({
     width: { default: 0.15, min: 0.07, max: 0.36, about: 'Half-thickness of the clinging energy sheath around the weapon in units.' },
     intensity: { default: 1, min: 0.35, max: 2, about: 'Strength of the glow, sheath fullness and inner core brightness.' },
     shedRate: { default: 16, min: 0, max: 40, about: 'Sparks and shards shed off the weapon tip and edges per second; 0 keeps the glow tight.' },
-    flickers: { default: 16, min: 0, max: 44, about: 'Small elemental flickers crawling along the weapon from base to tip per second.' },
+    flickers: { default: 16, min: 0, max: 44, about: 'Small elemental flickers crawling along the weapon from base to tip per second, 0 for none.' },
     crawl: { default: 2, min: 0, max: 5, about: 'Energy waves crawling base-to-tip per 2 s period; 0 holds the aura still. Rounded to a whole number.' },
-    shines: { default: 2, min: 0, max: 4, about: 'Gleaming shine sweeps from base to tip per 2 s period; 2 is once a second, 0 turns them off. Rounded to a whole number.' },
+    shines: { default: 2, min: 0, max: 4, about: 'Gleaming shine sweeps from base to tip per 2 s period; 2 is once a second, 0 turns them off. Positive values round to at least one sweep.' },
     tipGlow: { default: 1, min: 0.3, max: 2.2, about: 'Extra size and brilliance of the energy focus at the weapon tip; 0.3 is an even coat, 2.2 a blazing spearpoint.' },
   },
   variants: {

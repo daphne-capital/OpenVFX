@@ -1,8 +1,7 @@
 import { bump, clamp01, defineEffect, ease, fade, fall, keys, lerp, ramp, TAU } from '../../core/index.ts';
 import type { Fx, Vec2 } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
-import { lifeToken } from '../../shapes/extra-life.ts';
-import { solidRing } from '../../shapes/solid.ts';
+import { lifePulse, lifeToken } from '../../shapes/extra-life.ts';
 
 type Params = 'floatHeight' | 'hold' | 'tokenSize' | 'ringSize' | 'ringWidth' | 'labelSize' | 'sparkles' | 'arc';
 
@@ -51,7 +50,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pix = fx.look.theme.pixel > 0;
 
   // When the game passes a target (the player), the token zips there; otherwise it returns home to the origin.
-  const home: Vec2 = fx.target ?? [0, 0];
+  const home = (): Vec2 => fx.target ?? [0, 0];
   const arc = calm ? 0 : fx.p.arc;
   const tokSize = fx.p.tokenSize;
   const ringR = fx.p.ringSize;
@@ -82,7 +81,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (!calm) {
     fx.ribbon({
       name: 'trail', at: holdEnd, dur: trailDur, segments: 24,
-      path: (s) => zipPoint(s, H, arc, home, false),
+      path: (s) => zipPoint(s, H, arc, home(), false),
       head: (u) => clamp01(u / Math.max(0.2, zipDur / trailDur) - 0.12),
       tail: (u) => clamp01((u - 0.2) / 0.76),
       width: (u) => tokSize * 0.44 * (u < 0.72 ? 1 : clamp01((1 - u) / 0.28)),
@@ -128,7 +127,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'token', dur: tokenDur,
-      pos: (u) => tokenPosAt(u * tokenDur, H, holdEnd, zipDur, arc, home, calm),
+      pos: (u) => tokenPosAt(u * tokenDur, H, holdEnd, zipDur, arc, home(), calm),
       size: (u) => tokenScale(u) * 1.8,
       color: 'good', color2: 'core', glow: 0.9,
       alpha: (u) => {
@@ -143,7 +142,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   fx.shape(lifeToken, {
     name: 'token', dur: tokenDur,
-    pos: (u) => tokenPosAt(u * tokenDur, H, holdEnd, zipDur, arc, home, calm),
+    pos: (u) => tokenPosAt(u * tokenDur, H, holdEnd, zipDur, arc, home(), calm),
     size: tokenScale,
     rot: (u) => {
       if (calm) return 0;
@@ -170,7 +169,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const rQuad = ringR * pr.scale * ROOM;
     const baseW = (0.155 * ringW) / ROOM;
     if (flat) {
-      fx.shape(solidRing, {
+      fx.shape(lifePulse, {
         name: 'rings', at: pr.at, dur: ringDur, pos: [0, H], size: rQuad,
         color: pr.c0, color2: pr.c1, glow: 0, alpha: 1,
         p: {
@@ -195,7 +194,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 4. Label beside the floating token ('1UP' by default, or the game's text).
   const labelAt = POP_DUR * 0.78;
   const labelDur = Math.max(0.32, holdEnd - labelAt + 0.12);
-  const labelX = tokSize * 1.18 + labelCap * 0.76;
+  // Short labels sit at the right. Centre a longer award above or below the
+  // heart so neither the first letter nor the tip of the token is covered.
+  let em = 0;
+  for (const ch of labelText) em += /[MW@%]|[^ -~]/.test(ch) ? 1.2 : /[0-9Iil .!]/.test(ch) ? 0.65 : 0.84;
+  const stroke = 2 * fx.look.theme.font.outline;
+  const span = (em + stroke) / (1.7 + stroke);
+  const wide = tokSize * 0.87 + labelCap * (span * 1.15 + 0.2) > 1.93;
+  const cap = wide ? Math.min(labelCap, 2.74 / (1.15 * span)) : labelCap;
+  const labelX = wide ? 0 : tokSize * 0.87 + cap * (span * 0.58 + 0.15);
+  const gap = tokSize * 0.91 + cap * 0.75 + 0.12;
+  const labelY = wide ? H + (H > 1.28 ? -gap : gap) : H + 0.04;
   const labelPop = flat
     ? keys([0, 0.62], [0.14, 1.14], [0.26, 1.0], [0.85, 1.0], [0.94, 0.56], [0.95, 0])
     : keys([0, 0.25], [0.15, 1.15], [0.28, 1.0], [0.85, 1.0], [1, 0.86]);
@@ -204,9 +213,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: (u) => {
       const bob = calm ? 0 : Math.sin(u * TAU * 1.5) * 0.05;
       const liftOut = u > 0.82 ? ease.in((u - 0.82) / 0.18) * 0.22 : 0;
-      return [labelX, H + 0.04 + bob + liftOut];
+      return [labelX, labelY + bob + (wide && labelY < H ? -liftOut : liftOut)];
     },
-    size: (u) => labelCap * labelPop(u),
+    size: (u) => cap * labelPop(u),
     color: 'good',
     alpha: flat ? 1 : fade(0.1, 0.22),
   });
@@ -232,10 +241,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const wakeSamples = calm ? [0.45] : [0.22, 0.54, 0.82];
     const perStep = Math.max(1, Math.round((sparkN * 0.45) / wakeSamples.length));
     for (const s of wakeSamples) {
-      const pt = zipPoint(s, H, arc, home, calm);
       fx.sprites({
         name: 'sparkles', at: holdEnd + zipDur * s, sprite: 'spark', count: perStep, emit: 0.03,
-        life: [0.14, 0.22], from: { shape: 'disc', r: tokSize * 0.25, at: pt },
+        life: [0.14, 0.22], from: { shape: 'disc', r: tokSize * 0.25, get at() { return zipPoint(s, H, arc, home(), calm); } },
         speed: [0.7, 1.9], gravity: 3.4, drag: 3.2,
         size: [0.055, 0.09], aspect: [1.8, 3.0],
         sizeOver: pix ? keys([0, 0.6], [0.22, 1], [0.72, 0.65], [1, 0]) : fall(0.25),
@@ -249,7 +257,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const arrDur = Math.min(0.24, Math.max(0.14, DURATION - 0.12 - zipEnd));
   const arrQuad = (0.74 + tokSize * 0.45) * k * ROOM;
   if (flat) {
-    fx.shape(solidRing, {
+    fx.shape(lifePulse, {
       name: 'arrival', at: zipEnd - 0.02, dur: arrDur, pos: home, size: arrQuad,
       color: 'accent', color2: 'good', glow: 0, alpha: 1,
       p: {
@@ -271,7 +279,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
   fx.sprites({
     name: 'arrival', at: zipEnd - 0.01, sprite: 'flare', count: Math.max(4, Math.round(7 * k)), emit: 0.02,
-    life: [0.13, Math.max(0.15, arrDur - 0.04)], from: { shape: 'ring', r: 0.14, at: home },
+    life: [0.13, Math.max(0.15, arrDur - 0.04)], from: { shape: 'ring', r: 0.14, get at() { return home(); } },
     speed: [1.5, 3.1], gravity: 2.2, drag: 4.5,
     size: [0.1, 0.17], sizeOver: pix ? keys([0, 0.65], [0.25, 1], [0.72, 0.65], [1, 0]) : bump(0.22),
     alphaOver: pix ? undefined : fade(0.05, 0.4),
@@ -284,13 +292,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
     intensity: keys([0, 0.5], [0.2, 1.1], [0.85, 0.9], [1, 0]), radius: ringR * 2.6,
   });
   fx.light({
-    name: 'light', at: zipEnd - 0.02, dur: arrDur, pos: home, color: 'accent',
+    name: 'light', at: zipEnd - 0.02, dur: arrDur, get pos() { return home(); }, color: 'accent',
     intensity: ramp(1.4, 0, ease.out), radius: ringR * 2.2,
   });
 
   // ---- 9. Bright rising jingle + celebratory camera feel.
-  fx.feel({ at: 0, shake: 0.07, zoom: 0.03 });
-  fx.feel({ at: zipEnd, shake: 0.1, zoom: 0.04, hitstop: 24 });
+  if (!calm) {
+    fx.feel({ at: 0, shake: 0.07, zoom: 0.03 });
+    fx.feel({ at: zipEnd, shake: 0.1, zoom: 0.04, hitstop: 24 });
+  }
   fx.sound('pop', { at: 0, pitch: 1.05, volume: 0.65 });
   fx.sound('coin', { at: 0.08, pitch: 1.0, volume: 0.75 });
   fx.sound('coin', { at: 0.22, pitch: 1.26, volume: 0.82 });
@@ -321,7 +331,7 @@ export default defineEffect({
     tokenSize: { default: 0.52, min: 0.3, max: 0.78, about: 'Half-size of the floating heart-outline token in units.' },
     ringSize: { default: 1.15, min: 0.6, max: 1.75, about: 'Maximum radius of the two rings pulsing out from the floating token, in units.' },
     ringWidth: { default: 1, min: 0.45, max: 1.8, about: 'Width of the pulsing rings, as a share of the usual band thickness.' },
-    labelSize: { default: 0.5, min: 0.28, max: 0.72, about: 'Cap height of the label sitting beside the floating token, in units.' },
+    labelSize: { default: 0.5, min: 0.28, max: 0.72, about: 'Label height in units. Long awards move above or below the token and shrink to fit.' },
     sparkles: { default: 18, min: 0, max: 36, about: 'Celebratory sparkles popping out on launch, hold and zip; 0 for none.' },
     arc: { default: 0.55, min: -1.1, max: 1.1, about: 'Sideways sweep in units as the token zips home; negative curves the other way, 0 flies straight in.' },
   },

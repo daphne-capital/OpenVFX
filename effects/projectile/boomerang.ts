@@ -33,7 +33,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const spinTurns = calm ? Math.max(1.5, fx.p.spin * 0.3) : Math.round(fx.p.spin);
   const startAngle = fx.rand.angle();
 
-  // Fly past the game's target if given, otherwise along +x by `reach`.
+  // Use the target as the direction and forward reach of the loop.
   fx.motion((age) => {
     const t = fx.target;
     let dist = reach;
@@ -158,7 +158,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       p: { radius: ramp(0.15, 0.92, ease.outCubic), width: ramp(0.22, 0.03, ease.out) },
     });
   }
-  const catchCount = Math.round(fx.p.catchBurst * n);
+  const catchCount = fx.p.catchBurst * n;
   if (catchCount > 0) {
     fx.sprites({
       name: 'catch', sprite: 'flare', at: catchAt, count: catchCount, emit: 0.02,
@@ -195,7 +195,7 @@ export default defineEffect({
   id: 'projectile.boomerang',
   title: 'Boomerang',
   category: 'projectile',
-  use: 'A thrown boomerang swings out along +x on a wide oval path past the target and returns to the thrower with a catch glint. Play it at the thrower, optionally passing a target.',
+  use: 'A spinning boomerang loops out and returns to the thrower with a catch glint. Place it at the thrower. A target sets the direction and forward reach of the oval, whose turn is offset sideways.',
   find: {
     en: ['boomerang', 'returning projectile', 'curved throw', 'oval blade', 'chakram', 'glaive', 'throw and return', 'wind blade'],
     zh: ['回旋镖', '飞去来器', '折返弹道', '弧线投掷', '回力标'],
@@ -209,7 +209,7 @@ export default defineEffect({
   elemental: true,
   source: 'projectiles/boomerang-return',
   params: {
-    reach: { default: 4.2, min: 2.0, max: 7.5, about: 'How far forward along +x the boomerang flies before turning back, in units.' },
+    reach: { default: 4.2, min: 2.0, max: 7.5, about: 'Forward reach along +x in units when the game supplies no target.' },
     loopWidth: { default: 2.15, min: 0.8, max: 3.2, about: 'Sideways width of the oval curve the boomerang sweeps through, in units.' },
     time: { default: 1.05, min: 0.6, max: 1.16, about: 'Seconds the boomerang takes to fly out and return to the origin.' },
     size: { default: 0.64, min: 0.36, max: 0.95, about: 'Half-size of the spinning boomerang blade in units.' },
@@ -240,7 +240,7 @@ export default defineEffect({
       about: 'A silent spectral crescent: deep violet blade with a long dark trail and no bright catch flash.',
       colors: ['#9b4dff', '#35126b', '#4de8ff'],
       params: { reach: 5.0, loopWidth: 2.3, trail: 0.82, catchBurst: 0 },
-      parts: { catch: { off: true } },
+      parts: { catch: { off: true } }, volume: 0,
     },
     quick: {
       about: 'A short, snappy close-range flick: compact loop, brisk return and light sparks.',

@@ -66,6 +66,9 @@ vec4 shape(vec2 uv) {
     // ---- Mode 0: pale frost sheen filling in behind the advancing veins, melting from edges inward.
     // Lags behind the leading crystalline vein tips so the jagged branching tips poke out past the sheen.
     float lag = mix(mix(0.15, 0.19, S), 0.08, p_melt);
+    // Flat ice gets wider and picks up more light as the sheen grows stronger.
+    float polish = clamp((p_weight - 0.2) / 1.6, 0.0, 1.0);
+    lag = lag * mix(1.0, mix(1.58, 0.42, polish), S);
     float sheenR = max(0.0, liveR - lag * smoothstep(0.0, 0.32, liveR));
     if (sheenR <= max(0.012, 0.7 * px)) return vec4(0.0);
     float dSheen = r - sheenR;
@@ -76,10 +79,10 @@ vec4 shape(vec2 uv) {
     float rim = smoothstep(-0.22, 0.0, dSheen);
     float grain = 0.55 * nFine + 0.45 * vnoise(uv * 18.0 - nOff);
     vec3 col = mix(c2, c0, clamp(0.4 + 0.38 * grain + 0.32 * rim, 0.0, 1.0));
-    col = mix(col, c1, clamp(0.18 * grain + 0.42 * rim * rim + 0.14 * S, 0.0, 1.0));
+    col = mix(col, c1, clamp(0.18 * grain + 0.42 * rim * rim + 0.28 * polish * S, 0.0, 1.0));
 
     float softA = clamp((0.18 + 0.22 * rim + 0.14 * grain) * p_weight, 0.0, 0.76);
-    float a = mix(max(cov * softA, edgeGlow * min(1.0, p_weight)), cov * step(0.12, p_weight), S);
+    float a = mix(max(cov * softA, edgeGlow * min(1.0, p_weight)), cov, S);
     return vec4(inked(col, dSheen), clamp(a, 0.0, 1.0));
   }
 
@@ -124,7 +127,7 @@ vec4 shape(vec2 uv) {
   float hubCov = max(fillw(r - hubR, 0.35), (1.0 - S) * EDGE * 0.55 * halo(max(r - hubR, 0.0), 0.08)) * step(0.004, hubR);
 
   // Crackling bright rim spark right along the advancing tip while spreading.
-  float frontBand = smoothstep(0.09, 0.0, abs(r - liveR + 0.02)) * p_crackle;
+  float frontBand = (1.0 - smoothstep(0.0, 0.09, abs(r - liveR + 0.02))) * p_crackle;
   float lineSolid = max(max(mainLine, twigLine), max(subLine, hubCov));
   float lineGlow = max(mainHalo, twigHalo);
   float cov = clamp(max(lineSolid, lineGlow) * inFront, 0.0, 1.0);
@@ -132,7 +135,9 @@ vec4 shape(vec2 uv) {
 
   // Colour: c0 icy veins lighting up to blazing c1 core along main stems, hub and advancing crackle tips.
   float hot = clamp(0.4 * mainLine + 0.35 * twigLine + 0.35 * hubCov + 0.65 * frontBand * lineSolid + 0.2 * nFine, 0.0, 1.0);
-  vec3 col = mix(c0, c1, clamp(0.55 + 0.45 * hot, 0.0, 1.0));
+  // Cool branch shadows separate the fine needles from the bright radial stems.
+  vec3 branch = mix(c0, c2, max(subLine, twigLine) * (0.84 - 0.49 * mainLine));
+  vec3 col = mix(branch, c1, clamp(0.15 + 0.85 * hot, 0.0, 1.0));
   return vec4(col, cov);
 }`,
 });

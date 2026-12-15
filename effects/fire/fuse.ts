@@ -30,7 +30,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const endPt: Vec2 = fx.target ?? [len * 0.5, 0];
   const startPt: Vec2 = fx.target ? [0, 0] : [-len * 0.5, 0];
   const dist = Math.max(0.2, Math.hypot(endPt[0] - startPt[0], endPt[1] - startPt[1]));
-  const burnDur = Math.min(DURATION - POP_ROOM, Math.max(0.28, dist / fx.p.speed));
+  // On long cords compress the whole speed range together to leave time for the pop.
+  const longestRun = (DURATION - POP_ROOM) * 2.4;
+  const burnDur = Math.max(0.28, Math.min(longestRun, dist) / fx.p.speed);
   const burntDur = burnDur + 0.22;
 
   // Parametric fuse path: always >= 0 in y when endpoints sit on y >= 0, with an organic upward bow.
@@ -84,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     head: (u) => Math.min(1, u / endU),
     width: keys([0, cordW * 0.78], [endU, cordW * 0.76], [0.92, 0], [1, 0]),
     taper: cordTaper,
-    color: ['dark', 'dark', 'dark', 'secondary'],
+    color: fx.recoloured('burnt') ? ['secondary', 'secondary', 'primary'] : ['dark', 'dark', 'dark', 'secondary'],
     alpha: flat ? 1 : fall(endU, ease.out),
     glow: 0,
     segments: segs,
@@ -109,7 +111,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.09, 0.17],
       sizeOver: pix ? keys([0, 0.45], [0.22, 1], [0.74, 0.72], [1, 0]) : keys([0, 0.35], [0.24, 1], [0.76, 0.76], [1, 0]),
       alphaOver: pix ? undefined : fade(0.1, 0.38),
-      color: ['dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['secondary', 'primary'] : 'dark',
       alpha: flat ? 1 : 0.72,
       glow: 0,
       world: true,
@@ -318,7 +320,7 @@ export default defineEffect({
   extentMax: 4.5,
   elemental: true,
   params: {
-    speed: { default: 2.75, min: 2.4, max: 5.5, about: 'Pace the spark travels along the fuse, in units per second.' },
+    speed: { default: 2.75, min: 2.4, max: 5.5, about: 'Travel speed in units per second. Runs beyond 3.65 units speed up proportionally to fit the two-second effect.' },
     sparkRate: { default: 64, min: 0, max: 120, about: 'Tiny sparks thrown off in every direction per second; 0 for none.' },
     length: { default: 3.6, min: 1.8, max: 5.2, about: 'Length of the fuse along +x in units when no target is given.' },
     curve: { default: 0.45, min: 0, max: 1.1, about: 'Upward arch of the fuse cord in units: 0 is a straight line, 1.1 a high looping cord.' },

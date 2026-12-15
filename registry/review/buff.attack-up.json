@@ -1,17 +1,24 @@
 {
   "id": "buff.attack-up",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Saffron",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The spiked crown holds through the rising pulses and shrinks cleanly on release, though the smallest spikes merge in the 96 px pixel row. Each part switched off and recoloured independently, the three-colour palette separated ring, spikes and chevrons, and all eight parameter ranges, both blends and stacked variants held together at their declared reach.",
   "source": {
-    "effects/buff/attack-up.ts": "187daf4299b1bc03b938059764eb0a88692604fcb672550b1641f305e2e8ad63",
-    "shapes/attack-up.ts": "93c9b68907de89e913663724e494526d76d847216a1c4c09006d4eff9c4ff85a",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/buff/attack-up.ts": "c3ec5b2602700aaf32e174b9889fce4e8880ee3a156f892c513e7fe6cf0d4411",
+    "shapes/attack-up.ts": "239b164cbc05b12af339983ed64591a6afc9b4a35120dfd27cf79f5dcff0319f",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "57d63c6d19fe3fb33d9c647badd009cd44fbb187014c831397a5f9b53de6d68d",
-  "at": "2026-12-14T06:49:27.610Z",
+  "sheet": "088bcc08bc1ffacfdbebf16bff3fb8146f01e1480051508e776c6e3d4d9464a9",
+  "at": "2026-12-15T13:02:11.799Z",
   "history": []
 }

@@ -30,22 +30,30 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Use core as highlight only when it is brighter than good; on light neon backgrounds core turns deep ink blue.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
   const sparkPaint: readonly Role[] = [hot, 'good', 'good'];
+  const floor: Role = fx.recoloured('ring') ? 'secondary' : 'good';
+  const stack: readonly Role[] = fx.recoloured('chevrons') ? ['good', 'accent', 'secondary'] : ['good'];
 
   // ---- 1. Floor pulse ring at the character's feet.
   const ringQuad = ringR * ROOM;
   const rStart = calm ? 0.48 / ROOM : 0.32 / ROOM;
   const rEnd = (calm ? 0.8 : 0.9) / ROOM;
   if (flat) {
+    // A small ring still needs a full art-pixel stroke through the pulse.
+    const stroke = pix
+      ? Math.max(0.32 * ringR, 0.26) / ringQuad
+      : Math.max(0.13 * chunk * ringR, 0.15) / ringQuad;
     fx.shape(solidRing, {
-      name: 'ring', space: 'ground', dur: 0.36, size: ringQuad, color: 'good', color2: hot, glow: 0,
+      name: 'ring', space: 'ground', dur: 0.36, size: ringQuad, color: floor, color2: hot, glow: 0,
       p: {
         radius: ramp(rStart, rEnd, ease.outCubic),
-        width: keys([0, 0.13 * chunk / ROOM], [0.22, 0.11 * chunk / ROOM], [0.82, 0.025 / ROOM], [0.9, 0]),
+        width: pix
+          ? keys([0, stroke], [0.52, 0.9 * stroke], [0.9, 0])
+          : keys([0, stroke], [0.32, 0.9 * stroke], [0.82, 0.025 / ROOM], [0.9, 0]),
       },
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', space: 'ground', dur: 0.38, size: ringQuad, color: 'good', color2: hot, glow: 0.85,
+      name: 'ring', space: 'ground', dur: 0.38, size: ringQuad, color: floor, color2: hot, glow: 0.85,
       alpha: keys([0, 0.7], [0.12, 1], [0.58, 0.75], [1, 0]),
       p: {
         radius: ramp(rStart, rEnd, ease.outCubic),
@@ -60,7 +68,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const glowScale = fx.look.backdrop === 'light' ? 0.55 : 1;
     // Floor pool belongs to the ring part, so switching `ring` off leaves no stray puddle on the ground.
     fx.shape(glow, {
-      name: 'ring', space: 'ground', dur: 0.34, size: ringR * 0.9, color: 'good', color2: hot, glow: 0.9,
+      name: 'ring', space: 'ground', dur: 0.34, size: ringR * 0.9, color: floor, color2: hot, glow: 0.9,
       alpha: keys([0, 0.12 * glowScale], [0.18, 0.42 * glowScale], [1, 0]), p: { power: 2.1 },
     });
     const liftTravel = calm ? rise * 0.2 : rise * 0.65;
@@ -76,7 +84,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 3. Stacked upward chevrons, lowest first, popping in with an overshoot and gliding upward.
   const step = count > 1 ? Math.min(fx.p.stagger, 0.42 / (count - 1)) : 0;
-  const baseSize = 0.54 * chevScale * (1 + 0.12 * (chunk - 1));
+  const baseSize = (pix ? 0.7 : 0.54) * chevScale * (1 + 0.12 * (chunk - 1));
   const chevTravel = calm ? rise * 0.22 : rise;
 
   for (let i = 0; i < count; i += 1) {
@@ -100,7 +108,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'chevrons', at: startAt, dur,
       pos: (u) => [0, y0 + chevTravel * ease.out(u)],
       size: (u) => baseSize * scaleCurve(u),
-      color: 'good', color2: hot, glow: soft ? 0.85 : 0.12,
+      color: stack[i % stack.length] ?? 'good', color2: hot, glow: soft ? 0.85 : 0.12,
       alpha: flat ? 1 : keys([0, 0.35], [0.14, 1], [0.56, 1], [1, 0]),
       p: {
         width: 0.72,
@@ -122,23 +130,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const sparkScale = 1 / Math.sqrt(chunk);
 
   if (sparkleCount > 0) {
-    fx.sprites({
-      name: 'sparkles', at: 0.03, sprite: 'flare',
-      count: Math.round(sparkleCount * 0.65 * k), emit: 0.24, life: [0.32, 0.48],
-      from: { shape: 'box', w: flankW * 2, h: Math.min(stackH, 1.3), at: [0, sparkMidY] },
-      dir: UP, spread: 0.32, speed: [spdMin, spdMax], gravity: grav, drag: 0.3,
-      size: [0.13 * sparkScale, 0.22 * sparkScale],
-      sizeOver: pix ? keys([0, 0.35], [0.22, 1], [0.7, 0.85], [1, 0]) : bump(0.28),
-      rot: pix ? 0 : [0, 1.5], spin: calm || pix ? 0 : [-2.8, 2.8],
-      alphaOver: pix ? fade(0.04, 0) : fade(0.08, 0.32), color: sparkPaint, glow: 0.95,
-      each(p) {
-        // Keep sparkles cleanly flanking the left and right of the chevron stack, leaving negative space round the centre.
-        const minX = 0.48 * chevScale * Math.sqrt(chunk);
-        if (Math.abs(p.x) < minX) {
-          p.x = (p.r[0] < 0.5 ? -1 : 1) * (minX + Math.abs(p.x) * 0.55);
-        }
-      },
-    });
+    // Emit from either side of the stack, leaving the path clear at birth.
+    // A breeze is then free to carry sparkles across the middle.
+    const inner = 0.48 * chevScale * Math.sqrt(chunk);
+    const flares = Math.max(1, Math.round(sparkleCount * 0.65 * k));
+    for (const side of [-1, 1]) {
+      fx.sprites({
+        name: 'sparkles', at: 0.03, sprite: 'flare',
+        count: side < 0 ? Math.floor(flares / 2) : Math.ceil(flares / 2), emit: 0.24, life: [0.32, 0.48],
+        from: { shape: 'box', w: flankW - inner, h: Math.min(stackH, 1.3), at: [side * (inner + flankW) * 0.5, sparkMidY] },
+        dir: UP, spread: 0.32, speed: [spdMin, spdMax], gravity: grav, drag: 0.3,
+        size: [0.13 * sparkScale, 0.22 * sparkScale],
+        sizeOver: pix ? keys([0, 0.35], [0.22, 1], [0.7, 0.85], [1, 0]) : bump(0.28),
+        rot: pix ? 0 : [0, 1.5], spin: calm || pix ? 0 : [-2.8, 2.8],
+        alphaOver: pix ? fade(0.04, 0) : fade(0.08, 0.32), color: sparkPaint, glow: 0.95,
+      });
+    }
 
     // ---- 5. Small motes lifting off the floor ring around the base.
     fx.sprites({
@@ -187,7 +194,7 @@ export default defineEffect({
     stagger: { default: 0.08, min: 0.01, max: 0.11, about: 'Delay in seconds between successive chevrons appearing, lowest first.' },
     thickness: { default: 1, min: 0.55, max: 1.65, about: 'Bar thickness of each chevron arrow, as a share of the default weight.' },
     ringSize: { default: 1, min: 0.5, max: 1.8, about: 'Radius of the pulsing floor ring at the feet, in units.' },
-    sparkles: { default: 10, min: 0, max: 26, about: 'How many sparkles and rising motes lift beside the chevrons.' },
+    sparkles: { default: 10, min: 0, max: 26, about: 'How many sparkles and rising motes lift beside the chevrons, 0 for none.' },
   },
   variants: {
     attack: {

@@ -66,6 +66,10 @@ export const skeletalClaws = defineShape({
   params: {
     /** Number of hand-like claw clusters, 1..5. */
     count: 3,
+    /** Horizontal room around the hands, matched by the quad. */
+    pad: 1,
+    /** Fraction of the full palm spread that fits inside the pool. */
+    anchor: 1,
     /** Vertical reach progress, 0..1 (0 hidden in ground, 1 fully raised). */
     reach: 1,
     /** Claw flex/grasping motion phase, 0..1. */
@@ -80,13 +84,16 @@ float sdTaper(vec2 p, vec2 a, vec2 b, float r0, float r1) {
 }
 
 vec4 shape(vec2 uv) {
+  uv.x *= p_pad;
   float reach = clamp(p_reach, 0.0, 1.0);
   if (reach <= 0.02) return vec4(0.0);
   float n = clamp(floor(p_count + 0.5), 1.0, 5.0);
   float minD = 9.0;
   float bestH = 0.0;
   float baseY = -0.76;
-  float flatBoost = EDGE > 0.2 ? 1.0 : (PIXEL > 0.0 ? 1.05 : 1.38);
+  float hard = 1.0 - smoothstep(0.15, 0.4, EDGE);
+  float flatBoost = 1.16 + 0.52 * hard;
+  float fan = mix(1.0, 1.23, hard) * (n > 3.0 ? 0.8 : 1.0);
 
   // Fixed 5-slot loop (zero break/continue) masked cleanly by step(fi, n - 0.5).
   for (int i = 0; i < 5; i++) {
@@ -94,49 +101,57 @@ vec4 shape(vec2 uv) {
     float on = step(fi, n - 0.5);
     float frac = n > 1.0 ? (fi / max(1.0, n - 1.0)) * 2.0 - 1.0 : 0.0;
     float seed = hash21(vec2(fi + 2.1, floor(PLAY * 83.0) + 4.3));
-    float bx = frac * 0.46 + (seed - 0.5) * 0.12;
+    float bx = frac * (n > 3.0 ? 0.68 : 0.47) + (seed - 0.5) * (n > 3.0 ? 0.05 : 0.1);
+    // Fit each fan to the space between adjacent palms, keeping its wrist planted.
+    float squeeze = 1.0 + 0.24 * max(0.0, n - 3.0);
+    float root = bx * p_anchor;
+    float centre = mix(root, bx, smoothstep(0.0, 0.85, reach));
+    vec2 fingerUv = vec2(bx + (uv.x - centre) * squeeze, uv.y);
     // Asymmetric heights so outer hands crouch lower and centre hand reaches higher, well inside quad borders.
     float hFactor = (0.56 + 0.36 * (1.0 - abs(frac) * 0.65) + (seed - 0.5) * 0.14);
-    float tall = hFactor * reach;
+    // Stagger the inner pair lower when five palms would otherwise touch edge to edge.
+    float stagger = n > 4.0 && abs(abs(frac) - 0.5) < 0.1 ? 0.25 : 0.0;
+    float tall = (hFactor - stagger) * reach;
     float curl = sin(p_flex * 6.2831853 + fi * 1.65 + seed * 3.14) * 0.5 + 0.5;
     // Fan hands organically outward, curving slightly inward as they grasp.
-    float tilt = frac * 0.24 + (seed - 0.5) * 0.12;
+    float tilt = frac * (n > 3.0 ? 0.19 : 0.24) + (seed - 0.5) * 0.12;
     float sway = (curl - 0.5) * 0.08;
     float handDir = frac < -0.05 ? 1.0 : (frac > 0.05 ? -1.0 : (seed < 0.5 ? 1.0 : -1.0));
 
     // Gnarled forearm rising into a small bony palm.
-    vec2 p0 = vec2(bx, baseY);
-    vec2 p1 = vec2(bx + tilt * 0.45 + sway * 0.4, baseY + tall * 0.48);
+    // Anchor the base even on a very narrow pool. The hand fans out above it as the forearm rises.
+    vec2 p0 = vec2(bx + (root - centre) * squeeze, baseY);
+    vec2 p1 = vec2(mix(p0.x, bx, 0.48) + tilt * 0.45 + sway * 0.4, baseY + tall * 0.48);
     vec2 palm = vec2(bx + tilt * 0.85 + sway, baseY + tall * 0.82);
     float w0 = max(0.05 * flatBoost, PIXEL * 0.7);
     float w1 = max(0.036 * flatBoost, PIXEL * 0.58);
     float palmR = max(0.056 * flatBoost, PIXEL * 0.72);
-    float dHand = min(sdTaper(uv, p0, p1, w0, w1), sdTaper(uv, p1, palm, w1, palmR));
+    float dHand = min(sdTaper(fingerUv, p0, p1, w0, w1), sdTaper(fingerUv, p1, palm, w1, palmR));
 
-    // Four uneven gnarled bony fingers + thumb clawing inward like a real skeletal hand.
-    float fLen = tall * 0.48;
-    float tipR = max(0.009 * flatBoost, PIXEL * 0.36);
-    float knkR = max(0.022 * flatBoost, PIXEL * 0.44);
+    // A lower thumb and three hooked talons fan out from the palm.
+    float fLen = tall * 0.54;
+    float tipR = max(0.013 + 0.026 * hard, PIXEL * 0.54);
+    float knkR = max(0.026 + 0.034 * hard, PIXEL * 0.62);
 
     // Thumb / outer talon (lower, sharper angle)
-    vec2 k0 = palm + vec2(-handDir * (0.14 + 0.04 * (1.0 - curl)), fLen * 0.24);
-    vec2 t0 = k0 + vec2(handDir * (0.06 + 0.08 * curl), fLen * (0.32 - 0.08 * curl));
-    dHand = min(dHand, min(sdTaper(uv, palm, k0, knkR * 1.15, knkR * 0.8), sdTaper(uv, k0, t0, knkR * 0.8, tipR)));
+    vec2 k0 = palm + vec2(-handDir * fan * (0.2 + 0.025 * (1.0 - curl)), fLen * 0.24);
+    vec2 t0 = k0 + vec2(handDir * (0.04 + 0.05 * curl), fLen * (0.32 - 0.08 * curl));
+    dHand = min(dHand, min(sdTaper(fingerUv, palm, k0, knkR * 1.15, knkR * 0.8), sdTaper(fingerUv, k0, t0, knkR * 0.8, tipR)));
 
     // Index talon (curved sharply inward)
-    vec2 k1 = palm + vec2(-handDir * (0.07 + 0.04 * (1.0 - curl)), fLen * 0.62);
-    vec2 t1 = k1 + vec2(handDir * (0.1 + 0.11 * curl), fLen * (0.42 - 0.14 * curl));
-    dHand = min(dHand, min(sdTaper(uv, palm, k1, knkR * 1.1, knkR * 0.82), sdTaper(uv, k1, t1, knkR * 0.82, tipR)));
+    vec2 k1 = palm + vec2(-handDir * fan * (0.1 + 0.03 * (1.0 - curl)), fLen * 0.62);
+    vec2 t1 = k1 + vec2(handDir * (0.045 + 0.085 * curl), fLen * (0.42 - 0.14 * curl));
+    dHand = min(dHand, min(sdTaper(fingerUv, palm, k1, knkR * 1.1, knkR * 0.82), sdTaper(fingerUv, k1, t1, knkR * 0.82, tipR)));
 
     // Tall middle talon (longest reaching bony spike)
-    vec2 k2 = palm + vec2(handDir * 0.03, fLen * 0.78);
-    vec2 t2 = k2 + vec2(handDir * (0.12 + 0.12 * curl), fLen * (0.48 - 0.16 * curl));
-    dHand = min(dHand, min(sdTaper(uv, palm, k2, knkR * 1.15, knkR * 0.84), sdTaper(uv, k2, t2, knkR * 0.84, tipR)));
+    vec2 k2 = palm + vec2(handDir * fan * 0.045, fLen * 0.78);
+    vec2 t2 = k2 + vec2(handDir * (0.1 + 0.09 * curl), fLen * (0.48 - 0.16 * curl));
+    dHand = min(dHand, min(sdTaper(fingerUv, palm, k2, knkR * 1.15, knkR * 0.84), sdTaper(fingerUv, k2, t2, knkR * 0.84, tipR)));
 
     // Outer pinky talon (shorter, splaying out then hooking in)
-    vec2 k3 = palm + vec2(handDir * (0.15 + 0.04 * (1.0 - curl)), fLen * 0.5);
-    vec2 t3 = k3 + vec2(-handDir * (0.04 - 0.08 * curl), fLen * (0.36 - 0.12 * curl));
-    dHand = min(dHand, min(sdTaper(uv, palm, k3, knkR, knkR * 0.75), sdTaper(uv, k3, t3, knkR * 0.75, tipR)));
+    vec2 k3 = palm + vec2(handDir * fan * (0.19 + 0.045 * (1.0 - curl)), fLen * 0.5);
+    vec2 t3 = k3 + vec2(-handDir * (0.005 - 0.058 * curl), fLen * (0.36 - 0.12 * curl));
+    dHand = min(dHand, min(sdTaper(fingerUv, palm, k3, knkR, knkR * 0.75), sdTaper(fingerUv, k3, t3, knkR * 0.75, tipR)));
 
     float masked = mix(9.0, dHand, on);
     float hNorm = clamp((uv.y - baseY) / max(0.2, tall * 1.38), 0.0, 1.0);
@@ -159,8 +174,8 @@ vec4 shape(vec2 uv) {
   }
 
   float body = fillw(minD, 0.22) * step(-0.76, uv.y);
-  vec3 col = mix(c1, c0, smoothstep(0.28, 0.78, bestH));
+  vec3 col = mix(c1, c0, smoothstep(0.36, 0.84, bestH));
   // Thin bony fingers are narrower than a full-quad ink band, so scale the ink distance proportionally to keep pale bone visible inside the ink.
-  return vec4(inked(col, minD * 1.75), body);
+  return vec4(inked(col, minD * 1.28), body);
 }`,
 });

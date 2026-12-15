@@ -1,4 +1,4 @@
-import { bump, defineEffect, ease, fade, fall, keys, lerp, ramp, TAU } from '../../core/index.ts';
+import { bump, defineEffect, ease, fall, keys, lerp, ramp, TAU } from '../../core/index.ts';
 import type { Fx, Particle, Role, Vec2 } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { grenadeBody } from '../../shapes/grenade.ts';
@@ -56,12 +56,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const endPos = (): Vec2 => (fx.target ? fx.target : [reach * 0.5, 0]);
 
   // First landing happens slightly short of the final rest spot when there is a bounce, then hops to the target.
-  const hasBounce = bounce > 0.02;
+  const hasBounce = bounce > 0;
   const bounceDur = hasBounce ? Math.min(0.3, 0.23 * Math.sqrt(bounce / 0.32)) : 0;
   const restDur = 0.34;
   const bounceEnd = flight + bounceDur;
   const detonateAt = bounceEnd + restDur;
-  const bounceShare = hasBounce ? Math.min(0.22, 0.11 + 0.16 * bounce) : 0;
+  const bounceShare = hasBounce ? Math.min(0.22, 0.28 * Math.sqrt(bounce)) : 0;
 
   const landPos = (): Vec2 => {
     const a = startPos();
@@ -103,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const fuseTipAt = (t: number): Vec2 => {
     const [gx, gy] = posAt(t);
     const r = rotAt(t);
-    const quadR = bodyR / 0.56;
+    const quadR = (bodyR / 0.56) * k;
     const lx = quadR * 0.22;
     const ly = quadR * 0.78;
     const c = Math.cos(r);
@@ -121,40 +121,31 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
 
   // ---- Faint dotted preview arc along the lob parabola (fades cleanly as the grenade passes along it).
-  if (previewAmt >= 0.05) {
+  if (previewAmt > 0) {
     const dotCount = Math.max(9, Math.round(12 + reach * 1.5));
-    const dotSize = (0.08 + 0.032 * previewAmt) / Math.sqrt(chunk);
-    const dotAlpha = Math.min(0.9, 0.62 * previewAmt + (flat ? 0.2 : 0));
-    fx.sprites({
-      name: 'arcPreview',
-      sprite: 'mote',
-      count: dotCount,
-      life: flight + bounceDur * 0.45,
-      speed: 0,
-      size: dotSize,
-      color: ['accent', 'primary'],
-      alpha: dotAlpha,
-      alphaOver: fade(0.06, 0.24),
-      sizeOver: keys([0, 0.5], [0.08, 1], [0.85, 0.85], [1, 0]),
-      glow: 0.75,
-      each(p) {
-        const s = (p.i + 0.5) / Math.max(1, p.n);
-        const [x, y] = posAt(s * flight);
-        p.x = x;
-        p.y = y;
-        // Dots clear right after the grenade passes them so the guide never lingers behind the throw.
-        const passed = p.age - s * flight;
-        if (passed > 0.05) {
-          const kFade = Math.max(0, 1 - (passed - 0.05) / 0.14);
-          p.alpha *= kFade;
-          p.size *= kFade;
-        }
-      },
-    });
+    const dotSize = (soft ? 0.15 : 0.11 * Math.sqrt(chunk)) * Math.sqrt(previewAmt);
+    const duration = flight + bounceDur * 0.45;
+    for (let i = 0; i < dotCount; i++) {
+      const beat = (i + 0.5) * flight / dotCount;
+      const shrink = (u: number): number => Math.min(1, Math.max(0, (beat + 0.19 - u * duration) / 0.14));
+      const diameter = (u: number): number => dotSize * shrink(u) * Math.min(1, 0.5 + 6 * u, 7 * (1 - u));
+      // Short round-ended strokes map the same live parabola as the body.
+      // These are guide marks, so weather must not carry them off the path.
+      fx.ribbon({
+        name: 'arcPreview', dur: duration, segments: 4,
+        path: (s, u) => {
+          const [x, y] = posAt(beat);
+          return [x + (s - 0.5) * diameter(u), y];
+        },
+        width: diameter, taper: s => Math.sqrt(4 * s * (1 - s)),
+        color: ['accent', 'primary'], glow: 0.75,
+        alpha: flat ? 1 : keys([0, 0], [0.06, 0.68], [0.76, 0.68], [1, 0]),
+      });
+    }
   }
 
   // ---- Thin trail of discrete smoke dots shed along the flight parabola (applies real gravity buoyancy & wind).
-  if (smokeAmt >= 0.05) {
+  if (smokeAmt > 0) {
     const dotRate = (13 + 9 * smokeAmt) * fx.intensity;
     fx.sim<{ list: SmokeDot[]; carry: number }>({
       name: 'smokeTrail',
@@ -193,7 +184,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
               d.vx *= damp;
               d.vy *= damp;
               d.x += d.vx * dt;
+              const floor = io.floor;
+              const above = floor && d.y >= floor.y;
               d.y += d.vy * dt;
+              if (above && d.y < floor.y) {
+                d.y = floor.y;
+                d.vy = -d.vy * floor.bounce;
+                d.vx *= 1 - floor.friction;
+              }
               next.push(d);
             }
           }
@@ -284,18 +282,25 @@ function make(fx: Fx<Params>, calm: boolean): void {
             s.vx *= damp;
             s.vy *= damp;
             s.x += s.vx * dt;
+            const floor = io.floor;
+            const above = floor && s.y >= floor.y;
             s.y += s.vy * dt;
+            if (above && s.y < floor.y) {
+              s.y = floor.y;
+              s.vy = -s.vy * floor.bounce;
+              s.vx *= 1 - floor.friction;
+            }
             next.push(s);
           }
         }
       }
       state.list = next;
     },
-    draw(state, pen, t) {
+    draw(state, pen, t, io) {
       // Bright sizzling coal right at the rotating fuse tip while lit.
-      if (t < detonateAt) {
+      if (t < detonateAt && io.density > 0) {
         const [fxPos, fyPos] = fuseTipAt(t);
-        const pulseSz = bodyR * (0.4 + 0.1 * Math.sin(t * 58));
+        const pulseSz = bodyR * k * (0.4 + 0.1 * Math.sin(t * 58));
         pen.mark({ x: fxPos, y: fyPos, size: pulseSz, sprite: 'flare', color: 'core', alpha: 1, glow: 1, rot: t * 9 });
       }
       for (let i = 0; i < state.list.length; i += 1) {
@@ -323,14 +328,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- Bounce landing puff and tiny contact ring where the grenade first touches down.
-  const [lx, ly] = landPos();
   if (flat) {
     fx.shape(solidRing, {
       name: 'bouncePuff',
       space: 'ground',
       at: flight,
       dur: 0.2,
-      pos: [lx, ly],
+      pos: landPos,
       size: bodyR * 2.3 * k,
       color: 'primary',
       color2: 'core',
@@ -343,7 +347,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       space: 'ground',
       at: flight,
       dur: 0.22,
-      pos: [lx, ly],
+      pos: landPos,
       size: bodyR * 2.5 * k,
       color: 'primary',
       color2: 'core',
@@ -358,7 +362,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sprite: 'spark',
     count: 7 * fx.intensity,
     life: [0.14, 0.26],
-    from: { shape: 'point', at: [lx, ly] },
+    from: { shape: 'point', get at() { return landPos(); } },
     dir: Math.PI / 2,
     spread: 1.9,
     speed: [1.5, 3.4],
@@ -372,7 +376,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- Two crisp warning beacon rings while the grenade rests before detonating.
-  const [rx, ry] = endPos();
   const pingTimes = [bounceEnd + 0.04, bounceEnd + 0.19];
   for (let i = 0; i < pingTimes.length; i += 1) {
     const pt = pingTimes[i] ?? bounceEnd;
@@ -381,7 +384,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'blink',
         at: pt,
         dur: 0.13,
-        pos: [rx, ry],
+        pos: endPos,
         size: bodyR * 2.6 * k,
         color: 'accent',
         color2: 'core',
@@ -393,7 +396,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'blink',
         at: pt,
         dur: 0.13,
-        pos: [rx, ry],
+        pos: endPos,
         size: bodyR * 2.6 * k,
         color: 'accent',
         color2: 'core',
@@ -405,7 +408,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- Optional small blast at detonation (omitted when blast is 0 so the game can play explosion.blast).
-  if (blastAmt >= 0.05) {
+  if (blastAmt > 0) {
     const B = blastAmt * k;
     const blastPuff = B / Math.sqrt(chunk);
     if (!calm) {
@@ -413,7 +416,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'blast',
         at: detonateAt,
         dur: 0.12,
-        pos: [rx, ry],
+        pos: endPos,
         size: ramp(0.5 * B, 1.2 * B, ease.outExpo),
         rot: fx.rand.angle(),
         color: 'primary',
@@ -427,7 +430,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           name: 'blast',
           at: detonateAt,
           dur: 0.2,
-          pos: [rx, ry],
+          pos: endPos,
           size: ramp(0.85 * B, 1.45 * B, ease.outCubic),
           color: 'primary',
           color2: 'core',
@@ -443,7 +446,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         space: 'ground',
         at: detonateAt + 0.01,
         dur: 0.24,
-        pos: [rx, ry],
+        pos: endPos,
         size: 1.5 * B,
         color: 'primary',
         color2: 'core',
@@ -456,7 +459,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         space: 'ground',
         at: detonateAt + 0.01,
         dur: 0.26,
-        pos: [rx, ry],
+        pos: endPos,
         size: 1.6 * B,
         color: 'primary',
         color2: 'core',
@@ -472,14 +475,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       count: 10 * fx.intensity,
       emit: 0.03,
       life: [0.2, 0.31],
-      from: { shape: 'disc', r: 0.22 * B, at: [rx, ry] },
+      from: { shape: 'disc', r: 0.22 * B, get at() { return endPos(); } },
       speed: calm ? [0.8 * B, 1.8 * B] : [1.4 * B, 3.1 * B],
       drag: 4.5,
       gravity: -1.4,
       size: [0.3 * blastPuff, 0.52 * blastPuff],
       sizeOver: keys([0, 0.45], [0.25, 1.15], [0.82, 0.88], [1, 0]),
       rot: [0, TAU],
-      color: ['core', 'primary', 'secondary', 'dark'],
+      color: ['core', 'primary', 'secondary', fx.recoloured('blast') ? 'accent' : 'dark'],
       alphaOver: keys([0, 1], [0.55, 0.85], [1, 0]),
       glow: 0.85,
       each: cooling,
@@ -491,7 +494,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       count: 16 * fx.intensity,
       emit: 0.02,
       life: [0.18, 0.3],
-      from: { shape: 'point', at: [rx, ry] },
+      from: { shape: 'point', get at() { return endPos(); } },
       dir: Math.PI / 2,
       spread: 4.4,
       speed: calm ? [1.6 * B, 3.4 * B] : [3.4 * B, 7.6 * B],
@@ -508,17 +511,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Dynamic light at the target spot: rises on the two blinks and flares with the final blast.
   const lightStart = bounceEnd;
-  const lightDur = restDur + (blastAmt >= 0.05 ? 0.3 : 0.04);
+  const lightDur = restDur + (blastAmt > 0 ? 0.3 : 0.04);
   fx.light({
     name: 'light',
     at: lightStart,
     dur: lightDur,
-    pos: [rx, ry],
+    get pos() { return endPos(); },
     color: 'primary',
     intensity: (u) => {
       const t = lightStart + u * lightDur;
       if (t < detonateAt) return 0.3 + 1.1 * blinkAt(t);
-      if (blastAmt < 0.05) return 0;
+      if (blastAmt === 0) return 0;
       const bu = Math.min(1, (t - detonateAt) / 0.3);
       return 2.0 * blastAmt * (1 - ease.outCubic(bu));
     },
@@ -530,7 +533,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sound('pop', { at: flight, pitch: 0.72, volume: 0.55 });
   fx.sound('coin', { at: bounceEnd + 0.04, pitch: 1.7, volume: 0.32 });
   fx.sound('coin', { at: bounceEnd + 0.19, pitch: 2.05, volume: 0.38 });
-  if (blastAmt >= 0.05) {
+  if (blastAmt > 0) {
     fx.sound('explosion', { at: detonateAt, pitch: 1.25, volume: Math.min(1, 0.72 * blastAmt) });
     if (!calm) fx.feel({ at: detonateAt, shake: Math.min(0.4, 0.22 * blastAmt), hitstop: 30 });
   }
@@ -542,7 +545,7 @@ export default defineEffect({
   id: 'projectile.grenade-lob',
   title: 'Grenade lob',
   category: 'projectile',
-  use: 'A grenade, bomb or potion is thrown in a high arc to a target: it tumbles with a sputtering fuse and smoke dots, bounces once, blinks twice and finishes in a small blast (or hands off via the "detonate" signal when blast is 0).',
+  use: 'A tumbling orb follows a dotted arc, hops and blinks before a burst. Play at the start with target, or at the flight midpoint along +x. Emits hit on contact and detonate at the burst, even when blast is 0.',
   find: {
     en: ['grenade', 'grenade lob', 'bomb throw', 'lob', 'potion throw', 'mortar', 'parabolic projectile', 'arc throw', 'bouncing bomb'],
     zh: ['手雷', '投掷炸弹', '抛物线投掷', '药水投掷', '弹跳炸弹', '迫击炮弹'],

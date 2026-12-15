@@ -41,7 +41,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Subtle per-play tilt so repeated triggers never look rubber-stamped.
   const tilt = (fx.rand.next() - 0.5) * (calm ? 0.02 : 0.07);
   // Drip palette: starts in the debuff colour as it detaches, then turns dark as each heavy mote sinks to the floor.
-  const dripColors: readonly Role[] = ['bad', 'dark', 'dark'];
+  const shade = (part: string): Role => fx.recoloured(part) ? 'secondary' : 'dark';
+  const dripColors: readonly Role[] = ['bad', shade('drips'), shade('drips')];
 
   // ---- 1. Dull floor ring: spreads slowly around the feet after impact, staying cleanly outside the body contour.
   if (flat) {
@@ -53,8 +54,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.48,
       pos: [0, 0],
       size: ringR * ROOM,
-      color: 'bad',
-      color2: 'dark',
+      color: fx.recoloured('ring') ? 'secondary' : 'bad',
+      color2: fx.recoloured('ring') ? 'accent' : 'dark',
       glow: 0,
       p: {
         radius: ramp(0.32 / ROOM, 0.88 / ROOM, ease.outCubic),
@@ -70,8 +71,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.52,
       pos: [0, 0],
       size: ringR * ROOM,
-      color: 'bad',
-      color2: 'dark',
+      color: fx.recoloured('ring') ? 'secondary' : 'bad',
+      color2: fx.recoloured('ring') ? 'accent' : 'dark',
       glow: 0.24,
       alpha: keys([0, 0], [0.14, 0.86], [0.68, 0.56], [1, 0]),
       p: {
@@ -94,9 +95,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const clampScale = 1.08 - 0.12 * ease.outCubic(Math.min(1, u / 0.35));
       return outlineH * clampScale;
     },
-    color: 'bad',
+    color: fx.recoloured('outline') ? 'accent' : 'bad',
     color2: 'secondary',
-    color3: 'dark',
+    color3: fx.recoloured('outline') ? 'primary' : 'dark',
     glow: 0,
     alpha: soft ? keys([0, 0], [0.14, 0.92], [0.74, 0.82], [1, 0]) : 1,
     p: {
@@ -108,7 +109,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 3. Sinking dark motes: drip off the body and fall all the way down onto the floor ring under real gravity.
-  if (fx.p.drips >= 1) {
+  if (fx.p.drips > 0) {
     fx.sprites({
       name: 'drips',
       at: IMPACT - 0.01,
@@ -151,7 +152,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: 'velocity',
     sizeOver: keys([0, 1], [0.6, 0.7], [0.95, 0], [1, 0]),
     alphaOver: fade(0.04, 0.35),
-    color: ['bad', 'secondary', 'dark'],
+    color: ['bad', 'secondary', shade('thud')],
     glow: 0.15,
   });
 
@@ -219,7 +220,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: tilt,
     color: 'bad',
     color2: 'secondary',
-    color3: 'dark',
+    color3: fx.recoloured('arrow') ? 'accent' : 'dark',
     glow: 0.22,
     alpha: soft ? keys([0, 0.35], [0.1, 1], [0.8, 0.95], [1, 0]) : 1,
     p: {
@@ -266,7 +267,7 @@ export default defineEffect({
     dropHeight: { default: 0.95, min: 0.35, max: 1.7, about: 'How far above the character the arrow starts dropping, in units.' },
     squash: { default: 1, min: 0.2, max: 1.8, about: 'How heavily the arrow flattens and widens on impact: 0.2 is stiff, 1.8 is a deep squash.' },
     arrowWeight: { default: 1, min: 0.6, max: 1.45, about: 'Chunkiness of the arrow shaft and head: 0.6 is slim, 1.45 is a broad slab.' },
-    drips: { default: 12, min: 0, max: 28, about: 'How many dark motes drip off the body and sink to the floor.' },
+    drips: { default: 12, min: 0, max: 28, about: 'How many dark motes drip off the body and sink to the floor, 0 for none.' },
     sinkSpeed: { default: 8.5, min: 2.5, max: 12, about: 'Downward gravitational pull on the dripping motes, in units per second squared.' },
     outlineSize: { default: 0.92, min: 0.5, max: 1.45, about: 'Half-height of the darkening outline around the body, in units.' },
     ringSize: { default: 1.05, min: 0.5, max: 1.95, about: 'Radius the dull floor ring spreads to at the character\'s feet, in units.' },
@@ -276,14 +277,14 @@ export default defineEffect({
       about: 'A heavy violet curse: a broad, weighty slab arrow with thick dark drips and a wider floor ring.',
       colors: ['#8b45ff', '#3a1470', '#c9a6ff'],
       params: { arrowSize: 1.02, arrowWeight: 1.35, drips: 20, ringSize: 1.45 },
-      parts: { drips: { colors: { bad: '#8b45ff', dark: '#240b47' } } },
+      parts: { drips: { colors: ['#8b45ff', '#240b47'] } },
       speed: 0.85,
     },
     weakness: {
       about: 'A light stat drop: a smaller, slimmer amber arrow with a short drop and no floor ring.',
       colors: ['#d4882a', '#6e3d0a', '#ffd27d'],
       params: { arrowSize: 0.55, arrowWeight: 0.7, dropHeight: 0.55, drips: 6, outlineSize: 0.68 },
-      parts: { ring: { off: true }, drips: { colors: { bad: '#d4882a', dark: '#4a2b0d' } } },
+      parts: { ring: { off: true }, drips: { colors: ['#d4882a', '#4a2b0d'] } },
     },
     crushing: {
       about: 'A massive stat break: an oversized arrow slamming from high above with deep squash, heavy shake and a wide dull ring.',
@@ -296,7 +297,7 @@ export default defineEffect({
       colors: ['#5cb8ff', '#1e4e8c', '#c8ecff'],
       shapes: { mote: 'diamond' },
       params: { sinkSpeed: 3, drips: 16, squash: 0.45 },
-      parts: { thud: { off: true }, drips: { colors: { bad: '#5cb8ff', dark: '#143866' } } },
+      parts: { thud: { off: true }, drips: { colors: ['#5cb8ff', '#143866'] } },
       speed: 0.8,
     },
   },

@@ -50,12 +50,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Opening copy grows cleanly from the heel with full alpha (zero checkerboard on frame 1 in pixel/toon), then hands off seamlessly to the loop.
   const skidSpec = {
     name: 'skid', space: 'ground' as const, pos: [-len * 0.5, 0] as const, size: [len * 0.62, wid * 0.95] as const,
-    color: 'primary' as const, color2: 'core' as const, color3: 'secondary' as const,
+    color: fx.recoloured('skid') ? 'secondary' as const : 'primary' as const,
+    color2: fx.recoloured('skid') ? 'accent' as const : 'core' as const,
+    color3: fx.recoloured('skid') ? 'primary' as const : 'secondary' as const,
     alpha: () => (soft ? 0.88 : 1) * (0.28 + 0.72 * speedNorm()),
     glow: soft ? 0.3 : 0,
   };
   fx.shape(slideSkid, {
     ...skidSpec, loop: false, dur: OPEN,
+    alpha: (u) => u >= 1 - 1e-8 ? 0 : skidSpec.alpha(),
     p: { reach: ramp(0.3, 1, ease.outCubic), speed: liveSpeed, scroll: 0 },
   });
   fx.shape(slideSkid, {
@@ -67,6 +70,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 2. Steady low dust plume fanning backward (-x) and gently upward from the sliding heels.
+  const dustHot = fx.recoloured('dust') ? 'accent' : 'core';
   const dustRate = fx.p.spray * (calm ? 0.5 : 0.86) * n;
   fx.sprites({
     name: 'dust', sprite: 'puff', rate: dustRate, life: [0.34, 0.5],
@@ -74,7 +78,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: BACK - 0.3 * lift, spread: 0.38,
     speed: [2.6 * spraySpeed, 4.4 * spraySpeed], drag: 1.4, gravity: 1.1,
     size: [0.17 * puffBase, 0.29 * puffBase], sizeOver: dustGrow, spin: [-2.4, 2.4],
-    color: ['core', 'primary', 'secondary'], alpha: soft ? 0.76 : 1, alphaOver: dustAlpha,
+    color: [dustHot, 'primary', 'secondary'], alpha: soft ? 0.76 : 1, alphaOver: dustAlpha,
     glow: soft ? 0.24 : 0, each: followSpeed, close: shrinkClose,
   });
 
@@ -85,7 +89,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: BACK - 0.34 * lift, spread: 0.48,
     speed: [2.7 * spraySpeed, 4.6 * spraySpeed], drag: 1.65, gravity: 1.2,
     size: [0.18 * puffBase, 0.29 * puffBase], sizeOver: dustGrow, spin: [-2.6, 2.6],
-    color: ['core', 'primary', 'secondary'], alpha: soft ? 0.82 : 1, alphaOver: dustAlpha,
+    color: [dustHot, 'primary', 'secondary'], alpha: soft ? 0.82 : 1, alphaOver: dustAlpha,
     glow: soft ? 0.28 : 0, each: followSpeed,
   });
 
@@ -97,7 +101,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: BACK - 0.14 * lift, spread: 0.18,
     speed: [3.8 * spraySpeed, 6.2 * spraySpeed], drag: 1.9, gravity: 0.7,
     size: [0.042, 0.068], aspect: calm ? [1.8, 2.6] : [3.2, 5.2], sizeOver: fall(0.22),
-    color: ['core', 'primary', 'accent'], alpha: soft ? 0.9 : 1, alphaOver: fade(0.06, 0.38),
+    color: [fx.recoloured('streaks') ? 'secondary' : 'core', 'primary', 'accent'], alpha: soft ? 0.9 : 1, alphaOver: fade(0.06, 0.38),
     glow: soft ? 0.72 : 0.08, each: followSpeed, close: shrinkClose,
   });
 
@@ -144,7 +148,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Subtle warm friction light low at the heels for lit hosts.
   fx.light({
     name: 'light', pos: [-0.25, 0.15], color: 'primary',
-    intensity: () => 0.48 * speedNorm(),
+    // Friction pulses with the three passing streaks in each loop.
+    intensity: (u) => (0.48 + (calm ? 0.03 : 0.13) * Math.sin(6 * Math.PI * u)) * speedNorm(),
     radius: len * 1.1,
     close: { alpha: keys([0, 1], [0.58, 0]) },
   });

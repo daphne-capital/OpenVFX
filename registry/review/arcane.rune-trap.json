@@ -1,17 +1,48 @@
 {
   "id": "arcane.rune-trap",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Barite",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "At 1 s the triggered column fits the default frame, and the largest pixel seal keeps its open triangles on light. Recolours, all six part controls, both blends, five variants, stacked looks, nine parameter ranges and twelve takes held up. The active pixel rim is stippled and the side view is thin at 96 px, but both clear cleanly after stop.",
   "source": {
-    "effects/arcane/rune-trap.ts": "42b5c61163f122e202c5f32fb5b167f16812ce37071439d636a81b20badaf674",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/rune-trap.ts": "8e04555470906dd59fcd25df6da4d6430a3ebc64d0486952810f118d8cd7cf96",
+    "effects/arcane/rune-trap.ts": "f1e0b0d88568b10d657968c0611dfb182f6b0661bfcb81819b270bf5cd994c1e",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/rune-trap.ts": "52df7d95c88505aae908e4a571afdbd617d155582d4138f5d883f2a4cdb785f1",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "559a595633f96302fa40592c9429adcd4782bfa153dcaac36bf3eae086712044",
-  "at": "2026-12-14T06:47:58.522Z",
-  "history": []
+  "sheet": "92caf0490dbbd80460813f395f6e221cb05b2051a3ad1ac89c96332c98e096fc",
+  "at": "2026-12-15T12:28:26.475Z",
+  "history": [
+    {
+      "id": "arcane.rune-trap",
+      "author": "codex-repair",
+      "verdict": "reject",
+      "reviewer": "Nacre",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 3,
+        "distinct": 5,
+        "complete": 2,
+        "customisable": 2
+      },
+      "notes": "The notched snare pulses and closes cleanly, and recolours, six part toggles, blends and stacked variants work. Set triggered to 1 at 1 s and the default 2.1 extent cuts off the column tip. Reframe the active trap or shorten the beam so it fits. On pixel over light at 0.5 to 1 s, rimWidth=2, glyphBarbs=2 and glyphSize=1.35 merge the glyph and rim into a nearly solid disc, also seen at all maxima. Limit stroke growth so the star keeps open triangles and a visible gap to the ring.",
+      "source": {
+        "effects/arcane/rune-trap.ts": "c3015ecfaba1b73963baceaeb67f4c1978888d1db02c951a17ce14ab0d3326cb",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/rune-trap.ts": "5181ddaf59df3f317c67c803807ccb1acac6e3fc00d1587d61a2fdbd2ea1d011",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "1ebfd7cd5e8901ddce3647b529340f0257cfc1c090515295698e755c08806aa7",
+      "at": "2026-12-15T12:08:48.453Z"
+    }
+  ]
 }

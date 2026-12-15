@@ -29,7 +29,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ticks = Math.max(12, Math.round(fx.p.ticks / 6) * 6);
   const gears = Math.round(fx.p.gears);
   const clockSpeed = calm ? 0 : fx.p.clockSpeed;
-  const gearSpin = calm ? 0 : Math.round(fx.p.clockSpeed);
+  const gearSpin = Math.sign(clockSpeed) * Math.round(Math.abs(clockSpeed));
   const phase = fx.rand.next();
   const soft = fx.look.edge > 0.2;
   const solid = fx.look.solid > 0;
@@ -44,12 +44,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Screen-wide cold freeze tint (light + accent + secondary vignette), sweeping out with the ring and pulling back on stop.
   // In reduced motion, keep a calm gentle veil below the WCAG luminance-swing threshold so no screen flash occurs.
   const tintStrength = calm ? fx.p.tintStrength * 0.48 : fx.p.tintStrength;
-  if (tintStrength > 0.001) {
-    const tintColors = { color: 'accent', color2: 'light', color3: 'secondary' } as const;
+  if (tintStrength > 0) {
+    const tintColors = { color: 'accent', color2: fx.recoloured('tint') ? 'primary' : 'light', color3: 'secondary' } as const;
     if (calm) {
       fx.post(timeStopTint, {
         name: 'tint', anchored: true, loop: false, dur: openDur, ...tintColors,
-        alpha: (u) => (u >= 0.999 ? 0 : ease.out(u)),
+        alpha: (u) => (u >= 1 - 1e-8 ? 0 : ease.out(u)),
         p: { reach: 1.35, soft: 0.2, strength: tintStrength, vignette: 0.65, px: pix },
       });
       fx.post(timeStopTint, {
@@ -61,7 +61,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       // Opening sweep: expands smoothly behind the clock-tick wave over openDur.
       fx.post(timeStopTint, {
         name: 'tint', anchored: true, loop: false, dur: openDur, ...tintColors,
-        alpha: (u) => (u >= 0.999 ? 0 : 1),
+        alpha: (u) => (u >= 1 - 1e-8 ? 0 : 1),
         p: { reach: ramp(0, 1.25, ease.out), soft: 0.14, strength: tintStrength, vignette: 0.65, px: pix },
       });
       // Standing hold: drops to 0 the moment stop() begins, handing off seamlessly to the contracting stop layer.
@@ -73,7 +73,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       // Contracting pull-back on stop: sweeps back to the origin with the closing tick wave.
       fx.post(timeStopTint, {
         name: 'tint', anchored: true, when: 'stop', dur: closeDur, ...tintColors,
-        alpha: (u) => (u <= 0.001 || u >= 0.995 ? 0 : 1),
+        alpha: (u) => (u <= 0 || u >= 1 ? 0 : 1),
         p: { reach: ramp(1.25, 0, ease.in), soft: 0.14, strength: tintStrength, vignette: 0.65, px: pix },
       });
     }
@@ -119,7 +119,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Standing arcane clock dial and interlocking clockwork (gears + hands) around the origin.
   // Intro copy grows smoothly open over openDur and hands off seamlessly to the standing loop at openDur.
   const introScale = (u: number): number => quad * (0.18 + 0.82 * ease.outBack(u));
-  const introAlpha = solid ? (u: number) => (u >= 0.999 ? 0 : 1) : (u: number) => (u >= 0.999 ? 0 : Math.min(1, u * 5));
+  const introAlpha = solid ? (u: number) => (u >= 1 - 1e-8 ? 0 : 1) : (u: number) => (u >= 1 - 1e-8 ? 0 : Math.min(1, u * 5));
   const dialParams = { radius: DIAL, weight, ticks, breath: calm ? 0 : 1, solid: solid ? 1 : 0 };
   const workParams = { radius: DIAL, weight, gears, gearSpin, handSpeed: clockSpeed, phase, solid: solid ? 1 : 0 };
 

@@ -52,6 +52,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
   if (!gl) throw new Error('OpenVFX needs WebGL2, which this browser or device does not provide.');
   const renderer = createGl2Renderer(gl);
+  let disposed = false;
   const scene = createSceneTexture(gl);
   const viewProj = new Float32Array(16);
   const pan = (x: number, y: number): number => Math.max(-1, Math.min(1, (2 * stage.worldToScreen(x, y).x) / Math.max(1, stage.width) - 1)) * 0.7;
@@ -84,6 +85,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
     renderer,
     warmed,
     draw() {
+      if (disposed) return;
       const vfx = bridge.vfx;
       // An idle host draws nothing, except while a shader built at mount still waits for its first, empty draw: that
       // goes to the hidden canvas, and the stage's own context is left alone.
@@ -119,9 +121,13 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
       ctx.restore();
     },
     dispose() {
+      if (disposed) return;
+      disposed = true;
       bridge.dispose();
       renderer.dispose();
       scene.dispose();
+      // This hidden canvas belongs to the host. Release its slot before a replacement is mounted.
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }

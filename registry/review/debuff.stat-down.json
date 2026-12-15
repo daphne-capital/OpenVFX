@@ -1,17 +1,48 @@
 {
   "id": "debuff.stat-down",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Bramble",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The arrow drops, flattens with the 0.19 s thud and settles cleanly, though the outline crowds the tip at impact and the floor ring disappears in 96 px pixel art. Recolours, part switches, speed, scale, gravity, both blends, eight parameter ranges and the crushing and curse stack held up at the declared reach.",
   "source": {
-    "effects/debuff/stat-down.ts": "e01c1db4d4126a882f91121bebafada204a9bda50a947c8fd0816075fcb1ec51",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/debuff/stat-down.ts": "dff9fdff8f26fe253dad296213ebd8e6b50db1bf867b56b1bd68f005dd21effb",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/debuff.ts": "f332429c35641e88d2fc8945cccde0981c32033fd4bcff9d2954b183298e4a93",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "57a1b103c83ca2f33e65829599e997e6dc49b0350d9c686167170f0d18bfa8c2",
-  "at": "2026-12-14T06:17:22.968Z",
-  "history": []
+  "sheet": "c4e5a89eabd29bbbdc2f3fc83c9be42273937f0a10e3bb7ab802a96562a8c968",
+  "at": "2026-12-15T09:46:12.684Z",
+  "history": [
+    {
+      "id": "debuff.stat-down",
+      "author": "codex-repair",
+      "verdict": "approve",
+      "reviewer": "Brooke",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 3,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "The arrow compresses on the 0.19 s thud and stays readable after the outline releases, though the floor ring disappears in the 96 px pixel row and the neon drips are faint. Single and mixed palettes, all six part toggles and recolours, both blends, eight parameter ranges, twelve takes and a crushing plus curse stack held together at the declared reach.",
+      "source": {
+        "effects/debuff/stat-down.ts": "88a67470aa940161866915991a72a692fcb5a476795b40bab2ce59f5b7783fec",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/debuff.ts": "f332429c35641e88d2fc8945cccde0981c32033fd4bcff9d2954b183298e4a93",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "c4e5a89eabd29bbbdc2f3fc83c9be42273937f0a10e3bb7ab802a96562a8c968",
+      "at": "2026-12-15T08:13:32.840Z"
+    }
+  ]
 }

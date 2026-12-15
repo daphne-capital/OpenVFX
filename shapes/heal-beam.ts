@@ -45,21 +45,30 @@ vec4 shape(vec2 uv) {
   float L = max(p_len, 0.05);
   float sRaw = (pos.x + 0.5 * L) / L;
   float s = clamp(sRaw, 0.0, 1.0);
-  float cy = tetherY(s);
 
-  // Perpendicular distance to the bent centreline, with rounded end caps at s = 0 and s = p_reach.
-  float s0 = max(0.0, s - 0.01);
-  float s1 = min(1.0, s + 0.01);
-  float slope = (tetherY(s1) - tetherY(s0)) / (L * max(s1 - s0, 0.001));
-  float perp = abs(pos.y - cy) / sqrt(1.0 + slope * slope);
-  float sCap = clamp(sRaw, 0.0, p_reach);
-  float capDist = length(pos - vec2((sCap - 0.5) * L, tetherY(sCap)));
-  float dist = (sRaw >= 0.0 && sRaw <= p_reach) ? perp : capDist;
+  // A steep tangent extends far beyond a tight bend. Use the nearest point on
+  // the finite ribbon for both the stroke and halo, including its rounded tips.
+  // Only nearby bends can contribute. Centre the sampling window on this
+  // fragment, covering the full stroke plus room for the glow on either side.
+  float span = min(0.5 * p_reach, min(0.45 / p_waves, (halfWBase * 1.4 + 0.08) / L));
+  float first = clamp(s - span, 0.0, max(p_reach - 2.0 * span, 0.0));
+  vec2 start = vec2((first - 0.5) * L, tetherY(first));
+  float best = dot(pos - start, pos - start);
+  for (int i = 1; i <= 8; i++) {
+    float t = first + span * float(i) * 0.25;
+    vec2 endPt = vec2((t - 0.5) * L, tetherY(t));
+    vec2 line = endPt - start;
+    float h = clamp(dot(pos - start, line) / max(dot(line, line), 1e-8), 0.0, 1.0);
+    vec2 delta = pos - start - line * h;
+    best = min(best, dot(delta, delta));
+    start = endPt;
+  }
+  float dist = sqrt(best);
 
   // Flowing energy crests travel from healer (s = 0) to ally (s = 1), speeding up slightly near the ally.
   float crestArg = (s - 1.0 + 0.25 * (s * s - 1.0)) * 12.56637 - (U * p_flow + p_flowOff) * 6.2831853 + 1.5707963;
   float crest = 0.5 + 0.5 * sin(crestArg);
-  float endTaper = 0.68 + 0.32 * smoothstep(0.0, 0.14, s) * smoothstep(1.0, 0.86, s);
+  float endTaper = 0.68 + 0.32 * smoothstep(0.0, 0.14, s) * (1.0 - smoothstep(0.86, 1.0, s));
   float halfW = halfWBase * endTaper * (0.88 + 0.16 * crest);
   float halfWUv = halfW / max(SIZE.y, 0.001);
   if (halfWUv < 0.65 * px) return vec4(0.0);

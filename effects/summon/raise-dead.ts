@@ -35,7 +35,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   };
   fx.shape(necroticPool, {
     name: 'pool', space: 'ground', dur: 1.64, size: poolSize,
-    color: 'bad', color2: 'secondary', color3: 'dark',
+    color: 'bad', color2: 'secondary', color3: fx.recoloured('pool') ? 'accent' : 'dark',
     alpha: soft ? keys([0, 0], [0.06, 0.96], [0.85, 0.92], [1, 0]) : 1,
     glow: soft ? 0.58 : 0.05,
     p: { radius: 0.78, flare: poolFlare, swirl: calm ? 0 : 1 },
@@ -53,28 +53,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
-  // ---- 2. Thin, bony, hand-like spikes reaching up out of the pool and clawing at the air (0.2..1.34 s).
-  const clawCount = Math.round(fx.p.claws);
-  const clawQuadW = R * 1.15;
-  const clawQuadH = H * 0.74;
-  fx.shape(skeletalClaws, {
-    name: 'claws', at: 0.2, dur: 1.14, pos: [0, clawQuadH * 0.76],
-    size: [clawQuadW, clawQuadH],
-    color: 'core', color2: 'accent', color3: 'bad',
-    alpha: soft ? keys([0, 0], [0.1, 1], [0.84, 0.95], [1, 0]) : 1,
-    glow: soft ? 0.65 : 0.05,
-    p: {
-      count: clawCount,
-      reach: (u) => {
-        if (u < 0.34) return ease.outCubic(u / 0.34);
-        if (u < 0.78) return 1 + 0.05 * Math.sin(((u - 0.34) / 0.44) * TAU);
-        return 1 - ease.in(clamp01((u - 0.78) / 0.22));
-      },
-      flex: (u) => (calm ? 0.35 : u * 1.45),
-    },
-  });
-
-  // ---- 3. Curling ghostly wisps rising from the pool and clawing at the air.
+  // ---- 2. Curling ghostly wisps rising from the pool and clawing at the air.
   const ribbonCount = calm ? 1 : Math.min(3, Math.max(2, Math.round(fx.p.wisps / 10)));
   for (let i = 0; i < ribbonCount; i += 1) {
     const startAng = (i / ribbonCount) * TAU + fx.rand.next() * 0.9;
@@ -112,7 +91,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fade(0.12, 0.35), color: ['accent', 'core', 'secondary'], glow: soft ? 0.88 : 0.1,
   });
 
-  // ---- 4. Rising swirling column of dark mist (bad & dark roles) + arrival burst of mist at 1.1 s.
+  // ---- 3. The rising mist sits behind the reaching hands.
   const mistColCount = Math.max(6, Math.round(fx.p.mist * 0.78 * Math.sqrt(n)));
   const mistSize = soft ? [0.32, 0.54] as const : pixel ? [0.16, 0.26] as const : [0.19, 0.31] as const;
   fx.sprites({
@@ -122,7 +101,34 @@ function make(fx: Fx<Params>, calm: boolean): void {
     orbit: calm ? 0 : [swirl * 0.55, swirl * 1.0], wobble: { amp: 0.14, freq: 2.2 },
     size: mistSize, sizeOver: keys([0, 0.38], [0.25, 1.05], [0.75, 1.25], [1, 0]),
     spin: [-2, 2], alpha: soft ? 0.86 : 1, alphaOver: fade(0.12, 0.42),
-    color: ['bad', 'secondary', 'dark'], glow: soft ? 0.32 : 0,
+    color: ['bad', 'secondary', fx.recoloured('mist') ? 'accent' : 'dark'], glow: soft ? 0.32 : 0,
+  });
+
+  // ---- 4. Keep the wrists and bent fingers in front until the arrival burst.
+  const clawCount = Math.round(fx.p.claws);
+  // Leave room for the outer thumbs and their halo when both hands splay.
+  const pad = clawCount > 1 ? 1.34 : 1;
+  // A broad low pool needs enough wrist above the mist. Ease the rise upward when the pool is wide
+  // for its height, and size the hand from that rise so a single short hand keeps separate fingers.
+  const rise = H + 0.9 * Math.max(0, R - H * 0.57);
+  const span = Math.min(Math.max(R, rise * 0.34), rise * (clawCount === 1 ? 0.49 : 0.67));
+  const clawQuadW = span * pad * (clawCount === 1 ? 1.92 : clawCount === 2 ? 1.29 : 1.15);
+  const clawQuadH = rise * (clawCount === 1 ? 0.81 : 0.74);
+  fx.shape(skeletalClaws, {
+    name: 'claws', at: 0.2, dur: 1.14, pos: [0, clawQuadH * 0.76],
+    size: [clawQuadW, clawQuadH],
+    color: 'core', color2: 'accent', color3: 'bad',
+    alpha: soft ? keys([0, 0], [0.1, 1], [0.84, 0.95], [1, 0]) : 1,
+    glow: soft ? 0.65 : 0.05,
+    p: {
+      count: clawCount, pad, anchor: Math.min(1, 0.92 * R / span),
+      reach: (u) => {
+        if (u < 0.34) return ease.outCubic(u / 0.34);
+        if (u < 0.78) return 1 + 0.05 * Math.sin(((u - 0.34) / 0.44) * TAU);
+        return 1 - ease.in(clamp01((u - 0.78) / 0.22));
+      },
+      flex: (u) => (calm ? 0.35 : u * 1.45),
+    },
   });
 
   // Arrival burst of mist at 1.1 s marking the undead stepping forth.
@@ -135,11 +141,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [mistSize[0] * (0.9 + 0.32 * burstK), mistSize[1] * (0.9 + 0.32 * burstK)],
     sizeOver: keys([0, 0.35], [0.22, 1.2], [0.72, 1.15], [1, 0]),
     spin: [-2.6, 2.6], alpha: soft ? 0.92 : 1, alphaOver: fade(0.06, 0.44),
-    color: ['accent', 'bad', 'dark'], glow: soft ? 0.45 : 0,
+    color: ['accent', 'bad', fx.recoloured('mist') ? 'secondary' : 'dark'], glow: soft ? 0.45 : 0,
   });
 
   // ---- 5. Soul motes pulled downward into the summoning pool before the arrival (0.14..1.12 s).
-  const moteCount = Math.round(fx.p.motes * Math.sqrt(n));
+  const moteCount = fx.p.motes * Math.sqrt(n);
   if (moteCount > 0) {
     fx.sprites({
       name: 'motes', at: 0.14, sprite: 'mote', count: moteCount, emit: 0.65, life: [0.36, 0.52],
@@ -193,7 +199,7 @@ export default defineEffect({
   params: {
     radius: { default: 1.15, min: 0.55, max: 2.2, about: 'Radius of the dark summoning pool on the floor, in units.' },
     wisps: { default: 16, min: 4, max: 36, about: 'Spectral wisps curling and rising up out of the pool.' },
-    height: { default: 2.1, min: 1.1, max: 3.4, about: 'Height the bony spikes, wisps and mist column reach upward, in units.' },
+    height: { default: 2.1, min: 1.1, max: 3.4, about: 'Height of the wisps and mist in units. The hands follow it, reaching above the rim of a wide, shallow pool.' },
     claws: { default: 3, min: 1, max: 5, about: 'Number of bony hand-like spike clusters clawing out of the pool; rounded to a whole number.' },
     mist: { default: 24, min: 6, max: 52, about: 'Dark mist puffs swirling in the rising column and bursting at the 1.1 s arrival.' },
     swirl: { default: 1.8, min: 0.2, max: 3.8, about: 'Speed the mist column and wisps spiral around the summoning spot, in radians per second.' },

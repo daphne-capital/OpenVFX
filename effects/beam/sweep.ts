@@ -115,7 +115,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     dur: maxEnd,
     pos: [0, cy],
     size: [hw, hh],
-    color: 'dark',
+    color: fx.recoloured('scar') ? 'secondary' : 'dark',
     color2: 'secondary',
     color3: 'accent',
     alpha: 1,
@@ -129,7 +129,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     pos: [0, cy],
     size: [hw, hh],
     color: 'core',
-    color2: 'primary',
+    color2: fx.recoloured('scar') ? 'secondary' : 'primary',
     color3: 'accent',
     alpha: 1,
     glow: soft ? 0.92 : 0,
@@ -158,7 +158,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     path: beamPath(bw * 0.08),
     width: (u) => bw * openClose(u) * (calm ? 1 : 0.94 + 0.06 * Math.sin(u * 55)),
     taper: beamTaper,
-    color: ['secondary', 'primary', 'accent'],
+    color: fx.recoloured('beam') ? ['secondary', 'secondary', 'accent'] : ['secondary', 'primary', 'accent'],
     alpha: 1,
     glow: soft ? 0.9 : 0,
     segments: 20,
@@ -232,7 +232,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 5. Sparks spraying from the moving contact point (real gravity, wind and floor bounce).
-  const sparkRate = fx.p.sparks;
+  // A positive rate always has time to emit a spark before a short sweep ends.
+  const sparkRate = fx.p.sparks > 0 ? Math.max(1.1 / sweepDur, fx.p.sparks) : 0;
   const sparkSeed = fx.rand.int(0x7fffffff);
   if (sparkRate > 0) {
     fx.sim<SparkState>({
@@ -279,7 +280,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
             p.vx += io.wind * dt;
             p.vy -= grav * dt;
             const drag = 1 - Math.min(0.9, 2.6 * dt);
-            p.vx *= drag;
+            // Fine sparks lose their sideways kick quickly while the
+            // plume still rises clear of the cut.
+            p.vx *= Math.max(0, 1 - 5.8 * dt);
             p.vy *= drag;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
@@ -316,7 +319,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 6. Small flames licking up along the freshly cut hot scar (only behind the beam!).
-  const flameRate = fx.p.flames;
+  const flameRate = fx.p.flames > 0 ? Math.max(2, fx.p.flames) : 0;
   const flameSeed = fx.rand.int(0x7fffffff);
   if (flameRate > 0) {
     fx.sim<RiseState>({
@@ -336,7 +339,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
         while (state.owed >= 1 && state.items.length < cap && maxLife > 0.1) {
           state.owed -= 1;
           // Pick a spot along the already-cut arc, biased toward the hotter fresher half.
-          const sMin = clamp01((t - scarTime * 0.66) / Math.max(0.05, sweepDur));
+          const hotAge = Math.min(scarTime * 0.66, 2.25 * (maxEnd - t));
+          const sMin = clamp01((t - hotAge) / sweepDur);
           const s = lerp(sMin, head, Math.pow(rng.next(), 0.72));
           const tCut = s * sweepDur;
           const localAge = Math.max(0, t - tCut);
@@ -409,7 +413,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 7. Smoke rising from the cooling scar behind the beam.
-  const smokeRate = fx.p.smoke;
+  const smokeRate = fx.p.smoke > 0 ? Math.max(1.1 / (maxEnd - 0.5), fx.p.smoke) : 0;
   const smokeSeed = fx.rand.int(0x7fffffff);
   if (smokeRate > 0) {
     fx.sim<RiseState>({
@@ -425,30 +429,29 @@ function make(fx: Fx<Param>, calm: boolean): void {
         }
         const cap = Math.max(6, Math.round(90 * io.density));
         const maxLife = Math.max(0.06, fx.duration - MARGIN_END - t);
-        while (state.owed >= 1 && state.items.length < cap && maxLife > 0.14) {
+        // Sample only the cooling interval. A puff needs a set cut behind
+        // the head and some remaining heat before the scar disappears.
+        const oldest = Math.min(0.8 * scarTime, 4 * (maxEnd - t));
+        const first = Math.max(0, (t - oldest) / sweepDur);
+        const last = Math.min(head, (t - 0.125) / sweepDur);
+        while (state.owed >= 1 && state.items.length < cap && maxLife > 0.14 && first <= last) {
           state.owed -= 1;
-          const s = rng.range(0, head);
-          const tCut = s * sweepDur;
-          const localAge = t - tCut;
-          const life = Math.max(0.12, Math.min(scarTime, maxEnd - tCut));
-          const cool = clamp01(localAge / life);
-          if (localAge > 0.12 && cool < 0.86) {
-            const pos = arcPoint(s);
-            let sy = pos[1] + 0.08;
-            if (floor && sy < floor.y) sy = floor.y;
-            const smLife = Math.min(rng.range(0.42, 0.76), maxLife);
-            state.items.push({
-              x: pos[0] + rng.range(-scarWidth * 0.36, scarWidth * 0.36),
-              y: sy,
-              vx: rng.range(-0.22, 0.22),
-              vy: calm ? rng.range(0.42, 0.82) : rng.range(0.75, 1.45),
-              age: 0,
-              life: smLife,
-              size: (soft ? rng.range(0.16, 0.26) : rng.range(0.105, 0.17)) * (0.75 + scarWidth * 0.9) / Math.sqrt(fx.look.chunk),
-              wobble: rng.range(0, 6.28),
-              r: rng.next(),
-            });
-          }
+          const s = rng.range(first, last);
+          const pos = arcPoint(s);
+          let sy = pos[1] + 0.08;
+          if (floor && sy < floor.y) sy = floor.y;
+          const smLife = Math.min(rng.range(0.42, 0.76), maxLife);
+          state.items.push({
+            x: pos[0] + rng.range(-scarWidth * 0.36, scarWidth * 0.36),
+            y: sy,
+            vx: rng.range(-0.22, 0.22),
+            vy: calm ? rng.range(0.42, 0.82) : rng.range(0.75, 1.45),
+            age: 0,
+            life: smLife,
+            size: (soft ? rng.range(0.16, 0.26) : rng.range(0.105, 0.17)) * (0.75 + scarWidth * 0.9) / Math.sqrt(fx.look.chunk),
+            wobble: rng.range(0, 6.28),
+            r: rng.next(),
+          });
         }
         const lift = -1.4 * io.gravity;
         for (let i = state.items.length - 1; i >= 0; i -= 1) {
@@ -480,7 +483,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
             : p.size * (u < 0.2 ? 0.4 + 3.0 * u : u < 0.65 ? 1.0 : Math.max(0, 1 - (u - 0.65) / 0.35));
           const alpha = soft ? 0.58 * Math.sin(u * Math.PI) : 1;
           if (sz > 0.008 && alpha > 0.01) {
-            const role: Role = u < (soft ? 0.28 : 0.18) ? 'secondary' : 'dark';
+            const role: Role = u < (soft ? 0.28 : 0.18) ? 'secondary' : fx.recoloured('smoke') ? 'primary' : 'dark';
             pen.mark({
               x: p.x,
               y: p.y,
@@ -528,7 +531,7 @@ export default defineEffect({
   events: ['attack.shoot', 'spell.cast'],
   timing: 'once',
   duration: TOTAL_DUR,
-  extent: 2.95,
+  extent: 3.35,
   center: [0, -1.3],
   extentMax: 5.2,
   elemental: true,

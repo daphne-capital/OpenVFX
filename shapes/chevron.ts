@@ -12,7 +12,9 @@ export const chevron = defineShape({
   glsl: `vec4 shape(vec2 uv) {
   float span = p_width;
   float sl = p_slope;
-  float hw = p_thick * 0.5;
+  // Keep a complete step on each slope at small game sizes.
+  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
+  float hw = max(p_thick * 0.5, min(0.32, px * 0.64));
   vec2 n = normalize(vec2(sl, 1.0));
   float yApex = 0.5 * sl * span;
   vec2 p = vec2(abs(uv.x), uv.y - yApex);
@@ -20,8 +22,7 @@ export const chevron = defineShape({
   vec2 q = vec2(abs(perp) - hw, p.x - span);
   float d = min(max(q.x, q.y), 0.0) + length(max(q, 0.0));
 
-  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  float vis = step(0.65 * px, hw);
+  float vis = step(0.001, p_thick) * step(px, 0.72);
 
   float body = fillw(d, clamp(p_thick * 2.0, 0.25, 1.0)) * vis;
   float edgeFade = (1.0 - smoothstep(0.84, 1.0, abs(uv.x))) * (1.0 - smoothstep(0.84, 1.0, abs(uv.y)));

@@ -1,5 +1,5 @@
-import { defineEffect, ease, fade, hash01, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx } from '../../core/index.ts';
+import { defineEffect, ease, fade, keys, ramp, TAU } from '../../core/index.ts';
+import type { Fx, SpritesSpec } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { dissolveEdge } from '../../shapes/dissolve.ts';
 
@@ -21,7 +21,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const k = Math.sqrt(fx.intensity);
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.edge < 0.25;
-  const playSeed = fx.rand.int(1e9);
 
   // Cut line sweeps smoothly from feet (0.04) up to the top of the body (H).
   const cutY = (u: number): number => 0.04 + (H - 0.04) * ease.inOut(u);
@@ -54,13 +53,28 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const minLife = maxLife * 0.65;
   const fSize = fx.p.flakeSize;
 
+  // Give each strip of the silhouette its own brief emission window. Marks are
+  // born on the moving seam, so their subsequent motion belongs to the core.
+  const shed = (spec: SpritesSpec & { count: number; emit: number }): void => {
+    const steps = Math.min(12, spec.count);
+    for (let i = 0; i < steps; i += 1) {
+      const dt = spec.emit / steps;
+      const u = (i + 0.5) * dt / sweep;
+      const w = W * bodyProfile(u);
+      const count = Math.round((i + 1) * spec.count / steps) - Math.round(i * spec.count / steps);
+      fx.sprites({
+        ...spec, at: i * dt, emit: dt, count,
+        from: { shape: 'box', w, h: 0.1, at: [0, cutY(u)] },
+      });
+    }
+  };
+
   // ---- 1. Deeper charred ash fragments peeling behind the bright flakes, cooling from secondary to dark.
   const mainCount = Math.round(fx.p.flakes * 0.65 * fx.intensity);
   const ashCount = Math.round(fx.p.flakes * 0.35 * fx.intensity);
 
-  fx.sprites({
+  shed({
     name: 'ash', sprite: 'shard', count: ashCount, emit: emitWindow, life: [minLife * 1.04, maxLife],
-    from: { shape: 'point' },
     dir: peelAngle, spread: calm ? 0.45 : 0.72, speed: [peelSpeed * 0.35, peelSpeed * 1.05],
     gravity: [flakeGravity[0] * 0.82, flakeGravity[1] * 0.8], drag: 0.35,
     size: [0.068 * fSize, 0.125 * fSize], aspect: [0.75, 1.5],
@@ -68,20 +82,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? [-1.2, 1.2] : [-4.5, 4.5],
     alphaOver: fade(0.04, 0.3),
     wobble: { amp: calm ? 0.03 : 0.15, freq: calm ? 1.2 : 2.3 },
-    color: ['secondary', 'secondary', 'dark'], glow: 0.08,
-    each(p) {
-      const s = (p.i + 0.5) / Math.max(1, p.n);
-      const rx = hash01(playSeed + 79, p.i, 43) - 0.5;
-      const ry = hash01(playSeed + 79, p.i, 61) - 0.5;
-      p.x += rx * W * bodyProfile(s) * 0.96;
-      p.y += cutY(s) + 0.03 + ry * 0.12;
-    },
+    color: fx.recoloured('ash') ? ['primary', 'secondary', 'secondary'] : ['secondary', 'secondary', 'dark'], glow: 0.08,
   });
 
   // ---- 2. Main bright flakes peeling directly off the rising cut line and curving up & sideways on the breeze.
-  fx.sprites({
+  shed({
     name: 'flakes', sprite: 'shard', count: mainCount, emit: emitWindow, life: [minLife, maxLife],
-    from: { shape: 'point' },
     dir: peelAngle, spread: calm ? 0.48 : 0.78, speed: [peelSpeed * 0.45, peelSpeed * 1.3],
     gravity: flakeGravity, drag: 0.26,
     size: [0.062 * fSize, 0.118 * fSize], aspect: [0.85, 1.85],
@@ -89,15 +95,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? [-1.4, 1.4] : [-5.8, 5.8],
     alphaOver: fade(0.04, 0.26),
     wobble: { amp: calm ? 0.04 : 0.17, freq: calm ? 1.4 : 2.8 },
-    color: ['core', 'primary', 'primary', 'secondary'], glow: 0.68,
-    each(p) {
-      // Birth position tracks the rising cut line across the body's silhouette; physics (gravity, wind, drag) stay intact.
-      const s = (p.i + 0.5) / Math.max(1, p.n);
-      const rx = hash01(playSeed, p.i, 17) - 0.5;
-      const ry = hash01(playSeed, p.i, 31) - 0.5;
-      p.x += rx * W * bodyProfile(s);
-      p.y += cutY(s) + ry * 0.12;
-    },
+    color: fx.recoloured('flakes') ? ['accent', 'primary', 'accent', 'secondary'] : ['core', 'primary', 'primary', 'secondary'], glow: 0.68,
   });
 
   // ---- 3. The rising cut line: drawn OVER the flakes so the blazing horizontal cut seam reads crisply in every theme.
@@ -118,7 +116,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'cutLine', dur: sweep,
     pos: (u) => [0, cutY(u)],
     size: [quadW, quadH],
-    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.8, alpha: 1,
+    color: 'primary', color2: fx.recoloured('cutLine') ? 'accent' : 'core', color3: 'secondary', glow: 0.8, alpha: 1,
     p: {
       span: cutSpan,
       thick: cutThick,
@@ -131,30 +129,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. Sharp micro-sparks snapping outward along the cutting seam as it slices upward.
   const sparkCount = Math.round((calm ? 10 : 24) * fx.intensity);
-  fx.sprites({
+  shed({
     name: 'edgeSparks', sprite: 'spark', count: sparkCount, emit: emitWindow * 0.95, life: [0.14, 0.28],
-    from: { shape: 'point' },
     dir: peelAngle, spread: 1.5, speed: [1.2 + peelSpeed * 0.4, 2.4 + peelSpeed * 0.7],
     gravity: [flakeGravity[0] * 0.4, flakeGravity[1] * 0.5], drag: 2.8,
     size: [0.036, 0.058], aspect: [2.4, 4.2],
     sizeOver: keys([0, 0.6], [0.15, 1], [1, 0]),
     alphaOver: fade(0.05, 0.3),
     color: ['core', 'primary', 'accent'], glow: 1,
-    each(p) {
-      const s = (p.i + 0.5) / Math.max(1, p.n);
-      const rx = hash01(playSeed + 311, p.i, 97) - 0.5;
-      p.x += rx * W * bodyProfile(s) * 0.95;
-      p.y += cutY(s);
-    },
   });
 
   // ---- 5. Hot glowing embers popping off the burning cut edge and rising with the plume.
-  const emberCount = Math.round(fx.p.embers * fx.intensity);
+  const emberCount = fx.p.embers > 0 ? Math.max(1, Math.round(fx.p.embers * fx.intensity)) : 0;
   if (emberCount > 0) {
     const emberMaxLife = Math.min(0.72, maxLife * 0.92);
-    fx.sprites({
+    shed({
       name: 'embers', sprite: 'mote', count: emberCount, emit: emitWindow * 0.96, life: [emberMaxLife * 0.58, emberMaxLife],
-      from: { shape: 'point' },
       dir: peelAngle, spread: calm ? 0.5 : 0.95, speed: [peelSpeed * 0.45, peelSpeed * 1.2],
       gravity: [flakeGravity[0] * 1.05, flakeGravity[1] * 1.2], drag: 0.35,
       size: [0.036, 0.068],
@@ -162,13 +152,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: fade(0.05, 0.3),
       wobble: { amp: calm ? 0.04 : 0.18, freq: calm ? 1.6 : 3.6 },
       color: ['core', 'core', 'primary'], glow: 1,
-      each(p) {
-        const s = (p.i + 0.5) / Math.max(1, p.n);
-        const rx = hash01(playSeed + 193, p.i, 73) - 0.5;
-        const ry = hash01(playSeed + 193, p.i, 89) - 0.5;
-        p.x += rx * W * bodyProfile(s) * 0.94;
-        p.y += cutY(s) + ry * 0.08;
-      },
     });
   }
 
@@ -199,9 +182,11 @@ export default defineEffect({
   events: ['death.enemy'],
   timing: 'once',
   duration: DURATION,
-  extent: 2.15,
-  // With height 3, width 1.8, drift 3.6, lift 2.8 and flakeSize 1.7 together, furthest reach from center is ~3.1 units.
-  extentMax: 3.7,
+  // Allow for late, still-visible edge flakes in the default breeze.
+  extent: 2.75,
+  // Short sweeps leave a full 0.84 s of drift. A flake can start 0.9 units off centre,
+  // then travel nearly 4 more under the strongest breeze before its last wobble.
+  extentMax: 5.1,
   center: [0, 1.55],
   elemental: true,
   params: {
@@ -212,7 +197,7 @@ export default defineEffect({
     drift: { default: 2.4, min: 0.4, max: 3.6, about: 'Strength of the sideways breeze carrying the flakes away, in units per second.' },
     lift: { default: 1.75, min: 0.5, max: 2.8, about: 'Upward buoyancy lifting the flakes and embers as they peel free.' },
     flakeSize: { default: 1.0, min: 0.5, max: 1.7, about: 'Size multiplier for the drifting flakes.' },
-    embers: { default: 24, min: 0, max: 48, about: 'Number of bright glowing embers popping along the rising cut line.' },
+    embers: { default: 24, min: 0, max: 48, about: 'Number of bright glowing embers popping along the rising cut line, 0 for none.' },
     sweep: { default: 0.8, min: 0.4, max: 1.0, about: 'Seconds the cut line takes to sweep from feet to head.' },
   },
   variants: {
@@ -242,7 +227,7 @@ export default defineEffect({
     },
     snap: {
       about: 'A quick vanish for small foes: compact, fast sweep into fine dust with minimal drift.',
-      params: { height: 1.0, width: 0.65, flakes: 60, flakeSize: 0.65, sweep: 0.45, drift: 0.7, embers: 6 },
+      params: { height: 1.0, width: 0.78, flakes: 84, flakeSize: 0.9, sweep: 0.45, drift: 0.7, embers: 6 },
       parts: { edgeSparks: { off: true } },
     },
   },

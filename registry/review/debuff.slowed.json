@@ -1,17 +1,48 @@
 {
   "id": "debuff.slowed",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Cairn",
+  "scores": {
+    "reads": 3,
+    "timing": 3,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "The pool spreads under the hanging strands and closes cleanly, though the strands appear at full length around 0.27 s in toon and the ankle rings are hard to see at 96 px. Single and mixed colours reached the rim and drips, all seven parts responded to individual controls, and the eight parameter ranges, twelve takes, five variants, two stacks and both blends kept the effect coherent.",
   "source": {
-    "effects/debuff/slowed.ts": "496f0829b188003af3c031319ae1b56b227d499e070380c9bf789d4693c4690c",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/slowed.ts": "8fe0d5c2ac74c6d2954e303bbd8172b9b7e530c0f1ca5d9a5f654e4394b2add6",
+    "effects/debuff/slowed.ts": "2bb7f7c2aefc98435da7a41f7ed85a5a7a4573c3f6ce7d2ce47f3c24165960a9",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/slowed.ts": "2aacf612646f47d9e67fb3d44a7fd18660cf8bde655a880aa4df16873fdfb64e",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "5e7a4cbaf9a4e9f97aeff2ef1eedcd33d5a7367c23f9d40b45c1fdfb974b0800",
-  "at": "2026-12-14T06:48:45.832Z",
-  "history": []
+  "sheet": "3c2261732c3ce793f9819727b4685a770de109811c22b9ece2a29092e74d6ea1",
+  "at": "2026-12-15T09:46:38.299Z",
+  "history": [
+    {
+      "id": "debuff.slowed",
+      "author": "codex-repair",
+      "verdict": "approve",
+      "reviewer": "Robin",
+      "scores": {
+        "reads": 3,
+        "timing": 3,
+        "style": 4,
+        "distinct": 4,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "The glossy pool holds its ground as strands stretch and ankle rings sink, then closes cleanly on stop. The strands enter at full length around 0.25 s and the thin rings are faint at 96 px. Single and mixed colours reach the wet rim, each part responds independently, and all eight parameter ranges, five variants, stacked looks, speed, scale and blends held together.",
+      "source": {
+        "effects/debuff/slowed.ts": "a9ffec787ec43f8b3b828d9f10b2cbb358110faee385bb3cedcd85e2a20975a4",
+        "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+        "shapes/slowed.ts": "2aacf612646f47d9e67fb3d44a7fd18660cf8bde655a880aa4df16873fdfb64e",
+        "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+      },
+      "sheet": "3c2261732c3ce793f9819727b4685a770de109811c22b9ece2a29092e74d6ea1",
+      "at": "2026-12-15T08:12:56.903Z"
+    }
+  ]
 }

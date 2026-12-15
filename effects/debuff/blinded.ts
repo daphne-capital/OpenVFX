@@ -59,7 +59,7 @@ function blinded(fx: Fx<Param>, calm: boolean): void {
   // Intro phase ends at exact `phase` when u = 1 so the handoff at OPEN has zero angle discontinuity.
   const introPhase = (u: number): number => phase + turn * (u - 1) * (OPEN / PERIOD);
   fx.shape(blindBand, {
-    name: 'band', loop: false, dur: OPEN, pos: [0, H], size: [quadW, quadH],
+    name: 'band', loop: false, dur: OPEN, pos: [0, H], size: [(u) => u >= 1 - 1e-8 ? 0 : quadW, quadH],
     color: 'secondary', color2: 'primary', color3: 'accent', glow: soft ? 0.35 : 0.08,
     alpha: soft ? keys([0, 0.15], [0.35, 0.92], [1, 1]) : 1,
     p: {
@@ -79,8 +79,8 @@ function blinded(fx: Fx<Param>, calm: boolean): void {
 
   // ---- 2. Intertwining smoky veil ribbons wrapping around the head at eye level, unwinding on stop (wisps: 0 for none).
   const wispWeight = fx.p.wisps;
-  if (wispWeight > 0.01) {
-    const ribW = (0.075 + 0.055 * W) * wispWeight * (soft ? 1 : 1.15);
+  if (wispWeight > 0) {
+    const ribW = (0.075 + 0.055 * W) * Math.sqrt(wispWeight) * (soft ? 1 : 1.15);
     const ribClose = { size: keys([0, 1], [0.46, 0], [1, 0]), alpha: keys([0, 1], [0.48, 1], [0.52, 0], [1, 0]) };
     const strands = calm ? 1 : 2;
     for (let i = 0; i < strands; i += 1) {
@@ -129,6 +129,7 @@ function blinded(fx: Fx<Param>, calm: boolean): void {
   // ---- 3. Dark smoky motes peeling off the underside of the blindfold and drifting downward under real gravity.
   // Longest life (1.0 s) cleanly divides PERIOD (2 s) so baked loops close without seams.
   const moteRate = fx.p.motes * fx.intensity;
+  const soot = fx.recoloured('motes') ? 'accent' : 'dark';
   const bandBox = { shape: 'box' as const, w: R * 1.6, h: W * 0.55, at: [0, H - W * 0.18] as const };
   const shrinkClose = { size: keys([0, 1], [0.32, 0], [1, 0]) };
   const moteSizeOver = keys([0, 0.35], [0.16, 1], [0.72, 0.8], [1, 0]);
@@ -139,14 +140,14 @@ function blinded(fx: Fx<Param>, calm: boolean): void {
     dir: -Math.PI / 2, spread: 0.85, speed: [0.35, 0.78], gravity: 2.0, drag: 0.6,
     size: soft ? [0.12, 0.2] : [0.095, 0.155], sizeOver: moteSizeOver, alphaOver: moteAlphaOver,
     wobble: calm ? undefined : { amp: 0.09 * fx.p.smoke, freq: 1.6 },
-    color: ['secondary', 'primary', 'dark'], glow: soft ? 0.52 : 0.05, close: shrinkClose,
+    color: ['secondary', 'primary', soot], glow: soft ? 0.52 : 0.05, close: shrinkClose,
   });
   fx.sprites({
     name: 'motes', sprite: 'mote', rate: moteRate * 0.45, life: [0.6, 1], from: bandBox,
     dir: -Math.PI / 2, spread: 0.95, speed: [0.4, 0.88], gravity: 2.35, drag: 0.5,
     size: soft ? [0.075, 0.125] : [0.055, 0.09], sizeOver: moteSizeOver, alphaOver: moteAlphaOver,
     wobble: calm ? undefined : { amp: 0.07, freq: 2.1 },
-    color: ['secondary', 'dark', 'primary'], glow: soft ? 0.58 : 0.05, close: shrinkClose,
+    color: ['secondary', soot, 'primary'], glow: soft ? 0.58 : 0.05, close: shrinkClose,
   });
 
   // On stop: smoky blindfold puffs detach and blow away sideways into the air, finishing cleanly well before RELEASE.
@@ -156,7 +157,7 @@ function blinded(fx: Fx<Param>, calm: boolean): void {
     life: [0.18, 0.32], from: { shape: 'box', w: R * 1.6, h: W * 0.65, at: [0, H] }, dir: blowDirAngle, spread: 0.75, speed: [1.8, 3.4], gravity: 0.9, drag: 2.8,
     size: [0.095, 0.16], sizeOver: keys([0, 0.5], [0.2, 1], [0.72, 0.75], [1, 0]),
     alphaOver: soft ? keys([0, 0.9], [0.65, 0.6], [1, 0]) : keys([0, 1], [0.85, 1], [1, 0]),
-    color: ['secondary', 'primary', 'dark'], glow: soft ? 0.35 : 0.05,
+    color: ['secondary', 'primary', soot], glow: soft ? 0.35 : 0.05,
   });
 
   // ---- 4. Cursed eye-veil accent glints flickering along the turning band and drifting softly down.

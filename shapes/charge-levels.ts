@@ -12,7 +12,7 @@ export const chargeCore = defineShape({
   params: { level: -1, step: 0.52, shimmer: 1, calm: 0 },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
-  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05)));
+  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05) + 0.00001));
   float full = step(2.5, lvl);
   float baseR = lvl < 0.5 ? 0.17 : (lvl < 1.5 ? 0.25 : (lvl < 2.5 ? 0.33 : 0.41));
   float ang = atan(uv.y, uv.x);
@@ -47,7 +47,7 @@ export const chargePip = defineShape({
   params: { level: -1, step: 0.52, shimmer: 1, calm: 0 },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
-  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05)));
+  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05) + 0.00001));
   float full = step(2.5, lvl);
   float baseR = lvl < 0.5 ? 0.08 : (lvl < 1.5 ? 0.12 : (lvl < 2.5 ? 0.17 : 0.22));
   float beat = sin(T * 10.5 + PLAY * 6.28318) * 0.014 * p_shimmer * (1.0 - p_calm) * full;
@@ -68,7 +68,7 @@ export const chargeTiers = defineShape({
   about: 'Three segmented charge arcs around the origin that light up one by one for levels 1 to 3.',
   params: { level: -1, step: 0.52, radius: 0.76, width: 0.09, spin: 0.4, gap: 0.42, shimmer: 1 },
   glsl: `vec4 shape(vec2 uv) {
-  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05)));
+  float lvl = p_level >= 0.0 ? clamp(floor(p_level + 0.001), 0.0, 3.0) : min(3.0, floor(T / max(p_step, 0.05) + 0.00001));
   float full = step(2.5, lvl);
   vec2 q = rot2(-T * p_spin) * uv;
   float r = length(q);

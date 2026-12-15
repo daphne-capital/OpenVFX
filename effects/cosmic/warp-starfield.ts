@@ -81,8 +81,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const coreR = fx.p.clearCore * half;
   const soft = fx.look.edge > 0.2;
   const pixel = fx.look.theme.pixel > 0;
-  // Flat themes boost particle sizes by look.chunk (1.7 toon, 1.5 pixel); calibrate so toon gets bold comic darts and pixel stays crisp.
-  const scaleSize = fx.p.starSize * (soft ? 1.18 : pixel ? 0.52 : 1.18);
+  // Give narrow streaks a readable body. Art pixels already impose a minimum width.
+  const scaleSize = fx.p.starSize * (pixel ? 0.52 : soft ? 1.64 : 1.52);
   const scaleLen = fx.p.streak * (half / 5.5) * (soft ? 1.05 : pixel ? 0.85 : 0.78);
 
   const liveWarp = (): number => clamp01(fx.input('speed', fx.p.warp));
@@ -91,7 +91,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Faint hyperspace tunnel tint around the outer edges (fx.post: stays smooth even in pixel art).
   if (fx.p.tint > 0) {
     fx.post(warpTunnel, {
-      name: 'tunnel', anchored: true, color: 'secondary', color2: 'primary',
+      name: 'tunnel', anchored: true, color: 'secondary', color2: 'accent',
       alpha: () => (fx.look.backdrop === 'light' ? 0.48 : 1) * (calm ? 0.75 : 1),
       p: { cx, cy, span: half, strength: fx.p.tint, warp: glowWarp, calm: calm ? 1 : 0 },
       close: { alpha: keys([0, 1], [0.46, 0]) },
@@ -117,10 +117,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const addStarLayer = (spec: LayerSpec, layerSeed: number): void => {
     // Pixel themes render every mark at least 1 art pixel wide, so slightly fewer stars keeps the field crisp instead of crowded.
     const themeDensity = pixel ? 0.72 : 1;
+    const capacity = Math.round(spec.share * 340);
     const count = Math.min(
-      Math.round(spec.share * 340),
+      capacity,
       Math.max(6, Math.round(fx.p.stars * spec.share * themeDensity * Math.sqrt(fx.intensity))),
     );
+    const activeStars = (density: number): number => Math.min(capacity, Math.round(count * density));
     const spawnAcrossField = (rng: Rng, deep: boolean): Star => {
       const box = deep ? half * 0.88 : half * 0.95;
       let px = rng.range(-box, box);
@@ -167,7 +169,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         // Exponential zoom (z *= exp(-v * dt)) gives radial perspective acceleration with uniform star density across the whole view.
         const zoom = Math.exp(-state.speed * spec.speedMul * ZOOM_RATE * dt);
         const windDx = io.wind !== 0 ? (io.wind * 0.035 * dt) / Math.max(1, half) : 0;
-        const activeCount = Math.max(1, Math.round(state.stars.length * io.density));
+        const activeCount = activeStars(io.density);
+        while (state.stars.length < activeCount) state.stars.push(spawnAcrossField(state.rng, false));
         for (let i = 0; i < activeCount; i += 1) {
           const s = state.stars[i]!;
           s.z *= zoom;
@@ -191,10 +194,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const openFade = 0.5 + 0.5 * ease.outCubic(clamp01(t / ATTACK));
         let exitScale = 1;
         let exitAlpha = 1;
-        let solidBoost = 1;
         if (io.stopped) {
           const e = clamp01(io.sinceStop / RELEASE);
-          const env = 1 - ease.smooth(e);
           if (soft) {
             // Soft themes: streaks collapse into crisp dots (0..0.44), hold briefly steadied, then fade cleanly to 0 by 0.88.
             if (e >= 0.88) return;
@@ -205,8 +206,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
             if (e >= 0.72) return;
             exitScale = 1 - ease.in(clamp01((e - 0.52) / 0.2));
             if (exitScale <= 0.04) return;
-            // Counteract simLayer's env fade while shrinking so pixel never dithers into a checkerboard and toon never ghosts.
-            solidBoost = 0.96 / Math.max(0.18, env);
           }
         }
         const spd = state.speed;
@@ -216,7 +215,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const subWind = io.wind !== 0 ? (io.wind * 0.035 * frac) / Math.max(1, half) : 0;
         // Boost dot size when slow/stopped or in reduced motion so still stars and collapsed dots read clearly at game scale.
         const dotBoost = (1 + (1 - spd) * (soft ? 0.65 : 0.32)) * (calm ? 1.42 : 1);
-        const activeCount = Math.max(1, Math.round(state.stars.length * io.density));
+        const activeCount = Math.min(state.stars.length, activeStars(io.density));
         const edgeStart = 0.85;
         const edgeEnd = 0.975;
 
@@ -259,7 +258,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
                 if (Math.max(Math.abs(mx), Math.abs(my)) < half * 0.975) {
                   const role: Role = s.colR < 0.52 ? spec.roles[0] : s.colR < 0.84 ? spec.roles[1] : spec.roles[2];
-                  const alpha = soft ? Math.min(1, spec.alpha * vis * depthVis * twinkle * exitAlpha) : solidBoost;
+                  // The core already shrinks solid marks on release. Keep their opacity in the normal range.
+                  const alpha = soft ? Math.min(1, spec.alpha * vis * depthVis * twinkle * exitAlpha) : 1;
                   const sprite = streaking ? 'spark' : (s.sizeR > 0.68 && spec.hasCoreHead ? 'flare' : 'mote');
 
                   pen.mark({
@@ -277,7 +277,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
                     } else if (!pixel && !streaking) {
                       pen.mark({
                         x: hx, y: hy, size: w * 0.48, aspect: 1, rot: 0,
-                        sprite: 'mote', color: 'core', alpha: solidBoost, glow: 0, rand: s.colR,
+                        sprite: 'mote', color: 'core', glow: 0, rand: s.colR,
                       });
                     }
                   }
@@ -296,7 +296,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 5. Dynamic centre light for lit hosts.
   fx.light({
     name: 'light', pos: [cx, cy], color: 'primary',
-    intensity: () => (0.25 + 0.9 * glowWarp()) * Math.max(0.2, fx.p.centreGlow),
+    // Follow the same breathing cycle as the vanishing point, with a quieter pulse at rest.
+    intensity: (u) => (0.25 + 0.9 * glowWarp()) * Math.max(0.2, fx.p.centreGlow)
+      * (1 + (calm ? 0.02 : 0.1) * Math.cos(u * 2 * Math.PI)),
     radius: half * 1.4,
     close: { alpha: keys([0, 1], [0.55, 0]) },
   });
@@ -348,7 +350,7 @@ export default defineEffect({
     },
     cruise: {
       about: 'Gentle sub-light drift: sparse short star dashes with no edge tunnel tint and a dim centre.',
-      speed: 0.7, params: { stars: 65, warp: 0.28, streak: 0.5, tint: 0, centreGlow: 0.4 },
+      speed: 0.7, params: { stars: 78, warp: 0.28, starSize: 1.35, streak: 0.65, tint: 0, centreGlow: 0.4 },
       parts: { tunnel: { off: true } },
     },
     stillField: {

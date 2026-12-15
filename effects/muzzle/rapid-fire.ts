@@ -36,6 +36,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Rolling barrel smoke: builds into a thin stream drifting up and back behind the flash
   const smokeRate = 18 * fx.p.smoke * k * Math.sqrt(cadence);
   if (smokeRate > 0) {
+    const ash = fx.recoloured('smoke') ? 'primary' : 'dark';
     fx.sprites({
       name: 'smoke',
       sprite: 'puff',
@@ -55,7 +56,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? [-0.4, 0.4] : [-1.8, 1.8],
       alpha: fx.look.theme.pixel > 0 ? 1 : 0.52,
       alphaOver: fade(0.12, 0.42),
-      color: ['secondary', 'dark', 'dark'],
+      color: ['secondary', ash, ash],
       glow: 0.25,
       each: coolSmoke,
       close: { size: keys([0, 1], [0.45, 0.78], [0.82, 0]) },
@@ -82,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? [-0.3, 0.3] : [-1.5, 1.5],
       alpha: fx.look.theme.pixel > 0 ? 1 : 0.54,
       alphaOver: fade(0.08, 0.42),
-      color: ['secondary', 'dark', 'dark'],
+      color: ['secondary', ash, ash],
       glow: 0.1,
       each: coolSmoke,
     });

@@ -16,6 +16,7 @@
   "scripts": {
     "prepare": "node tools/registry.mjs",
     "test": "node --test \"core/**/*.test.ts\" \"hosts/**/*.test.ts\" \"tools/**/*.test.mjs\"",
+    "test:foundation": "node tools/test-foundation.mjs",
     "typecheck": "node tools/registry.mjs && tsc --noEmit -p tsconfig.json",
     "vfx": "node tools/vfx.mjs",
     "new": "node tools/new.mjs",

@@ -1,6 +1,6 @@
 import { defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle } from '../../core/index.ts';
-import { frostTrail, iceSpikeRow } from '../../shapes/ice-spikes.ts';
+import type { Fx } from '../../core/index.ts';
+import { frostTrail, iceSpikeGlints, iceSpikeRow } from '../../shapes/ice-spikes.ts';
 
 type Params = 'length' | 'count' | 'height' | 'width' | 'lean' | 'hold' | 'mist' | 'shards';
 
@@ -84,36 +84,29 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 3. Cold frost mist puffing around the bases in front of the spikes as each erupts (part: 'mist')
-  const mistCount = Math.round(fx.p.mist * n);
+  // Keep the points clear of the foreground puffs even when the spires are very short.
+  const bank = Math.min(1, H / (pixel ? 2.2 : flat ? 1.85 : 1.35));
+  const mistCount = fx.p.mist * n;
   if (mistCount > 0) {
     fx.sprites({
       name: 'mist', sprite: 'puff', at: 0.02, count: mistCount, emit: lastStab + 0.14, life: [0.32, 0.54],
-      from: { shape: 'line', from: [x0, 0.12], to: [x1, 0.12] },
-      dir: UP, spread: 2.2, speed: calm ? [0.25, 0.7] : [0.48, 1.35], gravity: 0.75, drag: 2.5,
-      size: [0.18, 0.35], sizeOver: keys([0, 0.3], [0.22, 1], [1, 1.35]),
+      from: { shape: 'line', from: [x0, 0.12 * bank], to: [x1, 0.12 * bank] },
+      dir: UP, spread: 2.2, speed: calm ? [0.25 * bank, 0.7 * bank] : [0.48 * bank, 1.35 * bank], gravity: 0.75, drag: 2.5,
+      size: [0.18 * bank, 0.35 * bank], sizeOver: keys([0, 0.3], [0.22, 1], [1, 1.35]),
       alphaOver: keys([0, 0], [0.16, soft ? 0.52 : 0.76], [0.66, soft ? 0.28 : 0.48], [1, 0]),
       color: ['core', 'primary', 'secondary'], glow: soft ? 0.52 : 0,
     });
   }
 
   // ---- 4. Sharp star-glints flashing on the leaning tips as spikes lock into height (part: 'glints')
-  const glintCount = Math.max(count, Math.round(count * 1.5 * k));
-  const glintEmit = Math.max(0.08, lastStab + 0.14);
-  const glintLife = Math.min(0.36, Math.max(0.22, hold * 0.78));
-  fx.sprites({
-    name: 'glints', sprite: 'flare', at: 0.08, count: glintCount, emit: glintEmit,
-    life: [glintLife * 0.7, glintLife], speed: 0,
-    size: pixel ? [0.09, 0.13] : [0.15, 0.24], sizeOver: keys([0, 0], [0.22, 1.15], [0.58, 0.8], [1, 0]),
-    alphaOver: fade(0.14, 0.32), spin: calm ? 0 : [-1.8, 1.8],
-    color: ['core', 'primary'], glow: 1,
-    each: (p: Particle) => {
-      const idx = p.i % count;
-      const frac = count > 1 ? idx / (count - 1) : 0.5;
-      const wave = 0.52 + 0.48 * Math.sin(frac * 2.35 + 0.35);
-      const tipH = H * wave * (0.84 + 0.2 * p.r[0]);
-      const baseX = x0 + (x1 - x0) * frac;
-      p.x = baseX + tipH * (lean + (p.r[1] - 0.45) * 0.14);
-      p.y = tipH * (0.92 + 0.08 * p.r[2]);
+  fx.shape(iceSpikeGlints, {
+    name: 'glints', dur: spikeEnd, pos: [spCx, spCy], size: [spHw, spHh],
+    color: 'core', color2: 'primary', glow: 1,
+    p: {
+      time: (u) => u * spikeEnd,
+      count, stagger: STAGGER, life: Math.min(hold, 0.32), lean,
+      radius: (pixel ? 0.13 : 0.21) * (calm ? 0.78 : 1) * Math.min(1.4, k) / spHh,
+      ratio: spHw / spHh, startX, endX, floorY, topY,
     },
   });
 
@@ -187,7 +180,7 @@ export default defineEffect({
     width: { default: 1, min: 0.55, max: 1.6, about: 'Thickness of each crystal prism: 0.55 is needle-thin, 1.6 is broad glacial spires.' },
     lean: { default: 0.22, min: -0.35, max: 0.48, about: 'Forward tilt of the spikes along +x; 0 stands straight up, negative tilts back.' },
     hold: { default: 0.4, min: 0.15, max: 0.65, about: 'Seconds each spike stands whole before cracking and crumbling from the tip down.' },
-    mist: { default: 18, min: 0, max: 40, about: 'Puffs of cold frost mist bursting around the bases of the spikes.' },
+    mist: { default: 18, min: 0, max: 40, about: 'Puffs of cold frost mist bursting around the bases of the spikes, 0 for none.' },
     shards: { default: 32, min: 6, max: 64, about: 'Glittering crystal shards crumbling off the tips as the spikes shatter.' },
   },
   variants: {

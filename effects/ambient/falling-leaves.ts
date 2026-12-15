@@ -1,5 +1,5 @@
-import { clamp01, defineEffect, ease, fade, keys, lerp, TAU } from '../../core/index.ts';
-import type { Fx, MarkShape, Particle, Role } from '../../core/index.ts';
+import { clamp01, defineEffect, ease, fade, hash01, keys, lerp, TAU } from '../../core/index.ts';
+import type { Fx, MarkShape, Particle, Role, SimIo } from '../../core/index.ts';
 
 type Params = 'density' | 'wind' | 'sprite' | 'leafSize' | 'sway' | 'tumble' | 'spirals' | 'area' | 'height';
 
@@ -12,8 +12,11 @@ const RELEASE = 1.2;
 const TOP = 3;
 // Air drag: leaves reach their gentle terminal fall speed quickly under real gravity, and stop falling if a game sets gravity: 0.
 const DRAG = 3;
-// Cap on total simultaneous marks across extreme parameter combinations so intensity 3 stays well inside budget.
-const MOST = 800;
+interface Leaf {
+  x: number; y: number; vx: number; vy: number; age: number;
+  homeX: number; homeY: number; a: number; b: number; c: number; d: number;
+  size: number; aspect: number; color: Role;
+}
 
 interface LeafLayer {
   name: string;
@@ -26,20 +29,19 @@ interface LeafLayer {
   spiral: boolean;
   swayScale: number;
   tumbleScale: number;
-  prefill: number;
 }
 
 const FAR: LeafLayer = {
   name: 'farLeaves', perUnit: 0.38, fallSpeed: 1.5, size: [0.16, 0.22], alpha: 0.85, glow: 0.65,
-  color: ['secondary', 'primary'], spiral: false, swayScale: 0.72, tumbleScale: 0.85, prefill: 0.68,
+  color: ['secondary', 'primary'], spiral: false, swayScale: 0.72, tumbleScale: 0.85,
 };
 const MAIN: LeafLayer = {
   name: 'leaves', perUnit: 0.5, fallSpeed: 1.85, size: [0.25, 0.36], alpha: 1, glow: 0.95,
-  color: ['primary', 'gold', 'secondary'], spiral: false, swayScale: 1, tumbleScale: 1, prefill: 0.75,
+  color: ['primary', 'gold', 'secondary'], spiral: false, swayScale: 1, tumbleScale: 1,
 };
 const SPIRAL: LeafLayer = {
   name: 'spirals', perUnit: 0.25, fallSpeed: 1.72, size: [0.21, 0.3], alpha: 1, glow: 1,
-  color: ['core', 'gold', 'primary'], spiral: true, swayScale: 1, tumbleScale: 1.45, prefill: 0.68,
+  color: ['core', 'gold', 'primary'], spiral: true, swayScale: 1, tumbleScale: 1.45,
 };
 
 /** Shared builder for both normal and reduced-motion versions. */
@@ -87,11 +89,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const spawnW = area + Math.abs(drift) + swayAmp * 2;
   const sideBand = Math.min(1.0, half * 0.32);
 
-  const rawInAir = layers.reduce((sum, l) => sum + l.perUnit * layerScale(l) * spawnW * PERIOD, 0) * fx.p.density * fx.intensity;
-  const moteBase = (calm ? 0.55 : 0.65) * area * fx.p.density * fx.intensity;
-  const settleBase = (calm ? 0.36 : 0.42) * area * fx.p.density * fx.intensity;
-  const estTotal = rawInAir + moteBase * 2 + settleBase;
-  const k = fx.p.density * fx.intensity * Math.min(1, MOST / Math.max(1e-6, estTotal));
+  // Wider scenes increase the number of leaves, but not so quickly that density stops making a difference.
+  const k = fx.p.density ** 0.78 * Math.sqrt(fx.intensity) * Math.min(1, (11 / spawnW) ** 0.4);
 
   // After stop(), no new leaves spawn at the top; leaves already falling keep drifting briefly then shrink shut cleanly
   // before the release ends so flat themes leave no ghost or lone pixel block.
@@ -123,119 +122,129 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
   };
 
-  // Pendulum rocking + 3D edge-to-face tumbling, or helical spiralling, layered on top of the gravity-driven fall.
-  const leafMotion = (layer: LeafLayer, isPrefill: boolean) => (p: Particle): void => {
-    // Wind drift along x, plus a subtle lean into the breeze.
-    p.x += wind * p.age;
-    const windLean = -Math.atan2(wind * 0.45, Math.max(0.6, layer.fallSpeed)) * 0.55;
-
-    if (layer.spiral) {
-      const sign = p.r[0] < 0.5 ? 1 : -1;
-      const spinFreq = (0.58 + 0.38 * p.r[1]) * (0.7 + 0.3 * fx.p.tumble);
-      const ph = p.age * spinFreq * TAU * sign + p.r[2] * TAU;
-      const r = spiralRad * (0.65 + 0.65 * p.r[3]);
-      p.x += Math.cos(ph) * r;
-      // Foreshortened horizontal helix seen from side / three-quarter view.
-      p.y += Math.sin(ph) * r * 0.24;
-      p.rot = ph * 0.85 + windLean;
-      const face = Math.cos(ph * 1.35 + p.r[0] * TAU);
-      const flatness = 0.28 + 0.72 * Math.abs(face);
-      // Narrow width while keeping length constant so the leaf visibly turns edge-on then face-on.
-      p.size *= flatness;
-      p.aspect /= flatness;
-      const shade = 0.88 + 0.12 * face;
-      p.rgb[0] *= shade; p.rgb[1] *= shade; p.rgb[2] *= shade;
-    } else {
-      // Pendulum U-arc glide: wide side-to-side swing with aerodynamic bank tilt and subtle dip at the arc valley.
-      const swayFreq = (0.42 + 0.28 * p.r[0]) * (calm ? 0.5 : 1);
-      const ph = p.age * swayFreq * TAU + p.r[1] * TAU;
-      const amp = swayAmp * layer.swayScale * (0.7 + 0.6 * p.r[3]);
-      const swing = Math.sin(ph);
-      p.x += amp * swing;
-      // Slight aerodynamic hover at the two ends of each swing, dipping gently through the centre.
-      p.y += amp * 0.14 * (-Math.cos(2 * ph));
-      const rockAngle = (calm ? 0.24 : 0.66) * clamp01(0.35 + 0.65 * fx.p.sway);
-      p.rot = rockAngle * swing + windLean + (p.r[2] - 0.5) * 0.28;
-
-      // 3D tumble showing face and edge in turn; slightly deeper shade when showing the underside.
-      // Reduced motion keeps leaves mostly face-on for a calmer, steadier silhouette.
-      const tFreq = tumbleFreq * layer.tumbleScale * (0.72 + 0.56 * p.r[2]);
-      const face = tFreq > 1e-3 ? Math.cos(p.age * tFreq * TAU + p.r[3] * TAU) : 1;
-      const minFlat = calm ? 0.62 : 0.28;
-      const flatness = minFlat + (1 - minFlat) * Math.abs(face);
-      p.size *= flatness;
-      p.aspect /= flatness;
-      const shade = 0.88 + 0.12 * face;
-      p.rgb[0] *= shade; p.rgb[1] *= shade; p.rgb[2] *= shade;
-    }
-
-    if (isPrefill) {
-      // Fade pre-fill leaves in gently with the opening attack.
-      p.alpha *= ease.smooth(clamp01(p.age / 0.18));
-    }
-    clipToScene(p);
-  };
-
+  // Gravity and gusts act on the centre of each flight. The leaf turns about it, dipping as it banks, or
+  // following a foreshortened helix. Keep the same seed and flight length on every turn for a clean loop.
   for (const layer of layers) {
     const mult = layerScale(layer);
     if (mult > 0) {
-      const rate = layer.perUnit * mult * spawnW * k;
-      const size: readonly [number, number] = [layer.size[0] * leafScale, layer.size[1] * leafScale];
-      const alpha = flat ? 1 : layer.alpha;
-      const glow = soft ? layer.glow : 0.08;
-      const grav = layer.fallSpeed * DRAG * pace;
-
-      // Continuous looping stream entering from the canopy above (+top).
-      fx.sprites({
-        name: layer.name, sprite: shape, rate, life: PERIOD,
-        from: { shape: 'box', w: spawnW, h: 0.65 * pace, at: [-drift * 0.45, up * (top + 0.25 * pace)] },
-        dir: 0, spread: TAU, speed: [0.04, 0.18], drag: DRAG, gravity: grav,
-        size, aspect: baseAspect, rot: 0, color: layer.color, alpha, alphaOver: fade(0.06, 0.1),
-        glow, each: leafMotion(layer, false), close: leafClose,
-      });
-
-      // Opening drift already mid-air at t = 0 so the scene starts naturally populated while the top stream descends.
-      // Finishes before one full period (3.6 s < 4 s), leaving every loop boundary completely seamless.
-      const preCount = Math.max(1, Math.round(layer.perUnit * mult * area * PERIOD * layer.prefill * k));
-      fx.sprites({
-        name: layer.name, loop: false, sprite: shape, count: preCount, emit: 0, life: [1.4, 3.6],
-        from: { shape: 'box', w: area * 0.92, h: top * 1.65, at: [-drift * 0.12, up * (top * 0.08)] },
-        dir: 0, spread: TAU, speed: [0.04, 0.18], drag: DRAG, gravity: grav,
-        size, aspect: baseAspect, rot: 0, color: layer.color, alpha, alphaOver: fade(0.06, 0.16),
-        glow, each: leafMotion(layer, true), close: leafClose,
+      const seed = fx.rand.int(0x7fffffff);
+      const count = layer.perUnit * mult * spawnW * PERIOD * k;
+      const gravity = layer.fallSpeed * DRAG * pace;
+      const windLean = -Math.atan2(wind * 0.45, layer.fallSpeed) * 0.55;
+      const painted = fx.recoloured(layer.name);
+      const hues: readonly Role[] = painted ? ['primary', 'secondary', 'accent', 'core'] : layer.color;
+      const advance = (b: Leaf, dt: number, io: SimIo): void => {
+        const d = -Math.expm1(-DRAG * dt) / DRAG;
+        const g = (dt - d) / DRAG;
+        const ax = wind * DRAG + io.wind;
+        const ay = fx.look.lift - gravity * io.gravity;
+        b.x += b.vx * d + ax * g;
+        b.y += b.vy * d + ay * g;
+        b.vx += (ax - DRAG * b.vx) * d;
+        b.vy += (ay - DRAG * b.vy) * d;
+        if (io.floor && b.y < io.floor.y) {
+          b.y = io.floor.y;
+          b.vy = Math.abs(b.vy) * io.floor.bounce;
+          b.vx *= 1 - io.floor.friction;
+        }
+      };
+      fx.sim<{ leaves?: Leaf[] }>({
+        name: layer.name,
+        init: () => ({}),
+        step(s, dt, _time, _rng, io) {
+          if (!s.leaves) {
+            const n = io.density > 0 ? Math.max(1, Math.round(count * io.density)) : 0;
+            s.leaves = Array.from({ length: n }, (_, i) => {
+              const h = (j: number): number => hash01(seed, i, j);
+              const age = PERIOD * (i + h(1)) / n;
+              const homeX = (h(2) - 0.5) * spawnW - drift * 0.45;
+              const homeY = up * (top + 0.2 * pace - 2 * top * h(3) * (1 - clamp01(Math.abs(io.gravity))));
+              const leaf: Leaf = {
+                x: homeX, y: homeY, vx: wind, vy: 0, age, homeX, homeY,
+                a: h(4), b: h(5), c: h(6), d: h(7),
+                size: lerp(layer.size[0], layer.size[1], h(8)) * leafScale,
+                aspect: lerp(baseAspect[0], baseAspect[1], h(9)),
+                color: hues[i % hues.length] ?? 'primary',
+              };
+              advance(leaf, age, io);
+              return leaf;
+            });
+          }
+          for (const b of s.leaves) {
+            b.age += dt;
+            if (b.age >= PERIOD && !io.stopped) {
+              b.age -= PERIOD;
+              b.x = b.homeX; b.y = b.homeY; b.vx = wind; b.vy = 0;
+              advance(b, b.age, io);
+            } else if (b.age < PERIOD) {
+              advance(b, dt, io);
+            }
+          }
+        },
+        draw(s, pen, t, io) {
+          if (!s.leaves) return;
+          const end = io.stopped ? 1 - ease.smooth(clamp01(io.sinceStop / (RELEASE * 0.84))) : 1;
+          const open = ease.smooth(clamp01(t / 0.2));
+          for (const b of s.leaves) {
+            const age = b.age;
+            const spiral = layer.spiral;
+            const freq = spiral ? (0.58 + 0.38 * b.b) * (0.7 + 0.3 * fx.p.tumble) * (b.a < 0.5 ? 1 : -1)
+              : (0.42 + 0.28 * b.a) * (calm ? 0.5 : 1);
+            const ph = (age * freq + b.c) * TAU;
+            const amp = spiral ? spiralRad * (0.65 + 0.65 * b.d) : swayAmp * layer.swayScale * (0.7 + 0.6 * b.d);
+            // A seeded shake changes the leaf on screen without displacing the next flight.
+            const key = Math.floor(b.c * 0x7fffffff);
+            const tick = Math.floor(t * 24 + 1e-6);
+            const shake = fx.look.jitter * 0.24;
+            const dx = shake ? shake * (hash01(seed, key, 0, tick) - 0.5) : 0;
+            const dy = shake ? shake * (hash01(seed, key, 1, tick) - 0.5) : 0;
+            const x = b.x + dx + amp * (spiral ? Math.cos(ph) : Math.sin(ph));
+            const y = Math.max(io.floor?.y ?? -Infinity, b.y + dy + amp * (spiral ? 0.24 * Math.sin(ph) : -0.14 * Math.cos(2 * ph)));
+            const edge = clamp01((half - Math.abs(x)) / sideBand) * clamp01((top + 0.35 - up * y) / 0.85)
+              * clamp01((up * y + top) / 0.75);
+            const vis = open * end * ease.smooth(edge) * clamp01(age / 0.21) * clamp01((PERIOD - age) / 0.36);
+            if (vis > 0.008) {
+              const tilt = spiral ? ph * 0.85 : (calm ? 0.24 : 0.66) * clamp01(0.35 + 0.65 * fx.p.sway) * Math.sin(ph) + (b.c - 0.5) * 0.28;
+              const turn = tumbleFreq * layer.tumbleScale * (0.72 + 0.56 * b.c);
+              const face = tumbleFreq === 0 ? 1 : Math.abs(Math.cos((age * turn + b.d) * TAU));
+              const narrow = lerp(calm ? 0.62 : 0.28, 1, face);
+              pen.mark({ x, y, sprite: shape, color: b.color, size: b.size * narrow * (flat ? Math.sqrt(vis) : 1),
+                aspect: b.aspect / narrow, rot: tilt + windLean, rand: b.c,
+                alpha: flat ? 1 : layer.alpha * vis * (0.86 + 0.14 * face), glow: soft ? layer.glow : 0.08 });
+            }
+          }
+        },
       });
     }
   }
 
   // Floating pollen / blossom specks drifting through the air with the breeze for atmosphere and depth.
+  const lowMote = Math.max(up * top * 0.12 - 0.875 * top, fx.look.floor?.y ?? -Infinity);
+  const highMote = Math.max(lowMote, up * top * 0.12 + 0.875 * top);
   const moteRate = (calm ? 0.55 : 0.65) * area * k;
   fx.sprites({
     name: 'motes', sprite: 'mote', rate: moteRate, life: [1.4, 2],
-    from: { shape: 'box', w: area * 0.95, h: top * 1.75, at: [-wind * 0.6, up * (top * 0.12)] },
-    dir: 0, spread: TAU, speed: [0.04, 0.15], drag: DRAG, gravity: 0.65 * DRAG * pace,
+    from: { shape: 'box', w: area * 0.95, h: highMote - lowMote, at: [-wind * 0.6, (lowMote + highMote) / 2] },
+    dir: 0, spread: TAU, speed: [0.04, 0.15], drag: DRAG, gravity: [wind * 0.75 * DRAG, -0.65 * DRAG * pace],
     size: [0.05 * softBoost, 0.085 * softBoost], sizeOver: keys([0, 0.35], [0.2, 1], [0.75, 0.9], [1, 0.2]),
     color: ['core', 'gold', 'accent'], alpha: flat ? 1 : 0.9, alphaOver: fade(0.2, 0.3),
     glow: soft ? 0.95 : 0.15, wobble: { amp: calm ? 0.08 : 0.22, freq: calm ? 0.45 : 0.85 },
-    each(p) {
-      p.x += wind * 0.75 * p.age;
-      clipToScene(p);
-    },
+    each: clipToScene,
     close: leafClose,
   });
 
   // Settled leaves touching down at the floor line, skidding briefly in the breeze before fading/shrinking away.
+  const bank = Math.max(up * (-top + 0.18), (fx.look.floor?.y ?? -Infinity) + 0.18);
   const settleRate = (calm ? 0.36 : 0.42) * area * k;
   fx.sprites({
     name: 'settled', sprite: shape, rate: settleRate, life: [0.75, 1],
-    from: { shape: 'box', w: area * 0.84, h: 0.36, at: [0, up * (-top + 0.18)] },
-    dir: 0, spread: TAU, speed: [0.02, 0.08], drag: DRAG * 1.5, gravity: 0.28 * DRAG * pace,
+    from: { shape: 'box', w: area * 0.84, h: 0.36, at: [0, bank] },
+    dir: 0, spread: TAU, speed: [0.02, 0.08], drag: DRAG * 1.5, gravity: [wind * 0.33 * DRAG, -0.28 * DRAG * pace],
     size: [0.19 * leafScale, 0.27 * leafScale], sizeOver: keys([0, 0.45], [0.16, 1], [0.68, 0.92], [1, 0]),
     aspect: [baseAspect[0] * 1.1, baseAspect[1] * 1.2], rot: [-0.28, 0.28],
     color: ['secondary', 'primary'], alpha: flat ? 1 : 0.88, alphaOver: fade(0.14, 0.32),
     glow: soft ? 0.65 : 0.05,
     each(p) {
-      // Gently skim along the floor with the breeze, then stay tucked inside the area.
-      p.x += wind * 0.22 * p.age;
       // Foreshortened as if resting flat on the floor line.
       p.size *= 0.48;
       p.aspect /= 0.48;
@@ -296,7 +305,7 @@ export default defineEffect({
     canopy: {
       about: 'Quiet green woodland: a few large forest leaves gliding slowly with no spirals or floor pile.',
       colors: ['#5fd668', '#2a8f46', '#d4ff70'], speed: 0.72,
-      params: { density: 0.45, wind: 0.15, leafSize: 1.35, sway: 1.4, spirals: 0 },
+      params: { density: 0.58, wind: 0.15, leafSize: 1.44, sway: 1.4, spirals: 0 },
       parts: { spirals: { off: true }, settled: { off: true } },
     },
     blossomStorm: {

@@ -40,6 +40,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Keep highlights lighter than gold; over light backdrops neon's core turns dark ink, so gold carries the stars.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
   const quad = R / DISC;
+  const coloured = fx.recoloured('medal');
+  const gleam: Role = fx.recoloured('ring') ? 'secondary' : 'gold';
 
   // ---- 1. Warm golden halo blooming behind the medal (soft themes only, part: 'glow')
   if (soft) {
@@ -52,15 +54,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 2. Ring of light popping out from behind the medal (part: 'ring')
-  const ringQuad = R * 1.72 * fx.p.ringSize * ROOM;
+  // Vary how far the ring clears the edge, keeping room for the medal's
+  // opening overshoot before the ring thins away.
+  const ringQuad = R * (1 + 0.72 * fx.p.ringSize) * ROOM;
   if (flat) {
     fx.shape(solidRing, {
-      name: 'ring', at: 0.04, dur: 0.42, size: ringQuad, color: 'gold', color2: hot, glow: 0,
+      name: 'ring', at: 0.04, dur: 0.42, size: ringQuad, color: gleam, color2: fx.recoloured('ring') ? 'accent' : hot, glow: 0,
       p: { radius: ramp(0.32 / ROOM, 0.9 / ROOM, ease.outCubic), width: ramp(0.16, 0) },
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', at: 0.04, dur: 0.44, size: ringQuad, color: 'gold', color2: hot, glow: 0.9,
+      name: 'ring', at: 0.04, dur: 0.44, size: ringQuad, color: gleam, color2: fx.recoloured('ring') ? 'accent' : hot, glow: 0.9,
       alpha: keys([0, 0], [0.12, 0.92], [1, 0]),
       p: { radius: ramp(0.3 / ROOM, 0.92 / ROOM, ease.outCubic), width: ramp(0.15 / ROOM, 0.025 / ROOM, ease.out), bloom: 0.85 },
     });
@@ -74,18 +78,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'ring', r: R * 0.82 },
     speed: calm ? [1.6 * sp, 3.0 * sp] : [3.2 * sp, 5.6 * sp], drag: 3.7, gravity: 1.5,
     size: [0.14, 0.24], sizeOver: bump(0.24), rot: [0, TAU], spin: calm ? 0 : [-6, 6],
-    alphaOver: fade(0.06, 0.36), color: [hot, 'gold', 'gold'], glow: 0.95,
+    alphaOver: fade(0.06, 0.36), color: fx.recoloured('stars') ? ['accent', 'secondary', 'primary'] : [hot, 'gold', 'gold'], glow: 0.95,
   });
 
   // ---- 4. The gleaming round gold medal with embossed star/crest and diagonal shine sweep (part: 'medal')
   fx.shape(achievementMedal, {
     name: 'medal', dur: MEDAL_DUR,
     size: (u) => quad * medalScale(u, flat),
-    color: 'gold', color2: 'core', color3: 'secondary',
+    color: coloured ? 'primary' : 'gold', color2: coloured ? 'accent' : 'core', color3: 'secondary',
     glow: soft ? 0.32 : 0,
     alpha: flat ? 1 : keys([0, 0.4], [0.05, 1], [0.77, 1], [0.98, 0]),
     p: {
       radius: DISC,
+      tinted: coloured ? 1 : 0,
       shine: (u) => {
         const t = u * MEDAL_DUR;
         // Diagonal metallic sheen sweeps across the medal face from 0.24 s to 0.74 s.
@@ -105,35 +110,30 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 5. Bright twinkles circling evenly around the medal during its 1 s hold (part: 'twinkles')
-  const twinkleCount = Math.round(fx.p.twinkles * k);
-  const twinklePhase = fx.rand.angle();
+  const twinkleCount = fx.p.twinkles * k;
   if (twinkleCount > 0) {
     fx.sprites({
       name: 'twinkles', sprite: 'flare', at: 0.18, count: twinkleCount, emit: 0.74, life: [0.44, 0.64],
-      from: { shape: 'ring', r: R * 1.3 }, speed: 0,
+      from: { shape: 'ring', r: R * 1.3 }, speed: 0, orbit: calm ? 0 : [1.15, 1.8],
       size: pixel ? [0.12, 0.16] : [0.17, 0.26], sizeOver: bump(0.42), alphaOver: bump(0.42),
-      spin: calm ? 0 : [-2.4, 2.4], color: [hot, 'gold'], glow: 1,
-      each: (p) => {
-        const a0 = twinklePhase + (p.i / Math.max(1, p.n)) * TAU + (p.r[0] - 0.5) * 0.4;
-        const omega = calm ? 0 : 1.15 + 0.65 * p.r[1];
-        const rad = R * (1.24 + 0.16 * p.r[2]);
-        const ang = a0 + omega * p.age;
-        p.x = Math.cos(ang) * rad;
-        p.y = Math.sin(ang) * rad;
-      },
+      spin: calm ? 0 : [-2.4, 2.4], color: fx.recoloured('twinkles') ? ['accent', 'secondary'] : [hot, 'gold'], glow: 1,
     });
   }
 
   // ---- 6. Achievement label sitting neatly beneath the medal (part: 'label')
   const labelDur = 1.48;
+  // Approximate glyph advances in cap heights so long award names fit beneath the disc.
+  let advances = 0;
+  for (const letter of fx.label) advances += (letter.codePointAt(0) ?? 0) > 255 ? 1.44 : 0.93;
+  const labelHeight = Math.min(fx.p.labelSize, 3.85 / Math.max(1, advances));
   const labelScale = flat
     ? keys([0, 0.1], [0.12, 1.08], [0.2, 1], [0.78, 1], [0.92, 0.28], [0.925, 0])
     : keys([0, 0.1], [0.12, 1.08], [0.2, 1], [0.78, 1], [1, 0.7]);
   fx.text({
     name: 'label', at: 0.1, dur: labelDur,
-    size: (u) => fx.p.labelSize * labelScale(u),
-    color: 'gold',
-    pos: (u) => [0, -R * 1.22 - 0.18 * (1 - ease.outCubic(Math.min(1, u / 0.14)))],
+    size: (u) => labelHeight * labelScale(u),
+    color: fx.recoloured('label') ? 'secondary' : 'gold',
+    pos: (u) => [0, -R * 1.12 - 0.6 * labelHeight - 0.18 * (1 - ease.outCubic(Math.min(1, u / 0.14)))],
     alpha: flat ? fade(0.04, 0) : keys([0, 0], [0.1, 1], [0.78, 1], [1, 0]),
   });
 
@@ -175,8 +175,8 @@ export default defineEffect({
     medalSize: { default: 0.95, min: 0.5, max: 1.65, about: 'Radius of the round gold medal in units.' },
     stars: { default: 14, min: 4, max: 32, about: 'Number of small stars bursting out from behind the medal.' },
     starSpread: { default: 1, min: 0.5, max: 1.7, about: 'How far the burst of stars pops outward behind the medal.' },
-    ringSize: { default: 1, min: 0.6, max: 1.7, about: 'Reach of the ring of light expanding behind the medal.' },
-    twinkles: { default: 7, min: 0, max: 16, about: 'Number of bright twinkles circling the medal while it holds.' },
+    ringSize: { default: 1, min: 0.6, max: 1.7, about: 'How far the ring of light expands beyond the medal rim.' },
+    twinkles: { default: 7, min: 0, max: 16, about: 'Number of bright twinkles circling the medal while it holds. Use 0 for none.' },
     emblem: { default: 1, min: 0, max: 2, about: 'Embossed medal face: 0 is a plain bevelled medallion, 1 a five-point star, 2 an eight-point crest.' },
     shineWidth: { default: 1, min: 0.4, max: 2, about: 'Width and boldness of the diagonal metallic shine sweeping across the face.' },
     labelSize: { default: 0.52, min: 0.25, max: 0.95, about: 'Height of the label beneath the medal, in units.' },

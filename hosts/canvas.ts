@@ -33,6 +33,7 @@ import { parseColor } from '../core/style.ts';
 import type { Color, VfxOptions } from '../core/types.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
+import { frameClock } from './lib/clock.ts';
 
 export interface CanvasHost {
   /** The player: play, cue, sequence, compose and the rest, in the canvas's CSS pixels. */
@@ -121,6 +122,10 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   let cssW = 1;
   let cssH = 1;
   let ratio = 1;
+  const clock = frameClock((dt) => {
+    vfx.update(dt);
+    host.render();
+  });
   const host: CanvasHost = {
     vfx, renderer, gl, canvas, warmed,
     resize(w, h, pixelRatio) {
@@ -134,6 +139,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
       if (canvas.height !== bh) canvas.height = bh;
     },
     render() {
+      if (clock.disposed) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       const picture = typeof back === 'function' ? back() : null;
@@ -151,19 +157,10 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
         scene: warp && filled && options.scene === back ? filled : source ? scene.upload(source) : null,
       });
     },
-    start() {
-      let last = performance.now();
-      let raf = 0;
-      const loop = (now: number): void => {
-        vfx.update(Math.min(0.1, (now - last) / 1000));
-        last = now;
-        host.render();
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-      return () => cancelAnimationFrame(raf);
-    },
+    start: clock.start,
     dispose() {
+      if (clock.disposed) return;
+      clock.dispose();
       vfx.clear();
       scene.dispose();
       backTexture?.dispose();

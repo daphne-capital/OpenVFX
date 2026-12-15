@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, keys } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Rgb, Role, SpritesSpec } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { groundFissure } from '../../shapes/fissure.ts';
 
@@ -52,7 +52,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         Math.max(1.0, W * 1.85),
       ],
       color: 'primary',
-      color2: hot,
+      color2: fx.recoloured('glow') ? 'accent' : hot,
       glow: 0.88,
       alpha: (u) => Math.min(0.85, 0.48 * glowAmt) * keys([0, 0], [0.16, 1], [0.5, 0.72], [1, 0])(u),
       p: { radius: 0.95, power: 1.9 },
@@ -68,7 +68,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: [L * 0.5, 0],
     size: [quadW, quadH],
     color: 'primary',
-    color2: hot,
+    color2: fx.recoloured('crack') ? 'accent' : hot,
     color3: 'secondary',
     glow: soft ? Math.min(0.85, 0.45 * glowAmt) : 0.1,
     alpha: soft ? keys([0, 0.55], [0.05, 1], [0.88, 1], [1, 0]) : 1,
@@ -87,16 +87,28 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
+  // A short run of emitters opens with the seam. Once a chip has
+  // broken free only its flight and the game's forces move it.
+  const tearAlong = (spec: SpritesSpec, count: number, height: number): void => {
+    const total = Math.max(1, Math.round(count));
+    const steps = Math.min(10, total);
+    for (let i = 0; i < steps; i += 1) {
+      const start = 0.05 + 0.88 * ease.out(i / steps);
+      const end = 0.05 + 0.88 * ease.out((i + 1) / steps);
+      fx.sprites({
+        ...spec, at: 0.01 + tear * i / steps, emit: tear / steps,
+        count: (Math.round(total * (i + 1) / steps) - Math.round(total * i / steps)) * fx.intensity,
+        from: { shape: 'box', w: 0.12 + (end - start) * L, h: W * 0.72, at: [(start + end) * 0.5 * L, height] },
+      });
+    }
+  };
+
   // ---- 3. Dust pouring out of the tearing seam as the split races along +x.
-  if (fx.p.dust >= 1) {
-    fx.sprites({
+  if (fx.p.dust > 0) {
+    tearAlong({
       name: 'dust',
-      at: 0.01,
       sprite: 'puff',
-      count: fx.p.dust * fx.intensity,
-      emit: tear,
       life: [0.55, 0.98],
-      from: { shape: 'box', w: 0.28, h: W * 0.75, at: [0, 0.04] },
       dir: UP,
       spread: 2.0,
       speed: calm ? [0.5, 1.1] : [1.05, 2.35],
@@ -108,25 +120,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [-3.14, 3.14],
       spin: calm ? [-0.4, 0.4] : [-1.8, 1.8],
       // Catches a brief flash of chasm colour as it erupts, then billows into dusty dark smoke.
-      color: ['primary', 'dark', 'dark'],
+      color: fx.recoloured('dust') ? ['primary', 'accent', 'secondary'] : ['primary', 'dark', 'dark'],
       glow: 0.04,
-      each(p) {
-        const frac = (p.i + 0.5) / Math.max(1, p.n);
-        p.x += (0.06 + 0.88 * ease.out(frac)) * L;
-      },
-    });
+    }, fx.p.dust, 0.04);
   }
 
   // ---- 4. Rock chunks: erupt high above the dust off the tearing lips and tumble back into the chasm under gravity.
-  if (fx.p.chunks >= 1) {
-    fx.sprites({
+  if (fx.p.chunks > 0) {
+    tearAlong({
       name: 'chunks',
-      at: 0.01,
       sprite: 'shard',
-      count: Math.max(1, Math.round(fx.p.chunks * 0.65)) * fx.intensity,
-      emit: tear,
       life: [0.48, 0.8],
-      from: { shape: 'box', w: 0.26, h: W * 0.7, at: [0, 0.08] },
       dir: UP,
       spread: 1.15,
       speed: calm ? [1.6, 2.8] : [3.2, 5.8],
@@ -138,13 +142,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? [-2, 2] : [-9, 9],
       sizeOver: keys([0, 0.55], [0.1, 1], [0.78, 0.88], [0.96, 0], [1, 0]),
       alphaOver: fade(0.04, 0.25),
-      color: ['primary', 'secondary', 'dark'],
+      color: ['primary', 'secondary', fx.recoloured('chunks') ? 'accent' : 'dark'],
       glow: 0.18,
-      each(p) {
-        const frac = (p.i + 0.5) / Math.max(1, p.n);
-        p.x += (0.05 + 0.88 * ease.out(frac)) * L;
-      },
-    });
+    }, fx.p.chunks * 0.65, 0.08);
 
     // Rim chunks breaking loose from the lifted lips and tumbling down into the open split.
     fx.sprites({
@@ -166,13 +166,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? [-1.5, 1.5] : [-7, 7],
       sizeOver: keys([0, 0.65], [0.16, 1], [0.72, 0.68], [0.95, 0], [1, 0]),
       alphaOver: fade(0.08, 0.3),
-      color: ['secondary', 'dark'],
+      color: ['secondary', fx.recoloured('chunks') ? 'accent' : 'dark'],
       glow: 0.06,
     });
   }
 
   // ---- 5. Rising glow motes / embers lifting out of the glowing chasm while it shines.
-  if (fx.p.embers >= 1) {
+  if (fx.p.embers > 0) {
     fx.sprites({
       name: 'embers',
       at: 0.06,
@@ -235,9 +235,9 @@ export default defineEffect({
     glow: { default: 1, min: 0.15, max: 1.8, about: 'Strength of the light shining up from inside the fissure.' },
     jagged: { default: 1, min: 0.2, max: 1.8, about: 'How sharply the split zigs and zags along its length: 0.2 nearly straight, 1.8 heavily fractured.' },
     tearTime: { default: 0.3, min: 0.12, max: 0.65, about: 'Seconds the crack takes to tear from the origin to full length.' },
-    dust: { default: 24, min: 0, max: 52, about: 'How many dust puffs pour out of the seam as it opens.' },
-    chunks: { default: 22, min: 0, max: 48, about: 'How many rock chunks erupt from the edges and tumble back into the split.' },
-    embers: { default: 18, min: 0, max: 42, about: 'How many glowing motes rise out of the open chasm.' },
+    dust: { default: 24, min: 0, max: 52, about: 'How many dust puffs pour out of the seam as it opens, 0 for none.' },
+    chunks: { default: 22, min: 0, max: 48, about: 'How many rock chunks erupt from the edges and tumble back into the split, 0 for none.' },
+    embers: { default: 18, min: 0, max: 42, about: 'How many glowing motes rise out of the open chasm, 0 for none.' },
   },
   source: 'elemental-magic/quake-hand-opens',
   variants: {

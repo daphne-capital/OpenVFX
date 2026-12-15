@@ -12,12 +12,13 @@ import { defineShape } from '../core/define.ts';
 export const frostCone = defineShape({
   name: 'frost-cone',
   about: 'A billowing cone of heavy, sinking freezing mist clouds; c0 body, c1 cold underbelly, c2 frosty core.',
-  params: { reach: 1, open: 1, spread: 0.48, sink: 0.3, billow: 1, flow: 0.85, solid: 0 },
+  params: { opening: 0.28, open: 1, spread: 0.48, sink: 0.3, billow: 1, flow: 0.85, solid: 0 },
   glsl: `vec4 shape(vec2 uv) {
   // Generous quad margins on all four sides (nozzle -0.78 to tip +0.58) so rolling billows never clip the quad edge.
   float span = 1.36;
   float xNorm = (uv.x + 0.78) / span;
-  float reach = clamp(p_reach, 0.08, 1.0);
+  float start = 1.0 - clamp(T / p_opening, 0.0, 1.0);
+  float reach = 1.0 - 0.84 * start * start * start;
   float tail = clamp(1.0 - p_open, 0.0, 0.99);
   float len = max(reach - tail, 0.02);
 
@@ -65,7 +66,7 @@ export const frostCone = defineShape({
   float vis = step(0.02, reach - tail) * mix(softEdge, step(max(abs(uv.x), abs(uv.y)), 0.96), p_solid);
 
   // Cold volumetric shading: bright frosty core stream at mouth & upper puffs, primary body, deep secondary underbelly.
-  float belly = smoothstep(0.22, -0.42, dy / max(p_spread, 0.12));
+  float belly = 1.0 - smoothstep(-0.42, 0.22, dy * (p_sink < 0.0 ? -1.0 : 1.0) / max(p_spread, 0.12));
   float fold = clamp(belly * 0.7 + (0.58 - n1) * 0.48 + along * 0.2, 0.0, 1.0);
   float coreJet = (1.0 - smoothstep(0.0, 0.46, along)) * (1.0 - smoothstep(0.0, 0.18, abs(dy))) * p_open;
   float crest = smoothstep(-0.04, 0.34, dy / max(p_spread, 0.12)) * smoothstep(0.48, 0.76, n2) * 0.45;
@@ -91,7 +92,7 @@ export const frostCone = defineShape({
 export const frostRime = defineShape({
   name: 'frost-rime',
   about: 'Jagged crystalline floor frost patches with star-like ice veins; c0 rime base, c1 crystal veins, c2 frosty highlight.',
-  params: { grow: 1, shimmer: 1, solid: 0 },
+  params: { grow: 1, opening: 0.34, shimmer: 1, solid: 0 },
   glsl: `float patchSdf(vec2 q, float rad, float phase) {
   float r = length(q);
   float ang = atan(q.y, q.x + 1e-6);
@@ -108,7 +109,8 @@ float veinSdf(vec2 q, float rad, float phase) {
 }
 
 vec4 shape(vec2 uv) {
-  float g = clamp(p_grow, 0.0, 1.0);
+  float start = 1.0 - clamp(T / p_opening, 0.0, 1.0);
+  float g = p_grow * (1.0 - 0.92 * start * start * start);
   float vis = step(0.03, g);
   // Three bold crystalline frost patches spread along the floor zone under the sinking cone.
   vec2 p1 = (uv - vec2(-0.44, 0.1)) * vec2(1.0, 1.38);

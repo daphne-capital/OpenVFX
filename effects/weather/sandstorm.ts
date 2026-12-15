@@ -23,6 +23,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const pixel = fx.look.theme.pixel > 0;
 
+  // Pixel marks snap up to whole blocks. Leave space between the streaks and shade
+  // the jumping grains under a veil of dust, with darker layers in the distance.
+  const nearRate = pixel ? 1.8 : calm ? 9 : 18;
+  const grainRate = pixel ? 2.5 : calm ? 6 : 14;
+  const dustRate = pixel ? 0.45 : calm ? 1.6 : 3.2;
+  const debrisRate = pixel ? 0.75 : calm ? 1 : 2.2;
+  const shade = (p: Particle, light: number): void => {
+    if (!pixel) return;
+    p.rgb[0] *= light; p.rgb[1] *= light; p.rgb[2] *= light;
+  };
+
   // Horizontal speeds scale gently with width so sand crosses the whole area cleanly.
   const farSpeed = (calm ? 6 : 9.5) * windSpeed;
   const nearSpeed = (calm ? 9 : 15) * windSpeed;
@@ -37,19 +48,24 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Compute total in-air particle count and cap gracefully so max params and intensity 3 stay within budget.
   const hScale = height / 9;
   const estFar = !pixel && !calm ? 10 * (area + farTravel) * hScale * 1.0 : 0;
-  const estNear = (calm ? 9 : pixel ? 9 : 18) * (area + nearTravel) * hScale * 0.6;
-  const estGrains = (calm ? 6 : pixel ? 7 : 14) * (area + grainTravel) * hScale * 0.75;
-  const estDust = curtains > 0 ? (calm ? 1.6 : pixel ? 1.6 : 3.2) * (area + dustTravel) * 1.5 * curtains : 0;
-  const estDebris = debris > 0 ? (calm ? 1 : 2.2) * area * 0.5 * debris : 0;
+  const estNear = nearRate * (area + nearTravel) * hScale * 0.6;
+  const estGrains = grainRate * (area + grainTravel) * hScale * 0.75;
+  const estDust = curtains > 0 ? dustRate * (area + dustTravel) * 1.5 * curtains : 0;
+  const estDebris = debris > 0 ? debrisRate * area * 0.5 * debris : 0;
   const inAir = (estFar + estNear + estGrains + estDust + estDebris) * density * fx.intensity;
   const cap = fx.intensity > 1 ? MOST * Math.min(2, fx.intensity) : MOST;
-  const k = density * fx.intensity * Math.min(1, cap / Math.max(1e-6, inAir));
+  // A long snapped streak sweeps out a broad, high-contrast bar at each step.
+  // Use a sparser foreground as streaks grow, carrying dense storms in the slower haze.
+  const drive = density * fx.intensity;
+  const pixelDrive = 1.4 * drive / (0.5 + drive) / Math.sqrt(Math.max(1, windSpeed) * Math.max(1, gritLength));
+  const k = (pixel ? pixelDrive : drive) * Math.min(1, cap / Math.max(1e-6, inAir));
   const faint = Math.min(1, Math.sqrt(1.6 / Math.max(0.5, k)));
 
   // Soft edge feather (soft themes) or organic size taper (flat themes, keeping alpha solid so flat-fades stays 0%).
   const side = Math.min(1.5, half * 0.3);
   const vEdge = Math.min(1.2, top * 0.28);
   const clipSand = (maxLenFactor: number) => (p: Particle): void => {
+    shade(p, 0.7 + 0.12 * p.r[1]);
     const len = p.size * p.aspect * maxLenFactor;
     const pad = side * (0.65 + 0.7 * p.r[2]);
     const ex = ease.smooth(clamp01((half - (Math.abs(p.x) + len * 0.75)) / pad));
@@ -77,7 +93,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'haze', color: 'gold', color2: 'secondary', color3: 'accent',
       alpha: (u) => {
         const swell = calm ? 1 : 0.85 + 0.15 * Math.sin(u * TAU);
-        return clamp01((soft ? 0.33 : pixel ? 0.24 : 0.27) * haze * swell);
+        return clamp01((soft ? 0.33 : pixel ? 0.28 + 0.14 * drive / (1 + drive) : 0.27) * haze * swell);
       },
       p: { strength: Math.min(1, 0.8 + 0.16 * density), swell: calm ? 0.2 : 0.66 },
       close: { alpha: fall(0, ease.out) },
@@ -99,10 +115,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 3. Low rolling curtains of dust sweeping across the floor every 3 s.
-  // Pixel themes use deeper secondary sand hues and sleeker clouds so 12 fps stepping never triggers WCAG luminance flashes.
   if (curtains > 0) {
     fx.sprites({
-      name: 'curtains', sprite: 'puff', rate: (calm ? 1.6 : pixel ? 1.6 : 3.2) * (area + dustTravel) * k * curtains, life: 1.5,
+      name: 'curtains', sprite: 'puff', rate: dustRate * (area + dustTravel) * k * curtains, life: 1.5,
       from: { shape: 'box', w: area + dustTravel, h: height * 0.28, at: [-dustTravel * 0.5, -top + height * 0.17] },
       dir: 0.03, spread: 0.07, speed: [dustSpeed * 0.8, dustSpeed * 1.2],
       drag: 1.8, gravity: [dustSpeed * 1.75, -0.35],
@@ -113,6 +128,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alpha: flat ? 1 : 0.24 * faint, alphaOver: 1, glow: soft ? 0.12 : 0,
       wobble: calm ? undefined : { amp: 0.14, freq: 1.7 },
       each: (p: Particle) => {
+        shade(p, 0.6);
         // Group low puffs into rolling curtains passing along +x in waves.
         const wave = calm ? 1 : 0.45 + 0.55 * Math.cos((p.x / Math.max(4.5, area * 0.5) + p.r[0] * 0.35) * TAU);
         p.size *= 0.6 + 0.4 * wave;
@@ -137,7 +153,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. Fast foreground horizontal grit streaks racing along +x.
   fx.sprites({
-    name: 'grit', sprite: 'streak', rate: (calm ? 9 : pixel ? 9 : 18) * (area + nearTravel) * hScale * k, life: 0.6,
+    name: 'grit', sprite: 'streak', rate: nearRate * (area + nearTravel) * hScale * k, life: 0.6,
     from: { shape: 'box', w: area + nearTravel, h: height * 0.94, at: [-nearTravel * 0.5, 0] },
     dir: -0.05, spread: 0.055, speed: [nearSpeed * 0.85, nearSpeed * 1.15],
     drag: DRAG, gravity: [nearSpeed * DRAG, -1.6],
@@ -151,7 +167,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 5. Fine airborne swirling sand grains for dry gritty texture.
   fx.sprites({
-    name: 'grains', sprite: 'mote', rate: (calm ? 6 : pixel ? 7 : 14) * (area + grainTravel) * hScale * k, life: 0.75,
+    name: 'grains', sprite: 'mote', rate: grainRate * (area + grainTravel) * hScale * k, life: 0.75,
     from: { shape: 'box', w: area + grainTravel, h: height * 0.9, at: [-grainTravel * 0.5, 0] },
     dir: -0.04, spread: 0.14, speed: [nearSpeed * 0.58, nearSpeed * 0.86],
     drag: DRAG, gravity: [nearSpeed * 0.7 * DRAG, -1.8],
@@ -167,7 +183,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (debris > 0) {
     const hopSpeed = (calm ? 4.5 : 7.8) * windSpeed;
     fx.sprites({
-      name: 'debris', sprite: 'shard', rate: (calm ? 1 : 2.2) * area * k * debris, life: [0.35, 0.5],
+      name: 'debris', sprite: 'shard', rate: debrisRate * area * k * debris, life: [0.35, 0.5],
       from: { shape: 'box', w: area * 0.92, h: 0.35, at: [-area * 0.12, -top + 0.5] },
       dir: 0.36, spread: 0.26, speed: [hopSpeed * 0.75, hopSpeed * 1.2],
       drag: 0.45, gravity: 16,
@@ -177,6 +193,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       color: ['secondary', 'gold', 'secondary'],
       alpha: flat ? 1 : 0.94, alphaOver: 1, glow: soft ? 0.15 : 0,
       each: (p: Particle) => {
+        shade(p, 0.78);
         const ex = ease.smooth(clamp01((half - Math.abs(p.x)) / (side * 0.7)));
         const ey = clamp01((p.y + top + 0.05) / 0.28) * clamp01((top - p.y) / 0.5);
         const mask = ex * ey;

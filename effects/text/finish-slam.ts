@@ -32,10 +32,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const uLevel = LEVEL_AT / wordEnd;
   const uFade = fadeStart / wordEnd;
 
-  // 1. Brief bright screen wash right on the slam frame (flash: true so the safety limiter and reduced motion see it).
+  // 1. Pick up the stripe's accent as the letters descend. Peak once at contact, then clear before the snap.
+  const flashDuration = SLAM + 0.16;
   fx.post(screenTint, {
-    name: 'flash', at: SLAM - 0.02, dur: 0.18, color: 'core', flash: true,
-    alpha: keys([0, 0.38], [0.16, 0.45], [0.58, 0.14], [1, 0]),
+    name: 'flash', dur: flashDuration, color: 'accent', flash: true,
+    alpha: keys([0, 0], [SLAM / flashDuration, 0.45], [(SLAM + 0.08) / flashDuration, 0.14], [1, 0]),
     p: { radial: 0.12 },
   });
 
@@ -146,25 +147,35 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: ['core', 'accent'], glow: 0.65,
   });
 
-  // 7. The huge stamped word: slams down from ~1.8x size at a slant in 0.1 s, holds a beat, snaps level, holds, exits.
+  // 7. Fit the entire tilted stamp, including its outline and drop plate. The host measures the
+  // font, so estimate in ems here, allowing for full-width glyphs and the text texture padding.
+  let advance = 0;
+  for (const glyph of label) {
+    advance += /[MW@%]|[^ -~]/.test(glyph) ? 1.2 : /[0-9Iil .!]/.test(glyph) ? 0.66 : 0.8;
+  }
+  const stroke = 2 * fx.look.theme.font.outline;
+  const diagonal = Math.hypot(advance + stroke, 1 + stroke) / (1.7 + stroke);
+  const room = 3.72 * size / diagonal;
+  const stamp = Math.min(size, room / 1.22);
+  const opening = Math.min(1.82 * stamp, room);
   const wordSize = (u: number): number => {
     if (calm) {
-      if (u < uSlam) return size * (1.12 - 0.12 * ease.outCubic(u / uSlam));
-      if (u < uFade) return size;
+      if (u < uSlam) return stamp * (1.12 - 0.12 * ease.outCubic(u / uSlam));
+      if (u < uFade) return stamp;
       const e = (u - uFade) / Math.max(1e-4, 1 - uFade);
-      return flat ? size * (e < 0.76 ? 1 - 0.62 * ease.in(e / 0.76) : 0) : size * (1 - 0.06 * e);
+      return flat ? stamp * (e < 0.76 ? 1 - 0.62 * ease.in(e / 0.76) : 0) : stamp * (1 - 0.06 * e);
     }
-    if (u < uSlam) return size * (1.82 - 0.9 * ease.inCubic(u / uSlam));
+    if (u < uSlam) return opening - (opening - 0.92 * stamp) * ease.inCubic(u / uSlam);
     const bounceEnd = uSlam + 0.06 / wordEnd;
-    if (u < bounceEnd) return size * (0.92 + 0.08 * ease.outBack((u - uSlam) / (bounceEnd - uSlam)));
+    if (u < bounceEnd) return stamp * (0.92 + 0.08 * ease.outBack((u - uSlam) / (bounceEnd - uSlam)));
     if (u >= uSnapStart && u < uLevel) {
       const s = (u - uSnapStart) / Math.max(1e-4, uLevel - uSnapStart);
-      return size * (1 + 0.09 * Math.sin(Math.PI * s));
+      return stamp * (1 + 0.09 * Math.sin(Math.PI * s));
     }
-    if (u < uFade) return size;
+    if (u < uFade) return stamp;
     const e = (u - uFade) / Math.max(1e-4, 1 - uFade);
     // Flat themes shrink quickly and cut off while still readable instead of turning into a speck or checkerboard.
-    return flat ? size * (e < 0.74 ? 1 - 0.62 * ease.in(e / 0.74) : 0) : size * (1 + 0.07 * ease.out(e));
+    return flat ? stamp * (e < 0.74 ? 1 - 0.62 * ease.in(e / 0.74) : 0) : stamp * (1 + 0.07 * ease.out(e));
   };
   const wordRot = (u: number): number => {
     if (calm) return 0;
@@ -183,7 +194,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (!calm && soft) {
     fx.text({
       name: 'word', at: SLAM, dur: 0.22, text: label, color: 'accent',
-      size: (u) => size * (1.03 + 0.3 * ease.outCubic(u)),
+      size: ramp(1.03 * stamp, Math.min(1.33 * stamp, room), ease.outCubic),
       rot: slant,
       alpha: (u) => 0.38 * (1 - ease.out(u)),
     });
@@ -193,7 +204,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (fx.look.theme.font.outline < 0.16) {
     fx.text({
       name: 'word', at: 0, dur: wordEnd, text: label, color: 'secondary',
-      pos: [0.06 * size, -0.06 * size],
+      pos: [0.06 * stamp, -0.06 * stamp],
       size: wordSize, rot: wordRot, alpha: wordAlpha,
     });
   }
@@ -234,7 +245,7 @@ export default defineEffect({
   extentMax: 6.6,
   needs: ['text'],
   params: {
-    size: { default: 2.45, min: 1.4, max: 3.1, about: 'Cap height of the stamped word in units after landing; it slams down from roughly double this size.' },
+    size: { default: 2.45, min: 1.4, max: 3.1, about: 'Height of the landed stamp in units. Long labels scale down to fit the opening zoom.' },
     slant: { default: 0.24, min: -0.45, max: 0.45, about: 'Initial tilt of the word in radians when it slams down, before snapping level; negative tilts the other way.' },
     hold: { default: 1.5, min: 0.45, max: 1.75, about: 'Seconds the word and speed-line banner hold on screen after snapping level before exiting.' },
     stripeHeight: { default: 1, min: 0.45, max: 1.55, about: 'Height of the speed-line banner behind the word, as a share of the usual band.' },

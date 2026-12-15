@@ -9,8 +9,6 @@ const PERIOD = 6;
 const ATTACK = 0.35;
 /** Fade-out window after stop() is called. */
 const RELEASE = 0.9;
-/** Cap on specks in flight at intensity 1 so large areas and dense rooms stay inside the 1200-particle budget. */
-const MOST = 1060;
 
 /**
  * Shared builder for the normal and reduced-motion versions.
@@ -30,7 +28,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Soft themes draw 'mote' as a radial glow whose bright core is roughly half its quad radius;
   // compensating keeps soft specks crisp and visible at game scale while still reading as fine dust.
-  const softSize = 1 + 1.32 * fx.look.edge;
+  const room = Math.min(1, Math.sqrt(area / 5.5));
+  // A grid with soft edges still loses the outside of each speck to its halo. Keep its core a full grain.
+  const grain = fx.look.sprites.mote === 'glow' ? 1.68 + 0.34 * fx.look.edge : 1.21 + 0.8 * fx.look.edge;
+  const softSize = room * (coarse ? 0.87 + 0.69 * Math.sqrt(fx.look.edge) : grain);
 
   // Normal vector perpendicular to the slanted band of light.
   const angleRad = (fx.p.bandAngle * Math.PI) / 180;
@@ -44,19 +45,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const edgeW = Math.min(0.6, halfW * 0.22);
   const edgeH = Math.min(0.55, halfH * 0.22);
 
-  // Scale speck rate smoothly with area so wider rooms stay evenly dusted without blowing the particle budget.
-  const areaFactor = Math.pow(area / 5.5, 1.15);
-  const calmFill = calm ? 1.18 : 1;
-  const rawFar = 132 * areaFactor * calmFill;
-  const rawMain = 175 * areaFactor * calmFill;
-  const rawGlint = 115 * areaFactor * calmFill;
-  // Estimate specks actually drawn (glints outside the band are culled) and cap cleanly inside budget.
-  const litShare = Math.min(1, fx.p.bandWidth * 1.45 + (1 - contrast) * 0.4);
-  const estInAir = (rawFar * 3 + rawMain * 3 + rawGlint * 2 * litShare) * fx.p.density * fx.intensity;
-  const cap = MOST * Math.min(2, fx.intensity);
-  const k = fx.p.density * fx.intensity * Math.min(1, cap / Math.max(1e-6, estInAir));
+  // Create depth with the size, speed and light of the three groups. All lie in the same plane
+  // so a change of scale keeps every grain visible. Grow the rates smoothly over the whole room range.
+  const areaFactor = (area / 14) ** 0.54;
+  const densityFactor = (fx.p.density / 2.5) ** 0.6;
+  const strength = 3 * fx.intensity / (2 + fx.intensity);
+  const k = areaFactor * densityFactor * strength;
 
-  // Spawn slightly beyond the soft edges so drifting specks glide in seamlessly from all sides.
   const box = { shape: 'box' as const, w: area * 1.04, h: halfH * 2.04 };
 
   // Slow organic air currents (stilled in reduced motion).
@@ -81,57 +76,60 @@ function make(fx: Fx<Params>, calm: boolean): void {
     ease.smooth(clamp01((halfW - Math.abs(x)) / edgeW)) * ease.smooth(clamp01((halfH - Math.abs(y)) / edgeH));
 
   /** Brighten/dim a speck according to its place in the light band while preserving any game or part recolour. */
-  const shadeMote = (baseDim: number, isFar: boolean) => (p: Particle): void => {
-    const inside = boxClip(p.x, p.y);
-    if (inside <= 0.004) {
-      p.alpha = 0;
-      return;
-    }
-    const lit = bandLit(p.x, p.y);
-    const shine = lerp(outsideFloor, 1, lit);
-    // Gentle slow tumble shimmer (not blinking) as tiny dust flakes turn in air currents.
-    const tumble = calm ? 1 : 0.88 + 0.12 * Math.sin(p.age * (1.4 + p.r[0] * 1.2) + p.r[1] * TAU);
-
-    if (darkBg) {
-      // Dim specks outside the band and warm in-band specks toward pale sunlit dust while preserving hue.
-      const dim = lerp(0.46, 1, shine);
-      const lift = (isFar ? 0.3 : 0.54) * lit;
-      p.rgb[0] = p.rgb[0] * dim + (1 - p.rgb[0] * dim) * lift;
-      p.rgb[1] = p.rgb[1] * dim + (1 - p.rgb[1] * dim) * lift;
-      p.rgb[2] = p.rgb[2] * dim + (1 - p.rgb[2] * dim) * lift;
-    } else {
-      // Over light backdrops, keep in-band specks deeper and crisper against paper while outside specks stay gentle.
-      const deepen = lerp(1.02, 0.7, lit);
-      p.rgb[0] = clamp01(p.rgb[0] * deepen);
-      p.rgb[1] = clamp01(p.rgb[1] * deepen);
-      p.rgb[2] = clamp01(p.rgb[2] * deepen);
-    }
-
-    if (soft) {
-      p.alpha *= inside * shine * tumble * baseDim;
-      p.size *= lerp(0.76, 1.18, lit);
-      p.glow *= lerp(0.28, 1, lit);
-    } else if (coarse) {
-      // Pixel theme: keep drawn specks solid (avoiding dither flicker) and express the light band by tone, size and density.
-      const vis = inside * shine;
-      if (vis < 0.28 && p.r[3] > vis * 2.2) {
+  const shadeMote = (baseDim: number, isFar: boolean) => {
+    const liftScale = fx.recoloured(isFar ? 'farDust' : 'motes') ? 0.12 : isFar ? 0.3 : 0.54;
+    return (p: Particle): void => {
+      const inside = boxClip(p.x, p.y);
+      if (inside <= 0.004) {
         p.alpha = 0;
         return;
       }
-      p.size *= lerp(0.7, 1.1, lit) * Math.sqrt(clamp01(inside * 1.3));
-      p.alpha *= vis < 0.4 ? 0.76 : 0.98;
-    } else {
-      // Toon theme: crisp inked specks, smaller and quieter outside the light band, fuller and brighter inside it.
-      p.size *= lerp(0.76, 1.14, lit) * ease.smooth(clamp01(inside * 1.5));
-      p.alpha *= ease.smooth(clamp01(inside * 1.6)) * lerp(0.62, 0.98, shine) * tumble;
-    }
+      const lit = bandLit(p.x, p.y);
+      const shine = lerp(outsideFloor, 1, lit);
+      // Gentle slow tumble shimmer (not blinking) as tiny dust flakes turn in air currents.
+      const tumble = calm ? 1 : 0.88 + 0.12 * Math.sin(p.age * (1.4 + p.r[0] * 1.2) + p.r[1] * TAU);
+
+      if (darkBg) {
+        // Dim specks outside the band and warm in-band specks toward pale sunlit dust while preserving hue.
+        const dim = lerp(0.46, 1, shine);
+        const lift = liftScale * lit;
+        p.rgb[0] = p.rgb[0] * dim + (1 - p.rgb[0] * dim) * lift;
+        p.rgb[1] = p.rgb[1] * dim + (1 - p.rgb[1] * dim) * lift;
+        p.rgb[2] = p.rgb[2] * dim + (1 - p.rgb[2] * dim) * lift;
+      } else {
+        // Over light backdrops, keep in-band specks deeper and crisper against paper while outside specks stay gentle.
+        const deepen = lerp(1.02, 0.7, lit);
+        p.rgb[0] = clamp01(p.rgb[0] * deepen);
+        p.rgb[1] = clamp01(p.rgb[1] * deepen);
+        p.rgb[2] = clamp01(p.rgb[2] * deepen);
+      }
+
+      if (soft) {
+        p.alpha *= inside * shine * tumble * baseDim;
+        p.size *= lerp(0.76, 1.18, lit);
+        p.glow *= lerp(0.28, 1, lit);
+      } else if (coarse) {
+        // Pixel theme: keep drawn specks solid (avoiding dither flicker) and express the light band by tone, size and density.
+        const vis = inside * shine;
+        if (vis < 0.28 && p.r[3] > vis * 2.2) {
+          p.alpha = 0;
+          return;
+        }
+        p.size *= lerp(0.7, 1.1, lit) * Math.sqrt(clamp01(inside * 1.3));
+        p.alpha *= vis < 0.4 ? 0.76 : 0.98;
+      } else {
+        // Toon theme: crisp inked specks, smaller and quieter outside the light band, fuller and brighter inside it.
+        p.size *= lerp(0.76, 1.14, lit) * ease.smooth(clamp01(inside * 1.5));
+        p.alpha *= ease.smooth(clamp01(inside * 1.6)) * lerp(0.62, 0.98, shine) * tumble;
+      }
+    };
   };
 
   // ---- 1. Distant fine background dust: faint, slow-drifting specks giving quiet atmospheric depth.
   fx.sprites({
     name: 'farDust',
     sprite: 'mote',
-    rate: rawFar * k,
+    rate: 62 * k,
     life: [2.4, 3],
     from: box,
     dir: 0.22,
@@ -146,7 +144,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fade(0.16, 0.22),
     color: ['secondary', 'primary', 'secondary'],
     glow: 0.72,
-    depth: 1.2,
     each: shadeMote(0.84, true),
     close: ending,
   });
@@ -155,7 +152,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sprites({
     name: 'motes',
     sprite: 'mote',
-    rate: rawMain * k,
+    rate: 85 * k,
     life: [2.2, 3],
     from: box,
     dir: 0.36,
@@ -168,18 +165,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.45], [0.15, 1], [0.85, 0.95], [1, 0.35]),
     alpha: 1,
     alphaOver: fade(0.15, 0.2),
-    color: ['primary', 'primary', 'core'],
+    color: fx.recoloured('motes') ? ['secondary', 'primary', 'core'] : ['primary', 'primary', 'core'],
     glow: 0.92,
-    depth: 0.6,
     each: shadeMote(1, false),
     close: ending,
   });
 
+  const glintLift = fx.recoloured('glints') ? 0.15 : 0.6;
   // ---- 3. Sunbeam glints: tiny crisp flecks catching the heart of the light band as they drift across it.
   fx.sprites({
     name: 'glints',
     sprite: 'flare',
-    rate: rawGlint * k,
+    rate: 51 * k,
     life: [1.5, 2],
     from: box,
     dir: 0.3,
@@ -188,7 +185,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     gravity: 0.075 * drift,
     drag: 1.1,
     wobble: wobbleMain,
-    size: coarse ? [0.05 * sz, 0.07 * sz] : [0.068 * sz * (1 + 0.68 * fx.look.edge), 0.1 * sz * (1 + 0.68 * fx.look.edge)],
+    size: coarse ? [0.038 * sz, 0.052 * sz] : [0.046 * sz * (1 + 0.68 * fx.look.edge), 0.074 * sz * (1 + 0.68 * fx.look.edge)],
     sizeOver: keys([0, 0.25], [0.32, 1], [0.68, 1], [1, 0.25]),
     rot: [0, TAU],
     spin: calm ? 0 : [-0.6, 0.6],
@@ -196,7 +193,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fade(0.18, 0.24),
     color: ['primary', 'core', 'primary'],
     glow: 0.96,
-    depth: 0.3,
     each(p) {
       const inside = boxClip(p.x, p.y);
       const lit = bandLit(p.x, p.y);
@@ -208,7 +204,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         return;
       }
       if (darkBg && lit > 0.01) {
-        const lift = 0.6 * lit;
+        const lift = glintLift * lit;
         p.rgb[0] += (1 - p.rgb[0]) * lift;
         p.rgb[1] += (1 - p.rgb[1]) * lift;
         p.rgb[2] += (1 - p.rgb[2]) * lift;
@@ -263,7 +259,7 @@ export default defineEffect({
     wander: { default: 1, min: 0.15, max: 2.5, about: 'How widely specks weave and bob on curling air currents: 0.15 drifts straight, 2.5 curls lazily.' },
     bandWidth: { default: 0.34, min: 0.12, max: 0.85, about: 'Width of the band of light across the area, as a share of the area width.' },
     bandAngle: { default: 32, min: -75, max: 75, about: 'Tilt of the band of light in degrees from vertical: 0 is straight down, 32 an angled sunbeam, negative tilts the other way.' },
-    contrast: { default: 0.78, min: 0, max: 1, about: 'How strongly specks dim outside the light band: 0 lights the whole area evenly, 1 hides dust outside the beam.' },
+    contrast: { default: 0.78, min: 0, max: 1, about: 'How strongly specks dim outside the light band: 0 lights the whole area evenly, 1 strongly dims dust away from the beam.' },
   },
   variants: {
     sunbeam: {
@@ -294,7 +290,7 @@ export default defineEffect({
     },
     sparse: {
       about: 'A whisper of fine dust in a quiet room: few tiny motes, slow drift and broad, even light.',
-      params: { density: 0.35, size: 0.75, drift: 0.45, contrast: 0.2, bandWidth: 0.7 },
+      params: { density: 0.52, size: 1.12, drift: 0.45, contrast: 0.2, bandWidth: 0.7 },
       parts: { farDust: { off: true } },
     },
   },

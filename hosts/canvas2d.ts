@@ -1,5 +1,6 @@
-// Host for Canvas 2D games and pages: effects are drawn with WebGL2 on a hidden canvas, then copied into the
-// game's own 2D context, at whatever point in its draw order the game chooses.
+// Host for Canvas 2D games and pages. The bridge draws on a hidden canvas and copies the result into the game's
+// own context at the point the game chooses. It uses WebGL2 when available and automatically falls back to
+// Canvas 2D when WebGL2 is unavailable or its context is lost. The fallback simplifies shader shapes and skips scene warps.
 //
 // Effects use the coordinates the game is drawing in at that moment: `bridge.draw(ctx, fx)` reads the context's
 // current transform. Call it inside the same save/translate/scale the world is drawn with and effects sit in world
@@ -29,11 +30,12 @@
 // moves with the world under the camera transform. The player from createVfx has `fx.sequence(steps, shared)` and
 // `fx.compose(steps, shared)` for chains and groups of effects.
 //
-// The effects' shaders are built at the first `bridge.draw`, so a first play does not stutter. `await bridge.warm(fx)`
+// On WebGL2 the shaders are built at the first `bridge.draw`, so a first play does not stutter. `await bridge.warm(fx)`
 // builds them earlier, on a loading screen (docs/WARM-UP.md).
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import type { Vfx } from '../core/player.ts';
+import { createCanvas2dRenderer } from '../render/canvas2d/renderer.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { WarmReport } from '../render/gl2/renderer.ts';
 
@@ -50,7 +52,7 @@ export interface Canvas2dBridge {
   /**
    * Draw the player's current frame into a 2D context, in the coordinates the context is drawing in now (its current
    * transform), over the whole canvas. Nothing about the context is left changed.
-   * On frames that hold a warp, what the canvas shows at this moment is the picture that gets bent, so call this
+   * On WebGL2 frames that hold a warp, what the canvas shows at this moment is the picture that gets bent, so call this
    * after the world is drawn and before the HUD. Those frames copy the canvas once; other frames do not.
    *
    * `pixelRatio` is the canvas's drawing-buffer pixels per CSS pixel, which sizes the pixel theme's blocks. Without
@@ -66,6 +68,7 @@ export interface Canvas2dBridge {
    * Build the shaders of this player's effects now. draw() does this by itself the first time it meets a player;
    * call it to start before the first frame. Resolves when they are built: draw() then gives each its first, empty
    * draw, one a call, on the bridge's hidden canvas. The same player gets the same promise. Never rejects.
+   * A first warm-up on the Canvas 2D fallback resolves immediately with zero shaders.
    */
   warm(vfx: Vfx): Promise<WarmReport>;
   dispose(): void;
@@ -73,10 +76,24 @@ export interface Canvas2dBridge {
 
 export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canvas2dBridge {
   const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
-  if (!gl) throw new Error('OpenVFX needs WebGL2, which this browser or device does not provide.');
+  let gl: WebGL2RenderingContext | null;
+  try {
+    gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+  } catch {
+    // Some browsers block context creation by throwing instead of returning null.
+    gl = null;
+  }
+  if (!gl) return fallbackBridge(canvas);
+  if (gl.isContextLost()) return fallbackBridge(document.createElement('canvas'));
   const renderer = createGl2Renderer(gl);
+  let disposed = false;
   const scene = createSceneTexture(gl);
+  // A WebGL canvas cannot switch context types. After loss, keep drawing the same player's frames on a fresh canvas.
+  let fallback: Canvas2dBridge | undefined;
+  const backup = () => {
+    if (!fallback && gl.isContextLost()) fallback = fallbackBridge(document.createElement('canvas'));
+    return fallback;
+  };
   const own = new Float32Array(16);
   own[10] = -1;
   own[15] = 1;
@@ -85,7 +102,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   const warm = (vfx: Vfx): Promise<WarmReport> => {
     let done = warmed.get(vfx);
     if (!done) {
-      done = renderer.warm(warmList(vfx.options, options.warm));
+      done = disposed ? renderer.warm([]) : backup()?.warm(vfx) ?? renderer.warm(warmList(vfx.options, options.warm));
       warmed.set(vfx, done);
     }
     return done;
@@ -93,6 +110,9 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   return {
     warm,
     draw(ctx, vfx, width, height, pixelRatio) {
+      if (disposed) return;
+      const cpu = backup();
+      if (cpu) return cpu.draw(ctx, vfx, width, height, pixelRatio);
       if (!warmed.has(vfx)) void warm(vfx);
       let w: number;
       let h: number;
@@ -129,15 +149,58 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       gl.disable(gl.SCISSOR_TEST);
       renderer.draw(frame, { viewProj, width: w, height: h, pixelRatio: ratio, scene: picture });
       if (renderer.calls === 0) return;
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
-      ctx.restore();
+      copy(ctx, canvas, w, h);
     },
-    get calls() { return renderer.calls; },
+    get calls() { return fallback?.calls ?? renderer.calls; },
     dispose() {
+      if (disposed) return;
+      disposed = true;
+      fallback?.dispose();
       scene.dispose();
       renderer.dispose();
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    },
+  };
+}
+
+/** Both paths composite once, preserving the game's current path, clip, transform and opacity. */
+function copy(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, canvas: HTMLCanvasElement, w: number, h: number): void {
+  ctx.save();
+  try {
+    ctx.resetTransform();
+    ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+  } finally {
+    ctx.restore();
+  }
+}
+
+function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
+  const renderer = createCanvas2dRenderer(canvas);
+  let disposed = false;
+  const ready = Promise.resolve<WarmReport>({ asked: 0, built: 0, failed: [], parallel: false, ms: 0 });
+  let calls = 0;
+  return {
+    warm: () => ready,
+    draw(ctx, vfx, width, height, pixelRatio = 1) {
+      if (disposed) return;
+      const frame = vfx.frame();
+      calls = 0;
+      if (!frame.items.length) return;
+      const fixed = width !== undefined && height !== undefined;
+      const w = Math.max(1, fixed ? Math.round(width * pixelRatio) : ctx.canvas.width);
+      const h = Math.max(1, fixed ? Math.round(height * pixelRatio) : ctx.canvas.height);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      const view = fixed ? new DOMMatrix().scale(w / width, h / height) : ctx.getTransform();
+      calls = renderer.draw(frame, view);
+      if (calls) copy(ctx, canvas, w, h);
+    },
+    get calls() { return calls; },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      renderer.dispose();
+      calls = 0;
     },
   };
 }

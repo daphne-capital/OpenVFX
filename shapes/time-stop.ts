@@ -268,7 +268,7 @@ vec4 shape(vec2 uv) {
   float wt = p_weight;
   float minW = min(0.042, opaque * max(0.75 * px, 0.75 * PIXEL));
   float gCount = floor(p_gears + 0.5);
-  float spin = floor(p_gearSpin + (p_gearSpin >= 0.0 ? 0.5 : -0.5));
+  float spin = p_gearSpin;
 
   // Three meshed gears (12, 8, and 6 teeth) turning by 2 teeth per period -> identical at U=0 and U=1.
   // Keep pixel-art spokes lean (0.52 * PIXEL) so hollow interiors remain open and legible.
@@ -294,8 +294,8 @@ vec4 shape(vec2 uv) {
   if (gCount >= 2.5) dGear = min(dGear, dG3);
 
   // Two ornate clock hands turning clockwise slowly with T, plus a central hub pin.
-  float minAng = TURN * (p_phase + 0.22) - p_handSpeed * 0.45 * T;
-  float hrAng = TURN * (p_phase + 0.56) - p_handSpeed * 0.12 * T;
+  float minAng = TURN * (p_phase + 0.22) + p_handSpeed * 0.45 * T;
+  float hrAng = TURN * (p_phase + 0.56) + p_handSpeed * 0.12 * T;
   float minHW = max(0.024 * wt, minW * 1.12);
   float hrHW = max(0.036 * wt, minW * 1.38);
   float dMinH = handSdf(uv, minAng, R * 0.70, R * 0.15, minHW, 0.74);

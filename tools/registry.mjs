@@ -75,6 +75,15 @@ export async function generate() {
   return { ...built, changed };
 }
 
+/**
+ * The files among `sources` that hold a carriage return under `root`. .gitattributes makes every text file LF, so a
+ * file with Windows line endings is one checkout's doing: publishing it would give the same commit a second set of
+ * checksums, and a registry built from a fresh clone would not match the one that is live.
+ */
+export function windowsLineEndings(sources, root = ROOT) {
+  return sources.filter((source) => readFileSync(join(root, source)).includes(13));
+}
+
 export async function verify() {
   const built = await buildRegistry();
   return { ...built, stale: staleFiles(built.outputs) };
@@ -90,6 +99,10 @@ export async function verify() {
  */
 export async function publish(out, { js = false } = {}) {
   const built = await buildRegistry({ js });
+  const crlf = windowsLineEndings(built.sources);
+  if (crlf.length > 0) {
+    throw new Error(`Not published: ${crlf.length} file(s) have Windows line endings in this checkout, and the repository's are LF, so their checksums would not be the commit's:\n${crlf.map((f) => `  ${f}`).join('\n')}\nWrite them again from the commit with: git checkout-index -f -u -- ${crlf.join(' ')}`);
+  }
   const target = resolve(out);
   if (existsSync(target) && readdirSync(target).length > 0) {
     const previous = read(join(target, 'index.json'));

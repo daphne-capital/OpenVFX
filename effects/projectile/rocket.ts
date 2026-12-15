@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, lerp, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle } from '../../core/index.ts';
+import type { Fx, Particle, Role, SpritesSpec, Vec2 } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { rocketBody, rocketFlame } from '../../shapes/rocket.ts';
 
@@ -18,6 +18,9 @@ const coolSmoke = (p: Particle): void => {
 
 /** Shared builder for full and reduced-motion rocket flight and blast. */
 function make(fx: Fx<Params>, calm: boolean): void {
+  const smokePaint = (part: string): readonly Role[] => fx.recoloured(part)
+    ? ['primary', 'accent', 'accent', 'secondary', 'secondary']
+    : ['core', 'primary', 'secondary', 'dark', 'dark'];
   const flight = fx.p.flight;
   const reach = fx.p.reach;
   const S = fx.p.size * Math.sqrt(fx.intensity);
@@ -64,10 +67,40 @@ function make(fx: Fx<Params>, calm: boolean): void {
     return Math.hypot(dx, dy) > 1e-4 ? Math.atan2(dy, dx) : 0;
   };
 
-  fx.motion(posAt);
+  // A held drawing samples the middle of its frame. Pin the first impact
+  // drawing to its target even when the host is still before the hit cue.
+  // Keep continuous birth positions along the smoke trail before impact.
+  const fps = fx.look.theme.fps;
+  fx.motion((age) => {
+    const shown = fps > 0 ? (Math.floor(age * fps + 1e-6) + 0.5) / fps : age;
+    return posAt(shown >= flight ? flight : age);
+  });
+
+  // Keep the artwork's trailing edge aligned with the body as it turns. Read
+  // the live aim from the layer so a host can supply it after construction.
+  const tail = (u: number, offset: number): Vec2 => {
+    const a = headingAt(u);
+    return [-Math.cos(a) * offset * S, -Math.sin(a) * offset * S];
+  };
+  // Emit in short intervals along the curve. The core remembers each birth
+  // point in world space and applies the game's wind, lift and floor.
+  const wake = (rate: number, offset: number, radius: number, spec: SpritesSpec): void => {
+    const total = Math.max(1, Math.round(rate * n * flight));
+    const steps = Math.min(12, total);
+    const dt = flight / steps;
+    for (let i = 0; i < steps; i++) {
+      const u = (i + 0.5) / steps;
+      const count = Math.round(total * (i + 1) / steps) - Math.round(total * i / steps);
+      fx.sprites({
+        ...spec, at: i * dt, count, emit: dt, world: true,
+        from: { shape: 'disc', r: radius * S, get at() { return tail(u, offset); } },
+        get dir() { return headingAt(u) + Math.PI; },
+      });
+    }
+  };
 
   // ---- 1. Launch backblast & ignition puff (stays behind in the world at the start point).
-  if (fx.p.backblast > 0.02) {
+  if (fx.p.backblast > 0) {
     const bb = fx.p.backblast;
     if (soft) {
       fx.sprites({
@@ -76,7 +109,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         sprite: 'glow',
         count: 1,
         life: 0.16,
-        from: { shape: 'point', at: [-0.3 * S, 0] },
+        from: { shape: 'point', get at() { return tail(0, 0.3); } },
         size: 0.84 * S * Math.sqrt(bb),
         sizeOver: ramp(0.55, 1.15, ease.out),
         color: ['core', 'primary'],
@@ -90,11 +123,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'backblast',
       at: 0,
       sprite: 'puff',
-      count: Math.round(10 * bb * n),
+      count: 10 * bb * n,
       emit: 0.03,
       life: [0.26, 0.46],
-      from: { shape: 'disc', r: 0.14 * S, at: [-0.28 * S, 0] },
-      dir: Math.PI,
+      from: { shape: 'disc', r: 0.14 * S, get at() { return tail(0, 0.28); } },
+      get dir() { return headingAt(0) + Math.PI; },
       spread: 1.05,
       speed: [2.2 * S, 5.4 * S],
       drag: 5.0,
@@ -103,7 +136,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.45], [0.22, 1.1], [0.75, 1.35], [1, 0.12]),
       rot: [0, TAU],
       spin: [-1.4, 1.4],
-      color: ['core', 'primary', 'secondary', 'dark', 'dark'],
+      color: smokePaint('backblast'),
       alpha: soft ? 0.78 : 0.9,
       alphaOver: keys([0, 0.9], [0.2, 0.95], [0.65, 0.6], [1, 0]),
       glow: 0.58,
@@ -114,11 +147,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'backblast',
       at: 0,
       sprite: 'spark',
-      count: Math.round(10 * bb * n),
+      count: 10 * bb * n,
       emit: 0.025,
       life: [0.14, 0.28],
-      from: { shape: 'point', at: [-0.26 * S, 0] },
-      dir: Math.PI,
+      from: { shape: 'point', get at() { return tail(0, 0.26); } },
+      get dir() { return headingAt(0) + Math.PI; },
       spread: 0.95,
       speed: [3.2 * S, 6.8 * S],
       drag: 5.2,
@@ -137,15 +170,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 2. Thick billowing smoke trail: puffs start hot right at the flame and grow, cool and drift in world space.
   const smokeMaxLife = Math.min(0.64, after);
   const smokeMinLife = Math.min(0.4, smokeMaxLife * 0.65);
-  fx.sprites({
+  wake(fx.p.smoke, 0.32, 0.14, {
     name: 'smoke',
-    at: 0,
-    dur: flight,
     sprite: 'puff',
-    rate: fx.p.smoke * n,
     life: [smokeMinLife, smokeMaxLife],
-    from: { shape: 'disc', r: 0.14 * S, at: [-0.24 * S, 0] },
-    dir: Math.PI,
     spread: 1.2,
     speed: [0.35 * S, 1.25 * S],
     drag: 3.2,
@@ -155,12 +183,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.45], [0.18, 1.05], [0.72, 1.82], [1, 0.14]),
     rot: [0, TAU],
     spin: [-1.1, 1.1],
-    color: ['core', 'primary', 'secondary', 'dark', 'dark'],
+    color: smokePaint('smoke'),
     alpha: soft ? 0.76 : 0.9,
     alphaOver: keys([0, 0.88], [0.2, 0.95], [0.68, 0.68], [0.94, 0.1], [1, 0]),
     glow: 0.72,
     each: coolSmoke,
-    world: true,
   });
 
   // ---- 3. Tail flame tongue, exhaust sparks, and riding light.
@@ -171,10 +198,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'flame',
       at: 0,
       dur: flight,
-      pos: (u) => {
-        const a = headingAt(u);
-        return [-Math.cos(a) * 0.42 * S, -Math.sin(a) * 0.42 * S];
-      },
+      pos: (u) => tail(u, 0.42),
       size: 0.84 * S,
       color: 'primary',
       color2: 'core',
@@ -188,10 +212,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'flame',
     at: 0,
     dur: flight,
-    pos: (u) => {
-      const a = headingAt(u);
-      return [-Math.cos(a) * 0.44 * S, -Math.sin(a) * 0.44 * S];
-    },
+    pos: (u) => tail(u, 0.44),
     size: [flameSize * 1.15, flameSize * 0.82],
     rot: headingAt,
     color: 'primary',
@@ -203,15 +224,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // Crisp exhaust sparks streaming out behind the nozzle.
-  fx.sprites({
+  wake(32, 0.46, 0, {
     name: 'flame',
-    at: 0,
-    dur: flight,
     sprite: 'spark',
-    rate: 32 * n,
     life: [0.08, 0.16],
-    from: { shape: 'point', at: [-0.46 * S, 0] },
-    dir: Math.PI,
     spread: 0.55,
     speed: [2.4 * S, 4.8 * S],
     drag: 4.5,
@@ -223,7 +239,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fall(0.35),
     color: ['core', 'primary', 'secondary'],
     glow: soft ? 1 : 0.35,
-    world: true,
   });
 
   // ---- 4. Rocket body (drawn on top of flame and smoke so the missile silhouette stays crisp).
@@ -312,7 +327,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.42], [0.22, 1.14], [0.72, 1.32], [1, 0.12]),
     rot: [0, TAU],
     spin: [-1, 1],
-    color: ['core', 'primary', 'secondary', 'dark', 'dark'],
+    color: smokePaint('blast'),
     alpha: soft ? 0.8 : 0.9,
     alphaOver: keys([0, 0.85], [0.16, 0.96], [0.62, 0.68], [0.92, 0.1], [1, 0]),
     glow: 0.78,
@@ -320,7 +335,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 6. Arrival sparks thrown outward from the detonation under real gravity.
-  if (fx.p.sparks >= 1) {
+  if (fx.p.sparks > 0) {
     const sparkMaxLife = Math.min(0.44, after * 0.92);
     const sparkMinLife = Math.min(0.22, sparkMaxLife * 0.55);
     fx.sprites({
@@ -368,7 +383,7 @@ export default defineEffect({
   id: 'projectile.rocket',
   title: 'Rocket',
   category: 'projectile',
-  use: 'A rocket or missile fires with a backblast, flies to a target trailing thick cooling smoke, then detonates and sends the "hit" signal on arrival.',
+  use: 'A rocket with a winding smoke trail and a burst on arrival. Play at the start with target, or at the midpoint of the default +x flight. Emits hit on arrival.',
   find: {
     en: ['rocket', 'missile', 'bazooka', 'rpg', 'warhead', 'smoke trail rocket', 'projectile rocket', 'explosive shot'],
     zh: ['火箭弹', '导弹', '火箭筒', '烟雾尾迹', '飞弹', '爆炸弹道'],
@@ -388,7 +403,7 @@ export default defineEffect({
     size: { default: 1, min: 0.55, max: 1.7, about: 'Scale of the rocket body, tail flame and smoke puffs.' },
     blast: { default: 1, min: 0.5, max: 1.8, about: 'Size of the compact arrival explosion, shock ring and smoke bloom.' },
     backblast: { default: 1, min: 0, max: 2, about: 'Strength of the launch puff and backblast sparks kicked backward at ignition; 0 launches clean.' },
-    sparks: { default: 12, min: 0, max: 28, about: 'Hot sparks burst out where the rocket lands.' },
+    sparks: { default: 12, min: 0, max: 28, about: 'Hot sparks bursting where the rocket lands. Use 0 for none.' },
   },
   variants: {
     bazooka: {

@@ -1,16 +1,23 @@
 {
   "id": "explosion.cluster",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Hazel",
+  "scores": {
+    "reads": 4,
+    "timing": 5,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "Separate flashes and rings trace a scattered or marching chain even at 96 pixels, then the puffs shrink away cleanly, though the neon smoke is faint after 1.1 seconds. Single and combined colours, individual part switches and tints, both blends, eight parameter ranges and all ten variant pairings worked, with a little rightward smoke motion even at zero drift.",
   "source": {
-    "effects/explosion/cluster.ts": "03337c4089c15c1f5b35eb9fda795133d8632ce2b96b7b2a43db05cd421f1141",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/explosion/cluster.ts": "589985db4a7b06ddd51da6e6b3fa5829286faaa269eb5b501aad2cc8dc24472c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "0f76eb6f239c4ac888ba7066d6df6ca06eff76cff7e383bf73484bb532e93910",
-  "at": "2026-12-14T07:20:01.194Z",
+  "sheet": "f44af315ea637ccab1cbc1112320b88fb18f0da4f72ca3a38814b71a5f9709fc",
+  "at": "2026-12-15T08:26:07.511Z",
   "history": []
 }

@@ -19,7 +19,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const k = Math.sqrt(fx.intensity);
   const w = HALF_W * fx.p.span;
   const h = HALF_H * fx.p.span;
-  const dens = fx.p.density * (0.9 + 0.1 * k);
+  // Translucent gas can grow fainter. Flat gas instead narrows around its
+  // filament, retaining a visible streak when the view has no stars or dust.
+  const density = fx.p.density;
+  const dens = (fx.look.solid > 0 && density < 1 ? density ** 0.52 : density) * (0.9 + 0.1 * k);
   // Whole periodic drift cycles per 12 s loop so the loop wraps with zero seam.
   const drift = calm ? 0 : Math.round(fx.p.driftSpeed);
   const driftDir = drift < 0 ? Math.PI + BAND_TILT : BAND_TILT;
@@ -96,7 +99,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'dustLanes', size: [w * 0.94, h * 0.92], color: 'dark', color2: 'secondary', color3: 'dark',
       glow: 0, alpha: 1,
       p: {
-        density: dens * (0.74 + 0.34 * dust), drift, warp: warp * 1.22, dust: 0.88 + 0.58 * dust,
+        density: dens * (0.74 + 0.34 * dust), drift, warp: warp * 1.22, dust: 1.46 * dust ** 0.56,
         swell: 0, pulse: 1, shift: seedShift + 0.85, tilt: tilt + 0.1, zoom: 1.18,
         cutoff: flat ? 0.42 : 0.35, softAlpha: 0.62, kind: 1,
       },

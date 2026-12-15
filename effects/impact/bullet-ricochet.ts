@@ -41,7 +41,7 @@ function ricochet(fx: Fx<Param>, calm: boolean): void {
   const sparkComp = 1 / Math.pow(fx.look.chunk, 0.42);
 
   // ---- 1. Small puff of scrape dust hanging for ~0.3 s right at the metal contact point (drawn behind sparks/flash).
-  if (fx.p.dust >= 1) {
+  if (fx.p.dust > 0) {
     const dustSizeCurve = soft
       ? keys([0, 0.35], [0.22, 1.15], [0.7, 1.2], [1, 0.1])
       : keys([0, 0.42], [0.18, 1.08], [0.65, 1.0], [0.88, 0], [1, 0]);
@@ -65,7 +65,7 @@ function ricochet(fx: Fx<Param>, calm: boolean): void {
       sizeOver: dustSizeCurve,
       rot: [0, TAU],
       spin: [-2.2, 2.2],
-      color: ['core', 'light', 'dark'],
+      color: fx.recoloured('dust') ? ['primary', 'accent', 'secondary'] : ['core', 'light', 'dark'],
       alpha: soft ? 0.56 : 1,
       alphaOver: dustAlphaCurve,
       glow: soft ? 0.1 : 0.02,
@@ -85,14 +85,14 @@ function ricochet(fx: Fx<Param>, calm: boolean): void {
     tail: keys([0, 0], [0.22, 0.05], [1, 1]),
     width: keys([0, tracerW], [0.55, tracerW * 0.88], [0.9, tracerW * 0.18], [1, 0]),
     taper: (s) => 0.18 + 0.82 * Math.sin(Math.PI * Math.pow(s, 0.72)),
-    color: ['secondary', 'primary', 'core'],
+    color: fx.recoloured('tracer') ? ['secondary', 'secondary', 'primary'] : ['secondary', 'primary', 'core'],
     alpha: soft ? keys([0, 1], [0.72, 0.95], [1, 0]) : keys([0, 1], [0.88, 1], [1, 0]),
     glow: soft ? 1 : 0.32,
   });
 
   // ---- 3. Thin dotted line of fading sparks marking the exact bounce path behind the fleeing tracer.
   // Drawn as crisp evenly-spaced dots ('mote') so the dotted bounce line reads distinctly from the fan of streaks.
-  if (fx.p.dots >= 1) {
+  if (fx.p.dots > 0) {
     const dotSeed = fx.rand.int(0x7fffffff);
     const dotCount = Math.max(1, Math.round(fx.p.dots));
     const px = -sa;
@@ -202,7 +202,7 @@ function ricochet(fx: Fx<Param>, calm: boolean): void {
     rot: 'velocity',
     sizeOver: keys([0, 1.05], [0.32, 0.84], [0.76, 0.32], [1, 0]),
     alphaOver: soft ? keys([0, 1], [0.6, 0.88], [1, 0]) : keys([0, 1], [0.8, 1], [1, 0]),
-    color: ['core', 'core', 'primary', 'secondary', 'accent'],
+    color: fx.recoloured('sparks') ? ['accent', 'secondary', 'primary'] : ['core', 'core', 'primary', 'secondary', 'accent'],
     glow: soft ? 1 : 0.25,
   });
 
@@ -216,7 +216,7 @@ function ricochet(fx: Fx<Param>, calm: boolean): void {
     pos: [0, 0],
     size: flashS,
     rot: ang,
-    color: 'core',
+    color: fx.recoloured('flash') ? 'secondary' : 'core',
     color2: 'primary',
     color3: 'accent',
     alpha: soft ? keys([0, 1], [0.55, 0.92], [1, 0]) : 1,

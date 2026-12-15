@@ -50,7 +50,20 @@ export const spotlightCone = defineShape({
   float dCone = max(dSide, max(dBot, dTop));
   float dUv = dCone * invW;
 
-  // Hard-edged theatrical beam silhouette in every art style.
+  // Flat art shows the scene through two gaps between a central shaft and the lit side rails.
+  // The fill control widens the shaft, leaving the rails visible even with a dim beam.
+  if (EDGE <= 0.2) {
+    float across = abs(pos.x - midX);
+    float rail = max(halfW * (0.09 + 0.09 * p_rim), px * SIZE.x);
+    float shaft = halfW * (0.18 + 0.7 * p_fill);
+    float cuts = min(across - shaft, halfW - rail - across);
+    float d = max(max(dCone, cuts), pos.y - p_height * 0.94);
+    float body = fillw(d * invW, 0.12) * step(px, halfW * invW);
+    float lit = step(halfW - rail, across);
+    vec3 colour = mix(c0, c1, mix(0.08 + 0.24 * p_fill, 0.72, lit));
+    return vec4(colour, body);
+  }
+
   float cov = fillw(dUv, 0.12) * step(px * 1.4, halfW * invW);
   float soft = smoothstep(0.15, 0.5, EDGE);
 
@@ -72,13 +85,9 @@ export const spotlightCone = defineShape({
   float hum = 0.97 + 0.03 * sin(U * 6.2831853);
 
   float baseA = clamp(p_fill * gather, 0.12, 0.85);
-  // In pixel art, interior stays in the dithered band (0.42) while rims cross solid (>= 0.68) for crisp edges.
-  float pixInterior = clamp(p_fill * 0.84, 0.28, 0.52);
-  float interiorA = PIXEL > 0.0 ? pixInterior : baseA;
-  float rimBoost = rimFactor * (PIXEL > 0.0 ? 0.38 : 0.32) * clamp(p_rim, 0.0, 2.5);
-  // On smooth themes (neon and toon), feather the lower shaft smoothly into the floor pool to avoid any horizontal seam.
-  float botBlend = PIXEL > 0.0 ? 1.0 : smoothstep(-0.02, 0.22, v);
-  float a = clamp((interiorA + rimBoost) * hum, 0.0, 0.94) * cov * ceiling * botBlend * quadGuard;
+  float rimBoost = rimFactor * 0.32 * clamp(p_rim, 0.0, 2.5);
+  float botBlend = smoothstep(-0.02, 0.22, v);
+  float a = clamp((baseA + rimBoost) * hum, 0.0, 0.94) * cov * ceiling * botBlend * quadGuard;
 
   // Colour: warm spotlight c0 body brightened toward hot c1 along the crisp rim and floor gather.
   float hotMix = clamp(0.14 + rimFactor * 0.50 * clamp(p_rim, 0.0, 2.5) + (1.0 - vc) * 0.14, 0.0, 0.74);
@@ -112,6 +121,14 @@ export const spotlightPool = defineShape({
   // Hard-edged circular pool (becomes an ellipse in 2D side-view via groundSquash).
   float cov = fillw(d, 0.14) * quadGuard;
 
+  // The pool closes by shrinking. Two solid bands replace a transparent glow on flat backdrops.
+  if (EDGE <= 0.2) {
+    float border = step(R * (0.92 - 0.08 * p_rim), r);
+    float centre = 1.0 - step(R * (0.2 + 0.55 * p_fill), r);
+    vec3 colour = mix(c0, c1, 0.1 + 0.34 * centre + 0.68 * border);
+    return vec4(colour, cov);
+  }
+
   // Slightly brighter outer rim ring matching the spotlight cone's bright walls.
   float rimDist = max(0.0, -d);
   float rimW = R * 0.14;
@@ -121,8 +138,7 @@ export const spotlightPool = defineShape({
   float hum = 0.97 + 0.03 * sin(U * 6.2831853);
 
   float rimBoost = rim * 0.28 * clamp(p_rim, 0.0, 2.5);
-  // Keep the floor pool solid and bright in pixel art (contrasting cleanly against the airy dithered cone above it).
-  float poolBase = PIXEL > 0.0 ? max(0.66, p_fill + 0.14) : clamp(p_fill, 0.2, 0.85);
+  float poolBase = clamp(p_fill, 0.2, 0.85);
   float a = clamp((poolBase + rimBoost) * hum, 0.0, 0.94) * cov;
   // Soft outer floor spill only on glowing themes, strictly inside quadGuard.
   float spill = soft * 0.20 * halo(max(d, 0.0), 0.14) * quadGuard;

@@ -11,10 +11,13 @@ import { defineShape } from '../core/define.ts';
 export const staticRim = defineShape({
   name: 'static-rim',
   about: 'A thin shimmering electric outline around a standing character silhouette.',
-  params: { hw: 1.2, hh: 1.4, rx: 0.5, ry: 0.88, width: 0.04, shimmer: 0.025, halo: 0.14, glow: 1 },
+  params: { opening: 0.16, tint: 0, hw: 1.2, hh: 1.4, rx: 0.5, ry: 0.88, width: 0.04, shimmer: 0.025, halo: 0.14, glow: 1 },
   glsl: `vec4 shape(vec2 uv) {
   float on = step(0.002, p_width);
-  vec2 p = uv * vec2(p_hw, p_hh);
+  // Grow the silhouette on its own clock, even when retimed mid-play.
+  float back = clamp(T / max(p_opening, 0.001), 0.0, 1.0) - 1.0;
+  float grow = 1.0 + step(0.001, p_opening) * 0.45 * back * back * (2.7 * back + 1.7);
+  vec2 p = uv * vec2(p_hw, p_hh) / grow;
   float yn = clamp(p.y / max(p_ry, 0.01), -1.0, 1.0);
   // Subtle character silhouette taper: fuller across chest/shoulders, gently narrower near feet and crown.
   float taper = 1.0 + 0.16 * sin(yn * 1.65) - 0.10 * smoothstep(0.55, 1.0, yn);
@@ -31,7 +34,7 @@ export const staticRim = defineShape({
 
   float K = 1.0 / max(p_hh, 0.01);
   float unitPx = PIXEL * p_hh;
-  float hw = max(p_width * 0.5 * knot, unitPx * 0.72);
+  float hw = max(p_width * 0.5 * knot, max(0.72 * unitPx, 0.81 * fwidth(p.y) * step(EDGE, 0.2)) / grow);
   float ad = abs(d);
   float dLine = ad - hw;
 
@@ -45,7 +48,9 @@ export const staticRim = defineShape({
   float innerA = EDGE * p_glow * 0.10 * smoothstep(-p_rx * 0.45, 0.0, d) * (1.0 - smoothstep(0.0, hw * 1.5, d)) * border * on;
 
   float b = max(body, 1e-4);
-  vec3 hot = mix(c1, c0, clamp(core / b, 0.0, 1.0));
+  // A very fine inked line may not contain a full core sample.
+  float coreShare = clamp(core / b, 0.0, 1.0);
+  vec3 hot = mix(c1, c0, mix(coreShare, 0.38 + 0.42 * coreShare, p_tint));
   // Keep ink strictly on the outer ~24% of the line so flat cartoon themes stay vivid instead of turning dark.
   float inkD = (dLine * K) * max(1.0, 0.14 / max(hw * K, 1e-4));
   hot = inked(hot, inkD);

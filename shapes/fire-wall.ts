@@ -1,12 +1,23 @@
 // Fire wall shapes: a standing multi-tongued curtain of fire and a glowing scorch line on the floor.
-// Both loop seamlessly over U in 0..1 (using periodic waves and 2-phase crossfaded fbm, never T or SEED),
-// and ripple open from the centre outward / drop shut from the ends inward through `reveal`.
+// U drives periodic motion. T drives only the one-off centre-out ignition, which pauses on release.
 import { defineShape } from '../core/define.ts';
+
+export const wallAura = defineShape({
+  name: 'wall-aura',
+  about: 'The warm glow that spreads out from the ignition point along the wall.',
+  params: { opening: 0.4, cooling: 1 },
+  glsl: `vec4 shape(vec2 uv) {
+  float u = clamp((T + 1.0 - p_cooling) / p_opening, 0.0, 1.0);
+  vec2 reach = mix(vec2(0.25, 0.44), vec2(1.0), 1.0 - pow(1.0 - u, 3.0));
+  float heat = max(0.0, 1.0 - length(uv / reach));
+  return vec4(mix(c0, c1, heat * heat), heat * heat * u * (2.0 - u));
+}`,
+});
 
 /**
  * A tall, dense curtain of flickering flames along x: c2 outer tips, c0 roaring body, c1 incandescent base hearts.
  * `reveal` grows from 0 to 1.16 to burst open from centre to ends, and drops back to 0 on stop from ends inward.
- * `loop` is 1 when looping (reads U) and 0 during the non-looping intro (reads `phase` ramped to 0 at hand-off).
+ * `opening` is the time to full width. `cooling` supplies the elapsed release time plus one.
  */
 export const fireCurtain = defineShape({
   name: 'fire-curtain',
@@ -16,21 +27,23 @@ export const fireCurtain = defineShape({
     tongues: 7,
     flicker: 1,
     arch: 0.42,
-    loop: 1,
-    phase: 0,
+    opening: 0.4,
+    cooling: 1,
     calm: 0,
     bloom: 1,
   },
   glsl: `vec4 shape(vec2 uv) {
   float TAU = 6.2831853;
-  float ph = p_loop * U + p_phase;
+  float ph = U;
+  float age = max(0.0, T + 1.0 - p_cooling);
+  float spread = 1.0 - 0.88 * pow(1.0 - clamp(age / p_opening, 0.0, 1.0), 3.0);
   float h = (uv.y + 1.0) * 0.5;
   float ax = abs(uv.x);
 
   // Horizontal envelope: tallest in the middle (p_arch), tapering cleanly toward both ends.
   float env = (1.0 - p_arch * pow(ax, 1.55)) * smoothstep(0.95, 0.7, ax);
   // Centre-out reveal (0..1.16) and ends-in collapse (1.16..0).
-  float openMask = smoothstep(0.0, 0.28, p_reveal - ax * 0.88);
+  float openMask = smoothstep(0.0, 0.28, p_reveal * spread - ax * 0.88);
   if (openMask <= 0.001) return vec4(0.0);
 
   // Sideways flame curl increases with height; reduced motion keeps it gentle.
@@ -66,7 +79,7 @@ export const fireCurtain = defineShape({
 
   // Organic grounded base seated directly inside the scorch line at h = 0.055 (uv.y = -0.89).
   float baseWave = 0.012 * sin(uv.x * freq * 2.4 + TAU * 2.0 * ph + PLAY * 9.0) * motion;
-  float baseY = 0.055 + baseWave + 0.05 * (1.0 - smoothstep(0.62, 0.92, ax));
+  float baseY = 0.055 + baseWave;
   float dTop = (h - peakH) * 2.0;
   float dBot = (baseY - h) * 2.0;
   float d = max(dTop, dBot);
@@ -102,15 +115,17 @@ export const scorchLine = defineShape({
   params: {
     reveal: 1.16,
     width: 0.45,
-    loop: 1,
-    phase: 0,
+    opening: 0.4,
+    cooling: 1,
     bloom: 1,
   },
   glsl: `vec4 shape(vec2 uv) {
   float TAU = 6.2831853;
-  float ph = p_loop * U + p_phase;
+  float ph = U;
+  float age = max(0.0, T + 1.0 - p_cooling);
+  float spread = 1.0 - 0.88 * pow(1.0 - clamp(age / p_opening, 0.0, 1.0), 3.0);
   float ax = abs(uv.x);
-  float openMask = smoothstep(0.0, 0.24, p_reveal - ax * 0.88);
+  float openMask = smoothstep(0.0, 0.24, p_reveal * spread - ax * 0.88);
   if (openMask <= 0.001) return vec4(0.0);
 
   // Organic ragged scorch width along the line, tapering neatly at both ends.

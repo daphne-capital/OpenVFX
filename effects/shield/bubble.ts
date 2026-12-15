@@ -11,8 +11,7 @@ type Params = 'radius' | 'pattern' | 'cellSize' | 'rim' | 'spin' | 'sweep' | 'sp
 const SPHERE = 0.8;
 // Rings that grow past the rim get a bigger quad, so their glow is never clipped into a visible square.
 const ROOM = 1.3;
-// Flat themes: seconds the solid opening takes. The standing dome starts where the growing copy ends, after the
-// attack (0.22 s), so it is never drawn half faded in.
+// Seconds the solid shell takes to spring open. The lattice and rim stay live through the whole play.
 const OPEN = 0.24;
 
 /** Both versions share one builder; `calm` is the reduced-motion one: the lattice holds still, nothing shakes. */
@@ -32,17 +31,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const pixel = fx.look.theme.pixel > 0;
   const dome = {
-    radius: SPHERE, rim: 0.04 * chunk * fx.p.rim, pattern: fx.p.pattern,
+    radius: SPHERE, rim: 0.04 * chunk * fx.p.rim, opening: flat ? OPEN : 0, seal: 1,
     cells: Math.max(3, Math.round(((flat ? 7.5 : 5) * Math.sqrt(R / 1.1 / chunk)) / fx.p.cellSize)), line: chunk,
     turn: calm ? 0 : fx.p.spin, sweep: calm ? 0 : fx.p.sweep, phase: fx.rand.next(), solid: flat ? 1 : 0,
   };
   // The dome is two parts drawn as one: its hexagon lattice in the second colour, and over it the film, rim and
   // highlight in the main colour, with a hot core line and a deeper outer edge. The lattice layer has no film, rim
-  // or highlight (a rim this thin is not drawn); the dome layer has no lattice. On the soft film the lattice is a
+  // or highlight (seal is zero); the dome layer has no lattice. On the soft film the lattice is a
   // little stronger than the shape's own, so the second colour reads there and not only at the bubble's edge.
   const domes = (spec: Omit<ShapeSpec, 'name' | 'color' | 'color2' | 'color3' | 'p'>, p: Record<string, Curve>): void => {
     if (fx.p.pattern > 0) {
-      const lattice = { ...p, pattern: fx.p.pattern * (flat ? 1 : 1.4), tint: 0, rim: 1e-5, spec: 0 };
+      const lattice = { ...p, pattern: flat ? 0.22 + 0.78 * fx.p.pattern : fx.p.pattern * 1.4, tint: 0, rim: 1e-5, seal: 0, spec: 0 };
       fx.shape(shieldBubble, { ...spec, name: 'lattice', color: 'secondary', color2: 'core', color3: 'secondary', p: lattice });
     }
     fx.shape(shieldBubble, { ...spec, name: 'dome', color: 'primary', color2: 'core', color3: 'secondary', p: { ...p, pattern: 0 } });
@@ -58,6 +57,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       pattern: keys([0, 1.4], [0.15, 1.2], [0.42, 0]),
       spec: keys([0, 1], [0.1, 1], [0.45, 0]),
       rim: keys([0, 1], [0.12, 1], [0.55, 0]),
+      seal: keys([0, 1], [0.12, 1], [0.55, 0]),
     },
   };
   // How the soft dome breaks over the release, so it shatters and does not fade: under the stop flash its lattice
@@ -78,10 +78,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- It snaps into being: a ring that overshoots onto the rim, a pop of light, and sparkles thrown off the rim
   // the moment the ring lands there (about 0.09 s in).
   if (flat) {
-    // A solid copy of the dome grows open, overshooting, white-hot and cooling to its own colours. It ends exactly
-    // as the standing dome starts: whole turns of its lattice, band and glint, which the loop repeats from 0.
+    // Match the opening bounce in the shell shader.
     const grow = (u: number): number => 0.2 + 0.8 * ease.outBack(u);
-    domes({ loop: false, dur: OPEN, size: (u) => quad * grow(u), glow: 0.6, close: closing }, { ...dome, tone: ramp(0, 1) });
     // The ring rides the growing rim, then thins away onto it: thinning, not fading, so it leaves no grey band.
     const t = (u: number): number => Math.min(1, (u * 0.32) / OPEN);
     fx.shape(solidRing, {
@@ -113,13 +111,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- It holds: the see-through sphere, with hot twinkles riding round the rim. The twinkles'
   // longest life is half the period: a stream repeats every max life, so a baked loop closes exactly.
   // It breaks itself over the release: `closing` in flat themes, `burst` in soft ones. The twinkles go with it.
-  domes({ at: flat ? OPEN : 0, size: quad, glow: 0.6, close: flat ? closing : burst }, dome);
-  const tw = fx.p.twinkleSize * Math.sqrt(big);
+  domes({ size: quad, glow: 0.6, close: flat ? closing : burst }, dome);
+  const tw = fx.p.twinkleSize * Math.sqrt(big) * (pixel ? 1.16 : 1);
   fx.sprites({
     name: 'twinkles', sprite: 'flare', rate: fx.p.twinkles * fx.intensity, life: [0.5, 1], from: { shape: 'ring', r: R * 0.93 }, speed: 0,
     orbit: calm ? 0 : [0.3, 0.7], size: by(0.13, 0.22, tw), sizeOver: bump(0.4), alphaOver: bump(0.4),
-    spin: calm ? 0 : [-2, 2],
-    color: ['core', 'secondary'], glow: 1, close: { size: keys([0, 1], [0.4, 0]) },
+    spin: calm || pixel ? 0 : [-2, 2],
+    color: fx.recoloured('twinkles', true) ? ['primary', 'secondary'] : ['core', 'secondary'], glow: 1, close: { size: keys([0, 1], [0.4, 0]) },
   });
 
   // ---- When stopped: the sphere flashes, its rim flares outward and breaks into shards that fly off and fall.

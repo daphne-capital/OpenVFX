@@ -11,6 +11,8 @@ export const achievementMedal = defineShape({
   params: {
     /** Outer medal radius in uv units; leave room outside for soft halo. */
     radius: 0.78,
+    /** Use the selected highlight and shadow even when their luminance order is reversed. */
+    tinted: 0,
     /** Diagonal shine sweep centre along (x + y) / sqrt(2), in medal-radius units (-1.7 to +1.7). */
     shine: -1.7,
     /** Width multiplier of the diagonal shine band (0.4..2). */
@@ -55,8 +57,9 @@ vec4 shape(vec2 uv) {
   float lum0 = 0.2126 * c0.r + 0.7152 * c0.g + 0.0722 * c0.b;
   float lum1 = 0.2126 * c1.r + 0.7152 * c1.g + 0.0722 * c1.b;
   vec3 hi = lum1 >= lum0 ? c1 : clamp(c0 * 1.35 + 0.32, 0.0, 1.0);
-  vec3 shade = mix(c0 * 0.5, c2 * 0.85, 0.22);
-  vec3 grooveCol = mix(c0 * 0.34, c2 * 0.65, 0.2);
+  hi = mix(hi, c1, p_tinted);
+  vec3 shade = mix(c0 * 0.5, c2 * 0.85, mix(0.22, 0.92, p_tinted));
+  vec3 grooveCol = mix(c0 * 0.34, c2 * 0.65, mix(0.2, 0.78, p_tinted));
 
   // Clean outer disc coverage + warm golden halo on soft themes (tapered inside the quad border).
   float body = fill(d);

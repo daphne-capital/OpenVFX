@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, lerp, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { spitGlob, spitPuddle, spitSplat } from '../../shapes/spit.ts';
 
@@ -142,18 +142,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.sprites({
     name: 'puddle', at: FLIGHT + 0.05, dur: linger * 0.76, sprite: 'mote',
     rate: Math.max(5, Math.round((10 + droplets * 0.4) * puddleSize)) * n, life: [0.15, 0.25],
-    from: { shape: 'disc', r: pudQuad * 0.58 }, dir: Math.PI / 2, spread: 1.15,
+    from: { shape: 'box', w: pudQuad * 1.12, h: pudQuad * 0.12 }, dir: Math.PI / 2, spread: 1.15,
     speed: calm ? [0.5, 1.1] : [1.0, 2.2], drag: 3.4, gravity: 4.5,
     size: [0.052 * P, 0.092 * P], sizeOver: bump(0.3), alphaOver: fade(0.1, 0.3),
     color: ['core', 'primary'], glow: 0.9,
-    each: (p: Particle) => {
-      // Keep fizz pops close to the floor ring of the puddle.
-      p.y = Math.max(-0.08, p.y);
-    },
   });
 
   // ---- 6. Rising acidic vapour (at FLIGHT + 0.04): buoyant wisps & tiny fizzy bubbles lifting off the puddle.
-  if (vapour >= 1) {
+  if (vapour > 0) {
     const emitWin = linger * 0.46;
     const maxLife = Math.max(0.24, linger - emitWin - 0.06);
     fx.sprites({
@@ -196,7 +192,7 @@ export default defineEffect({
   id: 'poison.spit',
   title: 'Acid spit',
   category: 'poison',
-  use: 'A creature spits a lobbed glob of venom or acid at a target: place at the creature and pass target (or rotate along +x); listens for "hit" on splat.',
+  use: 'Lob venom that lands in a fizzing pool. Play at the creature with target, or place at the flight midpoint and rotate the +x path. Emits hit on impact.',
   find: {
     en: ['acid spit', 'venom spit', 'poison spit', 'slime glob', 'acid glob', 'corrosive projectile', 'spit attack', 'bile lob'],
     zh: ['酸液喷吐', '毒液喷射', '腐蚀粘液', '毒液弹', '酸液弹', '喷毒'],
@@ -229,7 +225,7 @@ export default defineEffect({
       about: 'A fast, low-arcing violet viper spit: sleek glob with sharp droplets and a brief, tight puddle.',
       colors: ['#b84dff', '#4b1280', '#f0ccff'],
       speed: 1.3,
-      params: { arcHeight: 0.65, globSize: 0.24, puddleTime: 0.52, puddleSize: 0.65, wobble: 0.45 },
+      params: { arcHeight: 0.65, globSize: 0.31, puddleTime: 0.62, puddleSize: 0.84, wobble: 0.45 },
     },
     bile: {
       about: 'A heavy, high-lobbed amber glob of digestive bile: huge wobbly blob, wide splash and slow linger.',
@@ -244,9 +240,9 @@ export default defineEffect({
       parts: { vapour: { off: true } },
     },
     quickDrip: {
-      about: 'A light, rapid venom dart: tiny glob on a flat arc leaving a quick splash and no ground puddle.',
+      about: 'A light, rapid venom dart: small glob on a flat arc leaving a quick splash and no ground puddle.',
       speed: 1.4,
-      params: { arcHeight: 0.4, globSize: 0.2, droplets: 10, puddleSize: 0.45, vapour: 0 },
+      params: { arcHeight: 0.4, globSize: 0.33, droplets: 16, puddleSize: 0.45, vapour: 0 },
       parts: { puddle: { off: true }, vapour: { off: true } },
       volume: 0.7,
     },

@@ -3,10 +3,23 @@
 // tips, then crack and crumble from the tips down. Every colour comes from c0, c1 and c2; no fixed colours in GLSL.
 import { defineShape } from '../core/define.ts';
 
-const ICE_HELPERS = `
+const ICE_PEAK = `
 float iceHash(float n) {
   return hash21(vec2(n * 17.31 + PLAY * 29.7, n * 7.13 + 3.7));
 }
+// x is the base, y the raised height, z the tilt, w the half-width before applying p_width.
+vec4 icePeak(float fi, float n, float startX, float endX, float spanY, float lean) {
+  float frac = n > 1.5 ? fi / (n - 1.0) : 0.5;
+  float wave = 0.52 + 0.48 * sin(frac * 2.35 + 0.35);
+  float rH = iceHash(fi + 1.0);
+  float jitter = (iceHash(fi + 23.0) - 0.5) * 0.042 / max(n * 0.35, 1.0);
+  float tilt = lean + (iceHash(fi + 11.0) - 0.45) * 0.22;
+  float width = (0.15 + 0.04 * wave) * (0.84 + 0.24 * (1.0 - rH * 0.4));
+  return vec4(mix(startX, endX, frac) + jitter, spanY * wave * (0.78 + 0.32 * rH), tilt, width);
+}
+`;
+
+const ICE_HELPERS = `${ICE_PEAK}
 vec4 iceOver(vec4 top, vec4 under) {
   float a = top.a + under.a * (1.0 - top.a);
   vec3 c = (top.rgb * top.a + under.rgb * under.a * (1.0 - top.a)) / max(a, 1e-4);
@@ -146,16 +159,8 @@ vec4 shape(vec2 uv) {
   for (int i = 0; i < 8; i++) {
     float fi = float(i);
     float used = step(fi + 0.5, nSpikes);
-    float frac = nSpikes > 1.5 ? fi / (nSpikes - 1.0) : 0.5;
-
-    // Seeded per-spike variation in height, lean and spacing so the ice wave feels fierce and jagged.
-    float rH = iceHash(fi + 1.0);
-    float rL = iceHash(fi + 11.0);
-    float rX = iceHash(fi + 23.0);
-
-    // Rising jagged wave profile: small starter at origin, tall dramatic main spires, crisp final lance.
-    float waveProfile = 0.52 + 0.48 * sin(frac * 2.35 + 0.35);
-    float spH = spanY * waveProfile * (0.78 + 0.32 * rH);
+    vec4 peak = icePeak(fi, nSpikes, startX, endX, spanY, p_lean);
+    float spH = peak.y;
 
     // Timing for spike i: bursts up fast (0.10 s), holds (p_hold), cracks & crumbles from tip down (0.32 s).
     float t0 = fi * p_stagger;
@@ -172,18 +177,17 @@ vec4 shape(vec2 uv) {
     float curH = spH * riseEase;
     float alive = used * step(0.001, age) * step(crumble, 0.995);
 
-    float jitterX = (rX - 0.5) * (0.042 / max(nSpikes * 0.35, 1.0));
-    float baseX = mix(startX, endX, frac) + jitterX;
+    float baseX = peak.x;
 
     // Local coordinates relative to this spike's floor base, isotropic in y units.
     float lx = (uv.x - baseX) * ratio;
     float ly = uv.y - floorY;
 
-    float spLean = p_lean + (rL - 0.45) * 0.22;
+    float spLean = peak.z;
     float hNorm = clamp(ly / max(curH, 1e-4), 0.0, 1.0);
     float shearedX = lx - ly * spLean;
 
-    float baseHalf = (0.15 + 0.04 * waveProfile) * p_width * (0.84 + 0.24 * (1.0 - rH * 0.4));
+    float baseHalf = peak.w * p_width;
 
     // Top-down jagged crystalline break line sweeping from tip (1.0) down to base (0.0).
     float jagCut = (vnoise(vec2(shearedX * 14.0 + fi * 5.3, hNorm * 9.0 + PLAY * 7.0)) - 0.5) * 0.16;
@@ -240,4 +244,37 @@ vec4 shape(vec2 uv) {
   float border = (1.0 - smoothstep(0.88, 0.99, abs(uv.x))) * (1.0 - smoothstep(0.88, 0.99, abs(uv.y)));
   return vec4(acc.rgb, clamp(acc.a * border, 0.0, 1.0));
 }`,
+});
+
+/** A separate layer so the game can control the flash while its centres stay pinned to the crystal tips. */
+export const iceSpikeGlints = defineShape({
+  name: 'ice-spike-glints',
+  about: 'Four-point flashes at the tips of the ice spike row. The centre uses c0 and the rays use c1.',
+  params: {
+    time: 0, count: 6, stagger: 0.04, life: 0.3, lean: 0.22, radius: 0.13,
+    ratio: 1.8, startX: -0.78, endX: 0.72, floorY: -0.78, topY: 0.82,
+  },
+  glsl: `${ICE_PEAK}
+vec4 shape(vec2 uv) {
+  float n = clamp(floor(p_count + 0.5), 1.0, 8.0);
+  float spanY = max(0.1, p_topY - p_floorY);
+  float light = 0.0;
+  float centre = 0.0;
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i);
+    vec4 peak = icePeak(fi, n, p_startX, p_endX, spanY, p_lean);
+    float age = (p_time - fi * p_stagger - 0.09) / max(0.01, p_life);
+    float pulse = smoothstep(0.0, 0.17, age) * (1.0 - smoothstep(0.25, 1.0, age));
+    float onTip = step(fi + 0.5, n) * step(0.04, pulse);
+    vec2 q = abs(vec2((uv.x - peak.x) * p_ratio - peak.y * peak.z, uv.y - p_floorY - peak.y));
+    float rad = p_radius * pulse;
+    float dist = min(q.x, q.y) + 0.22 * max(q.x, q.y);
+    float star = fillw(dist - 0.22 * rad, 0.35 * p_radius);
+    float shine = halo(length(q), max(0.001, 1.4 * rad));
+    light = max(light, max(star, 0.8 * EDGE * shine) * onTip);
+    centre = max(centre, shine * onTip);
+  }
+  return vec4(mix(c1, c0, centre), light);
+}
+`,
 });

@@ -1,8 +1,7 @@
 import { bump, defineEffect, ease, fade, fall, keys, pulse, ramp } from '../../core/index.ts';
 import type { Fx, Particle } from '../../core/index.ts';
 import { disc, glow, ring } from '../../shapes/basic.ts';
-import { flamePillar } from '../../shapes/fire-pillar.ts';
-import { solidRing } from '../../shapes/solid.ts';
+import { flamePillar, pillarRing } from '../../shapes/fire-pillar.ts';
 
 type Params = 'radius' | 'height' | 'warn' | 'hold' | 'twist' | 'licks' | 'shockwave' | 'embers' | 'smoke';
 
@@ -60,12 +59,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const warnQuad = R * 1.45 * ROOM;
   const warnPulse = pulse(2);
   if (flat) {
-    fx.shape(solidRing, {
+    fx.shape(pillarRing, {
       name: 'warning', space: 'ground', dur: warn, size: warnQuad, color: 'primary', color2: 'core', glow: 0,
       p: {
         radius: (u) => (0.76 - 0.08 * ease.in(u)) / ROOM,
-        // Wide enough for pixel art from frame 1 (> 1.5 art pixels) so the warning ring stays an unbroken circle until ignition.
-        width: (u) => (u > 0.94 ? 0 : (0.19 + 0.05 * ease.in(u) + (calm ? 0 : 0.025 * warnPulse(u))) / ROOM),
+        // The shader keeps a closed band when the desired width falls below an art pixel.
+        width: (u) => (0.19 + 0.05 * ease.in(u) + (calm ? 0 : 0.025 * warnPulse(u))) / ROOM,
       },
     });
     // Subtle inner warning ring that tightens right before ignition, then vanishes on eruption.
@@ -109,7 +108,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const waveR = R * waveMul;
   const waveDur = Math.min(0.4, DURATION - warn - 0.12);
   if (flat) {
-    fx.shape(solidRing, {
+    fx.shape(pillarRing, {
       name: 'shockwave', space: 'ground', at: warn, dur: waveDur, size: waveR * ROOM,
       color: 'primary', color2: 'core', glow: 0,
       p: {
@@ -217,7 +216,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   // ACT 3: EMBERS & SPARKS SHOOTING PAST THE TOP OF THE PILLAR
   // ====================================================================
-  if (fx.p.embers >= 1) {
+  if (fx.p.embers > 0) {
     const emberCount = fx.p.embers * n;
     const emberEmit = Math.max(0.08, Math.min(hold * 0.75, DURATION - warn - 0.54));
     const maxEmberLife = Math.max(0.24, Math.min(0.46, DURATION - (warn + 0.04 + emberEmit) - 0.09));
@@ -248,7 +247,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ====================================================================
   // ACT 4: COLLAPSE DOWNWARD INTO BILLOWING SMOKE
   // ====================================================================
-  if (fx.p.smoke >= 1) {
+  if (fx.p.smoke > 0) {
     const smokeAt = collapseAt - 0.04;
     const avail = Math.max(0.22, DURATION - smokeAt - 0.14);
     const smokeEmit = Math.min(0.15, avail * 0.3);
@@ -262,7 +261,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.55], [0.25, 1.08], [0.82, 1.28], [1, flat ? 0.1 : 1.38]),
       rot: [0, 6.28], spin: calm ? 0 : [-0.8, 0.8],
       wobble: calm ? undefined : { amp: 0.12, freq: 1.8 },
-      color: ['primary', 'secondary', 'dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['primary', 'secondary', 'secondary'] : ['primary', 'secondary', 'dark', 'dark'],
       alpha: flat ? 0.95 : 0.78,
       alphaOver: keys([0, 0], [0.18, 1], [0.65, 0.82], [1, 0]),
       glow: 0.35, each: cooling,
@@ -317,8 +316,8 @@ export default defineEffect({
     twist: { default: 1.8, min: 0.4, max: 3.6, about: 'How tightly the flame bands spiral as they rise up the column.' },
     licks: { default: 1, min: 0.25, max: 2, about: 'Wildness of the flame tongues licking off the sides and crown.' },
     shockwave: { default: 2.4, min: 1.2, max: 3.8, about: 'How far the floor ring of fire races outward, as a multiple of radius.' },
-    embers: { default: 22, min: 0, max: 50, about: 'Hot embers and sparks shooting past the top of the pillar.' },
-    smoke: { default: 12, min: 0, max: 28, about: 'Puffs of dark smoke billowing up as the pillar collapses.' },
+    embers: { default: 22, min: 0, max: 50, about: 'Hot embers and sparks shooting past the top of the pillar, 0 for none.' },
+    smoke: { default: 12, min: 0, max: 28, about: 'Puffs of dark smoke billowing up as the pillar collapses, 0 for none.' },
   },
   variants: {
     inferno: {

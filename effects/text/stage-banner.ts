@@ -19,6 +19,8 @@ const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Pick whichever of core or primary has stronger luminance contrast against the banner backing. */
 function titleRole(fx: Fx<Param>, recolouredBand: boolean): Role {
+  // A colour supplied for the title must keep the same role as the theme backing changes.
+  if (fx.recoloured('title')) return 'primary';
   const bandLum = recolouredBand ? lum(fx.look.rgb.secondary) * 0.55 : lum(fx.look.rgb.dark);
   const dc = Math.abs(lum(fx.look.rgb.core) - bandLum);
   const dp = Math.abs(lum(fx.look.rgb.primary) - bandLum);
@@ -39,21 +41,20 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const bandQuadH = halfH / (1 - BAND_PAD);
   const railQuadH = halfH / (1 - RAIL_PAD);
   const skew = fx.p.skew;
-  const chevrons = Math.round(fx.p.chevrons);
+  const chevrons = fx.p.chevrons > 0 ? Math.max(1, Math.round(fx.p.chevrons)) : 0;
   // Hard-edged themes draw slightly bolder rails; cap against band height so thick rails never crowd a slim band.
   const railWidth = Math.min(H * 0.15, fx.p.railWidth * (1 + (fx.look.chunk - 1) * 0.55));
   const overshoot = calm ? 0 : fx.p.overshoot;
-  const sparkCount = calm ? 0 : Math.round(fx.p.sparks * Math.sqrt(fx.intensity));
+  const sparkCount = calm ? 0 : fx.p.sparks * Math.sqrt(fx.intensity);
   const soft = fx.look.edge > 0.2;
   const recolouredBand = fx.recoloured('band');
   const label = fx.label || 'STAGE 1';
 
-  // Fit slide-in + hold + slide-out cleanly inside MAX_SPAN so even max hold finishes before the final stepped frame.
-  const holdWanted = fx.p.hold;
-  const rawTotal = SLIDE_IN + holdWanted + SLIDE_OUT;
-  const timeScale = rawTotal > MAX_SPAN ? MAX_SPAN / rawTotal : 1;
+  // Reserve the requested hold exactly. Only the slides shorten when a
+  // long hold leaves less room for them before the last stepped frame.
+  const holdDur = fx.p.hold;
+  const timeScale = Math.min(1, (MAX_SPAN - holdDur) / (SLIDE_IN + SLIDE_OUT));
   const inDur = SLIDE_IN * timeScale;
-  const holdDur = holdWanted * timeScale;
   const outDur = SLIDE_OUT * timeScale;
   const bandDur = inDur + holdDur + outDur;
   const holdEnd = inDur + holdDur;
@@ -106,7 +107,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   // ---- 1. Wide banner band (dark role by default, deep secondary when recoloured)
   fx.shape(stageBand, {
     name: 'band', dur: bandDur, pos: bandPos, size: [bandSizeX, bandSizeY],
-    color: 'secondary', color2: 'dark', color3: 'primary', glow: soft ? 0.15 : 0,
+    color: 'secondary', color2: recolouredBand ? 'primary' : 'dark', color3: 'accent', glow: soft ? 0.15 : 0,
     p: { skew, pad: BAND_PAD, xPad: BAND_XPAD, shift: bandShift, recolour: recolouredBand ? 1 : 0, cx: bandCenterX, fullW: W },
   });
 
@@ -156,7 +157,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   };
   fx.shape(stageRails, {
     name: 'rails', dur: bandDur, pos: bandPos, size: [railSizeX, railSizeY],
-    color: 'primary', color2: 'core', color3: 'accent', glow: soft ? 0.9 : 0.05,
+    color: fx.recoloured('rails') ? 'accent' : 'primary',
+    color2: fx.recoloured('rails') ? 'primary' : 'core', color3: 'accent', glow: soft ? 0.9 : 0.05,
     p: { skew, pad: RAIL_PAD, xPad: RAIL_XPAD, thick: railWidth, glint: glintPos, glintOn: calm ? 0 : 1, cx: bandCenterX, fullW: W },
   });
 
@@ -169,7 +171,17 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const tuIn = textInLen / textDur;
   const tuOut = 1 - textOutLen / textDur;
 
-  const baseTextSize = Math.min(H * 0.68, W * 0.44);
+  // Keep a long or full-width title between the innermost chevrons, even on a narrow banner.
+  let advance = 0;
+  for (const glyph of label) {
+    advance += /[MW@%]|[^ -~]/.test(glyph) ? 1.2 : /[0-9Iil .!]/.test(glyph) ? 0.66 : 0.8;
+  }
+  const stroke = 2 * fx.look.theme.font.outline;
+  const tilt = skew > 0.02 ? 0.24 + skew * 0.5 : 0;
+  const margin = halfH * (0.66 + tilt * 0.52 + Math.max(0, chevrons - 1) * 0.52);
+  const clear = W - (chevrons ? Math.min(W * 0.43, margin) : halfH * (skew + 0.22));
+  const fit = (2 * clear * (1.7 + stroke)) / Math.max(1, advance + stroke);
+  const baseTextSize = Math.min(H * 0.8, W * 0.48, fit);
   const startX = W * 0.62;
   const exitX = -W * 0.66;
 

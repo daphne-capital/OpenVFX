@@ -4,8 +4,9 @@
 [Rules for agents](../AGENTS.md)
 
 For someone about to change the core. The code is the authority: `core/types.ts` documents every field of the
-contract, and this page points into it. Changes to the library contract go through the written proposal in
-[AGENTS.md](../AGENTS.md) first. Website work is independent and needs no contract proposal.
+contract, and this page points into it. Agents can make compatible changes independently, including in `core/`.
+Only breaking the shared core contract or weakening a required core check needs the
+[proposal and owner approval](../AGENTS.md#changing-the-contract).
 
 ## The idea
 
@@ -25,6 +26,7 @@ Frame   marks, ribbon vertices, shapes, text, lights (typed arrays and plain obj
         +--> render/gl2/     plain WebGL2       (canvas, canvas2d, overlay, phaser, pixi, opengames2d, opengames-canvas)
         +--> render/three/   three.js meshes    (three, opengames3d)
                  both compile the same GLSL from core/glsl.ts
+        +--> render/canvas2d/  Canvas 2D paths and images when WebGL2 is unavailable or lost
 ```
 
 The rule is enforced on the effect source by the gate: no `Math.random`, `Date`, `performance`, timers, DOM,
@@ -98,6 +100,9 @@ motion, the flash limit, lights and whether the host can hand over its picture.
   found again when seeking. `follow` in the play options is asked where to go as the clock advances, and moves the
   play as `moveTo` does; a callback that throws warns and is not called again.
 - Stepped themes (`theme.fps` above 0) hold each drawing for one step, at the middle of the step.
+- A held drawing can put a sim a few steps past a later stop. When those steps must run again, the sim uses the
+  aim and live input values from the original steps. It records changes only, bounded by the ten-minute replay
+  window. A backward seek drops the later changes. New steps and drawing use the live controls.
 - Effects that run until stopped fade their looping layers in over `attack` (default 0.2 s) and out over `release`
   after `stop()`.
 - `onEnd` in the play options is called once when the play finishes by itself, or after `stop()` once its release
@@ -250,7 +255,7 @@ So a game that copies in only a few effects still gets every event those effects
 
 ## Renderers and the shared GLSL
 
-`core/glsl.ts` holds every shader once, in GLSL ES 3.00. The two renderers differ only in a short header and in how
+`core/glsl.ts` holds every shader once, in GLSL ES 3.00. The two GPU renderers differ only in a short header and in how
 the final colour is written.
 
 - `render/gl2/renderer.ts`: plain WebGL2, no dependencies. `draw(frame, { viewProj, width, height, pixelRatio,
@@ -260,7 +265,13 @@ the final colour is written.
   the file never imports three at run time. It draws no warps, and it can drive a pool of point lights from the
   Frame's lights. It does not work with three's `WebGPURenderer`.
 
-Both renderers build their shader programs ahead, when the host is mounted, from the list `programsOf` in
+- `render/canvas2d/renderer.ts` reads the same Frame with the Canvas 2D API when the Canvas 2D bridge cannot
+  create a WebGL2 context or loses it later. A lost context leaves its canvas bound to WebGL2, so the bridge
+  creates a fresh canvas for the remaining draws. It approximates local shapes and omits warps and unsupported
+  screen shaders.
+  [Canvas 2D integration](INTEGRATIONS.md#a-canvas-2d-game) describes the differences.
+
+Both GPU renderers build their shader programs ahead, when the host is mounted, from the list `programsOf` in
 `core/describe.ts` gives for the installed effects, so a first play does not wait for them
 ([WARM-UP.md](WARM-UP.md)). `tools/portable.mjs` checks that every shape and shared shader converts to valid WGSL,
 which is what a WebGPU renderer would need ([PORTABILITY.md](PORTABILITY.md)); no such renderer exists yet.

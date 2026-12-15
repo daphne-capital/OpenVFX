@@ -39,16 +39,20 @@ function roleOf(level: number, recoloured: boolean): Role {
   return 'primary';
 }
 
+/** Integrate spark height after drag. A hard landing sheds horizontal speed too. */
+function advanceSpark(p: StreamSpark, dt: number, io: SimIo): void {
+  p.y += p.vy * dt;
+  if (io.floor && p.y < io.floor.y) {
+    p.y = io.floor.y;
+    p.vy = Math.abs(p.vy) * io.floor.bounce;
+    p.vx *= 1 - io.floor.friction;
+  }
+}
+
 /** Visual orb radius in units for a given discrete level, matching chargeCore. */
 function orbRadius(level: number, coreSize: number): number {
   const share = level <= 0 ? 0.17 : level === 1 ? 0.25 : level === 2 ? 0.33 : 0.41;
   return coreSize * CORE_QUAD * share;
-}
-
-/** Closing curve for standing shapes: brief flash-swell at stop, then clean shrink to zero before release ends. */
-function closeSwell(e: number): number {
-  if (e < 0.18) return 1 + 0.18 * ease.out(e / 0.18);
-  return 1.18 * (1 - ease.in(Math.min(1, (e - 0.18) / 0.64)));
 }
 
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -66,20 +70,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const tier3: Role = recoloured ? 'accent' : 'gold';
 
   const liveLevel = (): number => fx.input('level', -1);
-  const closeAlpha = soft ? keys([0, 1], [0.18, 1], [0.85, 0]) : 1;
   const coreQuad = coreSize * CORE_QUAD;
   const tierQuad = coreSize * TIER_QUAD;
+
+  // Release replaces the entire gauge with the flash. Independently retimed
+  // layers must never advance or lose a tier after the player lets go.
+  const gaugeClose = { size: 0, alpha: 0 };
 
   // ---- Central orb (`core`): grows discretely from level 0 to 3, stepping primary -> secondary -> gold/accent and shimmering at L3.
   fx.shape(chargeCore, {
     name: 'core', size: coreQuad, color: 'primary', color2: 'secondary', color3: tier3, glow: soft ? 0.85 : 0.15,
     p: { level: liveLevel, step: stepTime, shimmer, calm: calm ? 1 : 0 },
-    close: { size: closeSwell, alpha: closeAlpha },
+    close: gaugeClose,
   });
   fx.shape(chargePip, {
     name: 'core', size: coreQuad, color: hot, color2: hot, glow: soft ? 0.95 : 0.2,
     p: { level: liveLevel, step: stepTime, shimmer, calm: calm ? 1 : 0 },
-    close: { size: closeSwell, alpha: closeAlpha },
+    close: gaugeClose,
   });
 
   // ---- Three countable level arcs (`tiers`): 0..3 lit segments orbiting cleanly outside the orb so players can count steps.
@@ -89,7 +96,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       level: liveLevel, step: stepTime, radius: 0.76, width: flat ? 0.072 * chunk : 0.068,
       spin: calm ? 0 : 0.42, gap: 0.42, shimmer,
     },
-    close: { size: closeSwell, alpha: closeAlpha },
+    close: gaugeClose,
   });
 
   // ---- Reactive snap-in rings (`rings`): every time `level` rises, a crisp ring snaps in from `ringSize` onto the core.
@@ -161,7 +168,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     step(s, dt, t, _rng, io) {
       const lvl = levelAt(t, io.input, stepTime);
       if (!io.stopped && lvl > s.prevLevel) {
-        const count = Math.max(2, Math.round(burstCount * (0.78 + 0.2 * lvl) * io.intensity * io.density));
+        const count = io.density <= 0 ? 0 : Math.max(1, Math.round(burstCount * (0.78 + 0.2 * lvl) * io.intensity * io.density));
         const r0 = orbRadius(lvl, coreSize) * 0.95;
         for (let i = 0; i < count && s.sparks.length < 160; i += 1) {
           const a = (i / count) * TAU + s.rng.range(-0.18, 0.18);
@@ -174,7 +181,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       }
       s.prevLevel = lvl;
       const drag = 3.8;
-      const grav = 1.6 * io.gravity;
+      const grav = 1.6 * io.gravity - fx.look.lift;
       for (let i = s.sparks.length - 1; i >= 0; i -= 1) {
         const p = s.sparks[i]!;
         p.age += dt;
@@ -187,7 +194,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           p.vx *= damp;
           p.vy *= damp;
           p.x += p.vx * dt;
-          p.y += p.vy * dt;
+          advanceSpark(p, dt, io);
         }
       }
     },
@@ -235,7 +242,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const rBase = coreSize * 0.95;
         while (s.owed >= 1 && s.sparks.length < 180) {
           s.owed -= 1;
-          const life = s.rng.range(0.7, 1.05);
+          const life = s.rng.range(0.66, 0.96);
           const x = s.rng.range(-rBase * 1.05, rBase * 1.05);
           // Spawn around the orb's sides and upper rim so sparks clear the tier ring and stream visibly upward.
           const y = s.rng.range(0, rBase * 0.65);
@@ -248,7 +255,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         }
       }
       // Buoyancy rises against gravity (scaled by io.gravity so a top-down game with gravity: 0 leaves gentle drift).
-      const buoyancy = riseSpeed * 0.95 * io.gravity * (calm ? 0.45 : 1);
+      const buoyancy = riseSpeed * 0.95 * io.gravity * (calm ? 0.45 : 1) + fx.look.lift;
       for (let i = s.sparks.length - 1; i >= 0; i -= 1) {
         const p = s.sparks[i]!;
         p.age += dt;
@@ -260,7 +267,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           p.vx *= Math.max(0, 1 - 1.05 * dt);
           p.vy *= Math.max(0, 1 - 0.55 * dt);
           p.x += p.vx * dt + (calm ? 0 : Math.sin(p.age * 7.5 + p.r * TAU) * 0.25 * dt);
-          p.y += p.vy * dt;
+          advanceSpark(p, dt, io);
         }
       }
     },
@@ -306,11 +313,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Stop flash (`flash`): on stop, everything flashes once cleanly and fades/shrinks to empty.
   fx.shape(burst, {
     name: 'flash', when: 'stop', dur: RELEASE * 0.72,
-    size: (u) => coreSize * (0.65 + 1.55 * bump(0.2)(u)) * k,
+    size: (u) => coreSize * (1.1 + 1.1 * bump(0.2)(u)) * k,
     rot: calm ? 0 : ramp(0, 0.35, ease.out),
     color: tier3, color2: hot, glow: soft ? 1 : 0.2,
     alpha: soft ? keys([0, 0.25], [0.16, 1], [1, 0]) : 1,
-    p: { radius: flat ? keys([0, 0.25], [0.2, 0.92], [0.85, 0.02], [1, 0]) : 0.9, spikes: 8, sharp: 1.7, inner: 0.3, jitter: 0.28 },
+    p: { radius: flat ? keys([0, 0.55], [0.2, 0.92], [0.85, 0.02], [1, 0]) : 0.9, spikes: 8, sharp: 1.7, inner: 0.3, jitter: 0.28 },
   });
   if (soft) {
     fx.shape(glow, {
@@ -324,28 +331,39 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- Scene light (`light`): grows with charge level and flares once on stop.
-  fx.light({
+  // The base light reads a live level on every draw. Automatic steps each add one
+  // increment, disabled as soon as the game supplies a level (including zero).
+  const light = {
     name: 'light', color: tier3, radius: coreSize * 4.5,
+    close: { alpha: 0 },
+  };
+  const flicker = (u: number): number => calm ? 0 : 0.15 * shimmer * Math.sin(u * TAU * 3);
+  fx.light({
+    ...light,
     intensity: (u) => {
-      const live = fx.input('level', -1);
-      const lvl = live >= 0 ? Math.min(3, Math.max(0, Math.floor(live + 1e-6))) : 3;
-      const base = 0.25 + 0.35 * lvl;
-      return base + (lvl >= 3 ? 0.15 * shimmer * Math.sin(u * TAU * 3) : 0);
+      const lvl = levelAt(0, liveLevel, stepTime);
+      return 0.25 + 0.35 * lvl + (lvl === 3 ? flicker(u) : 0);
     },
-    close: { alpha: keys([0, 1], [0.18, 1.5], [0.85, 0]) },
+  });
+  for (let stage = 1; stage <= 3; stage += 1) {
+    fx.light({
+      ...light, at: stage * stepTime,
+      intensity: (u) => liveLevel() >= 0 ? 0 : 0.35 + (stage === 3 ? flicker(u) : 0),
+    });
+  }
+
+  // The flash replaces the gauge light as soon as the charge is released.
+  // No future automatic steps can add their light during the release.
+  fx.light({
+    name: 'light', color: tier3, radius: coreSize * 4.5, when: 'stop', dur: RELEASE * 0.85,
+    intensity: keys([0, 0.66], [0.18, calm ? 0.98 : 1.65], [0.62, 0.34], [1, 0]),
   });
 
-  // ---- Sound & camera feel: sustained hum, rising crisp dings on each default step-up, and a crisp release chime.
+  // Snap rings and bursts respond to actual level changes. Keep the hum and
+  // release cue independent of how long the player takes to charge.
   fx.sound('charge', { loop: true, volume: 0.45 });
-  fx.sound('coin', { at: stepTime, pitch: 0.9, volume: 0.65 });
-  fx.sound('coin', { at: stepTime * 2, pitch: 1.15, volume: 0.75 });
-  fx.sound('coin', { at: stepTime * 3, pitch: 1.45, volume: 0.85 });
   fx.sound('sparkle', { when: 'stop', pitch: 1.2, volume: 0.75 });
   if (!calm) {
-    fx.feel({ at: stepTime, shake: 0.04, zoom: 0.01 });
-    fx.feel({ at: stepTime * 2, shake: 0.07, zoom: 0.015 });
-    fx.feel({ at: stepTime * 3, shake: 0.11, zoom: 0.025 });
     fx.feel({ when: 'stop', shake: 0.09, zoom: 0.02 });
   }
 }
@@ -364,9 +382,10 @@ export default defineEffect({
   duration: PERIOD,
   release: RELEASE,
   attack: 0,
-  extent: 2.3,
-  center: [0, 0.45],
-  extentMax: 4.4,
+  // The spark plume rises past the ring, particularly under elemental lift.
+  extent: 2.75,
+  center: [0, 0.6],
+  extentMax: 5.85,
   elemental: true,
   params: {
     ringSize: { default: 1.5, min: 0.7, max: 2.8, about: 'Starting radius of each snap-in ring outside the origin, in units.' },
@@ -407,7 +426,7 @@ export default defineEffect({
     minimal: {
       about: 'A bare, uncluttered charge with only the growing core, snap-in rings and stop flash.',
       params: { coreSize: 0.6, ringSize: 1.2, sparkRate: 6, shimmer: 0.5 },
-      parts: { burst: { off: true }, tiers: { off: true } },
+      parts: { burst: { off: true }, sparks: { off: true }, tiers: { off: true } },
       shake: 0, volume: 0.6,
     },
   },

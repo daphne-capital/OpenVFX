@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, keys, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
+import type { Fx, Particle, SpritesSpec, Vec2 } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { flameTongue } from '../../shapes/flame.ts';
 
@@ -91,23 +91,30 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const closeFast = { size: keys([0, 1], [0.24, 0]) };
   const closeStream = { size: keys([0, 1], [0.32, 0]) };
 
-  // Helper: place a rising flame lick on its assigned body spot and orient its drop tip upward along motion.
-  const onSpotFlame = (p: Particle): void => {
-    const s = spots[p.i % count]!;
-    p.x += s.x;
-    p.y += s.y;
-    p.size *= s.scale;
-    // drop mark has its rounded belly at +x and tapered tip at -x (built-in 1.76:1 ratio), so -PI/2 points the tip up.
-    const tilt = Math.atan2(p.vx, Math.max(0.85, p.vy)) * 0.65;
-    const flutter = calm ? 0 : Math.sin(p.age * 15 + p.r[0] * TAU) * 0.24 * (0.3 + 0.7 * p.u);
-    p.rot = -UP - tilt - s.lean * 0.55 + flutter;
+  // Emit directly from the seeded spots. Each spot gets a share of the
+  // budget, and crosses the floor in the same coordinates as the body.
+  const scatter = (spec: SpritesSpec, tiltFlame = false): void => {
+    const origin = spec.from ?? { shape: 'point' };
+    if (origin.shape === 'line') return;
+    const total = spec.rate ?? spec.count ?? 0;
+    const groups = Math.min(count, Math.max(0, Math.ceil(total)));
+    for (let i = 0; i < groups; i += 1) {
+      const s = spots[Math.floor(i * count / groups)]!;
+      const at: Vec2 = [s.x + (origin.at?.[0] ?? 0), s.y + (origin.at?.[1] ?? 0)];
+      fx.sprites({
+        ...spec, from: { ...origin, at },
+        rate: spec.rate === undefined ? undefined : total / groups,
+        count: spec.count === undefined ? undefined : total / groups,
+        each: tiltFlame ? (p: Particle) => {
+          p.size *= s.scale;
+          const tilt = Math.atan2(p.vx, Math.max(0.85, p.vy)) * 0.65;
+          const flutter = calm ? 0 : Math.sin(p.age * 15 + p.r[0] * TAU) * 0.24 * (0.3 + 0.7 * p.u);
+          p.rot = -UP - tilt - s.lean * 0.55 + flutter;
+        } : undefined,
+      });
+    }
   };
-
-  const onSpotBody = (p: Particle): void => {
-    const s = spots[p.i % count]!;
-    p.x += s.x;
-    p.y += s.y;
-  };
+  const soot = fx.recoloured('smoke') ? 'primary' : 'dark';
 
   // ---- 1. Warm body heat glow behind the spots (soft-light themes only; flat themes stay crisp).
   if (soft) {
@@ -142,10 +149,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 2. Thin curling trail of smoke rising off the flames (world: true so it trails behind a moving body).
   // Lit from below (secondary) and cooling to dark charcoal wisps as it rises; pixel uses solid alpha on smaller puffs.
-  if (smokeAmt > 0.01) {
+  if (smokeAmt > 0) {
     const smokeAlpha = pixel ? 0.8 : soft ? 0.52 : 0.62;
     const smokeScale = pixel ? 0.78 : 1;
-    fx.sprites({
+    scatter({
       name: 'smoke',
       sprite: 'puff',
       world: true,
@@ -162,17 +169,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: calm ? [-0.3, 0.3] : [-1.2, 1.2],
       wobble: calm ? { amp: 0.03, freq: 1.5 } : { amp: 0.12, freq: 2.6 },
-      color: ['secondary', 'secondary', 'dark', 'dark'],
+      color: ['secondary', 'secondary', soot, soot],
       alpha: smokeAlpha,
       alphaOver: pixel ? fade(0.08, 0.22) : fade(0.16, 0.4),
       glow: 0.1,
-      each: onSpotBody,
       close: closeStream,
     });
   }
 
   // ---- 3. Opening ignition: immediate catch-fire licks across the spots (loop: false).
-  fx.sprites({
+  scatter({
     name: 'flames',
     loop: false,
     sprite: 'drop',
@@ -192,14 +198,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alphaOver: fade(0.02, 0.25),
     color: ['core', 'primary', 'secondary'],
     glow: 0.85,
-    each: onSpotFlame,
-  });
+  }, true);
 
   // ---- 4. Standing tongues of flame clinging to the body spots (world: true so they lean back when moving).
   // `drop` already has an intrinsic 1.76:1 height-to-width ratio, so aspect 0.72..1.05 yields plump, organic
   // licking flames rather than thin vertical needles.
   // Plump fiery base licks anchored close to each spot.
-  fx.sprites({
+  scatter({
     name: 'flames',
     sprite: 'drop',
     world: true,
@@ -218,12 +223,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble: calm ? { amp: 0.012, freq: 2 } : { amp: 0.045, freq: 5.5 },
     color: ['core', 'core', 'primary', 'secondary'],
     glow: 0.8,
-    each: onSpotFlame,
     close: closeFast,
-  });
+  }, true);
 
   // Taller licking flame tongues rising and curling off each spot.
-  fx.sprites({
+  scatter({
     name: 'flames',
     sprite: 'drop',
     world: true,
@@ -240,15 +244,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.55], [0.2, 1.0], [0.66, 0.68], [1, 0.05]),
     alphaOver: fade(0.06, 0.26),
     wobble: calm ? { amp: 0.018, freq: 2.4 } : { amp: 0.09, freq: 5.2 },
-    color: ['core', 'primary', 'primary', 'secondary'],
+    color: ['core', 'primary', 'secondary', 'secondary'],
     glow: 0.74,
-    each: onSpotFlame,
     close: closeFast,
-  });
+  }, true);
 
   // Soft-theme incandescent inner flame hearts right on each spot (no nested ink outlines on flat themes).
   if (soft) {
-    fx.sprites({
+    scatter({
       name: 'flames',
       sprite: 'mote',
       world: true,
@@ -265,7 +268,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: fade(0.06, 0.3),
       color: ['core', 'core', 'primary'],
       glow: 1,
-      each: onSpotBody,
       close: closeFast,
     });
   }
@@ -347,8 +349,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 6. Embers flying up from the burning body (world: true so they stream behind as the character moves).
-  if (fx.p.embers > 0.2) {
-    fx.sprites({
+  if (fx.p.embers > 0) {
+    scatter({
       name: 'embers',
       sprite: 'mote',
       world: true,
@@ -366,7 +368,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
       wobble: calm ? { amp: 0.03, freq: 1.8 } : { amp: 0.15, freq: 3.4 },
       color: ['core', 'primary', 'secondary'],
       glow: 1,
-      each: onSpotBody,
       close: closeStream,
     });
   }
@@ -388,16 +389,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 8. On stop: flames shrink away (`closeFast` above) into glowing smouldering embers and a curling puff of smoke.
   // All stop layers finish cleanly before RELEASE (0.72 s) so stepped themes end completely empty with zero pop.
-  if (smokeAmt > 0.01) {
+  if (smokeAmt > 0) {
     const stopSmokeAlpha = pixel ? 0.78 : soft ? 0.5 : 0.62;
     const stopSmokeScale = pixel ? 0.72 : 0.92;
-    fx.sprites({
+    scatter({
       name: 'smoke',
       when: 'stop',
       at: 0.04,
       sprite: 'puff',
       world: true,
-      count: Math.max(4, Math.round((3.5 + count * 0.65) * Math.min(smokeAmt, 2) * k)),
+      count: (3.5 + count * 0.65) * Math.min(smokeAmt, 2) * k,
       emit: 0.08,
       life: [0.28, 0.44],
       from: { shape: 'box', w: 0.22 * W, h: 0.18 * H, at: [0, 0.18 * H] },
@@ -411,23 +412,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: [-0.9, 0.9],
       wobble: { amp: 0.08, freq: 2.4 },
-      color: ['secondary', 'dark', 'dark'],
+      color: ['secondary', soot, soot],
       alpha: stopSmokeAlpha,
       alphaOver: pixel ? fade(0.08, 0.22) : fade(0.12, 0.28),
       glow: 0.08,
-      each: onSpotBody,
     });
   }
 
   // Smouldering embers drawn on top of the stop smoke so hot coals clearly linger and drift up as the fire dies.
   const emberShrink = keys([0, 0.9], [0.58, 1], [1, 0]);
-  fx.sprites({
+  scatter({
     name: 'embers',
     when: 'stop',
     at: 0.03,
     sprite: 'mote',
     world: true,
-    count: Math.max(8, Math.round((count * 2.2 + fx.p.embers * 0.5) * k)),
+    count: fx.p.embers > 0 ? Math.max(1, Math.round((count * 2.2 + fx.p.embers * 0.5) * k)) : 0,
     emit: 0.1,
     life: [0.3, 0.46],
     from: { shape: 'point' },
@@ -442,7 +442,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble: { amp: 0.08, freq: 3.2 },
     color: ['core', 'primary', 'secondary'],
     glow: 0.95,
-    each: onSpotBody,
   });
 
   // ---- 9. Audio and camera feel.
@@ -479,7 +478,7 @@ export default defineEffect({
     flameSize: { default: 1, min: 0.5, max: 1.8, about: 'Size of each licking flame tongue, as a share of the usual size.' },
     rise: { default: 1, min: 0.5, max: 1.7, about: 'How high and fast the flames, embers and smoke rise above each spot.' },
     smoke: { default: 1, min: 0, max: 2.5, about: 'Amount of smoke trailing off the fire and puffing on stop; 0 leaves clean flames.' },
-    embers: { default: 12, min: 0, max: 32, about: 'Embers flying up from the burning body per second.' },
+    embers: { default: 12, min: 0, max: 32, about: 'Embers flying up per second, 0 for none during the burn or on stop.' },
     flare: { default: 1, min: 0.4, max: 2, about: 'Size and brightness of the single flame flare every 0.66 s as burn damage ticks.' },
   },
   variants: {

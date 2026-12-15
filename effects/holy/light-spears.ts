@@ -78,12 +78,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const uDrop = dropDur / spearDur;
   const uStand = (dropDur + standDur) / spearDur;
 
-  // ---- 1. Subtle consecrated ground area ring & floor wash (1 ShapeItem on space: 'ground').
+  // ---- 1. Keep the seal, impacts and shafts in one plane. A separate
+  // floor projection would shift off-centre hits away from the tips.
   // Kept delicate so the falling light spears, four-point flashes and per-spear landing rings carry the frame.
   const areaDur = 0.88;
   const areaW = pix ? 0.048 : flat ? 0.034 : 0.024;
   fx.shape(holyArea, {
-    name: 'area', space: 'ground', at: 0.01, dur: areaDur, size: R * 1.14,
+    name: 'area', space: 'view', at: 0.01, dur: areaDur, size: R * 1.14,
     color: 'secondary', color2: 'primary', color3: 'accent',
     glow: flat ? 0 : 0.55,
     alpha: flat ? 1 : keys([0, 0], [0.08, 0.42], [0.7, 0.34], [1, 0]),
@@ -96,14 +97,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   });
 
-  // ---- 2. Ground landing rings (all consecutive ground ribbons batch into 1 RibbonItem).
+  // ---- 2. Landing rings centred on the same positions as the flashes.
   const ringDur = 0.24;
   const ringW = (flat ? 0.13 : 0.12) * Math.sqrt(fx.look.chunk);
   for (let i = 0; i < count; i += 1) {
     const d = drops[i]!;
     const radMax = ringR * d.ringScale;
     fx.ribbon({
-      name: 'rings', space: 'ground', at: d.landAt, dur: ringDur, segments: 20,
+      name: 'rings', space: 'view', at: d.landAt, dur: ringDur, segments: 20,
       path: (s, u) => {
         const rad = radMax * (0.14 + 0.86 * ease.outCubic(u));
         const a = s * TAU;

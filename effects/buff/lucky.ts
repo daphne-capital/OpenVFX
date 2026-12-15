@@ -8,14 +8,14 @@ type Params = 'orbitRadius' | 'charms' | 'charmSize' | 'tilt' | 'spin' | 'sparkl
 const UP = Math.PI / 2;
 /** 2 seconds: whole frames in toon (30 at 15 fps) and pixel (24 at 12 fps), and divides cleanly by 0.5 s sparkles. */
 const PERIOD = 2;
-/** Opening flourish duration before the standing loop hands off seamlessly. */
+/** Time for the tilted crown to spring open. */
 const OPEN = 0.35;
 /** Release duration after stop(): the charms spin outward and wink away. */
 const RELEASE = 0.55;
 /** Crown height above the character origin (head level). */
 const HEAD_Y = 0.68;
 /** Standing orbit radius inside the crown quad, leaving space to spin outward on stop. */
-const STAND_ORBIT = 0.55;
+const STAND_ORBIT = 0.48;
 /** Jaunty diagonal tilt of the lucky halo ring, in radians. */
 const SLANT = -0.18;
 
@@ -25,8 +25,7 @@ const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 function spinOutTurn(spin: number, calm: boolean): (e: number) => number {
   if (calm) return () => 1;
   const dir = spin === 0 ? 1 : Math.sign(spin);
-  const base = spin * (RELEASE / PERIOD);
-  return (e) => 1 + base * e + dir * 0.55 * e * e;
+  return (e) => 1 + dir * 0.55 * e * e;
 }
 
 /** Shared builder for normal and reduced-motion plays. */
@@ -46,21 +45,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const charmScale = fx.p.charmSize;
   const quad = R / STAND_ORBIT;
   // Base charm half-size in uv units; bold enough that 4-leaf clovers read crisply in pixel and 96 px thumbnails.
-  const charmUv = Math.min(0.25, 0.165 * charmScale * Math.pow(chunk, 0.28));
-  const ringWidth = 0.062 * Math.pow(chunk, 0.36);
+  const charmUv = 0.144 * charmScale * Math.min(1.12, Math.pow(chunk, 0.2));
+  const ringWidth = 0.054 * Math.pow(chunk, 0.36);
   const phase = fx.rand.next();
 
   // On light backgrounds some themes turn core into deep ink; keep hot highlights readable there.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const introAlpha = flat ? 1 : fade(0.15, 0);
-
-  // Hand-off from opening flourish to standing loop at t = OPEN with matching angle and angular velocity.
-  const introTurn = (u: number): number => (calm ? 0 : spin * (u - 1) * (OPEN / PERIOD) - 0.22 * (1 - u) ** 2);
-  const openOrbit = (u: number): number => STAND_ORBIT * (0.2 + 0.8 * ease.outBack(u));
-  const openCharm = (u: number): number => charmUv * ease.outBack(u);
-  const openRingW = (u: number): number => ringWidth * ease.outCubic(u);
-
-  const sharedOrbit = { tilt, slant: SLANT, count, phase };
+  // One clock for the opening, the orbit and the release, including early stops.
+  const sharedOrbit = {
+    tilt, slant: SLANT, count, phase: phase - spin * OPEN / PERIOD,
+    opening: OPEN, flourish: calm ? 0 : 0.22,
+  };
 
   // Closing curves: shapes spin outward and wink away cleanly (solid all the way, zero alpha ghosts).
   const outTurn = spinOutTurn(spin, calm);
@@ -85,17 +80,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- Opening: tilted halo & charms pop into orbit around the head with a quick sparkle burst
-  fx.shape(luckyRing, {
-    name: 'halo', loop: false, dur: OPEN, pos: [0, HEAD_Y], size: quad,
-    color: 'secondary', color2: 'accent', color3: hot, glow: 0.7, alpha: introAlpha,
-    p: { ...sharedOrbit, orbit: openOrbit, spin: 0, turn: introTurn, width: openRingW },
-  });
-  fx.shape(luckyCharms, {
-    name: 'charms', loop: false, dur: OPEN, pos: [0, HEAD_Y], size: quad,
-    color: 'gold', color2: 'good', color3: hot, glow: 0.8, alpha: introAlpha,
-    p: { ...sharedOrbit, orbit: openOrbit, spin: 0, turn: introTurn, charm: openCharm, twinkle: 0.5, twinkleRate: 1 },
-  });
+  // An opening burst as the charms spring into orbit.
   if (fx.p.sparkleRate > 0) {
     const burstN = Math.max(3, Math.round(fx.p.sparkleRate * 0.45 * k));
     const softBoost = soft ? 1.35 : 1;
@@ -117,13 +102,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Standing loop: tilted halo ring + orbiting four-leaf clovers & lucky stars twinkling in turn
   fx.shape(luckyRing, {
-    name: 'halo', at: OPEN, size: quad, pos: [0, HEAD_Y],
+    name: 'halo', size: quad, pos: [0, HEAD_Y],
     color: 'secondary', color2: 'accent', color3: hot, glow: 0.7,
     p: { ...sharedOrbit, orbit: STAND_ORBIT, spin, turn: 1, width: ringWidth },
     close: { size: ringCloseSize, p: { turn: outTurn, orbit: outOrbit, width: ringCloseW } },
   });
   fx.shape(luckyCharms, {
-    name: 'charms', at: OPEN, size: quad, pos: [0, HEAD_Y],
+    name: 'charms', size: quad, pos: [0, HEAD_Y],
     color: 'gold', color2: 'good', color3: hot, glow: 0.85,
     p: { ...sharedOrbit, orbit: STAND_ORBIT, spin, turn: 1, charm: charmUv, twinkle: calm ? 0.45 : 1, twinkleRate: 1 },
     close: { size: charmCloseSize, p: { turn: outTurn, orbit: outOrbit, charm: winkAway } },
@@ -202,21 +187,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- Stop flourish: outward wink of playful gold & accent sparkles as the charms spin out and vanish
-  const stopCount = Math.max(4, Math.round((fx.p.sparkleRate * 0.5 + count) * k));
-  fx.sprites({
-    name: 'sparkles', when: 'stop', sprite: 'flare', count: stopCount, emit: 0.08, life: [0.22, 0.34],
-    from: { shape: 'ring', r: R * 1.02, at: [0, HEAD_Y] }, speed: [1.0, 2.0], drag: 3.5, gravity: -0.4,
-    size: [0.11 * spBoost, 0.18 * spBoost], sizeOver: keys([0, 1], [0.65, 0.9], [1, 0]),
-    alphaOver: flat ? undefined : fade(0.05, 0.25), rot: [0, 1.5], spin: calm ? 0 : [-3, 3],
-    color: [hot, 'gold'], glow: 0.95,
-  });
-  fx.sprites({
-    name: 'sparkles', when: 'stop', sprite: 'flare', count: Math.max(3, Math.round(stopCount * 0.7)), emit: 0.08, life: [0.2, 0.32],
-    from: { shape: 'ring', r: R * 0.92, at: [0, HEAD_Y] }, speed: [0.85, 1.8], drag: 3.5, gravity: -0.3,
-    size: [0.11 * spBoost, 0.17 * spBoost], sizeOver: keys([0, 1], [0.65, 0.9], [1, 0]),
-    alphaOver: flat ? undefined : fade(0.05, 0.25), rot: [0, 1.5], spin: calm ? 0 : [-3, 3],
-    color: 'accent', glow: 0.95,
-  });
+  if (fx.p.sparkleRate > 0) {
+    const stopCount = Math.max(4, Math.round((fx.p.sparkleRate * 0.5 + count) * k));
+    fx.sprites({
+      name: 'sparkles', when: 'stop', sprite: 'flare', count: stopCount, emit: 0.08, life: [0.22, 0.34],
+      from: { shape: 'ring', r: R * 1.02, at: [0, HEAD_Y] }, speed: [1.0, 2.0], drag: 3.5, gravity: -0.4,
+      size: [0.11 * spBoost, 0.18 * spBoost], sizeOver: keys([0, 1], [0.65, 0.9], [1, 0]),
+      alphaOver: flat ? undefined : fade(0.05, 0.25), rot: [0, 1.5], spin: calm ? 0 : [-3, 3],
+      color: [hot, 'gold'], glow: 0.95,
+    });
+    fx.sprites({
+      name: 'sparkles', when: 'stop', sprite: 'flare', count: Math.max(3, Math.round(stopCount * 0.7)), emit: 0.08, life: [0.2, 0.32],
+      from: { shape: 'ring', r: R * 0.92, at: [0, HEAD_Y] }, speed: [0.85, 1.8], drag: 3.5, gravity: -0.3,
+      size: [0.11 * spBoost, 0.17 * spBoost], sizeOver: keys([0, 1], [0.65, 0.9], [1, 0]),
+      alphaOver: flat ? undefined : fade(0.05, 0.25), rot: [0, 1.5], spin: calm ? 0 : [-3, 3],
+      color: 'accent', glow: 0.95,
+    });
+  }
 
   // ---- Sound & subtle playful camera feel
   fx.feel({ zoom: 0.025, shake: 0.03 });
@@ -238,11 +225,11 @@ export default defineEffect({
   timing: 'sustained',
   duration: PERIOD,
   release: RELEASE,
-  attack: OPEN,
+  attack: 0.055,
   extent: 1.85,
   center: [0, 0.42],
-  // At max orbitRadius (1.45) the crown quad reaches 2.64 from HEAD_Y (0.68), and max rise (1.6) lifts coins to ~2.45.
-  extentMax: 3.2,
+  // The largest crown needs a 3.03 unit half-width and room for its offset above centre.
+  extentMax: 3.4,
   params: {
     orbitRadius: { default: 0.85, min: 0.45, max: 1.45, about: 'Horizontal radius of the tilted lucky crown round the head, in units.' },
     charms: { default: 4, min: 3, max: 6, about: 'Number of alternating four-leaf clovers and stars orbiting the head; rounded to a whole number.' },
@@ -268,7 +255,7 @@ export default defineEffect({
     },
     subtle: {
       about: 'A quiet lucky charm: a tight, slow crown with three small charms and no body sparkles or coins.',
-      speed: 0.7, params: { orbitRadius: 0.55, charms: 3, charmSize: 0.75, sparkleRate: 0, coinRate: 0 },
+      speed: 0.7, params: { orbitRadius: 0.69, charms: 3, charmSize: 0.88, tilt: 0.48, sparkleRate: 0, coinRate: 0 },
       parts: { glow: { off: true } },
     },
     cursed: {

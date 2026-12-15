@@ -18,7 +18,7 @@ type Params =
 const UP = Math.PI / 2;
 /** Two seconds: a whole number of frames in toon (30 at 15 fps) and pixel (24 at 12 fps), matching the slow 2 s pulse. */
 const PERIOD = 2;
-/** Seconds the opening arming animation takes on flat themes before handing off to the standing loop. */
+/** Time for the flat snare to open, on the same clock as the standing rune. */
 const OPEN = 0.24;
 /** Seconds the fade/close takes after stop(). */
 const RELEASE = 0.55;
@@ -72,10 +72,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Keep the central rune mostly upright with a slight per-play tilt so it always reads as a deliberate inscribed glyph.
   const glyphPhase = fx.rand.range(-0.06, 0.06);
   const circlePhase = fx.rand.range(-0.12, 0.12);
-  // Hard-edged and pixel themes scale stroke weight by chunk so lines never vanish or break up on troughs.
-  const baseRim = 0.056 * fx.p.rimWidth * chunk;
-  const baseStroke = 0.066 * fx.p.rimWidth * (pixel ? chunk * 0.9 : Math.sqrt(chunk));
-  const glyphScale = 0.56 * fx.p.glyphSize;
+  // The denser seals need open spaces between the two triangles and the rim.
+  // Keep a single-cell minimum in the shader instead of multiplying pixel thickness twice.
+  const stroke = Math.sqrt(fx.p.rimWidth);
+  const detail = Math.max(0, fx.p.glyphBarbs - 1);
+  const baseRim = 0.05 * stroke * Math.sqrt(chunk);
+  const baseStroke = (pixel ? 0.054 : 0.062) * stroke * (1 - 0.4 * detail);
+  const glyphScale = 0.54 * fx.p.glyphSize;
 
   /** Live trigger signal set by the game via handle.set('triggered', 1). */
   const trig = (): number => Math.max(0, Math.min(1, fx.input('triggered', 0)));
@@ -113,9 +116,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const circleParams = {
     radius: CIRCLE,
+    opening: OPEN,
     width: (u: number): number => baseRim * (1 + (flat ? 0.16 : 0.08) * depth * beat(u) + 0.25 * trig()),
     notches,
-    notchSize: 0.145 * Math.min(1.25, 0.85 + 0.15 * fx.p.rimWidth),
+    notchSize: 0.132 * (1 - 0.2 * detail) * (0.85 + 0.15 * stroke),
     inner: 0.84,
     pulse: pulseAt,
     trig,
@@ -126,6 +130,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const glyphParams = {
     scale: glyphScale,
+    opening: OPEN,
     stroke: (u: number): number => baseStroke * (1 + (flat ? 0.14 : 0.08) * depth * beat(u) + 0.28 * trig()),
     barbs: fx.p.glyphBarbs,
     pulse: pulseAt,
@@ -138,15 +143,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Opening: arming ring snaps onto the floor; on flat themes the circle & glyph grow cleanly into place
   //      so they are never drawn half-faded during the attack window.
   if (flat) {
-    const grow = (u: number): number => 0.25 + 0.75 * ease.outBack(u);
-    fx.shape(runeCircle, {
-      name: 'circle', space: 'ground', loop: false, dur: OPEN, size: (u) => quad * grow(u),
-      color: 'primary', color2: 'core', color3: 'secondary', glow: 0.35, p: circleParams, close: closeCircle,
-    });
-    fx.shape(runeGlyph, {
-      name: 'glyph', space: 'ground', loop: false, dur: OPEN, size: (u) => quad * grow(u),
-      color: 'primary', color2: 'core', color3: 'secondary', glow: 0.5, p: glyphParams, close: closeGlyph,
-    });
     fx.shape(solidRing, {
       name: 'pulse', space: 'ground', loop: false, dur: 0.32, size: quad * ROOM,
       color: 'primary', color2: 'core', glow: 0,
@@ -177,7 +173,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // Vertical column of light: silent while dormant (alpha 0), shoots straight upward when 'triggered' > 0.
-  const colH = 2.1 + 1.15 * rise;
+  // Keep the full column in the same frame as the armed floor seal.
+  const colH = 1.37 + 0.74 * rise;
   fx.shape(runeColumn, {
     name: 'glow',
     pos: [0, colH * 0.5],
@@ -204,14 +201,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- Standing dormant floor snare: outer notched circle + single large central glyph
   fx.shape(runeCircle, {
-    name: 'circle', space: 'ground', at: flat ? OPEN : 0, size: () => quad * (1 + 0.04 * trig()),
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.75 : 0.3,
+    name: 'circle', space: 'ground', size: () => quad * (1 + 0.04 * trig()),
+    color: 'primary', color2: fx.recoloured('circle') ? 'secondary' : 'core', color3: 'secondary', glow: soft ? 0.75 : 0.3,
     alpha: standAlpha, p: circleParams, close: closeCircle,
   });
 
   fx.shape(runeGlyph, {
-    name: 'glyph', space: 'ground', at: flat ? OPEN : 0, size: () => quad * (1 + 0.06 * trig()),
-    color: 'primary', color2: 'core', color3: 'secondary', glow: soft ? 0.9 : 0.45,
+    name: 'glyph', space: 'ground', size: () => quad * (1 + 0.06 * trig()),
+    color: fx.recoloured('glyph') ? 'accent' : 'primary', color2: fx.recoloured('glyph') ? 'accent' : 'core', color3: 'secondary', glow: soft ? 0.9 : 0.45,
     alpha: standAlpha, p: glyphParams, close: closeGlyph,
   });
 
@@ -268,9 +265,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Hovering motes above the rune (part: 'motes')
   // Real buoyant negative gravity so Styling.gravity and Styling.wind act naturally on every mote.
   // Max life is 1.0 s, which divides PERIOD = 2.0 s exactly so the loop is seamless.
+  const moteRate = fx.p.motes > 0 ? Math.max(1, fx.p.motes) : 0;
   const moteShrink = { size: keys([0, 1], [0.38, 0]) };
-  fx.sprites({
-    name: 'motes', sprite: 'mote', rate: fx.p.motes * n, life: [0.65, 1],
+  if (moteRate > 0) fx.sprites({
+    name: 'motes', sprite: 'mote', rate: moteRate * n, life: [0.65, 1],
     from: { shape: 'disc', r: R * 0.85, at: [0, 0.05] },
     dir: UP, spread: 0.45, speed: [0.16 * rise, 0.42 * rise], gravity: -0.64 * rise, drag: 1.4,
     size: [0.065, 0.11], sizeOver: keys([0, 0.15], [0.18, 1], [0.78, 0.88], [1, 0]),
@@ -281,7 +279,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Triggered breakup simulation (same 'motes' part): stays quiet while dormant; when the game sets 'triggered' > 0,
   // shatters the rune into rising glowing motes & shards accelerated by io.gravity and io.wind.
   const simSeed = fx.rand.int(0x7fffffff);
-  fx.sim<BreakState>({
+  if (moteRate > 0) fx.sim<BreakState>({
     name: 'motes',
     init: () => ({ rng: new Rng(simSeed), triggered: false, trigAge: 0, motes: [] }),
     step: (s, dt, _t, _rng, io) => {
@@ -289,7 +287,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       if (active && !s.triggered && !io.stopped) {
         s.triggered = true;
         s.trigAge = 0;
-        const count = Math.max(8, Math.round(28 * io.intensity * io.density));
+        const count = Math.round(28 * io.intensity * io.density);
         for (let i = 0; i < count; i += 1) {
           const ang = s.rng.angle();
           const rad = R * Math.sqrt(s.rng.next()) * 0.85;
@@ -350,7 +348,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // On stop(), a brief fading wisp of motes lifts off the dissipating rune and vanishes well before the release ends.
-  const stopMotes = Math.round(fx.p.motes * 0.55 * k);
+  const stopMotes = Math.round(moteRate * 0.55 * k);
   if (stopMotes > 0) {
     fx.sprites({
       name: 'motes', when: 'stop', sprite: 'mote', count: stopMotes, emit: 0.08, life: [0.2, 0.3],
@@ -409,7 +407,7 @@ export default defineEffect({
     notches: { default: 4, min: 0, max: 8, about: 'Inward-pointing snare teeth round the circle rim; 0 leaves a plain ring. Rounded to a whole number.' },
     glyphSize: { default: 1, min: 0.55, max: 1.35, about: 'Scale of the single central glyph inside the circle.' },
     glyphBarbs: { default: 1, min: 0, max: 2, about: 'Glyph detail: 0 is a stark diamond spear-stave, 1 adds an inverted snare triangle, 2 adds a full hexagram binding seal.' },
-    motes: { default: 10, min: 0, max: 32, about: 'Tiny motes hovering upward above the floor rune per second.' },
+    motes: { default: 10, min: 0, max: 32, about: 'Hovering motes per second. Use 0 for none, including the breakup on trigger.' },
     moteRise: { default: 1, min: 0.4, max: 2, about: 'How strongly hovering motes float upward above the trap, and how tall the triggered light column shoots.' },
     rimWidth: { default: 1, min: 0.5, max: 2, about: 'Stroke thickness of the snare circle and central rune glyph.' },
   },

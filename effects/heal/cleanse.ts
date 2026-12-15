@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Rgb, Role, SpritesSpec } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { cleanseBand, cleanseStar } from '../../shapes/cleanse.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -24,6 +24,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // Over a light backdrop some themes flip core to deep ink; keep the purifying highlight clean and bright.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
+  const bandHot = fx.recoloured('sweepBand') ? 'accent' : hot;
+  const headHot = fx.recoloured('headSparkle') ? 'accent' : hot;
+  const rim = fx.recoloured('floorRing') ? 'secondary' : 'primary';
   const sweepY = (u: number): number => H * ease.inOut(clamp01(u));
 
   // Keep every trailing particle and the head sparkle finishing cleanly before DURATION even at max sweepTime.
@@ -34,12 +37,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ringDur = Math.min(0.26, sweepTime * 0.65);
   if (flat) {
     fx.shape(solidRing, {
-      name: 'floorRing', space: 'ground', dur: ringDur, size: 1.05 * W, color: 'primary', color2: hot, glow: 0,
+      name: 'floorRing', space: 'ground', dur: ringDur, size: 1.05 * W, color: rim, color2: hot, glow: 0,
       p: { radius: ramp(0.22, 0.88, ease.outCubic), width: ramp(0.12, 0) },
     });
   } else {
     fx.shape(ring, {
-      name: 'floorRing', space: 'ground', dur: ringDur, size: 1.12 * W, color: 'primary', color2: hot, glow: 0.85,
+      name: 'floorRing', space: 'ground', dur: ringDur, size: 1.12 * W, color: rim, color2: hot, glow: 0.85,
       alpha: keys([0, 0.15], [0.22, 0.78], [1, 0]),
       p: { radius: ramp(0.2, 0.86, ease.outCubic), width: ramp(0.13, 0.025, ease.out) },
     });
@@ -50,12 +53,27 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const darkCount = fx.p.darkMotes * k;
   const wispCount = Math.max(2, Math.round(darkCount * 0.36));
   const speckCount = Math.max(4, Math.round(darkCount * 0.64));
-  const followBand = (p: { i: number; n: number; y: number }): void => {
-    p.y += sweepY((p.i + 0.5) / Math.max(1, p.n));
+  // Emit from short sections of the sweep. Movement after birth belongs to the particle system.
+  const shed = (spec: SpritesSpec, lag = 1): void => {
+    const count = Math.max(1, Math.round(spec.count ?? 1));
+    const steps = Math.min(8, count);
+    const from = spec.from;
+    if (from?.shape !== 'box') return;
+    const emit = (spec.emit ?? 0) / steps;
+    for (let i = 0; i < steps; i++) {
+      const at = (spec.at ?? 0) + i * emit;
+      fx.sprites({
+        ...spec, at, emit,
+        count: Math.round(count * (i + 1) / steps) - Math.round(count * i / steps),
+        from: { ...from, at: [0, sweepY((at + emit * 0.5) / sweepTime) * lag] },
+      });
+    }
   };
 
+  const shadow = fx.recoloured('darkMotes') ? 'secondary' : 'dark';
+
   // Dark curse wisps curling and spinning off the torso as the purifying band washes past.
-  fx.sprites({
+  shed({
     name: 'darkMotes', at: 0.01, sprite: 'puff', count: wispCount, emit: sweepTime * 0.92,
     life: [trailLifeMin, trailLifeMax],
     from: { shape: 'box', w: 0.94 * W, h: 0.09, at: [0, 0] },
@@ -64,11 +82,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: flat ? [0.095, 0.155] : [0.16, 0.26], rot: [0, TAU], spin: calm ? 0 : [-10, 10],
     sizeOver: keys([0, 0.45], [0.18, 1], [0.68, 0.85], [1, 0]),
     alpha: soft ? 0.85 : 0.96, alphaOver: fade(0.05, 0.45),
-    color: ['bad', 'dark', 'dark'], glow: soft ? 0.24 : 0, each: followBand,
+    color: ['bad', shadow, shadow], glow: soft ? 0.24 : 0,
   });
 
   // Sharp dark & bad motes knocked outward off the body, spinning briskly as they dissolve.
-  fx.sprites({
+  shed({
     name: 'darkMotes', at: 0, sprite: 'shard', count: speckCount, emit: sweepTime * 0.94,
     life: [trailLifeMin, trailLifeMax],
     from: { shape: 'box', w: 0.96 * W, h: 0.08, at: [0, 0] },
@@ -77,11 +95,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.082, 0.145], aspect: [1.15, 2.1], rot: [0, TAU], spin: calm ? 0 : [-16, 16],
     sizeOver: keys([0, 0.4], [0.15, 1], [0.68, 0.82], [1, 0]),
     alphaOver: fade(0.04, 0.45),
-    color: ['bad', 'bad', 'dark'], glow: soft ? 0.35 : 0, each: followBand,
+    color: ['bad', 'bad', shadow], glow: soft ? 0.35 : 0,
   });
 
   // ---- 3. Clean shimmer of light motes rising behind the purifying band.
-  fx.sprites({
+  shed({
     name: 'shimmer', at: 0.04, sprite: 'mote', count: Math.round(fx.p.shimmer * 0.72 * k), emit: sweepTime * 0.9,
     life: [trailLifeMin, trailLifeMax],
     from: { shape: 'box', w: 0.95 * W, h: 0.16, at: [0, 0] },
@@ -89,12 +107,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble: calm ? undefined : { amp: 0.09, freq: 2.2 },
     size: [0.064, 0.115], sizeOver: keys([0, 0.25], [0.18, 1], [0.74, 0.85], [1, 0]),
     alphaOver: fade(0.08, 0.4),
-    color: [hot, 'primary', 'good'], glow: soft ? 1 : 0.25,
-    each: (p) => {
-      p.y += sweepY((p.i + 0.5) / Math.max(1, p.n)) * 0.86;
-    },
-  });
-  fx.sprites({
+    color: fx.recoloured('shimmer') ? ['accent', 'primary', 'secondary'] : [hot, 'primary', 'good'], glow: soft ? 1 : 0.25,
+  }, 0.86);
+  shed({
     name: 'shimmer', at: 0.06, sprite: 'flare', count: Math.max(3, Math.round(fx.p.shimmer * 0.32 * k)), emit: sweepTime * 0.88,
     life: [trailLifeMin, trailLifeMax],
     from: { shape: 'box', w: 0.86 * W, h: 0.14, at: [0, 0] },
@@ -102,11 +117,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.09, 0.15], spin: calm ? 0 : [-4, 4],
     sizeOver: keys([0, 0.2], [0.24, 1], [0.72, 0.85], [1, 0]),
     alphaOver: fade(0.08, 0.4),
-    color: [hot, 'primary'], glow: soft ? 1 : 0.2,
-    each: (p) => {
-      p.y += sweepY((p.i + 0.5) / Math.max(1, p.n)) * 0.82;
-    },
-  });
+    color: [fx.recoloured('shimmer') ? 'accent' : hot, 'primary'], glow: soft ? 1 : 0.2,
+  }, 0.82);
 
   // ---- 4. The bright band of purifying light sweeping up the body from feet (y = 0) to head (y = H).
   const bandW = 1.24 * W;
@@ -114,13 +126,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'sweepBand', dur: sweepTime, pos: (u) => [0, sweepY(u)],
-      size: [bandW * 1.15, bandH * 1.1], color: 'primary', color2: hot, glow: 0.95,
+      size: [bandW * 1.15, bandH * 1.1], color: fx.recoloured('sweepBand') ? 'secondary' : 'primary',
+      color2: bandHot, glow: 0.95,
       alpha: keys([0, 0.25], [0.14, 0.48], [0.82, 0.42], [1, 0]), p: { power: 1.7 },
     });
   }
   fx.shape(cleanseBand, {
     name: 'sweepBand', dur: sweepTime, pos: (u) => [0, sweepY(u)],
-    size: [bandW, bandH], color: 'primary', color2: hot, color3: 'good', glow: soft ? 0.9 : 0.1,
+    size: [bandW, bandH], color: 'primary', color2: bandHot, color3: fx.recoloured('sweepBand') ? 'secondary' : 'good', glow: soft ? 0.9 : 0.1,
     alpha: flat ? 1 : keys([0, 0.55], [0.12, 1], [0.85, 1], [1, 0]),
     p: {
       open: keys([0, 0.35], [0.12, 1], [0.84, 1], [1, 0]),
@@ -137,13 +150,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'headSparkle', at: headAt, dur: headDur * 0.78, pos: [0, H], size: 0.72 * S,
-      color: 'primary', color2: hot, glow: 1, alpha: keys([0, 0], [0.22, 0.78], [1, 0]), p: { power: 1.5 },
+      color: fx.recoloured('headSparkle') ? 'secondary' : 'primary', color2: headHot, glow: 1, alpha: keys([0, 0], [0.22, 0.78], [1, 0]), p: { power: 1.5 },
     });
   }
   fx.shape(cleanseStar, {
     name: 'headSparkle', at: headAt, dur: headDur, pos: [0, H],
     size: (u) => 0.72 * S * keys([0, 0.05], [0.22, 1.12], [0.46, 0.96], [0.82, 0.5], [1, 0])(u),
-    color: 'primary', color2: hot, glow: soft ? 0.95 : 0.15,
+    color: 'primary', color2: headHot, glow: soft ? 0.95 : 0.15,
     p: { radius: 0.66, sharp: 0.25, spin: calm ? 0 : ramp(-0.22, 0.35, ease.outCubic), solid: flat ? 1 : 0 },
   });
   fx.sprites({
@@ -152,7 +165,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: calm ? [0.5 * S, 1.0 * S] : [1.0 * S, 2.2 * S], drag: 4.5, gravity: -0.4,
     size: [0.072 * S, 0.125 * S], spin: calm ? 0 : [-5, 5],
     sizeOver: keys([0, 0.4], [0.22, 1], [0.7, 0.85], [1, 0]), alphaOver: fall(0.45),
-    color: [hot, 'primary'], glow: soft ? 1 : 0.2,
+    color: [headHot, 'primary'], glow: soft ? 1 : 0.2,
   });
 
   // ---- 6. Light, soft chime sound & subtle feel.
@@ -208,13 +221,13 @@ export default defineEffect({
     antidote: {
       about: 'Herbal venom cure: crisp emerald-mint light washing off dense toxic wisps in a brisk upward sweep.',
       colors: ['#5cf29c', '#1c9e64', '#e6fff0'],
-      parts: { darkMotes: { colors: { bad: '#a8e61d', dark: '#273d14' } } },
+      parts: { darkMotes: { colors: { bad: '#a8e61d', secondary: '#273d14' } } },
       params: { sweepTime: 0.32, darkMotes: 38, throw: 1.4, shimmer: 24 },
     },
     exorcise: {
       about: 'Banishing a heavy curse: vivid violet-white light flinging a swarm of dark wisps wide with punchy impact feel.',
       colors: ['#c7a6ff', '#5d3fd3', '#ffffff'],
-      parts: { darkMotes: { colors: { bad: '#ff2d6a', dark: '#180a26' } } },
+      parts: { darkMotes: { colors: { bad: '#ff2d6a', secondary: '#180a26' } } },
       params: { darkMotes: 44, throw: 1.6, width: 1.3, sparkleSize: 1.5 },
       shake: 1.8,
       pitch: 0.9,

@@ -19,7 +19,10 @@ import type { EffectDef, Fx, Handle, SoundEvent, Timing } from '../core/types.ts
 import { createGl2Renderer } from '../render/gl2/renderer.ts';
 import { ring } from '../shapes/basic.ts';
 import { neon } from '../themes/neon.ts';
-import { createOpenGamesBridge } from './opengames2d.ts';
+import { mountCanvas } from './canvas.ts';
+import { createCanvas2dBridge } from './canvas2d.ts';
+import { mountOpenGamesCanvas } from './opengames-canvas.ts';
+import { createOpenGamesBridge, mountOpenGames2D } from './opengames2d.ts';
 import type { AudioLike, EnginePreset, FrameLike } from './opengames2d.ts';
 import { clipThrough, transformFrame, withCamera } from './overlay.ts';
 import type { Affine } from './overlay.ts';
@@ -329,6 +332,79 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
     b.dispose();
   });
 
+  function deferred<T>() {
+    let resolve!: (value: T) => void;
+    let reject!: (reason: Error) => void;
+    const promise = new Promise<T>((ok, fail) => { resolve = ok; reject = fail; });
+    return { promise, resolve, reject };
+  }
+
+  test('three: dispose detaches immediately but keeps materials until the last concurrent compile settles', async () => {
+    const { scene, camera } = stage();
+    const { webgl } = fakeWebgl();
+    const builds: (() => void)[] = [];
+    const started = deferred<void>();
+    const both = deferred<void>();
+    webgl.compileAsync = (what) => new Promise((resolve) => {
+      builds.push(() => resolve(what));
+      if (builds.length === 1) started.resolve();
+      if (builds.length === 2) both.resolve();
+    });
+    const host = mountThree(THREE, { ...game, scene, camera, webgl });
+    await started.promise;
+    const again = host.warm(webgl);
+    await both.promise;
+    const materials = new Set(meshes(host).map((m) => m.material as THREE.ShaderMaterial));
+    assert.ok(materials.size > 0);
+    let released = 0;
+    for (const m of materials) m.addEventListener('dispose', () => { released += 1; });
+    host.dispose();
+    host.dispose();
+    assert.equal(host.renderer.object.parent, null);
+    assert.equal(host.renderer.object.children.length, 0);
+    assert.equal(host.renderer.unprimed, 0);
+    const late = createVfx(game);
+    late.play(first.id);
+    late.update(0.1);
+    host.renderer.update(late.frame(), camera);
+    assert.equal(host.renderer.object.children.length, 0, 'a late frame cannot allocate new materials');
+    assert.equal(released, 0, 'three still polls those materials');
+    builds[1]?.();
+    await again;
+    assert.equal(released, 0, 'the first compile is still running');
+    builds[0]?.();
+    await host.warmed;
+    assert.equal(released, materials.size, 'every material released once');
+    assert.equal(host.renderer.unprimed, 0);
+  });
+
+  test('three: a rejected compile also releases materials retired during warm-up', async () => {
+    const { scene, camera } = stage();
+    const { webgl } = fakeWebgl();
+    const started = deferred<void>();
+    const build = deferred<THREE.Object3D>();
+    webgl.compileAsync = () => { started.resolve(); return build.promise; };
+    const host = mountThree(THREE, { ...game, scene, camera, webgl });
+    await started.promise;
+    const material = meshes(host)[0]?.material as THREE.ShaderMaterial;
+    let releases = 0;
+    material.addEventListener('dispose', () => { releases += 1; });
+    host.dispose();
+    assert.equal(releases, 0);
+    const warn = console.warn;
+    const messages: string[] = [];
+    try {
+      console.warn = (s: string) => void messages.push(s);
+      build.reject(new Error('interrupted'));
+      const report = await host.warmed;
+      assert.equal(report.failed.length, asked);
+      assert.match(messages.join(' '), /interrupted/);
+      assert.equal(releases, 1);
+    } finally {
+      console.warn = warn;
+    }
+  });
+
   test('three, handed the game\'s renderer: every program is built at mount, then each gets one empty draw', async () => {
     const { scene, camera } = stage();
     const { webgl, log } = fakeWebgl();
@@ -513,6 +589,144 @@ describe('shader warm-up of a very large game (render/gl2/renderer.ts)', () => {
     const gl = new Proxy(own, { get: (target, key) => (key in target ? target[key as string] : typeof key === 'string' && key === key.toUpperCase() ? 1 : () => null) });
     return { gl: gl as unknown as WebGL2RenderingContext, state };
   }
+  test('a canvas clock stops on disposal even when a frame is running', async () => {
+    const frames = new Map<number, FrameRequestCallback>();
+    const before = ['requestAnimationFrame', 'cancelAnimationFrame'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)] as const);
+    let next = 0;
+    globalThis.requestAnimationFrame = (call) => { frames.set(++next, call); return next; };
+    globalThis.cancelAnimationFrame = (id) => { frames.delete(id); };
+    const tick = () => {
+      const frame = frames.get(next);
+      assert.ok(frame);
+      frames.delete(next);
+      frame(performance.now());
+    };
+    try {
+      const { gl } = fakeGl();
+      const canvas = { width: 1, height: 1, getContext: () => gl } as unknown as HTMLCanvasElement;
+      const options = { effects: [], theme: neon, warm: false };
+      const host = mountCanvas(canvas, options);
+      const stop = host.start();
+      host.start();
+      assert.equal(frames.size, 1, 'repeated start does not multiply the clock speed');
+      tick();
+      stop();
+      assert.equal(frames.size, 0);
+      host.start();
+      stop();
+      assert.equal(frames.size, 1, 'an old handle cannot stop a later loop');
+      host.dispose();
+      assert.equal(frames.size, 0, 'pending animation cancelled');
+      host.start();
+      assert.equal(frames.size, 0);
+      const active = mountCanvas(canvas, options);
+      active.render = () => active.dispose();
+      active.start();
+      tick();
+      assert.equal(frames.size, 0, 'an in-flight frame did not restart the loop');
+      await Promise.all([host.warmed, active.warmed]);
+    } finally {
+      for (const [key, descriptor] of before) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else Reflect.deleteProperty(globalThis, key);
+      }
+    }
+  });
+
+  test('disposing hidden Canvas 2D hosts frees their contexts, never the stage context', async () => {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+    const released = new Set<WebGL2RenderingContext>();
+    let count = 0;
+    const makeGl = () => {
+      const { gl } = fakeGl();
+      const extension = gl.getExtension.bind(gl);
+      Object.assign(gl, {
+        isContextLost: () => released.has(gl),
+        getExtension: (name: string) => name !== 'WEBGL_lose_context' ? extension(name) : {
+          loseContext: () => { count += 1; released.add(gl); },
+        },
+      });
+      return gl;
+    };
+    let canvases = 0;
+    const canvas = () => {
+      canvases += 1;
+      const gl = makeGl();
+      return { getContext: () => gl } as unknown as HTMLCanvasElement;
+    };
+    Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: canvas } });
+    try {
+      const bridge = createCanvas2dBridge();
+      bridge.dispose();
+      bridge.dispose();
+      assert.equal(count, 1);
+      const late = createVfx({ theme: neon, effects: [first] });
+      await bridge.warm(late);
+      bridge.draw({} as CanvasRenderingContext2D, late);
+      assert.equal(canvases, 1, 'disposal does not start the context-loss fallback');
+      const shared = makeGl();
+      const game = { effects: [], theme: neon, warm: false };
+      const direct = mountOpenGames2D({ gl: shared, drawCustom() {} }, game);
+      direct.dispose();
+      await direct.warmed;
+      assert.ok(!released.has(shared));
+      const host = mountOpenGamesCanvas({
+        width: 80, height: 80, ctx: {} as CanvasRenderingContext2D, canvas: canvas(), worldToScreen: (x, y) => ({ x, y }),
+      }, game);
+      host.dispose();
+      host.dispose();
+      await host.warmed;
+      assert.equal(count, 2, 'one release per private context');
+    } finally {
+      if (previous) Object.defineProperty(globalThis, 'document', previous);
+      else Reflect.deleteProperty(globalThis, 'document');
+    }
+  });
+
+  test('disposal inside the warm-up iterator cancels linking and any late draw', async () => {
+    const { gl, state } = fakeGl();
+    const renderer = createGl2Renderer(gl);
+    let deleted = 0;
+    let polls = 0;
+    gl.deleteProgram = () => { deleted += 1; };
+    const query = gl.getProgramParameter.bind(gl);
+    gl.getProgramParameter = (program, name) => {
+      if (deleted) polls += 1;
+      return query(program, name);
+    };
+    function* requests(): Generator<ProgramUse> {
+      yield { kind: 'marks' };
+      renderer.dispose();
+      yield { kind: 'ribbon' };
+    }
+    await renderer.warm(requests());
+    const late = createVfx({ theme: neon, effects: [first] });
+    late.play(first.id);
+    late.update(0.1);
+    renderer.draw(late.frame(), { width: 64, height: 64, viewProj: new Float32Array(16) });
+    renderer.dispose();
+    assert.equal(state.linked, 1);
+    assert.equal(deleted, 1);
+    assert.equal(polls, 0);
+    assert.equal(renderer.unprimed, 0);
+    assert.equal(renderer.programs, 0);
+  });
+
+  test('concurrent warm-ups respect the renderer budget and both wait for shared programs', async () => {
+    const { gl, state } = fakeGl();
+    const renderer = createGl2Renderer(gl);
+    const first = renderer.warm(uses.slice(0, 60));
+    const shared = renderer.warm(uses.slice(0, 2)).then(() => {
+      assert.ok(renderer.programs >= 2, 'a requested program is still compiling');
+    });
+    const others = renderer.warm(uses.slice(60, 120));
+    await Promise.all([first, shared, others]);
+    assert.equal(state.linked, 120);
+    assert.equal(renderer.programs, 120);
+    assert.ok(state.most <= 32, `too many programs in flight: ${state.most}`);
+    renderer.dispose();
+  });
+
   // 300 programs: more than any one game's effects need, and what a page that loads the whole library asks for.
   const uses: ProgramUse[] = Array.from({ length: 300 }, (_, i) => ({
     kind: 'shape', shape: defineShape({ name: `warm-many-${i}`, about: 'A shape that exists only for this test.', params: {}, glsl: 'vec4 shape(vec2 uv) { return vec4(1.0); }' }),

@@ -6,7 +6,7 @@ type Params = 'radius' | 'pullStrength' | 'swirl' | 'streaks' | 'streakWidth' | 
 
 // Two seconds: a whole number of drawings in every stepped theme (30 at 15 fps toon, 24 at 12 fps pixel).
 const PERIOD = 2;
-// Seconds the inward suction takes to spin up; the standing loop starts here with matching phase and speed.
+// Seconds the inward suction takes to spin up; the same layers continue through the hold.
 const OPEN = 0.26;
 // Seconds after stop() for the streaks to relax outward and the airborne debris to drop onto the floor and clear.
 const RELEASE = 0.75;
@@ -58,7 +58,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const arms = Math.round(fx.p.streaks);
   const wScale = fx.p.streakWidth;
   // Keep the central knot compact relative to small pull radii so every random take stays a wide inward pull.
-  const knotR = Math.min(fx.p.knotSize, R * 0.36);
+  const knotR = 0.4 + (fx.p.knotSize - 0.4) * Math.min(1, (R * 0.36 - 0.4) / 0.95);
 
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
@@ -94,11 +94,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     phase,
   };
 
-  // Seamless opening handoff at OPEN: opening copy arrives at turn = 0, slide = 0 with matching velocity.
-  const openFieldTurn = (u: number): number => fieldSpin * (u - 1) * (OPEN / PERIOD);
-  const openFieldSlide = (u: number): number => fieldFlow * (u - 1) * (OPEN / PERIOD);
-  const openGrow = (u: number): number => ease.outCubic(u);
-
   // On stop: the floor wind streaks visibly relax (twist unwinds outward, quad eases out slightly) and thin cleanly to 0;
   // once width has reached 0, size and alpha close to 0 unseen so the last frame is completely empty in every theme.
   const streakClose = {
@@ -112,25 +107,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 1. Floor wind streaks (`streaks`, space: 'ground'): curved accelerating air streams + 3 hero gust ribbons.
   fx.shape(vacuumStreaks, {
-    name: 'streaks', loop: false, dur: OPEN, space: 'ground',
-    size: (u) => fieldQuad * (1.05 - 0.05 * ease.outCubic(u)),
-    color: 'primary', color2: 'core', color3: 'secondary',
+    name: 'streaks', space: 'ground', size: fieldQuad,
+    color: 'primary', color2: fx.recoloured('streaks') ? 'accent' : 'core', color3: 'secondary',
     glow: flat ? 0 : 0.72,
-    alpha: (u) => (u < 1 ? (flat ? 1 : clamp01(u / 0.25)) : 0),
-    p: {
-      ...streakBase,
-      spin: 0,
-      turn: openFieldTurn,
-      flow: 0,
-      slide: openFieldSlide,
-      width: (u) => streakW * openGrow(u),
-    },
-  });
-  fx.shape(vacuumStreaks, {
-    name: 'streaks', at: OPEN, space: 'ground', size: fieldQuad,
-    color: 'primary', color2: 'core', color3: 'secondary',
-    glow: flat ? 0 : 0.72,
-    p: { ...streakBase, spin: fieldSpin, turn: 0, flow: fieldFlow, slide: 0 },
+    p: { ...streakBase, tips: fx.recoloured('streaks') ? 1 : 0, spin: fieldSpin, turn: -fieldSpin * OPEN / PERIOD, flow: fieldFlow, slide: -fieldFlow * OPEN / PERIOD, opening: OPEN },
     close: streakClose,
   });
 
@@ -184,7 +164,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
     churn: calm ? 0.25 : 0.55 + 0.35 * pull,
     phase: (phase + 0.31) % 1,
   };
-  const openKnotTurn = (u: number): number => knotSpin * (u - 1) * (OPEN / PERIOD);
   const knotClose = {
     size: keys([0, 1], [0.54, 1.15], [0.66, 0]),
     alpha: keys([0, 1], [flat ? 0.54 : 0.44, 1], [flat ? 0.64 : 0.58, 0]),
@@ -194,18 +173,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
   };
   fx.shape(vacuumKnot, {
-    name: 'knot', loop: false, dur: OPEN, space: 'ground',
-    size: (u) => knotQuad * (0.35 + 0.65 * ease.outBack(u)),
+    name: 'knot', space: 'ground', size: knotQuad,
     color: 'primary', color2: 'core', color3: 'accent',
     glow: flat ? 0 : 0.84,
-    alpha: (u) => (u < 1 ? (flat ? 1 : clamp01(u / 0.22)) : 0),
-    p: { ...knotBase, spin: 0, turn: openKnotTurn, width: (u) => knotW * openGrow(u) },
-  });
-  fx.shape(vacuumKnot, {
-    name: 'knot', at: OPEN, space: 'ground', size: knotQuad,
-    color: 'primary', color2: 'core', color3: 'accent',
-    glow: flat ? 0 : 0.84,
-    p: { ...knotBase, spin: knotSpin, turn: 0 },
+    p: { ...knotBase, spin: knotSpin, turn: -knotSpin * OPEN / PERIOD, opening: OPEN },
     close: knotClose,
   });
 
@@ -270,7 +241,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const simSeed = fx.rand.int(0x7fffffff);
     const swallowR = Math.max(0.24, knotR * 0.56);
     const radialAccel = (4.8 + 7.2 * pull) * (R / 4);
-    const swirlTarget = (calm ? 0.3 : 1) * (1.6 + 1.9 * swirl) * (0.7 + 0.3 * pull);
+    const swirlTarget = (calm ? 0.3 : 1) * (1.6 + 1.9 * swirl) * (0.7 + 0.3 * pull) * Math.min(1, R / 3.5);
+    const capture = (d: number): number => clamp01((d - swallowR) / Math.max(0.36, swallowR));
     const sizeScale = (soft ? 1.18 : 1) * (0.8 + 0.2 * (R / 4));
 
     fx.sim<DebrisState>({
@@ -304,7 +276,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
             spin: calm ? rng.range(-1.5, 1.5) : rng.range(-8.5, 8.5),
             size: rng.range(0.105, 0.165) * sizeScale,
             age: 0,
-            life: rng.range(1.1, 2.2),
+            // Allow the weakest wide pull to finish. Only an obstruction
+            // or a strong crosswind should need the lifetime fallback.
+            life: rng.range(1.9, 2.5),
             r: rng.next(),
             leaf: rng.next() < 0.62,
             dropY: y - rng.range(0.45, 0.95),
@@ -315,7 +289,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         // Initial scatter of leaves & debris already caught in the draft when the pull starts.
         if (!s.opened) {
           s.opened = true;
-          const initial = Math.max(2, Math.round(debrisRate * 0.34 * io.intensity * io.density));
+          const initial = io.density <= 0 ? 0 : Math.max(1, Math.round(debrisRate * 0.34 * io.intensity * io.density));
           for (let i = 0; i < initial && s.items.length < maxItems; i += 1) spawn(0.42, 0.94);
         }
 
@@ -329,7 +303,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
         // After stop(): suction relaxes rapidly over 0.12 s, then gravity drops every piece cleanly onto the floor.
         const suction = io.stopped ? Math.max(0, 1 - io.sinceStop / 0.12) : 1;
-        const gravY = (io.stopped ? DROP_GRAVITY : DRAFT_WEIGHT) * io.gravity;
+        const gravY = (io.stopped ? DROP_GRAVITY : DRAFT_WEIGHT) * io.gravity - fx.look.lift;
         const leash = R * 1.04;
 
         for (let i = s.items.length - 1; i >= 0; i -= 1) {
@@ -338,6 +312,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
           if (io.stopped && !p.dropSet) {
             p.dropSet = true;
+            p.size *= capture(Math.hypot(p.x, p.y)) * clamp01((p.life - p.age) / 0.24);
             // Local resting floor plane when the game did not provide Styling.floor, kept neatly inside radius.
             p.dropY = Math.max(-R * 0.92, p.y - (0.42 + 0.58 * p.r) * (0.7 + 0.3 * (R / 4)));
           }
@@ -354,13 +329,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
             const tx = -uy;
             const ty = ux;
             const vt = p.vx * tx + p.vy * ty;
-            const wantVt = swirlTarget * (0.85 + 1.15 * (1 - clamp01(dist / R)));
-            const tanForce = (wantVt - vt) * 3.4 * suction;
+            // Turn with the air as the radius shrinks. The inward force must
+            // also bend the moving leaf's path or it settles into orbit.
+            const vr = p.vx * ux + p.vy * uy;
+            const wantVt = swirlTarget * Math.min(1, dist / R);
+            const omega = Math.min(4, Math.max(0, vt / dist));
+            const bend = vt * omega * suction;
+            const tanForce = ((wantVt - vt) * 3.4 + 2 * vr * omega) * suction;
             const leashForce = !io.stopped && dist > leash ? 10 * (dist - leash) : 0;
 
-            p.vx += (-ux * (inForce + leashForce) + tx * tanForce) * dt;
-            p.vy += (-uy * (inForce + leashForce) + ty * tanForce) * dt;
-            // Gentle turbulent lift off the floor in 3D hosts while caught in the draft.
+            p.vx += (-ux * (inForce + bend + leashForce) + tx * tanForce) * dt;
+            p.vy += (-uy * (inForce + bend + leashForce) + ty * tanForce) * dt;
+            // Gentle turbulent lift off the floor while caught in the draft.
             p.vz += (0.28 * (1 - clamp01(dist / R)) - p.z * 2.2) * dt;
           } else {
             p.vz -= DROP_GRAVITY * Math.abs(io.gravity) * 0.55 * dt;
@@ -422,8 +402,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
           const dist = Math.hypot(x, y);
           // Grow smoothly in on spawn, shrink quickly as swallowed into the knot, and shrink cleanly at release end.
           const born = clamp01(p.age / 0.12);
-          const swallow = io.stopped ? 1 : clamp01((dist - swallowR * 0.85) / (swallowR * 0.9));
-          const sz = p.size * born * swallow * shrink;
+          const swallow = io.stopped ? 1 : capture(dist) * clamp01((p.life - p.age) / 0.24);
+          // Project altitude onto the ground drawing, with a small size cue.
+          // The footprint stays anchored even when the host clips world depth.
+          const height = z / (1 + z);
+          const sz = p.size * born * swallow * shrink * (1 + 0.42 * height);
           if (sz >= minSz) {
             // Leaves (`petal`) take accent colour; small debris (`shard`) splits between secondary and primary.
             const role: Role = p.leaf ? 'accent' : p.r < 0.55 ? 'secondary' : 'primary';
@@ -431,8 +414,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             const aspect = p.leaf ? (pix ? 1.35 : 1.75) : (pix ? 1.2 : 1.55);
             pen.mark({
               x,
-              y,
-              z,
+              y: y + 0.4 * height,
               size: sz,
               aspect,
               rot: p.rot,
@@ -481,7 +463,7 @@ export default defineEffect({
   timing: 'sustained',
   duration: PERIOD,
   release: RELEASE,
-  attack: 0.22,
+  attack: 0.065,
   extent: 4.5,
   // At radius 6.5 (max), the relaxing floor streak quad (6.5 / 0.92 * 1.06) reaches ~7.5 units.
   extentMax: 7.6,

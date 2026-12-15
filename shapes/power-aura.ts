@@ -51,13 +51,18 @@ export const powerFlames = defineShape({
     solid: 0,
     /** 1 is the flame's own colours; toward 0 every colour flashes hot toward c1. */
     tone: 1,
+    opening: 0.2,
+    startTone: 0.64,
   },
   glsl: `${PERIODIC_NOISE_GLSL}
 vec4 shape(vec2 uv) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);
-  float H = p_height;
-  float W = p_width;
+  // Grow the same tongue field through ignition and the looping surge.
+  float t0 = clamp(T / p_opening, 0.0, 1.0) - 1.0;
+  float rise = t0 * t0 * (2.70158 * t0 + 1.70158);
+  float H = p_height * (1.0 + 0.76 * t0 * t0 * t0);
+  float W = p_width * (1.0 + 0.5 * rise);
   if (H <= 0.015 || W <= 0.015) return vec4(0.0);
 
   // Anchor the base near the bottom of the quad so the feet stay pinned as height flares up and drops away.
@@ -114,7 +119,7 @@ vec4 shape(vec2 uv) {
   float borderY = 1.0 - smoothstep(0.88, 0.99, abs(uv.y));
   float border = borderX * borderY;
 
-  float heatFlash = clamp(1.0 - p_tone, 0.0, 1.0);
+  float heatFlash = clamp(1.0 - p_tone * mix(1.0, p_startTone, t0 * t0), 0.0, 1.0);
   float inward = clamp(-d / max(W * 0.52, 0.05), 0.0, 1.0);
   // Upward flame channels inside the silhouette give roaring vertical energy texture.
   float channels = clamp(0.55 * nRibs + 0.45 * ridge2 + 0.22 * surgeAmp + 0.3 * heatFlash, 0.0, 1.0);
@@ -181,6 +186,8 @@ export const powerRing = defineShape({
     solid: 0,
     /** 1 is normal ring colours; toward 0 flashes hot toward c1. */
     tone: 1,
+    opening: 0.2,
+    startTone: 0.64,
   },
   glsl: `${PERIODIC_NOISE_GLSL}
 vec4 shape(vec2 uv) {
@@ -201,7 +208,9 @@ vec4 shape(vec2 uv) {
   float ridgeT = pow(1.0 - abs(nT * 2.0 - 1.0), 1.5);
   float outerTooth = (ridgeT - 0.28) * 0.14 * p_teeth * (1.0 + 0.32 * surgeAmp);
 
-  float rad = p_radius * (1.0 + 0.04 * surgeAmp);
+  float t0 = clamp(T / p_opening, 0.0, 1.0) - 1.0;
+  float rise = t0 * t0 * (2.70158 * t0 + 1.70158);
+  float rad = (p_radius + 0.4 * rise) * (1.0 + 0.04 * surgeAmp);
   float halfW = p_width * 0.5 * (1.0 + 0.2 * surgeAmp);
   float dOuter = r - (rad + halfW + max(0.0, outerTooth));
   float dInner = (rad - halfW) - r;
@@ -214,7 +223,7 @@ vec4 shape(vec2 uv) {
   float a = max(ringFill, max(haloA, poolA));
 
   // Colour: c2 fiery outer rim, c0 blazing ring, c1 hot centre track.
-  float heatFlash = clamp(1.0 - p_tone, 0.0, 1.0);
+  float heatFlash = clamp(1.0 - p_tone * mix(1.0, p_startTone, t0 * t0), 0.0, 1.0);
   float coreBand = 1.0 - clamp(abs(r - rad) / max(halfW * 0.7, 0.01), 0.0, 1.0);
   vec3 col = mix(c2, c0, smoothstep(-0.02, 0.04, -dOuter));
   col = mix(col, c1, clamp(coreBand * (0.58 + 0.24 * surgeAmp) + heatFlash * 0.45, 0.0, 1.0));

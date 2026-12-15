@@ -3,6 +3,24 @@
 // so flat themes leave zero ghosting or checkerboard.
 import { defineShape } from '../core/define.ts';
 
+// As the ring accelerates toward the player it can cross an entire art cell
+// between poses. Keep the moving stroke until its radius collapses.
+export const chargeHalo = defineShape({
+  name: 'powerup-halo',
+  about: 'Contracting charge with a bright inner lip and a solid outer edge.',
+  params: { radius: 0.8, width: 0.08 },
+  glsl: `vec4 shape(vec2 uv) {
+  float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
+  float radius = p_radius;
+  float dist = length(uv) - radius;
+  float w = min(0.97 - radius, max(0.5 * p_width, 0.74 * px));
+  float edge = abs(dist) - w;
+  float live = step(0.001, p_width) * step(0.34 * px, radius);
+  vec3 color = mix(c1, c0, smoothstep(-0.6 * w, 0.4 * w, dist));
+  return vec4(inked(color, edge * max(1.0, 0.11 / max(w, 0.001))), fill(edge) * live);
+}`,
+});
+
 export const powerColumn = defineShape({
   name: 'power-column',
   about:
@@ -49,11 +67,11 @@ float powerBeamSd(vec2 uv, float w, float y0, float y1) {
 vec4 shape(vec2 uv) {
   float S = clamp(p_solid, 0.0, 1.0);
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  float w = p_width;
+  float w = max(p_width, 0.78 * px * S);
   float yBot = mix(-p_height, p_height * 0.55, clamp(p_lift, 0.0, 1.0));
   float yTop = mix(-p_height * 0.65, p_height, clamp(p_rise, 0.0, 1.0));
   float span = yTop - yBot;
-  float on = step(max(0.008, 0.8 * px), w) * step(max(0.02, 1.5 * px), span);
+  float on = step(0.008, p_width) * step(max(0.02, 0.8 * px), span);
 
   float d = powerBeamSd(uv, max(w, 1e-4), yBot, max(yTop, yBot + 1e-4));
   float cw = max(w * 0.42, 0.6 * PIXEL);

@@ -19,7 +19,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const top = fx.p.height / 2;
   const wind = fx.p.wind;
   // In reduced motion the core halves counts and farFlakes is omitted, so each calm flake draws slightly fuller to stay legible.
-  const flakeScale = fx.p.flakeSize * (calm ? 1.25 : 1);
+  const flakeScale = fx.p.flakeSize * (calm ? 1.25 : 1) * (fx.look.theme.pixel ? 1 : 1.2);
   const flutter = calm ? 0 : fx.p.flutter;
   const glowShare = fx.p.glowShare;
   const hazeAmt = fx.p.haze;
@@ -29,6 +29,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   // Soft themes blur edges and have chunk 1 (vs 1.5-1.7 in flat themes), so flakes scale up there to keep crisp weight.
   const softBoost = 1 + 0.78 * fx.look.edge;
+  // Let the theme supply soot and paper until a game paints that layer.
+  const soot = (name: string) => fx.recoloured(name) ? 'primary' as const : 'dark' as const;
 
   // Base terminal fall speed (~1.5 to 2.0 u/s at default height), scaling mildly with height so tall areas stay filled.
   const tall = Math.max(0.75, fx.p.height / 6.2);
@@ -91,9 +93,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       fx.shape(ashHaze, {
         name: 'haze',
         size: [half * 1.04, top * 1.04],
-        color: 'dark',
+        color: soot('haze'),
         color2: 'secondary',
-        color3: 'primary',
+        color3: fx.recoloured('haze') ? 'accent' : 'primary',
         alpha: (u) => hazeAlpha * (0.9 + 0.1 * pulse(1)(u)),
         glow: 0.04,
         p: {
@@ -123,7 +125,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         sizeOver: keys([0, 0], [0.16, 1], [0.82, 0.95], [1, 0]),
         rot: [-0.08, 0.08],
         spin: 0,
-        color: ['dark', 'secondary'],
+        color: [soot('haze'), 'secondary'],
         alpha: 1,
         alphaOver: 1,
         glow: 0,
@@ -152,7 +154,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: [-1.4 * flutter, 1.4 * flutter],
       wobble: flutter > 0 ? { amp: 0.22 * flutter, freq: 1.25 } : undefined,
-      color: ['dark', 'secondary'],
+      color: [soot('farFlakes'), 'secondary'],
       alpha: flat ? 1 : 0.72,
       alphaOver: flakeAlphaOver,
       glow: 0.16,
@@ -179,7 +181,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU],
     spin: [-2.6 * flutter, 2.6 * flutter],
     wobble: flutter > 0 ? { amp: 0.36 * flutter, freq: 1.55 } : undefined,
-    color: ['secondary', 'dark', 'dark'],
+    color: ['secondary', soot('flakes'), soot('flakes')],
     alpha: flat ? 1 : 0.96,
     alphaOver: flakeAlphaOver,
     glow: 0.34,
@@ -205,7 +207,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU],
     spin: [-2.2 * flutter, 2.2 * flutter],
     wobble: flutter > 0 ? { amp: 0.32 * flutter, freq: 1.4 } : undefined,
-    color: ['accent', 'light'],
+    color: ['accent', fx.recoloured('paleFlakes') ? 'core' : 'light'],
     alpha: flat ? 1 : 0.92,
     alphaOver: flakeAlphaOver,
     glow: 0.45,
@@ -234,7 +236,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: [0, TAU],
       spin: [-3.0 * flutter, 3.0 * flutter],
       wobble: flutter > 0 ? { amp: 0.28 * flutter, freq: 1.8 } : undefined,
-      color: ['core', 'primary', 'primary', 'secondary', 'dark'],
+      color: ['core', 'primary', 'primary', 'secondary', soot('cinders')],
       alpha: 1,
       alphaOver: flat ? 1 : fade(0.08, 0.24),
       glow: 0.95,
@@ -330,8 +332,8 @@ export default defineEffect({
       params: { density: 1.5, glowShare: 0.85, wind: 1.1, area: 12, flakeSize: 0.75, flutter: 1.8 },
     },
     sparse: {
-      about: 'A faint lingering drift: widely spaced flakes with no haze or distant layer, for quiet ruins.',
-      params: { density: 0.35, glowShare: 0.15, wind: 0.1, flakeSize: 0.85, haze: 0 },
+      about: 'Large, widely spaced scraps drift through quiet ruins after the smoke has cleared.',
+      params: { density: 0.4, glowShare: 0.15, wind: 0.1, flakeSize: 1.55, haze: 0 },
       parts: { farFlakes: { off: true } },
     },
     blight: {

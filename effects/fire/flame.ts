@@ -30,7 +30,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
   const shrinkOut = { size: keys([0, 1], [0.35, 0]) };
 
   // ---- 1. Warm flickering halo behind the fire (soft themes only; flat themes stay crisp).
-  if (soft && glowAmt > 0.01) {
+  if (soft && glowAmt > 0) {
     fx.shape(glow, {
       name: 'glow', pos: [wind * 0.24 * S, 0.85 * S * H],
       size: [1.35 * S * Math.sqrt(spread) * (0.72 + 0.28 * glowAmt), 1.6 * S * H * (0.72 + 0.28 * glowAmt)],
@@ -42,7 +42,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 2. Thin smoke drawn behind the flames, rising cleanly above the tips and leaning with the wind.
-  if (fx.p.smoke > 0.02) {
+  if (fx.p.smoke > 0) {
     const smokeRate = (flat ? 4.2 : 6.0) * fx.p.smoke * fx.intensity;
     const smokeP = Math.sqrt(S) / Math.sqrt(fx.look.chunk);
     fx.sprites({
@@ -56,7 +56,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
         : keys([0, 0.42], [0.28, 1], [1, 1.4]),
       rot: [0, TAU], spin: [-0.7, 0.7],
       wobble: { amp: 0.1 * S, freq: 1.3 },
-      color: ['secondary', 'dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'secondary'] : ['secondary', 'dark', 'dark'],
       alpha: flat ? 0.68 : 0.34,
       alphaOver: flat ? 1 : fade(0.16, 0.52),
       glow: 0.05,
@@ -71,7 +71,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
     name: 'base', loop: false, dur: OPEN, space: 'ground', pos: [0, 0.02],
     size: [ramp(baseW * 0.4, baseW, ease.outCubic), ramp(baseW * 0.28, baseW * 0.72, ease.outCubic)],
     color: 'primary', color2: 'core', glow: 0.85,
-    alpha: flat ? 1 : ramp(0.4, 0.82, ease.out),
+    alpha: (u) => u >= 1 - 1e-8 ? 0 : flat ? 1 : 0.4 + (0.42 + 0.12 * Math.sin(phase * TAU)) * ease.out(u),
     p: { radius: 0.78, hole: -0.5, bloom: 0.55 * glowAmt },
   });
   fx.shape(disc, {
@@ -100,6 +100,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
     name: 'flames', loop: false, dur: OPEN, pos: [quadShiftX, flameHalfH * 0.78],
     size: [flameHalfW, flameHalfH],
     color: 'primary', color2: 'core', color3: 'secondary', glow: 0.85,
+    alpha: (u) => u >= 1 - 1e-8 ? 0 : 1,
     p: { tall: ramp(0.22, 1, ease.outCubic), spread: uvSpread, wind: uvWind, anchor: uvAnchor, flicker: flk, bloom: glowAmt, phase },
   });
   fx.shape(fireTongue, {
@@ -125,7 +126,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 5. Rising glowing embers popping up above the fire and drifting upward with the wind.
-  if (fx.p.embers >= 0.5) {
+  if (fx.p.embers > 0) {
     const emberRate = fx.p.embers * fx.intensity;
     fx.sprites({
       name: 'embers', sprite: 'mote', rate: emberRate, life: [0.55, PERIOD],
@@ -142,7 +143,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 6. Ending on stop(): dying embers pop up from the sinking flames, followed by a puff of smoke.
-  const stopEmbers = Math.max(5, Math.round((fx.p.embers * 0.75 + 5) * fx.intensity));
+  const stopEmbers = fx.p.embers > 0 ? Math.max(1, Math.round(fx.p.embers * 1.2 * fx.intensity)) : 0;
   fx.sprites({
     name: 'embers', when: 'stop', sprite: 'mote', count: stopEmbers, emit: 0.18,
     life: [0.28, 0.45], from: { shape: 'disc', r: 0.45 * S * Math.sqrt(spread), at: [0, 0.18 * S] },
@@ -154,7 +155,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
     color: ['core', 'primary', 'secondary'], glow: 1,
   });
 
-  if (fx.p.smoke > 0.02 || !flat) {
+  if (fx.p.smoke > 0) {
     const stopSmoke = Math.max(3, Math.round((3 + 2.5 * fx.p.smoke) * fx.intensity));
     const smokeP = Math.sqrt(S) / Math.sqrt(fx.look.chunk);
     fx.sprites({
@@ -167,7 +168,7 @@ function makeFire(fx: Fx<Param>, calm: boolean): void {
         ? keys([0, 0.4], [0.25, 0.95], [0.7, 0.8], [0.88, 0], [1, 0])
         : keys([0, 0.5], [0.35, 1.15], [1, 1.35]),
       rot: [0, TAU], spin: [-0.8, 0.8],
-      color: ['secondary', 'dark', 'dark'],
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'secondary'] : ['secondary', 'dark', 'dark'],
       alpha: flat ? 0.68 : 0.36,
       alphaOver: flat ? 1 : fade(0.12, 0.5),
       glow: 0.05,
@@ -202,23 +203,23 @@ export default defineEffect({
   attack: 0,
   extent: 2.4,
   center: [0, 1.35],
-  // At combined max parameters (size 2, height 1.5, wind 1, spread 1.6, smoke 2.5, embers 28), reach fits cleanly inside 5.0 units.
-  extentMax: 5.0,
+  // At combined max parameters (size 2, height 1.5, wind 1, spread 1.6, smoke 2.5, embers 28) the outer quad reaches 7.34 units.
+  extentMax: 7.5,
   elemental: true,
   params: {
     size: { default: 1, min: 0.35, max: 2, about: 'Overall size of the fire: 0.35 is a candle flame, 1 a torch or brazier, 2 a roaring bonfire.' },
     height: { default: 1, min: 0.6, max: 1.5, about: 'How tall the flame tongues stretch relative to their width.' },
     wind: { default: 0.15, min: -1, max: 1, about: 'Sideways lean of the flames, embers and smoke; negative blows left, positive blows right.' },
     smoke: { default: 1, min: 0, max: 2.5, about: 'Amount of thin smoke rising above the flame and puffing on stop; 0 leaves clean fire.' },
-    embers: { default: 10, min: 0, max: 28, about: 'Glowing embers popping up from the fire per second.' },
+    embers: { default: 10, min: 0, max: 28, about: 'Glowing embers popping up from the fire per second, 0 for none.' },
     flicker: { default: 1, min: 0, max: 2, about: 'How lively the tongues lick and sway; 0 holds a calm steady flame.' },
     spread: { default: 1, min: 0.45, max: 1.6, about: 'Width of the burning base and how far apart the flanking flame tongues sit.' },
     glow: { default: 1, min: 0, max: 2, about: 'Strength of the warm halo and base bed glow around the fire; 0 removes the halo.' },
   },
   variants: {
     candle: {
-      about: 'A small, slender candle flame: tall and calm with no smoke, no base bed and almost no embers.',
-      params: { size: 0.38, height: 1.4, spread: 0.5, flicker: 0.4, smoke: 0, embers: 0, wind: 0.05 },
+      about: 'A small, slender candle flame: tall and calm with no smoke, no base bed and no embers.',
+      params: { size: 0.62, height: 1.45, spread: 0.62, flicker: 0.4, smoke: 0, embers: 0, wind: 0.05 },
       parts: { base: { off: true } }, volume: 0.3,
     },
     bonfire: {

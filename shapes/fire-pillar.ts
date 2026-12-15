@@ -1,6 +1,20 @@
 // Twisting flame pillar shape: a roaring vertical column of fire with a scorching core and spiralling flame bands.
 import { defineShape } from '../core/define.ts';
 
+/** Keep the floor signal intact in small pixel views until the fire takes its place. */
+export const pillarRing = defineShape({
+  name: 'pillar-ring',
+  about: 'A two-tone floor marker with a minimum stroke in art pixels.',
+  params: { radius: 0.65, width: 0.15 },
+  glsl: `vec4 shape(vec2 uv) {
+  float line = length(uv) - p_radius;
+  float halfBand = max(p_width * 0.5, max(0.78 * PIXEL, 0.52 * length(fwidth(uv))));
+  float edge = abs(line) - halfBand;
+  vec3 col = mix(c1, c0, step(0.0, line));
+  return vec4(inked(col, edge * 1.8), stroke(line, halfBand) * step(0.001, p_width));
+}`,
+});
+
 /**
  * A roaring vertical column of fire anchored near the bottom of its quad (`base` to `top` in uv.y).
  * `reach` (0..1) drives both the 0.15 s upward eruption and the downward collapse into smoke; `cool` (0..1) cools

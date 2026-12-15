@@ -1,13 +1,11 @@
-import { bump, defineEffect, ease, keys, pulse, ramp } from '../../core/index.ts';
-import type { Fx } from '../../core/index.ts';
+import { bump, defineEffect, keys, pulse } from '../../core/index.ts';
+import type { Closing, Fx } from '../../core/index.ts';
 import { causticPool, causticWeb } from '../../shapes/caustics.ts';
 
 type Params = 'scale' | 'speed' | 'strength' | 'cells' | 'thickness' | 'warp' | 'breath' | 'glints';
 
 /** Three seconds: 45 drawings in toon (15 fps) and 36 in pixel (12 fps), so stepped loops never stutter. */
 const PERIOD = 3;
-/** Seconds the solid opening takes in flat themes before handing off to the looping web. */
-const OPEN = 0.24;
 /** Seconds the gentle fade/contraction takes after stop(). */
 const RELEASE = 0.6;
 
@@ -31,13 +29,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const breathe = pulse(1);
 
   // Base caustic line width in cell-edge units; flat themes stay bold enough to read without a soft halo.
-  const baseWidth = (isPixel ? 0.145 : flat ? 0.175 : 0.135) * fx.p.thickness;
+  const baseWidth = (isPixel ? 0.185 : flat ? 0.216 : 0.135) * fx.p.thickness;
+  const webHot = fx.recoloured('web') ? 'accent' : 'core';
+  const webBand = fx.recoloured('web') ? 'secondary' : 'primary';
   const ampCurve = (u: number): number => strength * (1 - breath * 0.5 + breath * 0.5 * breathe(u));
-  // Thin the caustic lines away to 0 BEFORE collapsing the quad size unseen, so flat/pixel themes never clump.
-  const closeWeb = {
+  // On a chunky grid withdraw the patch from its boundary, without forcing
+  // the individual ridges below one pixel or squeezing the cells together.
+  const closeWeb: Closing = flat ? {
+    p: { radius: keys([0, 1], [0.38, 0.8], [0.68, 0.46], [0.92, 0]) },
+    size: keys([0, 1], [0.92, 1], [1, 0]),
+  } : {
     size: keys([0, 1], [0.58, 0.88], [0.72, 0]),
     p: { width: keys([0, 1], [0.54, 0]) },
-    ...(flat ? {} : { alpha: keys([0, 1], [0.68, 0]) }),
+    alpha: keys([0, 1], [0.68, 0]),
   };
 
   // ---- 1. Ambient refracted pool wash underneath the caustic lines (soft themes only: no beige puddle in toon)
@@ -51,25 +55,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- 2. Flat-theme opening growth so the caustic patch enters cleanly without grey ghosts or dithering
-  if (flat) {
-    fx.shape(causticWeb, {
-      name: 'web', space: 'ground', loop: false, dur: OPEN,
-      size: (u) => S * (0.45 + 0.55 * ease.outCubic(u)),
-      color: 'core', color2: 'primary', color3: 'secondary', glow: 0.3,
-      p: {
-        cells, cycles: 0, width: ramp(baseWidth * 0.65, baseWidth), warp,
-        strength: Math.min(1.4, strength), spin: 0, offset: 0, radius: 0.86,
-      },
-      close: closeWeb,
-    });
-  }
-
+  // Use the same reveal for both nets. Their clocks stay continuous at every part speed.
   // ---- 3. Primary rippling cellular caustic web (painted in core/primary/secondary so recolours reach 100%)
   fx.shape(causticWeb, {
-    name: 'web', space: 'ground', at: flat ? OPEN : 0, size: S,
-    color: 'core', color2: 'primary', color3: 'secondary', glow: 0.9,
-    alpha: flat ? 1 : (u) => Math.min(1, 0.78 + 0.22 * breathe(u)),
+    name: 'web', space: 'ground', size: S,
+    color: webHot, color2: webBand, color3: 'secondary', glow: 0.9,
+    alpha: flat ? 1 : (u) => Math.min(1, 1 - 0.22 * breath * (1 - breathe(u))),
     p: {
       cells, cycles, width: baseWidth, warp,
       strength: ampCurve, spin: 0, offset: 0, radius: 0.86,
@@ -79,9 +70,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. Secondary counter-flowing shimmer net (wider lazy ripples creating multi-scale optical interference)
   fx.shape(causticWeb, {
-    name: 'shimmer', space: 'ground', at: flat ? OPEN : 0, size: S * 0.96,
-    color: 'core', color2: 'accent', color3: 'primary', glow: 0.85,
-    alpha: isPixel ? 1 : flat ? 0.82 : (u) => Math.min(1, (0.5 + 0.18 * breathe(u)) * Math.min(1.2, strength)),
+    name: 'shimmer', space: 'ground', size: S * 0.96,
+    color: fx.recoloured('shimmer') ? 'primary' : 'core', color2: 'accent', color3: 'primary', glow: 0.85,
+    alpha: flat ? 1 : (u) => Math.min(1, (0.68 - 0.18 * breath * (1 - breathe(u))) * Math.min(1.2, strength)),
     p: {
       cells: cells * 0.74, cycles: cycles > 0 ? -cycles : 0,
       width: baseWidth * (isPixel ? 0.55 : flat ? 0.62 : 0.82), warp: warp * 1.15,
@@ -92,10 +83,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 5. Gentle sparkling light glints drifting over the sunlit surface (max life 1.5 s divides PERIOD 3 s)
-  if (fx.p.glints >= 0.5) {
+  if (fx.p.glints > 0) {
     fx.sprites({
       name: 'glints', space: 'ground', sprite: 'flare', rate: fx.p.glints * n, life: [0.75, 1.5],
-      from: { shape: 'disc', r: S * 0.76 }, speed: [0.06, 0.22], drag: 0.8,
+      from: { shape: 'disc', r: S * 0.76 }, speed: [0.06, 0.22], drag: 9,
       size: [0.065 * Math.sqrt(S / 2.2), 0.12 * Math.sqrt(S / 2.2)],
       sizeOver: bump(0.45), alphaOver: flat ? keys([0, 1], [0.85, 1], [1, 0]) : bump(0.45),
       spin: calm ? 0 : [-1.2, 1.2], color: ['core', 'primary', 'core'], glow: 1,
@@ -163,7 +154,7 @@ export default defineEffect({
     },
     glints: {
       default: 8, min: 0, max: 26,
-      about: 'Small sparkling water-light glints twinkling across the caustic patch per second.',
+      about: 'Small sparkling water-light glints twinkling across the caustic patch per second, 0 for none.',
     },
   },
   variants: {
@@ -191,7 +182,7 @@ export default defineEffect({
     },
     still: {
       about: 'Gentle fountain reflections in a small basin: compact, finely drawn lines with steady light.',
-      params: { scale: 1.2, cells: 4.5, thickness: 0.65, warp: 0.3, breath: 0, glints: 4 },
+      params: { scale: 1.52, cells: 3.8, thickness: 0.9, warp: 0.3, breath: 0, glints: 4 },
       volume: 0.5,
     },
   },

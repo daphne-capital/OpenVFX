@@ -41,7 +41,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const launch = 0.88 * H;
   const buoy = 0.56 * H;
   const windAccel = wind * H * 0.42;
-  const topX = windAccel * G_AT_TOP * (fx.look.gravity === 0 ? 0 : fx.look.gravity);
+  const topX = (windAccel * fx.look.gravity + fx.look.wind) * G_AT_TOP;
 
   // Shape the rising plume so puffs flatten horizontally as they approach the ~H canopy (without writing p.x/p.y).
   const shapePlume = (p: Particle): void => {
@@ -79,7 +79,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: isPixel ? 0.92 : soft ? clamp01(0.58 + 0.2 * dens) : clamp01(0.86 + 0.1 * dens),
     alphaOver: isPixel ? fade(0.08, 0.14) : fade(0.08, 0.24),
     wobble: calm ? undefined : { amp: 0.18 * W, freq: 1.3 },
-    color: ['secondary', 'dark'],
+    color: fx.recoloured('plume') ? ['primary', 'secondary', 'accent'] : ['secondary', 'dark'],
     glow: soft ? 0.08 : 0,
     each: shapePlume,
     close: driftClose,
@@ -104,7 +104,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: isPixel ? 0.92 : soft ? clamp01(0.52 + 0.18 * dens) : 0.88,
     alphaOver: isPixel ? fade(0.08, 0.15) : fade(0.08, 0.28),
     wobble: calm ? undefined : { amp: 0.12 * W, freq: 1.5 },
-    color: ['secondary', 'secondary', 'dark'],
+    color: fx.recoloured('plume') ? ['accent', 'secondary', 'primary'] : ['secondary', 'secondary', 'dark'],
     glow: soft ? 0.1 : 0,
     each: shapePlume,
     close: driftClose,
@@ -133,7 +133,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: isPixel ? 0.92 : soft ? clamp01(0.54 + 0.2 * dens) : 0.88,
     alphaOver: isPixel ? fade(0.1, 0.14) : fade(0.14, 0.34),
     wobble: calm ? undefined : { amp: 0.16, freq: 1.0 },
-    color: ['secondary', 'dark'],
+    color: fx.recoloured('canopy') ? ['secondary', 'primary', 'accent'] : ['secondary', 'dark'],
     glow: soft ? 0.12 : 0,
     close: driftClose,
   });
@@ -157,15 +157,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
     alpha: isPixel ? 0.92 : soft ? clamp01(0.56 + 0.2 * dens) : 0.88,
     alphaOver: isPixel ? fade(0.1, 0.14) : fade(0.14, 0.34),
     wobble: calm ? undefined : { amp: 0.16, freq: 1.0 },
-    color: soft ? ['secondary', 'dark'] : ['dark', 'dark'],
+    color: fx.recoloured('canopy') ? ['accent', 'secondary', 'primary'] : soft ? ['secondary', 'dark'] : ['dark', 'dark'],
     glow: soft ? 0.1 : 0,
     close: driftClose,
   });
 
   // ---- 3. Curling & breaking-off smoke wisps peeling away from the column edges
 
-  if (curlAmt > 0.005) {
-    const curlRate = (6.5 + 8.5 * curlAmt) * (0.55 + 0.45 * dens) * (isPixel ? 0.75 : 1) * n;
+  if (curlAmt > 0) {
+    const curlRate = 15 * curlAmt * (0.55 + 0.45 * dens) * (isPixel ? 0.75 : 1) * n;
     fx.sprites({
       name: 'curls',
       sprite: 'puff',
@@ -185,7 +185,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alpha: isPixel ? 0.9 : soft ? clamp01(0.42 + 0.16 * dens) : 0.84,
       alphaOver: isPixel ? fade(0.08, 0.14) : fade(0.12, 0.36),
       wobble: calm ? undefined : { amp: 0.24, freq: 2.1 },
-      color: ['secondary', 'dark'],
+      color: fx.recoloured('curls') ? ['primary', 'accent', 'secondary'] : ['secondary', 'dark'],
       glow: soft ? 0.08 : 0,
       close: { size: keys([0, 1], [0.55, 0]) },
     });
@@ -193,7 +193,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. Warm under-glow lighting the bottom of the column from below
 
-  if (baseStr > 0.005) {
+  if (baseStr > 0) {
     if (soft) {
       fx.shape(glow, {
         name: 'baseGlow',
@@ -202,7 +202,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         color: 'primary',
         color2: hot,
         glow: 0.95,
-        alpha: (u) => clamp01((0.46 + 0.22 * baseStr) * (0.86 + 0.14 * (calm ? 0 : Math.sin(u * TAU * 4)))),
+        alpha: (u) => clamp01((0.68 * baseStr) * (0.86 + 0.14 * (calm ? 0 : Math.sin(u * TAU * 4)))),
         p: { power: 1.65 },
         close: baseClose,
       });
@@ -211,7 +211,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.sprites({
       name: 'baseGlow',
       sprite: 'puff',
-      rate: (8 + 7 * baseStr) * n,
+      rate: 15 * baseStr * n,
       life: [0.36, 0.5],
       from: { shape: 'box', w: 0.86 * W, h: 0.26, at: [0, 0.22] },
       dir: UP,
@@ -250,7 +250,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     rot: [0, TAU],
     alpha: isPixel ? 0.92 : soft ? 0.65 : 0.9,
     alphaOver: isPixel ? fade(0.06, 0.12) : fade(0.05, 0.32),
-    color: ['primary', 'secondary', 'dark'],
+    color: ['primary', 'secondary', fx.recoloured('plume') ? 'accent' : 'dark'],
     glow: soft ? 0.25 : 0,
   });
 
@@ -311,9 +311,11 @@ export default defineEffect({
   duration: PERIOD,
   release: RELEASE,
   attack: 0.22,
-  extent: 4.1,
+  extent: 4.8,
   center: [0, 3.2],
-  extentMax: 8.6,
+  // The wide downwind crown reaches ten units at maximum height, spread
+  // and lean, plus the half-width of the stretched outer billows.
+  extentMax: 15,
   params: {
     height: { default: 6, min: 3, max: 9, about: 'Height of the rising smoke column in units; 6 reaches high as a landmark.' },
     wind: { default: 0.35, min: -1.4, max: 1.4, about: 'How strongly the column leans and drifts sideways; negative blows to the left.' },

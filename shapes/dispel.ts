@@ -137,7 +137,7 @@ export const dispelRing = defineShape({
 export const dispelGlyphs = defineShape({
   name: 'dispel-glyphs',
   about: 'Floating arcane glyphs and runes that rise in the dispel ring path, crack open as the ring passes, and break into shrinking halves.',
-  params: { wave: 0.5, count: 10, size: 0.12, lift: 0.12, crack: 0.085, phase: 0 },
+  params: { pad: 1, wave: 0.5, count: 10, size: 0.12, lift: 0.12, crack: 0.39, phase: 0 },
   glsl: `float segDist(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a;
   vec2 ba = b - a;
@@ -178,7 +178,12 @@ vec2 runeSdf(vec2 p, float kind) {
 vec4 evalTier(vec2 uv, float nTier, float rMin, float rMax, float tierId, float rotOff, float soft) {
   if (nTier < 0.5) return vec4(0.0);
   float cell = 6.2831853 / nTier;
-  float angRaw = atan(uv.y, uv.x) - rotOff;
+  // Move each tier's polar origin with the rising symbols. A fixed set of sectors would clip the sides
+  // off the upper symbols as soon as the offset approached half of the space between neighbours.
+  float middle = 0.5 * (rMin + rMax);
+  float rise = smoothstep(middle - 0.23, middle + 0.21, p_wave);
+  vec2 local = uv - vec2(0.0, p_lift * rise);
+  float angRaw = atan(local.y, local.x) - rotOff;
   float k = floor(angRaw / cell + 0.5);
   float kWrap = mod(k + nTier * 4.0, nTier);
   float seedKey = floor(fract(p_phase + tierId * 0.31) * 97.0);
@@ -202,17 +207,18 @@ vec4 evalTier(vec2 uv, float nTier, float rMin, float rMax, float tierId, float 
 
   // Cap rune radius cleanly inside its sector chord width so neighbours never clip each other.
   float maxSectorRad = rk * sin(min(cell * 0.42, 1.2)) * 0.72;
-  float runeRad = min(p_size, max(0.06, maxSectorRad)) * sc;
+  // Ease large runes into the available chord without flattening the upper size range.
+  float room = min(0.19, maxSectorRad);
+  float runeRad = p_size * room * sc / length(vec2(p_size, 0.82 * room));
 
-  // Center on the floor plus upward float as the ring approaches and breaks the glyph.
-  vec2 pos = rk * vec2(cos(ca), sin(ca)) + vec2(0.0, p_lift * (0.42 * pre + 0.58 * hit));
-  vec2 q = uv - pos;
+  vec2 q = local - rk * vec2(cos(ca), sin(ca));
 
   // Fracture frame: split the glyph cleanly into two halves moving apart along the crack normal.
   float crackAng = (hCrack - 0.5) * 1.4;
   vec2 qr = rot2(crackAng) * q;
   float side = qr.x >= 0.0 ? 1.0 : -1.0;
-  float split = hit * hit * min(p_crack, maxSectorRad * 0.48);
+  // Crack controls the fraction of each sector the halves can use, including on the crowded inner tier.
+  float split = hit * hit * p_crack * room;
   vec2 qrShifted = qr - vec2(side * split, 0.0);
   vec2 pLocal = (rot2(-crackAng) * qrShifted) / max(runeRad, 0.002);
 
@@ -233,7 +239,7 @@ vec4 evalTier(vec2 uv, float nTier, float rMin, float rMax, float tierId, float 
   float dCrack = max(abs(qr.x) - max(runeRad * 0.16, 0.48 * PIXEL), abs(qr.y) - runeRad * 0.88);
   float crackLine = fillw(dCrack, 0.2) * flashEnv * valid;
 
-  float edgeFade = 1.0 - smoothstep(0.86, 0.98, length(uv));
+  float edgeFade = 1.0 - smoothstep(0.86, 0.98, length(uv) / p_pad);
   float bloom = soft * 0.46 * halo(max(dBoth, 0.0), runeRad * 0.45 + 0.016) * edgeFade * valid;
 
   float solid = max(max(aOut, aIn), crackLine);
@@ -263,8 +269,8 @@ vec4 shape(vec2 uv) {
   float nOuter = total - nInner;
   float rotBase = p_phase * 6.2831853;
 
-  vec4 inner = evalTier(uv, nInner, 0.28, 0.44, 0.0, rotBase, soft);
-  vec4 outer = evalTier(uv, nOuter, 0.54, 0.74, 1.0, rotBase + 0.52, soft);
+  vec4 inner = evalTier(uv * p_pad, nInner, 0.28, 0.44, 0.0, rotBase, soft);
+  vec4 outer = evalTier(uv * p_pad, nOuter, 0.54, 0.74, 1.0, rotBase + 0.52, soft);
 
   // Composite the two non-overlapping tiers cleanly.
   float a = max(inner.a, outer.a);

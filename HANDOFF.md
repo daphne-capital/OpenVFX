@@ -1,6 +1,6 @@
 # OpenVFX handoff
 
-For the next agent or person taking over. Written on 14 December 2026, last updated on 15 December 2026. Read
+For the next agent or person taking over. Written on 14 December 2026, last updated on 16 December 2026. Read
 [AGENTS.md](AGENTS.md) for the rules before changing anything.
 
 ## What the project is now
@@ -12,6 +12,38 @@ fetch tool; there is no package to install. The gallery and registry are publish
 The project changed direction. The idea catalogue in `catalog/` was the main work of the earlier phase. It is now
 the brief bank behind the library: the backlog that effects are made from. The earlier Rust crates were removed on
 14 December 2026 and remain in git history up to commit `6f4e5bd`.
+
+## Two lines of history: read this before pushing or branching
+
+On 15 December 2026 GitHub `main` received this branch up to `bbcc758b` together with the 392 effects of waves 1
+and 2 (pull requests #2 and #3). It got them as squashed commits on top of the old `main`, so GitHub `main` and the
+local `foundation` branch have **different histories**. Shared fixes have since landed on both lines.
+
+- `main` at `a7bdac8b` has 404 effects. See "What is open" for the outstanding checks and reviews.
+- `foundation` has 12 effects. Commit `d4a3b9cc` brought across the shared test, lookup and warm-up fixes
+  from `main`. No effect files or acceptance records were brought across.
+- Do not push `foundation` with its history. Publish work as one commit on top of GitHub `main`, without
+  `.github/workflows/gate.yml`: the token on this machine has no `workflow` scope, so GitHub refuses a push that
+  touches a workflow file. The workflow is therefore not on GitHub, and nothing there runs the checks.
+- The owner has not yet said which line work continues on. Until then, land engine work on `foundation` and say in
+  the hand-off what still has to be carried to `main`.
+
+## Foundation update on 16 December 2026
+
+Run `npm run test:foundation` for a serial check of the shared code without Chrome or a catalogue-wide run.
+The full gate, browser acceptance and review policy still apply to releases. The foundation check uses a
+fixed set of fixtures. It makes no claim about individual effects.
+
+The local run passed 315 tests. One real-browser check was skipped. TypeScript passed, and a test installation
+of the Canvas and three.js hosts verified all 30 files against its lock. The generated registry reports 12
+effects and 11 verified records. The earlier gate record for `heal.aura` needs independent verification.
+
+Carry the following work to `main` when publishing the next engine update. The hosts stop their clocks on
+disposal, release private contexts and let outstanding three.js compiles finish before freeing materials.
+Concurrent WebGL2 warm-ups share a budget of 32 links. Named checks bundle only their requested effects,
+and `--sample 24 --no-library` limits the warm-up bundle to the sample. Failed page setup closes Chrome.
+Simulations keep earlier aim and input values when a stop requires a replay. Generated examples dim a part,
+keep parameters in range and test transient layers near the start of a play.
 
 ## State on 15 December 2026
 
@@ -115,9 +147,9 @@ written. Run the commands above rather than trusting the counts here.
 
 ## What is frozen
 
-- **The contract, for effect authors.** `core/`, `render/`, `hosts/`, `themes/`, `elements/`, `events/`, the shared
-  shapes and library tools change only by written proposal and with the owner's agreement. AGENTS.md says how.
-  Site-only templates, build and tests are exempt. Maintain them in the private website repository.
+- **The contract, for effect authors.** Stay within your claimed effect and the files listed in [AGENTS.md](AGENTS.md).
+  Agents maintaining the library can work independently under the [core change rules](AGENTS.md#changing-the-contract).
+  Maintain the website in the private website repository.
 
 ## What is required
 
@@ -282,9 +314,8 @@ The next phase scales the library through the work queue, in waves:
 5. More engines.
 6. A signature set of unusual effects taken from the catalogue.
 
-The queue for waves 1 and 2 exists (392 items); none of the effects in it is made yet. Before the first wave, the
-12 golden effects need to pass the customisation checks and a review, and the owner's approval, because later
-authors copy them.
+The local queue for waves 1 and 2 predates publication of the 392 effects on `main`. Check the destination
+branch before claiming any of these items.
 
 Open before the first wave, on 15 December 2026:
 
@@ -295,20 +326,42 @@ Open before the first wave, on 15 December 2026:
    1.5 art pixels while the bubble stands, and cut it only as the close thins it. Then a new review.
 2. **`slash.arc` and `weather.rain` wait for a reviewer.** Both were fixed after their last rejection and pass the
    gate. The review rounds were stopped there on the owner's word.
-3. **The OpenGames check fails since `engine/integration` was merged into `foundation`** on 15 December 2026 at
-   08:43, which brought shader warm-up. It passed at 06:30 that day, before the merge. `node
-   tools/opengames-check.mjs` writes the findings to `.preview/opengames/report.json`:
-   - `render/three/renderer.ts` is 981 lines, and the OpenGames audit rejects a copied file over 900
-     (`FILE_TOO_LONG`).
-   - Stage2D and StageCanvas2D pages log `GL_INVALID_VALUE: glGetProgramiv: Program object expected`: a shader
-     program is asked about after it was deleted.
-   - The StageCanvas2D match page logs "Too many active WebGL contexts", loses its oldest contexts, and its toon and
-     pixel frames then do not match the reference.
-   - The Stage3D pause page throws `Cannot read properties of undefined (reading 'isReady')` inside three's
-     `compileAsync`: a material is disposed while three is still building it.
+3. **OpenGames browser verification is pending.** The 15 December check reported a 900-line limit,
+   `GL_INVALID_VALUE` on program queries, lost Canvas 2D contexts with toon and pixel mismatches, and a
+   three.js `isReady` error during disposal. The renderer and warm-up now fit in two files under the limit.
+   Node tests cover late frames, private contexts and disposal while compiling. The browser check
+   (`node tools/opengames-check.mjs`) still needs to verify the original pages on a GPU.
 4. **The owner has not approved the 12 effects by eye.**
 5. **The two rounds with fresh agents** (as user on the final core, as author from the skill alone) are not run:
    see "Not verified".
+
+The following publication and catalogue items are separate from the local foundation fixes.
+
+1. **Plain JavaScript is not live.** `https://openvfx.ai/registry/` has no `js/` and no `dist/`. To publish: build
+   with `node tools/registry.mjs --out <dir> --js` from an LF checkout of `foundation`, then release through the
+   private website repository. Its manifest pattern in `tools/sync.mjs` accepts `json|mjs|ts|txt` only, so `js`
+   must be added there and `registry.sha256` written again. Its `check-release --before` fails on a new library
+   release by design.
+2. **Live checksums require a fresh release.** The 23 files with CRLF were restored to their tracked LF bytes in
+   the local checkout. The live registry still reflects the previous build. `node tools/registry.mjs --out`
+   checks the line endings before publication.
+3. **GitHub `main` has 404 effects, `foundation` has 12.** The true history of the other 392 is local branch
+   `waves-1-2-all-392`; it merges into `foundation` without conflicts. Not merged, because the tests below fail on
+   that tree.
+4. **Known failures on the 404-effect tree** at `a7bdac8b` are tracked separately.
+   - `tools/gate.test.mjs`: 71 of 404 effects fail the offline gate (recolour-everywhere 44, forces-kept 17,
+     param-reach 10, in-bounds 4, parts-placed 3, parts-at-ends 2, and `cosmic.warp-starfield` and
+     `vehicle.exhaust` on builds-everywhere and mix-holds).
+   - The shared example generator and test on `foundation` now pass targeted checks against unchanged
+     `fire.flamethrower`, `light.spotlight` and `text.finish-slam`. Dimming works on shadow and white paint.
+     A 100 ms sample catches a short flash that fell between regular frames. Carry both changes to `main`.
+   Also `status.haste-icon` loses the WebGL context on a Direct3D 11 GPU, so `node tools/warm-check.mjs --accept`
+   fails on it: `sdChevron` in `shapes/status-haste-icon.ts` returns early inside an `if` inside a loop; return
+   through a select instead. `docs/WARM-UP.md` on `main` has the rest.
+5. **The 392 effects on GitHub `main` have had no independent review**, and the current gate has not been run
+   over all 404.
+6. **GitHub runs no checks.** The login used for pushes has no `workflow` scope, so `.github/workflows/` cannot be
+   pushed. The owner can add it with `gh auth refresh -h github.com -s workflow`.
 
 
 ## How to pick up work
@@ -316,8 +369,8 @@ Open before the first wave, on 15 December 2026:
 1. Read [AGENTS.md](AGENTS.md). It lists the tasks, the hard rules and the commands.
 2. To make an effect: `node tools/queue.mjs next`, then follow `.agents/skills/openvfx-author/SKILL.md`.
 3. To judge an effect you did not write: follow `.agents/skills/openvfx-critic/SKILL.md`.
-4. To change the core, a renderer, a host, a theme, the gate or the library tools: write the proposal AGENTS.md describes
-   and wait for the owner.
+4. For library maintenance, proceed independently. Only breaking the shared core contract or weakening a required
+   core check needs a [proposal and owner approval](AGENTS.md#changing-the-contract).
 5. Before proposing a change, run the checks in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Keep private code, assets, local paths, credentials and remote details out of this repository.

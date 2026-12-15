@@ -47,7 +47,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
   // Use 'core' for shimmer highlights when lighter than 'gold'; on light neon backdrops 'core' turns deep ink,
   // so keep 'gold' as the bright highlight there.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const starGrad: readonly Role[] = [hot, 'gold', 'accent', 'primary', 'good'];
+  const starGrad = (part: string): readonly Role[] => fx.recoloured(part)
+    ? ['accent', 'secondary', 'primary', 'accent']
+    : [hot, 'gold', 'accent', 'primary', 'good'];
 
   // On stop(), smoothly decelerate the colour cycle without a jump: at e = 0 value is 1 (exact match to loop's
   // `slow: 1`, since fract(x + 1) == fract(x)) with zero slope, then bends backward to cancel ~70% of loop speed.
@@ -59,43 +61,13 @@ function make(fx: Fx<Param>, calm: boolean): void {
     width: rimWidth,
     cycles,
     slow: 1,
-    phase,
+    phase: phase - (flat ? cycles * OPEN / PERIOD : 0),
+    open: flat ? OPEN : 0,
     ripple: calm ? 0 : 1,
     bloom: soft ? 1 : 0,
   };
 
-  // ---- 1. Opening snap-on (flat themes grow in solid over OPEN so they are never half-transparent during attack) ----
-  if (flat) {
-    const introPhase = (u: number): number => phase + cycles * (u - 1) * (OPEN / PERIOD);
-    const introSizeW = (u: number): number => quadW * (0.25 + 0.75 * ease.outBack(u));
-    const introSizeH = (u: number): number => quadH * (0.25 + 0.75 * ease.outBack(u));
-    fx.shape(invincibleOutline, {
-      name: 'outline',
-      loop: false,
-      dur: OPEN,
-      size: [introSizeW, introSizeH],
-      color: 'gold',
-      color2: 'accent',
-      color3: 'primary',
-      glow: 0.35,
-      p: { ...outlineBase, cycles: 0, slow: 0, phase: introPhase, half: 0 },
-      close: { size: closeSize, p: { width: closeThin } },
-    });
-    fx.shape(invincibleOutline, {
-      name: 'outline',
-      loop: false,
-      dur: OPEN,
-      size: [introSizeW, introSizeH],
-      color: 'primary',
-      color2: 'good',
-      color3: 'gold',
-      glow: 0.35,
-      p: { ...outlineBase, cycles: 0, slow: 0, phase: introPhase, half: 1 },
-      close: { size: closeSize, p: { width: closeThin } },
-    });
-  }
-
-  // Opening star-grab sparkle pop around the body.
+  // ---- 1. Opening star-grab sparkle pop around the body.
   fx.sprites({
     name: 'burst',
     loop: false,
@@ -112,12 +84,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
     rot: [0, 6.28],
     spin: calm ? 0 : [-4.5, 4.5],
     alphaOver: fade(0.06, 0.38),
-    color: starGrad,
+    color: starGrad('burst'),
     glow: 0.95,
   });
 
   // ---- 2. Standing colour-cycling body outline: gold -> accent -> primary -> good -> gold every 0.66 s ----
-  const standAt = flat ? OPEN : 0;
+  // One continuous pair of halves, with the opening spring on their shared local clock.
   const outlineClose = {
     size: closeSize,
     p: { width: closeThin, slow: slowDown },
@@ -125,7 +97,6 @@ function make(fx: Fx<Param>, calm: boolean): void {
   };
   fx.shape(invincibleOutline, {
     name: 'outline',
-    at: standAt,
     size: [quadW, quadH],
     color: 'gold',
     color2: 'accent',
@@ -136,10 +107,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
   fx.shape(invincibleOutline, {
     name: 'outline',
-    at: standAt,
     size: [quadW, quadH],
     color: 'primary',
-    color2: 'good',
+    color2: fx.recoloured('outline') ? 'secondary' : 'good',
     color3: 'gold',
     glow: soft ? 0.85 : 0.3,
     p: { ...outlineBase, half: 1 },
@@ -147,12 +117,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // ---- 3. Travelling shimmer running along the outline (never brightens the whole screen) ----
-  if (fx.p.shimmer > 0.02) {
+  if (fx.p.shimmer > 0) {
     fx.shape(invincibleShimmer, {
       name: 'shimmer',
-      at: standAt,
+      at: flat ? OPEN : 0,
       size: [quadW, quadH],
-      color: hot,
+      color: fx.recoloured('shimmer') ? 'accent' : hot,
       color2: 'gold',
       glow: soft ? 0.95 : 0.35,
       p: {
@@ -194,7 +164,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       spin: calm ? [-1, 1] : [-5, 5],
       wobble: { amp: 0.08 * S, freq: 2.0 },
       alphaOver: fade(0.08, 0.34),
-      color: starGrad,
+      color: starGrad('stars'),
       glow: 0.95,
       close: closeParticles,
     });
@@ -215,7 +185,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       sizeOver: bump(0.35),
       rot: 0,
       alphaOver: fade(0.1, 0.32),
-      color: [hot, 'gold', 'accent', 'primary'],
+      color: fx.recoloured('glints') ? ['secondary', 'accent', 'primary'] : [hot, 'gold', 'accent', 'primary'],
       glow: 1,
       close: closeParticles,
     });
@@ -240,7 +210,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     rot: [0, 6.28],
     spin: calm ? 0 : [-6.5, 6.5],
     alphaOver: fade(0.06, 0.32),
-    color: starGrad,
+    color: starGrad('burst'),
     glow: 0.95,
   });
 
@@ -278,8 +248,9 @@ export default defineEffect({
   attack: 0.18,
   extent: 2.05,
   center: [-0.4, 0],
-  // At size 2.0, outlineWidth 2.2, drift 2.2 and starSize 2.0.
-  extentMax: 4.6,
+  // A full second of travel at maximum size and drift carries the outer stars
+  // over seven units behind the outline before they fade.
+  extentMax: 8.6,
   params: {
     starRate: { default: 14, min: 0, max: 36, about: 'Small stars and glints shedding from the body per second while invincible; 0 for none.' },
     cycleSpeed: {
@@ -288,7 +259,7 @@ export default defineEffect({
     },
     size: { default: 1.0, min: 0.5, max: 2.0, about: 'Size of the body-hugging outline and shedding stars; 1 fits a character one unit wide.' },
     outlineWidth: { default: 1.0, min: 0.45, max: 2.2, about: 'Thickness of the bright colour-cycling outline hugging the body.' },
-    shimmer: { default: 1.0, min: 0.0, max: 2.0, about: 'Brightness of the shimmer crest travelling along the outline; 0 holds it even.' },
+    shimmer: { default: 1.0, min: 0.0, max: 2.0, about: 'Brightness of the shimmer crest travelling along the outline; 0 removes the travelling crest.' },
     starSize: { default: 1.0, min: 0.5, max: 2.0, about: 'Size of the small stars shedding from the body and popping at the end.' },
     drift: { default: 1.0, min: 0.3, max: 2.2, about: 'How fast and far the shed stars drift back away from the body.' },
   },

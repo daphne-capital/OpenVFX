@@ -41,6 +41,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ashCloseSize = keys([0, 1], [0.76, 1], [0.86, 0], [1, 0]);
   const shrinkParticle = { size: keys([0, 1], [0.42, 0]) };
 
+  // Keep both the hot spots and the softer light responsive across the full range.
+  const depth = 2 * breath / (1 + breath);
   const bedParams = { radius: BED_RADIUS, coals, heat, breath, breeze: calm ? 0 : 1 };
 
   // ---- Low warm floor glow behind the ember bed (glowing themes only)
@@ -49,7 +51,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(glow, {
       name: 'glow', space: 'ground', size: R * 1.48,
       color: 'secondary', color2: 'primary', glow: 1,
-      alpha: (u) => (0.2 + 0.12 * Math.min(1, breath) * breathe(u)) * Math.min(1.2, heat),
+      alpha: (u) => (0.2 + 0.12 * depth * breathe(u)) * Math.min(1.2, heat),
       p: { power: 1.8 },
       close: { alpha: keys([0, 1], [0.55, 0], [1, 0]), size: keys([0, 1], [0.62, 0], [1, 0]) },
     });
@@ -58,8 +60,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Charred floor bed of coals and smouldering crevices (dims to dark ash on stop)
   fx.shape(emberAsh, {
     name: 'char', space: 'ground', size: quad,
-    color: 'secondary', color2: 'dark', color3: 'primary', glow: 0.12,
-    p: bedParams,
+    color: 'secondary', color2: fx.recoloured('char') ? 'accent' : 'dark', color3: 'primary', glow: 0.12,
+    p: { ...bedParams, shade: fx.recoloured('char') ? 0.36 : 1 },
     close: { size: ashCloseSize, p: { heat: dimHeat, radius: ashCloseRadius } },
   });
 
@@ -111,7 +113,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
           },
           width: (u) => wBase * (0.82 + 0.18 * Math.sin(u * TAU + ph)),
           taper: (s) => Math.sin(s * Math.PI) * (1 - 0.35 * s),
-          color: ['secondary', 'secondary', 'dark'],
+          color: fx.recoloured('smoke') ? ['secondary', 'accent', 'primary'] : ['secondary', 'secondary', 'dark'],
           alpha: flat ? 1 : 0.46,
           glow: soft ? 0.3 : 0,
           close: wispClose,
@@ -124,7 +126,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         size: [0.11 * puffScale * (soft ? 1.3 : 1), 0.19 * puffScale * (soft ? 1.3 : 1)], sizeOver: smokeSizeOver,
         rot: [0, TAU], spin: calm ? 0 : [-0.85, 0.85],
         wobble: curl > 0 ? { amp: 0.2 * curl, freq: 1.35 } : undefined,
-        color: ['secondary', 'secondary', 'dark'], alpha: smokeAlpha, alphaOver: smokeAlphaOver,
+        color: fx.recoloured('smoke') ? ['secondary', 'accent', 'primary'] : ['secondary', 'secondary', 'dark'], alpha: smokeAlpha, alphaOver: smokeAlphaOver,
         glow: soft ? 0.26 : 0.04, close: shrinkParticle,
       });
     }
@@ -167,7 +169,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.14 * puffScale * (soft ? 1.2 : 1), 0.22 * puffScale * (soft ? 1.2 : 1)],
       sizeOver: keys([0, 0.5], [0.25, 1], [0.75, 0.5], [1, 0]),
       rot: [0, TAU], wobble: curl > 0 ? { amp: 0.16 * curl, freq: 1.4 } : undefined,
-      color: ['secondary', 'dark', 'dark'], alpha: smokeAlpha, alphaOver: flat ? undefined : fade(0.1, 0.45),
+      color: fx.recoloured('smoke') ? ['secondary', 'primary', 'accent'] : ['secondary', 'dark', 'dark'], alpha: smokeAlpha, alphaOver: flat ? undefined : fade(0.1, 0.45),
       glow: soft ? 0.18 : 0.04,
     });
   }
@@ -175,7 +177,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Warm slowly breathing low firelight over the ember bed
   fx.light({
     name: 'light', pos: [0, 0.25], color: 'primary',
-    intensity: (u) => (0.55 + 0.25 * Math.min(1, breath) * Math.cos(u * TAU)) * Math.min(1.2, heat),
+    intensity: (u) => (0.55 + 0.25 * depth * Math.cos(u * TAU)) * Math.min(1.2, heat),
     radius: R * 2.8,
     close: { alpha: keys([0, 1], [0.55, 0], [1, 0]) },
   });

@@ -246,7 +246,7 @@ export default defineEffect({
     facets: { default: 1, min: 0.3, max: 2, about: 'Contrast and boldness of the internal crystal facets and bevel edges.' },
     rim: { default: 1, min: 0.4, max: 2.2, about: 'Width of the bright frosty rim round the block; 0.4 is a fine line, 2.2 a thick frosted edge.' },
     glint: { default: 1, min: 0, max: 3, about: 'Cold light glints sweeping across the ice block per 2 s loop; 0 holds it still. Rounded to a whole number.' },
-    motes: { default: 10, min: 0, max: 32, about: 'Frost motes drifting and falling around the ice block per second while frozen.' },
+    motes: { default: 10, min: 0, max: 32, about: 'Frost motes drifting and falling around the ice block per second while frozen. Use 0 for none.' },
     frost: { default: 1, min: 0.3, max: 1.8, about: 'Spread of the jagged frost ring on the floor and the puff of frost that hangs when the block shatters.' },
   },
   variants: {

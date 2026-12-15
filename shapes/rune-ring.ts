@@ -9,6 +9,9 @@ export const runeRing = defineShape({
   params: {
     /** Major radius as a fraction of the quad half-size; leave margin for band width and bloom. */
     radius: 0.76,
+    /** Seconds to unfold from the centre and turns left to unwind at the start. */
+    opening: 0.28,
+    winding: 0,
     /** Full width of the rune band in plane units. */
     width: 0.16,
     /** Vertical foreshortening cos(inclination), 0.25..1.0: smaller is more steeply tilted. */
@@ -99,7 +102,11 @@ float sdRune(vec2 q, float id) {
   return d;
 }
 
-vec4 shape(vec2 uv) {
+vec4 shape(vec2 point) {
+  // Only the opening reads elapsed time. The ongoing tilt and full turns use the periodic clock.
+  float back = clamp(T / max(1e-4, p_opening), 0.0, 1.0) - 1.0;
+  float grow = 1.0 + 0.78 * back * back * (2.70158 * back + 1.70158);
+  vec2 uv = point / grow;
   float tilt = clamp(p_tilt, 0.24, 1.0);
   vec2 p = vec2(uv.x, uv.y / tilt);
   float r = length(p);
@@ -122,7 +129,7 @@ vec4 shape(vec2 uv) {
   // Marching runes around the circumference, seamless across +-PI and integer spin turns.
   float count = max(4.0, floor(p_runes + 0.5));
   float cell = 6.2831853 / count;
-  float rot = 6.2831853 * (p_spin * U + p_turn + p_phase);
+  float rot = 6.2831853 * (p_spin * U + p_turn + p_phase - p_winding * back * back);
   float ang = atan(p.y, p.x);
   float a = ang - rot;
   float idx = floor(a / cell + 0.5);

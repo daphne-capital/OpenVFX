@@ -662,26 +662,27 @@ function drawnParts(record, withText = false) {
 }
 
 /**
- * One play call that customises this effect with its real part and parameter names: two colours, its first part
- * recoloured, its last part switched off, and its first parameter half way to the far end of its range.
+ * Show two colours, dim the first drawn part and switch off the last one. Dimming also works on shadows and
+ * white highlights, where a white tint can leave a part unchanged. Move one parameter toward its far end.
  */
 export function customiseExample(record) {
   const text = Array.isArray(record.needs) && record.needs.includes('text');
   const opts = ['x', 'y', ...(text ? ["text: '+25'"] : []), "colors: ['#ff2d95', '#7a00ff']"];
   const parts = drawnParts(record, text);
   if (parts.length > 0) {
-    const style = [`${key(parts[0].name)}: { colors: '#ffffff' }`];
+    const style = [`${key(parts[0].name)}: { opacity: 0.5 }`];
     if (parts.length >= 2) style.push(`${key(parts[parts.length - 1].name)}: { off: true }`);
     opts.push(`parts: { ${style.join(', ')} }`);
   }
-  const [param] = Object.entries(record.params ?? {});
+  const param = Object.entries(record.params ?? {}).find(([, p]) => p.max > p.min);
   if (param) {
     const [name, p] = param;
     const to = p.max - p.default >= p.default - p.min ? p.max : p.min;
     const v = p.default + (to - p.default) / 2;
-    // A whole-number parameter stays whole; where half way rounds back to its default (a range of 1 to 2), the far end is given.
-    const whole = Math.round(v) === p.default ? to : Math.round(v);
-    opts.push(`params: { ${key(name)}: ${[p.default, p.min, p.max].every(Number.isInteger) ? whole : Number(v.toPrecision(2))} }`);
+    // Keep counts integral. Rounding a narrow range can give the default or a number outside the range.
+    const rounded = [p.default, p.min, p.max].every(Number.isInteger) ? Math.round(v) : Number(v.toPrecision(2));
+    const value = rounded !== p.default && rounded >= p.min && rounded <= p.max ? rounded : to;
+    opts.push(`params: { ${key(name)}: ${value} }`);
   }
   return `fx.play(${quote(record.id)}, { ${opts.join(', ')} });`;
 }

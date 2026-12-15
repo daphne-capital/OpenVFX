@@ -8,12 +8,15 @@
 import type * as T from 'three';
 import type { Art, DrawItem, Frame, LightItem, MarksItem, RibbonItem, ShapeItem, TextItem } from '../../core/frame.ts';
 import {
-  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, programKey, quadVertex,
+  MARK_FLOATS, RIBBON_FLOATS, blendDefine, clipUniforms, marksFragment, marksVertex, pictureSize, pictureUv, quadVertex,
   ribbonFragment, ribbonVertex, screenToPlane, shapeFragment, shapeKey, textFragment,
 } from '../../core/glsl.ts';
 import type { ProgramBlend, ProgramUse, WarmReport } from '../../core/glsl.ts';
+import { createWarmup } from './warm.ts';
+import type { WarmOn } from './warm.ts';
 import type { Picture } from '../../core/types.ts';
 
+export type { WarmOn } from './warm.ts';
 export type { WarmReport } from '../../core/glsl.ts';
 
 /** The parts of the three.js namespace the renderer uses. Pass `import * as THREE from 'three'`. */
@@ -52,18 +55,6 @@ export interface ThreeRendererOptions {
    * mapped once on that path too. Default false: effect colours reach the screen as authored, as in the WebGL2 renderer.
    */
   toneMapped?: boolean;
-}
-
-/** What a warm-up builds with: the game's own WebGLRenderer, as it will draw the effects. */
-export interface WarmOn {
-  webgl: T.WebGLRenderer;
-  /** The camera the scene is drawn with: three counts the lights this camera sees. */
-  camera: T.Camera;
-  /**
-   * What the game draws its scene into: null for the screen, or a render target (a post-processing composer's, or
-   * any other: it is only made current while the programs are set up). Default: what the renderer draws to now.
-   */
-  target?: T.WebGLRenderTarget | null;
 }
 
 /** The target being drawn to, in device pixels. */
@@ -158,9 +149,6 @@ interface Ghost {
   pool: Pool<Slot<T.BufferGeometry> | QuadSlot>;
   index: number;
 }
-
-/** A warm-up reads its list and makes meshes for at most this many milliseconds at a time. */
-const WARM_SLICE = 4;
 
 interface Slot<G extends T.BufferGeometry> {
   mesh: T.Mesh<G, T.ShaderMaterial>;
@@ -677,100 +665,23 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   /** Every program a warm-up was asked for, by key, with the mesh that was made for it. */
   const plan = new Map<string, Ghost>();
   /** Those waiting for their first draw, oldest first. */
-  const ghosts: Ghost[] = [];
+  const ghosts = new Map<T.ShaderMaterial, Ghost>();
   /** The one shown by the last update, until three has drawn it. */
   let shown: Ghost | null = null;
-  /** For each WebGLRenderer, the ways of drawing that the plan has been built for: see wayOf. */
-  const builtFor = new WeakMap<T.WebGLRenderer, Set<string>>();
-  /** What the last build was done with, for a warm-up that is given no renderer of its own. */
-  let last: Required<WarmOn> | null = null;
-  /** Builds under way. No first draw is asked for meanwhile: it would wait for the build. */
-  let building = 0;
-  let disposed = false;
-  const now = (): number => (typeof performance === 'object' ? performance.now() : Date.now());
-
-  /** three builds a program of its own for each of these: straight to the screen, into a render target, into a headset. */
-  const wayOf = (to: T.WebGLRenderTarget | null): string =>
-    (to ? ((to as { isXRRenderTarget?: boolean }).isXRRenderTarget === true ? 'xr' : 'target') : 'screen');
-
   const queue = (list: Iterable<Ghost>): void => {
-    for (const g of list) if (g !== shown && !ghosts.includes(g)) ghosts.push(g);
-  };
-
-  /** Have three build a program for every mesh there is, as `webgl` draws them into `to`. Resolves false if it could not. */
-  const build = (webgl: T.WebGLRenderer, camera: T.Camera, to: T.WebGLRenderTarget | null): Promise<boolean> => {
-    let ways = builtFor.get(webgl);
-    if (!ways) {
-      ways = new Set();
-      builtFor.set(webgl, ways);
-    }
-    ways.add(wayOf(to));
-    last = { webgl, camera, target: to };
-    // A mesh the frame is not showing goes back to the blend it was made for.
-    for (const g of plan.values()) if (g.index >= g.pool.used) blended(g.slot.mesh.material, g.slot.x, g.use.blend);
-    // The scene the effects are in: its lights and fog are part of every program three builds.
-    let root: T.Object3D = group;
-    while (root.parent) root = root.parent;
-    const scene = root !== group && (root as T.Scene).isScene === true ? (root as T.Scene) : null;
-    // three counts the lights under what it is handed once more on top of the scene's, and the number of lights is
-    // part of a program. So with a light pool the meshes are handed over without the group that holds both.
-    let what: T.Object3D = group;
-    if (scene && lights.length > 0) {
-      what = new THREE.Group();
-      what.traverseVisible = () => {};
-      what.traverse = (visit) => {
-        for (const child of group.children) if ((child as T.Mesh).isMesh === true) visit(child);
-      };
-    }
-    let compiling: Promise<unknown>;
-    building += 1;
-    try {
-      const before = webgl.getRenderTarget();
-      const face = webgl.getActiveCubeFace();
-      const mip = webgl.getActiveMipmapLevel();
-      try {
-        if (to !== before) webgl.setRenderTarget(to);
-        compiling = webgl.compileAsync(what, camera, scene);
-      } finally {
-        if (webgl.getRenderTarget() !== before) webgl.setRenderTarget(before, face, mip);
-      }
-    } catch (error) {
-      // A lost context, or a renderer that is not three's WebGLRenderer: the programs are built as they are drawn.
-      compiling = Promise.reject(error);
-    }
-    return compiling.then(() => {
-      building -= 1;
-      return true;
-    }, (error: unknown) => {
-      building -= 1;
-      console.warn(`OpenVFX: three could not build the effects' programs ahead of time: ${error instanceof Error ? error.message : String(error)}`);
-      return false;
-    });
+    for (const g of list) if (g !== shown) ghosts.set(g.slot.mesh.material, g);
   };
 
   /** Called as three is about to draw one of the meshes with its own material. */
   const seen = (r: T.WebGLRenderer, camera: T.Camera, mat: T.ShaderMaterial): void => {
     // A warmed program has now had its first draw: as the mesh shown for that, or in a real frame.
     if (shown && shown.slot.mesh.material === mat) shown = null;
-    else if (ghosts.length > 0) {
-      const i = ghosts.findIndex((g) => g.slot.mesh.material === mat && g.slot.x.blend === blendDefine(g.use.blend));
-      if (i >= 0) ghosts.splice(i, 1);
+    else if (ghosts.size > 0) {
+      const waiting = ghosts.get(mat);
+      if (waiting && waiting.slot.x.blend === blendDefine(waiting.use.blend)) ghosts.delete(mat);
     }
     if (plan.size === 0) return;
-    // Drawn by a renderer, or in a way, that the plan has not been built for: build it, once this render is over.
-    const to = r.getRenderTarget();
-    if (builtFor.get(r)?.has(wayOf(to))) return;
-    const ways = builtFor.get(r) ?? new Set<string>();
-    ways.add(wayOf(to));
-    builtFor.set(r, ways);
-    building += 1;
-    setTimeout(() => {
-      building -= 1;
-      if (disposed) return;
-      void build(r, camera, to).then((ok) => {
-        if (ok && !disposed) queue(plan.values());
-      });
-    }, 0);
+    programs.seen(r, camera);
   };
 
   /** The mesh a program is warmed with: one of its pool, in its blend. Null for a warp. */
@@ -789,86 +700,25 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     return slot ? { slot, pool, index } : null;
   };
 
-  const warm = (uses: Iterable<ProgramUse>, on?: WarmOn): Promise<WarmReport> => {
-    const started = now();
-    const report: WarmReport = { asked: 0, built: 0, failed: [], parallel: false, ms: 0 };
-    const list = uses[Symbol.iterator]();
-    const asked = new Set<string>();
-    /** The programs of this call that this renderer draws. */
-    const mine: Ghost[] = [];
-    return new Promise((resolve) => {
-      const done = (): void => {
-        report.ms = now() - started;
-        resolve(report);
-      };
-      const step = (): void => {
-        if (disposed) {
-          done();
-          return;
-        }
-        // Read the list and make meshes for a few milliseconds at a time: listing what an effect needs builds the effect.
-        const until = now() + WARM_SLICE;
-        let listed = false;
-        while (now() < until) {
-          let next: IteratorResult<ProgramUse>;
-          try {
-            next = list.next();
-          } catch (error) {
-            console.warn(`OpenVFX: the list of programs to warm up stopped early: ${error instanceof Error ? error.message : String(error)}`);
-            next = { done: true, value: undefined };
-          }
-          if (next.done) {
-            listed = true;
-            break;
-          }
-          const use = next.value;
-          const key = programKey(use);
-          if (asked.has(key)) continue;
-          asked.add(key);
-          report.asked += 1;
-          let g = plan.get(key);
-          if (!g) {
-            const made = warmSlot(use);
-            if (!made) continue;
-            g = { key, use, ...made };
-            plan.set(key, g);
-          }
-          mine.push(g);
-        }
-        if (!listed) {
-          setTimeout(step, 0);
-          return;
-        }
-        const first = mine[0];
-        if (!first) {
-          done();
-          return;
-        }
-        const use = on ?? last;
-        if (!use) {
-          // No renderer to build with yet. Show one mesh: three builds its program as it draws it, and that draw
-          // tells this renderer who draws and how, which starts the build of the rest (see seen).
-          if (!shown && ghosts.length === 0) queue([first]);
-          done();
-          return;
-        }
-        report.parallel = (use.webgl.extensions as { has?: (name: string) => boolean } | undefined)?.has?.('KHR_parallel_shader_compile') === true;
-        const to = use.target === undefined ? use.webgl.getRenderTarget() : use.target;
-        void build(use.webgl, use.camera, to).then((ok) => {
-          if (ok) {
-            report.built = mine.length;
-            // The build went through every mesh, so every program asked for so far is due a first draw this way.
-            if (!disposed) queue(plan.values());
-          } else {
-            for (const g of mine) report.failed.push(g.key);
-          }
-          done();
-        });
-      };
-      // Not in the caller's own turn: mounting a host costs nothing, and a scene still being set up gets its lights first.
-      setTimeout(step, 0);
-    });
-  };
+  const programs = createWarmup(THREE, {
+    group,
+    hasLights: () => lights.length > 0,
+    prepare() {
+      for (const g of plan.values()) if (g.index >= g.pool.used) blended(g.slot.mesh.material, g.slot.x, g.use.blend);
+    },
+    add(key, use) {
+      if (plan.has(key)) return true;
+      const made = warmSlot(use);
+      if (!made) return false;
+      plan.set(key, { key, use, ...made });
+      return true;
+    },
+    queueFirst(key) {
+      const first = plan.get(key);
+      if (first && !shown && ghosts.size === 0) queue([first]);
+    },
+    queueAll: () => queue(plan.values()),
+  });
 
   /**
    * Show one warmed mesh that has not drawn yet, shrunk to a point, so that three draws with its program in this
@@ -876,12 +726,20 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
    * the frame itself is using is left for a later frame.
    */
   const haunt = (): void => {
-    if (building > 0) return;
+    if (programs.busy) return;
     // The last one was shown and never drawn (nothing was rendered since): show it again.
-    const g = shown ?? ghosts.find((x) => x.index >= x.pool.used);
+    let g = shown;
+    if (!g) {
+      for (const waiting of ghosts.values()) {
+        if (waiting.index >= waiting.pool.used) {
+          g = waiting;
+          break;
+        }
+      }
+    }
     if (!g || g.index < g.pool.used) return;
     if (g !== shown) {
-      ghosts.splice(ghosts.indexOf(g), 1);
+      ghosts.delete(g.slot.mesh.material);
       shown = g;
     }
     const s = g.slot;
@@ -916,6 +774,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   };
 
   const update = (frame: Frame, camera: T.Camera, size?: RenderSize): void => {
+    if (programs.disposed) return;
     fixedSize = size ?? null;
     groundN.set(frame.ground[0], frame.ground[1], frame.ground[2]);
     for (const p of pools()) p.used = 0;
@@ -938,7 +797,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
         if (s) s.mesh.visible = false;
       }
     }
-    if (shown || ghosts.length > 0) haunt();
+    if (shown || ghosts.size > 0) haunt();
     if (options.lights) syncLights(frame.lights);
   };
 
@@ -947,24 +806,26 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     update,
     get drawn() { return drawn; },
     lights,
-    warm,
+    warm: programs.warm,
     // While a build is under way, every program of the plan is still to come.
-    get unprimed() { return building > 0 ? plan.size : ghosts.length + (shown ? 1 : 0); },
+    get unprimed() { return programs.busy ? plan.size : ghosts.size + (shown ? 1 : 0); },
     dispose() {
-      disposed = true;
+      if (programs.disposed) return;
+      drawn = 0;
       plan.clear();
-      ghosts.length = 0;
+      ghosts.clear();
       shown = null;
-      last = null;
+      const materials: T.ShaderMaterial[] = [];
       for (const p of pools()) {
         for (const s of p.list) {
           s.mesh.geometry.dispose();
-          s.mesh.material.dispose();
+          materials.push(s.mesh.material);
           group.remove(s.mesh);
         }
         p.list.length = 0;
         p.used = 0;
       }
+      programs.dispose(materials);
       shapes.clear();
       for (const t of texts.values()) t.texture.dispose();
       texts.clear();

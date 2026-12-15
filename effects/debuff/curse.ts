@@ -44,6 +44,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const coils = fx.p.coils;
   const wispW = fx.p.wispWidth;
   const shudderCount = fx.p.shudder;
+  const soot = (name: string): Role => fx.recoloured(name) ? 'secondary' : 'dark';
+  const glint = (name: string): Role => fx.recoloured(name) ? 'accent' : 'dark';
   const phase = fx.rand.next();
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
@@ -78,12 +80,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(cursePool, {
     name: 'pool', loop: false, space: 'ground', dur: OPEN,
     size: (u) => poolSize * (0.25 + 0.75 * ease.outCubic(u)),
-    color: 'bad', color2: 'dark', color3: 'dark', glow: 0.1,
+    color: 'bad', color2: soot('pool'), color3: glint('pool'), glow: 0.1,
     p: { radius: 0.78, pulse: 0, phase, flat: flat ? 1 : 0 },
   });
   fx.shape(cursePool, {
     name: 'pool', at: OPEN, space: 'ground', size: poolSize,
-    color: 'bad', color2: 'dark', color3: 'dark', glow: 0.1,
+    color: 'bad', color2: soot('pool'), color3: glint('pool'), glow: 0.1,
     p: { radius: 0.78, pulse: pulseAt, phase, flat: flat ? 1 : 0 },
     close: { size: closePoolSize },
   });
@@ -136,7 +138,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       tail: 0,
       width: (u) => wispW * (0.45 + 0.55 * ease.out(u)),
       taper: wispTaper,
-      color: ['bad', 'dark', 'bad', 'dark'],
+      color: ['bad', glint('wisps'), 'bad', soot('wisps')],
       alpha: 0.92,
       glow: 0.18,
       segments: 28,
@@ -148,7 +150,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       path: (s, u) => wispPoint(s, flowTurns * u, 1 - 0.22 * pulseAt(u)),
       width: (u) => wispW * (0.94 + 0.2 * pulseAt(u)),
       taper: wispTaper,
-      color: ['bad', 'dark', 'bad', 'dark'],
+      color: ['bad', glint('wisps'), 'bad', soot('wisps')],
       alpha: 0.92,
       glow: 0.18,
       segments: 28,
@@ -163,7 +165,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: [0.05, 0.2], gravity: 1.3, drag: 0.65,
     size: [0.065, 0.115], sizeOver: bump(0.35), alphaOver: fade(0.12, 0.3),
     spin: calm ? 0 : [-1.8, 1.8], wobble: { amp: calm ? 0.02 : 0.08, freq: 1.3 },
-    color: ['bad', 'dark', 'dark'], glow: 0.08, close: shrinkFast,
+    color: ['bad', soot('wisps'), soot('wisps')], glow: 0.08, close: shrinkFast,
   });
 
   // ---- Overhead ring of turning glyphs: snaps open on start, turns slowly & tightens every 2 s, cracks on stop.
@@ -172,12 +174,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(curseCrown, {
     name: 'glyphs', loop: false, dur: OPEN, pos: [0, H],
     size: (u) => crownQuad * (0.35 + 0.65 * ease.outBack(u)),
-    color: 'bad', color2: hot, color3: 'dark', glow: 0.5,
+    color: 'bad', color2: fx.recoloured('glyphs') ? 'accent' : hot, color3: soot('glyphs'), glow: 0.5,
     p: { ...crownBase, radius: CROWN_R, turn: 0, offset: introOffset, flash: ramp(0.45, 0, ease.out), crack: 0 },
   });
   fx.shape(curseCrown, {
     name: 'glyphs', at: OPEN, pos: [0, H], size: crownQuad,
-    color: 'bad', color2: hot, color3: 'dark', glow: 0.5,
+    color: 'bad', color2: fx.recoloured('glyphs') ? 'accent' : hot, color3: soot('glyphs'), glow: 0.5,
     p: {
       ...crownBase,
       radius: (u) => CROWN_R * (1 - 0.24 * pulseAt(u)),
@@ -198,7 +200,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [0.05, 0.2], gravity: 2.1, drag: 0.25,
       size: [0.048, 0.08], sizeOver: keys([0, 0.25], [0.15, 1], [0.75, 0.85], [1, 0.1]),
       alphaOver: fade(0.08, 0.22), wobble: { amp: calm ? 0.02 : 0.07, freq: 1.6 },
-      color: ['bad', 'dark'], glow: 0.3, close: shrinkFast,
+      color: ['bad', soot('shudder')], glow: 0.3, close: shrinkFast,
     });
 
     // Periodic 2-second shudder burst: drops sharply through the body when the glyph ring tightens.
@@ -209,7 +211,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [0.08, 0.35], gravity: 3.4, drag: 0.15,
       size: [0.052, 0.088], sizeOver: keys([0, 0.45], [0.12, 1], [0.78, 0.8], [1, 0]),
       alphaOver: fade(0.06, 0.2), wobble: { amp: calm ? 0.03 : 0.08, freq: 2.4 },
-      color: ['bad', 'dark', 'dark'], glow: 0.35, close: shrinkFast,
+      color: ['bad', glint('shudder'), soot('shudder')], glow: 0.35, close: shrinkFast,
     });
 
     // Dark soot puffs shuddering down alongside the motes on each 2 s pulse.
@@ -220,7 +222,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [0.05, 0.18], gravity: 2.2, drag: 0.4,
       size: [0.075, 0.125], sizeOver: bump(0.32), alphaOver: fade(0.1, 0.3),
       spin: calm ? 0 : [-1.8, 1.8],
-      color: ['bad', 'dark', 'dark'], glow: 0.08, close: shrinkFast,
+      color: ['bad', soot('shudder'), soot('shudder')], glow: 0.08, close: shrinkFast,
     });
   }
 
@@ -244,7 +246,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: windDir, spread: 0.5, speed: calm ? [0.55, 1.1] : [1.3, 2.45], drag: 1.5, gravity: 0.9,
     size: [0.055, 0.09], aspect: [1.3, 2.1], rot: [0, TAU], spin: calm ? 0 : [-6, 6],
     sizeOver: ashShrink, alphaOver: fade(0.04, 0),
-    color: ['bad', 'dark'], glow: 0.25,
+    color: ['bad', soot('ash')], glow: 0.25,
   });
   fx.sprites({
     name: 'ash', when: 'stop', at: 0.05, sprite: 'mote',
@@ -253,7 +255,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dir: windDir, spread: 0.42, speed: calm ? [0.65, 1.3] : [1.5, 2.7], drag: 1.4, gravity: 0.45,
     size: [0.045, 0.075], sizeOver: ashShrink, alphaOver: fade(0.05, 0),
     wobble: { amp: calm ? 0.03 : 0.1, freq: 2.4 },
-    color: ['bad', 'dark', 'dark'], glow: 0.2,
+    color: ['bad', glint('ash'), soot('ash')], glow: 0.2,
   });
 
   // ---- Sound and camera feel.
@@ -296,7 +298,7 @@ export default defineEffect({
     },
     coils: { default: 1.5, min: 0.5, max: 3, about: 'How many times each smoke chain wraps around the body from head to floor.' },
     wispWidth: { default: 0.13, min: 0.06, max: 0.25, about: 'Thickness of the coiling smoke chains, in units.' },
-    shudder: { default: 14, min: 0, max: 36, about: 'Dark motes that shudder and fall when the glyph ring tightens every 2 s.' },
+    shudder: { default: 14, min: 0, max: 36, about: 'Dark motes that shudder and fall when the glyph ring tightens every 2 s, 0 for none.' },
   },
   variants: {
     hex: {

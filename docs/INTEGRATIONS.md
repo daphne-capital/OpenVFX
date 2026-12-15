@@ -422,9 +422,18 @@ with `preserveDrawingBuffer` or the effects are drawn in the same task as the ga
 
 ## A Canvas 2D game
 
-`hosts/canvas2d.ts`. Effects are drawn with WebGL2 on a hidden canvas, then copied into the game's own 2D context
-wherever the game calls `bridge.draw(ctx, fx)`: usually after the world and before the HUD. You make the player
-yourself with `createVfx`, so you choose `unit` and pass `yDown: true` and `sceneImage: true`.
+`hosts/canvas2d.ts` draws on a hidden canvas and copies the result into the game's own context wherever the game
+calls `bridge.draw(ctx, fx)`, usually after the world and before the HUD. Create the player with `createVfx`,
+choose `unit` and pass `yDown: true` and `sceneImage: true`.
+
+The bridge tries WebGL2 first. If the browser blocks it or cannot create a context, the same code runs with
+Canvas 2D automatically. If the bridge loses its WebGL2 context later, it switches to Canvas 2D on the next
+draw and stays there for the rest of its lifetime. Active effects continue on the same clock. You can still
+await `bridge.warm(fx)`. Players first warmed on Canvas 2D resolve immediately with zero shaders. Earlier
+warm-ups keep their original promises.
+Marks, pictures, ribbons, text and basic shapes follow the same player, clock and camera. Edges, colours,
+blending and pixel styling can differ. Custom local shaders become a soft glow. Screen effects use simpler
+tints, paths and fades. Scene warps and unrecognised full-screen shaders are skipped.
 
 `bridge.draw(ctx, fx)` uses the context's current transform. Call it inside the same save, translate and scale the
 world is drawn with, and effects sit in world coordinates and follow the camera. Call it with no transform and they

@@ -46,13 +46,17 @@ export const runeCircle = defineShape({
     solid: 0,
     /** Soft glow halo strength on glowing themes. */
     bloom: 1,
+    opening: 0.24,
   },
   glsl: `${SDF_HELPERS}
 vec4 shape(vec2 uv) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);
+  // A single layer carries the arming snap and the standing pulse.
+  float back = clamp(T / p_opening, 0.0, 1.0) - 1.0;
+  float grow = 1.0 + S * 0.75 * back * back * (2.7 * back + 1.7);
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  vec2 q = rot2(p_phase * TURN) * uv;
+  vec2 q = rot2(p_phase * TURN) * uv / grow;
   float r = length(q);
   float R = max(p_radius, 1e-4);
   float w = p_width * 0.5;
@@ -60,8 +64,8 @@ vec4 shape(vec2 uv) {
   float pulse = clamp(p_pulse, 0.0, 1.0);
 
   // Outer rim band: kept pixel-safe while standing and cut off cleanly when shrunk away on flat themes.
-  float rimOn = step(mix(1e-4, 0.28 * px, S), w);
-  float wDraw = mix(w, max(w, 0.82 * PIXEL), S);
+  float rimOn = step(1e-4, w) * step(1.6 * PIXEL, R * grow);
+  float wDraw = mix(w, max(w, max(0.72 * px, 0.82 * PIXEL) / grow), S);
   float dRim = abs(r - R) - wDraw;
 
   // Inner concentric binding hairline (cut off cleanly on flat themes before it turns dashed as the quad shrinks).
@@ -153,27 +157,32 @@ export const runeGlyph = defineShape({
     solid: 0,
     /** Soft glow halo strength on glowing themes. */
     bloom: 1,
+    opening: 0.24,
   },
   glsl: `${SDF_HELPERS}
 vec4 shape(vec2 uv) {
   const float TURN = 6.2831853;
   float S = clamp(p_solid, 0.0, 1.0);
+  // A single layer carries the arming snap and the standing pulse.
+  float back = clamp(T / p_opening, 0.0, 1.0) - 1.0;
+  float grow = 1.0 + S * 0.75 * back * back * (2.7 * back + 1.7);
   float px = max(PIXEL, 0.7071 * length(fwidth(uv)));
-  float sc = max(p_scale, 0.05);
+  float sc = max(p_scale * grow, 0.05);
   vec2 q = rot2(p_phase * TURN) * uv / sc;
   float trig = clamp(p_trig, 0.0, 1.0);
   float pulse = clamp(p_pulse, 0.0, 1.0);
 
   // Stroke half-width in uv units; pixel-safe floor while standing, cuts off cleanly when closed.
   float wUv = p_stroke * sc;
-  float strokeOn = step(mix(1e-4, 0.25 * px, S), wUv);
-  float w = max(p_stroke, (0.76 * PIXEL * S) / sc);
+  float strokeOn = step(1e-4, wUv) * step(PIXEL, sc);
+  float w = max(p_stroke, (0.55 * px * S) / sc);
 
   // Symmetrical left/right mirror for a razor-sharp geometric arcane sigil.
   vec2 m = vec2(abs(q.x), q.y);
 
   // 1. Open hollow central arcane diamond eye (generous interior hole so pixel themes never blob it).
-  float diaR = abs(m.x) * 1.1 + abs(m.y) * 0.9 - 0.36;
+  float interlock = smoothstep(1.1, 1.85, p_barbs);
+  float diaR = abs(m.x) * 1.1 + abs(m.y) * 0.9 - mix(0.36, 0.25, interlock);
   float dDia = abs(diaR);
 
   // 2. Vertical spear-axis cleanly flanking the open diamond + horizontal binding crossbar.
@@ -182,7 +191,9 @@ vec4 shape(vec2 uv) {
   float dCross = runeSeg(m, vec2(0.35, 0.0), vec2(0.74, 0.0));
   // Sharp keystone apex on top of the spear.
   float dApex = runeSeg(m, vec2(0.0, 0.9), vec2(0.22, 0.66));
-  float d = min(min(dTopStave, dBotStave), min(dDia, min(dCross, dApex)));
+  // Retract the crossbars as the second triangle closes across them.
+  float struts = min(min(dTopStave, dBotStave), min(dCross, dApex));
+  float d = min(dDia, struts + 0.5 * interlock);
 
   // 3. Inverted ritual snare triangle enclosing the central eye (barbs >= 0.35).
   float b1 = smoothstep(0.15, 0.85, p_barbs);
@@ -196,7 +207,7 @@ vec4 shape(vec2 uv) {
   }
 
   // 4. Interlocking upward ritual triangle -> full hexagram arcane seal (barbs >= 1.15).
-  float b2 = smoothstep(1.1, 1.85, p_barbs);
+  float b2 = interlock;
   if (b2 > 0.01) {
     vec2 botMid = vec2(0.0, -0.46);
     vec2 botCorner = mix(botMid, vec2(0.66, -0.46), b2);
@@ -210,7 +221,7 @@ vec4 shape(vec2 uv) {
   float dUv = (d - w) * sc;
 
   // Small hot diamond spark in the center of the hollow eye that brightens on pulse peak & trigger.
-  float eyeR = (0.06 + 0.032 * pulse + 0.055 * trig) * sc;
+  float eyeR = (0.06 + 0.032 * pulse + 0.055 * trig) * sc * (1.0 - 0.52 * interlock);
   float dEye = (abs(q.x) + abs(q.y)) * sc - eyeR;
   float dShape = min(dUv, dEye);
 

@@ -226,5 +226,9 @@ zlib. See [LICENSE](LICENSE).
 - [docs/TESTING.md](docs/TESTING.md): checking a game's effects in its own tests, with no browser.
 - [docs/WARM-UP.md](docs/WARM-UP.md): shader warm-up, so a first play does not stall.
 - [docs/PORTABILITY.md](docs/PORTABILITY.md): whether the shapes convert to WGSL, for a WebGPU renderer.
-- [docs/PLAIN-JS.md](docs/PLAIN-JS.md): the library as plain JavaScript, for a game with no build step.
+- [Offline browser games](docs/OFFLINE.md) shows how to add effects and sound to a Canvas 2D game using local scripts.
+  The `llms.txt` next to the prebuilt scripts includes this example and the effect IDs in that build.
+- [Quick setup](docs/PLAIN-JS.md#quick-setup) puts the combined script, a short example, an offline search tool and
+  the licence in a game's `vendor/` folder with `node tools/quick.mjs --out <game folder>`.
+- [Plain JavaScript](docs/PLAIN-JS.md) covers script tags and modules for games with no build step.
 - [Issue tracker](https://github.com/open-era/OpenVFX/issues)

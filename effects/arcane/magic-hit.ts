@@ -113,8 +113,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // 5. Tiny glyph shapes (diamonds and stars) spraying past the ring, tumbling and twinkling softly.
-  if (fx.p.glyphs >= 1) {
-    const half = fx.p.glyphs * 0.5 * fx.intensity;
+  if (fx.p.glyphs > 0) {
+    const half = Math.max(1, Math.round(fx.p.glyphs * fx.intensity)) * 0.5;
     const glyphCommon = {
       name: 'glyphs', at: 0.02, emit: 0.04, life: [0.27, 0.39] as const,
       from: { shape: 'disc' as const, r: 0.24 * S },
@@ -128,7 +128,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       each: calm ? undefined : twinkleMod(soft, 1),
     };
     fx.sprites({ ...glyphCommon, sprite: 'diamond', count: Math.ceil(half), size: [0.095 * gs, 0.155 * gs] });
-    if (half >= 0.5) {
+    if (half >= 1) {
       fx.sprites({ ...glyphCommon, sprite: 'star', count: Math.floor(half), size: [0.105 * gs, 0.17 * gs] });
     }
   }

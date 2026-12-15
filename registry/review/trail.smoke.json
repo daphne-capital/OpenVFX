@@ -1,15 +1,22 @@
 {
   "id": "trail.smoke",
-  "author": "neon",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
-  "source": {
-    "effects/trail/smoke.ts": "42a77db44acf6b0cc5669855bec8f1de6c3dd3233cc928d3fab4bdc55b3c5f09",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Soot",
+  "scores": {
+    "reads": 4,
+    "timing": 5,
+    "style": 4,
+    "distinct": 4,
+    "complete": 4,
+    "customisable": 4
   },
-  "sheet": "053c20dd3ad3b7baa4f74c0c2276c9d79a01a3d8ae9d2b1655a4700631095395",
-  "at": "2026-12-14T13:24:28.614Z",
+  "notes": "The bright tip opens into a widening, cooling wake even at 96 px, with a smooth loop and clean release. Single and mixed colours reach the tail, all five parts respond separately, and the eight parameter ranges, five variants, stacks and both blends hold up, though the sparse neon puffs look starry in take 5.",
+  "source": {
+    "effects/trail/smoke.ts": "b09b193fca8e43608d3495638f749f229cc92da250446dab9eb3b12bfb577717",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "043a361129101a3c1973b145928d510dbeafde0f8e0c6161b38a4df6e4594bf9",
+  "at": "2026-12-15T10:14:18.074Z",
   "history": []
 }

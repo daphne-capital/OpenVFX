@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
 import { burst, disc, glow } from '../../shapes/basic.ts';
 import { laserBeam } from '../../shapes/laser.ts';
 
@@ -28,6 +28,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const shimmer0 = calm ? fx.p.shimmer * 0.3 : fx.p.shimmer;
   const emitterR = (0.18 + baseW * 0.68) * fx.p.emitter;
   const impactR = (0.2 + baseW * 0.74) * fx.p.impact;
+  const filament = fx.recoloured('core') ? 'accent' : 'core';
+  const contact = fx.recoloured('impact') ? 'secondary' : 'primary';
 
   // Live beam geometry: aims at fx.target when the game calls handle.aim(), otherwise along +x to fx.p.range.
   const tip = (): Vec2 => fx.target ?? [fx.p.range, 0];
@@ -106,38 +108,40 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Hot core line: narrow white-hot inner filament riding uninterrupted down the centre of the beam
   fx.shape(laserBeam, {
     name: 'core', loop: false, dur: OPEN, pos: beamMid, size: [beamHw, beamHh], rot: beamAng,
-    color: 'core', color2: 'primary', glow: soft ? 0.95 : 0.2,
+    color: filament, color2: 'primary', glow: soft ? 0.95 : 0.2,
     p: { ...commonBeam, reach: introReach, scroll: introScroll, layer: 1 },
     close: { size: coreQuad, p: { width: coreThin, halo: haloOut } },
   });
   fx.shape(laserBeam, {
     name: 'core', at: OPEN, pos: beamMid, size: [beamHw, beamHh], rot: beamAng,
-    color: 'core', color2: 'primary', glow: soft ? 0.95 : 0.2,
+    color: filament, color2: 'primary', glow: soft ? 0.95 : 0.2,
     p: { ...commonBeam, reach: 1, scroll: 0, layer: 1 },
     close: { size: coreQuad, p: { width: coreThin, halo: haloOut } },
   });
 
   // Soft-light themes also get luminous shimmer streaks gliding rapidly along the shaft.
   if (soft) {
+    const edge = (side: number): Vec2 => {
+      const [x, y] = tip();
+      const offset = side * liveW() * 0.24 / beamLen();
+      return [0.06 * x - offset * y, 0.06 * y + offset * x];
+    };
     const shimmerRate = shimmer0 > 0 ? Math.round((8 + 10 * shimmer0) * fx.intensity) : 0;
     fx.sprites({
-      name: 'shimmer', at: OPEN, sprite: 'spark', rate: shimmerRate, life: [0.18, 0.25],
+      name: 'shimmer', at: OPEN, sprite: 'spark', rate: shimmerRate, life: 0.25,
+      // Launch parallel to the live beam. The core owns drift, velocity and jitter.
+      from: {
+        shape: 'line',
+        get from() { return edge(-1); },
+        get to() { return edge(1); },
+      },
+      get dir() { return beamAng(); },
+      get speed() { return 0.88 * beamLen() / 0.25; },
+      spread: 0, rot: 'velocity',
       size: [Math.max(0.03, baseW * 0.11), Math.max(0.05, baseW * 0.18)],
       aspect: [4.5, 8],
       sizeOver: bump(0.42), alpha: 0.6, alphaOver: bump(0.42),
       color: ['core', 'accent', 'primary'], glow: 1, close: sparkClose,
-      each: (p: Particle) => {
-        const [tx, ty] = tip();
-        const len = Math.max(0.2, Math.hypot(tx, ty));
-        const ang = Math.atan2(ty, tx);
-        const c = Math.cos(ang);
-        const s = Math.sin(ang);
-        const along = (0.06 + 0.88 * p.u) * len;
-        const off = (p.r[0] - 0.5) * liveW() * 0.48;
-        p.x = along * c - off * s;
-        p.y = along * s + off * c;
-        p.rot = ang;
-      },
     });
   }
 
@@ -178,7 +182,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'impact', at: OPEN, pos: tip, size: (u) => impactR * 2.5 * hitPulse(u),
-      color: 'primary', color2: 'core', glow: 1,
+      color: contact, color2: 'core', glow: 1,
       alpha: (u) => 0.82 + flick0 * 0.14 * Math.sin(u * TAU * 6), p: { radius: 0.92, power: 1.9 },
       close: { size: orbClose, alpha: softAlphaOut },
     });
@@ -189,7 +193,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'impact', at: OPEN, pos: tip,
       size: (u) => impactR * (2.25 + 0.48 * flick0 * Math.sin(u * TAU * 5)) * (pixel ? 0.95 : 1),
       rot: (u) => u * TAU,
-      color: 'primary', color2: 'core', glow: soft ? 0.9 : 0.15,
+      color: contact, color2: 'core', glow: soft ? 0.9 : 0.15,
       alpha: soft ? 0.85 : 1,
       p: { radius: 0.60, spikes: 6, sharp: 2.4, inner: 0.3, jitter: 0.42 },
       close: { size: orbClose },
@@ -197,79 +201,54 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
   fx.shape(disc, {
     name: 'impact', at: OPEN, pos: tip, size: (u) => impactR * 1.42 * hitPulse(u),
-    color: 'primary', color2: 'core', glow: soft ? 0.9 : 0.2,
+    color: contact, color2: 'core', glow: soft ? 0.9 : 0.2,
     p: { radius: 0.54, bloom: soft ? 0.95 : 0 },
     close: { size: orbClose },
   });
-  // LightSpec.pos is static in core/types.ts, so the impact light sits at the default aim point.
   fx.light({
-    name: 'impact', at: OPEN, pos: [fx.p.range, 0], color: 'primary',
+    name: 'impact', at: OPEN, get pos() { return tip(); }, color: contact,
     intensity: (u) => (1.15 + flick0 * 0.25 * Math.sin(u * TAU * 5)) * fx.intensity,
     radius: Math.max(2, impactR * 8),
     close: { alpha: orbClose },
   });
 
   // ---- 6. Sparks: lively splash spraying back off the target under real gravity and wind
-  const placeSpark = (p: Particle): void => {
-    const [tx, ty] = tip();
-    if (ty === 0 && tx >= 0) {
-      p.x += tx;
-      return;
-    }
-    const ang = Math.atan2(ty, tx);
-    const c = Math.cos(ang);
-    const s = Math.sin(ang);
-    const decay = Math.exp(-SPARK_DRAG * p.age);
-    const d = (1 - decay) / SPARK_DRAG;
-    const g = (p.age - d) / SPARK_DRAG;
-    const gx = fx.look.wind;
-    const gy = -SPARK_GRAVITY * fx.look.gravity + fx.look.lift;
-    const lx = p.x - gx * g;
-    const ly = p.y - gy * g;
-    p.x = tx + lx * c - ly * s + gx * g;
-    p.y = ty + lx * s + ly * c + gy * g;
-    const lvx = p.vx - gx * d;
-    const lvy = p.vy - gy * d;
-    const vx = lvx * c - lvy * s + gx * d;
-    const vy = lvx * s + lvy * c + gy * d;
-    p.vx = vx;
-    p.vy = vy;
-    p.rot = Math.atan2(vy, vx);
-  };
+  // Resolve the live contact and the cone direction before gravity, wind and floor response.
+  const source = { shape: 'point' as const, get at() { return tip(); } };
 
   const spd = calm ? 0.6 : 1;
   const sparkSize: readonly [number, number] = [0.064 * Math.sqrt(chunk), 0.105 * Math.sqrt(chunk)];
   // Continuous spray while the beam holds on target. Max life 0.5 s divides PERIOD (1 s) cleanly.
   fx.sprites({
     name: 'sparks', at: OPEN, sprite: 'spark', rate: fx.p.splash * fx.intensity, life: [0.22, 0.5],
-    from: { shape: 'point' }, dir: Math.PI, spread: 2.75, speed: [3.0 * spd, 7.2 * spd],
+    from: source, get dir() { return beamAng() + Math.PI; }, spread: 2.75, speed: [3.0 * spd, 7.2 * spd],
     drag: SPARK_DRAG, gravity: SPARK_GRAVITY,
     size: sparkSize, aspect: pixel ? [1.8, 2.8] : [2.8, 5.2],
     sizeOver: fall(0.35), alphaOver: fade(0.04, 0.28),
     color: ['core', 'primary', 'secondary'], glow: 1,
-    close: sparkClose, each: placeSpark,
+    close: sparkClose,
   });
   // Hot ember motes popping out of the hit spot alongside the streaks.
   const emberRate = fx.p.splash > 0 ? fx.p.splash * 0.35 * fx.intensity : 0;
   fx.sprites({
     name: 'sparks', at: OPEN, sprite: 'mote', rate: emberRate, life: [0.2, 0.5],
-    from: { shape: 'point' }, dir: Math.PI, spread: 2.9, speed: [1.8 * spd, 4.6 * spd],
+    from: source, get dir() { return beamAng() + Math.PI; }, spread: 2.9, speed: [1.8 * spd, 4.6 * spd],
     drag: SPARK_DRAG, gravity: SPARK_GRAVITY,
     size: [0.06 * Math.sqrt(chunk), 0.095 * Math.sqrt(chunk)],
     sizeOver: fall(0.32), alphaOver: fade(0.05, 0.35),
     color: ['core', 'primary', 'secondary'], glow: 1,
-    close: sparkClose, each: placeSpark,
+    close: sparkClose,
   });
   // Initial impact pop right as the opening beam strikes the target at OPEN.
   const initBurst = fx.p.splash > 0 ? Math.round(fx.p.splash * 0.45 * k) : 0;
   fx.sprites({
     name: 'sparks', loop: false, at: OPEN, sprite: 'spark', count: initBurst, emit: 0.03, life: [0.2, 0.42],
-    from: { shape: 'point' }, dir: Math.PI, spread: 2.85, speed: [3.4 * spd, 7.6 * spd],
+    from: source, get dir() { return beamAng() + Math.PI; }, spread: 2.85, speed: [3.4 * spd, 7.6 * spd],
     drag: SPARK_DRAG, gravity: SPARK_GRAVITY,
     size: sparkSize, aspect: pixel ? [1.8, 2.8] : [2.8, 5.2],
     sizeOver: fall(0.3), alphaOver: fade(0.04, 0.3),
     color: ['core', 'primary', 'secondary'], glow: 1,
-    close: sparkClose, each: placeSpark,
+    close: sparkClose,
   });
 
   // ---- Sound & camera feel
@@ -296,8 +275,9 @@ export default defineEffect({
   release: RELEASE,
   attack: 0,
   extent: 3.7,
-  // At range 10 (with center at [2.5, 0]) and max impact/width, the beam and splash reach ~9.6 units.
-  extentMax: 9.6,
+  // At full range the contact is 7.5 from centre. The rotating flare, at
+  // maximum width, impact scale and flicker together, needs another 8 units.
+  extentMax: 15.5,
   center: [2.5, 0],
   elemental: true,
   params: {
@@ -338,7 +318,7 @@ export default defineEffect({
     sight: {
       about: 'A thin crimson targeting sight with steady edges, a pinpoint emitter and no impact sparks.',
       colors: ['#ff2a40', '#8c081a', '#ff9aa8'],
-      params: { width: 0.12, flicker: 0, core: 0.55, shimmer: 0, emitter: 0.45, impact: 0.5, splash: 0 },
+      params: { width: 0.2, flicker: 0, core: 0.44, shimmer: 0, emitter: 0.45, impact: 0.5, splash: 0 },
       parts: { shimmer: { off: true }, sparks: { off: true } },
       volume: 0.3, shake: 0,
     },

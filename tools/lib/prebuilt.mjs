@@ -17,6 +17,7 @@
 //   manifest.json   every file with its size, its gzipped size, its sha256 and its Subresource Integrity value, and
 //                   for a module the chunks it loads.
 //   package.json    the name, version and licence of the repository's own package.json, so the folder is a package.
+//   llms.txt        a local Canvas 2D example and a compact index of the effects in this build.
 //
 // The files are found by scanning the source folders, so a new host, theme or effect appears with no change here.
 //   buildPrebuilt()          every file in memory
@@ -82,6 +83,9 @@ function packageInfo() {
 /** What every build here shares. Output is ASCII only, so a page with no charset still reads it correctly. */
 const shared = (version) => ({
   absWorkingDir: ROOT, bundle: true, write: false, minify: true, target: 'es2022', legalComments: 'none', logLevel: 'silent',
+  // Node prints the entire failing line on an uncaught error. Bound the source excerpt
+  // for both module imports and inspection of a classic bundle in a VM.
+  lineLimit: 512,
   banner: { js: `/* OpenVFX ${version}, zlib licence, https://openvfx.ai/ */` },
 });
 
@@ -367,6 +371,15 @@ function packageText(pkg) {
   return `${JSON.stringify({ ...out, type: 'module', main: 'core/index.js', unpkg: 'openvfx.all.js', jsdelivr: 'openvfx.all.js' }, null, 2)}\n`;
 }
 
+/** One searchable line per category. Use the same IDs as the manifest and the same example as the docs. */
+function offlineGuide(effects) {
+  const example = readFileSync(join(ROOT, 'docs/OFFLINE.md'), 'utf8').replace(/\r\n?/g, '\n').trimEnd();
+  const ids = effects.map(e => e.id).sort();
+  const groups = Object.groupBy(ids, id => id.split('.')[0]);
+  const lines = Object.values(groups).map(group => group.join(' '));
+  return [example, '', `## ${ids.length} effect IDs in openvfx.all.js`, '', ...lines, ''].join('\n');
+}
+
 /**
  * Build every prebuilt file in memory. `files` maps a path inside v<major>/ to its bytes, manifest.json included.
  * `revision` is the registry's revision when the caller already has it (the site build does); otherwise it is worked
@@ -386,8 +399,13 @@ export async function buildPrebuilt({ revision } = {}) {
   ]);
   checkGlobal(src, modules, runtime, all, src.effects.length);
 
+  const entries = src.effects.map((file) => ({
+    id: file.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.'),
+    module: jsOf(file), classic: `classic/${jsOf(file)}`,
+  }));
   const files = new Map([
     ...modules.files, ['effects/index.js', list], ...effects, ['openvfx.js', runtime], ['openvfx.all.js', all], ['package.json', Buffer.from(packageText(pkg))],
+    ['llms.txt', Buffer.from(offlineGuide(entries))],
   ]);
   const moduleEntries = new Set(modules.entries.map(jsOf));
   const effectModules = src.effects.map(jsOf);
@@ -405,7 +423,7 @@ export async function buildPrebuilt({ revision } = {}) {
     format: FORMAT, name: pkg.name, version, revision: revision ?? await registryRevision(),
     base: prebuiltBase(`${String(pkg.homepage ?? '').replace(/\/?$/, '/')}registry/`, version),
     global: GLOBAL,
-    effects: src.effects.map((file) => ({ id: file.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.'), module: jsOf(file), classic: `classic/${jsOf(file)}` })),
+    effects: entries,
     files: listed,
   };
   files.set('manifest.json', Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`));

@@ -1,8 +1,7 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
 import type { Fx, Rgb, Role } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
-import { splashCrown } from '../../shapes/puddle.ts';
-import { solidRing } from '../../shapes/solid.ts';
+import { puddleRipple, splashCrown } from '../../shapes/puddle.ts';
 
 type Params = 'size' | 'droplets' | 'dropSize' | 'height' | 'spread' | 'rippleSize' | 'rippleWidth' | 'crown';
 
@@ -27,13 +26,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const deep: Role = re ? 'secondary' : water === 'accent' ? water : 'secondary';
 
   // ---- Outer ground ripple: spreads across the puddle floor and finishes cleanly before 0.5 s.
-  // Flat themes use solidRing holding visible width until late, then thinning cleanly to 0 with no ghosting.
+  // Flat ripples hold a continuous line until the tail, then break up along the circumference.
   const outerR = fx.p.rippleSize * S * k;
   const rw = fx.p.rippleWidth;
   if (flat) {
     const w0 = (0.16 * Math.sqrt(chunk) * rw) / ROOM;
     const minVisible = fx.look.theme.pixel > 0 ? 0.095 / ROOM : 0.045 / ROOM;
-    fx.shape(solidRing, {
+    fx.shape(puddleRipple, {
       name: 'ripple', space: 'ground', dur: 0.4, size: outerR * ROOM,
       color: water, color2: foam, glow: 0,
       p: {
@@ -58,7 +57,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     const w0 = (0.14 * Math.sqrt(chunk) * rw) / ROOM;
     const minVisible = fx.look.theme.pixel > 0 ? 0.105 / ROOM : 0.048 / ROOM;
-    fx.shape(solidRing, {
+    fx.shape(puddleRipple, {
       name: 'innerRipple', space: 'ground', at: 0.08, dur: 0.35, size: innerR * ROOM,
       color: deep, color2: foam, glow: 0,
       p: {

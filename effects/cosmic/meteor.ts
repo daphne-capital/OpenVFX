@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Particle, Vec2 } from '../../core/index.ts';
+import type { Fx, Particle, SpritesSpec, Vec2 } from '../../core/index.ts';
 import { burst, disc, glow, ring } from '../../shapes/basic.ts';
 import { meteorCrater, meteorRock, meteorTarget } from '../../shapes/meteor.ts';
 import { ripple } from '../../shapes/warp.ts';
@@ -35,7 +35,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   // Flat themes enlarge particles via chunk; moderate large puff sizes so fireballs stay balanced with the shockwave.
   const puffScale = S / Math.sqrt(fx.look.chunk);
   // Pixel themes turn alphas between 0.2 and 0.6 into a checkerboard, so keep smoke solid there and shrink it out.
-  const smokeAlpha = soft ? 0.62 : 0.88;
+  const smokeAlpha = soft ? 0.62 : 1;
+  const soot = (name: string) => fx.recoloured(name) ? 'primary' as const : 'dark' as const;
 
   // Descent path from upper sky to (0, 0). Sub-linear size scaling keeps large meteors framed cleanly.
   const dropDist = 4.15 * Math.pow(S, 0.5);
@@ -68,7 +69,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       outer: 0.74,
       fill: ramp(0.1, 1, ease.in),
       width: (u) => (0.052 + (calm ? 0 : 0.018 * u)) * Math.sqrt(fx.look.chunk),
-      pool: pixel ? 0 : soft ? 0.16 : 0.24,
+      pool: soft ? 0.16 : 0,
     },
   });
 
@@ -129,7 +130,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     drag: 3.1, size: [0.3 * puffScale, 0.52 * puffScale],
     sizeOver: keys([0, 0.45], [0.3, 1.2], [0.75, 1.1], [1, 0]),
     rot: [0, TAU], spin: [-1.5, 1.5],
-    color: ['primary', 'secondary', 'dark'], alpha: soft ? 0.78 : 0.92, alphaOver: fade(0.06, 0.42), glow: 0.25,
+    color: ['primary', 'secondary', soot('shockwave')], alpha: soft ? 0.78 : 1, alphaOver: fade(0.06, 0.42), glow: 0.25,
     each: cooling,
   });
 
@@ -147,23 +148,30 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const rockSize = 0.74 * S;
 
   // Smoky contrail puffs trailing behind the burning boulder (drawn behind the fiery ribbon & rock).
-  const placeOnPath = (p: Particle): void => {
-    const f = (p.i + 0.5) / Math.max(1, p.n);
-    const [mx, my] = meteorPos(f);
-    p.x += mx;
-    p.y += my;
+  // Start each short-lived emitter on the actual flight curve. Once shed,
+  // the particles respond to wind and lift independently of the boulder.
+  const shed = (spec: SpritesSpec & { count: number; emit: number }): void => {
+    const steps = Math.min(12, spec.count);
+    for (let i = 0; i < steps; i += 1) {
+      const emit = spec.emit / steps;
+      const at = i * emit;
+      const count = Math.round((i + 1) * spec.count / steps) - Math.round(i * spec.count / steps);
+      fx.sprites({
+        ...spec, at, emit, count,
+        from: { shape: 'disc', r: 0.22 * S, at: meteorPos((at + 0.5 * emit) / hit) },
+      });
+    }
   };
-  const trailSmoke = Math.round(fx.p.smoke * 0.48 * n);
+  const trailSmoke = fx.p.smoke > 0 ? Math.max(1, Math.round(fx.p.smoke * 0.48 * n)) : 0;
   if (trailSmoke > 0) {
-    fx.sprites({
+    shed({
       name: 'smoke', sprite: 'puff', count: trailSmoke, emit: hit * 0.92,
-      life: [0.36, 0.62], from: { shape: 'disc', r: 0.22 * S },
+      life: [0.36, 0.62],
       dir: backAngle, spread: 0.85, speed: [0.42 * S, 1.2 * S], drag: 2.2, gravity: -1.2 * S,
       size: [0.26 * puffScale, 0.44 * puffScale],
       sizeOver: keys([0, 0.55], [0.35, 1.25], [0.75, 1.25], [1, 0]),
       rot: [0, TAU], spin: [-1.2, 1.2], wobble: { amp: 0.08, freq: 1.8 },
-      color: ['secondary', 'dark', 'dark'], alpha: smokeAlpha, alphaOver: fade(0.1, 0.4), glow: 0.12,
-      each: placeOnPath,
+      color: ['secondary', soot('smoke'), soot('smoke')], alpha: smokeAlpha, alphaOver: fade(0.1, 0.4), glow: 0.12,
     });
   }
 
@@ -213,14 +221,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
   // Fiery sparks shed along the meteor's path as it burns through the air.
   const trailSparks = Math.round(18 * fx.p.tailLength * n);
   if (trailSparks > 0) {
-    fx.sprites({
+    shed({
       name: 'tail', sprite: 'spark', count: trailSparks, emit: hit * 0.94,
       life: [0.18 * fx.p.tailLength + 0.08, 0.34 * fx.p.tailLength + 0.14],
-      from: { shape: 'disc', r: 0.22 * S },
       dir: backAngle, spread: 0.75, speed: [1.0 * S, 2.8 * S], drag: 2.5, gravity: -1.0 * S,
       size: [0.055 * S, 0.095 * S], aspect: [2.4, 4.4], sizeOver: fall(0.25),
       alphaOver: fade(0.08, 0.45), color: ['core', 'primary', 'secondary'], glow: 1,
-      each: placeOnPath,
     });
   }
 
@@ -259,7 +265,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     drag: calm ? 2.8 : 4.2, gravity: -1.6 * S,
     size: [0.46 * puffScale, 0.76 * puffScale],
     sizeOver: calm ? keys([0, 0.45], [0.3, 1.2], [0.75, 1.05], [1, 0]) : keys([0, 0.4], [0.22, 1.26], [0.72, 1.05], [1, 0]),
-    rot: [0, TAU], color: ['core', 'core', 'primary', 'secondary', 'dark'],
+    rot: [0, TAU], color: ['core', 'core', 'primary', 'secondary', soot('blast')],
     alphaOver: calm ? keys([0, 0], [0.22, 0.95], [0.6, 0.8], [1, 0]) : keys([0, 1], [0.55, 0.88], [1, 0]),
     glow: 0.9, each: cooling,
   });
@@ -300,7 +306,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   });
 
   // Flung glowing rock chunks: heavy shards launched high and wide right after the initial impact flash.
-  if (fx.p.chunks >= 1) {
+  if (fx.p.chunks > 0) {
     fx.sprites({
       name: 'chunks', sprite: 'shard', at: hit + 0.03, count: fx.p.chunks * n, emit: 0.04,
       life: [0.52, 0.9], from: { shape: 'ring', r: 0.35 * S, at: [0, 0.1 * S] },
@@ -330,7 +336,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   }
 
   // Lingering dark smoke rising around and above the glowing crater so the molten fissures stay readable below.
-  const craterSmoke = Math.round(fx.p.smoke * 0.75 * n);
+  const craterSmoke = fx.p.smoke * 0.75 * n;
   if (craterSmoke > 0) {
     const smokeEmit = Math.max(0.25, craterDur - 0.7);
     fx.sprites({
@@ -340,7 +346,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.28 * puffScale, 0.48 * puffScale],
       sizeOver: keys([0, 0.55], [0.3, 1.25], [0.75, 1.2], [1, 0]),
       rot: [0, TAU], spin: [-0.8, 0.8], wobble: { amp: 0.12, freq: 1.5 },
-      color: ['secondary', 'dark', 'dark'], alpha: smokeAlpha, alphaOver: fade(0.12, 0.38), glow: 0.15,
+      color: ['secondary', soot('smoke'), soot('smoke')], alpha: smokeAlpha, alphaOver: fade(0.12, 0.38), glow: 0.15,
     });
   }
 
@@ -382,10 +388,10 @@ export default defineEffect({
     angle: { default: 28, min: -45, max: 45, about: 'Entry angle in degrees from straight down; positive streaks in from upper left, negative from upper right.' },
     fallTime: { default: 0.6, min: 0.35, max: 1.0, about: 'Seconds the meteor takes to streak down while the warning ring fills before impact.' },
     tailLength: { default: 1, min: 0.35, max: 1.8, about: 'Length of the fiery tail ribbon and trailing spark wake behind the falling rock.' },
-    chunks: { default: 16, min: 0, max: 36, about: 'How many glowing rock chunks are flung upward on impact.' },
+    chunks: { default: 16, min: 0, max: 36, about: 'How many glowing rock chunks are flung upward on impact, 0 for none.' },
     shockwave: { default: 2.5, min: 1.2, max: 3.4, about: 'Radius the ground shockwave and dust ring expand to at size 1, in units.' },
     craterHeat: { default: 1, min: 0.25, max: 2.0, about: 'How brightly and widely the impact crater glows and throws up embers before cooling.' },
-    smoke: { default: 18, min: 0, max: 38, about: 'How many smoke puffs trail the falling rock and rise from the glowing crater.' },
+    smoke: { default: 18, min: 0, max: 38, about: 'How many smoke puffs trail the falling rock and rise from the glowing crater, 0 for none.' },
   },
   variants: {
     comet: {
