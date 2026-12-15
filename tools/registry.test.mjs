@@ -97,8 +97,15 @@ describe('customising effects', () => {
       const layers = describeEffect(def, THEMES[0]).layers;
       const names = [...new Set(layers.filter((l) => l.name).map((l) => l.name))];
       assert.deepEqual(record.parts.filter((p) => !p.reducedOnly).map((p) => p.name), names, `${def.id}: parts in draw order`);
+      // A part may be drawn another way in the effect's own reduced-motion build (a shape in place of a warp, say): the
+      // record lists those kinds too, after the normal ones, because a restyle of the part reaches both.
+      const reducedLayers = def.reduced ? describeEffect(def, THEMES[0], { reduced: true }).layers : [];
       for (const part of record.parts.filter((p) => !p.reducedOnly)) {
-        assert.deepEqual(part.kinds, [...new Set(layers.filter((l) => l.name === part.name).map((l) => l.kind))], `${def.id}: kinds of ${part.name}`);
+        assert.deepEqual(part.kinds, [...new Set([...layers, ...reducedLayers].filter((l) => l.name === part.name).map((l) => l.kind))], `${def.id}: kinds of ${part.name}`);
+      }
+      for (const part of record.parts.filter((p) => p.reducedOnly)) {
+        assert.ok(!names.includes(part.name) && reducedLayers.some((l) => l.name === part.name), `${def.id}: ${part.name} is drawn only in the reduced build`);
+        assert.deepEqual(part.kinds, [...new Set(reducedLayers.filter((l) => l.name === part.name).map((l) => l.kind))], `${def.id}: kinds of ${part.name}`);
       }
       assert.ok(record.unnamedLayers >= layers.filter((l) => !l.name).length, `${def.id}: unnamed layers counted`);
       assert.equal(record.extentMax, def.extentMax ?? def.extent, `${def.id}: extentMax`);
