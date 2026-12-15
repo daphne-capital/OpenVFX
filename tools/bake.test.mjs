@@ -424,6 +424,13 @@ describe('looping sheets: a loop that repeats inside itself', () => {
       for (const theme of THEMES) {
         for (const variant of [null, ...Object.keys(def.variants ?? {})]) {
           const style = variant ? { variant } : {};
+          // A play whose particles stand still (a field of stars at rest) has nothing that repeats: it is the same at
+          // every moment, and is left out. One that moves at all is the same at none of these three steps.
+          const still = [0.31, 0.77].every((u) => {
+            const a = marksAt(def, theme, style, (3 + u) * d);
+            return [0.137, 0.291, 0.419].every((step) => a === marksAt(def, theme, style, (3 + u + step) * d));
+          });
+          if (still) continue;
           for (const m of [2, 3]) {
             const same = [0.31, 0.77].every((u) => {
               const a = marksAt(def, theme, style, (3 + u) * d);

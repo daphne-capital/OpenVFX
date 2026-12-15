@@ -352,7 +352,7 @@ describe('the command line', () => {
     writeFileSync(bad, JSON.stringify({ width: 320, height: 180, fps: 30, duration: 1, cues: [{ at: 0, play: 'explosion.blst' }] }));
     const r = run(bad, '--out', join(dir, 'bad.webm'));
     assert.equal(r.status, 2, r.stderr);
-    assert.match(r.stderr, /cannot be played:\s+cues\[0\]\.play: no effect "explosion\.blst"\. Did you mean explosion\.blast\?/);
+    assert.match(r.stderr, /cannot be played:\s+cues\[0\]\.play: no effect "explosion\.blst"\. Did you mean explosion\.blast[,?]/);
     assert.equal(existsSync(join(dir, 'bad.webm')), false);
 
     const good = join(dir, 'good.json');

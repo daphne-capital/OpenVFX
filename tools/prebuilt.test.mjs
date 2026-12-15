@@ -897,8 +897,13 @@ describe('the example pages, run as written with the built files in place of the
     const seen = { rain: await most(undefined, undefined, undefined, 12) };
 
     // Hit one lantern until it bursts. It drifts, and it is white for a moment after a hit, so it is found again each time.
+    // The game's first picture can come a moment after the page is ready when the machine is busy: it is waited for.
     let at = (await find(LANTERN))[0];
-    assert.ok(at, 'no lantern is drawn');
+    for (let i = 0; i < 100 && !at; i += 1) {
+      await page.waitForTimeout(100);
+      at = (await find(LANTERN))[0];
+    }
+    assert.ok(at, `no lantern is drawn; the page said ${JSON.stringify([view.problems, said]).slice(0, 600)}`);
     seen.lanterns = (await find(LANTERN)).length;
     seen.clicks = 0;
     seen.hit = 0;
