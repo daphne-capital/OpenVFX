@@ -5,6 +5,7 @@ import { describe, test } from 'node:test';
 import { EFFECTS } from '../effects/index.ts';
 import { THEMES, neon } from '../themes/index.ts';
 import { describeEffect } from './describe.ts';
+import type { EffectSummary } from './describe.ts';
 import { createVfx } from './player.ts';
 import type { EffectDef, FeelEvent, SoundEvent } from './types.ts';
 
@@ -13,7 +14,7 @@ const cyclic = (d: EffectDef): boolean => d.timing === 'loop' || d.timing === 's
 interface Played { sounds: string[]; feel: string[]; signals: string[]; kinds: Set<string>; flashes: number; moved: boolean | null }
 
 /** Play an effect through, stopping cyclic ones with `hold` (inside update, where stop events do fire). */
-function playThrough(def: EffectDef, reduced: boolean): Played {
+function playThrough(def: EffectDef, reduced: boolean, said: EffectSummary): Played {
   const sounds: SoundEvent[] = [];
   const feel: FeelEvent[] = [];
   const signals: string[] = [];
@@ -23,14 +24,22 @@ function playThrough(def: EffectDef, reduced: boolean): Played {
     theme: neon, effects: [def], unit: 1, lights: true, sceneImage: true, reducedMotion: reduced, flashSafe: false,
     on: { sound: (e) => sounds.push(e), feel: (e) => feel.push(e), signal: (e) => signals.push(e.name) },
   });
-  const stopAt = cyclic(def) ? Math.max(def.duration * 2, 1.2) : undefined;
+  // A cyclic effect is held for two periods, or longer when it declares a sound, a feel or a signal later than that.
+  const lastTimed = Math.max(0, ...[...said.sounds, ...said.feel].filter((t) => t.when === 'start').map((t) => t.at), ...said.signals.map((s) => s.at));
+  const stopAt = cyclic(def) ? Math.max(def.duration * 2, 1.2, lastTimed + 0.1) : undefined;
+  // A whole-screen shape that is not a flash (a tint, a vignette, speed lines) is declared without `flash`: the shapes
+  // only such layers draw. Any other whole-screen shape in the frame is a flash.
+  const posts = said.layers.filter((l) => l.kind === 'post' && !l.warp);
+  const flashShapes = new Set(posts.filter((l) => l.flash).map((l) => l.shape));
+  const calmShapes = new Set(posts.filter((l) => !l.flash && !flashShapes.has(l.shape)).map((l) => l.shape));
   vfx.play(def, { seed: 1, text: '+1', hold: stopAt });
   const kinds = new Set<string>();
   let flashes = 0;
   let wasFlash = false;
-  // Lights sit at fixed offsets from the effect's origin, so their travel is the effect's own travel.
-  let lightLow = Infinity;
-  let lightHigh = -Infinity;
+  // Lights sit at fixed offsets from the effect's origin, so an effect that stays put shines from no more places than
+  // it declares lights (it may have several, in different places and at different times), and one that travels shines
+  // from a new place in every frame.
+  const lightPlaces = new Set<string>();
   for (let i = 0; i < 60 * ((stopAt ?? def.duration) + (def.release ?? 0) + 0.5); i += 1) {
     vfx.update(1 / 60);
     const f = vfx.frame();
@@ -41,17 +50,13 @@ function playThrough(def: EffectDef, reduced: boolean): Played {
     for (const item of f.items) {
       if (item.kind === 'text') kinds.add('text');
       if (item.kind === 'shape') kinds.add(item.screen ? 'post' : 'shape');
-      if (item.kind === 'shape' && item.screen && item.def.warp !== true && def.timing !== 'transition') flash = true;
+      if (item.kind === 'shape' && item.screen && item.def.warp !== true && def.timing !== 'transition' && !calmShapes.has(item.def.name)) flash = true;
     }
     if (flash && !wasFlash) flashes += 1;
     wasFlash = flash;
-    const light = f.lights[0];
-    if (light) {
-      lightLow = Math.min(lightLow, light.x);
-      lightHigh = Math.max(lightHigh, light.x);
-    }
+    for (const light of f.lights) lightPlaces.add(`${light.x.toFixed(4)} ${light.y.toFixed(4)} ${light.z.toFixed(4)}`);
   }
-  const moved = lightHigh >= lightLow ? lightHigh - lightLow > 0.5 : null;
+  const moved = lightPlaces.size > 0 ? lightPlaces.size > said.layers.filter((l) => l.kind === 'light').length : null;
   return {
     sounds: sounds.map((s) => `${s.name}:${s.loop}`).sort(),
     feel: feel.map((e) => `${e.shake.toFixed(3)}/${e.hitstop}/${e.zoom.toFixed(3)}`).sort(),
@@ -67,7 +72,7 @@ describe('describeEffect agrees with what plays', () => {
     test(`${def.id}: sounds, feel, signals, layer kinds, flashes and motion`, () => {
       for (const reduced of [false, true]) {
         const said = describeEffect(def, neon, { reduced, text: '+1' });
-        const did = playThrough(def, reduced);
+        const did = playThrough(def, reduced, said);
         const label = reduced ? 'reduced' : 'normal';
         assert.deepEqual(did.sounds, said.sounds.map((s) => `${s.name}:${s.loop}`).sort(), `${label}: sounds`);
         // Feel is scaled by min(1.5, intensity) in the player; at intensity 1 it is as declared, except that

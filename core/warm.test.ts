@@ -131,10 +131,15 @@ describe('programsOf (core/describe.ts)', () => {
 
   test('a blend the game is seen to ask for is listed, for the effect it asks it for', () => {
     const plain = keys(programsOf({ theme: neon, effects: EFFECTS }));
-    assert.equal(plain.filter((k) => k.includes('|')).length, 0, 'no effect asks for a blend of its own in the plain style');
+    // In the plain style the only blends listed are the ones an effect's own variants ask for, each for that effect alone.
+    const own = EFFECTS.filter((e) => Object.values(e.variants ?? {}).some((v) => v.blend !== undefined || Object.values(v.parts ?? {}).some((p) => p.blend !== undefined)));
+    assert.ok(!own.some((e) => e.id === 'weather.rain'), 'weather.rain asks for no blend of its own');
+    const ownKeys = new Set(own.flatMap((e) => keys(programsOf({ theme: neon, effects: [e] })).filter((k) => k.includes('|'))));
+    assert.deepEqual(plain.filter((k) => k.includes('|')).sort(), [...ownKeys].sort(), 'no blend is listed in the plain style but those an effect\'s own variants ask for');
     const styled = keys(programsOf({ theme: neon, effects: EFFECTS, styles: { 'weather.rain': { blend: 'screen' } } }));
     const rain = keys(programsOf({ theme: neon, effects: EFFECTS.filter((e) => e.id === 'weather.rain') }));
-    assert.deepEqual(styled.filter((k) => k.includes('|')).sort(), rain.map((k) => `${k}|VFX_SCREEN`).sort());
+    assert.deepEqual(styled.filter((k) => k.includes('|') && !ownKeys.has(k)).sort(), rain.map((k) => `${k}|VFX_SCREEN`).filter((k) => !ownKeys.has(k)).sort());
+    for (const k of rain) assert.ok(styled.includes(`${k}|VFX_SCREEN`), `${k} in screen`);
     // And what the core then draws is on the list.
     const def = EFFECTS.find((e) => e.id === 'weather.rain');
     assert.ok(def);
@@ -152,8 +157,10 @@ describe('programsOf (core/describe.ts)', () => {
   test('blends asked for by name are added to every program but a warp', () => {
     const base = keys(programsOf({ theme: neon, effects: EFFECTS, sceneImage: true }));
     const all = keys(programsOf({ theme: neon, effects: EFFECTS, sceneImage: true }, { blends: ['multiply', 'screen'] }));
-    const plainOnes = base.filter((k) => !k.startsWith('warp:'));
-    assert.equal(all.length, base.length + 2 * plainOnes.length);
+    // Programs an effect's own variant already asks for in a blend are in the list once, not once more.
+    const plainOnes = base.filter((k) => !k.startsWith('warp:') && !k.includes('|'));
+    assert.deepEqual([...all].sort(), [...new Set([...base, ...plainOnes.flatMap((k) => [`${k}|VFX_MULTIPLY`, `${k}|VFX_SCREEN`])])].sort());
+    assert.equal(new Set(all).size, all.length, 'no program twice');
     for (const k of plainOnes) {
       assert.ok(all.includes(`${k}|VFX_MULTIPLY`), `${k} in multiply`);
       assert.ok(all.includes(`${k}|VFX_SCREEN`), `${k} in screen`);

@@ -817,7 +817,9 @@ describe('numbers that are not finite', () => {
 
 describe('cue() without a binding', () => {
   test('a loop or sustained effect is held for its duration; hold: Infinity keeps it until stop(); a binding without hold still runs until stopped', () => {
-    const rain = effect('weather.rain');
+    // The event is answered by the first installed effect that lists it, whichever that is in a library of any size.
+    const rain = EFFECTS.find((e) => e.events.includes('weather.rain'));
+    assert.ok(rain && (rain.timing === 'loop' || rain.timing === 'sustained'), 'a loop or sustained effect answers weather.rain');
     const run = (vfx: Vfx, o?: PlayOptions): boolean => {
       const h = vfx.cue('weather.rain', o);
       for (let i = 0; i < 100; i += 1) vfx.update(0.1);
