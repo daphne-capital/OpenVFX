@@ -489,6 +489,12 @@ export interface WarmReport {
   parallel: boolean;
   /** Milliseconds from the call until every program was built. */
   ms: number;
+  /**
+   * True when the WebGL context was lost before the warm-up was over, which ended it there (the WebGL2 renderer says
+   * so; it also warns on the console, naming the programs that were being built). A shader the graphics driver
+   * cannot take can do that.
+   */
+  lost?: boolean;
 }
 
 /**

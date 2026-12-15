@@ -81,6 +81,13 @@ const NO_ATTRIBS: readonly string[] = [];
 const WARM_SLICE = 4;
 /** Milliseconds between a warm-up's looks at whether its programs are ready. */
 const WARM_POLL = 4;
+/**
+ * Programs a warm-up has being built at once. A game that installs the whole library lists hundreds of programs, and
+ * each look at whether they are ready asks about every one still waiting. Measured with 403 effects (685 programs):
+ * all at once held the page's thread for up to 129 ms; 32 at a time for 37 ms, in the same 3.3 s overall. Fewer than
+ * that only takes longer (8 at a time: 8.1 s).
+ */
+const WARM_AHEAD = 32;
 /** COMPLETION_STATUS_KHR of KHR_parallel_shader_compile. */
 const COMPLETION_STATUS = 0x91b1;
 
@@ -193,7 +200,14 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         resolve(report);
       };
       const step = (): void => {
-        if (disposed || gl.isContextLost()) {
+        if (disposed) {
+          done();
+          return;
+        }
+        if (gl.isContextLost()) {
+          // Nothing more can be built, and a game should know why its effects will not draw.
+          report.lost = true;
+          console.warn(`OpenVFX: the WebGL context was lost while the shaders were warming up, after ${report.asked} of them were asked for${mine.length > 0 ? ` (being built then: ${mine.map((p) => p.key).join(', ')})` : ''}.`);
           done();
           return;
         }
@@ -216,7 +230,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
         }
         // Read the list and start programs for a few milliseconds: listing what an effect needs builds the effect.
         const until = now() + WARM_SLICE;
-        while (!listed && now() < until) {
+        while (!listed && mine.length < WARM_AHEAD && now() < until) {
           let next: IteratorResult<ProgramUse>;
           try {
             next = list.next();
@@ -237,7 +251,7 @@ export function createGl2Renderer(gl: WebGL2RenderingContext): Gl2Renderer {
           if (!parallel) break;
         }
         if (listed && mine.length === 0) done();
-        else setTimeout(step, parallel && listed ? WARM_POLL : 0);
+        else setTimeout(step, parallel && (listed || mine.length >= WARM_AHEAD) ? WARM_POLL : 0);
       };
       // Not in the caller's own turn: mounting a host costs nothing, and the game goes on setting itself up.
       setTimeout(step, 0);
