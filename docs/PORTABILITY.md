@@ -1,6 +1,6 @@
 # Shape portability: can it be written as WGSL?
 
-[Overview](../README.md) · [How it works](ARCHITECTURE.md) · [Authoring](AUTHORING.md) · [Rules for agents](../AGENTS.md)
+[Overview](../README.md) · [How it works](ARCHITECTURE.md) · [Authoring](AUTHORING.md) · [Contributing](../CONTRIBUTING.md)
 
 Effects draw with small GLSL shapes (`shapes/`) over shared shader code (`core/glsl.ts`), and both renderers run
 that GLSL on WebGL2. WebGPU does not take GLSL: its shader language is WGSL. So a WebGPU renderer needs every shape

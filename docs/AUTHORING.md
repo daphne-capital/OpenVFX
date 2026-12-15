@@ -24,7 +24,7 @@ node tools/check.mjs <id>               # the gate: pass or fail, with the reaso
 
 `render` prints the effect's timing on its first line, then the path of a PNG contact sheet, and on its last line
 the path of a small `.look.jpg` copy of it: one row per look, time running left to right. **Open the copy and look
-at it** (never the PNG: every picture an agent opens is uploaded again with each later step, AGENTS.md rule 12). Find the worst thing, fix it, render again.
+at it** (never the PNG: every picture an agent opens is re-sent with each later step). Find the worst thing, fix it, render again.
 Do at least three rounds before you run the gate. The gate measures what can be measured; it cannot tell you the
 effect is ugly.
 
@@ -198,7 +198,7 @@ Details that are easy to get wrong:
 
 ## Every effect is fully customisable
 
-This is the owner's standing rule (see [AGENTS.md](../AGENTS.md)): a game can change anything about any effect,
+Every effect in OpenVFX is required to be fully customisable: a game can change anything about any effect,
 without editing it. The core applies the options every effect takes: `Styling` in
 [`core/types.ts`](../core/types.ts), from colours, size, stretch, speed and intensity to glow, sound, camera feel,
 the theme's settings and named parts, and the richer values in [`core/options.ts`](../core/options.ts): the game's

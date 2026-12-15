@@ -16,12 +16,11 @@ need a new shader shape. You change nothing else. The contract, the layer kinds 
 node tools/queue.mjs next                 # the first open items
 node tools/queue.mjs show <id>            # the brief
 node tools/queue.mjs claim <id>           # creates the branch effect/<id>; fails if someone has it
-git worktree add ../openvfx-<id> effect/<id>
+git worktree add ../OpenVFX-work/slots/slot-<n> effect/<id>
 ```
 
-Work only in that worktree. If the claim fails, pick another item; never work on an item someone else holds.
-Put every scratch file (notes, test scripts, temporary JSON) in `.work/<id>/` inside it, nowhere else (AGENTS.md
-rule 13).
+Work only in that reusable slot worktree (never make a separate worktree per effect). If the claim fails, pick another item; never work on an item someone else holds.
+Put every scratch file (notes, test scripts, temporary JSON) in `.work/<id>/` inside it, nowhere else.
 
 ## 2. Start from a file that already renders
 
@@ -30,7 +29,7 @@ node tools/new.mjs <id>                   # writes effects/<category>/<name>.ts 
 node tools/render.mjs <id> --matrix       # prints the PNG contact sheet, then its small .look.jpg copy
 ```
 
-Open the `.look.jpg` copy, never the PNG, and at most 8 pictures for the whole effect (AGENTS.md rule 12). Read two finished effects close to yours before changing the body.
+Open the `.look.jpg` copy, never the PNG, and at most 8 pictures for the whole effect. Read two finished effects close to yours before changing the body.
 
 ## 3. The loop: render, look, fix the worst thing
 
@@ -76,7 +75,7 @@ You must look at the picture. An effect whose author never opened a sheet is rej
 
 ## 4. Make it fully customisable
 
-Required for every effect, by the owner's standing rule (AGENTS.md): a game can change anything about it. Read
+Required for every effect: a game can change anything about it. Read
 "Every effect is fully customisable" in `docs/AUTHORING.md`, then check each point:
 
 - Every drawn layer has a `name`: lowerCamelCase, a word for what the player sees, shared by layers that make one

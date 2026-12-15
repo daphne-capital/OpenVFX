@@ -1,6 +1,6 @@
 # Testing a game's effects
 
-[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Architecture](ARCHITECTURE.md) · [Rules for agents](../AGENTS.md)
+[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
 For someone writing a game with OpenVFX who wants its own tests to say that a game event shows the effect it should.
 

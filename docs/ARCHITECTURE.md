@@ -1,12 +1,10 @@
 # How OpenVFX works
 
-[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Authoring](AUTHORING.md) · [Registry](REGISTRY.md) ·
-[Rules for agents](../AGENTS.md)
+[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Authoring](AUTHORING.md) · [Registry](REGISTRY.md) · [Contributing](../CONTRIBUTING.md)
 
 For someone about to change the core. The code is the authority: `core/types.ts` documents every field of the
-contract, and this page points into it. Agents can make compatible changes independently, including in `core/`.
-Only breaking the shared core contract or weakening a required core check needs the
-[proposal and owner approval](../AGENTS.md#changing-the-contract).
+contract, and this page points into it. Contributors can make compatible changes independently, including in `core/`.
+Only breaking the shared core contract or weakening a required core check needs a proposal and maintainer approval.
 
 ## The idea
 

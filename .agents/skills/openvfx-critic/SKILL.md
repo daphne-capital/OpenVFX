@@ -15,7 +15,7 @@ write, so every other command here is one that writes no record.
 ## 1. Make your own pictures
 
 Do not rely on a sheet the author gives you. Render them yourself and open the small `.look.jpg` copy of every
-one, never the PNG (AGENTS.md rule 12: at most 8 pictures per effect):
+one, never the PNG (at most 8 pictures per effect):
 
 ```
 node tools/check.mjs <id> --verify                     # the gate, writing nothing: must PASS; note every warn
@@ -79,7 +79,7 @@ has its own section below. `tools/review.mjs` takes all six and refuses a verdic
 
 ### The sixth score: `customisable`
 
-The owner's standing rule (AGENTS.md): a game can change anything about any effect. The question: can a game
+Every effect must be fully customisable: a game can change anything about any effect. The question: can a game
 recolour it, restyle it, resize it, switch off any part or retime, move and re-blend it, set each parameter, pick
 each variant and stack two, and lay it over the scene with another blend, and does the effect still look right?
 
