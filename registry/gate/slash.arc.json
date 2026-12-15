@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/slash/arc.ts": "0618f9b060a15e78815d0fa0bdb7e459d5b447f28fca114de5a5bde50909dced"
+    "effects/slash/arc.ts": "5a9381de0d27d12ed0a09d62086d2a564a349f368e13f68289df2dae2f0b1af1"
   },
-  "core": "6e3612c",
+  "core": "eccdce89+changes",
   "warned": [],
   "numbers": {
     "particles": 18,

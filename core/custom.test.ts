@@ -233,7 +233,7 @@ describe('restyling a play while it runs', () => {
     near(m[0]?.wide ?? 0, 0.2, 'not even the scale was taken');
     handle.kill();
     handle.style({ scale: 2 });
-    createVfx({ theme: neon, effects: [] }).play('no.such').style({ scale: 2 });
+    createVfx({ theme: neon, effects: [], on: { warn() {} } }).play('no.such').style({ scale: 2 });
   });
 
   test('silencing a play ends the looping sound it started', () => {

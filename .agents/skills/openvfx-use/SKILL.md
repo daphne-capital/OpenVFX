@@ -50,6 +50,12 @@ node vfx.mjs add impact.hit-spark explosion.blast pickup.coin --to . --host <hos
 This copies source files into `./vfx/`, checksummed in `vfx/vfx.lock.json`. Do not edit files under `vfx/`;
 add more effects by running `add` again. The files are TypeScript: bundle with a TypeScript-aware bundler.
 
+**A game with no bundler**, such as one HTML file: add `--js` to the same command. The files are then plain
+JavaScript modules with `.js` paths, loaded by `<script type="module">` from a page served over http. If
+llms.txt has a "No build step" section, it also gives script tags that need nothing installed: use the addresses
+exactly as printed there, with one effect script for each effect the game plays. If the tool says the registry has no plain JavaScript files, or llms.txt has no such
+section, that registry does not publish them: install the TypeScript and bundle it.
+
 ## 3. Set up once, then say what happened
 
 Copy the set-up for your host from llms.txt (about ten lines). Then, at each game event:

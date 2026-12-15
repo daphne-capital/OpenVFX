@@ -5,9 +5,16 @@
 //   node tools/registry.mjs --verify      write nothing; exit 1 and list every generated file that is stale (for CI)
 //   node tools/registry.mjs --out <dir>   write a complete static registry for publishing, with a copy of every
 //                                         source file it names under <dir>/files/, so the fetch tool needs nothing else
+//   node tools/registry.mjs --out <dir> --js   the same registry with its plain JavaScript beside it, for games with no
+//                                         build step: <dir>/js/ (what vfx.mjs add --js installs, tools/lib/plain.mjs),
+//                                         <dir>/dist/v<major>/ (files a page loads with a script tag,
+//                                         tools/lib/prebuilt.mjs) and a "No build step" section in llms.txt. Without
+//                                         --js the folder holds no JavaScript and llms.txt mentions none.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { ROOT, writeEffectIndex } from './lib/effects.mjs';
+import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
+import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
 import { buildRegistry } from './lib/registry.mjs';
 
 /** Files only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
@@ -76,10 +83,13 @@ export async function verify() {
 /**
  * Write a publishable registry into `out`: the generated files without the registry/ prefix, the gate results,
  * the fetch tool as vfx.mjs, and files/<path> for every source file named. Refuses a non-empty folder that is
- * not an earlier OpenVFX registry, so a wrong path cannot wipe something else.
+ * not an earlier OpenVFX registry, so a wrong path cannot wipe something else. With `js`, the registry also carries
+ * its plain JavaScript: the mirror in js/ and the prebuilt files in dist/v<major>/, both made from the files just
+ * written, and llms.txt says how to use them. Without it, a js/ or dist/ folder an earlier run left is removed, so the
+ * folder never holds JavaScript that llms.txt does not mention or that is older than the TypeScript.
  */
-export async function publish(out) {
-  const built = await buildRegistry();
+export async function publish(out, { js = false } = {}) {
+  const built = await buildRegistry({ js });
   const target = resolve(out);
   if (existsSync(target) && readdirSync(target).length > 0) {
     const previous = read(join(target, 'index.json'));
@@ -90,7 +100,7 @@ export async function publish(out) {
       ours = false;
     }
     if (!ours) throw new Error(`${out} is not empty and is not an OpenVFX registry; choose an empty folder`);
-    for (const part of ['files', 'effects', 'gate']) rmSync(join(target, part), { recursive: true, force: true });
+    for (const part of ['files', 'effects', 'gate', ...(js ? [] : [PLAIN_DIR, PREBUILT_DIR])]) rmSync(join(target, part), { recursive: true, force: true });
   }
   let count = 0;
   for (const [path, text] of built.outputs) {
@@ -109,11 +119,20 @@ export async function publish(out) {
     cpSync(gate, join(target, 'gate'), { recursive: true });
     count += readdirSync(gate).length;
   }
+  if (js) {
+    count += writePlain(target).count;
+    count += (await writePrebuilt(join(target, PREBUILT_DIR), { revision: built.index.revision })).files.size;
+  }
   return { ...built, out: target, count };
 }
 
 async function main(argv) {
   const outAt = argv.indexOf('--out');
+  const js = argv.includes('--js');
+  if (js && outAt < 0) {
+    console.error('--js goes with --out <dir>: it adds the plain JavaScript to a published registry. In a checkout, run node tools/plain.mjs and node tools/prebuilt.mjs.');
+    return 2;
+  }
   if (argv.includes('--verify')) {
     const { stale, warnings } = await verify();
     for (const w of warnings) console.warn(`warning: ${w}`);
@@ -130,9 +149,9 @@ async function main(argv) {
       console.error('--out needs a folder');
       return 2;
     }
-    const result = await publish(out);
+    const result = await publish(out, { js });
     for (const w of result.warnings) console.warn(`warning: ${w}`);
-    console.log(`Wrote ${result.count} files to ${result.out} (${result.index.counts.effects} effects, revision ${result.index.revision}).`);
+    console.log(`Wrote ${result.count} files to ${result.out} (${result.index.counts.effects} effects, revision ${result.index.revision}${js ? ', with plain JavaScript' : ''}).`);
     return 0;
   }
   const { changed, index, warnings } = await generate();

@@ -1,22 +1,15 @@
 {
   "id": "weather.rain",
   "author": "opus-author-batch2",
-  "verdict": "reject",
-  "reviewer": "opus-critic-m",
-  "scores": {
-    "reads": 4,
-    "timing": 4,
-    "style": 2,
-    "distinct": 5,
-    "complete": 4,
-    "customisable": 4
-  },
-  "notes": "REJECT on style. The earlier must-fix (opus-critic-e) is FIXED: a one-colour recolour #ff2020 over light leaves no theme blue in neon, toon or pixel (streaks red to orange, far rain and splashes a derived magenta), and parts.splashes.colors #ff2020 over light turns every splash disc and droplet red in all three themes while the drops stay blue. Also fixed: the neon default is cyan, not pink; a list's third colour shows in every theme; splashes start when the first drop lands; the pixel far-rain dots are gone; area reaches 28. MUST FIX: (1) In the flat themes the edge fade is see-through paint. clip() fades the drops by p.alpha inside each() across the top 1.6 units and the outer 1.4 units of each side, and the core turns only alphaOver, the release and the loop rise into shrinking (core/layers.ts 366-393), not alpha written in each(). So in toon those drops are drawn as translucent pale-blue teardrops with half-transparent ink over light and as grey or slate ones over dark, and in pixel as checkerboards. Seen: toon/light and toon/dark large frames at 1.49-1.50 s (top band and both sides), toon/light matrix row 1.14-1.70 s, pixel/dark 2.10 s and 2.30 s at the right edge, pixel/light 1.49 s at the left edge and the top. About two fifths of the area is affected. Fix in clip(): when fx.look.solid > 0, turn the position fade f into a smaller mark the way the core does for alphaOver (p.size *= f ** (solid*0.5) and p.alpha *= f ** (1 - solid)), or shorten p.aspect by f so a drop enters and leaves by shrinking, and keep pixel drops above the 0.6 alpha step so no checker is drawn. Check toon and pixel over light at 1.4-1.6 s and over the release. SMALLER: (2) Where a theme has no blue among primary, secondary and accent, the default rain takes whatever hue is nearest: generated style 3 rains hot pink over light, and neon~toon@0.5 rains lavender with teal far rain. Consider a neutral fallback (for example 'core') when the nearest role is more than about 90 degrees from water. (3) shade() multiplies p.rgb by 0.7 in stepped pixel themes, so a game's white rain is drawn light grey (pixel/dark, colors #ffffff). Darken only when not recoloured, or darken by alpha. (4) With gravity 0 the drops still dart 3 to 5 units down from the top before they hang, because they are born at terminal speed (gravity 0, wind 40). (5) The toon teardrops keep a dark ink point at the tip, which shows as specks at game size. (6) The gate warns flash-stacked: 9 transitions for five plays 0.2 s apart. WHAT WORKS: it reads as rain at once in every theme on dark, mid and light, and at 96 px. The loop has no seam (0.92-1.08 s in neon and pixel). After stop() at 2.0 s the rain falls out and is empty by 2.61 s in every theme, with no ghost. Reduced motion is a calm single depth. All 8 parameters visibly change it at both ends and stay inside extentMax together at max. The 8 takes all read as rain. The 5 variants match their about, and two stacks (storm+acid, drizzle+sleet in toon/light) look designed. Each part switches off and recolours alone. Scale 2, speed 0.5 and 2, hue, saturation 0, multiply over light and add over dark all reach it. Nearest neighbour portal.swirl at 37 percent: distinct.",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
   "source": {
-    "effects/weather/rain.ts": "9ecd0d91f95981416b602d6053d858c98eb2c43cdf72a452a62c377316ff02f7"
+    "effects/weather/rain.ts": "7325007a934a8c5c33ea62e4695d2acdc14bb59847697e986d9984f27ff67de8"
   },
-  "sheet": "f69f8a7c7937c6bc89cef88c4ae1508bacc4f86b2369d39db2b9c597edaa9d56",
-  "at": "2026-12-14T19:33:39.318Z",
+  "sheet": "03039ec626de55e146a81546f2ca63a34b3a9be866504dca3efe3821af229a22",
+  "at": "2026-12-14T22:07:42.800Z",
   "history": [
     {
       "id": "weather.rain",
@@ -55,6 +48,26 @@
       },
       "sheet": "96305fa58f05b54dc91a90c4b6ddc3a0aec12cb717806dcb521109938ce7feb4",
       "at": "2026-12-14T14:35:56.644Z"
+    },
+    {
+      "id": "weather.rain",
+      "author": "opus-author-batch2",
+      "verdict": "reject",
+      "reviewer": "opus-critic-m",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 2,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 4
+      },
+      "notes": "REJECT on style. The earlier must-fix (opus-critic-e) is FIXED: a one-colour recolour #ff2020 over light leaves no theme blue in neon, toon or pixel (streaks red to orange, far rain and splashes a derived magenta), and parts.splashes.colors #ff2020 over light turns every splash disc and droplet red in all three themes while the drops stay blue. Also fixed: the neon default is cyan, not pink; a list's third colour shows in every theme; splashes start when the first drop lands; the pixel far-rain dots are gone; area reaches 28. MUST FIX: (1) In the flat themes the edge fade is see-through paint. clip() fades the drops by p.alpha inside each() across the top 1.6 units and the outer 1.4 units of each side, and the core turns only alphaOver, the release and the loop rise into shrinking (core/layers.ts 366-393), not alpha written in each(). So in toon those drops are drawn as translucent pale-blue teardrops with half-transparent ink over light and as grey or slate ones over dark, and in pixel as checkerboards. Seen: toon/light and toon/dark large frames at 1.49-1.50 s (top band and both sides), toon/light matrix row 1.14-1.70 s, pixel/dark 2.10 s and 2.30 s at the right edge, pixel/light 1.49 s at the left edge and the top. About two fifths of the area is affected. Fix in clip(): when fx.look.solid > 0, turn the position fade f into a smaller mark the way the core does for alphaOver (p.size *= f ** (solid*0.5) and p.alpha *= f ** (1 - solid)), or shorten p.aspect by f so a drop enters and leaves by shrinking, and keep pixel drops above the 0.6 alpha step so no checker is drawn. Check toon and pixel over light at 1.4-1.6 s and over the release. SMALLER: (2) Where a theme has no blue among primary, secondary and accent, the default rain takes whatever hue is nearest: generated style 3 rains hot pink over light, and neon~toon@0.5 rains lavender with teal far rain. Consider a neutral fallback (for example 'core') when the nearest role is more than about 90 degrees from water. (3) shade() multiplies p.rgb by 0.7 in stepped pixel themes, so a game's white rain is drawn light grey (pixel/dark, colors #ffffff). Darken only when not recoloured, or darken by alpha. (4) With gravity 0 the drops still dart 3 to 5 units down from the top before they hang, because they are born at terminal speed (gravity 0, wind 40). (5) The toon teardrops keep a dark ink point at the tip, which shows as specks at game size. (6) The gate warns flash-stacked: 9 transitions for five plays 0.2 s apart. WHAT WORKS: it reads as rain at once in every theme on dark, mid and light, and at 96 px. The loop has no seam (0.92-1.08 s in neon and pixel). After stop() at 2.0 s the rain falls out and is empty by 2.61 s in every theme, with no ghost. Reduced motion is a calm single depth. All 8 parameters visibly change it at both ends and stay inside extentMax together at max. The 8 takes all read as rain. The 5 variants match their about, and two stacks (storm+acid, drizzle+sleet in toon/light) look designed. Each part switches off and recolours alone. Scale 2, speed 0.5 and 2, hue, saturation 0, multiply over light and add over dark all reach it. Nearest neighbour portal.swirl at 37 percent: distinct.",
+      "source": {
+        "effects/weather/rain.ts": "9ecd0d91f95981416b602d6053d858c98eb2c43cdf72a452a62c377316ff02f7"
+      },
+      "sheet": "f69f8a7c7937c6bc89cef88c4ae1508bacc4f86b2369d39db2b9c597edaa9d56",
+      "at": "2026-12-14T19:33:39.318Z"
     }
   ]
 }

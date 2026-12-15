@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Yard: OpenVFX from module imports</title>
+<!--
+  Lantern Yard: a whole game in one file, with no install and no build step.
+  OpenVFX is imported as modules, so the page downloads only what it names: one host, the sound and the camera
+  feel, one theme, the bindings and four effects. index.html is the same game from one script tag.
+
+  Click a lantern to hit it. The third hit bursts it and a coin lands near by: touch the coin to pick it up.
+  R turns the rain off and on. The first click starts the sound.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d14; color: #cfd6e6; font: 16px/1.4 system-ui, sans-serif; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  #yard { display: block; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; cursor: crosshair; touch-action: none; }
+  #hud { position: fixed; left: 0; right: 0; top: 10px; text-align: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="yard" width="960" height="540"></canvas>
+<div id="hud">Coins: <output id="score">0</output> &middot; click a lantern, then touch its coin &middot; R: rain</div>
+<script type="module">
+import { mountGameOverlay } from 'https://openvfx.ai/registry/dist/v0/hosts/overlay.js';
+import { createSynth } from 'https://openvfx.ai/registry/dist/v0/hosts/sound.js';
+import { createFeel } from 'https://openvfx.ai/registry/dist/v0/hosts/feel.js';
+import { neon } from 'https://openvfx.ai/registry/dist/v0/themes/neon.js';
+import { BINDINGS } from 'https://openvfx.ai/registry/dist/v0/events/bindings.js';
+import hitSpark from 'https://openvfx.ai/registry/dist/v0/effects/impact/hit-spark.js';
+import blast from 'https://openvfx.ai/registry/dist/v0/effects/explosion/blast.js';
+import coinPickup from 'https://openvfx.ai/registry/dist/v0/effects/pickup/coin.js';
+import rainfall from 'https://openvfx.ai/registry/dist/v0/effects/weather/rain.js';
+
+const EFFECTS = [hitSpark, blast, coinPickup, rainfall];
+
+// ---- The game. These lines are the same in index.html and modules.html. ----
+const yard = document.getElementById('yard');
+const ctx = yard.getContext('2d');
+const scoreBox = document.getElementById('score');
+const W = yard.width;
+const H = yard.height;
+
+const synth = createSynth();                       // the sounds the effects ask for
+const feel = createFeel();                         // the shake and the hit-stop they ask for
+// The effects are drawn on a canvas laid over the game's own. The yard is 960 by 540 game pixels whatever size the
+// page shows it at, and 40 of them are one effect unit, so the yard is 24 by 13.5 units.
+const fx = mountGameOverlay(yard, {
+  theme: neon, effects: EFFECTS, events: BINDINGS, unit: 40, screen: () => ({ width: W, height: H }),
+  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  on: { ...synth.callbacks, ...feel.callbacks },
+});
+
+const lanterns = [];
+const coins = [];
+let score = 0;
+let rain = null;
+
+function addLantern() {
+  lanterns.push({ x: 120 + Math.random() * (W - 240), y: 120 + Math.random() * (H - 240), vx: (Math.random() - 0.5) * 50, vy: (Math.random() - 0.5) * 36, hits: 3, flash: 0 });
+}
+for (let i = 0; i < 5; i += 1) addLantern();
+
+// An ambient effect runs until it is stopped. Two of the rain's ready-made variants are stacked: fullScreen covers
+// the whole yard and drizzle thins it out.
+function toggleRain() {
+  if (rain) rain.stop();
+  rain = rain ? null : fx.vfx.cue('weather.rain', { x: W / 2, y: H / 2, variant: ['fullScreen', 'drizzle'], opacity: 0.7, hold: Infinity });
+}
+toggleRain();
+
+function pointerIn(e) {
+  const box = yard.getBoundingClientRect();
+  return { x: (e.clientX - box.left) * W / box.width, y: (e.clientY - box.top) * H / box.height };
+}
+
+/** Pick up every coin under the pointer. True when there was one. */
+function pickUp(p) {
+  const near = coins.filter((c) => Math.hypot(c.x - p.x, c.y - p.y) < 24);
+  for (const c of near) {
+    coins.splice(coins.indexOf(c), 1);
+    score += 1;
+    scoreBox.textContent = String(score);
+    fx.vfx.cue('pickup.coin', { x: c.x, y: c.y, text: '+1' });
+  }
+  return near.length > 0;
+}
+
+yard.addEventListener('pointermove', (e) => pickUp(pointerIn(e)));
+yard.addEventListener('pointerdown', (e) => {
+  synth.resume();                                  // a browser starts audio only after a click or a key
+  const p = pointerIn(e);
+  if (pickUp(p)) return;
+  const hit = lanterns.find((l) => Math.hypot(l.x - p.x, l.y - p.y) < 32);
+  if (!hit) {
+    fx.vfx.cue('hit.light', p);                    // a miss still sparks
+    return;
+  }
+  hit.hits -= 1;
+  hit.flash = 0.1;
+  if (hit.hits > 0) {
+    fx.vfx.cue('hit.heavy', { x: hit.x, y: hit.y });
+    return;
+  }
+  // The third hit bursts the lantern, and a coin lands a little way off.
+  fx.vfx.cue('explode.small', { x: hit.x, y: hit.y });
+  lanterns.splice(lanterns.indexOf(hit), 1);
+  const turn = Math.random() * 6.283;
+  coins.push({ x: Math.min(W - 40, Math.max(40, hit.x + Math.cos(turn) * 80)), y: Math.min(H - 40, Math.max(60, hit.y + Math.sin(turn) * 80)), age: 0 });
+  setTimeout(addLantern, 900);
+});
+addEventListener('keydown', (e) => {
+  if (e.key === 'r' || e.key === 'R') toggleRain();
+});
+
+let last = performance.now();
+function frame(now) {
+  const real = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  const f = feel.update(real);
+  const dt = f.frozen ? 0 : real;                  // hit-stop: the game and the effects hold still together
+  for (const l of lanterns) {
+    l.x += l.vx * dt;
+    l.y += l.vy * dt;
+    l.flash -= dt;
+    if ((l.x < 60 && l.vx < 0) || (l.x > W - 60 && l.vx > 0)) l.vx = -l.vx;
+    if ((l.y < 80 && l.vy < 0) || (l.y > H - 60 && l.vy > 0)) l.vy = -l.vy;
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#12151f';
+  ctx.fillRect(0, 0, W, H);
+  ctx.translate(f.x, f.y);                         // the shake moves the world
+  for (const l of lanterns) {
+    ctx.fillStyle = l.flash > 0 ? '#ffffff' : '#ff9d3c';
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, 26, 0, 6.283);
+    ctx.fill();
+    ctx.fillStyle = '#4a3524';
+    ctx.fillRect(l.x - 12, l.y - 35, 24, 8);
+    for (let i = 0; i < l.hits; i += 1) ctx.fillRect(l.x - 11 + i * 9, l.y + 31, 5, 5);
+  }
+  for (const c of coins) {
+    c.age += dt;
+    ctx.fillStyle = '#ffd94a';
+    ctx.beginPath();
+    ctx.arc(c.x, c.y + Math.sin(c.age * 6) * 3, 11, 0, 6.283);
+    ctx.fill();
+  }
+  fx.setCamera({ x: -f.x, y: -f.y });              // and the effects move with it
+  fx.update(dt);
+  fx.render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

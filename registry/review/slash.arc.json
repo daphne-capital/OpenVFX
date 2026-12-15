@@ -1,22 +1,15 @@
 {
   "id": "slash.arc",
   "author": "opus-author-custom3",
-  "verdict": "reject",
-  "reviewer": "opus-critic-n",
-  "scores": {
-    "reads": 4,
-    "timing": 4,
-    "style": 4,
-    "distinct": 5,
-    "complete": 4,
-    "customisable": 3
-  },
-  "notes": "Gate PASS 64/64 (--verify), no warnings. Earlier must-fix points, checked in my own pictures: (A) recolouring the edge alone now works: parts.edge.colors #ff3d00 is orange along the whole edge 0.03-0.21 s in neon, toon 0.05-0.26 s, pixel on light (edgecol-neon, edgecol-toon, edgecol-pixel-light). (B) fixed: curl 0.6 with width 1.2 stays a thin hooked blade in toon light and neon 0.03-0.30 s (curlwide-toon-light, curlwide-neon), and savage+heavy in toon light is a red crescent at 0.05-0.4 s, no lens or half-disc (stack-sh-toon-light). Smaller earlier points: width 1.2 is now visibly thicker than 0.78 (width-0.78, width-1.2); the pale edge reads in pixel on light on its deep line (pixel-light-zoom 0.03-0.25 s); the flat blade is one colour now, no grey band in it. MUST FIX, one point: with the whole effect recoloured AND the edge recoloured (colors ['#2d7bff','#7a00ff'] plus parts.edge.colors '#ff3d00', which is what a game gets with a game-wide palette and a per-play part colour), the edge is orange only at its leading end and goes pale pink to white for most of its length: neon dark 0.082 s half white, 0.135-0.188 s white (both-edge-neon); toon dark pale pink-white along the edge 0.082-0.188 s (both-edge-toon). Cause: hot(part) returns 'core' whenever fx.recoloured() is true, and fx.recoloured('edge') cannot tell the edge's own colours from the play's, so the edge is painted ['primary','core','core'] and the core of a one-colour part recolour is near white. Approved impact.hit-spark keeps a recoloured part in its colour for most of its life in the same test (nb-hitspark-both-sparks). Fix: do not make the edge's colour depend on !fx.recoloured(); whenever fx.recoloured('edge') is true paint the edge ['primary','primary','core'] (or primary alone), so it is the colour asked along most of its length in every case, and keep a list's third colour seen through the edge head, blade tip and glints (colours-all-seen must still pass). Apply the same to the blade's hot head. Smaller, not blocking: in toon the sparks are still inked triangles standing on the blade's back for 0.04-0.12 s when there are many (take 3, take3-toon-light), as hit-spark's toon sparks also do; with a far-apart third colour (#00ff66) the edge's pink-to-green ramp has a short olive-grey stretch near its trailing end in toon and pixel (list3g-toon 0.084-0.152 s); spectral's cloud of glints is a trail of small stars. Everything else held: matrix all rows, 8 params at both ends, all max (inside extent 5), all min, reach/width, sweep/curl pairs, takes 8 in neon, toon light, pixel, 5 variants, stacks heavy+spectral and flick+reaper in pixel light, one colour and three colours on dark and light, white on light, each part off and recoloured alone, mix neon~toon, theme-seed 7 light and 3, element-seed 5, holy toon light, poison pixel light, fire with lift, reduced toon, cell 96 neon and pixel light, speed 0.5, scale 2, mirror with rotation, hue, saturation 0, multiply on light, add in toon, gravity 0 with wind, no ghosts after 0.30 s in toon or pixel light. Neighbours: impact.hit-spark and projectile.bolt clearly different; weather.rain skipped (under edit).",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
   "source": {
-    "effects/slash/arc.ts": "0618f9b060a15e78815d0fa0bdb7e459d5b447f28fca114de5a5bde50909dced"
+    "effects/slash/arc.ts": "5a9381de0d27d12ed0a09d62086d2a564a349f368e13f68289df2dae2f0b1af1"
   },
   "sheet": "739f7a2e3b1e92df683d664a46637b4a823bcfb59acf2d2a895c34b3c4665e47",
-  "at": "2026-12-14T21:44:36.708Z",
+  "at": "2026-12-14T22:06:01.953Z",
   "history": [
     {
       "id": "slash.arc",
@@ -57,6 +50,26 @@
       },
       "sheet": "75fca7d589d819a407a161fb3f70da962dd286608fb9b9517dfdf65584e9a6ff",
       "at": "2026-12-14T20:30:55.771Z"
+    },
+    {
+      "id": "slash.arc",
+      "author": "opus-author-custom3",
+      "verdict": "reject",
+      "reviewer": "opus-critic-n",
+      "scores": {
+        "reads": 4,
+        "timing": 4,
+        "style": 4,
+        "distinct": 5,
+        "complete": 4,
+        "customisable": 3
+      },
+      "notes": "Gate PASS 64/64 (--verify), no warnings. Earlier must-fix points, checked in my own pictures: (A) recolouring the edge alone now works: parts.edge.colors #ff3d00 is orange along the whole edge 0.03-0.21 s in neon, toon 0.05-0.26 s, pixel on light (edgecol-neon, edgecol-toon, edgecol-pixel-light). (B) fixed: curl 0.6 with width 1.2 stays a thin hooked blade in toon light and neon 0.03-0.30 s (curlwide-toon-light, curlwide-neon), and savage+heavy in toon light is a red crescent at 0.05-0.4 s, no lens or half-disc (stack-sh-toon-light). Smaller earlier points: width 1.2 is now visibly thicker than 0.78 (width-0.78, width-1.2); the pale edge reads in pixel on light on its deep line (pixel-light-zoom 0.03-0.25 s); the flat blade is one colour now, no grey band in it. MUST FIX, one point: with the whole effect recoloured AND the edge recoloured (colors ['#2d7bff','#7a00ff'] plus parts.edge.colors '#ff3d00', which is what a game gets with a game-wide palette and a per-play part colour), the edge is orange only at its leading end and goes pale pink to white for most of its length: neon dark 0.082 s half white, 0.135-0.188 s white (both-edge-neon); toon dark pale pink-white along the edge 0.082-0.188 s (both-edge-toon). Cause: hot(part) returns 'core' whenever fx.recoloured() is true, and fx.recoloured('edge') cannot tell the edge's own colours from the play's, so the edge is painted ['primary','core','core'] and the core of a one-colour part recolour is near white. Approved impact.hit-spark keeps a recoloured part in its colour for most of its life in the same test (nb-hitspark-both-sparks). Fix: do not make the edge's colour depend on !fx.recoloured(); whenever fx.recoloured('edge') is true paint the edge ['primary','primary','core'] (or primary alone), so it is the colour asked along most of its length in every case, and keep a list's third colour seen through the edge head, blade tip and glints (colours-all-seen must still pass). Apply the same to the blade's hot head. Smaller, not blocking: in toon the sparks are still inked triangles standing on the blade's back for 0.04-0.12 s when there are many (take 3, take3-toon-light), as hit-spark's toon sparks also do; with a far-apart third colour (#00ff66) the edge's pink-to-green ramp has a short olive-grey stretch near its trailing end in toon and pixel (list3g-toon 0.084-0.152 s); spectral's cloud of glints is a trail of small stars. Everything else held: matrix all rows, 8 params at both ends, all max (inside extent 5), all min, reach/width, sweep/curl pairs, takes 8 in neon, toon light, pixel, 5 variants, stacks heavy+spectral and flick+reaper in pixel light, one colour and three colours on dark and light, white on light, each part off and recoloured alone, mix neon~toon, theme-seed 7 light and 3, element-seed 5, holy toon light, poison pixel light, fire with lift, reduced toon, cell 96 neon and pixel light, speed 0.5, scale 2, mirror with rotation, hue, saturation 0, multiply on light, add in toon, gravity 0 with wind, no ghosts after 0.30 s in toon or pixel light. Neighbours: impact.hit-spark and projectile.bolt clearly different; weather.rain skipped (under edit).",
+      "source": {
+        "effects/slash/arc.ts": "0618f9b060a15e78815d0fa0bdb7e459d5b447f28fca114de5a5bde50909dced"
+      },
+      "sheet": "739f7a2e3b1e92df683d664a46637b4a823bcfb59acf2d2a895c34b3c4665e47",
+      "at": "2026-12-14T21:44:36.708Z"
     }
   ]
 }

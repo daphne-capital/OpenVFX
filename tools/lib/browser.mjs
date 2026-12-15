@@ -22,7 +22,7 @@ export function findBrowser(prefer) {
 
 /**
  * Open a page with a script loaded. `software: true` forces software rendering (what CI machines have).
- * Returns { page, close }.
+ * Returns { page, problems, warnings, close }.
  */
 export async function openPage({ script, html = '', software = false, prefer, width = 1280, height = 800 } = {}) {
   // OPENVFX_SOFTWARE=1 forces software rendering for every tool at once: set it on machines with no GPU.
@@ -34,11 +34,14 @@ export async function openPage({ script, html = '', software = false, prefer, wi
   const browser = await chromium.launch({ executablePath: findBrowser(prefer), headless: true, args });
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   const problems = [];
+  // What the library itself warned about (a misspelled option, an unknown name): not a failure, but never to be lost.
+  const warnings = [];
   page.on('pageerror', (error) => problems.push(String(error)));
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(message.text());
+    else if (message.type() === 'warning' && message.text().startsWith('OpenVFX:') && !warnings.includes(message.text())) warnings.push(message.text());
   });
   await page.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">${html}</body>`);
   if (script) await page.addScriptTag({ content: script });
-  return { page, problems, close: () => browser.close() };
+  return { page, problems, warnings, close: () => browser.close() };
 }

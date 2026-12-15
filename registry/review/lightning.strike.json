@@ -1,17 +1,24 @@
 {
   "id": "lightning.strike",
   "author": "opus-author-batch2",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "verdict": "approve",
+  "reviewer": "opus-critic-p",
+  "scores": {
+    "reads": 5,
+    "timing": 4,
+    "style": 4,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "APPROVE. Earlier must-fix points are fixed (pictures in .preview/review-p): (1) neon short bolts no longer show bars or steps in the halo: height 2.5 seeds 1-3 at 0.10 and 0.30 s (h25z-seed1/2/3.png), height 3 seeds 2 and 3 (h3-seed2.png, h3-seed3.png), height 4 seed 3 (h4-seed3.png); (2) toon: the top end tapers to a point (take 1 amount 1 on light, crop-take1-top.png 0.08 and 0.30 s) and poison in toon has no coloured caps on the top or fork ends (poison-toon-zoom.png 0.16-0.40 s). Smaller earlier points: halo now hugs the channel at default height (default-big.png 0.10, 0.26 s); afterglow 0 vs 20 is plain at 220 px (after-cmp.png 0.35-0.55 s); pixel specks end by 0.58 s. Gate --verify PASS 64/65, flash-stacked warns 10 transitions for five plays 0.2 s apart; one flash per play on dark and light, none in reduced motion, no red, full-screen flash skipped over light. Reads at once in every theme, on light, at 96 px, in poison, holy, shadow, arcane, fire, ice, a mix, styles 3 and 7 and element 5. Customisable 4: one colour and a list of three recolour every part on dark and light, white on light is a grey, saturation 0 and hue 120 in pixel follow, all 8 parts switch off and recolour alone, all 9 parameters change it at both ends and fit extentMax together, 8 takes all read, 4 variants match their about, stacks fire+wild (toon), holy+distant (light), wild+holy (pixel) look designed, multiply over light, add, gravity 0 with wind, lift, scale 2, speed 0.5 and 2 hold. Smaller, not blocking: on short neon bolts faint creases remain in the halo where boltFull switches its two nearest big pieces (h25z-seed3.png 0.10 s left of the halo, an 8/255 step; 0.30 s a wedge on the right; h25z-seed1-bolt-only.png 0.30 s a curved crease), visible only zoomed past about 140 px per unit: measure the glow to all 18 fine pieces or blend to the big-outline distance away from the channel. The halo top fades by height, so under a slanted top piece it looks shifted to one side (h25z-seed1-nofork.png 0.30 s). In pixel the pool ends as a lone hollow 4-pixel diamond at 0.51-0.58 s after the bolt has gone (ghost-pixel-dark.png, ghost-pixel-parts.png). Poison toon fork tips end in a thin lavender sliver (crop-poison-fork2.png 0.28 s).",
   "source": {
     "effects/lightning/strike.ts": "22e26e8d9073e64709ec83f7f4b84a965db49e9942f59f92d5efe5041cac2afe",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/bolt.ts": "7d789c996fb78864fc6e21446121dfed60f5c568a5be79fd1560b9c6b5cef142"
   },
   "sheet": "c0df428bbdb0ed3baaa9255f6a35e79c16ae2855f64d05eed3dab9e190472336",
-  "at": "2026-12-14T20:57:22.396Z",
+  "at": "2026-12-14T22:25:41.537Z",
   "history": [
     {
       "id": "lightning.strike",

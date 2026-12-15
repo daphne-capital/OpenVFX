@@ -7,7 +7,7 @@ import type { CanvasHost } from '../../hosts/canvas.ts';
 import { MARK_FLOATS } from '../../core/glsl.ts';
 import { createSceneTexture, ortho2d } from '../../render/gl2/renderer.ts';
 import { THEMES } from '../../themes/index.ts';
-import type { EffectDef, Handle, Styling } from '../../core/types.ts';
+import type { EffectDef, Handle, PlayOptions, Styling } from '../../core/types.ts';
 import { flashGrid, flashSeries, measureFlashes, measureFrame } from './flash.ts';
 import type { FlashResult } from './flash.ts';
 
@@ -34,7 +34,7 @@ export interface Variant {
    * What a game may change about any effect (Styling in core/types.ts): colours, scale, speed, opacity, parts...
    * Given as JSON by the tools, so `theme` may be a theme's id ('pixel') in place of the theme itself.
    */
-  style?: Omit<Styling, 'theme'> & { theme?: Styling['theme'] | string };
+  style?: Omit<Styling, 'theme'> & { theme?: Styling['theme'] | string; element?: PlayOptions['element'] | string };
   /**
    * How a play that asks for blend 'multiply' or 'screen' (its style, one of its parts or a named variant) is shown.
    * Left out, sheets and measurements draw its background into the WebGL buffer first, so the blend is the exact one an
@@ -46,13 +46,19 @@ export interface Variant {
   overlay?: boolean;
 }
 
-/** A style as the player takes it: a theme named by id becomes that theme (an unknown id is an error, not a silent default). */
-function styleOf(style: Variant['style']): Styling {
+/** A style as the player takes it: a theme or element named by id becomes that one (an unknown id is an error, not a silent default). */
+function styleOf(style: Variant['style']): Styling & Pick<PlayOptions, 'element'> {
   if (!style) return {};
-  if (typeof style.theme !== 'string') return style as Styling;
-  const theme = THEMES.find((t) => t.id === style.theme);
-  if (!theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${THEMES.map((t) => t.id).join(', ')})`);
-  return { ...style, theme };
+  const out = { ...style } as Record<string, unknown>;
+  if (typeof style.theme === 'string') {
+    out.theme = THEMES.find((t) => t.id === style.theme);
+    if (!out.theme) throw new Error(`style.theme: no theme "${style.theme}" (there are: ${THEMES.map((t) => t.id).join(', ')})`);
+  }
+  if (typeof style.element === 'string') {
+    out.element = ELEMENTS.find((e) => e.id === style.element);
+    if (!out.element) throw new Error(`style.element: no element "${style.element}" (there are: ${ELEMENTS.map((e) => e.id).join(', ')})`);
+  }
+  return out as Styling & Pick<PlayOptions, 'element'>;
 }
 
 const pictures = new Map<string, HTMLCanvasElement>();

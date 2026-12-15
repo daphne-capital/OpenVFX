@@ -29,6 +29,8 @@
     "video": "node tools/video.mjs",
     "portable": "node tools/portable.mjs",
     "warm": "node tools/warm-check.mjs",
+    "plain": "node tools/plain.mjs",
+    "prebuilt": "node tools/prebuilt.mjs",
     "site": "node tools/site.mjs",
     "serve": "node tools/serve.mjs",
     "prove": "node tools/prove.mjs",

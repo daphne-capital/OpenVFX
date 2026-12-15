@@ -27,7 +27,8 @@ core; the same file draws in every art style and every host. Read this page befo
    expressed, say so in your report.
 6. **Generated files are never edited or committed:** `effects/index.ts`, `registry/index.json`,
    `registry/runtime.json`, `registry/coverage.json`, `registry/llms.txt`, `registry/effects/`. `npm install`
-   and `node tools/registry.mjs` write them.
+   and `node tools/registry.mjs` write them. The plain JavaScript is generated too: `registry/js/`
+   (`node tools/plain.mjs`) and everything under `dist/`. TypeScript is the only source.
 7. **Original work only.** Do not copy code, shaders, art or descriptions from other effect libraries, shader
    sites or games. No brand, game or character names.
 8. **Nothing private, nothing local.** No credentials, no machine paths or user names, nothing from a private
@@ -126,6 +127,8 @@ node tools/bake.mjs <id>                  # sprite sheet and timing for engines 
 node tools/video.mjs <timeline.json> --out clip.webm   # a timeline of effects as a video file (docs/VIDEO.md)
 node tools/portable.mjs [<id> | --branches]            # do the shapes convert to WGSL, for a WebGPU renderer (docs/PORTABILITY.md)
 node tools/warm-check.mjs [--accept]                   # the shader warm-up: the first-play stall, before and after (docs/WARM-UP.md)
+node tools/plain.mjs [--verify]                        # the plain JavaScript mirror that `vfx.mjs add --js` installs (docs/PLAIN-JS.md)
+node tools/prebuilt.mjs [--verify]                     # the files a page loads with a script tag, and their sizes (docs/PLAIN-JS.md)
 node tools/site.mjs                       # the gallery and the published registry, into dist/site
 npm test                                  # unit tests and the tests that prove the gate rejects bad effects
 npx tsc --noEmit -p tsconfig.json         # types
