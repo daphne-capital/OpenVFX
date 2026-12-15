@@ -27,7 +27,8 @@
 // The matrix has 12 frames and picks its own cell size (at least 24 pixels a unit) unless --cell is given.
 // A looping or sustained effect is stopped where the standard run stops it; the first line printed says when.
 // Without --out the sheet goes to .preview/<id>.<each option that differs from the default>.png, so two different
-// sheets never overwrite each other. The last line printed is the path of the PNG.
+// sheets never overwrite each other. The last two lines printed are the path of the PNG and of its small copy
+// (<same name>.look.jpg, at most 1568 pixels on its longest side): open the copy, not the PNG.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ROOT, fileOfEffect } from './lib/effects.mjs';
@@ -273,6 +274,31 @@ function gridSheet([variants, time, cell, title, labels, columns]) {
  * Render variants to a PNG. With `times`, every row shows exactly those moments (ascending seconds). With `grid`
  * ({ time, columns, title }), each variant is one cell at that moment, side by side.
  */
+/** The small copy of every sheet: longest side in pixels, and JPEG quality. A viewer scales pictures over about
+ * 1568 pixels down before looking at them, so the copy loses nothing an agent would see. */
+export const LOOK = { edge: 1568, quality: 0.82 };
+
+/** Where the small copy of the sheet at `out` goes: next to it, `.look.jpg` in place of `.png`. */
+export const lookOf = (out) => out.replace(/\.png$/i, '') + '.look.jpg';
+
+/** Runs in the page. The sheet at `url`, scaled so its longest side is at most `edge`, as a JPEG over black. */
+async function lookCopy([url, edge, quality]) {
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  const k = Math.min(1, edge / Math.max(img.width, img.height));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.width * k));
+  c.height = Math.max(1, Math.round(img.height * k));
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', quality);
+}
+
 export async function renderSheet(variants, { frames = 12, cell = 192, software = false, out, times, grid }) {
   // Loaded here, not at the top: many tools import parseArgs from this file and never draw.
   const { bundle } = await import('./lib/bundle.mjs');
@@ -291,6 +317,10 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
     for (const w of warnings) console.error(`warning  ${w}`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));
+    // The copy an agent opens: a viewer scales anything larger down anyway, and every picture an agent has opened
+    // is sent again with each later step it takes, so a full-size PNG costs many times its size in upload.
+    const jpg = await page.evaluate(lookCopy, [url, LOOK.edge, LOOK.quality]);
+    writeFileSync(lookOf(out), Buffer.from(jpg.split(',')[1], 'base64'));
     return out;
   } finally {
     await close();
@@ -497,6 +527,7 @@ if (import.meta.filename === process.argv[1]) {
     const file = await renderSheet(list, { cell, software: args.software === true, out, grid: { time: at, columns: Math.min(takes, 6), title } });
     if (Object.keys(params).length > 0) console.log(`Given by name, ${Object.keys(params).join(', ')} stay${Object.keys(params).length > 1 ? '' : 's'} the same in every take.`);
     console.log(file);
+    console.log(lookOf(file));
     process.exit(0);
   }
 
@@ -518,4 +549,5 @@ if (import.meta.filename === process.argv[1]) {
   const file = await renderSheet(variants, { frames, cell, software: args.software === true, out, times });
   if (times) console.log(`Frame times (s): ${times.map((t) => t.toFixed(3)).join(' ')}`);
   console.log(file);
+  console.log(lookOf(file));
 }

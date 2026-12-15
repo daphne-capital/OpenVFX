@@ -14,7 +14,8 @@ write, so every other command here is one that writes no record.
 
 ## 1. Make your own pictures
 
-Do not rely on a sheet the author gives you. Render them yourself and open every one:
+Do not rely on a sheet the author gives you. Render them yourself and open the small `.look.jpg` copy of every
+one, never the PNG (AGENTS.md rule 12: at most 8 pictures per effect):
 
 ```
 node tools/check.mjs <id> --verify                     # the gate, writing nothing: must PASS; note every warn
@@ -28,7 +29,7 @@ node tools/render.mjs <id> --intensity 2 --seed 5
 written. Never run the gate without `--verify`: that writes the gate record, which is the author's.
 
 Each `render` prints the effect's timing on its first line (for a looping or sustained effect, when the sheet
-calls `stop()` and where it ends) and the PNG's path on its last line. A single row is 8 frames of 320 px. Each
+calls `stop()` and where it ends) then the PNG's path, and on its last line the path of its `.look.jpg` copy: open the copy. A single row is 8 frames of 320 px. Each
 set of options gets its own file name, so no sheet overwrites another.
 
 Then look at what the matrix shows badly or not at all:

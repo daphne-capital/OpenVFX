@@ -1,7 +1,10 @@
 # OpenVFX: rules for agents
 
 OpenVFX is a library of ready-made game visual effects. One effect is one small TypeScript file over a shared
-core; the same file draws in every art style and every host. Read this page before changing anything.
+core; the same file draws in every art style and every host. Read this page before changing anything, then
+[HANDOFF.md](HANDOFF.md): what exists today, what is verified and what is open. This page is the one rulebook for
+every agent here; `CLAUDE.md` only loads it. The project owner's latest instructions govern: where they differ from
+this page, follow the owner.
 
 ## What are you here to do?
 
@@ -18,7 +21,8 @@ core; the same file draws in every art style and every host. Read this page befo
 
 1. **One effect, one file, one branch.** Take an item with `node tools/queue.mjs claim <id>` and work in your own
    worktree on the branch `effect/<id>`. Never touch another effect or an item someone else holds.
-2. **Look at what you made.** Render the contact sheet and open it, at least three rounds, before the gate.
+2. **Look at what you made.** Render the contact sheet and open its small `.look.jpg` copy, at least three rounds,
+   before the gate (rule 12).
 3. **The gate decides, not you.** `node tools/check.mjs <id>` must pass. Do not weaken a check, edit a record by
    hand, or tune an effect to slip under a number. A check you believe is wrong is reported, not worked around.
 4. **You never approve your own work.** A different, fresh agent or a person judges it with the critic skill.
@@ -37,11 +41,17 @@ core; the same file draws in every art style and every host. Read this page befo
    mouse.
 10. **Say what happened.** Report the commands you ran and what they printed. A failed or skipped step is
     reported as failed or skipped.
-11. **Commit work when it lands.** The owner's standing rule (CLAUDE.md). When your effect passes the gate and
-    you have requested its review, commit it on its `effect/<id>` branch straight away, and commit again after
-    each later change that passes: finished work is never left only in a working tree. Commit only your own paths
-    (your effect file, your new shape file, its gate and review records, its queue item), never another agent's
-    files and never a generated file (rule 6). Do not push until the owner says so.
+11. **Commit work when it lands.** The owner's standing rule, set on 14 December 2026 ("yes commit when land",
+    then "put that a rule"). When your effect passes the gate and you have requested its review, commit it on its
+    `effect/<id>` branch straight away, and commit again after each later change that passes: finished work is
+    never left only in a working tree, because other agents can only build on what is committed. Commit only your
+    own paths (your effect file, your new shape file, its gate and review records, its queue item), never another
+    agent's files and never a generated file (rule 6). In a working tree shared with other windows, their
+    unfinished files stay out of your commit, and a checkpoint others must branch from says plainly what in it is
+    still unfinished. Do not push until the owner says so.
+12. **Work light, so many agents can run at once.** Open the small `.look.jpg` copy of a sheet, never the PNG; open
+    at most 8 pictures per effect; build one effect per agent session; keep what you print short. See
+    [Standing rule: work light](#standing-rule-work-light-so-many-agents-can-run-at-once).
 
 ## Standing rule: every effect is fully customisable
 
@@ -112,13 +122,52 @@ One more check is a note, not a failure: `shape-portable` (every shape the effec
 so a WebGPU renderer can draw it). It fails nothing until the owner decides; [docs/PORTABILITY.md](docs/PORTABILITY.md)
 names the line that makes it fail.
 
+## Standing rule: work light, so many agents can run at once
+
+Set by the owner on 16 December 2026, when 50 agents building effects at once used more upload than the network
+could carry. The owner's words: "make it more efficient", and "i want more parallism not cutting down agents". So
+the answer is lighter agents, never fewer of them.
+
+Why it matters: everything an agent has opened stays in its conversation and is sent again with every later step
+it takes. One full-size sheet opened early is uploaded again on each of the next hundred steps, so what an agent
+costs grows with what it has opened times how long it runs. Pictures are most of it.
+
+1. **Open the copy, not the PNG.** Every sheet `tools/render.mjs`, `tools/look.mjs` and `tools/review.mjs` write
+   gets a small copy beside it, `<same name>.look.jpg`, at most 1568 pixels on its longest side (a viewer scales
+   anything larger down before looking, so the copy loses nothing you would see). `render` prints its path on the
+   last line. Open that file. The PNG stays for tools and for people.
+2. **At most 8 pictures per effect,** counting every sheet you open, including the critic's. Round one is the
+   matrix. Later rounds look at what the last round showed was wrong: one theme over one time window (`--theme`,
+   `--bg`, `--from`, `--to`), a few frames, small cells. Open a picture once; you can still see it afterwards.
+3. **One effect per agent session.** When your effect is committed and recorded, report and stop; a fresh agent
+   takes the next one. An agent that goes on to a second effect carries every picture of the first into it.
+4. **Print little.** Read the part of a file you need (`head`, `tail`, `grep`, a line range), not the whole file
+   again. Do not print long logs: the gate already prints only its summary, failures and warnings, and its full
+   report is in `.preview/check/<id>.json` when you need one check's detail. Do not re-read a document that is
+   already in your conversation.
+5. **More agents are welcome.** Running many agents side by side is how the owner wants the catalogue built. The
+   limit is the work each one does, so keep each one light rather than running fewer.
+
+## Repositories and the live site
+
+Set by the owner on 14 December 2026.
+
+- **One live site only** at `https://openvfx.ai/`. Use the private website build for deployments. Keep GitHub
+  Pages disabled and do not create a `gh-pages` branch or a `github.io` mirror.
+- **Legacy redirect:** `https://openvfx.antgames.ai/` permanently redirects (`301`, keeping path and query) to
+  `https://openvfx.ai/`.
+- **Code repository:** `https://github.com/open-era/OpenVFX`, its homepage set to `https://openvfx.ai`.
+- **Website source** goes only to the separate private website repository; this public repository holds the
+  open-source library. A website release does not need a public push. Private server deploy instructions and
+  scripts stay in `.local/site-handoff/`, which is never committed.
+
 ## Commands
 
 ```
 npm install                               # dependencies, then generates effects/index.ts and the registry
 node tools/queue.mjs next                 # what to make next
 node tools/new.mjs <id>                   # start an effect file that already renders
-node tools/render.mjs <id> --matrix       # contact sheet: every named style over time (prints a PNG path)
+node tools/render.mjs <id> --matrix       # contact sheet: every named style over time (prints the PNG, then its .look.jpg copy to open)
 node tools/render.mjs <id> --theme-seed 7 # in a generated style; also --mix neon~toon@0.5, --element-seed 7, --text
 node tools/permute.mjs                    # contact sheets of mixed and generated styles, elements and looks
 node tools/check.mjs <id>                 # the gate, one effect; --all for every effect
@@ -164,4 +213,4 @@ Only the following changes require a proposal and explicit owner approval.
 
 For either change, open a `Contract: <what>` issue describing the need, the smallest change, its impact and a
 test. Wait for the owner's approval before making that change. Continue independent work in the meantime.
-Effect authors still follow rules 1 to 5. Rules 6 to 11 still apply to everyone, including the separate permission to push.
+Effect authors still follow rules 1 to 5. Rules 6 to 12 still apply to everyone, including the separate permission to push.

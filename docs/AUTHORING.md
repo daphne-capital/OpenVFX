@@ -22,8 +22,9 @@ node tools/render.mjs <id> --matrix     # every theme, three elements, light bac
 node tools/check.mjs <id>               # the gate: pass or fail, with the reason for each failure
 ```
 
-`render` prints the effect's timing on its first line and the path of a PNG contact sheet on its last: one row
-per look, time running left to right. **Open the PNG and look at it.** Find the worst thing, fix it, render again.
+`render` prints the effect's timing on its first line, then the path of a PNG contact sheet, and on its last line
+the path of a small `.look.jpg` copy of it: one row per look, time running left to right. **Open the copy and look
+at it** (never the PNG: every picture an agent opens is uploaded again with each later step, AGENTS.md rule 12). Find the worst thing, fix it, render again.
 Do at least three rounds before you run the gate. The gate measures what can be measured; it cannot tell you the
 effect is ugly.
 

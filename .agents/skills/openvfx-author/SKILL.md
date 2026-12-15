@@ -25,16 +25,17 @@ Work only in that worktree. If the claim fails, pick another item; never work on
 
 ```
 node tools/new.mjs <id>                   # writes effects/<category>/<name>.ts with the queue item's header
-node tools/render.mjs <id> --matrix       # prints the path of a PNG contact sheet
+node tools/render.mjs <id> --matrix       # prints the PNG contact sheet, then its small .look.jpg copy
 ```
 
-Open the PNG. Read two finished effects close to yours before changing the body.
+Open the `.look.jpg` copy, never the PNG, and at most 8 pictures for the whole effect (AGENTS.md rule 12). Read two finished effects close to yours before changing the body.
 
 ## 3. The loop: render, look, fix the worst thing
 
 Do this at least three times, and keep going while anything still looks wrong:
 
-1. `node tools/render.mjs <id> --matrix` and **open the sheet**.
+1. `node tools/render.mjs <id> --matrix` and **open its `.look.jpg` copy**. After the first round, render only what
+   the last round showed was wrong (one theme, one time window, a few frames) rather than the whole matrix again.
 2. Name the single worst thing in it. Typical ones: it is one layer and looks cheap; it pops at the end; it is
    invisible on the light rows; the toon or pixel row is a blob; the particles are too small to read; it looks
    like the effect listed in the brief's `differsFrom`; the reduced-motion row is empty or still busy; it leaves a
