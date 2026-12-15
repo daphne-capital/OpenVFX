@@ -47,20 +47,32 @@ latest instructions govern where they differ from this page.
     - at most 8 pictures per effect: the matrix first, then only what was wrong (`--theme`, `--bg`, `--from`, `--to`);
     - one effect per agent session: when it is committed and recorded, report and stop;
     - print little: read line ranges, not whole files; the gate's full report is `.preview/check/<id>.json`.
-13. **Keep your files in your folder** (owner, 16 Dec 2026). See [Where files go](#where-files-go).
+13. **Keep your files in your folder** (owner, 16 Dec 2026). Never create temporary folders, scratch exports, trial
+    runs, or per-effect worktrees directly in the parent folder beside `OpenVFX` or at the repository root. Everything
+    outside the repository goes in the single dedicated working folder `../OpenVFX-work/` (or `OPENVFX_WORK`); see
+    [Where files go](#where-files-go).
+14. **Reuse agent slots and clean up after merge** (owner, 16 Dec 2026). Never make a separate git worktree per
+    effect: reuse one slot per concurrent agent under `../OpenVFX-work/slots/slot-<n>`. After branches are merged into
+    `main`, delete the merged local branches, prune obsolete worktrees, and delete temporary scratch folders once
+    verified as junk.
 
 ## Where files go
 
 | What | Where |
 | --- | --- |
 | Your deliverables | Only the paths your task in the table above allows |
-| Your scratch: notes, test scripts, temporary JSON, downloads, logs | `.work/<your id>/` (the effect id, or a short task name), never anywhere else |
+| Per-task scratch inside a worktree: notes, test scripts, temporary JSON, downloads, logs | `.work/<your id>/` (the effect id, or a short task name), never anywhere else in the repo |
 | Tool output: sheets, gate reports, videos | `.preview/` (the tools choose the path) |
-| Coordination for a swarm of agents (claims, briefs, ledgers) | Its own folder outside the repository, never in it |
+| Reusable agent git worktrees (one slot per concurrent agent) | `../OpenVFX-work/slots/slot-<n>` (or `$OPENVFX_WORK/slots/`) |
+| Outside-repo temp files: static exports, staging, merge scripts, dry runs | `../OpenVFX-work/scratch/` (delete when finished) |
+| A/B benchmarks, game trials, verification runs | `../OpenVFX-work/trials/` |
+| Coordination for a swarm of agents (claims, briefs, ledgers, queues) | `../OpenVFX-work/swarm/` (never inside the repository) |
+| Preserved research or study archives | `../OpenVFX-work/archive/` |
 
 `.work/` and `.preview/` are ignored by git and local to each worktree. Never create files at the repository
-root or beside source files for your own use. Delete `.work/<your id>/` when your work is committed, unless your
-report points to something in it.
+root, beside source files, or directly in the parent folder beside `OpenVFX` (no `OpenVFX-*` or `VFX-*` clutter
+outside `../OpenVFX-work/`). Delete `.work/<your id>/` and temporary folders under `../OpenVFX-work/scratch/` once
+your work is committed and merged, unless your report points to something in them.
 
 ## Every effect is fully customisable
 
@@ -123,4 +135,4 @@ without a GPU).
 Maintainers change `core/`, renderers, hosts, themes, elements, events, shared shapes, tools, tests, docs and
 packaging without asking, as long as the change is compatible. Two kinds need a `Contract: <what>` issue (need,
 smallest change, impact, test) and the owner's approval first: breaking the core API or behaviour that effects,
-games or hosts rely on, and weakening or bypassing a required check. Rules 6 to 13 apply to everyone.
+games or hosts rely on, and weakening or bypassing a required check. Rules 6 to 14 apply to everyone.
