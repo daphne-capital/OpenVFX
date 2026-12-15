@@ -44,7 +44,7 @@ function hostFor(unit: number, cell: number, theme: Theme): { host: CanvasHost; 
   const canvas = document.createElement('canvas');
   canvas.width = cell;
   canvas.height = cell;
-  const host = mountCanvas(canvas, { theme, effects: EFFECTS, seed: 7, unit: key / 1000, density: 1, pixelRatio: 1, flashSafe: false });
+  const host = mountCanvas(canvas, { theme, effects: EFFECTS, seed: 7, unit: key / 1000, density: 1, pixelRatio: 1, flashSafe: false, warm: false });
   host.resize(cell, cell, 1);
   const made = { host, canvas };
   hosts.set(key, made);

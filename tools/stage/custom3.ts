@@ -699,7 +699,7 @@ function hostBackground(): CustomCheck[] {
       c.width = W;
       c.height = H;
       const host = mountCanvas(c, {
-        theme: theme('neon'), effects: EFFECTS, seed: 7, unit: H / 2 / (def.extent * 1.1), pixelRatio: 1, flashSafe: false,
+        theme: theme('neon'), effects: [def], seed: 7, unit: H / 2 / (def.extent * 1.1), pixelRatio: 1, flashSafe: false,
         ...(background === undefined ? {} : { background }),
       });
       host.resize(W, H, 1);
@@ -742,7 +742,7 @@ function hostBackground(): CustomCheck[] {
   }
   let refused = '';
   try {
-    mountCanvas(document.createElement('canvas'), { theme: theme('neon'), effects: EFFECTS, background: 'no colour' });
+    mountCanvas(document.createElement('canvas'), { theme: theme('neon'), effects: EFFECTS, background: 'no colour', warm: false });
   } catch (error) {
     refused = error instanceof Error ? error.message : String(error);
   }

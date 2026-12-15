@@ -60,6 +60,8 @@ function hostFor(s: Pick<RefSpec, 'theme' | 'unit' | 'groundSquash' | 'reduced' 
   if (!host) {
     host = mountCanvas(canvas, {
       theme, effects: EFFECTS, unit: s.unit, groundSquash: s.groundSquash, reducedMotion: s.reduced, seed: 7, flashSafe: true,
+      // This page compares pictures: no warm-up of the whole library's programs in each context.
+      warm: false,
     });
     hosts.set(key, host);
   }

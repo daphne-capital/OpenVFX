@@ -59,7 +59,9 @@ button.addEventListener('click', () => { buttonClicks += 1; });
 const PAGE_POINT = { x: 380, y: 2300 };
 el('div', `position:absolute;left:${PAGE_POINT.x - 5}px;top:${PAGE_POINT.y - 5}px;width:10px;height:10px;background:${MARKER};pointer-events:none;`);
 
-const options = { theme, effects: EFFECTS, seed: 7, flashSafe: true };
+// warm: false: this page compares pictures. With the whole library installed, a warm-up would build hundreds of
+// programs in each of its contexts that no picture here uses.
+const options = { theme, effects: EFFECTS, seed: 7, flashSafe: true, warm: false };
 const hosts: Record<string, OverlayHost> = {};
 let handle: Handle | null = null;
 const frames = (n = 2): Promise<void> => new Promise((resolve) => {

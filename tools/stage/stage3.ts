@@ -150,7 +150,8 @@ function compare(id: string, themes: string[], o: CompareOptions = {}): { stats:
 
   themes.forEach((themeId, ti) => {
     const th = theme(themeId);
-    const common = { theme: th, element: null, effects: EFFECTS, seed: 7, unit, density: 1, reducedMotion: false, flashSafe: true, backdrop: bgName === 'light' ? 'light' as const : 'dark' as const };
+    // One effect is drawn here, so only its programs are built: not the whole library's in every context.
+    const common = { theme: th, element: null, effects: [def], seed: 7, unit, density: 1, reducedMotion: false, flashSafe: true, backdrop: bgName === 'light' ? 'light' as const : 'dark' as const };
     // gl2: the canvas host, y down, origin top left.
     const gl2 = mountCanvas(glCanvas, { ...common, pixelRatio: ratio });
     gl2.resize(w, h, ratio);
@@ -311,7 +312,7 @@ function scene3d(w = 960, h = 600, themeId = 'neon'): Record<string, unknown> {
   scene.add(ground, front, back);
   const solids: THREE.Mesh<THREE.BufferGeometry, THREE.Material>[] = [ground, front, back];
 
-  const host = mountThree(THREE, { scene, camera, theme: theme(themeId), effects: [...EFFECTS, groundTest], seed: 7, lights: true });
+  const host = mountThree(THREE, { scene, camera, theme: theme(themeId), effects: [...EFFECTS, groundTest], seed: 7, lights: true, warm: false });
   const placed: Placed[] = [
     { id: 'impact.hit-spark', label: 'hit-spark, behind the red box', at: [-1.5, 1.3, 0.9], age: 0.09 },
     { id: 'slash.arc', label: 'slash.arc, in front of the blue box, direction up-right', at: [1.8, 1.5, -0.9], age: 0.12, direction: [0.7, 0.7, 0] },
@@ -581,7 +582,7 @@ function depth3d(w = 640, h = 400): Record<string, unknown> {
       all.putImageData(bare, 0, 0);
       for (const c of cases) {
         const def = typeof c.effect === 'string' ? effect(c.effect) : c.effect;
-        const host = mountThree(THREE, { scene, camera, theme: theme('neon'), effects: [...EFFECTS, groundTest], seed: 7, depthBias: bias });
+        const host = mountThree(THREE, { scene, camera, theme: theme('neon'), effects: [...EFFECTS, groundTest], seed: 7, depthBias: bias, warm: false });
         host.vfx.play(def, { x: c.at[0], y: c.at[1], z: c.at[2], seed: 3, offset: c.age });
         host.seek(0);
         const full = read();
