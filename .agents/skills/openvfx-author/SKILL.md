@@ -20,6 +20,8 @@ git worktree add ../openvfx-<id> effect/<id>
 ```
 
 Work only in that worktree. If the claim fails, pick another item; never work on an item someone else holds.
+Put every scratch file (notes, test scripts, temporary JSON) in `.work/<id>/` inside it, nowhere else (AGENTS.md
+rule 13).
 
 ## 2. Start from a file that already renders
 
