@@ -96,7 +96,7 @@ function isValue(node) {
 
 /**
  * Whether a node is a value inside the `variants` of a `defineEffect({...})` call. A named variant is a ready-made
- * restyle (CLAUDE.md, point 4): its `colors` are written as colours, just as a game writes them when it plays the
+ * restyle (docs/AUTHORING.md): its `colors` are written as colours, just as a game writes them when it plays the
  * effect, so the roles-only rule does not apply there. Anywhere else in the file a colour value is still a finding.
  */
 function inVariants(node) {

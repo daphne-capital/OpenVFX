@@ -77,7 +77,7 @@ const BITES = [
   // changes nothing either, so param-works co-fires.
   ['screen.fx-warp-late', ['param-works', 'warp-with-scene'], []],
 
-  // The customisation rule (CLAUDE.md): named parts, enough parameters that each work, and Styling that is kept.
+  // The customisation requirement (docs/AUTHORING.md): named parts, enough parameters that each work, and Styling that is kept.
   // fx-clean is the control that passes all four. The unnamed ring also survives "every part off", so style-kept
   // co-fires, and it cannot be left out when the flares are drawn alone, so parts-placed co-fires, and so does
   // recolour-everywhere: the ring stays in its own colours while the flares alone are recoloured.

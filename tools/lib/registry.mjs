@@ -725,7 +725,7 @@ function optionText(doc) {
 }
 
 /**
- * The options every effect takes, in the groups of the owner's rule (CLAUDE.md, point 1). `follow`, `onEnd` and
+ * The options every effect takes, grouped for docs and llms.txt (docs/AUTHORING.md). `follow`, `onEnd` and
  * `shared` are play options, not Styling members. A Styling member missing here is listed under "More", so no option
  * is ever left out; tools/registry.test.mjs checks that "More" stays empty.
  */

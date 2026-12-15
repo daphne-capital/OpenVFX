@@ -1,4 +1,4 @@
-// The owner's standing rule as gate checks (CLAUDE.md, "every effect is fully customisable"): every drawn layer is a
+// Gate checks for full customisability (docs/AUTHORING.md, "Every effect is fully customisable"): every drawn layer is a
 // named part, an effect declares enough parameters, and the options every effect takes (Styling in core/types.ts:
 // colours, parts, opacity, scale, speed) are not defeated by the effect file. Measured on frame data in Node; the
 // recolour of the drawn picture itself is measured in the browser (tools/stage/stage.ts recolour, check recolour-seen).

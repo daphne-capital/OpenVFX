@@ -125,7 +125,7 @@ describe('the shared shaders of core/glsl.ts', { skip }, () => {
 });
 
 describe('the shapes of the library', { skip }, () => {
-  // The three shape files every author builds on, frozen with the contract (AGENTS.md): a WebGPU renderer needs them first.
+  // The three shared shape files every author builds on (docs/ARCHITECTURE.md): a WebGPU renderer needs them first.
   for (const file of ['shapes/basic.ts', 'shapes/screen.ts', 'shapes/warp.ts']) {
     test(`every shape in ${file} converts to valid WGSL`, async () => {
       const r = await checkShapeFile(file);

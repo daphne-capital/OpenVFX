@@ -16,10 +16,10 @@ need a new shader shape. You change nothing else. The contract, the layer kinds 
 node tools/queue.mjs next                 # the first open items
 node tools/queue.mjs show <id>            # the brief
 node tools/queue.mjs claim <id>           # creates the branch effect/<id>; fails if someone has it
-git worktree add ../OpenVFX-work/slots/slot-<n> effect/<id>
+git worktree add <worktree-dir> effect/<id>
 ```
 
-Work only in that reusable slot worktree (never make a separate worktree per effect). If the claim fails, pick another item; never work on an item someone else holds.
+Work only in your isolated worktree. If the claim fails, pick another item; never work on an item someone else holds.
 Put every scratch file (notes, test scripts, temporary JSON) in `.work/<id>/` inside it, nowhere else.
 
 ## 2. Start from a file that already renders
@@ -176,7 +176,7 @@ around it.
 node tools/review.mjs request <id> --author <your agent name>
 ```
 
-Commit straight away, on your `effect/<id>` branch (the owner's standing rule: commit work when it lands). Add
+Commit straight away, on your `effect/<id>` branch once the gate passes and review is requested. Add
 only your own paths by name, never `git add -A`:
 
 ```

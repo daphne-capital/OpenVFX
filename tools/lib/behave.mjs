@@ -716,7 +716,7 @@ export function behave(def) {
     add('needs-declared', (summary.warps > 0) === needsScene && usesText === (def.needs ?? []).includes('text'), `needs: [${(def.needs ?? []).join(', ')}] against what it uses: ${[summary.warps > 0 ? 'scene-image' : '', usesText ? 'text' : ''].filter(Boolean).join(', ') || 'none'}`, 'warn');
   }
 
-  // 8b. Fully customisable (CLAUDE.md): named parts, enough parameters, the play's style, tone, forces, theme and
+  // 8b. Fully customisable (docs/AUTHORING.md): named parts, enough parameters, the play's style, tone, forces, theme and
   //     reduced motion kept, and at least three named variants that each work.
   {
     const where = declared(def, looks(def), add, numbers);

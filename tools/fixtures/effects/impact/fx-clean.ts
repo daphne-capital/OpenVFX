@@ -2,7 +2,7 @@
 // throwaway mirror of the repository (tools/lib/test-kit.mjs), where '../../core' and '../../shapes' resolve.
 // This one is the clean control: a small, finished effect that must pass every check. The broken fixtures and the
 // scan mutations are this file with one mistake each, so a rejection can only come from that mistake. It is fully
-// customisable, as the owner's rule asks of every effect (CLAUDE.md): named parts, six parameters that each work and three named variants.
+// customisable, as required of every effect (docs/AUTHORING.md): named parts, six parameters that each work and three named variants.
 import { bump, defineEffect, ease, ramp } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 

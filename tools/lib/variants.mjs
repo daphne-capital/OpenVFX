@@ -1,10 +1,10 @@
-// The owner's rule on named variants (CLAUDE.md, "every effect is fully customisable", point 4): every effect ships at
+// Gate checks for named variants (docs/AUTHORING.md, "Every effect is fully customisable"): every effect ships at
 // least three ready-made restyles under `variants`, each built only from the play options, its own parameters and its
 // named parts, each a look of its own that still behaves. Run inside behave() (tools/lib/behave.mjs), with its
 // staging helpers, so a variant is played exactly as the other behaviour checks play the plain effect.
 import { describeEffect } from '../../core/index.ts';
 
-/** How many variants an effect declares at least (CLAUDE.md, point 4). */
+/** Minimum number of named variants an effect declares (docs/AUTHORING.md). */
 export const VARIANTS = 3;
 
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
