@@ -13,8 +13,7 @@ and themes. Those counts are not the limit of what a game can get: on top of the
 take by number (`vary`), stacks its ready-made variants, takes options for each named part, and joins any other
 effect in a combo, so the looks are not a product of the counts. The automatic checks were made stricter that day
 to enforce the owner's rule that every effect is fully customisable, and the effects are being brought up to them:
-`node tools/review.mjs status` prints which pass now. Independent review is not finished, and none has the owner's
-approval yet. Details and the commands that print the current numbers are in [HANDOFF.md](HANDOFF.md).
+`node tools/review.mjs status` prints which pass now. Independent review is in progress.
 
 ## Use an effect in a game
 
@@ -214,8 +213,6 @@ zlib. See [LICENSE](LICENSE).
 
 ## More
 
-- [AGENTS.md](AGENTS.md): the rules for agents. Read it before changing anything.
-- [HANDOFF.md](HANDOFF.md): the state today, what is verified, what is open.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how a change gets in.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the core, renderers, hosts, gate and registry work.
 - [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): how to set up each host, and sound.

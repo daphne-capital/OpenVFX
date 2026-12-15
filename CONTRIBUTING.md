@@ -1,7 +1,6 @@
 # Contributing to OpenVFX
 
-Read [AGENTS.md](AGENTS.md) first. It holds the rules every contributor follows, person or agent. This page says
-how a change gets in.
+This page explains how contributions are authored, checked, reviewed, and merged.
 
 ## Three kinds of contribution
 
@@ -9,7 +8,7 @@ how a change gets in.
 | --- | --- | --- |
 | A new effect | Through the work queue and the author skill: claim one item, write one file, pass the gate, request a review. | `.agents/skills/openvfx-author/SKILL.md`, then [docs/AUTHORING.md](docs/AUTHORING.md) |
 | A review | Judge an effect someone else wrote with the critic skill, and record the verdict with `tools/review.mjs`. | `.agents/skills/openvfx-critic/SKILL.md` |
-| Library maintenance | Proceed independently. Only breaking the shared core contract or weakening a required core check needs a proposal and owner approval. | [AGENTS.md](AGENTS.md#changing-the-contract), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Library maintenance | Proceed independently. Only breaking the shared core contract or weakening a required core check needs a proposal and maintainer approval. | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 
 Compatible changes can proceed in any library directory, including `core/`. Effect authors still work within
 the scope of their claimed item. Maintain the website separately in its private repository.
@@ -34,10 +33,10 @@ node tools/review.mjs request <id> --author <name>
 Look at the contact sheet and fix the worst thing at least three times before you run the gate. A pass writes
 `registry/gate/<id>.json`. Editing the effect afterwards voids that record.
 
-**Commit when it lands** (the owner's standing rule in CLAUDE.md). As soon as the gate passes and the review is
+**Commit when it lands.** As soon as the gate passes and the review is
 requested, commit on the `effect/<id>` branch: your effect file, your new shape file if any, the gate and review
-records and the queue item. Nothing else: no other agent's files, no generated file. Commit again after each later
-change that passes the gate. Do not push until the owner says so.
+records and the queue item. Nothing else: no other contributor's files, no generated file. Commit again after each later
+change that passes the gate.
 
 ### A review
 
@@ -50,7 +49,7 @@ refuses an approval by the author, an approval with any score under 3, and a ver
 the review was requested. A new verdict or request keeps the old verdicts in the record's `history`;
 `node tools/review.mjs log <id>` prints them, oldest first.
 
-How customisable the effect is (the owner's standing rule in AGENTS.md) is the sixth score, `customisable`: an
+How customisable the effect is ([docs/AUTHORING.md](docs/AUTHORING.md#every-effect-is-fully-customisable)) is the sixth score, `customisable`: an
 effect that scores under 3 on it is rejected, however good it looks (the critic skill explains how to judge it).
 
 **An author never approves their own effect.** A different person, or a fresh agent that did not write it, does.
@@ -99,10 +98,11 @@ reported as skipped or failed.
 ## Generated files
 
 Generated files are never edited by hand and never committed. `npm install` and `node tools/registry.mjs` write
-them, and `.gitignore` lists them. AGENTS.md rule 6 names each one. If a generated file is wrong, fix the source it
-is generated from.
+them, and `.gitignore` lists each one (`effects/index.ts`, `registry/index.json`, `registry/runtime.json`,
+`registry/coverage.json`, `registry/llms.txt`, `registry/effects/`, `registry/js/`, `dist/`). If a generated file is
+wrong, fix the source it is generated from.
 
 ## Everything else
 
-Original work only, nothing private, and tools that never open a window: AGENTS.md rules 7 to 9 say exactly what
-that means.
+Original work only (no code, shaders, art or text copied from other libraries, shader sites or games), nothing private
+or local (no credentials, machine paths or user names), and tools run headless without opening windows.
