@@ -357,7 +357,10 @@ describe('search and info', () => {
 
   test('synonyms and plurals: "boom" and "sparks"', async () => {
     assert.equal((await search(['boom']))[0], 'explosion.blast');
-    assert.equal((await search(['sparks']))[0], 'impact.hit-spark');
+    // Several effects are named for their sparks, so the first hits are all of them, the hit spark among them.
+    const sparks = await search(['sparks']);
+    assert.match(sparks[0], /spark/);
+    assert.ok(sparks.slice(0, 5).includes('impact.hit-spark'), `"sparks" gives ${sparks.slice(0, 5).join(', ')}`);
     assert.equal((await search(['金币']))[0], 'pickup.coin');
   });
 
@@ -437,14 +440,15 @@ describe('customising effects', () => {
       const aboutWords = e.variants.map((v) => v.about.split(/[^A-Za-z]+/).sort((a, b) => b.length - a.length)[0]).filter(Boolean);
       for (const name of [...e.parts, ...Object.keys(e.params), ...e.variants.map((v) => v.name), ...aboutWords]) {
         tried += 1;
-        assert.ok(searchIndex(all, name, 50).some((hit) => hit.id === e.id), `searching "${name}" finds ${e.id}`);
+        // Every match is asked for: a common word such as "light" is in more effects than any fixed limit.
+        assert.ok(searchIndex(all, name, all.effects.length).some((hit) => hit.id === e.id), `searching "${name}" finds ${e.id}`);
       }
     }
     assert.ok(tried > 0);
     // Through the command line too, with a camelCase parameter name typed in lower case.
     const camel = all.effects.flatMap((e) => Object.keys(e.params).filter((n) => /[A-Z]/.test(n)).map((n) => ({ id: e.id, n })))[0];
     if (camel) {
-      const r = await run(['search', camel.n.toLowerCase(), '--json', '--limit', '50', '--from', base]);
+      const r = await run(['search', camel.n.toLowerCase(), '--json', '--limit', String(all.effects.length), '--from', base]);
       assert.equal(r.code, 0, r.stderr);
       assert.ok(JSON.parse(r.stdout).some((hit) => hit.id === camel.id), `search ${camel.n.toLowerCase()} finds ${camel.id}`);
     }
@@ -496,9 +500,9 @@ describe('customising effects', () => {
   /**
    * Everything a play shows and sends: the drawn frames, sounds and camera feel, over `seconds` and then, for an
    * effect that runs until stopped, over its release after stop(), so parts that only draw the ending count too.
-   * `midway(handle, fx)`, when given, is called two steps in, after a '--' line in the log.
+   * `midway(handle, fx)`, when given, is called `midwayStep` steps in (two unless said), after a '--' line in the log.
    */
-  function trace(options, act, seconds = 0.56, release = 0, midway = null) {
+  function trace(options, act, seconds = 0.56, release = 0, midway = null, midwayStep = 2) {
     const log = [];
     const warnings = [];
     const fx = mods.createVfx({
@@ -514,7 +518,7 @@ describe('customising effects', () => {
     for (let i = -1; i < 12; i += 1) {
       if (i === 8 && release > 0) handle.stop();
       // `midway(handle)` restyles it while it plays: everything logged before the mark is from before the change.
-      if (i === 2) {
+      if (i === midwayStep) {
         log.push('--');
         midway?.(handle, fx);
       }
@@ -612,15 +616,28 @@ describe('customising effects', () => {
     const r = record(id);
     const opts = new Function('x', 'y', `return (${p[3]});`)(0, 0);
     const changes = new Function('x', 'y', `return (${s[1]});`)(0, 0);
-    const play = (c) => trace({}, (fx) => fx.play(id, opts), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0, c ? (h) => h.style(c) : null);
-    const plain = play(null);
-    const all = play(changes);
+    const play = (c, step = 2) => trace({}, (fx) => fx.play(id, opts), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0, c ? (h) => h.style(c) : null, step);
+    // An effect that is over two steps in (a burst of sparks a fifth of a second long: every later frame is the same
+    // empty one) is restyled one frame in instead, while it is drawn.
+    const late = play(null).log.split('\n--\n')[1].split('\n');
+    const whole = new Set(late).size === 1 ? 0 : 2;
+    const plain = play(null, whole);
+    const all = play(changes, whole);
     assert.deepEqual(all.warnings, [], `${styleLine}: no warnings`);
     assert.equal(all.log.split('\n--\n')[0], plain.log.split('\n--\n')[0], `${styleLine}: nothing changes before the restyle`);
     assert.notEqual(all.log, plain.log, `${styleLine} changes the effect while it plays`);
     for (const [key, value] of Object.entries(changes)) {
       const each = key === 'parts' || key === 'params' ? Object.entries(value).map(([n, v]) => ({ [key]: { [n]: v } })) : [{ [key]: value }];
-      for (const one of each) assert.notEqual(play(one).log, plain.log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
+      for (const one of each) {
+        // A part that is over by then (a flash two frames long, a burst of sparks at the start of a long effect) is
+        // restyled as soon as the play has its handle instead, before its first frame: the restyle must change it then.
+        if (key === 'parts' && play(one, whole).log === plain.log) {
+          const early = play(one, -1);
+          assert.deepEqual(early.warnings, [], `${id}: no warnings`);
+          assert.notEqual(early.log, play(null, -1).log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
+        } else if (whole === 0) assert.notEqual(play(one, 0).log, plain.log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
+        else assert.notEqual(play(one).log, plain.log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
+      }
     }
   }
 
