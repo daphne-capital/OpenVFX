@@ -387,7 +387,10 @@ function tokenScore(token, e, fields) {
   return best;
 }
 
-/** Rank effects for a query: most query words matched first, then the strongest matches. */
+/**
+ * Rank effects for a query: most query words matched first, then the strongest matches. Among equals the effect whose
+ * id says the least else comes first, so "coin" gives pickup.coin before death.coin-burst however many effects there are.
+ */
 export function search(index, query, limit = 10) {
   const q = String(query).toLowerCase().trim();
   const tokens = [...words(q), ...(q.match(CJK_RUN) ?? [])];
@@ -404,9 +407,9 @@ export function search(index, query, limit = 10) {
     }
     if (q === e.id) score += 100;
     if (q === e.title.toLowerCase() || (e.find?.en ?? []).includes(q) || (e.find?.zh ?? []).includes(q)) score += 20;
-    if (matched > 0) ranked.push({ e, matched, score });
+    if (matched > 0) ranked.push({ e, matched, score, idWords: words(e.id.replace(/[.-]/g, ' ')).length });
   }
-  ranked.sort((a, b) => b.matched - a.matched || b.score - a.score || (a.e.id < b.e.id ? -1 : 1));
+  ranked.sort((a, b) => b.matched - a.matched || b.score - a.score || a.idWords - b.idWords || (a.e.id < b.e.id ? -1 : 1));
   return ranked.slice(0, limit).map((r) => r.e);
 }
 
@@ -676,7 +679,9 @@ export function customiseExample(record) {
     const [name, p] = param;
     const to = p.max - p.default >= p.default - p.min ? p.max : p.min;
     const v = p.default + (to - p.default) / 2;
-    opts.push(`params: { ${key(name)}: ${[p.default, p.min, p.max].every(Number.isInteger) ? Math.round(v) : Number(v.toPrecision(2))} }`);
+    // A whole-number parameter stays whole; where half way rounds back to its default (a range of 1 to 2), the far end is given.
+    const whole = Math.round(v) === p.default ? to : Math.round(v);
+    opts.push(`params: { ${key(name)}: ${[p.default, p.min, p.max].every(Number.isInteger) ? whole : Number(v.toPrecision(2))} }`);
   }
   return `fx.play(${quote(record.id)}, { ${opts.join(', ')} });`;
 }
@@ -691,7 +696,9 @@ export function variantExample(record) {
 
 /**
  * Two of the effect's variants that change different things, so a stack of them shows both: the pair whose styles
- * share the fewest options (each parameter and part counted on its own), the earlier pair on a tie. Null for fewer than two.
+ * share the fewest options (each parameter and part counted on its own), the earlier pair on a tie. Of the two, the
+ * one that sets more options the other leaves alone goes first, since the second is laid over it: the stack then
+ * differs from its second variant alone. Null for fewer than two.
  */
 export function variantPair(record) {
   const list = (Array.isArray(record.variants) ? record.variants : []).filter((v) => v && typeof v.name === 'string');
@@ -701,8 +708,13 @@ export function variantPair(record) {
   for (let i = 0; i < list.length; i += 1) {
     const a = keysOf(list[i].style);
     for (let j = i + 1; j < list.length; j += 1) {
-      const shared = keysOf(list[j].style).filter((k) => a.includes(k)).length;
-      if (!best || shared < best.shared) best = { shared, pair: [list[i].name, list[j].name] };
+      const b = keysOf(list[j].style);
+      const shared = b.filter((k) => a.includes(k)).length;
+      // The second is laid over the first, so the first shows only in what the second leaves alone: the one that sets
+      // more of its own goes first. A pair in which each sets only what the other does comes last.
+      const turned = b.length - shared > a.length - shared;
+      const covered = shared === a.length && shared === b.length ? 1 : 0;
+      if (!best || covered < best.covered || (covered === best.covered && shared < best.shared)) best = { covered, shared, pair: turned ? [list[j].name, list[i].name] : [list[i].name, list[j].name] };
     }
   }
   return best?.pair ?? null;
@@ -716,13 +728,20 @@ export function stackedExample(record) {
   return `fx.play(${quote(record.id)}, { x, y${text}, variant: [${pair.map(quote).join(', ')}] });`;
 }
 
+/** Words a JavaScript variable cannot be named. */
+const RESERVED = new Set(('await break case catch class const continue debugger default delete do else enum export extends false finally for function if '
+  + 'implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void '
+  + 'while with yield arguments eval fx x y').split(' '));
+
 /**
  * A play kept by its handle and restyled while it runs: fainter, and its last drawn part (the one that lingers, more
- * often than not) recoloured and larger. The handle is named after the effect (`impact.hit-spark` is `hitSpark`).
+ * often than not) recoloured and larger. The handle is named after the effect (`impact.hit-spark` is `hitSpark`); a
+ * name JavaScript keeps for itself gets `Fx` after it (`shield.break` is `breakFx`), one that starts with a digit `fx` before it.
  */
 export function restyleExample(record) {
   const text = Array.isArray(record.needs) && record.needs.includes('text');
-  const name = String(record.id).split('.').pop().replace(/-(\w)/g, (_, c) => c.toUpperCase()).replace(/[^\w$]/g, '') || 'played';
+  const bare = String(record.id).split('.').pop().replace(/-(\w)/g, (_, c) => c.toUpperCase()).replace(/[^\w$]/g, '') || 'played';
+  const name = RESERVED.has(bare) ? `${bare}Fx` : /^\d/.test(bare) ? `fx${bare}` : bare;
   const part = drawnParts(record, text).pop();
   const parts = part ? `, parts: { ${key(part.name)}: { colors: '#7cff6b', size: 1.5 } }` : '';
   return `const ${name} = fx.play(${quote(record.id)}, { x, y${text ? ", text: '+25'" : ''} }); ${name}.style({ opacity: 0.6${parts} });`;
