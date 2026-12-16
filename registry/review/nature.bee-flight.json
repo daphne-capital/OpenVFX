@@ -1,0 +1,15 @@
+{
+  "id": "nature.bee-flight",
+  "author": "build2-21",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/bee-flight.ts": "44bc8c7df3e52e07f6bd0eebe54f72c05500d9c96ebae45e87741d74c5480b53",
+    "shapes/bee-flight.ts": "82f3a6ca627ef8074389c90254ceb7defdccc64c08ea1b9c0bedc4eb36f73567"
+  },
+  "sheet": "d2d8776772f6fae2cd057a099e32298ded45dedfd71a37617c5df5d790578ab2",
+  "at": "2026-12-16T22:46:02.073Z",
+  "history": []
+}

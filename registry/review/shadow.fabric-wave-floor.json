@@ -1,0 +1,15 @@
+{
+  "id": "shadow.fabric-wave-floor",
+  "author": "build2-32",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/fabric-wave-floor.ts": "5e1b5e7fcc58f96b9dd810c10830c24ee7a05542dd3fa81cc528c6118f87aebd",
+    "shapes/shadow-fabric-wave-floor.ts": "49b81e5a8f73a8ab5aecc5c2ca993a732962af6b10770e43520d98c83dbb5596"
+  },
+  "sheet": "c6911dd300dfd5d651358fcc04a1f7b3e32e268528f2659f8c0ed5583b0911b9",
+  "at": "2026-12-16T22:59:43.373Z",
+  "history": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.circling-deck-birds",
+  "author": "build2-31",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/circling-deck-birds.ts": "ee0f22f01734be8469ac6721ef833aefd222929c97c7c61fc1a5cd943dddf15f",
+    "shapes/ambient-circling-deck-birds.ts": "a6ce1adda68a3c3940a76e347a579871ecb671071a2820deabb2ad20560f64b5"
+  },
+  "sheet": "0f8d37893e9181b9f2ad2be1084397f4050e611ce781316633708b622ca59ffb",
+  "at": "2026-12-16T22:58:40.806Z",
+  "history": []
+}
