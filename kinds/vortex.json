@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "id": "vortex",
+  "title": "Vortex swirl",
+  "about": "Vortex swirl: particles or fluid spiralling round a centre (drain, whirl, gyre, eddies).",
+  "draws": "particles or fluid spiralling round a centre (drain, whirl, gyre, eddies).",
+  "words": [
+    "vortex",
+    "swirl",
+    "drain",
+    "dust devil",
+    "gyre",
+    "eddy pair",
+    "sinking"
+  ],
+  "params": {
+    "radius": "radius",
+    "spin": "spin",
+    "inwardPull": "inward pull",
+    "count": "count",
+    "columnHeight": "column height",
+    "tilt": "tilt",
+    "pairs": "pairs",
+    "turbulence": "turbulence"
+  },
+  "modes": [
+    "drain",
+    "dust-devil",
+    "gyre",
+    "eddy-pair",
+    "sinking"
+  ],
+  "lead": "cosmic.black-hole",
+  "not": [
+    "orbit: a ring that spins without drawing matter inward"
+  ]
+}

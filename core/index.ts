@@ -8,7 +8,7 @@ export { createVfx, resolveLook, view2d } from './player.ts';
 export type { Vfx, VfxPlayer } from './player.ts';
 export { compose, sequence } from './compose.ts';
 export type { Plays } from './compose.ts';
-export { defineEffect, defineShape, CATEGORIES } from './define.ts';
+export { defineEffect, defineShape, effectsById, CATEGORIES } from './define.ts';
 export * as glsl from './glsl.ts';
 export { isPicture, mergeStyles, parseColor, rampAt, rampOf, recolour, styledLook, styledTheme } from './style.ts';
 export type { PartMods, Style } from './style.ts';

@@ -75,6 +75,8 @@ export interface LayerUse {
   flash?: boolean;
   warp?: boolean;
   fallback?: boolean;
+  /** A shape's or post's parameters as the effect gave them (ShapeSpec.p), for checks that read a shape's settings. */
+  p?: ShapeSpec['p'];
 }
 export interface Timed { at: number; when: 'start' | 'stop'; kind: 'feel' | 'sound' | 'signal'; feel?: FeelSpec; sound?: SoundSpec; name?: string }
 /** A flash layer's clock: it flashes at `at` (after the stop when `stop`), and again every `dur` when `loop`. */
@@ -825,7 +827,7 @@ export class Builder implements Fx {
   shape(def: ShapeDef, spec: ShapeSpec): void {
     // A warp on fx.shape would be drawn by some hosts and silently skipped by the rest, with nothing in its place.
     if (def.warp) throw new Error(`shape "${def.name}" is a warp: draw it with fx.post(shape, { anchored: true, fallback }), not fx.shape`);
-    this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name });
+    this.uses.push({ kind: 'shape', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground', shape: def.name, ...(spec.p ? { p: spec.p } : {}) });
     const part = this.part(spec.name, spec.color, spec.color2, spec.color3);
     // A picture stands in for a part once, where its first shape is: the part's other shapes are left out.
     const again = part !== null && typeof part.look.mark === 'object' && spec.name !== undefined && this.pictured.has(spec.name);
@@ -846,7 +848,7 @@ export class Builder implements Fx {
     }
     this.uses.push({
       kind: 'post', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', shape: def.name, flash: spec.flash === true,
-      warp: def.warp === true, fallback: spec.fallback !== undefined,
+      warp: def.warp === true, fallback: spec.fallback !== undefined, ...(spec.p ? { p: spec.p } : {}),
     });
     this.layers.push(part ? dressed(postLayer(def, spec, this.def, part.look, this.layers.length, part.mods), part.look) : OFF);
   }

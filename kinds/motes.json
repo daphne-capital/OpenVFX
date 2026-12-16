@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "id": "motes",
+  "title": "Drifting mote field",
+  "about": "Drifting mote field: ambient particles (dust, spores, ash, petals, snow, embers) drifting, falling, settling or blinking out, optionally converging into a shape.",
+  "draws": "ambient particles (dust, spores, ash, petals, snow, embers) drifting, falling, settling or blinking out, optionally converging into a shape.",
+  "words": [
+    "motes",
+    "gather",
+    "drifting",
+    "mote",
+    "field",
+    "dust in light",
+    "falling ash",
+    "petals",
+    "embers",
+    "converge to shape"
+  ],
+  "params": {
+    "count": "count",
+    "size": "size",
+    "fallSpeed": "fall speed",
+    "drift": "drift",
+    "turbulence": "turbulence",
+    "glow": "glow",
+    "blinkOut": "blink out",
+    "settle": "settle",
+    "spriteShape": "sprite shape",
+    "beamMask": "beam mask",
+    "convergeTarget": "converge target"
+  },
+  "modes": [
+    "dust-in-light",
+    "falling-ash",
+    "petals",
+    "embers",
+    "converge-to-shape"
+  ],
+  "lead": "ambient.ash-fall",
+  "not": [
+    "spray: particles flung out in a burst",
+    "glints: twinkles that stay in place",
+    "flock: agents moving together as one group"
+  ]
+}

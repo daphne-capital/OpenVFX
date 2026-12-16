@@ -1,7 +1,7 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
 import { compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
-import { MAX_FADE } from './define.ts';
+import { effectsById, MAX_FADE } from './define.ts';
 import { paintSlots } from './describe.ts';
 import { FlashLimiter } from './flash.ts';
 import type { FlashStart } from './flash.ts';
@@ -465,6 +465,8 @@ class System {
   time = 0;
   readonly frameData = new Frame();
   readonly effects = new Map<string, EffectDef>();
+  /** Effects by their former ids (EffectDef.aliases) that no given effect has as its own id. */
+  readonly aliases = new Map<string, EffectDef>();
   /** For each game event, the first given effect that lists it: what cue() plays when no binding applies. */
   private readonly answers = new Map<string, EffectDef>();
   readonly insts: Inst[] = [];
@@ -490,6 +492,7 @@ class System {
       this.effects.set(def.id, def);
       for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
     }
+    for (const [name, def] of effectsById(options.effects)) if (name !== def.id) this.aliases.set(name, def);
     this.view = view2d(options.yDown === true, options.groundSquash ?? 1);
     this.unit = options.unit ?? 1;
     this.density = clamp01(finite(options.density, 1));
@@ -535,6 +538,20 @@ class System {
     else console.warn(message);
   }
 
+  /** The effect a name plays: the effect with that id, else the one that had it as its id before (EffectDef.aliases). */
+  named(name: string): EffectDef | undefined {
+    return this.effects.get(name) ?? this.aliases.get(name);
+  }
+
+  /** The game's style for an effect (VfxOptions.styles), by its id or, when none is given for that, a former id. */
+  styleOf(def: EffectDef): Styling | undefined {
+    const styles = this.options.styles;
+    if (!styles) return undefined;
+    if (Object.hasOwn(styles, def.id)) return styles[def.id];
+    const old = (def.aliases ?? []).find((a) => Object.hasOwn(styles, a) && this.aliases.get(a) === def);
+    return old === undefined ? undefined : styles[old];
+  }
+
   /** A combo of that name (VfxOptions.combos), unless an effect has the name. */
   comboOf(name: string): Combo | undefined {
     const combos = this.options.combos;
@@ -548,7 +565,7 @@ class System {
       const name = effect as string;
       return this.groups.play(this, name, combo, styles && Object.hasOwn(styles, name) ? styles[name] : undefined, o, extra, (m) => this.warn(m)) ?? NO_HANDLE;
     }
-    const def = typeof effect === 'string' ? this.effects.get(effect) : effect;
+    const def = typeof effect === 'string' ? this.named(effect) : effect;
     if (!def) {
       this.warn(`OpenVFX: effect "${String(effect)}" is not in the effects given to createVfx. Add it with the fetch tool: vfx.mjs add ${String(effect)}`);
       return NO_HANDLE;
@@ -559,7 +576,7 @@ class System {
       // binding's, over the game's style for this effect, over its style for every effect.
       const styles = this.options.styles;
       const star = styles?.['*'];
-      const own = styles && Object.hasOwn(styles, def.id) ? styles[def.id] : undefined;
+      const own = this.styleOf(def);
       const shared = sharedChain(o.shared);
       const warn = (message: string): void => this.warn(message);
       const st = resolveStyle(def, [star, own, extra, ...shared, o], warn);
@@ -589,7 +606,7 @@ class System {
 
   cue(event: string, o: PlayOptions = {}): Handle {
     const binding = this.options.theme.events?.[event] ?? this.options.events?.[event];
-    if (binding && (this.effects.has(binding.effect) || this.comboOf(binding.effect))) return this.play(binding.effect, o, binding);
+    if (binding && (this.named(binding.effect) || this.comboOf(binding.effect))) return this.play(binding.effect, o, binding);
     // No binding, or it names an effect this game did not install: any installed effect that says it answers
     // the event will do. A game that copies in only a few effects still gets every event they cover.
     const answer = this.answers.get(event);
@@ -873,7 +890,7 @@ export function createVfx(options: VfxOptions): VfxPlayer {
     sequence: (steps, shared) => sys.groups.keep(sequence(plays, steps, shared)),
     compose: (steps, shared) => sys.groups.keep(compose(plays, steps, shared)),
     setOptions: (o) => sys.setOptions(o),
-    has: (effect) => sys.effects.has(effect) || sys.comboOf(effect) !== undefined,
+    has: (effect) => sys.named(effect) !== undefined || sys.comboOf(effect) !== undefined,
     get time() { return sys.time; },
     get active() { return sys.insts.length; },
     get look() { return sys.look; },

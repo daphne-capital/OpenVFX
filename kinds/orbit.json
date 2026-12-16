@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "orbit",
+  "title": "Spinning or orbiting ring",
+  "about": "Spinning or orbiting ring: objects turning about a hub (ring of sprites, pinwheel, gear train, orrery).",
+  "draws": "objects turning about a hub (ring of sprites, pinwheel, gear train, orrery).",
+  "words": [
+    "orbit",
+    "spinning",
+    "orbiting",
+    "ring",
+    "sprite ring",
+    "pinwheel",
+    "gear train",
+    "orrery"
+  ],
+  "params": {
+    "count": "count",
+    "radius": "radius",
+    "speed": "speed",
+    "slowToStop": "slow-to-stop",
+    "tilt": "tilt",
+    "glintPerTurn": "glint-per-turn",
+    "arms": "arms"
+  },
+  "modes": [
+    "sprite-ring",
+    "pinwheel",
+    "gear-train",
+    "orrery"
+  ],
+  "lead": "arcane.rune-orbit",
+  "not": [
+    "rings: rings that expand from a point"
+  ]
+}

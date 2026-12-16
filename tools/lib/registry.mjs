@@ -6,7 +6,9 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
+import { readKinds } from './kinds.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
+import { qualityOf, readTags } from './records.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
 
@@ -337,6 +339,55 @@ export function partsOf(layers, reducedLayers = []) {
   return { parts, unnamedLayers };
 }
 
+/**
+ * An effect's keyword fields for its registry record, whichever way they arrived. The effect file is the source of
+ * truth for each field it declares (`kind`, `objects`, `aliases`); until it declares them, `kind` and `objects` come
+ * from its tags record (registry/tags/<id>.json), the bridge. A tagged kind that is not in kinds/ is left out, and so
+ * is a tagged object that is not one of `parts` (the effect changed since it was tagged).
+ *   def    the effect definition    parts  its part names    tags  its tags record or null    kinds  the kind ids
+ * Returns { kind, kind2, kindFrom: 'effect' | 'tags' | null, objects, objectsFrom, aliases, bare }.
+ */
+export function keywordFields(def, parts, tags, kinds) {
+  const known = kinds instanceof Set ? kinds : new Set(kinds);
+  const names = new Set(parts);
+  const tagKind = typeof tags?.kind === 'string' && known.has(tags.kind) ? tags.kind : null;
+  const tagKind2 = typeof tags?.kind2 === 'string' && known.has(tags.kind2) ? tags.kind2 : null;
+  const own = typeof def.kind === 'string';
+  const kind = own ? def.kind : tagKind;
+  const ownObjects = Array.isArray(def.objects);
+  const tagObjects = Array.isArray(tags?.objects) ? tags.objects.filter((n) => typeof n === 'string' && names.has(n)) : null;
+  return {
+    kind,
+    kind2: tagKind2 !== kind ? tagKind2 : null,
+    kindFrom: own ? 'effect' : tagKind ? 'tags' : null,
+    objects: ownObjects ? [...def.objects] : (tagObjects ?? []),
+    objectsFrom: ownObjects ? 'effect' : tagObjects ? 'tags' : null,
+    aliases: Array.isArray(def.aliases) ? [...def.aliases] : [],
+    bare: tags?.bare === 'y' || tags?.bare === 'c' || tags?.bare === 'n' ? tags.bare : null,
+  };
+}
+
+/**
+ * Former ids to the effect that has each now (EffectDef.aliases), sorted. A former id that is a live id, or that
+ * two effects claim, is left out and reported in `problems`.
+ */
+export function aliasTable(defs) {
+  const live = new Set(defs.map((d) => d.id));
+  const claims = new Map();
+  for (const def of defs) {
+    for (const alias of Array.isArray(def.aliases) ? def.aliases : []) claims.set(alias, [...(claims.get(alias) ?? []), def.id]);
+  }
+  const table = {};
+  const problems = [];
+  for (const alias of [...claims.keys()].sort()) {
+    const ids = claims.get(alias);
+    if (live.has(alias)) problems.push(`${ids.join(', ')} ${ids.length === 1 ? 'names' : 'name'} the former id "${alias}", which is a live effect id: ignored`);
+    else if (ids.length > 1) problems.push(`${ids.join(' and ')} both name the former id "${alias}": ignored`);
+    else table[alias] = ids[0];
+  }
+  return { table, problems };
+}
+
 /** Everything the registry is made from, read once. */
 export async function collect() {
   const { describeEffect } = await load('core/describe.ts');
@@ -348,6 +399,8 @@ export async function collect() {
   const { BINDINGS } = await load('events/bindings.ts');
   const theme = THEMES[0];
   const { sets, owner } = runtimeSets();
+  const kinds = readKinds();
+  const kindIds = new Set(kinds.keys());
   const effects = [];
   for (const file of effectFiles()) {
     const def = (await load(file)).default;
@@ -377,15 +430,20 @@ export async function collect() {
       inputs: [...new Set([...code.matchAll(/\b(?:fx|io)\.input\(\s*'([^']+)'/g)].map((m) => m[1]))].sort(),
       bindings,
       verified: verifiedOf(def.id),
+      ...keywordFields(def, parts.map((p) => p.name), readTags(def.id), kindIds),
+      quality: 0,
       snippet: '',
       requires: w.requires, packages: w.packages,
       files, hash: contentHash(files),
     };
+    // The chance a strict review approves it (tools/lib/records.mjs quality); 0 when it does not pass the gate as it is.
+    record.quality = record.verified ? qualityOf(def.id).q : 0;
     record.snippet = snippetOf(def, record);
     effects.push({ file, def, record });
   }
   const elementNames = new Map(Object.entries(elementsMod).filter(([, v]) => ELEMENTS.includes(v)).map(([k, v]) => [v, k]));
-  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames };
+  const aliases = aliasTable(effects.map((e) => e.def));
+  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases };
 }
 
 // ---------------------------------------------------------------- the generated files
@@ -397,6 +455,7 @@ function compact(record) {
     extent: record.extent, center: record.center, elemental: record.elemental, needs: record.needs, params: record.params,
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
+    kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality,
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };
 }
@@ -411,7 +470,25 @@ function coverageOf(data) {
     themes: data.THEMES.length,
     elements: data.ELEMENTS.length,
     hosts: Object.keys(data.sets).filter((n) => n.startsWith('host:')).length,
+    kinds: kindsCoverage(data),
   };
+}
+
+/** Per kind: how many effects have it (declared or tagged), how many declare it in their file, and its lead. */
+export function kindsCoverage(data) {
+  const per = {};
+  for (const id of data.kinds.keys()) per[id] = { effects: 0, declared: 0, lead: data.kinds.get(id).lead ?? null };
+  let untagged = 0;
+  for (const { record } of data.effects) {
+    const k = record.kind ? per[record.kind] : undefined;
+    if (!k) {
+      untagged += 1;
+      continue;
+    }
+    k.effects += 1;
+    if (record.kindFrom === 'effect') k.declared += 1;
+  }
+  return { covered: Object.values(per).filter((k) => k.effects > 0).length, of: data.kinds.size, untagged, kinds: per };
 }
 
 /** Problems worth printing that do not stop the build: bindings to missing effects or unknown events. */
@@ -423,6 +500,7 @@ export function warningsOf(data) {
     if (!names.has(event)) out.push(`events/bindings.ts binds "${event}", which is not in events/vocabulary.ts`);
     if (!ids.has(b.effect)) out.push(`events/bindings.ts binds "${event}" to "${b.effect}", which is not an effect`);
   }
+  for (const problem of data.aliases?.problems ?? []) out.push(problem);
   return out;
 }
 
@@ -461,6 +539,8 @@ export async function buildRegistry({ js = false } = {}) {
     customise: customiseOptions(),
     runtime: { path: 'runtime.json', sha256: sha256(runtimeText) },
     tool: { path: 'vfx.mjs', sha256: tool.sha256, bytes: tool.bytes },
+    // Former ids to the effect that has each now (EffectDef.aliases): a play or a search that names one finds it.
+    aliases: data.aliases.table,
     effects: data.effects.map((e) => compact(e.record)),
   };
   outputs.set('registry/index.json', json(index));
@@ -737,7 +817,7 @@ export const OPTION_GROUPS = [
   ['Forces', ['gravity', 'wind', 'lift', 'jitter', 'floor']],
   ['Sound', ['volume', 'pitch', 'sounds']],
   ['Camera and light', ['shake', 'zoom', 'hitstop', 'flash', 'light', 'reduced']],
-  ['Ready-made, by part, by parameter', ['variant', 'parts', 'params', 'vary']],
+  ['Ready-made, by part, by parameter', ['variant', 'parts', 'objects', 'params', 'vary']],
   ['Play and cue only', ['follow', 'onEnd', 'shared']],
 ];
 
@@ -1150,6 +1230,22 @@ function noBuildSection(index) {
   ];
 }
 
+/** llms.txt: the visual kinds, what each draws, how many effects have it and its lead, and the former ids. */
+function kindsSection(data) {
+  if (!data.kinds || data.kinds.size === 0) return [];
+  const cov = kindsCoverage(data);
+  const L = [`## Kinds (${cov.covered} of ${cov.of} have effects)`, ''];
+  L.push("Every effect draws one visual kind: a glow, rings, a spray, a fog. Search by kind when you know the look but not the subject. An effect's object parts are the thing it happens to (a lantern, a table); play it with `objects: false` to leave them out and draw the effect over your own object.");
+  for (const [id, k] of data.kinds) {
+    const c = cov.kinds[id];
+    L.push(`- \`${id}\`: ${k.title}: ${k.draws}${c.effects > 0 ? ` ${c.effects} effect${c.effects === 1 ? '' : 's'}` : ' No effect yet'}${k.lead ? `, lead \`${k.lead}\`` : ''}.`);
+  }
+  const old = Object.entries(data.aliases?.table ?? {});
+  if (old.length > 0) L.push('', `Former ids that still play the effect that has them now: ${old.map(([a, id]) => `\`${a}\` -> \`${id}\``).join(', ')}.`);
+  L.push('');
+  return L;
+}
+
 export function llmsText(data, index, runtime, { js = false } = {}) {
   const typesSrc = readFileSync(join(ROOT, 'core/types.ts'), 'utf8');
   const playerSrc = readFileSync(join(ROOT, 'core/player.ts'), 'utf8');
@@ -1244,6 +1340,8 @@ export function llmsText(data, index, runtime, { js = false } = {}) {
   if (unbound.length > 0) L.push(`Also understood, but no effect answers them yet (cue does nothing and warns once): ${unbound.map((e) => e.name).join(', ')}.`);
   L.push('');
 
+  L.push(...kindsSection(data));
+
   L.push(`## Effects (${data.effects.length})`, '');
   L.push('`id`: title (timing, seconds): when to use it. Parameters as name=default (min..max), set with `params`; parts by name, changed with `parts`; ready-made `variant` names. `node vfx.mjs info <id>` explains each.');
   for (const { record: r } of data.effects) {
@@ -1251,7 +1349,9 @@ export function llmsText(data, index, runtime, { js = false } = {}) {
     const parts = r.parts.map((p) => p.name).join(', ');
     const gap = r.unnamedLayers > 0 ? ` (${r.unnamedLayers} layer${r.unnamedLayers > 1 ? 's' : ''} unnamed)` : '';
     const variants = r.variants.length > 0 ? ` Variants: ${r.variants.map((v) => v.name).join(', ')}.` : '';
-    L.push(`- \`${r.id}\`: ${r.title} (${r.timing}, ${fmt(r.duration)}): ${r.use} Params: ${params || 'none'}. Parts: ${parts || 'none named'}${gap}.${variants}`);
+    const kind = r.kind ? ` Kind: ${r.kind}.` : '';
+    const objects = r.objects.length > 0 ? ` Objects: ${r.objects.join(', ')}.` : '';
+    L.push(`- \`${r.id}\`: ${r.title} (${r.timing}, ${fmt(r.duration)}): ${r.use} Params: ${params || 'none'}. Parts: ${parts || 'none named'}${gap}.${variants}${kind}${objects}`);
   }
   L.push('');
   return `${L.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;

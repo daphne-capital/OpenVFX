@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "glyph",
+  "title": "Glyph and sigil draw",
+  "about": "Glyph and sigil draw: symbols, runes or letters drawn, glowing, swapping or falling.",
+  "draws": "symbols, runes or letters drawn, glowing, swapping or falling.",
+  "words": [
+    "glyph",
+    "sigil",
+    "draw",
+    "sigil ring",
+    "glyph rain",
+    "swap",
+    "word afterglow"
+  ],
+  "params": {
+    "glyphSet": "glyph set",
+    "strokeSpeed": "stroke speed",
+    "glow": "glow",
+    "ringLayout": "ring layout",
+    "count": "count",
+    "jitter": "jitter",
+    "fade": "fade"
+  },
+  "modes": [
+    "sigil-ring",
+    "glyph-rain",
+    "swap",
+    "word-afterglow"
+  ],
+  "lead": "arcane.cast-circle",
+  "not": [
+    "trace: a plain line or route drawn over time"
+  ]
+}

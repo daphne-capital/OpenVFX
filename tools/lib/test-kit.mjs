@@ -13,7 +13,7 @@ export const FIXTURES = join(REPO, 'tools', 'fixtures');
 const SCRATCH = join(REPO, '.preview', 'gate-test');
 
 /** What the gate needs to run: its own files and everything they import, but no effects and no tests. */
-const PARTS = ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'registry', 'tools/check.mjs', 'tools/render.mjs', 'tools/lib', 'tools/stage'];
+const PARTS = ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'registry', 'kinds', 'tools/check.mjs', 'tools/render.mjs', 'tools/lib', 'tools/stage'];
 
 const isTest = (path) => /\.test\.(?:ts|mjs)$/.test(path) || /[\\/]fixtures(?:[\\/]|$)/.test(path);
 
@@ -97,8 +97,14 @@ export function readEffect(id) {
 }
 
 /** The ids of failing and of warning checks in one gate result, sorted. */
+/**
+ * The keyword warnings: every fixture declares no kind, and some draw a disc with its default hole. They are judged
+ * in tools/lib/kinds.test.mjs, so a fixture's row here names only the mistake it was written for.
+ */
+export const KEYWORD_WARNINGS = new Set(['no-kind', 'disc-hole-zero']);
+
 export function verdict(result) {
-  const ids = (level) => result.checks.filter((c) => c.level === level).map((c) => c.id).sort();
+  const ids = (level) => result.checks.filter((c) => c.level === level && !(level === 'warn' && KEYWORD_WARNINGS.has(c.id))).map((c) => c.id).sort();
   return { fails: ids('fail'), warns: ids('warn') };
 }
 

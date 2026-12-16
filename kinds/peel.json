@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "peel",
+  "title": "Local peel and unfurl",
+  "about": "Local peel and unfurl: a sheet or panel peeling, curling, flapping back or unrolling to reveal what is beneath.",
+  "draws": "a sheet or panel peeling, curling, flapping back or unrolling to reveal what is beneath.",
+  "words": [
+    "peel",
+    "local",
+    "unfurl",
+    "curl",
+    "unroll scroll",
+    "flap back"
+  ],
+  "params": {
+    "edgeCorner": "edge or corner",
+    "curlRadius": "curl radius",
+    "speed": "speed",
+    "angle": "angle",
+    "backColour": "back colour",
+    "settle": "settle",
+    "flutter": "flutter",
+    "reveal": "reveal"
+  },
+  "modes": [
+    "peel",
+    "curl",
+    "unroll-scroll",
+    "flap-back"
+  ],
+  "lead": "ambient.art-deco",
+  "not": []
+}

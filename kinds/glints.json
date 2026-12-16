@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "id": "glints",
+  "title": "Glint and twinkle field",
+  "about": "Glint and twinkle field: point glints (spiked stars, lens streaks) scattered over an area or a path, twinkling at random, in sequence or once.",
+  "draws": "point glints (spiked stars, lens streaks) scattered over an area or a path, twinkling at random, in sequence or once.",
+  "words": [
+    "glints",
+    "glint",
+    "twinkle",
+    "field",
+    "starfield",
+    "dew beads",
+    "single glint",
+    "chase",
+    "lens streak",
+    "glitter storm"
+  ],
+  "params": {
+    "count": "count",
+    "size": "size",
+    "spikes": "spikes",
+    "spikeLength": "spike length",
+    "twinkleRate": "twinkle rate",
+    "order": "order: random, sweep, chase or per-turn",
+    "areaShape": "area shape",
+    "lifetime": "lifetime",
+    "streak": "streak",
+    "hueJitter": "hue jitter",
+    "densityMask": "density mask"
+  },
+  "modes": [
+    "starfield",
+    "dew-beads",
+    "single-glint",
+    "chase",
+    "lens-streak",
+    "glitter-storm"
+  ],
+  "lead": "ambient.sparkle-field",
+  "not": [
+    "motes: drifting particles",
+    "lamprow: light sources in a row switching in order"
+  ]
+}

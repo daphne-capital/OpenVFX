@@ -123,7 +123,9 @@ play's placement, speed and delay through its clock, density, particle size, fla
 builds, opacity and light when the Frame is written, and volume, pitch, sounds, shake, zoom and hit-stop on the
 events it sends. `core/part.ts` applies a part's own timing, place, turn and stretch, the game's pictures in place of
 marks, the blend and the floor in the layers the player builds, and the clip area goes on the Frame for the renderer
-to cut. So an effect file never sees most of the options and cannot defeat them. A sprite layer's `each` callback is
+to cut. `objects: false` (the nearest style that gives it wins) adds, last of all, a style that switches off each of
+the effect's object parts (`EffectDef.objects`), so it works wherever a part can be switched off and no part style
+brings an object back. So an effect file never sees most of the options and cannot defeat them. A sprite layer's `each` callback is
 the one place an effect's code sees a particle after the style: the core runs it, then puts back the blend's share of
 added light when the game asked for a blend, and holds at the floor a particle that started above it. Anything else
 `each` writes stands.
@@ -287,6 +289,21 @@ or follows the game's, and decides whether it hands over its picture (`sceneImag
 starts with a set-up example, which the registry copies into `llms.txt`. [INTEGRATIONS.md](INTEGRATIONS.md) covers
 them for game authors.
 
+## Effect ids and former ids
+
+The player finds an effect by its id, and else by a former id one of its effects lists in `aliases`
+(`effectsById` in `core/define.ts`). A live id always wins over a former id, and a game's combo of that name wins
+over a former id too. The same lookup serves `play`, `has`, an event's binding, a combo step and the game's style for
+an effect (`styles[id]`, or the style kept under a former id). Hosts hand their calls to the player, so they resolve
+the same way.
+
+## Kinds
+
+`kinds/<kind>.json` is one file per visual kind (glow, rings, spray, vapour...): what the kind draws, the words that
+find it, the parameter names its members share, its modes, its lead effect and what it is not.
+`tools/lib/kinds.mjs` reads and checks them. An effect names its kind in `kind` and the parts that draw the thing it
+happens to in `objects` ([AUTHORING.md](AUTHORING.md#kind-objects-and-aliases)).
+
 ## The gate and the per-effect records
 
 `node tools/check.mjs <id>` is the gate. It runs, in groups: source rules (`tools/lib/scan.mjs`), behaviour in Node
@@ -300,6 +317,13 @@ Two small records per effect are kept in git, one file each so authors on differ
   sha256 of every source file the effect uses, so editing the effect voids it.
 - `registry/review/<id>.json`, written by `tools/review.mjs`. It holds the reviewer, the scores and the sha256 of the
   source judged. The tool refuses an approval by the author.
+- `registry/tags/<id>.json`, written by the tagging jobs: the effect's kind and object parts until its file declares
+  them, whether it can be played without its objects (`bare`), and grades per category and theme.
+
+`quality()` in `tools/lib/records.mjs` turns these records into the chance that a strict review approves the effect:
+1 when approved on the current gate, 0 when rejected, never offered when it does not pass the gate as it stands, and
+otherwise the measured first-pass approval rate, lowered for an older gate version, a gate warning or a known
+defect. Each number in its table says where it was measured.
 
 `npm test` includes the gate's own tests: fixtures in `tools/fixtures/` each carry one mistake, and each must be
 rejected by the right check. Tests marked `todo` are known gate defects, kept failing on purpose.
@@ -310,7 +334,9 @@ rejected by the right check. Tests marked `todo` are known gate defects, kept fa
 `registry/index.json`, `registry/runtime.json`, `registry/effects/<id>.json`, `registry/coverage.json` and
 `registry/llms.txt`. The same tree always gives byte-identical files. They are never edited by hand or committed.
 An effect is `verified` in the registry only while its gate record matches its source. `core/describe.ts` tells the
-registry, the gallery and the gate what an effect declares, without parsing its source.
+registry, the gallery and the gate what an effect declares, without parsing its source. Each effect record also has
+`kind`, `objects` and `aliases` (from the effect file, else its tags record) and `quality`; `index.json` has the table
+of former ids, `aliases`, and `coverage.json` and `llms.txt` list the kinds.
 
 The runtime is split into sets (`core`, one per renderer, host and theme, `themes`, `elements`, `events`), found by
 following real imports. `tools/vfx.mjs` installs an effect with exactly the sets it needs and checks every file's

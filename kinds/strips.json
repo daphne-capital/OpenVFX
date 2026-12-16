@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "id": "strips",
+  "title": "Swaying flexible strips",
+  "about": "Swaying flexible strips: anchored cloth, ribbons, flags, fronds or streamers swaying, fluttering, unfurling in wind or water.",
+  "draws": "anchored cloth, ribbons, flags, fronds or streamers swaying, fluttering, unfurling in wind or water.",
+  "words": [
+    "strips",
+    "swaying",
+    "flexible",
+    "banner",
+    "pennant row",
+    "kelp",
+    "streamer",
+    "curtain",
+    "windsock"
+  ],
+  "params": {
+    "count": "count",
+    "length": "length",
+    "width": "width",
+    "anchor": "anchor: top, bottom, pole or rope",
+    "stiffness": "stiffness",
+    "gust": "gust",
+    "flutterFreq": "flutter freq",
+    "damping": "damping",
+    "stripes": "stripes",
+    "translucency": "translucency",
+    "unfurl": "unfurl"
+  },
+  "modes": [
+    "banner",
+    "pennant-row",
+    "kelp",
+    "streamer",
+    "curtain",
+    "windsock"
+  ],
+  "lead": "shadow.tendrils",
+  "not": [
+    "cord: a rope or chain line",
+    "trail: a ribbon behind a moving point"
+  ]
+}

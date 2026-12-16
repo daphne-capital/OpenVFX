@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Start a new effect file that already loads and renders, so the first thing an author does is look at it.
-//   node tools/new.mjs <category.name> [--timing once|loop|sustained|reactive|transition] [--title "Plain name"]
-// When queue/<category>/<name>.json exists, the title, timing, events and source come from it.
+//   node tools/new.mjs <category.name> [--timing once|loop|sustained|reactive|transition] [--title "Plain name"] [--kind <kind>]
+// When queue/<category>/<name>.json exists, the title, timing, events, source and kind come from it.
 // The file is full of the word REPLACE: the gate fails until every one is replaced with real content.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CATEGORIES } from '../core/define.ts';
 import { ROOT, fileOfEffect } from './lib/effects.mjs';
+import { readKinds } from './lib/kinds.mjs';
 import { parseArgs } from './render.mjs';
 
 const TIMINGS = ['once', 'loop', 'sustained', 'reactive', 'transition'];
@@ -78,7 +79,19 @@ const AMOUNT = {
   transition: "amount: { default: 1, min: 0.2, max: 2, about: 'REPLACE: how long the screen stays covered.' },",
 };
 
-export function scaffold({ id, title, timing, events, source }) {
+/**
+ * The keyword fields: the kind it draws (given, or a placeholder the gate fails on until it is chosen) and its object
+ * parts, which the author fills in once the layers are named.
+ */
+function keywordLines(kind) {
+  const chosen = typeof kind === 'string' && kind !== '';
+  return [
+    chosen ? `kind: ${q(kind)},` : "kind: 'glow', // REPLACE: the visual kind it draws, one of kinds/<kind>.json (kinds/README.md)",
+    "objects: [], // REPLACE: the parts that draw the thing the effect happens to (a lantern, a table), never its own glow, sparks or smoke; [] when none",
+  ].join('\n  ');
+}
+
+export function scaffold({ id, title, timing, events, source, kind }) {
   const [category] = id.split('.');
   const b = BODIES[timing];
   return `${b.imports}
@@ -95,6 +108,7 @@ export default defineEffect({
   events: [${events.map(q).join(', ')}],
   timing: ${q(timing)},
   ${b.meta}
+  ${keywordLines(kind)}
   params: {
     ${AMOUNT[timing]}
   },${source ? `\n  source: ${q(source)},` : ''}
@@ -108,7 +122,7 @@ ${b.body}
 if (import.meta.filename === process.argv[1]) {
   const args = parseArgs(process.argv.slice(2));
   const id = args._[0];
-  const usage = 'Usage: node tools/new.mjs <category.name> [--timing once|loop|sustained|reactive|transition] [--title "Plain name"]';
+  const usage = 'Usage: node tools/new.mjs <category.name> [--timing once|loop|sustained|reactive|transition] [--title "Plain name"] [--kind <kind>]';
   if (!id || !/^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
     console.error(usage);
     process.exit(2);
@@ -135,8 +149,14 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(2);
   }
   const title = typeof args.title === 'string' ? args.title : item.title ?? name.split('-').map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+  const kind = typeof args.kind === 'string' ? args.kind : typeof item.kind === 'string' ? item.kind : undefined;
+  const kinds = readKinds();
+  if (kind !== undefined && !kinds.has(kind)) {
+    console.error(`"${kind}" is not a kind. Kinds: ${[...kinds.keys()].join(', ')}`);
+    process.exit(2);
+  }
   mkdirSync(dirname(join(ROOT, file)), { recursive: true });
-  writeFileSync(join(ROOT, file), scaffold({ id, title, timing, events: item.events ?? [], source: item.source }));
+  writeFileSync(join(ROOT, file), scaffold({ id, title, timing, events: item.events ?? [], source: item.source, kind }));
   console.log(`Wrote ${file}`);
   if (item.brief) console.log(`\nThe brief:\n${item.brief}`);
   console.log(`\nNext:\n  node tools/render.mjs ${id} --matrix     look at the sheet, fix the worst thing, repeat\n  node tools/check.mjs ${id}               the gate\nThe guide is docs/AUTHORING.md.`);

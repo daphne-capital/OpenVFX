@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "growth",
+  "title": "Accreting growth",
+  "about": "Accreting growth: structures that grow by accretion (vines, coral, stacked stones, roots).",
+  "draws": "structures that grow by accretion (vines, coral, stacked stones, roots).",
+  "words": [
+    "growth",
+    "accreting",
+    "vine",
+    "coral",
+    "stack",
+    "roots"
+  ],
+  "params": {
+    "rate": "rate",
+    "branching": "branching",
+    "segmentShape": "segment shape",
+    "stackClimb": "stack or climb path",
+    "bloom": "bloom"
+  },
+  "modes": [
+    "vine",
+    "coral",
+    "stack",
+    "roots"
+  ],
+  "lead": "nature.vines",
+  "not": [
+    "branch: a forking line network"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "id": "branch",
+  "title": "Branching line network",
+  "about": "Branching line network: branching lines growing or flashing (cracks, veins, frost lines, electric arcs).",
+  "draws": "branching lines growing or flashing (cracks, veins, frost lines, electric arcs).",
+  "words": [
+    "branch",
+    "branching",
+    "line",
+    "network",
+    "crack",
+    "veins",
+    "frost lines",
+    "arc"
+  ],
+  "params": {
+    "branchChance": "branch chance",
+    "speed": "speed",
+    "thickness": "thickness",
+    "glow": "glow",
+    "jaggedness": "jaggedness",
+    "seeds": "seeds",
+    "crackleFlash": "crackle flash"
+  },
+  "modes": [
+    "crack",
+    "veins",
+    "frost-lines",
+    "arc"
+  ],
+  "lead": "aura.crackle",
+  "not": [
+    "trace: a single line drawn over time",
+    "growth: matter accreting into a mass"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "id": "vapour",
+  "title": "Vapour volume",
+  "about": "Vapour volume: soft particles from a point, line or area emitter that burst as puffs, rise as columns and wisps, billow outward or bloom as a dye cloud in liquid, then slump or settle.",
+  "draws": "soft particles from a point, line or area emitter that burst as puffs, rise as columns and wisps, billow outward or bloom as a dye cloud in liquid, then slump or settle.",
+  "words": [
+    "vapour",
+    "puff",
+    "plume",
+    "cloud",
+    "dye",
+    "volume",
+    "dust puff",
+    "steam column",
+    "smoke thread",
+    "billow spread",
+    "dye plume",
+    "breath"
+  ],
+  "params": {
+    "emitterShape": "emitter shape",
+    "mode": "mode: burst, stream or spread",
+    "rate": "rate",
+    "riseSink": "rise or sink",
+    "spread": "spread",
+    "curl": "curl",
+    "growth": "growth",
+    "lifetime": "lifetime",
+    "opacity": "opacity",
+    "tintLerp": "tint lerp",
+    "slumpSettle": "slump or settle",
+    "windResponse": "wind response"
+  },
+  "modes": [
+    "dust-puff",
+    "steam-column",
+    "smoke-thread",
+    "billow-spread",
+    "dye-plume",
+    "breath"
+  ],
+  "lead": "debuff.blinded",
+  "not": [
+    "fog: a layer or haze over an area rather than puffs from an emitter"
+  ]
+}

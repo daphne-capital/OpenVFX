@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "transition",
+  "title": "Screen transition",
+  "about": "Screen transition: full-frame wipe, iris, fold, dissolve, split or flash.",
+  "draws": "full-frame wipe, iris, fold, dissolve, split or flash.",
+  "words": [
+    "transition",
+    "screen",
+    "iris",
+    "wedge",
+    "dissolve",
+    "split",
+    "flash"
+  ],
+  "params": {
+    "type": "type",
+    "direction": "direction",
+    "softness": "softness",
+    "duration": "duration",
+    "edgeGlow": "edge glow",
+    "pattern": "pattern"
+  },
+  "modes": [
+    "iris",
+    "wedge",
+    "dissolve",
+    "split",
+    "flash"
+  ],
+  "lead": "transition.iris",
+  "not": [
+    "wash: a colour change that does not cover the screen"
+  ]
+}

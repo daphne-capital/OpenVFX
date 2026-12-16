@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "reflect",
+  "title": "Water surface and reflection",
+  "about": "Water surface and reflection: a reflective water or wet plane with wavelets, mirrored lights, bent reflections and shore fringe.",
+  "draws": "a reflective water or wet plane with wavelets, mirrored lights, bent reflections and shore fringe.",
+  "words": [
+    "reflect",
+    "water",
+    "surface",
+    "reflection",
+    "still pond",
+    "wet floor",
+    "swell",
+    "shoreline",
+    "puddle"
+  ],
+  "params": {
+    "waveAmp": "wave amp",
+    "waveFreq": "wave freq",
+    "direction": "direction",
+    "reflectStrength": "reflect strength",
+    "streakLength": "streak length",
+    "glitter": "glitter",
+    "tint": "tint",
+    "rippleSource": "ripple source",
+    "foamFringe": "foam fringe"
+  },
+  "modes": [
+    "still-pond",
+    "wet-floor",
+    "swell",
+    "shoreline",
+    "puddle"
+  ],
+  "lead": "portal.ring-gate",
+  "not": []
+}

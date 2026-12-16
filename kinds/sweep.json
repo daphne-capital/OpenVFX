@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "id": "sweep",
+  "title": "Travelling band sweep",
+  "about": "Travelling band sweep: a band of light, colour or sheen moving across a surface or masked shape, once or looping (sheen, scan bar, heat band).",
+  "draws": "a band of light, colour or sheen moving across a surface or masked shape, once or looping (sheen, scan bar, heat band).",
+  "words": [
+    "sweep",
+    "travelling",
+    "band",
+    "sheen",
+    "scan bar",
+    "colour band",
+    "radial sweep",
+    "iridescent",
+    "lingering"
+  ],
+  "params": {
+    "width": "width",
+    "angle": "angle",
+    "speed": "speed",
+    "softness": "softness",
+    "repeat": "repeat",
+    "path": "path: linear, radial or around",
+    "trailingGlow": "trailing glow",
+    "intensity": "intensity",
+    "iridescence": "iridescence",
+    "maskShape": "mask shape",
+    "leaveLit": "leave-lit"
+  },
+  "modes": [
+    "sheen",
+    "scan-bar",
+    "colour-band",
+    "radial-sweep",
+    "iridescent",
+    "lingering"
+  ],
+  "lead": "heal.cleanse",
+  "not": [
+    "glow: a pool of light that stays where it is",
+    "rim: light along an outline",
+    "pathpulse: a bead running along a drawn line"
+  ]
+}

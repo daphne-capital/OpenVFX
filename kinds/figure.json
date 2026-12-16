@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "figure",
+  "title": "Articulated figure",
+  "about": "Articulated figure: a specific creature, character or limb moving (walk cycles, reaching arms, wings). Not parameterisable as one effect; belongs to sprites or rigs.",
+  "draws": "a specific creature, character or limb moving (walk cycles, reaching arms, wings). Not parameterisable as one effect; belongs to sprites or rigs.",
+  "words": [
+    "figure",
+    "articulated"
+  ],
+  "params": {},
+  "modes": [],
+  "lead": "ambient.cuckoo-clock-hour-figures",
+  "not": [
+    "a parameterised effect: a creature or character in motion belongs to sprites or a rig"
+  ]
+}

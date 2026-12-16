@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "trace",
+  "title": "Progressive line trace",
+  "about": "Progressive line trace: a line drawn over time along a path (stitch, pen stroke, chalk, route, groove, hatching).",
+  "draws": "a line drawn over time along a path (stitch, pen stroke, chalk, route, groove, hatching).",
+  "words": [
+    "trace",
+    "progressive",
+    "line",
+    "stitch",
+    "pen stroke",
+    "glowing route",
+    "chalk lines",
+    "scratch marks"
+  ],
+  "params": {
+    "path": "path",
+    "speed": "speed",
+    "width": "width",
+    "dashStitch": "dash or stitch pattern",
+    "inkSpread": "ink spread",
+    "glowHead": "glow head",
+    "fadeTail": "fade tail",
+    "roughness": "roughness",
+    "count": "count",
+    "persist": "persist"
+  },
+  "modes": [
+    "stitch",
+    "pen-stroke",
+    "glowing-route",
+    "chalk-lines",
+    "scratch-marks"
+  ],
+  "lead": "ambient.chalk-circle-drill-marks",
+  "not": [
+    "pathpulse: a bead travelling along a line that is already there",
+    "glyph: a symbol or sigil drawing itself",
+    "branch: a line that forks as it grows"
+  ]
+}

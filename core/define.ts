@@ -44,6 +44,14 @@ export function effectProblems(def: EffectDef): string[] {
     need(typeof v?.about === 'string' && v.about.length >= 8, `variant "${name}" needs an "about" sentence`);
     need(v?.variant === undefined, `variant "${name}" cannot name another variant`);
   }
+  // The keyword fields (all optional): a kind name, object part names, former ids.
+  need(def.kind === undefined || (typeof def.kind === 'string' && /^[a-z][a-z0-9]*$/.test(def.kind)), 'kind must be a kind id such as "glow" (kinds/<kind>.json)');
+  const objects: unknown = def.objects;
+  need(objects === undefined || (Array.isArray(objects) && objects.every((n) => typeof n === 'string' && /^[a-z][a-zA-Z0-9]*$/.test(n)) && new Set(objects).size === objects.length),
+    'objects must be a list of distinct part names');
+  const aliases: unknown = def.aliases;
+  need(aliases === undefined || (Array.isArray(aliases) && aliases.every((a) => typeof a === 'string' && ID.test(a) && a !== def.id) && new Set(aliases).size === aliases.length),
+    'aliases must be distinct former ids like "category.kebab-name", other than the id');
   const names = Object.keys(def.params);
   // Every effect is fully customisable, so it declares many parameters; the cap only keeps `info` readable.
   need(names.length <= 24, 'at most 24 parameters');
@@ -63,6 +71,23 @@ export function defineEffect<K extends string>(def: EffectDef<K>): EffectDef {
   const problems = effectProblems(plain);
   if (problems.length > 0) throw new Error(`Effect "${def.id}": ${problems.join('; ')}`);
   return Object.freeze(plain);
+}
+
+/**
+ * Effects by id, and by each former id (EffectDef.aliases) that no effect has as its own id: what a play, a binding
+ * or a style that names an effect finds. Of two effects with one id the last given wins, as a later copy replaces an
+ * earlier one; of two claiming one former id, the first.
+ */
+export function effectsById(defs: readonly EffectDef[]): Map<string, EffectDef> {
+  const byId = new Map<string, EffectDef>();
+  for (const def of defs) byId.set(def.id, def);
+  const live = new Set(byId.keys());
+  for (const def of defs) {
+    for (const alias of Array.isArray(def.aliases) ? def.aliases : []) {
+      if (typeof alias === 'string' && !live.has(alias) && !byId.has(alias)) byId.set(alias, def);
+    }
+  }
+  return byId;
 }
 
 export function defineShape(def: ShapeDef): ShapeDef {

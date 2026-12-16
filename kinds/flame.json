@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "flame",
+  "title": "Small flame",
+  "about": "Small flame: a candle or wick flame that flares, flickers, sputters or goes out.",
+  "draws": "a candle or wick flame that flares, flickers, sputters or goes out.",
+  "words": [
+    "flame",
+    "small",
+    "candle",
+    "flare",
+    "sputter out"
+  ],
+  "params": {
+    "height": "height",
+    "flicker": "flicker",
+    "sputter": "sputter",
+    "smoke": "smoke",
+    "waxRun": "wax run",
+    "extinguish": "extinguish"
+  },
+  "modes": [
+    "candle",
+    "flare",
+    "sputter-out"
+  ],
+  "lead": "fire.flame",
+  "not": [
+    "glow: light with no flame body",
+    "vapour: smoke rising from a fire"
+  ]
+}

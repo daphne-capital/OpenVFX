@@ -99,7 +99,26 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
   while (at >= 0 && list[at]?.vary === undefined) at -= 1;
   const take = at >= 0 ? varyOf(list[at]?.vary) : null;
   if (take) list.splice(at, 0, { params: varied(def, take.seed, take.amount, mergeStyles(list.slice(0, at)).params) });
+  // Styling.objects: false leaves out the effect's object parts, laid over everything so no part style brings one back.
+  const off = objectsOff(def, list);
+  if (off) list.push(off);
   return mergeStyles(list);
+}
+
+/** Whether the nearest style that says so asks for the effect without its objects (Styling.objects). Default: with. */
+export function objectsWanted(styles: readonly (Styling | undefined)[]): boolean {
+  for (let i = styles.length - 1; i >= 0; i -= 1) {
+    const v: unknown = styles[i]?.objects;
+    if (typeof v === 'boolean') return v;
+  }
+  return true;
+}
+
+/** The style that switches off the effect's object parts when the styles ask for it without them, else null. */
+export function objectsOff(def: EffectDef, styles: readonly (Styling | undefined)[]): Styling | null {
+  const names = Array.isArray(def.objects) ? def.objects.filter((n): n is string => typeof n === 'string' && n !== '') : [];
+  if (names.length === 0 || objectsWanted(styles)) return null;
+  return { parts: Object.fromEntries(names.map((n) => [n, { off: true }])) };
 }
 
 /** A shared style (PlayOptions.shared) and the styles it is itself laid over (its own `shared`, and so on), outermost first. */
@@ -144,7 +163,7 @@ const PLAY_KEYS: Record<keyof PlayOptions, true> = {
   outline: true, pixel: true, fps: true, chunk: true, solid: true, font: true, scale: true, stretch: true, delay: true,
   intensity: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,
   volume: true, pitch: true, sounds: true, shake: true, zoom: true, hitstop: true, flash: true, reduced: true, order: true,
-  light: true, mirror: true, shapes: true, blend: true, floor: true, clip: true, lift: true, jitter: true, parts: true, params: true,
+  light: true, mirror: true, shapes: true, blend: true, floor: true, clip: true, lift: true, jitter: true, parts: true, objects: true, params: true,
 };
 /** An event's binding also names its effect (Binding.effect): its own key, not a misspelt option. */
 const BINDING_KEYS: Readonly<Record<string, true>> = { ...PLAY_KEYS, effect: true };
@@ -241,6 +260,8 @@ export function needsBuild(changes: Styling, floor: boolean): boolean {
  */
 export function keepsSims(changes: Styling): boolean {
   if ('density' in changes || 'intensity' in changes || 'params' in changes || 'variant' in changes || 'vary' in changes || 'reduced' in changes) return false;
+  // Objects switched on or off switch parts on or off.
+  if ('objects' in changes) return false;
   for (const part of Object.values(changes.parts ?? {})) {
     if (part && ('density' in part || 'off' in part || 'speed' in part || 'delay' in part)) return false;
   }

@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "deform",
+  "title": "Surface bulge and deform",
+  "about": "Surface bulge and deform: a surface that bulges, dents, inflates, deflates, wrinkles or carries a travelling hump.",
+  "draws": "a surface that bulges, dents, inflates, deflates, wrinkles or carries a travelling hump.",
+  "words": [
+    "deform",
+    "surface",
+    "bulge",
+    "inflate",
+    "dent pop",
+    "travelling hump",
+    "wrinkle",
+    "deflate"
+  ],
+  "params": {
+    "amplitude": "amplitude",
+    "radius": "radius",
+    "travelSpeed": "travel speed",
+    "spring": "spring",
+    "damping": "damping",
+    "shading": "shading",
+    "wrinkleFreq": "wrinkle freq"
+  },
+  "modes": [
+    "inflate",
+    "dent-pop",
+    "travelling-hump",
+    "wrinkle",
+    "deflate"
+  ],
+  "lead": "ambient.gravity",
+  "not": [
+    "shimmer: heat-haze refraction with no bulge",
+    "jolt: the whole thing moving or shaking"
+  ]
+}

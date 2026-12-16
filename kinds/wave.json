@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "wave",
+  "title": "Wave through an element field",
+  "about": "Wave through an element field: a travelling wave across a grid or row of elements (grass, tiles, flags, dots) by lift, tint, flip or tilt.",
+  "draws": "a travelling wave across a grid or row of elements (grass, tiles, flags, dots) by lift, tint, flip or tilt.",
+  "words": [
+    "wave",
+    "element",
+    "field",
+    "grass wave",
+    "tile flip",
+    "crowd surge",
+    "row shiver"
+  ],
+  "params": {
+    "elementSprite": "element sprite",
+    "layout": "layout",
+    "waveSpeed": "wave speed",
+    "direction": "direction",
+    "amplitude": "amplitude",
+    "mode": "mode: lift, tint, flip or tilt",
+    "wavelength": "wavelength",
+    "randomness": "randomness"
+  },
+  "modes": [
+    "grass-wave",
+    "tile-flip",
+    "crowd-surge",
+    "row-shiver"
+  ],
+  "lead": "ice.spikes",
+  "not": [
+    "rings: rings that expand from a point"
+  ]
+}

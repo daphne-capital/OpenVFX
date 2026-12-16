@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "id": "pathpulse",
+  "title": "Pulse along a path",
+  "about": "Pulse along a path: a bright bead, bulge or spark travelling along a line or curve (wire, hose, frame edge, stair, fuse).",
+  "draws": "a bright bead, bulge or spark travelling along a line or curve (wire, hose, frame edge, stair, fuse).",
+  "words": [
+    "pathpulse",
+    "pulse",
+    "path",
+    "spark on wire",
+    "bulge",
+    "glint run",
+    "signal train",
+    "fuse"
+  ],
+  "params": {
+    "path": "path",
+    "speed": "speed",
+    "pulseLength": "pulse length",
+    "count": "count",
+    "spacing": "spacing",
+    "glow": "glow",
+    "bulge": "bulge",
+    "trail": "trail",
+    "sparks": "sparks",
+    "loop": "loop"
+  },
+  "modes": [
+    "spark-on-wire",
+    "bulge",
+    "glint-run",
+    "signal-train",
+    "fuse"
+  ],
+  "lead": "fire.fuse",
+  "not": [
+    "trace: a line drawing itself",
+    "sweep: a broad band across a surface"
+  ]
+}
