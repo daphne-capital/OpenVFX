@@ -23,9 +23,6 @@ import { publish, windowsLineEndings } from './registry.mjs';
 import { PLAIN_DIR } from './lib/plain.mjs';
 import { installQuick, quickFiles } from './quick.mjs';
 import { GLOBAL, PREBUILT_DIR, beforeRuntimeMessage, buildPrebuilt, costOf, lineOf, prebuiltSources, runClassic, sizesOf, verifyPrebuilt, writePrebuilt } from './lib/prebuilt.mjs';
-// The keyword index a published registry carries is built from the effects only here: the checkout's generated
-// compiled candidates (registry/compiled/, millions of links) are not this test's input.
-process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
 
 /** A stand-in for the registry's revision, so the tests need not build the registry. */
 const REVISION = 'test-revision';
@@ -36,6 +33,8 @@ const temp = () => {
   temps.push(dir);
   return dir;
 };
+// Publish the effects and judged links without the checkout's generated candidate files.
+process.env.OPENVFX_COMPILED = temp();
 after(() => {
   for (const dir of temps) rmSync(dir, { recursive: true, force: true });
 });
@@ -404,7 +403,9 @@ describe('in a copy of the tree', () => {
     const all = runClassic([['openvfx.all.js', more.files.get('openvfx.all.js')]]);
     assert.equal(typeof all.mountExtra, 'function');
     assert.equal(all.dusk.id, 'dusk');
-    assert.deepEqual(idsIn(all), [...src.effects.map(idOf), 'impact.hit-twin'].sort());
+    // The list is in the order of the files, as everywhere else: 'earth/clay-accounting-tokens.ts' comes before
+    // 'earth/clay.ts', though 'earth.clay' sorts first as an id.
+    assert.deepEqual(idsIn(all), [...src.effects, 'effects/impact/hit-twin.ts'].sort().map(idOf));
     const some = runClassic([['openvfx.js', more.files.get('openvfx.js')], ['twin', more.files.get('classic/effects/impact/hit-twin.js')]]);
     assert.deepEqual(idsIn(some), ['impact.hit-twin']);
     // The files that were there before are the same, but for the ones that list or hold everything.
@@ -861,7 +862,9 @@ const typeOf = (path) => (path.endsWith('.js') ? 'text/javascript; charset=utf-8
 
 test('the optional sheet prints matching calls, stays offline and only creates new PNGs', { skip: noBrowser, timeout: 60_000 }, async () => {
   // Keep the game under the checkout so its optional --view import can resolve playwright-core.
-  const root = mkdtempSync(join(ROOT, '.openvfx-sheet-'));
+  const scratch = join(ROOT, '.work', 'prebuilt-tests');
+  mkdirSync(scratch, { recursive: true });
+  const root = mkdtempSync(join(scratch, 'sheet-'));
   temps.push(root);
   const files = quickFiles(built, { preview: true });
   const vendor = installQuick(files, root);

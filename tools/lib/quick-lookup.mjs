@@ -17,6 +17,9 @@ export function createLookup(readBundle, targets) {
   // An adjective can request a look even when it isn't a keyword for the underlying effect.
   const styleAlias = new Map([['cartoon','toon'], ['pixelated','pixel']]);
   const styleId = w => styleAlias.get(w) ?? w;
+  const colorNames = new Map();
+  for (const [word, hex] of colors) if (!colorNames.has(hex)) colorNames.set(hex, word);
+  const plainWord = w => styleAlias.get(w) ?? colorNames.get(colors.get(w)) ?? w;
   const alias = new Map(Object.entries({
     electric:'lightning', electrical:'lightning', electricity:'lightning', fiery:'fire', flaming:'fire',
     icy:'ice', frost:'ice', frozen:'ice', toxic:'poison', magical:'arcane',
@@ -82,7 +85,9 @@ export function createLookup(readBundle, targets) {
     const palette = [...new Set(words.map(w => colors.get(w)).filter(Boolean))].slice(0, 4);
     const style = words.map(styleId).find(w => themes.has(w));
     const element = words.map(w => alias.get(w) ?? w).find(w => elements.has(w));
-    const variant = Object.keys(e.variants ?? {}).find(name => (' ' + words.join(' ') + ' ').includes(' ' + clean(name) + ' '));
+    // An adjective picks a variant as its plain word does: 'golden' the 'gold' one, 'pixelated' the 'pixel' one.
+    const said = [words, words.map(plainWord)].map(list => ' ' + list.join(' ') + ' ');
+    const variant = Object.keys(e.variants ?? {}).find(name => said.some(s => s.includes(' ' + clean(name) + ' ')));
     if (palette.length) put('colors', palette);
     if (style) put('theme', v[style], 'OpenVFX.' + style);
     if (e.elemental && element) put('element', v[element], 'OpenVFX.' + element);

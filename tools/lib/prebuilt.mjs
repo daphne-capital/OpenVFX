@@ -330,6 +330,51 @@ async function buildClassicEffects(src, version, linked) {
   }
 }
 
+/**
+ * Hold built scripts to ASCII. esbuild escapes text outside ASCII in strings, names and templates, but leaves it as it
+ * is inside a regular expression literal, where an effect may well write a range of letters. There each such character
+ * is written as a \u escape, which means the same with or without the u or v flag (a character outside the BMP becomes
+ * its two surrogate escapes, which a u or v pattern reads as one character). Text outside ASCII anywhere else, such as
+ * in the raw text of a tagged template, cannot be escaped without changing what it means, so it stops the build.
+ */
+async function asciiOnly(files) {
+  const outside = /[^\x00-\x7f]/;
+  const out = new Map();
+  let ts;
+  for (const [path, bytes] of files) {
+    const code = bytes.toString('utf8');
+    if (!path.endsWith('.js') || !outside.test(code)) {
+      out.set(path, bytes);
+      continue;
+    }
+    ts ??= (await import('typescript')).default;
+    const tree = ts.createSourceFile(path, code, ts.ScriptTarget.Latest, false, ts.ScriptKind.JS);
+    const patterns = [];
+    const visit = (node) => {
+      if (node.kind === ts.SyntaxKind.RegularExpressionLiteral) patterns.push([node.getStart(tree), node.end]);
+      else ts.forEachChild(node, visit);
+    };
+    visit(tree);
+    let fixed = '';
+    let at = 0;
+    for (const [start, end] of patterns) {
+      // An odd run of backslashes before the character escapes it (`\x` is `x` in a pattern without the u flag), so one
+      // backslash goes with it; an even run is escaped backslashes, and stays.
+      const escaped = code.slice(start, end).replace(/(\\*)([^\x00-\x7f])/g, (_, slashes, ch) =>
+        `${slashes.slice(slashes.length % 2)}\\u${ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`);
+      fixed += code.slice(at, start) + escaped;
+      at = end;
+    }
+    fixed += code.slice(at);
+    const left = fixed.search(outside);
+    if (left >= 0) {
+      throw new Error(`The prebuilt ${path} holds text outside ASCII that cannot be escaped without changing what it means, near: ${JSON.stringify(fixed.slice(Math.max(0, left - 40), left + 20))}. Write it as a \\u escape in the source.`);
+    }
+    out.set(path, Buffer.from(fixed));
+  }
+  return out;
+}
+
 /** Run classic scripts in a fresh context with no browser in it, and return the global they define. */
 export function runClassic(scripts) {
   const context = vm.createContext({ console });
@@ -407,16 +452,17 @@ export async function buildPrebuilt({ revision } = {}) {
     buildRuntime(src, version, linked, src.effects),
     buildClassicEffects(src, version, linked),
   ]);
-  checkGlobal(src, modules, runtime, all, src.effects.length);
+  const files = await asciiOnly(new Map([
+    ...modules.files, ['effects/index.js', list], ...effects, ['openvfx.js', runtime], ['openvfx.all.js', all],
+  ]));
+  checkGlobal(src, modules, files.get('openvfx.js'), files.get('openvfx.all.js'), src.effects.length);
 
   const entries = src.effects.map((file) => ({
     id: file.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.'),
     module: jsOf(file), classic: `classic/${jsOf(file)}`,
   }));
-  const files = new Map([
-    ...modules.files, ['effects/index.js', list], ...effects, ['openvfx.js', runtime], ['openvfx.all.js', all], ['package.json', Buffer.from(packageText(pkg))],
-    ['llms.txt', Buffer.from(offlineGuide(entries))],
-  ]);
+  files.set('package.json', Buffer.from(packageText(pkg)));
+  files.set('llms.txt', Buffer.from(offlineGuide(entries)));
   const moduleEntries = new Set(modules.entries.map(jsOf));
   const effectModules = src.effects.map(jsOf);
   const needsOf = (path) => {
