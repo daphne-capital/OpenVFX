@@ -24,5 +24,80 @@
   "at": "2026-12-16T23:03:30.059Z",
   "passes": 1,
   "note": "light beam, ground pool, wisps and motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "golden rays from flask",
+        "glowing vial emitting light",
+        "light streaming from bottle",
+        "bottle with rising wisps",
+        "open flask shining upward",
+        "luminous bottle with motes"
+      ],
+      "c": [
+        "radiant potion vial",
+        "magic flask illumination",
+        "spiraling light above bottle",
+        "golden alchemy glow",
+        "bottle of magical light",
+        "glowing elixir container",
+        "rising luminous particles",
+        "shining glass flask",
+        "warm bottle halo",
+        "enchanted vial rays"
+      ],
+      "l": [
+        "alchemy scene",
+        "fantasy item glow",
+        "magical artifact",
+        "potion pickup",
+        "mystical light",
+        "treasure glow",
+        "warm lantern ambience",
+        "spell ingredient"
+      ]
+    },
+    "variants": {
+      "sunfire": {
+        "e": [
+          "tall golden bottle sunbeams"
+        ],
+        "c": [
+          "blazing flask rays",
+          "dense rising gold motes"
+        ]
+      },
+      "elixir": {
+        "e": [
+          "emerald potion light stream"
+        ],
+        "c": [
+          "green alchemical wisps",
+          "pulsing emerald flask"
+        ]
+      },
+      "spirit": {
+        "e": [
+          "violet spirit light bottle"
+        ],
+        "c": [
+          "gentle purple flask wisps",
+          "ethereal slender vial"
+        ]
+      },
+      "lantern": {
+        "e": [
+          "warm bedside bottle halo"
+        ],
+        "c": [
+          "compact glowing bottle lamp",
+          "low amber pool"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-16T23:39:02.830Z",
+    "src": "4cc6637c3278c089f4022dda445681ff026da22f103396ab5b9bfee19a7eaa0a"
+  }
 }

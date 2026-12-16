@@ -22,5 +22,80 @@
   "at": "2026-12-16T23:03:30.504Z",
   "passes": 1,
   "note": "creases, hollow, fold lines and lint remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "duvet pressing inward",
+        "blanket slowly settling",
+        "bed covers depress",
+        "sinking quilt folds",
+        "sheet hollow forming",
+        "sagging bedcovers"
+      ],
+      "c": [
+        "soft bed indentation",
+        "cushion compressing",
+        "fabric creases settle",
+        "plush bedding compression",
+        "folded cloth depression",
+        "bed surface sinking",
+        "wrinkled blanket movement",
+        "sleeping spot settles",
+        "soft pillow indentation",
+        "fabric hollow"
+      ],
+      "l": [
+        "bedtime scene",
+        "cozy bedroom",
+        "resting place",
+        "sleep animation",
+        "soft landing",
+        "cotton lint",
+        "plush fabric",
+        "blanket folds"
+      ]
+    },
+    "variants": {
+      "silkDuvet": {
+        "e": [
+          "golden silk duvet settling"
+        ],
+        "c": [
+          "luminous silk folds",
+          "down lint drifting"
+        ]
+      },
+      "heavyQuilt": {
+        "e": [
+          "indigo quilt sinking deeply"
+        ],
+        "c": [
+          "heavy blanket hollow",
+          "broad plum folds"
+        ]
+      },
+      "crispLinen": {
+        "e": [
+          "mint linen pressing down"
+        ],
+        "c": [
+          "sharp cotton pleats",
+          "teal sheet creases"
+        ]
+      },
+      "pillowPress": {
+        "e": [
+          "rose cushion pressing inward"
+        ],
+        "c": [
+          "small pillow hollow",
+          "soft cushion settling"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-16T23:39:02.830Z",
+    "src": "c644ba8ee8e7882f52a4aceb1756ed3a3ebb4d1e4c626cf469cfa87b0e357f57"
+  }
 }
