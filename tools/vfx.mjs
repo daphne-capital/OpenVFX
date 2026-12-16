@@ -654,7 +654,9 @@ function plan(query, themes = []) {
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  return { phrase, all, tokens };
+  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(" ") : void 0;
+  return { phrase, all, tokens, ...core ? { core } : {} };
 }
 function latinAlts(word, factor, group) {
   const s = stem(word);
@@ -679,10 +681,11 @@ function altsOf(token) {
   return alts;
 }
 function keysOf(p) {
-  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`]);
+  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`, ...p.core ? [`=${p.core}`] : []]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
+const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
@@ -724,7 +727,7 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
       total.set(ord, (total.get(ord) ?? 0) + v);
     }
   }
-  const exact = lookup.get(`=${p.phrase}`) ?? [];
+  const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
   const whole = /* @__PURE__ */ new Set();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
@@ -737,10 +740,10 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
   for (const [ord, m] of matched) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
-    const share = whole.has(ord) ? 1 : Math.min(1, m / Math.max(1, size.get(ord) ?? 1));
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) * q : q * share, share, exact: whole.has(ord) });
+    const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
+    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.pq - x.pq || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 function nearestKind(p, kinds) {
   const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
@@ -1005,6 +1008,7 @@ function playCode(match, fx = "fx") {
   FIND_FORMAT,
   INLINE_HASHES,
   LINK_CAP,
+  NEAR_LINK,
   PRIORS,
   PRIOR_SCALE,
   STOP_WORDS,
