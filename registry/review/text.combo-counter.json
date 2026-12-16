@@ -1,17 +1,17 @@
 {
   "id": "text.combo-counter",
-  "author": "neon",
+  "author": "fix-68",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/text/combo-counter.ts": "1f221e57e3b8ebc6a041f32adae197e0697e9e5610a8bb5ac1648a0c406a3f10",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/combo-plate.ts": "668010d9b8241c4568c9d53db0813f211ac01d4f3bdbf89f7ed765fd9ec47087",
+    "effects/text/combo-counter.ts": "2e4d76a9775c45f74d8eb7dd2ce33720c445ef31be3122362002acfb57f59e37",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/combo-plate.ts": "84c2c5858ac2c746c29508a2e59c6a10b28b99f45bde01efe768ab3551d397eb",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "8f16c0176ceaf3129226888c0d9dee3f88c30c7dc412d6d6495dfa06771378a2",
-  "at": "2026-12-14T13:57:51.040Z",
+  "sheet": "058cc31a58818f4c7f2e261cbcd65ea06bc7b2556a52e3574e759960bcbffda9",
+  "at": "2026-12-16T16:45:35.832Z",
   "history": []
 }

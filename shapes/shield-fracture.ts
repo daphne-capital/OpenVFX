@@ -117,26 +117,26 @@ vec4 shape(vec2 uv) {
   float paneVal = hash21(vec2(mod(secIdx, nCracks) + 141.0, seed));
   float paneGlint = (0.14 + 0.28 * paneVal) * p_split;
 
-  // Bright overloaded dome body: translucent bright Fresnel shell + faceted pane shimmer in neon.
+  // Bright overloaded dome body: translucent Fresnel shell grading from c2 (secondary) to c0 (primary),
+  // with faceted pane shimmer catching c1 (accent) light as the dome splits.
   float domeTintA = (1.0 - S) * body * (0.24 + 0.56 * edge * edge + paneGlint);
-  vec4 col = vec4(mix(c0, c1, 0.22 + 0.45 * p_split * paneVal), domeTintA);
+  vec3 bodyRgb = mix(c2, c0, clamp(0.28 + 0.55 * edge * edge, 0.0, 1.0));
+  bodyRgb = mix(bodyRgb, c1, clamp(0.45 * p_split * paneVal, 0.0, 1.0));
+  vec4 col = vec4(bodyRgb, domeTintA);
 
-  // Bright outer rim of the overloaded dome.
+  // Two-tone outer rim: c2 (secondary) outer shell band, c0 (primary) inner band, c1 (accent) overload highlight.
   float rimW = p_rim * (1.0 + 0.22 * p_split);
   float dRim = abs(d + rimW) - rimW;
   float rimA = max(fill(dRim), (1.0 - S) * EDGE * halo(max(dRim, 0.0), 0.14));
-  float hotRim = max(stroke(d + rimW, max(rimW * 0.45, 0.75 * PIXEL)), EDGE * halo(abs(d + rimW), rimW * 1.8));
-  vec3 rimRgb = mix(c0, c1, clamp(hotRim * (0.7 + 0.3 * p_split) + 0.32 * p_split, 0.0, 1.0));
+  float outerBand = S > 0.5 ? step(0.0, d + rimW) : smoothstep(-rimW * 0.2, rimW * 0.35, d + rimW);
+  float hotRim = max(stroke(d + rimW * 1.15, max(rimW * 0.35, 0.75 * PIXEL)), (1.0 - S) * EDGE * halo(abs(d + rimW * 1.15), rimW * 1.4));
+  vec3 rimRgb = mix(c0, c2, outerBand * 0.9);
+  rimRgb = mix(rimRgb, c1, clamp(hotRim * (0.45 + 0.45 * p_split), 0.0, 1.0));
   col = fractureOver(vec4(rimRgb, clamp(rimA, 0.0, 1.0)), col);
 
-  // Outer c2 rim line so the dome reads crisply over light backgrounds.
-  float dOut = d + rimW * 0.25;
-  float outA = max(stroke(dOut, max(rimW * 0.25, 0.75 * PIXEL * S)), (1.0 - S) * EDGE * 0.35 * halo(abs(dOut), 0.06));
-  col = fractureOver(vec4(c2, outA * 0.85), col);
-
-  // Blazing white-hot fracture lines across the dome.
+  // Blazing fracture lines across the dome: c0 halo with bright c1 core.
   float crackA = clamp(max(crackCore, crackGlow * (0.75 + 0.25 * p_split)), 0.0, 1.0);
-  vec3 crackRgb = mix(c0, c1, clamp(crackCore * 0.85 + 0.35 * p_split, 0.0, 1.0));
+  vec3 crackRgb = mix(c0, c1, clamp(crackCore * 0.85 + 0.3 * p_split, 0.0, 1.0));
   col = fractureOver(vec4(crackRgb, crackA), col);
 
   // Sharp epicentre impact flash where the fracture began.

@@ -1,7 +1,7 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
-import { comboBar, comboStreaks } from '../../shapes/combo-plate.ts';
+import { comboBar, comboSlash, comboStreaks } from '../../shapes/combo-plate.ts';
 import { solidRing } from '../../shapes/solid.ts';
 
 type Param = 'size' | 'word' | 'slam' | 'ring' | 'sparks' | 'scatter' | 'streaks' | 'tilt';
@@ -13,7 +13,6 @@ const CLOSE_END = 1.0;
 const WORD_CLOSE_END = 0.96;
 const RING_ROOM = 1.2;
 const WORDS = ['', 'HITS', 'COMBO', 'CHAIN', 'MAX'] as const;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Compute the previous count's characters so the old digits can shatter outward on each combo step. */
 function previousChars(label: string): string[] {
@@ -47,9 +46,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const escalated = fx.intensity >= 1.45;
   const mainRole: Role = escalated ? 'gold' : 'primary';
-  const subRole: Role = escalated ? 'accent' : 'secondary';
-  // Guard against dark ink `core` on light backgrounds so highlights never turn dark blue over gold or primary.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb[mainRole]) ? 'core' : mainRole;
+  const subRole: Role = 'secondary';
+  const accentRole: Role = 'accent';
 
   const displayLabel = fx.label.trim() || '12';
   const wordIdx = Math.max(0, Math.min(WORDS.length - 1, Math.round(fx.p.word)));
@@ -74,25 +72,25 @@ function make(fx: Fx<Param>, calm: boolean): void {
   // ---- 1. Backing burst: soft glow, radial arcade streaks, impact ring & burst sparks BEHIND text ----
   if (soft) {
     fx.shape(glow, {
-      name: 'burst', at: 0.04, dur: 0.44, pos: [0, 0.08 * S],
-      size: ramp(1.05 * S, 1.65 * S, ease.outCubic), color: subRole, color2: mainRole, glow: 0.95,
-      alpha: keys([0, 0], [0.14, escalated ? 0.8 : 0.65], [1, 0]),
+      name: 'burst', at: 0.04, dur: 0.56, pos: [0, 0.08 * S],
+      size: ramp(1.08 * S, 1.72 * S, ease.outCubic), color: subRole, color2: accentRole, glow: 0.92,
+      alpha: keys([0, 0], [0.14, escalated ? 0.82 : 0.68], [1, 0]),
       p: { radius: 0.88, power: 1.7 },
     });
   }
 
   if (!calm) {
     fx.shape(comboStreaks, {
-      name: 'burst', at: 0.05, dur: 0.28, pos: [0, 0.1 * S],
-      size: ramp(1.02 * S, 1.72 * S, ease.outExpo), rot: tilt,
-      color: mainRole, color2: hot, color3: subRole, glow: 0.88,
-      alpha: soft ? fall(0.3, ease.out) : keys([0, 1], [0.76, 1], [1, 0]),
+      name: 'burst', at: 0.05, dur: 0.36, pos: [0, 0.1 * S],
+      size: ramp(1.05 * S, 1.78 * S, ease.outExpo), rot: tilt,
+      color: accentRole, color2: mainRole, color3: subRole, glow: 0.88,
+      alpha: soft ? fall(0.32, ease.out) : keys([0, 1], [0.76, 1], [1, 0]),
       p: {
         streaks: Math.round(fx.p.streaks),
         inner: ramp(0.28, 0.56, ease.outCubic),
         outer: 0.86,
-        width: 0.25,
-        shrink: keys([0, 0.45], [0.22, 1], [0.68, 0.85], [1, 0]),
+        width: 0.27,
+        shrink: keys([0, 0.48], [0.22, 1], [0.7, 0.85], [1, 0]),
       },
     });
   }
@@ -100,18 +98,18 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const ringR = fx.p.ring * S;
   if (flat) {
     fx.shape(solidRing, {
-      name: 'ring', at: 0.06, dur: calm ? 0.32 : 0.26, pos: [0, 0.08 * S],
-      size: ringR, color: mainRole, color2: hot, glow: 0,
-      p: { radius: ramp(0.26, 0.86, ease.outCubic), width: ramp(0.18, 0) },
+      name: 'ring', at: 0.06, dur: calm ? 0.4 : 0.34, pos: [0, 0.08 * S],
+      size: ringR, color: accentRole, color2: mainRole, glow: 0,
+      p: { radius: ramp(0.26, 0.86, ease.outCubic), width: ramp(0.2, 0) },
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', at: 0.06, dur: calm ? 0.38 : 0.3, pos: [0, 0.08 * S],
-      size: ringR * RING_ROOM, color: mainRole, color2: hot, glow: 0.88,
-      alpha: fall(0.22, ease.out),
+      name: 'ring', at: 0.06, dur: calm ? 0.42 : 0.34, pos: [0, 0.08 * S],
+      size: ringR * RING_ROOM, color: accentRole, color2: mainRole, glow: 0.88,
+      alpha: fall(0.24, ease.out),
       p: {
         radius: ramp(0.22 / RING_ROOM, 0.88 / RING_ROOM, ease.outCubic),
-        width: ramp(0.16 / RING_ROOM, 0.024 / RING_ROOM, ease.out),
+        width: ramp(0.17 / RING_ROOM, 0.024 / RING_ROOM, ease.out),
         bloom: 0.75,
       },
     });
@@ -122,22 +120,22 @@ function make(fx: Fx<Param>, calm: boolean): void {
     const sparkCount = Math.round(fx.p.sparks * n);
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.06, count: sparkCount, emit: 0.03,
-      life: [0.22, 0.42], from: { shape: 'ring', r: 0.68 * S, at: [0, 0.08 * S] },
+      life: [0.24, 0.46], from: { shape: 'ring', r: 0.68 * S, at: [0, 0.08 * S] },
       speed: calm ? [1.2 * S, 2.4 * S] : [2.8 * S, 5.2 * S],
       drag: 4.0, gravity: (calm ? 2.5 : 6.2) * S,
-      size: [0.045 * S, 0.078 * S], aspect: [2.2, 4.0], sizeOver: fall(0.32),
-      alphaOver: fall(0.45), color: [hot, mainRole, subRole], glow: 1,
+      size: [0.05 * S, 0.084 * S], aspect: [2.2, 4.0], sizeOver: fall(0.32),
+      alphaOver: fall(0.45), color: [accentRole, mainRole, subRole], glow: 1,
     });
 
     const flareCount = Math.max(2, Math.round(fx.p.sparks * 0.45 * n));
     fx.sprites({
       name: 'sparks', sprite: 'flare', at: 0.08, count: flareCount, emit: 0.05,
-      life: [0.26, 0.46], from: { shape: 'ring', r: 0.74 * S, at: [0, 0.08 * S] },
+      life: [0.28, 0.48], from: { shape: 'ring', r: 0.74 * S, at: [0, 0.08 * S] },
       speed: calm ? [0.75 * S, 1.6 * S] : [1.5 * S, 2.9 * S],
       drag: 3.3, gravity: -1.2 * S,
-      size: [0.095 * S, 0.165 * S], sizeOver: bump(0.25),
+      size: [0.1 * S, 0.17 * S], sizeOver: bump(0.25),
       rot: [0, 1.57], spin: [-4, 4], alphaOver: fade(0.08, 0.42),
-      color: [hot, mainRole], glow: 0.95,
+      color: [accentRole, mainRole], glow: 0.95,
     });
   }
 
@@ -162,7 +160,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
         const wind = fx.look.wind;
 
         fx.text({
-          name: 'scatter', text: ch, at: 0.04, dur: scatterDur, color: mainRole,
+          name: 'scatter', text: ch, at: 0.04, dur: scatterDur, color: accentRole,
           pos: (u) => {
             const t = u * scatterDur;
             const d = (1 - Math.exp(-1.9 * t)) / 1.9;
@@ -179,25 +177,53 @@ function make(fx: Fx<Param>, calm: boolean): void {
     }
   }
 
-  // ---- 3. Slanted HUD nameplate, bold slamming combo count and crisp sub-word on the plate ----
+  // ---- 3. Slanted HUD energy banner, nameplate, bold slamming combo count and crisp sub-word ----
+  fx.shape(comboSlash, {
+    name: 'bar', at: 0.04, dur: CLOSE_END - 0.04,
+    pos: (u) => {
+      const age = 0.04 + u * (CLOSE_END - 0.04);
+      const [tx, ty] = slamTremor(age);
+      return [tx, 0.15 * S + ty];
+    },
+    size: [1.72 * S, 0.56 * S], rot: tilt,
+    color: subRole, color2: accentRole, color3: mainRole, glow: 0.36,
+    alpha: soft
+      ? (u) => {
+        const age = 0.04 + u * (CLOSE_END - 0.04);
+        return 0.68 * Math.min(1, (age - 0.04) / 0.06) * closeCurve(age, CLOSE_END);
+      }
+      : keys([0, 0.95], [0.96, 0.95], [1, 0]),
+    p: {
+      length: 0.84,
+      height: 0.52,
+      shrink: (u) => {
+        const age = 0.04 + u * (CLOSE_END - 0.04);
+        const intro = calm
+          ? ease.outCubic(Math.min(1, (age - 0.04) / 0.12))
+          : ease.outBack(Math.min(1, (age - 0.04) / 0.1));
+        return Math.min(1.06, intro) * closeCurve(age, CLOSE_END);
+      },
+    },
+  });
+
   fx.shape(comboBar, {
     name: 'bar', at: 0.04, dur: WORD_CLOSE_END - 0.04,
     pos: (u) => {
       const age = 0.04 + u * (WORD_CLOSE_END - 0.04);
       const [tx, ty] = slamTremor(age);
-      return [tx, -0.54 * S + ty];
+      return [tx, -0.52 * S + ty];
     },
-    size: [1.14 * S, 0.34 * S], rot: tilt,
-    color: subRole, color2: mainRole, color3: hot, glow: 0.32,
+    size: [1.26 * S, 0.4 * S], rot: tilt,
+    color: subRole, color2: accentRole, color3: mainRole, glow: 0.34,
     alpha: soft
       ? (u) => {
         const age = 0.04 + u * (WORD_CLOSE_END - 0.04);
-        return 0.86 * Math.min(1, (age - 0.04) / 0.06) * closeCurve(age, WORD_CLOSE_END);
+        return 0.88 * Math.min(1, (age - 0.04) / 0.06) * closeCurve(age, WORD_CLOSE_END);
       }
       : keys([0, 0.95], [0.96, 0.95], [1, 0]),
     p: {
-      length: 0.8,
-      height: 0.56,
+      length: 0.82,
+      height: 0.66,
       shrink: (u) => {
         const age = 0.04 + u * (WORD_CLOSE_END - 0.04);
         const intro = ease.outBack(Math.min(1, (age - 0.04) / 0.1));
@@ -249,14 +275,14 @@ function make(fx: Fx<Param>, calm: boolean): void {
 
   // Smaller sub-word ('HITS' / 'COMBO' / 'CHAIN' / 'MAX') sitting crisply centred on the slanted HUD nameplate.
   if (subWord !== '') {
-    const wordSize = 0.4 * S;
+    const wordSize = 0.42 * S;
     fx.text({
-      name: 'word', text: subWord, at: 0.05, dur: WORD_CLOSE_END - 0.05, color: hot,
+      name: 'word', text: subWord, at: 0.05, dur: WORD_CLOSE_END - 0.05, color: accentRole,
       pos: (u) => {
         const age = 0.05 + u * (WORD_CLOSE_END - 0.05);
         const [tx, ty] = slamTremor(age);
         const slide = !calm ? -0.08 * S * (1 - ease.outCubic(Math.min(1, (age - 0.05) / 0.1))) : 0;
-        return [tx, -0.57 * S + ty + slide];
+        return [tx, -0.54 * S + ty + slide];
       },
       size: (u) => {
         const age = 0.05 + u * (WORD_CLOSE_END - 0.05);
@@ -297,13 +323,14 @@ export default defineEffect({
   id: 'text.combo-counter',
   title: 'Combo counter',
   category: 'text',
+  kind: 'hud',
+  objects: [],
   use: 'A hit combo increments: the count slams down with a ring, burst streaks and scattering old digits over a smaller HITS label, escalating in size and gold tone with intensity. Play it at the HUD or target spot with text set to the count.',
   find: {
     en: ['combo counter', 'hit counter', 'combo number', 'combo', 'hits', 'chain counter', 'streak counter', 'arcade combo'],
     zh: ['连击数', '连击计数', '连击数字', '连击特效', '打击数'],
   },
   events: ['combo'],
-  source: 'bullet-hell/combo-counter-burst',
   timing: 'once',
   duration: DURATION,
   extent: 2.3,

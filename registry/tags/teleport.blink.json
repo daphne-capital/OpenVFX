@@ -2,7 +2,7 @@
   "v": 1,
   "id": "teleport.blink",
   "src": {
-    "effects/teleport/blink.ts": "e02b84870564bbb9ee7b0feff97b8bf096ffe9322248b08c8d2c0e0877a7b7e8"
+    "effects/teleport/blink.ts": "e9181d688a831e6672624659b16745d241f49ff93dfaef44e1252a2b1ec48d5f"
   },
   "kind": "rings",
   "kind2": "trail",

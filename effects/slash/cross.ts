@@ -103,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const minW = fx.look.theme.pixel > 0 ? 0.09 / ROOM : 0.045 / ROOM;
     fx.shape(solidRing, {
       name: 'ring', at: crossAt, dur: ringDur, size: ringQuad,
-      color: 'primary', color2: 'core', glow: 0,
+      color: 'accent', color2: 'core', glow: 0,
       p: {
         radius: ramp(0.14 / ROOM, 0.86 / ROOM, ease.outCubic),
         width: keys([0, w0], [0.45, Math.max(minW, w0 * 0.5)], [0.8, minW], [0.95, 0]),
@@ -112,7 +112,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'ring', at: crossAt, dur: ringDur, size: ringQuad,
-      color: 'primary', color2: 'core', glow: 0.85,
+      color: 'accent', color2: 'core', glow: 0.85,
       alpha: keys([0, 0.85], [0.2, 0.9], [0.8, 0.2], [1, 0]),
       p: {
         radius: ramp(0.14 / ROOM, 0.88 / ROOM, ease.outCubic),
@@ -135,7 +135,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 5.0, gravity: 7.5,
       size: [0.048 * sScale, 0.08 * sScale], aspect: [2.4, 4.4],
       sizeOver: fall(0.32), alphaOver: fade(0.04, 0.28),
-      color: ['core', 'primary', 'secondary'], glow: 1,
+      color: ['core', 'accent', 'secondary'], glow: 1,
     });
     fx.sprites({
       name: 'sparks', at: crossAt + 0.01, sprite: 'mote', count: Math.max(2, Math.round(fx.p.sparks * 0.4 * fx.intensity)),
@@ -143,7 +143,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'ring', r: 0.12 * S }, spread: 0.55,
       speed: [1.5 * throwK, 3.4 * throwK], drag: 4, gravity: 5.5,
       size: [0.042 * sScale, 0.068 * sScale], sizeOver: bump(0.25),
-      alphaOver: fade(0.05, 0.32), color: ['core', 'primary'], glow: 0.9,
+      alphaOver: fade(0.05, 0.32), color: ['accent', 'secondary'], glow: 0.9,
     });
   }
 
@@ -172,6 +172,8 @@ export default defineEffect({
   id: 'slash.cross',
   title: 'Cross slash',
   category: 'slash',
+  kind: 'trace',
+  objects: [],
   use: 'Two quick diagonal cuts form an X in front of the attacker, flashing with sparks and a small ring where they cross before fading inward from the tips.',
   find: {
     en: ['cross slash', 'x slash', 'double slash', 'twin cut', 'cross cut', 'critical slash', 'dual blade', 'x strike'],

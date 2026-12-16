@@ -155,6 +155,8 @@ export default defineEffect({
   id: 'trail.sparkle',
   title: 'Sparkle trail',
   category: 'trail',
+  kind: 'trail',
+  objects: [],
   use: 'Twinkling four-point stars and stardust left behind a moving fairy, wand tip or magic pickup. Attach it with follow or moveTo (with sweep 0 for no built-in loop) and call handle.set("moving", 0) while standing still so it drops nothing.',
   find: {
     en: ['sparkle trail', 'fairy dust', 'wand trail', 'magic trail', 'twinkle trail', 'stardust', 'glitter trail', 'star trail', 'pixie dust'],
@@ -199,9 +201,9 @@ export default defineEffect({
       speed: 1.35,
     },
     pixie: {
-      about: 'Delicate pink and mint pixie dust: tiny, rapid twinkles scattered wide with no solid head glow.',
-      colors: ['#ff6be6', '#8a5cff', '#6bffda'],
-      params: { rate: 50, starSize: 0.65, spread: 0.42, twinkle: 2.6, fall: 0.45 },
+      about: 'Delicate pink and mint pixie dust: rapid, shimmering twinkles scattered wide with no solid head glow.',
+      colors: ['#ee2ab8', '#7838ff', '#0cd6a4'],
+      params: { rate: 70, starSize: 0.86, life: 0.92, spread: 0.44, twinkle: 2.5, fall: 0.4 },
       parts: { head: { off: true }, wake: { off: true } },
     },
     arcane: {

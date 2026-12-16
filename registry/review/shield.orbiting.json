@@ -1,16 +1,16 @@
 {
   "id": "shield.orbiting",
-  "author": "neon",
+  "author": "fix-61",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shield/orbiting.ts": "cb48fd1153245dbd40ac3d79a7e534dcea3ce83cc664eca8c67bdf5acf7ef4da",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/hull.ts": "def5cda96c5fb1f425cb865315d996231db8219b8d8900b0ef1c869f09dfaea7"
+    "effects/shield/orbiting.ts": "e9884d1fe04deda85cf2c9c43d0698bc2f24def7b9a0194c661c350f5882bc4a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/hull.ts": "1d5b62184283261d7583ff9728f47c9a663df3420e93aa6b215761cd9b081b2d"
   },
-  "sheet": "a677ffe9bff4a7ef6e8538b72b40eee7ddeda77fd4826485ffcc8a8c49a07a6f",
-  "at": "2026-12-14T12:17:09.797Z",
+  "sheet": "ddb4859f4b466c4a5e5ffe080c4533982770c82a334a82c828bac546b3126a7d",
+  "at": "2026-12-16T16:33:38.951Z",
   "history": []
 }

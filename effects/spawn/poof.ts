@@ -1,5 +1,5 @@
 import { defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { disc, glow, ring } from '../../shapes/basic.ts';
 
 type Params = 'size' | 'puffs' | 'puffSize' | 'rise' | 'stars' | 'starSize' | 'ring' | 'burst';
@@ -7,7 +7,6 @@ type Params = 'size' | 'puffs' | 'puffSize' | 'rise' | 'stars' | 'starSize' | 'r
 const DURATION = 0.8;
 /** Margin around the pop ring so its soft halo never clips against the quad edge. */
 const ROOM = 1.25;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for full and reduced-motion versions so both stay in sync. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -20,20 +19,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pixel = fx.look.theme.pixel > 0;
   const chunk = fx.look.chunk;
 
-  // Use core as bright highlight on dark backdrops; on light backdrops primary holds crisp colour.
-  const hot: Role = fx.look.backdrop === 'dark' && lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
-  const cloudPaint: readonly Role[] = [hot, 'primary', 'secondary'];
-
   // ---- 1. Brief central pop flash right as the cloud snaps open (hides the instant of appearance).
   if (soft) {
     fx.shape(glow, {
-      name: 'flash', dur: 0.16, size: R * 1.15, color: 'primary', color2: hot, glow: 1,
+      name: 'flash', dur: 0.16, size: R * 1.15, color: 'accent', color2: 'core', glow: 1,
       alpha: keys([0, 0.9], [0.28, 0.75], [1, 0]), p: { power: 1.5 },
     });
   } else {
     fx.shape(disc, {
-      name: 'flash', dur: 0.13, size: ramp(R * 0.65, 0, ease.in), color: 'primary', color2: hot,
-      glow: 0.5, alpha: 1, p: { radius: 0.85, bloom: 0.3 },
+      name: 'flash', dur: 0.13, size: ramp(R * 0.65, 0, ease.in), color: 'accent', color2: 'core',
+      glow: 0.5, alpha: 1, p: { radius: 0.85, bloom: 0.3, hole: -1 },
     });
   }
 
@@ -41,7 +36,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (fx.p.ring >= 0.05) {
     const ringW = (soft ? 0.14 : 0.22 * Math.sqrt(chunk)) / ROOM;
     fx.shape(ring, {
-      name: 'ring', at: 0.01, dur: soft ? 0.21 : 0.16, size: R * 1.24 * fx.p.ring * ROOM, color: 'primary', color2: hot,
+      name: 'ring', at: 0.01, dur: soft ? 0.21 : 0.16, size: R * 1.24 * fx.p.ring * ROOM, color: 'accent', color2: 'core',
       glow: 0.85, alpha: soft ? fall(0.35, ease.out) : 1,
       p: {
         radius: ramp(0.24 / ROOM, 0.9 / ROOM, ease.outCubic),
@@ -58,7 +53,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'disc', r: R * 0.34 }, speed: [0.45 * R * burst, 1.15 * R * burst], drag: 4.4,
     gravity: -1.8 * rise, size: [0.35 * basePuff, 0.49 * basePuff],
     sizeOver: keys([0, 0.3], [0.15, 1.14], [0.56, 0.95], [1, 0]),
-    alpha: soft ? 0.84 : 1, alphaOver: fade(0.05, 0.45), color: cloudPaint, glow: soft ? 0.44 : 0.08,
+    alpha: soft ? 0.84 : 1, alphaOver: fade(0.05, 0.45), color: ['core', 'primary', 'primary'], glow: soft ? 0.44 : 0.08,
   });
 
   // ---- 4. Eight to twelve round puffs bursting outward from a character-sized ring in 0.1 s, merging and rolling upward.
@@ -68,7 +63,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     gravity: -2.3 * rise, wobble: calm ? { amp: 0.03, freq: 1.5 } : { amp: 0.09, freq: 2.5 },
     size: [0.26 * basePuff, 0.39 * basePuff],
     sizeOver: keys([0, 0.32], [0.14, 1.1], [0.52, 1.02], [0.82, 0.72], [1, 0]),
-    alpha: soft ? 0.78 : 1, alphaOver: fade(0.05, 0.48), color: cloudPaint, glow: soft ? 0.38 : 0.06,
+    alpha: soft ? 0.78 : 1, alphaOver: fade(0.05, 0.48), color: ['primary', 'secondary', 'secondary'], glow: soft ? 0.38 : 0.06,
   });
 
   // ---- 5. Smaller light wisps rolling off the upper edge of the cloud as it thins out before 0.8 s.
@@ -79,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     wobble: calm ? { amp: 0.04, freq: 1.4 } : { amp: 0.13, freq: 2.6 },
     size: [0.13 * basePuff, 0.22 * basePuff],
     sizeOver: keys([0, 0.25], [0.22, 1], [0.75, 0.78], [1, 0]),
-    alpha: soft ? 0.65 : 0.96, alphaOver: fade(0.08, 0.46), color: ['primary', 'secondary'], glow: soft ? 0.32 : 0.04,
+    alpha: soft ? 0.65 : 0.96, alphaOver: fade(0.08, 0.46), color: 'accent', glow: soft ? 0.32 : 0.04,
   });
 
   // ---- 6. Playful small stars popping outward past the cloud's edge.
@@ -91,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       gravity: -1.1 * rise, size: [0.15 * sSize, 0.23 * sSize],
       rot: pixel ? 0 : [0, TAU], spin: calm || pixel ? 0 : [-4.5, 4.5],
       sizeOver: keys([0, 0.1], [0.2, 1.18], [0.72, 0.88], [1, 0]),
-      alphaOver: fade(0.04, 0.34), color: [hot, 'gold', 'primary'], glow: 1,
+      alphaOver: fade(0.04, 0.34), color: ['core', 'accent', 'accent'], glow: 1,
     });
   }
 
@@ -107,6 +102,8 @@ export default defineEffect({
   id: 'spawn.poof',
   title: 'Smoke poof',
   category: 'spawn',
+  kind: 'vapour',
+  objects: [],
   use: 'Something appears or vanishes behind a quick, friendly cloud of smoke and popping stars; play it centred on the character and swap them in or out on the "covered" signal at 0.1 s.',
   find: {
     en: ['smoke poof', 'poof', 'spawn puff', 'cartoon smoke', 'vanish puff', 'magic poof', 'ninja smoke', 'pop in', 'appear cloud'],
@@ -121,7 +118,6 @@ export default defineEffect({
   // At size 1.8, burst 1.7, rise 2, ring 1.8 and puffSize 1.7, the cloud and popping stars reach ~4.7 units from center.
   extentMax: 4.9,
   elemental: true,
-  source: 'teleportation/puff-cover',
   params: {
     size: { default: 1, min: 0.5, max: 1.8, about: 'Overall radius of the cloud in units; 1 hides a character-sized target.' },
     puffs: { default: 10, min: 4, max: 24, about: 'Number of round puffs bursting outward round the cloud\'s ring.' },

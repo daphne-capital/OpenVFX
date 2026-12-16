@@ -1,16 +1,16 @@
 {
   "id": "ui.click-marker",
-  "author": "neon",
+  "author": "fix-72",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ui/click-marker.ts": "8f8c7ef546ffa050024ed0ece08d2697d1c45f87412441233d675676102eff96",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/ui/click-marker.ts": "44964c060425d1e90ca4075303ac62507fd568006df97b43a2e50921fc8a42bb",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/click-marker.ts": "b4585b49e13201b7d41e4631bf2cdffe892d0697410e5d95a549279b77417317"
   },
-  "sheet": "ddb08c22ccd20307b84ffcac4398b06983fa4e5c3475d56240a32f810a40faec",
-  "at": "2026-12-14T13:46:41.623Z",
+  "sheet": "bdf056accd197dfc89fde93e586487ce8b3c5adb6d4d82b5053df359ff5f017d",
+  "at": "2026-12-16T16:48:02.224Z",
   "history": []
 }

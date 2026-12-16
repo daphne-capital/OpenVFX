@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shield.orbiting",
   "src": {
-    "effects/shield/orbiting.ts": "cb48fd1153245dbd40ac3d79a7e534dcea3ce83cc664eca8c67bdf5acf7ef4da"
+    "effects/shield/orbiting.ts": "e9884d1fe04deda85cf2c9c43d0698bc2f24def7b9a0194c661c350f5882bc4a"
   },
   "kind": "orbit",
   "kind2": null,

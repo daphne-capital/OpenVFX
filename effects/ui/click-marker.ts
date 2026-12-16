@@ -202,6 +202,8 @@ export default defineEffect({
   id: 'ui.click-marker',
   title: 'Move command marker',
   category: 'ui',
+  kind: 'rings',
+  objects: [],
   use: 'A player clicks the ground to send a unit there. Play it flat on the floor at the clicked world point.',
   find: {
     en: ['click marker', 'move command', 'ground click', 'move order', 'waypoint', 'rts click', 'destination marker', 'tap ground'],
@@ -241,9 +243,11 @@ export default defineEffect({
       params: { size: 1.65, chevrons: 8, ringWidth: 1.4, flashSize: 1.5, motes: 18 },
     },
     subtle: {
-      about: 'A quiet, compact click tick: small, thin ring with two minimal chevrons and no motes.',
-      opacity: 0.85,
-      params: { size: 0.62, chevrons: 2, chevronSize: 0.75, ringWidth: 0.65, flashSize: 0.65, motes: 0 },
+      about: 'A quiet, compact slate click tick: smaller ring with two minimal chevrons, normal blend and no motes.',
+      colors: ['#5684ad', '#2c4c70', '#8dc0e8'],
+      blend: 'normal',
+      glow: 0.65,
+      params: { size: 0.8, chevrons: 2, chevronSize: 0.9, ringWidth: 0.9, flashSize: 0.85, motes: 0 },
     },
     lockOn: {
       about: 'A cyan target lock: three rotating chevrons snapping tight onto a bright electric reticle flash.',

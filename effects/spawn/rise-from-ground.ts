@@ -46,17 +46,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [R * 1.28, R * 1.05],
     color: 'primary',
     color2: 'secondary',
-    color3: 'core',
+    color3: 'accent',
     glow: soft ? 0.65 : 0.08,
-    alpha: (u) => {
-      if (solid > 0) return u < 0.88 ? 1 : 0;
-      return fade(0.05, 0.24)(u);
-    },
+    alpha: solid > 0 ? 1 : fade(0.05, 0.24),
     p: {
       radius: 0.74,
       cracks: crackCount,
       open: (u) => {
-        if (u < bulgeFrac) return 0.28 + 0.72 * ease.outCubic(u / Math.max(0.01, bulgeFrac));
+        if (u < bulgeFrac) return 0.14 + 0.86 * ease.outCubic(u / Math.max(0.01, bulgeFrac));
         const after = (u - bulgeFrac) / Math.max(0.01, 1 - bulgeFrac);
         return after < 0.42 ? 1 : Math.max(0, 1 - ease.in((after - 0.42) / 0.46));
       },
@@ -83,12 +80,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 0.6,
       size: [0.07 * rockSz, 0.115 * rockSz],
       aspect: [1.0, 1.45],
-      sizeOver: keys([0, 0.4], [0.18, 1], [0.78, 0.9], [1, 0]),
+      sizeOver: solid > 0 ? keys([0, 0], [0.16, 1], [0.78, 0.9], [1, 0]) : keys([0, 0.4], [0.18, 1], [0.78, 0.9], [1, 0]),
       rot: [0, TAU],
       spin: calm ? [-2, 2] : [-7, 7],
-      color: ['core', 'primary', 'secondary'],
+      color: ['accent', 'primary', 'secondary'],
       alpha: 1,
-      alphaOver: fade(0.06, 0.25),
+      alphaOver: solid > 0 ? () => 1 : fade(0.06, 0.25),
       glow: soft ? 0.42 : 0.06,
       each: floorClip,
     });
@@ -112,10 +109,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: 'primary',
     color2: 'secondary',
     glow: soft ? 0.35 : 0.05,
-    alpha: solid > 0 ? keys([0, 1], [0.76, 1], [0.82, 0]) : keys([0, 0.25], [0.16, 0.76], [0.62, 0.42], [0.9, 0]),
+    alpha: solid > 0 ? 1 : keys([0, 0.25], [0.16, 0.76], [0.62, 0.42], [0.9, 0]),
     p: {
       radius: ramp(0.24, 0.82, ease.outCubic),
-      width: solid > 0 ? keys([0, 0.16], [0.22, 0.2], [0.8, 0]) : keys([0, 0.14], [0.22, 0.22], [0.9, 0.04]),
+      width: solid > 0 ? keys([0, 0.03], [0.22, 0.2], [0.78, 0.03], [0.84, 0]) : keys([0, 0.14], [0.22, 0.22], [0.9, 0.04]),
     },
   });
 
@@ -133,12 +130,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: [1.5 * R, 2.7 * R],
     drag: 3.4,
     size: [0.18 * (0.7 + 0.3 * R) * dustScale, 0.31 * (0.7 + 0.3 * R) * dustScale],
-    sizeOver: keys([0, 0.3], [0.2, 1], [0.72, 1.05], [1, 0]),
+    sizeOver: solid > 0 ? keys([0, 0], [0.18, 1], [0.72, 1.05], [1, 0]) : keys([0, 0.3], [0.2, 1], [0.72, 1.05], [1, 0]),
     rot: [0, TAU],
     spin: [-1.4, 1.4],
     color: ['primary', 'secondary'],
-    alpha: coarse ? 1 : soft ? 0.4 : 0.84,
-    alphaOver: fade(0.1, 0.45),
+    alpha: solid > 0 ? 1 : 0.4,
+    alphaOver: solid > 0 ? () => 1 : fade(0.1, 0.45),
     glow: soft ? 0.24 : 0.04,
   });
 
@@ -158,12 +155,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     gravity: 2.8,
     drag: 2.5,
     size: [0.22 * (0.7 + 0.3 * R) * dustScale, 0.4 * (0.7 + 0.3 * R) * dustScale],
-    sizeOver: keys([0, 0.35], [0.22, 1], [0.7, 1.1], [1, 0]),
+    sizeOver: solid > 0 ? keys([0, 0], [0.2, 1], [0.7, 1.1], [1, 0]) : keys([0, 0.35], [0.22, 1], [0.7, 1.1], [1, 0]),
     rot: [0, TAU],
     spin: calm ? [-0.5, 0.5] : [-1.8, 1.8],
-    color: ['primary', 'secondary'],
-    alpha: coarse ? 1 : soft ? 0.44 : 0.84,
-    alphaOver: fade(0.08, 0.42),
+    color: ['accent', 'primary', 'secondary'],
+    alpha: solid > 0 ? 1 : 0.44,
+    alphaOver: solid > 0 ? () => 1 : fade(0.08, 0.42),
     glow: soft ? 0.28 : 0.04,
     each: floorClip,
   });
@@ -175,12 +172,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: 0.22,
     pos: [0, 0.24 * H],
     size: [R * 0.85, R * 0.68 * H],
-    color: 'primary',
+    color: 'accent',
     color2: 'core',
     glow: soft ? 0.9 : 0.15,
-    alpha: solid > 0 ? keys([0, 1], [0.72, 1], [0.82, 0]) : fall(0.15, ease.out),
+    alpha: solid > 0 ? (u) => (u < 0.8 ? 1 : 0) : fall(0.15, ease.out),
     p: {
-      radius: solid > 0 ? keys([0, 0.35], [0.3, 0.9], [0.78, 0.08], [0.82, 0]) : ramp(0.28, 0.92, ease.outCubic),
+      radius: solid > 0 ? keys([0, 0.35], [0.3, 0.9], [0.78, 0.08], [0.8, 0]) : ramp(0.28, 0.92, ease.outCubic),
       spikes: 9,
       sharp: 1.5,
       inner: 0.28,
@@ -210,12 +207,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 0.45,
     size: [0.1 * rockSz * (soft ? 1.24 : 1), 0.18 * rockSz * (soft ? 1.24 : 1)],
     aspect: [1.1, 1.7],
-    sizeOver: keys([0, 0.55], [0.12, 1], [0.76, 0.92], [1, 0]),
+    sizeOver: solid > 0 ? keys([0, 0], [0.12, 1], [0.76, 0.92], [1, 0]) : keys([0, 0.55], [0.12, 1], [0.76, 0.92], [1, 0]),
     rot: [0, TAU],
     spin: calm ? [-2.2, 2.2] : [-6.5, 6.5],
-    color: ['core', 'primary', 'secondary'],
+    color: ['accent', 'accent', 'primary'],
     alpha: 1,
-    alphaOver: fade(0.04, 0.24),
+    alphaOver: solid > 0 ? () => 1 : fade(0.04, 0.24),
     glow: soft ? 0.48 : 0.08,
     each: floorClip,
   });
@@ -236,12 +233,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 0.5,
     size: [0.105 * rockSz * (soft ? 1.2 : 1), 0.165 * rockSz * (soft ? 1.2 : 1)],
     aspect: [1.05, 1.5],
-    sizeOver: keys([0, 0.5], [0.12, 1], [0.74, 0.88], [1, 0]),
+    sizeOver: solid > 0 ? keys([0, 0], [0.12, 1], [0.74, 0.88], [1, 0]) : keys([0, 0.5], [0.12, 1], [0.74, 0.88], [1, 0]),
     rot: [0, TAU],
     spin: calm ? [-1.8, 1.8] : [-5.5, 5.5],
     color: ['primary', 'secondary'],
     alpha: 1,
-    alphaOver: fade(0.04, 0.26),
+    alphaOver: solid > 0 ? () => 1 : fade(0.04, 0.26),
     glow: soft ? 0.34 : 0.05,
     each: floorClip,
   });
@@ -252,7 +249,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: bulgeDur,
     dur: 0.5,
     pos: [0, 0.35],
-    color: 'primary',
+    color: 'accent',
     intensity: bump(0.2),
     radius: R * 2.8,
   });
@@ -270,6 +267,8 @@ export default defineEffect({
   id: 'spawn.rise-from-ground',
   title: 'Rise from ground',
   category: 'spawn',
+  kind: 'spray',
+  objects: [],
   use: 'A monster pushes up out of the earth: play it at the creature\'s feet on the ground and raise the creature through the burst on the "erupt" signal.',
   find: {
     en: ['rise from ground', 'emerge', 'burrow out', 'unburrow', 'ground spawn', 'earth burst', 'monster spawn', 'erupt from earth'],

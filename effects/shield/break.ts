@@ -39,7 +39,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   fx.shape(shieldFracture, {
     name: 'dome', dur: domeDur,
     size: ramp(quad, quad * (calm ? 1.04 : 1.08), ease.inCubic),
-    color: 'primary', color2: 'core', color3: 'secondary',
+    color: 'primary', color2: 'accent', color3: 'secondary',
     glow: calm ? 0.65 : 0.92,
     alpha: flat ? keys([0, 1], [0.94, 1], [1, 0]) : keys([0, 0.95], [0.78, 1], [1, 0]),
     p: {
@@ -59,7 +59,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'flash', at: snapAt, dur: 0.095,
       size: ramp(R * 0.95 * k, R * 1.48 * k, ease.outExpo),
       rot: fx.rand.angle(),
-      color: 'primary', color2: 'core', glow: 0.95,
+      color: 'accent', color2: 'core', glow: 0.95,
       alpha: soft ? fall(0.25) : keys([0, 1], [0.7, 1], [0.75, 0]),
       p: {
         spikes: Math.round(fx.p.cracks) + 1,
@@ -75,7 +75,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'flash', at: snapAt, dur: calm ? 0.16 : 0.13,
       size: ramp(R * 1.15 * k, R * 1.65 * k, ease.outCubic),
       color: 'primary', color2: 'core', glow: calm ? 0.7 : 1,
-      alpha: keys([0, calm ? 0.5 : 0.88], [0.3, calm ? 0.4 : 0.65], [1, 0]),
+      alpha: keys([0, calm ? 0.5 : 0.82], [0.3, calm ? 0.4 : 0.58], [1, 0]),
       p: { power: 1.75 },
     });
   }
@@ -89,7 +89,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     fx.shape(solidRing, {
       name: 'ring', at: snapAt, dur: 0.22,
       size: ringQuad,
-      color: 'primary', color2: 'core', glow: 0,
+      color: 'secondary', color2: 'accent', glow: 0,
       p: {
         radius: ramp(startFrac, endFrac, ease.outCubic),
         width: keys([0, 0.16 / ROOM], [0.65, 0.1 / ROOM], [0.88, 0]),
@@ -99,7 +99,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     fx.shape(ring, {
       name: 'ring', at: snapAt, dur: 0.25,
       size: ringQuad,
-      color: 'primary', color2: 'core', glow: 0.95,
+      color: 'secondary', color2: 'accent', glow: 0.95,
       alpha: keys([0, 0.96], [0.35, 0.82], [1, 0]),
       p: {
         radius: ramp(startFrac, endFrac, ease.outCubic),
@@ -130,7 +130,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? [-2.5, 2.5] : [-12, 12],
     sizeOver: keys([0, 0.88], [0.12, 1], [0.76, 0.9], [1, 0]),
     alphaOver: fade(0.05, 0.28),
-    color: ['core', 'primary', 'primary', 'primary'], glow: 0.98,
+    color: ['primary', 'secondary', 'secondary', 'secondary'], glow: 0.98,
     each: calm ? undefined : tumble,
   });
 
@@ -144,7 +144,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? [-2.5, 2.5] : [-14, 14],
     sizeOver: keys([0, 0.88], [0.12, 1], [0.76, 0.9], [1, 0]),
     alphaOver: fade(0.05, 0.28),
-    color: ['core', 'primary', 'primary', 'accent'], glow: 0.98,
+    color: ['accent', 'primary', 'primary', 'primary'], glow: 0.98,
     each: calm ? undefined : tumble,
   });
 
@@ -155,11 +155,11 @@ function make(fx: Fx<Param>, calm: boolean): void {
     life: [0.24, Math.max(0.32, 0.62 - snapAt)],
     from: { shape: 'disc', r: R * 0.95 },
     speed: [topSpeed * 0.35, topSpeed * 0.85], drag: 2.5, gravity: grav * 0.65,
-    size: [0.105 * sz, 0.175 * sz],
+    size: [0.125 * sz, 0.205 * sz],
     rot: [-0.25, 0.25], spin: calm ? 0 : [-4, 4],
-    sizeOver: keys([0, 0.2], [0.2, 1], [0.52, 0.48], [0.76, 0.95], [1, 0]),
-    alphaOver: fall(0.45),
-    color: ['core', 'core', 'primary'], glow: 1,
+    sizeOver: keys([0, 0.35], [0.18, 1], [0.5, 0.6], [0.75, 0.95], [1, 0]),
+    alphaOver: fade(0.05, 0.35),
+    color: ['core', 'accent', 'accent'], glow: 1,
   });
   fx.sprites({
     name: 'glints', sprite: 'spark', at: snapAt, count: Math.max(6, Math.round(totalShards * 0.4)), emit: 0.02,
@@ -168,7 +168,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     speed: [topSpeed * 0.65, topSpeed * 1.2], drag: 4.5, gravity: grav * 0.6,
     size: [0.055, 0.09], aspect: [2.4, 4.4], rot: 'velocity',
     sizeOver: fall(0.35), alphaOver: fall(0.45),
-    color: ['core', 'primary'], glow: 1,
+    color: ['core', 'accent', 'accent'], glow: 1,
   });
 
   // ---- 6. Light, glassy crash audio, and crisp shatter shake.
@@ -189,6 +189,8 @@ export default defineEffect({
   id: 'shield.break',
   title: 'Shield break',
   category: 'shield',
+  kind: 'debris',
+  objects: ['dome'],
   use: 'An energy shield is overwhelmed by damage and shatters violently into falling shards. Play it centred on the shielded character.',
   find: {
     en: ['shield break', 'barrier shatter', 'force field break', 'guard break', 'bubble burst', 'shield shatter', 'broken shield'],

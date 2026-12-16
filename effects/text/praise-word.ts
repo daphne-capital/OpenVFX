@@ -94,18 +94,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
   // Higher ratings add a celebratory outer echo ring a beat after the first.
   if (r >= 0.8 && !calm) {
-    const echoStrength = Math.min(1, (r - 0.8) / 1.2);
+    const echoStrength = Math.min(1, (r - 0.5) / 1.5);
     const echoPos = (u: number): readonly [number, number] => [0, rise * (0.14 + 0.24 * ease.outCubic(u))];
     if (flat) {
       fx.shape(solidRing, {
-        name: 'ring', at: 0.08, dur: 0.32, pos: echoPos, size: ringR * 1.24, color: 'secondary', color2: accentRole, glow: 0,
-        p: { radius: ramp(0.36, 0.92, ease.outCubic), width: ramp(0.1 * echoStrength + 0.04, 0) },
+        name: 'ring', at: 0.09, dur: 0.28, pos: echoPos, size: ringR * 1.26, color: accentRole, color2: accentRole, glow: 0,
+        p: { radius: ramp(0.42, 0.94, ease.outCubic), width: ramp(0.095 + 0.055 * echoStrength, 0, ease.in) },
       });
     } else {
       fx.shape(ring, {
-        name: 'ring', at: 0.08, dur: 0.34, pos: echoPos, size: ringR * 1.26, color: accentRole, color2: 'secondary', glow: 0.8,
-        alpha: (u) => (0.42 + 0.38 * echoStrength) * fall(0.2, ease.out)(u),
-        p: { radius: ramp(0.34, 0.92, ease.outCubic), width: ramp(0.09, 0.02, ease.out), bloom: 0.65 },
+        name: 'ring', at: 0.08, dur: 0.36, pos: echoPos, size: ringR * 1.26, color: accentRole, color2: accentRole, glow: 0.82,
+        alpha: (u) => (0.62 + 0.32 * echoStrength) * fall(0.24, ease.out)(u),
+        p: { radius: ramp(0.38, 0.94, ease.outCubic), width: ramp(0.115 + 0.03 * echoStrength, 0.026, ease.out), bloom: 0.72 },
       });
     }
   }
@@ -117,8 +117,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const streakBase = {
       name: 'streaks', at: 0.02, sprite: 'spark' as const, life: calm ? ([0.22, 0.32] as const) : ([0.22, 0.38] as const),
       speed: calm ? ([0.6, 1.2] as const) : ([2.6 * ringR, 4.4 * ringR] as const),
-      drag: calm ? 4.5 : 4.4, size: [0.048, 0.08] as const, aspect: [2.6, 4.4] as const, sizeOver: fall(0.22),
-      alphaOver: fade(0.05, 0.35), color: [hot, mainRole, 'secondary'] as readonly Role[], glow: 0.95,
+      drag: calm ? 4.5 : 4.4, size: [0.055, 0.09] as const, aspect: [2.6, 4.4] as const, sizeOver: fall(0.22),
+      alphaOver: fade(0.05, 0.35), color: [hot, accentRole, accentRole] as readonly Role[], glow: 0.95,
     };
     const arcR = ringR * 0.48;
     const arcAt = [0, rise * 0.2] as const;
@@ -132,7 +132,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 3. Twinkling star sparkles bursting around the perimeter of the word (never burying the letters)
   const sparkCount = Math.round(fx.p.sparkles * tierSparkles * fx.intensity);
   const chunkSpread = Math.sqrt(fx.look.chunk);
-  const sparkScale = pixel ? 0.78 : 1;
+  const sparkScale = pixel ? 0.68 : 1;
   if (sparkCount > 0) {
     const sparkRing = Math.max(wordH * 0.62, ringR * 0.56);
     fx.sprites({
@@ -140,9 +140,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'ring', r: sparkRing, at: [0, rise * 0.3] },
       speed: calm ? [0.25, 0.65] : [1.1 * ringR * chunkSpread, 2.25 * ringR * chunkSpread],
       drag: 3.8, gravity: -1.25,
-      size: [(0.11 + 0.022 * r) * sparkScale, (0.2 + 0.035 * r) * sparkScale], sizeOver: bump(0.28),
+      size: [(0.13 + 0.025 * r) * sparkScale, (0.23 + 0.035 * r) * sparkScale], sizeOver: bump(0.28),
       rot: [0, 1.57], spin: calm ? 0 : [-2.6, 2.6],
-      color: [hot, accentRole, 'secondary'], glow: 0.9, alphaOver: fade(0.06, 0.34),
+      color: [hot, accentRole, accentRole], glow: 0.9, alphaOver: fade(0.06, 0.34),
     });
   }
 
@@ -179,7 +179,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'shimmer', at: SHIMMER_AT, dur: SHIMMER_DUR,
       pos: (u) => [0, wordY(wordUAt(SHIMMER_AT + u * SHIMMER_DUR))],
       size: [wordHalfW, wordH * 0.46],
-      color: mainRole, color2: hot, glow: soft ? 0.88 : 0.25,
+      color: accentRole, color2: hot, glow: soft ? 0.88 : 0.25,
       alpha: flat ? 1 : fade(0.14, 0.24),
       p: {
         sweep: ramp(-0.78, 0.78, ease.inOut),
@@ -214,6 +214,8 @@ export default defineEffect({
   id: 'text.praise-word',
   title: 'Praise word',
   category: 'text',
+  kind: 'glyph',
+  objects: [],
   use: 'A judgement word pops in to reward timing or skill (GOOD, GREAT, PERFECT); pass the word as text and place it over the note or match.',
   find: {
     en: ['praise word', 'judgement', 'perfect', 'great', 'good', 'rhythm rating', 'timing feedback', 'grade popup', 'skill reward', 'floating text'],

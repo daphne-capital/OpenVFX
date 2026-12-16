@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.sparkle",
   "src": {
-    "effects/trail/sparkle.ts": "82eb53190081ff03c3ae786c0e9504bcdf7cd2785c70482a45714689796c76d8"
+    "effects/trail/sparkle.ts": "0aee74a27030f6214fa1b42d6017ad6845a2ce64274a557b3d01f4d5e7012f1e"
   },
   "kind": "trail",
   "kind2": "glints",

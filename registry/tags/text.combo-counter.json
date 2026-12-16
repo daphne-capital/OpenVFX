@@ -2,7 +2,7 @@
   "v": 1,
   "id": "text.combo-counter",
   "src": {
-    "effects/text/combo-counter.ts": "1f221e57e3b8ebc6a041f32adae197e0697e9e5610a8bb5ac1648a0c406a3f10"
+    "effects/text/combo-counter.ts": "2e4d76a9775c45f74d8eb7dd2ce33720c445ef31be3122362002acfb57f59e37"
   },
   "kind": "hud",
   "kind2": "spray",

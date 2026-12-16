@@ -55,7 +55,7 @@ vec4 shape(vec2 uv) {
 
   float cov = max(max(cRing, cTick), cDot);
   float a = max(cov, glowA);
-  vec3 col = mix(c0, c1, clamp(0.45 * cRing + 0.7 * cTick + 0.85 * cDot, 0.0, 1.0));
+  vec3 col = mix(c0, c1, clamp(0.14 * cRing + 0.35 * cTick + 0.6 * cDot, 0.0, 1.0));
   return vec4(col, a);
 }`,
 });
@@ -106,21 +106,26 @@ vec4 shape(vec2 uv) {
 
   // Tight inner pressure ring trailing behind the shock front.
   float r2 = p_radius * (0.72 + 0.14 * p_progress);
-  float w2Raw = p_width * 0.46 * (1.0 - 0.5 * p_progress);
+  float w2Raw = p_width * 0.52 * (1.0 - 0.45 * p_progress);
   float w2 = max(w2Raw, PIXEL * 0.58);
   float d2 = abs(r - r2);
   float on2 = step(minW, w2Raw);
   float c2Cov = (PIXEL > 0.0 ? step(d2, w2)
-              : (S > 0.5 ? 1.0 - smoothstep(w2 - uvPx, w2 + uvPx, d2) : stroke(d2, w2))) * on2 * 0.72 * arcMask;
+              : (S > 0.5 ? 1.0 - smoothstep(w2 - uvPx, w2 + uvPx, d2) : stroke(d2, w2))) * on2 * 0.84 * arcMask;
 
   float quadFade = 1.0 - smoothstep(0.84, 0.97, r);
   float glowA = (1.0 - S) * EDGE * 0.75 * halo(max(d1 - w1, 0.0), w1 * 3.2 + 0.06) * quadFade * on1 * arcMask;
 
   float cov = max(c1Cov, c2Cov);
   float a = max(cov, glowA);
-  float hot = (1.0 - clamp(d1 / max(w1, 0.002), 0.0, 1.0)) * (1.0 - 0.4 * p_progress);
-  vec3 col = mix(c0, c1, clamp(0.25 + 0.65 * hot, 0.0, 1.0));
-  col = mix(mix(c0, c2, 0.3), col, max(c1Cov, 1.0 - c2Cov));
+  float coolT = smoothstep(0.12, 0.82, p_progress);
+  float hot = (1.0 - clamp(d1 / max(w1, 0.002), 0.0, 1.0)) * (1.0 - 0.65 * p_progress);
+  vec3 outerCol = mix(c0, c2, 0.68 * coolT);
+  vec3 ringCol = mix(outerCol, c1, clamp(0.12 + 0.55 * hot, 0.0, 1.0));
+  vec3 haloCol = mix(c0, c2, 0.45 + 0.45 * coolT);
+  vec3 innerCol = mix(c2, c0, 0.22);
+  vec3 col = mix(haloCol, ringCol, c1Cov);
+  col = mix(col, innerCol, c2Cov * (1.0 - c1Cov));
 
   float dSigned = d1 - w1;
   float inkD = dSigned * max(1.0, 0.06 / max(w1, 1e-4));

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "spawn.rise-from-ground",
   "src": {
-    "effects/spawn/rise-from-ground.ts": "04cd33d7834460f672e66060bdb8f6194bddc165d8b0c90903958a1b119ca86a"
+    "effects/spawn/rise-from-ground.ts": "2fbc84abdce950524fc6a3c309bdcb00d16b226c1676778e10911d179051434b"
   },
   "kind": "spray",
   "kind2": "vapour",

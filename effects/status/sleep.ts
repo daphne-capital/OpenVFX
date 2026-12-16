@@ -256,6 +256,8 @@ export default defineEffect({
   id: 'status.sleep',
   title: 'Sleeping',
   category: 'status',
+  kind: 'bubbles',
+  objects: [],
   use: 'A character is asleep: play it just above their head and stop it when they wake up.',
   find: {
     en: ['sleep', 'sleeping', 'zzz', 'asleep', 'nap', 'drowsy', 'slumber', 'sleep debuff', 'snore'],
@@ -291,8 +293,9 @@ export default defineEffect({
       params: { riseHeight: 2, rate: 2, zSize: 0.42, bubbleSize: 0.44, sway: 0.36 },
     },
     nap: {
-      about: 'A light catnap: small, gentle Z marks drifting low with no sleep bubble and only a few faint motes.',
-      params: { riseHeight: 0.85, rate: 2, zSize: 0.18, bubbleSize: 0, sparkles: 2 },
+      about: 'A light catnap: gentle sage-teal Z marks drifting low with no sleep bubble and a few soft sleepy motes.',
+      colors: ['#34b890', '#186258', '#a6edd5'],
+      params: { riseHeight: 1.1, rate: 3, zSize: 0.23, sway: 0.16, tilt: 0.18, bubbleSize: 0, sparkles: 6 },
       parts: { bubble: { off: true } },
     },
     drowsy: {

@@ -1,16 +1,16 @@
 {
   "id": "spawn.rise-from-ground",
-  "author": "neon",
+  "author": "fix-65",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/spawn/rise-from-ground.ts": "04cd33d7834460f672e66060bdb8f6194bddc165d8b0c90903958a1b119ca86a",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/ground-eruption.ts": "e2528c6e9657515b7b49ac886fdffd36b27dcd36e0ee33309404422181728f4b"
+    "effects/spawn/rise-from-ground.ts": "2fbc84abdce950524fc6a3c309bdcb00d16b226c1676778e10911d179051434b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ground-eruption.ts": "87012383a391a39805d0a26eec96f0fae7e3aa6c6e6af206e9fe293c71fc84dd"
   },
-  "sheet": "9839e50ba73417ea1c2f385898d0d9d74d7ec4d1df276a6995a726d2058d2bc8",
-  "at": "2026-12-14T12:51:35.570Z",
+  "sheet": "0626aafd7b3b125c8021f89765931c19d1da11d97e14d16ef24fcdb8c01e0bf0",
+  "at": "2026-12-16T16:40:21.480Z",
   "history": []
 }

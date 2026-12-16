@@ -6,7 +6,7 @@ export const slashCut = defineShape({
   name: 'slash-cut',
   about:
     'A single tapered diagonal slash along x in [-1, 1] with optional bow curvature: sweeps from lo to hi, then retracts ' +
-    'from both tips toward the centre (lo -> 0, hi -> 0). c0 main slash colour, c1 hot core spine, c2 deeper outer edge.',
+    'from both tips toward the centre (lo -> 0, hi -> 0). c0 leading edge, c1 hot core spine, c2 trailing wake and aura.',
   params: {
     /** Left/start end along the cut in [-1, 0]. Animate -1 -> 0 to retract the tail tip into the centre. */
     lo: -0.92,
@@ -48,7 +48,7 @@ export const slashCut = defineShape({
 
   float dx = p.x - sx;
   float dist = length(vec2(dx, py)) - localW;
-  float coreW = max(localW * (0.38 + 0.16 * p_flare), S * 0.65 * PIXEL * step(0.08, prof));
+  float coreW = max(localW * (0.24 + 0.08 * p_flare), S * 0.55 * PIXEL * step(0.14, prof));
   float dCore = length(vec2(dx, py)) - coreW;
 
   float edgeFade = (1.0 - smoothstep(0.86, 1.0, abs(uv.x))) * (1.0 - smoothstep(0.84, 1.0, abs(uv.y)));
@@ -56,15 +56,18 @@ export const slashCut = defineShape({
   float coreA = fillw(dCore, 0.4) * step(S * 0.5 * px, coreW);
   float haloA = (1.0 - S) * EDGE * (0.55 + 0.3 * p_flare) * halo(max(dist, 0.0), p_thick * 0.95 + 0.08) * edgeFade;
 
-  // Shade outer edge in c2 -> vivid c0 body -> hot c1 core spine (hottest near the crossing centre).
-  float inner = clamp(-dist / max(localW, 0.02), 0.0, 1.0);
-  vec3 fillCol = mix(c2, c0, 0.35 + 0.65 * inner);
-  float hotMix = clamp(coreA * (0.72 + 0.24 * p_flare) + exp(-uFull * uFull * 6.0) * 0.35 * p_flare, 0.0, 0.96);
+  // Two-tone blade: vivid c0 along the convex leading edge, rich c2 along the trailing wake, hot c1 spine.
+  float leadSign = p_curve < 0.0 ? -1.0 : 1.0;
+  float side = (py * leadSign) / max(localW, 0.02);
+  float leadT = mix(smoothstep(-0.35, 0.35, side), smoothstep(-0.08, 0.08, side), S);
+  vec3 fillCol = mix(c2, c0, leadT);
+  float hotMix = clamp(coreA * (0.78 + 0.18 * p_flare) + exp(-uFull * uFull * 7.0) * 0.2 * p_flare * (1.0 - 0.5 * S), 0.0, 0.94);
   fillCol = mix(fillCol, c1, hotMix);
   vec3 bodyCol = inked(fillCol, dist * max(1.0, 0.14 / max(localW, 0.04)));
 
   float cover = max(bodyA * mix(0.94, 1.0, S), haloA);
-  vec3 rgb = mix(c0, bodyCol, clamp(bodyA / max(cover, 1e-4), 0.0, 1.0));
+  vec3 haloCol = mix(c2, c0, smoothstep(-0.45, 0.45, side));
+  vec3 rgb = mix(haloCol, bodyCol, clamp(bodyA / max(cover, 1e-4), 0.0, 1.0));
   return vec4(rgb, cover);
 }`,
 });
@@ -73,7 +76,7 @@ export const crossFlash = defineShape({
   name: 'cross-flash',
   about:
     'A razor-sharp X-aligned star glint popping where two diagonal cuts meet, with secondary horizontal/vertical needles: ' +
-    'c0 primary halo, c1 hot star core, c2 accent gleam. Animate reach 0 -> 1 -> 0 so flat themes shrink cleanly away.',
+    'c0 inner flare, c1 hot star core, c2 accent rays and halo. Animate reach 0 -> 1 -> 0 so flat themes shrink cleanly away.',
   params: {
     /** Extension 0..1 of the crossing star flash. 0 draws nothing. */
     reach: 1,
@@ -112,10 +115,14 @@ export const crossFlash = defineShape({
   float haloA = (1.0 - S) * EDGE * 0.85 * halo(max(d, 0.0), 0.28 * R + 0.06) * edgeFade;
 
   float r = length(uv);
-  vec3 fillCol = mix(c0, c1, clamp(1.0 - r / max(0.62 * R, 0.05), 0.0, 1.0));
+  // Star rays shine in c2 (accent), warming into c0 around the inner collar and hot c1 (core) at the diamond hub.
+  float rayT = smoothstep(0.16 * R, 0.34 * R, r);
+  vec3 baseCol = mix(c0, c2, rayT);
+  float coreT = smoothstep(0.28 * R, 0.1 * R, r);
+  vec3 fillCol = mix(baseCol, c1, coreT * mix(0.95, 0.88, S));
   vec3 bodyCol = inked(fillCol, d * max(1.0, 0.11 / max(wid, 0.025)));
   float cover = max(bodyA * mix(0.96, 1.0, S), haloA);
-  vec3 rgb = mix(mix(c0, c2, 0.35), bodyCol, clamp(bodyA / max(cover, 1e-4), 0.0, 1.0));
+  vec3 rgb = mix(c2, bodyCol, clamp(bodyA / max(cover, 1e-4), 0.0, 1.0));
   return vec4(rgb, cover);
 }`,
 });

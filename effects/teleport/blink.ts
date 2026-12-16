@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role, Vec2 } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
 
@@ -8,7 +8,6 @@ type Params = 'motes' | 'lines' | 'distance' | 'ringSize' | 'lineWidth' | 'lineS
 const DURATION = 0.52;
 /** Extra margin around soft rings so their outer bloom never touches the quad border. */
 const ROOM = 1.28;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for full and reduced-motion versions. `calm` keeps streaks tighter, slows scatter and removes shake. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -19,8 +18,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const chunk = fx.look.chunk;
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  // Over a light backdrop some themes flip core to deep ink; keep bright highlights clean there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
 
   /** Live target point (or [distance, 0] when no target was passed). */
   const endPos = (): Vec2 => (fx.target ? [fx.target[0], fx.target[1]] : [fx.p.distance, 0]);
@@ -30,16 +27,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const departRingDur = 0.13;
   if (flat) {
     fx.shape(solidRing, {
-      name: 'departRing', dur: departRingDur, size: R * ROOM, color: 'primary', color2: hot, glow: 0,
-      p: { radius: ramp(0.84 / ROOM, 0.06 / ROOM, ease.inCubic), width: keys([0, 0.13], [0.22, 0.16], [0.78, 0.08], [1, 0]) },
+      name: 'departRing', dur: departRingDur, size: R * ROOM, color: 'secondary', color2: 'primary', glow: 0,
+      p: { radius: ramp(0.84 / ROOM, 0.06 / ROOM, ease.inCubic), width: keys([0, 0.16], [0.22, 0.20], [0.75, 0.11], [1, 0]) },
     });
   } else {
     fx.shape(glow, {
-      name: 'departRing', dur: 0.1, size: R * 0.9, color: 'primary', color2: hot, glow: 1,
+      name: 'departRing', dur: 0.1, size: R * 0.9, color: 'secondary', color2: 'primary', glow: 1,
       alpha: keys([0, 0.85], [0.3, 0.55], [1, 0]), p: { power: 1.5 },
     });
     fx.shape(ring, {
-      name: 'departRing', dur: departRingDur, size: R * ROOM, color: hot, color2: 'primary', glow: 0.95,
+      name: 'departRing', dur: departRingDur, size: R * ROOM, color: 'primary', color2: 'secondary', glow: 0.95,
       alpha: keys([0, 0.55], [0.22, 1], [0.72, 0.8], [1, 0]),
       p: { radius: ramp(0.84 / ROOM, 0.06 / ROOM, ease.inCubic), width: ramp(0.15 / ROOM, 0.04 / ROOM) },
     });
@@ -53,7 +50,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 3.8, gravity: 1.15, wobble: calm ? undefined : { amp: 0.1, freq: 2.8 },
     size: [0.055 * Math.sqrt(R), 0.11 * Math.sqrt(R)],
     sizeOver: keys([0, 0.35], [0.16, 1], [0.7, 0.8], [1, 0]), alphaOver: fade(0.06, 0.42),
-    color: [hot, 'primary', 'secondary'], glow: soft ? 0.95 : 0.25,
+    color: ['primary', 'secondary', 'secondary'], glow: soft ? 0.95 : 0.25,
   });
 
   // ---- 2. Thin lines of light streaking from start (0, 0) to target in `streakTime` and narrowing to points there.
@@ -89,7 +86,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       width: (u) => baseW * (1 - 0.15 * Math.abs(slot)) * keys([0, 0.72], [0.22, 1], [0.8, 0.75], [1, 0])(u),
       // Narrows cleanly to a point at the target end (s -> 1) and tapers neatly at the tail (s -> 0).
       taper: (s) => Math.sin(s * Math.PI) ** 0.38 * (1 - 0.56 * s * s),
-      color: ['primary', hot, hot], alpha: 1, glow: soft ? 1 : 0.2,
+      color: ['secondary', 'primary', 'core'], alpha: 1, glow: soft ? 1 : 0.2,
     });
   }
 
@@ -98,17 +95,17 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'arriveRing', at: streakTime, dur: arriveRingDur, pos: () => endPos(), size: R * ROOM,
-      color: 'primary', color2: hot, glow: 0,
-      p: { radius: ramp(0.12 / ROOM, 0.86 / ROOM, ease.outExpo), width: ramp(0.17, 0, ease.out) },
+      color: 'primary', color2: 'core', glow: 0,
+      p: { radius: ramp(0.12 / ROOM, 0.86 / ROOM, ease.outExpo), width: keys([0, 0.22], [0.35, 0.16], [0.8, 0.08], [1, 0]) },
     });
   } else {
     fx.shape(glow, {
       name: 'arriveRing', at: streakTime, dur: Math.min(0.12, arriveRingDur * 0.68), pos: () => endPos(), size: R * 1.05,
-      color: 'primary', color2: hot, glow: 1, alpha: keys([0, 0.95], [0.28, 0.68], [1, 0]), p: { power: 1.4 },
+      color: 'primary', color2: 'core', glow: 1, alpha: keys([0, 0.95], [0.28, 0.68], [1, 0]), p: { power: 1.4 },
     });
     fx.shape(ring, {
       name: 'arriveRing', at: streakTime, dur: arriveRingDur, pos: () => endPos(), size: R * ROOM,
-      color: hot, color2: 'primary', glow: 1, alpha: keys([0, 1], [0.35, 0.85], [1, 0]),
+      color: 'core', color2: 'primary', glow: 1, alpha: keys([0, 1], [0.35, 0.85], [1, 0]),
       p: { radius: ramp(0.1 / ROOM, 0.85 / ROOM, ease.outExpo), width: ramp(0.18 / ROOM, 0.045 / ROOM, ease.out) },
     });
   }
@@ -123,7 +120,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 4.8, gravity: 1.8,
     size: [0.055 * Math.sqrt(R), 0.11 * Math.sqrt(R)],
     sizeOver: keys([0, 0.45], [0.16, 1], [0.7, 0.8], [1, 0]), alphaOver: fade(0.04, 0.4),
-    color: [hot, 'primary', 'secondary'], glow: soft ? 0.95 : 0.25,
+    color: ['core', 'secondary', 'secondary'], glow: soft ? 0.95 : 0.25,
   });
   fx.sprites({
     name: 'arriveMotes', at: streakTime, sprite: 'spark', count: Math.max(4, Math.round(fx.p.motes * 0.55 * k)), emit: 0.015,
@@ -132,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 5.6, gravity: 1.4,
     size: [0.045 * Math.sqrt(R), 0.078 * Math.sqrt(R)], aspect: [2.2, 3.8],
     sizeOver: fall(0.3), alphaOver: fade(0.04, 0.35),
-    color: [hot, 'primary'], glow: 1,
+    color: ['core', 'primary'], glow: soft ? 1 : 0.25,
   });
 
   // ---- 4. Point lights at both ends, snappy teleport sounds & crisp arrival feel.
@@ -152,6 +149,8 @@ export default defineEffect({
   id: 'teleport.blink',
   title: 'Blink',
   category: 'teleport',
+  kind: 'rings',
+  objects: [],
   use: 'A character blinks instantly from one spot to another: play it at the start point with target set to the destination.',
   find: {
     en: ['blink', 'short teleport', 'flash step', 'instant dash', 'warp hop', 'phase step', 'teleport streak', 'shadow step'],
@@ -166,7 +165,6 @@ export default defineEffect({
   // At distance 5.5, ringSize 1.7 and scatter 1.8, the arrival ring and motes reach about 6.1 units from center.
   extentMax: 6.2,
   elemental: true,
-  source: 'teleportation/short-hop-streaks',
   params: {
     motes: { default: 16, min: 4, max: 36, about: 'Small motes bursting at departure and scattering outward at the target.' },
     lines: { default: 3, min: 1, max: 7, about: 'Thin lines of light streaking from start to target; rounded to a whole number.' },
@@ -207,8 +205,10 @@ export default defineEffect({
       pitch: 0.9,
     },
     microHop: {
-      about: 'A tiny nimble sidestep: short reach, compact rings, two hairline streaks and minimal motes for rapid dodging.',
-      params: { distance: 1.6, ringSize: 0.52, lines: 2, lineWidth: 0.55, lineSpread: 0.2, motes: 8, scatter: 0.6 },
+      about: 'A crisp nimble sidestep: short reach, compact emerald rings, two snappy streaks and light motes for rapid dodging.',
+      colors: ['#0ea86d', '#0d5e70', '#4ae0b0'],
+      blend: 'normal',
+      params: { distance: 1.8, ringSize: 0.78, lines: 2, lineWidth: 1.2, lineSpread: 0.26, motes: 20, streakTime: 0.06, scatter: 0.75 },
       volume: 0.65,
       shake: 0,
     },

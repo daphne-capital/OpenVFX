@@ -1,15 +1,15 @@
 {
   "id": "spawn.poof",
-  "author": "neon",
+  "author": "fix-63",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/spawn/poof.ts": "c5bd9fc2c7c74446428bcd1e716217e8d72c987b56021827d79da99ed219df5c",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+    "effects/spawn/poof.ts": "5aade6506962031aaad429f94c0c47f015d7ed2c876101bb329da2424e3162ad",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "b7cece5ddf6c1b7719b7784ad1958dbdbc8cddf5cdb33b8350eb4b313de3e896",
-  "at": "2026-12-14T10:48:14.589Z",
+  "sheet": "a74c107cf78485cf5e2706ae72f39f2f7e1eecaafb0dc767e00fefe1e0dcc478",
+  "at": "2026-12-16T16:36:56.486Z",
   "history": []
 }

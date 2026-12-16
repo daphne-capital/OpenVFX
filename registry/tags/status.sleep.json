@@ -2,7 +2,7 @@
   "v": 1,
   "id": "status.sleep",
   "src": {
-    "effects/status/sleep.ts": "b6c240c9add6890c7ad4657f4b35aad0cef89d0707692835dcaf63d5dbf98854"
+    "effects/status/sleep.ts": "d5bfdc113faa88a977391b9e317881c149653c82f1cb45abf30a6081d913b4d6"
   },
   "kind": "bubbles",
   "kind2": "glyph",

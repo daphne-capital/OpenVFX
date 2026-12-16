@@ -15,6 +15,7 @@ const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const soft = fx.look.edge > 0.2;
+  const pixel = fx.look.theme.pixel > 0;
   const k = Math.sqrt(fx.intensity);
   const mainRole: Role = fx.p.role >= 0.5 ? 'good' : 'bad';
   // Over a light background some themes turn core into deep ink; keep the main role as the highlight there.
@@ -49,36 +50,37 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
   fx.shape(burst, {
-    name: 'impact', dur: 0.23,
+    name: 'impact', dur: flat ? 0.3 : 0.26,
     size: flat
-      ? (u) => 0.95 * b * keys([0, 0.46], [0.28, 1], [0.74, 0.72], [1, 0])(u)
-      : ramp(0.36 * b, 0.92 * b, ease.outExpo),
+      ? (u) => 1.12 * b * keys([0, 0.52], [0.22, 1], [0.7, 0.68], [1, 0])(u)
+      : ramp(0.36 * b, 0.96 * b, ease.outExpo),
     rot: fx.rand.angle(), color: 'secondary', color2: mainRole,
     alpha: flat ? 1 : fall(0.32, ease.out), glow: 0.88,
-    p: { spikes: calm ? 6 : 8, sharp: 1.85, inner: ramp(0.4, 0.2), jitter: calm ? 0.18 : 0.45 },
+    p: { spikes: calm ? 6 : 8, sharp: flat ? 1.38 : 1.85, inner: flat ? ramp(0.55, 0.34) : ramp(0.4, 0.2), jitter: calm ? 0.18 : 0.42 },
   });
   if (flat) {
     fx.shape(solidRing, {
-      name: 'impact', at: 0.01, dur: 0.24, size: 1.02 * b, color: 'accent', color2: hot, glow: 0,
-      p: { radius: ramp(0.22, 0.86, ease.outCubic), width: ramp(0.26, 0) },
+      name: 'impact', at: 0.01, dur: 0.3, size: 1.08 * b, color: 'accent', color2: 'accent', glow: 0,
+      p: { radius: ramp(0.2, 0.92, ease.outCubic), width: ramp(0.3, 0) },
     });
   } else {
     fx.shape(ring, {
-      name: 'impact', at: 0.01, dur: 0.28, size: 1.1 * b, color: 'accent', color2: 'accent',
-      alpha: fall(0.18, ease.out), glow: 0.9,
-      p: { radius: ramp(0.18, 0.82, ease.outCubic), width: ramp(0.16, 0.03, ease.out), bloom: 0.85 },
+      name: 'impact', at: 0.01, dur: 0.3, size: 1.12 * b, color: 'accent', color2: 'accent',
+      alpha: fall(0.22, ease.out), glow: 0.9,
+      p: { radius: ramp(0.18, 0.84, ease.outCubic), width: ramp(0.18, 0.035, ease.out), bloom: 0.85 },
     });
   }
 
   // ---- Arc trail: a sleek curved swoosh tracing the number's hop off the contact point.
   if (!calm) {
+    const arcDur = 0.58;
     fx.ribbon({
-      name: 'arc', at: 0.01, dur: 0.52, segments: 20,
-      path: (s, u) => arcPos(s * (0.18 + 0.58 * u)),
-      head: ramp(0.22, 1, ease.outCubic),
+      name: 'arc', at: 0.01, dur: arcDur, segments: 20,
+      path: (s, u) => arcPos(s * Math.min(1, (0.01 + u * arcDur) / TEXT_DUR)),
+      head: 1,
       tail: ramp(0, 0.98, ease.inCubic),
-      width: (u) => (0.3 + 0.1 * fx.p.burst) * k * keys([0, 0.55], [0.22, 1], [0.74, 0.58], [1, 0])(u),
-      taper: (s) => Math.sin(s * Math.PI) ** 0.6,
+      width: (u) => ((flat ? 0.42 : 0.34) + 0.1 * fx.p.burst) * k * keys([0, 0.58], [0.22, 1], [0.74, 0.62], [1, 0])(u),
+      taper: (s) => Math.sin(s * Math.PI) ** 0.5,
       color: ['secondary', 'secondary', mainRole],
       alpha: flat ? 1 : fall(0.25, ease.out),
       glow: 0.85,
@@ -96,8 +98,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dir: launchDir, spread: calm ? 0.65 : 1.1,
       speed: [3.0 * speedScale, 5.8 * speedScale],
       gravity: 7.8, drag: 2.3,
-      size: [0.09, 0.155], aspect: [1.3, 2.2],
-      sizeOver: keys([0, 0.68], [0.14, 1], [0.76, 0.76], [1, 0]),
+      size: flat && !pixel ? [0.135, 0.21] : [0.095, 0.16], aspect: flat && !pixel ? [1.2, 1.8] : [1.3, 2.2],
+      sizeOver: keys([0, 0.72], [0.14, 1], [0.78, 0.82], [1, 0]),
       rot: 'velocity',
       color: ['secondary', 'secondary', mainRole],
       alphaOver: flat ? fade(0.02, 0) : fade(0.04, 0.35),
@@ -112,9 +114,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dir: launchDir, spread: calm ? 1.4 : 2.8,
       speed: [2.1 * speedScale, 4.3 * speedScale],
       gravity: 3.6, drag: 3.0,
-      size: flat ? [0.1, 0.16] : [0.14, 0.23], sizeOver: bump(0.26),
+      size: flat && !pixel ? [0.155, 0.24] : [0.135, 0.22], sizeOver: bump(0.26),
       rot: [0, 1.5], spin: calm ? 0 : [-3.5, 3.5],
-      color: ['accent', 'accent', hot],
+      color: flat ? ['accent', 'accent', 'accent'] : ['accent', 'accent', hot],
       alphaOver: flat ? fade(0.02, 0) : fade(0.04, 0.32),
       glow: 0.95,
     });
@@ -122,7 +124,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- The damage number: pops at 1.3x on (0, 0), settles in 0.08 s, arcs up & sideways, drops as it fades.
   const intensityScale = Math.min(1.5, 0.72 + 0.28 * fx.intensity);
-  const baseHeight = 0.84 * fx.p.numberSize * intensityScale;
+  const baseHeight = 0.88 * fx.p.numberSize * intensityScale;
   const popPeak = calm ? 1 + (fx.p.popScale - 1) * 0.25 : fx.p.popScale;
   const sizeCurve = (u: number): number => {
     if (u <= POP_U) {
@@ -130,9 +132,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     }
     if (flat) {
       // Flat themes have no smooth alpha fade: shrink crisply and vanish while digits are still clean.
-      if (u <= 0.6) return baseHeight;
+      if (u <= 0.66) return baseHeight;
       if (u >= 0.84) return 0;
-      return baseHeight * (1 - 0.58 * ease.in((u - 0.6) / 0.24));
+      return baseHeight * (1 - 0.52 * ease.in((u - 0.66) / 0.18));
     }
     if (u <= 0.57) return baseHeight;
     return baseHeight * (1 - 0.18 * ease.in((u - 0.57) / 0.43));
@@ -184,8 +186,9 @@ export default defineEffect({
   center: [0, 0.55],
   // At max rise (2.2), arc (1.8), numberSize (1.75), burst (1.8) and sparks (20), digits and droplets reach ~2.8 units.
   extentMax: 3.4,
+  kind: 'glyph',
+  objects: [],
   needs: ['text'],
-  source: 'hud/numbers-off-the-wound',
   params: {
     rise: { default: 1.35, min: 0.4, max: 2.2, about: 'How high the number climbs at the peak of its arc, in units.' },
     arc: { default: 0.92, min: 0.25, max: 1.8, about: 'How far sideways the number arcs off the contact point, in units.' },

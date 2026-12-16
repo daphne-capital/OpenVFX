@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fall, keys, lerp, Rng, TAU } from '../../core/index.ts';
-import type { Fx, Pen, Rgb, Role, SimIo } from '../../core/index.ts';
+import type { Fx, Pen, SimIo } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { hullLine } from '../../shapes/hull.ts';
 
@@ -17,8 +17,6 @@ const SIN_R = Math.sin(ROLL);
 const TRAIL_STEP = 2;
 /** Ring radius inside its quad so the soft glow never touches the quad edge. */
 const TRACK_R = 0.78;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 interface Plate {
   index: number;
@@ -75,9 +73,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pixel = fx.look.theme.pixel > 0;
   const darkBg = fx.look.backdrop === 'dark';
 
-  // Luminance guard: on light backgrounds `core` can darken to ink; keep `primary` as bright rim highlight there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
-
   // ---- 1. Subtle tilted orbital guide track at waist height.
   const trackW = R / TRACK_R;
   const trackH = trackW * tilt;
@@ -99,9 +94,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: ROLL,
       color: 'secondary',
       color2: 'primary',
-      alpha: darkBg ? 0.36 : 0.32,
-      glow: 0.55,
-      p: { radius: TRACK_R, width: 0.028, bloom: 0.45 },
+      alpha: darkBg ? 0.48 : 0.6,
+      glow: darkBg ? 0.55 : 0.18,
+      p: { radius: TRACK_R, width: 0.036, bloom: 0.45 },
       close: trackClose,
     });
   } else {
@@ -112,9 +107,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [trackW, trackH],
       rot: ROLL,
       color: 'secondary',
-      alpha: pixel ? 1 : 0.52,
+      alpha: pixel ? 1 : 0.58,
       glow: 0,
-      p: { radius: TRACK_R, width: flatW, dim: 0.5 },
+      p: { radius: TRACK_R, width: flatW, dim: 0.45 },
       close: trackClose,
     });
   }
@@ -313,22 +308,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
             pen.mark({
               x,
               y,
-              size: plateSize * 0.56 * f * depthScale * rel.size,
+              size: plateSize * 0.66 * f * depthScale * rel.size,
               aspect: 2.1,
               rot: segRot,
               sprite: 'mote',
-              color: k <= 2 ? 'primary' : 'secondary',
-              alpha: (darkBg ? 0.78 : 0.66) * f * f * rel.alpha,
-              glow: 0.9,
+              color: k <= 4 ? 'accent' : 'secondary',
+              alpha: (darkBg ? 0.86 : 0.9) * Math.pow(f, 1.35) * rel.alpha,
+              glow: darkBg ? 0.88 : 0.2,
               rand: pl.rand,
             });
           } else if (pixel) {
             pen.mark({
               x,
               y,
-              size: Math.max(0.032, plateSize * 0.28 * f * depthScale) * rel.size,
+              size: Math.max(0.036, plateSize * 0.34 * f * depthScale) * rel.size,
               sprite: 'mote',
-              color: k <= 2 ? 'primary' : 'secondary',
+              color: k <= 4 ? 'accent' : 'secondary',
               alpha: 1,
               glow: 0,
               rand: pl.rand,
@@ -337,11 +332,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
             pen.mark({
               x,
               y,
-              size: plateSize * 0.34 * f * depthScale * rel.size,
+              size: plateSize * 0.38 * f * depthScale * rel.size,
               aspect: 1.4,
               rot: segRot,
               sprite: 'mote',
-              color: k <= 2 ? 'primary' : 'secondary',
+              color: k <= 4 ? 'accent' : 'secondary',
               alpha: 1,
               glow: 0,
               rand: pl.rand,
@@ -373,22 +368,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 1.72,
+          size: sz * 1.9,
           sprite: 'glow',
           color: 'primary',
-          alpha: (darkBg ? 0.42 : 0.32) * a,
-          glow: 0.9,
+          alpha: (darkBg ? 0.48 : 0.48) * a,
+          glow: darkBg ? 0.9 : 0.22,
           rand: pl.rand,
         });
         // Soft translucent shield centre
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.84,
+          size: sz * 0.94,
           sprite: 'disc',
           color: 'secondary',
-          alpha: (darkBg ? 0.62 : 0.56) * a,
-          glow: 0.45,
+          alpha: (darkBg ? 0.76 : 0.82) * a,
+          glow: darkBg ? 0.42 : 0.12,
           rand: pl.rand,
         });
         // Bright coloured outer rim
@@ -398,37 +393,37 @@ function make(fx: Fx<Params>, calm: boolean): void {
           size: sz * rimScale,
           sprite: 'ring',
           color: 'primary',
-          alpha: Math.min(1, 0.88 * rimAmt) * a,
-          glow: 0.95,
+          alpha: Math.min(1, 0.94 * rimAmt) * a,
+          glow: darkBg ? 0.95 : 0.25,
           rand: pl.rand,
         });
-        // Crisp hot inner rim glint + tiny centre facet
+        // Crisp accented inner rim glint + bright centre facet
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * (rimScale * 0.94),
+          size: sz * (rimScale * 0.76),
           sprite: 'ring',
-          color: hot,
-          alpha: Math.min(1, 0.65 * rimAmt) * a,
-          glow: 1,
+          color: 'accent',
+          alpha: Math.min(1, 0.88 * rimAmt) * a,
+          glow: darkBg ? 0.92 : 0.2,
           rand: pl.rand,
         });
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.28,
+          size: sz * 0.46,
           sprite: 'diamond',
-          color: hot,
-          alpha: 0.82 * a,
-          glow: 1,
+          color: 'accent',
+          alpha: (darkBg ? 0.94 : 0.94) * a,
+          glow: darkBg ? 0.95 : 0.18,
           rand: pl.rand,
         });
       } else if (pixel) {
-        // Pixel art: bold bright outer rim ring, deeper soft centre, hot core pixel.
+        // Pixel art: bold bright outer rim ring, deeper shaded centre, bright accent gem.
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.82 * (0.92 + 0.08 * rimAmt),
+          size: sz * 0.88 * (0.86 + 0.14 * rimAmt),
           sprite: 'disc',
           color: 'primary',
           alpha: 1,
@@ -438,7 +433,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.54,
+          size: sz * 0.62,
           sprite: 'disc',
           color: 'secondary',
           alpha: 1,
@@ -448,19 +443,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.22,
+          size: sz * 0.4,
           sprite: 'square',
-          color: hot,
+          color: 'accent',
           alpha: 1,
           glow: 0,
           rand: pl.rand,
         });
       } else {
-        // Toon: bold bright inked outer rim surrounding a deeper shaded centre and crisp core diamond.
+        // Toon: bold bright inked outer rim surrounding a deeper shaded centre and crisp accent diamond.
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.88 * (0.92 + 0.08 * rimAmt),
+          size: sz * 0.92 * (0.86 + 0.14 * rimAmt),
           sprite: 'disc',
           color: 'primary',
           alpha: 1,
@@ -470,7 +465,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.56,
+          size: sz * 0.66,
           sprite: 'disc',
           color: 'secondary',
           alpha: 1,
@@ -480,9 +475,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
         pen.mark({
           x: pl.x,
           y: pl.y,
-          size: sz * 0.24,
+          size: sz * 0.48,
           sprite: 'diamond',
-          color: hot,
+          color: 'accent',
           alpha: 1,
           glow: 0,
           rand: pl.rand,
@@ -508,9 +503,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
           aspect: pixel ? 1 : 2.6,
           rot,
           sprite: 'spark',
-          color: u < 0.35 ? hot : 'primary',
+          color: u < 0.55 ? 'accent' : 'primary',
           alpha: soft ? fall(0.25)(u) : 1,
-          glow: soft ? 1 : 0,
+          glow: soft ? (darkBg ? 0.95 : 0.3) : 0,
           rand: sp.rand,
         });
       }
@@ -543,6 +538,8 @@ export default defineEffect({
   id: 'shield.orbiting',
   title: 'Orbiting shields',
   category: 'shield',
+  kind: 'orbit',
+  objects: [],
   use: 'Small glowing shield plates orbit a character at waist height and soak up hits: lower the "count" input as plates break, and stop when the shield ends.',
   find: {
     en: ['orbiting shields', 'shield plates', 'orbit shields', 'guard orbs', 'rotating shields', 'barrier plates', 'charge shield', 'orbiting guard'],
@@ -588,8 +585,9 @@ export default defineEffect({
       params: { count: 6, radius: 1.75, plateSize: 0.38, spin: 0, trail: 0 },
     },
     mini: {
-      about: 'Two compact plates on a tight, swift orbit with short trails and light sparks, for a small ward.',
-      params: { count: 2, radius: 0.65, plateSize: 0.18, spin: 2, trail: 5, sparks: 5 },
+      about: 'Two compact crimson-gold plates on a tight, swift orbit with brisk glowing trails, for a small nimble ward.',
+      colors: ['#f02d5e', '#8c0f3c', '#f59e0b'],
+      params: { count: 2, radius: 0.88, plateSize: 0.26, spin: 2, tilt: 0.62, trail: 9, rim: 1.6, sparks: 8 },
     },
   },
   build(fx) {

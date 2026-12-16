@@ -2,7 +2,7 @@
   "v": 1,
   "id": "spawn.drop-in",
   "src": {
-    "effects/spawn/drop-in.ts": "c6cbbbccb57d2682facbf7595fe8c3020d84e8fad9218b4625b4e799e0385bbd"
+    "effects/spawn/drop-in.ts": "3f16ae204ec1e565425dedfd8291613ad0e8f4331cc9ce6f489bf43ef8a9f976"
   },
   "kind": "trail",
   "kind2": "rings",

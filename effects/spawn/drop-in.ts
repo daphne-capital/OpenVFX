@@ -17,7 +17,7 @@ const UP = Math.PI / 2;
  * Applied only when the game has not requested an explicit blend.
  */
 const coolingDust = (p: Particle): void => {
-  p.glow *= (1 - p.u) * (1 - p.u);
+  p.glow *= 1 - p.u;
 };
 
 /** Shared builder for normal and reduced-motion versions; `calm` softens the flash and slows the dust/sparks. */
@@ -89,7 +89,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     tail: streakTail,
     width: bodyW,
     taper,
-    color: ['secondary', 'primary', 'core'],
+    color: ['secondary', 'secondary', 'primary', 'core'],
     alpha: streakAlpha,
     glow: soft ? (calm ? 0.65 : 0.88) : 0.25,
     segments: 18,
@@ -159,7 +159,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color2: 'primary',
     alpha: soft ? fall(0.25, ease.out) : keys([0, 1], [0.8, 1], [1, 0]),
     glow: calm ? 0.65 : 1,
-    p: { radius: 0.82, bloom: soft ? 0.45 : 0 },
+    p: { radius: 0.82, bloom: soft ? 0.45 : 0, hole: -1 },
   });
   if (!calm) {
     const starSize = 1.15 * flashScale * k;
@@ -226,7 +226,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     spin: [-1.1, 1.1],
     alpha: soft ? 0.88 : 1,
     alphaOver: fade(0.06, 0.36),
-    color: ['core', 'primary', 'secondary'],
+    color: ['primary', 'secondary', 'secondary'],
     glow: soft ? 0.55 : 0.05,
     each: cool,
   });
@@ -250,7 +250,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     spin: [-1.4, 1.4],
     alpha: soft ? 0.8 : 1,
     alphaOver: fade(0.08, 0.36),
-    color: ['core', 'primary', 'secondary'],
+    color: ['core', 'primary', 'secondary', 'secondary'],
     glow: soft ? 0.45 : 0.04,
     each: cool,
   });
@@ -271,11 +271,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [4.8 * sparkSpd, 9.2 * sparkSpd],
       drag: 3.0,
       gravity: 12,
-      size: [0.068, 0.11],
+      size: [0.08, 0.125],
       aspect: [2.8, 5.0],
       sizeOver: keys([0, 0.6], [0.14, 1], [0.76, 0.55], [1, 0]),
       alphaOver: fade(0.05, 0.28),
-      color: ['core', 'accent', 'primary'],
+      color: ['core', 'accent', 'accent'],
       glow: 1,
     });
   }
@@ -299,6 +299,8 @@ export default defineEffect({
   id: 'spawn.drop-in',
   title: 'Drop in',
   category: 'spawn',
+  kind: 'trail',
+  objects: [],
   use: 'A hero, supply crate or reinforcement slams down from the sky: play it at the landing spot on the ground.',
   find: {
     en: ['drop in', 'sky drop', 'hero landing', 'supply drop', 'reinforcement', 'spawn landing', 'orbital drop', 'pod land'],

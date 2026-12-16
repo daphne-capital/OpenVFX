@@ -77,14 +77,55 @@ export const comboBar = defineShape({
   float haloA = EDGE * 0.45 * halo(max(d, 0.0), 0.16 * sc);
   float alpha = clamp(max(bodyA, haloA), 0.0, 1.0) * edgeFade;
 
-  // Main plate body in c0 (secondary) with a bright top accent stripe in c1 (primary) and c2 (core) highlight.
-  float topStripe = smoothstep(hy * 0.35, hy * 0.68, q.y);
+  // Main plate body in c0 (secondary) with a crisp c1 (accent) top bevel bar & slim end-caps and c2 (main) sheen.
+  float topStripe = smoothstep(hy * 0.36, hy * 0.66, q.y);
+  float wingTrim = smoothstep(lx * 0.72, lx * 0.85, abs(q.x));
   float centerHot = smoothstep(lx, 0.0, abs(q.x));
-  vec3 plate = mix(c0 * 0.82, c0, 0.45 + 0.55 * centerHot);
-  vec3 col = mix(plate, c1, topStripe * 0.9);
-  col = mix(col, c2, topStripe * centerHot * 0.55);
-  // Keep toon outline crisp and slim so the coloured plate dominates over ink.
-  col = inked(col, d * 1.8);
+  vec3 plate = mix(c0 * 0.86, c0, 0.45 + 0.55 * centerHot);
+  vec3 col = mix(plate, c1, max(topStripe * 0.92, wingTrim * 0.82));
+  col = mix(col, c2, topStripe * centerHot * 0.42);
+  // Keep toon outline crisp and slim so the coloured plate dominates over ink on light backgrounds.
+  col = inked(col, d * 3.0);
+  return vec4(col, alpha);
+}`,
+});
+
+/** Slanted winged arcade energy slash-ribbon sitting behind the main combo number. */
+export const comboSlash = defineShape({
+  name: 'combo-slash',
+  about: 'A sleek slanted winged arcade energy ribbon behind the combo number, in c0 with crisp c1 accent tips and rail and c2 center highlight.',
+  params: {
+    /** Half-length of the slash along x in uv units (0..0.86). */
+    length: 0.84,
+    /** Half-height of the slash along y in uv units (0..0.64). */
+    height: 0.52,
+    /** Horizontal shrink scale 0..1 so flat themes wipe open and shut cleanly. */
+    shrink: 1,
+  },
+  glsl: `vec4 shape(vec2 uv) {
+  float sc = clamp(p_shrink, 0.0, 1.0);
+  if (sc <= 0.005) return vec4(0.0);
+  float edgeFade = smoothstep(0.98, 0.84, max(abs(uv.x), abs(uv.y)));
+
+  // Italic speed-wedge tapering out to sharp wing tips on left and right.
+  vec2 q = vec2(uv.x - uv.y * 0.36, uv.y);
+  float lx = p_length * sc;
+  float tip = smoothstep(lx * 0.36, lx, abs(q.x));
+  float hy = max(p_height * (0.35 + 0.65 * sc) * (1.0 - 0.48 * tip), PIXEL * 1.4);
+  vec2 b = abs(q) - vec2(lx, hy);
+  float d = length(max(b, 0.0)) + min(max(b.x, b.y), 0.0);
+
+  float bodyA = fillw(d, 0.25);
+  float haloA = EDGE * 0.48 * halo(max(d, 0.0), 0.14 * sc);
+  float alpha = clamp(max(bodyA, haloA), 0.0, 1.0) * edgeFade;
+
+  // Broad c0 (secondary) ribbon body with crisp c1 (accent) outer wing-tips & bottom speed-rail and c2 (main) glint.
+  float wingCap = smoothstep(lx * 0.64, lx * 0.8, abs(q.x));
+  float botRail = smoothstep(-hy * 0.46, -hy * 0.74, q.y);
+  float centerHot = smoothstep(lx * 0.85, 0.0, abs(q.x));
+  vec3 base = mix(c0 * 0.86, c0, 0.45 + 0.55 * centerHot);
+  vec3 col = mix(base, c1, max(wingCap * 0.92, botRail * 0.84));
+  col = mix(col, c2, (1.0 - botRail) * centerHot * 0.24);
   return vec4(col, alpha);
 }`,
 });
