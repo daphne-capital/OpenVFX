@@ -1,0 +1,106 @@
+# Keywords: from a few words to a playing effect
+
+A game asks for an effect in words ("red explosion", "coin pickup", "frost nova") and gets one that plays, with a
+number that says how likely it is to be what was meant. This page explains where that answer comes from, how sure
+it is, and how to use it in a few lines.
+
+## The few lines
+
+In a web page, with nothing installed (the page must be served over http or https):
+
+```html
+<canvas width="640" height="360"></canvas>
+<script src="https://openvfx.ai/registry/dist/v0/openvfx.js"></script>
+<script>
+const host = OpenVFX.mountCanvas(document.querySelector('canvas'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });
+host.start();
+OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
+</script>
+```
+
+`OpenVFX.find(words)` gives the matches instead, best first, each with its effect, its options, `p` and `q` (below)
+and why it was chosen. `OpenVFX.load(id)` loads one effect by id. To see the answer before you ship it, run
+`node vfx.mjs find "red explosion" --code`: it prints the page with that effect's own script tag and one plain
+`fx.play(...)` line, which also works from a page opened from disk. Details: [PLAIN-JS.md](PLAIN-JS.md).
+
+## Keywords
+
+The words the library answers come from four places:
+
+- **Effects' own words**: every effect's id, title, search phrases and events. An effect always answers its own name.
+- **Required sets**: the closed lists every effect library is asked for: the categories, the three art styles, each
+  category in each style, the kinds of effect (a burst, a ring, a beam, a cloud…), the elements, the game events and
+  the game genres, and a few hundred **head keywords**, the terms asked most (`keywords/head.json`).
+- **The catalogue**: hundreds of thousands of effect ideas grouped in domains and families (`catalog/domains/`).
+  Each idea is a keyword with a title and a short description.
+- **Other languages**: `keywords/i18n/<language>.json` maps words in each language of the site to English index
+  words, so a search in that language reaches the same effects.
+
+Names of brands, games, studios, franchises and their characters are never keywords: `keywords/block.json` lists
+them, and `node tools/hygiene.mjs check` fails when one appears in anything served. Near-duplicate ideas are folded
+to one by `node tools/hygiene.mjs fold`.
+
+## Links
+
+A **link** joins a keyword to an effect played a certain way:
+
+```json
+{ "k": "idea:volcanoes/lava-geyser", "e": "fire.geyser", "o": { "colors": ["#ff5a1f", "#ffd23f"], "scale": 1.4 },
+  "g": "y", "j": "look:<model>", "h": "3f9a0c11b2de" }
+```
+
+- `k` the keyword (`idea:`, `fam:`, `head:`, `cat:`, `theme:`, `cell:`, `kind:`, `element:`, `event:`, `genre:`).
+- `e` the effect, or two effects played together as one combination.
+- `o` the options it is played with: only what `play` takes (variant, parameters, colours, parts, style, element,
+  scale, speed…). `objects: false` hides the effect's object parts, so a flame can play without its torch.
+- `g` the grade a judge gave: `y` it fits, `c` close, `n` it does not.
+- `j` the judge: `text:<model>` read a card, `look:<model>` saw the picture, `audit:<model>` a strong model that saw
+  the picture (the reference), `critic` an approved review, `user` reports from people using the site.
+- `h` a short hash of the effect file(s) and the options. When the effect changes, the hash no longer matches and
+  the link is **stale**: it is not served, and it is planned to be judged again.
+
+Candidates are first made by code (words, kind, colours named in the idea); only judged links are kept in the
+repository (`catalog/presets/`, `keywords/links/`).
+
+## The probability `p`
+
+`p` is the chance that a link is right, measured, not guessed. Each judge's grades are compared with the reference
+judge's on the same links: `p` for a judge's `y` is the share of its `y` grades the reference upheld, counted as
+`(upheld + 1) / (n + 2)`. A candidate made by code and never judged takes the measured rate of the rule that made it.
+The table is `registry/calibration.json`, written only by `node tools/coverage.mjs calibrate`. A page shows a match
+for an idea only when its best link has `p` at or above the threshold in `keywords/required.json` (0.5); below it the
+idea is listed with "no match yet".
+
+## Quality `q`
+
+`q` is the chance that a strict review approves the effect itself, from its records: 1 when approved on the current
+gate, 0 when rejected, otherwise the measured first-pass approval rate (0.58), lowered for an older gate, gate
+warnings or a known defect, and moved by a quick picture screen while there is no verdict. An effect that does not
+pass the gate is never served. Results are ranked by `p * q`, and both numbers are returned.
+
+## Required sets and coverage
+
+`keywords/required.json` names the sets that must be covered and how many links each member needs at `p >=
+threshold`. `node tools/coverage.mjs check` fails when a member of a required set has too few, or when an effect has
+no grade against a category or style; `node tools/coverage.mjs numbers` prints the share of catalogue keywords with a
+match. Gaps become work: judging, a better preset, or a new effect.
+
+## Pinning
+
+The index is rebuilt as links are judged, so the same words may give a better answer later. To keep a shipped game's
+answers fixed, pass `{ revision: '<r>' }` to `find`, `load` or `play` (`node vfx.mjs find` prints the revision): that
+revision's files stay published. Or point `{ index }` at your own copy of the registry, or write the effect id and
+options into your code with `vfx.mjs find --code` and use no index at run time.
+
+## Keeping addresses
+
+Every page address published on the site stays: `registry/pages.lock.json` lists them, and `node tools/pages.mjs
+check` fails if the registry would stop producing one. An effect moved to another id keeps its old id as an alias,
+and the old address redirects.
+
+## Checks
+
+`node tools/release.mjs check` runs every check in one command (types, tests, gate, coverage, pages, hygiene, the
+keyword index and a resolve check) and prints one summary; with `--since <ref>` it also lists the effects that draw
+differently since that commit (`node tools/digest.mjs diff <ref>`). `node tools/accept.mjs` measures, per host,
+how often code written from the public instructions alone gets a playing effect from a keyword.
