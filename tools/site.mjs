@@ -112,8 +112,9 @@ export async function buildSite({ only, chrome: chromeDir, out: outDir } = {}) {
     await publish(join(out, 'registry'));
     const baseLlms = readFileSync(join(out, 'registry', 'llms.txt'), 'utf8');
     const sitePointer = `\n## Site Map, 10 Languages & Markdown Mirrors\n- Complete single-file knowledge base: ${SITE}llms-full.txt\n- Complete HTML & Markdown site map: ${SITE}map/ (Markdown: ${SITE}map/index.md)\n- Master effect matrix (Styles × Elements × Engines): ${SITE}matrix/index.md\n- Every HTML page publishes a clean Markdown mirror at \`index.md\` in 10 languages: \`/\` (en), \`/zh/\`, \`/es/\`, \`/ja/\`, \`/ko/\`, \`/pt/\`, \`/fr/\`, \`/de/\`, \`/ru/\`, \`/ar/\`.\n`;
-    llmsTxt = `${baseLlms.trimEnd()}\n${sitePointer}`;
-    writeOut(join(out, 'llms.txt'), llmsTxt);
+    writeOut(join(out, 'llms.txt'), `${baseLlms.trimEnd()}\n${sitePointer}`);
+    // llms-full.txt starts with the registry's full reference (every effect, host, option and event).
+    llmsTxt = `${readFileSync(join(out, 'registry', 'llms-full.txt'), 'utf8').trimEnd()}\n${sitePointer}`;
   } else {
     rmSync(join(out, 'registry'), { recursive: true, force: true });
   }

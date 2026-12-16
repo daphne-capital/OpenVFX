@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import * as find from '../../core/find.ts';
 import { KEYWORD_DIR, buildKeywords, keywordRow, readInputs, refText } from './keywords.mjs';
+import { forgetHashes, linkHash } from './links.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'openvfx-keywords-'));
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -28,36 +29,43 @@ function store() {
   return { manifest: JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')), get: async (p) => JSON.parse(readFileSync(join(dir, p), 'utf8')) };
 }
 
-write('registry/index.json', { name: 'openvfx', revision: 'reg1', themes: ['neon', 'pixel'], effects });
-write('registry/effects/pickup.coin.json', { ...effects[0], quality: 0.58, objects: ['coin'], aliases: ['old.coin'] });
+for (const e of effects) write(`effects/${e.id.replace('.', '/')}.ts`, `// ${e.id}\n`);
+write('effects/hidden/unserved.ts', '// not passing the gate\n');
+forgetHashes();
+const h = (e, o) => linkHash(root, e, o);
+write('registry/index.json', { name: 'openvfx', revision: 'reg1', themes: ['neon', 'pixel'], aliases: { 'older.coin': 'pickup.coin' }, effects: [...effects, { id: 'hidden.unserved', title: 'Unserved storm', category: 'hidden', quality: 0 }] });
+write('registry/effects/pickup.coin.json', { ...effects[0], quality: 0.58, objects: ['coin'], objectsFrom: 'tags', aliases: ['old.coin'] });
 write('catalog/domains/abacus.json', { id: 'abacus', title: 'Abacus counting', families: [{ id: 'rods', title: 'Wooden Bead Rods', ideas: [{ id: 'bead-slide', title: 'Suanpan Heaven Bead Slide' }] }] });
 write('catalog/presets/abacus.json', { v: 1, links: [
-  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, g: 'y', j: 'audit:strong', h: 'aaa' },
-  { k: 'idea:abacus/no-such-idea', e: 'explosion.blast', o: {}, g: 'c', j: 'text:small', h: 'bbb' },
-  { k: 'idea:abacus/turned-down', e: 'weather.rain', o: {}, g: 'n', j: 'text:small', h: 'ccc' },
+  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, g: 'y', j: 'audit:strong', h: h('pickup.coin', { variant: 'gem' }) },
+  { k: 'idea:abacus/no-such-idea', e: 'explosion.blast', o: {}, g: 'c', j: 'text:small', h: h('explosion.blast', {}) },
+  { k: 'idea:abacus/turned-down', e: 'weather.rain', o: {}, g: 'n', j: 'text:small', h: h('weather.rain', {}) },
   { k: 'idea:abacus/stale-one', e: 'weather.rain', o: {}, g: 'y', j: 'audit:strong', h: 'old' },
   { k: 'idea:abacus/bad', e: 7 },
 ] });
 write('keywords/links/head.json', { v: 1, links: [
-  { k: 'head:storm of coins', e: ['weather.rain', 'old.coin'], o: [{}, { objects: false }], g: 'y', j: 'audit:strong', h: 'ddd' },
-  { k: 'head:secretbrand', e: 'explosion.blast', o: {}, g: 'y', j: 'audit:strong', h: 'eee' },
+  { k: 'head:storm of coins', e: ['weather.rain', 'pickup.coin'], o: [{}, { objects: false }], g: 'y', j: 'audit:strong', h: h(['weather.rain', 'pickup.coin'], [{}, { objects: false }]) },
+  { k: 'head:older coin', e: 'older.coin', o: {}, g: 'y', j: 'audit:strong', h: 'no-file-for-an-alias' },
+  { k: 'head:secretbrand', e: 'explosion.blast', o: {}, g: 'y', j: 'audit:strong', h: h('explosion.blast', {}) },
 ] });
 write('registry/compiled/abacus.json', { v: 1, links: [
-  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, rule: 'words', h: 'aaa' },
-  { k: 'idea:abacus/stale-one', e: 'weather.rain', o: {}, rule: 'words', h: 'new' },
-  { k: 'idea:abacus/ember-shower', e: 'explosion.blast', o: { colors: ['#ff8800'] }, rule: 'kind', h: 'fff' },
+  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, rule: 'words', h: h('pickup.coin', { variant: 'gem' }) },
+  { k: 'idea:abacus/stale-one', e: 'weather.rain', o: {}, rule: 'words', h: h('weather.rain', {}) },
+  { k: 'idea:abacus/ember-shower', e: 'explosion.blast', o: { colors: ['#ff8800'] }, rule: 'kind', h: 'x' },
+  { k: 'idea:abacus/old-pickup', e: 'older.coin', o: {}, rule: 'words', h: 'x' },
 ] });
 write('registry/calibration.json', { v: 1, judges: { 'audit:strong': { y: { p: 0.9 } }, 'text:small': { y: { p: 0.26 }, c: { p: 0.04 } } }, compiled: { words: { p: 0.3 }, kind: { p: 0.15 } } });
 write('kinds/burst.json', { v: 1, id: 'burst', title: 'Burst', words: ['explosion', 'pop'], lead: 'explosion.blast' });
-write('keywords/block.json', { v: 1, names: ['secretbrand'] });
+write('keywords/block.json', { v: 1, names: ['secretbrand'], checked: [] });
+write('keywords/i18n/es.json', { v: 1, lang: 'es', terms: { lluvia: ['rain'], 'marca secreta': ['secretbrand'] } });
 
 describe('keyword index build', () => {
   test('links: judged replaces compiled, stale and graded n left out, p from calibration', async () => {
     const r = await readInputs(root);
-    assert.equal(r.counts.judged, 6);
-    assert.equal(r.counts.compiled, 3);
+    assert.equal(r.counts.judged, 7);
+    assert.equal(r.counts.compiled, 4);
     assert.equal(r.counts.replaced, 1);
-    assert.equal(r.counts.stale, 1);
+    assert.equal(r.counts.stale, 2, 'a judged link whose hash is not current (tools/lib/links.mjs) is stale');
     assert.equal(r.counts.rejected, 1);
     const by = new Map(r.input.links.map((l) => [`${l.id} ${l.level}`, l]));
     assert.equal(by.get('idea:abacus/bead-slide judged')?.p, 0.9);
@@ -86,10 +94,15 @@ describe('keyword index build', () => {
     assert.equal(bead.why, 'judged link idea:abacus/bead-slide');
     assert.deepEqual(bead.options, { variant: 'gem', theme: 'pixel' });
     const [pair] = await find.findIndexed('storm of coins', s);
-    assert.deepEqual(pair.steps.map((x) => x.effect), ['weather.rain', 'pickup.coin'], 'old.coin resolved through the alias');
+    assert.deepEqual(pair.steps.map((x) => x.effect), ['weather.rain', 'pickup.coin']);
+    assert.equal((await find.findIndexed('old pickup', s))[0].effect, 'pickup.coin', 'older.coin resolved through the index.json alias table');
+    assert.equal(s.manifest.aliases['older.coin'], 'pickup.coin');
+    assert.equal(s.manifest.aliases['old.coin'], 'pickup.coin');
+    assert.notEqual((await find.findIndexed('unserved storm', s))[0].effect, 'hidden.unserved', 'quality 0 is never served');
     assert.deepEqual(pair.steps[1].options, { parts: { coin: { off: true } } }, 'objects: false as the object parts off');
     assert.equal((await find.findIndexed('ember shower', s))[0].why, 'compiled idea:abacus/ember-shower');
     assert.equal((await find.findIndexed('secretbrand', s))[0].level, 'kind', 'a blocked term finds nothing of its own');
+    assert.equal((await find.findIndexed('lluvia', s))[0].effect, 'weather.rain', 'a term of keywords/i18n finds what its English word finds');
     const [kind] = await find.findIndexed('red pop', s);
     assert.equal(kind.level, 'kind');
     assert.equal(kind.effect, 'explosion.blast');
@@ -103,7 +116,7 @@ describe('keyword index build', () => {
     assert.equal(again.revision, first);
     const forced = await buildKeywords({ root, force: true });
     assert.equal(forced.written, 0, 'every hashed file is already there');
-    write('keywords/links/cat.json', { v: 1, links: [{ k: 'cat:weather', e: 'weather.rain', o: {}, g: 'y', j: 'audit:strong', h: 'ggg' }] });
+    write('keywords/links/cat.json', { v: 1, links: [{ k: 'cat:weather', e: 'weather.rain', o: {}, g: 'y', j: 'audit:strong', h: h('weather.rain', {}) }] });
     const changed = await buildKeywords({ root });
     assert.equal(changed.changed, true);
     assert.notEqual(changed.revision, first);

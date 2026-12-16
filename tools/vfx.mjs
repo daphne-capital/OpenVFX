@@ -518,7 +518,7 @@ const findEntryOf = (row) => ({
   q: unit(row.quality, 1)
 });
 function buildIndex(rows, input = {}) {
-  const sorted = [...rows].sort(effectOrder);
+  const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
   const aliases = {};
   const alias = (from, to) => {
@@ -559,7 +559,11 @@ function buildIndex(rows, input = {}) {
       title: String(row.k[0] ?? ""),
       p: unit(row.p, 0),
       level: row.level === "judged" ? "judged" : "compiled",
-      o: ords.map((ord, i) => expandObjects({ ...given[i] ?? {} }, sorted[ord]?.objects))
+      o: ords.map((ord, i) => {
+        const o = { ...given[i] ?? {} };
+        if (sorted[ord]?.bare === "n" && o.objects === false) delete o.objects;
+        return expandObjects(o, sorted[ord]?.objects);
+      })
     };
   });
   const extra = /* @__PURE__ */ new Map();
@@ -569,6 +573,7 @@ function buildIndex(rows, input = {}) {
     for (const [key, w] of linkKeys(kept[i].row)) add(extra, key, sorted.length + i, encode(w, prior, size));
   });
   for (const [key, list] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(list, input.cap ?? LINK_CAP)]);
+  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + (input.cap ?? LINK_CAP));
   let kinds = [];
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
@@ -585,6 +590,43 @@ function buildIndex(rows, input = {}) {
     kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
   }
   return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
+}
+function addTranslations(postings, tables, blocked, cap) {
+  const put2 = (key, found) => {
+    if (blocked.has(key) || found.length === 0) return;
+    const merged = new Map(found);
+    const had = postings.get(key) ?? [];
+    for (let i = 0; i + 1 < had.length; i += 2) merged.set(had[i], Math.max(merged.get(had[i]) ?? 0, had[i + 1]));
+    postings.set(key, capped([...merged], cap));
+  };
+  const pairs = (list = []) => {
+    const out = [];
+    for (let i = 0; i + 1 < list.length; i += 2) out.push([list[i], list[i + 1]]);
+    return out;
+  };
+  for (const table of Object.values(tables ?? {})) {
+    for (const [term, tokens] of Object.entries(table ?? {})) {
+      if (!Array.isArray(tokens)) continue;
+      const english = tokens.flatMap(words).filter((w) => !STOP_WORDS.has(w));
+      if (english.length === 0) continue;
+      const best = /* @__PURE__ */ new Map();
+      const seen = /* @__PURE__ */ new Map();
+      for (const w of english) {
+        for (const [ord, v] of pairs(postings.get(stem(w)))) {
+          seen.set(ord, (seen.get(ord) ?? 0) + 1);
+          if (v > (best.get(ord) ?? -1)) best.set(ord, v);
+        }
+      }
+      const every = [...best].filter(([ord]) => seen.get(ord) === english.length);
+      const found = every.length > 0 ? every : [...best];
+      const phrase = phraseOf(term);
+      const latin = words(phrase);
+      const exact = pairs(postings.get(`=${phraseOf(tokens.join(" "))}`));
+      if (HAS_CJK.test(phrase)) for (const run of phrase.match(CJK_RUN) ?? []) put2(`Z:${run}`, found);
+      else if (latin.length === 1 && !STOP_WORDS.has(latin[0])) put2(stem(latin[0]), found);
+      put2(`=${phrase}`, exact.length > 0 || latin.length <= 1 ? exact : found);
+    }
+  }
 }
 function capped(list, cap) {
   list.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
@@ -612,7 +654,9 @@ function plan(query, themes = []) {
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  return { phrase, all, tokens };
+  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(" ") : void 0;
+  return { phrase, all, tokens, ...core ? { core } : {} };
 }
 function latinAlts(word, factor, group) {
   const s = stem(word);
@@ -637,10 +681,11 @@ function altsOf(token) {
   return alts;
 }
 function keysOf(p) {
-  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`]);
+  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`, ...p.core ? [`=${p.core}`] : []]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
+const NEAR_LINK = 0.5;
 const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
 function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
@@ -682,7 +727,7 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
       total.set(ord, (total.get(ord) ?? 0) + v);
     }
   }
-  const exact = lookup.get(`=${p.phrase}`) ?? [];
+  const exact = [...lookup.get(`=${p.phrase}`) ?? [], ...p.core ? lookup.get(`=${p.core}`) ?? [] : []];
   const whole = /* @__PURE__ */ new Set();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
@@ -695,10 +740,10 @@ function score(p, lookup, effects = Infinity, priors = PRIORS) {
   for (const [ord, m] of matched) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
-    const share = whole.has(ord) ? 1 : Math.min(1, m / Math.max(1, size.get(ord) ?? 1));
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) * q : q * share, share, exact: whole.has(ord) });
+    const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
+    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.pq - x.pq || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 function nearestKind(p, kinds) {
   const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
@@ -963,6 +1008,7 @@ function playCode(match, fx = "fx") {
   FIND_FORMAT,
   INLINE_HASHES,
   LINK_CAP,
+  NEAR_LINK,
   PRIORS,
   PRIOR_SCALE,
   STOP_WORDS,

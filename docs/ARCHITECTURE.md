@@ -331,8 +331,9 @@ rejected by the right check. Tests marked `todo` are known gate defects, kept fa
 ## The registry and what is generated
 
 `node tools/registry.mjs` derives everything an agent or the fetch tool needs from the code: `effects/index.ts`,
-`registry/index.json`, `registry/runtime.json`, `registry/effects/<id>.json`, `registry/coverage.json` and
-`registry/llms.txt`. The same tree always gives byte-identical files. They are never edited by hand or committed.
+`registry/index.json`, `registry/runtime.json`, `registry/effects/<id>.json`, `registry/coverage.json`,
+`registry/llms.txt` (short: get an effect by keywords) and `registry/llms-full.txt` (the full reference); `node tools/keywords.mjs`
+builds the keyword index, `registry/k/v1/`. The same tree always gives byte-identical files. They are never edited by hand or committed.
 An effect is `verified` in the registry only while its gate record matches its source. `core/describe.ts` tells the
 registry, the gallery and the gate what an effect declares, without parsing its source. Each effect record also has
 `kind`, `objects` and `aliases` (from the effect file, else its tags record) and `quality`; `index.json` has the table

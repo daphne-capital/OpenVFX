@@ -547,7 +547,11 @@ export async function buildRegistry({ js = false } = {}) {
   outputs.set('registry/runtime.json', runtimeText);
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
-  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js }));
+  // The short page's example words and the effect they find among the effects (the keyword index may add links).
+  const words = 'ammo pickup';
+  const answer = (await load('core/find.ts')).rank(index.effects, words, { themes: index.themes, prefix: false })[0]?.effect ?? data.effects[0].record.id;
+  outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer }));
+  outputs.set('registry/llms-full.txt', llmsFullText(data, index, runtime, { js }));
   return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
 
@@ -1257,7 +1261,103 @@ function kindsSection(data) {
   return L;
 }
 
-export function llmsText(data, index, runtime, { js = false } = {}) {
+/**
+ * llms.txt: the short page an agent reads first. Its first screen is "keywords in, a playing effect out", with the
+ * few working lines for each way to get there; everything else is one line each, and the full reference
+ * (every effect, host, option and event) is llms-full.txt. Every code block in it is run by a test.
+ */
+export function llmsText(data, index, runtime, { js = false, words = 'ammo pickup', answer = 'pickup.coin' } = {}) {
+  const dist = prebuiltBase(index.registry, index.version);
+  const L = [];
+  L.push('# OpenVFX', '');
+  L.push(`> OpenVFX is a library of ready-made game visual effects for AI coding agents: ${data.effects.length} effects, ${data.THEMES.length} art styles (themes) and ${data.ELEMENTS.length} elements, each effect one small TypeScript file over a shared core, with sound, camera feel, a reduced-motion version and a flash limit. Give it a few words and it gives you a playing effect.`, '');
+  L.push(`Registry ${index.version} (revision ${index.revision}). Gallery: ${SITE}`);
+  L.push(`Full reference (every effect with its parameters, parts and variants; every host, option and game event): ${BASE}llms-full.txt`);
+  L.push(`Machine-readable: ${BASE}index.json (every effect), ${BASE}k/v1/manifest.json (the keyword index).`, '');
+
+  L.push('## Get an effect by keywords', '');
+  L.push(`Words in, a playing effect out. Name what happens in your game in plain words ("${words}", "red explosion", "pixel heal", "icy arrow"): the best effect comes back with the options your colour, style and element words ask for. Pick the way that fits your game.`, '');
+  if (js) {
+    L.push('**A web page, nothing installed.** One script tag; the effect\'s own script is fetched when the words ask for it. Serve the page over http(s): a page opened from disk cannot fetch the keyword index.');
+    L.push('```html');
+    L.push('<canvas width="640" height="360"></canvas>');
+    L.push(`<script src="${dist}openvfx.js"></script>`);
+    L.push('<script>');
+    L.push("const host = OpenVFX.mountCanvas(document.querySelector('canvas'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });");
+    L.push('host.start();');
+    L.push(`OpenVFX.play(host.vfx, '${words}', { x: 320, y: 180 });`);
+    L.push('</script>');
+    L.push('```');
+    L.push(`\`OpenVFX.find(words)\` gives the matches without playing them; \`OpenVFX.load(id)\` adds one effect's script. More in the full reference, "No build step".`, '');
+  }
+  L.push('**Any game: the command line.** The tool is one file with no dependencies (Node 22.18 or newer). `find` ranks the effects for your words and, with `--code`, prints the line that plays the best one with its options written out, so your game needs no index at run time.');
+  L.push('```sh');
+  L.push(`curl -fsSLO ${BASE}vfx.mjs`);
+  L.push(`node vfx.mjs find "${words}" --code`);
+  L.push(`node vfx.mjs add ${answer} --to . --host probe --theme ${index.defaults.theme}`);
+  L.push('```');
+  L.push('`add` copies the effect (use the id `find` printed) and the runtime it needs into `vfx/`, checking the sha256 of every file. `--host` is how your game draws: see Hosts below.', '');
+  L.push('**Plain Node, no browser, no bundler.** Node 22.18 runs the installed TypeScript files as they are. After the `add` line above, save this as `game.mjs` next to `vfx/` and run `node game.mjs`:');
+  L.push('```js');
+  L.push("import { createVfx } from './vfx/core/player.ts';");
+  L.push("import { EFFECTS } from './vfx/effects/index.ts';");
+  L.push(`import { ${index.defaults.theme} } from './vfx/themes/${index.defaults.theme}.ts';`);
+  L.push('');
+  L.push(`const fx = createVfx({ theme: ${index.defaults.theme}, effects: EFFECTS });`);
+  L.push(`fx.play('${answer}', { x: 0, y: 0 });`);
+  L.push('for (let i = 0; i < 10; i += 1) fx.update(1 / 60);');
+  L.push('const frame = fx.frame();');
+  L.push("console.log('drawn', frame.markCount + frame.vertCount + frame.items.length);");
+  L.push('```');
+  L.push('`fx.frame()` is what a renderer draws; a host does that for you.', '');
+  L.push(`**A bundler or ES modules (TypeScript or JavaScript).** Install with the host your game draws with (\`node vfx.mjs add ${answer} --to . --host canvas --theme ${index.defaults.theme}\`), then bundle with a TypeScript-aware bundler such as esbuild (\`esbuild game.ts --bundle --outfile=game.js\`):`);
+  L.push('```ts');
+  L.push("import { mountCanvas } from './vfx/hosts/canvas.ts';");
+  L.push(`import { ${index.defaults.theme} } from './vfx/themes/${index.defaults.theme}.ts';`);
+  L.push("import { EFFECTS } from './vfx/effects/index.ts';");
+  L.push('');
+  L.push(`const host = mountCanvas(document.querySelector('canvas') as HTMLCanvasElement, { theme: ${index.defaults.theme}, effects: EFFECTS });`);
+  L.push('host.start();');
+  L.push(`host.vfx.play('${answer}', { x: 320, y: 180 });`);
+  L.push('```');
+  L.push('Add `--js` to `add` for plain JavaScript files (imports then end in `.js`).', '');
+
+  L.push('**What comes back.** Each match has `effect` (the id to play), `options`, `steps` (two effects for a pair, played together), `why` (how it was found: own keyword, judged link, compiled, nearest kind), `p` and `q`. `p` is the chance the effect fits your words: about 0.8 when your words are the effect\'s own name, the calibrated share of a judge\'s grades upheld for a judged link, lower for a candidate made by code, 0.2 or less for the nearest kind\'s lead. `q` is the chance a strict review approves the effect (1 approved, about 0.58 not yet reviewed). Matches are ranked by `p * q`. There is always an answer: when no word matches, the lead effect of the nearest kind, with a low `p`; when `p` is low, try other words or `node vfx.mjs search <word>`.', '');
+  L.push(`**Pinning.** The keyword index improves as links are judged, so the same words can give a better effect tomorrow. \`node vfx.mjs find\` prints the index revision; pass \`{ revision: '<r>' }\` as the last argument of \`OpenVFX.find\`, \`load\` or \`play\` (or \`--revision <r>\` to \`find\`) to get that revision's answers for good, or paste the line \`--code\` prints, which needs no index at all.`, '');
+
+  L.push('## Change any effect', '');
+  L.push(`Every effect takes the same options, as the second argument of \`play\` or \`cue\`: ${index.customise.options.map((o) => `\`${o}\``).join(', ')}. Colours go by role (\`colors: ['#ff3030', '#ffd700']\`), \`theme\` and \`element\` take the objects the library exports, \`variant\` a ready-made look, \`params\` the effect's own numbers and \`parts\` one named part (\`parts: { sparks: { off: true } }\`). \`objects: false\` leaves out the thing the effect happens to, to draw it over your own object. \`node vfx.mjs info <id>\` prints an effect's parameters, parts and variants with examples; the full reference gives every option with its range.`, '');
+
+  const cov = data.kinds && data.kinds.size > 0 ? kindsCoverage(data) : null;
+  if (cov) {
+    L.push(`## Kinds (${cov.covered} of ${cov.of} have effects)`, '');
+    L.push('What an effect draws, whatever it shows. Searching by a kind\'s words finds its effects; the lead is the last-resort answer.');
+    for (const [id, k] of data.kinds) L.push(`- \`${id}\`: ${k.title}${k.lead ? `, lead \`${k.lead}\`` : ''}`);
+    L.push('');
+  }
+  const byCategory = new Map();
+  for (const { record } of data.effects) byCategory.set(record.category, (byCategory.get(record.category) ?? 0) + 1);
+  L.push('## Categories', '');
+  L.push(`An effect id is \`<category>.<name>\`. ${[...byCategory].sort((a, b) => b[1] - a[1]).map(([c, n]) => `\`${c}\` ${n}`).join(', ')}.`, '');
+
+  L.push('## Hosts', '');
+  L.push('Pick the one that matches how your game draws (`--host`, comma-separated for more than one); the full reference has each one\'s set-up.');
+  for (const name of index.hosts) {
+    const file = runtime[`host:${name}`].files.find((f) => f.path === `hosts/${name}.ts`)?.path ?? `hosts/${name}.ts`;
+    const first = headerOf(readFileSync(join(ROOT, file), 'utf8')).prose.split(/(?<=[.:])\s/)[0] ?? '';
+    L.push(`- \`${name}\`: ${first.replace(/[:.]$/, '')}.`);
+  }
+  L.push('');
+  L.push('## More', '');
+  L.push(`- Full reference: ${BASE}llms-full.txt`);
+  L.push(`- Keyword index (how it works, its files): ${REPO}/blob/main/docs/REGISTRY.md#the-keyword-index`);
+  L.push(`- Every effect as data: ${BASE}index.json; one effect: ${BASE}effects/<id>.json`);
+  L.push(`- Source: ${REPO}`);
+  return `${L.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+}
+
+/** llms-full.txt: the full reference, every effect, host, option and game event. llms.txt points to it. */
+export function llmsFullText(data, index, runtime, { js = false } = {}) {
   const typesSrc = readFileSync(join(ROOT, 'core/types.ts'), 'utf8');
   const playerSrc = readFileSync(join(ROOT, 'core/player.ts'), 'utf8');
   const vocabSrc = readFileSync(join(ROOT, 'events/vocabulary.ts'), 'utf8');

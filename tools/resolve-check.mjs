@@ -62,7 +62,7 @@ const store = {
 
 // ---------------------------------------------------------------- keywords to try
 const index = JSON.parse(readFileSync(RECORDS, 'utf8'));
-const phrases = index.effects.flatMap((e) => (e.find?.en ?? []).map((p) => ({ q: p, from: e.id, kind: 'effect phrase' })));
+const phrases = index.effects.filter((e) => e.quality !== 0).flatMap((e) => (e.find?.en ?? []).map((p) => ({ q: p, from: e.id, kind: 'effect phrase' })));
 const tries = [];
 const linkPages = Math.ceil(manifest.links / manifest.page);
 for (let i = 0; i < N; i += 1) {
@@ -91,7 +91,7 @@ for (const t of tries) {
   const started = performance.now();
   const [best] = await find.findIndexed(t.q, store, { limit: 1 });
   const ms = performance.now() - started;
-  const r = { ...t, ms, fetches, bytes, largest: queryMax, resolved: Boolean(best), effect: best?.effect, id: best?.id, options: best?.options, p: best?.p, q: best?.q, level: best?.level, why: best?.why };
+  const r = { ...t, ms, fetches, bytes, largest: queryMax, resolved: Boolean(best), effect: best?.effect, id: best?.id, options: best?.options, prob: best?.p, quality: best?.q, level: best?.level, why: best?.why };
   if (best) {
     // Every effect of the answer (two for a pair) is played with its options; the answer draws when each does.
     let drawn = SAMPLES;
@@ -204,7 +204,7 @@ const resolved = results.filter((r) => r.resolved);
 const draws = resolved.filter((r) => r.draws);
 const same = resolved.filter((r) => r.same);
 const linksTried = results.filter((r) => r.kind === 'link keyword');
-const meanPq = resolved.length === 0 ? 0 : resolved.reduce((sum, r) => sum + r.p * r.q, 0) / resolved.length;
+const meanPq = resolved.length === 0 ? 0 : resolved.reduce((sum, r) => sum + r.prob * r.quality, 0) / resolved.length;
 const levels = ['own', 'judged', 'compiled', 'kind'].map((l) => `${l} ${pct(resolved.filter((r) => r.level === l).length, resolved.length)}`).join(', ');
 const warned = resolved.filter((r) => r.warnings.length > 0);
 const ms = results.map((r) => r.ms).sort((a, b) => a - b);

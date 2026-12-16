@@ -1158,7 +1158,13 @@
   "big boom",
   "explosion.big-blast",
   "glowing orb thing",
-  "qwertyuiop"
+  "qwertyuiop",
+  "moneda",
+  "bola de fuego",
+  "explosión roja",
+  "爆発",
+  "回復",
+  "lluvia de monedas"
  ],
  "links": [
   {
@@ -1329,5 +1335,30 @@
    ],
    "lead": "weather.rain"
   }
- ]
+ ],
+ "i18n": {
+  "es": {
+   "bola de fuego": [
+    "fireball"
+   ],
+   "explosión": [
+    "explosion"
+   ],
+   "moneda": [
+    "coin"
+   ],
+   "lluvia de monedas": [
+    "rain",
+    "coins"
+   ]
+  },
+  "ja": {
+   "爆発": [
+    "explosion"
+   ],
+   "回復": [
+    "heal"
+   ]
+  }
+ }
 }

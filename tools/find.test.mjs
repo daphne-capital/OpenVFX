@@ -10,8 +10,8 @@ import * as vfx from './vfx.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const fixture = JSON.parse(readFileSync(join(ROOT, 'tools', 'fixtures', 'find.json'), 'utf8'));
-const { rows, links, kinds, themes, elements, queries } = fixture;
-const input = { links, kinds };
+const { rows, links, kinds, i18n, themes, elements, queries } = fixture;
+const input = { links, kinds, i18n };
 
 describe('vfx.mjs search is core/find.ts', () => {
   test('vfx.mjs holds the current copy (node tools/find-sync.mjs rewrites it)', () => {

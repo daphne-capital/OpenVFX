@@ -17,6 +17,7 @@ Thumbs.db
 /registry/runtime.json
 /registry/coverage.json
 /registry/llms.txt
+/registry/llms-full.txt
 /registry/effects/
 /registry/k/
 

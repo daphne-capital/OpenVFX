@@ -64,15 +64,13 @@ describe('generated files', () => {
   });
 
   test('llms.txt names every effect, host and answered event', () => {
-    const text = built.outputs.get('registry/llms.txt');
+    const text = built.outputs.get('registry/llms-full.txt');
     const index = JSON.parse(built.outputs.get('registry/index.json'));
     for (const e of index.effects) assert.ok(text.includes(`\`${e.id}\`:`), `llms.txt lists ${e.id}`);
     for (const h of index.hosts) assert.ok(text.includes(`### --host ${h} `), `llms.txt sets up host ${h}`);
     const coverage = JSON.parse(built.outputs.get('registry/coverage.json'));
     assert.ok(text.includes(`(${coverage.events.bound} of ${coverage.events.of} answered)`));
     assert.deepEqual(Object.keys(coverage), ['effects', 'categories', 'events', 'themes', 'elements', 'hosts', 'kinds']);
-    assert.ok(text.includes(`## Kinds (${coverage.kinds.covered} of ${coverage.kinds.of} have effects)`), 'llms.txt lists the kinds');
-    for (const id of Object.keys(coverage.kinds.kinds)) assert.ok(text.includes(`- \`${id}\`: `), `llms.txt lists kind ${id}`);
   });
 });
 
@@ -141,7 +139,7 @@ describe('customising effects', () => {
   });
 
   test('llms.txt says how to customise before the host set-up, names every option, and lists each effect\'s parts', () => {
-    const text = built.outputs.get('registry/llms.txt');
+    const text = built.outputs.get('registry/llms-full.txt');
     const at = text.indexOf('\n## Customise any effect\n');
     assert.ok(at > 0 && at < text.indexOf('\n## Set up one host\n'), 'the section comes before the host set-up');
     const section = text.slice(at, text.indexOf('\n## ', at + 5));

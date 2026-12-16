@@ -23,7 +23,8 @@ node tools/registry.mjs --out <dir>   # write a complete static registry for the
 | `registry/effects/<id>.json` | The full record for one effect. |
 | `registry/runtime.json` | The shared runtime as named sets. |
 | `registry/coverage.json` | The six numbers the site shows: `effects`, `categories {covered, of}`, `events {bound, of}`, `themes`, `elements` and `hosts`. |
-| `registry/llms.txt` | The page an agent reads to use the library with no other help. Host set-up comes from each host file's own header example. The player, option and handle lists come from the doc comments in `core/types.ts` and `core/player.ts`. "Customise any effect" lists every `Styling` member in the groups of the owner's rule, with the range `core/style.ts` holds it to, then every `PartStyle` member and the richer values of `core/options.ts` from their doc comments, and examples built from real effects, parts, parameters, sounds and variants: one or more per group, a stack of variants, a take by number (`vary`), a restyle while it plays, the game's own pictures, `follow`, a sequence and a group, and two combos (`combos` in the player's options), one nested in the other, played, styled by name and cued from a game event bound to one. "Endless styles and elements" lists what `core/mix.ts` makes, with the setting names read from its `ThemeChanges` and `ElementSpec`, and an example of each maker: a style between two, a brand colour, an element from a colour, a style and an element by number, and look number N. `tools/vfx.test.mjs` runs every example. |
+| `registry/llms.txt` | The short page an agent reads first: get an effect by keywords (script tag, command line, plain Node, a bundler, each run by a test), what `p` and `q` mean, pinning, then the options, kinds, categories and hosts one line each. Under 250 lines. |
+| `registry/llms-full.txt` | The full reference an agent reads to use the library with no other help. Host set-up comes from each host file's own header example. The player, option and handle lists come from the doc comments in `core/types.ts` and `core/player.ts`. "Customise any effect" lists every `Styling` member in the groups of the owner's rule, with the range `core/style.ts` holds it to, then every `PartStyle` member and the richer values of `core/options.ts` from their doc comments, and examples built from real effects, parts, parameters, sounds and variants: one or more per group, a stack of variants, a take by number (`vary`), a restyle while it plays, the game's own pictures, `follow`, a sequence and a group, and two combos (`combos` in the player's options), one nested in the other, played, styled by name and cued from a game event bound to one. "Endless styles and elements" lists what `core/mix.ts` makes, with the setting names read from its `ThemeChanges` and `ElementSpec`, and an example of each maker: a style between two, a brand colour, an element from a colour, a style and an element by number, and look number N. `tools/vfx.test.mjs` runs every example. |
 
 | `registry/k/v1/` | The split keyword index: see [The keyword index](#the-keyword-index). |
 
@@ -83,13 +84,19 @@ same `k`, `e` and `h`; one whose `h` no longer matches a candidate for the same 
 candidate stands; a link graded `n` is left out. `p` is `registry/calibration.json`'s `judges[j][g].p` or
 `compiled[rule].p` (0.5 for `y`, 0.1 for `c`, 0.2 for a rule it does not list yet). A keyword reference's words come
 from the catalogue (`idea:`, `fam:`), `keywords/head.json` (`head:`), `kinds/` (`kind:`) or the reference itself.
-Effect ids in links resolve through the records' `aliases` and `registry/aliases.json`; `objects: false` becomes
-`off` on each of the effect's `objects` parts. Terms in `keywords/block.json` are never keys.
+Effect ids in links resolve through the records' `aliases` and `the alias table in `index.json``; `objects: false` becomes
+`off` on each of the effect's `objects` parts when its objects come from its tags record (an effect whose file
+declares them takes `objects: false` itself), and is dropped for an effect tagged `bare: n`. Effects with `quality` 0
+are not indexed. Terms in `keywords/block.json` are never keys. Each term of `keywords/i18n/<lang>.json` becomes a
+key holding what its English tokens find, so a query in that language ranks as the English one does, through the
+same files.
 
 Every result carries `p` (the chance it fits the words), `q` (the effect's `quality`, 1 when the record has none),
-`level` (`own`, `judged`, `compiled`, `kind`) and `why`. Ranking: the most query words matched, then the whole query
-naming it exactly, then `p * q`, then the score. An effect found by its own words has `p` = `priors.own` (0.8) scaled
-by how strongly they matched; a link's `p` counts at the share of its title's words the query named. A query that
+`level` (`own`, `judged`, `compiled`, `kind`) and `why`. Ranking: the highest `p * q`, then the most query words
+matched, then the score. An effect found by its own words has `p` = `priors.own` (0.8) times the square of how strongly
+they matched (all query words in its id or title is 1). A link whose keyword is the query exactly (colour and style
+words aside) counts at its own `p`; otherwise at most half of it, times the share of its title's words the query
+named and how strongly they matched. A query that
 matches nothing gets the lead effect of the kind sharing most words with it (`kinds/<kind>.json`; without kinds, each
 category led by its best effect) at `priors.kind` (0.2), or `priors.none` (0.05) when no word is shared, with its
 colour, style and element words as options: a query never comes back empty. `calibration.json` may set

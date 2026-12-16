@@ -11,6 +11,9 @@ import { SITE, collect } from './lib/registry.mjs';
 import { MATRIX_ENGINES } from './lib/site-seo.mjs';
 import { LANGUAGES } from './lib/site-i18n.mjs';
 import { buildSite } from './site.mjs';
+// The keyword index a published registry carries is built from the effects only here: the checkout's generated
+// compiled candidates (registry/compiled/, millions of links) are not this test's input.
+process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
 
 const temps = [];
 const temp = (label = 'site') => {
@@ -174,7 +177,8 @@ describe('multi-page SEO & matrix structure', () => {
     }
     const llms = readFileSync(join(outDir, 'llms.txt'), 'utf8');
     const llmsFull = readFileSync(join(outDir, 'llms-full.txt'), 'utf8');
-    assert.ok(llmsFull.startsWith(llms.trim().slice(0, 120)));
+    assert.ok(llms.includes('## Get an effect by keywords') && llms.includes('llms-full.txt'), 'llms.txt is the short page, pointing to the full one');
+    assert.ok(llmsFull.startsWith('# OpenVFX') && llmsFull.includes('## Effects ('), 'llms-full.txt starts with the full reference');
     assert.ok(llmsFull.includes('Style × Element Matrix'));
     assert.ok(llmsFull.includes('Engine × Style Matrix'));
     for (const f of ['icon.svg', 'og.svg', '404.html', 'artifact.html', 'site.css', 'gallery.js', 'registry/index.json']) {

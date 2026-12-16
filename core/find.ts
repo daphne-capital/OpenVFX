@@ -8,9 +8,9 @@
 //   findIndexed('red explosion', store)            -> the same ranking read from a split index through store.get()
 //   playOptions(match, { x, y }, THEMES, ELEMENTS) -> the object to hand to vfx.play(match.effect, ...)
 //
-// Ranking: the matches with the most query words first, then those the whole query names exactly, then the highest p * q (p: the chance the answer fits the
-// words; q: the effect's quality), then the highest score, then the effect whose id says the least else. An effect
-// found by its own words has p = PRIORS.own scaled by how strongly they matched; a link has the p its judge or compile
+// Ranking: the highest p * q first (p: the chance the answer fits the words, scaled by how much of the query it answered;
+// q: the effect's quality), then the most query words, then the highest score, then the effect whose id says least. An effect
+// found by its own words has p = PRIORS.own times the square of how strongly they matched; a link has the p its judge or compile
 // rule is calibrated to. A word scores by where it appears: id and title 10, find phrases 8, events and category 6,
 // part, parameter and variant names 4, the description and variant notes 2; a link's keywords 10 and its context
 // words (family, domain) 4. A synonym scores 0.7 of what its target scores. The whole query equal to an id, an alias,
@@ -110,6 +110,8 @@ export interface FindRow {
   aliases?: readonly string[];
   /** Names of its object parts: what the play option `objects: false` turns off. */
   objects?: readonly string[];
+  /** Whether it still draws with its objects off: 'y', 'c' (partly) or 'n' (then a link's `objects: false` is ignored). */
+  bare?: string;
 }
 
 /** Play options as plain JSON: Styling with the theme and element named by id. */
@@ -276,6 +278,12 @@ export interface IndexInput {
   aliases?: Readonly<Record<string, string>>;
   /** Terms never indexed. */
   block?: readonly string[];
+  /**
+   * Other languages: { term in that language: [english tokens] }, one table per language. Each term becomes a key
+   * holding what its English words find (all of them when it has several), so a query in that language ranks as the
+   * English one would, through the same files.
+   */
+  i18n?: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>;
   priors?: Partial<Priors>;
   cap?: number;
 }
@@ -286,8 +294,9 @@ const findEntryOf = (row: FindRow): EffectEntry => ({
   q: unit(row.quality, 1),
 });
 
+/** Effects with quality 0 (not passing the gate, or rejected) are never served: buildIndex leaves them out. */
 export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): FindIndex {
-  const sorted = [...rows].sort(effectOrder);
+  const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
   const aliases: Record<string, string> = {};
   const alias = (from: string, to: string): void => { if (!number.has(from) && number.has(to)) aliases[from] = to; };
@@ -320,7 +329,12 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
     return {
       id: row.id, e: ords, title: String(row.k[0] ?? ''), p: unit(row.p, 0), level: row.level === 'judged' ? 'judged' : 'compiled',
-      o: ords.map((ord, i) => expandObjects({ ...((given[i] ?? {}) as PlainStyle) }, sorted[ord]?.objects)),
+      o: ords.map((ord, i) => {
+        const o: PlainStyle = { ...((given[i] ?? {}) as PlainStyle) };
+        // An effect that draws nothing without its objects keeps them.
+        if (sorted[ord]?.bare === 'n' && o.objects === false) delete o.objects;
+        return expandObjects(o, sorted[ord]?.objects);
+      }),
     };
   });
   const extra = new Map<string, [number, number][]>();
@@ -330,6 +344,7 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     for (const [key, w] of linkKeys(kept[i]!.row)) add(extra, key, sorted.length + i, encode(w, prior, size));
   });
   for (const [key, list] of extra) postings.set(key, [...(postings.get(key) ?? []), ...capped(list, input.cap ?? LINK_CAP)]);
+  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + (input.cap ?? LINK_CAP));
   let kinds: KindEntry[] = [];
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
@@ -347,6 +362,50 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
   }
   return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
+}
+
+/**
+ * Translated terms as keys. A term's stem (one latin word) or Chinese run holds the candidates of its English tokens'
+ * stems (those found by every token when there are several and any are, else by any) at the best value a token gave;
+ * its whole phrase holds what the English phrase holds, or for several words those same candidates. A key the index
+ * already has keeps its own candidates and gains these.
+ */
+function addTranslations(postings: Map<string, number[]>, tables: IndexInput['i18n'], blocked: Set<string>, cap: number): void {
+  const put = (key: string, found: readonly (readonly [number, number])[]): void => {
+    if (blocked.has(key) || found.length === 0) return;
+    const merged = new Map<number, number>(found);
+    const had = postings.get(key) ?? [];
+    for (let i = 0; i + 1 < had.length; i += 2) merged.set(had[i] as number, Math.max(merged.get(had[i] as number) ?? 0, had[i + 1] as number));
+    postings.set(key, capped([...merged], cap));
+  };
+  const pairs = (list: readonly number[] = []): [number, number][] => {
+    const out: [number, number][] = [];
+    for (let i = 0; i + 1 < list.length; i += 2) out.push([list[i] as number, list[i + 1] as number]);
+    return out;
+  };
+  for (const table of Object.values(tables ?? {})) {
+    for (const [term, tokens] of Object.entries(table ?? {})) {
+      if (!Array.isArray(tokens)) continue;
+      const english = tokens.flatMap(words).filter((w) => !STOP_WORDS.has(w));
+      if (english.length === 0) continue;
+      const best = new Map<number, number>();
+      const seen = new Map<number, number>();
+      for (const w of english) {
+        for (const [ord, v] of pairs(postings.get(stem(w)))) {
+          seen.set(ord, (seen.get(ord) ?? 0) + 1);
+          if (v > (best.get(ord) ?? -1)) best.set(ord, v);
+        }
+      }
+      const every = [...best].filter(([ord]) => seen.get(ord) === english.length);
+      const found = every.length > 0 ? every : [...best];
+      const phrase = phraseOf(term);
+      const latin = words(phrase);
+      const exact = pairs(postings.get(`=${phraseOf(tokens.join(' '))}`));
+      if (HAS_CJK.test(phrase)) for (const run of phrase.match(CJK_RUN) ?? []) put(`Z:${run}`, found);
+      else if (latin.length === 1 && !STOP_WORDS.has(latin[0] as string)) put(stem(latin[0] as string), found);
+      put(`=${phrase}`, exact.length > 0 || latin.length <= 1 ? exact : found);
+    }
+  }
 }
 
 /** Postings as a flat [number, value, ...] list: highest value first, then lowest number, at most `cap`. */
@@ -377,6 +436,8 @@ interface Alt { key: string; factor: number; value?: number; group: 'a' | 'b' | 
 /** A query read once: its subject words, how each can score, and the words that ask for a style. */
 export interface Plan {
   phrase: string;
+  /** The phrase without its colour and art-style words ("pixel red explosion" -> "explosion"), when that differs. */
+  core?: string;
   /** All the query's latin words, for the style. */
   all: string[];
   tokens: { token: string; alts: Alt[] }[];
@@ -393,7 +454,9 @@ export function plan(query: string, themes: readonly string[] = []): Plan {
   const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
   const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
   const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
-  return { phrase, all, tokens };
+  const kept = all.filter((w) => !isStyle(w) || STOP_WORDS.has(w));
+  const core = cjk.length === 0 && kept.length > 0 && kept.length < all.length ? kept.join(' ') : undefined;
+  return { phrase, all, tokens, ...(core ? { core } : {}) };
 }
 
 function latinAlts(word: string, factor: number, group: 'a' | 's'): Alt[] {
@@ -422,7 +485,7 @@ function altsOf(token: string): Alt[] {
 
 /** Every key a plan reads (prefix scans aside): what a split index must fetch the buckets of. */
 export function keysOf(p: Plan): string[] {
-  const keys = new Set<string>([`=${p.phrase}`]);
+  const keys = new Set<string>([`=${p.phrase}`, ...(p.core ? [`=${p.core}`] : [])]);
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
@@ -440,12 +503,16 @@ export interface Lookup {
  */
 export interface Scored { ord: number; matched: number; score: number; pq: number; share: number; exact: boolean }
 
+/** The most a link counts for when the query is not its keyword exactly: it was judged for other words. */
+export const NEAR_LINK = 0.5;
+
 /** How strongly an effect's own words answered: 1 when the query's words all hit its id, title or exact phrase. */
 export const ownFit = (score: number, tokens: number): number => Math.min(1, score / (10 * Math.max(1, tokens)));
 
 /**
- * Score every candidate of a plan, best first: the most query words matched, then the whole query being its id, title
- * or keyword, then the highest p * q, then the highest score, then the lowest number. `effects` is how many numbers are effects (the rest are links).
+ * Score every candidate of a plan, best first: the highest p * q (each p already scaled by how much of the query it
+ * answered), then the most query words matched, then the whole query being its id, title or keyword, then the highest
+ * score, then the lowest number. `effects` is how many numbers are effects (the rest are links).
  */
 export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Priors = PRIORS): Scored[] {
   const matched = new Map<number, number>();
@@ -487,7 +554,7 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   }
   // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
-  const exact = lookup.get(`=${p.phrase}`) ?? [];
+  const exact = [...(lookup.get(`=${p.phrase}`) ?? []), ...(p.core ? lookup.get(`=${p.core}`) ?? [] : [])];
   const whole = new Set<number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
@@ -500,10 +567,13 @@ export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Prior
   for (const [ord, m] of matched) {
     const sc = total.get(ord) ?? 0;
     const q = prior.get(ord) ?? 1;
-    const share = whole.has(ord) ? 1 : Math.min(1, m / Math.max(1, size.get(ord) ?? 1));
-    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) * q : q * share, share, exact: whole.has(ord) });
+    // A link counts at the share of its title the query named and the share of the query it answered.
+    // (a word of its context, such as the idea's family, answers less than a word of its title).
+    // A link judged for other words than these counts at most at NEAR_LINK of its p.
+    const share = whole.has(ord) ? 1 : NEAR_LINK * Math.min(1, m / Math.max(1, size.get(ord) ?? 1)) * ownFit(sc, p.tokens.length);
+    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) ** 2 * q : q * share, share, exact: whole.has(ord) });
   }
-  return out.sort((x, y) => y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.pq - x.pq || y.score - x.score || x.ord - y.ord);
+  return out.sort((x, y) => y.pq - x.pq || y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.score - x.score || x.ord - y.ord);
 }
 
 /** The kind a query is nearest to: the most query words among its words, then the first. Null without kinds. */

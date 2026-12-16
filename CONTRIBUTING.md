@@ -99,7 +99,8 @@ reported as skipped or failed.
 
 Generated files are never edited by hand and never committed. `npm install` and `node tools/registry.mjs` write
 them, and `.gitignore` lists each one (`effects/index.ts`, `registry/index.json`, `registry/runtime.json`,
-`registry/coverage.json`, `registry/llms.txt`, `registry/effects/`, `registry/js/`, `dist/`). If a generated file is
+`registry/coverage.json`, `registry/llms.txt`, `registry/llms-full.txt`, `registry/effects/`, `registry/k/`, `registry/js/`,
+`dist/`). If a generated file is
 wrong, fix the source it is generated from.
 
 ## Everything else
