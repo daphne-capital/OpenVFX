@@ -66,11 +66,10 @@ export function effectCard(rec, tag) {
 }
 
 /** Cards for a list of links: { keywords: [{i, k, text}], effects: {id: card}, links: [{i, k, e, o}] }. */
-export async function cardsOf(links, { root = ROOT, inputs } = {}) {
-  const reg = readRegistry(root);
-  const byId = new Map(reg.effects.map((e) => [e.id, e]));
-  const tagOf = loadTags(root, reg, { inputs });
-  const cache = new Map();
+export async function cardsOf(links, { root = ROOT, inputs, reg, tagOf, cache = new Map() } = {}) {
+  reg ??= readRegistry(root);
+  const byId = reg.byId ?? new Map(reg.effects.map((e) => [e.id, e]));
+  tagOf ??= loadTags(root, reg, { inputs });
   const effects = {};
   const out = [];
   for (const [i, l] of links.entries()) {
