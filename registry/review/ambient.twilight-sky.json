@@ -1,0 +1,15 @@
+{
+  "id": "ambient.twilight-sky",
+  "author": "build2-13",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/twilight-sky.ts": "a4bd23735f4c775ec30441646fc8bd2ff39cd65ed4bcb174c4f4f9f96c0c2974",
+    "shapes/ambient-twilight-sky.ts": "a8d29b6c8df85e20ad1e1efc4cbef237c6a0e82569fceee97a838d439a5fb21f"
+  },
+  "sheet": "a23d4fc5fcdec13b6502d0bb7051d2677524d3fba6007d79cf3e4f2994c2da64",
+  "at": "2026-12-16T22:34:33.079Z",
+  "history": []
+}

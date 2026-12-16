@@ -1,0 +1,17 @@
+{
+  "id": "water.bamboo-boat-spray",
+  "author": "build2-17",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/bamboo-boat-spray.ts": "804e5ac83c69ba3f40592508fa1e1ad8a09059ed45ff793b687dd4711872e41e",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
+    "shapes/water-bamboo-boat-spray.ts": "6079d6043f6121ccc95406605f094224af100f2bae8a127c0579b5dbc225317a"
+  },
+  "sheet": "8ef230a31685837e28b3694c2d293ed4288ee39a95562cdaa5e6a2bbfd8df09a",
+  "at": "2026-12-16T22:40:46.071Z",
+  "history": []
+}

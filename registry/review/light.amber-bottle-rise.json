@@ -1,0 +1,16 @@
+{
+  "id": "light.amber-bottle-rise",
+  "author": "build2-12",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/amber-bottle-rise.ts": "4cc6637c3278c089f4022dda445681ff026da22f103396ab5b9bfee19a7eaa0a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/light-amber-bottle-rise.ts": "fa491c6301e7f41eb18d2c651a504ac6fb018a6d88cf39278ca743059a7ad01d"
+  },
+  "sheet": "fc0f4d379415ef64e4365c4fc3b761fb20c70dd080d772a9289eb61fced13550",
+  "at": "2026-12-16T22:35:38.331Z",
+  "history": []
+}
