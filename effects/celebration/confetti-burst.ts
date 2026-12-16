@@ -14,15 +14,15 @@ const STREAMER_DRAG = 3.4;
 
 // Festive roles, all reached by whole-effect and per-part recolouring (never dark, light or ink).
 const CONFETTI_ROLES: readonly { role: Role; share: number; glow: number }[] = [
-  { role: 'primary', share: 0.22, glow: 0.74 },
+  { role: 'primary', share: 0.24, glow: 0.76 },
+  { role: 'secondary', share: 0.24, glow: 0.76 },
   { role: 'accent', share: 0.22, glow: 0.78 },
-  { role: 'gold', share: 0.22, glow: 0.82 },
-  { role: 'good', share: 0.18, glow: 0.74 },
-  { role: 'core', share: 0.1, glow: 0.86 },
-  { role: 'secondary', share: 0.06, glow: 0.68 },
+  { role: 'gold', share: 0.12, glow: 0.82 },
+  { role: 'good', share: 0.1, glow: 0.74 },
+  { role: 'core', share: 0.08, glow: 0.86 },
 ];
 
-const STREAMER_ROLES: readonly Role[] = ['accent', 'gold', 'primary', 'good', 'secondary'];
+const STREAMER_ROLES: readonly Role[] = ['primary', 'secondary', 'accent', 'gold', 'good'];
 
 /** Shared builder for normal and reduced-motion versions. `calm` keeps the colourful bloom without rapid flash or tumble. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -78,7 +78,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'muzzle', sprite: 'puff', count: Math.round((calm ? 5 : 9) * muz * k), emit: 0.04, life: [0.16, 0.28],
       from: { shape: 'disc', r: 0.08 }, dir: UP, spread: 0.52 * S, speed: [3.2 * H, 6.4 * H], drag: 5.5,
       size: [0.15 * muz, 0.26 * muz], sizeOver: ramp(0.45, 1.15, ease.outCubic), rot: [0, TAU],
-      color: ['core', 'gold', 'primary'], alpha: flat ? 0.95 : 0.7, alphaOver: fade(0.05, 0.55), glow: 0.4,
+      color: ['core', 'primary', 'secondary'], alpha: flat ? 0.95 : 0.7, alphaOver: fade(0.05, 0.55), glow: 0.4,
     });
   }
 
@@ -216,7 +216,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       p.size *= pulse;
     };
     const sparkRoles: readonly (readonly [Role, Role])[] = [
-      ['core', 'gold'],
+      ['core', 'secondary'],
       ['core', 'accent'],
     ];
     for (const pair of sparkRoles) {
@@ -247,6 +247,8 @@ export default defineEffect({
   id: 'celebration.confetti-burst',
   title: 'Confetti burst',
   category: 'celebration',
+  kind: 'spray',
+  objects: [],
   use: 'A cannon blasts a tight column of colourful paper confetti and curling streamers into the air that blooms into a fluttering cloud; play it at the floor or character origin on victory, level completion or achievement.',
   find: {
     en: ['confetti', 'confetti burst', 'confetti cannon', 'celebration', 'victory', 'achievement', 'party', 'level complete', 'streamers'],
@@ -294,7 +296,6 @@ export default defineEffect({
       parts: { streamers: { off: true }, shimmer: { off: true }, muzzle: { off: true } },
     },
   },
-  source: 'festivity/confetti-column-bloom',
   build(fx) {
     make(fx, false);
   },

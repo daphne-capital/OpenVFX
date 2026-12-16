@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.grapple-line",
   "src": {
-    "effects/dash/grapple-line.ts": "00b6bff09942001fbddcd75d63a4e392691a6cbfb8e45822832744173fb4ff6e"
+    "effects/dash/grapple-line.ts": "d6270c2b4b04f8d3c9cc16a4722b2770d1900008ab6e0706f2b9a21f836e16cd"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,13 +20,11 @@
       "impact"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:fix2-1",
   "at": "2026-12-16T21:36:08.574Z",
   "passes": 2,
   "note": "line, tension, ring, sparks and streaks remain",
-  "flags": [
-    "moving-matter:hook"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [

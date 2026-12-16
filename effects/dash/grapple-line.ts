@@ -358,6 +358,8 @@ export default defineEffect({
   id: 'dash.grapple-line',
   title: 'Grapple line',
   category: 'dash',
+  kind: 'cord',
+  objects: ['hook'],
   use: 'A grappling hook or energy rope fires from the character to a target, latches with a spark and ring, pulls taut as it shortens, and snaps loose; place at the character aimed along +x or pass target.',
   find: {
     en: ['grapple', 'grappling hook', 'grapple line', 'hookshot', 'tether', 'zip line', 'energy rope', 'pull dash', 'cable pull'],
@@ -397,9 +399,9 @@ export default defineEffect({
     },
     web: {
       about: 'A swift silk web-line: bright pearlescent strand firing rapidly with a delicate ring, light wobble and no sparks.',
-      colors: ['#eef6ff', '#a8c2dc', '#ffffff'],
-      glow: 0.25,
-      params: { speed: 1.45, lineWidth: 0.085, hookSize: 0.26, wobble: 1.5, sparks: 0, tension: 0.5 },
+      colors: ['#72b0e8', '#38587e', '#9ecbf7'],
+      glow: 0.45,
+      params: { speed: 1.25, lineWidth: 0.115, hookSize: 0.34, ringSize: 1.0, wobble: 1.5, sparks: 0, tension: 0.8 },
     },
     heavy: {
       about: 'A heavy harpoon winch: slow, forceful iron line pulling across a long reach with a massive claw hook and shower of sparks.',
@@ -409,10 +411,11 @@ export default defineEffect({
       params: { reach: 6.2, speed: 0.7, lineWidth: 0.22, hookSize: 0.68, ringSize: 1.25, sparks: 32 },
     },
     stealth: {
-      about: 'A quiet tactical micro-wire: fast, razor-thin emerald tether with a tiny glint, no contact ring and minimal sparks.',
-      colors: ['#32e88a', '#0f5c40', '#a8ffd0'],
+      about: 'A quiet tactical micro-wire: fast, slender emerald tether with a crisp glint, no contact ring and minimal sparks.',
+      colors: ['#16cc74', '#108256', '#3ee08e'],
+      glow: 1.05,
       volume: 0.5,
-      params: { speed: 1.4, lineWidth: 0.065, hookSize: 0.26, ringSize: 0, sparks: 6, tension: 0.4 },
+      params: { speed: 1.18, lineWidth: 0.115, hookSize: 0.4, ringSize: 0, sparks: 12, tension: 0.95 },
     },
   },
   build(fx) {
