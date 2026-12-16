@@ -58,8 +58,9 @@ export function describeEffect(def: EffectDef, theme: Theme, o: DescribeOptions 
   });
   if (reduced && def.reduced) def.reduced(b);
   else def.build(b);
-  // In reduced motion the player draws no flash layer and no scene warp (nor the warp's fallback): not listed either.
-  const layers = reduced ? b.uses.filter((u) => !u.flash && !u.warp) : b.uses;
+  // A calm build can suppress its particles with an explicit zero count or rate. Keep the original draw
+  // order in the builder (it seeds later layers), but omit those layers from the reduced summary too.
+  const layers = reduced ? b.uses.filter((u) => !u.flash && !u.warp && !u.empty) : b.uses;
   const kinds: LayerUse['kind'][] = [];
   for (const use of layers) if (!kinds.includes(use.kind)) kinds.push(use.kind);
   const warps = layers.filter((u) => u.warp);

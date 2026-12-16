@@ -71,6 +71,8 @@ export interface LayerUse {
   when: 'start' | 'stop';
   /** Lies on the floor (space: 'ground'). */
   ground?: boolean;
+  /** An explicit zero count or rate leaves the layer in the draw order but emits no particles. */
+  empty?: boolean;
   shape?: string;
   flash?: boolean;
   warp?: boolean;
@@ -810,7 +812,9 @@ export class Builder implements Fx {
   }
 
   sprites(spec: SpritesSpec): void {
-    this.uses.push({ kind: 'sprites', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' });
+    const use: LayerUse = { kind: 'sprites', name: spec.name, at: spec.at ?? 0, when: spec.when ?? 'start', ground: spec.space === 'ground' };
+    if ((spec.rate ?? spec.count) === 0) use.empty = true;
+    this.uses.push(use);
     const part = this.part(spec.name, spec.color);
     this.layers.push(part ? dressed(spritesLayer(spec, this.def, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods)), part.look) : OFF);
   }

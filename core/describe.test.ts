@@ -7,7 +7,7 @@ import { THEMES, neon } from '../themes/index.ts';
 import { describeEffect } from './describe.ts';
 import type { EffectSummary } from './describe.ts';
 import { createVfx } from './player.ts';
-import type { EffectDef, FeelEvent, SoundEvent } from './types.ts';
+import type { EffectDef, FeelEvent, Fx, SoundEvent } from './types.ts';
 
 const cyclic = (d: EffectDef): boolean => d.timing === 'loop' || d.timing === 'sustained' || d.timing === 'reactive';
 
@@ -56,7 +56,26 @@ function playThrough(def: EffectDef, reduced: boolean, said: EffectSummary): Pla
     wasFlash = flash;
     for (const light of f.lights) lightPlaces.add(`${light.x.toFixed(4)} ${light.y.toFixed(4)} ${light.z.toFixed(4)}`);
   }
-  const moved = lightPlaces.size > 0 ? lightPlaces.size > said.layers.filter((l) => l.kind === 'light').length : null;
+  let moved = lightPlaces.size > 0 ? lightPlaces.size > said.layers.filter((l) => l.kind === 'light').length : null;
+  // A light may come on only after landing. Observe the whole flight in a separate play with an
+  // always-on light at the origin. The extra layer cannot affect the checks above.
+  if (!moved && said.moves) {
+    const build = (fx: Fx) => {
+      if (reduced && def.reduced) def.reduced(fx);
+      else def.build(fx);
+      fx.light({ color: 'primary', radius: 1, intensity: 1 });
+    };
+    const probe = { ...def, build, reduced: build };
+    const player = createVfx({ theme: neon, effects: [probe], unit: 1, lights: true, reducedMotion: reduced });
+    player.play(probe, { seed: 1, text: '+1' });
+    const places = new Set<string>();
+    for (let i = 0; i < 60 * (stopAt ?? def.duration); i++) {
+      player.update(1 / 60);
+      const light = player.frame().lights.at(-1);
+      if (light) places.add(`${light.x.toFixed(4)} ${light.y.toFixed(4)} ${light.z.toFixed(4)}`);
+    }
+    moved = places.size > 1;
+  }
   return {
     sounds: sounds.map((s) => `${s.name}:${s.loop}`).sort(),
     feel: feel.map((e) => `${e.shake.toFixed(3)}/${e.hitstop}/${e.zoom.toFixed(3)}`).sort(),
@@ -92,6 +111,19 @@ describe('describeEffect agrees with what plays', () => {
   test('described with reduced: true, an effect lists no layer the reduced version drops', () => {
     const listed = EFFECTS.flatMap((def) => describeEffect(def, neon, { reduced: true }).layers.filter((l) => l.flash || l.warp).map((l) => `${def.id} ${l.kind}${l.flash ? ' flash' : ''}${l.warp ? ' warp' : ''}`));
     assert.deepEqual(listed, []);
+  });
+
+  test('a reduced build can silence a burst or a stream without hiding active sprite layers', () => {
+    const reduced = (fx: Fx) => {
+      const spark = { color: 'core', sprite: 'disc', life: 1, size: 1 } as const;
+      fx.sprites({ ...spark, name: 'burst', count: 0 });
+      fx.sprites({ ...spark, name: 'stream', rate: 0, count: 8 });
+      fx.sprites({ ...spark, name: 'active', rate: 2, count: 0 });
+      fx.sprites({ ...spark, name: 'single' });
+    };
+    const def = { ...EFFECTS[0]!, build: reduced, reduced };
+    assert.deepEqual(describeEffect(def, neon, { reduced: true }).layers.map((l) => l.name), ['active', 'single']);
+    assert.deepEqual(describeEffect(def, neon).layers.map((l) => l.name), ['burst', 'stream', 'active', 'single']);
   });
 
   test('a theme that changes what an effect builds is described per theme', () => {

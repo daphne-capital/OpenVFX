@@ -97,15 +97,24 @@ describe('determinism', () => {
 
   test('different integer seeds draw different frames, for every effect', () => {
     for (const def of EFFECTS) {
-      const seen = new Set<string>();
-      const t = standard(def).total * 0.3;
-      for (let seed = 1; seed <= 12; seed += 1) {
-        const { vfx } = system(def);
-        vfx.play(def, { seed });
-        vfx.setTime(t);
-        seen.add(bytes(vfx.frame()).toString('base64'));
+      const distinct = (t: number) => {
+        const seen = new Set<string>();
+        for (let seed = 1; seed <= 12; seed += 1) {
+          const { vfx } = system(def);
+          vfx.play(def, { seed });
+          vfx.setTime(t);
+          seen.add(bytes(vfx.frame()).toString('base64'));
+        }
+        return seen.size;
+      };
+      // A reactive effect may randomise only a short burst on landing, then rest until more input.
+      // If the usual sample misses it, scan the first cycle. The twelve frames must still differ
+      // at the same instant.
+      let count = distinct(standard(def).total * 0.3);
+      for (let i = 1; count < 12 && i < def.duration * 60; i++) {
+        count = Math.max(count, distinct(i / 60));
       }
-      assert.equal(seen.size, 12, `${def.id}: ${seen.size} distinct frames from 12 seeds`);
+      assert.equal(count, 12, `${def.id}: ${count} distinct frames from 12 seeds`);
     }
   });
 
@@ -418,17 +427,20 @@ describe('play and cue never throw', () => {
 });
 
 describe('events: sounds, feel and signals', () => {
-  // Each effect is stepped through its standard run with three step sizes, with `hold` doing the stopping inside
-  // update(). Every sound describeEffect declares must be heard exactly once.
+  // Step through every declared cue with three step sizes. Some loops schedule cues over more
+  // than two periods. Hold those until after the last start cue so none is cancelled by the stop.
   test('every declared sound is heard exactly once when stepping, at any step size', () => {
     for (const def of EFFECTS) {
-      const declared = describeEffect(def, neon).sounds.map((s) => `${s.name}@${s.when}`).sort();
+      const declared = describeEffect(def, neon).sounds;
+      const last = Math.max(0, ...declared.filter((s) => s.when === 'start').map((s) => s.at));
+      const hold = cyclic(def) ? Math.max(standard(def).stopAt, last + 0.1) : undefined;
+      const total = hold === undefined ? def.duration : hold + (def.release ?? 0.3);
       for (const dt of [1 / 60, 0.1, 0.35]) {
         const { vfx, log } = system(def);
-        vfx.play(def, { seed: 1, hold: cyclic(def) ? standard(def).stopAt : undefined });
-        for (let t = 0; t < standard(def).total + 0.5; t += dt) vfx.update(dt);
+        vfx.play(def, { seed: 1, hold });
+        for (let t = 0; t < total + 0.5; t += dt) vfx.update(dt);
         const heard = log.sounds.map((s) => s.name).sort();
-        assert.deepEqual(heard, declared.map((d) => d.split('@')[0]).sort(), `${def.id} with steps of ${dt.toFixed(3)}s`);
+        assert.deepEqual(heard, declared.map((s) => s.name).sort(), `${def.id} with steps of ${dt.toFixed(3)}s`);
       }
     }
   });

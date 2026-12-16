@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { createVfx, defineEffect, view2d } from '../core/index.ts';
-import { varied } from '../core/resolve.ts';
+import { resolveStyle, varied } from '../core/resolve.ts';
 import { THEMES } from '../themes/index.ts';
 import { ROOT, effectFiles } from './lib/effects.mjs';
 import {
@@ -420,10 +420,11 @@ describe('looping sheets: a loop that repeats inside itself', () => {
     for (const file of effectFiles()) {
       const def = await loadDef(idOfFile(file));
       if (!['loop', 'sustained', 'reactive'].includes(def.timing)) continue;
-      const d = def.duration;
       for (const theme of THEMES) {
         for (const variant of [null, ...Object.keys(def.variants ?? {})]) {
           const style = variant ? { variant } : {};
+          // setTime takes game seconds. A faster or slower variant changes the period on that clock.
+          const d = def.duration / resolveStyle(def, [style], () => {}).speed;
           // A play whose particles stand still (a field of stars at rest) has nothing that repeats: it is the same at
           // every moment, and is left out. One that moves at all is the same at none of these three steps.
           const still = [0.31, 0.77].every((u) => {
