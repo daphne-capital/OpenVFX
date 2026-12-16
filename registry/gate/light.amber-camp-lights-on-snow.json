@@ -1,0 +1,56 @@
+{
+  "id": "light.amber-camp-lights-on-snow",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/light/amber-camp-lights-on-snow.ts": "0d38d8316860f7869d9a6583e1e803d82a4ac5f599bb9e47e6931cd234eb5af3",
+    "shapes/light-amber-camp-lights-on-snow.ts": "04ebcb7101f2cf917b54ff75cdb8f147bd6538fad8004d4a524ff09ec2ca0146"
+  },
+  "core": "a2781fb3",
+  "warned": [],
+  "numbers": {
+    "particles": 24,
+    "particlesAtMax": 68,
+    "ribbonVertices": 240,
+    "drawCalls": 11,
+    "reachMax": 2.873,
+    "layers": 25,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "light",
+      "sprites"
+    ],
+    "sounds": [
+      "charge",
+      "sparkle",
+      "whoosh"
+    ],
+    "parts": [
+      "campStakes",
+      "lampCord",
+      "lampGlows",
+      "snowGlints",
+      "snowPools",
+      "snowfall"
+    ],
+    "variants": [
+      "amberExpedition",
+      "blizzardOutpost",
+      "frostfireBivouac",
+      "compactCamp"
+    ],
+    "variantReach": {
+      "amberExpedition": 2.509,
+      "blizzardOutpost": 2.724,
+      "frostfireBivouac": 2.754,
+      "compactCamp": 1.386
+    },
+    "closest": {
+      "id": "light.glide-slope-lights",
+      "similarity": 0.742
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAAAALAAAAAAAAFzhOFQAAAEaBaKRccQAUj7m/y7iqPBynu6CQubdcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAAAAACI4QhISAABFemGYVGIADou0tMOomysVpLmWgquuSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAAAAAA4VPD8fAAAAQ3VelFlrAAiFq6/Brqc3Dpy1joKytFYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIIAAAkHzdDDhQAAERuaaFYZwAIgae3yLKkNAuXs5KKs7NSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEiAAAAAAABs8RgASAABFfGOdVGIADou0uMarmywVo7mZhqyuSQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABcACAAAABIAOUYcAAAARHZflVZlAAuJsLHBqZ8vEqC4kYGtsE0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADggAAAAAAD89IR4AAENwY5labAAIgqexxLGpOQuYs46GtbZYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAAAAAAAAFyMkFQgAABA4N2kuJQAAKGESIDtWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAANGyAPAAAADicaJBgiAAkbIyEdHyARDR4aIBsfGhgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAGhcWDA4AAAQLDBEGBgADCQsMCwsIBAQMCwwKCAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAChEaFRUAAAAEFwoQCQoAAwoOCQkNDgcDDAsKCQ0MCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABgQAABcaDwgIDgAACwsZDggKAAAHCxANDQ4HAwgJCwsNDQoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALEwAAAAAAFBIUABEAAAcYCQ4GBgADCw4NDQ8KBAQMDAwLCgcFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQAKAAAADQAXGxAAAAAGCwkLDAoABAoODAsMDgYEDQwMCw4NCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAwAAAAAAHAcbEgAABAoXFAUHAAAKDQ4ODQkGAwwMDAwLCQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA0AAAAAAAAXOSQTDAAAIDY6Ry8qAAApPRkkMDkAAAAAAAAAAAAAAAAAAAAAAA=="
+}

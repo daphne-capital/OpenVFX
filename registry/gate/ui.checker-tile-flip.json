@@ -1,0 +1,55 @@
+{
+  "id": "ui.checker-tile-flip",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ui/checker-tile-flip.ts": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8",
+    "shapes/ui-checker-tile-flip.ts": "6c2857b9f39e3bddce25746156f11c36e2640e87ccc97055380c90bf7567e4df"
+  },
+  "core": "a2781fb3",
+  "warned": [],
+  "numbers": {
+    "particles": 15,
+    "particlesAtMax": 45,
+    "ribbonVertices": 0,
+    "drawCalls": 3,
+    "reachMax": 3.182,
+    "layers": 15,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "sweep",
+      "pop"
+    ],
+    "parts": [
+      "glints",
+      "inlays",
+      "light",
+      "sparks",
+      "tiles"
+    ],
+    "variants": [
+      "arcade",
+      "chess",
+      "mosaic",
+      "mini",
+      "bare"
+    ],
+    "variantReach": {
+      "arcade": 2.273,
+      "chess": 2.273,
+      "mosaic": 2.273,
+      "mini": 1.182,
+      "bare": 2.273
+    },
+    "closest": {
+      "id": "ambient.audio-reactive",
+      "similarity": 0.723
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAhZehqJZ8AACBmbS/rI0AAIelws66mAAAUm+Py8GdAABgY0KLo4sAAFVWNHOEcAAAAAAAAAAAAAAAAAAAAAAAAIKVn6WUfAAAlqu4vquOAACjucfOuZoAAKa9y9K8nQAAlqu3vqqOAAB/kJugkHgAAAAAAAAAAAAAAAAAAAAAAAA3M3SnlX0AAFdQer2ukQAAfnRgs6ibAACgnJtgc2UAAJmjtJVWRAAAgIubiD4tAAAAAAAAAAAAAAAAAAAAAAAAg5WfpZR8AACWq7i+q44AAKO5x865mgAApr3L0rydAACWq7e+qo4AAH+Qm6CQeAAAAAAAAAAAAAAAAAAAAAAAAH+FYlJnWwAAkpt1U2FUAACku76ue1gAAKa+zNKXcwAAlqy3uJ1+AAB/kJugjnUAAAAAAAAAAAAAAAAAAAAAAACFlqCnlnwAAJiqtr6rjQAApLjGzriYAACovcrTvZwAAJirt7+rjQAAf46Zn491AAAAAAAAAAAAAAAAAAAAAAAAg5WfpZR8AACYrLi+q44AAKO6x865mgAAn7nM0rydAABqfre+q44AAElbmaKQeAAAAAAAAAAAAAAAAAAAAAAAADcvNyEOCAAAMiwwHQsIAABZT2BJJBoAAGpkd2E4LgAAXVlsWTkvAABRTl9QMSoAAAAAAAAAAAAAAAAAAAAAAAArLRQNCgAAADQ2Nh8SCgAAS0s0JRsQAAArP1dWKxcAADk/NFZBNAAAOTkhQjwxAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgzTTQrHAAAQD1YQjglAABERlhcODUAAENJWy9GRQAAHzZFTzYnAAAOKTBKKBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ0hCNT83AABHUlE1PzUAACI+YlpIOQAACRogWFdLAAAFFBw7SD0AAAAIECg9NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAALDAAAAAAAAAoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATDwADAAAAAB0bDwALBAAALygUAAADAABJTyYNBAAAAEBETCwgEwAANDtIKh0KAAAAAAAAAAAAAAAAAAAAAAAAQD9QTTMqAABGRFBKLicAAFtYc2xQRQAAYGl5eFNKAABbZlxfRD8AAExXVVs/OQAAAAAAAAAAAA=="
+}

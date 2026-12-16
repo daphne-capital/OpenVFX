@@ -1,0 +1,15 @@
+{
+  "id": "ui.checker-tile-flip",
+  "author": "build2-9",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/checker-tile-flip.ts": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8",
+    "shapes/ui-checker-tile-flip.ts": "6c2857b9f39e3bddce25746156f11c36e2640e87ccc97055380c90bf7567e4df"
+  },
+  "sheet": "95f75e66cc90e29ec508d928d4d86661bc8cdb618e40eb62e72753edd59eede9",
+  "at": "2026-12-16T22:31:47.278Z",
+  "history": []
+}
