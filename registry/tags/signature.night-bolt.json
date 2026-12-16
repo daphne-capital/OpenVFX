@@ -4,7 +4,7 @@
   "src": {
     "effects/signature/night-bolt.ts": "b33fade23f46c458714413e1c95d09cbfe1d54c0432302582232fe9f3895717c"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "creep",
   "objects": [],
   "bare": "y",

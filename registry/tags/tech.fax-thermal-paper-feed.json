@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/fax-thermal-paper-feed.ts": "19ec65b8b1349ead4c8ffd733d53fa22b12c1e058245fa6493da78fbb7a9c723"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "chassis",

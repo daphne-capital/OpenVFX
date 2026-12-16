@@ -4,7 +4,7 @@
   "src": {
     "effects/text/pickup-label.ts": "5905940da622c4596868bf70bd05fec64920d42eac7bb972f895f466508d4a64"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "marker",

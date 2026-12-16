@@ -4,7 +4,7 @@
   "src": {
     "effects/debuff/scrambled-speech-glyph-hex.ts": "ce4dbe5685ee8bdaadb71bf629fe369c296847ef00dcb92c826245eab987b410"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "speechBubbles"

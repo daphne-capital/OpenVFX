@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/pencil-slat-grooving.ts": "7d20cd26135414ac73cbff7f2f2898317ef5b84e683d174248f4ade2da4b88ef"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "cedarSlat",

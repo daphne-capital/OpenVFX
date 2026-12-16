@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/campervan-awning-unroll.ts": "3657745909b43edcb9c8dd9423c43d3da2356c12a361cff17f2130301b5fd8ec"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "motes",
   "objects": [
     "housing",

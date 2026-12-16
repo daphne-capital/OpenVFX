@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/harpsichord-jack-plucks.ts": "638d838239575618d6778718862ba6377511e615266de238b5c05f9080c7dd53"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rim",
   "objects": [
     "woodenJack",

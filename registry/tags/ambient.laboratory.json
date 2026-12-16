@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/laboratory.ts": "175be72639d5aa68813fb34d7d4a1201cac2bde11bed51b4aadbee8afda15123"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "fog",
   "objects": [
     "knob"

@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/router-junction-sparks.ts": "8b2d67167a6393706f71d368866eae32df9c5b707693e5d8a6519a29b6b1b199"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "cabinet",

@@ -4,7 +4,7 @@
   "src": {
     "effects/earth/dissonant-fissure-crack.ts": "352327aaa7426e514a5f4928a62d7b07c2fbc4cf3e2b782e4224906899953e78"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "scarp",

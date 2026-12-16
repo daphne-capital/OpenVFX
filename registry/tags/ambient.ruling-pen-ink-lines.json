@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/ruling-pen-ink-lines.ts": "a4781d66abe4a3d3dd93bdb6602195fbf18face8ecf993f2bed771ab96b27b0e"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "sweep",
   "objects": [
     "ruleBlade",

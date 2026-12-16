@@ -2,6 +2,7 @@
 // card and per-part draw evidence. Planned for effects whose tags record is missing, stale (the file changed) or
 // flagged by code (at most two passes on one version of the file). Answers are checked by code, including planted
 // control effects whose answer a strong judge gave; collect writes registry/tags/<id>.json with the rules applied.
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ROOT, MATTER_LAYERS, categories, effectIds, existingJobs, isKind, kindIds, loadDef, makeRecord, partEvidence, readJsonOr, recordState,
@@ -18,9 +19,8 @@ export function controls(work) {
 
 /** The kinds a job shows: id -> one line, from kinds/<kind>.json when present. */
 function kindLines(root) {
-  const ids = kindIds(root);
-  if (!ids) return null;
-  return Object.fromEntries([...ids].sort().map((k) => [k, readJsonOr(join(root, 'kinds', `${k}.json`))?.about ?? '']));
+  const at = existsSync(join(root, 'kinds')) ? root : ROOT;
+  return Object.fromEntries([...kindIds(root)].sort().map((k) => [k, readJsonOr(join(at, 'kinds', `${k}.json`))?.about ?? '']));
 }
 
 /** One effect as the tagger sees it: its card and one evidence line per part. */
@@ -76,7 +76,7 @@ Each effect in the input is drawn from named parts. Many draw the OBJECT the eff
 a rider, a mat) next to the effect's own MATTER (steam, sparks, glow, rings, shards, the moving pieces). The library
 plays effects without their objects, so it needs to know which parts are objects.
 
-Input: the file given below. \`kinds\` (id: what it draws; null means use plain kebab-case words), \`categories\`,
+Input: the file given below. \`kinds\` (id: what it draws), \`categories\`,
 and \`effects\`: per effect its card (title, use, timing, params, variants, find) and \`parts\`: one evidence line per
 part: layer kind and drawer | motion | roles | selector | "the author's comment". \`sameShape\` lists parts drawn by
 one effect-specific shape.
@@ -138,7 +138,7 @@ Then run the done command given below.
       const a = byId.get(e.id);
       if (!a) continue;
       const { kind } = splitKind(a.kind);
-      if (!isKind(kind, kinds)) errors.push(`${e.id}: kind ${a.kind} is not a kind id or other:<words>`);
+      if (kind !== 'other' && !isKind(kind, kinds)) errors.push(`${e.id}: kind ${a.kind} is not a kind id or other:<words>`);
       if (a.kind2 !== null && a.kind2 !== undefined && !isKind(splitKind(a.kind2).kind, kinds)) errors.push(`${e.id}: kind2 ${a.kind2} is not a kind`);
       if (!Array.isArray(a.objects)) { errors.push(`${e.id}: objects is not a list`); continue; }
       for (const o of a.objects) {

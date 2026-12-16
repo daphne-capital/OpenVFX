@@ -4,7 +4,7 @@
   "src": {
     "effects/muzzle/cannon-blast.ts": "89f7e7c0dcefa1ff78dfd33208c113184461a0886177a7fb4788a08d4a2b32c0"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "vapour",
   "objects": [],
   "bare": "y",

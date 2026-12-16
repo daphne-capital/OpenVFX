@@ -4,7 +4,7 @@
   "src": {
     "effects/earth/spikes.ts": "714e0b739ea15823ebf3962b65a90b46709bba2fc887eb68decc8d06960d00ad"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "spikes"

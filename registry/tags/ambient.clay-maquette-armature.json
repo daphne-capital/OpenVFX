@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/clay-maquette-armature.ts": "c906c2e936e6d7ffec47122d8ab67f7fbb76e29a1b10837755961ef75038563b"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "board",

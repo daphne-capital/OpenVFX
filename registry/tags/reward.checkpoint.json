@@ -4,7 +4,7 @@
   "src": {
     "effects/reward/checkpoint.ts": "e1b75331db81b3b34618c211caafd808b9f0a031136e831db6dfcf4fa07c7ae2"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [
     "pole",

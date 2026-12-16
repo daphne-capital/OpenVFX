@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/mecha.ts": "86c52f73089b208f71e2dcd1572afc0de65d5356573fd12e75771f6a115ad306"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "doors",

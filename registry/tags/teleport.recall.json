@@ -4,7 +4,7 @@
   "src": {
     "effects/teleport/recall.ts": "922ec1453923bea318c53273e908521f3079dd7773639912f8bb629bbe06b622"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glyph",
   "objects": [],
   "bare": "y",

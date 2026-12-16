@@ -4,7 +4,7 @@
   "src": {
     "effects/light/jewel-bearing-drill.ts": "b6b8a498d8e2f29491c811084c83af9984eecaa2fb437496786587bd25be8ee9"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "rubyBearing"

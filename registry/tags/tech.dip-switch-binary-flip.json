@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/dip-switch-binary-flip.ts": "05bc73e09ed9823cc9b8b7130f3c5b5dad77b4286a78b53ae276aadfa9e16c3a"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "housing",

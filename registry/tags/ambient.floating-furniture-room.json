@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/floating-furniture-room.ts": "61bd0842e899fc76603908afcc337a225a5daceb7353d098e8af3a1f2cc35f0e"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "motes",
   "objects": [
     "bedstead"

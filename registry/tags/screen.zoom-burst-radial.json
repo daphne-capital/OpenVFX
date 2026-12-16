@@ -4,7 +4,7 @@
   "src": {
     "effects/screen/zoom-burst-radial.ts": "2c8149a2d1f6ff7a8c05c027ad8970c6d6424f5db37e8731af5da9aedfc731b7"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "barrel"

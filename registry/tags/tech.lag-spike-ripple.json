@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/lag-spike-ripple.ts": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "shimmer",
   "objects": [
     "hallWall"

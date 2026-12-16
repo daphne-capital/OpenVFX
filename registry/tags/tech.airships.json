@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/airships.ts": "0ccde924de2dcab7ee27d5bb4ff8cb0855cbc22c97ae663489ba2ad6329fd63f"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glow",
   "objects": [
     "mouth"

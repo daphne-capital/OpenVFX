@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/castles.ts": "d31071ec7fa2a16fc7046c9f6f791ac9f74b5fecdc8fe6f8ee8a5dc4a6d43b53"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "gate",

@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/mail.ts": "ff58c7892a41ce9691e4ba1b2ff6b0445ce9fb72d05cabc1afaf434fafcd99ad"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "envelope",

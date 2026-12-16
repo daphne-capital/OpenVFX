@@ -4,7 +4,7 @@
   "src": {
     "effects/slash/overhead.ts": "ac9966509f3371237373c9c5d0de7e313ff8fdbccc036e86e359844b1df853d5"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "blade"

@@ -5,6 +5,7 @@
 // A tags record (registry/tags/<id>.json, one file per effect):
 //   { v: 1, id, src: { <effect file>: sha256 }, kind, kind2, objects: [part], bare: 'y'|'c'|'n',
 //     cats: { y: [category], c: [category] }, themes?: { neon, toon, pixel: 'y'|'c'|'n' }, by, at,
+//     (kind is null for a one-off, with kindWords saying what it is)
 //     passes, note?, kindWords?, fixes?: [what code changed], flags?: [what code found doubtful] }
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -12,6 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { kindIds as listKinds } from './kinds.mjs';
 
 export const ROOT = resolve(import.meta.dirname, '..', '..');
 
@@ -42,18 +44,11 @@ export function categories(root = ROOT) {
   const dirs = (r) => readdirSync(join(r, 'effects'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   return [...new Set([...dirs(ROOT), ...(resolve(root) === ROOT ? [] : dirs(root))])].sort();
 }
-/**
- * The kind ids: one file each under kinds/ when that folder exists. Without it, null: any kebab-case id (or `other`)
- * is accepted until the kinds are in place.
- */
+/** The kind ids (kinds/<kind>.json, read by tools/lib/kinds.mjs) of `root`, or of this checkout when it has none. */
 export function kindIds(root = ROOT) {
-  const dir = join(root, 'kinds');
-  if (!existsSync(dir)) return null;
-  const ids = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
-  return ids.length ? new Set(ids) : null;
+  return new Set(listKinds(existsSync(join(root, 'kinds')) ? root : ROOT));
 }
-const KEBAB = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-export const isKind = (k, kinds) => typeof k === 'string' && (kinds ? kinds.has(k) : KEBAB.test(k));
+export const isKind = (k, kinds) => typeof k === 'string' && kinds.has(k);
 
 /** The work folder: --work, else OPENVFX_WORK, else `git config openvfx.work`; null when none is set. */
 export function workDir(args = [], root = ROOT) {
@@ -538,7 +533,9 @@ export async function makeRecord(answer, { root = ROOT, by, at = new Date().toIS
   const flags = [];
   const fixes = [];
   let { kind, words } = splitKind(answer.kind);
-  if (!isKind(kind, kinds)) { flags.push(`unknown-kind:${answer.kind}`); words = answer.kind ?? null; kind = 'other'; }
+  // A one-off ('other:<words>') has no kind: it keeps the words, and the gate's no-kind warning, until a kind fits.
+  if (kind === 'other') kind = null;
+  else if (!isKind(kind, kinds)) { flags.push(`unknown-kind:${answer.kind}`); words = answer.kind ?? null; kind = null; }
   let kind2 = answer.kind2 ? splitKind(answer.kind2).kind : null;
   if (kind2 && (!isKind(kind2, kinds) || kind2 === kind)) { fixes.push(`dropped kind2 ${answer.kind2}`); kind2 = null; }
   const ruled = objectRules({ objects: answer.objects ?? [], by }, ev, { kind });
@@ -579,7 +576,8 @@ export function recordProblems(rec, { root = ROOT, parts, kinds = kindIds(root),
   const file = effectFile(rec.id ?? '');
   if (!existsSync(join(root, file))) errs.push(`no effect file ${file}`);
   else if (rec.src?.[file] !== fileHash(root, file)) errs.push(`stale: ${file} changed since it was tagged`);
-  if (!isKind(rec.kind, kinds)) errs.push(`unknown kind ${rec.kind}`);
+  if (rec.kind !== null && !isKind(rec.kind, kinds)) errs.push(`unknown kind ${rec.kind}`);
+  if (rec.kind === null && !rec.kindWords) errs.push('no kind and no kindWords');
   if (rec.kind2 !== null && rec.kind2 !== undefined && !isKind(rec.kind2, kinds)) errs.push(`unknown kind2 ${rec.kind2}`);
   if (!Array.isArray(rec.objects)) errs.push('objects is not a list');
   else if (parts) for (const o of rec.objects) if (!parts.includes(o)) errs.push(`object ${o} is not a part`);

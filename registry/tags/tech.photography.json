@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/photography.ts": "02ff3066d84772bb28cb289912743916b5faaa60f47a4182216019deef762fcd"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "barrel"

@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/observation-deck-telescope.ts": "aa75224c81bc2d9cacbae1b546e2212c37123007a8475c97fb1185ea772df72a"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "coinBox",

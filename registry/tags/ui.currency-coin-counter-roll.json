@@ -4,7 +4,7 @@
   "src": {
     "effects/ui/currency-coin-counter-roll.ts": "06ea9b39357b879bfb94b555311f2265767ca6836476284f58e468731a264b13"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "lockRing",

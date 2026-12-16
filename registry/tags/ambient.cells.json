@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/cells.ts": "8ac0770e150d5bbdad4b03b7d48f509a7f3aee112d01fffa4a2c7364e8e524d7"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "nucleus"

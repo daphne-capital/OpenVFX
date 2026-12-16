@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/irish.ts": "8b17a43b0899d0bb559023e12a366e3e51ba8365924e138ddd1d5d796472c6dc"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "spoons"

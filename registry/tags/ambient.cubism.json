@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/cubism.ts": "a7f555b80f3fbf34e50d80261177e5dc91b78e5a35c572b1a1938988fef9f693"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "planes",

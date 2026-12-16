@@ -4,7 +4,7 @@
   "src": {
     "effects/arcane/cadence-bloom-resolve.ts": "72fb2649941a97c15d3f5abf5403d1d5911bc164520c1169492252f2fe76562b"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [
     "plinth"

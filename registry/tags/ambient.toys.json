@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/toys.ts": "4cfa42052f2db7d57c17a9401a20daa3d42de0e7bc3b2f54f6f0da1840c018e1"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "boards",

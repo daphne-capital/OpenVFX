@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/boost.ts": "c91d4111232bd1ed8214878d0b1be483682ceada3c56309b3f42001e1af49218"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "nozzle"

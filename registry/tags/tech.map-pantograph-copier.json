@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/map-pantograph-copier.ts": "0b82eee0306f3d8a524d00cc14179292fedc45ce74d5f5da633e9193755ce863"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glints",
   "objects": [
     "arms",

@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/age-of-revolutions.ts": "b6955cd1c4e22eeb3c73a31dc42d50235a980a3e9a4d78ce44b17de75cb25594"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "bed",

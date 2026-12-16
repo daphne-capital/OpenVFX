@@ -4,7 +4,7 @@
   "src": {
     "effects/light/enlightenment.ts": "1e8c491414b5aabc354fe08f9a7f1f82c13530370d6cc31a8c0a9ff8163412df"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "cabinet",

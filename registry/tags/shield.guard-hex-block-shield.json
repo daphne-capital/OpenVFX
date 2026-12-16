@@ -4,7 +4,7 @@
   "src": {
     "effects/shield/guard-hex-block-shield.ts": "1048511dbdca0beaba1964e39a2a923c98cad27476e0993c6bdbdae7f87deffc"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "spray",
   "objects": [
     "guardCross"

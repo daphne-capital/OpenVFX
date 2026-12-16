@@ -4,7 +4,7 @@
   "src": {
     "effects/beam/laser.ts": "5ef4890eb2f56f75c7ef7d8dd274155bfbc8fac39aa66f889107fbaac48478cd"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [],
   "bare": "y",

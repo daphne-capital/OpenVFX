@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/rev-limiter-bounce.ts": "06ffa127ebb864eda6d0d4310314151b5c9f399f9109e569c46abf19b6c3e993"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [
     "exhaustPipe"

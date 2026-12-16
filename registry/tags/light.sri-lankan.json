@@ -4,7 +4,7 @@
   "src": {
     "effects/light/sri-lankan.ts": "c4da735e2b7ab6313e832d7315939fa732e8f54cc854dab9e64f4fda5650d5ca"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glints",
   "objects": [
     "shoot",

@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/tyre-stack-storage.ts": "3713ece88ee2688a1067fa5e6f3cb8bfdde14e33f2b188e2a180ab4d050843c3"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "bayFloor",

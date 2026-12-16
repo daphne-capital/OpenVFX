@@ -98,14 +98,14 @@ export default {
   brief(job) {
     const j = job.in;
     const newId = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
-    const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
+    const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind ?? '-'} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
     return [
       `# Migrate one effect: ${j.id}${newId !== j.id ? ` (becomes ${newId})` : ''}`,
       '',
       'Work only in your slot, on the job branch. Change only the paths listed under MAY CHANGE.',
       'The skill .agents/skills/openvfx-migrate/SKILL.md explains each step; this brief is enough to do them.',
       '',
-      `Kind: ${j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
+      `Kind: ${j.kind ?? 'none (a one-off; --kind - writes no kind)'}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
       ...(j.flags.length ? [
         `These tags are FLAGGED (${j.flags.join('; ')}). Decide the objects yourself first, from the evidence lines`,
         'in the job input (`evidence`, `sameShape`) and the source. The rule: a part is an object only if it is a thing',
@@ -153,7 +153,7 @@ export default {
     const src = blob.toString('utf8');
     const f = readFields(src);
     const kinds = kindIds(root);
-    if (!f?.kind || !isKind(f.kind, kinds)) errors.push(`kind ${f?.kind} is missing or not a kind`);
+    if (j.kind ? !isKind(f?.kind, kinds) : f?.kind !== undefined && !isKind(f.kind, kinds)) errors.push(`kind ${f?.kind} is missing or not a kind`);
     if (!Array.isArray(f?.objects)) errors.push('objects is missing');
     if (j.category && !(f?.aliases ?? []).includes(j.id)) errors.push(`aliases must hold the old id ${j.id}`);
     if (f?.id !== id) errors.push(`id is ${f?.id}, expected ${id}`);
@@ -167,7 +167,7 @@ export default {
       const tags = JSON.parse(blobAt(root, out.head, tagsFile(id))?.toString('utf8') ?? 'null');
       const bare = tags?.bare ?? j.bare;
       if (!bad.length && f.objects.length && bare !== 'n') {
-        const r = await bareCheck(def, f.objects, { root });
+        const r = await bareCheck(def, f.objects, { root, offStyle: { objects: false } });
         if (r.flags.includes('nothing-left')) errors.push(`with objects off nothing is left, but bare is ${bare}: fix the objects or the tags record's bare`);
       }
     }

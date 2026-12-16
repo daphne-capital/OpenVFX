@@ -4,7 +4,7 @@
   "src": {
     "effects/weather/thunder-flash.ts": "b63453505b9a5a250dc19ec8198c5197f5c40ff36c2efd71056fddf9c2f904d5"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "clouds"

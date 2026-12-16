@@ -4,7 +4,7 @@
   "src": {
     "effects/water/pedalo-wake-lines.ts": "201480048eea95299152616fbc0a1bc75d8bef6e8a65828fc4511968e992e1c7"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "sweep",
   "objects": [
     "paddleWheel",

@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/life-sims.ts": "f657fa369e5cf6c70f25bc070446cfc9f49d3cc91772542c06de19f02d0ba1fb"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "lot",

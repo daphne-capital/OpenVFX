@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/eighties.ts": "9af991decd3fa70b5cc627e3e0797526da067bfb975b29403a6b3380231b8a04"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "focus"

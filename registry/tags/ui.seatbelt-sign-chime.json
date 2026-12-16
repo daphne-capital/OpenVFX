@@ -4,7 +4,7 @@
   "src": {
     "effects/ui/seatbelt-sign-chime.ts": "813997892ae00fe669df5f30ef3fdb9fabfa27e631640cc89a825591e0ea77ef"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [
     "panel",

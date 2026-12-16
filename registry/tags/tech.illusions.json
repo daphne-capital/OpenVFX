@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/illusions.ts": "0d9f691d30c68c300cab93c228ca4e54753c033f7075445ac416c10b43fed4ae"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "steps",

@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/ungulates.ts": "d11316b3dd347ec49d0c47894fe3fcf911d00a8d6b35a5adbd70fbe45ecdb93a"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "antlers"

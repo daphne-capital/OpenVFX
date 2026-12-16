@@ -4,7 +4,7 @@
   "src": {
     "effects/debuff/stat-down.ts": "dff9fdff8f26fe253dad296213ebd8e6b50db1bf867b56b1bd68f005dd21effb"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "arrow"

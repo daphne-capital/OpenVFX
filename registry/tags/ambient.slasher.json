@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/slasher.ts": "b42126eec0e6e501909edfae4ae7a52b89985c6598ae54d7f6d2106804e30aa2"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glow",
   "objects": [
     "door",

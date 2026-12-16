@@ -4,7 +4,7 @@
   "src": {
     "effects/signature/shadow-lands-first.ts": "752cac7b7918e11eee0807959b31d862b324de7f167d6c67118884047684f605"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "stone"

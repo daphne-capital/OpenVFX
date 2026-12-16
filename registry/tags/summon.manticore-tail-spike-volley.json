@@ -4,7 +4,7 @@
   "src": {
     "effects/summon/manticore-tail-spike-volley.ts": "db2a2f52e68114e83416a1d6176123071ab85b95a8bc5e46529c48344cf8ab0a"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "spray",
   "objects": [
     "tailCoil"

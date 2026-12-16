@@ -4,7 +4,7 @@
   "src": {
     "effects/nature/chinese-gardens.ts": "03e351b5143c0204d22553e2159abb1b981ce3378d98226820aa46d0793d61a1"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "grove",

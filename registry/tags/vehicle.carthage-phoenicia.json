@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/carthage-phoenicia.ts": "9b0a708f27c007706deabaf8698fcd7446729b58f6864cf6e1f889b54aedb9f1"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "liquid",
   "objects": [
     "basin",

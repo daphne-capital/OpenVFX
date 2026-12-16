@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/hangar-door-sunrise-slide.ts": "a566ea6ab01b204762e6941168859326025f0fd354cd92e37a29ab54583bf8f6"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "vapour",
   "objects": [
     "doorPanel",

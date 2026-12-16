@@ -4,7 +4,7 @@
   "src": {
     "effects/pickup/loot.ts": "632863df3ee71ddef9be2f9ffd3b18e0acf69d4e41cf67c7569f09ec81d64fce"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glow",
   "objects": [
     "chest"

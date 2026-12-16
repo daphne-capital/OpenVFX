@@ -4,7 +4,7 @@
   "src": {
     "effects/arcane/enchantment.ts": "f1c830aa63a6970f480399eccf9e4d8c4cdb065de3c031366e70402ca3c8a040"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "tray"

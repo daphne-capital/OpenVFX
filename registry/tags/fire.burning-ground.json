@@ -4,7 +4,7 @@
   "src": {
     "effects/fire/burning-ground.ts": "66571297412110ddd2d56cf44f8fceeccaf33b3e006a2b570b0f3c4936f30120"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "vapour",
   "objects": [
     "ground"

@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/jump-pad.ts": "c0568fe2096520033a651907a4e6bcc41988427560a5e58d3437dba602674a39"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [
     "pad"

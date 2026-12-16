@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/tally-stick-notches.ts": "9a02954330282ae781e6eff38d467f09ab6854de8e6bae4deb137d8decbed903"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "spray",
   "objects": [
     "tallyStick",

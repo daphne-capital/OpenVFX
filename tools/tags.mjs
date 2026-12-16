@@ -101,13 +101,13 @@ async function seed() {
     if (record.flags.length) t.flagged += 1;
     if (record.fixes?.length) t.fixed += 1;
     if (record.cats.c.length) t.catsC += 1;
-    if (record.kind === 'other') t.other += 1;
+    if (record.kind === null) t.other += 1;
     for (const f of record.flags) { const k = f.split(':')[0]; t.flags[k] = (t.flags[k] ?? 0) + 1; }
     for (const f of record.fixes ?? []) { const k = f.split(':')[0].replace(/ \S+$/, '').replace(/^bare .*/, 'bare changed'); t.fixes[k] = (t.fixes[k] ?? 0) + 1; }
     if (has('--write')) writeFileSync(path, recordText(record));
   }
   console.log(`${answers.length} answers: ${t.records} records ${has('--write') ? 'written' : '(dry run, nothing written)'}, ${t.skipped} skipped (record exists), ${t.notAnEffect} not an effect here`);
-  console.log(`objects: ${t.objects} in ${t.withObjects} effects; bare y ${t.bare.y}, c ${t.bare.c}, n ${t.bare.n}; kind other ${t.other}; second category ${t.catsC}`);
+  console.log(`objects: ${t.objects} in ${t.withObjects} effects; bare y ${t.bare.y}, c ${t.bare.c}, n ${t.bare.n}; no kind (one-off) ${t.other}; second category ${t.catsC}`);
   console.log(`fixed by code: ${t.fixed} records ${JSON.stringify(t.fixes)}`);
   console.log(`flagged: ${t.flagged} records ${JSON.stringify(t.flags)}; ${((performance.now() - T0) / 1000).toFixed(1)} s`);
 }

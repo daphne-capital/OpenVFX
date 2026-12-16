@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/glitch.ts": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "echo",
   "objects": [],
   "bare": "y",

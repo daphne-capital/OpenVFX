@@ -4,7 +4,7 @@
   "src": {
     "effects/explosion/underwater.ts": "0c4ffef0d28d4503c407489045a0ffd911c956b4668cf3c73db7c91f1b75df69"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "bubbles",
   "objects": [],
   "bare": "y",

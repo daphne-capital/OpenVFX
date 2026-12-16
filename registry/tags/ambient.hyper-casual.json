@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/hyper-casual.ts": "e8105e6f6a43e858afd1ade48ee67ef7787f07785dc0dc1a92f1383decae2605"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "lanes"

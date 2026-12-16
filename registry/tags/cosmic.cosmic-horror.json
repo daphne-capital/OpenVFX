@@ -4,7 +4,7 @@
   "src": {
     "effects/cosmic/cosmic-horror.ts": "56d926380f41ee65af35ae81ad41c452f9b86686b91dadd1dbbb7940529cba00"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "door",

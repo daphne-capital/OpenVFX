@@ -4,7 +4,7 @@
   "src": {
     "effects/death/boss-explosion.ts": "6516f3ed059a2e0a75280fdf64a2446c93d9dbdba8d26f32e62dca4bc28fd476"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "rings",
   "objects": [],
   "bare": "y",

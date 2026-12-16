@@ -4,7 +4,7 @@
   "src": {
     "effects/muzzle/energy-discharge.ts": "e0a21d4eed41d5e34d1512fecbffec18a8c59c269cc42ad95431bd6b707f8159"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [],
   "bare": "y",

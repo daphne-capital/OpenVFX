@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/stroller-fold-collapse.ts": "a31c862314c65294861bf59d54433bfbf27b27ed693b41d346cc6da187b352c6"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "lockRing",

@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/hill-start-rollback.ts": "bc80a75e5012fbba0ddc817666c95b803c6a8ef240eea68235d06bd8fe321fd7"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "vapour",
   "objects": [
     "pedalHousing",

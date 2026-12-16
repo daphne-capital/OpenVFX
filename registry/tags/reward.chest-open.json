@@ -4,7 +4,7 @@
   "src": {
     "effects/reward/chest-open.ts": "23ea1f5c8d69e1cb579d28b688336dd1a878e6c5fe1a9c7d61e5b3057360a029"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "spray",
   "objects": [],
   "bare": "y",

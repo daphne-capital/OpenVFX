@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/geologic-time.ts": "58be2145c94a67068e47d9223d59442bebbdc861f9de0100ba9f4b914ced4add"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": null,
   "objects": [
     "coasts"

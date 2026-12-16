@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/cassette-futurism.ts": "806188f0037794d35db826bb357e2822feda5136fd90f842f0c41805e21281e1"
   },
-  "kind": "other",
+  "kind": null,
   "kind2": "glow",
   "objects": [
     "case",
