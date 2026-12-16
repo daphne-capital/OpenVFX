@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.mooring-light",
+  "src": {
+    "effects/light/mooring-light.ts": "380d708fc4a1d13d247bc0bf362c84557ff139171bde0ac74af9562800c3b267"
+  },
+  "kind": "reflect",
+  "kind2": "glow",
+  "objects": [
+    "buoy",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "ambient",
+      "liquid"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.661Z",
+  "passes": 1,
+  "note": "water reflection, ripples, signal halo and spray remain",
+  "flags": []
+}

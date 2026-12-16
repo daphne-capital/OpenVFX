@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "beam.clash-spark-zoom-burst",
+  "src": {
+    "effects/beam/clash-spark-zoom-burst.ts": "379cd3b7247f4b0cf5e99a092ccbc45cc015330ce384601a6dc33627b8121c5f"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam",
+      "impact",
+      "energy"
+    ],
+    "c": [
+      "explosion",
+      "lightning"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.748Z",
+  "passes": 1,
+  "note": "no objects; opposing beams, zoom lines, shock ring and sparks",
+  "flags": []
+}

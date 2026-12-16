@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.amber-rim-light-over-water",
+  "src": {
+    "effects/light/amber-rim-light-over-water.ts": "79651bce93eb8481c29c4d72a6434954f5a711896bbcb1976b7dc8c388d0de77"
+  },
+  "kind": "reflect",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "ambient",
+      "liquid"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.417Z",
+  "passes": 1,
+  "note": "no objects; rim glow, water reflection, glints and mist",
+  "flags": []
+}

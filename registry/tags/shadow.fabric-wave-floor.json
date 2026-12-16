@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "shadow.fabric-wave-floor",
+  "src": {
+    "effects/shadow/fabric-wave-floor.ts": "5e1b5e7fcc58f96b9dd810c10830c24ee7a05542dd3fa81cc528c6118f87aebd"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "clothSheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "ambient"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.552Z",
+  "passes": 1,
+  "note": "floor shadow, wave crest ribbons, hem ripple and threads remain",
+  "flags": []
+}

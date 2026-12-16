@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.arrow",
+  "src": {
+    "effects/trail/arrow.ts": "ee10721fff27eaf0130e22e120a75573111bddc2e00cee5f9aa62d0526b25b81"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "projectile",
+      "wind"
+    ],
+    "c": [
+      "dash"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.702Z",
+  "passes": 1,
+  "note": "no objects; slipstream, vortex ribbons, chevrons and wind flecks",
+  "flags": []
+}

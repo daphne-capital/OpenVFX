@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.candle-metal-reflection",
+  "src": {
+    "effects/light/candle-metal-reflection.ts": "8fa02eb91633f10c23b6b9b05e7f4f411379799fb9ae3b02c434165aabeffa3d"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "metalSurface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.770Z",
+  "passes": 1,
+  "note": "bent flame reflection, caustic bands, rim echo and glints remain",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "nature.bee-flight",
+  "src": {
+    "effects/nature/bee-flight.ts": "44bc8c7df3e52e07f6bd0eebe54f72c05500d9c96ebae45e87741d74c5480b53"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "beeWings",
+    "beeBody"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "trail"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T23:38:47.786Z",
+  "passes": 1,
+  "note": "flight trail ribbon, comic dashes, pollen and light remain",
+  "flags": [
+    "moving-matter:beeWings",
+    "moving-matter:beeBody"
+  ]
+}
