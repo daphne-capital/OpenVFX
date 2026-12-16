@@ -31,6 +31,7 @@ async function printProgress() {
 
 function print(r) {
   console.log(`bench ${r.revision ?? '(no run)'}: ${r.queries} queries, ${r.graded} fully graded, ${r.ungraded} results to grade`);
+  console.log(`  coverage: the library answers ${r.answered} of ${r.seen} graded requests (${r.coverage}%); answered requests are not graded again`);
   console.log(`  acceptable at rank 1: ${r.top1}%   in the top 3: ${r.top3}%   (close counted too: ${r.close1}% / ${r.close3}%)`);
   console.log(`  search-word misses (an existing effect fits): ${r.tagMisses.length}   build gaps (nothing fits): ${r.gaps.length}`);
   const lv = Object.entries(r.levels).map(([k, v]) => `${k} ${v.p ?? '-'} (${v.graded})`).join('   ');

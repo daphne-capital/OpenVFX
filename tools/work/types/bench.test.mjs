@@ -81,6 +81,16 @@ test('seed, run through the keyword index, grade and report', async () => {
   assert.equal(graded.levels.e.graded, 0);
   assert.equal(loadGrades(root).grades.get(resultKey('explosion', 'fire.burst', explosion.top[0].o)).g, 'y');
   assert.equal(bench.plan(ctx).filter((j) => j.in.mode === 'grade').length, 0, 'graded results are not planned again');
+  // An answered request is settled: a later run with new results for it is not graded again; an unanswered one is.
+  const later = { ...r, revision: 'r2', results: r.results.map((x) => ({ ...x, top: [{ e: 'water.bubbles', o: { variant: 'toxic' } }, ...x.top] })) };
+  mkdirSync(join(work, 'bench', 'runs'), { recursive: true });
+  writeFileSync(join(work, 'bench', 'runs', 'latest.json'), JSON.stringify(later));
+  const regrade = bench.plan(ctx).filter((j) => j.in.mode === 'grade').flatMap((j) => j.in.queries.map((q) => q.q));
+  assert.deepEqual(regrade, ['blast'], 'only the request with no usable answer yet');
+  const cov = report(later, loadGrades(root));
+  assert.equal(cov.answered, 2);
+  assert.equal(cov.seen, 2, 'the unanswered request has ungraded results again, so it is not counted until graded');
+  writeFileSync(join(work, 'bench', 'runs', 'latest.json'), JSON.stringify(r));
 
   // The learned words now reach the index too.
   const inputs = await readInputs(root);

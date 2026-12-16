@@ -122,6 +122,8 @@ export function loadGrades(root) {
   const dir = join(root, BENCH_DIR, 'grades');
   const grades = new Map();
   const misses = new Map();
+  // Requests a grader ever called a result usable for: the library answers them, so they are not graded again.
+  const settled = new Set();
   for (const f of jsonFiles(dir)) {
     const value = readJson(join(dir, f));
     const at = String(value?.at ?? '');
@@ -130,6 +132,7 @@ export function loadGrades(root) {
       const key = resultKey(item.q, item.e, item.o);
       const prev = grades.get(key);
       if (!prev || prev.at <= at) grades.set(key, { ...item, at, by: value.by });
+      if (item.g === 'y') settled.add(phraseOf(item.q));
       if (item.fit || item.gap) {
         const q = phraseOf(item.q);
         if (!misses.has(q)) misses.set(q, []);
@@ -137,7 +140,7 @@ export function loadGrades(root) {
       }
     }
   }
-  return { grades, misses };
+  return { grades, misses, settled };
 }
 
 /** One result as a run keeps it: effects joined by '+', options per effect (one object for a single effect). */
@@ -188,8 +191,10 @@ export const latestRun = (work) => {
  * (graded y; "close" counts c too), and the misses still open: search-word misses (an existing effect fits) and
  * build gaps (nothing fits).
  */
-export function report(runData, { grades, misses }) {
+export function report(runData, { grades, misses, settled = new Set() }) {
   let graded = 0, top1 = 0, top3 = 0, close1 = 0, close3 = 0, ungraded = 0;
+  // Coverage: of the requests a grader has seen, how many the library answers (a usable result, ever).
+  let seen = 0, answered = 0;
   const tagMisses = [];
   const gaps = [];
   // The measured p of each way a result is found: an effect's own words (its find phrases and its exact search words,
@@ -197,11 +202,12 @@ export function report(runData, { grades, misses }) {
   const levels = { own: { y: 0, c: 0, n: 0 }, e: { y: 0, c: 0, n: 0 }, c: { y: 0, c: 0, n: 0 }, l: { y: 0, c: 0, n: 0 } };
   for (const r of runData?.results ?? []) {
     const g = r.top.map((t) => grades.get(resultKey(r.q, t.e, t.o))?.g);
+    if (settled.has(r.q)) { seen++; answered++; } else if (r.top.length && g.every(Boolean)) seen++;
     r.top.forEach((t, i) => {
       const level = /^own\b/.test(t.why ?? '') ? 'own' : /\btag:[^ ]*:[a-z]{2}:([ecl]):\d+/.exec(t.why ?? '')?.[1];
       if (level && g[i]) levels[level][g[i]]++;
     });
-    ungraded += g.filter((x) => !x).length;
+    if (!settled.has(r.q)) ungraded += g.filter((x) => !x).length;
     if (!r.top.length || g.some((x) => !x)) continue;
     graded++;
     if (g[0] === 'y') top1++;
@@ -217,6 +223,7 @@ export function report(runData, { grades, misses }) {
   const pc = (n) => (graded ? Math.round((n / graded) * 1000) / 10 : 0);
   return {
     revision: runData?.revision ?? null, queries: runData?.results?.length ?? 0, graded, ungraded,
+    seen, answered, coverage: seen ? Math.round((answered / seen) * 1000) / 10 : 0,
     top1: pc(top1), top3: pc(top3), close1: pc(close1), close3: pc(close3), tagMisses, gaps,
     levels: Object.fromEntries(Object.entries(levels).map(([k, v]) => {
       const n = v.y + v.c + v.n;

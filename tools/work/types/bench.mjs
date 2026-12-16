@@ -4,7 +4,8 @@
 //          one idea of every domain, then a second (from another family), and so on until every idea has a request.
 //          Paced: new write jobs only while fewer than WAVE written requests wait for grading.
 //   grade  13 queries of the latest run (`node tools/bench.mjs run`) with their top results -> y, c or n for each
-//          result; when none fits, an existing effect that would (`fit`) or `gap` (nothing does). Collected as
+//          result; when none fits, an existing effect that would (`fit`) or `gap` (nothing does). A request that has
+//          ever had a usable (y) result is settled and never graded again, to save tokens. Collected as
 //          keywords/bench/grades/<job>.json; a `fit` also teaches search: the query joins that effect's `learned`
 //          words in registry/tags/<id>.json.
 import { existsSync, readdirSync } from 'node:fs';
@@ -73,8 +74,8 @@ function planWrites(ctx, history, previous) {
   const used = new Set(written.map((q) => q.from));
   // Requests not yet fully graded in the latest run (or not run yet) and requests still being written: the backlog.
   const run = latestRun(ctx.work);
-  const { grades } = run ? loadGrades(root) : { grades: new Map() };
-  const settled = new Set((run?.results ?? []).filter((r) => r.top.every((t) => grades.has(resultKey(r.q, t.e, t.o)))).map((r) => r.q));
+  const g = run ? loadGrades(root) : { grades: new Map(), settled: new Set() };
+  const settled = new Set([...g.settled, ...(run?.results ?? []).filter((r) => r.top.every((t) => g.grades.has(resultKey(r.q, t.e, t.o)))).map((r) => r.q)]);
   let backlog = written.filter((q) => !settled.has(q.q)).length;
   for (const j of history) if (j.in?.mode === 'write' && pending(ctx, j)) for (const i of j.in.ideas ?? []) { used.add(i.ref); backlog++; }
   if (backlog >= WAVE) return [];
@@ -90,14 +91,14 @@ function planWrites(ctx, history, previous) {
 function planGrades(ctx, history, previous) {
   const run = latestRun(ctx.work);
   if (!run) return [];
-  const { grades } = loadGrades(ctx.root);
+  const { grades, settled } = loadGrades(ctx.root);
   const busy = new Set();
   for (const j of history) if (j.in?.mode === 'grade' && pending(ctx, j)) for (const q of j.in.queries ?? []) busy.add(q.q);
   const records = new Map((ctx.registry()?.effects ?? []).map((r) => [r.id, r]));
   const lookFor = pictures(ctx);
   const todo = [];
   for (const r of run.results) {
-    if (!r.top.length || busy.has(r.q)) continue;
+    if (!r.top.length || busy.has(r.q) || settled.has(r.q)) continue;
     const results = r.top.map((t) => {
       const g = grades.get(resultKey(r.q, t.e, t.o))?.g;
       const first = t.e.split('+')[0];
