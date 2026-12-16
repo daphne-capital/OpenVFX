@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Keyword hygiene: near-duplicate ideas, and names that may never be served.
 //
-//   node tools/hygiene.mjs fold [--top 10] [--json]     ideas folded to one canonical idea (nothing is written)
+//   node tools/hygiene.mjs fold [--top 10] [--json] [--loose]   ideas folded to one canonical idea (nothing is written);
+//                                                       --loose compares titles only, to show near misses
 //   node tools/hygiene.mjs check [--json]               exit 1 when a blocked name is in anything served
 //   node tools/hygiene.mjs vocab [--limit n]            the catalogue tokens a names job asks about, most frequent first
 //
@@ -48,12 +49,12 @@ export function* catalogue(root = ROOT, only = null) {
 }
 
 /** Fold ideas by signature. Returns { ideas, canonical, folded, groups: [[canonical ref, ...copies]] }. */
-export function fold(items) {
+export function fold(items, { loose = false } = {}) {
   const bySig = new Map();
   let ideas = 0;
   for (const it of items) {
     ideas += 1;
-    const sig = signature(it.idea);
+    const sig = loose ? words(it.idea.title) : signature(it.idea);
     const ref = `${it.domain}/${it.idea.id}`;
     const g = bySig.get(sig);
     if (g) g.push(ref); else bySig.set(sig, [ref]);
@@ -137,9 +138,17 @@ export function vocabulary(items, { decided = new Set() } = {}) {
   const caps = new Map();
   const lower = new Map();
   for (const it of items) {
-    const cue = String(it.idea.cue ?? '');
-    for (const m of cue.matchAll(/(?<![.!?:]) ([A-Z][\p{L}'-]{2,})/gu)) caps.set(m[1], (caps.get(m[1]) ?? 0) + 1);
-    for (const w of cue.match(/\b[a-z][\p{L}'-]{2,}/gu) ?? []) lower.set(w, (lower.get(w) ?? 0) + 1);
+    let start = true;
+    for (const m of String(it.idea.cue ?? '').matchAll(/[A-Za-z][A-Za-z'-]*|[.!?:;]/g)) {
+      const w = m[0];
+      if (w.length === 1 && '.!?:;'.includes(w)) { start = true; continue; }
+      if (w.length >= 3) {
+        const c = w.charCodeAt(0);
+        if (c >= 65 && c <= 90) { if (!start) caps.set(w, (caps.get(w) ?? 0) + 1); }
+        else lower.set(w, (lower.get(w) ?? 0) + 1);
+      }
+      start = false;
+    }
   }
   const out = [];
   for (const [w, n] of caps) {
@@ -161,7 +170,7 @@ async function main(argv) {
   const t0 = performance.now();
   const secs = () => ((performance.now() - t0) / 1000).toFixed(1);
   if (cmd === 'fold') {
-    const r = fold(catalogue(ROOT));
+    const r = fold(catalogue(ROOT), { loose: argv.includes('--loose') });
     const top = Number(flag('--top', 10));
     if (argv.includes('--json')) { console.log(JSON.stringify({ ideas: r.ideas, canonical: r.canonical, folded: r.folded, groups: r.groups.length, largest: r.groups.slice(0, top) })); return 0; }
     for (const g of r.groups.slice(0, top)) console.log(`  ${g.length} x ${g[0]}  (also ${g.slice(1, 4).join(', ')}${g.length > 4 ? ', …' : ''})`);
@@ -185,7 +194,7 @@ async function main(argv) {
     console.log(`${v.length} tokens; ${secs()} s`);
     return 0;
   }
-  console.error('usage: node tools/hygiene.mjs fold [--top n] [--json] | check [--json] | vocab [--limit n]');
+  console.error('usage: node tools/hygiene.mjs fold [--top n] [--json] [--loose] | check [--json] | vocab [--limit n]');
   return 2;
 }
 
