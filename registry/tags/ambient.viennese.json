@@ -13,17 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "celebration",
-      "trail"
+      "ambient",
+      "trail",
+      "celebration"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
   "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T22:13:37.618Z",
-  "passes": 1,
-  "note": "bloom, beat ripple, foot trail, glints and light remain",
+  "at": "2026-12-16T22:23:45.926Z",
+  "passes": 2,
+  "note": "curved motion trail, beat ripple and glints remain",
   "flags": [
     "moving-matter:pair"
   ]

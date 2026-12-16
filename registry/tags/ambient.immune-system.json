@@ -4,28 +4,29 @@
   "src": {
     "effects/ambient/immune-system.ts": "913c3096c88ad2d14a989a1d84b93a15987e83f960b2a69fb23625b58caa8e02"
   },
-  "kind": "flock",
+  "kind": "other",
   "kind2": "rings",
   "objects": [
     "tissue",
     "invader",
     "sentinel"
   ],
-  "bare": "y",
+  "bare": "n",
   "cats": {
     "y": [
-      "nature",
-      "status"
+      "ambient",
+      "status",
+      "nature"
     ],
     "c": [
-      "ambient"
+      "debuff",
+      "poison"
     ]
   },
   "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T22:13:33.749Z",
-  "passes": 1,
-  "note": "alert ring, drifting germs and light remain",
-  "flags": [
-    "moving-matter:sentinel"
-  ]
+  "at": "2026-12-16T22:23:45.824Z",
+  "passes": 2,
+  "note": "only alert ring and specks remain without cells",
+  "kindWords": "cell patrol",
+  "flags": []
 }

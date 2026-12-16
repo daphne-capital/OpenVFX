@@ -8,24 +8,24 @@
   "kind2": null,
   "objects": [
     "wings",
-    "sheen",
     "body"
   ],
   "bare": "y",
   "cats": {
     "y": [
       "nature",
+      "aura",
       "light"
     ],
     "c": [
-      "ambient",
-      "aura"
+      "buff",
+      "heal"
     ]
   },
   "by": "text:gemini-2.5-flash",
-  "at": "2026-12-16T22:13:37.477Z",
-  "passes": 1,
-  "note": "halo, scale glints, dust and light remain",
+  "at": "2026-12-16T22:23:45.901Z",
+  "passes": 2,
+  "note": "split: sheen is p.mode=1 light sweep; halo, glints, dust remain",
   "flags": [
     "basic-shape:body"
   ]
