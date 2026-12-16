@@ -13,14 +13,13 @@ import { LANGUAGES } from './lib/site-i18n.mjs';
 import { buildSite } from './site.mjs';
 // The keyword index a published registry carries is built from the effects only here: the checkout's generated
 // compiled candidates (registry/compiled/, millions of links) are not this test's input.
-process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
-
 const temps = [];
 const temp = (label = 'site') => {
   const dir = mkdtempSync(join(tmpdir(), `openvfx-${label}-`));
   temps.push(dir);
   return dir;
 };
+process.env.OPENVFX_COMPILED = temp('no-compiled');
 after(() => {
   for (const dir of temps) rmSync(dir, { recursive: true, force: true });
 });
@@ -103,6 +102,8 @@ describe('multi-page SEO & matrix structure', () => {
   });
 
   test('every HTML page has unique title, unique description, exact canonical, Markdown alternate, valid JSON-LD and no broken internal links', () => {
+    // Reuse the list of actual files. Reading a directory with thousands of entries once per link is quadratic.
+    const files = new Set(walkFiles(outDir).map((p) => resolve(outDir, p)));
     const titles = new Map();
     const descriptions = new Map();
     for (const rel of htmlPages) {
@@ -113,12 +114,13 @@ describe('multi-page SEO & matrix structure', () => {
       const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
       assert.ok(title && title.length >= 20, `${rel}: title present`);
       assert.ok(!titles.has(title), `duplicate title "${title}" on ${rel} and ${titles.get(title)}`);
-      titles.set(title, rel);
+      // A small substring can retain the entire page in V8. Keep only independent copies across pages.
+      titles.set(Buffer.from(title).toString(), rel);
 
       const desc = /<meta name="description" content="([^"]+)">/.exec(html)?.[1];
       assert.ok(desc && desc.length >= 40, `${rel}: description present`);
       assert.ok(!descriptions.has(desc), `duplicate description on ${rel} and ${descriptions.get(desc)}`);
-      descriptions.set(desc, rel);
+      descriptions.set(Buffer.from(desc).toString(), rel);
 
       assert.ok(html.includes(`<link rel="canonical" href="${expectedCanonical}">`), `${rel}: canonical matches ${expectedCanonical}`);
       assert.ok(html.includes(`<link rel="alternate" type="text/markdown" href="${SITE}${dir}index.md"`), `${rel}: Markdown alternate link`);
@@ -149,10 +151,8 @@ describe('multi-page SEO & matrix structure', () => {
         const clean = target.split('?')[0].split('#')[0];
         if (!clean) continue;
         const resolved = resolve(join(outDir, dirname(rel)), clean);
-        const file = existsSync(resolved) && readdirSync(dirname(resolved)).length >= 0
-          ? (clean.endsWith('/') || clean === '.' || clean === './' ? join(resolved, 'index.html') : resolved)
-          : resolved;
-        assert.ok(existsSync(file), `${rel}: broken relative link "${target}" -> ${normalize(file)}`);
+        const file = clean.endsWith('/') || clean === '.' ? join(resolved, 'index.html') : resolved;
+        assert.ok(files.has(file), `${rel}: broken relative link "${target}" -> ${normalize(file)}`);
       }
     }
   });

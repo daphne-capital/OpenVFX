@@ -131,6 +131,7 @@ export async function buildSite({ only, chrome: chromeDir, out: outDir } = {}) {
   writeOut(join(out, 'gallery.js'), script);
   writeOut(join(out, 'icon.svg'), ICON_SVG);
 
+  // Each page is written as soon as it is made, so the whole site's text is never held at once.
   const built = await generateSitePages({
     onlyIds: only ?? null,
     hasRegistry,
@@ -140,17 +141,16 @@ export async function buildSite({ only, chrome: chromeDir, out: outDir } = {}) {
     addClasses,
     headEnd,
     llmsTxt,
+    onPage: (page) => {
+      writeOut(join(out, page.file), page.html);
+      writeOut(join(out, page.mdFile), page.md);
+    },
   });
 
   writeOut(join(out, 'og.svg'), built.ogSvg);
   writeOut(join(out, 'robots.txt'), built.robotsTxt);
   writeOut(join(out, 'sitemap.xml'), built.sitemapXml);
   if (hasRegistry) writeOut(join(out, 'llms-full.txt'), built.llmsFullTxt);
-
-  for (const page of built.pages) {
-    writeOut(join(out, page.file), page.html);
-    writeOut(join(out, page.mdFile), page.md);
-  }
 
   // The 404 page may be served at any URL depth, so every link and icon in it is absolute.
   const suffix = esc(chrome?.titleSuffix ?? '');

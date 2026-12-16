@@ -584,9 +584,14 @@ ${scriptTag}</body>
 `;
 }
 
-/** Collect all site data once and produce every HTML page, Markdown mirror, sitemap, robots.txt, and llms-full.txt. */
+/**
+ * Collect all site data once and produce every HTML page, Markdown mirror, sitemap, robots.txt, and llms-full.txt.
+ * With `onPage`, each page is handed to it as soon as it is made and the returned `pages` keep only each page's
+ * metadata (no `html` or `md`): the whole site's text (gigabytes at a few thousand effects in 10 languages) is
+ * then never held in memory at once.
+ */
 export async function generateSitePages({
-  onlyIds = null, hasRegistry = true, chrome = null, cssHref, jsHref, addClasses, headEnd, llmsTxt = '',
+  onlyIds = null, hasRegistry = true, chrome = null, cssHref, jsHref, addClasses, headEnd, llmsTxt = '', onPage = null,
 }) {
   const data = await collect();
   const { resolveLook } = await import(pathToFileURL(join(ROOT, 'core', 'resolve.ts')).href);
@@ -659,8 +664,15 @@ export async function generateSitePages({
         html,
         md: localizedMd.endsWith('\n') ? localizedMd : `${localizedMd}\n`,
       };
-      langPages.push(entry);
-      pages.push(entry);
+      if (onPage) {
+        onPage(entry);
+        const { html: _html, md: _md, ...metadata } = entry;
+        langPages.push(metadata);
+        pages.push(metadata);
+      } else {
+        langPages.push(entry);
+        pages.push(entry);
+      }
     };
 
   // ================================================================ 1. HOME PAGE (/)
