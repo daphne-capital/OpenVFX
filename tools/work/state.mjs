@@ -4,10 +4,11 @@
 //   jobs/<type>.index.json     the type's open jobs in priority order, rewritten by `plan` (what `next` reads)
 //   claims/<type>/<id>.json    who holds the job; created with the exclusive flag, so two agents never share one
 //   out/<type>/<id>.json       a data job's output, written by the agent
-//   done/<type>/<id>.json      the accepted job: who, when, stats, and for slot jobs the branch, base and head
+//   done/<type>/<id>.json      who, when, stats and the accepted data hash, or for slot jobs the branch, base and head
 //   failed/<type>/<id>.json    a job given back too often; no longer offered
 //   log.jsonl                  one line per event (claim, accept, reject, fail, reap, collect, land)
-//   locks/                     plan.lock, repo.lock, browser/<n>.lock
+//   locks/                     plan.lock, repo.lock, agent, slot, effect, job and browser locks
+import { createHash, randomUUID } from 'node:crypto';
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -15,6 +16,9 @@ export const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/;
 export const TYPE = /^[a-z][a-z0-9-]{0,40}$/;
 export const MAX_FAILS = 3;
 export const LEASE_MINUTES = 90;
+
+/** Bind collection to the exact JSON value that passed the data job's checks. */
+export const outputHash = (out) => createHash('sha256').update(JSON.stringify(out)).digest('hex');
 
 export function sleepSync(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -122,23 +126,42 @@ export function makeState(state) {
 }
 
 /**
- * A lock held across a command (plan, collect, land). Stale after `staleMinutes` or when its process is gone.
+ * A lock held across a command. Pass Infinity for work that must finish before another process can take over.
  * Returns a release function, or null when another live process holds it.
  */
 export function takeLock(path, staleMinutes = 30) {
-  const mine = { pid: process.pid, at: new Date().toISOString() };
+  const mine = { pid: process.pid, at: new Date().toISOString(), token: randomUUID(), ...(staleMinutes === Infinity ? { untilExit: true } : {}) };
   for (let attempt = 0; attempt < 2; attempt++) {
     if (createExclusive(path, mine)) {
-      const release = () => { const held = readJson(path); if (held && held.pid === mine.pid && held.at === mine.at) removeFile(path); };
+      let released = false;
+      const release = () => {
+        if (released) return;
+        released = true;
+        process.off('exit', release);
+        if (readJson(path)?.token === mine.token) removeFile(path);
+      };
       process.once('exit', release);
       return release;
     }
     const held = readJson(path);
-    if (held && alive(held.pid) && Date.now() - Date.parse(held.at) < staleMinutes * 60_000) return null;
-    removeFile(path);
+    if (!held) continue; // The holder released it while we looked. Never unlink a successor's lock.
+    if (alive(held.pid) && (held.untilExit || Date.now() - Date.parse(held.at) < staleMinutes * 60_000)) return null;
+    // Two workers may spot the same dead process. Only one may remove its lock. Re-read after
+    // acquiring the recovery lock, since the first worker may already have installed a successor.
+    const release = takeLock(`${path}.recover`, Infinity);
+    if (!release) return null;
+    try {
+      const current = readJson(path);
+      if (current && current.pid === held.pid && current.at === held.at && current.token === held.token) removeFile(path);
+    } finally {
+      release();
+    }
   }
   return null;
 }
+
+/** Serialize changes to one job, including the claim, give-back, acceptance and lease checks. */
+export const jobLock = (S, type, id) => takeLock(join(S.locks, 'jobs', type, `${id.toLowerCase()}.lock`), Infinity);
 
 export function alive(pid) {
   if (!Number.isInteger(pid) || pid <= 0) return false;
