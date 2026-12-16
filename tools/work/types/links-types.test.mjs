@@ -1,6 +1,6 @@
 // The link-judging job types (judge, look, audit, assign): plan, controls, accept and collect on a fixture library.
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -79,6 +79,25 @@ test('judge: 40 links a job, 4 planted controls, a mismatched control graded y i
   const fixed = Array.isArray(first.e) ? first.o : { ...first.o, variant: 'wild' };
   const out = { model: 'strong', links: a.in.links.map((l, n) => (n === 0 ? { i: l.i, g: 'y', o: fixed, a: 'c' } : { i: l.i, g: 'n' })) };
   assert.ok(audit.accept(a, out, ctx).ok);
+  assert.match(audit.brief(a), new RegExp(`^Audit ${a.in.links.length} links`));
+  assert.match(look.brief(looks[0]), /^Judge 8 links/);
+  assert.ok(a.in.links.every((l) => /theme on dark backdrop$/.test(l.shown)), 'picture judges are told the theme and backdrop');
+  // A wrong object list is reported with t: "objects" and goes to <work>/swarm/retag.json, once per effect.
+  const work = mkdtempSync(join(tmpdir(), 'openvfx-links-work-'));
+  const wctx = { ...ctx, work };
+  const rep = { model: 'strong', links: a.in.links.map((l) => ({ i: l.i, g: 'n', t: 'objects', r: 'objects off removes the main glow' })) };
+  assert.ok(audit.accept(a, rep, wctx).ok, audit.accept(a, rep, wctx).errors.join('; '));
+  assert.ok(!audit.accept(a, { ...rep, links: rep.links.map((x) => ({ ...x, t: 'colours' })) }, wctx).ok);
+  assert.ok(!audit.accept(a, { ...rep, links: rep.links.map((x) => ({ i: x.i, g: 'n', t: 'objects' })) }, wctx).ok, 't needs r');
+  audit.collect(a, rep, wctx);
+  audit.collect(a, rep, wctx);
+  const retag = JSON.parse(readFileSync(join(work, 'swarm', 'retag.json'), 'utf8'));
+  const effectsIn = new Set(a.in.links.flatMap((l) => [l.e].flat()));
+  assert.equal(retag.length, effectsIn.size, 'one entry per effect');
+  assert.ok(retag.every((x) => effectsIn.has(x.e) && x.job === a.id && x.r));
+  // The text judge never sees pictures, so it may not report one.
+  const tj = jobs[0];
+  assert.ok(!judge.accept(tj, { model: 'haiku', links: tj.in.links.map((l) => ({ i: l.i, g: 'n', t: 'objects', r: 'x' })) }, ctx).ok);
   const stored = audit.collect(a, out, ctx).flatMap((f) => JSON.parse(f.text).links).filter((l) => l.k === first.k && JSON.stringify(l.e) === JSON.stringify(first.e) && l.j === 'audit:strong');
   assert.equal(stored.length, Array.isArray(first.e) ? 1 : 2);
 });

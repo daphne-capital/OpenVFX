@@ -8,7 +8,7 @@
 // Planted controls (a keyword with a deliberately mismatched effect, or a link the audit accepted) sit among the
 // links; which ones is kept under the work folder (<state>/controls/<type>/<job>.json), never in the job. A job that
 // grades a mismatched control "y" is rejected; control results go into the job's stats for calibration.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { GRADES, compiledDir, compiledPathOf, fileOfRef, judgeKind, linkFileText, linkKey, linkHash, listsOf, mergeLinks, readLinkFile, settingsProblems, sha256 } from './links.mjs';
 import { loadTags, readRegistry } from './links-bridge.mjs';
@@ -139,7 +139,7 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
         all.sort((a, b) => order(a) - order(b));
         const links = all.map((x, n) => ({ ...x.link, i: n + 1 }));
         const cards = await cardsOf(links, { root, reg, tagOf, cache });
-        const input = { links: cards.links.map((c, n) => ({ i: c.i, k: c.k, text: c.text, e: c.e, o: c.o, h: links[n].h })), effects: cards.effects };
+        const input = { links: cards.links.map((c, n) => ({ i: c.i, k: c.k, text: c.text, e: c.e, o: c.o, h: links[n].h, ...(judge === 'text' ? {} : { shown: c.shown }) })), effects: cards.effects };
         const ctl = Object.fromEntries(all.map((x, n) => [n + 1, x.expect]).filter(([, v]) => v));
         const p = controlsPath(ctx, type, id);
         if (p && Object.keys(ctl).length) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, `${JSON.stringify(ctl)}\n`); }
@@ -167,6 +167,8 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
         if (!GRADES.includes(a.g)) errors.push(`link ${a.i}: g must be "y", "c" or "n"`);
         if (a.g === 'c' && (!a.r || nwords(a.r) > 12)) errors.push(`link ${a.i}: a "c" needs r, what is wrong, in at most 12 words`);
         if (a.r !== undefined && (typeof a.r !== 'string' || nwords(a.r) > 16)) errors.push(`link ${a.i}: r is a string of at most 16 words`);
+        if (a.t !== undefined && (judge === 'text' || a.t !== 'objects')) errors.push(`link ${a.i}: "t" can only be "objects", from a judge who saw the picture`);
+        if (a.t === 'objects' && !a.r) errors.push(`link ${a.i}: "t": "objects" needs r, what the object list gets wrong`);
         if (a.a !== undefined && (!GRADES.includes(a.a) || a.o === undefined)) errors.push(`link ${a.i}: "a" is "y", "c" or "n", and only goes with a corrected "o"`);
         if (a.o !== undefined) {
           const ids = [l.e].flat();
@@ -207,6 +209,25 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
           if (a.a) links.push({ ...base, o: l.o, g: a.a, j, h: l.h });
         } else links.push({ ...base, o: l.o, g: a.g, j, h: l.h, ...(a.r ? { r: a.r } : {}) });
       }
+      // Effects whose object list a judge saw to be wrong go to the tag job again (<work>/swarm/retag.json).
+      const reports = out.links.filter((a) => a.t === 'objects' && !ctl[a.i]);
+      if (reports.length && ctx.work) {
+        const file = join(ctx.work, 'swarm', 'retag.json');
+        const list = readJson(file) ?? [];
+        const seen = new Set(list.map((x) => x.e));
+        const at = new Date().toISOString();
+        for (const a of reports) {
+          for (const e of [job.in.links.find((x) => x.i === a.i)?.e].flat().filter(Boolean)) {
+            if (seen.has(e)) continue;
+            seen.add(e);
+            list.push({ e, r: a.r, job: job.id, at });
+          }
+        }
+        mkdirSync(dirname(file), { recursive: true });
+        const tmp = `${file}.${process.pid}.tmp`;
+        writeFileSync(tmp, `${JSON.stringify(list, null, 1)}\n`);
+        renameSync(tmp, file);
+      }
       const byFile = new Map();
       for (const l of links) (byFile.get(fileOfRef(l.k)) ?? byFile.set(fileOfRef(l.k), []).get(fileOfRef(l.k))).push(l);
       return [...byFile].sort(([a], [b]) => (a < b ? -1 : 1)).map(([path, list]) => ({ path, text: linkFileText(mergeLinks(readLinkFile(join(root, path)), list)) }));
@@ -225,6 +246,12 @@ export const RULES_TEXT = [
   'Before grading you may correct the settings (o): another variant, other colours ("colors": 1 to 3 hex), the',
   'effect\'s object parts off or on ("objects": false/true), parameter values inside their ranges. Then grade the',
   'link as corrected and give the corrected o in full. Keep any theme or element the settings name.',
+];
+/** For judges who see pictures: reporting an effect whose object parts are listed wrongly. */
+export const OBJECTS_TEXT = [
+  'If turning object parts off ("objects": false) removed part of the effect itself, or left a prop drawn, the',
+  'effect\'s object list is wrong: add "t": "objects" and say what in r (it is sent back to be re-tagged).',
+  'Each strip says its theme and backdrop ("shown"): judge colours as they read there.',
 ];
 export const OUTPUT_TEXT = [
   'Write the output file once, as JSON:',

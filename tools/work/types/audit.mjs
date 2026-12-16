@@ -1,7 +1,7 @@
 // The reference judge: 20 links a job, a strong model that sees each link as played. Its grades calibrate every
 // other judge (tools/coverage.mjs calibrate), so it gets no planted controls and its sample is drawn by code.
 import { judgeKind, linkKey } from '../../lib/links.mjs';
-import { hashNum, makeJudgeType, OUTPUT_TEXT, RULES_TEXT } from '../../lib/judging.mjs';
+import { hashNum, makeJudgeType, OBJECTS_TEXT, OUTPUT_TEXT, RULES_TEXT } from '../../lib/judging.mjs';
 
 /** One in ten graded links, chosen by hash, so every judge and grade is sampled alike. */
 const sampled = (link) => hashNum(`audit|${linkKey(link)}`) % 10 === 0;
@@ -15,8 +15,8 @@ export default makeJudgeType({
     if (!graded.length) return false;
     return (!link.k.startsWith('idea:') && graded.some((l) => l.g === 'y')) || sampled(link);
   },
-  briefText: () => [
-    'Audit 20 links between game-effect keywords and effects. You are the reference judge: your grades decide what',
+  briefText: (job) => [
+    `Audit ${job.in.links.length} links` + ' between game-effect keywords and effects. You are the reference judge: your grades decide what',
     'every cheaper judge\'s grades are worth, so be exact and strict.',
     'The INPUT file (field "in") holds "links" (i, k = keyword ref, text = what the keyword means, e = effect id,',
     'o = settings) and "effects" (a text card per effect, with PARAMS, VARIANTS and OBJECT PARTS).',
@@ -25,6 +25,7 @@ export default makeJudgeType({
     'Open each printed .look.jpg (only those), read its card, then grade.',
     '',
     ...RULES_TEXT,
+    ...OBJECTS_TEXT,
     'When you correct o, always give "a": your grade for the link exactly as it was given.',
     '',
     ...OUTPUT_TEXT,

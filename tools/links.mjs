@@ -74,9 +74,18 @@ export async function cardsOf(links, { root = ROOT, reg, tagOf, cache = new Map(
   const out = [];
   for (const [i, l] of links.entries()) {
     for (const id of [l.e].flat()) effects[id] ??= effectCard(byId.get(id), tagOf(id));
-    out.push({ i: l.i ?? i + 1, k: l.k, text: await keywordText(l.k, { root, cache }), e: l.e, o: l.o ?? {} });
+    out.push({ i: l.i ?? i + 1, k: l.k, text: await keywordText(l.k, { root, cache }), e: l.e, o: l.o ?? {}, shown: shownOf(l) });
   }
   return { links: out, effects };
+}
+
+/** The backdrop every strip is drawn over. */
+export const BACKDROP = 'dark';
+/** What a strip of the link shows it in: "neon theme on dark backdrop" (pairs: each row's theme, joined). */
+export function shownOf(link, theme = 'neon') {
+  const os = Array.isArray(link.e) ? link.o ?? [] : [link.o ?? {}];
+  const themes = [...new Set(os.map((o) => (typeof o?.theme === 'string' ? o.theme : theme)))];
+  return `${themes.join('+')} theme on ${BACKDROP} backdrop`;
 }
 
 /** Where the strip of a link goes. */
@@ -94,12 +103,12 @@ export async function sheets(links, { root = ROOT, theme = 'neon', software = fa
       out: sheetOf(l, root),
       rows: ids.map((id, n) => {
         const style = playable(os[n] ?? {}, tagOf(id)?.objects ?? []);
-        return { effect: id, style, theme: style.theme ?? theme, bg: 'dark', label: `${id}${style.variant ? ` (${[style.variant].flat().join('+')})` : ''}` };
+        return { effect: id, style, theme: style.theme ?? theme, bg: BACKDROP, label: `${id}${style.variant ? ` (${[style.variant].flat().join('+')})` : ''}` };
       }),
     };
   });
   const done = await renderStrips(items, { software });
-  return done.map((d, i) => ({ link: links[i], ...d }));
+  return done.map((d, i) => ({ link: links[i], shown: shownOf(links[i], theme), ...d }));
 }
 
 /** Links from a link file, a job file or an array. */
@@ -121,13 +130,13 @@ if (import.meta.filename === process.argv[1]) {
   if (flag('k')) links = links.filter((l) => l.k === flag('k'));
   if (cmd === 'cards') {
     const c = await cardsOf(links);
-    for (const l of c.links) console.log(`#${l.i} ${l.k}\n  KEYWORD ${l.text}\n  EFFECT ${[l.e].flat().join(' + ')}  SETTINGS ${JSON.stringify(l.o)}`);
+    for (const l of c.links) console.log(`#${l.i} ${l.k}\n  KEYWORD ${l.text}\n  EFFECT ${[l.e].flat().join(' + ')}  SETTINGS ${JSON.stringify(l.o)}  STRIP ${l.shown}`);
     console.log('CARDS');
     for (const [id, card] of Object.entries(c.effects)) console.log(`  ${card}`);
   } else {
     const t0 = performance.now();
     const done = await sheets(links, { theme: flag('theme') ?? 'neon', software: argv.includes('--software') });
-    for (const d of done) console.log(`#${d.link.i ?? ''} ${d.out} (${Math.round(d.bytes / 1024)} KB)${d.warnings.length ? ` warning ${d.warnings.join(' | ')}` : ''}`);
+    for (const d of done) console.log(`#${d.link.i ?? ''} ${d.out} (${d.shown}, ${Math.round(d.bytes / 1024)} KB)${d.warnings.length ? ` warning ${d.warnings.join(' | ')}` : ''}`);
     console.log(`${done.length} strip(s) in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
   }
 }
