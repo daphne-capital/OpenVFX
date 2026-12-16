@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "id": "debris",
+  "title": "Rigid pieces tumbling",
+  "about": "Rigid pieces tumbling: planks, shards, coins or crates falling, tumbling, sliding, toppling and settling into a heap, or assembling in reverse.",
+  "draws": "planks, shards, coins or crates falling, tumbling, sliding, toppling and settling into a heap, or assembling in reverse.",
+  "words": [
+    "debris",
+    "rigid",
+    "pieces",
+    "tumbling",
+    "shatter fall",
+    "coin spill",
+    "topple",
+    "ramp slide",
+    "assemble"
+  ],
+  "params": {
+    "count": "count",
+    "shape": "shape",
+    "size": "size",
+    "gravity": "gravity",
+    "bounce": "bounce",
+    "spin": "spin",
+    "spawn": "spawn: break, drop or slide",
+    "friction": "friction",
+    "landingDust": "landing dust",
+    "assemble": "assemble"
+  },
+  "modes": [
+    "shatter-fall",
+    "coin-spill",
+    "topple",
+    "ramp-slide",
+    "assemble"
+  ],
+  "lead": "destruction.collapse",
+  "not": [
+    "grains: many fine grains flowing as a mass"
+  ]
+}

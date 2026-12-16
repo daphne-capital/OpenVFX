@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "spray",
+  "title": "Particle spray burst",
+  "about": "Particle spray burst: flung particles (sparks, chips, droplets, confetti) from a point or line, ballistic under gravity, bouncing, cooling.",
+  "draws": "flung particles (sparks, chips, droplets, confetti) from a point or line, ballistic under gravity, bouncing, cooling.",
+  "words": [
+    "spray",
+    "particle",
+    "burst",
+    "spark fan",
+    "chip burst",
+    "confetti",
+    "ember shower",
+    "vent row"
+  ],
+  "params": {
+    "count": "count",
+    "rate": "rate",
+    "cone": "cone",
+    "speed": "speed",
+    "gravity": "gravity",
+    "drag": "drag",
+    "coolingRamp": "cooling ramp",
+    "streak": "streak",
+    "bounce": "bounce",
+    "sources": "sources",
+    "lifetime": "lifetime"
+  },
+  "modes": [
+    "spark-fan",
+    "chip-burst",
+    "confetti",
+    "ember-shower",
+    "vent-row"
+  ],
+  "lead": "explosion.air-burst",
+  "not": [
+    "motes: slow drifting particles",
+    "debris: rigid pieces that tumble and settle"
+  ]
+}

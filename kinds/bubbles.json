@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "bubbles",
+  "title": "Rising bubbles and foam",
+  "about": "Rising bubbles and foam: bubbles rising, clustering, popping; foam crowns and rafts.",
+  "draws": "bubbles rising, clustering, popping; foam crowns and rafts.",
+  "words": [
+    "bubbles",
+    "rising",
+    "foam",
+    "column",
+    "boil crown",
+    "foam raft",
+    "pop burst"
+  ],
+  "params": {
+    "count": "count",
+    "sizeRange": "size range",
+    "riseSpeed": "rise speed",
+    "wobble": "wobble",
+    "pop": "pop",
+    "foamDensity": "foam density",
+    "current": "current",
+    "highlight": "highlight"
+  },
+  "modes": [
+    "column",
+    "boil-crown",
+    "foam-raft",
+    "pop-burst"
+  ],
+  "lead": "ambient.potions",
+  "not": [
+    "drops: droplets falling or sliding"
+  ]
+}

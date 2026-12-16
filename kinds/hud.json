@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "hud",
+  "title": "HUD and diagram overlay",
+  "about": "HUD and diagram overlay: meters, counters, tallies, dial hands, markers, labelled map lines, heat-map grids. Honestly a family of 3 or 4 files, not one.",
+  "draws": "meters, counters, tallies, dial hands, markers, labelled map lines, heat-map grids. Honestly a family of 3 or 4 files, not one.",
+  "words": [
+    "hud",
+    "diagram",
+    "overlay",
+    "fill meter",
+    "tally",
+    "counter",
+    "marker ping",
+    "map overlay",
+    "heat grid"
+  ],
+  "params": {
+    "widget": "widget: meter, counter, tally, dial, marker, grid or route",
+    "value": "value",
+    "steps": "steps",
+    "fillColour": "fill colour ramp",
+    "warningThreshold": "warning threshold",
+    "pulse": "pulse",
+    "labelSlots": "label slots",
+    "layout": "layout"
+  },
+  "modes": [
+    "fill-meter",
+    "tally",
+    "counter",
+    "marker-ping",
+    "map-overlay",
+    "heat-grid"
+  ],
+  "lead": "buff.timer-ring",
+  "not": []
+}

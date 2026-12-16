@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "id": "trail",
+  "title": "Motion trail ribbon",
+  "about": "Motion trail ribbon: a glowing ribbon or streak behind one or more points moving along a path (curve, orbit, hop, weave, rise).",
+  "draws": "a glowing ribbon or streak behind one or more points moving along a path (curve, orbit, hop, weave, rise).",
+  "words": [
+    "trail",
+    "motion",
+    "ribbon",
+    "comet",
+    "hop trail",
+    "orbit trail",
+    "dust trail",
+    "wind lines"
+  ],
+  "params": {
+    "pathType": "path type",
+    "speed": "speed",
+    "length": "length",
+    "taper": "taper",
+    "fade": "fade",
+    "sparkle": "sparkle",
+    "count": "count",
+    "wobble": "wobble",
+    "loopOnce": "loop or once",
+    "glow": "glow",
+    "dustMode": "dust mode"
+  },
+  "modes": [
+    "comet",
+    "ribbon",
+    "hop-trail",
+    "orbit-trail",
+    "dust-trail",
+    "wind-lines"
+  ],
+  "lead": "aura.spiral-ribbons",
+  "not": [
+    "echo: ghost copies left behind a moving thing",
+    "pathpulse: a pulse on a fixed line"
+  ]
+}

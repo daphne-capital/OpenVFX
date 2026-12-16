@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "id": "glow",
+  "title": "Soft glow pool or halo",
+  "about": "Soft glow pool or halo: a radial light that swells, breathes, flickers, spreads out from a spot or dims away.",
+  "draws": "a radial light that swells, breathes, flickers, spreads out from a spot or dims away.",
+  "words": [
+    "glow",
+    "soft",
+    "pool",
+    "halo",
+    "breathing",
+    "flicker lamp",
+    "spreading pool",
+    "dim out",
+    "heartbeat",
+    "moving lantern"
+  ],
+  "params": {
+    "radius": "radius",
+    "intensity": "intensity",
+    "falloff": "falloff",
+    "shape": "shape: disc, ellipse, ring or dome",
+    "pulseRate": "pulse rate",
+    "pulseDepth": "pulse depth",
+    "flicker": "flicker",
+    "attack": "attack",
+    "hold": "hold",
+    "decay": "decay",
+    "spreadSpeed": "spread speed",
+    "sources": "sources",
+    "driftPath": "drift path",
+    "warmthShift": "warmth shift primary to secondary"
+  },
+  "modes": [
+    "breathing",
+    "flicker-lamp",
+    "spreading-pool",
+    "dim-out",
+    "heartbeat",
+    "moving-lantern"
+  ],
+  "lead": "buff.attack-up",
+  "not": [
+    "rim: light that follows an outline or seam",
+    "sweep: a band of light travelling across",
+    "lightcast: light thrown onto a surface through a pattern"
+  ]
+}

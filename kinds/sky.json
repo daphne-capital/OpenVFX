@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "sky",
+  "title": "Celestial disc and halo",
+  "about": "Celestial disc and halo: moon or sun discs, halo arcs, planetary bands, aurora curtains, eclipses.",
+  "draws": "moon or sun discs, halo arcs, planetary bands, aurora curtains, eclipses.",
+  "words": [
+    "sky",
+    "celestial",
+    "disc",
+    "halo",
+    "moon halo",
+    "planet bands",
+    "aurora",
+    "eclipse",
+    "sun sink"
+  ],
+  "params": {
+    "discSize": "disc size",
+    "haloRadius": "halo radius",
+    "arcs": "arcs",
+    "bandCount": "band count",
+    "bandWobble": "band wobble",
+    "aurora": "aurora",
+    "eclipseCover": "eclipse cover",
+    "riseSink": "rise or sink"
+  },
+  "modes": [
+    "moon-halo",
+    "planet-bands",
+    "aurora",
+    "eclipse",
+    "sun-sink"
+  ],
+  "lead": "ambient.atmosphere",
+  "not": [
+    "glow: a halo around a spot that is not a celestial body"
+  ]
+}

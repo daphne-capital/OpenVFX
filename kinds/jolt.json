@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "jolt",
+  "title": "Transform jolt and sway",
+  "about": "Transform jolt and sway: whole-object or camera motion (tremor, swing, spring recoil, damped wobble, snap).",
+  "draws": "whole-object or camera motion (tremor, swing, spring recoil, damped wobble, snap).",
+  "words": [
+    "jolt",
+    "transform",
+    "sway",
+    "tremor",
+    "pendulum",
+    "spring recoil",
+    "camera snap",
+    "gust rock"
+  ],
+  "params": {
+    "amplitude": "amplitude",
+    "frequency": "frequency",
+    "damping": "damping",
+    "axis": "axis",
+    "pivot": "pivot",
+    "overshoot": "overshoot",
+    "noise": "noise",
+    "repeat": "repeat"
+  },
+  "modes": [
+    "tremor",
+    "pendulum",
+    "spring-recoil",
+    "camera-snap",
+    "gust-rock"
+  ],
+  "lead": "screen.handheld-wobble-shake",
+  "not": [
+    "deform: a local bulge in a surface"
+  ]
+}

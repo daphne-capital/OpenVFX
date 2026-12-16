@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "id": "rim",
+  "title": "Rim and outline glow",
+  "about": "Rim and outline glow: a glow tracing a shape edge or seam, held, pulsing, tracing in, flashing or cooling.",
+  "draws": "a glow tracing a shape edge or seam, held, pulsing, tracing in, flashing or cooling.",
+  "words": [
+    "rim",
+    "outline",
+    "glow",
+    "seam light",
+    "rim light",
+    "trace in",
+    "flash",
+    "cooling"
+  ],
+  "params": {
+    "thickness": "thickness",
+    "glow": "glow",
+    "traceSpeed": "trace speed",
+    "pulse": "pulse",
+    "hold": "hold",
+    "fade": "fade",
+    "colourShift": "colour shift",
+    "wobble": "wobble",
+    "dash": "dash"
+  },
+  "modes": [
+    "seam-light",
+    "rim-light",
+    "trace-in",
+    "flash",
+    "cooling"
+  ],
+  "lead": "status.invincible",
+  "not": [
+    "glow: a radial pool or halo from a spot",
+    "sweep: a band travelling across a surface"
+  ]
+}

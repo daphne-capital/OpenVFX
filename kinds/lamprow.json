@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "lamprow",
+  "title": "Light row sequence",
+  "about": "Light row sequence: a row, arc, grid or ring of light sources that ignite, blink, chase, cascade or go out in order.",
+  "draws": "a row, arc, grid or ring of light sources that ignite, blink, chase, cascade or go out in order.",
+  "words": [
+    "lamprow",
+    "light",
+    "row",
+    "sequence",
+    "ignition row",
+    "cascade out",
+    "chase",
+    "status lights",
+    "handover"
+  ],
+  "params": {
+    "count": "count",
+    "layout": "layout: line, arc, grid, ring or 3D",
+    "spacing": "spacing",
+    "order": "order",
+    "stepTime": "step time",
+    "glowSize": "glow size",
+    "flicker": "flicker",
+    "stateColours": "state colours",
+    "hold": "hold",
+    "reverse": "reverse"
+  },
+  "modes": [
+    "ignition-row",
+    "cascade-out",
+    "chase",
+    "status-lights",
+    "handover"
+  ],
+  "lead": "ambient.metal",
+  "not": [
+    "glints: random twinkles over an area",
+    "pathpulse: a bead travelling along a line"
+  ]
+}

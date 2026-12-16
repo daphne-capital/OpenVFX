@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "wash",
+  "title": "Colour grade wash",
+  "about": "Colour grade wash: a full-frame or masked colour change over time (crossfade, drain to grey, hue drift, tint, vignette).",
+  "draws": "a full-frame or masked colour change over time (crossfade, drain to grey, hue drift, tint, vignette).",
+  "words": [
+    "wash",
+    "colour",
+    "grade",
+    "crossfade",
+    "drain grey",
+    "hue tide",
+    "vignette",
+    "radial wave"
+  ],
+  "params": {
+    "from": "from or to",
+    "direction": "direction: global, radial, edge or horizon",
+    "speed": "speed",
+    "hold": "hold",
+    "desaturation": "desaturation",
+    "hueShift": "hue shift",
+    "vignette": "vignette",
+    "grain": "grain",
+    "flicker": "flicker"
+  },
+  "modes": [
+    "crossfade",
+    "drain-grey",
+    "hue-tide",
+    "vignette",
+    "radial-wave"
+  ],
+  "lead": "ambient.memory",
+  "not": [
+    "creep: a film spreading across one surface from a front"
+  ]
+}

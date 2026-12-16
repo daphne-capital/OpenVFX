@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "liquid",
+  "title": "Liquid pour and pool",
+  "about": "Liquid pour and pool: liquid sheets pouring, spilling over a lip, pooling, filling a level.",
+  "draws": "liquid sheets pouring, spilling over a lip, pooling, filling a level.",
+  "words": [
+    "liquid",
+    "pour",
+    "pool",
+    "spill",
+    "syrup sheet"
+  ],
+  "params": {
+    "flowRate": "flow rate",
+    "sheetWidth": "sheet width",
+    "viscosity": "viscosity",
+    "poolSpread": "pool spread",
+    "fillLevel": "fill level",
+    "foam": "foam"
+  },
+  "modes": [
+    "pour",
+    "spill",
+    "pool",
+    "syrup-sheet"
+  ],
+  "lead": "debuff.slowed",
+  "not": [
+    "drops: separate droplets and drips"
+  ]
+}

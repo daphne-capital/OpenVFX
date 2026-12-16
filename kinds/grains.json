@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "id": "grains",
+  "title": "Granular flow",
+  "about": "Granular flow: grains pouring, piling, sliding as sheets, drifting in wind or settling in bands (sand, snow, sediment).",
+  "draws": "grains pouring, piling, sliding as sheets, drifting in wind or settling in bands (sand, snow, sediment).",
+  "words": [
+    "grains",
+    "granular",
+    "flow",
+    "pour pile",
+    "sheet slide",
+    "wind drift",
+    "settle rings",
+    "layered bands"
+  ],
+  "params": {
+    "source": "source: stream, area or wind",
+    "rate": "rate",
+    "reposeAngle": "repose angle",
+    "slideSpeed": "slide speed",
+    "grainSize": "grain size",
+    "bands": "bands",
+    "windDir": "wind dir",
+    "saltation": "saltation",
+    "burying": "burying"
+  },
+  "modes": [
+    "pour-pile",
+    "sheet-slide",
+    "wind-drift",
+    "settle-rings",
+    "layered-bands"
+  ],
+  "lead": "weather.sandstorm",
+  "not": [
+    "spray: a burst of flung particles",
+    "debris: rigid pieces"
+  ]
+}

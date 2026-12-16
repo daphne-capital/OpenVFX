@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "shimmer",
+  "title": "Refraction distortion",
+  "about": "Refraction distortion: screen-space bending (heat haze, mirage, lens bulge, ripple ring, droplet lens).",
+  "draws": "screen-space bending (heat haze, mirage, lens bulge, ripple ring, droplet lens).",
+  "words": [
+    "shimmer",
+    "refraction",
+    "distortion",
+    "heat haze",
+    "mirage",
+    "lens bulge",
+    "ripple wave",
+    "droplet lens"
+  ],
+  "params": {
+    "strength": "strength",
+    "scale": "scale",
+    "speed": "speed",
+    "rise": "rise",
+    "regionShape": "region shape",
+    "ringMode": "ring mode",
+    "chromaticSplit": "chromatic split",
+    "blur": "blur"
+  },
+  "modes": [
+    "heat-haze",
+    "mirage",
+    "lens-bulge",
+    "ripple-wave",
+    "droplet-lens"
+  ],
+  "lead": "debuff.fever-heat-shimmer-hex",
+  "not": [
+    "deform: a surface that bulges or dents",
+    "reflect: a mirrored water surface"
+  ]
+}

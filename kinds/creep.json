@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "id": "creep",
+  "title": "Surface creep film",
+  "about": "Surface creep film: a mask front that spreads over a surface from edges, corners or seeds and changes its tint, gloss or texture (frost, patina, stain, drying, dust film, mark), optionally receding.",
+  "draws": "a mask front that spreads over a surface from edges, corners or seeds and changes its tint, gloss or texture (frost, patina, stain, drying, dust film, mark), optionally receding.",
+  "words": [
+    "creep",
+    "imprint",
+    "surface",
+    "film",
+    "frost",
+    "patina",
+    "stain",
+    "drying dull",
+    "dust film",
+    "clear wipe",
+    "footprint mark"
+  ],
+  "params": {
+    "seedMode": "seed mode: edge, corner, points or line",
+    "speed": "speed",
+    "edgeNoise": "edge noise",
+    "edgeGlow": "edge glow",
+    "texture": "texture: crystal, blotch, fibre, flat or mark",
+    "opacity": "opacity",
+    "glossChange": "gloss change",
+    "fromColour": "from or to colour",
+    "patchiness": "patchiness",
+    "hold": "hold",
+    "recede": "recede"
+  },
+  "modes": [
+    "frost",
+    "patina",
+    "stain",
+    "drying-dull",
+    "dust-film",
+    "clear-wipe",
+    "footprint-mark"
+  ],
+  "lead": "death.dissolve",
+  "not": [
+    "wash: a colour change over the whole view"
+  ]
+}

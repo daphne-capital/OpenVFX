@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "echo",
+  "title": "Ghost copies and afterimage",
+  "about": "Ghost copies and afterimage: fading duplicates of a shape over time or offset.",
+  "draws": "fading duplicates of a shape over time or offset.",
+  "words": [
+    "echo",
+    "ghost",
+    "copies",
+    "afterimage",
+    "trail copies",
+    "motion smear",
+    "ghost rise"
+  ],
+  "params": {
+    "copies": "copies",
+    "spacing": "spacing",
+    "fade": "fade",
+    "tint": "tint",
+    "blur": "blur",
+    "offset": "offset",
+    "lag": "lag",
+    "hold": "hold"
+  },
+  "modes": [
+    "afterimage",
+    "trail-copies",
+    "motion-smear",
+    "ghost-rise"
+  ],
+  "lead": "ambient.samurai-cinema",
+  "not": [
+    "trail: a continuous ribbon behind a moving point"
+  ]
+}

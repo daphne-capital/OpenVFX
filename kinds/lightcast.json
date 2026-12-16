@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "lightcast",
+  "title": "Projected light",
+  "about": "Projected light: beams through haze and patterned light thrown on surfaces (slats, mesh, leaves, caustics, mirror-ball speckle).",
+  "draws": "beams through haze and patterned light thrown on surfaces (slats, mesh, leaves, caustics, mirror-ball speckle).",
+  "words": [
+    "lightcast",
+    "shafts",
+    "gobo",
+    "projected",
+    "light",
+    "god rays",
+    "window slats",
+    "caustics",
+    "leaf dapple",
+    "mirror ball"
+  ],
+  "params": {
+    "pattern": "pattern: slats, mesh, leaf, caustic or speckle",
+    "beams": "beams",
+    "angle": "angle",
+    "width": "width",
+    "haze": "haze",
+    "motion": "motion: sway, drift or rotate",
+    "sharpness": "sharpness",
+    "beamDust": "beam dust",
+    "flicker": "flicker"
+  },
+  "modes": [
+    "god-rays",
+    "window-slats",
+    "caustics",
+    "leaf-dapple",
+    "mirror-ball"
+  ],
+  "lead": "beam.tractor",
+  "not": [
+    "glow: a pool of light from a spot",
+    "shadow: a dark shape cast by something"
+  ]
+}

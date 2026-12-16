@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "id": "shadow",
+  "title": "Moving cast shadow",
+  "about": "Moving cast shadow: a dark band, silhouette or edge line on a surface that slides, stretches, shortens, swings or flickers with a virtual light.",
+  "draws": "a dark band, silhouette or edge line on a surface that slides, stretches, shortens, swings or flickers with a virtual light.",
+  "words": [
+    "shadow",
+    "moving",
+    "cast",
+    "passing cloud",
+    "lengthening",
+    "swinging lamp",
+    "flicker bars",
+    "puppet"
+  ],
+  "params": {
+    "shape": "shape: band, silhouette, edge or blob",
+    "softness": "softness",
+    "opacity": "opacity",
+    "length": "length",
+    "lightAngle": "light angle",
+    "angleSpeed": "angle speed",
+    "sway": "sway",
+    "drift": "drift",
+    "count": "count",
+    "flicker": "flicker"
+  },
+  "modes": [
+    "passing-cloud",
+    "lengthening",
+    "swinging-lamp",
+    "flicker-bars",
+    "puppet"
+  ],
+  "lead": "ambient.east-african",
+  "not": [
+    "lightcast: patterned light rather than a dark shape"
+  ]
+}

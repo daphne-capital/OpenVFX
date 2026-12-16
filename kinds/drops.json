@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "id": "drops",
+  "title": "Drops, drips and runs",
+  "about": "Drops, drips and runs: droplets forming, dripping, sliding down surfaces, falling as rain or a curtain, with small splashes.",
+  "draws": "droplets forming, dripping, sliding down surfaces, falling as rain or a curtain, with small splashes.",
+  "words": [
+    "drops",
+    "drips",
+    "runs",
+    "drip",
+    "rain curtain",
+    "glass runs",
+    "dew beads",
+    "sparse drops"
+  ],
+  "params": {
+    "count": "count",
+    "rate": "rate",
+    "dropSize": "drop size",
+    "fallSpeed": "fall speed",
+    "formTime": "form time",
+    "runStreak": "run streak",
+    "splash": "splash",
+    "curtainMode": "curtain mode",
+    "wind": "wind",
+    "refraction": "refraction",
+    "merge": "merge"
+  },
+  "modes": [
+    "drip",
+    "rain-curtain",
+    "glass-runs",
+    "dew-beads",
+    "sparse-drops"
+  ],
+  "lead": "weather.rain",
+  "not": [
+    "liquid: a pour that gathers into a pool",
+    "bubbles: bubbles rising through liquid"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "id": "rings",
+  "title": "Expanding rings and ripples",
+  "about": "Expanding rings and ripples: concentric rings from one or many points, outward or inward, fading, echoing, interfering, optionally refracting.",
+  "draws": "concentric rings from one or many points, outward or inward, fading, echoing, interfering, optionally refracting.",
+  "words": [
+    "rings",
+    "expanding",
+    "ripples",
+    "water ripple",
+    "shock ring",
+    "sound echo",
+    "countdown inward",
+    "interference",
+    "afterglow"
+  ],
+  "params": {
+    "count": "count",
+    "interval": "interval",
+    "speed": "speed",
+    "maxRadius": "max radius",
+    "thickness": "thickness",
+    "fade": "fade",
+    "squash": "squash: perspective",
+    "echoes": "echoes",
+    "refraction": "refraction",
+    "directionIn": "direction in or out",
+    "spawnPoints": "spawn points",
+    "wobble": "wobble"
+  },
+  "modes": [
+    "water-ripple",
+    "shock-ring",
+    "sound-echo",
+    "countdown-inward",
+    "interference",
+    "afterglow"
+  ],
+  "lead": "arcane.channel",
+  "not": [
+    "orbit: a ring that spins or circles in place",
+    "wave: a wave passing through a field of elements"
+  ]
+}

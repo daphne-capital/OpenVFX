@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "id": "fog",
+  "title": "Fog and haze layer",
+  "about": "Fog and haze layer: a noisy volumetric layer (ground fog, veil, rising mist, drifting band) that rolls in, lifts, parts or clears.",
+  "draws": "a noisy volumetric layer (ground fog, veil, rising mist, drifting band) that rolls in, lifts, parts or clears.",
+  "words": [
+    "fog",
+    "haze",
+    "layer",
+    "ground fog",
+    "veil",
+    "rising mist",
+    "roll in",
+    "drifting band"
+  ],
+  "params": {
+    "height": "height",
+    "density": "density",
+    "falloff": "falloff",
+    "noiseScale": "noise scale",
+    "driftSpeed": "drift speed or direction",
+    "billow": "billow",
+    "rollInTime": "roll in time",
+    "holes": "holes",
+    "lift": "lift",
+    "lightHalos": "light halos"
+  },
+  "modes": [
+    "ground-fog",
+    "veil",
+    "rising-mist",
+    "roll-in",
+    "drifting-band"
+  ],
+  "lead": "ambient.open-world",
+  "not": [
+    "vapour: puffs, columns or clouds from an emitter"
+  ]
+}

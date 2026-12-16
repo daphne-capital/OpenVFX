@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "id": "flock",
+  "title": "Flock and swarm",
+  "about": "Flock and swarm: many small sprite agents moving together (moths round a lamp, birds, a crowd, a procession).",
+  "draws": "many small sprite agents moving together (moths round a lamp, birds, a crowd, a procession).",
+  "words": [
+    "flock",
+    "swarm",
+    "moths round lamp",
+    "bird flock",
+    "swarm disc",
+    "procession",
+    "crowd lanes"
+  ],
+  "params": {
+    "count": "count",
+    "sprite": "sprite",
+    "speed": "speed",
+    "cohesion": "cohesion",
+    "orbitTarget": "orbit target",
+    "flapRate": "flap rate",
+    "trail": "trail",
+    "glow": "glow",
+    "scatterSettle": "scatter or settle"
+  },
+  "modes": [
+    "moths-round-lamp",
+    "bird-flock",
+    "swarm-disc",
+    "procession",
+    "crowd-lanes"
+  ],
+  "lead": "celebration.balloons",
+  "not": [
+    "motes: particles with no group motion"
+  ]
+}

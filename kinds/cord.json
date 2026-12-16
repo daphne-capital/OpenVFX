@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "id": "cord",
+  "title": "Rope and cord line",
+  "about": "Rope and cord line: a simulated rope, chain or thread that sways, tightens, snaps, coils, winds or carries a wave.",
+  "draws": "a simulated rope, chain or thread that sways, tightens, snaps, coils, winds or carries a wave.",
+  "words": [
+    "cord",
+    "rope",
+    "line",
+    "snap whip",
+    "tension wave",
+    "coil",
+    "reel wind",
+    "sway"
+  ],
+  "params": {
+    "length": "length",
+    "segments": "segments",
+    "thickness": "thickness",
+    "stiffness": "stiffness",
+    "slack": "slack",
+    "waveSpeed": "wave speed",
+    "snapPoint": "snap point",
+    "coilTurns": "coil turns",
+    "twistStripes": "twist stripes",
+    "glow": "glow",
+    "anchors": "anchors"
+  },
+  "modes": [
+    "snap-whip",
+    "tension-wave",
+    "coil",
+    "reel-wind",
+    "sway"
+  ],
+  "lead": "muzzle.bow-release",
+  "not": [
+    "strips: wide cloth or ribbons anchored at one end"
+  ]
+}
