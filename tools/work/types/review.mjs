@@ -1,10 +1,11 @@
 // Work queue job type `review`: a strong model judges one effect it did not write with the critic skill, records the
 // verdict through tools/review.mjs, and grades how well the effect reads in each theme (neon, toon, pixel) into its
 // tags record through tools/tags.mjs themes, in a slot. Only those two records change.
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, existingJobs, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
+import { readFields } from '../../migrate.mjs';
 import { blobAt } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
@@ -17,6 +18,21 @@ export function gateCurrent(root, id) {
   return Object.entries(g.source ?? {}).every(([p, h]) => existsSync(join(root, p)) && sha256(readFileSync(join(root, p))) === h);
 }
 
+/** Judged links per effect, from catalog/presets/*.json and keywords/links/*.json (a pair counts for both). */
+export function linkCounts(root) {
+  const n = new Map();
+  for (const dir of ['catalog/presets', 'keywords/links']) {
+    const at = join(root, dir);
+    if (!existsSync(at)) continue;
+    for (const f of readdirSync(at).filter((x) => x.endsWith('.json'))) {
+      const d = readJsonOr(join(at, f));
+      const links = Array.isArray(d) ? d : d?.links ?? [];
+      for (const l of links) for (const e of [l?.e].flat()) if (typeof e === 'string') n.set(e, (n.get(e) ?? 0) + 1);
+    }
+  }
+  return n;
+}
+
 export default {
   type: 'review',
   tier: 'strong',
@@ -25,13 +41,18 @@ export default {
   plan(ctx) {
     const root = rootOf(ctx);
     const busy = new Set(existingJobs(ctx, 'review').map((j) => j.in?.id));
+    // Only migrated effects (the file declares its kind): a migration edits the file and would void the verdict.
+    // A kind's lead first, then effects with more judged links.
+    const leads = new Set((ctx?.kinds?.() ?? []).map((k) => k?.lead).filter(Boolean));
+    const links = linkCounts(root);
     const jobs = [];
     for (const e of ctx?.effects?.() ?? []) {
       if (busy.has(e.id)) continue;
       const r = readJsonOr(join(root, 'registry', 'review', `${e.id}.json`));
       if (r?.verdict !== 'requested' || !gateCurrent(root, e.id)) continue;
-      const t = readJsonOr(join(root, tagsFile(e.id)));
-      jobs.push({ id: `review-${e.id}`, effect: e.id, priority: t?.themes ? 0 : 1, in: { id: e.id, author: r.author ?? null } });
+      if (!readFields(readFileSync(join(root, e.file), 'utf8'))?.kind) continue;
+      const priority = (leads.has(e.id) ? 1000 : 0) + Math.min(999, links.get(e.id) ?? 0);
+      jobs.push({ id: `review-${e.id}`, effect: e.id, priority, in: { id: e.id, author: r.author ?? null } });
     }
     return jobs;
   },

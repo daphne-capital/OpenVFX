@@ -81,6 +81,8 @@ export default {
       if (readFields(src)?.kind) continue;
       if (recordState(e.id, root) === 'stale' || recordState(e.id, root) === 'missing') continue;
       const t = readJsonOr(join(root, tagsFile(e.id)));
+      // A flagged record still due a tag pass (tag.plan takes exactly these) waits for it: the two never share one.
+      if (t.flags?.length && (t.passes ?? 1) < 2) continue;
       const to = t.cats?.y?.[0];
       const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
       const listed = defectsFor(defects, e.id);
