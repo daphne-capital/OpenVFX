@@ -21,5 +21,122 @@
   "at": "2026-12-16T22:43:36.737Z",
   "passes": 1,
   "note": "no objects; flipping tiles, glints and sparks",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "flipping checkerboard grid",
+        "staggered tile flip wave",
+        "rotating square tile grid",
+        "checkerboard wave animation",
+        "square tiles turning over",
+        "two color tile flip",
+        "checkered grid flip"
+      ],
+      "c": [
+        "puzzle board wave",
+        "rhythm floor tiles",
+        "flipping grid pattern",
+        "tile swap animation",
+        "board game tile flip",
+        "alternating color grid",
+        "mosaic tile turn",
+        "ui grid transition",
+        "checkered floor pulse",
+        "reversing tile matrix",
+        "disco dance tiles",
+        "flipping panel blocks"
+      ],
+      "l": [
+        "memory game board",
+        "match puzzle feedback",
+        "stage switch marker",
+        "loading grid animation",
+        "retro game floor",
+        "turn change indicator",
+        "tile puzzle mechanic",
+        "rhythm beat grid",
+        "arcade ui panel",
+        "geometric background"
+      ]
+    },
+    "zh": {
+      "e": [
+        "棋盘格方块翻转",
+        "交替色块波浪翻转",
+        "双色方格翻面"
+      ],
+      "c": [
+        "益智棋盘切换",
+        "节奏地板方格",
+        "网格过渡动画",
+        "马赛克砖块翻转"
+      ],
+      "l": [
+        "加载格子特效",
+        "机关开关标记",
+        "街机舞台地板"
+      ]
+    },
+    "variants": {
+      "arcade": {
+        "e": [
+          "neon magenta cyan tile flip",
+          "punchy arcade tile grid"
+        ],
+        "c": [
+          "snappy neon checkerboard",
+          "gold glint synth grid",
+          "cyber arcade floor"
+        ]
+      },
+      "chess": {
+        "e": [
+          "ivory slate chessboard wave",
+          "diagonal gold trim tiles"
+        ],
+        "c": [
+          "classic chess board flip",
+          "fine monochrome tile grid",
+          "stately diagonal flip"
+        ]
+      },
+      "mosaic": {
+        "e": [
+          "terracotta teal mosaic flip",
+          "framed ceramic tile wave"
+        ],
+        "c": [
+          "wide gap mosaic grid",
+          "amber bordered tiles",
+          "horizontal mosaic sweep"
+        ]
+      },
+      "mini": {
+        "e": [
+          "two by two tile flip",
+          "compact four tile switch"
+        ],
+        "c": [
+          "small puzzle square marker",
+          "corner indicator grid",
+          "mini upward tile flip"
+        ]
+      },
+      "bare": {
+        "e": [
+          "minimal flat tile flip",
+          "plain borderless checker flip"
+        ],
+        "c": [
+          "clean square flip only",
+          "unframed tile turn",
+          "simple flat checkerboard"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T23:03:31.349Z",
+    "src": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8"
+  }
 }

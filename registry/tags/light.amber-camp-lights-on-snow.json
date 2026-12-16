@@ -25,5 +25,111 @@
   "at": "2026-12-16T22:43:36.576Z",
   "passes": 1,
   "note": "warm snow pools, lamp glows and snowfall remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "snowbank camp lanterns",
+        "lantern stakes on snow",
+        "glowing winter campsite",
+        "snowy lantern light pools",
+        "strung camp lights",
+        "arctic outpost lanterns",
+        "flickering snow lanterns"
+      ],
+      "c": [
+        "winter camp glow",
+        "snowdrift lighting",
+        "falling snow glow",
+        "festoon camp lanterns",
+        "mountain camp lights",
+        "cold night shelter",
+        "tundra camp stakes",
+        "warm light on snow",
+        "frozen bivouac glow",
+        "cozy snow glow",
+        "winter base lights",
+        "campground snow drift"
+      ],
+      "l": [
+        "survival checkpoint",
+        "winter save point",
+        "snowy level hub",
+        "arctic exploration",
+        "cozy night camp",
+        "frosty wilderness",
+        "alpine shelter",
+        "winter rpg camp",
+        "snowstorm refuge",
+        "base camp ambiance"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雪地营地灯",
+        "雪堆暖光灯柱",
+        "冬季露营提灯"
+      ],
+      "c": [
+        "雪夜营火微光",
+        "极地哨站灯光",
+        "飘雪暖色光晕",
+        "营地灯串"
+      ],
+      "l": [
+        "雪地存档点",
+        "冬日避难所",
+        "生存营地氛围"
+      ]
+    },
+    "variants": {
+      "amberExpedition": {
+        "e": [
+          "honey gold snow lanterns",
+          "twilight amber campsite"
+        ],
+        "c": [
+          "warm expedition glow",
+          "golden snowbank pools",
+          "classic winter lanterns"
+        ]
+      },
+      "blizzardOutpost": {
+        "e": [
+          "blizzard storm lanterns",
+          "ember orange snow outpost"
+        ],
+        "c": [
+          "heavy snow warning lights",
+          "fast flickering camp glow",
+          "harsh winter beacon"
+        ]
+      },
+      "frostfireBivouac": {
+        "e": [
+          "cyan twin snow lights",
+          "glacial blue camp glow"
+        ],
+        "c": [
+          "cold blue snow lanterns",
+          "quiet ice camp",
+          "cordless frost lights"
+        ]
+      },
+      "compactCamp": {
+        "e": [
+          "small scout camp lights",
+          "compact winter camp glow"
+        ],
+        "c": [
+          "mini snow camp",
+          "map marker campsite",
+          "tiny lantern cluster"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T23:03:31.349Z",
+    "src": "0d38d8316860f7869d9a6583e1e803d82a4ac5f599bb9e47e6931cd234eb5af3"
+  }
 }
