@@ -30,7 +30,7 @@ export function card(rec) {
     id: rec.id, title: rec.title, category: rec.category, use: rec.use, timing: rec.timing, duration: rec.duration,
     elemental: !!rec.elemental,
     parts: (rec.parts ?? []).map((p) => p.name),
-    params: (rec.params ?? []).map((p) => p.name ?? p.id),
+    params: Array.isArray(rec.params) ? rec.params.map((p) => p.name ?? p.id) : Object.keys(rec.params ?? {}),
     variants: (rec.variants ?? []).map((v) => v.name ?? v.id ?? v),
   };
 }
