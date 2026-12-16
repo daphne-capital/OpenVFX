@@ -963,7 +963,7 @@ export function buildPanel(root: HTMLElement, ctx: PanelContext): void {
     const digits = step >= 1 ? 0 : step >= 0.1 ? 1 : step >= 0.01 ? 2 : 3;
     wrap.append(
       slider({ id: `c-p-${safeId(name)}`, label: name, min: spec.min, max: spec.max, step, base: spec.default, digits, get: () => c.params[name] ?? spec.default, set: (v) => { if (v === null || !differs(v, spec.default)) delete c.params[name]; else c.params[name] = v; } }, after),
-      h('p', 'about', `${spec.about}${/[.!?]$/.test(spec.about.trim()) ? '' : '.'} ${spec.min} to ${spec.max}, default ${spec.default}.`),
+      h('p', 'param-about', `${spec.about}${/[.!?]$/.test(spec.about.trim()) ? '' : '.'} ${spec.min} to ${spec.max}, default ${spec.default}.`),
     );
     rows.push({ text: `${name} ${spec.about}`.toLowerCase(), el: wrap });
     list.append(wrap);
