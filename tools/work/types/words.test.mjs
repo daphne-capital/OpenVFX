@@ -37,7 +37,8 @@ const ctx = {
   known: () => done,
 };
 const phrases = (n, stem) => Array.from({ length: n }, (_, i) => `${stem} ${String.fromCharCode(97 + (i % 26))}${i}`);
-const answer = (id, extra = {}) => ({ id, en: phrases(24, 'splash'), variants: { calm: ['still pond', 'gentle ripples', 'quiet lake'] }, ...extra });
+const graded = (list) => ({ e: list.slice(0, 5), c: list.slice(5) });
+const answer = (id, extra = {}) => ({ id, en: graded(phrases(24, 'splash')), variants: { calm: { e: ['still pond'], c: ['gentle ripples', 'quiet lake'] } }, ...extra });
 
 test('plan: one job per ten effects that have a picture and no search words', () => {
   const jobs = words.plan(ctx);
@@ -59,8 +60,8 @@ test('accept checks every effect by code; collect merges only `search` into the 
 
   const bad = { by: 'text:model', effects: [
     answer(job.in.ids[0], { variants: {} }),
-    answer(job.in.ids[1], { en: [...phrases(19, 'splash'), 'pool water'] }),
-    answer(job.in.ids[2], { en: [...phrases(23, 'splash'), 'megacorp wave'] }),
+    answer(job.in.ids[1], { en: graded([...phrases(19, 'splash'), 'pool water']) }),
+    answer(job.in.ids[2], { en: graded([...phrases(23, 'splash'), 'megacorp wave']) }),
     answer('water.other'),
     ...job.in.ids.slice(4).map((id) => answer(id)),
   ] };
@@ -77,7 +78,8 @@ test('accept checks every effect by code; collect merges only `search` into the 
   const one = files.find((f) => f.path === 'registry/tags/water.pool-1.json').json;
   assert.deepEqual(one.objects, ['rim'], 'other fields stay');
   assert.equal(one.search.by, 'look:test-model');
-  assert.deepEqual(one.search.variants.calm, ['still pond', 'gentle ripples', 'quiet lake']);
+  assert.deepEqual(one.search.variants.calm, { e: ['still pond'], c: ['gentle ripples', 'quiet lake'] });
+  assert.deepEqual(Object.keys(one.search.en), ['e', 'c'], 'levels kept, empty ones left out');
   assert.equal(one.search.src.length, 64);
   const fresh = files.find((f) => f.path === `registry/tags/${job.in.ids.find((id) => id !== 'water.pool-1')}.json`).json;
   assert.equal(fresh.v, 1, 'a missing record is started');

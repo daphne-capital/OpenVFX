@@ -1,16 +1,35 @@
 // Search words: the phrases a tagger wrote for an effect after looking at it, kept in registry/tags/<id>.json under
 // `search`, so any words a game or an agent sends can find the effect (and the variant it describes).
 //
-//   search: { en: [20..40 phrases], zh?: [..12 phrases], variants: { <variant name>: [3..8 phrases] }, by, at, src }
-//   learned: [phrases]   queries a benchmark grader said this effect fits although search missed it
+//   search: { en: {e, c, l}, zh?: {e, c, l}, variants: { <variant name>: {e, c, l} }, by, at, src }
+//   learned: [phrases]   queries a benchmark grader said this effect fits although search missed it (level e)
+//
+// Every phrase has a closeness level, and each level a match probability p (TAG_P until the benchmark measures it):
+//   e  exact: someone who types it wants exactly this effect;
+//   c  close: this effect is a good answer, but others could be too;
+//   l  loose: a related use, scene, genre or mood; this effect is one of many answers.
+// A plain list (an answer written before levels) counts as close.
 //
 // The `words` job type writes them (tools/work/types/words.mjs). The keyword index reads them (tools/lib/keywords.mjs):
-// `en` and `zh` join the effect's own find phrases, and each variant's phrases become one link that plays that
-// variant. They are data, never part of the effect file, so writing them leaves every judged link current.
+// each phrase becomes one link with its level's p, id `tag:<effect>[#<variant>]:<lang>:<level>:<n>`, and a variant's
+// phrases play that variant. Search ranks by p * q, so it picks the closest. They are data, never part of the effect
+// file, so writing them leaves every judged link current.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const LIMITS = { en: [20, 40], zh: [0, 12], variant: [3, 8], words: 5, chars: 48, zhChars: 16 };
+export const LIMITS = { en: [20, 40], exact: 5, zh: [0, 12], variant: [3, 8], words: 5, chars: 48, zhChars: 16 };
+export const LEVELS = ['e', 'c', 'l'];
+/** The match probability of a phrase of each level until calibration.json's `tag` measures it. */
+export const TAG_P = { e: 0.8, c: 0.5, l: 0.25 };
+
+/** Phrases by level from a stored or answered value: { e, c, l } lists; a plain list counts as close. */
+export function graded(value) {
+  const list = (x) => (Array.isArray(x) ? x : []);
+  if (Array.isArray(value)) return { e: [], c: value, l: [] };
+  const v = value && typeof value === 'object' ? value : {};
+  return { e: list(v.e), c: list(v.c), l: list(v.l) };
+}
+const isGraded = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).every((k) => LEVELS.includes(k)) && LEVELS.some((k) => Array.isArray(v[k]));
 const STOP = new Set(['a', 'an', 'the', 'and', 'of', 'for', 'with', 'on', 'in', 'to', 'vfx', 'effect', 'effects']);
 const CJK = /[㐀-鿿豈-﫿]/;
 
@@ -72,42 +91,59 @@ export function zhProblem(phrase, blocked) {
 export function wordsProblems(a, variantNames, blocked) {
   const out = [];
   const id = a?.id ?? '?';
-  const list = (name, value, [min, max], check) => {
-    if (!Array.isArray(value)) { out.push(`${id}: ${name} must be a list`); return; }
-    if (value.length < min || value.length > max) out.push(`${id}: ${name} has ${value.length} phrases, give ${min} to ${max}`);
+  const list = (name, value, [min, max], check, exact = 0) => {
+    if (!isGraded(value)) { out.push(`${id}: ${name} must be {"e": [...], "c": [...], "l": [...]}`); return; }
+    const g = graded(value);
+    const all = LEVELS.flatMap((k) => g[k]);
+    if (all.length < min || all.length > max) out.push(`${id}: ${name} has ${all.length} phrases, give ${min} to ${max}`);
+    if (g.e.length < exact) out.push(`${id}: ${name} has ${g.e.length} exact (e) phrases, give at least ${exact}`);
     const seen = new Set();
-    for (const p of value) {
+    for (const p of all) {
       const why = check(p, blocked);
       if (why) { out.push(`${id}: ${name} "${String(p).slice(0, 60)}" ${why}`); continue; }
       const key = phraseOf(p);
-      if (seen.has(key)) out.push(`${id}: ${name} repeats "${key}"`);
+      if (seen.has(key)) out.push(`${id}: ${name} repeats "${key}" (one level per phrase)`);
       seen.add(key);
     }
   };
-  list('en', a?.en, LIMITS.en, enProblem);
+  list('en', a?.en, LIMITS.en, enProblem, LIMITS.exact);
   if (a?.zh !== undefined) list('zh', a.zh, LIMITS.zh, zhProblem);
   const v = a?.variants ?? {};
-  if (v === null || typeof v !== 'object' || Array.isArray(v)) out.push(`${id}: variants must be an object { name: [phrases] }`);
+  if (v === null || typeof v !== 'object' || Array.isArray(v)) out.push(`${id}: variants must be an object { name: {e, c, l} }`);
   else {
     for (const name of Object.keys(v)) if (!variantNames.includes(name)) out.push(`${id}: ${name} is not one of its variants (${variantNames.join(', ') || 'none'})`);
     for (const name of variantNames) {
       if (!(name in v)) out.push(`${id}: variant ${name} has no phrases`);
-      else list(`variant ${name}`, v[name], LIMITS.variant, enProblem);
+      else list(`variant ${name}`, v[name], LIMITS.variant, enProblem, 1);
     }
   }
   return out;
 }
 
-/** The stored search words of a tags record, cleaned for indexing: { en, zh, variants } or null. */
+/**
+ * The stored search words of a tags record, cleaned for indexing: a list of { text, level, lang, variant } (variant
+ * null for the effect itself), each phrase once per effect or variant at its closest level; or null when it has none.
+ * Learned queries are exact.
+ */
 export function searchOf(tags, blocked) {
   const learned = Array.isArray(tags?.learned) ? tags.learned : [];
-  if ((!tags?.search || typeof tags.search !== 'object') && !learned.length) return null;
-  const s = { ...(tags.search ?? {}), en: [...(Array.isArray(tags.search?.en) ? tags.search.en : []), ...learned] };
-  const clean = (value, check) => [...new Set((Array.isArray(value) ? value : []).filter((p) => !check(p, blocked)).map(phraseOf))];
-  const variants = {};
-  for (const [name, phrases] of Object.entries(s.variants && typeof s.variants === 'object' ? s.variants : {})) {
-    const kept = clean(phrases, enProblem);
-    if (kept.length) variants[name] = kept;
-  }
-  return { en: clean(s.en, enProblem), zh: clean(s.zh, zhProblem), variants };
+  const s = tags?.search && typeof tags.search === 'object' ? tags.search : null;
+  if (!s && !learned.length) return null;
+  const out = [];
+  const add = (value, lang, variant, check) => {
+    const seen = new Set();
+    const g = graded(value);
+    for (const level of LEVELS) for (const p of g[level]) {
+      if (check(p, blocked)) continue;
+      const text = phraseOf(p);
+      if (seen.has(text)) continue;
+      seen.add(text);
+      out.push({ text, level, lang, variant });
+    }
+  };
+  const en = graded(s?.en);
+  add({ ...en, e: [...learned, ...en.e] }, 'en', null, enProblem);
+  add(s?.zh, 'zh', null, zhProblem);
+  for (const [name, phrases] of Object.entries(s?.variants && typeof s.variants === 'object' ? s.variants : {})) add(phrases, 'en', name, enProblem);
+  return out.length ? out : null;
 }

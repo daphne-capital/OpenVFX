@@ -30,7 +30,9 @@ The words the library answers come from five places:
 - **Effects' own words**: every effect's id, title, search phrases and events. An effect always answers its own name.
 - **Search words**: `registry/tags/<id>.json` keeps `search`, the phrases a tagger wrote after looking at the effect
   (20 to 40 for the effect, 3 to 8 for each variant, and optionally Chinese), and `learned`, requests that a
-  benchmark judge said the effect fits although search missed it.
+  benchmark judge said the effect fits although search missed it. Every phrase has a closeness level: `e` exact
+  (who types it wants exactly this effect), `c` close (a good answer, among others) or `l` loose (a related use,
+  scene or mood). Learned requests are exact.
 - **Keyword sets**: the closed lists every effect library is asked for: the categories, the three art styles, each
   category in each style, the kinds of effect (a burst, a ring, a beam, a cloud…), the elements, the game events and
   the game genres, and a few hundred **head keywords**, the terms asked most (`keywords/head.json`).
@@ -84,8 +86,11 @@ pass the gate is never served. Results are ranked by `p * q`, and both numbers a
 ## Open search and the benchmark
 
 There is no fixed list of keywords to cover. Any words can be sent, and the index returns the closest effects it has,
-best first. Search words make this work: an effect's `search` and `learned` phrases join its own find words, and
-each variant's phrases become a link that plays that variant.
+best first. Search words make this work: each phrase becomes a link with the match probability `p` of its level
+(0.8, 0.5 and 0.25 until measured), and a variant's phrases play that variant. Results rank by `p * q`, so when two
+effects share a phrase, the one it describes more exactly comes first. The benchmark measures each level: of the
+graded results found through it, the share judged `y`. `registry/calibration.json` `tag.<level>.p` replaces the
+starting value once measured.
 
 The open-query benchmark measures how well any words are answered:
 

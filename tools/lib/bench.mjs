@@ -135,8 +135,14 @@ export function report(runData, { grades, misses }) {
   let graded = 0, top1 = 0, top3 = 0, close1 = 0, close3 = 0, ungraded = 0;
   const tagMisses = [];
   const gaps = [];
+  // The measured p of each search-word level: of graded results found through a tag link of that level, the share y.
+  const levels = { e: { y: 0, c: 0, n: 0 }, c: { y: 0, c: 0, n: 0 }, l: { y: 0, c: 0, n: 0 } };
   for (const r of runData?.results ?? []) {
     const g = r.top.map((t) => grades.get(resultKey(r.q, t.e, t.o))?.g);
+    r.top.forEach((t, i) => {
+      const level = /\btag:[^ ]*:[a-z]{2}:([ecl]):\d+/.exec(t.why ?? '')?.[1];
+      if (level && g[i]) levels[level][g[i]]++;
+    });
     ungraded += g.filter((x) => !x).length;
     if (!r.top.length || g.some((x) => !x)) continue;
     graded++;
@@ -154,6 +160,10 @@ export function report(runData, { grades, misses }) {
   return {
     revision: runData?.revision ?? null, queries: runData?.results?.length ?? 0, graded, ungraded,
     top1: pc(top1), top3: pc(top3), close1: pc(close1), close3: pc(close3), tagMisses, gaps,
+    levels: Object.fromEntries(Object.entries(levels).map(([k, v]) => {
+      const n = v.y + v.c + v.n;
+      return [k, { ...v, graded: n, p: n ? Math.round((v.y / n) * 1000) / 1000 : null }];
+    })),
   };
 }
 

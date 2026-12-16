@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import * as find from '../../core/find.ts';
 import { readInputs } from './keywords.mjs';
-import { blockedIn, enProblem, searchOf, wordsProblems, zhProblem } from './searchwords.mjs';
+import { TAG_P, blockedIn, enProblem, searchOf, wordsProblems, zhProblem } from './searchwords.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'openvfx-searchwords-'));
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -27,12 +27,16 @@ test('phrase checks: plain short words, no blocked names, Chinese only in zh', (
   assert.equal(zhProblem('泡泡', blocked), null);
   assert.match(zhProblem('bubbles', blocked), /Chinese/);
 
-  const ok = { id: 'water.bubbles', en: phrases(20, 'bubble'), variants: { toxic: ['poison bubbles', 'acid fizz', 'green foam'] } };
+  const all = phrases(20, 'bubble');
+  const ok = { id: 'water.bubbles', en: { e: all.slice(0, 5), c: all.slice(5, 15), l: all.slice(15) }, variants: { toxic: { e: ['poison bubbles'], c: ['acid fizz', 'green foam'] } } };
   assert.deepEqual(wordsProblems(ok, ['toxic'], blocked), []);
-  const bad = { id: 'water.bubbles', en: [...phrases(19, 'bubble'), 'bubble a0'], variants: { toxic: ['poison'], soapy: ['x y', 'y z', 'z w'] } };
+  const bad = { id: 'water.bubbles', en: { e: ['bubble a0'], c: phrases(19, 'bubble') }, variants: { toxic: { c: ['poison'] }, soapy: { e: ['x y', 'y z', 'z w'] } } };
   const errors = wordsProblems(bad, ['toxic', 'calm'], blocked).join('\n');
-  assert.match(errors, /repeats "bubble a0"/);
+  assert.match(errors, /repeats "bubble a0" \(one level per phrase\)/);
+  assert.match(errors, /en has 1 exact \(e\) phrases, give at least 5/);
   assert.match(errors, /variant toxic has 1 phrases/);
+  assert.match(errors, /variant toxic has 0 exact/);
+  assert.match(wordsProblems({ ...ok, en: all }, ['toxic'], blocked).join('\n'), /en must be \{"e"/, 'a plain list has no levels');
   assert.match(errors, /soapy is not one of its variants/);
   assert.match(errors, /variant calm has no phrases/);
 });
@@ -41,24 +45,28 @@ test('the index finds an effect by its search words and plays the variant its wo
   const effects = [
     { id: 'water.bubbles', title: 'Bubbles', category: 'water', use: 'Bubbles rise.', find: { en: ['bubbles'] }, events: [], parts: ['bubble'], params: {}, variants: [{ name: 'toxic', about: 'Green.' }, { name: 'calm', about: 'Slow.' }], timing: 'loop', duration: 2, needs: [], elemental: false, target: false },
     { id: 'fire.burst', title: 'Fire burst', category: 'fire', use: 'Flames burst.', find: { en: ['fire burst'] }, events: [], parts: [], params: {}, variants: [], timing: 'once', duration: 1, needs: [], elemental: true, target: false },
+    { id: 'water.geyser', title: 'Geyser', category: 'water', use: 'Water shoots up.', find: { en: ['geyser'] }, events: [], parts: [], params: {}, variants: [], timing: 'once', duration: 1, needs: [], elemental: false, target: false },
   ];
   for (const e of effects) write(`effects/${e.id.replace('.', '/')}.ts`, `// ${e.id}\n`);
   write('registry/index.json', { name: 'openvfx', revision: 'r1', themes: ['neon'], aliases: {}, effects });
   write('keywords/block.json', { v: 1, names: ['megacorp'] });
   write('registry/tags/water.bubbles.json', { v: 1, id: 'water.bubbles', kind: 'bubbles', search: {
-    en: ['soda fizz', 'underwater air', 'aquarium', 'megacorp bubbles', 'bubbles'],
-    zh: ['气泡'],
-    variants: { toxic: ['poison bubbles', 'acid swamp gas'], calm: ['lazy rising air'], gone: ['nothing here'] },
-  } });
+    en: { e: ['soda fizz', 'aquarium'], c: ['underwater air', 'megacorp bubbles', 'soda fizz'], l: ['hot spring'] },
+    zh: { e: ['气泡'] },
+    variants: { toxic: { e: ['poison bubbles'], c: ['acid swamp gas'] }, calm: ['lazy rising air'], gone: { e: ['nothing here'] } },
+  }, learned: ['fizzy bath'] });
+  write('registry/tags/water.geyser.json', { v: 1, id: 'water.geyser', search: { en: { e: ['hot spring'] } } });
   const r = await readInputs(root);
-  assert.equal(r.counts.tagged, 1);
-  assert.equal(r.counts.variantLinks, 2, 'one link per declared variant; an unknown variant name is ignored');
-  const row = r.rows.find((x) => x.id === 'water.bubbles');
-  assert.deepEqual(row.find.en, ['bubbles', 'soda fizz', 'underwater air', 'aquarium'], 'own phrases first, blocked and repeated words dropped');
-  assert.deepEqual(row.find.zh, ['气泡']);
-  const toxic = r.input.links.find((l) => l.id === 'tag:water.bubbles#toxic');
-  assert.deepEqual(toxic.o, { variant: 'toxic' });
-  assert.equal(toxic.p, 0.8);
+  assert.equal(r.counts.tagged, 2);
+  const tag = (id) => r.input.links.find((l) => l.id === id);
+  assert.deepEqual(tag('tag:water.bubbles:en:e:1'), { id: 'tag:water.bubbles:en:e:1', k: ['fizzy bath'], more: ['Bubbles'], e: 'water.bubbles', o: {}, p: TAG_P.e, level: 'compiled' }, 'a learned query is exact');
+  assert.equal(r.input.links.filter((l) => l.e === 'water.bubbles' && l.k[0] === 'soda fizz').length, 1, 'a phrase once, at its closest level');
+  assert.equal(tag('tag:water.bubbles:en:l:1').p, TAG_P.l);
+  assert.equal(tag('tag:water.bubbles:zh:e:1').k[0], '气泡');
+  assert.equal(tag('tag:water.bubbles#toxic:en:e:1').o.variant, 'toxic');
+  assert.equal(tag('tag:water.bubbles#calm:en:c:1').p, TAG_P.c, 'a plain list (written before levels) counts as close');
+  assert.equal(r.input.links.some((l) => l.id.includes('#gone')), false, 'an unknown variant name is ignored');
+  assert.equal(r.input.links.some((l) => l.k[0].includes('megacorp')), false, 'a blocked word is never indexed');
 
   const top = (q) => find.rank(r.rows, q, { input: r.input, themes: r.themes })[0];
   assert.equal(top('soda fizz').effect, 'water.bubbles', 'a tagger phrase finds the effect');
@@ -67,5 +75,9 @@ test('the index finds an effect by its search words and plays the variant its wo
   const poison = top('poison bubbles');
   assert.equal(poison.effect, 'water.bubbles');
   assert.equal(poison.options.variant, 'toxic', 'a variant phrase plays that variant');
+  const spring = top('hot spring');
+  assert.equal(spring.effect, 'water.geyser', 'the effect tagged exact beats the one tagged loose');
+  assert.equal(spring.p, TAG_P.e);
+  assert.match(spring.why, /tag:water\.geyser:en:e:1/, 'the level is in the link id, so the benchmark can measure it');
   assert.equal(searchOf({}, new Set()), null);
 });

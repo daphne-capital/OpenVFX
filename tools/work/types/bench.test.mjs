@@ -77,12 +77,14 @@ test('seed, run through the keyword index, grade and report', async () => {
   assert.equal(graded.graded, 3);
   assert.equal(graded.top1, Math.round((2 / 3) * 1000) / 10);
   assert.deepEqual(graded.tagMisses.map((m) => m.q), ['blast']);
+  assert.ok(graded.levels.c.y >= 1 && graded.levels.c.p > 0, 'a result found through a close search word measures that level');
+  assert.equal(graded.levels.e.graded, 0);
   assert.equal(loadGrades(root).grades.get(resultKey('explosion', 'fire.burst', explosion.top[0].o)).g, 'y');
   assert.equal(bench.plan(ctx).filter((j) => j.in.mode === 'grade').length, 0, 'graded results are not planned again');
 
   // The learned words now reach the index too.
   const inputs = await readInputs(root);
-  assert.ok(inputs.rows.find((x) => x.id === 'fire.burst').find.en.includes('blast'));
+  assert.ok(inputs.input.links.some((l) => l.e === 'fire.burst' && l.k[0] === 'blast' && l.id.includes(':en:e:')), 'a learned query is an exact search word');
 });
 
 test('write jobs: one idea per domain; never the title, at most half of its words', () => {
