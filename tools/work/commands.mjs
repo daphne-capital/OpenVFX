@@ -96,13 +96,18 @@ export async function plan(ctx, { types: only, limit } = {}) {
 function writeIndex(S, type, mod) {
   const closed = new Set([...idsIn(S.dir('done', type)), ...idsIn(S.dir('failed', type))]);
   const old = readJson(S.index(type));
-  const priorities = new Map(old?.jobs ?? []);
+  const before = new Map((old?.jobs ?? []).map((e) => [e[0], e]));
   const jobs = [];
   for (const id of idsIn(S.dir('jobs', type))) {
     if (closed.has(id)) continue;
-    let p = priorities.get(id);
-    if (p === undefined) p = Number(readJson(S.job(type, id))?.priority) || 0;
-    jobs.push([id, p]);
+    // [id, priority, avoid?]: avoid lists agents next never hands the job to (a review's author and fixers).
+    let entry = before.get(id);
+    if (!entry) {
+      const job = readJson(S.job(type, id));
+      const avoid = Array.isArray(job?.avoid) ? job.avoid.filter((a) => typeof a === 'string') : [];
+      entry = [id, Number(job?.priority) || 0, ...(avoid.length ? [avoid] : [])];
+    }
+    jobs.push(entry);
   }
   jobs.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   writeJsonAtomic(S.index(type), { v: 1, type, tier: mod.tier, slot: !!mod.slot, example: !!mod.example, at: now(), jobs });
@@ -156,8 +161,9 @@ export async function next(ctx, { agent, slot, tier, types: only, noRegistry } =
     if (names && !names.includes(index.type)) continue;
     const taken = new Set([...idsIn(S.dir('claims', index.type)), ...idsIn(S.dir('done', index.type)), ...idsIn(S.dir('failed', index.type))]);
     let n = 0;
-    for (const [id, priority] of index.jobs) {
+    for (const [id, priority, avoid] of index.jobs) {
       if (taken.has(id)) continue;
+      if (Array.isArray(avoid) && avoid.some((a) => String(a).trim().toLowerCase() === agent.toLowerCase())) continue;
       candidates.push({ type: index.type, id, priority, slot: index.slot });
       if (++n >= 64) break;
     }

@@ -88,6 +88,17 @@ describe('data jobs', () => {
     assert.equal(s.run('next', '--agent', 'a2', '--tier', 'cheap').code, 3);
   });
 
+  test('next never hands a job to an agent its index entry lists to avoid', () => {
+    const s = sandbox({ items: ['alpha'] });
+    s.run('plan', '--types', 'demo');
+    const at = join(s.state, 'jobs', 'demo.index.json');
+    const index = JSON.parse(readFileSync(at, 'utf8'));
+    index.jobs = index.jobs.map(([id, p]) => [id, p, ['A1']]);
+    writeFileSync(at, JSON.stringify(index));
+    assert.equal(s.run('next', '--agent', 'a1').code, 3);
+    assert.equal(jobOf(s.run('next', '--agent', 'a2').out), 'demo/d-alpha');
+  });
+
   test('a rejected done keeps the claim; a good output is accepted', () => {
     const s = sandbox({ items: ['=beta'] });
     s.run('plan', '--types', 'demo');

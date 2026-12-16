@@ -48,7 +48,9 @@ export default {
     const busy = new Set(existingJobs(ctx, 'tag').flatMap((j) => j.in?.ids ?? []));
     const need = [];
     // Effects a picture judge reported with a wrong object list (<work>/swarm/retag.json), not re-tagged since.
-    const retag = new Map((ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'retag.json')) ?? [] : []).map((x) => [x.e, x.at ?? '']));
+    const reports = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'retag.json')) ?? [] : [];
+    const retag = new Map(reports.map((x) => [x.e, x.at ?? '']));
+    const why = new Map(reports.filter((x) => x?.r).map((x) => [x.e, String(x.r)]));
     for (const id of effectIds(root)) {
       if (busy.has(id)) continue;
       const state = recordState(id, root);
@@ -64,7 +66,8 @@ export default {
       const planted = [...ctl].filter((c) => !ids.includes(c)).sort((a, b) => seeded(a, key).localeCompare(seeded(b, key))).slice(0, CONTROLS_PER_JOB);
       const all = [...ids, ...planted].sort((a, b) => seeded(a, key).localeCompare(seeded(b, key)));
       const effects = [];
-      for (const id of all) effects.push(await card(id, root));
+      // A judge's report on the object list goes on that effect's card, so the tagger reads why it is back.
+      for (const id of all) effects.push({ ...(need.includes(id) && why.has(id) ? { REPORT: why.get(id) } : {}), ...(await card(id, root)) });
       jobs.push({ id: `tag-${key}`, in: { ids: all, kinds: kindLines(root), categories: categories(root), effects } });
     }
     return jobs;
@@ -82,7 +85,8 @@ plays effects without their objects, so it needs to know which parts are objects
 Input: the file given below. \`kinds\` (id: what it draws), \`categories\`,
 and \`effects\`: per effect its card (title, use, timing, params, variants, find) and \`parts\`: one evidence line per
 part: layer kind and drawer | motion | roles | selector | "the author's comment". \`sameShape\` lists parts drawn by
-one effect-specific shape.
+one effect-specific shape. \`REPORT\`, when a card has one, is a picture judge's reason why that effect's object
+list was wrong: read it, check it against the parts, and decide again.
 
 Per effect decide:
 1. kind: what is drawn and how it moves, ignoring the subject; one id from \`kinds\`, or \`other:<2-4 words>\`.

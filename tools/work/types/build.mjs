@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, existingJobs, isEffectId, isKind, kindIds, readJsonOr, sha256 } from '../../lib/evidence.mjs';
 import { readFields } from '../../migrate.mjs';
-import { blobAt, recordsProblems } from './migrate.mjs';
+import { LF_LINE, blobAt, recordsProblems } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'x';
@@ -81,6 +81,7 @@ export default {
       ]),
       '',
       'Follow .agents/skills/openvfx-author/SKILL.md and docs/AUTHORING.md exactly; they are the rules. In short:',
+      LF_LINE,
       '1. node tools/new.mjs <id>, then write the effect: one file, its own shape file if it needs one.',
       '   Declare kind (one of kinds/*.json) and objects (parts that draw a prop, figure or scenery; [] if none).',
       '2. Render, look, fix: at least three rounds, at most 8 pictures, only the .look.jpg copies.',

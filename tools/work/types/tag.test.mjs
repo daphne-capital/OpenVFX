@@ -1,6 +1,6 @@
 // The `tag` job type: plan, accept (with a planted control), collect, on a throwaway library root.
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { ROOT } from '../../lib/evidence.mjs';
@@ -17,8 +17,13 @@ const answer = (o = {}) => ({ id: ID, kind: 'glow', kind2: null, objects: ['lamp
 const control = (o = {}) => ({ id: 'ambient.chores', kind: 'sweep', kind2: 'creep', objects: ['kettle', 'cloth'], bare: 'y', cats: { y: ['light'], c: [] }, ...o });
 
 test('plan: an effect with no record gets a job, with a control planted; a planned effect is not planned again', async () => {
+  // A picture judge's report on the object list reaches that effect's card.
+  writeFileSync(join(r.work, 'swarm', 'retag.json'), JSON.stringify([{ e: ID, r: 'the glass is a prop', job: 'j', at: '9' }]));
   const jobs = await tag.plan(r.ctx);
+  rmSync(join(r.work, 'swarm', 'retag.json'));
   assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].in.effects.find((e) => e.id === ID).REPORT, 'the glass is a prop');
+  assert.equal(jobs[0].in.effects.find((e) => e.id !== ID).REPORT, undefined);
   const j = jobs[0];
   assert.deepEqual([...j.in.ids].sort(), ['ambient.chores', ID]);
   const card = j.in.effects.find((e) => e.id === ID);

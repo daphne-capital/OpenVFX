@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, loadDefFromSource, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { readFields } from '../../migrate.mjs';
-import { blobAt, ownShapes, recordsProblems } from './migrate.mjs';
+import { GATE_VERSION } from '../../lib/records.mjs';
+import { LF_LINE, OLD_GATE_LINES, blobAt, ownShapes, recordsProblems } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 
@@ -36,7 +37,7 @@ export default {
       const have = new Set(await declaredParams(src, join(root, file), root));
       const missing = shared.filter((p) => !have.has(p));
       if (!missing.length) continue;
-      jobs.push({ id: `lead-${k.id}`, effect: k.lead, in: { kind: k.id, id: k.lead, about: k.about ?? '', params: k.params, modes: k.modes ?? [], missing, shapes: ownShapes(src) } });
+      jobs.push({ id: `lead-${k.id}`, effect: k.lead, in: { kind: k.id, id: k.lead, about: k.about ?? '', params: k.params, modes: k.modes ?? [], missing, shapes: ownShapes(src), oldGate: (readJsonOr(join(root, 'registry', 'gate', `${k.lead}.json`))?.gate ?? 0) !== GATE_VERSION } });
     }
     return jobs;
   },
@@ -56,6 +57,8 @@ export default {
       'look at default values, its parts, variants and every option working (colours by role, gravity, wind).',
       'Keep 6 to 24 parameters: merge an existing parameter into a shared one rather than adding a near-twin.',
       'Change only the paths under MAY CHANGE (the effect file, its own shape file, its records).',
+      LF_LINE,
+      ...(j.oldGate ? OLD_GATE_LINES : []),
       '',
       `1. Edit effects/${j.id.replace('.', '/')}.ts (and its own shape file if a parameter needs the shader).`,
       `2. Render and look, at least three rounds, at most 8 pictures: node tools/render.mjs ${j.id} --matrix`,
