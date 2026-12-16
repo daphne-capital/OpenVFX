@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/effects.mjs';
 import { calibrate, bestJudged, pOfLink, pOfRule } from './lib/calibrate.mjs';
-import { isCurrent, linkKey, parseRef, readLinkFile, SETS, writeIfChanged } from './lib/links.mjs';
+import { compiledDir, isCurrent, linkKey, parseRef, readLinkFile, SETS, writeIfChanged } from './lib/links.mjs';
 import { loadKinds, loadTags, readRegistry } from './lib/links-bridge.mjs';
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
@@ -29,7 +29,7 @@ export function judgedLinks(root) {
 
 /** Compiled candidates, one file at a time: calls fn(links, file). Returns the number of files. */
 export function eachCompiled(root, fn) {
-  const files = [...listJson(join(root, 'registry', 'compiled')).filter((f) => !f.endsWith('gaps.json')), ...listJson(join(root, 'registry', 'compiled', 'sets'))];
+  const files = [...listJson(compiledDir(root)).filter((f) => !f.endsWith('gaps.json')), ...listJson(join(compiledDir(root), 'sets'))];
   for (const f of files) fn(readLinkFile(f), f);
   return files.length;
 }
@@ -119,7 +119,7 @@ export async function measure(root = ROOT, { inputs, ideas = true } = {}) {
     for (const [k, b] of best) if (k.startsWith('idea:')) { sum += b.p; if (b.p >= threshold) above += 1; }
     idea = { keywords: cat.n, above, share: cat.n ? above / cat.n : 0, expected: cat.n ? sum / cat.n : 0, withCandidates: [...best.keys()].filter((k) => k.startsWith('idea:')).length };
   }
-  const compiledAt = (() => { try { return statSync(join(root, 'registry', 'compiled')).mtime.toISOString(); } catch { return null; } })();
+  const compiledAt = (() => { try { return statSync(compiledDir(root)).mtime.toISOString(); } catch { return null; } })();
   return { threshold, idea, sets, tagged, judged: { links: judged.length, stale: judged.filter((l) => l.stale).length }, compiled: { files: compiledFiles, at: compiledAt }, calibration: { at: table.at ?? null, judges: table.judges ?? {}, compiled: table.compiled ?? {} }, best, tagOf, reg };
 }
 
@@ -140,6 +140,14 @@ export function numbersText(m) {
   const rules = Object.entries(m.calibration.compiled).map(([r, v]) => `${r} ${v.p} (n ${v.n})`);
   if (rules.length) lines.push(`Compiled rules: ${rules.join(', ')}`);
   return lines.slice(0, 25).join('\n');
+}
+
+/** What check prints: one line per required set that is not fully tagged or covered. Empty when all is well. */
+export function checkLines(m) {
+  const lines = [];
+  for (const [s, t] of Object.entries(m.tagged)) if (m.sets[s]?.required && t.missing.length) lines.push(`untagged ${s}: ${t.missing.length} effect(s) without grades, e.g. ${t.missing.slice(0, 3).join(', ')}`);
+  for (const [s, v] of Object.entries(m.sets)) if (v.required && v.gaps.length) lines.push(`uncovered ${s}: ${v.gaps.length} of ${v.members} below ${v.min} link(s) at p >= ${m.threshold}, e.g. ${v.gaps.slice(0, 4).map((g) => g.k).join(', ')}`);
+  return lines;
 }
 
 /** The ranked gaps: required sets first, then head terms, then kinds by catalogue ideas they would unlock. */
@@ -202,15 +210,13 @@ if (import.meta.filename === process.argv[1]) {
     } else console.log(numbersText(m));
   } else if (cmd === 'check') {
     const m = await measure(root, { inputs, ideas: false });
-    const lines = [];
-    for (const [s, t] of Object.entries(m.tagged)) if (m.sets[s]?.required && t.missing.length) lines.push(`untagged ${s}: ${t.missing.length} effect(s) without grades, e.g. ${t.missing.slice(0, 3).join(', ')}`);
-    for (const [s, v] of Object.entries(m.sets)) if (v.required && v.gaps.length) lines.push(`uncovered ${s}: ${v.gaps.length} of ${v.members} below ${v.min} link(s) at p >= ${m.threshold}, e.g. ${v.gaps.slice(0, 4).map((g) => g.k).join(', ')}`);
+    const lines = checkLines(m);
     console.log(lines.length ? lines.join('\n') : 'every required set is tagged and covered');
     process.exit(lines.length ? 1 : 0);
   } else if (cmd === 'gaps') {
     const m = await measure(root, { inputs });
     const g = gapsOf(m);
-    writeIfChanged(join(root, 'registry', 'compiled', 'gaps.json'), `${JSON.stringify(g)}\n`);
+    writeIfChanged(join(compiledDir(root), 'gaps.json'), `${JSON.stringify(g)}\n`);
     console.log(`registry/compiled/gaps.json: ${g.gaps.length} closed-set gap(s) (${g.gaps.filter((x) => x.required).length} required), ${g.kinds.length} kind(s) with ideas below the threshold`);
   } else {
     console.error('usage: node tools/coverage.mjs calibrate | numbers [--json] | check | gaps   [--inputs dir]');

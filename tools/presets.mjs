@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { ROOT } from './lib/effects.mjs';
-import { canon, coloursIn, effectHash, hashOf, linkFileText, linkProblems, listsOf, readLinkFile, sortLinks, words, writeIfChanged } from './lib/links.mjs';
+import { canon, coloursIn, compiledDir, effectHash, hashOf, linkFileText, linkProblems, listsOf, readLinkFile, sortLinks, words, writeIfChanged } from './lib/links.mjs';
 import { loadKinds, loadTags, qOf, readRegistry } from './lib/links-bridge.mjs';
 
 /** How a compiled candidate was made. Calibration measures each rule, so there are few. */
@@ -300,7 +300,7 @@ function compileFiles(m, names) {
     res.links += links.length;
     for (const f of d.families ?? []) res.ideas += (f.ideas ?? []).length;
     for (const l of links) res.rules[l.rule] = (res.rules[l.rule] ?? 0) + 1;
-    if (writeIfChanged(join(m.root, 'registry', 'compiled', name), linkFileText(links))) res.written += 1;
+    if (writeIfChanged(join(compiledDir(m.root), name), linkFileText(links))) res.written += 1;
   }
   return res;
 }
@@ -336,7 +336,7 @@ export async function compile({ root = ROOT, inputs, domain, set, workers } = {}
       total.links += links.length;
       for (const l of links) total.rules[l.rule] = (total.rules[l.rule] ?? 0) + 1;
       total.sets = { ...(total.sets ?? {}), [name]: links.length };
-      if (writeIfChanged(join(root, 'registry', 'compiled', 'sets', `${name}.json`), linkFileText(links))) total.written += 1;
+      if (writeIfChanged(join(compiledDir(root), 'sets', `${name}.json`), linkFileText(links))) total.written += 1;
     }
   }
   total.ms = Math.round(performance.now() - t0);

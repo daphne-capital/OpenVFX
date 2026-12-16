@@ -10,7 +10,7 @@
 // grades a mismatched control "y" is rejected; control results go into the job's stats for calibration.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { GRADES, compiledFileOf, fileOfRef, judgeKind, linkFileText, linkKey, linkHash, listsOf, mergeLinks, readLinkFile, settingsProblems, sha256 } from './links.mjs';
+import { GRADES, compiledDir, compiledPathOf, fileOfRef, judgeKind, linkFileText, linkKey, linkHash, listsOf, mergeLinks, readLinkFile, settingsProblems, sha256 } from './links.mjs';
 import { loadTags, readRegistry } from './links-bridge.mjs';
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
@@ -48,7 +48,7 @@ export const readControls = (ctx, type, id) => { const p = controlsPath(ctx, typ
  * of the kinds that unlock most. 'judged': every judged link, required-set keywords first.
  */
 function pool(root, source) {
-  const gaps = readJson(join(root, 'registry', 'compiled', 'gaps.json'));
+  const gaps = readJson(join(compiledDir(root), 'gaps.json'));
   const judged = currentJudged(root);
   const byKey = new Map();
   for (const l of judged) (byKey.get(linkKey(l)) ?? byKey.set(linkKey(l), []).get(linkKey(l))).push(l);
@@ -56,7 +56,7 @@ function pool(root, source) {
   if (source === 'compiled') {
     const cache = new Map();
     const compiledFor = (k) => {
-      const f = join(root, compiledFileOf(k));
+      const f = compiledPathOf(root, k);
       if (!cache.has(f)) {
         const m = new Map();
         for (const c of readLinkFile(f)) (m.get(c.k) ?? m.set(c.k, []).get(c.k)).push(c);

@@ -9,7 +9,7 @@
 // under registry/compiled/ and never committed.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 export const GRADES = ['y', 'c', 'n'];
 /** Keyword reference types. The closed sets are every type after `fam`. */
@@ -81,7 +81,9 @@ export function fileOfRef(k) {
   if (!r) throw new Error(`not a keyword ref: ${k}`);
   return r.domain ? `catalog/presets/${r.domain}.json` : `keywords/links/${r.set}.json`;
 }
-export const compiledFileOf = (k) => { const r = parseRef(k); return r.domain ? `registry/compiled/${r.domain}.json` : `registry/compiled/sets/${r.set}.json`; };
+/** Where compiled candidates live: registry/compiled/, or OPENVFX_COMPILED (tests, or a machine whose checkout disk is slow). */
+export const compiledDir = (root) => (process.env.OPENVFX_COMPILED ? resolve(process.env.OPENVFX_COMPILED) : join(root, 'registry', 'compiled'));
+export const compiledPathOf = (root, k) => { const r = parseRef(k); return r.domain ? join(compiledDir(root), `${r.domain}.json`) : join(compiledDir(root), 'sets', `${r.set}.json`); };
 
 export const judgeKind = (j) => String(j ?? '').split(':')[0];
 export const linkKey = (l) => `${l.k}|${[l.e].flat().join('+')}|${l.h}`;
