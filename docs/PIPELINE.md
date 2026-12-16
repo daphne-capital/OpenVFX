@@ -1,37 +1,43 @@
 # Running many agents on the library
 
-The library is built and maintained by many agents working at once: command-line agents of different models,
-on one machine or several. They share one work queue, `tools/work.mjs`. The queue hands each agent one job at a
-time, checks what the agent returns by code, and brings accepted work into the target branch in batches. No agent
-ever edits a shared file, and two agents never hold the same job.
+Agents working in one Git checkout share a queue through `tools/work.mjs`. It gives each agent one job at a
+time, checks the result and brings accepted work into the target branch in batches. Use one coordinator
+per checkout. The locks track local processes, so run the coordinator and workers on the same machine.
 
 ## Set up once
 
 ```
-git config openvfx.work <dir>        # the work folder, outside the repository (or OPENVFX_WORK, or --work <dir>)
+git config openvfx.work <absolute-path-outside-repo>
 git config openvfx.target <branch>   # where finished work lands (default: main)
-git worktree add <dir> <branch>      # the target branch checked out somewhere, for collect and land
+git worktree list
 ```
 
-Both settings live in the repository's shared config, so every worktree sees them.
+Both settings live in the repository's shared config. Use an absolute path so every slot finds the same queue.
+`--work <dir>` or `OPENVFX_WORK` overrides the work folder. If no worktree has the target branch checked out,
+use `git worktree add <dir> <branch>` once. In the clean target checkout, run `npm install`, then
+`npm run test:foundation`. For browser acceptance jobs, also run `node tools/prebuilt.mjs`.
 
 ## The round
 
-A coordinator (a person or a script) runs rounds; agents loop on `next` and `done`.
+Run queue commands in the target checkout. Each worker gets a unique name and keeps it for the whole job.
+Assign a separate slot number to each worker that edits repository files.
 
-1. `node tools/work.mjs plan` derives the jobs still needed from the repository. It is idempotent: a job that
-   exists in any state is never made twice.
-2. Agents work. Each one runs, in its own loop:
+1. Run `node tools/work.mjs round` before the first assignments. This prepares the registry, compiled
+   candidates, keyword index, coverage reports and jobs. To prepare pictures for theme grading, run
+   `node tools/work/types/screen.mjs prepare --limit 50`, then `node tools/work.mjs plan --types screen --strict`.
+2. Each agent repeats the following commands.
    ```
    node tools/work.mjs next --agent <name> [--slot <n>] [--tier cheap|standard|strong] [--types a,b]
    ... does what the printed brief says ...
    node tools/work.mjs done <type>/<id> --agent <name>      # exit 1: fix what it printed and run done again
    ```
-   An agent that cannot finish gives the job back with `fail <job> --agent <name> --why "…"`; the next taker sees
-   the note. A job given back three times is set aside as failed.
+   For a slot job, edit and commit in the printed slot on its assigned branch, then return to the target
+   checkout for `done`. If blocked, use `fail <job> --agent <name> --why "…"`. The next worker sees the note.
+   After three give-backs the queue sets the job aside.
 3. `node tools/work.mjs round` collects accepted data outputs (one commit per type), lands accepted slot branches
-   (one commit per batch of up to 50), regenerates the registry, runs the coverage check, plans again and prints the
-   numbers.
+   (one commit per batch of up to 50) and refreshes the inputs before planning again. Missing coverage is
+   reported and feeds new jobs. Generation or planning errors fail the round. The separate release check
+   requires full coverage.
 
 `node tools/work.mjs status` shows a stuck run at a glance: jobs per type and state, jobs done in the last hour,
 claims older than the lease (with agent and slot), and agents whose work is rejected more than one time in five.
@@ -41,23 +47,25 @@ claims older than the lease (with agent and slot), and agents whose work is reje
 
 | Command | Does |
 | --- | --- |
-| `plan [--types a,b] [--limit n]` | make the jobs still needed (at most n new per type) |
+| `plan [--types a,b] [--limit n] [--strict]` | plan from existing inputs, with at most n new jobs per type. Strict mode returns a failure if a type fails to plan |
 | `next --agent a [--slot n] [--tier t] [--types a,b]` | print one job: id, brief, input path, output path, the `done` command. `NO WORK` and exit 3 when there is none |
+| `next --agent a [--slot n] --job <type>/<id>` | hand out exactly that job, when it is open: for a coordinator who has to send one job out first |
 | `done <job> --agent a` | check the output by code; accept it, or print what is wrong and exit 1 (the job stays yours) |
 | `fail <job> --agent a --why "…"` | give the job back with a note |
-| `beat <job>` | keep a long job's claim alive (claims expire after 90 minutes without one) |
+| `beat <job> --agent a` | renew a long job's 90-minute lease every 45 minutes |
 | `status [--json] [--minutes 90]` | counts, rate, stale claims, reject rates |
 | `reap [--minutes 90]` | free stale claims of data jobs; stale slot jobs are only reported |
 | `collect [--types a,b]` | write accepted outputs into the target worktree, one commit per type |
-| `land [--limit n]` | apply accepted slot branches to the target worktree, then delete them |
-| `round` | collect, land, registry, coverage, plan, status |
+| `land [--limit n]` | apply accepted slot branches to the target worktree, then delete them; work that cannot land reopens its job |
+| `round` | collect, land, registry, preset compilation, keyword index, coverage gaps, strict planning, status |
 | `browser -- <command…>` | run a command holding one of the machine's browsers |
 
 Exit codes: 0 done, 1 refused or rejected (the reason is printed), 2 usage, 3 no work.
 
-`next` prefers, in order: a job the agent already holds; a slot job left open in the agent's slot (by an agent
-that stopped); then the highest-priority open job of the tiers and types asked for. An agent that gives no
-`--slot` never gets a slot job.
+`next` resumes a job the agent already holds. Another worker can take over that slot only after the lease
+expires and only if eligible for the unfinished job. Otherwise the queue offers the highest-priority eligible
+job matching the requested tiers and types. A new slot job requires `--slot`. Naming a job with `--job`
+preserves these filters and the exclusion of authors and fixers from their own reviews.
 
 ## Job types
 
@@ -80,10 +88,22 @@ that stopped); then the highest-priority open job of the tiers and types asked f
 repository files. **Slot jobs** edit the repository: each gets a branch `work/<type>/<id>`, cut from the target
 branch when it is claimed and opened in the agent's slot (below). `done` checks the branch by git: it has commits
 beyond its base, the slot has nothing uncommitted, only the paths the type allows changed; then the type's own
-check runs. `land` skips a branch whose paths changed on the target since it was cut, and reports it.
+check runs.
 
-Bulk judging jobs carry planted items with known answers; a batch that misses them is rejected, and `status` shows
-each agent's reject rate.
+`land` never leaves accepted work stuck, and never lets one job overwrite another:
+
+- A record file (`.json`) that the target changed too since the branch was cut is merged key by key: a change made
+  on one side is kept, and so is the other side's. This is the common case: a data job's output is collected into
+  `registry/tags/<id>.json` while a slot job on the same effect renews another field of it.
+- Two different changes to one value, or any other file changed on both sides, cannot land. The job goes back to
+  open with the reason as a note. Its branch moves to `stale/<type>/<id>` with a numeric suffix if needed.
+  Cleanup removes only a branch the queue set aside, at the recorded commit, after its slot has released it.
+  The next taker starts from the current target. This note does not count as a give-back.
+- Two accepted jobs that change the same path never land in one commit: the second waits for the next `land`,
+  which then merges it or reopens it by the rules above.
+
+Bulk judging jobs carry planted items with known answers. A batch that misses the required controls is rejected.
+`status` shows each agent's reject rate. Once a data job is accepted, leave its output unchanged until collection.
 
 ## Slots
 
@@ -113,8 +133,9 @@ Everything the queue knows is in `<work>/swarm/work/`, outside the repository; n
 | `out/<type>/<id>.json` | a data job's output, written by the agent |
 | `done/<type>/<id>.json` | the accepted job; when it was collected or landed, and in which commit |
 | `failed/<type>/<id>.json` | a job set aside after three give-backs |
+| `stale/<type>/<name>.json` | the branch and exact commit the queue set aside on a conflict |
 | `log.jsonl` | one line per claim, accept, reject, fail, reap, collect and land |
-| `locks/` | `plan.lock`, `repo.lock`, and `browser/<n>.lock` |
+| `locks/` | locks for the coordinator, workers, jobs, effects, slots and browsers |
 
 A claim is made by creating its file with the exclusive flag, so two agents can never both get one job. A file
 that several processes read is replaced by an atomic rename, so no reader sees half of it.
@@ -139,7 +160,8 @@ export default {
   accept(job, out, ctx),  // -> { ok, errors: [], stats?: {} }   code only; never trusts the agent
   collect(job, out, ctx), // data types: -> [{ path, json | text }] repository files to write
   paths(job, ctx),        // slot types, optional: -> globs of the paths the job may change
-  verify(job, ctx),       // slot types, optional: run by land on the target before the commit -> { ok, errors }
+  ready(job, ctx, agent), // optional: can this agent take the job with the current inputs?
+  verify(job, ctx, accepted), // slot types, optional: check the staged target and accepted record before committing
 };
 ```
 

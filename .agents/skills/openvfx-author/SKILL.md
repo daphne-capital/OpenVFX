@@ -12,11 +12,16 @@ need a new shader shape. You change nothing else. The contract, the layer kinds 
 
 ## 1. Take an item
 
+If `tools/work.mjs next` already gave you a job, keep the slot and branch it printed. Skip the standalone
+claim below. Use the brief's instructions for the paths you may change. For a fix, start with the existing file.
+
+For a standalone queue item, use your assigned slot.
+
 ```
 node tools/queue.mjs next                 # the first open items
 node tools/queue.mjs show <id>            # the brief
 node tools/queue.mjs claim <id>           # creates the branch effect/<id>; fails if someone has it
-git worktree add <worktree-dir> effect/<id>
+node tools/slot.mjs open <slot> <id>
 ```
 
 Work only in your isolated worktree. If the claim fails, pick another item; never work on an item someone else holds.
@@ -176,11 +181,10 @@ around it.
 node tools/review.mjs request <id> --author <your agent name>
 ```
 
-Commit straight away, on your `effect/<id>` branch once the gate passes and review is requested. Add
-only your own paths by name, never `git add -A`:
+Once the gate passes and review is requested, commit your own paths by name on the assigned branch.
+For a standalone queue claim, also run `git rm --quiet queue/<category>/<name>.json` if that item exists.
 
 ```
-git rm --quiet queue/<category>/<name>.json      # the same change deletes the queue item
 git add effects/<category>/<name>.ts registry/gate/<id>.json registry/review/<id>.json   # and shapes/<name>.ts if new
 git commit -m "Add <id>: <title>"
 ```
@@ -189,7 +193,10 @@ Never commit another agent's files or a generated file (`effects/index.ts`, `reg
 `registry/runtime.json`, `registry/coverage.json`, `registry/llms.txt`, `registry/llms-full.txt`, `registry/effects/`, `registry/k/`). Do not push: pushing
 waits for the owner's word.
 
-Then start a FRESH agent that has seen none of your work, and give it only this:
+For a job from `tools/work.mjs`, finish the checks below and run the printed `done` command from the target
+checkout. Another worker takes the review job. Leave the queue files alone.
+
+For a standalone claim, have a fresh agent that has seen none of your work review the effect. Give it only this:
 
 ```
 You are the critic for one OpenVFX effect. Read .agents/skills/openvfx-critic/SKILL.md and follow it exactly.
@@ -208,9 +215,10 @@ Your change contains exactly:
 
 - `effects/<category>/<name>.ts` (and your new `shapes/<name>.ts`, if any)
 - `registry/gate/<id>.json` and `registry/review/<id>.json`
-- the deletion of `queue/<category>/<name>.json`
+- for a standalone queue claim, the deletion of the claimed item
+- for an assigned job, any other records explicitly required in the brief
 
-Nothing else, all of it committed on `effect/<id>` (commit the critic's verdict record too once it is written).
+Keep these changes on the assigned branch. A standalone queue claim uses `effect/<id>`.
 Not pushed. Before you report: `npx tsc --noEmit -p tsconfig.json`, `node tools/check.mjs <id>`, and
 `node tools/review.mjs status <id>` must all be clean. Report the three command results, the rounds of the loop
 you did and what you fixed in each, the scores and notes from the critic, and anything about the contract or
