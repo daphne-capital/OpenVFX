@@ -489,7 +489,7 @@ export async function collect(ctx, { types: only } = {}) {
       if (touched.size) {
         git(dir, 'add', '--', ...touched);
         if (tryGit(dir, 'diff', '--cached', '--quiet') === null) {
-          sha = commit(dir, `collect ${name}: ${used.length} job(s)\n\n${used.map((r) => `${r.id} (${r.agent})`).join('\n')}\n`);
+          sha = commit(dir, `Collect ${used.length} ${name} job(s)\n\n${used.map((r) => r.id).join('\n')}\n`);
         }
       }
       for (const record of used) writeJsonAtomic(S.done(name, record.id), { ...record, collected: { at: now(), commit: sha } });
@@ -562,7 +562,7 @@ export async function land(ctx, { limit } = {}) {
         batch.push(record);
       }
       if (!batch.length) continue;
-      const sha = commit(dir, `land: ${batch.length} job(s)\n\n${batch.map((r) => `${r.type}/${r.id} (${r.agent})`).join('\n')}\n`);
+      const sha = commit(dir, `Land ${batch.length} job(s)\n\n${batch.map((r) => `${r.type}/${r.id}`).join('\n')}\n`);
       for (const record of batch) markLanded(ctx, S, record, sha);
       landed += batch.length;
       S.event({ ev: 'land', n: batch.length, commit: sha });

@@ -167,7 +167,7 @@ describe('data jobs', () => {
     const first = s.run('collect');
     assert.equal(first.code, 0, first.out);
     assert.equal(Number(git(s.repo, 'rev-list', '--count', 'HEAD')), Number(before) + 1);
-    assert.match(git(s.repo, 'log', '-1', '--format=%B'), /collect demo: 2 job\(s\)[\s\S]*d-eta \(a\d\)/);
+    assert.match(git(s.repo, 'log', '-1', '--format=%B'), /Collect 2 demo job\(s\)[\s\S]*d-eta\n/);
     assert.equal(JSON.parse(readFileSync(join(s.repo, 'demo', 'out', 'd-zeta.json'), 'utf8')).upper, 'ZETA');
     assert.equal(s.run('collect').code, 0);
     assert.equal(Number(git(s.repo, 'rev-list', '--count', 'HEAD')), Number(before) + 1, 'a second collect changes nothing');
@@ -244,7 +244,7 @@ describe('slot jobs', () => {
     assert.match(r.out, /skip demo-slot\/s-b: changed on main since the branch was cut: demo\/files\/b\.txt/);
     assert.match(r.out, /branch work\/demo-slot\/s-a kept for now/);
     assert.equal(readFileSync(join(s.repo, 'demo', 'files', 'a.txt'), 'utf8'), 'done\n');
-    assert.match(git(s.repo, 'log', '-1', '--format=%B'), /^land: 1 job\(s\)\n\ndemo-slot\/s-a \(x1\)/);
+    assert.match(git(s.repo, 'log', '-1', '--format=%B'), /^Land 1 job\(s\)\n\ndemo-slot\/s-a$/);
     assert.equal(git(s.repo, 'status', '--porcelain'), '');
 
     // The slot takes its next job; the landed branch is then deleted by the next land.
