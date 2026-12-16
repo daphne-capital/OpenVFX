@@ -1,0 +1,55 @@
+{
+  "id": "ambient.black-droplets",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/ambient/black-droplets.ts": "75cd834acc8891f5849c5faa2974f8f8655d09c957ee2f6afe5af7b0b915e534",
+    "shapes/black-droplets.ts": "ea9a3dac150556cbc618f36f13b53f996a8069562847d446f6c74ebc09e34393"
+  },
+  "core": "6c72e12c",
+  "warned": [],
+  "numbers": {
+    "particles": 158,
+    "particlesAtMax": 445,
+    "ribbonVertices": 0,
+    "drawCalls": 12,
+    "reachMax": 5.2,
+    "layers": 14,
+    "kinds": [
+      "shape",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "rain"
+    ],
+    "parts": [
+      "beads",
+      "droplets",
+      "fineDroplets",
+      "glints",
+      "light",
+      "lightField"
+    ],
+    "variants": [
+      "goldenSunbeam",
+      "crimsonInk",
+      "moonlit",
+      "voidFall",
+      "bareSwarm"
+    ],
+    "variantReach": {
+      "goldenSunbeam": 2.808,
+      "crimsonInk": 2.808,
+      "moonlit": 2.808,
+      "voidFall": 2.808,
+      "bareSwarm": 2.662
+    },
+    "closest": {
+      "id": "light.candle-metal-reflection",
+      "similarity": 0.884
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAGE9JPhgAAAA5l6ekWhsAADyQuraLLwAAOIW3taJKAAApXp+ooE0AAA4gPUVBJgAAAAAAAAAAAAAAAAAAAAAAABhNSzoYAAAAO5iook8bAAA8l7myezsAADiOvLyWQgAAKWajp5tDAAAOIj5FRB4AAAAAAAAAAAAAAAAAAAAAAAAYR0g9GAAAADqSpKRVGwAARJezu3kuAAA4jLC7nEIAAClpkp2eRAAADiQ3QkQgAAAAAAAAAAAAAAAAAAAAAAAAGExKOhoAAAA5mK6fVhsAAD2WurOELwAAOIi2tplDAAAqZZuokkkAAA4hO009IwAAAAAAAAAAAAAAAAAAAAAAABhPSj4YCAAAOZenn1YbAAA9kbq0hjUAADiDuLSeRwAAKWChpZtJAAAOID1DQSMAAAAAAAAAAAAAAAAAAAAAAAAYS0k7GAgAADqWq6FQGwAAPJe3r3c6AAA8jrnBlUIAAClonqmeQgAADiM8Q0ceAAAAAAAAAAAAAAAAAAAAAAAAGEhJPRoAAAA6k6qgVBsAAEOXtbV7LgAAOIqzuJ5EAAApaZScmkUAAA4jN0VAIAAAAAAAAAAAAAAAAAAAAAAAABVJRzoXAAAAM46nm08VAAA1ibOufSkAADF9sq+WPwAAJVmWqZJDAAALHThIPCEAAAAAAAAAAAAAAAAAAAAAAAAABAQEAwAAAAAEEQ8GAAAAABINGhEEAAAACw0VFREAAAANBw0KBQAAAAAEBgQDAAAAAAAAAAAAAAAAAAAAAAAAAwoHBwUAAAAJExkLCAMAAAMRERQXEgAABBQRExAAAAAECAoOFAwAAAADBAQGAAAAAAAAAAAAAAAAAAAAAAAAAAMGCQYDAAAAAwwSExcAAAARBxAUEwMAAAQQDhoVCAAABAgLHBAEAAAAAAMEBwAAAAAAAAAAAAAAAAAAAAAAAAAECgoGBQAAAAQQDw4JAwAABRESGxIDAAADCxAbHgoAAAQICxITBgAAAAMEBAQDAAAAAAAAAAAAAAAAAAAAAAAABAgHBgYAAAADChMVCAAAAAQVFB0NDAAAAA8QExsLAAAECwgMEgcAAAADBgUFBAAAAAAAAAAAAAAAAAAAAAAAAAMLBggEAwAACA4PFAcAAAAADRMYGBMAAA4PEA0TAwAAAwoMCBYDAAAAAwYFBgAAAAAAAAAAAAAAAAAAAAAAAAADBwgIBgAAAAMLDhQTAAAAEAsSFRMAAAADEg8bEQoAAAMHChkOBAAAAwMDBwYAAAAAAAAAAAAAAAAAAAAAAAAACBIQDgoDAAASIyAfGgoAABIkIickEAAAEiMhJSsXAAAOHB4jHxgDAAUKDRANCwAAAAAAAAAAAA=="
+}

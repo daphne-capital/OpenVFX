@@ -1,0 +1,15 @@
+{
+  "id": "nature.bird-sky-trails",
+  "author": "build3-7",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/bird-sky-trails.ts": "f38cd961645ee090930f09a775ad520d35d904559eab988895572d6512abf383",
+    "shapes/bird-sky-trails.ts": "e3b672059c502d8d9ced84800e9663585db3a7d94b2de9cb0820fb82170dfacb"
+  },
+  "sheet": "242608215c6dd56927ae0ff02266dcc229ae99e97f17f80a4a41ebbaa98a908c",
+  "at": "2026-12-16T23:49:22.625Z",
+  "history": []
+}

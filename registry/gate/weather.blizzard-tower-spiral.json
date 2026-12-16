@@ -1,0 +1,59 @@
+{
+  "id": "weather.blizzard-tower-spiral",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/weather/blizzard-tower-spiral.ts": "7cd77351bb1f5e73cf4316cc2a9ed47f5cbcfca58120dbae3500e663553b4129",
+    "shapes/blizzard-tower.ts": "e37a21e1f0a337e9ff17e162c1831f73a3b40d2d2cfddab814da54d15cb24be9"
+  },
+  "core": "6c72e12c",
+  "warned": [],
+  "numbers": {
+    "particles": 112,
+    "particlesAtMax": 274,
+    "ribbonVertices": 2400,
+    "drawCalls": 5,
+    "reachMax": 4.31,
+    "layers": 22,
+    "kinds": [
+      "shape",
+      "ribbon",
+      "sprites",
+      "light"
+    ],
+    "sounds": [
+      "whoosh",
+      "rain",
+      "sweep"
+    ],
+    "parts": [
+      "baseDrift",
+      "iceShards",
+      "light",
+      "snowCrown",
+      "snowfall",
+      "spiralBands",
+      "tower"
+    ],
+    "variants": [
+      "whiteout",
+      "obsidianSpire",
+      "sunlitFrost",
+      "emberSiege",
+      "watchtowerSquall"
+    ],
+    "variantReach": {
+      "whiteout": 3.856,
+      "obsidianSpire": 3.059,
+      "sunlitFrost": 3.065,
+      "emberSiege": 3.06,
+      "watchtowerSquall": 3.131
+    },
+    "closest": {
+      "id": "beam.tractor",
+      "similarity": 0.694
+    }
+  },
+  "signature": "v2:AAAAEAAAAAAAAAAdEAAAAAAAC2dbRwAAAABilJJcFAAAEnC/tWwUAAAUYsfHhTAAAES/1tqsEgAAAAAdKxQAAAAAAA4AAAAAAAAAGx0AAAAAAEF/dUMAAAAAYaKeXwAAABtzvLBuDgAAF3jMyXQbAAAks9XTrx4AAAAIKDEQAAAAAAAAHwAAAAAAABQQDgAAAAAAa3I9AAAAC0qPlHsIAAAVdMC3bwgAAB+Lz8B3RQAANsPW1LQqAAAADispDgAAAAAAAAAAAAAAAAAUMBIAAAAAQnJgPwAAAABioZpQEgAAEFW2tngYAAAOWszNdwAAADvEztSuKQAAAA4fIwgAAAAAAAAAAAAAAAAdFBoAAAAAAEd7djIAAAAIZpuPagAAABtzwbNxAAAAHXzOyoZCAAAnu9PZrRsAAAAAHCoOAAAAAAAAAAAAAAAAABQQAAAAAAAQaGFCHAAAAGKcl2EmAAASdb6yaBcAAAtpyseFJgAAQ73Z1q4VAAAAACg0DgAAAAAAAAAAAAAAAAAgKgAAAAAAPH12QQAAAAteoJ9vAAAAGnW9snEOAAAYfNHHbjEAABqx1dCvIgAAAAguMAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AABAAAAAACAAAAAsACA4AAAAADgAAAAAAAAAAAAAAAAAAAAANAAAAAAAAABEAAAAAAAARGwUcAAAABCQkNBoDAAAFHiorIwcAAAkpLR0iGAAAECkuPDQIAAAABA8XCAAAAAAADQAAAAAAAAAMHgUAAAAAGi4fFwAAAAAaLS8fAAAABzI9OR0FAAAJLjAgIR4AABU9LjZADwAAAAUSFAwAAAAAAAAPAAAAAAAAAAMUAAAAAAAlKxgAAAAGEzIVJAcAAAcrLSocBAAACzYvLx8KAAATQC8pSBcAAAAGCQ4LAAAAAAADBAAAAAAAAAkgEwAAAAAbISMKBAAAABszIiAHAAATJDskIwgAAAg7KSolAAAAGk81MzkYAAAACgwJAwAAAAAAAAAAAAAAABQADQAAAAAALSQjFAAAAAQjNjMWAAAABCMmKSQDAAAHMzIqJg8AABQ6PTgvDgAAAAQREQQAAAAAAAAAAAAAAAAAAwAAAAAAABAqHhkUAAAALzcmHwwAAAUvMyA1BwAABCU7KzAPAAAOKjg8LwYAAAADGBYLAAAAAAAAAAAAAAAAAB4XBAAAAAAGISUZAAAADCAuNiIAAAAIMj4vHggAAAsuMiExHAAADzgxNkEOAAAABhQYBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAMAAAMAAAAAEAAAEQADCgAJAAAAEQAGEwMAAAAMAwAEAAAAAAAAAAAAAA=="
+}

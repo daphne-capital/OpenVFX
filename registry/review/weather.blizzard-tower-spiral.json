@@ -1,0 +1,15 @@
+{
+  "id": "weather.blizzard-tower-spiral",
+  "author": "build3-4",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/blizzard-tower-spiral.ts": "7cd77351bb1f5e73cf4316cc2a9ed47f5cbcfca58120dbae3500e663553b4129",
+    "shapes/blizzard-tower.ts": "e37a21e1f0a337e9ff17e162c1831f73a3b40d2d2cfddab814da54d15cb24be9"
+  },
+  "sheet": "bb0ee4199934096d45487e4f75c10c732e68d8b245c52a6e05c3a8d4e184bde6",
+  "at": "2026-12-16T23:45:23.476Z",
+  "history": []
+}
