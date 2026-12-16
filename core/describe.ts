@@ -1,6 +1,7 @@
 // What an effect declares, without playing it: its layer kinds, sounds, camera feel and signals. Generated files
 // (the registry, the gallery) and the gate read this instead of parsing effect source. Also here: the shader programs
 // a game's effects can need (programsOf), which a host hands its renderer to build before the first play.
+import { effectsById } from './define.ts';
 import { programKey } from './glsl.ts';
 import type { ProgramBlend, ProgramUse } from './glsl.ts';
 import { Builder } from './layers.ts';
@@ -188,6 +189,8 @@ function lookUnder(game: ProgramSource, def: EffectDef, st: Style, looks: Map<st
 /** The styles a game is seen to play each effect under, besides its plain play and its variants: by effect id. */
 function seenStyles(game: ProgramSource): Map<string, (Styling | undefined)[][]> {
   const ids = new Set(game.effects.map((def) => def.id));
+  // Former ids (EffectDef.aliases) play the effect that has them, as the player does.
+  const byName = effectsById(game.effects);
   const all = game.styles?.['*'];
   const seen = new Map<string, (Styling | undefined)[][]>();
   const add = (id: string, over: readonly (Styling | undefined)[]): void => {
@@ -204,6 +207,11 @@ function seenStyles(game: ProgramSource): Map<string, (Styling | undefined)[][]>
       return;
     }
     const combo = game.combos && Object.hasOwn(game.combos, name) ? game.combos[name] : undefined;
+    const former = combo ? undefined : byName.get(name);
+    if (former) {
+      add(former.id, over);
+      return;
+    }
     if (!combo || depth >= 8) return;
     const shared = [combo.style, game.styles?.[name], ...over];
     for (const step of combo.steps ?? []) stepped(step, shared, depth + 1);

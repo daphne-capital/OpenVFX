@@ -503,6 +503,22 @@ export interface EffectDef<K extends string = string> {
   params: Record<K, ParamSpec>;
   /** Catalogue brief this was built from: '<domain>/<idea id>'. */
   source?: string;
+  /**
+   * The visual kind it draws, one of kinds/<kind>.json ('glow', 'rings', 'spray'...): what a search for that kind of
+   * look finds, and which shared parameter names and modes it follows. The gate checks the kind exists.
+   */
+  kind?: string;
+  /**
+   * Its object parts: the named parts that draw the thing the effect happens to (a lantern that glows, a table a
+   * crack runs across), never the effect's own moving matter (the glow, the sparks, the smoke). A game that has its
+   * own lantern plays it with `objects: false` and gets the effect alone. Each must be a part name of a drawn layer.
+   */
+  objects?: readonly string[];
+  /**
+   * Former ids of this effect (after a rename or a corrected category). A play, a binding or a style that names one
+   * plays this effect, unless another effect has that id now. Never a live id.
+   */
+  aliases?: readonly string[];
   build(fx: Fx<K>): void;
   /**
    * Named ready-made restyles that ship with the effect: 'toxic', 'mini', 'royal'. Each is a Styling with an `about`
@@ -700,6 +716,13 @@ export interface Styling {
   jitter?: number;
   /** Changes to named parts: { ring: { colors: '#ffffff' }, sparks: { off: true } }. An effect's `info` lists its parts. */
   parts?: Readonly<Record<string, PartStyle>>;
+  /**
+   * false: leave out the effect's object parts (EffectDef.objects), the thing it happens to, so a game that draws its
+   * own lantern or table gets the effect alone. The same as switching each of those parts off; a part named in
+   * `parts` with `off: false` is still left out. The nearest style that gives it wins. Default true. An effect that
+   * declares no objects draws as it is.
+   */
+  objects?: boolean;
   /** The effect's own parameters, by name. Each is held to its declared range; a name it does not declare warns once. */
   params?: Record<string, number>;
 }
