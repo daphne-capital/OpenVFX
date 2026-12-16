@@ -40,6 +40,18 @@ export function defectsFor(defects, id) {
   return out;
 }
 
+const CRLF = 'the file has CRLF line endings; convert to LF, then gate and request review again';
+
+/** Why a committed file does not match a recorded hash: the line-ending cause when that is the only difference. */
+export function mismatch(blob, hash, path, what) {
+  if (blob) {
+    const text = blob.toString('utf8');
+    const lf = text.replace(/\r\n/g, '\n');
+    if (text !== lf || sha256(Buffer.from(lf.replace(/\n/g, '\r\n'))) === hash) return `${path}: ${CRLF}`;
+  }
+  return what;
+}
+
 /** Gate and review records on a revision against the files on that revision; problems as text. */
 export function recordsProblems(root, rev, id) {
   const errs = [];
@@ -52,14 +64,14 @@ export function recordsProblems(root, rev, id) {
     if (!gate.source?.[file]) errs.push(`gate record does not cover ${file}`);
     for (const [path, hash] of Object.entries(gate.source ?? {})) {
       const blob = blobAt(root, rev, path);
-      if (!blob || sha256(blob) !== hash) errs.push(`gate record does not match ${path} as committed: run the gate again and commit its record`);
+      if (!blob || sha256(blob) !== hash) errs.push(mismatch(blob, hash, path, `gate record does not match ${path} as committed: run the gate again and commit its record`));
     }
   }
   const review = JSON.parse(blobAt(root, rev, `registry/review/${id}.json`)?.toString('utf8') ?? 'null');
   if (!review || !['requested', 'approve'].includes(review.verdict)) errs.push(`review not requested: node tools/review.mjs request ${id} --author <you>`);
   else for (const [path, hash] of Object.entries(review.source ?? {})) {
     const blob = blobAt(root, rev, path);
-    if (!blob || sha256(blob) !== hash) { errs.push(`review request does not match ${path} as committed: request it again`); break; }
+    if (!blob || sha256(blob) !== hash) { errs.push(mismatch(blob, hash, path, `review request does not match ${path} as committed: request it again`)); break; }
   }
   return errs;
 }
@@ -102,12 +114,31 @@ export async function candidates(ctx, type) {
     const listed = defectsFor(defects, e.id);
     // An approved effect keeps its approval: any edit would void it, and the registry already reads its kind and
     // objects from the tags record. It is migrated only when a listed defect has to be fixed anyway.
-    if (!listed.length && readJsonOr(join(root, 'registry', 'review', `${e.id}.json`))?.verdict === 'approve') continue;
-    const input = { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed };
-    out.push({ id: e.id, clean: !input.flags.length && !listed.length && !move && t.kind !== 'other', in: input });
+    const review = readJsonOr(join(root, 'registry', 'review', `${e.id}.json`));
+    if (!listed.length && review?.verdict === 'approve') continue;
+    // A current rejection goes to a fix job first (fix.plan): two jobs never edit one file.
+    if (review?.verdict === 'reject' && sourceCurrent(root, review.source)) continue;
+    // A gate record from an older gate: the current gate may fail it, which a script cannot fix (never clean).
+    const oldGate = (readJsonOr(join(root, 'registry', 'gate', `${e.id}.json`))?.gate ?? 0) !== GATE_VERSION;
+    const input = { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed, oldGate };
+    out.push({ id: e.id, clean: !input.flags.length && !listed.length && !move && !oldGate && t.kind !== 'other', in: input });
   }
   return out;
 }
+
+/** True when every file a record names still has the hash it recorded (nothing changed since). */
+export function sourceCurrent(root, source) {
+  const list = Object.entries(source ?? {});
+  return list.length > 0 && list.every(([p, h]) => existsSync(join(root, p)) && sha256(readFileSync(join(root, p))) === h);
+}
+
+/** The lines every brief that edits an effect file carries. */
+export const LF_LINE = 'Keep LF line endings; edit with your file-edit tool, not a script that rewrites the file.';
+export const OLD_GATE_LINES = [
+  'This effect\'s gate record is from an older gate: the current gate may fail on checks added since this effect was',
+  'made. Fix what it names in this file by honest changes (never by tuning a number to slip under a check), then',
+  'look at the result.',
+];
 
 /** True when the effect's automigrate job was set aside as failed: an agent takes it as a migrate job. */
 export function autoFailed(ctx, id) {
@@ -145,6 +176,8 @@ export default {
       '',
       'Work only in your slot, on the job branch. Change only the paths listed under MAY CHANGE.',
       'The skill .agents/skills/openvfx-migrate/SKILL.md explains each step; this brief is enough to do them.',
+      LF_LINE,
+      ...(j.oldGate ? OLD_GATE_LINES : []),
       '',
       `Kind: ${j.kind === 'other' || !j.kind ? 'none: a one-off, --kind - writes no kind' : j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
       ...(j.flags.length ? [
