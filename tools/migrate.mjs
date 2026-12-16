@@ -55,6 +55,12 @@ const splice = (src, edits) => {
 };
 
 /** The definition's current kind, objects, aliases, id and category, as values (null when absent or not literal). */
+/** True once an effect file has been through migration: it declares its objects (an empty list for none); a one-off declares no kind. */
+export function isMigrated(src) {
+  const f = readFields(src);
+  return Boolean(f && (f.kind !== undefined || f.objects !== undefined));
+}
+
 export function readFields(src) {
   const obj = definitionObject(parse(src));
   if (!obj) return null;

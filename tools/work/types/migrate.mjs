@@ -9,7 +9,7 @@ import {
   ROOT, bareCheck, effectFile, existingJobs, isKind, kindIds, loadDefFromSource, partEvidence, readJsonOr, recordState, sha256,
   tagsFile,
 } from '../../lib/evidence.mjs';
-import { publishedIds, readFields } from '../../migrate.mjs';
+import { isMigrated, publishedIds, readFields } from '../../migrate.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
 
 const SHARED = new Set(['shapes/basic.ts', 'shapes/screen.ts', 'shapes/warp.ts']);
@@ -103,7 +103,7 @@ export async function candidates(ctx, type) {
   for (const e of ctx?.effects?.() ?? []) {
     if (busy.has(e.id)) continue;
     const src = readFileSync(join(root, e.file), 'utf8');
-    if (readFields(src)?.kind) continue;
+    if (isMigrated(src)) continue;
     const state = recordState(e.id, root);
     if (state === 'stale' || state === 'missing') continue;
     const t = readJsonOr(join(root, tagsFile(e.id)));

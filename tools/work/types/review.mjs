@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, existingJobs, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
-import { readFields } from '../../migrate.mjs';
+import { isMigrated } from '../../migrate.mjs';
 import { blobAt } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
@@ -61,7 +61,7 @@ export default {
       const req = String(r.at ?? '');
       const judgedBefore = (r.history ?? []).some((h) => h?.verdict === 'approve' || h?.verdict === 'reject');
       if (busy.has(`${e.id}@${req}`) || (busy.has(e.id) && !judgedBefore)) continue;
-      if (!readFields(readFileSync(join(root, e.file), 'utf8'))?.kind) continue;
+      if (!isMigrated(readFileSync(join(root, e.file), 'utf8'))) continue;
       const priority = (leads.has(e.id) ? 1000 : 0) + Math.min(999, links.get(e.id) ?? 0);
       const id = ids.has(`review-${e.id}`) ? `review-${e.id}-${sha256(req).slice(0, 8)}` : `review-${e.id}`;
       // `avoid`: next never hands the job to these agents (the effect's author and every fixer, by recorded name).
