@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.nineties",
+  "src": {
+    "effects/ambient/nineties.ts": "c79a773d40fd8c6e4275c08389bc8f7aadf006ee613f240c3913d7566628e4e9"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "panel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "jagged signal trace and glow remain without the panel",
+  "flags": []
+}

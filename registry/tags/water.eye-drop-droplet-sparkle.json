@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.eye-drop-droplet-sparkle",
+  "src": {
+    "effects/water/eye-drop-droplet-sparkle.ts": "8acf6c5ac43ca62533b181da98e0d7903b59aaaa867d7ccdb883809c76bb2a6e"
+  },
+  "kind": "drops",
+  "kind2": "glints",
+  "objects": [
+    "thimbleRim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drop, lens, sparkles and ripple remain",
+  "flags": []
+}

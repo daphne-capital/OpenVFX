@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "projectile.bullet-hell",
+  "src": {
+    "effects/projectile/bullet-hell.ts": "0120f8c9d7dd7ec28b59a6c36dd9dd98777c85493094d1714a5921c3dd2c9510"
+  },
+  "kind": "orbit",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "turning bullet pinwheel with tails; no object",
+  "flags": []
+}

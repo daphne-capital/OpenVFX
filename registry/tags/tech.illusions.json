@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "tech.illusions",
+  "src": {
+    "effects/tech/illusions.ts": "0d9f691d30c68c300cab93c228ca4e54753c033f7075445ac416c10b43fed4ae"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "steps",
+    "column",
+    "floor"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the steps are the effect; only halo and sparks remain",
+  "kindWords": "endless climbing stair",
+  "flags": [
+    "basic-shape:floor"
+  ]
+}

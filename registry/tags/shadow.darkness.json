@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.darkness",
+  "src": {
+    "effects/shadow/darkness.ts": "e2bc53871f39d11d22d04bfb2b14cf4790083c2a745036f7cb8a83b14dc48ce2"
+  },
+  "kind": "lightcast",
+  "kind2": "sweep",
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam through dust remains without the lamp",
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

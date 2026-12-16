@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.cabin-window-shade",
+  "src": {
+    "effects/ambient/cabin-window-shade.ts": "c31fe46a83be9449e167e7f75f4a09cc99d72f12206b30bf466970597271e0d5"
+  },
+  "kind": "sweep",
+  "kind2": "lamprow",
+  "objects": [
+    "shade",
+    "rails"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only notch flashes and motes remain; no sweeping band",
+  "flags": []
+}

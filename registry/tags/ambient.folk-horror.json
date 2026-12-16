@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.folk-horror",
+  "src": {
+    "effects/ambient/folk-horror.ts": "29b317ec922fb4edacbc99993651128970278a7ca5e0e1534470cb7c0e7b1398"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "hedge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swaying bowing stalks and gleam remain",
+  "flags": []
+}

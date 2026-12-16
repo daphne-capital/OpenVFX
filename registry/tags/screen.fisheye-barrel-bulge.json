@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.fisheye-barrel-bulge",
+  "src": {
+    "effects/screen/fisheye-barrel-bulge.ts": "70d12a9f9d35552156daf89989f673b8f94bb7695ef1f70ef6b8b3ace5964603"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bulge, grid and rim glow remain; no object parts",
+  "flags": []
+}

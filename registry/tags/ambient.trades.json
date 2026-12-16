@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.trades",
+  "src": {
+    "effects/ambient/trades.ts": "787a00e8fb0d03f2354f1c4e62a792a82715cbb1193c36b7deeaf3f1f1b6ffe0"
+  },
+  "kind": "spray",
+  "kind2": "trace",
+  "objects": [
+    "plate",
+    "blanket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "weld sparks and rolling specks remain without plate or blanket",
+  "flags": [
+    "moving-matter:blanket"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.vaporwave",
+  "src": {
+    "effects/light/vaporwave.ts": "c2520672d6716a2a97a4bd06fd9af291ef0804cf563c4600f91ca66dc220879a"
+  },
+  "kind": "lamprow",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "grid lights and seam remain; no object",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.treehouses",
+  "src": {
+    "effects/nature/treehouses.ts": "f28ed34668bf1bd29d0f63d8ef31d89cecaafd4ab622c252ae0abb67b4a6a40b"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "ropes",
+    "rungs",
+    "coil"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the ladder is the effect; only dust and flecks remain",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.process-fork-bloom",
+  "src": {
+    "effects/tech/process-fork-bloom.ts": "d5559cc538268aefa4e9c46f92d76d70c419b8afc50144917841d45b7c5e7f6c"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "panelSlot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "filament, afterglow and fork blooms remain; no panel",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.salamander-flame-lizard",
+  "src": {
+    "effects/fire/salamander-flame-lizard.ts": "f94b561b49ba4ef24ae84f020db98dc6f7ede9f9c9f6193cb61057ccc3d3fad2"
+  },
+  "kind": "flame",
+  "kind2": "glow",
+  "objects": [
+    "hearthRing",
+    "salamander"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "coal bed glow, embers and shimmer remain without salamander",
+  "flags": [
+    "basic-shape:hearthRing"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.cast-signing-doodles",
+  "src": {
+    "effects/ambient/cast-signing-doodles.ts": "e42710330c0a594c414759803be077935a0d0a903122808ce5e0b3b7ea176a89"
+  },
+  "kind": "trace",
+  "kind2": "creep",
+  "objects": [
+    "plasterCast",
+    "markerPen"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "looping ink trace and glossy wet sheen remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

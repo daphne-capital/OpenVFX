@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.craft",
+  "src": {
+    "effects/ambient/craft.ts": "114f136390dedb837b735d4ee4ed64afc208ed45a53cbfb8268c8b1dce972050"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "nib"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pen line and sheen remain without the nib",
+  "flags": [
+    "basic-shape:nib"
+  ]
+}

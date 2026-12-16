@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "heal.mana-restore",
+  "src": {
+    "effects/heal/mana-restore.ts": "e5e65c768c693fb11fe7ff31b3c01b201c30694a42263770f414a858439a370a"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "gauge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gather spiral and rising motes remain without the gauge",
+  "flags": []
+}

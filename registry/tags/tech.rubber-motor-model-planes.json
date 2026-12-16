@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.rubber-motor-model-planes",
+  "src": {
+    "effects/tech/rubber-motor-model-planes.ts": "b269b6618fec1e20732244ee0f84e3b4eee520be6d02a72e9618487e10a6c0d8"
+  },
+  "kind": "other",
+  "kind2": "orbit",
+  "objects": [
+    "housing",
+    "turnDial",
+    "strand",
+    "gears",
+    "pawl"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only click flash and sparks remain; the winder is the effect",
+  "kindWords": "ratchet winder mechanism",
+  "flags": []
+}

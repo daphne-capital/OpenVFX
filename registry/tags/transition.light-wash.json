@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.light-wash",
+  "src": {
+    "effects/transition/light-wash.ts": "a94c731f12a87e33b7127bbe42d1a92b1e36d1b798a17f540743ecef80eb3e31"
+  },
+  "kind": "wash",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the screen light wash is the effect",
+  "flags": []
+}

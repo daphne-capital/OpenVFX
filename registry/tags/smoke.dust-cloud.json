@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "smoke.dust-cloud",
+  "src": {
+    "effects/smoke/dust-cloud.ts": "fb9096976ec5e2afb6a7ea05352edaa91c0ce31b5197c8dab8f33949fd93d3f7"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "billowing dust remains; no object drawn",
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "muzzle.cannon-blast",
+  "src": {
+    "effects/muzzle/cannon-blast.ts": "89f7e7c0dcefa1ff78dfd33208c113184461a0886177a7fb4788a08d4a2b32c0"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "muzzle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame tongue and smoke ring remain; no cannon is drawn",
+  "kindWords": "muzzle flash tongue",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "signature.night-bolt",
+  "src": {
+    "effects/signature/night-bolt.ts": "b33fade23f46c458714413e1c95d09cbfe1d54c0432302582232fe9f3895717c"
+  },
+  "kind": "other",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "night band, bolt and starlight refill remain; nothing to remove",
+  "kindWords": "darkness bolt",
+  "flags": []
+}

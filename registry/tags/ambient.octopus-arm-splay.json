@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.octopus-arm-splay",
+  "src": {
+    "effects/ambient/octopus-arm-splay.ts": "341d0f6183d7fa3ed17368ce7256482a581391b6610a874bbe395a08282fba08"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "arms",
+    "mantle"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arms are the effect; only ripple and droplets remain",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:arms"
+  ]
+}

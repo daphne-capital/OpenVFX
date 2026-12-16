@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.afrobeats",
+  "src": {
+    "effects/ambient/afrobeats.ts": "9a547bff9765ad92d8b2e1b81c67d6ee9a4ee88c92ffaa7c268f77c62b674394"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "callers",
+    "answerers"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and ribbon remain without the horn sections",
+  "kindWords": "call and answer stabs",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.topiary-hedge-beast-clip",
+  "src": {
+    "effects/nature/topiary-hedge-beast-clip.ts": "2c28a0c271261cbdd52beb1b6465e81581e264ca27af1f7f484936816953d6ea"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "hedgeTuft",
+    "shears"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cut flash and falling leaf flakes remain",
+  "flags": [
+    "moving-matter:hedgeTuft",
+    "moving-matter:shears"
+  ]
+}

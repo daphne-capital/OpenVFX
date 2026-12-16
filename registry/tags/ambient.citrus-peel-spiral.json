@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.citrus-peel-spiral",
+  "src": {
+    "effects/ambient/citrus-peel-spiral.ts": "b62f84639f32e5a06a04206c44191ce7e8fb8e4fee38b280425eaa0a68195f5a"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "citrusFruit",
+    "paringBlade"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no fruit or blade, so no peel to lift",
+  "flags": []
+}

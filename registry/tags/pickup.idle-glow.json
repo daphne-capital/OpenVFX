@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "pickup.idle-glow",
+  "src": {
+    "effects/pickup/idle-glow.ts": "92fe14f0bcb511e4e7520e5a824c2b85ec3b238ef6bc349d4bfdf1ed41f9237f"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ring, column and twinkles remain; no item drawn",
+  "flags": []
+}

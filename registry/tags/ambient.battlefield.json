@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.battlefield",
+  "src": {
+    "effects/ambient/battlefield.ts": "4470e13c2cb6732d1ce0d2af79ac8a2fc0347b8b4ca23b04bcdfae2a4b4a3f2d"
+  },
+  "kind": "cord",
+  "kind2": "orbit",
+  "objects": [
+    "wheel",
+    "sprocket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tracks' links still cycle without wheel or sprocket",
+  "flags": []
+}

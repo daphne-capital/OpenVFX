@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "screen.focus-lines",
+  "src": {
+    "effects/screen/focus-lines.ts": "70bde5b8cd8e70ba2a65e7307d0490c027338dca38560bc70d3c6d4169b817fa"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "radial lines, wedges and focus ring remain",
+  "kindWords": "radial focus lines",
+  "flags": []
+}

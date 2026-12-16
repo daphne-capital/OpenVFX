@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.conduit",
+  "src": {
+    "effects/energy/conduit.ts": "589fb77dc8742fc59f3ab13716934f3a41b7edbf54bedf0f8a0b5ae09a10f18b"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [
+    "cable"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "energy packets and nodes remain as a pulse without the cable",
+  "flags": []
+}

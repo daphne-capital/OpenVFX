@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "shield.firewall-lattice-flare",
+  "src": {
+    "effects/shield/firewall-lattice-flare.ts": "fc999edacdb0ff95533c90df53b9fc0ad8ad0db6ebe8e76edf66ba663bedbb77"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "columns",
+    "grid"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seams rise and glow across the cells without the columns",
+  "flags": []
+}

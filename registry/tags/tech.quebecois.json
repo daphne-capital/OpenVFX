@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.quebecois",
+  "src": {
+    "effects/tech/quebecois.ts": "4200053e5caa8d56c504a5f6d268db28ff611364888707f194c949f4d3af28ff"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "spout",
+    "pail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drips and beads remain without spout and pail",
+  "flags": []
+}

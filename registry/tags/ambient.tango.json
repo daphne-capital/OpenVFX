@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.tango",
+  "src": {
+    "effects/ambient/tango.ts": "b44668497086d3687fb25f19190290b2d5a679ffec2cda5e6e531a0a97d7bb1c"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "floor",
+    "couples"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the trails are the couples' paths; nothing moves without them",
+  "flags": [
+    "basic-shape:floor"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.piste-groomer-corduroy-lines",
+  "src": {
+    "effects/ice/piste-groomer-corduroy-lines.ts": "955c08dc280492d8a83a4ef4bba889ada994f420fe77672320592fd15023a27c"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "corduroySlope",
+    "combDrag"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost glints and snow plume remain; no ridges",
+  "flags": []
+}

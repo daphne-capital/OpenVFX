@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.x-ray-belt-scanner",
+  "src": {
+    "effects/tech/x-ray-belt-scanner.ts": "6fc76c6d4efc48e9b7d243f00fad99cbcb54ad756d9a53a0f6339d1c883db82e"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "belt",
+    "duckTray"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the scan beam alone does not carry the duck gag",
+  "kindWords": "conveyor tray bounce",
+  "flags": []
+}

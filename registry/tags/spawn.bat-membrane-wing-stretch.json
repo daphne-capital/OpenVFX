@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "spawn.bat-membrane-wing-stretch",
+  "src": {
+    "effects/spawn/bat-membrane-wing-stretch.ts": "b988db679823618c50741cdd2f047a2290e58baaee327ddffd4ecf0ea63004be"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "membrane",
+    "spars"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gust ring, wisps and motes remain without the wings",
+  "flags": []
+}

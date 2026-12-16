@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "portal.swirl",
+  "src": {
+    "effects/portal/swirl.ts": "ba0fefd2dde4a5611189839887e4946ed97a6bec6420c08295bcc051b2d7fdb9"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swirling disc and bright rim remain; nothing is an object",
+  "flags": []
+}

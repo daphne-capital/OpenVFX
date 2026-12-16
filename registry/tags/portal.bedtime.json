@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "portal.bedtime",
+  "src": {
+    "effects/portal/bedtime.ts": "397cef0a9deb0329b979e687eefb115d6a0ddb8d2f31bba6cc69249a1b357ae7"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "door"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "amber strip glow remains without the door",
+  "flags": []
+}

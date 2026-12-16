@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "lightning.ball",
+  "src": {
+    "effects/lightning/ball.ts": "c57ff4b0f104e23d95c921e5aa956a523d1738c5dfd63a6d879c023f4e8440be"
+  },
+  "kind": "branch",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcing tendrils and sparks remain; no object",
+  "flags": []
+}

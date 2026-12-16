@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "footstep.stomp-tremor",
+  "src": {
+    "effects/footstep/stomp-tremor.ts": "55fa6e522604fd77e7f254c544630c3e34dabcf55bb8170d750a259205ea66f1"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ground rings and pebble spray remain with no foot",
+  "flags": []
+}

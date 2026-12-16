@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.room-scale-giant-reveal",
+  "src": {
+    "effects/ambient/room-scale-giant-reveal.ts": "ebbefd093ba3e55328f6a24b348f9a2e44cb0b4125e4dde1066bb125a27dfe3d"
+  },
+  "kind": "peel",
+  "kind2": "debris",
+  "objects": [
+    "rafters",
+    "recedeTracks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sky break glow and falling thatch remain",
+  "flags": []
+}

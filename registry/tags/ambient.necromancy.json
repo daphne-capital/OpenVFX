@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.necromancy",
+  "src": {
+    "effects/ambient/necromancy.ts": "f559540babeda61ceace1d1b8c9349cceb324a07eabaf76a42e02c6713b3677e"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [
+    "head"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wisp trail, thread and mist remain without the head",
+  "flags": [
+    "moving-matter:head",
+    "basic-shape:head"
+  ]
+}

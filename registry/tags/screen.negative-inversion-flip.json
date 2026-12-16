@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "screen.negative-inversion-flip",
+  "src": {
+    "effects/screen/negative-inversion-flip.ts": "2271185e8a2ea488c8063cc5dfa8651619c51c7909c862da8c6fb5535a099f72"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [
+    "filmGate",
+    "shutterBlades"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "full-frame inversion and edge rim remain",
+  "flags": []
+}

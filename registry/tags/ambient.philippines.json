@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.philippines",
+  "src": {
+    "effects/ambient/philippines.ts": "b25480a6ac5a8412402d90862ef1bda2b5824fadade59559bcc4f5387dc4e339"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "star",
+    "string",
+    "tassel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm light wedges and glow remain on the wall",
+  "flags": []
+}

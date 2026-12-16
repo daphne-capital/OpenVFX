@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.freeze-icon",
+  "src": {
+    "effects/status/freeze-icon.ts": "a6c1d060e1c6e85e70f4211c322c2043198077af68b9fe7524112a9192435623"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snowflake sign, halo and motes remain; nothing to remove",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.first-rain-barren-ground",
+  "src": {
+    "effects/water/first-rain-barren-ground.ts": "77d3b8a42426fc536bc1c4fce7f5e524099712acfb9f5146929daecf529f4015"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puff and droplets remain; no object drawn",
+  "flags": []
+}

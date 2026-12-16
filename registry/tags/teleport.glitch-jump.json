@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "teleport.glitch-jump",
+  "src": {
+    "effects/teleport/glitch-jump.ts": "11cce42a5ebb2ebf5ac00e774b59223cc270335f84b85255380d6caa226d3d04"
+  },
+  "kind": "other",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "slices, blocks and streaks remain",
+  "kindWords": "glitch slice split",
+  "flags": []
+}

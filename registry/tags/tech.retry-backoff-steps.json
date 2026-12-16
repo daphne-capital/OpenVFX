@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.retry-backoff-steps",
+  "src": {
+    "effects/tech/retry-backoff-steps.ts": "c91b57ef3bf6835c81ff5893482f82dd313109b98b18dbdf990d508fdee79c4c"
+  },
+  "kind": "lamprow",
+  "kind2": "rings",
+  "objects": [
+    "steps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "knock ring and timer pips remain without the stairs",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.grandstand-crowd-waves",
+  "src": {
+    "effects/ambient/grandstand-crowd-waves.ts": "902605f7c196f000a64aca4bd0d36b4fa3d3489465135b2cf449a2a4d6883c94"
+  },
+  "kind": "wave",
+  "kind2": "shadow",
+  "objects": [
+    "bleacherTiers",
+    "floodlights"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crowd wave and cheers remain, no stand rows",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

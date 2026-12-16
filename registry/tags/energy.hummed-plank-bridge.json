@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.hummed-plank-bridge",
+  "src": {
+    "effects/energy/hummed-plank-bridge.ts": "2e6ebf89fb7076be0d69ff62d43bd99f11170e8fcc1f206c169c680173a6b0fb"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "anchorStones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hum rings and plank glow remain without stones",
+  "flags": []
+}

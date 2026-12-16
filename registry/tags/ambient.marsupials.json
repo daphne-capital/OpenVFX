@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.marsupials",
+  "src": {
+    "effects/ambient/marsupials.ts": "63d8081140ddc47c97636d266263b420b4a07ef8adeae9fa384bce3ef0518274"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "fence",
+    "roo"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only dust and trail remain; the leap is the animal",
+  "flags": []
+}

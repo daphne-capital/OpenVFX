@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.coiled-spring-toy-stair-walk",
+  "src": {
+    "effects/ambient/coiled-spring-toy-stair-walk.ts": "c7e97c643eb0526ff5125b6004e2224630b763ba8c5d57c22da7e47f8b6f25e3"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [
+    "table",
+    "coil"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the crest runs along the coil itself; nothing useful remains",
+  "flags": []
+}

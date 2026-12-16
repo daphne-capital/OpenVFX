@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.marble-statue-thaw",
+  "src": {
+    "effects/earth/marble-statue-thaw.ts": "d663371d290e9b04e9a591a9090355315af5c0542f31d2984663e0c3a72ec412"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "marbleShoulder"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "settling dust veil remains without the marble shoulder",
+  "flags": []
+}

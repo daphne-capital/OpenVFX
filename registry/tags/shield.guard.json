@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shield.guard",
+  "src": {
+    "effects/shield/guard.ts": "b394781c449476c282bef5e674b22b152e6ac005b7ecc35b692639149f175bac"
+  },
+  "kind": "other",
+  "kind2": "rim",
+  "objects": [
+    "shield"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the translucent shield is the whole effect",
+  "kindWords": "translucent guard shield",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

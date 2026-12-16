@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.southern-african",
+  "src": {
+    "effects/ambient/southern-african.ts": "a37355b5fcc055972437deeee34bde67c2a247ee000dc055885070aeed6afff8"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk grid drawing remains without the wall",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.quests",
+  "src": {
+    "effects/ambient/quests.ts": "717b5df533cf1e54a55b04ad12f0b9c1477982701d3d6089eb032d2f40cace89"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [
+    "mark"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo and glints remain as a glow marker",
+  "flags": []
+}

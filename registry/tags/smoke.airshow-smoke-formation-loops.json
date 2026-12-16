@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.airshow-smoke-formation-loops",
+  "src": {
+    "effects/smoke/airshow-smoke-formation-loops.ts": "c30ba24d2d856cf80a3773faf6485e9cf15405273dd5955c832a22888644be22"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [
+    "aircraft"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke ribbons remain without the aircraft",
+  "flags": [
+    "moving-matter:aircraft"
+  ]
+}

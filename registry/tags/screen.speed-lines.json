@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "screen.speed-lines",
+  "src": {
+    "effects/screen/speed-lines.ts": "d218407f0229d5123c49628d2b4f6e884ad81116ef27ef257195747983951c2a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "edge streaks and tint remain; nothing is an object",
+  "kindWords": "radial edge streaks",
+  "flags": []
+}

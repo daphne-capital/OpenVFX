@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.tamil-south-india",
+  "src": {
+    "effects/ambient/tamil-south-india.ts": "5efd2fcf4e0740aee198e3929734c220141dafbdee9d4b9a5f6dd52af917bfdc"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "stone",
+    "fingers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flour dots laid in order remain without the stone",
+  "flags": []
+}

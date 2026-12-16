@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.heat",
+  "src": {
+    "effects/light/heat.ts": "35702453ab31946d6a6811e01541e970b26bf860812ab86706a530e8613177be"
+  },
+  "kind": "glow",
+  "kind2": "flame",
+  "objects": [
+    "wall",
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame, halo and crescent remain without the wax well",
+  "flags": []
+}

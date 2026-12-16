@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.punch",
+  "src": {
+    "effects/impact/punch.ts": "dd56caf6941f2da23bb523a821b1e8f9890b2c3b6a8d79b1d77e779a2c00ee2e"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air ring, impact lines and droplets remain",
+  "flags": []
+}

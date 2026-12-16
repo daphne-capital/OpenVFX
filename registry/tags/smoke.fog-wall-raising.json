@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.fog-wall-raising",
+  "src": {
+    "effects/smoke/fog-wall-raising.ts": "2bfb13844d91d47904952dc7d61a9501d7b13dac911b1d620c75d9b48514049c"
+  },
+  "kind": "fog",
+  "kind2": "vapour",
+  "objects": [
+    "tamarackFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mist blocks and settling puffs remain",
+  "flags": []
+}

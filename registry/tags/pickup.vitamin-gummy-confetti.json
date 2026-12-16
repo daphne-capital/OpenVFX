@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "pickup.vitamin-gummy-confetti",
+  "src": {
+    "effects/pickup/vitamin-gummy-confetti.ts": "8faf8431fea6d17ac73c684915ec8f6c443c55de70ef32583e789ff88287b2f9"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "counter",
+    "bowl",
+    "octopus"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tumbling gummy octopus is the effect",
+  "flags": [
+    "moving-matter:bowl",
+    "moving-matter:octopus"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.first-contact",
+  "src": {
+    "effects/ambient/first-contact.ts": "91c203defa81b669e99fb79b38d465453eb13abcda4ea60377b8f4e40655b734"
+  },
+  "kind": "glow",
+  "kind2": "fog",
+  "objects": [
+    "ridge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hovering orbs and haze remain without the ridge",
+  "flags": []
+}

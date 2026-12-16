@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ambient.calm",
+  "src": {
+    "effects/ambient/calm.ts": "2c4a92c20ff8eb2a8284a063f763d5c5f5838a12d0f9d9b3556f16b4c10962a6"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "growing and shrinking breath ring remains",
+  "flags": []
+}

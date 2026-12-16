@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.porter-basket-frame",
+  "src": {
+    "effects/ambient/porter-basket-frame.ts": "4ddfa6d946ac2ef3688e589726adc64b037d1f4d3f30cbcdcedb68b95e28ac8c"
+  },
+  "kind": "jolt",
+  "kind2": "shadow",
+  "objects": [
+    "bundleLoad",
+    "caneBackframe",
+    "lashingStraps"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ground shadow and earth dust remain without the frame",
+  "flags": []
+}

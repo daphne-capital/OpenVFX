@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.telekinesis-lift-ripple",
+  "src": {
+    "effects/energy/telekinesis-lift-ripple.ts": "4b3c1bf931a83e55f08ffb0329c70acd6d081065649b21a0aaa3a4a788f670af"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo rings, strands and motes remain; no prop is drawn",
+  "flags": []
+}

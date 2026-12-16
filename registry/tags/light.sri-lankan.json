@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "light.sri-lankan",
+  "src": {
+    "effects/light/sri-lankan.ts": "c4da735e2b7ab6313e832d7315939fa732e8f54cc854dab9e64f4fda5650d5ca"
+  },
+  "kind": "other",
+  "kind2": "glints",
+  "objects": [
+    "shoot",
+    "basket"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the picked shoot is the effect",
+  "kindWords": "harvest pick arc",
+  "flags": [
+    "basic-shape:basket"
+  ]
+}

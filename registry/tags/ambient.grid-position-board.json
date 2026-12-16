@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.grid-position-board",
+  "src": {
+    "effects/ambient/grid-position-board.ts": "fedd3dc732584f0c04902ad8f3d67c776e258a5767dbeb60f4386cf8b94be8bc"
+  },
+  "kind": "grains",
+  "kind2": "vapour",
+  "objects": [
+    "gridBoxes",
+    "positionBoard"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk powder haze and settling flakes remain without the board",
+  "flags": []
+}

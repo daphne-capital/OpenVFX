@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "portal.lucid-dream-reality-shift",
+  "src": {
+    "effects/portal/lucid-dream-reality-shift.ts": "3fb538fdc8c07f5748c0322bffb5feab5b6a874dd4e74dd7716b49cb187b5cb0"
+  },
+  "kind": "rings",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "outward rings and textured wake remain; nothing object-like",
+  "flags": []
+}

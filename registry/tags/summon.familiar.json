@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "summon.familiar",
+  "src": {
+    "effects/summon/familiar.ts": "642dea0876d7148292a30b52889dae4a33025bba2850f802433f5773c02ef74f"
+  },
+  "kind": "glow",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orb, halo and tail are all effect matter",
+  "flags": []
+}

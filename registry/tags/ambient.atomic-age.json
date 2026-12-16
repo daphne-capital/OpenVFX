@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.atomic-age",
+  "src": {
+    "effects/ambient/atomic-age.ts": "23764ea7085e613b1c12efcc245f261a803996f7933682da1b730ae9e9b9002b"
+  },
+  "kind": "trace",
+  "kind2": "rings",
+  "objects": [
+    "nucleus",
+    "pen"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "traced ellipses and electrons remain without pen and nucleus",
+  "flags": [
+    "basic-shape:pen"
+  ]
+}

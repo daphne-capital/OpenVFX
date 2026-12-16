@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "tech.cold-cathode-numeral-tube",
+  "src": {
+    "effects/tech/cold-cathode-numeral-tube.ts": "ab38b90a8b389da876e917d7a924b6fbda6b3b74fdeb75d10e3fd00f8bb858fb"
+  },
+  "kind": "glow",
+  "kind2": "creep",
+  "objects": [
+    "socket",
+    "traces",
+    "bulb",
+    "cathode"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gas glow remains without the numeral tube",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

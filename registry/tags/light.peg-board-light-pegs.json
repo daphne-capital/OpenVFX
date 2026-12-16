@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.peg-board-light-pegs",
+  "src": {
+    "effects/light/peg-board-light-pegs.ts": "19f510cd65423fa7ff7a8acde1d0ccc784e62d5f4d51824a536ce48ed8f8756e"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "pegBoard",
+    "lightPeg"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seat flash and motes remain; no peg or board",
+  "flags": []
+}

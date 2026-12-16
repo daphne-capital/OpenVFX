@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "vehicle.push-start-crew-run",
+  "src": {
+    "effects/vehicle/push-start-crew-run.ts": "9a1b85cb11000637a9d3028446d8f61940ad506f365c84e6fafd9975eaa28246"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heel dust and grit spray remain; no crew or car",
+  "flags": []
+}

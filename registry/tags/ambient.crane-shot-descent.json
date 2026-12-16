@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.crane-shot-descent",
+  "src": {
+    "effects/ambient/crane-shot-descent.ts": "ec12a573d25d1c807f16080e0281acda5f913c06e11421336ce48c74e1e2d014"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "jibArm",
+    "pivotHinge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light ribbon and glints remain without the jib arm",
+  "flags": [
+    "moving-matter:jibArm"
+  ]
+}

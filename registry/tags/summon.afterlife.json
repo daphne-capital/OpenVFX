@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "summon.afterlife",
+  "src": {
+    "effects/summon/afterlife.ts": "2c14a1bb1bd2aa4801b5bf83211da9482178ec90ebd69e16552a41b670d771de"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "shell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising warmth column and motes remain without the body",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.hot-glue-gun-strings",
+  "src": {
+    "effects/ambient/hot-glue-gun-strings.ts": "25ab87d299907698b0dd30111d4cd2b8d6c6c70e1db06b46e692c6cd83432547"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "pad",
+    "nozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "molten thread and beads remain, unanchored",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.unlock",
+  "src": {
+    "effects/ui/unlock.ts": "882d1fe2b7a19cdc6a4adb50ddd11fbd4092754a0dee939c7a4eda11fb4bffba"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [
+    "shackle",
+    "body"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ring, shine and sparkles remain without the padlock",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.overload",
+  "src": {
+    "effects/energy/overload.ts": "3f75a3d01813eefdf79073c828bde24aedfd8d44c88dc7aa1f961fe07720f068"
+  },
+  "kind": "glow",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing core, arcs and shockwave remain",
+  "flags": []
+}

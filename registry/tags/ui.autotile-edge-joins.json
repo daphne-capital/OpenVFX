@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.autotile-edge-joins",
+  "src": {
+    "effects/ui/autotile-edge-joins.ts": "decdd3ae9762b3a5859c8835732d45cf570de10dea191c0200a76fa7903827fe"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "tileBodies",
+    "cornerCaps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stitch trace, sparks and glints remain without tile bodies",
+  "flags": []
+}

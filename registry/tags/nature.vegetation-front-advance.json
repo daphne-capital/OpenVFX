@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.vegetation-front-advance",
+  "src": {
+    "effects/nature/vegetation-front-advance.ts": "092aafb9eb9f8317f920107b5f152803de844089be4bf8fc1b7d0c4d05a099af"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "plainPatch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the front needs the bare ground it spreads over",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

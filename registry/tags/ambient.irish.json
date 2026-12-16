@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.irish",
+  "src": {
+    "effects/ambient/irish.ts": "8b17a43b0899d0bb559023e12a366e3e51ba8365924e138ddd1d5d796472c6dc"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "spoons"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clack flicks and notes need the spoons",
+  "kindWords": "percussion flicks",
+  "flags": []
+}

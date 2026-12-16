@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.coins-to-hud",
+  "src": {
+    "effects/ui/coins-to-hud.ts": "61858d642f3c6f9dcf800878beb124a389ae33f321d657be4fb1c03101da74d4"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "origin burst, comet tails and arrival pulses remain",
+  "fixes": [
+    "dropped coins: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

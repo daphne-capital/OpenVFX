@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.rivers",
+  "src": {
+    "effects/ambient/rivers.ts": "6daf8afb2ba17b57a888123c484ef321dbc3b74668942a8f17906145980bcd89"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "boulder"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "river flow and foam remain without the boulder",
+  "flags": [
+    "basic-shape:boulder"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.raindrop-lens-smear",
+  "src": {
+    "effects/water/raindrop-lens-smear.ts": "09aa1b5839311dead08958486c4ccac84f5a2fc977da260a8814df85e6217695"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bead and smear track remain, with mist and drips",
+  "flags": []
+}

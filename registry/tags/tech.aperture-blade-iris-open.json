@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.aperture-blade-iris-open",
+  "src": {
+    "effects/tech/aperture-blade-iris-open.ts": "97edcfe2ca5b845c374d41b80b1f3593630266e75456066781ba042448c29dd1"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "blades",
+    "housing",
+    "lockRing"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without the mechanical leaves only a light core remains",
+  "kindWords": "iris aperture open",
+  "flags": [
+    "basic-shape:lockRing"
+  ]
+}

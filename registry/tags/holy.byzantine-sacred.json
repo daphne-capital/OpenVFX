@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "holy.byzantine-sacred",
+  "src": {
+    "effects/holy/byzantine-sacred.ts": "6f2d93e6ee619579106f66b250b57ab47f4085bf7d2eb2685e718b56b78ff6ac"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "border",
+    "figure",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gold glow remains without the icon frame and figure",
+  "flags": []
+}

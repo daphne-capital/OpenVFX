@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.gilding-creep-hex",
+  "src": {
+    "effects/debuff/gilding-creep-hex.ts": "42beba0674d5d2080cf5ac5fb2dbb2685f6533fd040f0d3861434e194c63cbc7"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "rung"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gold creep and sheen remain on any surface",
+  "flags": []
+}

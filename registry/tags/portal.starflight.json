@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "portal.starflight",
+  "src": {
+    "effects/portal/starflight.ts": "8b4a1e7a9bda614d910e48ee47d5421d90fc2d8c3f87f9486296de752e5b5be5"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "plume, shocks and sparks remain; no craft is drawn",
+  "kindWords": "rocket exhaust plume",
+  "flags": []
+}

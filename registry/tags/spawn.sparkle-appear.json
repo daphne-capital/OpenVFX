@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "spawn.sparkle-appear",
+  "src": {
+    "effects/spawn/sparkle-appear.ts": "06004891a56829b333b4912a1fac90bfe960e3766d25dd2ecb0799c2c43f23b8"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "twinkling stars, glint and ring remain",
+  "flags": []
+}

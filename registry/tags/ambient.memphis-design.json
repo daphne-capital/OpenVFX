@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.memphis-design",
+  "src": {
+    "effects/ambient/memphis-design.ts": "22932b8201f1870c49c4fbd749ff4ae4001b12421a4ff72b05fc5be30921be06"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bouncing squiggle with loops; panel field remains",
+  "kindWords": "bouncing squiggle line",
+  "flags": []
+}

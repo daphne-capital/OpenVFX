@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.everyday",
+  "src": {
+    "effects/ambient/everyday.ts": "4e04d495569d7ea259b9ef155a28887b028b7061825c8e24d5232b4698234c06"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "shelves",
+    "chair"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "floor light wedge and dust remain without shelves or chair",
+  "flags": []
+}

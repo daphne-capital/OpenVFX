@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "dash.rhythm-dash-stripe-charge",
+  "src": {
+    "effects/dash/rhythm-dash-stripe-charge.ts": "c3af47b3251b793ef618839e0510e690d2ba1f2ac96c91324cc6d712cb4dd557"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "stripeTrack"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed ribbons and beat sparks remain",
+  "kindWords": "beat-synced stripe lane",
+  "flags": []
+}

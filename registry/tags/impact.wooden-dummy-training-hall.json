@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.wooden-dummy-training-hall",
+  "src": {
+    "effects/impact/wooden-dummy-training-hall.ts": "5d121cf2a40ee0a1bed47efbd98715fc58b0010321ace3d6be6f9a4119a80576"
+  },
+  "kind": "glow",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "grain flush, chips and dust are the whole effect",
+  "flags": []
+}

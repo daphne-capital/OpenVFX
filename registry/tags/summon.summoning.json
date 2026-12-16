@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "summon.summoning",
+  "src": {
+    "effects/summon/summoning.ts": "3cfdd19f1532de001881ed0f760a9bff9ee816d443e5394ee074139ae697b9cf"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flames racing round the loop remain; nothing to remove",
+  "flags": []
+}

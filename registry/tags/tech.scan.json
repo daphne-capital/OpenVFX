@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.scan",
+  "src": {
+    "effects/tech/scan.ts": "b741f4d862c26e66891d670e54a6758f6b445debb3414cc187d13a64d466e160"
+  },
+  "kind": "sweep",
+  "kind2": "hud",
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweeping grid, beam and ping remain without the frame",
+  "flags": []
+}

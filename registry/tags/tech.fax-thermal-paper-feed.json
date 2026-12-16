@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "tech.fax-thermal-paper-feed",
+  "src": {
+    "effects/tech/fax-thermal-paper-feed.ts": "19ec65b8b1349ead4c8ffd733d53fa22b12c1e058245fa6493da78fbb7a9c723"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "chassis",
+    "paper",
+    "rollers"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scanlines and fluff remain without the paper feed",
+  "kindWords": "stepped paper feed",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

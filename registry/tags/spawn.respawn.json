@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "spawn.respawn",
+  "src": {
+    "effects/spawn/respawn.ts": "afca23556e2188b45ea12dfa86d5d82772d71bde8313a2491bc9d167b8e5fc43"
+  },
+  "kind": "other",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the sigil and column are the effect",
+  "kindWords": "rising light column",
+  "flags": []
+}

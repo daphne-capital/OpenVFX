@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "projectile.boomerang",
+  "src": {
+    "effects/projectile/boomerang.ts": "e5f4898bdede2de9d9ce578149dd93bdb1d4b562fdd011439b70ca35de26c873"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing loop trail and catch glint remain without the blade",
+  "flags": [
+    "moving-matter:blade"
+  ]
+}

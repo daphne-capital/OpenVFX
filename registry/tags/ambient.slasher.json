@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.slasher",
+  "src": {
+    "effects/ambient/slasher.ts": "b42126eec0e6e501909edfae4ae7a52b89985c6598ae54d7f6d2106804e30aa2"
+  },
+  "kind": "other",
+  "kind2": "glow",
+  "objects": [
+    "door",
+    "mask",
+    "eyes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "soft halo and bokeh blur remain without door and mask",
+  "kindWords": "focus pull blur",
+  "flags": [
+    "basic-shape:eyes"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.cadence-bloom-resolve",
+  "src": {
+    "effects/arcane/cadence-bloom-resolve.ts": "72fb2649941a97c15d3f5abf5403d1d5911bc164520c1169492252f2fe76562b"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "plinth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shards, bloom rings and chime arcs remain without the plinth",
+  "kindWords": "shard to bead morph",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.measuring-rod-notches",
+  "src": {
+    "effects/light/measuring-rod-notches.ts": "7ca3075db12ab68359afd96bf2437ab1bb3a8df22952ffe2862d6d6c6cbffd03"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "linenBolt",
+    "ellRod"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "notch glints and sparks remain; rod and linen are scenery",
+  "flags": []
+}

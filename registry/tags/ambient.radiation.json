@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.radiation",
+  "src": {
+    "effects/ambient/radiation.ts": "79a19931d03adcec40d20e118164f8ac8a1570198417c48b4c61b117d22b2968"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "water"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blue cone, fleck and specks remain without the water",
+  "flags": [
+    "basic-shape:water"
+  ]
+}

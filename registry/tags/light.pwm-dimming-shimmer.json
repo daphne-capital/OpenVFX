@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.pwm-dimming-shimmer",
+  "src": {
+    "effects/light/pwm-dimming-shimmer.ts": "fde6786201d8d605647a359a4b7faf08fcf38f2843fea981e7bf21affab6af16"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breathing halo and pulse ring remain",
+  "flags": []
+}

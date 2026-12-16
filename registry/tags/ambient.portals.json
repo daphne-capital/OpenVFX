@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.portals",
+  "src": {
+    "effects/ambient/portals.ts": "66b5ff8d18e27a1e10519c053c6f3cd33344b50f9196cad269f3874cd5102258"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "gap"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light wedge and gold dust remain without the door gap",
+  "flags": []
+}

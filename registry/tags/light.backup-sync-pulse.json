@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.backup-sync-pulse",
+  "src": {
+    "effects/light/backup-sync-pulse.ts": "d1ed77c1d02fc5c55f8aaf2f0e7ca2f899bc7af41ef2f6409928a48d488b4385"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "lantern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flare, sync ring and embers remain without the lantern",
+  "flags": []
+}

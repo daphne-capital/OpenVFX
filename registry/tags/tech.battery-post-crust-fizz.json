@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.battery-post-crust-fizz",
+  "src": {
+    "effects/tech/battery-post-crust-fizz.ts": "e28b06aa15c8b8dae5456096f05298c02cd67675721fa8de88220db6d28a3bfc"
+  },
+  "kind": "creep",
+  "kind2": "bubbles",
+  "objects": [
+    "post"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crust bloom and fizz bubbles remain without the post",
+  "flags": []
+}

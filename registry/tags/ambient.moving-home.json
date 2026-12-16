@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.moving-home",
+  "src": {
+    "effects/ambient/moving-home.ts": "defff2e79851c5af3497c34b46f0123c926dbd984704fd8d3b77790efb0b879c"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "box",
+    "gun"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tape strip needs the box flaps to mean anything",
+  "flags": []
+}

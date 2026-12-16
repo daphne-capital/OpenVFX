@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.breadboard-jumper-spark",
+  "src": {
+    "effects/tech/breadboard-jumper-spark.ts": "43075dfe6f6ed5c9d4e2d05b044f688c8d096213075e536e4b346f1d3732107b"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "boardGrid",
+    "jumperWire"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "row sweep light and contact sparks remain without the board",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

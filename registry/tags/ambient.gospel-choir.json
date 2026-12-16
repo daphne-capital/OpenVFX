@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.gospel-choir",
+  "src": {
+    "effects/ambient/gospel-choir.ts": "7f573db7c1e471fc6c872115c3ef344984906038bc5eb9dc97cf929284d443b0"
+  },
+  "kind": "strips",
+  "kind2": "wave",
+  "objects": [
+    "risers",
+    "robes",
+    "heads"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swaying robes are the choir; nothing else remains",
+  "flags": []
+}

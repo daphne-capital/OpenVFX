@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.ground-slam",
+  "src": {
+    "effects/impact/ground-slam.ts": "8081172f21f5119373215c8f14804d59fbe9365e2f09acbadb7fe0339d12fa58"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shock ring, cracks and debris remain; no object drawn",
+  "flags": []
+}

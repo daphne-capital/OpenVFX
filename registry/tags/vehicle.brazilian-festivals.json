@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.brazilian-festivals",
+  "src": {
+    "effects/vehicle/brazilian-festivals.ts": "56c861c44e44cd1d71332b1517c1ed5dad975c5943e9f766fb4b623ecf037bfa"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "float"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shade band, dust and confetti remain without the float",
+  "flags": []
+}

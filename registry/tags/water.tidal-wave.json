@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.tidal-wave",
+  "src": {
+    "effects/water/tidal-wave.ts": "87e1a4b07b28e70bc5d2710cfdffc64536d970ebe74f4e7e909bb188d480651b"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "foam lip, spray and splash remain; no object drawn",
+  "flags": []
+}

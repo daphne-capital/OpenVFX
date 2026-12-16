@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "slash.whip",
+  "src": {
+    "effects/slash/whip.ts": "062c30924030ccb690499b5aeb99fd92e84dbd8554a045d7fcf8963fc037ec98"
+  },
+  "kind": "cord",
+  "kind2": "rings",
+  "objects": [
+    "whip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crack star and crack rings remain without the whip",
+  "flags": [
+    "moving-matter:whip"
+  ]
+}

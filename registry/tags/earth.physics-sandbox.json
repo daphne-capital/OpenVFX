@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "earth.physics-sandbox",
+  "src": {
+    "effects/earth/physics-sandbox.ts": "440b8f95c734bab4f533ba03989de9bf43204be422c8f21012480e273ebf7d0c"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "ladder",
+    "torso",
+    "head",
+    "arms",
+    "legs"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only a dust puff remains; the figure is the effect",
+  "flags": []
+}

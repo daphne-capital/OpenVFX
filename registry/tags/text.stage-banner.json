@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.stage-banner",
+  "src": {
+    "effects/text/stage-banner.ts": "734e2b4358d1320e43d7fe05e331b8429acea25acd54dfa3b2b6b0bbf758bb1e"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweep, rails and sparks remain; no object parts",
+  "flags": []
+}

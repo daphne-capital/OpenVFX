@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.ancient-rome",
+  "src": {
+    "effects/ambient/ancient-rome.ts": "76b948234b2e8a4fe9edaff74fe6160001e3ff92e0b47a5293518f404a825246"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "arches"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shadow bands come only from the arches; glints and dust remain",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

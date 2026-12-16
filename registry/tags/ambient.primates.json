@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.primates",
+  "src": {
+    "effects/ambient/primates.ts": "afc0058f863c9bfe18bb95a40dd1972f7d7703508cf6ab1da31bfa68c5ac5a29"
+  },
+  "kind": "figure",
+  "kind2": "trail",
+  "objects": [
+    "branches",
+    "arms",
+    "body"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the ape is the effect; only swing arcs remain",
+  "fixes": [
+    "dropped leaves: drawn by sprites, effect matter",
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

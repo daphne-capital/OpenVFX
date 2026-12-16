@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.snow-volleyball-sprays",
+  "src": {
+    "effects/ice/snow-volleyball-sprays.ts": "752a4edf1043668a58a08c4dc240cd26520b1fbadc38a3b439ffad5492792875"
+  },
+  "kind": "trace",
+  "kind2": "vapour",
+  "objects": [
+    "court",
+    "net"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk lines and powder spray remain without the net",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

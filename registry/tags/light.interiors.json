@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.interiors",
+  "src": {
+    "effects/light/interiors.ts": "dae846ff5e67f214e5419b47904df57d3dc14daf52862119abb592488f65e454"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun patch on the floor remains; no object",
+  "flags": []
+}

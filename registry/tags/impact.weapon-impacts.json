@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.weapon-impacts",
+  "src": {
+    "effects/impact/weapon-impacts.ts": "721af47f27ebcae9e88e7fada429803abf8a869c9933a1e3bff6709c2b87628b"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crescent sweep and shimmer; no object parts",
+  "flags": []
+}

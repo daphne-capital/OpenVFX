@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.thrust",
+  "src": {
+    "effects/slash/thrust.ts": "518b1d3e89772f179b4ce6f00478bfcd7c193630b362c255f14244892c60e5b4"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "streak, speed lines and air ring remain",
+  "flags": []
+}

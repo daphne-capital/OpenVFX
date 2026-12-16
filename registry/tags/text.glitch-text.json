@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "text.glitch-text",
+  "src": {
+    "effects/text/glitch-text.ts": "0369edfd21b5acf371f3f245d96f40807c0d60c17f621da831479d61f6c47c4d"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scrambling word remains without its plate",
+  "flags": []
+}

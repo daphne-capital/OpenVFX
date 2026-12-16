@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.sidecar-racing-lean",
+  "src": {
+    "effects/vehicle/sidecar-racing-lean.ts": "6a71d351aee145c57daf5308107c99796e265946518fd9491b74c9773472245b"
+  },
+  "kind": "shadow",
+  "kind2": "spray",
+  "objects": [
+    "pod"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stretched shadow, slipstream and spray remain without the pod",
+  "flags": []
+}

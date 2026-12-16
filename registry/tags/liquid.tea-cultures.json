@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.tea-cultures",
+  "src": {
+    "effects/liquid/tea-cultures.ts": "a35ac3fda0d554f348a26d838118c81304ecb362de718e32fa903ee8a609f3c6"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [
+    "bowl",
+    "whisk"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "foam, bubbles and steam remain without bowl and whisk",
+  "flags": [
+    "moving-matter:whisk"
+  ]
+}

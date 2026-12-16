@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.hot-tub-jet-columns",
+  "src": {
+    "effects/water/hot-tub-jet-columns.ts": "749742db1c59391d7f7978573276b27ee925ff5be14938278a6107238ba107c4"
+  },
+  "kind": "liquid",
+  "kind2": "bubbles",
+  "objects": [
+    "tubDeck",
+    "pumpLamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "jet columns, spray and bubbles remain; deck and lamp off",
+  "flags": []
+}

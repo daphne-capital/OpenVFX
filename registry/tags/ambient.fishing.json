@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.fishing",
+  "src": {
+    "effects/ambient/fishing.ts": "c36776b1808b90d7d2353d6d34620c5a0c731aa45af079a6cbda95e6a3b14cd7"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [
+    "lure"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcing line, ripples and spray remain without the lure",
+  "flags": [
+    "moving-matter:lure",
+    "basic-shape:lure"
+  ]
+}

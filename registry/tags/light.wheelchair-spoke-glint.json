@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.wheelchair-spoke-glint",
+  "src": {
+    "effects/light/wheelchair-spoke-glint.ts": "9a8b781f8bac0aed7c867fb282705f35518ce4b3e6799bb9c16df19293269d91"
+  },
+  "kind": "glints",
+  "kind2": "orbit",
+  "objects": [
+    "spokes",
+    "wheel"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flashes are reflections off the spokes",
+  "flags": []
+}

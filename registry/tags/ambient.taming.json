@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ambient.taming",
+  "src": {
+    "effects/ambient/taming.ts": "4515ab84175b9cb863351ac96eedff6b75bae62ed800c4ca62c64155b8c70c6d"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "rope",
+    "line"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the rope loop is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:rope",
+    "moving-matter:line"
+  ]
+}

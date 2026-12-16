@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.breath",
+  "src": {
+    "effects/ambient/breath.ts": "9d6307ad8bf513c44495243a2f3080d6ca81d1b2a66dbe955fae33a3ff15767d"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising breath wisps and frost crystals remain",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.roc-wing-shadow-sweep",
+  "src": {
+    "effects/shadow/roc-wing-shadow-sweep.ts": "44d9ad66d28f57716c019b39b84fa19022d0fd04fcbc6a9358369cd59b79acf3"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "moving wing shadow and sunlit flare remain; no object",
+  "flags": []
+}

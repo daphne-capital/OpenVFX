@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "nature.street-food",
+  "src": {
+    "effects/nature/street-food.ts": "dcd9707fc6d4aad7dde9f0ad5d60ed132e0081898f357d0060ca555755a38e22"
+  },
+  "kind": "flame",
+  "kind2": null,
+  "objects": [
+    "wall",
+    "ring"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame sheet, sparks and glow remain",
+  "fixes": [
+    "dropped greens: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "basic-shape:ring"
+  ]
+}

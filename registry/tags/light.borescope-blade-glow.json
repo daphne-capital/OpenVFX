@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.borescope-blade-glow",
+  "src": {
+    "effects/light/borescope-blade-glow.ts": "8c08672c7cbf5d602958a8656fcc3ba9abae3377de70c77616d3d3ef5b2aeb66"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "turbineCasing",
+    "fibreProbe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rotating halo arc remains across a dark scene",
+  "flags": []
+}

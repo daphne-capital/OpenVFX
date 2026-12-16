@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "portal.mirrors",
+  "src": {
+    "effects/portal/mirrors.ts": "d61cf3feb9aada9795ebad26b089a8388c616f05ea61365c036c4183faceb097"
+  },
+  "kind": "rings",
+  "kind2": "reflect",
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drop rings remain without the lamp",
+  "flags": []
+}

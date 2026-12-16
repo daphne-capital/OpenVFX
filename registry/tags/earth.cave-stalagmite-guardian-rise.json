@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.cave-stalagmite-guardian-rise",
+  "src": {
+    "effects/earth/cave-stalagmite-guardian-rise.ts": "bfc6bb964d71dc75567dbf6d4b610130ad074984c3e4c03ce325b7b99c6de09c"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "caveFloor",
+    "columns"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hum rings, pulse glow and drips remain without the columns",
+  "flags": []
+}

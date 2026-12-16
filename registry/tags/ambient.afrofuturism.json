@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.afrofuturism",
+  "src": {
+    "effects/ambient/afrofuturism.ts": "fd197a0d100723c0a22c591fd49b8b65369a3f9a3beb713b0e257a3fd8d41203"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "tower",
+    "lamps",
+    "bells"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "moving tower shadow and lamp glow remain",
+  "fixes": [
+    "dropped crowd: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "basic-shape:bells"
+  ]
+}

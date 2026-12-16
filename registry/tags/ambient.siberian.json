@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.siberian",
+  "src": {
+    "effects/ambient/siberian.ts": "801d09ab59e6a56bec00fff3feb2e8cf27850394c0b56e8247057a62ffcd2ed2"
+  },
+  "kind": "spray",
+  "kind2": "glints",
+  "objects": [
+    "runner"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snow spray and glitter remain without the runner",
+  "flags": []
+}

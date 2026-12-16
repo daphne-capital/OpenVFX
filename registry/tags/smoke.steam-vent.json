@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "smoke.steam-vent",
+  "src": {
+    "effects/smoke/steam-vent.ts": "8f1bcd486337ccb6ed6eb8f9ab94f390397b0f834dbfa4ef16ba67569cd2c4be"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam jets and wisps remain; no pipe is drawn",
+  "flags": []
+}

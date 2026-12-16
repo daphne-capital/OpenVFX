@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.black-sap-tree-hex",
+  "src": {
+    "effects/debuff/black-sap-tree-hex.ts": "f27e553c73893ba6d3c27ec9241bbfaf5b4e778c4caed17f7ebaa2c4d061856e"
+  },
+  "kind": "creep",
+  "kind2": "drops",
+  "objects": [
+    "ashTrunk",
+    "wardSeal"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sap pool and spores remain; nothing to creep over",
+  "flags": []
+}

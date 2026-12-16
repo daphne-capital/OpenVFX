@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.capillary-light-network",
+  "src": {
+    "effects/light/capillary-light-network.ts": "52b80a6e720ad2f1fc7f24cc0f3e9e8eeda0a5528d0c5644201d815b1531a74f"
+  },
+  "kind": "branch",
+  "kind2": "rim",
+  "objects": [
+    "silhouette"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "branching web and wave ribbons remain without figure",
+  "flags": []
+}

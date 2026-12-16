@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "destruction.walnut-shell-crack-tray",
+  "src": {
+    "effects/destruction/walnut-shell-crack-tray.ts": "bd3d15a5235647a839af5e3539c5b90cfa056a198aadc6c4bffe7fd9fb9aa398"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "stoneTray",
+    "sackMouth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "destruction"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pouring and rolling nut heap remain without tray and sack",
+  "flags": [
+    "moving-matter:sackMouth"
+  ]
+}

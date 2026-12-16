@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "shadow.chivalry",
+  "src": {
+    "effects/shadow/chivalry.ts": "b82265dc0c57910fa2d1bf45cd83b55dcaaf70c982db76bf708ffbd0dd82054a"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "star, streak and glitter remain as the whole effect",
+  "flags": []
+}

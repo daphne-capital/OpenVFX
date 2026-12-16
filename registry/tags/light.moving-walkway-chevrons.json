@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.moving-walkway-chevrons",
+  "src": {
+    "effects/light/moving-walkway-chevrons.ts": "ada09f6920fcad733acf84d3d8e0a888c5f286acc8d23d92d7db3c54179ff070"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "walkwayTrack",
+    "edgeRails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chevron lamp chase remains without the walkway",
+  "flags": []
+}

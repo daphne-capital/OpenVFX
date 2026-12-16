@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.access-badge-flip",
+  "src": {
+    "effects/ui/access-badge-flip.ts": "66a272e5b62073df79a0442451a14382c64ec8604490fbb4b744093b49529583"
+  },
+  "kind": "jolt",
+  "kind2": "shadow",
+  "objects": [
+    "lanyard",
+    "badgeCard"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "desk shadow and clack sparks remain; the badge is the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

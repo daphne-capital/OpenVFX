@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.courtyard-rain-training-puddles",
+  "src": {
+    "effects/water/courtyard-rain-training-puddles.ts": "b9f511e12255da125de9a74431c0a741ccf2b8d2388793a321fe3defe0c48574"
+  },
+  "kind": "drops",
+  "kind2": "vapour",
+  "objects": [
+    "puddleStone",
+    "studentForm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drizzle, breath steam and splashes remain without the figure",
+  "flags": []
+}

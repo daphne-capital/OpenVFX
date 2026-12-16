@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.resistance-wire-glow",
+  "src": {
+    "effects/tech/resistance-wire-glow.ts": "e161679ca94f76b20abd304c78c77cceedff9a7def1c7e8bf817ca09093344ed"
+  },
+  "kind": "lamprow",
+  "kind2": "shimmer",
+  "objects": [
+    "mount",
+    "coil"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat shimmer and sparks remain, but the coil is what glows",
+  "flags": []
+}

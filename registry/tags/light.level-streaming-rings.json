@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.level-streaming-rings",
+  "src": {
+    "effects/light/level-streaming-rings.ts": "94dacf5c4ba89ca8a0f9869f925a855e17cbe0f6ad52f653df23787131b28f78"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "roofs",
+    "lantern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm streaming ring and reveal wave remain without roofs and lantern",
+  "flags": []
+}

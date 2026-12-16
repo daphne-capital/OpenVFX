@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.sami",
+  "src": {
+    "effects/ambient/sami.ts": "c1e01fd5e8a02fd063f0023a1ceb8052a6846303387b7510ddc655f55d8d71d6"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "crust"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crack network and hole marks remain without the snow crust",
+  "flags": []
+}

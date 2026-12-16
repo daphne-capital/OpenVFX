@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.snowboard-halfpipe-wall-lip",
+  "src": {
+    "effects/ice/snowboard-halfpipe-wall-lip.ts": "3bb276a32b7a9231ee2403a4add26e681415c52aaa01f16fe45c7dbe0d6688a8"
+  },
+  "kind": "grains",
+  "kind2": "deform",
+  "objects": [
+    "wall",
+    "crest"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spindrift, crystals and glints remain without the wall",
+  "flags": [
+    "moving-matter:crest"
+  ]
+}

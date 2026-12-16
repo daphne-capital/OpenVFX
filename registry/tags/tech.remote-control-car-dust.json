@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.remote-control-car-dust",
+  "src": {
+    "effects/tech/remote-control-car-dust.ts": "e76601f2f937f48e2143cde10efaeb16b2e97e660e1a43fc385d11d290ecb00b"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "handsetBody",
+    "thumbStick"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "amber lamp glow, radio waves and motes remain",
+  "flags": []
+}

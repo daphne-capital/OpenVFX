@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.school",
+  "src": {
+    "effects/ambient/school.ts": "b84157e612747d2ccd6291ff0038eda1fc7c80f9809e3a33ebd04c6323a617aa"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [
+    "eraser"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sunbeam and drifting chalk dust remain without the eraser",
+  "flags": []
+}

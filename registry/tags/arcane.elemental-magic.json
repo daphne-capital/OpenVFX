@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "arcane.elemental-magic",
+  "src": {
+    "effects/arcane/elemental-magic.ts": "b618dc8afac21fa5438cbe88d606ec364fbbc40f7ece361f252d07818c7d6852"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "palm",
+    "slabs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crack, dust and rubble remain; slabs are the ground",
+  "kindWords": "ground fissure split",
+  "flags": [
+    "basic-shape:palm"
+  ]
+}

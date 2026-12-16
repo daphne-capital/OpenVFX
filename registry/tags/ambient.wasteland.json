@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.wasteland",
+  "src": {
+    "effects/ambient/wasteland.ts": "98254d4bb72f063b96897d7e7512fb6d1ff85dafdd0086219ab5237f338f20c6"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "tower",
+    "window"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust veil and grit remain without the tower",
+  "flags": [
+    "basic-shape:window"
+  ]
+}

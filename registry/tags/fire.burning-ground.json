@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.burning-ground",
+  "src": {
+    "effects/fire/burning-ground.ts": "66571297412110ddd2d56cf44f8fceeccaf33b3e006a2b570b0f3c4936f30120"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [
+    "ground"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame patches, embers and smoke remain without the ground",
+  "kindWords": "creeping ground fire patches",
+  "flags": []
+}

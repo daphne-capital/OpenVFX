@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.hail",
+  "src": {
+    "effects/weather/hail.ts": "7b1dd6497ae60c0b96e3bc815b983173540388eccfe7d221e0e75d66dfef20b7"
+  },
+  "kind": "drops",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hailstones, bounce chips and mist remain; no object",
+  "flags": []
+}

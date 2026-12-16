@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.fae",
+  "src": {
+    "effects/ambient/fae.ts": "c2745f7c0bcf988e152db1ecd5acf96c06a50577c260bf5253af05b0704252ce"
+  },
+  "kind": "creep",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dark turf band with pale shoots, all effect matter",
+  "flags": []
+}

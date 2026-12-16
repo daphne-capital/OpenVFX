@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "debuff.slowed",
+  "src": {
+    "effects/debuff/slowed.ts": "2bb7f7c2aefc98435da7a41f7ed85a5a7a4573c3f6ce7d2ce47f3c24165960a9"
+  },
+  "kind": "liquid",
+  "kind2": "drops",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puddle, drips and bubbles remain",
+  "flags": []
+}

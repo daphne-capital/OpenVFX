@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.unit-test-tick-row",
+  "src": {
+    "effects/ui/unit-test-tick-row.ts": "b989213b7c149eb101ad4ef2d18cd54675878d1860b2464cd1201277fc840d94"
+  },
+  "kind": "lamprow",
+  "kind2": "sweep",
+  "objects": [
+    "bench"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tiles, ticks and scanner run remain without the bench",
+  "flags": []
+}

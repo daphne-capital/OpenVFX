@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.incomprehensible",
+  "src": {
+    "effects/ambient/incomprehensible.ts": "43bc1fff97117502af8782c2210cb4cf67e490f83fc814c262bae13e0e09dc38"
+  },
+  "kind": "glow",
+  "kind2": "vapour",
+  "objects": [
+    "table",
+    "cup"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "impossible glow and steam remain without the cup",
+  "flags": [
+    "basic-shape:table"
+  ]
+}

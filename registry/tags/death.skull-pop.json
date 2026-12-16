@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "death.skull-pop",
+  "src": {
+    "effects/death/skull-pop.ts": "a86e9b0baf16f3d89fc6335c82677e444c90849615ec7fde87497f91c1dea770"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [
+    "skull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pop ring, dust and stars remain without the skull",
+  "flags": [
+    "moving-matter:skull"
+  ]
+}

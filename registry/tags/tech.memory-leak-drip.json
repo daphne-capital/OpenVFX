@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.memory-leak-drip",
+  "src": {
+    "effects/tech/memory-leak-drip.ts": "25fa0a41b15c935a01571f0ede3fffef22815b345c62ed47fbcb2cb8d8c90576"
+  },
+  "kind": "drops",
+  "kind2": "rings",
+  "objects": [
+    "cistern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing droplets and puddle splashes remain without cistern",
+  "flags": []
+}

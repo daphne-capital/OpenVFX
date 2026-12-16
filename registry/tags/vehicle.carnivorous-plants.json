@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.carnivorous-plants",
+  "src": {
+    "effects/vehicle/carnivorous-plants.ts": "5df74447a5ce5f61d5bc9577ae0e4549b69696d65830728e7c46979be9890311"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "trap jaws are the effect; only ripple and sparks remain",
+  "kindWords": "snap trap jaws",
+  "fixes": [
+    "dropped lobes: drawn by sim, effect matter",
+    "dropped teeth: drawn by sim, effect matter",
+    "dropped hair: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

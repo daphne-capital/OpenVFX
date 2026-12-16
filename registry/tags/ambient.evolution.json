@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.evolution",
+  "src": {
+    "effects/ambient/evolution.ts": "4b25833dbc18cc6ab42fd16bbfeae28f7ff528e662471217a25fa087f2d40902"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "rungs",
+    "rails"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the unzipping molecule is the effect; only motes remain",
+  "kindWords": "helix unzip",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

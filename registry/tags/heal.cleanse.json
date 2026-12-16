@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "heal.cleanse",
+  "src": {
+    "effects/heal/cleanse.ts": "fedaabd2d7986614d75a5a662b924c658c42f064944ea484a98b2e3ab3978aad"
+  },
+  "kind": "sweep",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweep band, dark motes and sparkle remain",
+  "flags": []
+}

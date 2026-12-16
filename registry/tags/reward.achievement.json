@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "reward.achievement",
+  "src": {
+    "effects/reward/achievement.ts": "92543e01c8edd8c96be555a167ed0706df9230f7b134747d0f438f0492558069"
+  },
+  "kind": "glints",
+  "kind2": "sweep",
+  "objects": [
+    "medal",
+    "label"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "star burst, twinkles and shine sweep remain",
+  "flags": []
+}

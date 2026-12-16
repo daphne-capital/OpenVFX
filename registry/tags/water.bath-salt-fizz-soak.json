@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.bath-salt-fizz-soak",
+  "src": {
+    "effects/water/bath-salt-fizz-soak.ts": "53ec50963c04327258994b59419af7f509fe5f89ac5f0c7001c9eaf63f0fa477"
+  },
+  "kind": "grains",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "salt grains, dissolving trails and fizz remain",
+  "flags": []
+}

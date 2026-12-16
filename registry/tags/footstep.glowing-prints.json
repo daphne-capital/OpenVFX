@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "footstep.glowing-prints",
+  "src": {
+    "effects/footstep/glowing-prints.ts": "d3e5dd44dd4c71d6b2aa860d932fb7e97cd55384f199ebe507d9b711bd160b94"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing print and rising motes remain; nothing to switch off",
+  "flags": []
+}

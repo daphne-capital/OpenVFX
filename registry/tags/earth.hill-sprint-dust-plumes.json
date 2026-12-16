@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.hill-sprint-dust-plumes",
+  "src": {
+    "effects/earth/hill-sprint-dust-plumes.ts": "b289dbbc3a9b884e9f596a728392368488a12e79e62bf8bbc93fb5657a04a732"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "marlSlope",
+    "firstCone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust column and puffs remain without slope and cone",
+  "flags": [
+    "moving-matter:firstCone"
+  ]
+}

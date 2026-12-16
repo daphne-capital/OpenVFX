@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.hard-drive-platter-spin",
+  "src": {
+    "effects/tech/hard-drive-platter-spin.ts": "57cad256a129dfaeec58072ca9a37c7d68095e3d8a72283577618819f69a5ba8"
+  },
+  "kind": "orbit",
+  "kind2": "rings",
+  "objects": [
+    "platter",
+    "readArm"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rim sheen and ring smear need the platter; nothing useful remains",
+  "flags": []
+}

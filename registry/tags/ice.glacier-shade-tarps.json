@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.glacier-shade-tarps",
+  "src": {
+    "effects/ice/glacier-shade-tarps.ts": "208be3e0d289003fc1038b4444678922d42744ee28b555159e2172e3d9b0f570"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "glacierPoles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snow ring, frost puff and chips remain without the poles",
+  "flags": []
+}

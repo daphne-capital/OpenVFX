@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "cosmic.space-battles",
+  "src": {
+    "effects/cosmic/space-battles.ts": "531673c07856d82f2945ef53b9d87a3e2ab84fec672a228f072cbf316ed7febc"
+  },
+  "kind": "trail",
+  "kind2": "orbit",
+  "objects": [
+    "pursuer",
+    "fighter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cyan spiral trail and sparks remain without craft",
+  "flags": [
+    "moving-matter:pursuer",
+    "moving-matter:fighter"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.mushroom-cloud",
+  "src": {
+    "effects/explosion/mushroom-cloud.ts": "769bce8bf2eaca56e4c53ac6421bd7330cf4ed91b37ecadbc5b4fd8b0138ce32"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising billowing cloud and shockwave rings remain",
+  "flags": []
+}

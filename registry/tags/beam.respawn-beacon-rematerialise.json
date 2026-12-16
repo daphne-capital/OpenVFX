@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "beam.respawn-beacon-rematerialise",
+  "src": {
+    "effects/beam/respawn-beacon-rematerialise.ts": "82bc50626a9d4b36eb18a0c9d9dc9607b4709368911d8b39093b36d31401f02c"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "basePad"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light column, forks and crown rings remain without pad",
+  "kindWords": "light column beacon",
+  "flags": []
+}

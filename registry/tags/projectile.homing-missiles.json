@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "projectile.homing-missiles",
+  "src": {
+    "effects/projectile/homing-missiles.ts": "6e526ea3c9612042cb7efb0f41ce1a3665509bea4ada2ed67bc4c7eba73889f7"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seeker trails and pops remain; no object",
+  "flags": []
+}

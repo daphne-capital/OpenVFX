@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.empathy-colour-aura-read",
+  "src": {
+    "effects/arcane/empathy-colour-aura-read.ts": "c6cacd00ecc6350c750514000465651b2f526e51013ece60a192ce1901bd1ed0"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mood halo and concentric rings remain; nothing is an object",
+  "flags": []
+}

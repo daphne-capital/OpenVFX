@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.dust-settling-clear-sky",
+  "src": {
+    "effects/weather/dust-settling-clear-sky.ts": "9249ec18c41788daadfe9d8b54a7b05bcaa9fda73a9ba69bf991d4ce6aca0c43"
+  },
+  "kind": "fog",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust veil, sunbeams and clearing band remain",
+  "flags": []
+}

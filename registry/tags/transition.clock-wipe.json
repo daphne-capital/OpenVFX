@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.clock-wipe",
+  "src": {
+    "effects/transition/clock-wipe.ts": "e5da7b64dfe7985f8e34d2a4bca58260b63af0369d469012ea0179fe9acc7784"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sweeping wedge and hub need no object parts",
+  "flags": []
+}

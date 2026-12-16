@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.staff-spin-motion-trails",
+  "src": {
+    "effects/light/staff-spin-motion-trails.ts": "7bbfd4f822b141ca5a843ec5caa03ea72b94836f926d33c37117948a051b21a6"
+  },
+  "kind": "sweep",
+  "kind2": "trail",
+  "objects": [
+    "hallLamp",
+    "oakStaff"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sheen needs the staff as its surface",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "projectile.bubble-shot",
+  "src": {
+    "effects/projectile/bubble-shot.ts": "274a4940a5bb9f7fc0ea8c5199a60d660034cd7f8a1607f1da9011504cfca33b"
+  },
+  "kind": "bubbles",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubble, pop droplets and mist; no objects drawn",
+  "flags": []
+}

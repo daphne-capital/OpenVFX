@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.solarpunk",
+  "src": {
+    "effects/cosmic/solarpunk.ts": "642c24cdf4eda0d82d3550ac80274ebfdc8dbe30c4ff17065bb4d893ee7c51d0"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "steps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swaying ferns remain without the stair",
+  "flags": []
+}

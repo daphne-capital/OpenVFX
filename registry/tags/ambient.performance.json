@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.performance",
+  "src": {
+    "effects/ambient/performance.ts": "5fc00360a3dc6286a3ec2606a752692e99dd517ac4fb0e3bf715e8907968ac9b"
+  },
+  "kind": "spray",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "confetti burst and drifting strips remain; nothing is an object",
+  "flags": []
+}

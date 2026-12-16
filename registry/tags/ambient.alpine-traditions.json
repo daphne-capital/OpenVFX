@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.alpine-traditions",
+  "src": {
+    "effects/ambient/alpine-traditions.ts": "4f110d734ad0793e7c1d0f99c351bfd4855628e54a37be044bc0e39a25a22239"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "cup"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising steam ribbons and haze remain without the mug",
+  "flags": []
+}

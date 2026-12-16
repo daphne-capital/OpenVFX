@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.transformer-coil-hum",
+  "src": {
+    "effects/tech/transformer-coil-hum.ts": "3ebc2bf9341b202062bd21ba1ba921c627209163490b6863d5ff83f3823dd696"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "coreStack"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hum rings and corona motes remain; core stack is the device",
+  "flags": []
+}

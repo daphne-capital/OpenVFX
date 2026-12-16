@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.sod-roll-slope-laying",
+  "src": {
+    "effects/nature/sod-roll-slope-laying.ts": "dc8b4a96d67292e61000e4c4768cc94dec304cd62d76a81c21849eab64d38607"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "clayBank",
+    "sodRoll",
+    "turfStrip"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "soil puffs and blades remain; no turf to unroll",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

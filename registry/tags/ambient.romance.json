@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.romance",
+  "src": {
+    "effects/ambient/romance.ts": "c099777fd7b249857ec25b9b49d2472c2b63675372ca31e7d73690676c2e4f8a"
+  },
+  "kind": "trace",
+  "kind2": "drops",
+  "objects": [
+    "fingertip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heart outline fading into running beads remains",
+  "flags": [
+    "basic-shape:fingertip"
+  ]
+}

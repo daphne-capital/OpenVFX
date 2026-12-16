@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.ink",
+  "src": {
+    "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [
+    "water"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dye bloom and rings remain without the water",
+  "flags": [
+    "basic-shape:water"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.seafaring",
+  "src": {
+    "effects/ambient/seafaring.ts": "fcf4f4834d4bb43370abb66a4f9c1affd518e8a17eba8a611a444f46aa9c9c38"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "yard",
+    "pennant"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sail cloth and gust fill remain",
+  "flags": []
+}

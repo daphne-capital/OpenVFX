@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.landing-light-fog-beams",
+  "src": {
+    "effects/light/landing-light-fog-beams.ts": "ea2992adc9d8ca360d6bbdec4cc87b4d3aa4bdef3337347706a7a8eed58be706"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "nosePod"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog beams and runway wash remain; no aircraft drawn",
+  "flags": []
+}

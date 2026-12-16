@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.math",
+  "src": {
+    "effects/ambient/math.ts": "6d1ce1d2da8e89649eb9580feb1fd83f944a91583f54874fbb8f5ad65f7a7a29"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "symbols flying in and snapping into place remain",
+  "flags": []
+}

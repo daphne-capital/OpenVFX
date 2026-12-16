@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.fighting-games",
+  "src": {
+    "effects/ambient/fighting-games.ts": "685d87ea11d7373e76ca6900153e2e5bd86caba8d3a415c7e55c56227edbbb20"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "guard"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and flash remain without the guard",
+  "flags": [
+    "moving-matter:guard"
+  ]
+}

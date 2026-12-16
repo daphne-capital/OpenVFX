@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.ski-carving-snow-spray",
+  "src": {
+    "effects/ice/ski-carving-snow-spray.ts": "b8663b3d1d387b581a333dc79b04263640abae602bdb332854a1428dfd03b219"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ice spray and snow curtain remain; no object",
+  "flags": []
+}

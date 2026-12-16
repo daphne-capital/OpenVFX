@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "shield.orbiting",
+  "src": {
+    "effects/shield/orbiting.ts": "cb48fd1153245dbd40ac3d79a7e534dcea3ce83cc664eca8c67bdf5acf7ef4da"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "track ring and sparks remain; nothing orbits without plates",
+  "fixes": [
+    "dropped plates: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

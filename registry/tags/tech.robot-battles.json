@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.robot-battles",
+  "src": {
+    "effects/tech/robot-battles.ts": "f097e40242e5481639f447be9207036ef29ee4a38866b355575218462acbe04c"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [
+    "disc"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and wake remain without the disc",
+  "flags": []
+}

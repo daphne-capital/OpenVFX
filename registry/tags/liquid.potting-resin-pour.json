@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.potting-resin-pour",
+  "src": {
+    "effects/liquid/potting-resin-pour.ts": "8cdbc5ecc22eaf2a9f4822520799e6303410e976d31cf363b0807076522d83f1"
+  },
+  "kind": "vapour",
+  "kind2": "liquid",
+  "objects": [
+    "cup",
+    "stick"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dye streaks blending remain without the cup",
+  "flags": [
+    "moving-matter:stick"
+  ]
+}

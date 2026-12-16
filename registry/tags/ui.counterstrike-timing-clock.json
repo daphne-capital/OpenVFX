@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.counterstrike-timing-clock",
+  "src": {
+    "effects/ui/counterstrike-timing-clock.ts": "cf721d3ad25ff469da0ec2a1ec848e8c342d266ee8a051d0eae4c7a7eda01772"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "dial"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "needle, sweep and timing window remain without the dial",
+  "flags": []
+}

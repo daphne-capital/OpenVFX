@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.dust-bowl",
+  "src": {
+    "effects/earth/dust-bowl.ts": "29376db1dc98c0af7104b962fb1c59c80d14884693b1b397226dc011640eb163"
+  },
+  "kind": "fog",
+  "kind2": "wash",
+  "objects": [
+    "fence"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rolling dust wall and dimmed sky remain without fence",
+  "flags": []
+}

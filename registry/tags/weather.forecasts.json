@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.forecasts",
+  "src": {
+    "effects/weather/forecasts.ts": "a55efadbc3cc8d0e20ae7529944007839b1c7d0609345a1a3f93cdb83787990d"
+  },
+  "kind": "hud",
+  "kind2": "echo",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "radar arm sweep and fading echoes remain",
+  "flags": []
+}

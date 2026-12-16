@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.telepathy-thread-link",
+  "src": {
+    "effects/arcane/telepathy-thread-link.ts": "b211118d3477873d679e06092bf95595e22c79aabb0c72b566845ddf6623fa50"
+  },
+  "kind": "cord",
+  "kind2": "pathpulse",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "filament with travelling beads; no object parts",
+  "flags": []
+}

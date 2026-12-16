@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "signature.time-seam",
+  "src": {
+    "effects/signature/time-seam.ts": "7beafefd0a899320bbc7e6d07adbf4f9deb187bbc19fec8d4392253af206da77"
+  },
+  "kind": "trace",
+  "kind2": "echo",
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hanging seam, sparks and rewind burst remain without blade",
+  "flags": []
+}

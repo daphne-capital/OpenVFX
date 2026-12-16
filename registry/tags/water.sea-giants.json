@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.sea-giants",
+  "src": {
+    "effects/water/sea-giants.ts": "4b4cafa43179e1ddd515eea621c6063b1bd5bbc7e2e24a276bc26db13ab7eaf9"
+  },
+  "kind": "spray",
+  "kind2": "liquid",
+  "objects": [
+    "whale"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splash, crash and ripples remain without the whale",
+  "flags": [
+    "moving-matter:whale"
+  ]
+}

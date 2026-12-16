@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.adding-machine-dials",
+  "src": {
+    "effects/tech/adding-machine-dials.ts": "b01f9547cf88136db7594b1208a5c8c6a9effac50bd3b378de06286744cbcc53"
+  },
+  "kind": "jolt",
+  "kind2": "shadow",
+  "objects": [
+    "deskPlate",
+    "springCoil",
+    "keyLevers"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only shadow and glints remain; no key to press",
+  "flags": []
+}

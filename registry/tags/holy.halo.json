@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "holy.halo",
+  "src": {
+    "effects/holy/halo.ts": "44b1dcab4bb855daf14878b2e94670ff1c92c4bc25627b277c92a106b5aae0ad"
+  },
+  "kind": "rim",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo ring and underglow are the whole effect",
+  "flags": []
+}

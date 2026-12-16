@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.cartoon-dust-cloud-scuffle",
+  "src": {
+    "effects/impact/cartoon-dust-cloud-scuffle.ts": "ae66aa35b2b36d820002c007d5d01b41a54de0443c7ccff7ec1cc751528b693d"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puffs and dust cloud remain with no object to switch off",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "liquid.lava-pool",
+  "src": {
+    "effects/liquid/lava-pool.ts": "7b1a5ec0e706578fa03c1379f7ca11a87a11077347ccea9dd176e9c219f1842c"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "molten pool, crust and blobs remain; no object",
+  "flags": []
+}

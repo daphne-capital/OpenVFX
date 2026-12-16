@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.quantum",
+  "src": {
+    "effects/ambient/quantum.ts": "91f613aa03486d378c95294c7513b77a3f6f631dec54b5743b6d456addb290d9"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "target"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scattered tracks and bits remain without the target",
+  "flags": [
+    "basic-shape:target"
+  ]
+}

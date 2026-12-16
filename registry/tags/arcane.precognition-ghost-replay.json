@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.precognition-ghost-replay",
+  "src": {
+    "effects/arcane/precognition-ghost-replay.ts": "e65b87f2ce356554e23080546fc891c0e909c3e288f75d0403d477cab31cd39d"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "seerOutline",
+    "futureDouble"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the seer's outline and double are the effect",
+  "flags": []
+}

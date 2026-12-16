@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.andean",
+  "src": {
+    "effects/ambient/andean.ts": "5e6d4b02ba682aae344fdd570d723e89259ec1a05f8b76896eccfe88a854c88e"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "strap",
+    "anchor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "taut shivering threads and light remain without the strap",
+  "flags": [
+    "moving-matter:strap",
+    "basic-shape:anchor"
+  ]
+}

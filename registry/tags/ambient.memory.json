@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.memory",
+  "src": {
+    "effects/ambient/memory.ts": "edf5e884db38a0aa3ca8427a6c6bb00a7b527ada0612ab36a94c9c5dbfd97827"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "full-frame faded wash spreading from origin",
+  "flags": []
+}

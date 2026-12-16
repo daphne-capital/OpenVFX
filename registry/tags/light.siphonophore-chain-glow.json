@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.siphonophore-chain-glow",
+  "src": {
+    "effects/light/siphonophore-chain-glow.ts": "3a9bcbc71989c00c59376ee5ffe39036992cd5f8266734f80ccaf938eb8b7005"
+  },
+  "kind": "pathpulse",
+  "kind2": "lamprow",
+  "objects": [
+    "stemChain",
+    "floatCrown"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the travelling fuse needs its chain to run along",
+  "flags": []
+}

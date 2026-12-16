@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.fossils",
+  "src": {
+    "effects/earth/fossils.ts": "23738e9186f434f8c753d06b6ed8876955fc9660268fff8accb8fe03f1c41e4d"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "matrix",
+    "bone",
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "powder drifts remain without bone and brush",
+  "flags": [
+    "moving-matter:brush"
+  ]
+}

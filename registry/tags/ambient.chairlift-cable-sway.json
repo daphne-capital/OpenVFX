@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.chairlift-cable-sway",
+  "src": {
+    "effects/ambient/chairlift-cable-sway.ts": "6934a694f34346a03a24d3c614f39769a46d51bc05431a21dacecb9251193562"
+  },
+  "kind": "cord",
+  "kind2": "shadow",
+  "objects": [
+    "chairs",
+    "snowSlope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swaying haul cable and snow flurries remain",
+  "flags": [
+    "moving-matter:chairs"
+  ]
+}

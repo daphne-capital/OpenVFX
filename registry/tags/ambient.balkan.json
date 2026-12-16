@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.balkan",
+  "src": {
+    "effects/ambient/balkan.ts": "db1ca863d70322355f5cec0772476698414a5097e3269cbf00250882f939a4fe"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "belt",
+    "bells"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swinging bells are the whole effect",
+  "flags": []
+}

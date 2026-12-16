@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.dawn-first-tracks-piste",
+  "src": {
+    "effects/weather/dawn-first-tracks-piste.ts": "0fdac3d12d5fb0efce9a38f4541008156a17e336efc1e5834eb139f9bc4118ee"
+  },
+  "kind": "sky",
+  "kind2": "wash",
+  "objects": [
+    "ridge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "alpenglow sun crest and spindrift remain without the ridge",
+  "flags": []
+}

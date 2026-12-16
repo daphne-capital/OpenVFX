@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "aura.spiral-ribbons",
+  "src": {
+    "effects/aura/spiral-ribbons.ts": "da88f3e564d2b07ba35d37f5c2f854b0add88b7ea2d35c52e68560a06353ab0f"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spiral ribbons and flower remain",
+  "flags": []
+}

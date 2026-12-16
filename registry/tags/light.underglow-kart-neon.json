@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.underglow-kart-neon",
+  "src": {
+    "effects/light/underglow-kart-neon.ts": "5af0ce178d8ff921f6417f0d8aaebbcee065c1a1a40f57eb04ffa0a5fb5fb6cc"
+  },
+  "kind": "glow",
+  "kind2": "reflect",
+  "objects": [
+    "kartBody"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "neon glow on wet pool remains without kart",
+  "flags": []
+}

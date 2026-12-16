@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.salvage-yard-magnet-crane",
+  "src": {
+    "effects/ambient/salvage-yard-magnet-crane.ts": "57efb72a7f519c09edc2a48b21271c187c245246618f5f9be1a7e2ba0d63e64e"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "drum"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "magnetic halo and ripples remain without drum",
+  "fixes": [
+    "dropped scrap: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

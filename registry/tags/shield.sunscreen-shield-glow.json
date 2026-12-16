@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shield.sunscreen-shield-glow",
+  "src": {
+    "effects/shield/sunscreen-shield-glow.ts": "4148d8e5b50019a160036909f018a0d69c45b30ec0a5b8dcdcf9feb89db5201b"
+  },
+  "kind": "creep",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wet gloss sheen and swirl trails remain; no object parts",
+  "flags": []
+}

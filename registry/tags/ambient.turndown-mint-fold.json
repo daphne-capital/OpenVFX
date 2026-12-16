@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.turndown-mint-fold",
+  "src": {
+    "effects/ambient/turndown-mint-fold.ts": "58f725600b9840a854d83fee8379dbc77b7f3826dc7abc06b695f42a8f7909c4"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "carpetSeam",
+    "wheelContact"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "brass ring and dust remain without seam and wheel",
+  "flags": []
+}

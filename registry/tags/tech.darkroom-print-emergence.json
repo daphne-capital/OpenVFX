@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.darkroom-print-emergence",
+  "src": {
+    "effects/tech/darkroom-print-emergence.ts": "e330bb5c07d1361c9e6e362276c20f62ce66dca655648108d382d1feb903322f"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "bench",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light cone and drifting dust remain without bench or lamp",
+  "flags": []
+}

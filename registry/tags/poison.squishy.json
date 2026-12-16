@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "poison.squishy",
+  "src": {
+    "effects/poison/squishy.ts": "34ca60fe4bfaca9df81d9bd7c9eb3e704447e9da8339f9afc525c9d82166d7f7"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "dish",
+    "base",
+    "middle",
+    "top"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "poison"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the jelly body is the whole effect",
+  "flags": []
+}

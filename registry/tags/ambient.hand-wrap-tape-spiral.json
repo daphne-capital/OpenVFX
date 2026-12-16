@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.hand-wrap-tape-spiral",
+  "src": {
+    "effects/ambient/hand-wrap-tape-spiral.ts": "c49cdb8b25e8862d35e49bd2fdabcda97c6f8bd71fa2d46ec371c26364a6bc95"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "lamp",
+    "bench",
+    "roll"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the cloth tail has nothing anchoring it",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

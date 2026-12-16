@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.waterbed-wobble-ripples",
+  "src": {
+    "effects/water/waterbed-wobble-ripples.ts": "fd9f95cd7b8abff1387aaf4273817cfd425776e9020efc45896dfe6ffe915b9d"
+  },
+  "kind": "rings",
+  "kind2": "deform",
+  "objects": [
+    "bedFrame",
+    "vinylSurface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wave rings and bounce crests remain without the bed",
+  "flags": []
+}

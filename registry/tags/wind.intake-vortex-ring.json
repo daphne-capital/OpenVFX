@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "wind.intake-vortex-ring",
+  "src": {
+    "effects/wind/intake-vortex-ring.ts": "c4c2e382709d74b6f019d1576e4bdbf15fcf4d3f88b3bac70e0a4b0b32c301f6"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "apron",
+    "intake"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "condensation funnel and coils remain without intake and apron",
+  "flags": []
+}

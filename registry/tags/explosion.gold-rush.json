@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "explosion.gold-rush",
+  "src": {
+    "effects/explosion/gold-rush.ts": "38aa0f8f2ce95447939aec529d38126d8a4b38d44adec1cd6a3743f0717ffc1c"
+  },
+  "kind": "liquid",
+  "kind2": "glints",
+  "objects": [
+    "bar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "receding surge, silt and glints remain without the bar",
+  "fixes": [
+    "dropped pebbles: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

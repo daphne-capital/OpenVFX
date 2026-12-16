@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.hum-fog-parting",
+  "src": {
+    "effects/smoke/hum-fog-parting.ts": "d44766f1a18311a8429f064f8ec358d66a391f6c44e0aaa80ebaab7a8d456265"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "stoneRidge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog ribbons lift and part without the stone ridge",
+  "flags": []
+}

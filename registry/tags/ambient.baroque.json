@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.baroque",
+  "src": {
+    "effects/ambient/baroque.ts": "124f1db3525d3db56770ff0b69f2dafa99907321ba05dab704aa0f882528a570"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam, pool and dust remain without the lamp",
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

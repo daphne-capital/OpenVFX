@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "pickup.coin",
+  "src": {
+    "effects/pickup/coin.ts": "3c8ba3eea02013592f138d898fedcea3087062049cabb1a4aebd5a0c70926a31"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "burst ring, sparkles and floating number; no object",
+  "flags": []
+}

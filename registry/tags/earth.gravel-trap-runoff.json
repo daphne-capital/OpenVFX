@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.gravel-trap-runoff",
+  "src": {
+    "effects/earth/gravel-trap-runoff.ts": "185a58c0e9fa5fe374a1d4c6c1d7b7a880bab9646eeb6abb29c2d24e4e07a79b"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "rutBed"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stone and dust spray remain without the trap bed",
+  "flags": []
+}

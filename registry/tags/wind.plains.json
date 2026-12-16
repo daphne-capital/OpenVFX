@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "wind.plains",
+  "src": {
+    "effects/wind/plains.ts": "6c9b2a5c57ebe620c4e5ad68c8120ff777c62c80d25e40676ca3bba2035e2793"
+  },
+  "kind": "wave",
+  "kind2": "sweep",
+  "objects": [
+    "soil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blade wave and chaff remain without the soil",
+  "flags": []
+}

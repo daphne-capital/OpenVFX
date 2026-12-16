@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "spawn.rise-from-ground",
+  "src": {
+    "effects/spawn/rise-from-ground.ts": "04cd33d7834460f672e66060bdb8f6194bddc165d8b0c90903958a1b119ca86a"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; flung clods and dust remain",
+  "flags": []
+}

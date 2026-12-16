@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.cataclysm",
+  "src": {
+    "effects/ambient/cataclysm.ts": "ed1731d0bff85270f73ffa49dc34dfd8b74acdbc093a9bcc2e64f8b6edee29c2"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shell, flash and nebula remain as the blast",
+  "kindWords": "stellar blast",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.tendrils",
+  "src": {
+    "effects/shadow/tendrils.ts": "ff03bf5e87ab321151fa630e8328e61569f642e7befaabd0924450aa7896d85d"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dark tendrils and pool remain; no object parts",
+  "flags": []
+}

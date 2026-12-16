@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.photography",
+  "src": {
+    "effects/tech/photography.ts": "02ff3066d84772bb28cb289912743916b5faaa60f47a4182216019deef762fcd"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "barrel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "iris blades, glare and sparks remain without the barrel",
+  "kindWords": "iris aperture",
+  "flags": [
+    "basic-shape:barrel"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.flowers",
+  "src": {
+    "effects/nature/flowers.ts": "40555aed20ddaeb7554326206c04c3cc33b5ac3e82146c74cedaf2178c2165b2"
+  },
+  "kind": "other",
+  "kind2": "peel",
+  "objects": [
+    "sepals",
+    "petals",
+    "heart"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bloom is the whole effect",
+  "kindWords": "flower bloom",
+  "flags": [
+    "basic-shape:heart"
+  ]
+}

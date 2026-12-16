@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "shadow.vampires",
+  "src": {
+    "effects/shadow/vampires.ts": "1ee5c2554b219c684f4115c5556031f8134b697629485080fafce03e0f9db446"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "tower",
+    "moon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bat swarm remains without the tower and moon",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "wind.wind",
+  "src": {
+    "effects/wind/wind.ts": "71ebb01b6cdb07b8e0c009e9cb526e28cbfd8346aad314aec52762ab36ef9655"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "updraft wisps and dust remain; the leaf is the marker",
+  "kindWords": "leaf spiral lift",
+  "fixes": [
+    "dropped leaf: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

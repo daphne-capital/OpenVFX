@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.sahel-architecture",
+  "src": {
+    "effects/light/sahel-architecture.ts": "81c33f69656ab448e994604c2fdb86055efeaf0d25bc789d3225796e28f8b60e"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "wall",
+    "beams"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shadows need the beam ends; nothing meaningful remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

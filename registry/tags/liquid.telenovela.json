@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.telenovela",
+  "src": {
+    "effects/liquid/telenovela.ts": "45bec79d628be7e92a330a63c82cc1417b67c7741dec074bff79a608cca4158b"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "eye"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "zoom punch and speed lines remain without the eye",
+  "flags": []
+}

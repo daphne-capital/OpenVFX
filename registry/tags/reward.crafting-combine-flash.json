@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "reward.crafting-combine-flash",
+  "src": {
+    "effects/reward/crafting-combine-flash.ts": "c4d3f11fea51443d36cb6cabb48f04a6839ebbc5cb4255f381809674c236329f"
+  },
+  "kind": "orbit",
+  "kind2": "glints",
+  "objects": [
+    "bowl"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting threads, sparkles and flash remain without the bowl",
+  "flags": []
+}

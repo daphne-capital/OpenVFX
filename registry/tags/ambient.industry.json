@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.industry",
+  "src": {
+    "effects/ambient/industry.ts": "c56bdcf9d07b4ef4ef8cabd6edb9d9ffb80e53468060dec927657365952f577d"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "molten sheet, sparks and glare remain; no object",
+  "flags": []
+}

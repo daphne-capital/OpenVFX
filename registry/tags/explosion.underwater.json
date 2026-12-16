@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "explosion.underwater",
+  "src": {
+    "effects/explosion/underwater.ts": "0c4ffef0d28d4503c407489045a0ffd911c956b4668cf3c73db7c91f1b75df69"
+  },
+  "kind": "other",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubble sphere, dome and spray column remain; nothing is an object",
+  "kindWords": "underwater blast dome",
+  "flags": []
+}

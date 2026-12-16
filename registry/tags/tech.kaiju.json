@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.kaiju",
+  "src": {
+    "effects/tech/kaiju.ts": "95fdcf6cfbb83ca70df10243c237db88e1778c652899588d832512d3e8acacb8"
+  },
+  "kind": "deform",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bulge, cracks and dust remain; no creature drawn",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.glider-winch-launch",
+  "src": {
+    "effects/ambient/glider-winch-launch.ts": "530ef0d8358f3b5cdca3a65f5851bb706ce7c56942b6fae8a450b8f8b8688931"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "grassStrip",
+    "launchCable",
+    "winchDrum"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flange glints and dust remain but need the drum",
+  "flags": []
+}

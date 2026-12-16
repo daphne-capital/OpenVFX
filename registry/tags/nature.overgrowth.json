@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "nature.overgrowth",
+  "src": {
+    "effects/nature/overgrowth.ts": "e26e8bc64de597ecafd24e97202afc9a545c19248605c9856a5968d0ed8cfba1"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vines need the wall to climb",
+  "flags": []
+}

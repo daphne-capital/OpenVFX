@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.stun-stars",
+  "src": {
+    "effects/status/stun-stars.ts": "8b257e3d8c075227a1cc0832cf6115c5cdc02f3f54aeabc1046ee0d0a819ad01"
+  },
+  "kind": "orbit",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting stars and twinkles remain; nothing is an object",
+  "flags": []
+}

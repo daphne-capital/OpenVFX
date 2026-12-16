@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.mecha",
+  "src": {
+    "effects/tech/mecha.ts": "86c52f73089b208f71e2dcd1572afc0de65d5356573fd12e75771f6a115ad306"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "doors",
+    "cradle"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glow and dust remain; the cradle lift is the whole effect",
+  "kindWords": "cradle bay lift",
+  "flags": []
+}

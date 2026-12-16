@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.dystopia",
+  "src": {
+    "effects/ambient/dystopia.ts": "621e827b5aee7e0b90b7698ef8512118be4a2abd0327f13c9969266d78290341"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "dome",
+    "pillars"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweeping light wedge remains without the camera dome",
+  "flags": [
+    "basic-shape:pillars"
+  ]
+}

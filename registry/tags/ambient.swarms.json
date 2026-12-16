@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.swarms",
+  "src": {
+    "effects/ambient/swarms.ts": "6a020877d2ea51a57b2a8742d3d365eb6c6f826f36622b925b28044411cfb877"
+  },
+  "kind": "growth",
+  "kind2": "flock",
+  "objects": [
+    "droplet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lattice and swarm remain without the droplet",
+  "flags": []
+}

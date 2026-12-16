@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.cosmic-horror",
+  "src": {
+    "effects/cosmic/cosmic-horror.ts": "56d926380f41ee65af35ae81ad41c452f9b86686b91dadd1dbbb7940529cba00"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "door",
+    "stairs"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "void and dust remain; the stair is the effect",
+  "kindWords": "endless spiral stair",
+  "flags": []
+}

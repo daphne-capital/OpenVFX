@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.door-hanger-sign",
+  "src": {
+    "effects/ambient/door-hanger-sign.ts": "92c660c674ba48f5f8516b04aeee06581ee6001c1e3ce7ef1410cb777e46489c"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "hangerCard",
+    "brassKnob"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swing needs the hanging card; dust and glints remain",
+  "flags": []
+}

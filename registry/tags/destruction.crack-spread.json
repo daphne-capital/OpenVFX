@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "destruction.crack-spread",
+  "src": {
+    "effects/destruction/crack-spread.ts": "3bf8880adeefb319f611f750d28d47a89161c8d3c20490b955ff1c9a6147199c"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cracks, impact glow and chips remain",
+  "flags": []
+}

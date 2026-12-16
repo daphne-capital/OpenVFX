@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.lens-hood-glare-cut",
+  "src": {
+    "effects/light/lens-hood-glare-cut.ts": "a0e277c626e252a859f1f25d61128ced8a079cca0f883c8f4e5dd3b8b9eaf64c"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "lensGlass",
+    "hoodPetals"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flare ghosts and spikes remain; no petals to cast wedges",
+  "flags": []
+}

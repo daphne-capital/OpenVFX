@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.sustain-pedal-glow-hold",
+  "src": {
+    "effects/light/sustain-pedal-glow-hold.ts": "6c9f59dbde5bcc15b91e219c1a8c9576157d99505fa5a2b53ad61ec82901d80d"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "pedalHinge",
+    "lyreStrings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm lamp pool and sustain halo remain without pedal and lyre",
+  "flags": []
+}

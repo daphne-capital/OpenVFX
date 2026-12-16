@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "wind.stadium-crowds",
+  "src": {
+    "effects/wind/stadium-crowds.ts": "c7d73626adfcf13c44de75ec92b63bf65b2a270081e1d20fea942a94dbe9e336"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "stands"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only flashes and cheer remain; no crowd to wave",
+  "fixes": [
+    "dropped fans: drawn by sim, effect matter",
+    "dropped arms: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

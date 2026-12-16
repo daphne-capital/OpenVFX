@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.pitch-bloom-petals",
+  "src": {
+    "effects/nature/pitch-bloom-petals.ts": "dbdf6914b1bad11e5c18b32b1cc9d97502250817d32f4e1bb9a1ab7d8f39911d"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "sepals",
+    "outerPetals",
+    "innerPetals",
+    "stamen"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pitch rings, dew and pollen remain; no flower to open",
+  "kindWords": "petal unfolding bloom",
+  "flags": []
+}

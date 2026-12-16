@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "summon.card-summon",
+  "src": {
+    "effects/summon/card-summon.ts": "36ab295e51a23580b13f1c9bf26f9a274271ad06cde11861e821cb0f58d39272"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "card"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "summon flare, column and ring remain without the card",
+  "kindWords": "card flip summon",
+  "flags": []
+}

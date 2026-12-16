@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.time-stop",
+  "src": {
+    "effects/arcane/time-stop.ts": "58c70839dae33154a586532afb3ca2081e66cc3fef5718a8a7227ddbebb99ad6"
+  },
+  "kind": "rings",
+  "kind2": "wash",
+  "objects": [
+    "dial",
+    "clockwork"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cold tint, tick rings and motes remain without the dial and clockwork",
+  "flags": []
+}

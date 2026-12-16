@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.chinese-opera",
+  "src": {
+    "effects/ambient/chinese-opera.ts": "67bd2d55a611311fd9c9d6de456b76e3ff9f33132e817006f28cb68781c31491"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "painted stroke, glint and flecks remain without brush",
+  "flags": [
+    "basic-shape:brush"
+  ]
+}

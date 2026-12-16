@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "smoke.ring",
+  "src": {
+    "effects/smoke/ring.ts": "c32ad947106d926fa639caac89e8def163d7f9fcc97e78169e1cf6c86da5d32e"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke ring and wisps remain; no object",
+  "flags": []
+}

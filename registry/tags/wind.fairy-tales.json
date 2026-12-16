@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "wind.fairy-tales",
+  "src": {
+    "effects/wind/fairy-tales.ts": "e7449e9c6c98eb09e3257be590775b3bc0c73abfd8bc7d05d7ec12db62475575"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [
+    "floor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "starburst glint and spark ring remain without the floor",
+  "flags": [
+    "basic-shape:floor"
+  ]
+}

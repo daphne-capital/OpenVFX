@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.clean-linen-line-flutter",
+  "src": {
+    "effects/ambient/clean-linen-line-flutter.ts": "df6b4610cd9494b89a1e70fe16190075fb3d0b0f6f0266adcf83637b748d6f99"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "cottonLine",
+    "woodenPegs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swaying linen sheet, breeze and drips remain",
+  "flags": [
+    "moving-matter:cottonLine",
+    "moving-matter:woodenPegs"
+  ]
+}

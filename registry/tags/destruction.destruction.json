@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "destruction.destruction",
+  "src": {
+    "effects/destruction/destruction.ts": "ef4e75c05b1ac8d396ed32b2524e3b4dc0b444d865a18c9a6570c055252130c6"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "pane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "star crack, chips and glints remain without the pane",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.courtroom",
+  "src": {
+    "effects/ambient/courtroom.ts": "258e3386364ec12d42c9c5c491865a4db865f0d129c47337422d1a71f709ebe6"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "block",
+    "gavel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "impact flash, rings and chips remain without gavel and block",
+  "flags": []
+}

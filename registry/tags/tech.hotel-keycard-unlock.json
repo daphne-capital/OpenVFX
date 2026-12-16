@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.hotel-keycard-unlock",
+  "src": {
+    "effects/tech/hotel-keycard-unlock.ts": "3272e95517c0dd1fed0fd30ad2b27030b9c106584221534f820b5a9ef5c18006"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "reader",
+    "card"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swipe arc, unlock ring and sparks remain",
+  "flags": [
+    "moving-matter:card"
+  ]
+}

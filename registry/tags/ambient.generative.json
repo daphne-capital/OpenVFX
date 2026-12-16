@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "ambient.generative",
+  "src": {
+    "effects/ambient/generative.ts": "fef47add93498d7827db0e1e5fc7eabb3da600da541328aa6debf6f9e999cdb1"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "strokes and sink glow are the whole effect",
+  "kindWords": "flow field strokes",
+  "flags": []
+}

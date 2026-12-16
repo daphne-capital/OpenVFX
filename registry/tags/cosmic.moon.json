@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.moon",
+  "src": {
+    "effects/cosmic/moon.ts": "fc41d67185123665fc83e8e6d8882d2839acfc0a65b8bb221c50a0b38dd75c42"
+  },
+  "kind": "sky",
+  "kind2": "fog",
+  "objects": [
+    "ground"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "moon disc and halo remain without the ground",
+  "flags": [
+    "basic-shape:ground"
+  ]
+}

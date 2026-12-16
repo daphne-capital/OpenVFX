@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.bubbles",
+  "src": {
+    "effects/water/bubbles.ts": "535ed939c85ebe800f4da57815fcdd37da20102f6a26ac45968cd3f79bb46c22"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [
+    "vent"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubbles rise without the vent",
+  "flags": [
+    "basic-shape:vent"
+  ]
+}

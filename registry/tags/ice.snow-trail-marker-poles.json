@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.snow-trail-marker-poles",
+  "src": {
+    "effects/ice/snow-trail-marker-poles.ts": "dbe32fb67ddb9617b254a1bc3fae94eaed2820eb50a80fa8dbb39b337a6c7ed6"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "poles",
+    "snowBank"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ice"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cap halos still chase along the trail without poles",
+  "flags": []
+}

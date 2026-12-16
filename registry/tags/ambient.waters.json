@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.waters",
+  "src": {
+    "effects/ambient/waters.ts": "efe13b12a15539841e4af22f8aff9cee759bf5c35be0d5b12f35ade49cc767e2"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "spout"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drips, beads and splashes remain",
+  "flags": [
+    "moving-matter:spout"
+  ]
+}

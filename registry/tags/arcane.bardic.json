@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.bardic",
+  "src": {
+    "effects/arcane/bardic.ts": "66a151fa882a4773ff71ab4e56e7e3390ff4484d5edb2ac4e929584922da1918"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the hummed ribbon is all effect matter",
+  "flags": []
+}

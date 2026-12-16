@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.crystal-bloom",
+  "src": {
+    "effects/ice/crystal-bloom.ts": "a6694a5b7ee9315bf6893646586fc88e9a3154e9d69a79f43ffbc4c42c113e1c"
+  },
+  "kind": "branch",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crystal frost and glints remain; no object drawn",
+  "flags": []
+}

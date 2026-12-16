@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.storm-clouds",
+  "src": {
+    "effects/weather/storm-clouds.ts": "fe37cadd9446d13cfd54cdd2b12f7af174d4309104b60cf8d7eb9a7c2cb01911"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clouds, sheet flashes and virga remain",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.bellhop-brass-cart",
+  "src": {
+    "effects/ambient/bellhop-brass-cart.ts": "9f7d1138f60ae2c892466c7754b5e5beef2648765048955e5d5953b8870d18dd"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [
+    "threshold",
+    "brassCart"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puff and knock rings remain without the cart",
+  "flags": [
+    "moving-matter:brassCart"
+  ]
+}

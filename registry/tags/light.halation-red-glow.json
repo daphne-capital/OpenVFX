@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.halation-red-glow",
+  "src": {
+    "effects/light/halation-red-glow.ts": "113eeef344613a1476668430c948dcb7e8efe9985ba1216cc303fa715925d3e0"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "bulb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "coral halation ring and mist remain without the bulb",
+  "flags": []
+}

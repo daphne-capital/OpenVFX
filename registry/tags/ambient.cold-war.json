@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.cold-war",
+  "src": {
+    "effects/ambient/cold-war.ts": "5b464a97f34e518c6f638672777789abda25c67ea5d13622f778668ae6e2f0c1"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "hills",
+    "fence",
+    "lamps",
+    "floodlights"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lights switching on in a row remain without fence and posts",
+  "flags": []
+}

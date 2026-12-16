@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "liquid.splatter",
+  "src": {
+    "effects/liquid/splatter.ts": "4c84b9142dc6e33980ff6be7e85808d947474c8f52b7cf3e1280632355c5f1b6"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splat, droplets and ring remain; no object parts",
+  "flags": []
+}

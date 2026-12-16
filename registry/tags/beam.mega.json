@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "beam.mega",
+  "src": {
+    "effects/beam/mega.ts": "f01a69e114a0dca779ce85af4bc3f1f12004cb73b93c7a0695ac7b4ab31736ad"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam, charge and rings remain; no object",
+  "kindWords": "energy beam",
+  "flags": []
+}

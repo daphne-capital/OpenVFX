@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.melanesian",
+  "src": {
+    "effects/ambient/melanesian.ts": "f2f43f7b10e7a755152b33b0705cd78ac9d319f50a625ba12acfa87083dc76c7"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "platform",
+    "ground"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paid-out vine with marks and tip remains",
+  "flags": [
+    "moving-matter:platform",
+    "moving-matter:ground"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.art-deco",
+  "src": {
+    "effects/ambient/art-deco.ts": "bfd519e5e8246fae0325bc202d1e822d2151a556314d9829477a3a77f0dcc928"
+  },
+  "kind": "peel",
+  "kind2": "sweep",
+  "objects": [
+    "emblem",
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweep and sunburst rays remain without cloth and medallion",
+  "flags": []
+}

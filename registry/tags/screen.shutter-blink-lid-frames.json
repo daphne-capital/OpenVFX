@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "screen.shutter-blink-lid-frames",
+  "src": {
+    "effects/screen/shutter-blink-lid-frames.ts": "e230e72554ef6645563f92c1e0a64ce9a4a96517b07c7790bd6d1675fecb9257"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "blades",
+    "rim"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the aperture glow alone is not the shutter",
+  "kindWords": "shutter blade iris",
+  "flags": []
+}

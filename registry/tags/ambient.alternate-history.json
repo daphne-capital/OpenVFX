@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.alternate-history",
+  "src": {
+    "effects/ambient/alternate-history.ts": "7191df5760be09fe660e5cdd3f5a56aede8b72a87fea9a3010db6ac80ebc0cef"
+  },
+  "kind": "branch",
+  "kind2": "trace",
+  "objects": [
+    "coast",
+    "river"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "forked ink lines and drift remain without the coastline",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.ancient-china",
+  "src": {
+    "effects/ambient/ancient-china.ts": "53cf5e1f176f67ce01f0deda61e09b73a963c09959df5cc7aca0321b61beda7a"
+  },
+  "kind": "glow",
+  "kind2": "shadow",
+  "objects": [
+    "figures",
+    "lantern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light pool and dust remain; shadows need the figures",
+  "flags": []
+}

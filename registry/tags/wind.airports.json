@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "wind.airports",
+  "src": {
+    "effects/wind/airports.ts": "39da4839f06aea697d1fb92b3095663d409160decaeb7747ab3cb7efc1120b3f"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "runway",
+    "threshold"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "centerline pulse and haze remain without runway",
+  "flags": []
+}

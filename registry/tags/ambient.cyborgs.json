@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.cyborgs",
+  "src": {
+    "effects/ambient/cyborgs.ts": "d57a7e082b21f65d0b078f98a45f3ad2cfd2f22b2eddc4d706357456787b9184"
+  },
+  "kind": "pathpulse",
+  "kind2": "lamprow",
+  "objects": [
+    "hand",
+    "fingers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "current pulse and circuit sparks remain without the hand",
+  "flags": []
+}

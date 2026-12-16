@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.matchmaking-orbit-ring",
+  "src": {
+    "effects/ui/matchmaking-orbit-ring.ts": "c64ac30a23f33f288740162ac9cce698644b412c16a1753221a69e54dac6d98b"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "gatehouse"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting dots and trails remain without the gatehouse",
+  "flags": []
+}

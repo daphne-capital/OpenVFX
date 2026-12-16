@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "destruction.wood-break",
+  "src": {
+    "effects/destruction/wood-break.ts": "c5ca66cedb66dc526190043f4dd087979ec16510a5c0b901fa26eb59f0ca1db1"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splinters, chips and dust remain without the planks",
+  "fixes": [
+    "dropped planks: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

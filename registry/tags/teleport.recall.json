@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "teleport.recall",
+  "src": {
+    "effects/teleport/recall.ts": "922ec1453923bea318c53273e908521f3079dd7773639912f8bb629bbe06b622"
+  },
+  "kind": "other",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rune circle, streams and column are the whole effect",
+  "kindWords": "channel light column",
+  "flags": []
+}

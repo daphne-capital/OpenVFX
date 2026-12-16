@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "smoke.column",
+  "src": {
+    "effects/smoke/column.ts": "c5071aa91e42a0a75abd6662912216ffafb0de1e75953d7f44a4af4c85a40da5"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke column remains; no object",
+  "flags": []
+}

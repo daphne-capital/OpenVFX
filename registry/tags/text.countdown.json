@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.countdown",
+  "src": {
+    "effects/text/countdown.ts": "08bf4ba91606b2fb191faa2d8e5361511a059114b684ddc9d327a2901dc32186"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "numbers and streaks remain; no object parts",
+  "flags": []
+}

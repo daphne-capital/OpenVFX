@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "ambient.puppetry",
+  "src": {
+    "effects/ambient/puppetry.ts": "e50928606e6b53e43526a16eb2ad2ece0163a1fc130f976a765c82710b9b10f9"
+  },
+  "kind": "figure",
+  "kind2": "cord",
+  "objects": [
+    "table",
+    "figure",
+    "strings",
+    "cross"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the marionette figure is the whole effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:table"
+  ]
+}

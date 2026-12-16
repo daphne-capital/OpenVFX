@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.airport-floor-arrows",
+  "src": {
+    "effects/ui/airport-floor-arrows.ts": "7ab4521b947b0b2ef9dc5384c7d7255ecb7764b1c5c4bb6153b5f652a7777541"
+  },
+  "kind": "glyph",
+  "kind2": "sweep",
+  "objects": [
+    "lane",
+    "guide"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stencil arrows and sheen remain without lane lines",
+  "flags": []
+}

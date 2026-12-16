@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.pilgrimage-journeys",
+  "src": {
+    "effects/ambient/pilgrimage-journeys.ts": "cd86f739fdaefc966398c4a490cfc897d9835368a1897bb231403d064a1eaaa6"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "post",
+    "shell"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "raking sun and glints with no carved shell to light",
+  "flags": []
+}

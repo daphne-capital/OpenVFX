@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.clockpunk",
+  "src": {
+    "effects/tech/clockpunk.ts": "e83342895516edb54a7209380801572130a8b9bf2358b3a7759a21bc8b5dda81"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "dial",
+    "wheel"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the turning gears are the whole effect",
+  "flags": []
+}

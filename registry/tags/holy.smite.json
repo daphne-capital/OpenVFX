@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "holy.smite",
+  "src": {
+    "effects/holy/smite.ts": "3c41a7ed8d5b63fb7901322f50f894076d7ffe9b111f091c169787740efc36e5"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, rays and motes remain without the holy blade",
+  "flags": []
+}

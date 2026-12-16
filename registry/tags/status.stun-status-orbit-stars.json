@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.stun-status-orbit-stars",
+  "src": {
+    "effects/status/stun-status-orbit-stars.ts": "0fbb58fd51bc2e3965efc798779c7f80a8e451ddf65a4a7f54b665fd5326874a"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting stars and sparkles remain",
+  "flags": []
+}

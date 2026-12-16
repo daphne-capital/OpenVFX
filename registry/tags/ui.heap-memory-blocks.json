@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.heap-memory-blocks",
+  "src": {
+    "effects/ui/heap-memory-blocks.ts": "952951842593f61ace367befeb358323a4b4edc38cccc4f347d7a3ba7ee33038"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heap grid, scan bar and snap sparks are the whole effect",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "vehicle.jet-bridge-telescope",
+  "src": {
+    "effects/vehicle/jet-bridge-telescope.ts": "590b9ef3e744bdcc37e5266f4d0510ef4e8df2d4e2b1f9b64078009cc7b1cf6c"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "bridge",
+    "dockRing"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rail streaks and puffs alone; the bridge is the effect",
+  "kindWords": "telescoping bridge extend",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:dockRing"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "fire.dimming-lamp-flame-hex",
+  "src": {
+    "effects/fire/dimming-lamp-flame-hex.ts": "56958da81dfccdffb3450a726a80f4526ab3c657760e1d111b78ca754f5b36cc"
+  },
+  "kind": "creep",
+  "kind2": "flame",
+  "objects": [
+    "brassLamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tarnish creep and flame remain without the brass lamp",
+  "flags": []
+}

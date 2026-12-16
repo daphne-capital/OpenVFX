@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.aquifer-recharge-well-field",
+  "src": {
+    "effects/water/aquifer-recharge-well-field.ts": "32012222697a4c9d05c5c21b0fd5ef5a64245d3f27a988d1b94e3114e4d5193e"
+  },
+  "kind": "drops",
+  "kind2": "liquid",
+  "objects": [
+    "standpipe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drips and pour stream remain",
+  "flags": []
+}

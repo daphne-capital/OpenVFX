@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "summon.dragons",
+  "src": {
+    "effects/summon/dragons.ts": "cea5fbeb4b34f37f1199e059242343fd3e85b6d41fd38d430ec88c96304ae59e"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "wing",
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gust, dust and seeds remain",
+  "kindWords": "downdraft gust",
+  "flags": []
+}

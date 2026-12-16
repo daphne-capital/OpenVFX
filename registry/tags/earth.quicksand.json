@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.quicksand",
+  "src": {
+    "effects/earth/quicksand.ts": "425034841dfed5bcc2ac43c9abb8fb1a02d7e6f7c96657553a428054c7198a78"
+  },
+  "kind": "vortex",
+  "kind2": "grains",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swirling sand, grains and haze remain; no object parts",
+  "flags": []
+}

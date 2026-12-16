@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "reward.level-up",
+  "src": {
+    "effects/reward/level-up.ts": "e9f459952f44318ad28b38c1185fee51ba5c1c599ede4aff1366fe2a2859c890"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "floor rings and stars remain; no object parts",
+  "flags": []
+}

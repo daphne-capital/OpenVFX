@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ui.clipboard-paste-flutter",
+  "src": {
+    "effects/ui/clipboard-paste-flutter.ts": "ec1474eecc10c930c214d0d6ce276295bd082d86ce488e2fd37e19e892223c16"
+  },
+  "kind": "strips",
+  "kind2": "rings",
+  "objects": [
+    "card"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "card flutter is the effect; the ring alone is not",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "split-shape:card:ui-clipboard-paste-flutter#snippetCard",
+    "moving-matter:card"
+  ]
+}

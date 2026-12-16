@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shield.ward",
+  "src": {
+    "effects/shield/ward.ts": "8b55c518cc0b749f21441f7d15f301eee515823047e1da46bc0d162886a26f2e"
+  },
+  "kind": "glyph",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rune ring and curtain are all effect matter",
+  "flags": []
+}

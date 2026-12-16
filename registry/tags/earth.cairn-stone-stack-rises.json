@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.cairn-stone-stack-rises",
+  "src": {
+    "effects/earth/cairn-stone-stack-rises.ts": "9d97a4d0afc48e0ae89632e693efaf54f5e361d188e2523b898795d92fb16d13"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "pebbles"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wave foam and spray remain; no pebbles to sort",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

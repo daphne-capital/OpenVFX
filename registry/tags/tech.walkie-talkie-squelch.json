@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.walkie-talkie-squelch",
+  "src": {
+    "effects/tech/walkie-talkie-squelch.ts": "6a64a44011ef212c49830961c010d9cddd04998e9bbdf51d03821490ac28c8c5"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "handset",
+    "whip"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only squelch rings and static motes remain; no whip",
+  "kindWords": "telescoping antenna snap",
+  "flags": []
+}

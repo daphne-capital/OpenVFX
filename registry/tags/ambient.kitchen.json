@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.kitchen",
+  "src": {
+    "effects/ambient/kitchen.ts": "efb6d1d27751de4567cea20d57d7ccbbd1dd7fe3e68273a99511b71194d22920"
+  },
+  "kind": "shimmer",
+  "kind2": "rings",
+  "objects": [
+    "rim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat shimmer and ripples remain without the pan rim",
+  "flags": []
+}

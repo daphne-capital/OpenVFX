@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.reversible-jacket-turn",
+  "src": {
+    "effects/ambient/reversible-jacket-turn.ts": "2f3f8e880b40990705e910737e3720af98b91008c0c8df06fcabed4b5a79859c"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "cloth"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the turning cloth is the whole effect",
+  "flags": []
+}

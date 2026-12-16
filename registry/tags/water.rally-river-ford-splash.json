@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.rally-river-ford-splash",
+  "src": {
+    "effects/water/rally-river-ford-splash.ts": "e6da71319e1ea912147566014bb3c3769718e913441d035c2960afad088ed2e1"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drops, foam and ripples remain without a vehicle",
+  "flags": []
+}

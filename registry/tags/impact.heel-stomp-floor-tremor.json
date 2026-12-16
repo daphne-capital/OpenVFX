@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.heel-stomp-floor-tremor",
+  "src": {
+    "effects/impact/heel-stomp-floor-tremor.ts": "cbbd9bd97ce8ba3c5aad20f0189667b4f47252de43ca3ed794c326177bbf20c6"
+  },
+  "kind": "rings",
+  "kind2": "shimmer",
+  "objects": [
+    "dojoPlanks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shockwave rings and seam sparks remain without the planks",
+  "flags": []
+}

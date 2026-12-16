@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.solder-paste-stencil-wipe",
+  "src": {
+    "effects/tech/solder-paste-stencil-wipe.ts": "2a7322a83bff4eae1b413aed1410f61948e38f7c511c72027e4c098c87bc3bd6"
+  },
+  "kind": "sweep",
+  "kind2": "liquid",
+  "objects": [
+    "stencilFoil",
+    "squeegeeBlade"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paste smear and specks remain; no blade pushes the bead",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

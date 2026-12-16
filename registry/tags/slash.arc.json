@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "slash.arc",
+  "src": {
+    "effects/slash/arc.ts": "e9ce4d46b6a79cf5461ff7a0383bdabfe3057c6a0fcce4bb5f6d2e16eb4a0282"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crescent edge, sparks and glints remain; no blade",
+  "flags": [
+    "moving-matter:blade"
+  ]
+}

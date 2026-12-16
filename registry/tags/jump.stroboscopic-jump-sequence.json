@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "jump.stroboscopic-jump-sequence",
+  "src": {
+    "effects/jump/stroboscopic-jump-sequence.ts": "c06d10779b24376d1c276c40cb45ca9dc84317e8a7db32485a8a737975ee407f"
+  },
+  "kind": "echo",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "afterimage copies and arc trail are the whole effect",
+  "flags": []
+}

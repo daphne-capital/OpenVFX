@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "earth.earth-orbit",
+  "src": {
+    "effects/earth/earth-orbit.ts": "8dc5829031bc50168741291f957b3e60cfbb23b41f961cf704cc6c48d3cbc273"
+  },
+  "kind": "sky",
+  "kind2": null,
+  "objects": [
+    "globe"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the planet disc is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

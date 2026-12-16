@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "reward.chest-open",
+  "src": {
+    "effects/reward/chest-open.ts": "23ea1f5c8d69e1cb579d28b688336dd1a878e6c5fe1a9c7d61e5b3057360a029"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the rays and motes are the effect",
+  "kindWords": "ray fan burst",
+  "flags": []
+}

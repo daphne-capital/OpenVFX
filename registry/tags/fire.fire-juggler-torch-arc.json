@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.fire-juggler-torch-arc",
+  "src": {
+    "effects/fire/fire-juggler-torch-arc.ts": "5ffee63f5c57e0241d451a385f14324198abdc7353e118721b5b3a03947ec512"
+  },
+  "kind": "trace",
+  "kind2": "trail",
+  "objects": [
+    "cobbles",
+    "torch"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk ring trace and torch-arc glow remain without the cobbles",
+  "flags": []
+}

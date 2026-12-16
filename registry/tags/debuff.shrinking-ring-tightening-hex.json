@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "debuff.shrinking-ring-tightening-hex",
+  "src": {
+    "effects/debuff/shrinking-ring-tightening-hex.ts": "279473709c3d03d25917adcd512a907bed649ceb0b3e52ccf22e1df43f687f63"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "signetBand",
+    "hexBrackets"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the constricting ring is the effect; seam light alone is not",
+  "kindWords": "ring constricting band",
+  "flags": []
+}

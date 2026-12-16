@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.airfield-fog-burnoff",
+  "src": {
+    "effects/smoke/airfield-fog-burnoff.ts": "6cecb314a6b85a148a9f1391cfa2f14a7ee70e08c4d7b80d878429ecc13eb3b7"
+  },
+  "kind": "fog",
+  "kind2": "peel",
+  "objects": [
+    "tarmacSlab",
+    "apronLamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mist lift and dew remain without tarmac and lamps",
+  "flags": []
+}

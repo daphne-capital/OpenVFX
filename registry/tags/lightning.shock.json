@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "lightning.shock",
+  "src": {
+    "effects/lightning/shock.ts": "d5446a0fe8ce65cd75cee0b2fb688a26958df82510f5b7b2fafcf59ebc991d9c"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcs, ground arcs and sparks need no target",
+  "flags": []
+}

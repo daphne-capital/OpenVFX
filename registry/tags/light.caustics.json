@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.caustics",
+  "src": {
+    "effects/light/caustics.ts": "276b63b212aa8a4ce3ee9acdd87c5b0084bce3af26522445433ee3ca73be72c5"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "pool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "caustic web and shimmer remain without the pool",
+  "flags": []
+}

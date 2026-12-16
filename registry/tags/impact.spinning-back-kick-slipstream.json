@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.spinning-back-kick-slipstream",
+  "src": {
+    "effects/impact/spinning-back-kick-slipstream.ts": "6a9d133ea38eb658e2d661e29e2641beeb0c0a564eae6b7bfdeaaf0d93f6f43b"
+  },
+  "kind": "vortex",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "slipstream, grit sparks and grip glow remain; nothing to remove",
+  "flags": []
+}

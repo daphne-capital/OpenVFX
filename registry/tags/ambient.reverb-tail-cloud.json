@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.reverb-tail-cloud",
+  "src": {
+    "effects/ambient/reverb-tail-cloud.ts": "945e21c79bbd5ede903e86f46432824d6bcbafc84b8ce21be9da967c90ce0a41"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "vaultRibs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pale haze cloud remains without the vault arches",
+  "flags": []
+}

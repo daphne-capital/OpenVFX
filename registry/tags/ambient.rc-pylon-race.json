@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.rc-pylon-race",
+  "src": {
+    "effects/ambient/rc-pylon-race.ts": "fd474b37e585d75da78d17b20656f748a600534c5eff3d60a9abb03d85c739cd"
+  },
+  "kind": "sweep",
+  "kind2": "creep",
+  "objects": [
+    "toolbox"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "oil sheen band, streak and sun glints remain",
+  "flags": []
+}

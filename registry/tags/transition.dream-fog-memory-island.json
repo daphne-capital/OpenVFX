@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "transition.dream-fog-memory-island",
+  "src": {
+    "effects/transition/dream-fog-memory-island.ts": "0cc9708854de7d6e89b85caa60af510867cbe29820dd215bd8e6199e4ff44545"
+  },
+  "kind": "fog",
+  "kind2": "reflect",
+  "objects": [
+    "bay",
+    "lanterns"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog rolls on with no bay or lanterns",
+  "flags": []
+}

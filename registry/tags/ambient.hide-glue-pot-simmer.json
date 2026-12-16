@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.hide-glue-pot-simmer",
+  "src": {
+    "effects/ambient/hide-glue-pot-simmer.ts": "d0766e7d3c2b04a74965a1ec288a486ffdca62fcac3962bde8fcbf6c4b89029c"
+  },
+  "kind": "vapour",
+  "kind2": "glow",
+  "objects": [
+    "burner",
+    "jacket",
+    "innerPot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising steam, bubbles and embers remain",
+  "flags": [
+    "moving-matter:jacket",
+    "moving-matter:innerPot"
+  ]
+}

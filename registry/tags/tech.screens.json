@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.screens",
+  "src": {
+    "effects/tech/screens.ts": "6165f76f1fcbf01e01f7e0883f464a19d1df6c89e0961563f29072337a919776"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "landing rings and halo remain without the badge",
+  "fixes": [
+    "dropped badge: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

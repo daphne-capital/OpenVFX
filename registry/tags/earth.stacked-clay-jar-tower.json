@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.stacked-clay-jar-tower",
+  "src": {
+    "effects/earth/stacked-clay-jar-tower.ts": "1d33d771790150149d52d5acf4ffe9bb941e4816cc2f2619b673073f06e54457"
+  },
+  "kind": "vapour",
+  "kind2": "lightcast",
+  "objects": [
+    "gateArch"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust plume and sun shaft remain without the gate arch",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "dash.wheelchair-racing-lanes",
+  "src": {
+    "effects/dash/wheelchair-racing-lanes.ts": "26e698d234b71103a06596c01c6892f40c227afa361db93949f17e9f5bdeeabf"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "laneLines",
+    "racingWheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "push-rim ripple rings remain without the wheel",
+  "flags": []
+}

@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "buff.dining-out",
+  "src": {
+    "effects/buff/dining-out.ts": "2996a142b0ce7675bdc677f3555864a7c7bde3e1cf70f475d1e1893a907704f3"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "tweezers",
+    "plate",
+    "leaf"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only oil sheen and light remain; nothing meaningful",
+  "kindWords": "garnish placement",
+  "fixes": [
+    "dropped herbs: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "basic-shape:plate"
+  ]
+}

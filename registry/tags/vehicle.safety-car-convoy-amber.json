@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.safety-car-convoy-amber",
+  "src": {
+    "effects/vehicle/safety-car-convoy-amber.ts": "3b02a2a74f266707f7abe3d502a48d82187cf37e05f35b266fedac0b1d4d5c20"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "dome"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "amber beam sweeps, rain glints and sparks remain; no dome",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.myanmar-laos",
+  "src": {
+    "effects/ambient/myanmar-laos.ts": "d00ab083c6bea1f9007fcda37dc4891eb6200bd80d2cf8f36d92c024b986a040"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "stone",
+    "stick"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paste and droplets remain but no grinding motion",
+  "flags": []
+}

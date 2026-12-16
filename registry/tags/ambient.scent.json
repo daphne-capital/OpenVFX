@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.scent",
+  "src": {
+    "effects/ambient/scent.ts": "5057416159fd1a21aeaadf8f9616793074901873201d12ee481081a05255117b"
+  },
+  "kind": "vapour",
+  "kind2": "lightcast",
+  "objects": [
+    "nozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mist, droplets and sunlit fan remain without the nozzle",
+  "flags": []
+}

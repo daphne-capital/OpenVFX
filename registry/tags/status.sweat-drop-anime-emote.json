@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.sweat-drop-anime-emote",
+  "src": {
+    "effects/status/sweat-drop-anime-emote.ts": "ff534dc9dd05b23b397d2d70f4578c328982d4491a4f99899d52fb0691cf2fb0"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drop, splash and ticks remain; no object parts",
+  "flags": []
+}

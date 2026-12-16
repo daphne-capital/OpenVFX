@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.chance",
+  "src": {
+    "effects/ambient/chance.ts": "66cfc75c74e907adf343e40e4f6333920f6b89738f07fdbac26c806797bdf448"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only shadow, ripple and dust remain, no die",
+  "fixes": [
+    "dropped die: drawn by sim, effect matter",
+    "dropped pips: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

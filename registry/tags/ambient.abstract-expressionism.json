@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.abstract-expressionism",
+  "src": {
+    "effects/ambient/abstract-expressionism.ts": "cee3ade83b0f9ef2bab71e83b0eda9b9fad4f313d140d13d48604813e7d8e27c"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paint drips, beads and splats remain without the brush",
+  "flags": [
+    "basic-shape:brush"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.selfie-stick-extend-click",
+  "src": {
+    "effects/ambient/selfie-stick-extend-click.ts": "7ba36c328d9874afe0cd079f7b48badff1685c0ec1de10b8f64f48d2125eae6d"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "pole",
+    "lockRings"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "extending pole is the effect; glints and motion lines remain",
+  "kindWords": "telescoping extend snap",
+  "flags": [
+    "basic-shape:lockRings"
+  ]
+}

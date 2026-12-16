@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.racket-sports",
+  "src": {
+    "effects/ambient/racket-sports.ts": "7e1becc081b255242234c3dffac18407f29c7614d754dc8a5bef1d0d5c4accb8"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "strings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripple rings and impact flash remain without the strings",
+  "flags": []
+}

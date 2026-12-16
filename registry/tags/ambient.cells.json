@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.cells",
+  "src": {
+    "effects/ambient/cells.ts": "8ac0770e150d5bbdad4b03b7d48f509a7f3aee112d01fffa4a2c7364e8e524d7"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "nucleus"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chromatin strands winding into rods remain",
+  "kindWords": "cell division coil",
+  "flags": []
+}

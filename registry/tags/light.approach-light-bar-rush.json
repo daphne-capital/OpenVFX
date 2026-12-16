@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.approach-light-bar-rush",
+  "src": {
+    "effects/light/approach-light-bar-rush.ts": "b71e0c0771d4648d71a745864458f1a33153eba86817e78f52e55b049d9cc2fd"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "saltpan",
+    "guideRails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp sequence and center beam remain without rails",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "shadow.abyss",
+  "src": {
+    "effects/shadow/abyss.ts": "9bc942e9878e2250ccbd04da0f12aa91d77d684beb3eef59e2657b129881f0a9"
+  },
+  "kind": "vapour",
+  "kind2": "lightcast",
+  "objects": [
+    "spire",
+    "vent",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dark plume, jets and flecks remain",
+  "flags": [
+    "basic-shape:vent"
+  ]
+}

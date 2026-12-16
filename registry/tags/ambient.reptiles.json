@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.reptiles",
+  "src": {
+    "effects/ambient/reptiles.ts": "8f09de4db4ce5d9e19e2f2a3699d673e17147adb6c34b6755a62bb50d66437b2"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "colour band and flecks remain",
+  "flags": []
+}

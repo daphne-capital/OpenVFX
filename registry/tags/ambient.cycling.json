@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.cycling",
+  "src": {
+    "effects/ambient/cycling.ts": "f2a0983f7935c63a4e2ef6100ef14a7224674b86719609e83c38f6a2c888d079"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "spokes",
+    "rim",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smeared ghost disc and glints remain",
+  "flags": [
+    "basic-shape:rim"
+  ]
+}

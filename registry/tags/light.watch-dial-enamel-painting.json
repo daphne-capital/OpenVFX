@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.watch-dial-enamel-painting",
+  "src": {
+    "effects/light/watch-dial-enamel-painting.ts": "c1c1b9b061e4eedd9a617b549679f97c955c88bd0fd2c1653496bb52f776030e"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "loupeRim",
+    "enamelField",
+    "dialMarks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm halo and glints remain; loupe and dial are objects",
+  "flags": []
+}

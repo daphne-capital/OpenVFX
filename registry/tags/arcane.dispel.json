@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.dispel",
+  "src": {
+    "effects/arcane/dispel.ts": "86218d84074b8030c3df2917533787c86484528ad2f531064ff699f0dd2b6d11"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweeping ring, glyph fragments and sparks remain",
+  "flags": []
+}

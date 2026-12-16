@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.moss-drizzle-catchers",
+  "src": {
+    "effects/nature/moss-drizzle-catchers.ts": "b3bf1dfadab7d6c5215e6c7bbd86336753c5de9b2dd759c15aa1ce4969f1a937"
+  },
+  "kind": "drops",
+  "kind2": "fog",
+  "objects": [
+    "mossCushion",
+    "bogPool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drizzle, beads and bog mist remain without moss and pool",
+  "flags": []
+}

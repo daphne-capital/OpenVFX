@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "explosion.time-bomb",
+  "src": {
+    "effects/explosion/time-bomb.ts": "d917e399e520bb1899b9f063d5618ec0bcc174a9b195e2218f81b360e97e30c9"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "casing",
+    "beacon",
+    "fuse"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blast, shockwave and rings remain without the bomb body",
+  "kindWords": "radial blast",
+  "flags": []
+}

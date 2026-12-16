@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "nature.leaf-cloak-sprouting",
+  "src": {
+    "effects/nature/leaf-cloak-sprouting.ts": "df8c0a0d7061962bdbe372b6b9c4127c5b42cbebc006a9df77313735b1394385"
+  },
+  "kind": "growth",
+  "kind2": "trace",
+  "objects": [
+    "cloakHem"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clover shoots and pollen remain without the cloak hem",
+  "flags": []
+}

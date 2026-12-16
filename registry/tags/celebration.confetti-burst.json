@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "celebration.confetti-burst",
+  "src": {
+    "effects/celebration/confetti-burst.ts": "4cae7272c584f16a2afd4e81cd968e9006b83963281e89c6cb9730f5cef30e14"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "muzzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "confetti and streamers remain without the cannon",
+  "flags": [
+    "moving-matter:muzzle"
+  ]
+}

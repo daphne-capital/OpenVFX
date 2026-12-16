@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.reflector-board-fill",
+  "src": {
+    "effects/light/reflector-board-fill.ts": "fb8b6646e1a65c92e9b79ce81324d6de49dd156653b3052f73b6dac6004580fb"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "board"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bounced fill wash, glints and dust remain",
+  "flags": []
+}

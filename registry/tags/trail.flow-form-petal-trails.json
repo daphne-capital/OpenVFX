@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "trail.flow-form-petal-trails",
+  "src": {
+    "effects/trail/flow-form-petal-trails.ts": "b8e7f3eafd819a2a639560eed52e0b19e7c171c4a7b38031fe167a2972e58c7d"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "flagstones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mist ribbon, petals and glints remain",
+  "flags": []
+}

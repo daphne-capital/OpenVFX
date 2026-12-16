@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.rock-cycle",
+  "src": {
+    "effects/earth/rock-cycle.ts": "53d6d259546ceb34b99f71e93fae5604bfa2b8d9c69401da1ee3a8ae493f4e21"
+  },
+  "kind": "grains",
+  "kind2": "rings",
+  "objects": [
+    "bed"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "grains and ripples remain without the riverbed",
+  "flags": []
+}

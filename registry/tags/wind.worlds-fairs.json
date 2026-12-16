@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "wind.worlds-fairs",
+  "src": {
+    "effects/wind/worlds-fairs.ts": "e4a73e9141630faec56aff1bade3019f346fc24359e28f11183c646267909a51"
+  },
+  "kind": "shadow",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rib shadows and sunbeam dust are the whole effect",
+  "flags": []
+}

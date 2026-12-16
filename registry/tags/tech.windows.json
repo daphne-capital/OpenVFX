@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.windows",
+  "src": {
+    "effects/tech/windows.ts": "084732c4da401399306f1a84dc102ab81e29719cce92a72fd2a6eeb2bdd9ed18"
+  },
+  "kind": "drops",
+  "kind2": "trail",
+  "objects": [
+    "pane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "racing beads and trails remain without the pane",
+  "flags": []
+}

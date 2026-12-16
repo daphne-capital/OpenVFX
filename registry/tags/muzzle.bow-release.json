@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "muzzle.bow-release",
+  "src": {
+    "effects/muzzle/bow-release.ts": "dfe5d38934b9a064adeb7aafa9c1a8c479a61377c40913812234d62db3b1d431"
+  },
+  "kind": "cord",
+  "kind2": "rings",
+  "objects": [
+    "nock"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "muzzle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "string vibration, air ring and slipstream remain",
+  "flags": [
+    "moving-matter:nock"
+  ]
+}

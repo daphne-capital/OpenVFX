@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "death.eight-way-burst",
+  "src": {
+    "effects/death/eight-way-burst.ts": "cb45e5a0432f7330670760d679fec1542e232ba13ae6a2bc423b30e0608a59fa"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbs and sparks remain; no object parts",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.sour-milk-curdle-hex",
+  "src": {
+    "effects/debuff/sour-milk-curdle-hex.ts": "ca7a529e71ed6f1a401b1fdb37b7a5cf855383f802116bd0bf65783b85ad0b5c"
+  },
+  "kind": "glyph",
+  "kind2": "vortex",
+  "objects": [
+    "jug"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hex rune, vapour and curd eddy remain without the jug",
+  "flags": []
+}

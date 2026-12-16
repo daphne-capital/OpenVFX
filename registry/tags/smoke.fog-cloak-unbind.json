@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.fog-cloak-unbind",
+  "src": {
+    "effects/smoke/fog-cloak-unbind.ts": "18e9d2e65a9c78752fb7691d0a4412cabfb3fd55e88473f130a7ac6a2ff25e3b"
+  },
+  "kind": "vapour",
+  "kind2": "peel",
+  "objects": [
+    "cloakDrape",
+    "clasp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vapour puffs and wisps remain without the cloak and clasp",
+  "flags": []
+}

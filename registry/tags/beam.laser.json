@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "beam.laser",
+  "src": {
+    "effects/beam/laser.ts": "5ef4890eb2f56f75c7ef7d8dd274155bfbc8fac39aa66f889107fbaac48478cd"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam, core and impact sparks remain; no object parts",
+  "kindWords": "continuous laser beam",
+  "flags": []
+}

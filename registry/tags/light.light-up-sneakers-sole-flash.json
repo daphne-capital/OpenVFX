@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.light-up-sneakers-sole-flash",
+  "src": {
+    "effects/light/light-up-sneakers-sole-flash.ts": "b74ae714c73632b46e4ea17c6ccc01c4bb4c54cdcad20f16d1879d462d2d9ecf"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "sole",
+    "tileFloor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "step rings and heel glow remain without shoe and floor",
+  "flags": []
+}

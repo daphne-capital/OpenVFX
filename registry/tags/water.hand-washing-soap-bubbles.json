@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.hand-washing-soap-bubbles",
+  "src": {
+    "effects/water/hand-washing-soap-bubbles.ts": "d5eaf9da392bc7e880956698d948a3f66f989b86b47a3f0360b65fc6097ec987"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [
+    "basin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam, bubbles and ripples remain",
+  "flags": []
+}

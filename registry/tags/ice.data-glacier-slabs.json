@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.data-glacier-slabs",
+  "src": {
+    "effects/ice/data-glacier-slabs.ts": "e2c07fff088642f55029fb1cf40b6d21218a21bcfd2032029cedeb596221e7f3"
+  },
+  "kind": "branch",
+  "kind2": "rings",
+  "objects": [
+    "slabTower",
+    "brassSeal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vein light and frost ring remain without tower and seal",
+  "flags": []
+}

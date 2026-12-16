@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.shine-sweep",
+  "src": {
+    "effects/ui/shine-sweep.ts": "345d2d19e87967495f56044ea631c03873f2d9a49deaa66b721b08d6b97d17b8"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "diagonal sheen band remains without the frame",
+  "flags": []
+}

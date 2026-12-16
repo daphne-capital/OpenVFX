@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.maldives-atolls",
+  "src": {
+    "effects/ambient/maldives-atolls.ts": "b138cee75fd445204fae5012187b636be8f6f85df43701b8cd4c00f4d3a24dbc"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "reef"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breaking surf and lagoon ripples remain without the reef",
+  "flags": []
+}

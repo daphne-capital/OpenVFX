@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.ballad-rain-veil",
+  "src": {
+    "effects/energy/ballad-rain-veil.ts": "31bd8b5e6b6edb22bdba8eb1398684fd310d1da5bb06d381938c32b0619c36fe"
+  },
+  "kind": "drops",
+  "kind2": "strips",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the whole veil remains",
+  "flags": []
+}

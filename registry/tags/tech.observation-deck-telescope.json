@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.observation-deck-telescope",
+  "src": {
+    "effects/tech/observation-deck-telescope.ts": "aa75224c81bc2d9cacbae1b546e2212c37123007a8475c97fb1185ea772df72a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "coinBox",
+    "lensCap",
+    "coin"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chute pulse and sparks alone do not read as a device",
+  "kindWords": "coin viewer mechanism",
+  "flags": []
+}

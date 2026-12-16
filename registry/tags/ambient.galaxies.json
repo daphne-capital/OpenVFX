@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.galaxies",
+  "src": {
+    "effects/ambient/galaxies.ts": "576f7896e76bf1746d698faa16d05a0743fabaed7a8f0c4eed35604623733c21"
+  },
+  "kind": "sky",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spiral density wave and star crest remain",
+  "flags": []
+}

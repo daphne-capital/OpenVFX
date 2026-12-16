@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "transition.page-turn",
+  "src": {
+    "effects/transition/page-turn.ts": "7ae67f12440b81ed5cafad0c73757318bddb52344182811e935db796d547bc6e"
+  },
+  "kind": "peel",
+  "kind2": "transition",
+  "objects": [
+    "page"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "nothing meaningful remains without the turning page",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

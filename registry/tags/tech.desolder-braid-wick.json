@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.desolder-braid-wick",
+  "src": {
+    "effects/tech/desolder-braid-wick.ts": "44a52f9f7bcff82bf6660a4559e18fe2a12dd540233b5e71bf4e0964407abf38"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "pad",
+    "braid"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "climbing solder needs the braid to climb",
+  "kindWords": "capillary solder climb",
+  "flags": []
+}

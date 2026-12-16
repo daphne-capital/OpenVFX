@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "debuff.chalk-threshold-mark-hex",
+  "src": {
+    "effects/debuff/chalk-threshold-mark-hex.ts": "405991c038e333dedc82d1fcf1dc4be56eb47111e4087c1a53dd79f0b505dafd"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "doorstep"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk hex line and seal halo remain without the doorstep",
+  "flags": []
+}

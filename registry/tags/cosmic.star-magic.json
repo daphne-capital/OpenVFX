@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "cosmic.star-magic",
+  "src": {
+    "effects/cosmic/star-magic.ts": "76aea5af007873f68e243aed599d454a49271dbdb5cf14a6ae0be7e8f9781d5b"
+  },
+  "kind": "glints",
+  "kind2": "trace",
+  "objects": [
+    "figure",
+    "hill"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the hunter figure is the effect; stars are not",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

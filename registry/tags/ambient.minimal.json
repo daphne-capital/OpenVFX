@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.minimal",
+  "src": {
+    "effects/ambient/minimal.ts": "646769f770cef375b033ce4d6fe78f3d562ace65b5f0480f539c87a1472729f3"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pill-to-circle morph and outline need no object parts",
+  "kindWords": "shape morph",
+  "flags": []
+}

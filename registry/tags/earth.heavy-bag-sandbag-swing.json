@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.heavy-bag-sandbag-swing",
+  "src": {
+    "effects/earth/heavy-bag-sandbag-swing.ts": "de361ec85f958fbaec967f806da0027afa2dcdc30f6d10e5854ccb0e11f9f7da"
+  },
+  "kind": "jolt",
+  "kind2": "vapour",
+  "objects": [
+    "chain",
+    "heavyBag"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the pendulum swing is the effect; only dust remains",
+  "flags": []
+}

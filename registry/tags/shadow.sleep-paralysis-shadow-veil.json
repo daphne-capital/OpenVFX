@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.sleep-paralysis-shadow-veil",
+  "src": {
+    "effects/shadow/sleep-paralysis-shadow-veil.ts": "72c77a2071426111db06a32a1e7270ccc39b402be5b72d44c9fcd454275e3fb3"
+  },
+  "kind": "shadow",
+  "kind2": "fog",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dark veil, skirting shadow and haze remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "energy.lodestone-magnetising",
+  "src": {
+    "effects/energy/lodestone-magnetising.ts": "466bb6fc3904943b56188a5dfa4c4e508e222a8854369fb64779689544119791"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "bar",
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shimmer and specks remain without the bar and stone",
+  "flags": []
+}

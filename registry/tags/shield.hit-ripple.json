@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shield.hit-ripple",
+  "src": {
+    "effects/shield/hit-ripple.ts": "9b87be750fd2107b7f36d2beb3de8dcf1c9cdb4e554a20e40cb71d8a66deb64a"
+  },
+  "kind": "rings",
+  "kind2": "wave",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hex ripple and rings remain; no object drawn",
+  "flags": []
+}

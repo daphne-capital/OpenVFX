@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "ambient.fabrication",
+  "src": {
+    "effects/ambient/fabrication.ts": "7121db4417e59d268cf5fb5323299421e5ffe77c7caab92218e74cfa57687c43"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "plate",
+    "tower",
+    "nozzle",
+    "fan"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the stepped printed tower is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:nozzle",
+    "moving-matter:fan"
+  ]
+}

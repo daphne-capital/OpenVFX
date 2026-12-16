@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.digital-thermometer-beep-glow",
+  "src": {
+    "effects/light/digital-thermometer-beep-glow.ts": "4497ad53cbebefb6e88a0fb97487f25975b0b37b26cd9842360f112aabd50000"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "housing"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "segment ignition sequence and glow remain without housing",
+  "flags": []
+}

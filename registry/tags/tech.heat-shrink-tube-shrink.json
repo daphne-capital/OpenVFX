@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.heat-shrink-tube-shrink",
+  "src": {
+    "effects/tech/heat-shrink-tube-shrink.ts": "1b8fb6dca7f3405fadacf686e87695a270d25929e04fade5a94ae07223a07e19"
+  },
+  "kind": "pathpulse",
+  "kind2": "glow",
+  "objects": [
+    "wireLead",
+    "sleeve"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the heat pulse needs the wire it runs along",
+  "flags": []
+}

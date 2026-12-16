@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.fox-tail-bloom",
+  "src": {
+    "effects/nature/fox-tail-bloom.ts": "154021c5a3474c29ddfebd8fc7ce0ce01f7c13c01e5231f9a3bde0e646464f03"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "foxTail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "unfurl ribbons, seam sparks and wisps remain",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.double-exposure-overlay",
+  "src": {
+    "effects/ambient/double-exposure-overlay.ts": "84b8a4b9ef82c292eb143d59759551a70c9cd4c1bc654e96e483e285b1529dc7"
+  },
+  "kind": "glow",
+  "kind2": "fog",
+  "objects": [
+    "profile",
+    "filmFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo and mist remain; pines show only inside the profile",
+  "flags": []
+}

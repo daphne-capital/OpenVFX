@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.lane-rope-wave-dampers",
+  "src": {
+    "effects/water/lane-rope-wave-dampers.ts": "4fb923e97b066d765b4145e3bf0b38d250c28ca0edf4dd70197bd58335ffd7c9"
+  },
+  "kind": "cord",
+  "kind2": "wave",
+  "objects": [
+    "rope",
+    "dampers",
+    "posts"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rope and damper discs are the effect; ripples and spray remain",
+  "flags": [
+    "moving-matter:rope"
+  ]
+}

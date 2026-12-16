@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.cartoon-hole-portable",
+  "src": {
+    "effects/transition/cartoon-hole-portable.ts": "1f54372bc4b1a64e7aab7900d2b1a383972af7b66931c8fc00678b8e569f47d1"
+  },
+  "kind": "transition",
+  "kind2": "peel",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "decal hole and peel remain; no object",
+  "flags": []
+}

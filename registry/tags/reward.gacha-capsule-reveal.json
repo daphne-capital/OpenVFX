@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "reward.gacha-capsule-reveal",
+  "src": {
+    "effects/reward/gacha-capsule-reveal.ts": "5ecd170e3c983698d84c47ec6b9382b3a4472db67f712f37fcc21d3b06d9dbad"
+  },
+  "kind": "spray",
+  "kind2": "strips",
+  "objects": [
+    "tray",
+    "capsule"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rays, ring, streamers and confetti remain without capsule",
+  "flags": [
+    "moving-matter:tray",
+    "basic-shape:tray",
+    "moving-matter:capsule"
+  ]
+}

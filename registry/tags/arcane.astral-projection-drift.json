@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "arcane.astral-projection-drift",
+  "src": {
+    "effects/arcane/astral-projection-drift.ts": "7914cf381456b22390a972c691340cf9394265981dd3736473d551a46bb07ded"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "mat",
+    "silhouette"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lifted silhouette is the effect; ripples alone are not",
+  "kindWords": "astral silhouette lift",
+  "flags": []
+}

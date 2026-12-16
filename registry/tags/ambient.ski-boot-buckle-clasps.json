@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.ski-boot-buckle-clasps",
+  "src": {
+    "effects/ambient/ski-boot-buckle-clasps.ts": "801c9d0c3d2270c4a2c564b33d0ab8e1600c5998888d4da6f399941d5757f573"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "buckle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snap glint and frost chips remain as a small burst",
+  "kindWords": "mechanical clasp snap",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.speech-bubble-pop-in",
+  "src": {
+    "effects/ui/speech-bubble-pop-in.ts": "39e7be8e294dd5271d85b49867325719b6a3f116cfff08ee0233cade6d016885"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "bubble",
+    "dots"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "popRing and puffs alone do not read as a bubble",
+  "kindWords": "bubble pop-in squash",
+  "flags": []
+}

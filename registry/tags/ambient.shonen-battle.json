@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.shonen-battle",
+  "src": {
+    "effects/ambient/shonen-battle.ts": "1f2b751aa41016eba0af75485bf948ef9b9e8f5f8732b10aafb24e559257d29d"
+  },
+  "kind": "orbit",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting embers and glow remain; no object drawn",
+  "flags": []
+}

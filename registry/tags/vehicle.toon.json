@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "vehicle.toon",
+  "src": {
+    "effects/vehicle/toon.ts": "f04ace0d05ba356e730cdf8605048a56f16321316acc8adcbaf124b71fa38bff"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "outline"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed bands and streaks remain",
+  "flags": []
+}

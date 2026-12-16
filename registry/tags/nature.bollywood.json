@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.bollywood",
+  "src": {
+    "effects/nature/bollywood.ts": "59d44067a5faeaebb250716ad2fe82a590804cf84e3eecd7f311b81f7804a4a5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "frame",
+    "roofs",
+    "skirt",
+    "dupatta"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "confetti alone is not the dance",
+  "kindWords": "beat skyline cut",
+  "flags": []
+}

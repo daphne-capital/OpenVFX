@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "energy.roaring-twenties",
+  "src": {
+    "effects/energy/roaring-twenties.ts": "6145762a1c84552aeec2bfe6382754eae99032200333eaa82b38103e4d2d50d8"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "case",
+    "wedge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm light spill and dust remain without the case",
+  "kindWords": "hidden door reveal",
+  "flags": []
+}

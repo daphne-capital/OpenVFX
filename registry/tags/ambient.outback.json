@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.outback",
+  "src": {
+    "effects/ambient/outback.ts": "b769f5f3336935dff19d0ad903d284b4fde6b1a2e0672e5408c76b11277da795"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hanging dust plume and haze remain without the train",
+  "fixes": [
+    "dropped road: drawn by sim, effect matter",
+    "dropped train: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

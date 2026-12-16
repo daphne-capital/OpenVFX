@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.valve-amplifier-warmup",
+  "src": {
+    "effects/tech/valve-amplifier-warmup.ts": "53998f163a7698c66c439d972c37264f3470b9bc32c90cdc6d7dd18d2770916c"
+  },
+  "kind": "glow",
+  "kind2": "shimmer",
+  "objects": [
+    "bezel",
+    "jewelLamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "panel glow and heat shimmer remain without bezel and lamp",
+  "flags": []
+}

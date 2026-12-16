@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.perception",
+  "src": {
+    "effects/ambient/perception.ts": "0591ab26ebbb51f81716f954c7a9c1bcf8e785431ed97cef94d8b90e7c7e16f8"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "lips",
+    "dimple",
+    "chin",
+    "cheeks"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the suppressed smile is the face; nothing remains",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.xray-light-box-glow",
+  "src": {
+    "effects/light/xray-light-box-glow.ts": "d123eb1d4396f3edc9f7df7257eec0fde38fdd577e1030d4985fb21a36447b39"
+  },
+  "kind": "rim",
+  "kind2": "glow",
+  "objects": [
+    "frameHousing",
+    "opalSheet"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "edge seep and glints remain; no panel to outline",
+  "flags": []
+}

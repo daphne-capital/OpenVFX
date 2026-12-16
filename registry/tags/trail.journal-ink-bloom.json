@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "trail.journal-ink-bloom",
+  "src": {
+    "effects/trail/journal-ink-bloom.ts": "297b92eba46e5aa18472ab3814e5bf0923b449460fd70704b00982c5db20104d"
+  },
+  "kind": "trace",
+  "kind2": "trail",
+  "objects": [
+    "pageRule",
+    "nib",
+    "feedChannel"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ink thread with glossy bead and mist remains without nib and page",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

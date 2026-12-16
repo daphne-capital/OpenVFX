@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.giants",
+  "src": {
+    "effects/liquid/giants.ts": "9cc358d4ed67a63240be8fef06851bf4955ac021fcc507ede3cf95f793f6cbd1"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "height level and marks remain without the doorframe",
+  "flags": []
+}

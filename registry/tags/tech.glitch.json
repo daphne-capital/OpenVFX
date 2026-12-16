@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "tech.glitch",
+  "src": {
+    "effects/tech/glitch.ts": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798"
+  },
+  "kind": "other",
+  "kind2": "echo",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the glitch strips are the effect",
+  "kindWords": "strip glitch jump",
+  "flags": []
+}

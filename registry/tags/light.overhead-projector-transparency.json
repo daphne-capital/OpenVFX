@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.overhead-projector-transparency",
+  "src": {
+    "effects/light/overhead-projector-transparency.ts": "2825932be3165f92d202b29e34c7eecc9fc39454818b470f00093961438f7fa4"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "lampHousing",
+    "fresnelDome"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm glow, beam corona and chalk dust remain",
+  "flags": []
+}

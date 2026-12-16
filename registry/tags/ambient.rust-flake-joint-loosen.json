@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.rust-flake-joint-loosen",
+  "src": {
+    "effects/ambient/rust-flake-joint-loosen.ts": "c59ec37ec6a0fb5f3b2b9bd769b74c195d3e7052a1e318e59d308dc3fe3e08c1"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "cuirass"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scales peel from the cuirass; nothing remains without it",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.graze-sparks",
+  "src": {
+    "effects/energy/graze-sparks.ts": "2e7a6ab91a0893cf9e1981aaa8f045a6f03ed142862a9a421509c2d712d83309"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scrape streak and sparks remain",
+  "flags": []
+}

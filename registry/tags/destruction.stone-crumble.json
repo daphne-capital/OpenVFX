@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "destruction.stone-crumble",
+  "src": {
+    "effects/destruction/stone-crumble.ts": "857575ff607bddbf9d3c86b1851d4463e74cf08e1a6be49f95ddcaf26555ea21"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "debris and dust remain; no object is drawn",
+  "flags": []
+}

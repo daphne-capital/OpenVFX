@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.two-thousands",
+  "src": {
+    "effects/earth/two-thousands.ts": "25b3428bfea1f2089955da7e204fdbd53f733eef72d0f8a32496ecc1c6fd65aa"
+  },
+  "kind": "peel",
+  "kind2": "glow",
+  "objects": [
+    "body",
+    "lid",
+    "keypad"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "screen glow spill and click sparks remain without the handset",
+  "flags": []
+}

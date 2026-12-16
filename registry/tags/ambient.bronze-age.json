@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.bronze-age",
+  "src": {
+    "effects/ambient/bronze-age.ts": "0498fb97780b9687a85c4701db3f9cabf806b773b33cca08d84412db8c58afd8"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "pattern"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lifted pattern and its hollow are the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:pattern"
+  ]
+}

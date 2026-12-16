@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.comets",
+  "src": {
+    "effects/cosmic/comets.ts": "f903591afd6ef15318955acb760967906f05f7c49d9627b3d600d21c10664254"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "nucleus"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust fan and coma remain without the nucleus body",
+  "flags": [
+    "basic-shape:nucleus"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "weather.monsoon",
+  "src": {
+    "effects/weather/monsoon.ts": "828c7940b05319a10c5be373ed7f68717839baa1daf988b3d43487bd103f7b29"
+  },
+  "kind": "creep",
+  "kind2": "drops",
+  "objects": [
+    "ground"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "soil darkening needs the ground to wet",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

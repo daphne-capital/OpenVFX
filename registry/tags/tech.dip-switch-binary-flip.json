@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.dip-switch-binary-flip",
+  "src": {
+    "effects/tech/dip-switch-binary-flip.ts": "05bc73e09ed9823cc9b8b7130f3c5b5dad77b4286a78b53ae276aadfa9e16c3a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "housing",
+    "rockers",
+    "lamps"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "switch rockers are the device; only glints remain",
+  "kindWords": "switch bank flip",
+  "flags": []
+}

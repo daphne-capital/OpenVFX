@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.amazonian",
+  "src": {
+    "effects/ambient/amazonian.ts": "0bc26fae0311fa4856c96668e0f7a0371059b6714d6218482f4219bb982e575b"
+  },
+  "kind": "rings",
+  "kind2": "trail",
+  "objects": [
+    "canoe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paddle ripples, wake and mist remain without the canoe",
+  "flags": []
+}

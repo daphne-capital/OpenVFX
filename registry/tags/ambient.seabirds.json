@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ambient.seabirds",
+  "src": {
+    "effects/ambient/seabirds.ts": "efdad47a04d506f1e7732288d032d4d2c05deea656454e6c747168a4e223b607"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "penguin",
+    "chute"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snow spray and sheen remain without penguin and chute",
+  "fixes": [
+    "dropped drift: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "moving-matter:penguin",
+    "moving-matter:chute"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.night-endurance-headlight-stint",
+  "src": {
+    "effects/vehicle/night-endurance-headlight-stint.ts": "7b644815d4f69f4fbf2d16e28388d20cb79c8226d7ddc36fb501117442cfb7a5"
+  },
+  "kind": "lightcast",
+  "kind2": "fog",
+  "objects": [
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog banks, beams and road sheen remain",
+  "flags": []
+}

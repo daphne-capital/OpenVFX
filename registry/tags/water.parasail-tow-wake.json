@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.parasail-tow-wake",
+  "src": {
+    "effects/water/parasail-tow-wake.ts": "9e258855a2338a1b1a5acfaed0b9ede3454b0fad83a5cc7dcde0b80934011c3f"
+  },
+  "kind": "deform",
+  "kind2": "reflect",
+  "objects": [
+    "sternDeck",
+    "shroudLines",
+    "canopy"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wake ripples, gust and spray remain without the canopy",
+  "flags": []
+}

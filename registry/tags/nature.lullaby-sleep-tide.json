@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "nature.lullaby-sleep-tide",
+  "src": {
+    "effects/nature/lullaby-sleep-tide.ts": "64921aac21c145d68ca7fd6bfc5c4109a739d48dfc339d6a5c50ba39cdd727e0"
+  },
+  "kind": "wave",
+  "kind2": "motes",
+  "objects": [
+    "barleyField"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swell waves need the field; only motes and veil remain",
+  "flags": []
+}

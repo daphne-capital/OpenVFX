@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "explosion.blast",
+  "src": {
+    "effects/explosion/blast.ts": "b0217a89cfb90e1582105f01edb5cafaaae688189ebb24052fa2b307582fc98b"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, fireball and smoke remain",
+  "kindWords": "radial blast",
+  "flags": []
+}

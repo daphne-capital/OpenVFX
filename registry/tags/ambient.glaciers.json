@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.glaciers",
+  "src": {
+    "effects/ambient/glaciers.ts": "956f696da3a70af9a65cf26ecb3f798fff0c0e1d3487d96be4f4f7d7dc61f7d3"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [
+    "wall",
+    "block"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ice chips and splash remain without the falling block",
+  "flags": [
+    "moving-matter:block"
+  ]
+}

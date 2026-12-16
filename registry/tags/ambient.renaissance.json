@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.renaissance",
+  "src": {
+    "effects/ambient/renaissance.ts": "a23bb7eeaa8cff4b41a9594813b08c5d3fd4100fec5c87d9fbf63daf2edaaea3"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drying patch and seam remain on any surface",
+  "flags": []
+}

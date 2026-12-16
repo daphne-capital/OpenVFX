@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.takedown-dust-cloud",
+  "src": {
+    "effects/impact/takedown-dust-cloud.ts": "1dfa4b728c47937f75b8d7f37bbbeba9ee9bcba0a3d957c7b09f00496cf15071"
+  },
+  "kind": "deform",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mat rebound wave and dust cloud remain; no object drawn",
+  "flags": []
+}

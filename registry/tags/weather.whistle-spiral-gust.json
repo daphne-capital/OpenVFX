@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "weather.whistle-spiral-gust",
+  "src": {
+    "effects/weather/whistle-spiral-gust.ts": "51d14624006718786a27f4eb3802872a9ae0ff1728eddaffcf816bf0c7e1d2d1"
+  },
+  "kind": "vortex",
+  "kind2": "peel",
+  "objects": [
+    "reed",
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shavings and spiral gust remain",
+  "flags": [
+    "moving-matter:blade"
+  ]
+}

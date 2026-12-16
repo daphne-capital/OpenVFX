@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "debuff.bramble-thorn-wrist-hex",
+  "src": {
+    "effects/debuff/bramble-thorn-wrist-hex.ts": "3da1779d8ff1e4dd41672e135a60d8c6f346bfe47a25e9bdaa79f42791411535"
+  },
+  "kind": "cord",
+  "kind2": "motes",
+  "objects": [
+    "vineCuff"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "helical coils, thorns and leaves remain without the cuff",
+  "flags": []
+}

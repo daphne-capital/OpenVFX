@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.magnets",
+  "src": {
+    "effects/ambient/magnets.ts": "4397125eaef1dedd8da6171f0265f4d41a06b67f01679416b65c40c642139842"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "magnet",
+    "dish"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spike crown and filings remain",
+  "kindWords": "ferrofluid spike crown",
+  "flags": []
+}

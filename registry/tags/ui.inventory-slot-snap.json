@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.inventory-slot-snap",
+  "src": {
+    "effects/ui/inventory-slot-snap.ts": "82474797df63a367dc20e7d092f98c13414088a2d73258bd9807e60c3c5f40e1"
+  },
+  "kind": "trail",
+  "kind2": "echo",
+  "objects": [
+    "slotFrame",
+    "keyGhost"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lift trail and glints remain without slot and key",
+  "flags": [
+    "moving-matter:keyGhost"
+  ]
+}

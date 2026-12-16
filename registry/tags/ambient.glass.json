@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.glass",
+  "src": {
+    "effects/ambient/glass.ts": "259cd60989db275ffd7d98affb9d82ce96e2f37fa0371820b92e16b5d17a3d83"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "furnace",
+    "pipe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing molten gather and drips remain; furnace and pipe are props",
+  "flags": []
+}

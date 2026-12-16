@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "status.shield-icon",
+  "src": {
+    "effects/status/shield-icon.ts": "64b0722cbb0032b060866f78a9dce919b63866b6ed579f7030df1c48968fa4d2"
+  },
+  "kind": "sweep",
+  "kind2": "rim",
+  "objects": [
+    "badge"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the shield badge is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

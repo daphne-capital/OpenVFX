@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.age-of-sail",
+  "src": {
+    "effects/ambient/age-of-sail.ts": "a1145a6fca05174e5e5df48307b41496eff38b38d198284db5dded69bd92be25"
+  },
+  "kind": "vapour",
+  "kind2": "glow",
+  "objects": [
+    "gunwale"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cannon flashes and rolling smoke bank remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "vehicle.dyno-roller-run",
+  "src": {
+    "effects/vehicle/dyno-roller-run.ts": "88948a63671135e6385137cfdfc915a40031016f7c955fde86d34dfecafe41b7"
+  },
+  "kind": "jolt",
+  "kind2": "rim",
+  "objects": [
+    "rollers",
+    "wheel"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seat glow and sparks remain; no wheel to rock",
+  "flags": []
+}

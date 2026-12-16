@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.boss-intro-title-card",
+  "src": {
+    "effects/ui/boss-intro-title-card.ts": "fa8c00ecf5971ea3e6332ae9f16ebd9269837229d12c6e39f1497635330c9272"
+  },
+  "kind": "transition",
+  "kind2": "branch",
+  "objects": [
+    "sigil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "letterbox bars, slash, cracks and flash remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.glow-in-dark-star-charge",
+  "src": {
+    "effects/light/glow-in-dark-star-charge.ts": "cfbaa80f72fe791cf290240063b21e558f5538a8b6f893d7e090c526b9013154"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "starSheet",
+    "stars"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the glowing plastic stars are the effect",
+  "flags": []
+}

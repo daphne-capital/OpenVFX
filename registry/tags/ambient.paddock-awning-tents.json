@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.paddock-awning-tents",
+  "src": {
+    "effects/ambient/paddock-awning-tents.ts": "3f59856d19cb406e2f1afe49328f37c5f49b3c21f8a0fbc361fda1b1a5eac2f7"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "canopy",
+    "bunting"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gust ribbons, dust and glints remain without the canopy",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

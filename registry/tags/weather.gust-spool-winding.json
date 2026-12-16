@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "weather.gust-spool-winding",
+  "src": {
+    "effects/weather/gust-spool-winding.ts": "70845952dbf209e79debfa0bd48f6937a46e16d2bef4720455e6a5d6795ea2b5"
+  },
+  "kind": "vortex",
+  "kind2": "orbit",
+  "objects": [
+    "spool"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wind strands, motes and sheen rings remain",
+  "flags": [
+    "moving-matter:spool"
+  ]
+}

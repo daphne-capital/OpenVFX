@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "wind.propeller-wash-grass-bend",
+  "src": {
+    "effects/wind/propeller-wash-grass-bend.ts": "7454a9a4f10cb38ea26b9a75ec6776c3ce8009ca2e8851877fbdb627832d3f65"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "hub",
+    "blurDisc"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the spinning blur disc is the effect; slipstream remains",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.colour-picker-gradient-drag",
+  "src": {
+    "effects/ui/colour-picker-gradient-drag.ts": "e4a881be75b13ba4fb9c78ad982ccdcf4a363d59927302527ce9438a3f66d430"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "bezel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gradient field and crosshair remain without bezel",
+  "flags": []
+}

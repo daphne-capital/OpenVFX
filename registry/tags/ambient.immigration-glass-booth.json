@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.immigration-glass-booth",
+  "src": {
+    "effects/ambient/immigration-glass-booth.ts": "bfc09d3167d7eb33e7d065a450c57a6522ee6f967651c26332826e2ea1eae799"
+  },
+  "kind": "echo",
+  "kind2": "sweep",
+  "objects": [
+    "glassPane",
+    "deskLamp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ghost and glare remain but nothing reflects without the lamp",
+  "flags": []
+}

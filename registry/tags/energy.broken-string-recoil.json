@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.broken-string-recoil",
+  "src": {
+    "effects/energy/broken-string-recoil.ts": "5b0208b4c47a880e57837fd52006d8ff6e31df5b28984486660ac54de142a076"
+  },
+  "kind": "cord",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "whipping cord ribbons and twang rings remain; no bow drawn",
+  "flags": []
+}

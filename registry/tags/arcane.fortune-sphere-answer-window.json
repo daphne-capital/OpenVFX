@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "arcane.fortune-sphere-answer-window",
+  "src": {
+    "effects/arcane/fortune-sphere-answer-window.ts": "94334f82fdfb086eebf0408b3a1e386dea1bc530a06c4a80d19332563503bcbb"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "glassOrb",
+    "answerWindow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ink bloom and swirl remain without the glass orb",
+  "flags": []
+}

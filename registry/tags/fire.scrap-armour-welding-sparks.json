@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "fire.scrap-armour-welding-sparks",
+  "src": {
+    "effects/fire/scrap-armour-welding-sparks.ts": "0a815c37b119f4bfbc02fe948d659cb06a8048f79f4184a436e8faeada0a1a57"
+  },
+  "kind": "spray",
+  "kind2": "glow",
+  "objects": [
+    "weldSeam"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and arc bloom remain without the seam",
+  "flags": []
+}

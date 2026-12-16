@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.military-sf",
+  "src": {
+    "effects/ambient/military-sf.ts": "4834394919d38ffdba1d6d9b525e61cf44ced2b58712a6ab2a0d95dc682fbcc7"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [
+    "pod"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing streak and clouds remain without the pod",
+  "flags": []
+}

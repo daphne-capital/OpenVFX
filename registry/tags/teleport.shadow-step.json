@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "teleport.shadow-step",
+  "src": {
+    "effects/teleport/shadow-step.ts": "5ccfca42fe582573b31bcf94a0c78b83a25b4a7d5ccf27e59843efef46765572"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the pools and wisps are the effect",
+  "kindWords": "dark pool sink rise",
+  "flags": []
+}

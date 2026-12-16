@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.coach-luggage-bay",
+  "src": {
+    "effects/vehicle/coach-luggage-bay.ts": "fd7e9685be6b3e33cfcaae8fff88d2693ea819694a48958665a468485f8ec9d2"
+  },
+  "kind": "peel",
+  "kind2": "shadow",
+  "objects": [
+    "hatch",
+    "latch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light wedge and dust remain; the hatch is the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "basic-shape:latch"
+  ]
+}

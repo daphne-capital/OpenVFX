@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.sleep",
+  "src": {
+    "effects/status/sleep.ts": "b6c240c9add6890c7ad4657f4b35aad0cef89d0707692835dcaf63d5dbf98854"
+  },
+  "kind": "bubbles",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubble and rising Zs remain; no object drawn",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.jewel-bearing-drill",
+  "src": {
+    "effects/light/jewel-bearing-drill.ts": "b6b8a498d8e2f29491c811084c83af9984eecaa2fb437496786587bd25be8ee9"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "rubyBearing"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "loupe focus circle and bore glint remain without the bearing",
+  "kindWords": "loupe focus pull",
+  "flags": []
+}

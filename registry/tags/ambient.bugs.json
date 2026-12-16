@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ambient.bugs",
+  "src": {
+    "effects/ambient/bugs.ts": "2829115b8d57de90c2e00a0ce711ba8e46b3f9765b1d112acd5d45847ae09b38"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swarm itself is the effect",
+  "flags": []
+}

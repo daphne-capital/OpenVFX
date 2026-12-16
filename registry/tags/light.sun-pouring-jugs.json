@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.sun-pouring-jugs",
+  "src": {
+    "effects/light/sun-pouring-jugs.ts": "0c8d61bd39f4781e44c9ca05854f0ab109bb1e83c971349a5781c566c7f0cde3"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "jug"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light stream and pool remain; no jug to pour from",
+  "flags": []
+}

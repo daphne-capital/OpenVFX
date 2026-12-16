@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.athletics",
+  "src": {
+    "effects/ambient/athletics.ts": "b19a8086945165a3898f44095cd1b629e006ae648a6154dea0d38c8ad43c07c3"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "net",
+    "ball"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "net and ball are the effect; nothing remains",
+  "flags": []
+}

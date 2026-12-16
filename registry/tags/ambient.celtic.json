@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.celtic",
+  "src": {
+    "effects/ambient/celtic.ts": "81b4d1ce49fe21bc94acdfa8d2addb4d286d78bcf81bb3e90ce3c97ceebafe5e"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "quill",
+    "seal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the traced knot strands and beads remain",
+  "flags": [
+    "basic-shape:quill",
+    "basic-shape:seal"
+  ]
+}

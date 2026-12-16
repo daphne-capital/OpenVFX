@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.anglerfish-lure-bob",
+  "src": {
+    "effects/water/anglerfish-lure-bob.ts": "5ea6df3c7aa880618d8ef73cd6a034d1bd36550c90e98189f4741a5868d51bb5"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "rod",
+    "bulb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo pulse and drifting specks remain without the rod and bulb",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.spotlight",
+  "src": {
+    "effects/light/spotlight.ts": "a8c945f6ce0a439dd49903004d9db42b298aa1be37d9b98cdea34f67dd1143f9"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "stage"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spotlight cone and pool remain without the stage",
+  "flags": [
+    "basic-shape:stage"
+  ]
+}

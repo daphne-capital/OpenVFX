@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "poison.hydrothermal-vent-shimmer",
+  "src": {
+    "effects/poison/hydrothermal-vent-shimmer.ts": "d48b2c88ed2a7bcbce272ffcf9dab4fe0336981b1b9b8a7c6d04a6110a20e895"
+  },
+  "kind": "shimmer",
+  "kind2": "vapour",
+  "objects": [
+    "moundRing",
+    "chimney"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "poison"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat shimmer, plume and bubbles remain without chimney and mound",
+  "flags": [
+    "basic-shape:moundRing"
+  ]
+}

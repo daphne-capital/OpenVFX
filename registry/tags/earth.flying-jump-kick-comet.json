@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.flying-jump-kick-comet",
+  "src": {
+    "effects/earth/flying-jump-kick-comet.ts": "f177b0a67ae4503521fb0f43acad52c7b7484475152809afbb129d55d306b7a7"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gathering grit ring and mat-crack glow; no objects drawn",
+  "flags": []
+}

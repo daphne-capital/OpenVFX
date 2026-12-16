@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.brochure-rack-spin",
+  "src": {
+    "effects/ambient/brochure-rack-spin.ts": "d9fe19d79c49bb2adfc9809a5a0619d3ba7f4fb5eb2c5f1a89a50da880f6a9da"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "carouselRack"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only lobby motes and slips remain; the rack is the effect",
+  "flags": [
+    "moving-matter:carouselRack"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.cable-cars",
+  "src": {
+    "effects/tech/cable-cars.ts": "edb4d2ae39ca4f05795f88f10b01b3c3d49e723a34a60cd7748ef9bb5ba42662"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "pylons",
+    "cabins"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cable twang and flecks remain without pylons and cabins",
+  "flags": [
+    "moving-matter:cabins"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.racing-games",
+  "src": {
+    "effects/vehicle/racing-games.ts": "47e8801f6c2a2fdd540f99d505f8747fb833a43006a0bfd2b706664677b6219e"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tyre smoke and wisps remain; no car drawn",
+  "flags": []
+}

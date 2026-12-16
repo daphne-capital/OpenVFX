@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.implosion",
+  "src": {
+    "effects/explosion/implosion.ts": "68b539ec4854c7656428f7ca019f8ed8e1d1e21a04cbfe2da70ad0de843b6a5f"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "inward rings, streaks and pop remain; nothing object-like",
+  "flags": []
+}

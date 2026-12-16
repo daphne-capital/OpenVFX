@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "tech.pulldown-judder-stutter",
+  "src": {
+    "effects/tech/pulldown-judder-stutter.ts": "99cd1ed54556d0b47e03c829d73a0c57ea099e62899abf646617a0623e1d992a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "filmStrip",
+    "wheels",
+    "gate",
+    "scanner"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only ticks, lint and light remain without the film machine",
+  "kindWords": "film projector judder",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

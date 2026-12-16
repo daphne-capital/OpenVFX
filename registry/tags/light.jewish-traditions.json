@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.jewish-traditions",
+  "src": {
+    "effects/light/jewish-traditions.ts": "6e967b96c581e6a3ebbd3a253a052f8530c65a9d1dcfe0ff378fe7084b69314c"
+  },
+  "kind": "flame",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame flare and bead relay remain on their own",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.air-burst",
+  "src": {
+    "effects/explosion/air-burst.ts": "56c95452a7263fb9b9436b16b8deb2528da7e3d8611e3e66a7b2a31ae04198d9"
+  },
+  "kind": "spray",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, shrapnel and smoke burst remain; nothing is an object",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "earth.half-buried-statue-dune-uncover",
+  "src": {
+    "effects/earth/half-buried-statue-dune-uncover.ts": "fd9e0fc0d926aeaf9980199cc38f797d0efaff69da2f0091815bbb1ee0706912"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "stoneArm",
+    "duneFan"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sand sheet and grains trickle remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:stoneArm"
+  ]
+}

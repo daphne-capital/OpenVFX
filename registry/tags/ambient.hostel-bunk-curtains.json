@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.hostel-bunk-curtains",
+  "src": {
+    "effects/ambient/hostel-bunk-curtains.ts": "165f07800144cbc4b93877b920a72fe03a1fa0605da797bc42232f14d6ce1149"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "curtains",
+    "bunkRail"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust and lint remain; sliding curtains are the effect",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.light-string-dead-bulb",
+  "src": {
+    "effects/light/light-string-dead-bulb.ts": "4620710651f31eee301666b6e3399b796927332525d39003adf55021bec565e6"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "strand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bulb row with dark gap remains without strand",
+  "flags": []
+}

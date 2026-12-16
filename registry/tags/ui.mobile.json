@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.mobile",
+  "src": {
+    "effects/ui/mobile.ts": "7ba09d9fbfe2f0be79ee88b246cdc45fc9ba8f8948f5ee27382cbc48e556e88d"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "finger"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "band stretch and spring-back remain without the finger",
+  "flags": [
+    "basic-shape:finger"
+  ]
+}

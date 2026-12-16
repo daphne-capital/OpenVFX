@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.progress-fill",
+  "src": {
+    "effects/ui/progress-fill.ts": "a5ccf825d8daecbdd336283f506f76a4810f83498016c8d490416e633ebe3c48"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "track"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fill band, head sparkles and full flash remain without track",
+  "flags": []
+}

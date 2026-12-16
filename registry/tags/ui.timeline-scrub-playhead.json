@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.timeline-scrub-playhead",
+  "src": {
+    "effects/ui/timeline-scrub-playhead.ts": "cfc64b3205c863c84697c09057bab90891472942f9e96ae1267ad715ec088624"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "playhead hairline and lane wake remain; no object drawn",
+  "flags": []
+}

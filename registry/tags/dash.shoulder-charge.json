@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "dash.shoulder-charge",
+  "src": {
+    "effects/dash/shoulder-charge.ts": "656e52902931142068f4e3f446a61ca55efe72e9cbc08b70737920e30f37ea7f"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "streaks, dust and debris remain",
+  "flags": []
+}

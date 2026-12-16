@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.instruments",
+  "src": {
+    "effects/ambient/instruments.ts": "72de3498fa5a8cb287a72e69950a6a7f33ce3515ab6d4bddf2a5ce378d145b3e"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "finger",
+    "pegs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "plucked string sway and glints remain",
+  "flags": [
+    "moving-matter:finger",
+    "basic-shape:finger",
+    "basic-shape:pegs"
+  ]
+}

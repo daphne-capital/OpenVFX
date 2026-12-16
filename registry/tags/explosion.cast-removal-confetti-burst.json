@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "explosion.cast-removal-confetti-burst",
+  "src": {
+    "effects/explosion/cast-removal-confetti-burst.ts": "79fad59466213a8c3390e562c0c577d10cd8aea6c77302a6edf64d606107a56a"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "doormat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "confetti puff, streamers and sparkles remain; mat is a source",
+  "flags": []
+}

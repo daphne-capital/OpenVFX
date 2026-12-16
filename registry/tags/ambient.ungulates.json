@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.ungulates",
+  "src": {
+    "effects/ambient/ungulates.ts": "d11316b3dd347ec49d0c47894fe3fcf911d00a8d6b35a5adbd70fbe45ecdb93a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "antlers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "contact cracks, chips and dust remain without the antlers",
+  "kindWords": "antler clash impact",
+  "flags": []
+}

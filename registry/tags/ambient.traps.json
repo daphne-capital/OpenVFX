@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.traps",
+  "src": {
+    "effects/ambient/traps.ts": "2adcd3a885cdf6089272e14ba7806f74a57cdfa018d690c48d032d507bb68076"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "stone"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sinking stone is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "impact.bow-stave-tillering",
+  "src": {
+    "effects/impact/bow-stave-tillering.ts": "eb723c493322734d43d2e1944b05c0f39a5c654dbfdfcc29e8d5da806cf441b6"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "cradle",
+    "billet",
+    "wedge"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the split billet is the effect",
+  "kindWords": "wood split along grain",
+  "flags": []
+}

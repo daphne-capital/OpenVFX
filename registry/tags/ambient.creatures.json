@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.creatures",
+  "src": {
+    "effects/ambient/creatures.ts": "8dd4f40989a81c6af655c81c297413c30543482c806d51de8768b63316a62750"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hot spray jets from the tail remain",
+  "flags": []
+}

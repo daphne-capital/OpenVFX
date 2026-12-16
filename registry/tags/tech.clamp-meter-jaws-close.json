@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.clamp-meter-jaws-close",
+  "src": {
+    "effects/tech/clamp-meter-jaws-close.ts": "9cf4dd7dcd500bc9210f0e48edc9cbb4553c2f98dab0ee4bf3cb3bd74ca5c5db"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "jaws"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the jaws are the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

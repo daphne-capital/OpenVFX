@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.stat-down",
+  "src": {
+    "effects/debuff/stat-down.ts": "dff9fdff8f26fe253dad296213ebd8e6b50db1bf867b56b1bd68f005dd21effb"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "arrow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dark outline pulse and drips remain without the arrow",
+  "kindWords": "heavy arrow drop",
+  "flags": []
+}

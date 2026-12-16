@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "poison.spit",
+  "src": {
+    "effects/poison/spit.ts": "724a2843b026f732deab1f56cc2a392e6ee0ab893f4fa08db89381fd9d773427"
+  },
+  "kind": "spray",
+  "kind2": "liquid",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "poison"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glob arc, splat and puddle remain; nothing to switch off",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.nebulae",
+  "src": {
+    "effects/cosmic/nebulae.ts": "43c1c2e4520bd6bccdd49c31ec6e4c4965a0476b6e758b8510b8ed7c047048c8"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gas column and wisps remain; nothing here is a prop",
+  "flags": []
+}

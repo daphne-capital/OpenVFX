@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.curtain",
+  "src": {
+    "effects/transition/curtain.ts": "45a7216a0936124a9334340a1f995de9f75ec960ab307cfc89264143072d39fa"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "split panels and seam glow remain; no object drawn",
+  "flags": []
+}

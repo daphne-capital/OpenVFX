@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "debuff.frozen",
+  "src": {
+    "effects/debuff/frozen.ts": "bffcac0ad6cc83345553b7842488806e525fab626c42872cc2c6ddf71030c63a"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "block"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost creep and mist remain on the ground without the block",
+  "flags": []
+}

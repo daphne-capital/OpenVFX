@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "trail.ribbon-knot-unknot",
+  "src": {
+    "effects/trail/ribbon-knot-unknot.ts": "23afc19e6b41688d7e1dfb4ecffd0438386990051f17be06720d4b52b9ee8009"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "loomFrame",
+    "shuttle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "silk weft bands laid row by row remain",
+  "flags": []
+}

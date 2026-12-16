@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.inward-echo-suction",
+  "src": {
+    "effects/ambient/inward-echo-suction.ts": "a49dd15457b6c1b534f8a26be1db8e75a35cbca7e317426f8f641f73f21bbfd5"
+  },
+  "kind": "rings",
+  "kind2": "vortex",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings and spiralling ribbons remain; nothing to remove",
+  "flags": []
+}

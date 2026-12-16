@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.esports",
+  "src": {
+    "effects/ambient/esports.ts": "266acf961a56169c55db41e2eaec51afc71a925d29ea52efe219901b0f9a699b"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the screen edge glow is the effect",
+  "flags": []
+}

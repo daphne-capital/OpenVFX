@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.button-press",
+  "src": {
+    "effects/ui/button-press.ts": "04a25043c6654942966ffe4b05916344c442832110190b1c66320f908eddfb59"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "press disc, ring and sparkles remain; nothing is an object",
+  "flags": []
+}

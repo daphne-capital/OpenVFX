@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.ink-blots",
+  "src": {
+    "effects/transition/ink-blots.ts": "c8cb78c81a99dc7963b023e419788551c6f123953a4adecec18d5639e844c02a"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ink blots and bleed remain",
+  "flags": []
+}

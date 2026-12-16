@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "wind.fantasy-mounts",
+  "src": {
+    "effects/wind/fantasy-mounts.ts": "9196b40930de479153b446b8671198886eb638c1caeeec7c18f635919a355419"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "strap",
+    "stitching",
+    "buckle",
+    "saddle"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the strap and buckle are the whole effect",
+  "flags": [
+    "moving-matter:strap",
+    "moving-matter:stitching",
+    "moving-matter:saddle"
+  ]
+}

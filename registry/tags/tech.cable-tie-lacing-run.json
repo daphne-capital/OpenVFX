@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.cable-tie-lacing-run",
+  "src": {
+    "effects/tech/cable-tie-lacing-run.ts": "674894bff6b27ae66452e9a15574dd07b6208efc364b4533a6314e852e27b3f5"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "strap",
+    "tieHead"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "thread trail and tip glint remain",
+  "flags": []
+}

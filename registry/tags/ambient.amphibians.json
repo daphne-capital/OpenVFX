@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.amphibians",
+  "src": {
+    "effects/ambient/amphibians.ts": "4086b1c142f221063319450b1ce6e0b90960c9f65020ecb7405844143ab60612"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "fins",
+    "gills",
+    "body"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only ripples and bubbles remain; the creature is the effect",
+  "kindWords": "creature gill fade",
+  "flags": []
+}

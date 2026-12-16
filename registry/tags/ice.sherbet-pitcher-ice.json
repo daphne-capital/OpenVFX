@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.sherbet-pitcher-ice",
+  "src": {
+    "effects/ice/sherbet-pitcher-ice.ts": "e2303b98f0441cddd0301d922edcadd0f18190bd40112852f24fa7bd560f2de2"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "baseCoaster",
+    "pitcherBody"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beads need the glass to bloom on",
+  "flags": []
+}

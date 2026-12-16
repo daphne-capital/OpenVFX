@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.african-folklore",
+  "src": {
+    "effects/ambient/african-folklore.ts": "e5c4f715e377fc2cd2e42130da0a46c2e001f99b8c2d786343a119eea6c7a4c6"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "spider",
+    "rafter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "silver thread and glints remain without spider",
+  "flags": []
+}

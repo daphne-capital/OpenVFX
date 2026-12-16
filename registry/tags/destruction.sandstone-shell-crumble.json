@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "destruction.sandstone-shell-crumble",
+  "src": {
+    "effects/destruction/sandstone-shell-crumble.ts": "b4c536f8e5f0a57537e926181def9aac75f0e8e6c435823b31440e83963ec44c"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "shell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crack lines and chip spray remain without the shell",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.rain-wringing-towels",
+  "src": {
+    "effects/water/rain-wringing-towels.ts": "2c9b27ee802b9059929a37bf922df04df6a78ea15d8d495089dd552e94de6a31"
+  },
+  "kind": "drops",
+  "kind2": "deform",
+  "objects": [
+    "clothesline",
+    "towelSheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rain drops and mist remain; no towel or line",
+  "flags": [
+    "moving-matter:clothesline"
+  ]
+}

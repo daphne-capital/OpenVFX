@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.picture-books",
+  "src": {
+    "effects/ambient/picture-books.ts": "483ebead8cb31c2d0312fca265e7eb3fd36a4e89b0607ab3208d3d55d2fbd190"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "pages",
+    "walls",
+    "roofs"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the paper book and houses are the effect; little remains",
+  "kindWords": "paper pop-up folding houses",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

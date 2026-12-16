@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.fitness",
+  "src": {
+    "effects/ambient/fitness.ts": "f16aed2d5ec2143a4979d8f72fe85d59fb7cd75df2d8e738f706f255eb26bf53"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "panel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "digit counter and flare remain without the panel",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.hotel-ice-machine-drop",
+  "src": {
+    "effects/ice/hotel-ice-machine-drop.ts": "7d9a9760fd5775309d84854648f9bb7d3341f7e4a08c48dbbd2b6acc01887c90"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "tray",
+    "chute"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clattering cubes and droplets remain without tray",
+  "flags": []
+}

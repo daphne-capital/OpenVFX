@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.post-human",
+  "src": {
+    "effects/energy/post-human.ts": "c7b9cd2e577d2aeb2b2a1aeae86ab62e14c8f062318e6c8d0dda294110ec730f"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "head"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lattice and ring overlay remain without the head",
+  "flags": []
+}

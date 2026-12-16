@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.rave",
+  "src": {
+    "effects/ambient/rave.ts": "5c813e46909f94c058044d425fcd08f70491f0b1d5b8cf9a81a7035ce661f15e"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [
+    "bulb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blackout and flash remain without the bulb",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.cartwheel-kick-glitter",
+  "src": {
+    "effects/impact/cartwheel-kick-glitter.ts": "2c559ac582f3f7b4e69da1c5f4417d77f60f2451dd1a1bd3b94a33ef55d51f7c"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glitter fan and scatter remain; no performer parts",
+  "flags": []
+}

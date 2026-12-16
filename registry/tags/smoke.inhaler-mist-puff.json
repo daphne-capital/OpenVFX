@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "smoke.inhaler-mist-puff",
+  "src": {
+    "effects/smoke/inhaler-mist-puff.ts": "e2c2195cca89266a38d32c97f76fbb961f3a772be9b31dfabca7dba098c5a7a3"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "coatPocket",
+    "capNozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mist plume and droplets remain",
+  "flags": [
+    "moving-matter:capNozzle"
+  ]
+}

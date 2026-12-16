@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.burn-away",
+  "src": {
+    "effects/transition/burn-away.ts": "d4b0965be022a942504f94896ca70d1e02d61c7f128643000a2540f73460538d"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the burn edge, embers and ash are the whole effect",
+  "flags": []
+}

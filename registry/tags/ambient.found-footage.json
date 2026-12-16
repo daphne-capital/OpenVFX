@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.found-footage",
+  "src": {
+    "effects/ambient/found-footage.ts": "30eef4fb54c1cabe7237aae11fdb7e7266e4c5094885b0795ab8c075215956b6"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "eye glows and halo remain; hedge leaves are off",
+  "fixes": [
+    "dropped leaves: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

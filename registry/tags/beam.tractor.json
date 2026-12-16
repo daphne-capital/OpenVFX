@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "beam.tractor",
+  "src": {
+    "effects/beam/tractor.ts": "c45b2b24f0ee4efdecc5e0e6a903cb53290206f937c58e7f7646722baabd97ef"
+  },
+  "kind": "lightcast",
+  "kind2": "rings",
+  "objects": [
+    "emitter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the light cone and floor rings remain",
+  "flags": [
+    "basic-shape:emitter"
+  ]
+}

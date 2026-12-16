@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.disco",
+  "src": {
+    "effects/ambient/disco.ts": "ce184e0e5596045fd22a7c9613f63c83753f68c61a57bf44c8daa36dd9a70b6d"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "ball"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam and specks remain without the ball",
+  "flags": []
+}

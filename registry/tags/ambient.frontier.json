@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.frontier",
+  "src": {
+    "effects/ambient/frontier.ts": "b5abde5c57b1af7cf1ce066fae7d925f0341bec32e40b52b700f9820dfb4e63a"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "bush",
+    "rail"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust haze and wake remain; no tumbling debris",
+  "fixes": [
+    "dropped twigs: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "moving-matter:bush"
+  ]
+}

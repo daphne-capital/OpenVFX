@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.geysers",
+  "src": {
+    "effects/energy/geysers.ts": "64ad234dd9dc483bfc12a7a5f400da98ba532f88e5c11be4238d1bdf6bffc0bc"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "column and mist are the effect; nothing to switch off",
+  "flags": []
+}

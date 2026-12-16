@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "shadow.liminal",
+  "src": {
+    "effects/shadow/liminal.ts": "1af9a7b5ff8268c157eb7acabe5306a19756ad2a4e86ea2a4b7a9f96724a4f02"
+  },
+  "kind": "jolt",
+  "kind2": "vapour",
+  "objects": [
+    "holder",
+    "wax",
+    "wick"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke thread and wisps remain without the candlestick",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

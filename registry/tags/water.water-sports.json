@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.water-sports",
+  "src": {
+    "effects/water/water-sports.ts": "2542fccfae7264d3fb7be118799767cdcf17a9b615e5d5e3a7d42667efc643ba"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "rider",
+    "wave"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spray and mist remain; the breaking wave is the effect",
+  "kindWords": "breaking wave tube",
+  "flags": []
+}

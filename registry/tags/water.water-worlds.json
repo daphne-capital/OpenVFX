@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.water-worlds",
+  "src": {
+    "effects/water/water-worlds.ts": "8cb18b5c08113012146217adf9813631e6da32ffca083d105ee324fe5257f99f"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "planet"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swell ring needs the planet",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.sand-pour-figure",
+  "src": {
+    "effects/earth/sand-pour-figure.ts": "b3945e6e1ebd00f1b2341f1b1fd0635968a74e7d4298fcdf6ce7bc0377f06a9d"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "footDune",
+    "sandFigure"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pouring sand grains remain without the figure",
+  "flags": []
+}

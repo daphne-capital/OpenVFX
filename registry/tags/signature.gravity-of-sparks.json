@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "signature.gravity-of-sparks",
+  "src": {
+    "effects/signature/gravity-of-sparks.ts": "877966607ecb2fa26feefec28168bf69c9274d3d7b84998c31e4eabb66b745ee"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "hull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks orbiting a hub remain without the hull",
+  "flags": [
+    "basic-shape:hull"
+  ]
+}

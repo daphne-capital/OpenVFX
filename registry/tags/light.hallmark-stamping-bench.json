@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.hallmark-stamping-bench",
+  "src": {
+    "effects/light/hallmark-stamping-bench.ts": "34bdafc792feb25d1947a1f92f67b8e8eb188c8371be084738681fe11ff20441"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "rack",
+    "punches"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glints mark the punch tips; nothing else remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

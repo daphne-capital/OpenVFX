@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.thread-pool-spinners",
+  "src": {
+    "effects/ui/thread-pool-spinners.ts": "b1149b99bff04416ac14db123294b900082da083b957b6bb25a2cea151ffa5ca"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "rail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spinners and pulse bar remain without the rail",
+  "flags": []
+}

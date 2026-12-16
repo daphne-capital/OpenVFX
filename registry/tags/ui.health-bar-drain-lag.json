@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.health-bar-drain-lag",
+  "src": {
+    "effects/ui/health-bar-drain-lag.ts": "8054b32458ab2787f5895a62f7df98771eddeb3821e214039faf33d714107f74"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "sextantArc",
+    "indexNeedle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gauge bar and drain flash remain",
+  "flags": []
+}

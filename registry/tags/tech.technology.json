@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.technology",
+  "src": {
+    "effects/tech/technology.ts": "742c382d949151654ffa3b429beba35167856b006d90008121466be498ce8f69"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "wheel",
+    "fork",
+    "balance",
+    "jewels",
+    "lamp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only sheen and sparks remain; the movement is the effect",
+  "flags": []
+}

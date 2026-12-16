@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.reflow-oven-solder-melt",
+  "src": {
+    "effects/tech/reflow-oven-solder-melt.ts": "3d212b7f6c493c79a3bea247b468dc958fd5f1bdbdbe3ebb04ce34fad2735f89"
+  },
+  "kind": "sweep",
+  "kind2": "vapour",
+  "objects": [
+    "rails",
+    "board"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat band and flux vapour remain without the board",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

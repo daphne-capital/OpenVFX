@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.slavic-myth",
+  "src": {
+    "effects/tech/slavic-myth.ts": "4a2c83ba9b46b72e834ed1463c0e0440e5abf4982071ae482178df81ed89e3f9"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "legs",
+    "hut"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the walking hut on legs is the whole effect",
+  "flags": []
+}

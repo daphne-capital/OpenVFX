@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.spin",
+  "src": {
+    "effects/slash/spin.ts": "0edd0ffb262f8f9e68bfe906a341d28b6d9b85c47af7ee509c2925ed98959a2b"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blade arc sweep remains; no object parts",
+  "flags": []
+}

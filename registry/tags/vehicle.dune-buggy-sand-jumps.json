@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "vehicle.dune-buggy-sand-jumps",
+  "src": {
+    "effects/vehicle/dune-buggy-sand-jumps.ts": "bcfcc71ec68c3e351cc4277e18be2cc829d3c438cb9694354a8e70d9b2acc1f2"
+  },
+  "kind": "grains",
+  "kind2": "vapour",
+  "objects": [
+    "crestLip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sand fan and dust plumes remain without the crest",
+  "flags": [
+    "moving-matter:crestLip"
+  ]
+}

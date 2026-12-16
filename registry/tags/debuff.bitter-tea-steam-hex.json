@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.bitter-tea-steam-hex",
+  "src": {
+    "effects/debuff/bitter-tea-steam-hex.ts": "ea0bb8935f64a76292b2b5061c55af3185fc0d7accf76f9e560fd7fdd9386fa0"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "saucer"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam serpent and curls remain without the saucer",
+  "flags": []
+}

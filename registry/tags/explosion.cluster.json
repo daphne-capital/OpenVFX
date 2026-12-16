@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.cluster",
+  "src": {
+    "effects/explosion/cluster.ts": "589985db4a7b06ddd51da6e6b3fa5829286faaa269eb5b501aad2cc8dc24472c"
+  },
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all blasts and smoke are effect matter; no object drawn",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.frustum-culling-fade",
+  "src": {
+    "effects/light/frustum-culling-fade.ts": "0e4dec2e491eb7b2a145d90dab9f91151d85731c6cfadbc43dfd43631c8a25dd"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "lanterns",
+    "cord"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lantern glows, edge fade and motes remain",
+  "flags": []
+}

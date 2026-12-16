@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.blinds",
+  "src": {
+    "effects/transition/blinds.ts": "d8c56694cec3e0b9b5680fe0330841c122f7d69f7b1b9db1798e82a2f4e35df5"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "slat transition with sheen; no objects drawn",
+  "flags": []
+}

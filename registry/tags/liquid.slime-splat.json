@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "liquid.slime-splat",
+  "src": {
+    "effects/liquid/slime-splat.ts": "52f3798491489e3480fa2d17d56e4999dc4ef656caf4f7258886e817e1929672"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "goo splat, strings and bubble remain; nothing is an object",
+  "flags": []
+}

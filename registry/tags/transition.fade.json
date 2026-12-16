@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.fade",
+  "src": {
+    "effects/transition/fade.ts": "b93edeb938c7401e2532618e464db79bc3be0a51fd5b9882e1ab5966ea00439f"
+  },
+  "kind": "transition",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fade and cover need no object; all effect",
+  "flags": []
+}

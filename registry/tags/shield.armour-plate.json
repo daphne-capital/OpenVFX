@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "shield.armour-plate",
+  "src": {
+    "effects/shield/armour-plate.ts": "23ad0884ba81502754715cb976933aff3f07ce4571230a80af293d7c9f43914d"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "plates"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the opening plates are the effect; only sparks remain",
+  "flags": []
+}

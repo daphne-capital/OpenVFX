@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.invincible",
+  "src": {
+    "effects/status/invincible.ts": "360a6914c4d848317d7995c2e74ed5c0cd9e1d437dd05b42f1725c7808be50e6"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "outline, stars and shimmer remain; no object parts",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.classical-greece",
+  "src": {
+    "effects/ambient/classical-greece.ts": "3769b328cc1e39ada35a847cbb116cd27d4bfa08cb8fc93e4d91ef0540ac330e"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "raking beam and ornament reveal remain without lamp",
+  "flags": []
+}

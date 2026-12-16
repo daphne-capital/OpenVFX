@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.wellness-streak-flame",
+  "src": {
+    "effects/fire/wellness-streak-flame.ts": "ad6f4de593b584599219bf09417020e10a595c892e457a037b38238ac7f51278"
+  },
+  "kind": "spray",
+  "kind2": "flame",
+  "objects": [
+    "tinderbox",
+    "striker"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks, flash and ember glow remain without tinderbox and striker",
+  "flags": []
+}

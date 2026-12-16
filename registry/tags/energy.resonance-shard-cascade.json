@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "energy.resonance-shard-cascade",
+  "src": {
+    "effects/energy/resonance-shard-cascade.ts": "dec94db85b4556daae206a0062511ad1c1f38ad7ec066fe6a2f87ad040fe49fd"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "tuningAnvil",
+    "strikeHammer"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "resonance rings and ember fan remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.video-store-shelf-aisle",
+  "src": {
+    "effects/ambient/video-store-shelf-aisle.ts": "94797acdc895842247b84f1e87b9d1ead3843fa0e9e3decede43f8759f8b4407"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "shelves",
+    "tube"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "haze, sheen and motes remain without shelves",
+  "flags": []
+}

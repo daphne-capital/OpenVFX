@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.solar-still-brine-basins",
+  "src": {
+    "effects/water/solar-still-brine-basins.ts": "bc06100b6dbfa69b9b59b2b4a0a2199aa3c1a4da12774b64b977592e0a4f87ea"
+  },
+  "kind": "vapour",
+  "kind2": "drops",
+  "objects": [
+    "basin",
+    "glassCover"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising vapour and dripping beads remain without basin",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

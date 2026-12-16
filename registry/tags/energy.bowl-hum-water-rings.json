@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.bowl-hum-water-rings",
+  "src": {
+    "effects/energy/bowl-hum-water-rings.ts": "217b604eb4832e8c59d5e37bddcc093ba4c084b80260a1762b8742478f5ece2b"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "bowlRim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water rings and hum waves remain without the bowl rim",
+  "flags": []
+}

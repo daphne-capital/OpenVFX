@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.audio-reactive",
+  "src": {
+    "effects/ambient/audio-reactive.ts": "7495520669415f471393e00d67b0d32702984430d0810d7f3d1770e45bbd87d6"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pale rings and sparks remain; nothing to switch off",
+  "flags": []
+}

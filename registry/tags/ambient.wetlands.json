@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.wetlands",
+  "src": {
+    "effects/ambient/wetlands.ts": "af36936c3b6dedf6be4aebbcea688b4a187b376ca07b3ce3772a01a15d5a3493"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [
+    "surface"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising bubbles and ripples remain without the surface",
+  "flags": [
+    "moving-matter:surface"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.contagion",
+  "src": {
+    "effects/ambient/contagion.ts": "8391ced82c223838b21728c017a1a822a7b8a0c8ad334796b831ff3dff387398"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spore cloud and specks remain without the husk",
+  "fixes": [
+    "dropped husk: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

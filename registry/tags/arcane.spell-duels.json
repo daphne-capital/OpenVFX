@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "arcane.spell-duels",
+  "src": {
+    "effects/arcane/spell-duels.ts": "95f5be52a557c8b319046239f99ed98ed8bf2002d793516345ce9875fef239ce"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "palms"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beams, clash and sparks remain without the palms",
+  "kindWords": "beam clash lock",
+  "flags": [
+    "basic-shape:palms"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.sonar",
+  "src": {
+    "effects/tech/sonar.ts": "fd23402612cac9076d617ae652e6cd387b8ba728adc4292b5aa2294af9274bec"
+  },
+  "kind": "hud",
+  "kind2": "rings",
+  "objects": [
+    "scope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweep arm and blips remain without the scope",
+  "flags": []
+}

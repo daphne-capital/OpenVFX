@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "destruction.collapse",
+  "src": {
+    "effects/destruction/collapse.ts": "c0f16699a348bde1d333c82704c4c8355b0427a97d2173771392285b9ef055cd"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; rubble and dust cloud remain",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "jump.heavy-land",
+  "src": {
+    "effects/jump/heavy-land.ts": "8d3ee147339984d8727fe675136c62987d179d8aa002b9eb06199fc5cd5b9328"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "jump"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shock ring and dust remain; no object drawn",
+  "flags": []
+}

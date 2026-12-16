@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.ocean-ridge-spreading-zone",
+  "src": {
+    "effects/water/ocean-ridge-spreading-zone.ts": "b692748f1e523cd84f4e974f4b142cd743dc83c7e33955144e494a6e767ea806"
+  },
+  "kind": "rim",
+  "kind2": "bubbles",
+  "objects": [
+    "trench"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seam glow, currents and bubbles remain",
+  "flags": []
+}

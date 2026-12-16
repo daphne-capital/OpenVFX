@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.orb",
+  "src": {
+    "effects/energy/orb.ts": "602eefd1e82a200f31e274c2359a8de42a5b6fdf02a1aff3b54870712251f522"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glow, rings and motes remain; no object",
+  "flags": []
+}

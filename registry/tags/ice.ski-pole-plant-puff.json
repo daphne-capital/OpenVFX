@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.ski-pole-plant-puff",
+  "src": {
+    "effects/ice/ski-pole-plant-puff.ts": "44d135f45095620c64919d43738ce6bce2b2276034bf7ca75513ae9fb49f211f"
+  },
+  "kind": "deform",
+  "kind2": "vapour",
+  "objects": [
+    "pole"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snow crater, ridges and powder puffs remain without the pole",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.canopy-defog-swipe",
+  "src": {
+    "effects/smoke/canopy-defog-swipe.ts": "64aed957808e937a857e72561d9c01e2e0eab79ceca0a601dcc2991c60d07c51"
+  },
+  "kind": "creep",
+  "kind2": "vapour",
+  "objects": [
+    "canopyFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "condensation bloom and breath plume remain without the frame",
+  "flags": []
+}

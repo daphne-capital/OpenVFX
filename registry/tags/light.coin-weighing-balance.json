@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.coin-weighing-balance",
+  "src": {
+    "effects/light/coin-weighing-balance.ts": "99543ec1e8e3a22803fc3031f57e66979fd74531845076dfca20586a9ee15521"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "flagstones",
+    "arches",
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm light pools and halos remain without arches and lamps",
+  "flags": []
+}

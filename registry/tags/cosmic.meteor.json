@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "cosmic.meteor",
+  "src": {
+    "effects/cosmic/meteor.ts": "2edd7b92ec2aa571bedc03eaddee143608901de25171d77d128ed423b3248f82"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "meteor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "impact blast, shockwave and smoke remain without the meteor",
+  "flags": [
+    "moving-matter:meteor"
+  ]
+}

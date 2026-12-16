@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "buff.lucky",
+  "src": {
+    "effects/buff/lucky.ts": "98885b259f1f74173d8daf868856969755b4b44db26db08ad209f9599b709dda"
+  },
+  "kind": "glints",
+  "kind2": "glow",
+  "objects": [
+    "charms"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glow, sparkles and halo remain without charms and coins",
+  "fixes": [
+    "dropped coins: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

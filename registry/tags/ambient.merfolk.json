@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.merfolk",
+  "src": {
+    "effects/ambient/merfolk.ts": "b07d65ece9904578e6091097ab16f84fe8b035aa37bf8b1811d2c38b498ac411"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "tail"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "surf spray and glints remain; no body change",
+  "kindWords": "tail splits into legs",
+  "fixes": [
+    "dropped scales: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

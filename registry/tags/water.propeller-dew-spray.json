@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.propeller-dew-spray",
+  "src": {
+    "effects/water/propeller-dew-spray.ts": "72f36b087953a7f277a80de546a1d6e3a2d2976a5d86ba4cf313feb1002b18d3"
+  },
+  "kind": "spray",
+  "kind2": "orbit",
+  "objects": [
+    "blades",
+    "spinner"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dew crown spray arcs remain",
+  "flags": [
+    "moving-matter:blades"
+  ]
+}

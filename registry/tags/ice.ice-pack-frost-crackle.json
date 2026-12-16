@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.ice-pack-frost-crackle",
+  "src": {
+    "effects/ice/ice-pack-frost-crackle.ts": "d8faf16d162a3d97dd2286deeac2d97b2be4a2d741e7cfa36702fbc481611f54"
+  },
+  "kind": "sweep",
+  "kind2": "creep",
+  "objects": [
+    "gelPack"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seam sheen needs the gel pack",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.tundra",
+  "src": {
+    "effects/ambient/tundra.ts": "2f21322d5048013a0a6c7f7dda568ca575a8f7b1cf5b920f734eea3d597e116a"
+  },
+  "kind": "creep",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost film and cracks are the whole effect",
+  "flags": []
+}

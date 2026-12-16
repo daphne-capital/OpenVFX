@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.duty-free-perfume-shelves",
+  "src": {
+    "effects/ambient/duty-free-perfume-shelves.ts": "bcae099a83914ee6f1b7b8be5c8f46fa8d500f319428054684a9ca1170761acb"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "perfumeRow",
+    "mirrorWall"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bottle reflections are the whole effect",
+  "flags": []
+}

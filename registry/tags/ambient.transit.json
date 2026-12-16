@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.transit",
+  "src": {
+    "effects/ambient/transit.ts": "fc96cccca4272b6f480ae6cb1d57d3e56551014a6370b161360477f700c2b6ae"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp row switching on in sequence remains",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.errors",
+  "src": {
+    "effects/ambient/errors.ts": "cc78a89a27226401309db485cbcb97cc62ed26e85004d82d2750c0186623fe89"
+  },
+  "kind": "jolt",
+  "kind2": "rim",
+  "objects": [
+    "field",
+    "caret"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "red flash alone has no field to shake",
+  "flags": [
+    "split-shape:field:ambient-input#inputBox"
+  ]
+}

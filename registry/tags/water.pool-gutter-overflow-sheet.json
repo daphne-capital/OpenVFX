@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.pool-gutter-overflow-sheet",
+  "src": {
+    "effects/water/pool-gutter-overflow-sheet.ts": "41ec381b38a49f42b13a1282f1f7f5ed616ee05bee6d4f75b32fb0e310c4a205"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "copingLip",
+    "deckGrout"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "overflow sheet and falling beads remain; lip and grout are scenery",
+  "flags": []
+}

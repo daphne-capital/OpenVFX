@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.mixed-reality",
+  "src": {
+    "effects/ambient/mixed-reality.ts": "6af98109b3267b96fe95a80f5add06e73bc99085d8f2c10bc8477facad1b0296"
+  },
+  "kind": "shadow",
+  "kind2": "vapour",
+  "objects": [
+    "cup"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sliding window light and steam remain without the cup",
+  "flags": []
+}

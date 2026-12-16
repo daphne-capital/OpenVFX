@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.romanian-traditions",
+  "src": {
+    "effects/ambient/romanian-traditions.ts": "19046993749dae1e83764fe483e90f073c84a2da1a04cb960604435860f7e9dc"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [
+    "wall",
+    "eaves"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only the sunrise bloom and dust remain without the wall",
+  "flags": []
+}

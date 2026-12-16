@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "vehicle.hill-start-rollback",
+  "src": {
+    "effects/vehicle/hill-start-rollback.ts": "bc80a75e5012fbba0ddc817666c95b803c6a8ef240eea68235d06bd8fe321fd7"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [
+    "pedalHousing",
+    "clutchPedal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bite band and heat wisps remain without the pedal",
+  "kindWords": "clutch bite band",
+  "flags": []
+}

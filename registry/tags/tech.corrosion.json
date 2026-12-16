@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.corrosion",
+  "src": {
+    "effects/tech/corrosion.ts": "07a33b83e8427240dc4290ac2fe191a54876a59c50445ebb7f3bd1aadea3f0aa"
+  },
+  "kind": "creep",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pitting, acid puddle and fumes; no object drawn",
+  "flags": []
+}

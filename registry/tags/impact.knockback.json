@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.knockback",
+  "src": {
+    "effects/impact/knockback.ts": "46384dcb2a58eefad33e68d47003c517d73bfa9190604019faae8c7438d32e71"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "skid dust, clods and speed lines remain",
+  "flags": []
+}

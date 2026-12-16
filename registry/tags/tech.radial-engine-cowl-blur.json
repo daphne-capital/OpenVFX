@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "tech.radial-engine-cowl-blur",
+  "src": {
+    "effects/tech/radial-engine-cowl-blur.ts": "890eafbff1e43ed74b7c14c853d4588db0fe516f45952722758873426b8d89d5"
+  },
+  "kind": "sweep",
+  "kind2": "orbit",
+  "objects": [
+    "cylinders",
+    "cowl",
+    "spinner"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sheen band needs the cowl it runs over",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

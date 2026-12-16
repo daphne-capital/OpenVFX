@@ -1,0 +1,40 @@
+// The `migrate` job type: plan from a tags record, accept a branch that ran the migration (or did not), verify.
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { migrate } from '../../migrate.mjs';
+import { FILE, ID, makeRepo } from '../../fixtures/effect-repo.mjs';
+import type from './migrate.mjs';
+
+const r = makeRepo();
+after(r.done);
+
+test('plan, accept and verify one migration', async () => {
+  r.json(`registry/tags/${ID}.json`, { v: 1, id: ID, src: { [FILE]: r.hash(FILE) }, kind: 'glow', kind2: null, objects: ['lamp'], bare: 'y', cats: { y: ['ambient'], c: [] }, by: 'text:test', at: 'x', passes: 1, flags: [] });
+  r.records();
+  const base = r.commit('base');
+  const jobs = await type.plan(r.ctx);
+  assert.equal(jobs.length, 1);
+  const job = jobs[0];
+  assert.deepEqual({ id: job.in.id, kind: job.in.kind, objects: job.in.objects, category: job.in.category }, { id: ID, kind: 'glow', objects: ['lamp'], category: null });
+  assert.ok(type.brief(job).split('\n').length <= 60);
+  assert.deepEqual(type.paths(job), [FILE, `registry/gate/${ID}.json`, `registry/review/${ID}.json`, `registry/tags/${ID}.json`]);
+
+  // Not migrated yet: the fields are missing.
+  const before = await type.accept(job, { head: base, changed: [] }, r.ctx);
+  assert.ok(before.errors.some((e) => /kind undefined is missing/.test(e)));
+
+  // Migrated, but the gate record not renewed.
+  const rep = await migrate(ID, { root: r.root, fix: ['disc-hole'], write: true });
+  assert.equal(rep.ok, true, rep.refused);
+  const stale = r.commit('migrated');
+  const s = await type.accept(job, { head: stale, changed: [] }, r.ctx);
+  assert.ok(s.errors.some((e) => /gate record does not match effects\/ambient\/fx-migrate-lamp.ts/.test(e)));
+
+  // Gate and review renewed: accepted, and verify agrees on the target.
+  r.records();
+  const head = r.commit('gate');
+  const ok = await type.accept(job, { head, changed: [] }, r.ctx);
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(type.verify(job, r.ctx).errors, []);
+  assert.equal((await type.plan(r.ctx)).length, 0, 'a migrated effect is not planned again');
+});

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.railways",
+  "src": {
+    "effects/tech/railways.ts": "d4a31f86171885d7866340ff335cf028cea53e28fa4f98c879bf5ef06509ee28"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "plume and wisps remain",
+  "fixes": [
+    "dropped valve: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.cloud-dough-kneading",
+  "src": {
+    "effects/weather/cloud-dough-kneading.ts": "e26a29b29dff73209eb1537222217425ee4251688c7b8807d0788bf3f851cb98"
+  },
+  "kind": "deform",
+  "kind2": "vapour",
+  "objects": [
+    "kneadBoard",
+    "flourPalms",
+    "cloudDough"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dough heap and palms are the effect; mist alone is not",
+  "flags": []
+}

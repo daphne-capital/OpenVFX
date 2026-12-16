@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "signature.shadow-lands-first",
+  "src": {
+    "effects/signature/shadow-lands-first.ts": "752cac7b7918e11eee0807959b31d862b324de7f167d6c67118884047684f605"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "waiting shadow and ripple remain without the stone",
+  "kindWords": "shadow omen landing",
+  "flags": []
+}

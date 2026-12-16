@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.shader-compile-swirl",
+  "src": {
+    "effects/tech/shader-compile-swirl.ts": "d895b5be13d41ce64e736a56389f7e1faf44e6d022fa4ea4a5bf536da44a1ea2"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "latticeFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swirl arcs, sparks and motes remain without the frame",
+  "flags": []
+}

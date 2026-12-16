@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.whip-pan-smear",
+  "src": {
+    "effects/screen/whip-pan-smear.ts": "dbf8c71c7a809e4690e40c9c4bb2bb0bb183594a56c55e49e3ccd282df8189ee"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "full-frame smear bands and edge peel remain; no object",
+  "flags": []
+}

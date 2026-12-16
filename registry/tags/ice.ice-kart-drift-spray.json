@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.ice-kart-drift-spray",
+  "src": {
+    "effects/ice/ice-kart-drift-spray.ts": "47063069563b0a9a6f0682d306a08f09aee2025ddc916bb901c84ba54c2694e1"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [
+    "track"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost scratches are carved into the track; spray alone remains",
+  "flags": []
+}

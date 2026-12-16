@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.polar",
+  "src": {
+    "effects/light/polar.ts": "58c76cc4ceb44356db995100ec3b01f567a93df56e744603a89aa0d4e4df2acf"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cold seam light remains; no object drawn",
+  "flags": []
+}

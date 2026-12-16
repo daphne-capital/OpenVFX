@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.north-african",
+  "src": {
+    "effects/ambient/north-african.ts": "417b374e4961cbf02add9f8968ae4362f89c86a779fb77bd3bc045eedcae2496"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [
+    "tile",
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "score trace, chips and flash remain",
+  "flags": [
+    "basic-shape:blade"
+  ]
+}

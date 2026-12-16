@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "light.welsh",
+  "src": {
+    "effects/light/welsh.ts": "e2b39ffcc313ac86b937c38f97f87553553499e0679435ce84f9f7a94cdffa5f"
+  },
+  "kind": "debris",
+  "kind2": "lightcast",
+  "objects": [
+    "block",
+    "chisel",
+    "sheet"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only dust in a light shaft remains without the slate",
+  "flags": [
+    "moving-matter:chisel",
+    "moving-matter:sheet"
+  ]
+}

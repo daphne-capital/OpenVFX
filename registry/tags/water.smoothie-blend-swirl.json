@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.smoothie-blend-swirl",
+  "src": {
+    "effects/water/smoothie-blend-swirl.ts": "63c9cb534e9dc1889a1b54d2a91b03562c67a0782cd21ac1338c54548a8bd3e3"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "jarBody",
+    "blades"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vortex, pulp flecks and froth remain",
+  "flags": []
+}

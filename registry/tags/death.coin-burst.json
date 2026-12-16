@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "death.coin-burst",
+  "src": {
+    "effects/death/coin-burst.ts": "f11e9667c850212145d9c76b19137320e5a2709d3fee02b434fecd0a64474160"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the falling loot is the effect; only a puff remains",
+  "fixes": [
+    "dropped coins: drawn by sim, effect matter",
+    "dropped gems: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

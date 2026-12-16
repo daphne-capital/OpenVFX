@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "debuff.slow-debuff-time-syrup",
+  "src": {
+    "effects/debuff/slow-debuff-time-syrup.ts": "828946f5abe6c83876d57a39096895ebb1b1756a903194e0267da14e4eb73e07"
+  },
+  "kind": "liquid",
+  "kind2": "orbit",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sagging syrup ring and drips; no objects drawn",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.archaeology",
+  "src": {
+    "effects/light/archaeology.ts": "c5599aba7e17c1f7cb22414d64f64f26031dd517ce70a304971c85d1f792276f"
+  },
+  "kind": "creep",
+  "kind2": "sweep",
+  "objects": [
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust film clearing and marks remain without the brush",
+  "flags": []
+}

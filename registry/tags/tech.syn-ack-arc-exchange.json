@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.syn-ack-arc-exchange",
+  "src": {
+    "effects/tech/syn-ack-arc-exchange.ts": "f82134b9116df2a646ac9e7ffbd7397c4a1e1e9df2e2a458ed2fd2c6273100e7"
+  },
+  "kind": "branch",
+  "kind2": "reflect",
+  "objects": [
+    "twinLamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "handshake arcs and sparks remain without the lamps",
+  "flags": []
+}

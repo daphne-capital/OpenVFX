@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.gypsum-dune-crust-breakup",
+  "src": {
+    "effects/earth/gypsum-dune-crust-breakup.ts": "20ade5b5bc2fc49a1ee04741e0d7152c6bc1fb0b8b012c405d286c93271f6090"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "crust"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "branching cracks and flakes remain without the crust",
+  "flags": []
+}

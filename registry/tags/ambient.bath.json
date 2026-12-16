@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.bath",
+  "src": {
+    "effects/ambient/bath.ts": "def08b197741fef763f00a44b6890d6ca7d94d1dd06d76a9c4d355d88df36170"
+  },
+  "kind": "bubbles",
+  "kind2": "drops",
+  "objects": [
+    "bar",
+    "tap"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "foam, bubbles and running water remain without the bar",
+  "flags": [
+    "moving-matter:tap"
+  ]
+}

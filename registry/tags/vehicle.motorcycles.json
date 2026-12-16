@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.motorcycles",
+  "src": {
+    "effects/vehicle/motorcycles.ts": "c2bbc1cbf0a737f5d21a5b9d2eecbf5bd1017b3661e62ac0d01930163271a16b"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "jacket",
+    "hem",
+    "sleeves"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed streaks remain; no jacket to flap",
+  "flags": [
+    "moving-matter:jacket",
+    "moving-matter:hem",
+    "moving-matter:sleeves"
+  ]
+}

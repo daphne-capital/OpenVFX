@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.pepper-mill-crank",
+  "src": {
+    "effects/ambient/pepper-mill-crank.ts": "ea50dd619f5971d849a591b959591c9b62e1ac25ad344d44cb81281aa357cc3a"
+  },
+  "kind": "sweep",
+  "kind2": "motes",
+  "objects": [
+    "woodenCounter",
+    "walnutMill"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sheen band and motes remain with no lacquered surface",
+  "flags": []
+}

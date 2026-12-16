@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.healing",
+  "src": {
+    "effects/ambient/healing.ts": "b93ded3a668ff90fc4e60b9ed622651e30c699986a27fe25bc6734e2f23e9cfb"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "palm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "restoring rings and floor glow remain without the palm",
+  "flags": []
+}

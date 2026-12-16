@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.backdrop-paper-roll",
+  "src": {
+    "effects/ambient/backdrop-paper-roll.ts": "2c5c593f2471376d1fee4c19b046ae289d34f4f654bb151785f0164eb969b0df"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "paperRoll"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "unrolling sheet and floor dust remain without the roll",
+  "flags": []
+}

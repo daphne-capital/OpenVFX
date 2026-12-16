@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.splash",
+  "src": {
+    "effects/water/splash.ts": "3617e41c6e44ebc08d93d3188204532f103bb0ecda87fe2e260fca2ef055b45e"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crown, column and droplets remain; no object",
+  "flags": []
+}

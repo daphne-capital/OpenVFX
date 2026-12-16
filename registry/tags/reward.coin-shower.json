@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "reward.coin-shower",
+  "src": {
+    "effects/reward/coin-shower.ts": "0db0fe01789a95fe87abdfd1d08c67ff1547f0fff7b2911ad728c052fc7b8255"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flipping coin spray, sparkles and motes remain",
+  "flags": []
+}

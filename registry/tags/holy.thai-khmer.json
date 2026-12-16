@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "holy.thai-khmer",
+  "src": {
+    "effects/holy/thai-khmer.ts": "2252646ed7c8c16fed2dff3c2624c45320adbefd1aa73976464a1406c5e4cdf2"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "finial",
+    "inlay"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glint band and drops remain without the finial",
+  "flags": []
+}

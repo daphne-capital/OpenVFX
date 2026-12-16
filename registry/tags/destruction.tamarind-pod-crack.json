@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "destruction.tamarind-pod-crack",
+  "src": {
+    "effects/destruction/tamarind-pod-crack.ts": "de020d1d0cecff13a4535fca2fb57427d16ee512c25a6157b3bcc840a4717d63"
+  },
+  "kind": "branch",
+  "kind2": "debris",
+  "objects": [
+    "pod",
+    "pulp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hairline crack and husk shards remain on any surface",
+  "flags": []
+}

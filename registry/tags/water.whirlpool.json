@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.whirlpool",
+  "src": {
+    "effects/water/whirlpool.ts": "3b84f2fb6dfca20ef070ef07c9c82c8323a06dd4571b4f951cf35258c7cff5bc"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "basin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vortex foam and spray remain without the basin",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.syrup-spoon-drip",
+  "src": {
+    "effects/water/syrup-spoon-drip.ts": "5c7a1c2cb574bd6ed242ff459941c58ad152950a0febecb542b3a89cf4c30fc1"
+  },
+  "kind": "drops",
+  "kind2": "spray",
+  "objects": [
+    "spoon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling drops and sprays remain without the spoon",
+  "flags": []
+}

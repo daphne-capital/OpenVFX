@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.notification",
+  "src": {
+    "effects/ui/notification.ts": "e0c630b79f0294ce10d2d94497a83aeea270f9b5d6eae630f21c47343a0515a9"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings, glow and label remain; no object parts",
+  "flags": []
+}

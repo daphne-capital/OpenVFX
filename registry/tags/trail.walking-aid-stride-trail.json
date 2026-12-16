@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.walking-aid-stride-trail",
+  "src": {
+    "effects/trail/walking-aid-stride-trail.ts": "665100cc46796a8127d809d5625c4db9eeaebba4f174259e5ebd10eea2f64020"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "tripodBase"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tap rings and floor dust remain without the tripod base",
+  "flags": []
+}

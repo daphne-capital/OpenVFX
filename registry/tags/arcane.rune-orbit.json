@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.rune-orbit",
+  "src": {
+    "effects/arcane/rune-orbit.ts": "4090737b90d98a2464ffb3079660efb2be6f69134b371ec0adff4bce15c5953f"
+  },
+  "kind": "orbit",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting glyphs and rings remain",
+  "flags": []
+}

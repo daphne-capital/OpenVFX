@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "text.comic-pow",
+  "src": {
+    "effects/text/comic-pow.ts": "56414625830f17576eadda7283edf739556dbfee9f4caca50365d5c7aea77c95"
+  },
+  "kind": "glyph",
+  "kind2": "spray",
+  "objects": [
+    "balloon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed lines, word and sparks remain without the balloon",
+  "flags": []
+}

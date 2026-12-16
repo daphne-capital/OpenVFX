@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.film-leader-countdown",
+  "src": {
+    "effects/screen/film-leader-countdown.ts": "f1978e744e6df71bc5cc29c6e966998e0d3b4568ada0d05e799767e4424149dd"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crosshair and sprocket ticks remain on any screen",
+  "flags": []
+}

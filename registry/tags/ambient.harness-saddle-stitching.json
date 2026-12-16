@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.harness-saddle-stitching",
+  "src": {
+    "effects/ambient/harness-saddle-stitching.ts": "168fba98b40f1b2a49f56dab85a5c3e4659198ef3ee84753e232de83e4de4602"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "strap",
+    "awl"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "punched hole row and dust puffs remain",
+  "flags": []
+}

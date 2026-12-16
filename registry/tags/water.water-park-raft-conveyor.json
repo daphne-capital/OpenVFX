@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.water-park-raft-conveyor",
+  "src": {
+    "effects/water/water-park-raft-conveyor.ts": "c5322ec6b5189a2fe825e8578cb821a7841f07d5f1544fcd54a9d0c3cdf2f5e9"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "conveyorDock",
+    "brassPusher",
+    "rafts",
+    "dockLamp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splash and foam remain but the raft feed is the effect",
+  "kindWords": "raft conveyor feed",
+  "flags": []
+}

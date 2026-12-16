@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.life",
+  "src": {
+    "effects/ambient/life.ts": "0b1fa722cd01f54347a2e3eba2c81a8d843f7be58b638c6104e5711e01d459cb"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "soil",
+    "bean",
+    "husk"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "growing root, stem and leaves remain",
+  "flags": [
+    "moving-matter:bean",
+    "basic-shape:bean",
+    "moving-matter:husk"
+  ]
+}

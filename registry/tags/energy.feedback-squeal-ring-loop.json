@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.feedback-squeal-ring-loop",
+  "src": {
+    "effects/energy/feedback-squeal-ring-loop.ts": "915d5c0ed4e83acc571b3b4c391e6aa0183eb090f5751d1b65ce99dcdff86e21"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "micCapsule"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "squeal rings and arcs remain without the microphone",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.neuroscience",
+  "src": {
+    "effects/tech/neuroscience.ts": "3730642776139b4fdcfa606f43672a64c7c4e01a5f30560f49707749a9f92c67"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [
+    "soma"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spike pulse travelling along the fibre remains",
+  "flags": [
+    "basic-shape:soma"
+  ]
+}

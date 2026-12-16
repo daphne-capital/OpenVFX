@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "cosmic.space-stations",
+  "src": {
+    "effects/cosmic/space-stations.ts": "8ad61c8d5421df4361ad1555f806849e9d36d01430b8cea2c6265e89c24cc64e"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "probe",
+    "latches"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "capture ring lights and frost remain without the probe",
+  "flags": []
+}

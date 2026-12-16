@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.seventies",
+  "src": {
+    "effects/ambient/seventies.ts": "ae0439bb951817cb6c4d415b2bf4103559162e65ba5fff2316b8e5c0ab5a5ea8"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "panel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "varnish sheen sweep and glints remain without the panel",
+  "flags": []
+}

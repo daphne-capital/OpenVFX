@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.japanese-crafts",
+  "src": {
+    "effects/light/japanese-crafts.ts": "42e67799036a487528f9513b2769c168b41d72ae17cbaa721daaab26523e3fa4"
+  },
+  "kind": "creep",
+  "kind2": "glints",
+  "objects": [
+    "bowl"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the seam exists only on the bowl",
+  "flags": [
+    "basic-shape:bowl"
+  ]
+}

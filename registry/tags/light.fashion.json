@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.fashion",
+  "src": {
+    "effects/light/fashion.ts": "bc6a8d757e01b5dbf9ee4a451c4a71f690d0ca1ff5003646bdc82facdceb817e"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "hall",
+    "gown"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spotlight beam and pool remain without hall and gown",
+  "flags": []
+}

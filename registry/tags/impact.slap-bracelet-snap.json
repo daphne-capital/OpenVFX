@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "impact.slap-bracelet-snap",
+  "src": {
+    "effects/impact/slap-bracelet-snap.ts": "d17bde091e64c2db31a53dd1a843b6ed24e8430ad5c3515b489fddd88ad25916"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "snapCollar",
+    "snapStrap",
+    "metalCoil"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bracelet itself is the whipping coil",
+  "flags": [
+    "moving-matter:snapStrap"
+  ]
+}

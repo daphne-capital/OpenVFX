@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "arcane.glyphs",
+  "src": {
+    "effects/arcane/glyphs.ts": "4b292698d29d6894a92afba512eafdd014d83c89f583fbd9b3f6187d5c19c53c"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paint drips and beads remain; no object drawn",
+  "flags": []
+}

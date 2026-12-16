@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "holy.divine",
+  "src": {
+    "effects/holy/divine.ts": "fc05f77ed56f5b0517e89d198a103a3920288fbb89bf24d985487576467895f4"
+  },
+  "kind": "glow",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breathing halo ring and motes remain; no figure is drawn",
+  "flags": []
+}

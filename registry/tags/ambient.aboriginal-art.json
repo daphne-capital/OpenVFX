@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.aboriginal-art",
+  "src": {
+    "effects/ambient/aboriginal-art.ts": "8140328fa2b2419f291313196a00073e59436bd00600ac93dfb4b95538a7a46e"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "ground"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "settling dots and rings remain; ground is a backdrop",
+  "flags": [
+    "basic-shape:ground"
+  ]
+}

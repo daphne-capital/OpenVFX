@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "charge.bow-draw",
+  "src": {
+    "effects/charge/bow-draw.ts": "2f7187485883d35d7e3fc64fd64ac6ec649e7e7c8a87758e984b560b6e9ebdd4"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "charge glow and glints remain",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.claw",
+  "src": {
+    "effects/slash/claw.ts": "39f2b353c1e2389583f9b4077928e7b376e3772723e519c073017683e56cdd1d"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "parallel tears remain; no beast drawn",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.raids",
+  "src": {
+    "effects/ambient/raids.ts": "0e0d88ca792c3b68b7ec8f3867e698f09b6732f8d883ecb8c597f0b24f3344d4"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sigil, shock and dust remain; no object parts",
+  "flags": []
+}

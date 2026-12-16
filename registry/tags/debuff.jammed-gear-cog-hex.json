@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.jammed-gear-cog-hex",
+  "src": {
+    "effects/debuff/jammed-gear-cog-hex.ts": "b6b1a81c2e19ca283bcb4d584702989575e9c2db08d1547f205f103edbdae516"
+  },
+  "kind": "orbit",
+  "kind2": "rings",
+  "objects": [
+    "cog"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hex seal rings, sparks and oil drips remain",
+  "flags": []
+}

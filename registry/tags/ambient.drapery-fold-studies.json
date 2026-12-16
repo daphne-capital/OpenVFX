@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.drapery-fold-studies",
+  "src": {
+    "effects/ambient/drapery-fold-studies.ts": "47c0c99c2fa48817c122af1376a095b4fcd5b884b3d92057a83577e260e45a7c"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "stand",
+    "drape",
+    "lamp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "raking light needs the drape folds to show",
+  "flags": []
+}

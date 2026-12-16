@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "tech.engine-hoist-swing",
+  "src": {
+    "effects/tech/engine-hoist-swing.ts": "df3ddac58af46c22cfa0d090c58b0979f92cc8eea2880e839e4a4ab8e478351e"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "roofTruss",
+    "hoistChain",
+    "engineBody"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only swing trail and hangar dust; nothing meaningful",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

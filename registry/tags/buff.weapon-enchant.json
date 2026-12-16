@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.weapon-enchant",
+  "src": {
+    "effects/buff/weapon-enchant.ts": "780b5b33f5b075e3822fb3ef82f6fcab67b1cf24dd401581a6fec2576b4c5ba1"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; blade glow and shed motes are the effect",
+  "flags": []
+}

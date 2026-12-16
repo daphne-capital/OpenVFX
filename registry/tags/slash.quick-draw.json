@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "slash.quick-draw",
+  "src": {
+    "effects/slash/quick-draw.ts": "1960a56ce1d5d0da48bb49f771691d3e5fcc820b0379166ca4212a792346afee"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cut line, split burst and sparks remain",
+  "kindWords": "cut line split",
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "explosion.fuel-blast",
+  "src": {
+    "effects/explosion/fuel-blast.ts": "0abe2d9c4a7f8a32e0aab83ec221adcc2d27d188ce835af880047c82401f38dc"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the blast is all effect matter",
+  "kindWords": "fireball blast",
+  "flags": []
+}

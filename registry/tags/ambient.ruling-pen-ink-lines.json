@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.ruling-pen-ink-lines",
+  "src": {
+    "effects/ambient/ruling-pen-ink-lines.ts": "a4781d66abe4a3d3dd93bdb6602195fbf18face8ecf993f2bed771ab96b27b0e"
+  },
+  "kind": "other",
+  "kind2": "sweep",
+  "objects": [
+    "ruleBlade",
+    "nibs",
+    "thumbscrew"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the gleam depends on the nib gap of the pen",
+  "kindWords": "ruling pen nib gleam",
+  "flags": []
+}

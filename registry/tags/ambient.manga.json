@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.manga",
+  "src": {
+    "effects/ambient/manga.ts": "4fcf594a31311238b3c9feffa4df0ad01d8df4f1ae6ad9f094f079c68e3a3c6b"
+  },
+  "kind": "sky",
+  "kind2": "wash",
+  "objects": [
+    "sky"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the halftone sky is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

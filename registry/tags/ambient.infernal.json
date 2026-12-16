@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.infernal",
+  "src": {
+    "effects/ambient/infernal.ts": "bf77f5c7f25e7688cb27a517bf0e2d87142ea1e7d0d8c9147e5fb31a0d131ffc"
+  },
+  "kind": "liquid",
+  "kind2": "glow",
+  "objects": [
+    "plates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "river glow and embers remain without the crust plates",
+  "flags": []
+}

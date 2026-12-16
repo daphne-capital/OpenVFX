@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "vehicle.sentient-worlds",
+  "src": {
+    "effects/vehicle/sentient-worlds.ts": "59daa5db87bbdc6c13c5142160b063042efc8275ffc496530480065c6dcd8b7f"
+  },
+  "kind": "deform",
+  "kind2": "fog",
+  "objects": [
+    "land",
+    "farHills"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swelling land is the effect",
+  "flags": []
+}

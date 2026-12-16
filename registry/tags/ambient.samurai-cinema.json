@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.samurai-cinema",
+  "src": {
+    "effects/ambient/samurai-cinema.ts": "2e2f6191181088b5fb4dd1ff3bfbf48fd5de442cf2a6c7d147b1dd18e6b3be40"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "afterimage blur and bright arc are the whole effect",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.internet-culture",
+  "src": {
+    "effects/ambient/internet-culture.ts": "2a2ee6bb54e559bd317004673c263a12c1a942ca64dfbf18a4a2a4651acc4cbe"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "eyes",
+    "grin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crash zoom with focus lines and flash remains",
+  "flags": []
+}

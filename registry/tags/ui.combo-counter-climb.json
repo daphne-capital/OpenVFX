@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.combo-counter-climb",
+  "src": {
+    "effects/ui/combo-counter-climb.ts": "e81a136ddb67f62c2b713a6df3f1e2c8d055953ed9d93424e3c3b88e5ce8f6c9"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "housing",
+    "ratchet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "counter drums, carry wave and sparks remain; housing is the device",
+  "flags": []
+}

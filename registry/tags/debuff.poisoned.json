@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.poisoned",
+  "src": {
+    "effects/debuff/poisoned.ts": "ce41f9ccf10c8c7a6627893a876bd631b6e7ccc24015902a10c1a00d24d6aba9"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "poison"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising popping bubbles and haze remain",
+  "flags": []
+}

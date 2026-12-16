@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.snowmobile-trail-spray",
+  "src": {
+    "effects/ice/snowmobile-trail-spray.ts": "f3a14a3f4854f5e2a752cb6a3127fe0f60fb3a4075e772e2fd06232d1a4effb6"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "track",
+    "bank"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rooster-tail snow plume remains without track or bank",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.signal-jammer-bands",
+  "src": {
+    "effects/tech/signal-jammer-bands.ts": "6244f9d651dc8e6ca3539af20eac56a33b864b0b5ea49675a0dd898bacd93e63"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "monitorFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "noise band and static remain",
+  "flags": []
+}

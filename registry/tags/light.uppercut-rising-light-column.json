@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.uppercut-rising-light-column",
+  "src": {
+    "effects/light/uppercut-rising-light-column.ts": "2252c5cb72966dcd8be25dd137b12ff3e674b1b9781b10927e3aae18342d3e3c"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; gong rings and light column remain",
+  "flags": []
+}
