@@ -21,5 +21,8 @@
   "fixes": [
     "dropped planks: drawn by sim, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "learned": [
+    "box break"
+  ]
 }

@@ -18,5 +18,10 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "bubble and rising Zs remain; no object drawn",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "sleep",
+    "sleeping",
+    "zzz"
+  ]
 }

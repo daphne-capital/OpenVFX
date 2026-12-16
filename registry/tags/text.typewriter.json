@@ -20,5 +20,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "letters and blinking caret remain without the plate",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "text type"
+  ]
 }

@@ -20,5 +20,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "coral halation ring and mist remain without the bulb",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "neon glow"
+  ]
 }

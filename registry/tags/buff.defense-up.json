@@ -23,5 +23,8 @@
   "kindWords": "armour plates snapping on",
   "flags": [
     "split-shape:plates:armour#armourShell"
+  ],
+  "learned": [
+    "armor up"
   ]
 }

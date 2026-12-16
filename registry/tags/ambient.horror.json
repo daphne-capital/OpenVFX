@@ -20,5 +20,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "creeping dark edges and dimming remain with no object",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "dark edges"
+  ]
 }

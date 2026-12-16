@@ -19,5 +19,9 @@
   "passes": 1,
   "note": "streams and swirls remain as a gust",
   "kindWords": "wind gust sweep",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "wind",
+    "gust"
+  ]
 }

@@ -18,5 +18,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "sun patch on the floor remains; no object",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "sun"
+  ]
 }

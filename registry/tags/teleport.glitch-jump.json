@@ -19,5 +19,8 @@
   "passes": 1,
   "note": "slices, blocks and streaks remain",
   "kindWords": "glitch slice split",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "blink"
+  ]
 }

@@ -20,5 +20,11 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flickering glow pool and rays remain without the bulb",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "flicker",
+    "light flicker",
+    "lamp",
+    "lantern"
+  ]
 }

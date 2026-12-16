@@ -18,5 +18,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "curling smoke ribbon and embers remain; no object parts",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "muzzle smoke"
+  ]
 }

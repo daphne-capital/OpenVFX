@@ -23,5 +23,8 @@
   "passes": 1,
   "note": "blast, shockwave and rings remain without the bomb body",
   "kindWords": "radial blast",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "time bomb"
+  ]
 }

@@ -18,5 +18,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "sparks, burst and ring remain",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "white flash"
+  ]
 }

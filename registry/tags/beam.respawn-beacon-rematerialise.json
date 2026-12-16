@@ -21,5 +21,8 @@
   "passes": 1,
   "note": "light column, forks and crown rings remain without pad",
   "kindWords": "light column beacon",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "respawn in"
+  ]
 }

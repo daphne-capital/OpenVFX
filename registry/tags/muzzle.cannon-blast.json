@@ -19,5 +19,8 @@
   "passes": 1,
   "note": "flame tongue and smoke ring remain; no cannon is drawn",
   "kindWords": "muzzle flash tongue",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "cannon fire"
+  ]
 }

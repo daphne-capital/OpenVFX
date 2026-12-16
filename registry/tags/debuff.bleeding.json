@@ -20,5 +20,8 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "spurts, drips and splats need no object",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "gore"
+  ]
 }

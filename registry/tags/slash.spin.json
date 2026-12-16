@@ -18,5 +18,10 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "blade arc sweep remains; no object parts",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "spin attack",
+    "whirlwind slash",
+    "spinning slash"
+  ]
 }

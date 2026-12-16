@@ -22,5 +22,8 @@
   "passes": 1,
   "note": "glow, underline and label remain without the marker",
   "kindWords": "floating text label",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "pop up"
+  ]
 }

@@ -19,5 +19,8 @@
   "passes": 1,
   "note": "beam, core and impact sparks remain; no object parts",
   "kindWords": "continuous laser beam",
-  "flags": []
+  "flags": [],
+  "learned": [
+    "beam weapon"
+  ]
 }

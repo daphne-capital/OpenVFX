@@ -22,5 +22,8 @@
   "fixes": [
     "dropped pebbles: drawn by sprites, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "learned": [
+    "limit break"
+  ]
 }

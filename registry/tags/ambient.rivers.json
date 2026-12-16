@@ -24,5 +24,8 @@
   "note": "river flow and foam remain without the boulder",
   "flags": [
     "basic-shape:boulder"
+  ],
+  "learned": [
+    "flowing water"
   ]
 }
