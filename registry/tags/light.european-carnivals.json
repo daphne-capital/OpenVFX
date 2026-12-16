@@ -5,25 +5,24 @@
     "effects/light/european-carnivals.ts": "f657ae56ac028acf5fd8820638fc3966e34c8cf10739ba336983e272f6c49cf9"
   },
   "kind": "strips",
-  "kind2": "sweep",
+  "kind2": "glints",
   "objects": [
-    "band",
-    "feathers",
-    "quills"
+    "band"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
+      "light",
       "celebration"
     ],
     "c": [
-      "light"
+      "wind"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "shimmer and glitter alone are not a plume",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.302Z",
+  "passes": 2,
+  "note": "swaying feathers, quills, shimmer, tips and glitter remain",
   "flags": [
     "basic-shape:band"
   ]

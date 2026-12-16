@@ -4,25 +4,24 @@
   "src": {
     "effects/tech/insulation-curl-strip.ts": "5bf1584495591b66e8ec945000fb66dda45c004d88632bb41cc4e126a26eb7f0"
   },
-  "kind": "cord",
-  "kind2": "peel",
+  "kind": "peel",
+  "kind2": null,
   "objects": [
     "cable",
     "jaws"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
       "tech"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the coiling jacket is the cable; nothing useful remains",
-  "flags": [
-    "moving-matter:cable",
-    "moving-matter:jaws"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.839Z",
+  "passes": 2,
+  "note": "curl, bite ring, shavings and glints remain",
+  "flags": []
 }

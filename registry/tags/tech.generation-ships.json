@@ -14,16 +14,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "tech"
     ],
     "c": [
-      "tech"
+      "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "frost fans spreading remain without the pod glass",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.824Z",
+  "passes": 2,
+  "note": "feathered frost, glints, rime and thaw drips remain",
   "flags": [
     "basic-shape:glass"
   ]

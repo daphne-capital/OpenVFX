@@ -7,20 +7,23 @@
   "kind": "grains",
   "kind2": null,
   "objects": [
-    "stoneArm",
-    "duneFan"
+    "duneFan",
+    "stoneArm"
   ],
   "bare": "c",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "smoke"
     ],
-    "c": []
+    "c": [
+      "spawn"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "sand sheet and grains trickle remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.666Z",
+  "passes": 2,
+  "note": "sand sheet, grains and dust remain",
   "fixes": [
     "bare y -> c: little-left"
   ],

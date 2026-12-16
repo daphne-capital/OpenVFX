@@ -7,26 +7,22 @@
   "kind": "growth",
   "kind2": null,
   "objects": [
-    "soil",
-    "bean",
-    "husk"
+    "soil"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "spawn"
     ],
     "c": [
+      "heal",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "growing root, stem and leaves remain",
-  "flags": [
-    "moving-matter:bean",
-    "basic-shape:bean",
-    "moving-matter:husk"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.090Z",
+  "passes": 2,
+  "note": "sprouting bean, root, stem, leaves, crumbs and dew remain",
+  "flags": []
 }

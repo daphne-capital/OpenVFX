@@ -4,26 +4,26 @@
   "src": {
     "effects/summon/cockatrice-hatch-spark.ts": "1b09fa014ba063db2844e227bd6ee67585ab7fc9fb4161e92aa19c81c5116719"
   },
-  "kind": "vapour",
-  "kind2": "shimmer",
+  "kind": "shimmer",
+  "kind2": "vapour",
   "objects": [
     "heap",
-    "egg",
-    "cracks"
+    "egg"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "summon"
+      "summon",
+      "fire"
     ],
-    "c": []
+    "c": [
+      "smoke",
+      "spawn"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "heat shimmer, steam and hatch sparks remain without egg and nest",
-  "flags": [
-    "moving-matter:egg",
-    "moving-matter:cracks"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.952Z",
+  "passes": 2,
+  "note": "heat shimmer, curling steam, cracks and sparks remain",
+  "flags": []
 }

@@ -4,26 +4,24 @@
   "src": {
     "effects/ambient/sculpture.ts": "5ad39960e50cd6a81127530c65de07a458efa37b54c28d87856dae391464e4ba"
   },
-  "kind": "spray",
+  "kind": "debris",
   "kind2": null,
   "objects": [
-    "block",
-    "tool"
+    "block"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "earth"
     ],
     "c": [
-      "ambient"
+      "smoke"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flying chips remain without the stone block and mallet",
-  "flags": [
-    "moving-matter:tool"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.646Z",
+  "passes": 2,
+  "note": "chisel motion, stone chips, dust, glint",
+  "flags": []
 }

@@ -5,21 +5,24 @@
     "effects/projectile/thrown-blade.ts": "e87c13648c890a17c4f3ccebae5c404df852bc994f0e371f4fb51d8f3d176432"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "orbit",
   "objects": [
     "blade"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "projectile"
+      "projectile",
+      "slash"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "trail, smear and impact remain without the blade",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.422Z",
+  "passes": 2,
+  "note": "line trail, spin smear, glint, impact",
   "flags": [
     "moving-matter:blade"
   ]

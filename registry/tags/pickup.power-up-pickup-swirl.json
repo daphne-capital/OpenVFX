@@ -5,7 +5,7 @@
     "effects/pickup/power-up-pickup-swirl.ts": "ae2d6fc4b83d4cd7eb83a0fbf227eab9bc63cd8e2fb7ece4d04fb11a2296e55b"
   },
   "kind": "orbit",
-  "kind2": "glints",
+  "kind2": "motes",
   "objects": [
     "pad",
     "charm"
@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "pickup"
+      "pickup",
+      "buff"
     ],
-    "c": []
+    "c": [
+      "reward"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "swirling motes, glints and droplets remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.497Z",
+  "passes": 2,
+  "note": "hover swirl, glints, droplets, rising motes",
   "flags": [
     "moving-matter:charm"
   ]

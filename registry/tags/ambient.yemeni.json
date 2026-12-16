@@ -4,27 +4,26 @@
   "src": {
     "effects/ambient/yemeni.ts": "3ea73f438c9ecea4b1ea9848e9692a4547877a91e9fb7b3ab77dfba16b2a82b8"
   },
-  "kind": "lamprow",
-  "kind2": "shadow",
+  "kind": "wash",
+  "kind2": "lamprow",
   "objects": [
-    "sky",
     "walls",
-    "trim"
+    "trim",
+    "panes"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "shadow"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "lit window panes and motes remain",
-  "flags": [
-    "basic-shape:sky"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.957Z",
+  "passes": 2,
+  "note": "dusk sky glow, golden dust motes",
+  "flags": []
 }

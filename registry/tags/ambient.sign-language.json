@@ -6,24 +6,20 @@
   },
   "kind": "trail",
   "kind2": null,
-  "objects": [
-    "hands"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
+      "trail",
       "light"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "ribbons and motes remain; the signing hands are off",
-  "flags": [
-    "moving-matter:hands",
-    "basic-shape:hands"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.160Z",
+  "passes": 2,
+  "note": "flowing light ribbons and motes",
+  "flags": []
 }

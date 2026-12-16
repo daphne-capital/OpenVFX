@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/sweets.ts": "fbd75b13a83c6fb88778bd6ff412b689166313f35ffd5a37a69ab112ca555cb1"
   },
-  "kind": "cord",
+  "kind": "jolt",
   "kind2": null,
   "objects": [
     "hands"
@@ -12,16 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ambient"
+      "ambient",
+      "light"
     ],
-    "c": []
+    "c": [
+      "reward"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "glowing strand folding and sheen remain without hands",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.680Z",
+  "passes": 2,
+  "note": "taffy strand, sheen, glints, sugar crumbs",
   "flags": [
-    "moving-matter:hands",
     "basic-shape:hands"
   ]
 }

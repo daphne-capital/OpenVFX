@@ -12,14 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "ui",
+      "trail",
+      "pickup"
     ],
-    "c": []
+    "c": [
+      "reward"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flight trail, sparks and motes remain without the tile",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.081Z",
+  "passes": 2,
+  "note": "ring, trail, motes and sparks remain",
   "flags": [
     "moving-matter:tile"
   ]

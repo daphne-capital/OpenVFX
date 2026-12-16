@@ -4,27 +4,22 @@
   "src": {
     "effects/arcane/elemental-magic.ts": "b618dc8afac21fa5438cbe88d606ec364fbbc40f7ece361f252d07818c7d6852"
   },
-  "kind": "other",
-  "kind2": null,
-  "objects": [
-    "palm",
-    "slabs"
-  ],
+  "kind": "debris",
+  "kind2": "branch",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "destruction"
     ],
     "c": [
-      "arcane"
+      "impact"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "crack, dust and rubble remain; slabs are the ground",
-  "kindWords": "ground fissure split",
-  "flags": [
-    "basic-shape:palm"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.117Z",
+  "passes": 2,
+  "note": "palm ring, heaving slabs, crack, rubble",
+  "flags": []
 }

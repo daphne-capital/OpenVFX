@@ -5,23 +5,24 @@
     "effects/ambient/waters.ts": "efe13b12a15539841e4af22f8aff9cee759bf5c35be0d5b12f35ade49cc767e2"
   },
   "kind": "drops",
-  "kind2": null,
+  "kind2": "rings",
   "objects": [
     "spout"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "drips, beads and splashes remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.016Z",
+  "passes": 2,
+  "note": "hanging drop, falling bead, ripples, splash",
   "flags": [
     "moving-matter:spout"
   ]

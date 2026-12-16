@@ -6,23 +6,21 @@
   },
   "kind": "vapour",
   "kind2": "lightcast",
-  "objects": [
-    "coat"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "nature",
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dust cloud and sunbeam remain without the animal",
-  "flags": [
-    "basic-shape:coat"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.276Z",
+  "passes": 2,
+  "note": "dust coat, sunbeam shaft, dust puffs and motes remain",
+  "flags": []
 }

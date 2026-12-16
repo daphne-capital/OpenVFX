@@ -6,23 +6,21 @@
   },
   "kind": "trail",
   "kind2": null,
-  "objects": [
-    "lanes"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
+      "trail",
       "light"
     ],
     "c": [
+      "vehicle",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "headlight and taillight streaks remain; lanes are scenery",
-  "flags": [
-    "moving-matter:lanes"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.244Z",
+  "passes": 2,
+  "note": "headlight and taillight streak ribbons",
+  "flags": []
 }

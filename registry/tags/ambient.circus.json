@@ -6,24 +6,21 @@
   },
   "kind": "trail",
   "kind2": null,
-  "objects": [
-    "flyer"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "trail"
+      "trail",
+      "light",
+      "celebration"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "chalk arc trail remains; the flyer is the only object",
-  "flags": [
-    "moving-matter:flyer",
-    "basic-shape:flyer"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.253Z",
+  "passes": 2,
+  "note": "all parts are the arc trail",
+  "flags": []
 }

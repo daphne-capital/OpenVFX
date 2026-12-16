@@ -4,24 +4,24 @@
   "src": {
     "effects/ambient/tango.ts": "b44668497086d3687fb25f19190290b2d5a679ffec2cda5e6e531a0a97d7bb1c"
   },
-  "kind": "trail",
-  "kind2": null,
+  "kind": "orbit",
+  "kind2": "trail",
   "objects": [
-    "floor",
     "couples"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
+      "trail",
       "ambient"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the trails are the couples' paths; nothing moves without them",
-  "flags": [
-    "basic-shape:floor"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.845Z",
+  "passes": 2,
+  "note": "floor rim, couple light arcs, dust",
+  "flags": []
 }

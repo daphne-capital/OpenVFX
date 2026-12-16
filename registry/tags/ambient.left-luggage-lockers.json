@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/left-luggage-lockers.ts": "ccc5c0810450f663d9e70a5c0db4f5fbba3954d19230cbfcefb1620e6a527394"
   },
-  "kind": "spray",
-  "kind2": "rings",
+  "kind": "glints",
+  "kind2": "spray",
   "objects": [
     "lockerPanel",
     "brassToken"
@@ -13,17 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
+      "pickup",
       "impact"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "coin sparks and clink ring remain",
-  "flags": [
-    "moving-matter:brassToken"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.070Z",
+  "passes": 2,
+  "note": "clink star, ring, sparks and glint motes remain",
+  "flags": []
 }

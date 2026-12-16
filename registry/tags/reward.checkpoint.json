@@ -4,26 +4,26 @@
   "src": {
     "effects/reward/checkpoint.ts": "e1b75331db81b3b34618c211caafd808b9f0a031136e831db6dfcf4fa07c7ae2"
   },
-  "kind": "other",
+  "kind": "strips",
   "kind2": "rings",
   "objects": [
-    "pole",
-    "flag",
-    "finial"
+    "flag"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "reward"
+      "reward",
+      "buff"
     ],
-    "c": []
+    "c": [
+      "celebration"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "base ring and sparkles remain without pole and flag",
-  "kindWords": "flag raised on pole",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.476Z",
+  "passes": 2,
+  "note": "floor ring, light pole, motes, sparkles",
   "flags": [
-    "basic-shape:finial"
+    "moving-matter:flag"
   ]
 }

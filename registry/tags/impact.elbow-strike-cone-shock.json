@@ -4,24 +4,24 @@
   "src": {
     "effects/impact/elbow-strike-cone-shock.ts": "007669f386c967be72adb15b6d990554ecb9368a835dc065ddb4d11830cef305"
   },
-  "kind": "spray",
-  "kind2": "deform",
+  "kind": "rings",
+  "kind2": "spray",
   "objects": [
-    "pad",
-    "elbow"
+    "pad"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "energy"
     ],
-    "c": []
+    "c": [
+      "slash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "sparks, cone shock and flash remain without the pad",
-  "flags": [
-    "moving-matter:elbow"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.638Z",
+  "passes": 2,
+  "note": "elbow wedge, cone shock, shock lines, flash and sparks remain",
+  "flags": []
 }

@@ -5,21 +5,24 @@
     "effects/projectile/boomerang.ts": "e5f4898bdede2de9d9ce578149dd93bdb1d4b562fdd011439b70ca35de26c873"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "orbit",
   "objects": [
     "blade"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "projectile"
+      "projectile",
+      "wind"
     ],
-    "c": []
+    "c": [
+      "slash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "glowing loop trail and catch glint remain without the blade",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.670Z",
+  "passes": 2,
+  "note": "oval trail, wind sparks, turn, catch",
   "flags": [
     "moving-matter:blade"
   ]

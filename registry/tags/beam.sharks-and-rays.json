@@ -4,30 +4,28 @@
   "src": {
     "effects/beam/sharks-and-rays.ts": "9ef82198fb08f43ef82a883fdda34a319394a67ecdffaf9d88b099dc9fe5ba23"
   },
-  "kind": "spray",
-  "kind2": "rings",
+  "kind": "liquid",
+  "kind2": "spray",
   "objects": [
     "decoy",
-    "shark",
-    "shadow"
+    "shark"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "impact",
+      "liquid"
     ],
     "c": [
-      "beam"
+      "spawn"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "spray column and ripples remain without the shark and decoy",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.768Z",
+  "passes": 2,
+  "note": "shadow, ripples, column, spray and splash remain",
   "flags": [
-    "moving-matter:decoy",
-    "basic-shape:decoy",
-    "moving-matter:shark",
-    "basic-shape:shadow"
+    "basic-shape:decoy"
   ]
 }

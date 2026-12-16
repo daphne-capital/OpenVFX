@@ -7,24 +7,19 @@
   "kind": "lightcast",
   "kind2": "glow",
   "objects": [
-    "walls",
-    "lamp",
-    "carer"
+    "walls"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "ambient"
     ],
-    "c": [
-      "vehicle"
-    ]
+    "c": []
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "warm door wedges and dust remain without walls",
-  "flags": [
-    "basic-shape:carer"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:50.024Z",
+  "passes": 2,
+  "note": "doorway light wedges, night-light, hand-lamp and dust remain",
+  "flags": []
 }

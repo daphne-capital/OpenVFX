@@ -4,25 +4,26 @@
   "src": {
     "effects/arcane/psychic.ts": "4007470ae8d0ce29dccc1787b8c783443b8383d855d6950c20e63e52e88889b2"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "jolt",
+  "kind2": "rings",
   "objects": [
     "saucer",
-    "ghost",
     "spoon"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "aura"
     ],
-    "c": []
+    "c": [
+      "energy"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the lifted object is the effect; the aura alone reads as nothing",
-  "kindWords": "telekinetic lift and spin",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.147Z",
+  "passes": 2,
+  "note": "ghost arc, force halo, glint, motes",
   "flags": [
     "basic-shape:saucer"
   ]

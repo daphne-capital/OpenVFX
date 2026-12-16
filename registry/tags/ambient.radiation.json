@@ -5,24 +5,22 @@
     "effects/ambient/radiation.ts": "79a19931d03adcec40d20e118164f8ac8a1570198417c48b4c61b117d22b2968"
   },
   "kind": "trail",
-  "kind2": null,
-  "objects": [
-    "water"
-  ],
+  "kind2": "rings",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "energy"
+      "energy",
+      "water"
     ],
     "c": [
-      "ambient"
+      "trail",
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "blue cone, fleck and specks remain without the water",
-  "flags": [
-    "basic-shape:water"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.420Z",
+  "passes": 2,
+  "note": "Cherenkov cone, fleck, ring, specks",
+  "flags": []
 }

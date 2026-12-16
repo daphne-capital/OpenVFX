@@ -6,25 +6,21 @@
   },
   "kind": "strips",
   "kind2": null,
-  "objects": [
-    "sleeve",
-    "lining"
-  ],
-  "bare": "n",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "wind"
+      "wind",
+      "trail"
     ],
     "c": [
+      "celebration",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the swinging silk sleeve is the whole effect",
-  "flags": [
-    "moving-matter:sleeve",
-    "moving-matter:lining"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.211Z",
+  "passes": 2,
+  "note": "silk sleeve, lining, folds, sheen, pleats and air remain",
+  "flags": []
 }

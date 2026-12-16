@@ -5,23 +5,26 @@
     "effects/pickup/vitamin-gummy-confetti.ts": "8faf8431fea6d17ac73c684915ec8f6c443c55de70ef32583e789ff88287b2f9"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "spray",
   "objects": [
     "counter",
     "bowl",
     "octopus"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "pickup"
+      "pickup",
+      "reward"
     ],
-    "c": []
+    "c": [
+      "celebration"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the tumbling gummy octopus is the effect",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.450Z",
+  "passes": 2,
+  "note": "motion trails, bounce rings, confetti",
   "flags": [
     "moving-matter:bowl",
     "moving-matter:octopus"

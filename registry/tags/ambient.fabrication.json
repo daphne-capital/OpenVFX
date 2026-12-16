@@ -8,26 +8,23 @@
   "kind2": null,
   "objects": [
     "plate",
-    "tower",
     "nozzle",
     "fan"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "spawn"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the stepped printed tower is the effect",
-  "fixes": [
-    "bare n -> c: little-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.221Z",
+  "passes": 2,
+  "note": "printed tower, steam wisps and warm light remain",
   "flags": [
     "moving-matter:nozzle",
     "moving-matter:fan"

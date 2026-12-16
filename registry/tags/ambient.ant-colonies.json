@@ -4,25 +4,23 @@
   "src": {
     "effects/ambient/ant-colonies.ts": "99939fdb9e23706ca44933445fedc04c1e1323ad003a9e929db07d9b02165523"
   },
-  "kind": "flock",
-  "kind2": "pathpulse",
-  "objects": [
-    "nest"
-  ],
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "trail"
+      "nature",
+      "trail",
+      "light"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "glowing scent road and foragers remain without the nest",
-  "flags": [
-    "basic-shape:nest"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.396Z",
+  "passes": 2,
+  "note": "all parts are the scent road",
+  "flags": []
 }

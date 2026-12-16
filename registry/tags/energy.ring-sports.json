@@ -8,25 +8,22 @@
   "kind2": null,
   "objects": [
     "apron",
-    "posts",
-    "lowRope",
-    "rope"
+    "posts"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
+      "impact",
       "energy"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the ropes are the cord; nothing meaningful remains",
-  "fixes": [
-    "dropped tape: drawn by sprites, effect matter",
-    "bare n -> c: little-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.610Z",
+  "passes": 2,
+  "note": "ropes, press glow and loose tape remain",
   "flags": [
     "basic-shape:posts"
   ]

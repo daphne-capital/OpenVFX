@@ -8,24 +8,26 @@
   "kind2": "lightcast",
   "objects": [
     "block",
-    "chisel",
-    "sheet"
+    "sheet",
+    "chisel"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "destruction"
+      "earth",
+      "impact"
     ],
     "c": [
-      "light"
+      "light",
+      "destruction"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only dust in a light shaft remains without the slate",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.261Z",
+  "passes": 2,
+  "note": "light shaft, crack, strike flash, chips and dust remain",
   "flags": [
-    "moving-matter:chisel",
-    "moving-matter:sheet"
+    "moving-matter:sheet",
+    "moving-matter:chisel"
   ]
 }

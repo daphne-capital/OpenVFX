@@ -4,31 +4,30 @@
   "src": {
     "effects/ambient/puppetry.ts": "e50928606e6b53e43526a16eb2ad2ece0163a1fc130f976a765c82710b9b10f9"
   },
-  "kind": "figure",
-  "kind2": "cord",
+  "kind": "cord",
+  "kind2": "figure",
   "objects": [
     "table",
     "figure",
-    "strings",
     "cross"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "signature"
+      "summon",
+      "spawn"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the marionette figure is the whole effect",
-  "fixes": [
-    "bare n -> c: little-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.366Z",
+  "passes": 2,
+  "note": "marionette strings, dust and light remain",
   "flags": [
-    "basic-shape:table"
+    "basic-shape:table",
+    "moving-matter:figure",
+    "moving-matter:cross"
   ]
 }

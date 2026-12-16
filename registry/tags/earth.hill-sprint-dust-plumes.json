@@ -13,14 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
+      "footstep",
       "earth"
     ],
-    "c": []
+    "c": [
+      "smoke",
+      "dash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dust column and puffs remain without slope and cone",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.264Z",
+  "passes": 2,
+  "note": "stamp ring, dust column, uphill wisps, puffs and grit remain",
   "flags": [
     "moving-matter:firstCone"
   ]

@@ -7,19 +7,26 @@
   "kind": "trail",
   "kind2": "spray",
   "objects": [
+    "rinkSheen",
     "skater"
   ],
-  "bare": "y",
+  "bare": "c",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "dash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "blade arc, ice spray and frost wake remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.089Z",
+  "passes": 2,
+  "note": "push burst, blade arc ribbons, ice spray, frost wake and light remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
   "flags": [
     "moving-matter:skater"
   ]

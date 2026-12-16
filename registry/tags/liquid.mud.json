@@ -4,29 +4,23 @@
   "src": {
     "effects/liquid/mud.ts": "68dd68801223ee5b5fc15d2e9dacbe0d0a03df7ab894862fa0d2592c0063afd4"
   },
-  "kind": "spray",
+  "kind": "liquid",
   "kind2": "rings",
-  "objects": [
-    "puddle",
-    "clod"
-  ],
-  "bare": "c",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "liquid",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "earth",
+      "water"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "splash crown needs the clod and puddle",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
-  "flags": [
-    "basic-shape:puddle",
-    "moving-matter:clod",
-    "basic-shape:clod"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.505Z",
+  "passes": 2,
+  "note": "puddle, clod, crown splash, beads and ripples remain",
+  "flags": []
 }

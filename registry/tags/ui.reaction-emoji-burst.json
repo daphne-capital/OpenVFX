@@ -4,25 +4,24 @@
   "src": {
     "effects/ui/reaction-emoji-burst.ts": "7a1098aa57d5264341f1fe3aaffb548b48320be3d9069f9dce308b0786ae255d"
   },
-  "kind": "spray",
-  "kind2": "glow",
+  "kind": "jolt",
+  "kind2": "glints",
   "objects": [
     "lozengeFace"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "ui",
       "celebration"
     ],
     "c": [
-      "ui"
+      "reward"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pop burst, halo and confetti remain without the lozenge face",
-  "flags": [
-    "moving-matter:lozengeFace"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.039Z",
+  "passes": 2,
+  "note": "crown ring, pop trail, halo and confetti remain",
+  "flags": []
 }

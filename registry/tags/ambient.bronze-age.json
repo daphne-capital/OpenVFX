@@ -7,24 +7,23 @@
   "kind": "grains",
   "kind2": null,
   "objects": [
+    "sand",
     "pattern"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "smoke"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the lifted pattern and its hollow are the effect",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.120Z",
+  "passes": 2,
+  "note": "cavity rim, tumbling grains and dust remain",
   "flags": [
     "moving-matter:pattern"
   ]

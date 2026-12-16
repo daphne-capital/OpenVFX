@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/world-scripts.ts": "db32daedfa78490ba3d2348ce15da8250f04f613100f877bc0ca91d008cc8ad5"
   },
-  "kind": "glyph",
+  "kind": "trace",
   "kind2": null,
   "objects": [
     "brush"
@@ -12,16 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "text"
+      "text",
+      "trail"
     ],
     "c": [
-      "ambient"
+      "arcane"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "ink strokes drawn in order remain without the brush",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.711Z",
+  "passes": 2,
+  "note": "ink strokes, paper bleed, spatter",
   "flags": [
     "basic-shape:brush"
   ]

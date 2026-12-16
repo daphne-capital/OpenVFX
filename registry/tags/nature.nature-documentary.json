@@ -4,26 +4,22 @@
   "src": {
     "effects/nature/nature-documentary.ts": "8e6e476dcb7f599e0cd9f5663ca435cdc849a2ed4921bc35623af6a4c4be7959"
   },
-  "kind": "other",
+  "kind": "growth",
   "kind2": null,
-  "objects": [
-    "stem",
-    "petals",
-    "heart"
-  ],
-  "bare": "n",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pollen and sun glow remain without the flower",
-  "kindWords": "flower bloom through day",
-  "flags": [
-    "basic-shape:heart"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.093Z",
+  "passes": 2,
+  "note": "blooming flower, sun arc and pollen remain",
+  "flags": []
 }

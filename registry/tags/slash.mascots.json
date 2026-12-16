@@ -5,24 +5,21 @@
     "effects/slash/mascots.ts": "a7b8f2f49cad9468b1092a6dd35b37f4aa9db0f5b7aadaaba56b827992736d25"
   },
   "kind": "jolt",
-  "kind2": "shadow",
-  "objects": [
-    "body"
-  ],
-  "bare": "n",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "jump"
+      "jump",
+      "impact"
     ],
     "c": [
-      "slash"
+      "dash"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the squash-and-snap is the body's motion; only dust remains",
-  "flags": [
-    "basic-shape:body"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.561Z",
+  "passes": 2,
+  "note": "squash body, wobble rings, dust, snap",
+  "flags": []
 }

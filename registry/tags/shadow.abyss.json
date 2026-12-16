@@ -7,24 +7,22 @@
   "kind": "vapour",
   "kind2": "lightcast",
   "objects": [
-    "spire",
-    "vent",
-    "lamp"
+    "spire"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "water"
     ],
     "c": [
-      "shadow"
+      "shadow",
+      "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dark plume, jets and flecks remain",
-  "flags": [
-    "basic-shape:vent"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.129Z",
+  "passes": 2,
+  "note": "rising plume, lamp beam, jets, flecks",
+  "flags": []
 }

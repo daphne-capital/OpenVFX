@@ -5,21 +5,25 @@
     "effects/light/cloud-lure-lanterns.ts": "0257fe24da84251bfaede864098713fcd43d7183ed491c4f48e3035e68529a4c"
   },
   "kind": "trail",
-  "kind2": "vapour",
+  "kind2": "vortex",
   "objects": [
     "lantern"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "fire",
+      "holy"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "spiral wake, ember trail and cloud wisps remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.664Z",
+  "passes": 2,
+  "note": "pier pool, cloud motes, cloud lure, spiral wake and ember trail remain",
   "flags": [
     "moving-matter:lantern"
   ]

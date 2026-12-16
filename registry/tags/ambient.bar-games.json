@@ -9,23 +9,20 @@
   "objects": [
     "cueBall"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "explosion"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "without rack and cue ball only a shockwave flash remains",
-  "fixes": [
-    "dropped rack: drawn by sim, effect matter",
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.277Z",
+  "passes": 2,
+  "note": "rack scatter, streak, shockwave and sparks remain",
   "flags": [
     "moving-matter:cueBall"
   ]

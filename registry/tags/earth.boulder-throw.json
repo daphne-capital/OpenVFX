@@ -5,27 +5,22 @@
     "effects/earth/boulder-throw.ts": "56e89c841b9e78b4760b58ef505c11e0a2040739262e5fdae75955801d5a191c"
   },
   "kind": "debris",
-  "kind2": null,
-  "objects": [
-    "boulder"
-  ],
-  "bare": "c",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "projectile"
+      "earth",
+      "projectile",
+      "impact"
     ],
     "c": [
-      "earth"
+      "destruction"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the boulder is the whole effect",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
-  "flags": [
-    "moving-matter:boulder"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.790Z",
+  "passes": 2,
+  "note": "all parts are the boulder throw",
+  "flags": []
 }

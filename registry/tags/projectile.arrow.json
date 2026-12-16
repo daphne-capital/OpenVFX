@@ -5,21 +5,24 @@
     "effects/projectile/arrow.ts": "bbeaeea07cf1f0741cf6d68dae864ae73aea30b7f551f5a71c0f04c5f16bebe7"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "spray",
   "objects": [
     "arrow"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "projectile"
+      "projectile",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "curved air trail and arrival puff remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.184Z",
+  "passes": 2,
+  "note": "release puff, air trail, arrival puff",
   "flags": [
     "moving-matter:arrow"
   ]

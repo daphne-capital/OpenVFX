@@ -5,30 +5,25 @@
     "effects/tech/character-creator.ts": "86783f69c6ca8b497a5ef9af3d95e5d269f9ebef3f941f546555f77e1520b51e"
   },
   "kind": "hud",
-  "kind2": "deform",
+  "kind2": null,
   "objects": [
-    "track",
-    "handle",
     "eyes",
     "sockets",
     "brow"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
+      "ui",
       "tech"
     ],
     "c": []
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "slider and brow ridge are the effect; ticks and sparks remain",
-  "fixes": [
-    "bare n -> c: little-left"
-  ],
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.680Z",
+  "passes": 2,
+  "note": "slider track, ticks, handle and sparks remain",
   "flags": [
-    "basic-shape:handle",
     "basic-shape:eyes",
     "basic-shape:sockets"
   ]

@@ -7,22 +7,23 @@
   "kind": "lightcast",
   "kind2": null,
   "objects": [
-    "dome",
-    "pillars"
+    "pillars",
+    "dome"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "tech"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "sweeping light wedge remains without the camera dome",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.052Z",
+  "passes": 2,
+  "note": "range arc, sweep wedge and plaza dust remain",
   "flags": [
     "basic-shape:pillars"
   ]

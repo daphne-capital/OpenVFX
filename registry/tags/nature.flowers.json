@@ -4,26 +4,22 @@
   "src": {
     "effects/nature/flowers.ts": "40555aed20ddaeb7554326206c04c3cc33b5ac3e82146c74cedaf2178c2165b2"
   },
-  "kind": "other",
-  "kind2": "peel",
-  "objects": [
-    "sepals",
-    "petals",
-    "heart"
-  ],
-  "bare": "n",
+  "kind": "growth",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "heal"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the bloom is the whole effect",
-  "kindWords": "flower bloom",
-  "flags": [
-    "basic-shape:heart"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.177Z",
+  "passes": 2,
+  "note": "unfolding sepals, petals, heart, aura and pollen remain",
+  "flags": []
 }

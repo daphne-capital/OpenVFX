@@ -4,23 +4,22 @@
   "src": {
     "effects/death/skull-pop.ts": "a86e9b0baf16f3d89fc6335c82677e444c90849615ec7fde87497f91c1dea770"
   },
-  "kind": "debris",
-  "kind2": "rings",
-  "objects": [
-    "skull"
-  ],
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "death"
+      "death",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pop ring, dust and stars remain without the skull",
-  "flags": [
-    "moving-matter:skull"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.319Z",
+  "passes": 2,
+  "note": "all parts are the death pop",
+  "flags": []
 }

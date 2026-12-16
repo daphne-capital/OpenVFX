@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/pinball.ts": "60415d6071ab55a39ce26634a266dfa5189fabe2c9fa81edaa463b4301d379a9"
   },
-  "kind": "trail",
-  "kind2": "spray",
+  "kind": "jolt",
+  "kind2": "trail",
   "objects": [
     "flipper",
     "ball"
@@ -13,19 +13,19 @@
   "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "trail",
+      "tech"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "smear, flash and sparks remain as a bat arc",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.007Z",
+  "passes": 2,
+  "note": "arc smear, strike flash, sparks and gap ring remain",
   "flags": [
-    "moving-matter:flipper",
-    "moving-matter:ball",
     "basic-shape:ball"
   ]
 }

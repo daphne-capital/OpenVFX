@@ -4,25 +4,25 @@
   "src": {
     "effects/portal/avatar-login-assembly.ts": "04a8dd89e35e55b29699f17054958a4fdc2e921c6eb6594109c91fbdc7df6be4"
   },
-  "kind": "trace",
-  "kind2": "glow",
+  "kind": "growth",
+  "kind2": "trace",
   "objects": [
-    "floorThreshold",
     "avatarFigure",
     "gateFrame"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "portal"
+      "portal",
+      "spawn"
     ],
-    "c": []
+    "c": [
+      "tech"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the gate frame and its traced edges are the effect",
-  "flags": [
-    "basic-shape:floorThreshold"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.228Z",
+  "passes": 2,
+  "note": "threshold ring, portal veil, edge tracers, sparks",
+  "flags": []
 }

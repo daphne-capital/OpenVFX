@@ -4,24 +4,28 @@
   "src": {
     "effects/earth/bridge-parapet-statue-moonwalk.ts": "2b48c600856b909ddda4d9e59d345adc82a7be6d7937a953d52ce34417c459dd"
   },
-  "kind": "figure",
-  "kind2": null,
+  "kind": "rim",
+  "kind2": "fog",
   "objects": [
     "plinth",
     "sentinel",
     "lantern"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "ice",
+      "shadow"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the waking stone sentinel is the whole effect",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.529Z",
+  "passes": 2,
+  "note": "split: sentinel is statue, rimHalo is edge light",
   "flags": [
     "split-shape:sentinel:earth-bridge-parapet-statue-moonwalk#wardenSentinel"
   ]

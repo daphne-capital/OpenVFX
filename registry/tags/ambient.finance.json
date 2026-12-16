@@ -5,26 +5,26 @@
     "effects/ambient/finance.ts": "db9c9ef86382f2762e53fc562896c93a9337f996db5be8f64743308501ad0bb4"
   },
   "kind": "glints",
-  "kind2": null,
+  "kind2": "orbit",
   "objects": [
+    "lamp",
     "coin"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
+      "pickup",
       "reward"
     ],
     "c": [
+      "light",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rim glints need the spinning coin",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.180Z",
+  "passes": 2,
+  "note": "split: shadow, rim glint and sparkles remain",
   "flags": [
     "split-shape:coin:ambient-coin-spin#coinSpin"
   ]

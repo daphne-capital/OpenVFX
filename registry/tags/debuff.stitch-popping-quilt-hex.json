@@ -5,23 +5,23 @@
     "effects/debuff/stitch-popping-quilt-hex.ts": "0708871ff70d77b821e81a166a070d5315184bc7ffb33d3db35165be32c21406"
   },
   "kind": "cord",
-  "kind2": null,
+  "kind2": "spray",
   "objects": [
-    "quiltHem",
-    "popLadder"
+    "quiltHem"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "debuff"
+      "debuff",
+      "arcane"
     ],
-    "c": []
+    "c": [
+      "status"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only sparks and lint puffs remain; no hem or thread ladder",
-  "flags": [
-    "moving-matter:popLadder"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.552Z",
+  "passes": 2,
+  "note": "pop ladder, snap flares, sparks and lint remain",
+  "flags": []
 }

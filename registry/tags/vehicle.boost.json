@@ -4,24 +4,24 @@
   "src": {
     "effects/vehicle/boost.ts": "c91d4111232bd1ed8214878d0b1be483682ceada3c56309b3f42001e1af49218"
   },
-  "kind": "other",
-  "kind2": null,
-  "objects": [
-    "nozzle"
-  ],
+  "kind": "spray",
+  "kind2": "flame",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "vehicle"
+      "vehicle",
+      "fire",
+      "muzzle"
     ],
-    "c": []
+    "c": [
+      "dash",
+      "energy"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "jet flame and shock rings remain without the nozzle",
-  "kindWords": "exhaust jet flame",
-  "flags": [
-    "basic-shape:nozzle"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.600Z",
+  "passes": 2,
+  "note": "all parts are the boost jet",
+  "flags": []
 }

@@ -4,26 +4,25 @@
   "src": {
     "effects/tech/aperture-blade-iris-open.ts": "97edcfe2ca5b845c374d41b80b1f3593630266e75456066781ba042448c29dd1"
   },
-  "kind": "other",
+  "kind": "transition",
   "kind2": null,
   "objects": [
     "blades",
-    "housing",
-    "lockRing"
+    "housing"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "light"
     ],
-    "c": []
+    "c": [
+      "portal"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "without the mechanical leaves only a light core remains",
-  "kindWords": "iris aperture open",
-  "flags": [
-    "basic-shape:lockRing"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.440Z",
+  "passes": 2,
+  "note": "optical core light, lock ring, glints and dust remain",
+  "flags": []
 }

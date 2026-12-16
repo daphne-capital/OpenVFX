@@ -4,27 +4,25 @@
   "src": {
     "effects/light/sri-lankan.ts": "c4da735e2b7ab6313e832d7315939fa732e8f54cc854dab9e64f4fda5650d5ca"
   },
-  "kind": "other",
-  "kind2": "glints",
+  "kind": "glints",
+  "kind2": "trail",
   "objects": [
-    "shoot",
-    "basket"
+    "shoot"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "pickup"
+      "pickup",
+      "nature"
     ],
     "c": [
-      "light"
+      "light",
+      "reward"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the picked shoot is the effect",
-  "kindWords": "harvest pick arc",
-  "flags": [
-    "basic-shape:basket"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.529Z",
+  "passes": 2,
+  "note": "glint, snap ring, basket ripple and dew remain",
+  "flags": []
 }

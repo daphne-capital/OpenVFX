@@ -5,22 +5,22 @@
     "effects/ice/hockey-stop-ice-spray.ts": "acf4b64a10d7573d6b4c40d67a506e1ceaf98bfc0477a77870988b199685940b"
   },
   "kind": "spray",
-  "kind2": "vapour",
-  "objects": [
-    "sheet"
-  ],
+  "kind2": "trail",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "dash"
     ],
-    "c": []
+    "c": [
+      "footstep",
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flung shavings, frost and snow cloud remain",
-  "flags": [
-    "moving-matter:sheet"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.312Z",
+  "passes": 2,
+  "note": "blade tracks, skid wave, spray fan, snow cloud, shards and glitter remain",
+  "flags": []
 }

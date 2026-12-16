@@ -12,16 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "dash"
+      "trail",
+      "vehicle"
     ],
     "c": [
-      "ambient"
+      "footstep"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "swivel arcs and tread trails remain without casters",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.790Z",
+  "passes": 2,
+  "note": "swivel arcs, tread trails, dust, grit",
   "flags": [
     "moving-matter:casters"
   ]

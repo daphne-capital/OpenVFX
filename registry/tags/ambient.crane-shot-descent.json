@@ -5,24 +5,26 @@
     "effects/ambient/crane-shot-descent.ts": "ec12a573d25d1c807f16080e0281acda5f913c06e11421336ce48c74e1e2d014"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "lightcast",
   "objects": [
-    "jibArm",
-    "pivotHinge"
+    "pivotHinge",
+    "jibArm"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "trail"
+      "trail",
+      "light"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "tech"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "light ribbon and glints remain without the jib arm",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.098Z",
+  "passes": 2,
+  "note": "tip trail, camera beam, pivot glints, dust motes and light remain",
   "flags": [
     "moving-matter:jibArm"
   ]

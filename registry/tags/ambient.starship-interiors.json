@@ -5,24 +5,23 @@
     "effects/ambient/starship-interiors.ts": "d9bceb3c770907273f067e5019209f93aa2ade8a1dff37ad354497b54baa9c2e"
   },
   "kind": "lamprow",
-  "kind2": null,
+  "kind2": "sweep",
   "objects": [
-    "console"
+    "panels"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "ui"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rebooting panel sequence remains without the console",
-  "flags": [
-    "basic-shape:console"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.398Z",
+  "passes": 2,
+  "note": "console glow, sparks, light",
+  "flags": []
 }

@@ -4,25 +4,23 @@
   "src": {
     "effects/ambient/anatomy.ts": "6970ad07d9b6a904527cf5688409e58e9f609d9bc2d63285c79bc1d1f66659b6"
   },
-  "kind": "branch",
-  "kind2": "glow",
-  "objects": [
-    "heart"
-  ],
+  "kind": "pathpulse",
+  "kind2": "branch",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "heal",
+      "energy",
+      "aura"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "branching light vessels remain without the heart",
-  "flags": [
-    "basic-shape:heart"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.441Z",
+  "passes": 2,
+  "note": "all parts are the pulsing vessels",
+  "flags": []
 }

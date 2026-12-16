@@ -4,27 +4,24 @@
   "src": {
     "effects/ambient/stroller-fold-collapse.ts": "a31c862314c65294861bf59d54433bfbf27b27ed693b41d346cc6da187b352c6"
   },
-  "kind": "other",
+  "kind": "jolt",
   "kind2": null,
   "objects": [
-    "lockRing",
     "frame"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "ambient",
+      "impact"
     ],
     "c": [
-      "ambient"
+      "vehicle"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only click glints and puffs remain without frame",
-  "kindWords": "folding hinge mechanism",
-  "flags": [
-    "basic-shape:lockRing"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.264Z",
+  "passes": 2,
+  "note": "speed arcs, glints, sparks, puffs",
+  "flags": []
 }

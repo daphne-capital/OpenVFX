@@ -5,24 +5,24 @@
     "effects/impact/slap-bracelet-snap.ts": "d17bde091e64c2db31a53dd1a843b6ed24e8430ad5c3515b489fddd88ad25916"
   },
   "kind": "cord",
-  "kind2": null,
+  "kind2": "glints",
   "objects": [
     "snapCollar",
-    "snapStrap",
     "metalCoil"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "aura"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the bracelet itself is the whipping coil",
-  "flags": [
-    "moving-matter:snapStrap"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.070Z",
+  "passes": 2,
+  "note": "whipping strap, snap rings, sparks, glint stars and light remain",
+  "flags": []
 }

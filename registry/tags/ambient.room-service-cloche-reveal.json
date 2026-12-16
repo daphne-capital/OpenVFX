@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/room-service-cloche-reveal.ts": "5f8e596d71887dcecd0f8994df3187982105678b9bdde5155f4a911c5239e439"
   },
-  "kind": "vapour",
-  "kind2": "glints",
+  "kind": "jolt",
+  "kind2": "vapour",
   "objects": [
     "platter",
     "cloche"
@@ -13,20 +13,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "reward"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "steam and sparkles remain; no dome or platter",
-  "fixes": [
-    "dropped crumbs: drawn by sprites, effect matter"
-  ],
-  "flags": [
-    "moving-matter:cloche"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.548Z",
+  "passes": 2,
+  "note": "reveal ring, steam, sparkles, crumbs",
+  "flags": []
 }

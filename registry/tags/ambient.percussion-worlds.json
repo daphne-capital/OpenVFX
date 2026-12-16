@@ -7,24 +7,24 @@
   "kind": "trail",
   "kind2": null,
   "objects": [
-    "stick",
-    "tip"
+    "stick"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "trail"
+      "trail",
+      "charge"
     ],
     "c": [
+      "slash",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pale swing trail and crescent remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.393Z",
+  "passes": 2,
+  "note": "swing trail, tip light, crescent, glints and motes remain",
   "flags": [
-    "moving-matter:stick",
-    "moving-matter:tip"
+    "moving-matter:stick"
   ]
 }

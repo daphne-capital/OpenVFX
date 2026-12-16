@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "vehicle"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "oil puffs and specks remain without the engine",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.877Z",
+  "passes": 2,
+  "note": "prop blur, knock ring, oil smoke and specks remain",
   "flags": [
     "moving-matter:engineCowl",
     "moving-matter:propBlade"

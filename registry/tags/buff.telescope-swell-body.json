@@ -4,25 +4,25 @@
   "src": {
     "effects/buff/telescope-swell-body.ts": "34c8a73eb66f8ccb685ba5af293bef5278a6a53bb3b505b6bc29fb028688077a"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "rings",
+  "kind2": "vapour",
   "objects": [
-    "tubes",
-    "lockRings"
+    "tubes"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "buff"
+      "buff",
+      "tech",
+      "energy"
     ],
-    "c": []
+    "c": [
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the extending brass tubes are the whole effect",
-  "kindWords": "telescoping brass extension",
-  "flags": [
-    "basic-shape:lockRings"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.504Z",
+  "passes": 2,
+  "note": "sheen, lock rings, steam and sparks remain",
+  "flags": []
 }

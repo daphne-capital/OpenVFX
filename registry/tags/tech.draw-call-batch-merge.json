@@ -5,26 +5,23 @@
     "effects/tech/draw-call-batch-merge.ts": "2cc508e1a290cda1ac59ff1d90464ce3f302ff709a7af81b5e74845ab2ba4460"
   },
   "kind": "debris",
-  "kind2": null,
+  "kind2": "sweep",
   "objects": [
-    "conveyorBelt",
-    "chuteGuide"
+    "conveyorBelt"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "ui"
     ],
-    "c": []
+    "c": [
+      "energy"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "merge bar and clink sparks remain, not the crates",
-  "fixes": [
-    "dropped tinplateCrates: drawn by sim, effect matter"
-  ],
-  "flags": [
-    "moving-matter:chuteGuide"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.543Z",
+  "passes": 2,
+  "note": "tumbling crates, merge flash and clink sparks remain",
+  "flags": []
 }

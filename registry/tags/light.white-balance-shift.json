@@ -5,22 +5,21 @@
     "effects/light/white-balance-shift.ts": "af2a6f95293f9d1e11b0b078c610d6bc7ae2c2349b3fae620a9c85db63129d46"
   },
   "kind": "wash",
-  "kind2": "glow",
-  "objects": [
-    "filament"
-  ],
+  "kind2": "lightcast",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "light",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "screen"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "colour temperature wash remains without the lamp filament",
-  "flags": [
-    "basic-shape:filament"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.338Z",
+  "passes": 2,
+  "note": "table pool, lamp wash, filament, ribbons and motes remain",
+  "flags": []
 }

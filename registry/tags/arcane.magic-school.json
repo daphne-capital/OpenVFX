@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
+      "fire",
       "arcane"
     ],
-    "c": []
+    "c": [
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "sparks, embers and smoke remain without the wand and hand",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.040Z",
+  "passes": 2,
+  "note": "heat glow, sputtering sparks, embers, smoke",
   "flags": [
     "moving-matter:wire"
   ]

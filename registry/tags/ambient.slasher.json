@@ -4,28 +4,25 @@
   "src": {
     "effects/ambient/slasher.ts": "b42126eec0e6e501909edfae4ae7a52b89985c6598ae54d7f6d2106804e30aa2"
   },
-  "kind": "other",
-  "kind2": "glow",
+  "kind": "deform",
+  "kind2": "wash",
   "objects": [
     "door",
-    "mask",
-    "eyes"
+    "mask"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "shadow"
+      "shadow",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "soft halo and bokeh blur remain without door and mask",
-  "kindWords": "focus pull blur",
-  "flags": [
-    "basic-shape:eyes"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.300Z",
+  "passes": 2,
+  "note": "eye glows, halo, bokeh lights",
+  "flags": []
 }

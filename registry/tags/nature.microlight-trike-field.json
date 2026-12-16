@@ -4,7 +4,7 @@
   "src": {
     "effects/nature/microlight-trike-field.ts": "8c052a1909170336f6a18e32ac1c2df3810e703b70b073f7a96801a8c60d0d59"
   },
-  "kind": "strips",
+  "kind": "wave",
   "kind2": "spray",
   "objects": [
     "meadow",
@@ -13,18 +13,20 @@
   "bare": "c",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "vehicle"
     ],
-    "c": []
+    "c": [
+      "wind",
+      "trail"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "parting grass blades are the meadow; nothing else remains",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.154Z",
+  "passes": 2,
+  "note": "tyre wake ruts, lift arc, grass spray and dust remain",
   "fixes": [
-    "bare n -> c: little-left"
+    "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:wheels"
-  ]
+  "flags": []
 }

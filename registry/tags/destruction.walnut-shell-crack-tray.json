@@ -5,7 +5,7 @@
     "effects/destruction/walnut-shell-crack-tray.ts": "bd3d15a5235647a839af5e3539c5b90cfa056a198aadc6c4bffe7fd9fb9aa398"
   },
   "kind": "grains",
-  "kind2": null,
+  "kind2": "debris",
   "objects": [
     "stoneTray",
     "sackMouth"
@@ -13,16 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "earth"
+      "earth",
+      "impact"
     ],
     "c": [
       "destruction"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pouring and rolling nut heap remain without tray and sack",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.813Z",
+  "passes": 2,
+  "note": "walnut heap, falling/rolling nuts and husk dust remain",
   "flags": [
     "moving-matter:sackMouth"
   ]

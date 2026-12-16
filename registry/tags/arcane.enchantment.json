@@ -4,28 +4,25 @@
   "src": {
     "effects/arcane/enchantment.ts": "f1c830aa63a6970f480399eccf9e4d8c4cdb065de3c031366e70402ca3c8a040"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "cord",
+  "kind2": "motes",
   "objects": [
     "tray"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "smoke"
     ],
-    "c": []
+    "c": [
+      "summon"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flour threads alone have nothing to lift",
-  "kindWords": "levitating food threads",
-  "fixes": [
-    "dropped buns: drawn by sim, effect matter",
-    "dropped fingers: drawn by sim, effect matter",
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.069Z",
+  "passes": 2,
+  "note": "lifting threads, flour motes, puffs",
   "flags": [
     "basic-shape:tray"
   ]

@@ -5,7 +5,7 @@
     "effects/ambient/playgrounds.ts": "941e02027b2203b66dc46bed40fc3552ec08ecf7789a2459895f92b7476c7375"
   },
   "kind": "trail",
-  "kind2": "fog",
+  "kind2": null,
   "objects": [
     "ground",
     "frame",
@@ -14,16 +14,17 @@
   "bare": "y",
   "cats": {
     "y": [
+      "ambient",
       "trail"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "swing arc trail and haze remain without frame and seat",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.968Z",
+  "passes": 2,
+  "note": "sun haze, swing trail, dust and motes remain",
   "flags": [
     "basic-shape:ground",
     "moving-matter:seat",

@@ -5,25 +5,26 @@
     "effects/ambient/paradox.ts": "33aa2f522925b1c132862bb8a22add582951954f4e04082cd39cad1716e79256"
   },
   "kind": "pathpulse",
-  "kind2": "branch",
+  "kind2": "cord",
   "objects": [
     "lens",
-    "needle",
-    "knot"
+    "needle"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "energy"
     ],
     "c": [
+      "light",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "thread with pulse and three lit tips remains",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.156Z",
+  "passes": 2,
+  "note": "knot, threads, light pulse, tip bursts and fibres remain",
   "flags": [
     "basic-shape:lens"
   ]

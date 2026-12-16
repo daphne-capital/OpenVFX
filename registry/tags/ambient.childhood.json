@@ -4,28 +4,26 @@
   "src": {
     "effects/ambient/childhood.ts": "51c29069f676baf057bce980708cfceb91a2ac1b78648a247f25c9a9e42abe13"
   },
-  "kind": "other",
-  "kind2": "glow",
+  "kind": "rings",
+  "kind2": null,
   "objects": [
-    "rug",
-    "foot"
+    "rug"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "footstep"
+      "footstep",
+      "light"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "glow, prints and motes remain as a step trail",
-  "kindWords": "footstep marks",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.234Z",
+  "passes": 2,
+  "note": "floor glow, prints, ripples and motes remain",
   "flags": [
-    "basic-shape:rug",
-    "basic-shape:foot"
+    "basic-shape:rug"
   ]
 }

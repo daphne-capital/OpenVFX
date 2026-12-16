@@ -4,8 +4,8 @@
   "src": {
     "effects/wind/airshow-pinwheel-flags.ts": "53f5c27f95f73c6b97a7f9534c84a338b10e795f757f2ddda4940837354090b8"
   },
-  "kind": "orbit",
-  "kind2": "strips",
+  "kind": "wave",
+  "kind2": "orbit",
   "objects": [
     "stakes",
     "pennants",
@@ -14,18 +14,19 @@
   "bare": "c",
   "cats": {
     "y": [
-      "wind"
+      "wind",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "celebration"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pinwheels and pennants are the effect; only breeze and motes remain",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:50.089Z",
+  "passes": 2,
+  "note": "only breeze ribbons, paper glints and motes remain",
   "fixes": [
     "bare n -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:stakes"
-  ]
+  "flags": []
 }

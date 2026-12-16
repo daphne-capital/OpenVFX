@@ -5,25 +5,25 @@
     "effects/reward/gacha-capsule-reveal.ts": "5ecd170e3c983698d84c47ec6b9382b3a4472db67f712f37fcc21d3b06d9dbad"
   },
   "kind": "spray",
-  "kind2": "strips",
+  "kind2": "lightcast",
   "objects": [
-    "tray",
     "capsule"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "reward"
+      "reward",
+      "celebration"
     ],
-    "c": []
+    "c": [
+      "pickup"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rays, ring, streamers and confetti remain without capsule",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.691Z",
+  "passes": 2,
+  "note": "tray ring, reveal rays, streamers, confetti",
   "flags": [
-    "moving-matter:tray",
-    "basic-shape:tray",
     "moving-matter:capsule"
   ]
 }

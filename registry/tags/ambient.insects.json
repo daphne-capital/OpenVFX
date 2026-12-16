@@ -4,29 +4,26 @@
   "src": {
     "effects/ambient/insects.ts": "bc447a4918b6b4385bf68051c9bafdcc51d65aa19c98546471db6ea58ed56c26"
   },
-  "kind": "other",
-  "kind2": "vortex",
+  "kind": "figure",
+  "kind2": "rings",
   "objects": [
     "hinge",
     "wing"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "wind"
+      "nature",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "wind"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "wing beat is the effect; puffs and vortex alone are thin",
-  "kindWords": "wing beat hover",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.051Z",
+  "passes": 2,
+  "note": "swept arc, vortex rings and stirred air motes remain",
   "flags": [
     "basic-shape:hinge"
   ]

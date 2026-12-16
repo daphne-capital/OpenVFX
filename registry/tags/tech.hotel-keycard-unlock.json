@@ -5,7 +5,7 @@
     "effects/tech/hotel-keycard-unlock.ts": "3272e95517c0dd1fed0fd30ad2b27030b9c106584221534f820b5a9ef5c18006"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "glow",
   "objects": [
     "reader",
     "card"
@@ -13,14 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "ui"
     ],
-    "c": []
+    "c": [
+      "light",
+      "trail"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "swipe arc, unlock ring and sparks remain",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.591Z",
+  "passes": 2,
+  "note": "swipe arc, unlock ring, sparks and motes remain",
   "flags": [
     "moving-matter:card"
   ]

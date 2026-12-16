@@ -5,22 +5,21 @@
     "effects/cosmic/moon.ts": "fc41d67185123665fc83e8e6d8882d2839acfc0a65b8bb221c50a0b38dd75c42"
   },
   "kind": "sky",
-  "kind2": "fog",
-  "objects": [
-    "ground"
-  ],
+  "kind2": null,
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "cosmic"
+      "cosmic",
+      "light"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "moon disc and halo remain without the ground",
-  "flags": [
-    "basic-shape:ground"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.389Z",
+  "passes": 2,
+  "note": "all parts are the moonrise sky",
+  "flags": []
 }

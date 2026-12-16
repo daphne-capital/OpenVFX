@@ -6,21 +6,20 @@
   },
   "kind": "motes",
   "kind2": "rings",
-  "objects": [
-    "heart"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "pickup"
+      "pickup",
+      "heal"
     ],
-    "c": []
+    "c": [
+      "reward"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "plus signs converging and the ring remain without the heart",
-  "flags": [
-    "moving-matter:heart"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.739Z",
+  "passes": 2,
+  "note": "heart flash, pluses, motes, blink, ring",
+  "flags": []
 }

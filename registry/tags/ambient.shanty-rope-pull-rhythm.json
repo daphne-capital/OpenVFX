@@ -4,29 +4,24 @@
   "src": {
     "effects/ambient/shanty-rope-pull-rhythm.ts": "75b1547aa590c496e40e9c78dfc1b93367ca406172a6bbcab218478528371a42"
   },
-  "kind": "orbit",
-  "kind2": null,
+  "kind": "rings",
+  "kind2": "cord",
   "objects": [
-    "capstan",
-    "pawlRing",
-    "hempRope"
+    "capstan"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "ambient",
+      "impact"
     ],
     "c": [
-      "ambient"
+      "smoke"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "notched light rings and clack sparks remain without the capstan",
-  "flags": [
-    "split-shape:pawlRing:ambient-shanty-rope-pull-rhythm#pawlPulseRing",
-    "moving-matter:pawlRing",
-    "moving-matter:hempRope"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.181Z",
+  "passes": 2,
+  "note": "beat rings, rope, sparks, salt dust",
+  "flags": []
 }

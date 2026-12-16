@@ -4,28 +4,25 @@
   "src": {
     "effects/ambient/low-countries.ts": "952bf4a9a0922c553acca8b51bf8c91be45f1c78ced17c7b81b2ef11e5f0c9da"
   },
-  "kind": "wave",
+  "kind": "sweep",
   "kind2": null,
   "objects": [
-    "beds"
+    "beds",
+    "blooms"
   ],
-  "bare": "c",
+  "bare": "n",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "weather"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the striped beds are the effect itself",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
-  "flags": [
-    "split-shape:beds:ambient-stripes#stripes"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.281Z",
+  "passes": 2,
+  "note": "only haze and lifted petals remain",
+  "flags": []
 }

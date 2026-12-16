@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/bellhop-brass-cart.ts": "9f7d1138f60ae2c892466c7754b5e5beef2648765048955e5d5953b8870d18dd"
   },
-  "kind": "vapour",
-  "kind2": "rings",
+  "kind": "jolt",
+  "kind2": "spray",
   "objects": [
     "threshold",
     "brassCart"
@@ -13,17 +13,16 @@
   "bare": "y",
   "cats": {
     "y": [
-      "impact"
+      "impact",
+      "vehicle"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dust puff and knock rings remain without the cart",
-  "flags": [
-    "moving-matter:brassCart"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.049Z",
+  "passes": 2,
+  "note": "sheen trail, knock ring, dust and sparks remain",
+  "flags": []
 }

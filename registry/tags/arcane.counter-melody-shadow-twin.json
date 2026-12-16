@@ -5,24 +5,25 @@
     "effects/arcane/counter-melody-shadow-twin.ts": "f7776e5638d405671b8f49dcf94212e6a7ac150294bc325317297265b9aeb9de"
   },
   "kind": "echo",
-  "kind2": "vapour",
+  "kind2": null,
   "objects": [
-    "lyre",
-    "shadowTwin"
+    "lyre"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "shadow"
     ],
-    "c": []
+    "c": [
+      "spawn"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "breath mist and motes only; the lyre pair is the effect",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.601Z",
+  "passes": 2,
+  "note": "split: lyre is prop; echoes, shadowTwin remain",
   "flags": [
-    "split-shape:lyre:arcane-counter-melody-shadow-twin#counterLyre",
-    "split-shape:shadowTwin:arcane-counter-melody-shadow-twin#counterLyre"
+    "split-shape:lyre:arcane-counter-melody-shadow-twin#counterLyre"
   ]
 }

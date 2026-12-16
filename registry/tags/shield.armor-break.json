@@ -5,23 +5,24 @@
     "effects/shield/armor-break.ts": "5b07a54ff19a2e9d14d4d5bac534db765dd0c8cef5730f74ebe9e92ff8cbadc6"
   },
   "kind": "debris",
-  "kind2": "spray",
+  "kind2": "rings",
   "objects": [
     "plates"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "impact",
       "destruction"
     ],
     "c": [
-      "shield"
+      "debuff"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "cracks, rings and sparks remain without the plates",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.338Z",
+  "passes": 2,
+  "note": "crack star, break ring, sparks, chips",
   "flags": [
     "moving-matter:plates"
   ]

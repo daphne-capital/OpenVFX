@@ -4,27 +4,24 @@
   "src": {
     "effects/ui/clipboard-paste-flutter.ts": "ec1474eecc10c930c214d0d6ce276295bd082d86ce488e2fd37e19e892223c16"
   },
-  "kind": "strips",
-  "kind2": "rings",
+  "kind": "rings",
+  "kind2": "peel",
   "objects": [
-    "card"
+    "card",
+    "flutter"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
       "ui"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "card flutter is the effect; the ring alone is not",
-  "fixes": [
-    "bare n -> c: plenty-left"
-  ],
-  "flags": [
-    "split-shape:card:ui-clipboard-paste-flutter#snippetCard",
-    "moving-matter:card"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.060Z",
+  "passes": 2,
+  "note": "press ring, corners, slips and glints remain",
+  "flags": []
 }

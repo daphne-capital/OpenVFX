@@ -4,31 +4,25 @@
   "src": {
     "effects/buff/dining-out.ts": "2996a142b0ce7675bdc677f3555864a7c7bde3e1cf70f475d1e1893a907704f3"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "jolt",
+  "kind2": "glints",
   "objects": [
-    "tweezers",
-    "plate",
-    "leaf"
+    "leaf",
+    "tweezers"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "signature"
+      "buff",
+      "pickup"
     ],
     "c": [
-      "buff"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only oil sheen and light remain; nothing meaningful",
-  "kindWords": "garnish placement",
-  "fixes": [
-    "dropped herbs: drawn by sprites, effect matter"
-  ],
-  "flags": [
-    "basic-shape:plate"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.414Z",
+  "passes": 2,
+  "note": "oil glint, plate ring and herb flecks remain",
+  "flags": []
 }

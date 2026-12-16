@@ -5,7 +5,7 @@
     "effects/water/hum-bubble-capture.ts": "5611df1277a9fffdb7ea75b0e7e57336d49fe8da1b209cb817cee9cdbbdfa037"
   },
   "kind": "bubbles",
-  "kind2": "rings",
+  "kind2": null,
   "objects": [
     "soapDish",
     "reedWand"
@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
-    "c": []
+    "c": [
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "bubble, rings and drops remain without the wand",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:49.980Z",
+  "passes": 2,
+  "note": "breath flow, iridescent bubble, hum rings and drops remain",
   "flags": [
     "moving-matter:reedWand"
   ]

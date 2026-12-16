@@ -7,20 +7,23 @@
   "kind": "cord",
   "kind2": null,
   "objects": [
-    "stanchions",
-    "snowLane"
+    "snowLane",
+    "stanchions"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "ambient"
+      "ice",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rope snap and snow spray remain without posts",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.569Z",
+  "passes": 2,
+  "note": "queue rope, snap wave, snow spray",
   "flags": [
     "moving-matter:stanchions"
   ]

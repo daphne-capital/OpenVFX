@@ -5,23 +5,22 @@
     "effects/ice/ice-kingdoms.ts": "27746b3b5a2b2de239fce89ca12d14a44420f05eb4369ddcdf665c49023e946f"
   },
   "kind": "growth",
-  "kind2": "rings",
-  "objects": [
-    "courtyard",
-    "stair"
-  ],
-  "bare": "n",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "spawn"
     ],
-    "c": []
+    "c": [
+      "light",
+      "holy"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rings and frost shafts remain; the stair is the effect",
-  "flags": [
-    "basic-shape:courtyard"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.243Z",
+  "passes": 2,
+  "note": "courtyard ring, light stair, tread rings, shafts and frost remain",
+  "flags": []
 }

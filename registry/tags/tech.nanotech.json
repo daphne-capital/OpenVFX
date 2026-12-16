@@ -5,22 +5,22 @@
     "effects/tech/nanotech.ts": "a776bccf7fe4740bc4ebd20bf2fdb083a57dc0e5fd17bb29f19913854429d8ea"
   },
   "kind": "growth",
-  "kind2": null,
-  "objects": [
-    "arms"
-  ],
+  "kind2": "lamprow",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "energy",
+      "spawn"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "row-by-row lattice bonding remains without arms",
-  "flags": [
-    "moving-matter:arms"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.863Z",
+  "passes": 2,
+  "note": "all parts are the nanotech print",
+  "flags": []
 }

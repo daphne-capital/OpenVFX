@@ -15,12 +15,14 @@
     "y": [
       "smoke"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "mist plume and droplets remain",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.503Z",
+  "passes": 2,
+  "note": "mist plume, droplets, motes and hallway light remain",
   "flags": [
     "moving-matter:capNozzle"
   ]

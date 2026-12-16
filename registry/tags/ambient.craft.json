@@ -12,16 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "ui",
+      "trail"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "pen line and sheen remain without the nib",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.906Z",
+  "passes": 2,
+  "note": "ink line, shade, sheen, drops and paper grain remain",
   "flags": [
     "basic-shape:nib"
   ]

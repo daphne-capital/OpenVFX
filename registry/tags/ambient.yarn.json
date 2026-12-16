@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/yarn.ts": "02cb897067d6e62e83797cdc2b8507c5b85858e0b3c6abbece4113885abe3787"
   },
-  "kind": "trace",
+  "kind": "cord",
   "kind2": null,
   "objects": [
     "ball",
@@ -15,12 +15,14 @@
     "y": [
       "ambient"
     ],
-    "c": []
+    "c": [
+      "nature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "stitch chain and strand remain without needle and ball",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.864Z",
+  "passes": 2,
+  "note": "yarn strand, stitch chain, loose fuzz",
   "flags": [
     "basic-shape:ball"
   ]

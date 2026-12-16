@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/cubism.ts": "a7f555b80f3fbf34e50d80261177e5dc91b78e5a35c572b1a1938988fef9f693"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "deform",
+  "kind2": "jolt",
   "objects": [
     "planes",
     "contours",
@@ -16,15 +16,17 @@
   "bare": "c",
   "cats": {
     "y": [
-      "ambient"
+      "ambient",
+      "ui"
     ],
-    "c": []
+    "c": [
+      "signature"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the faceted head is the effect; shards and glow remain",
-  "kindWords": "faceted turning planes",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.140Z",
+  "passes": 2,
+  "note": "only background glow and shed shards remain",
   "fixes": [
     "bare n -> c: little-left"
   ],

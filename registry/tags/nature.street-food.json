@@ -7,8 +7,7 @@
   "kind": "flame",
   "kind2": null,
   "objects": [
-    "wall",
-    "ring"
+    "wall"
   ],
   "bare": "y",
   "cats": {
@@ -16,17 +15,12 @@
       "fire"
     ],
     "c": [
-      "nature"
+      "impact"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flame sheet, sparks and glow remain",
-  "fixes": [
-    "dropped greens: drawn by sprites, effect matter"
-  ],
-  "flags": [
-    "basic-shape:ring"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.220Z",
+  "passes": 2,
+  "note": "burner ring, climbing flame, sparks and glow remain",
+  "flags": []
 }

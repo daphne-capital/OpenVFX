@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/megastructures.ts": "017aec4937fbdcc402477e49843f8318ac12ed5f1f631d5a8d2271f97644435b"
   },
-  "kind": "sky",
-  "kind2": null,
+  "kind": "growth",
+  "kind2": "sky",
   "objects": [
     "shell",
     "builder"
@@ -13,17 +13,20 @@
   "bare": "y",
   "cats": {
     "y": [
-      "cosmic"
+      "cosmic",
+      "tech"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "spawn"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "star with starlight remains; panel shell is the object",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.987Z",
+  "passes": 2,
+  "note": "glowing star, starlight sparks and light remain",
   "flags": [
+    "moving-matter:builder",
     "basic-shape:builder"
   ]
 }

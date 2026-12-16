@@ -4,25 +4,24 @@
   "src": {
     "effects/cosmic/meteor.ts": "2edd7b92ec2aa571bedc03eaddee143608901de25171d77d128ed423b3248f82"
   },
-  "kind": "trail",
-  "kind2": "spray",
-  "objects": [
-    "meteor"
-  ],
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "explosion"
+      "cosmic",
+      "explosion",
+      "impact"
     ],
     "c": [
-      "cosmic"
+      "fire",
+      "earth"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "impact blast, shockwave and smoke remain without the meteor",
-  "flags": [
-    "moving-matter:meteor"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.597Z",
+  "passes": 2,
+  "note": "all parts are the meteor strike",
+  "flags": []
 }

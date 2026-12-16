@@ -5,23 +5,22 @@
     "effects/signature/reverse-fireworks.ts": "cf94f270af9d036e3f2a2ec1532cdbf8d0936914ac31e76fa20f82eacd511fba"
   },
   "kind": "spray",
-  "kind2": "rings",
-  "objects": [
-    "rocket"
-  ],
+  "kind2": "trail",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "signature"
+      "spawn",
+      "celebration"
     ],
-    "c": []
+    "c": [
+      "fire",
+      "explosion"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "reversed sparks, trails, floor ring and pop remain",
-  "flags": [
-    "split-shape:rocket:reverse-fireworks#fireworkStar",
-    "moving-matter:rocket"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.204Z",
+  "passes": 2,
+  "note": "converging sparks, rocket trail, touchdown pop",
+  "flags": []
 }

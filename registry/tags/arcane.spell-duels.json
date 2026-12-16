@@ -4,26 +4,22 @@
   "src": {
     "effects/arcane/spell-duels.ts": "95f5be52a557c8b319046239f99ed98ed8bf2002d793516345ce9875fef239ce"
   },
-  "kind": "other",
-  "kind2": null,
-  "objects": [
-    "palms"
-  ],
+  "kind": "pathpulse",
+  "kind2": "spray",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "beam"
+      "beam",
+      "arcane"
     ],
     "c": [
-      "arcane"
+      "energy"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "beams, clash and sparks remain without the palms",
-  "kindWords": "beam clash lock",
-  "flags": [
-    "basic-shape:palms"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.627Z",
+  "passes": 2,
+  "note": "twin beams, seams, clash, strain, sparks",
+  "flags": []
 }

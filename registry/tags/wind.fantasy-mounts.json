@@ -7,27 +7,22 @@
   "kind": "cord",
   "kind2": null,
   "objects": [
-    "strap",
-    "stitching",
     "buckle",
     "saddle"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "signature"
+      "ui",
+      "impact"
     ],
-    "c": [
-      "wind"
-    ]
+    "c": []
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the strap and buckle are the whole effect",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:50.065Z",
+  "passes": 2,
+  "note": "tightening strap, stitching, click ring, sheen and dust remain",
   "flags": [
-    "moving-matter:strap",
-    "moving-matter:stitching",
     "moving-matter:saddle"
   ]
 }

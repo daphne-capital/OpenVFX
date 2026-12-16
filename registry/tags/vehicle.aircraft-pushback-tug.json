@@ -4,30 +4,27 @@
   "src": {
     "effects/vehicle/aircraft-pushback-tug.ts": "9344310730c9c36c708e62dbcd12b3e05278f3a59ebaddbee3325293fbffb20d"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "jolt",
+  "kind2": "spray",
   "objects": [
     "strut",
     "jaws",
-    "lockPin",
-    "lockRing"
+    "lockPin"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "vehicle"
+      "vehicle",
+      "impact",
+      "tech"
     ],
-    "c": []
+    "c": [
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the clamp and pin are the effect; only sparks and dust remain",
-  "kindWords": "clamp lock mechanism",
-  "fixes": [
-    "bare n -> c: little-left"
-  ],
-  "flags": [
-    "basic-shape:lockRing"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.786Z",
+  "passes": 2,
+  "note": "glint, lock ring, sparks and dust remain",
+  "flags": []
 }

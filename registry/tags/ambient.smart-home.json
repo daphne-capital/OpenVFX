@@ -4,25 +4,22 @@
   "src": {
     "effects/ambient/smart-home.ts": "9e6e0a88f82ab4c58b8e39561b571f7ca127f0e8ea7a93e182c75aaf601a7106"
   },
-  "kind": "rim",
+  "kind": "rings",
   "kind2": "glow",
-  "objects": [
-    "head"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "tech"
+      "tech",
+      "ui"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "wake ring and pool remain without the device head",
-  "flags": [
-    "basic-shape:head"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.205Z",
+  "passes": 2,
+  "note": "waking light ring, pool, motes",
+  "flags": []
 }

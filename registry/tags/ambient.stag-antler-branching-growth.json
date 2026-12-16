@@ -5,29 +5,23 @@
     "effects/ambient/stag-antler-branching-growth.ts": "37c6fecda7d506cc3ccf2b78724c69f17c29676497a91363c6f7f335a490c076"
   },
   "kind": "growth",
-  "kind2": null,
+  "kind2": "branch",
   "objects": [
-    "stagHead",
-    "mainBeams",
-    "browTines",
-    "crownForks"
+    "stagHead"
   ],
-  "bare": "n",
+  "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "ice"
     ],
     "c": [
-      "ambient"
+      "arcane"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only tip trails and flakes remain; no growing antlers",
-  "flags": [
-    "moving-matter:mainBeams",
-    "moving-matter:browTines",
-    "moving-matter:crownForks"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.106Z",
+  "passes": 2,
+  "note": "branching ribbons, trails, motes, flakes",
+  "flags": []
 }

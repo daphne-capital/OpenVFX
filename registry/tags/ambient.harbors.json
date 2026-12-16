@@ -12,17 +12,23 @@
     "mast",
     "lamp"
   ],
-  "bare": "y",
+  "bare": "c",
   "cats": {
     "y": [
-      "ambient"
+      "ambient",
+      "shadow"
     ],
-    "c": []
+    "c": [
+      "vehicle"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the lattice shadow sweep remains without the crane",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.359Z",
+  "passes": 2,
+  "note": "split: dusk glow and lattice shadow remain without crane",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
   "flags": [
     "split-shape:boom:ambient-harbor#gantryBoom",
     "basic-shape:mast",

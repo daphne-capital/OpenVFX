@@ -7,23 +7,21 @@
   "kind": "shimmer",
   "kind2": "vapour",
   "objects": [
-    "moundRing",
     "chimney"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "poison",
       "smoke"
     ],
     "c": [
-      "poison"
+      "water"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "heat shimmer, plume and bubbles remain without chimney and mound",
-  "flags": [
-    "basic-shape:moundRing"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.520Z",
+  "passes": 2,
+  "note": "seep ring, shimmer, plume, bubbles, flakes",
+  "flags": []
 }

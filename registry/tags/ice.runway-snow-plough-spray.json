@@ -4,8 +4,8 @@
   "src": {
     "effects/ice/runway-snow-plough-spray.ts": "02d5ba9dca925630933133c83c175ee30c2aa0e14d87fd13cf38b2fb37740b58"
   },
-  "kind": "grains",
-  "kind2": "spray",
+  "kind": "spray",
+  "kind2": "deform",
   "objects": [
     "runwayStrip",
     "ploughBlade"
@@ -13,14 +13,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "ice"
+      "ice",
+      "vehicle"
     ],
-    "c": []
+    "c": [
+      "weather"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "snow windrow curl and spray remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.361Z",
+  "passes": 2,
+  "note": "snow windrow, curl arcs, spray plume and ice chips remain",
   "flags": [
     "moving-matter:ploughBlade"
   ]

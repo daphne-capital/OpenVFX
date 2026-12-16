@@ -6,21 +6,20 @@
   },
   "kind": "flame",
   "kind2": null,
-  "objects": [
-    "base"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "fire"
+      "fire",
+      "light"
     ],
-    "c": []
+    "c": [
+      "smoke"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flames, embers and smoke remain without the base",
-  "flags": [
-    "basic-shape:base"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.385Z",
+  "passes": 2,
+  "note": "glow, smoke, hot base, flames, embers and light remain",
+  "flags": []
 }

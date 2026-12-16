@@ -4,26 +4,25 @@
   "src": {
     "effects/arcane/memory-shard-recall.ts": "5b4fcb2e3e8570679c6c44692935e981a1cebef056ee69060e5e1c3975d91190"
   },
-  "kind": "debris",
+  "kind": "motes",
   "kind2": "glints",
   "objects": [
     "mirrorCore"
   ],
-  "bare": "c",
+  "bare": "y",
   "cats": {
     "y": [
-      "arcane"
+      "arcane",
+      "light"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "only threads, glints and dust remain; no floating mirror",
-  "fixes": [
-    "dropped shards: drawn by sprites, effect matter",
-    "bare n -> c: plenty-left"
-  ],
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:35.892Z",
+  "passes": 2,
+  "note": "halo, threads, shards, glints, dust",
   "flags": [
     "moving-matter:mirrorCore"
   ]

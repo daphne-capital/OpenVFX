@@ -4,24 +4,28 @@
   "src": {
     "effects/nature/beekeeping.ts": "25bf292247ddcf88cf06a8e4842c55eb47e4fe9382041255b0db8d86761ae69d"
   },
-  "kind": "flock",
-  "kind2": "drops",
+  "kind": "drops",
+  "kind2": "glints",
   "objects": [
-    "frame"
+    "frame",
+    "honey"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "nature"
+      "nature",
+      "pickup"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "bees and honey drips remain without the frame",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.136Z",
+  "passes": 2,
+  "note": "sunbeam, honey drips, bees and wax flares remain",
   "flags": [
-    "split-shape:frame:nature-frame#natureFrame",
-    "moving-matter:frame"
+    "moving-matter:frame",
+    "moving-matter:honey"
   ]
 }

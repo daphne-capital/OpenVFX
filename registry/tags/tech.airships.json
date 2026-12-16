@@ -4,26 +4,23 @@
   "src": {
     "effects/tech/airships.ts": "0ccde924de2dcab7ee27d5bb4ff8cb0855cbc22c97ae663489ba2ad6329fd63f"
   },
-  "kind": "other",
+  "kind": "flame",
   "kind2": "glow",
-  "objects": [
-    "mouth"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "fire"
+      "fire",
+      "tech"
     ],
     "c": [
-      "tech"
+      "vehicle",
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "jet, flush and embers remain; no burner mouth",
-  "kindWords": "gas burner jet",
-  "flags": [
-    "basic-shape:mouth"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.660Z",
+  "passes": 2,
+  "note": "burner jet, mouth ring, heat flush and embers remain",
+  "flags": []
 }

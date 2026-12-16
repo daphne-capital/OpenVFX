@@ -14,14 +14,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "curling steam and haze remain without bench and iron",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.927Z",
+  "passes": 2,
+  "note": "curling wax steam, molten drips and resin haze remain",
   "flags": [
     "moving-matter:iron"
   ]

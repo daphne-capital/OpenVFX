@@ -6,21 +6,20 @@
   },
   "kind": "trail",
   "kind2": null,
-  "objects": [
-    "blade"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "slash"
+      "slash",
+      "trail"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "crescent edge, sparks and glints remain; no blade",
-  "flags": [
-    "moving-matter:blade"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:29.541Z",
+  "passes": 2,
+  "note": "blade crescent, edge, sparks, glints",
+  "flags": []
 }

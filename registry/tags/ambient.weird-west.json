@@ -4,24 +4,25 @@
   "src": {
     "effects/ambient/weird-west.ts": "3b024ef5ff22087901737f6d54cae276e74a886990a153478508bfb66e178647"
   },
-  "kind": "vapour",
-  "kind2": null,
+  "kind": "motes",
+  "kind2": "vapour",
   "objects": [
     "hand"
   ],
   "bare": "y",
   "cats": {
     "y": [
+      "smoke",
       "shadow"
     ],
     "c": [
-      "ambient"
+      "summon"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dust crumble and flash remain without the hand",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:36.176Z",
+  "passes": 2,
+  "note": "dust column, falling dust, spill, flash",
   "flags": [
     "moving-matter:hand"
   ]

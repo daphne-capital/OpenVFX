@@ -4,8 +4,8 @@
   "src": {
     "effects/ui/mobile.ts": "7ba09d9fbfe2f0be79ee88b246cdc45fc9ba8f8948f5ee27382cbc48e556e88d"
   },
-  "kind": "deform",
-  "kind2": null,
+  "kind": "jolt",
+  "kind2": "cord",
   "objects": [
     "finger"
   ],
@@ -14,12 +14,14 @@
     "y": [
       "ui"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "band stretch and spring-back remain without the finger",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.732Z",
+  "passes": 2,
+  "note": "band, shine, rows, pins and snap remain",
   "flags": [
     "basic-shape:finger"
   ]

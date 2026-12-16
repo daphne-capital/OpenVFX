@@ -12,14 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "dash"
+      "dash",
+      "tech",
+      "projectile"
     ],
-    "c": []
+    "c": [
+      "impact"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "tether line, tension and sparks remain without the hook",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:08.574Z",
+  "passes": 2,
+  "note": "line, tension, ring, sparks and streaks remain",
   "flags": [
     "moving-matter:hook"
   ]

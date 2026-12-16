@@ -4,25 +4,22 @@
   "src": {
     "effects/ambient/quantum.ts": "91f613aa03486d378c95294c7513b77a3f6f631dec54b5743b6d456addb290d9"
   },
-  "kind": "spray",
-  "kind2": null,
-  "objects": [
-    "target"
-  ],
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
+      "energy",
       "impact"
     ],
     "c": [
-      "ambient"
+      "trail"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "scattered tracks and bits remain without the target",
-  "flags": [
-    "basic-shape:target"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:23.625Z",
+  "passes": 2,
+  "note": "particle tracks, dot, flash, bits",
+  "flags": []
 }

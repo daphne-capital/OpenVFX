@@ -4,26 +4,25 @@
   "src": {
     "effects/nature/birds-of-prey.ts": "5a0f214c84a92ff78e277d9e6e813bb0c875809f77688ebc1322913361ac48a1"
   },
-  "kind": "other",
-  "kind2": null,
+  "kind": "hud",
+  "kind2": "shimmer",
   "objects": [
+    "target",
     "mouse"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "ui"
+      "ui",
+      "tech"
     ],
     "c": [
       "nature"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "scope haze and lock rings remain without the mouse",
-  "kindWords": "scope lock-on",
-  "flags": [
-    "split-shape:mouse:nature-pit#pitMouse"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.405Z",
+  "passes": 2,
+  "note": "scope window, rim, scan streak, lock ring and haze remain",
+  "flags": []
 }

@@ -4,28 +4,23 @@
   "src": {
     "effects/ambient/cartography.ts": "06bc11d7a1561793f5560d6969fa1ae3b1fc038054ab411f884119a369704381"
   },
-  "kind": "trail",
-  "kind2": null,
-  "objects": [
-    "ferry",
-    "ports"
-  ],
+  "kind": "trace",
+  "kind2": "rings",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
+      "ui",
+      "water",
       "trail"
     ],
     "c": [
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dotted wake and route pings remain on the chart",
-  "flags": [
-    "moving-matter:ferry",
-    "basic-shape:ferry",
-    "basic-shape:ports"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.376Z",
+  "passes": 2,
+  "note": "all parts are the chart route",
+  "flags": []
 }

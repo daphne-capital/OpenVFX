@@ -4,23 +4,27 @@
   "src": {
     "effects/holy/indian-classical-arts.ts": "94ac7a0e1a76dc025ebdbd73d8557dac93fc1c0eae43f2ef48859e528a4c30a9"
   },
-  "kind": "sweep",
+  "kind": "lightcast",
   "kind2": null,
   "objects": [
-    "hand",
-    "pillars"
+    "pillars",
+    "hand"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "holy"
+      "holy",
+      "light"
     ],
-    "c": []
+    "c": [
+      "aura",
+      "beam"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "swinging blade of light remains without the hand and pillars",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:16.688Z",
+  "passes": 2,
+  "note": "floor beam pool, light edge and rising motes remain",
   "flags": [
     "basic-shape:pillars"
   ]

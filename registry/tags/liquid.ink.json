@@ -4,23 +4,22 @@
   "src": {
     "effects/liquid/ink.ts": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2"
   },
-  "kind": "vapour",
-  "kind2": "rings",
-  "objects": [
-    "water"
-  ],
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "liquid"
+      "liquid",
+      "water"
     ],
-    "c": []
+    "c": [
+      "shadow"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "dye bloom and rings remain without the water",
-  "flags": [
-    "basic-shape:water"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:52.474Z",
+  "passes": 2,
+  "note": "water surface, ink drop, spreading rings and threads remain",
+  "flags": []
 }

@@ -7,25 +7,23 @@
   "kind": "other",
   "kind2": null,
   "objects": [
-    "steps",
     "column",
-    "floor"
+    "steps"
   ],
   "bare": "n",
   "cats": {
     "y": [
-      "signature"
+      "arcane",
+      "tech"
     ],
     "c": [
-      "tech"
+      "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the steps are the effect; only halo and sparks remain",
-  "kindWords": "endless climbing stair",
-  "flags": [
-    "basic-shape:floor"
-  ]
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-16T21:36:42.704Z",
+  "passes": 2,
+  "note": "only floor ring, halo and drifting motes remain",
+  "kindWords": "impossible stair",
+  "flags": []
 }

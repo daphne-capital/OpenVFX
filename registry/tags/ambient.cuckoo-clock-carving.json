@@ -4,8 +4,8 @@
   "src": {
     "effects/ambient/cuckoo-clock-carving.ts": "d17f77725d2a8e2227ea9e10a6a6a614d677a8df511cf2568d13d3a0d8c9f0f5"
   },
-  "kind": "spray",
-  "kind2": null,
+  "kind": "trace",
+  "kind2": "spray",
   "objects": [
     "workBench",
     "lindenBlock",
@@ -14,20 +14,19 @@
   "bare": "c",
   "cats": {
     "y": [
-      "destruction"
+      "impact",
+      "ambient"
     ],
     "c": [
-      "ambient"
+      "destruction"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "wood chip spray and curl remain without bench, block, knife",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:09.939Z",
+  "passes": 2,
+  "note": "wood curl, wood chips and bench light remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:carvingKnife"
-  ]
+  "flags": []
 }

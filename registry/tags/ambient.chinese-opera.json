@@ -6,23 +6,21 @@
   },
   "kind": "trace",
   "kind2": null,
-  "objects": [
-    "brush"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "signature"
+      "slash",
+      "signature",
+      "ui"
     ],
     "c": [
-      "ambient"
+      "light"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "painted stroke, glint and flecks remain without brush",
-  "flags": [
-    "basic-shape:brush"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:07.139Z",
+  "passes": 2,
+  "note": "all parts are the brushstroke",
+  "flags": []
 }

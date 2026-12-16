@@ -6,23 +6,21 @@
   },
   "kind": "vapour",
   "kind2": null,
-  "objects": [
-    "mouth"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
-      "smoke"
+      "smoke",
+      "vehicle"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "fire"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rising smoke plume and embers remain without the pipe",
-  "flags": [
-    "basic-shape:mouth"
-  ]
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T21:36:10.256Z",
+  "passes": 2,
+  "note": "smoke plume, sunlit puffs, soot, embers and mouth glow remain",
+  "flags": []
 }
