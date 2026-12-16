@@ -22,5 +22,21 @@
   "note": "settling dots and rings remain; ground is a backdrop",
   "flags": [
     "basic-shape:ground"
-  ]
+  ],
+  "themes": {
+    "neon": "c",
+    "toon": "y",
+    "pixel": "y"
+  },
+  "screen": {
+    "g": "c",
+    "by": "look:claude-fable-5-2",
+    "at": "2026-12-16T04:13:46.209Z",
+    "seen": [
+      "small in its frame, half the square unused",
+      "neon faint over a light background",
+      "rings clump before the grid settles"
+    ],
+    "src": "8140328fa2b2419f291313196a00073e59436bd00600ac93dfb4b95538a7a46e"
+  }
 }
