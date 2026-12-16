@@ -225,6 +225,7 @@ async function show(ctx, type, id, claim, heading) {
     lines.push(`SLOT ${claim.slot}: work in ${claim.dir ?? '(see tools/slot.mjs status)'} on branch ${claim.branch}; commit your work there`);
     lines.push(`MAY CHANGE ${pathsOf(mod, job, ctx).join(', ') || '(nothing: the type names no paths)'}`);
   } else {
+    mkdirSync(dirname(S.out(type, id)), { recursive: true }); // the agent writes one file there: the folder must exist
     lines.push(`OUTPUT ${S.out(type, id)}`);
   }
   for (const note of job.notes ?? []) lines.push(`NOTE from ${note.agent} (${note.at.slice(0, 16)}): ${note.why}`);
