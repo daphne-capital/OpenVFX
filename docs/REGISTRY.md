@@ -56,34 +56,49 @@ The full record adds the following fields:
 
 ### The keyword index
 
-`registry/k/v1/` lets a page or a tool find effects and presets by words while fetching only a few small files, from
-any static host, however large the library grows. `core/find.ts` is the one resolver: it builds the index
-(`buildIndex`, `splitIndex`), reads it (`findIndexed`) and ranks in memory (`rank`). `tools/lib/keywords.mjs` writes it
-with the rest of the registry.
+`registry/k/v1/` lets a page or a tool find effects, judged links and compiled candidates by words while fetching
+only a few small files, from any static host, however large the library grows. `core/find.ts` is the one resolver: it
+builds the index (`buildIndex`, `splitIndex`), reads it (`findIndexed`) and ranks in memory (`rank`). It is its own
+build step, so an effect author's `node tools/registry.mjs` stays fast: `node tools/keywords.mjs` (or
+`node tools/registry.mjs --keywords`) builds it from the inputs listed in `tools/lib/keywords.mjs`. With no input
+changed it stops after hashing them; otherwise it writes only files not already there and removes files no kept
+revision names (`--keep <n>` keeps the newest n revisions; by default all stay).
 
 | File | Contents |
 | --- | --- |
-| `manifest.json` | `format`, `revision`, the number of `effects` and `presets`, `buckets`, rows per `page`, the theme and element ids, and the preset `cap`. |
-| `t/<n>.json` | Bucket `n`: `{ key: [number, weight, number, weight, ...] }` for every key whose FNV-1a hash modulo `buckets` is `n`. A key is a word stem, `=` and a whole phrase, or `z:`/`Z:` and Chinese text (by its first character, so one query's substrings share a bucket). |
-| `e/<n>.json` | Effects `n * page` onwards as `[id, title, timing, duration, needs, elemental, variants, target]`. |
-| `p/<n>.json` | Presets `n * page` onwards as `[id, effect number, options, title]`. |
+| `manifest.json` | `format`, `revision` (of this index), `registry` (the registry revision it was built from), the number of `effects` and `links`, `buckets`, rows per `page`, theme and element ids, the link `cap`, `priors` (`own`, `kind`, `none`), `kinds` as `[id, lead effect number, word stems]`, `aliases` (`{ earlier id: live id }`), and every file's content hash: in `files` by group, or for a group of more than 512 files in `tables`. |
+| `m/<revision>.json` | A copy of each manifest built: what a game pinned to a revision reads. |
+| `t/<n>.<hash>.json` | Bucket `n`: `{ key: [number, value, ...] }` for every key whose FNV-1a hash modulo `buckets` is `n`. A key is a word stem, `=` and a whole phrase, or `z:`/`Z:` and Chinese text. `value` is the key's weight times 1000 plus the candidate's prior (q, or p * q of a link, in thousandths); a link's weight also carries its title's word count. |
+| `e/<n>.<hash>.json` | Effects `n * page` onwards as `[id, title, timing, duration, needs, elemental, variants, target, q]`. |
+| `l/<n>.<hash>.json` | Links `n * page` onwards as `[keyword ref, effect numbers (one, or a pair), options per effect, title, p, 'j' judged or 'c' compiled]`. |
+| `x/<group>/<n>.<hash>.json` | The hashes of 256 files of a large group. |
 
-A search reads `manifest.json` once, one bucket per distinct key of the query, and the page of each match it returns:
-a three-word query reads three to five files. Effects are numbered fewest id words first, presets shortest title
-first, so the number is the final tie-break and no page is needed to sort. At most 256 presets (the shortest-titled)
-and 2,048 effects (the highest-scoring) are kept under one key, and words such as "the" are no keys, so a common word
-never makes a bucket large. The bucket count is the power of two that keeps about 2,048 numbers in a bucket; a page
-holds 64 rows.
+Every name but the manifest's carries a hash of its content, so a file never changes once written and may be cached
+for good. A search reads the manifest, one bucket per distinct key of the query and the page of each match: three to
+five files for a short query (plus a hash table or two for a very large index).
 
-Presets are read from `catalog/presets/<domain>.json` when that folder exists: each file an array of
-`{ id, e, o, k? }`, `id` the idea's id in `catalog/domains/<domain>.json` (or `<domain>/<idea>`), `e` the effect id, `o`
-the plain-JSON play options (theme and element by id) and `k` optional keywords. Without `k`, the idea's catalogue
-title is its keyword and its family and domain titles score as context words. A preset whose effect does not exist,
-or that has no keyword, is left out and counted in a warning.
+Links: judged links from `catalog/presets/<domain>.json` and `keywords/links/<set>.json`, compiled candidates from
+`registry/compiled/` when it exists (`{ v, links: [...] }`). A judged link replaces the compiled candidate with the
+same `k`, `e` and `h`; one whose `h` no longer matches a candidate for the same keyword and effect is stale and the
+candidate stands; a link graded `n` is left out. `p` is `registry/calibration.json`'s `judges[j][g].p` or
+`compiled[rule].p` (0.5 for `y`, 0.1 for `c`, 0.2 for a rule it does not list yet). A keyword reference's words come
+from the catalogue (`idea:`, `fam:`), `keywords/head.json` (`head:`), `kinds/` (`kind:`) or the reference itself.
+Effect ids in links resolve through the records' `aliases` and `registry/aliases.json`; `objects: false` becomes
+`off` on each of the effect's `objects` parts. Terms in `keywords/block.json` are never keys.
 
-`node tools/resolve-check.mjs --n 300` resolves random keywords through the index exactly as the page runtime does
-and plays each result through the core player; `--browser 20 --site <dir>` also runs the real script-tag page
-headless against a registry published with `--out <dir> --js`.
+Every result carries `p` (the chance it fits the words), `q` (the effect's `quality`, 1 when the record has none),
+`level` (`own`, `judged`, `compiled`, `kind`) and `why`. Ranking: the most query words matched, then the whole query
+naming it exactly, then `p * q`, then the score. An effect found by its own words has `p` = `priors.own` (0.8) scaled
+by how strongly they matched; a link's `p` counts at the share of its title's words the query named. A query that
+matches nothing gets the lead effect of the kind sharing most words with it (`kinds/<kind>.json`; without kinds, each
+category led by its best effect) at `priors.kind` (0.2), or `priors.none` (0.05) when no word is shared, with its
+colour, style and element words as options: a query never comes back empty. `calibration.json` may set
+`own.p`, `kind.p` and `none.p`.
+
+`node tools/resolve-check.mjs --n 300` resolves random keywords through the index exactly as the page runtime does,
+plays each answer through the core player, and reports the mean `p * q` of the top answers and the share answered at
+each level; `--browser 20 --site <dir>` also runs the real script-tag page headless against a registry published with
+`--out <dir> --js`.
 
 ### Runtime sets
 
@@ -119,9 +134,11 @@ node vfx.mjs update [--to <dir>] [--force]
 
 - **Source.** `--from` takes a URL, a folder made by `--out` or an OpenVFX checkout. A checkout's metadata is in `registry/` and its files are in place. Without `--from`, the tool reads the checkout it sits in, or else `https://openvfx.ai/registry/`.
 - **Search.** Search matches tokens against the id, title, `find.en`, events, category, `use`, the names of the effect's parts, parameters and variants (camelCase names also by their words), and the words of each variant's `about`. It applies a light plural stem and a small English and Chinese synonym table. Chinese input matches `find.zh` by substring. An unknown id gets the nearest ids by spelling and exits with code 2.
-- **find.** `find` gives the best effects and presets for words, with the play options their colour, style,
-  element and variant words ask for, through the registry's keyword index (`k/v1/`) when the source has one, else
-  over `index.json` (effects only). `--code` prints a whole page that plays the first match. The search code is a
+- **find.** `find` gives the best effects and links for words, each with `p`, `q` and `why` and the play options its
+  colour, style, element and variant words ask for, through the registry's keyword index (`k/v1/`) when the source
+  has one, else over `index.json` (effects only). `--code` prints a whole page that plays the first match with its
+  effect id and options inline, so it needs no index at run time; `--revision <r>` answers from that pinned index
+  revision, and the page's by-words line passes it on. The search code is a
   copy of `core/find.ts` between two marker lines; `node tools/find-sync.mjs` rewrites it and `tools/find.test.mjs`
   fails when it is stale.
 - **add.** `add` writes into `<dir>/vfx/` and keeps the repository layout, so imports resolve unchanged. Hosts and themes default to the registry's defaults on the first install. Later adds reuse whatever the lock has. `vfx/effects/index.ts` lists only the installed effects. `vfx/vfx.lock.json` records the registry `version`, `revision` and `source` (`"local folder"` for a folder), the installed `sets` and `effects`, and every file with its sha256.

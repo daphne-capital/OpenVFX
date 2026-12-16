@@ -446,17 +446,18 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
     const find = await source('core/find.ts');
     const effects = [];
     for (const file of src.effects) effects.push((await source(file)).default);
-    const rows = effects.map((d) => ({ id: d.id, title: d.title, category: d.category, use: d.use, find: d.find, events: d.events, params: Object.keys(d.params), variants: Object.keys(d.variants ?? {}), timing: d.timing, duration: d.duration, needs: d.needs ?? [], elemental: d.elemental === true }));
-    const index = find.splitIndex(find.buildIndex(rows), { revision: 'r1', themes: ['neon', 'toon', 'pixel'], elements: ['fire', 'ice'], buckets: 8 });
+    const rows = effects.map((d) => ({ id: d.id, title: d.title, category: d.category, use: d.use, find: d.find, events: d.events, params: Object.keys(d.params), variants: Object.keys(d.variants ?? {}), timing: d.timing, duration: d.duration, needs: d.needs ?? [], elemental: d.elemental === true, ...(d.id === 'pickup.coin' ? { aliases: ['old.coin'] } : {}) }));
+    const links = [{ id: 'head:coin storm', e: ['explosion.blast', 'pickup.coin'], o: [{ colors: ['#00ff00'] }, {}], k: ['coin storm'], p: 0.9, level: 'judged' }];
+    const index = find.splitIndex(find.buildIndex(rows, { links }), { registry: 'r1', themes: ['neon', 'toon', 'pixel'], elements: ['fire', 'ice'], buckets: 8 });
     const appended = [];
     const fetched = [];
     const context = vm.createContext({
       console, setTimeout, URL,
       fetch: async (url) => {
         fetched.push(url);
-        const path = String(url).replace(`${BASE}k/v1/`, '').replace(/\?.*$/, '');
+        const path = String(url).replace(`${BASE}k/v1/`, '');
         const body = index.get(path);
-        return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => JSON.parse(JSON.stringify(body)) };
+        return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => JSON.parse(body) };
       },
       document: {
         currentScript: { src: `${BASE}dist/v0/openvfx.js` },
@@ -475,7 +476,7 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
       },
     });
     vm.runInContext(text('openvfx.js'), context, { filename: 'openvfx.js' });
-    return { V: context[GLOBAL], appended, fetched };
+    return { V: context[GLOBAL], appended, fetched, revision: JSON.parse(index.get('manifest.json')).revision };
   }
 
   test('find reads the split index from beside the runtime and turns words into options', async () => {
@@ -484,8 +485,20 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
     assert.equal(best.effect, 'explosion.blast');
     assert.deepEqual(JSON.parse(JSON.stringify(best.options)), { colors: ['#ff3030'] });
     assert.ok(fetched.every((u) => u.startsWith(`${BASE}k/v1/`)), fetched.join(' '));
-    assert.ok(fetched.some((u) => /\/t\/\d+\.json\?r=r1$/.test(u)), 'buckets are fetched with the revision');
-    assert.equal((await V.find('xyzzy')).length, 0);
+    assert.ok(fetched.some((u) => /\/t\/\d+\.[0-9a-f]{8}\.json$/.test(u)), 'buckets are fetched by their content hash');
+    const [nothing] = await V.find('xyzzy');
+    assert.equal(nothing.level, 'kind', 'never empty: the nearest kind');
+    assert.ok(nothing.p < 0.5);
+  });
+
+  test('find and play pinned to a revision read that revision\'s manifest', async () => {
+    const { V, fetched, revision } = await page();
+    const [best] = await V.find('red explosion', { revision });
+    assert.equal(best.effect, 'explosion.blast');
+    assert.ok(fetched.includes(`${BASE}k/v1/m/${revision}.json`));
+    assert.ok(!fetched.includes(`${BASE}k/v1/manifest.json`));
+    await assert.rejects(V.find('red explosion', { revision: 'deadbeef' }), /HTTP 404/);
+    await assert.rejects(V.find('red explosion', { revision: '../x' }), /not a keyword index revision/);
   });
 
   test('load adds an effect script once, however often and however soon it is asked for', async () => {
@@ -513,8 +526,23 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
     assert.ok(f.markCount + f.vertCount + f.items.length > 0, 'it draws');
     assert.equal((await V.play(fx, 'pixel coin', { x: 0, y: 0 })).alive, true);
     assert.equal(appended.length, 1, 'the script was added once');
-    assert.equal(await V.play(fx, 'xyzzy'), null);
+    assert.ok(await V.play(fx, 'xyzzy'), 'never nothing: the nearest kind plays');
     assert.equal(fx.cue('pickup.coin').alive, true);
+  });
+
+  test('a pair link plays both effects as one combination; an earlier id loads the live effect', async () => {
+    const { V, appended } = await page();
+    const fx = V.createVfx({ theme: V.neon, effects: V.EFFECTS });
+    const [pair] = await V.find('coin storm');
+    assert.deepEqual(pair.steps.map((x) => x.effect), ['explosion.blast', 'pickup.coin']);
+    const handle = await V.play(fx, 'coin storm', { x: 10, y: 20 });
+    assert.equal(handle.alive, true);
+    assert.equal(fx.has('explosion.blast') && fx.has('pickup.coin'), true);
+    fx.update(0.1);
+    const f = fx.frame();
+    assert.ok(f.markCount + f.vertCount + f.items.length > 0, 'it draws');
+    assert.equal(appended.length, 2);
+    assert.equal((await V.load('old.coin')).id, 'pickup.coin');
   });
 });
 
