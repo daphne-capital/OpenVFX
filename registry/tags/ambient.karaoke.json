@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.karaoke",
+  "src": {
+    "effects/ambient/karaoke.ts": "ca4ca2d010df1143502f884b9b94c5d5bfe69b85cf3970dac459bd7a4590e93b"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "text"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.589Z",
+  "passes": 1,
+  "note": "all parts are the karaoke lyric HUD",
+  "flags": []
+}

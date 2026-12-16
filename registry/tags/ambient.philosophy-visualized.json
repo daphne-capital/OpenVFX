@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.philosophy-visualized",
+  "src": {
+    "effects/ambient/philosophy-visualized.ts": "fec966f17adbec9c0f4d837aa73cdcfa8952607c0f2c32fbfd3dbee2173f6f06"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "hull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.774Z",
+  "passes": 1,
+  "note": "board ghosts, dust and glints remain",
+  "flags": []
+}

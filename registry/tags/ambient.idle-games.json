@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/idle-games.ts": "05f56ee4603445e016adf24fb40df7a77287f10737825ac2020336c4bca12a35"
   },
-  "kind": "spray",
+  "kind": "drops",
   "kind2": "rings",
   "objects": [
     "coin"
@@ -12,110 +12,20 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
     "c": [
-      "ambient"
+      "pickup",
+      "reward"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "water crown, ripples and mist remain without the coin",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.722Z",
+  "passes": 2,
+  "note": "puddle, ripples, flash, crown, mist and glints remain",
   "flags": [
     "moving-matter:coin",
     "basic-shape:coin"
-  ],
-  "search": {
-    "en": {
-      "c": [
-        "coin in water",
-        "fountain coin",
-        "tossing a coin",
-        "make a wish",
-        "plop",
-        "splashdown",
-        "water drops",
-        "spreading rings",
-        "ripple rings",
-        "splash ring",
-        "gem splash",
-        "token dropped",
-        "reward drop",
-        "loot splash",
-        "clicker reward",
-        "tap reward",
-        "money splash",
-        "gold coin plunk",
-        "pond splash",
-        "well water",
-        "lucky coin",
-        "pebble in pond",
-        "droplet burst",
-        "water impact",
-        "raindrop impact",
-        "liquid splatter",
-        "concentric rings",
-        "small splash",
-        "coin landing",
-        "currency collect"
-      ]
-    },
-    "zh": {
-      "c": [
-        "硬币落水",
-        "水花",
-        "许愿池",
-        "涟漪",
-        "金币掉落",
-        "喷泉",
-        "水滴飞溅",
-        "放置游戏奖励"
-      ]
-    },
-    "variants": {
-      "fountain": {
-        "c": [
-          "fountain spout",
-          "tall narrow splash",
-          "big water beads",
-          "fountain basin",
-          "wishing fountain"
-        ]
-      },
-      "drizzle": {
-        "c": [
-          "light plink",
-          "tiny coin plink",
-          "repeated tap splash",
-          "fine drops",
-          "single ripple",
-          "soft drip"
-        ]
-      },
-      "gold": {
-        "c": [
-          "gold jackpot splash",
-          "big coin splash",
-          "sparkling gold water",
-          "golden splash",
-          "treasure splash",
-          "rich reward"
-        ]
-      },
-      "toxic": {
-        "c": [
-          "green sludge splash",
-          "toxic splat",
-          "heavy slime drop",
-          "poison puddle",
-          "acid splash",
-          "sludge thud"
-        ]
-      }
-    },
-    "by": "look:claude-opus-5-5",
-    "at": "2026-12-16T12:47:14.187Z",
-    "src": "05f56ee4603445e016adf24fb40df7a77287f10737825ac2020336c4bca12a35"
-  }
+  ]
 }

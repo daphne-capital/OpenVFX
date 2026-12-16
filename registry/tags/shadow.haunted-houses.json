@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.haunted-houses",
+  "src": {
+    "effects/shadow/haunted-houses.ts": "f0bbcf610a464ab3a2b944380fe7ec5d162f2948c6c159b66233435c2fb48821"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "stair"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep",
+      "shadow"
+    ],
+    "c": [
+      "smoke",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.563Z",
+  "passes": 1,
+  "note": "impact flash, dust rings, dust puffs and ripples remain",
+  "flags": []
+}

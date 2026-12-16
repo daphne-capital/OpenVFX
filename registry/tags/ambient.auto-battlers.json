@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.auto-battlers",
+  "src": {
+    "effects/ambient/auto-battlers.ts": "c96003aba4c1b888414101dcadd1e59fa8e67eff365cbb690c4c241cb78eb9e9"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "pickup"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.836Z",
+  "passes": 1,
+  "note": "all parts are simulated coins, rings and dust",
+  "flags": []
+}

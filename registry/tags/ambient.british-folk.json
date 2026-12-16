@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.british-folk",
+  "src": {
+    "effects/ambient/british-folk.ts": "b4cf40c55b1535b571be667815e365ab0728a6c227993528dce55c8ef5c85e7b"
+  },
+  "kind": "orbit",
+  "kind2": "spray",
+  "objects": [
+    "hub"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "celebration"
+    ],
+    "c": [
+      "trail",
+      "smoke"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.971Z",
+  "passes": 1,
+  "note": "flare, smoke, fire streaks and sparks remain",
+  "flags": []
+}

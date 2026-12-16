@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.punjabi",
+  "src": {
+    "effects/ambient/punjabi.ts": "9a4cd24935a75c4e673c36c38fb1b0fbec6eb95a3aa26985ab38d12f081570cd"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "skin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.912Z",
+  "passes": 1,
+  "note": "drumhead ripples and sparks remain",
+  "flags": []
+}

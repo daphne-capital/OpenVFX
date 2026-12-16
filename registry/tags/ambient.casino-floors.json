@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.casino-floors",
+  "src": {
+    "effects/ambient/casino-floors.ts": "5058a663853c35ec39a3ab77030963d245570567d7af404cb7c9c6e4bedd9727"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "wheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "reward"
+    ],
+    "c": [
+      "light",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.444Z",
+  "passes": 1,
+  "note": "split: wheel is the prop; glints, flare, sparks remain",
+  "flags": []
+}

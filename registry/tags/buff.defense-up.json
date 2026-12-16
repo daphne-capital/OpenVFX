@@ -4,141 +4,22 @@
   "src": {
     "effects/buff/defense-up.ts": "1817d6055be03e56780a3d7beb989714471d9382953debc407d65dce4b1eedfe"
   },
-  "kind": "other",
+  "kind": "rim",
   "kind2": null,
-  "objects": [
-    "plates"
-  ],
-  "bare": "n",
+  "objects": [],
+  "bare": "y",
   "cats": {
     "y": [
-      "buff"
+      "buff",
+      "shield"
     ],
-    "c": []
+    "c": [
+      "aura"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the plates are the effect; glints and sparks alone are not",
-  "kindWords": "armour plates snapping on",
-  "flags": [
-    "split-shape:plates:armour#armourShell"
-  ],
-  "learned": [
-    "armor up"
-  ],
-  "search": {
-    "en": {
-      "e": [
-        "hexagonal armor ring",
-        "snapping armor shell",
-        "defensive plate aura",
-        "armor buff ring",
-        "metal plate shield",
-        "shield plates buff",
-        "hex plate barrier"
-      ],
-      "c": [
-        "defense buff",
-        "damage reduction aura",
-        "physical resistance buff",
-        "tank armor aura",
-        "armored guard",
-        "protective plating",
-        "plate mail aura",
-        "metallic sheen shield",
-        "guard up",
-        "toughness buff",
-        "hardened shell",
-        "bolster defense"
-      ],
-      "l": [
-        "tank stance",
-        "knight buff",
-        "rpg status buff",
-        "defensive stance",
-        "warding ring",
-        "shield wall",
-        "body armor glow",
-        "brace for impact"
-      ]
-    },
-    "zh": {
-      "e": [
-        "防御提升",
-        "护甲光环",
-        "六边形护甲板"
-      ],
-      "c": [
-        "防御增益",
-        "钢铁皮肤",
-        "减伤护盾",
-        "护盾强化"
-      ],
-      "l": [
-        "坦克增益",
-        "防御姿态"
-      ]
-    },
-    "variants": {
-      "ironclad": {
-        "e": [
-          "heavy steel plate buff",
-          "ironclad armor ring"
-        ],
-        "c": [
-          "paladin defense aura",
-          "thick metal plating",
-          "sparking steel shell"
-        ]
-      },
-      "aegis": {
-        "e": [
-          "golden shield plate ward",
-          "heraldic gold armor aura"
-        ],
-        "c": [
-          "radiant aegis plates",
-          "holy golden defense",
-          "shining gold barrier"
-        ]
-      },
-      "stealth": {
-        "e": [
-          "subtle passive armor ring",
-          "faint minimal defense ward"
-        ],
-        "c": [
-          "quiet compact plates",
-          "low profile defense buff",
-          "muted passive barrier"
-        ]
-      },
-      "juggernaut": {
-        "e": [
-          "colossal heavy siege plating",
-          "wide slow armor shell"
-        ],
-        "c": [
-          "massive boss defense aura",
-          "giant snapping plates",
-          "heavy titan armor"
-        ]
-      },
-      "arcane": {
-        "e": [
-          "violet crystal armor plates",
-          "arcane rune defense shell"
-        ],
-        "c": [
-          "purple magic shield plates",
-          "crystalline ward ring",
-          "mystic diamond glint armor"
-        ]
-      }
-    },
-    "by": "look:gemini-3-pro",
-    "at": "2026-12-16T21:38:31.814Z",
-    "src": "1817d6055be03e56780a3d7beb989714471d9382953debc407d65dce4b1eedfe"
-  }
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.376Z",
+  "passes": 2,
+  "note": "all parts are the armour buff shell",
+  "flags": []
 }

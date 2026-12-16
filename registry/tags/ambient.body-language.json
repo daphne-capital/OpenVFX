@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.body-language",
+  "src": {
+    "effects/ambient/body-language.ts": "1806a360d605e5590450444a13e4a3bba820107b18b0c82e569fb63fffa777b8"
+  },
+  "kind": "figure",
+  "kind2": "trail",
+  "objects": [
+    "leftHand",
+    "rightHand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "trail",
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.559Z",
+  "passes": 1,
+  "note": "wrist trails, clasp pulse ring and sparks remain",
+  "flags": []
+}

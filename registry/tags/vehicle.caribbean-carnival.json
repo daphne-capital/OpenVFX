@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "vehicle.caribbean-carnival",
+  "src": {
+    "effects/vehicle/caribbean-carnival.ts": "15fd1c833f7cb54e4069d78331b5ecb6aa7f3733f99025d2995f3c5ef37ee6ff"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "pegs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.827Z",
+  "passes": 1,
+  "note": "bent wire, ribs, weld tip, sparks and sequins remain",
+  "flags": []
+}

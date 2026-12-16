@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.mughal",
+  "src": {
+    "effects/ambient/mughal.ts": "bc7b6169655c87cb0882233736d8086f1d1888cdf98063b431dc1cdc31ee7b30"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "tile",
+    "hollow",
+    "petal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth",
+      "light"
+    ],
+    "c": [
+      "reward",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.470Z",
+  "passes": 1,
+  "note": "split: hollow, petal are props; seam glint, dust remain",
+  "flags": [
+    "split-shape:petal:ambient-mughal#petalInlay"
+  ]
+}

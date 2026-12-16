@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.beetles",
+  "src": {
+    "effects/nature/beetles.ts": "8a3bd9b2f9cbfc40c746d960cb1b124cd3ea72fa44a9fb65dd5d48a7ef7f3087"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "slit",
+    "covers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.504Z",
+  "passes": 1,
+  "note": "pressure ring, rim gleams, glints and grit remain",
+  "flags": []
+}

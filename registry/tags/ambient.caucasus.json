@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.caucasus",
+  "src": {
+    "effects/ambient/caucasus.ts": "a203f3e7486d9a5baa325d5bbbd4b00cc8cbbf0ddb3a5ae545ab15d275adecd4"
+  },
+  "kind": "lamprow",
+  "kind2": "pathpulse",
+  "objects": [
+    "table",
+    "glasses"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "light"
+    ],
+    "c": [
+      "reward",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.616Z",
+  "passes": 1,
+  "note": "toast aura, sparks, pulse and light remain",
+  "flags": []
+}

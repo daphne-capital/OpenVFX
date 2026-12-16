@@ -7,123 +7,22 @@
   "kind": "glow",
   "kind2": "vapour",
   "objects": [
-    "table",
     "cup"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "light"
+      "arcane",
+      "aura"
     ],
     "c": [
+      "smoke",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "impossible glow and steam remain without the cup",
-  "flags": [
-    "basic-shape:table"
-  ],
-  "search": {
-    "en": {
-      "c": [
-        "glowing teacup",
-        "teacup",
-        "cup of tea",
-        "steaming cup",
-        "hot drink steam",
-        "cup on saucer",
-        "glowing cup",
-        "purple glow",
-        "violet light",
-        "strange glow",
-        "cosmic horror",
-        "eldritch object",
-        "weird fiction",
-        "surreal object",
-        "haunted teacup",
-        "cursed object",
-        "magic cup",
-        "enchanted teacup",
-        "potion cup",
-        "otherworldly light",
-        "unnatural colour",
-        "dreamlike",
-        "glitch in reality",
-        "something is wrong",
-        "investigation clue",
-        "noticing an anomaly",
-        "anomaly",
-        "tea time",
-        "rising steam wisps",
-        "sparkling steam",
-        "glowing aura",
-        "horror reveal",
-        "mysterious glow"
-      ]
-    },
-    "zh": {
-      "c": [
-        "发光茶杯",
-        "紫外光",
-        "诡异光芒",
-        "冒热气的茶杯",
-        "不可名状",
-        "怪异物品",
-        "超自然现象",
-        "神秘光辉"
-      ]
-    },
-    "variants": {
-      "ultraviolet": {
-        "c": [
-          "ultraviolet glow",
-          "deep purple wash",
-          "violet glaze",
-          "black light cup",
-          "uv light"
-        ]
-      },
-      "infrared": {
-        "c": [
-          "infrared glow",
-          "deep red wash",
-          "red heat glow",
-          "heavy red steam",
-          "dull red cup"
-        ]
-      },
-      "mini": {
-        "c": [
-          "tiny teacup",
-          "small cup on shelf",
-          "thin steam wisp",
-          "quick small glow"
-        ]
-      },
-      "still": {
-        "c": [
-          "no steam cup",
-          "silent object",
-          "cold glowing cup",
-          "floating specks",
-          "still glaze bloom"
-        ]
-      },
-      "boil": {
-        "c": [
-          "boiling cup",
-          "boiling over",
-          "thick steam",
-          "fast curling steam",
-          "bubbling tea"
-        ]
-      }
-    },
-    "by": "look:claude-opus-5-5",
-    "at": "2026-12-16T12:47:14.187Z",
-    "src": "43bc1fff97117502af8782c2210cb4cf67e490f83fc814c262bae13e0e09dc38"
-  }
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.414Z",
+  "passes": 2,
+  "note": "table glow, rim ring, steam and sparkles remain",
+  "flags": []
 }

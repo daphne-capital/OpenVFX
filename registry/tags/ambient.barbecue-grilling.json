@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.barbecue-grilling",
+  "src": {
+    "effects/ambient/barbecue-grilling.ts": "a37c5a6baf7972061b0df6be3a52ee4174cd2f183f87092b879f9c92fecfa61b"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.693Z",
+  "passes": 1,
+  "note": "all parts are smoke, heat and embers",
+  "flags": []
+}

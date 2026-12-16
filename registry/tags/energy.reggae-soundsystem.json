@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "energy.reggae-soundsystem",
+  "src": {
+    "effects/energy/reggae-soundsystem.ts": "bc7b3568c32391556e051a265d311b44e9a76eef73215062c136af95273ac8c1"
+  },
+  "kind": "jolt",
+  "kind2": "rings",
+  "objects": [
+    "cone",
+    "rim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.593Z",
+  "passes": 1,
+  "note": "air pressure rings and dust remain",
+  "flags": [
+    "basic-shape:rim"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.appalachian",
+  "src": {
+    "effects/ambient/appalachian.ts": "e99850addec49d4d9ecf10e2c700261f0e0818ec84f5306bc6dffefea2d7ea95"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "ridges",
+    "slope"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.664Z",
+  "passes": 1,
+  "note": "sun glow, valley mist and haze wisps remain",
+  "flags": []
+}

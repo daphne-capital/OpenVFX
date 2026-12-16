@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.beat-em-ups",
+  "src": {
+    "effects/ambient/beat-em-ups.ts": "93844f0948e86ab8e38a0ac0c3790afe714a2e3c6fdc93113ff23ea1fb481d71"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "text"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.498Z",
+  "passes": 1,
+  "note": "all parts are the HUD go-arrow effect",
+  "flags": []
+}

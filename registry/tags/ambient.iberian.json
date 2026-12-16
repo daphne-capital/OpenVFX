@@ -5,7 +5,7 @@
     "effects/ambient/iberian.ts": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c"
   },
   "kind": "strips",
-  "kind2": null,
+  "kind2": "wave",
   "objects": [
     "tiers"
   ],
@@ -15,114 +15,18 @@
       "celebration"
     ],
     "c": [
+      "wind",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the flaring dress tiers are the whole effect",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.809Z",
+  "passes": 2,
+  "note": "hem sparkles remain",
   "fixes": [
-    "bare n -> c: little-left"
+    "bare y -> c: little-left"
   ],
   "flags": [
     "moving-matter:tiers"
-  ],
-  "search": {
-    "en": {
-      "c": [
-        "tiered skirt",
-        "layered ruffles",
-        "frilly dress",
-        "swirling skirt",
-        "dancer turn",
-        "dress swish",
-        "flowing hem",
-        "frills rippling",
-        "cascading tiers",
-        "rippling layers",
-        "spanish dance",
-        "ballroom spin",
-        "dance step",
-        "costume flourish",
-        "festival dance",
-        "rhythm game dance",
-        "dance battle",
-        "stage performance",
-        "pirouette",
-        "graceful twirl",
-        "waves of fabric",
-        "fabric flutter",
-        "petticoat flare",
-        "ruffled gown",
-        "hem waves",
-        "wavy outline rings",
-        "skirt spin",
-        "passionate dance",
-        "celebration dance"
-      ]
-    },
-    "zh": {
-      "c": [
-        "弗拉明戈",
-        "裙摆飞扬",
-        "荷叶边",
-        "旋转裙摆",
-        "舞蹈特效",
-        "西班牙舞",
-        "层层褶边",
-        "转圈舞"
-      ]
-    },
-    "variants": {
-      "festive": {
-        "c": [
-          "festival dress",
-          "lively ruffles",
-          "sparkly skirt",
-          "many tiers",
-          "quick cascade",
-          "party dance"
-        ]
-      },
-      "elegant": {
-        "c": [
-          "slow graceful turn",
-          "gentle flare",
-          "soft ruffles",
-          "elegant dancer",
-          "ballroom grace"
-        ]
-      },
-      "abanico": {
-        "c": [
-          "fan skirt",
-          "wide sweeping skirt",
-          "broad spread",
-          "stately turn",
-          "sweeping hem"
-        ]
-      },
-      "gitana": {
-        "c": [
-          "red and gold ruffles",
-          "golden crest ruffles",
-          "classic red dress",
-          "red skirt flare",
-          "gold trim frills"
-        ]
-      },
-      "mini": {
-        "c": [
-          "small dance flourish",
-          "distant dancer",
-          "minor dancer twirl",
-          "tiny skirt flare"
-        ]
-      }
-    },
-    "by": "look:claude-opus-5-5",
-    "at": "2026-12-16T12:47:14.187Z",
-    "src": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c"
-  }
+  ]
 }

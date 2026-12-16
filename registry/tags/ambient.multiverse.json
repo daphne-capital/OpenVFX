@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.multiverse",
+  "src": {
+    "effects/ambient/multiverse.ts": "6bd2791c6ad80d8e756c643e7de3f537c27172b33aad4fe8036b888ed8ff04dd"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "energy"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.941Z",
+  "passes": 1,
+  "note": "all parts are the branching lightning strike",
+  "flags": []
+}

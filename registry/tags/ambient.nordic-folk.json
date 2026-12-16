@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.nordic-folk",
+  "src": {
+    "effects/ambient/nordic-folk.ts": "79b6fc4d4c32587c559c8eabc37842a91bab80501a31f8f268fe9746c8e87209"
+  },
+  "kind": "orbit",
+  "kind2": "cord",
+  "objects": [
+    "grass",
+    "pole",
+    "dancers",
+    "wreath"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.933Z",
+  "passes": 1,
+  "note": "winding ribbons and drifting blossoms remain",
+  "flags": []
+}

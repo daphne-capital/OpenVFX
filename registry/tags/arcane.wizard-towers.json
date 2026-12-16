@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "arcane.wizard-towers",
+  "src": {
+    "effects/arcane/wizard-towers.ts": "465bd5caae1140428da0a14503108b154dd9b12e03d5eae92cc1b78ebba8f497"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "column",
+    "treads",
+    "climber"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "arcane",
+      "summon"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.728Z",
+  "passes": 1,
+  "note": "landing ring, sparks and motes remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:climber"
+  ]
+}

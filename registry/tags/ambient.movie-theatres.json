@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.movie-theatres",
+  "src": {
+    "effects/ambient/movie-theatres.ts": "77e93760bc36955d48cfdb9ffed11c5cd93d68d883f4b7380352a4197bf64821"
+  },
+  "kind": "lamprow",
+  "kind2": "lightcast",
+  "objects": [
+    "marquee"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.863Z",
+  "passes": 1,
+  "note": "street glints, light cone, rain, bulbs, splashes remain",
+  "flags": []
+}

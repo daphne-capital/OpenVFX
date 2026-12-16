@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.viennese",
+  "src": {
+    "effects/ambient/viennese.ts": "5ce598597bdbc7b106147acab165ebe25a101aced196f76d1b84d186e59d2be6"
+  },
+  "kind": "trail",
+  "kind2": "orbit",
+  "objects": [
+    "floor",
+    "pair"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration",
+      "trail"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.618Z",
+  "passes": 1,
+  "note": "bloom, beat ripple, foot trail, glints and light remain",
+  "flags": [
+    "moving-matter:pair"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.ancient-egypt",
+  "src": {
+    "effects/ambient/ancient-egypt.ts": "76ea7c5ea7e4850923ebf764c5b44f346624ecbf737fae6dfbbf9b90c2468ecd"
+  },
+  "kind": "liquid",
+  "kind2": "growth",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.125Z",
+  "passes": 1,
+  "note": "flood water, green growth, sprouts and glints remain",
+  "flags": []
+}

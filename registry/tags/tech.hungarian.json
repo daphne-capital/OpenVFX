@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.hungarian",
+  "src": {
+    "effects/tech/hungarian.ts": "84f1b17fe3ead0c1d824ba07f07649c5ef017cc9ef255b24ebcb09b1a4f5f457"
+  },
+  "kind": "lightcast",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.751Z",
+  "passes": 1,
+  "note": "all parts are light shafts, pool glow, steam and motes",
+  "flags": []
+}

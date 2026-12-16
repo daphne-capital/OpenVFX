@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "arcane.enchanted-items",
+  "src": {
+    "effects/arcane/enchanted-items.ts": "08e352b4ec8833475562f704768cac1c653a1c9077beff06c2f8630346572105"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "blade",
+    "chisel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane",
+      "fire"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.886Z",
+  "passes": 1,
+  "note": "engraved groove, cooling glow, heat comet and sparks remain",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "vehicle.car-culture",
+  "src": {
+    "effects/vehicle/car-culture.ts": "d34958372153242f99131b9546538045a2a0d6f1e981bae97b27d8179cd5c31a"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "cars"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.400Z",
+  "passes": 1,
+  "note": "headlamp pools, lamps, flares and wave remain",
+  "flags": []
+}

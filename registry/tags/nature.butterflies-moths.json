@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "nature.butterflies-moths",
+  "src": {
+    "effects/nature/butterflies-moths.ts": "26361396041d2b97af95345a30f62a6560ebcf9bdef168354ac18fffe8411df3"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "wings",
+    "sheen",
+    "body"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": [
+      "ambient",
+      "aura"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.477Z",
+  "passes": 1,
+  "note": "halo, scale glints, dust and light remain",
+  "flags": [
+    "basic-shape:body"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.arachnids",
+  "src": {
+    "effects/ambient/arachnids.ts": "59609fcf39ab4410dad19b1f347f743663e8743f3758bfd219d84d14b1a85bd1"
+  },
+  "kind": "cord",
+  "kind2": "figure",
+  "objects": [
+    "spider"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "trail",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.275Z",
+  "passes": 1,
+  "note": "silk thread, anchor knots, breeze and glints remain",
+  "flags": [
+    "moving-matter:spider"
+  ]
+}

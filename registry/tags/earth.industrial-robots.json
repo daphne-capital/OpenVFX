@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "earth.industrial-robots",
+  "src": {
+    "effects/earth/industrial-robots.ts": "12038091e7b136f2bdf7e2ca9536b6db35210f3ce38f6230cf71e271698fc425"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [
+    "plate",
+    "arm"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech",
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.651Z",
+  "passes": 1,
+  "note": "weld beads, arc star, sparks and light remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

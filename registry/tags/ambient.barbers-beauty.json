@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.barbers-beauty",
+  "src": {
+    "effects/ambient/barbers-beauty.ts": "b5778af2364a3be6472b9f98cc4c098f98701ad71e0445c2199ef32677915141"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "clipper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.527Z",
+  "passes": 1,
+  "note": "hair fade bands, blade glow and clippings remain",
+  "flags": []
+}

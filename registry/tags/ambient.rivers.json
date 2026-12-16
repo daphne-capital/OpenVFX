@@ -7,126 +7,25 @@
   "kind": "liquid",
   "kind2": null,
   "objects": [
-    "boulder"
+    "boulder",
+    "branch"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
     "c": [
+      "nature",
       "ambient"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "river flow and foam remain without the boulder",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.535Z",
+  "passes": 2,
+  "note": "water band, surface ripples, current and foam remain",
   "flags": [
     "basic-shape:boulder"
-  ],
-  "learned": [
-    "flowing water"
-  ],
-  "search": {
-    "en": {
-      "e": [
-        "river standing wave",
-        "water over boulder",
-        "stream rapid hump",
-        "flowing river crest",
-        "creek boulder wave",
-        "side view rapids",
-        "surging river current"
-      ],
-      "c": [
-        "bubbling creek",
-        "foaming water wave",
-        "rocky stream flow",
-        "riverbed obstacle",
-        "whitewater crest",
-        "rushing brook",
-        "water spray swell",
-        "turbulent stream",
-        "kayak rapid wave",
-        "river surface surge",
-        "mountain creek flow"
-      ],
-      "l": [
-        "side scroller water",
-        "rafting game",
-        "fishing spot",
-        "forest river scene",
-        "outdoor adventure",
-        "nature platformer",
-        "canyon river level",
-        "wilderness backdrop",
-        "scenic water hazard",
-        "calm river edge"
-      ]
-    },
-    "zh": {
-      "e": [
-        "河流驻波",
-        "溪流漫石浪",
-        "急流涌浪"
-      ],
-      "c": [
-        "河水湍流",
-        "水花飞溅",
-        "山涧溪水",
-        "岩石激流"
-      ],
-      "l": [
-        "漂流关卡水面",
-        "横版水流场景",
-        "自然风光河道"
-      ]
-    },
-    "variants": {
-      "whitewater": {
-        "e": [
-          "violent whitewater rapids",
-          "heavy foam river surge"
-        ],
-        "c": [
-          "tall crashing creek wave",
-          "wild rafting current"
-        ]
-      },
-      "glacial": {
-        "e": [
-          "pale icy glacial stream",
-          "cold meltwater wave"
-        ],
-        "c": [
-          "slow frozen mountain river",
-          "arctic blue river swell"
-        ]
-      },
-      "muddy": {
-        "e": [
-          "muddy brown floodwater",
-          "murky swollen river hump"
-        ],
-        "c": [
-          "thick silty flood current",
-          "low dirty stream surge"
-        ]
-      },
-      "toxic": {
-        "e": [
-          "green toxic chemical river",
-          "acidic sludge stream wave"
-        ],
-        "c": [
-          "radioactive fizzing sewer flow",
-          "poisonous green water surge"
-        ]
-      }
-    },
-    "by": "look:gemini-3-pro",
-    "at": "2026-12-16T21:38:29.830Z",
-    "src": "6daf8afb2ba17b57a888123c484ef321dbc3b74668942a8f17906145980bcd89"
-  }
+  ]
 }

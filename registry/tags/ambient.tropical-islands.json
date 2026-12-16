@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.tropical-islands",
+  "src": {
+    "effects/ambient/tropical-islands.ts": "d66d5d38daa8d1013a342fbf901086599f2ef8e82027d557faba907bbb9b8d55"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.707Z",
+  "passes": 1,
+  "note": "all parts are the caustic light net and glints",
+  "flags": []
+}

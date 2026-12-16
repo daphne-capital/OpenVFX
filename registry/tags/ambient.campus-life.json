@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.campus-life",
+  "src": {
+    "effects/ambient/campus-life.ts": "abb04d5200bcc8f64326ba3b83e22e299ef500c7b4ee7aac1490b29f60b859b8"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.379Z",
+  "passes": 1,
+  "note": "projector beam, slide, lens, dust and glints remain",
+  "flags": []
+}

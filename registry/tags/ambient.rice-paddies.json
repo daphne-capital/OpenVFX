@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.rice-paddies",
+  "src": {
+    "effects/ambient/rice-paddies.ts": "b693840afc4f16fa462a1e9fe7177e8cc9aef96c7945f30d50185c9826b58606"
+  },
+  "kind": "reflect",
+  "kind2": "liquid",
+  "objects": [
+    "banks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "liquid",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.683Z",
+  "passes": 1,
+  "note": "flooded water, reflected clouds, sheen and midges remain",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.sick-days",
+  "src": {
+    "effects/ambient/sick-days.ts": "46a31e0daa3e90dfd575ceb0006177e9e1095003d4618a43384a72480a7e622f"
+  },
+  "kind": "rings",
+  "kind2": "echo",
+  "objects": [
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status",
+      "debuff"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:37.864Z",
+  "passes": 1,
+  "note": "wobbling lamp halos, ghosts and cool air remain",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.ancient-india",
+  "src": {
+    "effects/ambient/ancient-india.ts": "dc25b6a89db2c95a00e115c979d94f3a21e718065c7cb882ef8be943c4b92c54"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "bricks",
+    "seams"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.915Z",
+  "passes": 1,
+  "note": "pool water, glints and droplets remain",
+  "flags": []
+}

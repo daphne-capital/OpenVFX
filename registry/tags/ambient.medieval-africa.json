@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.medieval-africa",
+  "src": {
+    "effects/ambient/medieval-africa.ts": "647ff488e829270a9f05074bcbe1b4c31e06733416570203b9d1a6f2e94bef3d"
+  },
+  "kind": "flock",
+  "kind2": "shimmer",
+  "objects": [
+    "town",
+    "road",
+    "camels"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "earth",
+      "fire"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T22:13:33.891Z",
+  "passes": 1,
+  "note": "heat haze, dust, glints and light remain",
+  "flags": []
+}
