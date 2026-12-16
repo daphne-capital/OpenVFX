@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "screen.blur",
+  "src": {
+    "effects/screen/blur.ts": "46b0f8943ed48f1ad62cd6714de62d20c84587a7f07bf6db024e918af7ea238e"
+  },
+  "kind": "shimmer",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "status"
+    ],
+    "c": [
+      "debuff",
+      "transition"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:34:24.239Z",
+  "passes": 1,
+  "note": "defocus warp, ghost rings, focus glow and bokeh",
+  "flags": []
+}

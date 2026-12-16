@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "screen.bullet-time",
+  "src": {
+    "effects/screen/bullet-time.ts": "8fa847ba508bacd0fecfa3c1e8fe750cefce88513f770344909983ae390375cd"
+  },
+  "kind": "wash",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "status",
+      "buff"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:34:24.104Z",
+  "passes": 1,
+  "note": "vignette, ripples, trails, motes and light",
+  "flags": []
+}

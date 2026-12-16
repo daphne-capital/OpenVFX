@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "pickup.ammo-crate",
+  "src": {
+    "effects/pickup/ammo-crate.ts": "32a6397156f156e8b923e179f71f2bdd283ec975833f056c317fa56c7bf2f8b9"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "crate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "reward"
+    ],
+    "c": [
+      "tech",
+      "celebration"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:34:24.213Z",
+  "passes": 1,
+  "note": "ring, burst, chevrons, casings, sparks and motes remain",
+  "flags": [
+    "moving-matter:crate"
+  ]
+}

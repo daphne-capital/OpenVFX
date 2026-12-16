@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "pickup.ammo",
+  "src": {
+    "effects/pickup/ammo.ts": "59f92fc4edab087c7b6b33e0ad7a04c872c921da88a04e1aa13b4174debe27ca"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup",
+      "reward"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:34:24.262Z",
+  "passes": 1,
+  "note": "flash, ring, casings, brackets, cartridge emblem and sparks",
+  "flags": []
+}
