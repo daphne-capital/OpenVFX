@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "families": {
+    "colour-fields": [
+      "wash"
+    ],
+    "constructivist-diagonals": [
+      "transition"
+    ],
+    "drip-and-splatter": [
+      "drops"
+    ],
+    "gestural-brushwork": [
+      "trace"
+    ],
+    "kinetic-op-art": [
+      "shimmer"
+    ],
+    "minimal-canvases": [
+      "wash"
+    ],
+    "red-and-black-type": [
+      "glyph"
+    ],
+    "suprematist-floating-shapes": [
+      "debris"
+    ]
+  }
+}

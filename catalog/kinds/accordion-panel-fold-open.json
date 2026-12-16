@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "families": {
+    "bellows-breath": [
+      "deform"
+    ],
+    "busker-evening": [
+      "glow"
+    ],
+    "edge-shadows": [
+      "shadow"
+    ],
+    "hover-sweep": [
+      "sweep"
+    ],
+    "panels-in-turn": [
+      "peel"
+    ],
+    "pleat-creases": [
+      "deform"
+    ],
+    "quick-settle": [
+      "jolt"
+    ],
+    "reed-workshop": [
+      "trace"
+    ]
+  }
+}

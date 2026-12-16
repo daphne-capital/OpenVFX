@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "families": {
+    "charge-state-changes": [
+      "wave"
+    ],
+    "charge-tick-marks": [
+      "glints"
+    ],
+    "idle-and-ready": [
+      "glow"
+    ],
+    "meniscus-wobble": [
+      "liquid"
+    ],
+    "oil-paint-pigment": [
+      "creep"
+    ],
+    "overcharge-spill": [
+      "liquid"
+    ],
+    "spend-and-drain": [
+      "vortex"
+    ],
+    "vial-glass-fill": [
+      "liquid"
+    ]
+  }
+}
