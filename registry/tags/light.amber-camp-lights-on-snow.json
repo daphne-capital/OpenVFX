@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.amber-camp-lights-on-snow",
+  "src": {
+    "effects/light/amber-camp-lights-on-snow.ts": "0d38d8316860f7869d9a6583e1e803d82a4ac5f599bb9e47e6931cd234eb5af3"
+  },
+  "kind": "lamprow",
+  "kind2": "motes",
+  "objects": [
+    "lampCord",
+    "campStakes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "weather"
+    ],
+    "c": [
+      "ambient",
+      "ice"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:43:36.576Z",
+  "passes": 1,
+  "note": "warm snow pools, lamp glows and snowfall remain",
+  "flags": []
+}

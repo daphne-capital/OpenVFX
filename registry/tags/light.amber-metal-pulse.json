@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.amber-metal-pulse",
+  "src": {
+    "effects/light/amber-metal-pulse.ts": "bbd6e6a9fa25ef75c44f1fece26618d180d73ce2f756b5d23331fb3556df66c8"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "metalPlate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "tech"
+    ],
+    "c": [
+      "ui",
+      "energy"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:43:36.332Z",
+  "passes": 1,
+  "note": "pulse core, ring, sheen and glints remain",
+  "flags": []
+}

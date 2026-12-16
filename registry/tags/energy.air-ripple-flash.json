@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.air-ripple-flash",
+  "src": {
+    "effects/energy/air-ripple-flash.ts": "3a9a036c839c893269b9240519ee0aa94481be8e7547ad809b0c4b3aab2f520b"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy",
+      "impact"
+    ],
+    "c": [
+      "arcane",
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:43:36.642Z",
+  "passes": 1,
+  "note": "no objects; all layers are the flash and ripples",
+  "flags": []
+}

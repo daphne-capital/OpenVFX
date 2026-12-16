@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.checker-tile-flip",
+  "src": {
+    "effects/ui/checker-tile-flip.ts": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "celebration"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-16T22:43:36.737Z",
+  "passes": 1,
+  "note": "no objects; flipping tiles, glints and sparks",
+  "flags": []
+}

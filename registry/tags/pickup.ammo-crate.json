@@ -17,13 +17,13 @@
     ],
     "c": [
       "tech",
-      "celebration"
+      "ui"
     ]
   },
   "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-16T22:34:24.213Z",
-  "passes": 1,
-  "note": "ring, burst, chevrons, casings, sparks and motes remain",
+  "at": "2026-12-16T22:43:36.532Z",
+  "passes": 2,
+  "note": "burst, chevrons, casings, sparks and ring remain",
   "flags": [
     "moving-matter:crate"
   ]
