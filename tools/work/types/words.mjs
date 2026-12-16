@@ -79,9 +79,10 @@ export default {
 Games and AI coding agents search the library with whatever words they have: "frost nova", "goo splat",
 "submarine sonar ping", "coin magnet", "level up burst". Your words decide which effect they get.
 
-For each effect in INPUT \`effects\`: open its picture (\`look\`, a contact sheet: rows are the art styles neon,
-toon and pixel, columns are moments from start to end) and read its card (title, use, find, variants with their
-notes, params). Then write what someone would type when they want exactly this effect.
+For each effect in INPUT \`effects\`: open its picture (\`look\`, a contact sheet: each row is the same effect in
+one setting, named in the row's label: an art style, a background, an element, a second seed, reduced motion or a
+side view; columns are moments from start to end). It shows the default options. Read its card (title, use, find,
+variants with their notes, params). Then write what someone would type when they want exactly this effect.
 
 1. \`en\`: ${enMin} to ${enMax} phrases for the effect, from what the picture SHOWS:
    - the thing itself and its everyday names (nouns: "soap bubbles", "foam", "fizz");
@@ -90,15 +91,17 @@ notes, params). Then write what someone would type when they want exactly this e
    - moods and looks ("dreamy", "toxic", "retro arcade"), and the words a player or developer says for it.
    Short phrases, 1 to ${LIMITS.words} words, lower case. Do not copy the card's \`find\` phrases: add new ones.
 2. \`variants\`: for EVERY variant name in the card, ${vMin} to ${vMax} phrases that describe that variant's
-   difference ("toxic" -> "poison bubbles", "acid fizz", "green toxic foam"). Use the variant's note.
+   difference ("toxic" -> "poison bubbles", "acid fizz", "green toxic foam"). Use the variant's note. Do not
+   repeat the effect's \`en\` phrases here.
 3. \`zh\` (optional): up to ${LIMITS.zh[1]} Chinese phrases for the effect.
 
 Rules: describe only what is drawn or clearly meant. No brand, game, studio, franchise or character names, no
-person's name. No filler ("cool effect", "nice animation"). Phrases must differ from each other.
+person's name. No filler ("cool effect", "nice animation"). Phrases must differ from each other. If a variant's
+name could read as a label for a group of people, describe its look instead of repeating the name.
 Judge from the picture and card only: run no code and open no other files.
 
 Write the OUTPUT file once, as JSON:
-{"by": "look:<your model name>", "effects": [
+{"by": "look:<the model id you run on, e.g. look:gemini-3-pro>", "effects": [
   {"id": "<effect id>", "en": ["..."], "variants": {"<name>": ["..."]}, "zh": ["..."]}, ...]}
 One entry per input effect, in input order. Then run the done command given below.
 `;

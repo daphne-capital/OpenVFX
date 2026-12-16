@@ -25,10 +25,13 @@ and why it was chosen. `OpenVFX.load(id)` loads one effect by id. To see the ans
 
 ## Keywords
 
-The words the library answers come from four places:
+The words the library answers come from five places:
 
 - **Effects' own words**: every effect's id, title, search phrases and events. An effect always answers its own name.
-- **Required sets**: the closed lists every effect library is asked for: the categories, the three art styles, each
+- **Search words**: `registry/tags/<id>.json` keeps `search`, the phrases a tagger wrote after looking at the effect
+  (20 to 40 for the effect, 3 to 8 for each variant, and optionally Chinese), and `learned`, requests that a
+  benchmark judge said the effect fits although search missed it.
+- **Keyword sets**: the closed lists every effect library is asked for: the categories, the three art styles, each
   category in each style, the kinds of effect (a burst, a ring, a beam, a cloud…), the elements, the game events and
   the game genres, and a few hundred **head keywords**, the terms asked most (`keywords/head.json`).
 - **The catalogue**: hundreds of thousands of effect ideas grouped in domains and families (`catalog/domains/`).
@@ -78,12 +81,31 @@ gate, 0 when rejected, otherwise the measured first-pass approval rate (0.58), l
 warnings or a known defect, and moved by a quick picture screen while there is no verdict. An effect that does not
 pass the gate is never served. Results are ranked by `p * q`, and both numbers are returned.
 
-## Required sets and coverage
+## Open search and the benchmark
 
-`keywords/required.json` names the sets that must be covered and how many links each member needs at `p >=
-threshold`. `node tools/coverage.mjs check` fails when a member of a required set has too few, or when an effect has
-no grade against a category or style; `node tools/coverage.mjs numbers` prints the share of catalogue keywords with a
-match. Gaps become work: judging, a better preset, or a new effect.
+There is no fixed list of keywords to cover. Any words can be sent, and the index returns the closest effects it has,
+best first. Search words make this work: an effect's `search` and `learned` phrases join its own find words, and
+each variant's phrases become a link that plays that variant.
+
+The open-query benchmark measures how well any words are answered:
+
+- `keywords/bench/queries/<name>.json` holds requests as games and agents send them. `node tools/bench.mjs seed`
+  writes `head.json` from the head keywords. The others are short requests written from sampled catalogue ideas,
+  never using the idea's own title.
+- `keywords/bench/grades/<job>.json` holds a judge's grade for each result: `y` they would use it, `c` close, `n`
+  not what was asked. When no result is `y`, the judge names an existing effect that fits (a search-word miss) or
+  marks a gap (nothing in the library shows it).
+- `node tools/bench.mjs run` sends every query through the built keyword index (run `node tools/keywords.mjs`
+  first) and saves the top results in the work folder (`<work>/bench/runs/latest.json`).
+- `node tools/bench.mjs report` prints the share of queries with an acceptable result at rank 1 and in the top 3,
+  the search-word misses and the build gaps.
+
+A grade is kept for its query, effect and options, so a later run reuses it and only new results need grading. A
+miss teaches search: the query joins that effect's `learned` words. A gap becomes work for a new effect. The
+catalogue is a test set and a source of ideas for new effects.
+
+The sets in `keywords/required.json` are reported, not required. `node tools/coverage.mjs numbers` prints how many
+members of each set have a match, and the share of catalogue keywords with one.
 
 ## Pinning
 

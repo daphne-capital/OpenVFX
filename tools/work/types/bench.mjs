@@ -75,7 +75,7 @@ function planGrades(ctx, history, previous) {
       const g = grades.get(resultKey(r.q, t.e, t.o))?.g;
       const first = t.e.split('+')[0];
       const rec = records.get(first);
-      return { e: t.e, o: t.o, title: t.title, use: rec?.use ?? '', look: rec ? lookFor(first, '') : null, ...(g ? { g } : {}) };
+      return { e: t.e, o: t.o, title: rec?.title ?? t.title, use: rec?.use ?? '', look: rec ? lookFor(first, '') : null, ...(g ? { g } : {}) };
     });
     if (results.every((x) => x.g)) continue;
     todo.push({ q: r.q, results });
@@ -100,31 +100,36 @@ title would. Describe what should appear on screen. No brand, game or character 
 Run no code and open no files beyond INPUT.
 
 Write the OUTPUT file once, as JSON:
-{"by": "text:<your model name>", "queries": [{"ref": "<idea ref>", "q": "<request>"}, ...]}
+{"by": "text:<the model id you run on, e.g. text:gemini-3-flash>", "queries": [{"ref": "<idea ref>", "q": "<request>"}, ...]}
 One entry per idea, in input order. Then run the done command given below.
 `;
 
 const GRADE_BRIEF = (job) => `# Grade search results for ${job.in.queries.length} requests
 
 Each INPUT query (\`in.queries\`) is what a game or an agent asked for, with the library's top results in order:
-effect id(s) \`e\`, play options \`o\`, title, use, and \`look\`, a small picture of the effect (rows: neon, toon,
-pixel; columns: start to end). A result that already has \`g\` was graded before: grade it again only if you disagree.
+effect id(s) \`e\`, play options \`o\`, title, use, and \`look\`, a small picture of the effect (each row is one
+setting, named in its label; columns run from start to end). The picture shows the default options: apply \`o\` in
+your head (a part set to false is not drawn). A result that already has \`g\` was graded before: grade it again
+only if you disagree.
 
 For every result give a grade, as the asker would see it played with those options:
-  y  they would use it as it is: the closest match to what they asked;
+  y  they would use it as it is (it need not be the best effect in the library);
   c  close: the right idea, wrong flavour or details;
   n  not what was asked.
 Open the pictures you need (at most one per effect) and judge only what they and the cards show.
 
 When no result is y, say why, in one of two ways:
-  fit: the id of an existing effect that WOULD be right (check from the library checkout with
-       node tools/vfx.mjs find "<other words>" and node tools/vfx.mjs info <id>); search missed it;
+  fit: the id of the one existing effect that fits best; search missed it. From the library checkout, look
+       with node tools/vfx.mjs find "<other words>", and list a category's effects with ls effects/<category>/
+       (find shows only effects that passed the gate; the folder shows all). Confirm with node tools/vfx.mjs info <id>;
   gap: true when nothing in the library shows it, so a new effect is needed.
-Add a short note (at most 120 characters) for a fit or gap.
+Give fit or gap, never both: leave the other out. Add a short note (at most 120 characters).
 
 Write the OUTPUT file once, as JSON:
-{"by": "look:<your model name>", "queries": [
-  {"q": "<query>", "grades": ["y", "n", "c"], "fit": "<effect id>", "gap": false, "note": "..."}, ...]}
+{"by": "look:<the model id you run on>", "queries": [
+  {"q": "<query>", "grades": ["c", "n", "n"], "fit": "<effect id>", "note": "..."},
+  {"q": "<query>", "grades": ["n", "n", "c"], "gap": true, "note": "..."},
+  {"q": "<query>", "grades": ["n", "y", "c"]}, ...]}
 \`grades\` has one entry per result, in order. Omit fit, gap and note when a result is y.
 Then run the done command given below.
 `;

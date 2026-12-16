@@ -23,8 +23,10 @@ Run queue commands in the target checkout. Each worker gets a unique name and ke
 Assign a separate slot number to each worker that edits repository files.
 
 1. Run `node tools/work.mjs round` before the first assignments. This prepares the registry, compiled
-   candidates, keyword index, coverage reports and jobs. To prepare pictures for theme grading, run
-   `node tools/work/types/screen.mjs prepare --limit 50`, then `node tools/work.mjs plan --types screen --strict`.
+   candidates, keyword index, coverage reports and jobs. `words`, `screen` and benchmark grading need each
+   effect's small picture: run `node tools/work/types/screen.mjs prepare --limit 50` before planning. To measure
+   search, run `node tools/bench.mjs run` and `node tools/bench.mjs report`
+   ([KEYWORDS.md](KEYWORDS.md#open-search-and-the-benchmark)).
 2. Each agent repeats the following commands.
    ```
    node tools/work.mjs next --agent <name> [--slot <n>] [--tier cheap|standard|strong] [--types a,b]
@@ -36,8 +38,8 @@ Assign a separate slot number to each worker that edits repository files.
    After three give-backs the queue sets the job aside.
 3. `node tools/work.mjs round` collects accepted data outputs (one commit per type), lands accepted slot branches
    (one commit per batch of up to 50) and refreshes the inputs before planning again. Missing coverage is
-   reported and feeds new jobs. Generation or planning errors fail the round. The separate release check
-   requires full coverage.
+   reported; it and the benchmark's build gaps feed new jobs. Generation or planning errors fail the round. The
+   separate release check requires every set marked required in `keywords/required.json` to be covered.
 
 `node tools/work.mjs status` shows a stuck run at a glance: jobs per type and state, jobs done in the last hour,
 claims older than the lease (with agent and slot), and agents whose work is rejected more than one time in five.
@@ -72,9 +74,14 @@ preserves these filters and the exclusion of authors and fixers from their own r
 | Type | Unit | Tier | Slot | Output |
 | --- | --- | --- | --- | --- |
 | `tag` | 25 effects | cheap | no | `registry/tags/<id>.json` (kind, objects with evidence, bare, category grades) |
+| `words` | 10 effects, pictures | standard | no | search words for each effect and each of its variants: `search` in `registry/tags/<id>.json` |
+| `bench` | 40 ideas to write, or 13 queries to grade | cheap | no | benchmark requests (`keywords/bench/queries/`) or graded results (`keywords/bench/grades/`); a `fit` adds the query to that effect's `learned` words |
+| `screen` | 1 effect, picture | standard | no | a quick picture grade and theme grades in the tags record; never an approval |
 | `migrate` | 1 effect | standard | yes | the effect file with `kind`/`objects`/`aliases`, defects fixed, current gate, review requested |
+| `automigrate` | 1 effect | tool | yes | a clean migration made by `node tools/migrate.mjs auto`, with no model |
+| `fix` | 1 effect | standard | yes | a rejected effect fixed as its review notes say, gate passed, review requested again |
 | `lead` | 1 kind | strong | yes | the kind's lead effect widened to the kind's shared parameters and modes |
-| `build` | 1 effect | standard | yes | a new effect for a required keyword with no match |
+| `build` | 1 effect | standard | yes | a new effect for a build gap: a benchmark request nothing fits, or a required keyword with no match |
 | `review` | 1 effect | strong | yes | a critic verdict through `tools/review.mjs`; theme grades into the tags record |
 | `assign` | 200 families | cheap | no | `catalog/kinds/<domain>.json` |
 | `judge` | 40 links, cards | cheap | no | graded links (`text:<model>`) |
