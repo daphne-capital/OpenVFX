@@ -127,6 +127,10 @@ export async function publish(out, { js = false } = {}) {
   }
   writeAtomic(join(target, 'vfx.mjs'), readFileSync(join(ROOT, 'tools', 'vfx.mjs')));
   count += 1;
+  // The keyword index (k/v1/) from the records just written, the judged links and any compiled candidates.
+  const { buildKeywords } = await import('./lib/keywords.mjs');
+  const keywords = await buildKeywords({ registry: target });
+  count += keywords.changed ? keywords.written + 1 : 0;
   const gate = join(ROOT, 'registry', 'gate');
   if (existsSync(gate)) {
     cpSync(gate, join(target, 'gate'), { recursive: true });

@@ -62,17 +62,17 @@ function linksIn(value) {
   return null;
 }
 
-/** Every input file's path and text, for the inputs hash and the parse. */
-function inputFiles(root) {
+/** Every input file as [name, path]: the name (never a machine path) goes into the inputs hash, the path is read. */
+function inputFiles(root, registry) {
   const files = [];
-  const one = (rel) => { if (existsSync(join(root, rel))) files.push(rel); };
-  const all = (rel) => { for (const f of jsonFiles(join(root, rel))) files.push(`${rel}/${f}`); };
-  one('registry/index.json');
+  const one = (rel) => { if (existsSync(join(root, rel))) files.push([rel, join(root, rel)]); };
+  const all = (rel) => { for (const f of jsonFiles(join(root, rel))) files.push([`${rel}/${f}`, join(root, rel, f)]); };
+  if (existsSync(join(registry, 'index.json'))) files.push(['registry/index.json', join(registry, 'index.json')]);
   all('catalog/presets');
   all('keywords/links');
   const compiled = compiledDir(root);
-  for (const f of jsonFiles(compiled)) files.push(join(compiled, f));
-  for (const f of jsonFiles(join(compiled, 'sets'))) files.push(join(compiled, 'sets', f));
+  for (const f of jsonFiles(compiled)) files.push([`compiled/${f}`, join(compiled, f)]);
+  for (const f of jsonFiles(join(compiled, 'sets'))) files.push([`compiled/sets/${f}`, join(compiled, 'sets', f)]);
   one('registry/calibration.json');
   all('kinds');
   one('keywords/head.json');
@@ -112,11 +112,11 @@ export function refText(ref, ctx) {
  * Everything the index is built from, read from `root`: rows, links (judged over compiled), kinds, aliases, blocked
  * terms and priors. Returns { rows, input, themes, registry, counts, warnings }.
  */
-export async function readInputs(root = ROOT) {
+export async function readInputs(root = ROOT, registry = join(root, 'registry')) {
   const warnings = [];
-  const index = readJson(join(root, 'registry', 'index.json'));
+  const index = readJson(join(registry, 'index.json'));
   const rows = index.effects.map((entry) => {
-    const path = join(root, 'registry', 'effects', `${entry.id}.json`);
+    const path = join(registry, 'effects', `${entry.id}.json`);
     return keywordRow(existsSync(path) ? { ...readJson(path), ...entry } : entry);
   });
   const calibration = existsSync(join(root, 'registry', 'calibration.json')) ? readJson(join(root, 'registry', 'calibration.json')) : {};
@@ -242,9 +242,9 @@ export async function readInputs(root = ROOT) {
 }
 
 /** A hash of every input file and of the resolver itself: unchanged, the index needs no rebuild. */
-export function inputsHash(root = ROOT, findSource = '') {
+export function inputsHash(root = ROOT, findSource = '', registry = join(root, 'registry')) {
   const hash = createHash('sha256').update(findSource);
-  for (const rel of inputFiles(root)) hash.update(rel).update('\0').update(readFileSync(isAbsolute(rel) ? rel : join(root, rel))).update('\0');
+  for (const [name, path] of inputFiles(root, registry)) hash.update(name).update('\0').update(readFileSync(path)).update('\0');
   return hash.digest('hex').slice(0, 16);
 }
 
@@ -320,7 +320,7 @@ export function writeIndex(dir, files, find, { keep = Infinity } = {}) {
 export async function buildKeywords({ root = ROOT, registry = join(root, 'registry'), force = false, keep = Infinity, find } = {}) {
   const started = Date.now();
   const findSource = readFileSync(join(ROOT, 'core', 'find.ts'), 'utf8');
-  const hash = inputsHash(root, findSource);
+  const hash = inputsHash(root, findSource, registry);
   const dir = join(registry, KEYWORD_DIR);
   const stamp = join(registry, 'k', 'build.json');
   const last = existsSync(stamp) ? readJson(stamp) : null;
@@ -328,7 +328,7 @@ export async function buildKeywords({ root = ROOT, registry = join(root, 'regist
     return { changed: false, revision: last.revision, counts: last.counts, warnings: [], ms: { total: Date.now() - started } };
   }
   const f = find ?? (await import('../../core/find.ts'));
-  const read = await readInputs(root);
+  const read = await readInputs(root, registry);
   const { ELEMENTS } = await import('../../elements/index.ts');
   const t1 = Date.now();
   const index = f.buildIndex(read.rows, read.input);

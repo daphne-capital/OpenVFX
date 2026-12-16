@@ -23,6 +23,9 @@ import { publish, windowsLineEndings } from './registry.mjs';
 import { PLAIN_DIR } from './lib/plain.mjs';
 import { installQuick, quickFiles } from './quick.mjs';
 import { GLOBAL, PREBUILT_DIR, beforeRuntimeMessage, buildPrebuilt, costOf, lineOf, prebuiltSources, runClassic, sizesOf, verifyPrebuilt, writePrebuilt } from './lib/prebuilt.mjs';
+// The keyword index a published registry carries is built from the effects only here: the checkout's generated
+// compiled candidates (registry/compiled/, millions of links) are not this test's input.
+process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
 
 /** A stand-in for the registry's revision, so the tests need not build the registry. */
 const REVISION = 'test-revision';
@@ -1468,7 +1471,7 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
   before(async () => {
     out = join(temp(), 'registry');
     made = await publish(out, { js: true });
-    llms = readFileSync(join(out, 'llms.txt'), 'utf8');
+    llms = readFileSync(join(out, 'llms-full.txt'), 'utf8');
     section = llms.split('\n## No build step\n')[1]?.split('\n## ')[0] ?? '';
   });
 
@@ -1521,12 +1524,13 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
     await publish(plainOut);
     const files = tree(plainOut);
     assert.deepEqual(files.filter((path) => path.startsWith(`${PLAIN_DIR}/`) || path.startsWith(`${PREBUILT_DIR}/`) || path.endsWith('.js')), []);
-    assert.ok(!readFileSync(join(plainOut, 'llms.txt'), 'utf8').includes('No build step'), 'llms.txt offers no JavaScript the folder does not hold');
+    assert.ok(!readFileSync(join(plainOut, 'llms-full.txt'), 'utf8').includes('No build step'), 'llms-full.txt offers no JavaScript the folder does not hold');
+    assert.ok(!readFileSync(join(plainOut, 'llms.txt'), 'utf8').includes('<script'), 'nor does llms.txt');
     // Apart from llms.txt, the TypeScript registry is the same bytes with and without --js.
     for (const path of files) {
-      if (path !== 'llms.txt') assert.ok(readFileSync(join(plainOut, path)).equals(readFileSync(join(out, path))), path);
+      if (path !== 'llms.txt' && path !== 'llms-full.txt') assert.ok(readFileSync(join(plainOut, path)).equals(readFileSync(join(out, path))), path);
     }
-    assert.equal(llms.replace(`## No build step\n${section}\n`, ''), readFileSync(join(plainOut, 'llms.txt'), 'utf8'), 'llms.txt differs by that one section only');
+    assert.equal(llms.replace(`## No build step\n${section}\n`, ''), readFileSync(join(plainOut, 'llms-full.txt'), 'utf8'), 'llms-full.txt differs by that one section only');
     // The same folder published again without --js.
     const again = join(temp(), 'registry');
     cpSync(out, again, { recursive: true });
@@ -1575,7 +1579,57 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
       assert.equal(typeof lit, 'number', String(lit));
       const v = `${PREBUILT_DIR}/${lineOf(built.version)}/`;
       assert.ok(asked.includes(`${v}classic/effects/explosion/blast.js`), asked.join(' '));
-      assert.ok(asked.every((p) => p.startsWith(v) ? ['openvfx.js', 'classic/effects/explosion/blast.js'].includes(p.slice(v.length)) : /^k\/v1\/(?:manifest|[tep]\/\d+)\.json$/.test(p)), `fetched only the runtime, the one effect and index files: ${asked.join(' ')}`);
+      assert.ok(asked.every((p) => p.startsWith(v) ? ['openvfx.js', 'classic/effects/explosion/blast.js'].includes(p.slice(v.length)) : /^k\/v1\/(?:manifest|[tel]\/\d+\.[0-9a-f]{8}|x\/[tel]\/\d+\.[0-9a-f]{8})\.json$/.test(p)), `fetched only the runtime, the one effect and index files: ${asked.join(' ')}`);
+    } finally {
+      await view.close();
+    }
+  });
+
+  test('the keywords example of the short llms.txt, served exactly as printed, finds, loads and draws its effect', { skip: noBrowser, timeout: 180_000 }, async () => {
+    const short = readFileSync(join(out, 'llms.txt'), 'utf8');
+    const example = /```html\n([\s\S]*?)\n```/.exec(short)?.[1];
+    assert.ok(example, 'the short page has an html example');
+    assert.ok(short.indexOf('```html') < short.indexOf('\n## Change any effect'), 'under Get an effect by keywords');
+    const answer = /node vfx\.mjs add (\S+)/.exec(short)?.[1];
+    const [category, name] = answer.split('.');
+    assert.equal([...example.matchAll(/<script src=/g)].length, 1, 'the runtime only');
+    const live = '/registry/';
+    const asked = [];
+    const outside = [];
+    const view = await openPage({ width: 640, height: 360 });
+    try {
+      await view.page.route(/^https?:\/\//, (route) => {
+        const url = new URL(route.request().url());
+        if (url.href === 'https://openvfx.ai/game.html') {
+          return route.fulfill({ status: 200, contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><body style="margin:0;background:#000">\n${example}\n</body>\n` });
+        }
+        const file = url.origin === 'https://openvfx.ai' && url.pathname.startsWith(live) ? join(out, ...url.pathname.slice(live.length).split('/')) : null;
+        if (!file || !existsSync(file)) {
+          outside.push(url.href);
+          return route.abort();
+        }
+        asked.push(url.pathname.slice(live.length));
+        return route.fulfill({ status: 200, contentType: typeOf(url.pathname), body: readFileSync(file) });
+      });
+      await view.page.goto('https://openvfx.ai/game.html');
+      const lit = await view.page.waitForFunction(() => {
+        const canvas = document.querySelector('canvas');
+        const copy = document.createElement('canvas');
+        copy.width = canvas.width;
+        copy.height = canvas.height;
+        const pen = copy.getContext('2d');
+        pen.drawImage(canvas, 0, 0);
+        const data = pen.getImageData(0, 0, copy.width, copy.height).data;
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 90) count += 1;
+        return count > 400 ? count : 0;
+      }, null, { timeout: 60_000, polling: 50 }).then((handle) => handle.jsonValue(), (error) => `nothing was drawn: ${error.message}`);
+      assert.deepEqual(outside, [], 'the page asked for nothing but the files of the registry');
+      assert.deepEqual(view.problems, []);
+      assert.equal(typeof lit, 'number', String(lit));
+      const v = `${PREBUILT_DIR}/${lineOf(built.version)}/`;
+      assert.ok(asked.includes(`${v}classic/effects/${category}/${name}.js`), asked.join(' '));
+      assert.ok(asked.every((p) => p.startsWith(v) ? ['openvfx.js', `classic/effects/${category}/${name}.js`].includes(p.slice(v.length)) : /^k\/v1\/(?:manifest|[tel]\/\d+\.[0-9a-f]{8}|x\/[tel]\/\d+\.[0-9a-f]{8})\.json$/.test(p)), `fetched only the runtime, the one effect and index files: ${asked.join(' ')}`);
     } finally {
       await view.close();
     }

@@ -186,7 +186,7 @@ git commit -m "Add <id>: <title>"
 ```
 
 Never commit another agent's files or a generated file (`effects/index.ts`, `registry/index.json`,
-`registry/runtime.json`, `registry/coverage.json`, `registry/llms.txt`, `registry/effects/`). Do not push: pushing
+`registry/runtime.json`, `registry/coverage.json`, `registry/llms.txt`, `registry/llms-full.txt`, `registry/effects/`, `registry/k/`). Do not push: pushing
 waits for the owner's word.
 
 Then start a FRESH agent that has seen none of your work, and give it only this:

@@ -16,6 +16,9 @@ import { browserStatus } from './lib/test-kit.mjs';
 import { buildRegistry, interfaceMembers, sha256 } from './lib/registry.mjs';
 import { publish, staleFiles } from './registry.mjs';
 import { comboExample, customiseExample, endlessExamples, effectIndexSource as installedIndexSource, main as vfxMain, restyleExample, search as searchIndex, stackedExample, takeExample, variantExample } from './vfx.mjs';
+// The keyword index a published registry carries is built from the effects only here: the checkout's generated
+// compiled candidates (registry/compiled/, millions of links) are not this test's input.
+process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
 
 const VFX = join(ROOT, 'tools', 'vfx.mjs');
 const temps = [];
@@ -458,7 +461,7 @@ describe('customising effects', () => {
 
   /** The examples in llms.txt's "Customise any effect" block: import lines, the createVfx options, and the play lines. */
   function llmsExamples() {
-    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const text = readFileSync(join(registryDir, 'llms-full.txt'), 'utf8');
     const section = text.slice(text.indexOf('## Customise any effect'));
     const open = section.indexOf('```ts\n') + 6;
     const block = section.slice(open, section.indexOf('\n```', open));
@@ -798,7 +801,7 @@ describe('customising effects', () => {
   }
 
   test('the docs show the llms.txt examples, and every other example in them works the same way', () => {
-    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const text = readFileSync(join(registryDir, 'llms-full.txt'), 'utf8');
     const section = text.slice(text.indexOf('## Customise any effect'));
     const open = section.indexOf('```ts\n');
     const block = section.slice(open, section.indexOf('\n```', open + 6) + 4);
@@ -833,7 +836,7 @@ describe('customising effects', () => {
 
   /** The ts block of "Endless styles and elements" in llms.txt, line by line. */
   function endlessBlock() {
-    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const text = readFileSync(join(registryDir, 'llms-full.txt'), 'utf8');
     const at = text.indexOf('\n### Endless styles and elements\n');
     assert.ok(at >= 0, 'llms.txt has Endless styles and elements');
     const open = text.indexOf('```ts\n', at) + 6;
@@ -1000,7 +1003,7 @@ describe('customising effects', () => {
 
 describe('llms.txt', () => {
   test('every command it shows runs as written, with the published copy of the tool', async () => {
-    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const text = readFileSync(join(registryDir, 'llms-full.txt'), 'utf8');
     const commands = text.split('\n').filter((l) => l.startsWith('node vfx.mjs '));
     assert.ok(commands.length >= 4);
     const game = temp('llms');
@@ -1013,7 +1016,7 @@ describe('llms.txt', () => {
   });
 
   test("each host section's install command installs every file its example imports", async () => {
-    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const text = readFileSync(join(registryDir, 'llms-full.txt'), 'utf8');
     const index = JSON.parse(readFileSync(join(registryDir, 'index.json'), 'utf8'));
     for (const host of index.hosts) {
       const section = text.split(`### --host ${host} `)[1].split('\n### ')[0].split('\n## ')[0];
@@ -1061,7 +1064,7 @@ describe('plain JavaScript: add --js', () => {
     // node tools/registry.mjs --out <dir> --js writes the mirror beside the registry it has just published; so does
     // this. Only a registry published that way has the "No build step" section in its llms.txt.
     writePlain(registryDir);
-    plainLlms = (await buildRegistry({ js: true })).outputs.get('registry/llms.txt');
+    plainLlms = (await buildRegistry({ js: true })).outputs.get('registry/llms-full.txt');
     plainIndex = readJson(join(registryDir, 'js', 'index.json'));
     game = temp('js');
   });
@@ -1329,7 +1332,7 @@ describe('plain JavaScript: add --js', () => {
 
   /** The "No build step" section of llms.txt: its install command without `node vfx.mjs`, and its example. */
   function noBuildSection() {
-    assert.ok(!readFileSync(join(registryDir, 'llms.txt'), 'utf8').includes('No build step'), 'a registry published without --js does not offer JavaScript');
+    assert.ok(!readFileSync(join(registryDir, 'llms-full.txt'), 'utf8').includes('No build step'), 'a registry published without --js does not offer JavaScript');
     const section = plainLlms.split('\n## No build step\n')[1]?.split('\n## ')[0];
     assert.ok(section, 'the llms.txt of a registry published with --js has a "No build step" section');
     const install = /^Install: `node vfx\.mjs (add .* --js)`$/m.exec(section);
@@ -1415,6 +1418,82 @@ describe('plain JavaScript: add --js', () => {
     } finally {
       await view.close();
       await new Promise((done) => site.close(done));
+    }
+  });
+});
+
+describe('llms.txt, the short page: get an effect by keywords', () => {
+  /** The short page's blocks of one language, in order. */
+  const blocks = (lang) => [...readFileSync(join(registryDir, 'llms.txt'), 'utf8').matchAll(new RegExp(`\`\`\`${lang}\\n([\\s\\S]*?)\\n\`\`\``, 'g'))].map((m) => m[1]);
+
+  test('it stays short, keywords come first, and it points to the full reference', () => {
+    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    assert.ok(Buffer.byteLength(text) < 40_000, `${Buffer.byteLength(text)} bytes`);
+    assert.ok(text.split('\n').length < 250, `${text.split('\n').length} lines`);
+    assert.equal(text.split('\n## ')[1]?.split('\n')[0], 'Get an effect by keywords');
+    assert.match(text, /https:\/\/openvfx\.ai\/registry\/llms-full\.txt/);
+    assert.ok(existsSync(join(registryDir, 'llms-full.txt')));
+    assert.ok(existsSync(join(registryDir, 'k', 'v1', 'manifest.json')), 'the published registry carries its keyword index');
+  });
+
+  test('the command lines run as written, find prints the line that plays its answer, and plain node runs the game', async () => {
+    const [sh] = blocks('sh');
+    const commands = sh.split('\n').filter((l) => l.startsWith('node vfx.mjs '));
+    assert.equal(commands.length, 2);
+    const game = temp('short-node');
+    const outputs = [];
+    for (const line of commands) {
+      const args = line.slice('node vfx.mjs '.length).match(/"[^"]*"|\S+/g).map((a) => a.replace(/^"|"$/g, ''));
+      const r = await run([...args, '--from', base], game, join(registryDir, 'vfx.mjs'));
+      assert.equal(r.code, 0, `${line}\n${r.stderr}`);
+      outputs.push(r.stdout);
+    }
+    const id = /add (\S+)/.exec(commands[1])[1];
+    assert.match(outputs[0], new RegExp(`fx\\.play\\('${id.replace('.', '\\.')}'`), 'find --code plays the effect the page installs');
+    assert.match(outputs[0], /p \d\.\d\d q \d\.\d\d/);
+    const [js] = blocks('js');
+    writeFileSync(join(game, 'game.mjs'), `${js}\n`);
+    const ran = await run([], game, join(game, 'game.mjs'));
+    assert.equal(ran.code, 0, ran.stderr);
+    assert.ok(Number(/drawn (\d+)/.exec(ran.stdout)?.[1]) > 0, ran.stdout);
+  });
+
+  test('the bundler example, installed and bundled as the page says, draws in a page', { timeout: 180_000 }, async (t) => {
+    const status = await browserStatus();
+    if (!status.ok) {
+      t.skip(status.reason);
+      return;
+    }
+    const text = readFileSync(join(registryDir, 'llms.txt'), 'utf8');
+    const install = /\(`node vfx\.mjs (add [^`]*--host canvas[^`]*)`\)/.exec(text)?.[1];
+    assert.ok(install, 'the bundler paragraph names its install command');
+    const dir = temp('short-bundle');
+    const r = await run([...install.split(/\s+/), '--from', base], dir, join(registryDir, 'vfx.mjs'));
+    assert.equal(r.code, 0, r.stderr);
+    const [ts] = blocks('ts');
+    writeFileSync(join(dir, 'game.ts'), `${ts}\n`);
+    const bundle = await build({ entryPoints: [join(dir, 'game.ts')], bundle: true, write: false, format: 'iife', logLevel: 'silent' });
+    const { openPage } = await import('./lib/browser.mjs');
+    const view = await openPage({ software: true, width: 640, height: 360 });
+    try {
+      await view.page.setContent('<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas width="640" height="360" style="display:block;width:640px;height:360px"></canvas></body>');
+      await view.page.addScriptTag({ content: bundle.outputFiles[0].text });
+      const lit = await view.page.waitForFunction(() => {
+        const canvas = document.querySelector('canvas');
+        const copy = document.createElement('canvas');
+        copy.width = canvas.width;
+        copy.height = canvas.height;
+        const ctx = copy.getContext('2d');
+        ctx.drawImage(canvas, 0, 0);
+        const data = ctx.getImageData(0, 0, copy.width, copy.height).data;
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 90) count += 1;
+        return count > 100 ? count : 0;
+      }, null, { timeout: 30_000, polling: 50 }).then((handle) => handle.jsonValue(), (error) => `nothing was drawn: ${error.message}`);
+      assert.deepEqual(view.problems, []);
+      assert.equal(typeof lit, 'number', String(lit));
+    } finally {
+      await view.close();
     }
   });
 });

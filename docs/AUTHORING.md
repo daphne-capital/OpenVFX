@@ -203,7 +203,7 @@ without editing it. The core applies the options every effect takes: `Styling` i
 [`core/types.ts`](../core/types.ts), from colours, size, stretch, speed and intensity to glow, sound, camera feel,
 the theme's settings and named parts, and the richer values in [`core/options.ts`](../core/options.ts): the game's
 own pictures, colour stops, `blend`, a `floor`, a `clip` area and its own audio. A game can also restyle a play
-while it runs (`handle.style`) and chain plays (`fx.sequence`, `fx.compose`). `registry/llms.txt` lists them all
+while it runs (`handle.style`) and chain plays (`fx.sequence`, `fx.compose`). `registry/llms-full.txt` lists them all
 under "Customise any effect". Your file must not defeat them, and must add what only it can give: named parts,
 parameters and variants.
 

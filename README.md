@@ -74,7 +74,7 @@ moved inside its range the same way for the same number, so each enemy keeps its
 the options for one play, for one game event (`events`) or for the whole game (`styles`). A running play is restyled
 with `handle.style(changes)`, without a restart, and `fx.sequence` and `fx.compose` play several effects as one, one
 after another or all at once. `combos` gives several effects one name that plays, binds to a game event, nests in
-another combo and takes styles like a single effect. These lines are among the examples `registry/llms.txt` prints;
+another combo and takes styles like a single effect. These lines are among the examples `registry/llms-full.txt` prints;
 the tests type-check them, run them and check that every option changes the effect:
 
 ```ts
@@ -116,7 +116,7 @@ fx.play('boss.finale', { x, y, hue: 200 });   // a charge, then the combo inside
 ```
 
 Every option, with its range, is in [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md#customise-any-effect) and
-`registry/llms.txt`. `node tools/vfx.mjs info <id>` lists an effect's parts, parameters and variants, with
+`registry/llms-full.txt`. `node tools/vfx.mjs info <id>` lists an effect's parts, parameters and variants, with
 examples that use their real names: a play, a variant, a stack of two variants and a restyle while it plays.
 
 ## Endless styles and elements
