@@ -17,7 +17,7 @@ export function chunks(root) {
   for (const n of names) {
     const d = readJson(join(dir, n));
     if (!d) continue;
-    const fams = (d.families ?? []).map((f) => ({ ref: `${d.id}/${f.id}`, domain: d.title, title: f.title, summary: f.summary ?? '', ideas: (f.ideas ?? []).slice(0, 6).map((i) => i.title) }));
+    const fams = (d.families ?? []).map((f) => ({ ref: `${d.id}/${f.id}`, title: f.title, summary: f.summary ?? '', ideas: (f.ideas ?? []).slice(0, 6).map((i) => i.title) }));
     if (!cur || (cur.families.length && cur.families.length + fams.length > PER)) out.push((cur = { first: d.id, domains: [], families: [] }));
     cur.domains.push(d.id);
     cur.families.push(...fams);
@@ -25,14 +25,31 @@ export function chunks(root) {
   return out;
 }
 
+/** "other" is always an answer: true one-offs no kind draws. It is not a kind file. */
+export const OTHER = 'other';
+const clip = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+/** One line per kind: "id: what it draws". */
+export const kindLine = (k) => `${k.id}: ${clip(String(k.about || k.title).replace(/\s+/g, ' '), 150)}`;
+/**
+ * One line per family: "ref | title | idea; idea; ...". The family's summary is added only when its title is too
+ * short to say what it is (one or two words).
+ */
+export function familyLine(f) {
+  const short = f.title.trim().split(/\s+/).length <= 2 && f.summary;
+  return `${f.ref} | ${f.title}${short ? ` (${clip(f.summary.replace(/\s+/g, ' '), 90)})` : ''} | ${f.ideas.join('; ')}`;
+}
+const refOf = (line) => String(line).split(' | ')[0];
+const kindOf = (line) => String(line).split(':')[0];
+
 const assignedIn = (root, domain) => readJson(join(root, 'catalog', 'kinds', `${domain}.json`))?.families ?? {};
 
 export default {
   type: 'assign', tier: 'cheap', slot: false,
 
   plan(ctx) {
-    const kinds = loadKinds(ctx.root).map((k) => ({ id: k.id, title: k.title, about: k.about }));
-    if (!kinds.length) return [];
+    const all = loadKinds(ctx.root);
+    if (!all.length) return [];
+    const kinds = [...all.filter((k) => k.id !== OTHER).map(kindLine), `${OTHER}: no kind draws it (a specific machine, creature or one-off action)`];
     const known = ctx.known?.('assign') ?? new Set();
     const jobs = [];
     for (const c of chunks(ctx.root)) {
@@ -40,15 +57,15 @@ export default {
       if (known.has(id)) continue;
       const done = new Map(c.domains.map((d) => [d, assignedIn(ctx.root, d)]));
       const families = c.families.filter((f) => { const [d, fam] = f.ref.split('/'); return !done.get(d)?.[fam]; });
-      if (families.length) jobs.push({ id, in: { kinds, families } });
+      if (families.length) jobs.push({ id, in: { kinds, families: families.map(familyLine) } });
     }
     return jobs;
   },
 
   brief: () => [
     'Give each of about 200 catalogue families one visual kind. Reading and judging only: run no code.',
-    'The INPUT file (field "in") holds "kinds" (id, title, about: what that kind of effect draws) and "families"',
-    '(ref, domain, title, summary, and up to 6 idea titles from the family). Read all the kinds first.',
+    'The INPUT file (field "in") holds "kinds", one line each ("id: what it draws"), and "families", one line each',
+    '("ref | family title | up to 6 idea titles"). Read all the kinds first.',
     '',
     'For each family, pick the kind that draws what most of its ideas show moving on screen: the light, particles,',
     'ribbons, rings, washes, not the props or the place (a game draws those itself).',
@@ -66,15 +83,15 @@ export default {
     const errors = [];
     if (!out || typeof out !== 'object') return { ok: false, errors: ['the output must be a JSON object {model, families}'] };
     if (typeof out.model !== 'string' || !/^[a-z0-9][a-z0-9.-]{1,30}$/.test(out.model)) errors.push('"model" must name the model, in lower case');
-    const ids = new Set(job.in.kinds.map((k) => k.id));
-    const want = new Set(job.in.families.map((f) => f.ref));
+    const ids = new Set([...job.in.kinds.map((k) => (typeof k === 'string' ? kindOf(k) : k.id)), OTHER]);
+    const want = new Set(job.in.families.map((f) => (typeof f === 'string' ? refOf(f) : f.ref)));
     const got = out.families && typeof out.families === 'object' ? out.families : {};
     const use = new Map();
     for (const [ref, ks] of Object.entries(got)) {
       if (!want.has(ref)) { errors.push(`${ref} is not a family in this job`); continue; }
       if (!Array.isArray(ks) || ks.length < 1 || ks.length > 2) { errors.push(`${ref}: give one kind or two, as a list`); continue; }
       if (ks.some((k) => !ids.has(k))) errors.push(`${ref}: ${ks.filter((k) => !ids.has(k)).join(', ')} is not a kind id`);
-      if (ks.length === 2 && (ks[0] === ks[1] || ks.includes('other'))) errors.push(`${ref}: two different kinds, and "other" only alone`);
+      if (ks.length === 2 && (ks[0] === ks[1] || ks.includes(OTHER))) errors.push(`${ref}: two different kinds, and "other" only alone`);
       use.set(ks[0], (use.get(ks[0]) ?? 0) + 1);
     }
     const missing = [...want].filter((r) => !(r in got));
@@ -82,7 +99,7 @@ export default {
     // One kind for most families means the families were not read one by one.
     const [top, n] = [...use].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
     if (want.size >= 40 && n > 0.5 * want.size) errors.push(`"${top}" is given to ${n} of ${want.size} families: judge each family on its own`);
-    const stats = { families: want.size, other: use.get('other') ?? 0, pairs: Object.values(got).filter((k) => Array.isArray(k) && k.length === 2).length };
+    const stats = { families: want.size, other: use.get(OTHER) ?? 0, pairs: Object.values(got).filter((k) => Array.isArray(k) && k.length === 2).length };
     return { ok: errors.length === 0, errors: errors.slice(0, 20), stats };
   },
 
