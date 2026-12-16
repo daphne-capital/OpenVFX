@@ -89,9 +89,14 @@ test('assign: families in fixed chunks, every family answered with real kind ids
   assert.equal(jobs.length, 1);
   const job = jobs[0];
   assert.equal(job.in.families.length, 4);
-  assert.deepEqual(job.in.kinds.map((k) => k.id), ['glow', 'other', 'spray']);
+  assert.ok(job.in.families.every((f) => typeof f === 'string' && f.split(' | ').length === 3), 'one compact line per family');
+  assert.match(job.in.families[0], /^alpha\/hearth \| Hearth \(Hearth\) \| Ember Spray Burst; Coal Glow; Flame Burst$/);
+  assert.deepEqual(job.in.kinds.map((k) => k.split(':')[0]), ['glow', 'spray', 'other']);
   const out = { model: 'haiku', families: { 'alpha/hearth': ['spray', 'glow'], 'beta/ice': ['other'], 'beta/shore': ['glow'], 'gamma/stalls': ['glow'] } };
   assert.ok(assign.accept(job, out).ok);
+  // "other" is an answer even with no kind file for it.
+  const noOther = { ...job, in: { ...job.in, kinds: job.in.kinds.filter((k) => !k.startsWith('other')) } };
+  assert.ok(assign.accept(noOther, out).ok, assign.accept(noOther, out).errors.join('; '));
   assert.ok(!assign.accept(job, { ...out, families: { ...out.families, 'beta/ice': ['frost'] } }).ok);
   assert.ok(!assign.accept(job, { model: 'haiku', families: { 'alpha/hearth': ['glow'] } }).ok);
   const files = assign.collect(job, out, ctx);

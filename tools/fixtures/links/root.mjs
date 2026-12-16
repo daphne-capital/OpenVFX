@@ -31,7 +31,7 @@ export function effects() {
         find: { en: [title, `${cat} ${title.split(' ')[1]}`] }, timing: n % 2 ? 'loop' : 'once', duration: 1.2, events: cat === 'impact' ? ['hit.light'] : [],
         elemental: cat === 'fire' || cat === 'ice', params: { size: { default: 1, min: 0.2, max: 3 }, count: { default: 8, min: 1, max: 40 } },
         parts: ['main', 'glow', 'prop'], variants: [{ name: 'soft', about: 'a soft gentle version' }, { name: 'wild', about: 'a wild fierce version with sparks' }],
-        verified: true,
+        verified: true, quality: 0.58,
       });
     });
   }
@@ -65,9 +65,10 @@ export function makeRoot({ tags = true } = {}) {
   for (const e of fx) { const [c, n] = e.id.split('.'); put(root, `effects/${c}/${n}.ts`, `// ${e.id}\nexport default {};\n`); }
   for (const f of ['elements/index.ts', 'events/vocabulary.ts', 'events/bindings.ts', 'site/genres.ts']) cpSync(join(REAL, f), join(root, f));
   for (const d of DOMAINS) put(root, `catalog/domains/${d.id}.json`, d);
-  put(root, 'kinds/glow.json', { v: 1, id: 'glow', title: 'Soft glow', about: 'Soft glow pool or halo', words: ['glow', 'halo', 'lamp', 'breathe'] });
-  put(root, 'kinds/spray.json', { v: 1, id: 'spray', title: 'Particle spray', about: 'Flung particles', words: ['spray', 'spark', 'ember', 'burst'] });
-  put(root, 'kinds/other.json', { v: 1, id: 'other', title: 'Other', about: 'One-offs', words: [] });
+  const kind = (id, title, words) => put(root, `kinds/${id}.json`, { v: 1, id, title, about: title, draws: title, words, params: { size: 'how big' }, modes: ['once'], lead: null, not: [] });
+  kind('glow', 'Soft glow pool or halo', ['glow', 'halo', 'lamp', 'breathe']);
+  kind('spray', 'Flung particle spray', ['spray', 'spark', 'ember', 'burst']);
+  kind('other', 'True one-offs', ['one-off']);
   if (tags) for (const e of fx) put(root, `registry/tags/${e.id}.json`, { v: 1, id: e.id, kind: /glow|lamp|halo/.test(e.title) ? 'glow' : /spray|spark|burst/.test(e.title) ? 'spray' : null, kind2: null, objects: ['prop'], bare: 'y', cats: { y: [e.category], c: [] }, themes: { neon: 'y', toon: 'y', pixel: 'c' } });
   put(root, 'keywords/required.json', { v: 1, threshold: 0.5, sets: { cat: { required: true, min: 1 }, theme: { required: false, min: 1 }, cell: { required: false, min: 1 }, head: { required: false, min: 1 }, kind: { required: false, min: 1 } } });
   put(root, 'keywords/head.json', { v: 1, note: 'test', terms: [{ k: 'explosion', also: ['blast'] }, { k: 'heal', also: [] }] });

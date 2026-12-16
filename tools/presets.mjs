@@ -7,7 +7,6 @@
 //   node tools/presets.mjs validate [--file <links.json>]   every judged link file (or one file) checked as data
 //   node tools/presets.mjs draw [--file <links.json>] [--limit n] [--samples 12]
 //        plays each link without a browser: it must draw and differ from the effect played with no settings.
-// Options: --inputs <dir> (measurement inputs while kinds and tags are not in the repository, see lib/links-bridge.mjs)
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join, relative } from 'node:path';
@@ -42,10 +41,10 @@ function effectWords(e) {
  * Everything compile needs, built once (also once per worker): the effects that may be served (q > 0), an inverted
  * index over their words, kinds and their words.
  */
-export function buildMatcher({ root = ROOT, inputs, reg } = {}) {
+export function buildMatcher({ root = ROOT, reg } = {}) {
   reg ??= readRegistry(root);
-  const tagOf = loadTags(root, reg, { inputs });
-  const kinds = loadKinds(root, { inputs }).filter((k) => k.id !== 'other');
+  const tagOf = loadTags(root, reg);
+  const kinds = loadKinds(root).filter((k) => k.id !== 'other');
   const fx = reg.effects.filter((e) => qOf(e) > 0).sort((a, b) => (a.id < b.id ? -1 : 1)).map((rec) => {
     const tag = tagOf(rec.id) ?? {};
     const w = effectWords(rec);
@@ -306,16 +305,15 @@ function compileFiles(m, names) {
 }
 
 if (!isMainThread && workerData?.task === 'compile') {
-  const m = buildMatcher({ root: workerData.root, inputs: workerData.inputs });
+  const m = buildMatcher({ root: workerData.root });
   parentPort.postMessage(compileFiles(m, workerData.names));
 }
 
-export async function compile({ root = ROOT, inputs, domain, set, workers } = {}) {
+export async function compile({ root = ROOT, domain, set, workers } = {}) {
   const t0 = performance.now();
   const total = { files: 0, written: 0, links: 0, ideas: 0, rules: {} };
   const addUp = (r) => { for (const k of ['files', 'written', 'links', 'ideas']) total[k] += r[k]; for (const [k, v] of Object.entries(r.rules)) total.rules[k] = (total.rules[k] ?? 0) + v; };
-  const m = buildMatcher({ root, inputs });
-  m.inputs = inputs;
+  const m = buildMatcher({ root });
   if (!set) {
     const names = domain ? [`${domain}.json`] : domainFiles(root);
     const n = Math.max(1, Math.min(workers ?? Math.max(1, availableParallelism() - 2), 8, Math.ceil(names.length / 200)));
@@ -323,7 +321,7 @@ export async function compile({ root = ROOT, inputs, domain, set, workers } = {}
     else {
       const chunks = Array.from({ length: n }, (_, i) => names.filter((_, j) => j % n === i));
       const results = await Promise.all(chunks.map((c) => new Promise((ok, fail) => {
-        const w = new Worker(new URL(import.meta.url), { workerData: { task: 'compile', root, inputs, names: c } });
+        const w = new Worker(new URL(import.meta.url), { workerData: { task: 'compile', root, names: c } });
         w.once('message', ok);
         w.once('error', fail);
       })));
@@ -377,14 +375,14 @@ export function validate({ root = ROOT, files } = {}) {
 }
 
 /** Play links without a browser. Returns [{ link, verdict, drawn, changed, warnings }]. */
-export async function draw(links, { root = ROOT, samples = 12, inputs } = {}) {
+export async function draw(links, { root = ROOT, samples = 12 } = {}) {
   const { playable } = await import('./lib/links.mjs');
   const url = (p) => pathToFileURL(join(root, p)).href;
   const { stage, sampleTimes, seek, digest } = await import(url('tools/lib/behave.mjs'));
   const { THEMES } = await import(url('themes/index.ts'));
   const { ELEMENTS } = await import(url('elements/index.ts'));
   const reg = readRegistry(root);
-  const tagOf = loadTags(root, reg, { inputs });
+  const tagOf = loadTags(root, reg);
   const defs = new Map();
   const def = async (id) => {
     if (!defs.has(id)) { const [c, n] = id.split('.'); defs.set(id, (await import(url(`effects/${c}/${n}.ts`))).default); }
@@ -440,9 +438,8 @@ function flags(argv) {
 if (isMainThread && import.meta.filename === process.argv[1]) {
   const a = flags(process.argv.slice(2));
   const cmd = a._[0];
-  const inputs = typeof a.inputs === 'string' ? a.inputs : undefined;
   if (cmd === 'compile') {
-    const r = await compile({ inputs, domain: a.domain, set: a.set, workers: a.workers ? Number(a.workers) : undefined });
+    const r = await compile({ domain: a.domain, set: a.set, workers: a.workers ? Number(a.workers) : undefined });
     console.log(`compiled ${r.files} domain(s), ${r.ideas} ideas, ${r.links} candidates; ${r.written} file(s) written; ${(r.ms / 1000).toFixed(1)} s`);
     console.log(`by rule: ${Object.entries(r.rules).sort().map(([k, v]) => `${k} ${v}`).join(', ')}`);
     if (r.sets) console.log(`sets: ${Object.entries(r.sets).map(([k, v]) => `${k} ${v}`).join(', ')}`);
@@ -457,7 +454,7 @@ if (isMainThread && import.meta.filename === process.argv[1]) {
     const seen = new Set();
     links = links.filter((l) => { const key = `${[l.e].flat().join('+')}|${canon(l.o)}`; if (seen.has(key)) return false; seen.add(key); return true; });
     if (a.limit) links = links.slice(0, Number(a.limit));
-    const res = await draw(links, { samples: a.samples ? Number(a.samples) : 12, inputs });
+    const res = await draw(links, { samples: a.samples ? Number(a.samples) : 12 });
     const bad = res.filter((r) => r.verdict !== 'OK');
     for (const r of bad.slice(0, 20)) console.log(`${r.verdict.padEnd(9)} ${r.link.k} ${[r.link.e].flat().join('+')}: ${r.notes.join('; ')}`);
     console.log(`${res.length} distinct settings played, ${res.length - bad.length} OK, ${bad.length} flagged`);

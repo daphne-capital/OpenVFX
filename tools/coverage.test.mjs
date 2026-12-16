@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { join } from 'node:path';
 import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs';
-import { measure, checkLines, gapsOf, numbersText } from './coverage.mjs';
+import { measure, checkLines, gapsOf, buildGapsOf, numbersText } from './coverage.mjs';
 import { compile } from './presets.mjs';
 import { makeRoot } from './fixtures/links/root.mjs';
 import { linkFileText, linkHash } from './lib/links.mjs';
@@ -22,6 +22,10 @@ test('check fails on a planted gap and passes when it is covered', async () => {
   assert.equal(lines.length, 1, lines.join('\n'));
   assert.match(lines[0], /uncovered cat: 1 of 8 .*cat:water/);
   assert.equal(gapsOf(m).gaps[0].k, 'cat:water', 'required gaps rank first');
+  assert.ok(gapsOf(m).gaps[0].unjudged > 0);
+  assert.deepEqual(buildGapsOf(gapsOf(m)).gaps, [], 'a gap with unjudged candidates goes to judging, not to building');
+  const judgedOut = { ...gapsOf(m), gaps: gapsOf(m).gaps.map((g) => ({ ...g, unjudged: 0 })) };
+  assert.equal(buildGapsOf(judgedOut).gaps[0].k, 'cat:water');
   assert.ok(numbersText(m).split('\n').length <= 25);
   // A text "y" alone is worth too little to cover it; an audit "y" covers it.
   const water = audited('water');
