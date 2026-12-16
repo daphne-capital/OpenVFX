@@ -29,6 +29,20 @@ const NEON = [
 ];
 const HARD_EDGED = ['shape:hull-line', 'shape:solid-ring'];
 
+/**
+ * Playing every effect in every theme, play and motion setting costs minutes per hundred effects and grows with the
+ * library, so by default the plays below cover the twelve effects above and a fixed spread of the rest (every effect
+ * at an even step through the sorted ids, the same every run); OPENVFX_ALL_EFFECTS=1 plays every effect.
+ */
+const SPREAD = 24;
+const ALL_EFFECTS = process.env.OPENVFX_ALL_EFFECTS === '1';
+const PLAYED: readonly EffectDef[] = (() => {
+  if (ALL_EFFECTS) return EFFECTS;
+  const sorted = [...EFFECTS].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const step = Math.max(1, Math.floor(sorted.length / SPREAD));
+  return sorted.filter((def, i) => i % step === 0 || TWELVE.includes(def.id));
+})();
+
 const twelve = EFFECTS.filter((e) => TWELVE.includes(e.id));
 const keys = (uses: Iterable<ProgramUse>): string[] => [...uses].map(programKey);
 const cyclic = (d: EffectDef): boolean => d.timing === 'loop' || d.timing === 'sustained' || d.timing === 'reactive';
@@ -103,11 +117,11 @@ describe('programsOf (core/describe.ts)', () => {
     }
   });
 
-  test('every program the core draws in a plain play is on the list, for every installed effect and theme', () => {
+  test(`every program the core draws in a plain play is on the list, for ${ALL_EFFECTS ? 'every installed effect' : `${PLAYED.length} installed effects (OPENVFX_ALL_EFFECTS=1: every one)`} and theme`, () => {
     for (const theme of THEMES) {
       for (const sceneImage of [false, true]) {
         const listed = new Set(keys(programsOf({ theme, effects: EFFECTS, events: BINDINGS, sceneImage })));
-        for (const def of EFFECTS) {
+        for (const def of PLAYED) {
           const plays: PlayOptions[] = [{}, { text: '+25' }, { text: '+25', target: [3, 1] }, { intensity: 0.25 }, { intensity: 3 }];
           for (const name of Object.keys(def.variants ?? {})) plays.push({ variant: name, text: '+25' });
           for (const reducedMotion of [false, true]) {
