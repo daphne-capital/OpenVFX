@@ -518,7 +518,7 @@ const findEntryOf = (row) => ({
   q: unit(row.quality, 1)
 });
 function buildIndex(rows, input = {}) {
-  const sorted = [...rows].sort(effectOrder);
+  const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
   const aliases = {};
   const alias = (from, to) => {

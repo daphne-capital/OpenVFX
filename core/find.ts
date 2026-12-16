@@ -286,8 +286,9 @@ const findEntryOf = (row: FindRow): EffectEntry => ({
   q: unit(row.quality, 1),
 });
 
+/** Effects with quality 0 (not passing the gate, or rejected) are never served: buildIndex leaves them out. */
 export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): FindIndex {
-  const sorted = [...rows].sort(effectOrder);
+  const sorted = rows.filter((r) => r.quality !== 0).sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
   const aliases: Record<string, string> = {};
   const alias = (from: string, to: string): void => { if (!number.has(from) && number.has(to)) aliases[from] = to; };

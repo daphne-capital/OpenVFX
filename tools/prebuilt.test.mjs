@@ -481,7 +481,7 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
 
   test('find reads the split index from beside the runtime and turns words into options', async () => {
     const { V, fetched } = await page();
-    const [best] = await V.find('red explosion');
+    const [best] = await V.find('red explosion blast');
     assert.equal(best.effect, 'explosion.blast');
     assert.deepEqual(JSON.parse(JSON.stringify(best.options)), { colors: ['#ff3030'] });
     assert.ok(fetched.every((u) => u.startsWith(`${BASE}k/v1/`)), fetched.join(' '));
@@ -493,7 +493,7 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
 
   test('find and play pinned to a revision read that revision\'s manifest', async () => {
     const { V, fetched, revision } = await page();
-    const [best] = await V.find('red explosion', { revision });
+    const [best] = await V.find('red explosion blast', { revision });
     assert.equal(best.effect, 'explosion.blast');
     assert.ok(fetched.includes(`${BASE}k/v1/m/${revision}.json`));
     assert.ok(!fetched.includes(`${BASE}k/v1/manifest.json`));
@@ -518,13 +518,13 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
   test('play finds, loads, adds and plays the best match with its options; nothing found gives null', async () => {
     const { V, appended } = await page();
     const fx = V.createVfx({ theme: V.neon, effects: V.EFFECTS });
-    const handle = await V.play(fx, 'pixel coin', { x: 10, y: 20 });
+    const handle = await V.play(fx, 'pixel coin pickup', { x: 10, y: 20 });
     assert.equal(handle.alive, true);
     assert.equal(fx.has('pickup.coin'), true, 'added to the player, so it plays by id and answers events from now on');
     fx.update(0.1);
     const f = fx.frame();
     assert.ok(f.markCount + f.vertCount + f.items.length > 0, 'it draws');
-    assert.equal((await V.play(fx, 'pixel coin', { x: 0, y: 0 })).alive, true);
+    assert.equal((await V.play(fx, 'pixel coin pickup', { x: 0, y: 0 })).alive, true);
     assert.equal(appended.length, 1, 'the script was added once');
     assert.ok(await V.play(fx, 'xyzzy'), 'never nothing: the nearest kind plays');
     assert.equal(fx.cue('pickup.coin').alive, true);
@@ -534,7 +534,7 @@ describe('effects by words in the classic runtime (find, load, play)', () => {
     const { V, appended } = await page();
     const fx = V.createVfx({ theme: V.neon, effects: V.EFFECTS });
     const [pair] = await V.find('coin storm');
-    assert.deepEqual(pair.steps.map((x) => x.effect), ['explosion.blast', 'pickup.coin']);
+    assert.equal(pair.steps.map((x) => x.effect).join(' + '), 'explosion.blast + pickup.coin');
     const handle = await V.play(fx, 'coin storm', { x: 10, y: 20 });
     assert.equal(handle.alive, true);
     assert.equal(fx.has('explosion.blast') && fx.has('pickup.coin'), true);

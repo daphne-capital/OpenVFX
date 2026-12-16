@@ -11,21 +11,22 @@
 //   x/<g>/<n>.<hash>.json the hashes of a large group's files, when the manifest does not list them
 //
 // Inputs, each read when it exists:
-//   registry/index.json                 the effects (and registry/effects/<id>.json for quality, aliases, objects)
+//   registry/index.json                 the effects with kind, objects, aliases, quality, and the alias table
+//   registry/effects/<id>.json          where each effect's objects come from (objectsFrom)
 //   catalog/presets/<domain>.json       judged links for catalogue ideas      { v, links: [{ k, e, o, g, j, h }] }
 //   keywords/links/<set>.json           judged links for the closed sets (head, cat, cell, kind, element, event, genre)
-//   registry/compiled/<domain>.json,    compiled candidates (generated)       { v, links: [{ k, e, o, rule, h }] }
-//   registry/compiled/sets/<set>.json
+//   registry/compiled/<domain>.json,    compiled candidates (generated; OPENVFX_COMPILED moves the folder)
+//   registry/compiled/sets/<set>.json                                         { v, links: [{ k, e, o, rule, h }] }
 //   registry/calibration.json           p per judge and grade, and per compile rule
 //   kinds/<kind>.json                   words and lead effect of each kind, the last resort
 //   keywords/head.json                  the most-asked terms with their other words
 //   keywords/block.json                 terms that are never indexed
-//   registry/aliases.json               { earlier id: live id }, besides each record's own aliases
 //   catalog/domains/<domain>.json       idea and family titles (else their ids' words)
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
+import { compiledDir, isCurrent } from './links.mjs';
 
 /** The folder of the index inside a registry, and its format's folder. */
 export const KEYWORD_DIR = 'k/v1';
@@ -46,7 +47,9 @@ export function keywordRow(record) {
     needs: record.needs ?? [], elemental: record.elemental === true, target: record.target === true,
     ...(typeof record.quality === 'number' ? { quality: record.quality } : {}),
     ...(Array.isArray(record.aliases) ? { aliases: record.aliases.map(String) } : {}),
-    ...(Array.isArray(record.objects) ? { objects: record.objects.map(String) } : {}),
+    // objects: false is a play option for an effect whose file declares its objects; for one whose objects come from
+    // its tags record the index turns it into those parts' off.
+    ...(Array.isArray(record.objects) && record.objectsFrom === 'tags' ? { objects: record.objects.map(String) } : {}),
   };
 }
 
@@ -65,13 +68,13 @@ function inputFiles(root) {
   one('registry/index.json');
   all('catalog/presets');
   all('keywords/links');
-  all('registry/compiled');
-  all('registry/compiled/sets');
+  const compiled = compiledDir(root);
+  for (const f of jsonFiles(compiled)) files.push(join(compiled, f));
+  for (const f of jsonFiles(join(compiled, 'sets'))) files.push(join(compiled, 'sets', f));
   one('registry/calibration.json');
   all('kinds');
   one('keywords/head.json');
   one('keywords/block.json');
-  one('registry/aliases.json');
   return files;
 }
 
@@ -111,8 +114,7 @@ export async function readInputs(root = ROOT) {
   const index = readJson(join(root, 'registry', 'index.json'));
   const rows = index.effects.map((entry) => {
     const path = join(root, 'registry', 'effects', `${entry.id}.json`);
-    const record = entry.quality === undefined && existsSync(path) ? { ...readJson(path), ...entry } : entry;
-    return keywordRow(record);
+    return keywordRow(existsSync(path) ? { ...readJson(path), ...entry } : entry);
   });
   const calibration = existsSync(join(root, 'registry', 'calibration.json')) ? readJson(join(root, 'registry', 'calibration.json')) : {};
   const pJudged = (j, g) => calibration?.judges?.[j]?.[g]?.p ?? DEFAULT_P[g] ?? 0;
@@ -154,10 +156,11 @@ export async function readInputs(root = ROOT) {
   const skipped = [];
   const read = (dir, level) => {
     const out = [];
-    for (const f of jsonFiles(join(root, dir))) {
+    const at = isAbsolute(dir) ? dir : join(root, dir);
+    for (const f of jsonFiles(at)) {
       let list;
       try {
-        list = linksIn(readJson(join(root, dir, f)));
+        list = linksIn(readJson(join(at, f)));
       } catch (error) {
         skipped.push(`${dir}/${f}: not JSON (${error.message})`);
         continue;
@@ -178,9 +181,10 @@ export async function readInputs(root = ROOT) {
     return out;
   };
   const judged = [...read('catalog/presets', 'judged'), ...read('keywords/links', 'judged')];
-  const compiled = [...read('registry/compiled', 'compiled'), ...read('registry/compiled/sets', 'compiled')];
+  const compiled = [...read(compiledDir(root), 'compiled'), ...read(join(compiledDir(root), 'sets'), 'compiled')];
   // A judged link replaces the compiled candidate with the same keyword, effect and hash. One whose hash no longer
-  // matches a candidate for the same keyword and effect is stale: the candidate stands until it is judged again.
+  // matches its effect files and options (tools/lib/links.mjs isCurrent) is stale: it is left out, and a candidate
+  // for the same keyword stands until it is judged again.
   const ke = (l) => `${l.k}\u0000${JSON.stringify(l.e)}`;
   const candidates = new Map();
   for (const c of compiled) {
@@ -193,12 +197,11 @@ export async function readInputs(root = ROOT) {
   let rejected = 0;
   const live = [];
   for (const j of judged) {
-    const same = candidates.get(ke(j));
-    const match = same?.find((c) => c.h === j.h);
-    if (same && !match) {
+    if (!isCurrent(root, j)) {
       stale += 1;
       continue;
     }
+    const match = candidates.get(ke(j))?.find((c) => c.h === j.h);
     if (match) replaced.add(match);
     if (j.g === 'n') {
       rejected += 1;
@@ -215,11 +218,7 @@ export async function readInputs(root = ROOT) {
     const list = Array.isArray(value) ? value : [value?.names, value?.terms, value?.block].find(Array.isArray) ?? [];
     block = list.map((t) => (typeof t === 'string' ? t : t?.k ?? t?.name ?? t?.term)).filter((t) => typeof t === 'string');
   }
-  let aliases = {};
-  if (existsSync(join(root, 'registry', 'aliases.json'))) {
-    const value = readJson(join(root, 'registry', 'aliases.json'));
-    aliases = isObject(value?.aliases) ? value.aliases : isObject(value) ? Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === 'string')) : {};
-  }
+  const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
     rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
@@ -232,7 +231,7 @@ export async function readInputs(root = ROOT) {
 /** A hash of every input file and of the resolver itself: unchanged, the index needs no rebuild. */
 export function inputsHash(root = ROOT, findSource = '') {
   const hash = createHash('sha256').update(findSource);
-  for (const rel of inputFiles(root)) hash.update(rel).update('\0').update(readFileSync(join(root, rel))).update('\0');
+  for (const rel of inputFiles(root)) hash.update(rel).update('\0').update(readFileSync(isAbsolute(rel) ? rel : join(root, rel))).update('\0');
   return hash.digest('hex').slice(0, 16);
 }
 
