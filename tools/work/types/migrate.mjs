@@ -36,6 +36,7 @@ export function defectsFor(defects, id) {
   for (const r of rows(defects.seamHiddenStrict)) out.push(`part ${r.part} vanishes at the loop seam: keep it visible across the period boundary`);
   if (has(defects.gate?.oldGateVersion)) out.push(`gate record is from an old gate version: the gate run in this job renews it`);
   if (has(defects.fewerThan3OfFourRoles)) out.push('uses fewer than 3 of the colour roles primary, secondary, accent, core');
+  for (const n of defects.notes ?? []) if (n?.id === id && n.text) out.push(String(n.text));
   return out;
 }
 
@@ -61,6 +62,18 @@ export function recordsProblems(root, rev, id) {
     if (!blob || sha256(blob) !== hash) { errs.push(`review request does not match ${path} as committed: request it again`); break; }
   }
   return errs;
+}
+
+/** core/describe.test.ts for one effect (its test is named '<id>: sounds, feel, ...'), in `dir`. */
+export function describeTest(dir, id) {
+  const pattern = `^${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: `;
+  try {
+    const text = execFileSync(process.execPath, ['--test', `--test-name-pattern=${pattern}`, 'core/describe.test.ts'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return /^# pass [1-9]/m.test(text) ? { ok: true } : { ok: false, why: 'no test ran for it' };
+  } catch (e) {
+    const line = String(e.stdout ?? '').split('\n').find((l) => /error:|AssertionError|expected/i.test(l)) ?? 'it failed';
+    return { ok: false, why: line.trim().slice(0, 200) };
+  }
 }
 
 export default {
@@ -172,6 +185,11 @@ export default {
         const r = await bareCheck(def, f.objects, { root, offStyle: { objects: false } });
         if (r.flags.includes('nothing-left')) errors.push(`with objects off nothing is left, but bare is ${bare}: fix the objects or the tags record's bare`);
       }
+    }
+    // The core's description test for this effect, run in the slot where the branch is checked out.
+    if (!errors.length && out.dir && existsSync(join(out.dir, 'core', 'describe.test.ts'))) {
+      const t = describeTest(out.dir, id);
+      if (!t.ok) errors.push(`node --test --test-name-pattern="^${id}: " core/describe.test.ts fails: ${t.why}`);
     }
     return { ok: errors.length === 0, errors, stats: { objects: f?.objects?.length ?? 0, moved: Boolean(j.category) } };
   },

@@ -38,3 +38,11 @@ test('plan, accept and verify one migration', async () => {
   assert.deepEqual(type.verify(job, r.ctx).errors, []);
   assert.equal((await type.plan(r.ctx)).length, 0, 'a migrated effect is not planned again');
 });
+
+test('defects for one effect, including later notes', async () => {
+  const { defectsFor } = await import('./migrate.mjs');
+  const d = defectsFor({ discHoleDefaultZero: [ID], notes: [{ id: ID, text: 'reduced draws fewer kinds' }, { id: 'other.one', text: 'x' }] }, ID);
+  assert.equal(d.length, 2);
+  assert.match(d[0], /disc hole 0/);
+  assert.equal(d[1], 'reduced draws fewer kinds');
+});
