@@ -27,5 +27,107 @@
   "flags": [
     "moving-matter:beeWings",
     "moving-matter:beeBody"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "looping bee flight path",
+        "buzzing bee motion trail",
+        "striped bee flying ribbon",
+        "cute bee pollen trail",
+        "figure eight bee flight",
+        "fluttering bee curve trail",
+        "cartoon bee flight loop"
+      ],
+      "c": [
+        "pollen shedding insect",
+        "meadow bee ambient",
+        "garden bug flying",
+        "bobbing bee sprite",
+        "comic insect flight line",
+        "flower pollinator loop",
+        "whimsical buzzing bug",
+        "springtime bee motion",
+        "curved dotted flight path",
+        "nectar trail bug",
+        "hovering bee swirl"
+      ],
+      "l": [
+        "sunny meadow ambience",
+        "farming sim wildlife",
+        "cozy garden background",
+        "forest clearing life",
+        "spring level critter",
+        "flower field scenery",
+        "nature idle animation",
+        "platformer backdrop bug"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蜜蜂飞行轨迹",
+        "蜜蜂盘旋虚线拖尾",
+        "飞舞蜜蜂花粉尾迹"
+      ],
+      "c": [
+        "卡通大黄蜂飞舞",
+        "昆虫曲线路径",
+        "花丛飞虫循环"
+      ],
+      "l": [
+        "春日草地氛围",
+        "农场花园背景",
+        "自然生态点缀"
+      ]
+    },
+    "variants": {
+      "honeybee": {
+        "e": [
+          "golden honeybee pollen trail",
+          "warm nectar ribbon bee"
+        ],
+        "c": [
+          "generous drifting pollen",
+          "amber buzzing bee",
+          "meadow honeybee loop"
+        ]
+      },
+      "bumble": {
+        "e": [
+          "plump comic bumblebee flight",
+          "oversized wing bumblebee"
+        ],
+        "c": [
+          "bold comic flight dashes",
+          "buoyant bobbing bee",
+          "chunky cartoon bee"
+        ]
+      },
+      "wasp": {
+        "e": [
+          "fast sleek hornet zip",
+          "narrow wasp flight streak"
+        ],
+        "c": [
+          "tight flat hornet path",
+          "sharp pollenless bug trail",
+          "aggressive wasp dash"
+        ]
+      },
+      "fairy": {
+        "e": [
+          "luminous cyan fairy bee",
+          "magical gossamer sprite bee"
+        ],
+        "c": [
+          "starry pollen silk ribbon",
+          "violet glowing fae insect",
+          "enchanted forest sprite"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T23:52:00.233Z",
+    "src": "44bc8c7df3e52e07f6bd0eebe54f72c05500d9c96ebae45e87741d74c5480b53"
+  }
 }

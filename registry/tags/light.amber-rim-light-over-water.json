@@ -22,5 +22,107 @@
   "at": "2026-12-16T23:38:47.417Z",
   "passes": 1,
   "note": "no objects; rim glow, water reflection, glints and mist",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sunlit water horizon glow",
+        "rippling sunset reflection",
+        "backlit sea horizon rim",
+        "shimmering water light path",
+        "grazing rays over ripples",
+        "waterline rim highlight",
+        "horizon sun glint on water"
+      ],
+      "c": [
+        "lake sunset sheen",
+        "ocean surface sparkle",
+        "water ripple light",
+        "glowing sea horizon",
+        "sunbeam water glare",
+        "evening tide shimmer",
+        "coastal sunset reflection",
+        "misty waterline glow",
+        "reflective waves light",
+        "dusk ocean gleam",
+        "radiant water crest"
+      ],
+      "l": [
+        "serene lake scene",
+        "seaside cutscene lighting",
+        "romantic dusk backdrop",
+        "coastal level horizon",
+        "calm sea ambience",
+        "sunrise bay atmosphere",
+        "cinematic water backdrop",
+        "harbor evening mood"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水面琥珀轮廓光",
+        "海平线逆光倒影",
+        "日落水面波光"
+      ],
+      "c": [
+        "黄昏湖面反光",
+        "水面粼粼光斑",
+        "海岸霞光倒影"
+      ],
+      "l": [
+        "落日海景氛围",
+        "水岸场景光照",
+        "宁静海面背景"
+      ]
+    },
+    "variants": {
+      "goldenHour": {
+        "e": [
+          "molten amber sunset water",
+          "blazing gold dusk reflection"
+        ],
+        "c": [
+          "lively golden sea glints",
+          "warm evening water blaze",
+          "rich amber tide glow"
+        ]
+      },
+      "moonlitTide": {
+        "e": [
+          "silver moonlit water rim",
+          "lunar midnight sea reflection"
+        ],
+        "c": [
+          "cool azure tide shimmer",
+          "fine moonbeam ripples",
+          "night ocean mist glow"
+        ]
+      },
+      "crimsonDusk": {
+        "e": [
+          "crimson twilight water rim",
+          "red ember sunset reflection"
+        ],
+        "c": [
+          "glassy violet sea glow",
+          "blood dusk horizon light",
+          "dramatic red water sheen"
+        ]
+      },
+      "dawnMist": {
+        "e": [
+          "peach sunrise water rim",
+          "misty dawn shallows glow"
+        ],
+        "c": [
+          "compact morning reflection",
+          "brisk sunrise ripples",
+          "soft early light water"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T23:52:00.233Z",
+    "src": "79651bce93eb8481c29c4d72a6434954f5a711896bbcb1976b7dc8c388d0de77"
+  }
 }
