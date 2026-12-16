@@ -536,6 +536,34 @@ Share one builder between `build` and `reduced` so the two cannot drift apart.
 - **Safety.** A whole-screen flash is brief and marked `flash: true`. Never alternate light and dark more than
   three times a second. No saturated red full-screen flashes.
 
+## Kind, objects and aliases
+
+Three optional fields say what an effect is, so a search for a look finds it and a game can use it for more than the
+idea it was built for. `tools/new.mjs` writes `kind` and `objects` into every new file.
+
+- **`kind`**: the visual kind it draws, one of the files in [`kinds/`](../kinds/README.md): `glow`, `rings`,
+  `spray`, `vapour`, `sweep` and the rest. A kind is a kind of look, not a subject: a lantern that breathes, a
+  reactor core that pulses and a will-o'-wisp are all `glow`. Each kind file says what the kind draws, the words
+  that find it, the parameter names its members share (`count`, `speed`, `radius`...), its modes, its lead effect
+  and the neighbouring kinds it is not. Pick the kind of the effect's main moving matter; when two fit, pick the
+  one a player would name first. The gate fails a kind that is not in `kinds/`.
+- **`objects`**: the named parts that draw the thing the effect happens to, never the effect's own moving matter.
+  In "a lantern that glows" the lantern is an object and the glow is the effect; in "a crack that runs across a
+  table" the table is the object and the crack the effect; in "sparks from a grinder" the grinder is the object
+  and the sparks the effect. Smoke, sparks, glow, rings, motes, trails and flashes are never objects. A game that
+  has its own lantern plays the effect with `objects: false` and gets the glow alone, over its own art. Give `[]`
+  when the effect draws no object. Each name must be a part of a drawn layer, and the effect must still draw
+  something with its objects off; the gate checks both. An object part is a part like any other: name it, give it
+  colour roles, and make it switch off cleanly (nothing else may hang on it being drawn).
+- **`aliases`**: former ids of the effect, for when it is renamed or moved to the right category. A play, a binding,
+  a combo step or a game's style that names a former id plays the effect, so games and links made before the move
+  keep working. A former id must never be an id an effect has now; the gate checks that. Leave it out for a new
+  effect.
+
+An effect that declares no `kind` passes the gate with the warning `no-kind`. Until it declares them, the registry
+takes its kind and objects from its tags record, `registry/tags/<id>.json`, written by the tagging jobs; the
+effect file wins for each field it declares.
+
 ## The header
 
 - `title`: the plain name a player would use ("Explosion", not "Rising Fireball Dome").
@@ -547,6 +575,7 @@ Share one builder between `build` and `reduced` so the two cannot drift apart.
   most 24. Every parameter must visibly change the effect.
 - `extentMax`: the half-size with the parameters at their largest, when that is more than `extent`.
 - `variants`: at least three named restyles, each with an `about` sentence.
+- `kind`, `objects`, `aliases`: see [Kind, objects and aliases](#kind-objects-and-aliases).
 - `needs`: `'text'` when it draws text, `'scene-image'` when it warps the scene (and then it must give a
   `fallback`).
 - `source`: the catalogue idea it was built from, as `<domain>/<idea id>`, when there is one. `<domain>` is the
@@ -572,6 +601,7 @@ fails when the record is missing or out of date: reviewers and CI use that.
 | Picture | `draws-in-browser`, `visible-everywhere` (dark, mid and light backgrounds), `reads-small` (96 pixels), `not-blown-out`, `not-a-copy`, `distinct`, `recolour-seen` (a recolour and colour stops change its colour on screen), `transition-clean` (a transition draws next to nothing at its exact first and last moments, in every way a game can play it, in every theme), `flat-fades` (in the flat themes, little half-transparent ghost or checker dither), `mix-holds` (it stays visible under mixed and generated styles and elements), `variants-visible` (each named variant is visible in every theme on dark and light) |
 | Safety | `flash-rate`, `flash-safe`, `reduced-motion`, `reduced-no-flash`, `reduced-visible`, `reduced-keeps-sound` |
 | Cost | `within-budget` (particles, ribbon vertices, draw items, time to build a frame), `render-time` |
+| Keywords | `kind-known`, `objects-real`, `objects-off-draws` (with `objects: false` it still draws, unless its tags record says `bare: n`), `alias-free`, each only when the field is declared; the warnings `no-kind` (no kind declared) and `disc-hole-zero` (a `disc` shape with `hole` at 0 or left at its default 0 draws an edge at its centre: give it a small negative `hole`, such as `-0.1`) |
 
 Do not tune an effect to the numbers. If a check fails on an effect that looks right, report it: the check may be
 wrong, and fixing the check helps every later effect.
