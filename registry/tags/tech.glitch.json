@@ -131,5 +131,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:33.244Z",
     "src": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798"
-  }
+  },
+  "learned": [
+    "color fringe"
+  ]
 }

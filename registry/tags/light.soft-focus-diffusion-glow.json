@@ -20,7 +20,8 @@
   "note": "halo, diffraction rays and bleed ring remain; no object parts",
   "flags": [],
   "learned": [
-    "glow"
+    "glow",
+    "glowing"
   ],
   "search": {
     "en": {

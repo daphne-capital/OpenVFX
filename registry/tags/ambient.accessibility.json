@@ -135,5 +135,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.604Z",
     "src": "a0a66795c9c7b941aeaab84e37ffb66354d40d9fec460b86597437fab9129ec1"
-  }
+  },
+  "learned": [
+    "selected outline"
+  ]
 }

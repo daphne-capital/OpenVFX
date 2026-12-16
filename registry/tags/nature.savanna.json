@@ -136,5 +136,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:32.640Z",
     "src": "a70010b95bf4d0360e34d0b357fd618a4e076ddea6bb873aa3ea68e5bcee248f"
-  }
+  },
+  "learned": [
+    "day night"
+  ]
 }

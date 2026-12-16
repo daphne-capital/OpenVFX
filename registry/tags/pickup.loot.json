@@ -136,5 +136,8 @@
     "by": "look:gemini-3.1-pro",
     "at": "2026-12-16T21:38:29.923Z",
     "src": "632863df3ee71ddef9be2f9ffd3b18e0acf69d4e41cf67c7569f09ec81d64fce"
-  }
+  },
+  "learned": [
+    "loot"
+  ]
 }

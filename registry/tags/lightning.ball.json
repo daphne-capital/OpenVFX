@@ -132,5 +132,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:29.717Z",
     "src": "c57ff4b0f104e23d95c921e5aa956a523d1738c5dfd63a6d879c023f4e8440be"
-  }
+  },
+  "learned": [
+    "plasma"
+  ]
 }

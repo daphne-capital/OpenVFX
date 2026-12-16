@@ -134,5 +134,9 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:39.945Z",
     "src": "4c84b9142dc6e33980ff6be7e85808d947474c8f52b7cf3e1280632355c5f1b6"
-  }
+  },
+  "learned": [
+    "color splash",
+    "blood splash"
+  ]
 }

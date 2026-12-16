@@ -130,5 +130,10 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T22:23:47.720Z",
     "src": "6daf8afb2ba17b57a888123c484ef321dbc3b74668942a8f17906145980bcd89"
-  }
+  },
+  "learned": [
+    "water current",
+    "stream",
+    "flowing water"
+  ]
 }

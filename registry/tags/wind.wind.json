@@ -143,5 +143,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.321Z",
     "src": "71ebb01b6cdb07b8e0c009e9cb526e28cbfd8346aad314aec52762ab36ef9655"
-  }
+  },
+  "learned": [
+    "gust"
+  ]
 }
