@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "shield.shield-bar-break-shatter",
+  "src": {
+    "effects/shield/shield-bar-break-shatter.ts": "bb7070deaa39a00dbf770658549575e7bdeafc982463a54a4189c2f5a31dc120"
+  },
+  "kind": "hud",
+  "kind2": "spray",
+  "objects": [
+    "barFrame",
+    "barPips"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "shield"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shatter sparks and shock ring remain; no segmented bar",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.elevators",
+  "src": {
+    "effects/ambient/elevators.ts": "a7e51d5b5ebb1067b33e2f37658ea886eeb63e898530487127d54f972b302696"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "counting digits, chevrons and sparks remain without the bezel",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.frost",
+  "src": {
+    "effects/ice/frost.ts": "a9ec4bfe52376a4f9bcc98dea9d439c324af4d680ca9c95fa7a9f93f2d9fb489"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "needle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost star, spreading front and shards remain",
+  "flags": []
+}

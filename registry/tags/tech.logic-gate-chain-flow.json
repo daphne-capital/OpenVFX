@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.logic-gate-chain-flow",
+  "src": {
+    "effects/tech/logic-gate-chain-flow.ts": "9fe0aa5e3214d5b1052e812fd9ba3eda18780f1718dd1687fe77f2ed109bdd89"
+  },
+  "kind": "pathpulse",
+  "kind2": "glow",
+  "objects": [
+    "gatePlate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pulses running along the wires remain without the plate",
+  "flags": []
+}

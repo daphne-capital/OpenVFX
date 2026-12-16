@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.hong-kong-action",
+  "src": {
+    "effects/ambient/hong-kong-action.ts": "a612926b4c2e058a11b9206495ca91612bb681ac42a626b90f2561df035d6fe6"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "doves"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the doves are the effect; only shot flash and feathers remain",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

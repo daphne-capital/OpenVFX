@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.reaction-emoji-burst",
+  "src": {
+    "effects/ui/reaction-emoji-burst.ts": "7a1098aa57d5264341f1fe3aaffb548b48320be3d9069f9dce308b0786ae255d"
+  },
+  "kind": "spray",
+  "kind2": "glow",
+  "objects": [
+    "lozengeFace"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pop burst, halo and confetti remain without the lozenge face",
+  "flags": [
+    "moving-matter:lozengeFace"
+  ]
+}

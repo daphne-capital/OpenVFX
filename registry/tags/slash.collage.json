@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "slash.collage",
+  "src": {
+    "effects/slash/collage.ts": "42689354266a287cdd6b1adad90aa215a21f9a1bafe7196f6b20b789e3aed930"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "paper"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without the picture only a cut line and chips remain",
+  "kindWords": "picture seam swap",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

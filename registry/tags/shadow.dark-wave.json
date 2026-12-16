@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.dark-wave",
+  "src": {
+    "effects/shadow/dark-wave.ts": "756cacc89abf8a3cf7f9fdf0760a1b66c2a838b8b7284c4dd5937e71ab53cd51"
+  },
+  "kind": "shadow",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rolling dark band and smoke wisps need no object",
+  "flags": []
+}

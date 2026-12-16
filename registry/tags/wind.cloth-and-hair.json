@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "wind.cloth-and-hair",
+  "src": {
+    "effects/wind/cloth-and-hair.ts": "4fd847217f7ac9cfee97b6e60770fa1c969b44ec6d9bae82e2283053126fb909"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "line",
+    "sheet",
+    "pegs"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gust and fluff remain; the sheet is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:pegs"
+  ]
+}

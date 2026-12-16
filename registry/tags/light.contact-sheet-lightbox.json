@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.contact-sheet-lightbox",
+  "src": {
+    "effects/light/contact-sheet-lightbox.ts": "120a62ced99bde92df8891ca112b017d0f33e7f2b97744c6416c7222e198958d"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "frames"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm backlit glow and flickers remain; glass is the table",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "death.boss-explosion",
+  "src": {
+    "effects/death/boss-explosion.ts": "6516f3ed059a2e0a75280fdf64a2446c93d9dbdba8d26f32e62dca4bc28fd476"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "radial blast, rings and embers remain with no object",
+  "kindWords": "radial blast",
+  "flags": []
+}

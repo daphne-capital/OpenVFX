@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.heart-monitor-trace-line",
+  "src": {
+    "effects/ui/heart-monitor-trace-line.ts": "cc709478e6fd81c1f031b6bc9ad153e7161bc9fcb924e6e5e384c9f9558e03fd"
+  },
+  "kind": "hud",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the grid and trace line are the effect",
+  "flags": []
+}

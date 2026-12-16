@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.air-race-pylon-turns",
+  "src": {
+    "effects/light/air-race-pylon-turns.ts": "bf73372b9b362e0b51564bb45882be5f16ef08e1cac08b8449c5e4943316c422"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "basePad",
+    "pylon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo rings, turn arc and beacon remain without the pylon",
+  "flags": []
+}

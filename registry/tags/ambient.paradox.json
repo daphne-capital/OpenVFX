@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.paradox",
+  "src": {
+    "effects/ambient/paradox.ts": "33aa2f522925b1c132862bb8a22add582951954f4e04082cd39cad1716e79256"
+  },
+  "kind": "pathpulse",
+  "kind2": "branch",
+  "objects": [
+    "lens",
+    "needle",
+    "knot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "thread with pulse and three lit tips remains",
+  "flags": [
+    "basic-shape:lens"
+  ]
+}

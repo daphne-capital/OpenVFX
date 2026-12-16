@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.lamp-wick-trim-flicker",
+  "src": {
+    "effects/light/lamp-wick-trim-flicker.ts": "e92a280a4058b5527c6e518a78d2540faa600b4fe0be9914e0eca21f549dc418"
+  },
+  "kind": "flame",
+  "kind2": null,
+  "objects": [
+    "lampBurner",
+    "tinShears"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame flare, sparks and smoke remain",
+  "flags": []
+}

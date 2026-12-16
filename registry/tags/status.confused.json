@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.confused",
+  "src": {
+    "effects/status/confused.ts": "e311bc6086442cabbeacceb69c44242a997b14d34151af9d31fc5d1c6e94116a"
+  },
+  "kind": "orbit",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "marks and spiral swirls remain with no object",
+  "flags": []
+}

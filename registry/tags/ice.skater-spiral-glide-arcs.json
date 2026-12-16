@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.skater-spiral-glide-arcs",
+  "src": {
+    "effects/ice/skater-spiral-glide-arcs.ts": "fcdb73c6cd67f78729b7a634cba289919df7832b77fab9a817ce648396834cbf"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "skater"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blade arc, ice spray and frost wake remain",
+  "flags": [
+    "moving-matter:skater"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "arcane.snake-coil-unspool",
+  "src": {
+    "effects/arcane/snake-coil-unspool.ts": "642fe0bdb66036140f3834182aa2d9f6a89216c59558cec20b812a11e225cb01"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "coilCore"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light rope and scale glints remain without the coil",
+  "flags": []
+}

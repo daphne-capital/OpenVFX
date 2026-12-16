@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.steampunk",
+  "src": {
+    "effects/tech/steampunk.ts": "ea7790295929295eb51e5f675e03c86d0c8b5d16add40da82614e43a8d843e8b"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam column, jet and droplets remain, all effect",
+  "flags": []
+}

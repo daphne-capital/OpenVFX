@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.magic-hit",
+  "src": {
+    "effects/arcane/magic-hit.ts": "6688f5bd1be8c8678c08abdeba62748c34e0f6c22538e9bb7bfd95cf0b1cb5d5"
+  },
+  "kind": "rings",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rune rings, glyphs and motes; no object",
+  "flags": []
+}

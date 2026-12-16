@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "weather.skyscrapers",
+  "src": {
+    "effects/weather/skyscrapers.ts": "f5dbab540c2ee2cd6b49466c1f416642e799735c9eafd72bc65ec328272210e0"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "facade",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun band sweep remains over any surface",
+  "flags": []
+}

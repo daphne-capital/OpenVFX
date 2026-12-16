@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.onboarding",
+  "src": {
+    "effects/ambient/onboarding.ts": "6a55ac8022087bb72fe9776776b30d461532be33a6a6dcdc4df3fb707d2605cd"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "pointer"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "veil, spotlight ring and ripples remain without the pointer",
+  "kindWords": "spotlight iris veil",
+  "flags": []
+}

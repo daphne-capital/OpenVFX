@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "lightning.thunderclap",
+  "src": {
+    "effects/lightning/thunderclap.ts": "eaa014b807a54c4ff7fbb18db63d94b716158cec741be580d832bae8cfdc4325"
+  },
+  "kind": "rings",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "thunder rings and bolts remain",
+  "flags": []
+}

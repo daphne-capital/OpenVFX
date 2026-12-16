@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "impact.arrow-hit",
+  "src": {
+    "effects/impact/arrow-hit.ts": "f82e5694c919db5de410a34b965eb78375f9c99688c5fbba6fa2184ee347954c"
+  },
+  "kind": "spray",
+  "kind2": "jolt",
+  "objects": [
+    "shaft",
+    "notch"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splinter spray, impact streak and dust remain",
+  "flags": []
+}

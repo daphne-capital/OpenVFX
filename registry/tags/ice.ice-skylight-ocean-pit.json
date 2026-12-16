@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.ice-skylight-ocean-pit",
+  "src": {
+    "effects/ice/ice-skylight-ocean-pit.ts": "4c5507e810bf8cc2d71f5bba218dfc40e3dcafff1bcfc452b46f946967605c20"
+  },
+  "kind": "creep",
+  "kind2": "bubbles",
+  "objects": [
+    "well"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost creep and rising bubbles remain without the well",
+  "flags": []
+}

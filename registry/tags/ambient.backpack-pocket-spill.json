@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.backpack-pocket-spill",
+  "src": {
+    "effects/ambient/backpack-pocket-spill.ts": "9fbcf95b48a869184f56db96bdf287746ea5ae6c55e5c91290bfcadac83e9a64"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "zipper",
+    "pullTab"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "click sparks and spilling trinkets remain",
+  "flags": [
+    "moving-matter:pullTab"
+  ]
+}

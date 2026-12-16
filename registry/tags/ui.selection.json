@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.selection",
+  "src": {
+    "effects/ui/selection.ts": "b47e63addc0f6f6a1cd3d7b41ca2884804252b4cb5a1763dd3a3b5a43cf35cd0"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "brackets, ticks and floor ring are all effect matter",
+  "flags": []
+}

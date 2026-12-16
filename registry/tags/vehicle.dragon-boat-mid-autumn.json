@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.dragon-boat-mid-autumn",
+  "src": {
+    "effects/vehicle/dragon-boat-mid-autumn.ts": "17b755245c365a8736e05132f383c3a4bdd8849f90a20c46df9429b7ac4f3aa0"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "boats",
+    "drum"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beat rings, wake, spray and glitter remain",
+  "flags": [
+    "basic-shape:boats",
+    "basic-shape:drum"
+  ]
+}

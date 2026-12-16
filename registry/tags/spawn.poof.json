@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "spawn.poof",
+  "src": {
+    "effects/spawn/poof.ts": "c5bd9fc2c7c74446428bcd1e716217e8d72c987b56021827d79da99ed219df5c"
+  },
+  "kind": "vapour",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke puffs and popping stars are the whole effect",
+  "flags": []
+}

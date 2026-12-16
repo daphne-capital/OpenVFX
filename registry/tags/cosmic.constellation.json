@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.constellation",
+  "src": {
+    "effects/cosmic/constellation.ts": "bc9546bc58dd3b3c62d8415733fa734c670dfc302052d5adc11019cb9fc7aef9"
+  },
+  "kind": "glints",
+  "kind2": "trace",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "star glints and linking lines remain; nothing object-like",
+  "flags": []
+}

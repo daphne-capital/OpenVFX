@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "spawn.digital-assemble",
+  "src": {
+    "effects/spawn/digital-assemble.ts": "df10d7abc4a3cc5ebce44132abbf5f94d4de6f5da9a2cadf44d532163253c22e"
+  },
+  "kind": "debris",
+  "kind2": "sweep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snapping blocks and scan band remain; no subject drawn",
+  "flags": []
+}

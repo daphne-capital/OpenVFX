@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.bar-games",
+  "src": {
+    "effects/ambient/bar-games.ts": "655e1f5fa5c983ed9c3094fb3c3d86d4b87ac525317900c90a6fd120932a09fb"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [
+    "cueBall"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without rack and cue ball only a shockwave flash remains",
+  "fixes": [
+    "dropped rack: drawn by sim, effect matter",
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:cueBall"
+  ]
+}

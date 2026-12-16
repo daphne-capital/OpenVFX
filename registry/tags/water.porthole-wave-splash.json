@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.porthole-wave-splash",
+  "src": {
+    "effects/water/porthole-wave-splash.ts": "ea72960e5810b1908ac763b7812fc0038c32adb7dd85d126559ecd81f0645d49"
+  },
+  "kind": "drops",
+  "kind2": "shimmer",
+  "objects": [
+    "porthole"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splash sheet, droplets and streaks remain without porthole frame",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.hearing-test-tone-rings",
+  "src": {
+    "effects/light/hearing-test-tone-rings.ts": "fe42cd93cfa9d922e35f7b474d4075b1675165bd5c296e020faa704e3a03a7b8"
+  },
+  "kind": "rings",
+  "kind2": "lamprow",
+  "objects": [
+    "hallFloor",
+    "glassStairs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tone rings and chime motes remain",
+  "flags": []
+}

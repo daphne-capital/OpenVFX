@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.spring-hopper-stick-bounce",
+  "src": {
+    "effects/impact/spring-hopper-stick-bounce.ts": "1c8d38cd3f3752050a97f8538fa3199e314818fca9baca583e37e55d1311aa6b"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "pad",
+    "stick",
+    "coil"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and dust remain, but the coil is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

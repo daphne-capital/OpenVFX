@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "impact.anvil-drop-comic-thud",
+  "src": {
+    "effects/impact/anvil-drop-comic-thud.ts": "b2beefe4c44af7bae5fd6aa88e6bd6eea9a64c6daa4d6cee2e5290f32a9de428"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "rope",
+    "anvil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shockwave rings and stars remain without the anvil",
+  "flags": []
+}

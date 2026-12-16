@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.life-sims",
+  "src": {
+    "effects/tech/life-sims.ts": "f657fa369e5cf6c70f25bc070446cfc9f49d3cc91772542c06de19f02d0ba1fb"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "lot",
+    "wall"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only shadow and dust remain",
+  "kindWords": "wall rise build",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

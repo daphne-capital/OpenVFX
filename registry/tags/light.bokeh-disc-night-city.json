@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.bokeh-disc-night-city",
+  "src": {
+    "effects/light/bokeh-disc-night-city.ts": "91616a763d13f2cef506808a55ccdb8a7a7d1e64fba2907a5b7a6f177097e529"
+  },
+  "kind": "glints",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all parts are light; no buildings or cars drawn",
+  "flags": []
+}

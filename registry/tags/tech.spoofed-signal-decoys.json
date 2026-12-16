@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "tech.spoofed-signal-decoys",
+  "src": {
+    "effects/tech/spoofed-signal-decoys.ts": "8629cbfbde40f51561928491c8a29d8c79f89164ab350c766b02cf7e854fdb66"
+  },
+  "kind": "debris",
+  "kind2": "rings",
+  "objects": [
+    "carrierHatch",
+    "lureDrones"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lure drones are the effect; rings and streaks alone mean little",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:lureDrones"
+  ]
+}

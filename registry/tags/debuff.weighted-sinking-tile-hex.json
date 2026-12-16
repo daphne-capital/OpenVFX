@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.weighted-sinking-tile-hex",
+  "src": {
+    "effects/debuff/weighted-sinking-tile-hex.ts": "78122287c6a665377cce87458be28c1cd57ca6c6da9a75da976640fa2b56446f"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [
+    "hexRim",
+    "hexTile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fracture forks and dust remain without the tile",
+  "flags": []
+}

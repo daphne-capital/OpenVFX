@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.delayed-voice-doubles",
+  "src": {
+    "effects/ambient/delayed-voice-doubles.ts": "96bcdded4962ae7a6b43393287e737a4a37b5c9b4c93168326e69065023854c4"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "leadChanter",
+    "voiceDoubles"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the echo doubles are the chanter; mist and rings alone are not",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.decals",
+  "src": {
+    "effects/ambient/decals.ts": "fc45df285ddc6aa5be5a96fb644229d47d9c3ef6090c74f0e9b2c1950b88c7c9"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "coin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scorch ring and char remain; the coin is the stamp",
+  "kindWords": "scorch brand mark",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "trail.glove-cutting-table",
+  "src": {
+    "effects/trail/glove-cutting-table.ts": "a17549f50f041c2c18cc11f906597a57f9afdba9fa12f01869d432c1085268d6"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "pattern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chalk line, tip and dust remain without the pattern",
+  "flags": []
+}

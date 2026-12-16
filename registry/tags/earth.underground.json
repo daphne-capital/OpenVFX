@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "earth.underground",
+  "src": {
+    "effects/earth/underground.ts": "148c2f061e1bc49ff4939fd5ac7d701464845e0bbbba67176a22b73138e373cc"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "strata",
+    "spoil",
+    "core",
+    "bit"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only dust and chips remain; the core is the effect",
+  "kindWords": "drill core reveal",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

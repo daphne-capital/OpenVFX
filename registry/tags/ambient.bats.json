@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.bats",
+  "src": {
+    "effects/ambient/bats.ts": "84c50b2ffcb62b06421116e9d0af4eeaea9eeca1318b84735ddb17d39aed094a"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "fig",
+    "bat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "juice spray and seeds remain without fig and bat",
+  "flags": [
+    "moving-matter:fig",
+    "moving-matter:bat"
+  ]
+}

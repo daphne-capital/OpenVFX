@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.weak-point",
+  "src": {
+    "effects/impact/weak-point.ts": "9621c3d93bec9f05e23941828a479ecac083202124215689a43ede9009634043"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, rings and sparkles; no objects drawn",
+  "flags": []
+}

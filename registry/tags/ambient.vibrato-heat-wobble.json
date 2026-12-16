@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.vibrato-heat-wobble",
+  "src": {
+    "effects/ambient/vibrato-heat-wobble.ts": "136daea7f8ee3b9001c6a27728797aef6a0f60349be11a4109eb6b9e6ad3ea00"
+  },
+  "kind": "shimmer",
+  "kind2": "rings",
+  "objects": [
+    "drumskin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat rings and mirage bands remain without the drum",
+  "flags": []
+}

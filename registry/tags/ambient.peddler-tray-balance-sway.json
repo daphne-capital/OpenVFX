@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.peddler-tray-balance-sway",
+  "src": {
+    "effects/ambient/peddler-tray-balance-sway.ts": "694c35876de05af31519cd03640530f7cdb16e15f0b4b5315707ec53d8ac4bab"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "kerchiefRing",
+    "trayPlatter",
+    "clayCups"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tray and cups are the sway; only dust remains",
+  "flags": []
+}

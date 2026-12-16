@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.korean",
+  "src": {
+    "effects/ambient/korean.ts": "39df19362a2cd4ad2e24d8b9eb3ecb0af0c20ff052e5ef45ee3d2095a90df2b7"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "sleeve",
+    "lining"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swinging silk sleeve is the whole effect",
+  "flags": [
+    "moving-matter:sleeve",
+    "moving-matter:lining"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.laboratory",
+  "src": {
+    "effects/ambient/laboratory.ts": "175be72639d5aa68813fb34d7d4a1201cac2bde11bed51b4aadbee8afda15123"
+  },
+  "kind": "other",
+  "kind2": "fog",
+  "objects": [
+    "knob"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cell sharpening and haze lift remain without the knob",
+  "kindWords": "blur to sharp focus",
+  "flags": []
+}

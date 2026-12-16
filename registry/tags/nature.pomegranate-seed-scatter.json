@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.pomegranate-seed-scatter",
+  "src": {
+    "effects/nature/pomegranate-seed-scatter.ts": "a2232cedb7532bb3ea60b206a21d8cdd93f3f54a956d8201c286494e7923999f"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "counter",
+    "fruit"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seeds and rind chips remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:fruit"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "tech.generation-ships",
+  "src": {
+    "effects/tech/generation-ships.ts": "b7b9fc159aa18cc97fa7995265183c7585e65f5239ba860a2b0839d547ec52b7"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "sleeper",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost fans spreading remain without the pod glass",
+  "flags": [
+    "basic-shape:glass"
+  ]
+}

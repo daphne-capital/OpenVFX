@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "death.soul-rise",
+  "src": {
+    "effects/death/soul-rise.ts": "9bcddc3159b77088a547a12ee123755e58ff8ca7c97ce84caac7674d2c36b472"
+  },
+  "kind": "vapour",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising wisp and tail remain; nothing to remove",
+  "flags": []
+}

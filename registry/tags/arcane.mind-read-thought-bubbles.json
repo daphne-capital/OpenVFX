@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.mind-read-thought-bubbles",
+  "src": {
+    "effects/arcane/mind-read-thought-bubbles.ts": "a906759bffe69751344c27996cd93fe49cf1e2b99c20685bae7231f42fa36284"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising soap bubbles and pop shimmers need no figures",
+  "flags": []
+}

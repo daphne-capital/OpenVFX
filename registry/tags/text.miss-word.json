@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.miss-word",
+  "src": {
+    "effects/text/miss-word.ts": "0d4fc26096f69874ce076778aa5a193614f82bb84cea63ae8022302829a62d8b"
+  },
+  "kind": "glyph",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "word and whoosh trail remain with no object",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "death.dissolve",
+  "src": {
+    "effects/death/dissolve.ts": "207ca632dd9cef2ab6bd7ea3e6d097a6103729662f697b66a972f2c8747ba6be"
+  },
+  "kind": "creep",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dissolve front and drifting flakes remain without a body",
+  "flags": []
+}

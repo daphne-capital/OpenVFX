@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "impact.yoke-water-buckets-sway",
+  "src": {
+    "effects/impact/yoke-water-buckets-sway.ts": "629e5edf3f71f123448b35c46d19df889a2b93eb2cba85fa0fe6f790f680fc29"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "ashLogHalves",
+    "ironWedge"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splinters and cracks need the split log",
+  "kindWords": "wood log cleave",
+  "flags": []
+}

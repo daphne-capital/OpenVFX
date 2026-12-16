@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "reward.trophy-polishing-bench",
+  "src": {
+    "effects/reward/trophy-polishing-bench.ts": "4ceee26db3f6f11e007f8d9212aa07acadd3f75bcff185a9189d539c131cc0bc"
+  },
+  "kind": "trace",
+  "kind2": "glints",
+  "objects": [
+    "cup",
+    "pad"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "polish swirls, sheen and sparkles remain without the cup",
+  "flags": []
+}

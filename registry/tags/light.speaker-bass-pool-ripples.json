@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.speaker-bass-pool-ripples",
+  "src": {
+    "effects/light/speaker-bass-pool-ripples.ts": "590c8c7ab20aec0128576c674139a49bbfa474192b59dfff47ed59d2cac29c15"
+  },
+  "kind": "lamprow",
+  "kind2": "rings",
+  "objects": [
+    "poolWater",
+    "copingLedge",
+    "subCabinets"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light chase and bass rings remain without the cabinets",
+  "flags": []
+}

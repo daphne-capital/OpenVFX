@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.lantern-hall-night-practice",
+  "src": {
+    "effects/fire/lantern-hall-night-practice.ts": "33bfcda8ff8bcd6d2fff065062b4ee952ed6a5bc398f0cc41a5e6f68c7d1a0a8"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "rafters",
+    "lanterns"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ignition arc, embers and floor pools remain",
+  "flags": []
+}

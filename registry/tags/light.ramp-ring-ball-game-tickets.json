@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.ramp-ring-ball-game-tickets",
+  "src": {
+    "effects/light/ramp-ring-ball-game-tickets.ts": "03b9cb16e7ef61b9df2781d874cf4cf5f0d91c857f1721270c4ce8affa67291d"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "ramp",
+    "ball",
+    "rings"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lacquer sheen needs the ramp",
+  "flags": []
+}

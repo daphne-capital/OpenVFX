@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.carbon-scrubber-cones-desert",
+  "src": {
+    "effects/earth/carbon-scrubber-cones-desert.ts": "397e858512e6156634a47bcc811ae09db8d8ed1ffc3f16d3db673a0adc4855af"
+  },
+  "kind": "creep",
+  "kind2": "vapour",
+  "objects": [
+    "duneApron",
+    "coneShell"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blown sand and dust remain; no tower surface to weather",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

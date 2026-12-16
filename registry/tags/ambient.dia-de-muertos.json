@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.dia-de-muertos",
+  "src": {
+    "effects/ambient/dia-de-muertos.ts": "6af6affbb0fcea11e0999fba3deb4f8f499c20880c51c79e9b6a1adec118a0ae"
+  },
+  "kind": "flame",
+  "kind2": "glow",
+  "objects": [
+    "portrait",
+    "shelf",
+    "candles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "floating candle flames, halo and embers remain without shelf or candles",
+  "flags": []
+}

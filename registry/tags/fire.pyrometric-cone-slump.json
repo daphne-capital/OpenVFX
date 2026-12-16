@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.pyrometric-cone-slump",
+  "src": {
+    "effects/fire/pyrometric-cone-slump.ts": "f58572f55e8750abc9f39bd6084e51cad5504b91ba2b1612a8198a941b4745cf"
+  },
+  "kind": "glow",
+  "kind2": "shimmer",
+  "objects": [
+    "cones",
+    "rim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing chamber and heat haze remain",
+  "flags": []
+}

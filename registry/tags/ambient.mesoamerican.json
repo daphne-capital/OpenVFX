@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.mesoamerican",
+  "src": {
+    "effects/ambient/mesoamerican.ts": "7b1330bc29075b9bbb97f064a67e48cbbc27a2d78f948baa298adc03b94ca280"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "temple",
+    "crest"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the climbing shadow needs the temple; only haze remains",
+  "flags": []
+}

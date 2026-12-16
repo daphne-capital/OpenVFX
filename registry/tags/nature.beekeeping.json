@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "nature.beekeeping",
+  "src": {
+    "effects/nature/beekeeping.ts": "25bf292247ddcf88cf06a8e4842c55eb47e4fe9382041255b0db8d86761ae69d"
+  },
+  "kind": "flock",
+  "kind2": "drops",
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bees and honey drips remain without the frame",
+  "flags": [
+    "split-shape:frame:nature-frame#natureFrame",
+    "moving-matter:frame"
+  ]
+}

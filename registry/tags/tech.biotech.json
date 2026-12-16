@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.biotech",
+  "src": {
+    "effects/tech/biotech.ts": "afdcddbd901d485bd3e1b4ed5dbac265c166bad123efb8a5e4c529d38fd59337"
+  },
+  "kind": "other",
+  "kind2": "glow",
+  "objects": [
+    "rungs",
+    "strands"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the unzipping helix is the effect; only glow and sparks remain",
+  "kindWords": "helix unzip",
+  "flags": []
+}

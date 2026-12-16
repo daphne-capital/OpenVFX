@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.latency-ping-rings",
+  "src": {
+    "effects/tech/latency-ping-rings.ts": "819e9a423d2a4acb2a72e7df5f45e20cae6ce5101705aace806744729588f507"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "glassBeacons"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "outbound and return rings remain without the beacons",
+  "flags": []
+}

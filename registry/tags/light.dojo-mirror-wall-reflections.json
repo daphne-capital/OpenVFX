@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.dojo-mirror-wall-reflections",
+  "src": {
+    "effects/light/dojo-mirror-wall-reflections.ts": "695aefc37831976dec1b855964adfc727b56f447e5c719e7010cd6acb2707bc7"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "mirrorPanels",
+    "paperLamps"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "mirror and lamps are the effect; haze and dust alone remain",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

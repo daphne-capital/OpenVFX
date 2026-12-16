@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "light.european-carnivals",
+  "src": {
+    "effects/light/european-carnivals.ts": "f657ae56ac028acf5fd8820638fc3966e34c8cf10739ba336983e272f6c49cf9"
+  },
+  "kind": "strips",
+  "kind2": "sweep",
+  "objects": [
+    "band",
+    "feathers",
+    "quills"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shimmer and glitter alone are not a plume",
+  "flags": [
+    "basic-shape:band"
+  ]
+}

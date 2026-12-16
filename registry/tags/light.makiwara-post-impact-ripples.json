@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.makiwara-post-impact-ripples",
+  "src": {
+    "effects/light/makiwara-post-impact-ripples.ts": "d85200984734a6f60d874f17a66ea1f8ca9295cd95d55df946834584cb47033a"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "footing",
+    "lowLamp",
+    "post",
+    "ropeWrap"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sheen travels only along the post; nothing remains",
+  "flags": []
+}

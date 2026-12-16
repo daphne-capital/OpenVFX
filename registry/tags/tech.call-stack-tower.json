@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.call-stack-tower",
+  "src": {
+    "effects/tech/call-stack-tower.ts": "39685df3e4ee005fe4f5cd33e6b12023293376d4d5f587e532708931d94d1c83"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "basePedestal",
+    "glassPanes"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the panes are the stack; rim and beams alone are not it",
+  "kindWords": "stacked glass panes",
+  "flags": []
+}

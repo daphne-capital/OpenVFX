@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.bubble-gum-balloon-burst",
+  "src": {
+    "effects/ambient/bubble-gum-balloon-burst.ts": "ede0bb3c53eb9752addbc9575496e37bc657d8b3c0f265a08b9166d21b3979c9"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "gumWad"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the gum wad is the whole effect",
+  "kindWords": "chewing gum swell",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "poison.toxic-burst",
+  "src": {
+    "effects/poison/toxic-burst.ts": "637d9e2eae67d50acf9cb06e13188bc653b7554d94652ae73555956b29cec88f"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "poison"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gas ring, droplets and haze remain",
+  "flags": []
+}

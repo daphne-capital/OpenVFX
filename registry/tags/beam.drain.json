@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "beam.drain",
+  "src": {
+    "effects/beam/drain.ts": "559b5774d9e8e2f7859c4f8601e986198f6b737a857c1c73e524e0ee0603d029"
+  },
+  "kind": "other",
+  "kind2": "pathpulse",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ribbon, wisps and pulse remain; nothing to remove",
+  "kindWords": "siphon tether beam",
+  "flags": []
+}

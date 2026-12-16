@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.royalty",
+  "src": {
+    "effects/ambient/royalty.ts": "342f253472e53ab1ea0132784a51bb76e3e6c10223045cc1cca28449c10bb667"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "cushion",
+    "circlet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glints and puffs remain without the circlet",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "dash.burst",
+  "src": {
+    "effects/dash/burst.ts": "99b4ff3ff79f60c63dd2884fb8b7f7f6fc9817a4d3a1ecdf849e0dc783c330aa"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; dust, pebbles and streaks remain",
+  "flags": []
+}

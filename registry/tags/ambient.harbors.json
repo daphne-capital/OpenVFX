@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.harbors",
+  "src": {
+    "effects/ambient/harbors.ts": "9595e0a9a3b1435ff5e9a783582f0921c143b02903f48fcad1febc2219a71fe3"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "boxes",
+    "boom",
+    "mast",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lattice shadow sweep remains without the crane",
+  "flags": [
+    "split-shape:boom:ambient-harbor#gantryBoom",
+    "basic-shape:mast",
+    "basic-shape:lamp"
+  ]
+}

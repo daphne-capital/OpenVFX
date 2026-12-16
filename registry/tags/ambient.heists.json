@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.heists",
+  "src": {
+    "effects/ambient/heists.ts": "af6b158df3cf875931c083b8c9814d2f1524c05b90b5cb1dbbebda5eeadbb00a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "housing"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swinging beams and floor spots remain without the housing",
+  "kindWords": "swinging laser fan",
+  "flags": []
+}

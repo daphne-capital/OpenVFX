@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.emp",
+  "src": {
+    "effects/energy/emp.ts": "c930fbd412d031ef51d206e566b792f505c9cc24b082979c7248bfe271f44cf1"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings, arcs and sparks are the whole effect",
+  "flags": []
+}

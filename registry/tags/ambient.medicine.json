@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ambient.medicine",
+  "src": {
+    "effects/ambient/medicine.ts": "ebc17f52abe56d9d9e5530a15cfda6218f74c7fce4f26af6f2c75f1478003215"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "lightbox",
+    "film",
+    "ribs"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam and grain remain; no film to darken",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:lightbox"
+  ]
+}

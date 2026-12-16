@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "shield.quarantine-bubble-containment",
+  "src": {
+    "effects/shield/quarantine-bubble-containment.ts": "8bbcb185f7dda00529d3b34ae454a47515756a3535a3db01bac5123bd9729e28"
+  },
+  "kind": "other",
+  "kind2": "rim",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dome, seam and grid remain with no target object",
+  "kindWords": "containment dome",
+  "flags": []
+}

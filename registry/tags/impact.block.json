@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.block",
+  "src": {
+    "effects/impact/block.ts": "a770b4ac61406e416209d246104cd5fb6a73763b8f55b48dd396bda442533866"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "impact wave, contact flash and sparks remain without the guard",
+  "flags": []
+}

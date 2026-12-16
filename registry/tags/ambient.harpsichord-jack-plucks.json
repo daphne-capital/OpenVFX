@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.harpsichord-jack-plucks",
+  "src": {
+    "effects/ambient/harpsichord-jack-plucks.ts": "638d838239575618d6778718862ba6377511e615266de238b5c05f9080c7dd53"
+  },
+  "kind": "other",
+  "kind2": "rim",
+  "objects": [
+    "woodenJack",
+    "hopperRail"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "outline and glints remain, but the jack is the effect",
+  "kindWords": "jack rise and drop",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

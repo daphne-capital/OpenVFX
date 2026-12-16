@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.skijoring-rope-run",
+  "src": {
+    "effects/ice/skijoring-rope-run.ts": "4e55787f6c59d9f144e3b8752172f43be18d59640f22a49d392de6281fcac76e"
+  },
+  "kind": "vapour",
+  "kind2": "cord",
+  "objects": [
+    "startGate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breath clouds and frost scatter remain",
+  "flags": []
+}

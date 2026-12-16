@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.boarding-pass-stub-tear",
+  "src": {
+    "effects/ui/boarding-pass-stub-tear.ts": "964a5314926258d210a7e7af9bd8c6a5b7eaac4e11f0281e236fb09a0595a47a"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "stub"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only the seam glow remains; the stub is the effect",
+  "flags": []
+}

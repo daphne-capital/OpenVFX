@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ice.ice-comet-ocean-splash",
+  "src": {
+    "effects/ice/ice-comet-ocean-splash.ts": "79015271d2bdd89af51c1690029b9b8eed2b1bb9f0855599e555f02a23f4f791"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [
+    "cometCore"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ice"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vapour tail, splash crown and rings remain without the comet",
+  "fixes": [
+    "dropped iceChunks: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "moving-matter:cometCore"
+  ]
+}

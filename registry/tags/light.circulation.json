@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.circulation",
+  "src": {
+    "effects/light/circulation.ts": "0a32538b2b26bfbccae8697a3c8d1abaa8b27e521826cff2497378531d343182"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "valve"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pulsing glow and rings remain without the valve",
+  "kindWords": "valve flap swing",
+  "flags": []
+}

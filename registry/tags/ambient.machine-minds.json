@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.machine-minds",
+  "src": {
+    "effects/ambient/machine-minds.ts": "6ca0b460b37e6ff48980809bc8ca3140ed223011ef8b48c1f074e25a85c2e339"
+  },
+  "kind": "branch",
+  "kind2": "lamprow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wire network and node flashes remain; no object parts",
+  "flags": []
+}

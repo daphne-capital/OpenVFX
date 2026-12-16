@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.stone-age-life",
+  "src": {
+    "effects/earth/stone-age-life.ts": "f6b63e8902625fb4b3cc673a2212743b08ad664cde9aff320d33d3d4205db910"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chips, fracture ripples and dust remain",
+  "fixes": [
+    "dropped flake: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

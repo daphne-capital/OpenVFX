@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.volcanoes",
+  "src": {
+    "effects/ambient/volcanoes.ts": "2f0c9b12ebca17e21e68db010832e220e12089b7d5b8cd28354415c5b69de224"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; lava fountain, ash and embers are the effect",
+  "flags": []
+}

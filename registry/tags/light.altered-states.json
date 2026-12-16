@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "light.altered-states",
+  "src": {
+    "effects/light/altered-states.ts": "e5cef30bec7df816646841180e6ee55e52d7213f382e58d766ddcc95af14759b"
+  },
+  "kind": "orbit",
+  "kind2": "jolt",
+  "objects": [
+    "blades",
+    "walls",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "motes, pulse and glints remain; the dizzy room is gone",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

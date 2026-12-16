@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.heron-leg-stilting",
+  "src": {
+    "effects/ambient/heron-leg-stilting.ts": "e4d5fecd265f03c5bac3f4e73d2877d0e3a995168d1ee1f98dd919edb9a31d00"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "stilts",
+    "sheath"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripples and mist remain; the unfolding legs are the effect",
+  "kindWords": "unfolding marsh stilts",
+  "flags": []
+}

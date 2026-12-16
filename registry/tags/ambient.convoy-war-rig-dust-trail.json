@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.convoy-war-rig-dust-trail",
+  "src": {
+    "effects/ambient/convoy-war-rig-dust-trail.ts": "f9464a5d985ee24c09919bee8899942dea7cf05a1b56b83f31d5a5a80f305246"
+  },
+  "kind": "vapour",
+  "kind2": "jolt",
+  "objects": [
+    "plates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust trail and rust flakes remain without the plates",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.spice-pan-scale-sparkle",
+  "src": {
+    "effects/water/spice-pan-scale-sparkle.ts": "be88c8f082b8f4d69eafbd815243da7909e72e21b622337eccfc506a44af0867"
+  },
+  "kind": "liquid",
+  "kind2": "rings",
+  "objects": [
+    "basin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water arcs and ripples remain without the basin",
+  "flags": []
+}

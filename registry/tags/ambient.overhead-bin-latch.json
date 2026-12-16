@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.overhead-bin-latch",
+  "src": {
+    "effects/ambient/overhead-bin-latch.ts": "cdcee04ee73285941a261b02a51b2d6aa4738903fd6642127d66d5326ae16b28"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "housing",
+    "strut",
+    "lid"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only sigh, glints and light remain without the bin",
+  "kindWords": "hinged lid lift",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.duet-light-braid",
+  "src": {
+    "effects/light/duet-light-braid.ts": "2369f0a6b9c7d9a2313596b08533313941f5b1927d1bb3c4d24efb5fe0a92b35"
+  },
+  "kind": "cord",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "braided light threads and beads; no objects drawn",
+  "flags": []
+}

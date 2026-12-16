@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.utopias",
+  "src": {
+    "effects/ambient/utopias.ts": "fde9b5c09a4460f6dba3863e473822ad6b26f978839f58ca84b8dee5d07a1626"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "skyline"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sunbeam glare and tower glow remain without the skyline",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.answering-machine-red-blink",
+  "src": {
+    "effects/ui/answering-machine-red-blink.ts": "d9e362a7ac67628599d07ddf10df0495422ecfa226f6797e2582cd268ebefbfb"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "machinePanel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blinking LED digits and pulse ring remain without the panel",
+  "flags": []
+}

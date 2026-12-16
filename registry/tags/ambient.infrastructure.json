@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.infrastructure",
+  "src": {
+    "effects/ambient/infrastructure.ts": "9e77474dd4dd8d674f1255cc05d693ab6b27e8da7846a52d600c238a374f4e25"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "piers",
+    "gates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pouring water sheet and spray remain without the gates",
+  "flags": []
+}

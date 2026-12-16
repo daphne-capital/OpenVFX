@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.welcome-ice-bucket",
+  "src": {
+    "effects/ice/welcome-ice-bucket.ts": "9f61e5bf6737f9c0d813f48d0123b013b616aace664925b197fe84c7caff9b52"
+  },
+  "kind": "grains",
+  "kind2": "glints",
+  "objects": [
+    "bucket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ice pile, glints and frost mist remain",
+  "flags": []
+}

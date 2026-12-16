@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.alien-worlds",
+  "src": {
+    "effects/ambient/alien-worlds.ts": "ee6e840960a8cac3667a417039fb2cada4da000a07fef53d104b367deba6b649"
+  },
+  "kind": "drops",
+  "kind2": "fog",
+  "objects": [
+    "dunes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling drizzle and orange haze remain without the dunes",
+  "flags": []
+}

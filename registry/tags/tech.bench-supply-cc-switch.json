@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "tech.bench-supply-cc-switch",
+  "src": {
+    "effects/tech/bench-supply-cc-switch.ts": "f6de84f5b81e8de2848f97608e4434faccfa2ea691f9f0491c8641aa0182639b"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "LED bars and trip ring remain; no device drawn",
+  "flags": []
+}

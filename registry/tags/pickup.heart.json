@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "pickup.heart",
+  "src": {
+    "effects/pickup/heart.ts": "ba6ca3d20284fecea50c2a7998be12eab88acbd8ea36eb2579e1f7e5cfcb79e6"
+  },
+  "kind": "motes",
+  "kind2": "rings",
+  "objects": [
+    "heart"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "plus signs converging and the ring remain without the heart",
+  "flags": [
+    "moving-matter:heart"
+  ]
+}

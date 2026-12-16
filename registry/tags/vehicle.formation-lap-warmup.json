@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "vehicle.formation-lap-warmup",
+  "src": {
+    "effects/vehicle/formation-lap-warmup.ts": "00c50ffa6f97486f79d81a0038f508bf996c8512fbd18754fcd83828fa05e6c0"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [
+    "tarmacPatch",
+    "tyreWheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tyre smoke, haze and flecks remain without the wheel",
+  "flags": [
+    "moving-matter:tyreWheel"
+  ]
+}

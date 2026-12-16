@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.spice-trade",
+  "src": {
+    "effects/ambient/spice-trade.ts": "ae52aa4cf8c8bbf01e2e45bc852b20f49d492dd95a79e3e0c97b5733f486b724"
+  },
+  "kind": "jolt",
+  "kind2": "reflect",
+  "objects": [
+    "ship"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the turning ship is the effect; wake alone is not",
+  "flags": [
+    "split-shape:ship:ambient-spice-trade#dhow"
+  ]
+}

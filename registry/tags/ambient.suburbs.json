@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.suburbs",
+  "src": {
+    "effects/ambient/suburbs.ts": "a9f2586047fc4df27f959ae90f6c9e8187f58ca0086330a37735e4852c370001"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [
+    "head"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcing spray, mist and rainbow remain without the head",
+  "flags": [
+    "moving-matter:head"
+  ]
+}

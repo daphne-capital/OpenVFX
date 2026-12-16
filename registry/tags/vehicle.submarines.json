@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.submarines",
+  "src": {
+    "effects/vehicle/submarines.ts": "f843e5489d1f82611b472b46f7cc999843d7cc645f9e8d6ea98c7e5cc6667173"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "hull",
+    "valves",
+    "lamps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flood sheets and spray remain without the hull",
+  "flags": [
+    "basic-shape:lamps"
+  ]
+}

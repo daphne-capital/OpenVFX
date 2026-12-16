@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.brake-disc-cherry-glow",
+  "src": {
+    "effects/light/brake-disc-cherry-glow.ts": "8e99a32b94c4148e8f30b06ab1fa2628e2e7153d09a9150d2ce30ea7fff90d36"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "rotorDisc",
+    "brakeCaliper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cherry bloom and heat motes remain without the rotor",
+  "flags": []
+}

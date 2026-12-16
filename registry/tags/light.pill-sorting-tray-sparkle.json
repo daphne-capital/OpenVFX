@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.pill-sorting-tray-sparkle",
+  "src": {
+    "effects/light/pill-sorting-tray-sparkle.ts": "bac32d05fe583a2b330b3e2a7764a90431d555e1345dc325d894903358d6e60c"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [
+    "tray",
+    "compartment"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lit rim needs the tray to trace",
+  "flags": []
+}

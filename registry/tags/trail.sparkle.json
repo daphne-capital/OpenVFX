@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "trail.sparkle",
+  "src": {
+    "effects/trail/sparkle.ts": "82eb53190081ff03c3ae786c0e9504bcdf7cd2785c70482a45714689796c76d8"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "twinkling stars and stardust wake remain; no fairy drawn",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.focus",
+  "src": {
+    "effects/buff/focus.ts": "e8834a42d4dcdeed96e1c80d806d0013e5e41313bf513b7aec4747b2e527ce56"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "brackets, pulse and glints remain as the whole effect",
+  "flags": []
+}

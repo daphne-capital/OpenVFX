@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "wind.open-window-fresh-breeze",
+  "src": {
+    "effects/wind/open-window-fresh-breeze.ts": "e8e47b9d1fd3b952d43793c3f4410bf19d841bf7b0f1954146dbfc16085f9470"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "windowFrame",
+    "curtainCloth"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breeze ribbons and petals remain; no curtain to billow",
+  "flags": []
+}

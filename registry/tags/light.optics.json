@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.optics",
+  "src": {
+    "effects/light/optics.ts": "68652641859103850cdd6903e381df7e03cc89d4ae8cf1c319f6d3db2e162c5e"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "card",
+    "desk"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "moving contact shadow remains without the card and desk",
+  "flags": [
+    "basic-shape:desk"
+  ]
+}

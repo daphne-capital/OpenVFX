@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.cuckoo-clock-hour-figures",
+  "src": {
+    "effects/ambient/cuckoo-clock-hour-figures.ts": "86ec5eaf77e35f06dc58cedf78addb040073afdb578a6d217747e48950e84105"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "clockPendulum",
+    "clockStage",
+    "marchFigures"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the marching villagers are the whole effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

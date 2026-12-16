@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.plumb-bob-alignment",
+  "src": {
+    "effects/ambient/plumb-bob-alignment.ts": "0ea21902c32ff5ae752e621b22f56df57360ed36720d21ace83bfb77e2583a18"
+  },
+  "kind": "jolt",
+  "kind2": "sweep",
+  "objects": [
+    "plumbMark",
+    "bob",
+    "cord"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glint sweep has no swinging bob behind it",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

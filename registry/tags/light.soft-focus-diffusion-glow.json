@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.soft-focus-diffusion-glow",
+  "src": {
+    "effects/light/soft-focus-diffusion-glow.ts": "805d37155f4cdb7c4fe1fc8ffc2e653e1092067a827b174fb5376048c62b4e7e"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo, diffraction rays and bleed ring remain; no object parts",
+  "flags": []
+}

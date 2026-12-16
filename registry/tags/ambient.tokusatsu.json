@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.tokusatsu",
+  "src": {
+    "effects/ambient/tokusatsu.ts": "a7245f4a565bb127367cfc728579439d114751ae08277763cba890e23f3e43df"
+  },
+  "kind": "sweep",
+  "kind2": "glow",
+  "objects": [
+    "coin",
+    "buckle",
+    "belt",
+    "plates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light surge, flash and sparks remain without the armour",
+  "flags": []
+}

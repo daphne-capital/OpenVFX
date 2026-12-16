@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "vehicle.rotor-downwash",
+  "src": {
+    "effects/vehicle/rotor-downwash.ts": "cc5aa96800c661b2ab2cc64d371ac321ce50c4bfdf31df410ad4149c8adb13d1"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "radial dust waves and streaks; no objects drawn",
+  "kindWords": "radial downwash blast",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.low-countries",
+  "src": {
+    "effects/ambient/low-countries.ts": "952bf4a9a0922c553acca8b51bf8c91be45f1c78ced17c7b81b2ef11e5f0c9da"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "beds"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the striped beds are the effect itself",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "split-shape:beds:ambient-stripes#stripes"
+  ]
+}

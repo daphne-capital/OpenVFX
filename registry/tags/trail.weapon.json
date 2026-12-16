@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "trail.weapon",
+  "src": {
+    "effects/trail/weapon.ts": "8aa03246f4bc397c98e028ebcf651f24f6e47349da5f2177f958e03dcc6e60dd"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swoosh wake and tip sparks remain without the blade",
+  "fixes": [
+    "dropped blade: drawn by trail, effect matter"
+  ],
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "holy.light-spears",
+  "src": {
+    "effects/holy/light-spears.ts": "efce3c67c0e7398d2e17df6b5ee6660ad372a3441cc627053f60b1ad01cb1afd"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spear volley, flashes and rings; no objects drawn",
+  "kindWords": "falling light lances",
+  "flags": []
+}

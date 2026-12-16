@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.jump-pad",
+  "src": {
+    "effects/tech/jump-pad.ts": "c0568fe2096520033a651907a4e6bcc41988427560a5e58d3437dba602674a39"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "pad"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "column beam and rings remain",
+  "kindWords": "launch column beam",
+  "flags": []
+}

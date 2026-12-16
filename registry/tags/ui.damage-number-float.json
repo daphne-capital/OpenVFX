@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.damage-number-float",
+  "src": {
+    "effects/ui/damage-number-float.ts": "ed05e4014dbc7ad1f5c36f234afc9e8bedb351f5f6c88f5a7fe103b652d62f09"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tally figures, clicks and motes; no objects drawn",
+  "flags": []
+}

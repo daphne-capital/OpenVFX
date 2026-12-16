@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.kerala",
+  "src": {
+    "effects/ambient/kerala.ts": "11f69c80a999844e8636b7372b3e16a0bb91c8ab2d4c797633074b8e1f6e83f5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "hull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wake and splash spread remain without the boat",
+  "kindWords": "synchronised oar strokes",
+  "fixes": [
+    "dropped oars: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

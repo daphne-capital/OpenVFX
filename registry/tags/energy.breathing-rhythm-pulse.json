@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "energy.breathing-rhythm-pulse",
+  "src": {
+    "effects/energy/breathing-rhythm-pulse.ts": "0bafa543e43c2050c7e8f3bab1050c910497159a58ee11ddef477dc443f799ce"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "hempMat",
+    "matBorder"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breath rings and motes remain; mat is the surface",
+  "flags": []
+}

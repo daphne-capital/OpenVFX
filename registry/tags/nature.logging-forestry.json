@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "nature.logging-forestry",
+  "src": {
+    "effects/nature/logging-forestry.ts": "bff75acf32974bed4fde3e065b177fe10fb1252c3d1268dd219be5283db53852"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "trunk",
+    "wedge",
+    "saw"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sawdust and splinters remain with no notch",
+  "kindWords": "saw notch cut",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.colombian",
+  "src": {
+    "effects/ambient/colombian.ts": "61e36ae965454f10bafea985bd23693d1be11990bda108e0c686392925bf9820"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "terraces",
+    "sun"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripening cherry wave and cloud remain without terraces and sun",
+  "flags": []
+}

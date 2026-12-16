@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "trail.scene-painter-flats",
+  "src": {
+    "effects/trail/scene-painter-flats.ts": "cbbbf3d0591fc361b502c37c149cc3c71a6a67668c7255bbea562ab852245ebf"
+  },
+  "kind": "creep",
+  "kind2": "trace",
+  "objects": [
+    "linenFlat",
+    "sizingBrush"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wet trail and chalk mist need the linen panel",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

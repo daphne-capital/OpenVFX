@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "fire.smoulder",
+  "src": {
+    "effects/fire/smoulder.ts": "c07a2b3fa8620b91ea6e961c78ac0c42790bf1993e0781fbff0d53928573bcc7"
+  },
+  "kind": "glow",
+  "kind2": "vapour",
+  "objects": [
+    "char"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breathing coals, smoke and sparks remain without the char",
+  "flags": []
+}

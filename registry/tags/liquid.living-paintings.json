@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.living-paintings",
+  "src": {
+    "effects/liquid/living-paintings.ts": "cf4544dda51109e17c23619bee37251f52cac1784872fa4994b9b699c78f6f5f"
+  },
+  "kind": "trace",
+  "kind2": "liquid",
+  "objects": [
+    "brush"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pigment track fill remains without the brush",
+  "flags": []
+}

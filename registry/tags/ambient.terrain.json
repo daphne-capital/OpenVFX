@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.terrain",
+  "src": {
+    "effects/ambient/terrain.ts": "1c018f231dd51ab2cef0c758a07c62338b6fedff8530c4b82a037f22ecc9546b"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dent, rim, ridges and dust remain; no object",
+  "flags": []
+}

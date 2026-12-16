@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.fuse",
+  "src": {
+    "effects/fire/fuse.ts": "dc087e31def3b3580452b88be5f3dae3c84ad815f357afaa80774bd91822a4bf"
+  },
+  "kind": "pathpulse",
+  "kind2": "vapour",
+  "objects": [
+    "cord"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spark needs the fuse line to travel along",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

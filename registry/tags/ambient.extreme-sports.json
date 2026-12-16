@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.extreme-sports",
+  "src": {
+    "effects/ambient/extreme-sports.ts": "e71cb0cc963523ff7501661ca530911e84480d66e48e70a491190e8c53209f54"
+  },
+  "kind": "orbit",
+  "kind2": "vapour",
+  "objects": [
+    "star"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "coloured smoke and glow remain without the skydivers",
+  "flags": []
+}

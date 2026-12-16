@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.stethoscope-sound-ripples",
+  "src": {
+    "effects/energy/stethoscope-sound-ripples.ts": "8f37dfcc871008761aa39a14720779af2ac22af5abb0792a92c1a7e0eb7ce727"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "mat",
+    "tubing",
+    "bell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "acoustic rings remain without stethoscope",
+  "flags": []
+}

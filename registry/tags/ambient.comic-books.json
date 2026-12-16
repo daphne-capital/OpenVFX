@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.comic-books",
+  "src": {
+    "effects/ambient/comic-books.ts": "9293b12e5f8a20aec136c95880e737b54221f935ea5d84bae818a5c5d33d7d56"
+  },
+  "kind": "glow",
+  "kind2": "wash",
+  "objects": [
+    "hills",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halftone sun glow and sky remain",
+  "flags": []
+}

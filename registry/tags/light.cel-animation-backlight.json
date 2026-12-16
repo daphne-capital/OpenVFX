@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.cel-animation-backlight",
+  "src": {
+    "effects/light/cel-animation-backlight.ts": "5376153769278c1773e6af7cec1f8ae1f68639f7c6de1d57c2cfede51948db6e"
+  },
+  "kind": "lightcast",
+  "kind2": "sweep",
+  "objects": [
+    "frostedGlass",
+    "acetateStack"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "backlight through the sheets needs the glass and cels",
+  "flags": []
+}

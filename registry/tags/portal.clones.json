@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "portal.clones",
+  "src": {
+    "effects/portal/clones.ts": "09de16696bde3b8822608c93579d92d687ec064a7c26cd7d2e5e2a24ee1ea3e3"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "dancer",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "portal"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ghosts need the dancer to copy; little remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "split-shape:dancer:portal-figure#figure"
+  ]
+}

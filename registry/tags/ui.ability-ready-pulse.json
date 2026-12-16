@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.ability-ready-pulse",
+  "src": {
+    "effects/ui/ability-ready-pulse.ts": "610feaacadd7deb94f437e419461e05ac46f49f48ccb486bdd54170bd8e4bf64"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the rim traces the frame and needs it",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

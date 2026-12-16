@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.nova",
+  "src": {
+    "effects/explosion/nova.ts": "c9437a6a6c67fd83a1c992dd1c6fe6cf777e1e1b9b133007522a1f69e26a30ab"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the whole ring burst remains",
+  "flags": []
+}

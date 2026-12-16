@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "teleport.blink",
+  "src": {
+    "effects/teleport/blink.ts": "e02b84870564bbb9ee7b0feff97b8bf096ffe9322248b08c8d2c0e0877a7b7e8"
+  },
+  "kind": "rings",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings, streaks and motes need no object; all effect",
+  "flags": []
+}

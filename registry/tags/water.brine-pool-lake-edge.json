@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.brine-pool-lake-edge",
+  "src": {
+    "effects/water/brine-pool-lake-edge.ts": "9f8dab62e867387d342812a29b55399614216f4828fc6a55b625965f8e57bfa6"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripples, halocline and shimmer remain; no object",
+  "flags": []
+}

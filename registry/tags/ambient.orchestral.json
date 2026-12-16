@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.orchestral",
+  "src": {
+    "effects/ambient/orchestral.ts": "716b05e30fa29b0f7e92ad2070ea33cc9141d3b6c932f00119db531b182c12b8"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "baton"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "expanding flash ring and halo remain without the baton",
+  "flags": []
+}

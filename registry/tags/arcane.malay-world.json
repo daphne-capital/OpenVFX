@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "id": "arcane.malay-world",
+  "src": {
+    "effects/arcane/malay-world.ts": "f790ad9c05f64e84d378ce98036c9c7bf13529a433ef4b402a1d03c5abab0338"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "kite",
+    "bow",
+    "line",
+    "tail"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only motes and glints remain without the kite",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:kite",
+    "moving-matter:bow",
+    "moving-matter:line",
+    "moving-matter:tail"
+  ]
+}

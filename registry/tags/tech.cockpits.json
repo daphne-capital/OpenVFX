@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.cockpits",
+  "src": {
+    "effects/tech/cockpits.ts": "e00334565a3295aeb06e45c47df9f29a859c707b4add5709187aff9301786b2c"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "panel",
+    "glass"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the reflected double image needs the panel and glass",
+  "flags": []
+}

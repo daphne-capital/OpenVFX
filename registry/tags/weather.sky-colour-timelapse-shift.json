@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.sky-colour-timelapse-shift",
+  "src": {
+    "effects/weather/sky-colour-timelapse-shift.ts": "b5b684872f11a47d37561ddc227f2dfb5c347def25405b6ee32671fa0cc85df6"
+  },
+  "kind": "wash",
+  "kind2": "vapour",
+  "objects": [
+    "ridgeRigs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sky tint and plumes remain without rigs",
+  "flags": []
+}

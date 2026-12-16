@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "wind.air-cannon",
+  "src": {
+    "effects/wind/air-cannon.ts": "1a5d00894db75b2b2700e73e36732ab9bae45108905cff257cf94c0a2efa0a42"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "expanding ripple ring and dust remain",
+  "flags": []
+}

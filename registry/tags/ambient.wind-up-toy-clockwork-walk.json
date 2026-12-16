@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.wind-up-toy-clockwork-walk",
+  "src": {
+    "effects/ambient/wind-up-toy-clockwork-walk.ts": "942fe8a321836f65a37bc2ed574e2601eedf829b2e747533bb67f6bcd84d145e"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "body",
+    "ratchet",
+    "key"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tension arc and sparks need the toy",
+  "kindWords": "clockwork ratchet winding",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

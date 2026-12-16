@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.silent-era",
+  "src": {
+    "effects/tech/silent-era.ts": "2f0e06afb8f21b224a6f764da43311d0c3966a81966e583c68d1a15cdf44f87a"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [
+    "card",
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swelling lettering and scratches remain without the card",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "slash.psionic-blade-form",
+  "src": {
+    "effects/slash/psionic-blade-form.ts": "9465b10388ab8a205558f7dec133398285e9e09e97c9fea407abc16694ece86b"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "slash"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gathering motes and palm glow remain without the blade",
+  "flags": []
+}

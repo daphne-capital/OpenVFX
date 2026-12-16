@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.mockumentary",
+  "src": {
+    "effects/liquid/mockumentary.ts": "1f9e54b57bc9eb6d4bf4dbc3203b961b5d0c9acedcda7c5fa781b7ede03ea774"
+  },
+  "kind": "jolt",
+  "kind2": "fog",
+  "objects": [
+    "eyes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "camera lurch, haze and lines remain without the eyes",
+  "flags": []
+}

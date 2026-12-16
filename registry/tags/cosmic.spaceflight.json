@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "cosmic.spaceflight",
+  "src": {
+    "effects/cosmic/spaceflight.ts": "a157fdfe7d2ff16b42364d39c9c365c91f932a0437ac3fe214443b4bb5d63502"
+  },
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "exhaust ring and steam remain with no rocket drawn",
+  "flags": []
+}

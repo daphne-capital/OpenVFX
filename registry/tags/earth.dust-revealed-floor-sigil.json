@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.dust-revealed-floor-sigil",
+  "src": {
+    "effects/earth/dust-revealed-floor-sigil.ts": "2e9434caf370f1691d39fdc6b2e6103104dbee20e0101068e37113de94a42bea"
+  },
+  "kind": "creep",
+  "kind2": "lightcast",
+  "objects": [
+    "floorBoards"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust film and sigil need the boards to lie on",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.timezone-clock-wall",
+  "src": {
+    "effects/ui/timezone-clock-wall.ts": "abc7c0e7392304f3aa7ea98b52b828f79ca2def12d8b059a288a21e18efce881"
+  },
+  "kind": "sweep",
+  "kind2": "rim",
+  "objects": [
+    "faces",
+    "plates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dawn light sweep and gleams remain without clock faces",
+  "flags": []
+}

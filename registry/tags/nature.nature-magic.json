@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.nature-magic",
+  "src": {
+    "effects/nature/nature-magic.ts": "b8b95b3ff1a66bd1e4b9acaf300a9a5c85554d3054e8c3d0696f41a57ea44336"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "stones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vines, leaves and blossoms remain without the flagstones",
+  "flags": [
+    "moving-matter:stones"
+  ]
+}

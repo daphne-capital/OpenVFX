@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.slides",
+  "src": {
+    "effects/ambient/slides.ts": "f6ed1cbf8643b20e481a70ecfa91e01723d8e07506d6afbae206f19a3d61b80f"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "slide",
+    "title"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling bullet lines remain; slide and title are the frame",
+  "flags": [
+    "split-shape:title:ambient-slides#slideBar",
+    "moving-matter:title"
+  ]
+}

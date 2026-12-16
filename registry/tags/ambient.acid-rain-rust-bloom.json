@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.acid-rain-rust-bloom",
+  "src": {
+    "effects/ambient/acid-rain-rust-bloom.ts": "34b64ee8d9642d4937619ad87d547117e92ad0e46e111af319cf5ea9efa203d5"
+  },
+  "kind": "creep",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "poison"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rust bloom, rain and vapour remain; no object",
+  "flags": []
+}

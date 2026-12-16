@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.paper-doll-chain-cut",
+  "src": {
+    "effects/ambient/paper-doll-chain-cut.ts": "57b4110b0cdd154d999d7d1f86293536e4f890fba5bf43d6009cabd99efc35aa"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "tabletop",
+    "sheet",
+    "dolls"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the folded sheet and linked dolls are the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

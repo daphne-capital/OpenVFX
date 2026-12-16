@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.airfield-sunset-silhouette-row",
+  "src": {
+    "effects/light/airfield-sunset-silhouette-row.ts": "ef367d424230e0f77d1e186fca4713ce551aa6315621822bb43c4e710b61910e"
+  },
+  "kind": "rim",
+  "kind2": "glints",
+  "objects": [
+    "sunsetSky",
+    "airfieldStrip",
+    "planes"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rim light needs the planes; nothing useful remains",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

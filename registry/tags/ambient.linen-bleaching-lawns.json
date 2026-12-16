@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.linen-bleaching-lawns",
+  "src": {
+    "effects/ambient/linen-bleaching-lawns.ts": "170bea0fd6514c3e60ba1a4b7b8177516d5a701ef51d33c28687fcd299279ab1"
+  },
+  "kind": "peel",
+  "kind2": "deform",
+  "objects": [
+    "lawn",
+    "basket",
+    "sheet",
+    "bolt"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cloth and basket are the effect; only dew remains",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

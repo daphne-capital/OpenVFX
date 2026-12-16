@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "debuff.withering-field-edge-hex",
+  "src": {
+    "effects/debuff/withering-field-edge-hex.ts": "47a1ff43b811e2ec4605a0797c1da1944de6b5621bfcea922aeb192ce22f8302"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "furrowBed",
+    "wheatRow"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blight front, dust and spores remain without the wheat",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

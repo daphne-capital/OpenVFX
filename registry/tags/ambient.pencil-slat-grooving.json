@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.pencil-slat-grooving",
+  "src": {
+    "effects/ambient/pencil-slat-grooving.ts": "7d20cd26135414ac73cbff7f2f2898317ef5b84e683d174248f4ade2da4b88ef"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "cedarSlat",
+    "handPlane"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shavings and dust need the slat and plane",
+  "kindWords": "plane wood shaving",
+  "flags": []
+}

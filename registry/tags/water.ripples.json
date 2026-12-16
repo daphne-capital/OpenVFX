@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.ripples",
+  "src": {
+    "effects/water/ripples.ts": "ba58911d9a5ea759fba8ad15b3679afd8a5a8659c3914914188a641540e6d1d6"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripple rings and highlights need no object parts",
+  "flags": []
+}

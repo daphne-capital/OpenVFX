@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "jump.double-jump",
+  "src": {
+    "effects/jump/double-jump.ts": "8231147af8370bf1af3976c75bbd54115eba04fc97e24e6a8bd9f21a3ba2a21e"
+  },
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air rings, puffs and downwash need no object parts",
+  "flags": []
+}

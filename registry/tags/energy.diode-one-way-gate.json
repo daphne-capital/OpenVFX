@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.diode-one-way-gate",
+  "src": {
+    "effects/energy/diode-one-way-gate.ts": "ba9321a809d6fa04b88d764df0b23122f433863b99a98f6fb981e71515aa516a"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [
+    "gate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "electron specks and chevrons stream on without the gate",
+  "flags": []
+}

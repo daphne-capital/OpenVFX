@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "shield.reflect",
+  "src": {
+    "effects/shield/reflect.ts": "9069953939cc73de59a850395d6126a726070ed9325b306feffcbac7ce82808a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "disc"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripple, flash and streak remain; the shield disc is off",
+  "kindWords": "projectile deflect bounce",
+  "flags": []
+}

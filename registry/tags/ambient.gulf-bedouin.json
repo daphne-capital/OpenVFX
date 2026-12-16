@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.gulf-bedouin",
+  "src": {
+    "effects/ambient/gulf-bedouin.ts": "8cf1376b01baf242c627c74c5928d416ca8cd820390e04e03ed547f40a754d32"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "frame",
+    "beater",
+    "cloth"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "loom frame, beater and cloth are the whole effect",
+  "flags": []
+}

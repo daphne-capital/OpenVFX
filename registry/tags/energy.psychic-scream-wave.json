@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "energy.psychic-scream-wave",
+  "src": {
+    "effects/energy/psychic-scream-wave.ts": "b612e72f668c1e4ac304e116dbeb3236f1b96318e3a2ff72ebb176f7d93c2906"
+  },
+  "kind": "shimmer",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warped cone and sonic rings remain; no figure is drawn",
+  "flags": []
+}

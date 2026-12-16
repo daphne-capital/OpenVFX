@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "summon.basilisk-gaze-stone-creep",
+  "src": {
+    "effects/summon/basilisk-gaze-stone-creep.ts": "9972351548dd24e15372bceba8639eb5f37bef3d7518f7b8d802c5759b412a7e"
+  },
+  "kind": "creep",
+  "kind2": "sweep",
+  "objects": [
+    "eyes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stone crust, gaze beam and cold line remain",
+  "flags": []
+}

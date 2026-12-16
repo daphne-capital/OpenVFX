@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "light.enlightenment",
+  "src": {
+    "effects/light/enlightenment.ts": "1e8c491414b5aabc354fe08f9a7f1f82c13530370d6cc31a8c0a9ff8163412df"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "cabinet",
+    "lamp",
+    "trays",
+    "drawers",
+    "labels"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only lit glow remains; no cabinet or drawers",
+  "kindWords": "drawer slide reveal",
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

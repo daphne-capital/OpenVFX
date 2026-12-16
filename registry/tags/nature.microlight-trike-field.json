@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.microlight-trike-field",
+  "src": {
+    "effects/nature/microlight-trike-field.ts": "8c052a1909170336f6a18e32ac1c2df3810e703b70b073f7a96801a8c60d0d59"
+  },
+  "kind": "strips",
+  "kind2": "spray",
+  "objects": [
+    "meadow",
+    "wheels"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "parting grass blades are the meadow; nothing else remains",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:wheels"
+  ]
+}

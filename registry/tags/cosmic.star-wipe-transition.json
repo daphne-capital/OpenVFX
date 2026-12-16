@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "cosmic.star-wipe-transition",
+  "src": {
+    "effects/cosmic/star-wipe-transition.ts": "9dd83314a631b8fe92b22d44147effcdeec6021e5e1a2188b65fe236be42a025"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all parts are the star wipe; nothing to switch off",
+  "flags": []
+}

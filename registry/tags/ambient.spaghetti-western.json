@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.spaghetti-western",
+  "src": {
+    "effects/ambient/spaghetti-western.ts": "1dd234a3cb1bfff35484e657f2aa706355103e3524a765427b6ae1bc3770a4c7"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "eye",
+    "lids",
+    "brim"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm glow and dust remain, no eye or brim shade",
+  "flags": []
+}

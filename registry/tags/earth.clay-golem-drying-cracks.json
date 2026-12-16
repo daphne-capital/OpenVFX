@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.clay-golem-drying-cracks",
+  "src": {
+    "effects/earth/clay-golem-drying-cracks.ts": "004e3be0f8d3653d55389cee86ef13b6ee13601e602af5f0f29333aa15afd62a"
+  },
+  "kind": "creep",
+  "kind2": "branch",
+  "objects": [
+    "shell"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gloss waves and cracks need the clay surface",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "nature.vines",
+  "src": {
+    "effects/nature/vines.ts": "84e7eed7b9b8802dc4712a012650811b54d0bbb025bebc674267bf4e7ab92ad8"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "growing vines, sprouts and leaves remain; nothing is an object",
+  "flags": []
+}

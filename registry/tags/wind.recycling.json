@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "wind.recycling",
+  "src": {
+    "effects/wind/recycling.ts": "f935c73e51b0c64a3ea956e7b73a4878a7449c395687f4d1c7f252200dd04f4a"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "belt"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air puffs alone; sorting needs the belt and litter",
+  "kindWords": "air jet sorting",
+  "fixes": [
+    "dropped litter: drawn by sim, effect matter",
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

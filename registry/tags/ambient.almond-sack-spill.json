@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.almond-sack-spill",
+  "src": {
+    "effects/ambient/almond-sack-spill.ts": "0c5ecd245dadff7754d233d4ca7f205d517f65bc39a7349d0d051d4f7558c7ce"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "juteSack"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pouring almonds and heap remain without the sack",
+  "flags": []
+}

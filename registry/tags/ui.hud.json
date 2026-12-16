@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.hud",
+  "src": {
+    "effects/ui/hud.ts": "0c17cd23935385e4ad083a350991d8adb47960e4e9b526aa45f8bc1534b11969"
+  },
+  "kind": "hud",
+  "kind2": "drops",
+  "objects": [
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ink level, wet rim and drips remain without the tube",
+  "flags": []
+}

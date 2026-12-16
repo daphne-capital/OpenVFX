@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.tabletop",
+  "src": {
+    "effects/ambient/tabletop.ts": "80787e38cf04387788e1a0b9ea602d92ab7388d325d880fcb81a7a44c53ada5f"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "felt",
+    "die"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "die tumble is the effect; shadow and dust remain",
+  "flags": [
+    "split-shape:felt:ambient-tabletop-2#roundPad",
+    "moving-matter:felt",
+    "moving-matter:die"
+  ]
+}

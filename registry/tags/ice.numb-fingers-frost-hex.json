@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.numb-fingers-frost-hex",
+  "src": {
+    "effects/ice/numb-fingers-frost-hex.ts": "5e08fbca560a9a872f5cc51dddadea622cac5dc02a80aa1f65247548aeca080f"
+  },
+  "kind": "glyph",
+  "kind2": "motes",
+  "objects": [
+    "frostHand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hex sigil, rime and frost flakes remain",
+  "flags": []
+}

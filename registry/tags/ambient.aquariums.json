@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.aquariums",
+  "src": {
+    "effects/ambient/aquariums.ts": "b6e5a64e776d8620dc70b2f80fe747d3b085e7ff1b9ef73901d87a500f2571e8"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "caustic light net and ripples remain; no object",
+  "flags": []
+}

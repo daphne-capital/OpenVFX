@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "aura.orbit-motes",
+  "src": {
+    "effects/aura/orbit-motes.ts": "07974326fc59f9068299202062b9def60a94c3a79326c1398b81656e7be366c5"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tilted rings of motes remain without any character",
+  "flags": []
+}

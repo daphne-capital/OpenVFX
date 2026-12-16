@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "shadow.nightmare-corridor-stretch",
+  "src": {
+    "effects/shadow/nightmare-corridor-stretch.ts": "85d9251bb94ceb16fe13bd742d2e0f8b0463ff66d34133234cec7036561ff991"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "walls",
+    "frames",
+    "farDoor"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the stretched corridor is the whole effect",
+  "kindWords": "perspective hallway stretch",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

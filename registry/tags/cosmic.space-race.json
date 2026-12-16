@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "cosmic.space-race",
+  "src": {
+    "effects/cosmic/space-race.ts": "441ee5fccb32b7503ea25357f2c00b0e32f4e89baed198f182ef6c4c8b6fd861"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "board"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "digit plates and clacks remain without the board frame",
+  "flags": []
+}

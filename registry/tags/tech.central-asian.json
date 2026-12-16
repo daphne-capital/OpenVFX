@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.central-asian",
+  "src": {
+    "effects/tech/central-asian.ts": "ce768bc177450cae601402add70d81849d48786e040fc9afdee31fa770ccec05"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "petals",
+    "heart",
+    "threads"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sunflower medallion is the whole effect",
+  "kindWords": "medallion petal unfold",
+  "flags": []
+}

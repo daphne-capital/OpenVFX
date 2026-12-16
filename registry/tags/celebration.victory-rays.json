@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "celebration.victory-rays",
+  "src": {
+    "effects/celebration/victory-rays.ts": "b901090dc5250659e938b948c8561e2d7a8020af6df6bd55d19513b0a7cb4b90"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "turning light rays and glow remain; no object parts",
+  "kindWords": "turning sunburst rays",
+  "flags": []
+}

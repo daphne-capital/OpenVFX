@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "earth.crystal-growing-jar",
+  "src": {
+    "effects/earth/crystal-growing-jar.ts": "3aa5a121e2b9a97de76ef4cd3fbdbb44ca1e4f6d9b48e293d893659b3992d103"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "jar",
+    "thread",
+    "pencil",
+    "crystal"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only sugar grains and glints remain; crystal is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:thread",
+    "moving-matter:crystal"
+  ]
+}

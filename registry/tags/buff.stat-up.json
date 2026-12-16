@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "buff.stat-up",
+  "src": {
+    "effects/buff/stat-up.ts": "d9ef87d1ed14773c2ac3e2aa62d26dd9d1dbd5e0ae8b334882e85cf66c01a112"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising chevrons and floor ring remain",
+  "kindWords": "rising chevron stack",
+  "flags": []
+}

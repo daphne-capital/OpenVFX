@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.data-compression-squeeze",
+  "src": {
+    "effects/tech/data-compression-squeeze.ts": "d5a083b2f8f2a640eda1b52b403503542ba071d670db786f94777f84c0d6da49"
+  },
+  "kind": "deform",
+  "kind2": "rings",
+  "objects": [
+    "dataSlab",
+    "pressPlaten"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fold lines and knock rings need the slab",
+  "flags": []
+}

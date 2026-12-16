@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.circuit-bent-toy-stutter",
+  "src": {
+    "effects/tech/circuit-bent-toy-stutter.ts": "7c03f07a4fe1084f874adc4fae64bf4cee077f693cb2d54889f21cf535f34a78"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "pad",
+    "lead"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcs, sparks and flash remain without pad and lead",
+  "flags": []
+}

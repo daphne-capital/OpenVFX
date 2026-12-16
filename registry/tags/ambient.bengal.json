@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.bengal",
+  "src": {
+    "effects/ambient/bengal.ts": "b13fb010d2a31d58aa4229981460b8015274e5a781b041bc31d690e9a6dd2a0d"
+  },
+  "kind": "reflect",
+  "kind2": "liquid",
+  "objects": [
+    "mud",
+    "roots"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "draining water sheen, silver reflections and drips remain",
+  "flags": []
+}

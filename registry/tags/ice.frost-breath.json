@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.frost-breath",
+  "src": {
+    "effects/ice/frost-breath.ts": "b1897ad611eb5e50955590d2ff90de7807f5a8cd6f82dfdd094169271d675830"
+  },
+  "kind": "vapour",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; billowing mist and floor frost remain",
+  "flags": []
+}

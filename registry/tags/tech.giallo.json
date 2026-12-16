@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.giallo",
+  "src": {
+    "effects/tech/giallo.ts": "c1529f17c1695deaf43f0c7c12f884fd16bef868618bb86c953fb9e5e819b873"
+  },
+  "kind": "lightcast",
+  "kind2": "sweep",
+  "objects": [
+    "door"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "red and blue gel light through haze remain without door",
+  "flags": []
+}

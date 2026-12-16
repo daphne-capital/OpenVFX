@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "holy.wings",
+  "src": {
+    "effects/holy/wings.ts": "9f2534d46936f0adadd403a9ec79891a60300a54bc052360199e6cb57ed05e28"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "wings",
+    "plumes"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only the radiance and motes remain; no wings",
+  "flags": []
+}

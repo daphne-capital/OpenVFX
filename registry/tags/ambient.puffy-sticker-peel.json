@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.puffy-sticker-peel",
+  "src": {
+    "effects/ambient/puffy-sticker-peel.ts": "c4d0c1bdee5cb0b368ad5fcbe05b7ad10c433117f9a41d984e3db3ec9b2ea4a9"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "waxBacking",
+    "puffySticker"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the sticker and its backing are the effect",
+  "flags": []
+}

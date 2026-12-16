@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.boombox-equalizer-bars",
+  "src": {
+    "effects/ui/boombox-equalizer-bars.ts": "48702e9f678f101486db9b4723b78930705116a529ed5a88ab1349a051196e4b"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "meterBezel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "LED meter bars remain without the bezel",
+  "flags": []
+}

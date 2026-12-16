@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.pick-and-place-nozzle-dance",
+  "src": {
+    "effects/tech/pick-and-place-nozzle-dance.ts": "5b6db2da03f6fb82406acd8a504c2719abdcaf7fee681e0286d9d2f8d8df5079"
+  },
+  "kind": "rings",
+  "kind2": "trail",
+  "objects": [
+    "fluxDish",
+    "nozzle"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dip rings need the flux dish pool",
+  "flags": []
+}

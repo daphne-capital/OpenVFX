@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.finish-slam",
+  "src": {
+    "effects/text/finish-slam.ts": "7c8eb6a5f3694f3d20b840a203a24367e18fa86308a9a53ed900869c26206fa9"
+  },
+  "kind": "glyph",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, stripe and burst remain",
+  "flags": []
+}

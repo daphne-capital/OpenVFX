@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.game-over",
+  "src": {
+    "effects/text/game-over.ts": "ee57d03003cb48acf4d4cb856de89f91ee52632c3c625f7ead9d1b5f23dd719e"
+  },
+  "kind": "debris",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling letters, dim and sag remain",
+  "flags": []
+}

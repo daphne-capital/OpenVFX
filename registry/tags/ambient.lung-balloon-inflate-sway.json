@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.lung-balloon-inflate-sway",
+  "src": {
+    "effects/ambient/lung-balloon-inflate-sway.ts": "b385f048576684d56c723ef3c449327afe6574506f9cc1252baef243b44501a1"
+  },
+  "kind": "deform",
+  "kind2": "shadow",
+  "objects": [
+    "balloon",
+    "tether",
+    "meadow"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only breeze and motes remain; the balloon is the effect",
+  "flags": []
+}

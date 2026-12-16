@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "holy.himalayan",
+  "src": {
+    "effects/holy/himalayan.ts": "826b2339509e7e358b08944eea0d9d605725c898afd17e31b5b2bb0c696d8e03"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "string"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "holy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flags snapping in gusts remain without the string",
+  "flags": []
+}

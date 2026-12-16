@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.focus-mitt-ripple-slap",
+  "src": {
+    "effects/impact/focus-mitt-ripple-slap.ts": "8b7f99cd2c399d67c0d2d01bc34d7765a1ab9df853a7d0c538cb3fbf25b7557e"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "mitt"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust ring, ripple and sparks remain",
+  "flags": []
+}

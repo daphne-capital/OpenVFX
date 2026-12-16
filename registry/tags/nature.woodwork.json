@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.woodwork",
+  "src": {
+    "effects/nature/woodwork.ts": "4392eeae70c92a8c6b1ce529f59f5e3c3d9dee67bb87bab9fe5c6aede47fd11d"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sawdust fan and shavings remain without the blade",
+  "flags": []
+}

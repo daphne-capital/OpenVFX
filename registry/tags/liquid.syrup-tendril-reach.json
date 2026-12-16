@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "liquid.syrup-tendril-reach",
+  "src": {
+    "effects/liquid/syrup-tendril-reach.ts": "104f3b54beb365b174d2e68b75cb9c7ff9f65badd828868e2b517c79a9d2a3a2"
+  },
+  "kind": "liquid",
+  "kind2": "rings",
+  "objects": [
+    "spoon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "syrup pool, tendrils and ripples remain without the spoon",
+  "flags": []
+}

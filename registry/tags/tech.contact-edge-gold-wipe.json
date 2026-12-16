@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.contact-edge-gold-wipe",
+  "src": {
+    "effects/tech/contact-edge-gold-wipe.ts": "6f10a3af55a80ebc1046ce178dcdc01c8d63034478222f5b3c05038a2f15b366"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "contactBank",
+    "wiperCard"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "polish stripe and specks remain; no contacts to clean",
+  "flags": []
+}

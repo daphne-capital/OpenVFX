@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.shipwrecks",
+  "src": {
+    "effects/ambient/shipwrecks.ts": "d239ea4c6b062da0017717a933a056d7fd6d2d15bbd547ea530146116396dcad"
+  },
+  "kind": "debris",
+  "kind2": "grains",
+  "objects": [
+    "hull",
+    "bed"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the hull is the effect; silt ring is secondary",
+  "flags": []
+}

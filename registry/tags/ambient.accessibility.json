@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.accessibility",
+  "src": {
+    "effects/ambient/accessibility.ts": "a0a66795c9c7b941aeaab84e37ffb66354d40d9fec460b86597437fab9129ec1"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "focus ring hops between controls with no object drawn",
+  "flags": []
+}

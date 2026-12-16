@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.reefs",
+  "src": {
+    "effects/ambient/reefs.ts": "3d9f14fe7478e35a7c3aab77081bc917ce3ba2e2e55e64e013fee6246b615ab8"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "polyps"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pink bundles rising through milky water remain without the polyps",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.viewfinder-frame-brackets",
+  "src": {
+    "effects/ui/viewfinder-frame-brackets.ts": "7db7d69006439184732fb6e20ca7b75dc9d74c4edab4c9e2b8b7ec4f82025340"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "corner brackets, crosshair and ticks need no object parts",
+  "flags": []
+}

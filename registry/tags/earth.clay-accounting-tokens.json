@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "earth.clay-accounting-tokens",
+  "src": {
+    "effects/earth/clay-accounting-tokens.ts": "9e7c60f3906d91e42b3007d00bfb6ddea8fb3cefc9c55582534855beeadffb95"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "counter",
+    "tokens"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust and rings alone mean nothing without the stacked tokens",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:tokens"
+  ]
+}

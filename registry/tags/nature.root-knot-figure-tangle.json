@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "nature.root-knot-figure-tangle",
+  "src": {
+    "effects/nature/root-knot-figure-tangle.ts": "0fc7bbb78c6d857b25e4f8643117f1f5e590f80379b507adf094d1dac8038c5d"
+  },
+  "kind": "growth",
+  "kind2": "glow",
+  "objects": [
+    "guardianMask"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "root coils, gaze wisps and embers remain without the mask",
+  "flags": []
+}

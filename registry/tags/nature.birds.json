@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.birds",
+  "src": {
+    "effects/nature/birds.ts": "0bc8c286bd1a7fdf442693d5c6e454f38da1c2f7aa11de3f66c6b16d9a5bb171"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "feather"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the zipping seam is the feather; nothing remains without it",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

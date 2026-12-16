@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "signature.liquid-gold-star",
+  "src": {
+    "effects/signature/liquid-gold-star.ts": "1987f99f87634ec4a5937422b395b249aebb24dfcaac4de1839e312511c422eb"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "coinBead",
+    "star"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gold crown splash, droplets and floor pool remain",
+  "flags": []
+}

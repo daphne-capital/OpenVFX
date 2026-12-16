@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.rain",
+  "src": {
+    "effects/weather/rain.ts": "9f5ceb59f5c4000c23a73967f58a5da1e55551eb236880d7768a529f3d050d74"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling rain drops and splashes; no objects drawn",
+  "flags": []
+}

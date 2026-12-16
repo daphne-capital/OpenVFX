@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.fusee-chain-winding",
+  "src": {
+    "effects/tech/fusee-chain-winding.ts": "e3e11227d0e408dc2dcbf5b397312b8b25bf2f46023bdd9a9085ceb1b293d319"
+  },
+  "kind": "orbit",
+  "kind2": "cord",
+  "objects": [
+    "baseRing",
+    "arborShaft",
+    "fuseeCone",
+    "chainLead"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the brass mechanism is the effect; sparks alone are not",
+  "flags": [
+    "moving-matter:chainLead"
+  ]
+}

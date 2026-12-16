@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "holy.blessing",
+  "src": {
+    "effects/holy/blessing.ts": "66994216fb12cc56e234612b06945cd83beec35b618c46e3b4541c9acbec5315"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; light cone and feathers remain",
+  "flags": []
+}

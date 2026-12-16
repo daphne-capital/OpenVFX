@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.cloud-darning-needles",
+  "src": {
+    "effects/weather/cloud-darning-needles.ts": "813eedd15602bb008dcc52b6f17a21b11d7cbe480cb7e429eb0e94440861f6ba"
+  },
+  "kind": "trace",
+  "kind2": "vapour",
+  "objects": [
+    "needles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stitches, threads and fringes remain without the needles",
+  "flags": []
+}

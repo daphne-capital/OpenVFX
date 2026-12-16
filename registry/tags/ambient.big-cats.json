@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.big-cats",
+  "src": {
+    "effects/ambient/big-cats.ts": "d9ddddb91b38e88b0e844f108b8c6677d768c1776a615a3fb48855645872d11b"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "spine"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust, sparks and streaks remain, the coiling spine is lost",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "dash.grapple-line",
+  "src": {
+    "effects/dash/grapple-line.ts": "00b6bff09942001fbddcd75d63a4e392691a6cbfb8e45822832744173fb4ff6e"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "hook"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tether line, tension and sparks remain without the hook",
+  "flags": [
+    "moving-matter:hook"
+  ]
+}

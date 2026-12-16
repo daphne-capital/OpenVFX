@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.statue-restoration-scaffold-clean",
+  "src": {
+    "effects/ambient/statue-restoration-scaffold-clean.ts": "1e5211c8b9f0935218a5eb853d24d8e329e83b64ab1fb0ce6532d6d431e16084"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "scaffold",
+    "tarp",
+    "tieRopes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wind ribbons, flakes and mist remain",
+  "flags": [
+    "moving-matter:tieRopes"
+  ]
+}

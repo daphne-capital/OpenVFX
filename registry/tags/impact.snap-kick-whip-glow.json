@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "impact.snap-kick-whip-glow",
+  "src": {
+    "effects/impact/snap-kick-whip-glow.ts": "2aab76994ec4bb0a4fc610b3a5c964513eabbc68ed0aad25004506f9e895b093"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "dojoMat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "whip arc, snap flash and air crack remain",
+  "flags": []
+}

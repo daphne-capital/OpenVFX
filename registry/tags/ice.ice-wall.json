@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.ice-wall",
+  "src": {
+    "effects/ice/ice-wall.ts": "4d1fb3e31dfc6c3c37897ab1ff05ee54d146ec31efc43a5a5ab3c264d7ed0802"
+  },
+  "kind": "other",
+  "kind2": "debris",
+  "objects": [
+    "base",
+    "blocks"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glints and mist remain but no wall",
+  "kindWords": "ice wall shatter",
+  "flags": []
+}

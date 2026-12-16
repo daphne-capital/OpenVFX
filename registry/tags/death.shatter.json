@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "death.shatter",
+  "src": {
+    "effects/death/shatter.ts": "2789305d889abefda56f2276dd07e0b0f2f28a3093971a2ce1a8ef826d931d5b"
+  },
+  "kind": "spray",
+  "kind2": "debris",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shards and flash remain; nothing object-like to switch off",
+  "flags": []
+}

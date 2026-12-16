@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "liquid.drip",
+  "src": {
+    "effects/liquid/drip.ts": "ed1b78405c599865948eec20473e25c25e0b025c79d8a845c7b11c6ef18bbd77"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "pendant"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drops, splash crowns and ripples remain without the pendant",
+  "flags": []
+}

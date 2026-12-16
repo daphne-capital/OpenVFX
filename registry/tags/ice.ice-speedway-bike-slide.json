@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.ice-speedway-bike-slide",
+  "src": {
+    "effects/ice/ice-speedway-bike-slide.ts": "685390d0869da435a557ff5981e0f386075f7dffb90761054ed03b8e3bce5ead"
+  },
+  "kind": "trace",
+  "kind2": "spray",
+  "objects": [
+    "icePatch",
+    "tyre"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "groove trace and chip spray remain without the tyre",
+  "flags": []
+}

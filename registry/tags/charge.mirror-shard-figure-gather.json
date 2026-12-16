@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "charge.mirror-shard-figure-gather",
+  "src": {
+    "effects/charge/mirror-shard-figure-gather.ts": "7fb064b98d456647457b787fabffd79d923f85b566a03d2798d556fa1aab964f"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "stoneGate",
+    "titheBowls"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shard arcs and glass trail remain without gate and bowls",
+  "flags": []
+}

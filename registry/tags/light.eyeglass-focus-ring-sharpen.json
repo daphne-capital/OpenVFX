@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.eyeglass-focus-ring-sharpen",
+  "src": {
+    "effects/light/eyeglass-focus-ring-sharpen.ts": "0e1246dafc6cb509f7cda615a3559d7028929ea89e12d7578a13e081658486f8"
+  },
+  "kind": "shimmer",
+  "kind2": "rings",
+  "objects": [
+    "streetScene",
+    "lensGlass",
+    "lensRim"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without the blurred street and lens nothing resolves",
+  "flags": []
+}

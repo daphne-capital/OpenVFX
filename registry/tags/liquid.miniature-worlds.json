@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "liquid.miniature-worlds",
+  "src": {
+    "effects/liquid/miniature-worlds.ts": "7829e6660aa95b9bdcb34c112eb9f62ed8de72c301894a4b4740fdbc6135f545"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "room",
+    "door"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "room shrink is the effect; ripples and drops alone remain",
+  "kindWords": "room shrink into doorway",
+  "fixes": [
+    "dropped furniture: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

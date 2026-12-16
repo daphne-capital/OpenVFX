@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.grief",
+  "src": {
+    "effects/ambient/grief.ts": "20b9cf8d7627a7bdafed2debb994a0f870482fe59bd80868e53b8e265ccea90b"
+  },
+  "kind": "flame",
+  "kind2": null,
+  "objects": [
+    "wax"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "row of flames and smoke remain without the candles",
+  "flags": []
+}

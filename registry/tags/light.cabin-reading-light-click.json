@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.cabin-reading-light-click",
+  "src": {
+    "effects/light/cabin-reading-light-click.ts": "1fc6487369c42f87b3e9c6f01e64606b0e9927fedcb9d4cff1292a3acde58119"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spotlight beam and pool remain; the lamp is off",
+  "flags": []
+}

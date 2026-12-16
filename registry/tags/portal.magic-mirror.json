@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "portal.magic-mirror",
+  "src": {
+    "effects/portal/magic-mirror.ts": "e8ed9966600813cda880248d30a0c64229ad1d87aeebd10dd2c7ee19aef2eee3"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "glass",
+    "frame"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sheen and shards remain with no glass surface",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

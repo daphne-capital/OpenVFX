@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.mood-weather-dial",
+  "src": {
+    "effects/ui/mood-weather-dial.ts": "588aea4c02db173dc01058be3fa88f29c8a5ee6aa55047a720ce36ed88679e27"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "card",
+    "dial"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pointer sweep, click ring and sparks remain",
+  "flags": []
+}

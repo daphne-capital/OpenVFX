@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "fire.flamethrower",
+  "src": {
+    "effects/fire/flamethrower.ts": "bd1155298286312d1115ba512fa6b7fa1eca053eea28f3e76fed018fd2490d81"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame jet and pilot remain with no nozzle drawn",
+  "kindWords": "flame jet stream",
+  "flags": []
+}

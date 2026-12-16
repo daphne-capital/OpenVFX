@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.spikes",
+  "src": {
+    "effects/ice/spikes.ts": "b247339e0af6c4668589c3a22d7a264ae01a3af34a16585650efa7c7ececb12c"
+  },
+  "kind": "wave",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spike wave and shards remain; no object drawn",
+  "flags": []
+}

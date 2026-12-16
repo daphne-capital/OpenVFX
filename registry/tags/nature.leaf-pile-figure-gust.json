@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.leaf-pile-figure-gust",
+  "src": {
+    "effects/nature/leaf-pile-figure-gust.ts": "c299d431741427d3249e4958ea23a0ca9a134b63fdbf26e865204341ea9847e8"
+  },
+  "kind": "growth",
+  "kind2": "motes",
+  "objects": [
+    "woodRake"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "leaf mound and gust ribbons remain",
+  "flags": [
+    "moving-matter:woodRake"
+  ]
+}

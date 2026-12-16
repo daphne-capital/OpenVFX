@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.green-screen-spill-edge",
+  "src": {
+    "effects/light/green-screen-spill-edge.ts": "aee6d19f6432f2d2f326a59234edf4328195e06e6e211cdcc6ee07658f97aa74"
+  },
+  "kind": "strips",
+  "kind2": "sweep",
+  "objects": [
+    "cloth",
+    "batten"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the rippling cloth is the effect; sheen and spill remain",
+  "flags": []
+}

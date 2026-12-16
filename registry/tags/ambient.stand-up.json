@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.stand-up",
+  "src": {
+    "effects/ambient/stand-up.ts": "c7219cb0e12a57e02eba10bc04523fcfa786f65c66b7c84e518b1478a38add7f"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "bricks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light pool and dust remain without the bricks",
+  "flags": []
+}

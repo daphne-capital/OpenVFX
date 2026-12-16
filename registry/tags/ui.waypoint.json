@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.waypoint",
+  "src": {
+    "effects/ui/waypoint.ts": "d075134bdfd0c8cb516ae57882ffd1dd578aec5cff3b9cc6e35e37a6f1a5e642"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "marker"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "floor rings and light beam remain",
+  "flags": []
+}

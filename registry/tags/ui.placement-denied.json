@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.placement-denied",
+  "src": {
+    "effects/ui/placement-denied.ts": "bd1c7674e4bac5350b8dac7a9c4b77036b1c0c84df30b6767116fddb0bffcca4"
+  },
+  "kind": "rings",
+  "kind2": "glyph",
+  "objects": [
+    "sign"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pulse rings and collar remain without the sign",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.city-builders",
+  "src": {
+    "effects/ambient/city-builders.ts": "2dea657c5e2152ed6179b4322e0c3712a43f0582a7096b0ed523cc48cf2c1a10"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "roadEdge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "district tint spreading over lots remains without the road edge",
+  "flags": []
+}

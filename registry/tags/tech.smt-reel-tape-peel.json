@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.smt-reel-tape-peel",
+  "src": {
+    "effects/tech/smt-reel-tape-peel.ts": "2ca863b76a18444988206f7be3cd63a31249a123954562518f48014593ac76fc"
+  },
+  "kind": "peel",
+  "kind2": "pathpulse",
+  "objects": [
+    "reelSpool",
+    "carrierStrip",
+    "coverTape"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "zip sparks and adhesive beads remain; no tape to peel",
+  "flags": []
+}

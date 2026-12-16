@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "destruction.glass-shatter",
+  "src": {
+    "effects/destruction/glass-shatter.ts": "4f61b1c77e264ba37b20f26dc977eb98fe00da9223bf60831d89947beb46500a"
+  },
+  "kind": "debris",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cracks, shards and glitter all remain",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "impact.board-break-splinter-burst",
+  "src": {
+    "effects/impact/board-break-splinter-burst.ts": "25a677670354d0c06b66050566fa9c5ccf5946ed802fd1b2d4f821bf4db09608"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "rack",
+    "planks"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "splinters and sawdust remain without rack and planks",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:planks"
+  ]
+}

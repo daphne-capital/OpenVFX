@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "fire.biochar-kiln-soil-carts",
+  "src": {
+    "effects/fire/biochar-kiln-soil-carts.ts": "0c12ba446edefadb733d66be260557f38671a8c5d39a8cab11dea632cea6662e"
+  },
+  "kind": "glow",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing coal bed and rising smoke remain",
+  "flags": []
+}

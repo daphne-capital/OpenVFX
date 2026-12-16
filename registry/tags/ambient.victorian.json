@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.victorian",
+  "src": {
+    "effects/ambient/victorian.ts": "09aacc97ccd9d2cc148bd8b2216e268b8e78bcc301c1377c6d21791d12f8fa08"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "posts",
+    "lamplighter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp halos igniting in turn remain without posts and figure",
+  "flags": []
+}

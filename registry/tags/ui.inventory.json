@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.inventory",
+  "src": {
+    "effects/ui/inventory.ts": "be6b2fd9e89630e46761d864b893debe573860fd262f94002b7a30a962ab0507"
+  },
+  "kind": "rim",
+  "kind2": "trail",
+  "objects": [
+    "cell",
+    "gem"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flare and trail need the cell and gem; nothing useful remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

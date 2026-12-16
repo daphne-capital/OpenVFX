@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.shard-volley",
+  "src": {
+    "effects/ice/shard-volley.ts": "65cc5f3bc2c6bb68d4274240a9eee418408e5eee2f53ab879320ded607cdec58"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shards, frost trails and splinters are all effect matter",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.nightlife",
+  "src": {
+    "effects/shadow/nightlife.ts": "24fa7f7c8e9ce3028cab524d7e2e6db7292a1a39a632c3f6146c515643f6a08f"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "frames"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lit floor cells chasing and flashing remain without frames",
+  "flags": []
+}

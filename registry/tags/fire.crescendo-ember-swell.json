@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "fire.crescendo-ember-swell",
+  "src": {
+    "effects/fire/crescendo-ember-swell.ts": "bbb1b504c5f2dc4e861e684d66ad907d7f965e6cc28296f7d09aabe1cb6eb828"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [
+    "hornBell"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ember glow and rising sparks remain without the horn",
+  "flags": []
+}

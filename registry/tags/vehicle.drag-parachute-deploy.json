@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "vehicle.drag-parachute-deploy",
+  "src": {
+    "effects/vehicle/drag-parachute-deploy.ts": "7ff624f07274b4a3914123cb8cba0bd72d3d8d06aba1ea1e9be7ab31c1f4a4ac"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "mortar",
+    "shrouds",
+    "canopy",
+    "pilotChute"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the parachute canopy is the whole effect",
+  "flags": [
+    "moving-matter:mortar",
+    "moving-matter:shrouds",
+    "moving-matter:canopy",
+    "moving-matter:pilotChute"
+  ]
+}

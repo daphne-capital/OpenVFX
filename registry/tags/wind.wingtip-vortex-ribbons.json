@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "wind.wingtip-vortex-ribbons",
+  "src": {
+    "effects/wind/wingtip-vortex-ribbons.ts": "96e3ef302ab977a9a7a8c0db8b64b6c94981563110877e01a94eb12467a5563c"
+  },
+  "kind": "vortex",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "twin counter-rotating spirals and mist remain; no aircraft drawn",
+  "flags": []
+}

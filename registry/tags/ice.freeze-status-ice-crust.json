@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.freeze-status-ice-crust",
+  "src": {
+    "effects/ice/freeze-status-ice-crust.ts": "efd8c318386d340f47596efc5a453aff363eec72886f814ec88e6475418589e2"
+  },
+  "kind": "creep",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the ice crust and rosette are the effect",
+  "flags": []
+}

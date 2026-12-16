@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.nature-documentary",
+  "src": {
+    "effects/nature/nature-documentary.ts": "8e6e476dcb7f599e0cd9f5663ca435cdc849a2ed4921bc35623af6a4c4be7959"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "stem",
+    "petals",
+    "heart"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pollen and sun glow remain without the flower",
+  "kindWords": "flower bloom through day",
+  "flags": [
+    "basic-shape:heart"
+  ]
+}

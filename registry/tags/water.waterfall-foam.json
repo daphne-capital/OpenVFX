@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "water.waterfall-foam",
+  "src": {
+    "effects/water/waterfall-foam.ts": "b0fa5919c2a4e96c92ebfaceb221d1110f5e2a8a570806ae66c06022570330a1"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "foam, mist and ripples remain; no object",
+  "flags": []
+}

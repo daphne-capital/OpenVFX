@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "beam.heal-beam",
+  "src": {
+    "effects/beam/heal-beam.ts": "c0b59735b3827be8b349781094abb59a8aaed9b29c87ff753ab7b5d1a81fd261"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wavy healing tether and plus motes remain",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "screen.rolling-shutter-skew",
+  "src": {
+    "effects/screen/rolling-shutter-skew.ts": "6419dc1ab5fcb30fe860fa4422ccdb1b7fe6b5e80715bc5c95ad228e43652cba"
+  },
+  "kind": "orbit",
+  "kind2": "shimmer",
+  "objects": [
+    "propBlades",
+    "spinnerHub"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the lean wedges need the blades; only wash and sparks remain",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

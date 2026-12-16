@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "muzzle.pistol-flash",
+  "src": {
+    "effects/muzzle/pistol-flash.ts": "f32b4eb7f8c91eabca131b3a1971c2dfc55ab8fb1046d05ed7b43e78866b1602"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "muzzle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no gun parts; flash, sparks and smoke ring remain",
+  "flags": []
+}

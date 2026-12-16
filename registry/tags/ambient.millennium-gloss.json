@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.millennium-gloss",
+  "src": {
+    "effects/ambient/millennium-gloss.ts": "4f622f2f89b430d43ab42ea6895e017fe32a4a5b38d6ceb36802e290ef8d718b"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "letters"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the puffed letters are the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

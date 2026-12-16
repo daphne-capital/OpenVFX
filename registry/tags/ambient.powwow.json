@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ambient.powwow",
+  "src": {
+    "effects/ambient/powwow.ts": "a068eb12d8a597000c25ec57d229044dcd0b1b31a16d057ae62bf9088270c024"
+  },
+  "kind": "glints",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cone glints and chime rings remain",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "jump.land",
+  "src": {
+    "effects/jump/land.ts": "a3d6c2677208edebcbb6c0982aecde88b22092e2b431c058fa7cf78c153caa8c"
+  },
+  "kind": "rings",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "jump"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust ring and puffs need no object; all effect",
+  "flags": []
+}

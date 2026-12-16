@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.silk-road",
+  "src": {
+    "effects/ambient/silk-road.ts": "2da680d61a25ec6f3697fa02ba2c8a5d20b8c1eef3bf4491a39927759e442dda"
+  },
+  "kind": "sweep",
+  "kind2": "shadow",
+  "objects": [
+    "portal",
+    "court"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "climbing light band, shadows and haze remain",
+  "flags": []
+}

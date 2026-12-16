@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "pickup.extra-life",
+  "src": {
+    "effects/pickup/extra-life.ts": "0f1761ad0ae2661079f2b20352173c969f97ae949817b7fd96a0e09319e10bba"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [
+    "token"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the heart token is what flies home",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:token"
+  ]
+}

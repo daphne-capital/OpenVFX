@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "fire.candle-smoke-cut-break",
+  "src": {
+    "effects/fire/candle-smoke-cut-break.ts": "7041ccfd95c44fda10b6f018eb0a597420549ad917c9d88b10eee2a19b9db52d"
+  },
+  "kind": "flame",
+  "kind2": "vapour",
+  "objects": [
+    "candle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snuff ring, smoke thread and sparks remain without candle",
+  "flags": []
+}

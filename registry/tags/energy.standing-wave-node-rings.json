@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.standing-wave-node-rings",
+  "src": {
+    "effects/energy/standing-wave-node-rings.ts": "cfeb01594715024ecf5cb8d34b6edb4bec6f41d2a46d528b24e0f82b2037edf6"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "vessel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glow, node rings and motes remain without the vessel",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "fire.flame",
+  "src": {
+    "effects/fire/flame.ts": "f23ef85878aa13efb6031473600973e6785898e8315bd2b6b7e626bceecd2889"
+  },
+  "kind": "flame",
+  "kind2": null,
+  "objects": [
+    "base"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flames, embers and smoke remain without the base",
+  "flags": [
+    "basic-shape:base"
+  ]
+}

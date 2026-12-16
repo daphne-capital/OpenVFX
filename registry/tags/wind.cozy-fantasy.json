@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "wind.cozy-fantasy",
+  "src": {
+    "effects/wind/cozy-fantasy.ts": "bfdb5ec8f81f3ba41769d169b26e579bb3068a0c2a1be7f6904fb735cde31be2"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "counter",
+    "blade"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sunlight slides need the blade",
+  "flags": []
+}

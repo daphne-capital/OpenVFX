@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "pickup.token-bucket-refill",
+  "src": {
+    "effects/pickup/token-bucket-refill.ts": "1124d07f36250d8f4df18311d42c0ac68411a5322923ea03d5c018ccb161ee6a"
+  },
+  "kind": "drops",
+  "kind2": "rings",
+  "objects": [
+    "bucketBase"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drop, splash crown and rings remain without the tin base",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.ski-rope-tow-line",
+  "src": {
+    "effects/ambient/ski-rope-tow-line.ts": "77aa9a2551f68ce39b23ce96146b05696e78452da2d0b483f29e6b3748ad1631"
+  },
+  "kind": "cord",
+  "kind2": "pathpulse",
+  "objects": [
+    "rope",
+    "posts"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only snow and sheen remain without the rope; rope is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

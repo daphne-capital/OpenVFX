@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.salt-bar-stack",
+  "src": {
+    "effects/earth/salt-bar-stack.ts": "ae9253a9fd327d9def4388d81acd4d1b0d897b7c44e2304c519e6d3775b3f2fb"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "sandRamp",
+    "saltBars"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bars and ramp are the whole effect",
+  "flags": []
+}

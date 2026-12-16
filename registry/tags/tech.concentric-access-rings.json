@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "tech.concentric-access-rings",
+  "src": {
+    "effects/tech/concentric-access-rings.ts": "8d1f1befdee8e09f7c0ff7706522499ded6cbd9c3b27ab4b053c4ff01a3f6419"
+  },
+  "kind": "rings",
+  "kind2": "orbit",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "nested rings and bright core remain; nothing is an object",
+  "flags": []
+}

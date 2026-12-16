@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.training-weapon-rack-glints",
+  "src": {
+    "effects/light/training-weapon-rack-glints.ts": "10e022cab79a3cef0b2ee4d93a3b47427ba9c58e88a517d5d0d85d9be424a839"
+  },
+  "kind": "shadow",
+  "kind2": "glints",
+  "objects": [
+    "rack",
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swinging shadows and glints remain without rack and lamp",
+  "flags": []
+}

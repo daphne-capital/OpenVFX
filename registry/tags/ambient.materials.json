@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.materials",
+  "src": {
+    "effects/ambient/materials.ts": "1f6f92a447becaa5afe3cc23ba1f243d2b2d0c0f2bed55b97155cbba271618ef"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [
+    "grain",
+    "knot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crack and splinters remain without the grain and knot",
+  "flags": [
+    "basic-shape:knot"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "status.burn-icon",
+  "src": {
+    "effects/status/burn-icon.ts": "a8331cb2ce47bf6dda9694f375482183472be5dae57bf693b8f78d609e672441"
+  },
+  "kind": "flame",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "status"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame, embers and smoke remain",
+  "flags": []
+}

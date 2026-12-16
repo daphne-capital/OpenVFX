@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.floodlit-night-circuit",
+  "src": {
+    "effects/light/floodlit-night-circuit.ts": "d18552d2bd0c0090ce0905a02214021147bd05321e3f737d305a5490e0b372ec"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "masts"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp flares igniting in order remain",
+  "flags": []
+}

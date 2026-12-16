@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "wind.tornado",
+  "src": {
+    "effects/wind/tornado.ts": "56fd1960ec839f01a3cb815137b7af9d7604db13b70200623dec5432953a571b"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "funnel, streaks and orbiting debris are all effect matter",
+  "flags": []
+}

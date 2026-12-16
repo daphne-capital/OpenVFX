@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.painterly",
+  "src": {
+    "effects/liquid/painterly.ts": "d1a08550d7ad8d0ffddd1b6ddaa7efedacc3add658ae241b9e4b750a0f8e2976"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "paint ridges, glints and flecks remain without lamp",
+  "kindWords": "impasto paint ridges",
+  "flags": []
+}

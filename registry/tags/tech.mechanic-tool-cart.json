@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.mechanic-tool-cart",
+  "src": {
+    "effects/tech/mechanic-tool-cart.ts": "043898d272e29bb538837c20fa6a3c6f50b910f7676bd5399ca0381368f7584e"
+  },
+  "kind": "jolt",
+  "kind2": "vapour",
+  "objects": [
+    "caster",
+    "brakeLever"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puff and rim glint remain; no wheel to stop",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.gold-beating-stacks",
+  "src": {
+    "effects/ambient/gold-beating-stacks.ts": "86dcfa683cfdc0b7385169a3a71ba93ffd85c63407a4c49ee7cc31e2edc7a661"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "pouch",
+    "membranes"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "nothing meaningful remains without the membranes",
+  "flags": []
+}

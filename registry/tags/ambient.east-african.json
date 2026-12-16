@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.east-african",
+  "src": {
+    "effects/ambient/east-african.ts": "ed37bb383ceee26f7ff6a33dce3409ad6cbbcfc42366851d6067d0557836b6e2"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lengthening shadows and glints remain on any carved surface",
+  "flags": []
+}

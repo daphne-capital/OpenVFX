@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.cloud-sweeping-brooms",
+  "src": {
+    "effects/weather/cloud-sweeping-brooms.ts": "f778aa576997729cda081ad18b81e04634df69cdce6b562f57d0c061e59d976d"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "brooms"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cloud banks and mist still part without the brooms",
+  "flags": []
+}

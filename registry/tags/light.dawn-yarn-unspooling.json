@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.dawn-yarn-unspooling",
+  "src": {
+    "effects/light/dawn-yarn-unspooling.ts": "fea1f022ac918b93eeae072c42d4e99bdfec414fa49fcb159dc455f6776feb78"
+  },
+  "kind": "trail",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing unspooling strands and dew remain",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.bug-report-pin-board",
+  "src": {
+    "effects/ui/bug-report-pin-board.ts": "ef975ba5071e01287e0ef786641d174ea5d21514dc786c65975d37e24fb78bd3"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "bugTicket",
+    "pushPin"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pin drop and crumbs need the ticket",
+  "flags": [
+    "moving-matter:bugTicket",
+    "moving-matter:pushPin"
+  ]
+}

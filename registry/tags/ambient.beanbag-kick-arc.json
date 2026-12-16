@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.beanbag-kick-arc",
+  "src": {
+    "effects/ambient/beanbag-kick-arc.ts": "1ee676612d36968d9329420816f0904990a41bf95b1b749b0930255f6052df81"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "panels",
+    "scissors"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dotted glowing cut line and chalk dust remain",
+  "flags": []
+}

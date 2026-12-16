@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.energy-blast",
+  "src": {
+    "effects/explosion/energy-blast.ts": "1c188d69fb73a0ee765ae348667c2f770be5ba5cadc8a7fc17feebc71b769eed"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flash, rings and arcs remain; no object",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.undersea-cities",
+  "src": {
+    "effects/tech/undersea-cities.ts": "2a08ea93d24d4b8d2eaa3ae5b65931cbd308bfb7fbb9856a3488e00b7fc478db"
+  },
+  "kind": "fog",
+  "kind2": "drops",
+  "objects": [
+    "dome"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog and droplets remain; the dome is only their surface",
+  "flags": []
+}

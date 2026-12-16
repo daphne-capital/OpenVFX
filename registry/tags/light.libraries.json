@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.libraries",
+  "src": {
+    "effects/light/libraries.ts": "207c4413af0c76f31bfa541fd00b5c8ede49da4e4e9090be8cbc100773174485"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "lamps",
+    "pages"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp pools and beams remain without the lamps",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ice.frost-spread",
+  "src": {
+    "effects/ice/frost-spread.ts": "8b887837b46c9b2696bb7b90ff10f5374fffba7c53ff6a483c962625ea126233"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost film spreads and recedes; no object parts",
+  "flags": []
+}

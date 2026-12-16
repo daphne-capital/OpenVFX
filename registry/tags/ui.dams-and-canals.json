@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.dams-and-canals",
+  "src": {
+    "effects/ui/dams-and-canals.ts": "3ab607667d28e8998364bb6ed2efbb6c8543a2b10f719891e2e024c5be73b888"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "gates"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water curtains, apron and spray remain; no gates",
+  "flags": []
+}

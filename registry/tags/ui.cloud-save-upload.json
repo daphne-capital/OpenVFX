@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.cloud-save-upload",
+  "src": {
+    "effects/ui/cloud-save-upload.ts": "678a1b88806345c6cee2e149a8c5a88dee3a7cc23af63ecc79ca0ebd196798be"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [
+    "shelf",
+    "tokens"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "slot glow and rising upload motes remain",
+  "flags": []
+}

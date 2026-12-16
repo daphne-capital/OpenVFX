@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.flicker-lamp",
+  "src": {
+    "effects/light/flicker-lamp.ts": "69e7aaa271d4b9a572e5b07fdb8a1c64f6ea869c6e0f7b49f9b0a6aaf1c9a719"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "bulb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flickering glow pool and rays remain without the bulb",
+  "flags": []
+}

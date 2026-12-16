@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.achievement-unlock-banner",
+  "src": {
+    "effects/ui/achievement-unlock-banner.ts": "a5098ff9ca807fc1452136d55f9d975fc5642f34cbf99ce77ad7fe4c8dea15c7"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "plaque",
+    "badge"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the unlock plaque is the effect",
+  "kindWords": "unlock banner slide-in",
+  "flags": []
+}

@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ambient.cuckoo-clock-carving",
+  "src": {
+    "effects/ambient/cuckoo-clock-carving.ts": "d17f77725d2a8e2227ea9e10a6a6a614d677a8df511cf2568d13d3a0d8c9f0f5"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "workBench",
+    "lindenBlock",
+    "carvingKnife"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wood chip spray and curl remain without bench, block, knife",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:carvingKnife"
+  ]
+}

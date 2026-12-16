@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.floating-furniture-room",
+  "src": {
+    "effects/ambient/floating-furniture-room.ts": "61bd0842e899fc76603908afcc337a225a5daceb7353d098e8af3a1f2cc35f0e"
+  },
+  "kind": "other",
+  "kind2": "motes",
+  "objects": [
+    "bedstead"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling dust and light streams remain; nothing lifts",
+  "kindWords": "object levitation lift",
+  "fixes": [
+    "dropped bolts: drawn by sprites, effect matter",
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

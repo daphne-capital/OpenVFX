@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "arcane.counter-melody-shadow-twin",
+  "src": {
+    "effects/arcane/counter-melody-shadow-twin.ts": "f7776e5638d405671b8f49dcf94212e6a7ac150294bc325317297265b9aeb9de"
+  },
+  "kind": "echo",
+  "kind2": "vapour",
+  "objects": [
+    "lyre",
+    "shadowTwin"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breath mist and motes only; the lyre pair is the effect",
+  "flags": [
+    "split-shape:lyre:arcane-counter-melody-shadow-twin#counterLyre",
+    "split-shape:shadowTwin:arcane-counter-melody-shadow-twin#counterLyre"
+  ]
+}

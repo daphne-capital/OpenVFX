@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "tech.wire-wrap-post-coil",
+  "src": {
+    "effects/tech/wire-wrap-post-coil.ts": "d837ec9cc7844c489c70edd07d0631fc48f4f163b3280f48c4fff397b3fd45cc"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "coil",
+    "seatRing",
+    "post",
+    "tool"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only glints and flecks remain; no wire or post",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:coil",
+    "basic-shape:seatRing",
+    "moving-matter:tool"
+  ]
+}

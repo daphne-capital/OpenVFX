@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.spikes",
+  "src": {
+    "effects/earth/spikes.ts": "714e0b739ea15823ebf3962b65a90b46709bba2fc887eb68decc8d06960d00ad"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "spikes"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust, gravel and cracks remain; spikes are the effect",
+  "kindWords": "rising stone spikes",
+  "flags": []
+}

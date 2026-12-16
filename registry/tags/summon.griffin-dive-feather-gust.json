@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "summon.griffin-dive-feather-gust",
+  "src": {
+    "effects/summon/griffin-dive-feather-gust.ts": "753895922063c7778e6fc0f7b5ec495c45a67a7c53fa3df3d1c38249c1a38d92"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dive streak, feathers and dust gust remain",
+  "flags": []
+}

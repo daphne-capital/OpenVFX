@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.papercraft",
+  "src": {
+    "effects/ambient/papercraft.ts": "1c41846be12369e81d8c7add39c32c364b902099b21fc5b7c984f87e7815e89d"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "paper"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "creases and scraps remain; no crane to fold",
+  "kindWords": "paper self-folding",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

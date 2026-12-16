@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shield.sonic-barrier-air-dome",
+  "src": {
+    "effects/shield/sonic-barrier-air-dome.ts": "02d31f4950d534d414104b7d9936c2bf05feac0c5e937e2478d1602b4d73683c"
+  },
+  "kind": "shimmer",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air dome, ripples and chimes remain, all effect matter",
+  "flags": []
+}

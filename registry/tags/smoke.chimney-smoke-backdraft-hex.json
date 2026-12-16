@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.chimney-smoke-backdraft-hex",
+  "src": {
+    "effects/smoke/chimney-smoke-backdraft-hex.ts": "91a338e4b3dfa7ca49164c78675f67030796b35e2c7ef0a328fefe11d8d33af7"
+  },
+  "kind": "trace",
+  "kind2": "glyph",
+  "objects": [
+    "brickFlue"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing hex sigil and smoke tendril remain without the flue",
+  "flags": []
+}

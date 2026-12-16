@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.kerb-strip-chatter",
+  "src": {
+    "effects/ambient/kerb-strip-chatter.ts": "ccf98197d5189a10ea7d7159b957c1c16733b251ee267cff4b779a30f9e7daf8"
+  },
+  "kind": "shadow",
+  "kind2": "wave",
+  "objects": [
+    "kerbBlocks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shadow sweep and floodlight glare remain without kerb blocks",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.reed-switch-magnet-close",
+  "src": {
+    "effects/tech/reed-switch-magnet-close.ts": "c20afe791c4031e1c9c04dcbf275080d174da03589aee14df5fcd98be1679b3e"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "capsule",
+    "blades"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "inert gas glow and field rings remain without capsule",
+  "flags": []
+}

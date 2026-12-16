@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.hotels",
+  "src": {
+    "effects/ambient/hotels.ts": "a125af4bcc75acd89e6fc4a1139a902d7f4df0ace56a45b9d0a1af44731d74e5"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "drum",
+    "wings"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the turning door is the whole effect",
+  "flags": []
+}

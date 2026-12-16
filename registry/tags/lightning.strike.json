@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "lightning.strike",
+  "src": {
+    "effects/lightning/strike.ts": "22e26e8d9073e64709ec83f7f4b84a965db49e9942f59f92d5efe5041cac2afe"
+  },
+  "kind": "branch",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bolt, ring and pool need no object; all effect",
+  "flags": []
+}

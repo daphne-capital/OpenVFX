@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.sparring-mat-footfall-rings",
+  "src": {
+    "effects/energy/sparring-mat-footfall-rings.ts": "baa450df357d473847238225c6bb4a5ee3830b3cb5aef927f104c45ff18a6b3b"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "heelPrint"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "expanding echo rings remain without the heel print",
+  "flags": []
+}

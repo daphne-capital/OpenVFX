@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.disasters",
+  "src": {
+    "effects/ambient/disasters.ts": "b5aacfb26e81459270ad776ba94bd6a88606cafabd430b3d856062dc3437f915"
+  },
+  "kind": "rings",
+  "kind2": "deform",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "expanding earth rings and dust remain",
+  "flags": []
+}

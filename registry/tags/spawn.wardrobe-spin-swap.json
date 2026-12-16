@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "spawn.wardrobe-spin-swap",
+  "src": {
+    "effects/spawn/wardrobe-spin-swap.ts": "d54f26bd91d3183d9de3c4676ce14d9900bc1fc4095c2f662d2fee0247dbd3c2"
+  },
+  "kind": "sweep",
+  "kind2": "strips",
+  "objects": [
+    "tabard"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crest flash, sash ribbons and shreds remain without the tabard",
+  "flags": []
+}

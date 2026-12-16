@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.clay",
+  "src": {
+    "effects/earth/clay.ts": "efc6a47f5e102f427484908ea89421b58598295a7cb215045b8642d470bb361d"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "press dent, ridges and crumbs remain; no object",
+  "flags": []
+}

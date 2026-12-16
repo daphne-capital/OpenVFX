@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.g-force-gauge-rings",
+  "src": {
+    "effects/ui/g-force-gauge-rings.ts": "ac11800f3348e822b58878522e335bb1dc3ad2ea5d43b354c4b1d43dfd26bc91"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "dialBase"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tilting rings, pip and peak arc remain without dial base",
+  "flags": []
+}

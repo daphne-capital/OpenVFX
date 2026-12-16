@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.storyteller-lamp-circle",
+  "src": {
+    "effects/light/storyteller-lamp-circle.ts": "edeb8adc836a28357d69107397ecc14621f47f3ddd5bbb5e959bd3c2b469e43b"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "listenerFaces",
+    "centerLamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hearth pool, motes and ember ash remain",
+  "flags": []
+}

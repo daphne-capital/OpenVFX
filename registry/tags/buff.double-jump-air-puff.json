@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "buff.double-jump-air-puff",
+  "src": {
+    "effects/buff/double-jump-air-puff.ts": "745b1da8bd176b64a07d259d07000d7678f84beea57e772e0280fd6a7e4c2500"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air puffs and jump ring; no object",
+  "flags": []
+}

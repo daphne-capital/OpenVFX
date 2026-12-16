@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "charge.capacitor-charge-column",
+  "src": {
+    "effects/charge/capacitor-charge-column.ts": "e4c87d8b8d43a8baa5b37dcff2d98c4982b00860a1fccaa09871cfc0959b5b7f"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "column"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "charge"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drop and pool fill remain without the glass column",
+  "flags": []
+}

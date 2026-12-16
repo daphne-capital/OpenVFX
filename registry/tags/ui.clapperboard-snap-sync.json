@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.clapperboard-snap-sync",
+  "src": {
+    "effects/ui/clapperboard-snap-sync.ts": "6c4d9ca0bd0d5ab7aae43207c1f770ec15c1a31cec2daf356f46e4837f14afa7"
+  },
+  "kind": "jolt",
+  "kind2": "trail",
+  "objects": [
+    "slate",
+    "arm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snap flash, sync sparks and arc trail remain without board and arm",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "tech.draw-call-batch-merge",
+  "src": {
+    "effects/tech/draw-call-batch-merge.ts": "2cc508e1a290cda1ac59ff1d90464ce3f302ff709a7af81b5e74845ab2ba4460"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "conveyorBelt",
+    "chuteGuide"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "merge bar and clink sparks remain, not the crates",
+  "fixes": [
+    "dropped tinplateCrates: drawn by sim, effect matter"
+  ],
+  "flags": [
+    "moving-matter:chuteGuide"
+  ]
+}

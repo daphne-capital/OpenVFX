@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "wind.fantasy-races",
+  "src": {
+    "effects/wind/fantasy-races.ts": "91dc4ccefbf35fd83041ba608af83c78d61fd0c90575608e000f53f273712892"
+  },
+  "kind": "rings",
+  "kind2": "reflect",
+  "objects": [
+    "pool",
+    "reeds"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings need the pool surface",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.horror",
+  "src": {
+    "effects/ambient/horror.ts": "7b811882014dc329ee9dae0640d505806a468b48813029a8aa389dcc848933a1"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "creeping dark edges and dimming remain with no object",
+  "flags": []
+}

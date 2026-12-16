@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.tassel-fringe-sway",
+  "src": {
+    "effects/ambient/tassel-fringe-sway.ts": "2dc905bc14c223d4db30c357e89d8240cc0bc77ae7bd50d682422b14f4e52b9e"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "girthStrap"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hanging swaying tassels remain without the girth strap",
+  "flags": []
+}

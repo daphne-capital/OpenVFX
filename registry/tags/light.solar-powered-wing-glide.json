@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.solar-powered-wing-glide",
+  "src": {
+    "effects/light/solar-powered-wing-glide.ts": "0e9e77661272be7297a604bef97cee795bc7c9d4f36311436c8b7d5d1351bfa6"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "wingFrame"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cell wave needs the wing outline",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "signature.mirror-revival",
+  "src": {
+    "effects/signature/mirror-revival.ts": "4a9ffdb543564e1f48770000c5defbc0863c288127d35470c7fae3fe3ccc5d1d"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "mirror",
+    "reflection"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the reflected figure is the revival; only ripples remain",
+  "flags": []
+}

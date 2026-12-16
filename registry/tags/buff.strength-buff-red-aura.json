@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.strength-buff-red-aura",
+  "src": {
+    "effects/buff/strength-buff-red-aura.ts": "0559727b6243ac972b417eef5fbec36b7110fbb0a4fda8454b5eb7552196db85"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "red breathing aura is the whole effect",
+  "flags": []
+}

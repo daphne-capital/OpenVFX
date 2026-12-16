@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.god-games",
+  "src": {
+    "effects/ambient/god-games.ts": "c47a1742bde890ce1ce7da3d082b442a5fde31c9db7891efea60b9d941471cfc"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "hand",
+    "land"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust and rubble alone are not a lift",
+  "kindWords": "hand terrain lift",
+  "flags": []
+}

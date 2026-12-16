@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.cloud-lure-lanterns",
+  "src": {
+    "effects/light/cloud-lure-lanterns.ts": "0257fe24da84251bfaede864098713fcd43d7183ed491c4f48e3035e68529a4c"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [
+    "lantern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spiral wake, ember trail and cloud wisps remain",
+  "flags": [
+    "moving-matter:lantern"
+  ]
+}

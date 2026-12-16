@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.mesopotamia",
+  "src": {
+    "effects/ambient/mesopotamia.ts": "f6af49d344417e219bbc5525a88f1b1268e4a91393dd94214b754e05e12f7b6d"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "court",
+    "ramp",
+    "tower"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sliding shadows need the tower; nothing meaningful remains",
+  "flags": []
+}

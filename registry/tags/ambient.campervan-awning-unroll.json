@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.campervan-awning-unroll",
+  "src": {
+    "effects/ambient/campervan-awning-unroll.ts": "3657745909b43edcb9c8dd9423c43d3da2356c12a361cff17f2130301b5fd8ec"
+  },
+  "kind": "other",
+  "kind2": "motes",
+  "objects": [
+    "housing",
+    "ratchet",
+    "crankArm"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clicks and dust remain; the crank mechanism is the effect",
+  "kindWords": "crank ratchet mechanism",
+  "flags": []
+}

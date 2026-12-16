@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ambient.rubber-hose-wiggle-dance",
+  "src": {
+    "effects/ambient/rubber-hose-wiggle-dance.ts": "a8c5d15ef4a574ed4a695b7915f48a76367ff2523e46a41419cd08db9cbdadb3"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "stand",
+    "hat",
+    "hose",
+    "sleeve",
+    "glove"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the stretching rubber-hose arm is the whole effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "fire.ignite",
+  "src": {
+    "effects/fire/ignite.ts": "33f603d6f4eda2b8cfa6b71fe3213c2d6f3a003fb86038b937d1f63c255a04a3"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the flame burst is the effect",
+  "kindWords": "flame burst",
+  "flags": []
+}

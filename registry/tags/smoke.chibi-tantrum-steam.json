@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "smoke.chibi-tantrum-steam",
+  "src": {
+    "effects/smoke/chibi-tantrum-steam.ts": "8559b1559a67f4148534a3711a9c568cb9bdce7a9753784ccf29b8eca392b87e"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam puffs and rings remain",
+  "flags": []
+}

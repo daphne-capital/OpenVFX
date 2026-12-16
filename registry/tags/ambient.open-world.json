@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.open-world",
+  "src": {
+    "effects/ambient/open-world.ts": "b9587023458b3927c84dbe350de840e6a0be628e64674d7e51a94921319e602f"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fog rings and wisps clear; no object involved",
+  "flags": []
+}

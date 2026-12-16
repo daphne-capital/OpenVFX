@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "death.flicker-out",
+  "src": {
+    "effects/death/flicker-out.ts": "eab1f2e98b522b9bae5261f570452bdee9455b1f0a8f4d50579fedf809b18f6b"
+  },
+  "kind": "rim",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "outline blinks and puff remain",
+  "flags": []
+}

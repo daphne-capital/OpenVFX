@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.platinum-print-matte",
+  "src": {
+    "effects/light/platinum-print-matte.ts": "149d5e404626d318e0ddeaaa6495a4bed1ca130cc6a74a2e0c6ed7bf60827cf6"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [
+    "printSheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "raking light sweep and grain glints remain without the sheet",
+  "flags": []
+}

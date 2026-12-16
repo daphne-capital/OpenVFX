@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.americana",
+  "src": {
+    "effects/ambient/americana.ts": "f2892154088226cd7a83b59d322107ee2601e249c648d42f0b85e1fb2a3b8336"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "tubes"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pavement glow and reflections remain",
+  "flags": []
+}

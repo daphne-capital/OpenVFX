@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.seed-bomb-drone-drop",
+  "src": {
+    "effects/nature/seed-bomb-drone-drop.ts": "082637194bb916dc05d7a4444196170dfbead72e297bfe606f1ba52b6e79b242"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "drones"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seed pellets and dust remain as lane sowing without drones",
+  "kindWords": "seed drop lanes",
+  "flags": []
+}

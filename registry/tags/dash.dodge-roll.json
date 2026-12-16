@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "dash.dodge-roll",
+  "src": {
+    "effects/dash/dodge-roll.ts": "236e5b00af31dd4352d286bffc85c17485baf8ef72556cec1af35a4afb505ba2"
+  },
+  "kind": "trail",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scuff, dust and curl remain; no body is drawn",
+  "flags": []
+}

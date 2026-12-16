@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.pressure-gauge-needle-sweep",
+  "src": {
+    "effects/ui/pressure-gauge-needle-sweep.ts": "3ece29ed81d9d44b074c85257225778b16e2ee77a7713dc8792d32891365f1bc"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "brassFace",
+    "gaugeNeedle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ticks sweep and settle remain as a dial overlay",
+  "flags": []
+}

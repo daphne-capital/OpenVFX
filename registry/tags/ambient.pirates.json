@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.pirates",
+  "src": {
+    "effects/ambient/pirates.ts": "a3fe43f62641a9decb2bbf876546d3dfc0c09d508de33ca2998ebf893711f6c6"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "sheet",
+    "lamp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the routes darken on the parchment; without it they float",
+  "flags": []
+}

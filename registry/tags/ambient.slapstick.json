@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.slapstick",
+  "src": {
+    "effects/ambient/slapstick.ts": "81ab9b529b640ee2dd2e184910fea7e50bde96d2b4c6c54a4a8de3e7ce65f399"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "peel",
+    "shoe"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "skid streak and puffs need the peel and shoe",
+  "flags": []
+}

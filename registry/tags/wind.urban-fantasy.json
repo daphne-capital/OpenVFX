@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "wind.urban-fantasy",
+  "src": {
+    "effects/wind/urban-fantasy.ts": "ff44922ea71608f4774e122aaa0db6e1960bf1cd4cf693de47ca3f7f7d54b7f6"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "stalls",
+    "lamps"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rain and gust remain; no stalls or lamps to flare",
+  "flags": []
+}

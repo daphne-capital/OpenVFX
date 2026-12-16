@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "footstep.dust",
+  "src": {
+    "effects/footstep/dust.ts": "12db6dbbe3a51b17e0dbbc26e82940d8c1b41ffa021cd2499d75afce05d9c8a4"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puff and specks remain",
+  "flags": []
+}

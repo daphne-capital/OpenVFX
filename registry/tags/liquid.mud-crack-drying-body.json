@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.mud-crack-drying-body",
+  "src": {
+    "effects/liquid/mud-crack-drying-body.ts": "3271a9e92d20e69c8a5d89c9d7cfd8b4b1bfd24e652bb36d04f91501490b5a54"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "cuppedHands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drying crust, cracks and dust remain without the hands",
+  "flags": []
+}

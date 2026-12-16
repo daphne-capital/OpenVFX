@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.handheld-wobble-shake",
+  "src": {
+    "effects/screen/handheld-wobble-shake.ts": "13822aa7d8f0f58c6d067fff9f23e5bcb614151cec91946cac7c30a225fe73a8"
+  },
+  "kind": "jolt",
+  "kind2": "hud",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "camera sway, vignette and dust remain with no props",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "footstep.slide-dust",
+  "src": {
+    "effects/footstep/slide-dust.ts": "3c57bfe271aeaff25d95d06ed832770d8f8ceee3a5794270460af7f5db0883c3"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "footstep"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puffs, streaks and grit remain",
+  "flags": []
+}

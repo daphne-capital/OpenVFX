@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "spawn.spawn-and-death",
+  "src": {
+    "effects/spawn/spawn-and-death.ts": "e5c51ee0e750eb2a84e7f5b368d6fa54a704ea9f6b4b5a5634620c4b1a7292dc"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "figure"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ink rings and pool remain without the rising figure",
+  "flags": []
+}

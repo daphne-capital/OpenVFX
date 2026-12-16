@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.lag-spike-ripple",
+  "src": {
+    "effects/tech/lag-spike-ripple.ts": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
+  },
+  "kind": "other",
+  "kind2": "shimmer",
+  "objects": [
+    "hallWall"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shear bands need the wall to move",
+  "kindWords": "horizontal band shear",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

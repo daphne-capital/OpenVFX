@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.percussion-worlds",
+  "src": {
+    "effects/ambient/percussion-worlds.ts": "c34c9bf891ae6ddf33cc5af4c527d71237851f49f186f57f46b795377dc5ff7f"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "stick",
+    "tip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pale swing trail and crescent remain",
+  "flags": [
+    "moving-matter:stick",
+    "moving-matter:tip"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.figure-skate-edge-tracings",
+  "src": {
+    "effects/ice/figure-skate-edge-tracings.ts": "33231782dad1448d9cafa3b95693dd239c236152a1959830ee8e3cd2ad0342b2"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "rinkIce",
+    "skateBlade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "inside-edge hairline and glints remain without blade",
+  "flags": []
+}

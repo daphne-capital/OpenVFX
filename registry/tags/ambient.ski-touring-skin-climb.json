@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.ski-touring-skin-climb",
+  "src": {
+    "effects/ambient/ski-touring-skin-climb.ts": "270b9553f05ccaa2ba269dd6554b8fd9dde34b9a61d37cfb28d31ed22cf494f2"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "nozzle",
+    "skinStrip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glue sheen and frost remain without nozzle and skin",
+  "flags": []
+}

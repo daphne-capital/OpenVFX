@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "vehicle.boat-wake",
+  "src": {
+    "effects/vehicle/boat-wake.ts": "157c632d8cb240e5a852910c4d39a50af4097f6dcaf2aab97d889c45dd1c5392"
+  },
+  "kind": "trail",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "V-wake foam, stern band and bow spray remain",
+  "flags": []
+}

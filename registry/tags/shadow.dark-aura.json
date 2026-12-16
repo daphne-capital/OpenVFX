@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.dark-aura",
+  "src": {
+    "effects/shadow/dark-aura.ts": "7fe224abe1eab6a920c6b280dc6f038ab2f56ecefdc40309a2e51ead8d4c8edc"
+  },
+  "kind": "vapour",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising wisps, flames and dark pool need no object parts",
+  "flags": []
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "slash.flurry",
+  "src": {
+    "effects/slash/flurry.ts": "b518947b87af8be9d50d00a12db31d26ace1b307b6d6dbc65fb582f58a8560d7"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cut strokes and burst need no object; all effect",
+  "kindWords": "rapid slash strokes",
+  "flags": []
+}

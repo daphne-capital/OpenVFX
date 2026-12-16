@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.rain-on-lens",
+  "src": {
+    "effects/screen/rain-on-lens.ts": "44d976cca587a30e01a0c5b9126fc341a1238e927d3e2ea593d59d973c9a8a9d"
+  },
+  "kind": "drops",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "running drops and wet streaks remain",
+  "flags": []
+}

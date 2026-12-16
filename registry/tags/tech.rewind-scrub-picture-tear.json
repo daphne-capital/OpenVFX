@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.rewind-scrub-picture-tear",
+  "src": {
+    "effects/tech/rewind-scrub-picture-tear.ts": "6d1f38bf42cb1b7541a730375f94ec275eabc95110aa7c02cd1b720b90d73ce5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "cassetteFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smear strips and static remain",
+  "kindWords": "tape scrub smear",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "projectile.bolt",
+  "src": {
+    "effects/projectile/bolt.ts": "2a44c1e7121594d7fd59e767a83e0101b859291c9b627547affcc6c017d71e81"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flying trail, burst and sparks; nothing to remove",
+  "flags": []
+}

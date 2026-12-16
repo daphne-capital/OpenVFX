@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.voxel",
+  "src": {
+    "effects/ui/voxel.ts": "10f16d2858664e8e8afff26b291ceb121afb59d0cec62429139e4ba44be1d819"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cell highlight, edge glow and flash remain without cube",
+  "fixes": [
+    "dropped cube: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

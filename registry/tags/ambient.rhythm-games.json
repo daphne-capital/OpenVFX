@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.rhythm-games",
+  "src": {
+    "effects/ambient/rhythm-games.ts": "a63adc7d4425e750d61297feb2ed0af532c27bce3916d8d5cea315c30271dcd4"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "rails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scrolling note lanes and the judgment line remain",
+  "kindWords": "scrolling note lanes",
+  "flags": []
+}

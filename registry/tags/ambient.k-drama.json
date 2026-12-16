@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.k-drama",
+  "src": {
+    "effects/ambient/k-drama.ts": "ee205523d3884393649b9e2cbc79dbf0fbea9bc1cde66ea72b0d586af662a364"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [
+    "lamp"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breath cloud and falling snow remain without the lamp",
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "vehicle.exhaust",
+  "src": {
+    "effects/vehicle/exhaust.ts": "fb35f64d20933cf843ca5f44a418311190940dcb42d5490bb20e10d63f55d6b6"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "nozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puffs, wisps and cinders remain",
+  "flags": [
+    "moving-matter:nozzle"
+  ]
+}

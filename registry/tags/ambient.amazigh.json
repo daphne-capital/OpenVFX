@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.amazigh",
+  "src": {
+    "effects/ambient/amazigh.ts": "1f5b94e7d59d63fee79c8f53da074822e2b208d4532aaddb789a88d1b09b8b1e"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "tower"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light sliding down the tower face is the whole effect",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.canids",
+  "src": {
+    "effects/ambient/canids.ts": "488cc49416612f7fd6b30cb9e261c4ca74e94be1af8dcb9e4403eeaf3d04e5d2"
+  },
+  "kind": "rings",
+  "kind2": "motes",
+  "objects": [
+    "ridge",
+    "wolf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pale sound rings and falling snow remain without wolf or ridge",
+  "flags": []
+}

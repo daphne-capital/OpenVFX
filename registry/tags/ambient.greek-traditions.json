@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.greek-traditions",
+  "src": {
+    "effects/ambient/greek-traditions.ts": "5034f49b2cd0e336bf6ed163f8cb8a1ff4407e9d1dd36c675e11e3cb8272aaf4"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lime wash front and flecks remain without the wall",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.kawaii",
+  "src": {
+    "effects/slash/kawaii.ts": "a2ef76e09712f4ff240d8a6eed9d75ac705d07af041ac608d23596325af0514d"
+  },
+  "kind": "sweep",
+  "kind2": "creep",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crescent swipe and blush spread remain",
+  "flags": []
+}

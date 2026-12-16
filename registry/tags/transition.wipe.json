@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.wipe",
+  "src": {
+    "effects/transition/wipe.ts": "e89f15c8b52866456e32db3d0f00ceb2029609bfe9ec1dac409d3f9e76d35f5f"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cover, leading band and edge remain",
+  "flags": []
+}

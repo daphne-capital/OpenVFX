@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.gardening",
+  "src": {
+    "effects/nature/gardening.ts": "b658326d32a91bdfe2c56a53d86ca66d07d10909e0deda30499cc99097007d2f"
+  },
+  "kind": "growth",
+  "kind2": "bubbles",
+  "objects": [
+    "bean",
+    "root",
+    "rootlets"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water bubbles and light remain, but nothing grows",
+  "flags": [
+    "moving-matter:bean",
+    "moving-matter:root"
+  ]
+}

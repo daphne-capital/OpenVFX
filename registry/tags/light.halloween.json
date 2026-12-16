@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.halloween",
+  "src": {
+    "effects/light/halloween.ts": "0094b73dbe4e5c3333d66bc52b0402f0a802f74f7053b924252e507103251a10"
+  },
+  "kind": "lightcast",
+  "kind2": "peel",
+  "objects": [
+    "pumpkin",
+    "lid"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beams and embers remain without the pumpkin and lid",
+  "flags": []
+}

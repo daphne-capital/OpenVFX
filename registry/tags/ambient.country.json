@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.country",
+  "src": {
+    "effects/ambient/country.ts": "7152c7063c4019eb208074fcf4b1e70cef4f2775c4a377285a87a6d9ed99d9d0"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "tubes"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "letter tubes carry the flicker; only a light pool remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

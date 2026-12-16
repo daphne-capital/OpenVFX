@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.diwali",
+  "src": {
+    "effects/ambient/diwali.ts": "95cc73efd01b44e6b7759b7c1c9476633a827b32968bc7528f6da5e3f244c7a1"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "clay",
+    "thumb",
+    "tool"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only crumbs and glints remain; no dish",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "basic-shape:thumb",
+    "basic-shape:tool"
+  ]
+}

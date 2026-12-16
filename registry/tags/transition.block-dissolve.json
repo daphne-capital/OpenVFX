@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.block-dissolve",
+  "src": {
+    "effects/transition/block-dissolve.ts": "f3916ea1316f213a26b611b41d63b155f7f841ca48bbd5e0a2d863d0131d1f17"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "square tile wipe; no object parts",
+  "flags": []
+}

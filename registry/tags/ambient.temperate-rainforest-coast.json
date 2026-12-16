@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.temperate-rainforest-coast",
+  "src": {
+    "effects/ambient/temperate-rainforest-coast.ts": "a7a861dcdf8e1566fc2717905ee2ee1949e9ab5ec11a3e008c08f9044e2e2682"
+  },
+  "kind": "lightcast",
+  "kind2": "fog",
+  "objects": [
+    "trunk",
+    "crown"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light shafts and mist remain; no tree is drawn",
+  "flags": []
+}

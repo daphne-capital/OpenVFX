@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.cobblestone-golem-rise",
+  "src": {
+    "effects/earth/cobblestone-golem-rise.ts": "0b9d7b06ba678b86a39e0fc22284775092012670ea22d9f693fdccc59274c8a4"
+  },
+  "kind": "deform",
+  "kind2": "debris",
+  "objects": [
+    "settRing",
+    "golemCore"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heave wave and grit cascade remain without setts and golem",
+  "flags": []
+}

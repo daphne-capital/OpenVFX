@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.ski-race-start-lights",
+  "src": {
+    "effects/light/ski-race-start-lights.ts": "77e4307630773aba42e37ead25d3f56c32edc67e372ee02d809696b535198b1a"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "lampFrame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp sequence and snow bloom remain without frame",
+  "flags": []
+}

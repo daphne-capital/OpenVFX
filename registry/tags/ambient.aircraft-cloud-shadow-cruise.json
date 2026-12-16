@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.aircraft-cloud-shadow-cruise",
+  "src": {
+    "effects/ambient/aircraft-cloud-shadow-cruise.ts": "8fb636bd111d9b7fe97c1e5103643ed491adc530f37f68f6d245d70863968e96"
+  },
+  "kind": "shadow",
+  "kind2": "vapour",
+  "objects": [
+    "airframe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cloud mist and contrail wake remain",
+  "flags": []
+}

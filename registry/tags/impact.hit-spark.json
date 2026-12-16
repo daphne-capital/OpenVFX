@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.hit-spark",
+  "src": {
+    "effects/impact/hit-spark.ts": "5f2a311e1b29a5b607009bb3055572ea642c1fa81582534f67d200716686cd88"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks, burst and ring remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.petal-bloom-to-bird",
+  "src": {
+    "effects/nature/petal-bloom-to-bird.ts": "84537c2c2985a77464f3b305912c3ca6564eedc9958bb288e0b9311f92ed1826"
+  },
+  "kind": "peel",
+  "kind2": "spray",
+  "objects": [
+    "bloom",
+    "bird"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "petal curls and shed petals remain as a spray",
+  "flags": []
+}

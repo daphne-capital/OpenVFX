@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.rock-dust-fertiliser-spread",
+  "src": {
+    "effects/earth/rock-dust-fertiliser-spread.ts": "48059201cd8cb923752e18c3b8e3bd4e2172e3657506b9eb9b85b01ecfd8bc0a"
+  },
+  "kind": "grains",
+  "kind2": "vapour",
+  "objects": [
+    "fieldBed",
+    "spreaderArm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust fan and grains remain without spreader",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.hit-marker",
+  "src": {
+    "effects/ui/hit-marker.ts": "802feec77b578dd4c59c1768f79a804e12ae07f6f1dc1aa360631aa4ae8568be"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "crosshair ticks, ring and glow remain; no object",
+  "flags": []
+}

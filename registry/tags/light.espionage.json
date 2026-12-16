@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "light.espionage",
+  "src": {
+    "effects/light/espionage.ts": "b5e944be1a1b0492547ed74197346f5873b99826d8aa38c98f4836ec48ea544c"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "paper",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the writing darkens on the paper; it floats without it",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

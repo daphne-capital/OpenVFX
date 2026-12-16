@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "debuff.tarnish-silver-spoon-hex",
+  "src": {
+    "effects/debuff/tarnish-silver-spoon-hex.ts": "6943f62ec6a04b2d75c143efd2166206c51ac86d9f8861effb87069d324a9936"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "silverSpoon"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tarnish creep needs the spoon surface to spread on",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

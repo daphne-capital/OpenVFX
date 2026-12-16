@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.checkout",
+  "src": {
+    "effects/ui/checkout.ts": "58b66e1554a3530e9b9eac5a1b850ab758b1b8ac611ef4accfdf5bfaf3da94dd"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "tile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flight trail, sparks and motes remain without the tile",
+  "flags": [
+    "moving-matter:tile"
+  ]
+}

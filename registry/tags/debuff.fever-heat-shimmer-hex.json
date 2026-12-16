@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.fever-heat-shimmer-hex",
+  "src": {
+    "effects/debuff/fever-heat-shimmer-hex.ts": "9f8d634cca68d98390231811973abec8747ea04c55ee3b9052c600e2122d961b"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat veil, crown and hex ring remain",
+  "flags": []
+}

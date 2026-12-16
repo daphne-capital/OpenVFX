@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.aerial-survey-grid-lines",
+  "src": {
+    "effects/ambient/aerial-survey-grid-lines.ts": "5a002023e41161c3c30dfa1d46160349c73f080ce0c3b2cd7f7e4d31b0a8455a"
+  },
+  "kind": "lamprow",
+  "kind2": "hud",
+  "objects": [
+    "mapSheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lit dashes igniting in order remain without the paper map",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "nature.regen-buff-leaf-spiral",
+  "src": {
+    "effects/nature/regen-buff-leaf-spiral.ts": "0262ddb4fd00c08a4c433f697e0da19c09fa77c7159fe41bea1936da5eedb838"
+  },
+  "kind": "vortex",
+  "kind2": "glow",
+  "objects": [
+    "sprout"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "leaf spiral, ribbons and pulse remain; sprout is off",
+  "flags": []
+}

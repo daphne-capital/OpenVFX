@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.dragonfly-wing-flicker",
+  "src": {
+    "effects/nature/dragonfly-wing-flicker.ts": "8e2f59f1466091f839456dad043264750689b1a402a962d24041477e8642728b"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "forewings",
+    "hindwings"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the wings are the effect; glints alone read as nothing",
+  "kindWords": "wing unfold and flutter",
+  "flags": []
+}

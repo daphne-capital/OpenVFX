@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.microbes",
+  "src": {
+    "effects/ambient/microbes.ts": "aa89a1d810ddccda093efe2b2b41c25ba146f4cdb0611fd1ab95d01a7b945034"
+  },
+  "kind": "creep",
+  "kind2": "growth",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spreading colony rings and spokes remain",
+  "flags": []
+}

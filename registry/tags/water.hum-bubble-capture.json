@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.hum-bubble-capture",
+  "src": {
+    "effects/water/hum-bubble-capture.ts": "5611df1277a9fffdb7ea75b0e7e57336d49fe8da1b209cb817cee9cdbbdfa037"
+  },
+  "kind": "bubbles",
+  "kind2": "rings",
+  "objects": [
+    "soapDish",
+    "reedWand"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubble, rings and drops remain without the wand",
+  "flags": [
+    "moving-matter:reedWand"
+  ]
+}

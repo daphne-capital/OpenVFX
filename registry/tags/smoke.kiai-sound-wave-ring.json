@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.kiai-sound-wave-ring",
+  "src": {
+    "effects/smoke/kiai-sound-wave-ring.ts": "46aa48ab5ede1b09d7d9cb02f0b55f620e37591b3be412a739569d16bba48897"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [
+    "dojoFloor",
+    "breathRow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breath haze and kiai ring remain without figures",
+  "flags": []
+}

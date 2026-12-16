@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.ledger-block-seal",
+  "src": {
+    "effects/tech/ledger-block-seal.ts": "2d85445496f40280350e4afdf5646d4fa72a9997dd081c6a94e580c09d0e237d"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "darkPlinth",
+    "slabColumn"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "edge light has no slabs to climb without the column",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

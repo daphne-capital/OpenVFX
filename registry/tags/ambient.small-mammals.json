@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.small-mammals",
+  "src": {
+    "effects/ambient/small-mammals.ts": "3cd12358d891b6c71eed58514e0c056d40bd65c988b3455b226bbd08c5cfe485"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "acorn"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust ring and burying dots remain",
+  "flags": [
+    "basic-shape:acorn"
+  ]
+}

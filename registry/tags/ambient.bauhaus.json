@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.bauhaus",
+  "src": {
+    "effects/ambient/bauhaus.ts": "697fe222ecae75bcef050a336ecf58e7c4c84e135d834ba0b430b4c089776b84"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all parts are the shapes; nothing to switch off",
+  "flags": []
+}

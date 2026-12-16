@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ui.achievements",
+  "src": {
+    "effects/ui/achievements.ts": "38755dd35ec373070cf1c39278a249642642d0c18a2516476f43a1e4214cb6bc"
+  },
+  "kind": "peel",
+  "kind2": "glow",
+  "objects": [
+    "banner",
+    "badge"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the banner and badge are the unlock; only the halo remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "basic-shape:badge"
+  ]
+}

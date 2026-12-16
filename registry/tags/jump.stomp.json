@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "jump.stomp",
+  "src": {
+    "effects/jump/stomp.ts": "2d375e8d7b04ef95a1d1666a447927450d7250b466dd88def88951d7c98ae9cf"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rebound ring and flying stars remain",
+  "flags": []
+}

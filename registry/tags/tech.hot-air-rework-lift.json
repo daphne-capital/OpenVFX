@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.hot-air-rework-lift",
+  "src": {
+    "effects/tech/hot-air-rework-lift.ts": "fdc253ee8e250454053900744576672ca8a8e196cd1941f46b1ec42d7f6971be"
+  },
+  "kind": "shimmer",
+  "kind2": "motes",
+  "objects": [
+    "nozzleThroat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat haze and drifting embers remain without the nozzle",
+  "flags": []
+}

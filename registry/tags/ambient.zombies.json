@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.zombies",
+  "src": {
+    "effects/ambient/zombies.ts": "d09e5c4cc8373b14f72ce20d6e88bca8c8094f8a87fc7a8b8cf346a9cc08ad2e"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "porch"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp pool and mist remain; no figures to lurch",
+  "fixes": [
+    "dropped crowd: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

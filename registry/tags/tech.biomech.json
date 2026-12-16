@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.biomech",
+  "src": {
+    "effects/tech/biomech.ts": "4118ef6247562da03111567108563f908c0e3ed9e454fa48c7f4e9361e37c01c"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "dock",
+    "hull",
+    "ribs",
+    "tanks"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breathing hull is the effect; glow and mist read as nothing",
+  "flags": []
+}

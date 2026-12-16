@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.entropy",
+  "src": {
+    "effects/ambient/entropy.ts": "94e1491b24a39f899255b5a61d08009dab88d08fdc9fd5bc1505193cbfb5bc10"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "fruit",
+    "peel"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bruise needs the fruit; drifting juice alone reads as nothing",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "portal.avatar-login-assembly",
+  "src": {
+    "effects/portal/avatar-login-assembly.ts": "04a8dd89e35e55b29699f17054958a4fdc2e921c6eb6594109c91fbdc7df6be4"
+  },
+  "kind": "trace",
+  "kind2": "glow",
+  "objects": [
+    "floorThreshold",
+    "avatarFigure",
+    "gateFrame"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the gate frame and its traced edges are the effect",
+  "flags": [
+    "basic-shape:floorThreshold"
+  ]
+}

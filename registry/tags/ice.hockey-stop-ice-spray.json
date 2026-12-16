@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.hockey-stop-ice-spray",
+  "src": {
+    "effects/ice/hockey-stop-ice-spray.ts": "acf4b64a10d7573d6b4c40d67a506e1ceaf98bfc0477a77870988b199685940b"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [
+    "sheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flung shavings, frost and snow cloud remain",
+  "flags": [
+    "moving-matter:sheet"
+  ]
+}

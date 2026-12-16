@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ice.runway-snow-plough-spray",
+  "src": {
+    "effects/ice/runway-snow-plough-spray.ts": "02d5ba9dca925630933133c83c175ee30c2aa0e14d87fd13cf38b2fb37740b58"
+  },
+  "kind": "grains",
+  "kind2": "spray",
+  "objects": [
+    "runwayStrip",
+    "ploughBlade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snow windrow curl and spray remain",
+  "flags": [
+    "moving-matter:ploughBlade"
+  ]
+}

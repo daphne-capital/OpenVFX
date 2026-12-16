@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.flip-phone-clamshell-open",
+  "src": {
+    "effects/tech/flip-phone-clamshell-open.ts": "bd7d5e1aa01eeb4fc7b4561bf4bf990ecd1212a015dbfddab7e98e6cfffe82bf"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "handsetBase",
+    "clamshellLid"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only snap rings and seam dust remain; no handset",
+  "kindWords": "clamshell hinge open",
+  "flags": []
+}

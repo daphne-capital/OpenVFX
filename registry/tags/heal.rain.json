@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "heal.rain",
+  "src": {
+    "effects/heal/rain.ts": "02f21d05fb558bb782ad44821edac80af4683119d084c8b0f06a106a715e719a"
+  },
+  "kind": "drops",
+  "kind2": "glints",
+  "objects": [
+    "cloud"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light rain, sparkles and ground rings remain without the cloud",
+  "flags": []
+}

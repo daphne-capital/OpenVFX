@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "cosmic.stars",
+  "src": {
+    "effects/cosmic/stars.ts": "09fafe894bd8f8ff0e02a88362b5c53fcb6149dc1ca124e565064531eb159ea0"
+  },
+  "kind": "fog",
+  "kind2": "rim",
+  "objects": [
+    "pillar"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the gas pillar is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

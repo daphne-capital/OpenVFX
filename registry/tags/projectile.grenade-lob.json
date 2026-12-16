@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "projectile.grenade-lob",
+  "src": {
+    "effects/projectile/grenade-lob.ts": "a3ff9ff8823d9714e412456a2e932cff21d0df729f660527b4378617c4c56c54"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "body"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arc, smoke trail and blast remain without the grenade body",
+  "fixes": [
+    "dropped fuse: drawn by sim, effect matter"
+  ],
+  "flags": [
+    "moving-matter:body"
+  ]
+}

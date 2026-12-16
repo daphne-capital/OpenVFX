@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "pickup.cowrie-shell-shower",
+  "src": {
+    "effects/pickup/cowrie-shell-shower.ts": "66b7fdf2e5b6bb99ad65daf4979c2973efd25de48d63fc95c11da4cae640eb70"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "sack"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shells pouring and heaping remain without the sack",
+  "flags": []
+}

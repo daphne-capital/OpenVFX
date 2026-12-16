@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.scoring-flag-point-lights",
+  "src": {
+    "effects/light/scoring-flag-point-lights.ts": "4d094f7c6eda358975cc623322dc7661ba29769901567f9566e1a40de6c33eeb"
+  },
+  "kind": "jolt",
+  "kind2": "lamprow",
+  "objects": [
+    "matEdge",
+    "refereeFlag"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "point lights and snap sparks remain without mat and flag",
+  "flags": []
+}

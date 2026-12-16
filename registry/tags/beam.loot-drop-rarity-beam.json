@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "beam.loot-drop-rarity-beam",
+  "src": {
+    "effects/beam/loot-drop-rarity-beam.ts": "b98fc37e44d23e322bfa54c21de807218b06601a5671b6078004ba7c52ac4ffb"
+  },
+  "kind": "other",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "beam"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object drawn; the whole column is the effect",
+  "kindWords": "light column beam",
+  "flags": []
+}

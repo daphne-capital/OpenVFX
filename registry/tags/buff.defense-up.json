@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "buff.defense-up",
+  "src": {
+    "effects/buff/defense-up.ts": "1817d6055be03e56780a3d7beb989714471d9382953debc407d65dce4b1eedfe"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "plates"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the plates are the effect; glints and sparks alone are not",
+  "kindWords": "armour plates snapping on",
+  "flags": [
+    "split-shape:plates:armour#armourShell"
+  ]
+}

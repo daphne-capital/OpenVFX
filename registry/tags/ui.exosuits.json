@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "ui.exosuits",
+  "src": {
+    "effects/ui/exosuits.ts": "6b4d6e191653e86cd7579b0edcc0ecc8712bf109eee1e2bf7bf6f4f5f9428fd3"
+  },
+  "kind": "other",
+  "kind2": "trace",
+  "objects": [
+    "sleeves",
+    "lock"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the armour sleeves and latches are the effect",
+  "kindWords": "armour leg seal",
+  "fixes": [
+    "dropped vents: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "basic-shape:lock"
+  ]
+}

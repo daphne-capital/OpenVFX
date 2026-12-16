@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "lightning.chain",
+  "src": {
+    "effects/lightning/chain.ts": "27a03e0cc1d0b97a58cecce9c2dcdf411cc7044309ce66ecbaa5f3b4eae77cd0"
+  },
+  "kind": "branch",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all parts are bolt, ring and spark effect matter",
+  "flags": []
+}

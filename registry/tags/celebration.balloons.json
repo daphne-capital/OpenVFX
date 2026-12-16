@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "celebration.balloons",
+  "src": {
+    "effects/celebration/balloons.ts": "9a22c54a37c4cec11be4e1420503273e5ef24e84f56879fc66985ca814dec972"
+  },
+  "kind": "flock",
+  "kind2": "motes",
+  "objects": [
+    "strings",
+    "balloons"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparkles and light remain; the balloons are the effect",
+  "flags": []
+}

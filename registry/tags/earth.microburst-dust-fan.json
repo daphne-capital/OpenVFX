@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.microburst-dust-fan",
+  "src": {
+    "effects/earth/microburst-dust-fan.ts": "11bf1a1c4df5c36f25effb67f42020638ade777788aed4ea74303770ab7d44cc"
+  },
+  "kind": "wave",
+  "kind2": "rings",
+  "objects": [
+    "grassField"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gust ring and dust fan remain without the grass field",
+  "flags": []
+}

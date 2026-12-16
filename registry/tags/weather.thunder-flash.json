@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "weather.thunder-flash",
+  "src": {
+    "effects/weather/thunder-flash.ts": "b63453505b9a5a250dc19ec8198c5197f5c40ff36c2efd71056fddf9c2f904d5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "clouds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sky flash and bolt remain without the cloud shapes",
+  "kindWords": "sky lightning flash",
+  "flags": []
+}

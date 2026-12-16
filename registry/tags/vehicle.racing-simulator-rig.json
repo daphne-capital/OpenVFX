@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "vehicle.racing-simulator-rig",
+  "src": {
+    "effects/vehicle/racing-simulator-rig.ts": "9de61f546ba5d8111e1d4e88a9ea00476ccc9409b32dde1af1c3cd5a0df840e6"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "basePlate",
+    "actuators",
+    "seatFrame"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "servo whine and brake sparks remain; rig motion is the effect",
+  "flags": []
+}

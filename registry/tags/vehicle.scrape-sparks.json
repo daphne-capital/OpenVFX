@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "vehicle.scrape-sparks",
+  "src": {
+    "effects/vehicle/scrape-sparks.ts": "67742bcfc0b1c370e9cf899b46c3114c8d5cde5a4470b117160d33a8ca2db450"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks, flyers and gouge are the whole effect",
+  "flags": []
+}

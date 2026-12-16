@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.potentiometer-ring-sweep",
+  "src": {
+    "effects/tech/potentiometer-ring-sweep.ts": "988ce0738620ce6c6125c0144539e010a92bc31081f96b438c9ddfd46b893451"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "track",
+    "wiper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing trail arc remains without the track and wiper",
+  "flags": []
+}

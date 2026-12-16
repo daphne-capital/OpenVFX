@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.finance",
+  "src": {
+    "effects/ambient/finance.ts": "db9c9ef86382f2762e53fc562896c93a9337f996db5be8f64743308501ad0bb4"
+  },
+  "kind": "glints",
+  "kind2": null,
+  "objects": [
+    "coin"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rim glints need the spinning coin",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "split-shape:coin:ambient-coin-spin#coinSpin"
+  ]
+}

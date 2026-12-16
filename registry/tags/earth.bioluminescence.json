@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.bioluminescence",
+  "src": {
+    "effects/earth/bioluminescence.ts": "15d027fb771d66818a51a8ae0ae5d8691ffc28cf6cb334aeca4aa909f3ceb0aa"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "bow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing wake ribbon remains without the bow",
+  "flags": []
+}

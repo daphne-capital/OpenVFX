@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.deserts",
+  "src": {
+    "effects/earth/deserts.ts": "61764f5e2c401cf4df93382290eeb5b5d08b0a5b5ff0d810a3e2317023cd6bfe"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "dune"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blowing sand grains and haze remain without the dune",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

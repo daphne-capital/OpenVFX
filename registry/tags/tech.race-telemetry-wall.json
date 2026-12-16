@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.race-telemetry-wall",
+  "src": {
+    "effects/tech/race-telemetry-wall.ts": "16fd94da329316a8b5ebd9f9fd71eb119d281e0dc67e653e6791f75e2fb03bca"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [
+    "monitorWall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed trace, scan grids and power sweep remain without the monitors",
+  "flags": []
+}

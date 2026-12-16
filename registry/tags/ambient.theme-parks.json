@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.theme-parks",
+  "src": {
+    "effects/ambient/theme-parks.ts": "666bb07c658e0f067a2d49911fdc76c190719f0306fdc9ac9c1019d5dbfc6aa7"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "rail",
+    "chain",
+    "cars"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chain, rail and cars are the whole ride",
+  "kindWords": "coaster lift chain",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

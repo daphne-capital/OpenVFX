@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ice.telemark-turn-ribbons",
+  "src": {
+    "effects/ice/telemark-turn-ribbons.ts": "562b6f706a6dc9df19f6fee383c473c1c277a418f456128dff71286900e64b2a"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "dipBank",
+    "carveSki"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "ice"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "carved snow ribbon remains without the slope and ski",
+  "flags": [
+    "moving-matter:carveSki"
+  ]
+}

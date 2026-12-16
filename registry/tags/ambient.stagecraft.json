@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.stagecraft",
+  "src": {
+    "effects/ambient/stagecraft.ts": "5b81a3ec20f5fc7da7d10bdcfff8a90c9d6ec5f9ebebd6950fbc1da08c071e14"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "curtain",
+    "rod",
+    "boards"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gold spill remains, but the rising curtain is the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

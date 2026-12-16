@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "vehicle.bmx-race-gate-drop",
+  "src": {
+    "effects/vehicle/bmx-race-gate-drop.ts": "163342b49aa40cddadbc23bf83357e555bd60cd4508d0fcaa8b6861333eface8"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "gateFrame"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "launch flash and grit remain, but the gate snap is the effect",
+  "fixes": [
+    "dropped pins: drawn by sprites, effect matter",
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

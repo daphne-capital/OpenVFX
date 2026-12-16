@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "heal.revive",
+  "src": {
+    "effects/heal/revive.ts": "76d3732e09abde315387eda57ce35522767010d429f4a45e428cd3eb82866d7e"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light shaft, rings and motes remain",
+  "flags": []
+}

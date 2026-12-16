@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.tyre-compound-stripes",
+  "src": {
+    "effects/vehicle/tyre-compound-stripes.ts": "d89748eccc0cb718452b4f07a6930e8dce8b6e617f0529fa39bebf46ee7643e0"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "wheel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "painted stripe trace and gloss remain without wheel",
+  "flags": []
+}

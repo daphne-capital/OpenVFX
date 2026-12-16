@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.typography",
+  "src": {
+    "effects/energy/typography.ts": "2c709a907603d8013d056985fa8c911a254cf910372cd1df77c70cdedd215eff"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wedge sweep and focus pass remain on any line",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.burning",
+  "src": {
+    "effects/debuff/burning.ts": "c80b26459b112a7a98bf26178460632ddf175c8ac24b6d57f39da71240f81e11"
+  },
+  "kind": "other",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "clinging flames, smoke and embers remain; no object",
+  "kindWords": "clinging body flames",
+  "flags": []
+}

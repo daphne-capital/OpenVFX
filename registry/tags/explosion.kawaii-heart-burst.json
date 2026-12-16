@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "explosion.kawaii-heart-burst",
+  "src": {
+    "effects/explosion/kawaii-heart-burst.ts": "aaddf9fad85576b894e2b4a7a221b389f2e5eb91eb5723e4c2f4c660c729d78d"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [
+    "cushion",
+    "heart"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pop ring, puffs and sparkles remain",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "arcane.levitation-meditation-float",
+  "src": {
+    "effects/arcane/levitation-meditation-float.ts": "2a2f7b8619ac2755a648ddf91ba578dd3d252d3f77a03c82e5eda0fb98110b92"
+  },
+  "kind": "orbit",
+  "kind2": "glow",
+  "objects": [
+    "cushion"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hover rings, aura and shadow remain without cushion",
+  "fixes": [
+    "dropped pebbles: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

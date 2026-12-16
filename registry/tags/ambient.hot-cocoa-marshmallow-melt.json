@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.hot-cocoa-marshmallow-melt",
+  "src": {
+    "effects/ambient/hot-cocoa-marshmallow-melt.ts": "1c2f591622ef7291d016f8d28b7cf4f750aaaee7fb7a880a1f34743c4c1cb982"
+  },
+  "kind": "vapour",
+  "kind2": "deform",
+  "objects": [
+    "mug",
+    "marshmallow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam wisps and cocoa ripples remain",
+  "flags": [
+    "moving-matter:marshmallow"
+  ]
+}

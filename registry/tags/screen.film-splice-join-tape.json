@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "screen.film-splice-join-tape",
+  "src": {
+    "effects/screen/film-splice-join-tape.ts": "560af4be59d93e67c374a226ce91107674f06189391cefa98a4ddfd1207cb4c1"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "filmStrip",
+    "guide",
+    "blade"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "screen"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "score line needs the blade; nothing meaningful remains",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

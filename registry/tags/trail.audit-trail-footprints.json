@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "trail.audit-trail-footprints",
+  "src": {
+    "effects/trail/audit-trail-footprints.ts": "59c5d0fe1ea4eeb2ead62d330fd3481c4efd66487fff99a67de02c18ca5c078b"
+  },
+  "kind": "lamprow",
+  "kind2": "trail",
+  "objects": [
+    "tileGrid"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "footprints remain without the tile grid",
+  "flags": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.thriller",
+  "src": {
+    "effects/ambient/thriller.ts": "df9b7b4dc7ea8f2fa106435125f7f994c4e79bf6521057316ac78c42649a3b03"
+  },
+  "kind": "shadow",
+  "kind2": "glow",
+  "objects": [
+    "door",
+    "clock"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light gap and passing shadow remain without door",
+  "flags": []
+}

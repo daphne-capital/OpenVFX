@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.fountains",
+  "src": {
+    "effects/ambient/fountains.ts": "945704807530bec2b7638481354fa9454e94d7c60404893ba39f86e6cff9331a"
+  },
+  "kind": "wave",
+  "kind2": "vapour",
+  "objects": [
+    "basin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "jet columns, spray and mist remain without the basin",
+  "flags": []
+}

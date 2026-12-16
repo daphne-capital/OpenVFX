@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.madagascar",
+  "src": {
+    "effects/ambient/madagascar.ts": "1b1b6cc73e0ef899d50a61d56402654b3aa7a42dcf10a413a5ecca9fdd326ea8"
+  },
+  "kind": "sky",
+  "kind2": "fog",
+  "objects": [
+    "trees"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun, sky and haze remain without the baobab trees",
+  "flags": []
+}

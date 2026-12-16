@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "heal.burst",
+  "src": {
+    "effects/heal/burst.ts": "3f82d32e52e04086ade2a1ce12502787751c6b35594ec89a4536661d8d9432a5"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "heal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glow, column and crosses remain; no object parts",
+  "flags": []
+}

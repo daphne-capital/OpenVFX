@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "projectile.spiral-shot",
+  "src": {
+    "effects/projectile/spiral-shot.ts": "9468f89b4022e0ae8bb16b6077af2d49739c07046b9f8ad4b02bae16e33c00b0"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "braided strands, burst and shock ring need no object",
+  "flags": []
+}

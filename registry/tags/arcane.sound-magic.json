@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.sound-magic",
+  "src": {
+    "effects/arcane/sound-magic.ts": "7bc75763ac701b5af7e0814266c8c4b09ea895492337134fee210c440b2b2a13"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo bloom, rings and motes remain; no object",
+  "flags": []
+}

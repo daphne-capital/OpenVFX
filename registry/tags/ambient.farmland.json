@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.farmland",
+  "src": {
+    "effects/ambient/farmland.ts": "da4deac5be01f6c1768b181818436a23d52dfb1026047f459bb746c7982b407c"
+  },
+  "kind": "strips",
+  "kind2": "wave",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swaying stalks are the effect; no separate object",
+  "flags": []
+}

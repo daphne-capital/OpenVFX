@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.lost",
+  "src": {
+    "effects/status/lost.ts": "b16cead6dc488f20942131f348acb6dcde1dfcb07f226d64c0546399fc6813c2"
+  },
+  "kind": "glyph",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "question mark glyph and glow remain",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.clowns-mime",
+  "src": {
+    "effects/nature/clowns-mime.ts": "6a8fda3ed6cfd4f514337d965a0f3675ea178795a43a6cfd9e6e120d78d06925"
+  },
+  "kind": "peel",
+  "kind2": "rim",
+  "objects": [
+    "mask"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seam glints remain, but the swapping masks are the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

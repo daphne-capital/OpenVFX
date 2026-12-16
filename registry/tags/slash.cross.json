@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.cross",
+  "src": {
+    "effects/slash/cross.ts": "0fc80cf659a9a89921442f248d47f190c6f6609542a0229926884cad8f3da44b"
+  },
+  "kind": "trace",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the twin cuts and sparks remain; no object",
+  "flags": []
+}

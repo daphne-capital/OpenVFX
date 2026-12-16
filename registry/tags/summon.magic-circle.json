@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "summon.magic-circle",
+  "src": {
+    "effects/summon/magic-circle.ts": "7b7aa9300d7988980ca94b8660f062809bc080079cc91803efacb6d982f24b5e"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "summon"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rune circle, star and pillar remain; no object",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.frost-edges",
+  "src": {
+    "effects/screen/frost-edges.ts": "34a5cbe6a2bfc1e57671f5a6aafda0696eaf37ce003656eef9412a221a57c246"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the frost creep is the whole effect",
+  "flags": []
+}

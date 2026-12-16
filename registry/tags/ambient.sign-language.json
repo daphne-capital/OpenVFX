@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.sign-language",
+  "src": {
+    "effects/ambient/sign-language.ts": "a696cafe746983176b7ac0b7fd09651ec645b9cbef50a1241c2510b12c5e2390"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "hands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ribbons and motes remain; the signing hands are off",
+  "flags": [
+    "moving-matter:hands",
+    "basic-shape:hands"
+  ]
+}

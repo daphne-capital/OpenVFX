@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.rain-coaxing-whistles",
+  "src": {
+    "effects/water/rain-coaxing-whistles.ts": "4681120422cfb81eab933bcf616120029107f84eac83cbe148a84df2ec42f361"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [
+    "whistleJar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "drizzle and note ribbons remain without the jar",
+  "flags": []
+}

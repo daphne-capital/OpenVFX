@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.resistor-band-reveal",
+  "src": {
+    "effects/tech/resistor-band-reveal.ts": "92eebd37b782bb547a559be02ebecf999d1c32f3abbd17eb5c3013d562c80d5f"
+  },
+  "kind": "shadow",
+  "kind2": "glow",
+  "objects": [
+    "resistor",
+    "bands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp pool, sliding shadows and scan arcs remain",
+  "flags": []
+}

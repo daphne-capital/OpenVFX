@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.mazes",
+  "src": {
+    "effects/ambient/mazes.ts": "676bb3436f5e4d4c59fb25255a8ec8610c20c27c6dbf4837edd5a522d0374b11"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "ground",
+    "hedges",
+    "topiary"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shadows lose their walls and mean nothing without hedges",
+  "flags": []
+}

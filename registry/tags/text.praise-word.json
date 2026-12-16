@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.praise-word",
+  "src": {
+    "effects/text/praise-word.ts": "49808d8ebf095653404aa3c5e3aa59be8233679c8b5e8575b9af067368f8c598"
+  },
+  "kind": "glyph",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ring, streaks and sparkles remain; no object parts",
+  "flags": []
+}

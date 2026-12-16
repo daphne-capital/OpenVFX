@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.rooftop-cooking-smoke",
+  "src": {
+    "effects/smoke/rooftop-cooking-smoke.ts": "cf51299444d2208877e8b7bf58861cd771494b73d60f7745884fda0e7b0d7253"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "clayFlue",
+    "hearthMouth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising smoke threads and sparks remain; flue is scenery",
+  "flags": []
+}

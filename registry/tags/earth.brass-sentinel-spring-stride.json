@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "earth.brass-sentinel-spring-stride",
+  "src": {
+    "effects/earth/brass-sentinel-spring-stride.ts": "471f150982111796036c90df142805794ba49ed32da3d8ca40911a5d2d571f7e"
+  },
+  "kind": "jolt",
+  "kind2": null,
+  "objects": [
+    "ratchet",
+    "coils"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the coiled legs are the stride; dust remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

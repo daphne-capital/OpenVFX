@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "reward.rare-reveal",
+  "src": {
+    "effects/reward/rare-reveal.ts": "c8c8a10009960145fc1834041e9323845237687728e32ff9be4f8801945aec10"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "central glow, rays and rings remain",
+  "flags": []
+}

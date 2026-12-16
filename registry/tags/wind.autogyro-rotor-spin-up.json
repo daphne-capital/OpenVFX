@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "wind.autogyro-rotor-spin-up",
+  "src": {
+    "effects/wind/autogyro-rotor-spin-up.ts": "4bff38dab68f32d429befd176d80f377c30ed5aeba3b954eb603d671d5ddd396"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "rotorMast"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "blade smear, tip arcs and downwash dust remain",
+  "flags": []
+}

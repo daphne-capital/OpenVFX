@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "buff.invisibility-shimmer-fade",
+  "src": {
+    "effects/buff/invisibility-shimmer-fade.ts": "7a11ea512148baccc2d1c004c1ef6694f6789e533d92f1d29e61c7fb9292ecea"
+  },
+  "kind": "creep",
+  "kind2": "shimmer",
+  "objects": [
+    "cloak",
+    "outline"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the fading cloaked silhouette is the effect",
+  "flags": []
+}

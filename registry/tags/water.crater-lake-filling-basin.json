@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.crater-lake-filling-basin",
+  "src": {
+    "effects/water/crater-lake-filling-basin.ts": "c9d6bc725ff13b32336b7337f04e45e96882cd57dc1ce9d24bfb5c1d5ba95cc6"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "basin"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water needs the basin to fill; ripples and glints alone remain",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

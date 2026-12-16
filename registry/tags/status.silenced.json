@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "status.silenced",
+  "src": {
+    "effects/status/silenced.ts": "43e393df83dc3c0a8a90aa6fd62cd1023f7a28258aec69e117525b88f73be0b6"
+  },
+  "kind": "glyph",
+  "kind2": "spray",
+  "objects": [
+    "rune",
+    "bar"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the silence sign is the effect",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "celebration.sparkler",
+  "src": {
+    "effects/celebration/sparkler.ts": "e7483c85e29e89b6f6c6ebcb7f6acee62d345a3abf5af2f46f7d90912e79c0cd"
+  },
+  "kind": "spray",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "fizzing branched sparks remain; nothing to remove",
+  "flags": []
+}

@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.siege",
+  "src": {
+    "effects/ambient/siege.ts": "a8edcf39c4beb7e870b5f4aefb2397477c073062199ae07835cfafca4f922b68"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "frame",
+    "arm",
+    "sling",
+    "weight",
+    "stone"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only dust, shock and splinters remain",
+  "kindWords": "trebuchet throw",
+  "flags": []
+}

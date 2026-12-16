@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "portal.dolly-zoom-tunnel",
+  "src": {
+    "effects/portal/dolly-zoom-tunnel.ts": "ad5b503f19e7c10a23f9fbc0fcb2c0024873a06723e94653fe27dd0997598a7e"
+  },
+  "kind": "other",
+  "kind2": "transition",
+  "objects": [
+    "recedingArches",
+    "nearArch"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "depth lines and shutter slit remain; no arches to recede",
+  "kindWords": "dolly zoom perspective pull",
+  "flags": []
+}

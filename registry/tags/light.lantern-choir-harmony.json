@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.lantern-choir-harmony",
+  "src": {
+    "effects/light/lantern-choir-harmony.ts": "b4171e1e26847c95635ad7cba5b6f3c452f5df184ead0a0692241bde1e65b09d"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "rope",
+    "leadLantern",
+    "answerLantern"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chime rings and motes remain; the glow was the lanterns",
+  "flags": []
+}

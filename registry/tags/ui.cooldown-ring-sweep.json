@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.cooldown-ring-sweep",
+  "src": {
+    "effects/ui/cooldown-ring-sweep.ts": "5bedcf7ee2847fdd2045a4baa741c76b937ffa75ea49c0bec067878ede31b42f"
+  },
+  "kind": "hud",
+  "kind2": "sweep",
+  "objects": [
+    "dialRim",
+    "needle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cooldown veil wipe and ready ring remain",
+  "flags": []
+}

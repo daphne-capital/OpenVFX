@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "water.whale-fall-garden",
+  "src": {
+    "effects/water/whale-fall-garden.ts": "4e05b68d2a1af6652b0268fdfb90b6a33ef50423128d48010039c95e381a886f"
+  },
+  "kind": "lamprow",
+  "kind2": "rim",
+  "objects": [
+    "siltBed",
+    "ribArch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glimmer nodes need the rib arch",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

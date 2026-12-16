@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.quest-marker-waypoint",
+  "src": {
+    "effects/ui/quest-marker-waypoint.ts": "2f22fbb75fea96fb5819eacc97610b12db6d9083390e76c7bc81da9705b05840"
+  },
+  "kind": "hud",
+  "kind2": "shadow",
+  "objects": [
+    "tag"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ground pulse, shadow and glints remain; tag is off",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "fire.reel-edge-film-burn",
+  "src": {
+    "effects/fire/reel-edge-film-burn.ts": "79af91dae658626aa353c849a7ec8b91c2f7b245f92fa67025c3bab50b29606e"
+  },
+  "kind": "creep",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "char creep, blisters and drifting ash remain",
+  "flags": []
+}

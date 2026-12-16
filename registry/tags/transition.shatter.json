@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.shatter",
+  "src": {
+    "effects/transition/shatter.ts": "795bc21271c89867bb9c9804bde5a65cd4b585ed93e0790ecb2645eec8d10db7"
+  },
+  "kind": "transition",
+  "kind2": "debris",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object; cracks and falling shards remain",
+  "flags": []
+}

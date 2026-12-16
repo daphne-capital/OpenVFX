@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.mountains",
+  "src": {
+    "effects/ambient/mountains.ts": "9fc4408252d2005a69fae9dba81fc1f13c5d0f229577d7da5cb01c9a30768f0f"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "cord",
+    "flag"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tearing flag is the effect; only gust and snow remain",
+  "flags": [
+    "moving-matter:flag"
+  ]
+}

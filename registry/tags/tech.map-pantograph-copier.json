@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "tech.map-pantograph-copier",
+  "src": {
+    "effects/tech/map-pantograph-copier.ts": "0b82eee0306f3d8a524d00cc14179292fedc45ce74d5f5da633e9193755ce863"
+  },
+  "kind": "other",
+  "kind2": "glints",
+  "objects": [
+    "arms",
+    "joints"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the brass linkage is the effect; window light alone is not",
+  "kindWords": "pantograph linkage",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

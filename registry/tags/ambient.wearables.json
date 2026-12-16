@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.wearables",
+  "src": {
+    "effects/ambient/wearables.ts": "1812969d50d4437351d55ebec598242dff48a27ba1890ad0b40fb376fc69aace"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "bezel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweep arc and tip remain without the bezel",
+  "flags": []
+}

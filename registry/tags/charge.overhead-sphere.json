@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "charge.overhead-sphere",
+  "src": {
+    "effects/charge/overhead-sphere.ts": "5a456de7f46753b0e7fb6884ce00de755f93f869c9bb63fbef2726801d4c2a89"
+  },
+  "kind": "glow",
+  "kind2": "vortex",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gathering glow sphere and inflowing streams remain",
+  "flags": []
+}

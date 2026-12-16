@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.mood-ring-hue-shift",
+  "src": {
+    "effects/light/mood-ring-hue-shift.ts": "715aea7e4474fb9da0d29f0403accc5c2dec79c7ca4872310fa709e427402161"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "band",
+    "stone"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "colour sweep needs the ring band to run over",
+  "flags": []
+}

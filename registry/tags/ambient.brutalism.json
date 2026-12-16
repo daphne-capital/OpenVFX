@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.brutalism",
+  "src": {
+    "effects/ambient/brutalism.ts": "58da6e1dde0d2688e6db069f44bbb65d68b4e443cb7e9a115d5ac4f207239107"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "wall"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "board-grain print and dust remain without the wall",
+  "kindWords": "board-marked surface print",
+  "flags": []
+}

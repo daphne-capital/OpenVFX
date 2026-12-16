@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "portal.chord-keyed-gate",
+  "src": {
+    "effects/portal/chord-keyed-gate.ts": "4fd13cd3a42f458c6ac61e261e69beca00e58a4e0b5cb744fd729c0e23adeb03"
+  },
+  "kind": "other",
+  "kind2": "rings",
+  "objects": [
+    "portalThreshold",
+    "gatePanels"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seam glow, chord rings and grit remain; no gate panels",
+  "kindWords": "sliding gate panels",
+  "flags": []
+}

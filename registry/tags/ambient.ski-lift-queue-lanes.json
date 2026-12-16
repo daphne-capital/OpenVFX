@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.ski-lift-queue-lanes",
+  "src": {
+    "effects/ambient/ski-lift-queue-lanes.ts": "2922e5957a571205854b2a0c26322b9a6e4ff5220f20cd1f227780259ab68295"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "stanchions",
+    "snowLane"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rope snap and snow spray remain without posts",
+  "flags": [
+    "moving-matter:stanchions"
+  ]
+}

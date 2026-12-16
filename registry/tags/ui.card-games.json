@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ui.card-games",
+  "src": {
+    "effects/ui/card-games.ts": "8ae6cf1e337ced219c693bd2131b98af3b5b4449ad0cfd2afb18322faa2157cd"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "halves",
+    "stack"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "deck halves and cards are the effect; only shine remains",
+  "fixes": [
+    "dropped cards: drawn by sprites, effect matter",
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:halves",
+    "moving-matter:stack"
+  ]
+}

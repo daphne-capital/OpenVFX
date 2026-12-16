@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.rockfall",
+  "src": {
+    "effects/earth/rockfall.ts": "eee5f53761b47e72ec7ff701887d6459e970550ec1e8d627b8756ab546e864e8"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "boulders are the effect's own debris; nothing to switch off",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.elephants-bears",
+  "src": {
+    "effects/ambient/elephants-bears.ts": "5e1436ebd9aa3242d5ac1249da88ad3e564ce2d7a29e4987a7b3644a540556ae"
+  },
+  "kind": "vapour",
+  "kind2": "lightcast",
+  "objects": [
+    "coat"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust cloud and sunbeam remain without the animal",
+  "flags": [
+    "basic-shape:coat"
+  ]
+}

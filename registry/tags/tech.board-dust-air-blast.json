@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.board-dust-air-blast",
+  "src": {
+    "effects/tech/board-dust-air-blast.ts": "d1880f21f3f48aea524c73bb99002e884c1a5702fc8ba7e61e0f438ac45e1316"
+  },
+  "kind": "vapour",
+  "kind2": "vortex",
+  "objects": [
+    "nozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "air cone, dust streams and shock remain",
+  "flags": [
+    "basic-shape:nozzle"
+  ]
+}

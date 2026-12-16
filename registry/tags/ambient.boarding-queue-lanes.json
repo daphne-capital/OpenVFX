@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.boarding-queue-lanes",
+  "src": {
+    "effects/ambient/boarding-queue-lanes.ts": "b07c5a9724b3e73d53cdd05825a3347a82876cdba77abce149514e1405f1aa00"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "laneCarpet",
+    "stanchions",
+    "latchRings"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "unspooling, tightening, sagging ropes remain without posts and carpet",
+  "flags": []
+}

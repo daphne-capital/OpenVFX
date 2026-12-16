@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.lens-flare",
+  "src": {
+    "effects/light/lens-flare.ts": "6fe419d1f2277e2a12e1d5ff3b67767c65ffcb842669b8235c57da32080e0b33"
+  },
+  "kind": "glints",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the flare is all effect matter",
+  "flags": []
+}

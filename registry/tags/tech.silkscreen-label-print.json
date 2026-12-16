@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.silkscreen-label-print",
+  "src": {
+    "effects/tech/silkscreen-label-print.ts": "76a6fdfc3a3024431c27b5bfca5cf3ea2df468dddf0eae2cc72b18adc52f53f0"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "mesh",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "UV sweep and cure glints remain without the mesh",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

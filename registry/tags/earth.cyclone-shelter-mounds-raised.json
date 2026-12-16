@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.cyclone-shelter-mounds-raised",
+  "src": {
+    "effects/earth/cyclone-shelter-mounds-raised.ts": "2627505e3e7df06cc610b94949a0250c7f24bd529b0d2467d7f97685dfde75d9"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [
+    "mound",
+    "tamper"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "courses build the mound; dust alone shows nothing",
+  "flags": [
+    "moving-matter:tamper"
+  ]
+}

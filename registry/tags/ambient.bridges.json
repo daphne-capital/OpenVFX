@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.bridges",
+  "src": {
+    "effects/ambient/bridges.ts": "791a5c516c206c969081078297052f0dd6f40f65dcd22448130cb09ef48e087b"
+  },
+  "kind": "cord",
+  "kind2": "jolt",
+  "objects": [
+    "towers",
+    "deck",
+    "hangers",
+    "cable",
+    "trucks",
+    "water"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the bridge structure and its load are the whole effect",
+  "flags": []
+}

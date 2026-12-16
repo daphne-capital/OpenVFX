@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.water-pipe-circuit-analogy",
+  "src": {
+    "effects/water/water-pipe-circuit-analogy.ts": "9c74733e4f7d00ed55dbe750ae39b06a9e0f5fe8d2b7a2648430ed8e102f0187"
+  },
+  "kind": "spray",
+  "kind2": "bubbles",
+  "objects": [
+    "housing",
+    "impeller"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing pulsed jet, spray and bubbles remain",
+  "flags": []
+}

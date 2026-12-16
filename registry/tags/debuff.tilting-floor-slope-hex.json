@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "debuff.tilting-floor-slope-hex",
+  "src": {
+    "effects/debuff/tilting-floor-slope-hex.ts": "712b75caa33fb2f4f0c25d9526828dd0c0f70aba59dbf4084cf1f97f4f147f51"
+  },
+  "kind": "jolt",
+  "kind2": "shadow",
+  "objects": [
+    "slopedFloor",
+    "tipsyChair"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tilt is the effect; only dust and motes remain",
+  "fixes": [
+    "dropped slopeTrinkets: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

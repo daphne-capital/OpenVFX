@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.sun",
+  "src": {
+    "effects/weather/sun.ts": "622392a518aa22f4b50aee3d38202ee95340e22c578877c9a80575f5d972ece2"
+  },
+  "kind": "sky",
+  "kind2": "fog",
+  "objects": [
+    "sea"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun, bands and haze remain without the sea",
+  "flags": []
+}

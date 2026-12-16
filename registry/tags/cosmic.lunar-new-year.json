@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "cosmic.lunar-new-year",
+  "src": {
+    "effects/cosmic/lunar-new-year.ts": "5a4b8733c195df2f8b27512b38f4d4031e97447d92422926e07e20d85f564018"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "lanterns"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swaying lantern glow needs the lanterns",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

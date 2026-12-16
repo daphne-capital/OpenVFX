@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.sand-construct-shedding-grains",
+  "src": {
+    "effects/earth/sand-construct-shedding-grains.ts": "01facd9d3e8a011b8e7cae6bd3683003671f40b8c8c37fe5130f91cefa4bc9d4"
+  },
+  "kind": "grains",
+  "kind2": null,
+  "objects": [
+    "constructShoulder",
+    "duneBase"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sand streams and dust remain without the shoulder and dune",
+  "flags": []
+}

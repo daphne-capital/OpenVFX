@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.shag-carpet-swirl",
+  "src": {
+    "effects/ambient/shag-carpet-swirl.ts": "58a8d1aaf5bb4ca92508c7828b736813671f36618104a4aefe5b6a598cb1ec34"
+  },
+  "kind": "deform",
+  "kind2": "vortex",
+  "objects": [
+    "pile"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dent and swirl need the rug pile",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

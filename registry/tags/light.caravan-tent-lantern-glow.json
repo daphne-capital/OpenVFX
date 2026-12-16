@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.caravan-tent-lantern-glow",
+  "src": {
+    "effects/light/caravan-tent-lantern-glow.ts": "e342e4b13d802ffd205d77acdcfc893d51ec664b7e17dcfb51da1bb1960864fe"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "guyRopes",
+    "tent",
+    "lantern"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ground glow with embers and sand remains without tent",
+  "flags": []
+}

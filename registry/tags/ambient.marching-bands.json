@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.marching-bands",
+  "src": {
+    "effects/ambient/marching-bands.ts": "ab614f68bd88be1dd710379ac57fb68e039dc936b4a9513ffdb03724869c1e5e"
+  },
+  "kind": "flock",
+  "kind2": null,
+  "objects": [
+    "field"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the marching ranks are the whole effect",
+  "fixes": [
+    "dropped ranks: drawn by sim, effect matter",
+    "dropped leaders: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

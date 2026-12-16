@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.prehistoric",
+  "src": {
+    "effects/ambient/prehistoric.ts": "54d579ea3283925ea295861ede7659cd6fd9b474df223e86b2aca78432275741"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "giant",
+    "ferns"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only drifting spores and dust remain; ferns and giant are the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.sea-serpent-coil-wake",
+  "src": {
+    "effects/water/sea-serpent-coil-wake.ts": "8859a6c0b2d628db818377becb11dfe145e26d8995701cb5a4578dfe0076a108"
+  },
+  "kind": "deform",
+  "kind2": "spray",
+  "objects": [
+    "hump"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wake, foam and spray remain without the serpent hump",
+  "flags": []
+}

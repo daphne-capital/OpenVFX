@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.practical-effects",
+  "src": {
+    "effects/ambient/practical-effects.ts": "8a6599b6e5324481eb79894961b91bd955b5ce5e128e4e8034e4250b71ae9674"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "water",
+    "pier",
+    "boats"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "miniature focus band needs the harbor boats and pier",
+  "kindWords": "tilt-shift focus band",
+  "flags": []
+}

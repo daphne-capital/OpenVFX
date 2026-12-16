@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "liquid.spill",
+  "src": {
+    "effects/liquid/spill.ts": "5274d252c1dbd67a8008018a22eaee423f88ead8417e4d64ef0bcf46cf4e0f63"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puddle, ripples and stream remain",
+  "flags": []
+}

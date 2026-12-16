@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.models",
+  "src": {
+    "effects/ambient/models.ts": "aebf369f82248b8142c16af198f70ab009aca31d35f5c9000d408680762d1295"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "track"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "headlamp beam sweeps round without the track",
+  "flags": []
+}

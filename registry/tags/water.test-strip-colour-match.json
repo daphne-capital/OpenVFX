@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.test-strip-colour-match",
+  "src": {
+    "effects/water/test-strip-colour-match.ts": "8c23b398ebc1a328119b6edd7e969a67a55c7c406feb32af387a3e81d924a1ef"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "poolSurface",
+    "testStrip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tint ring and drops remain without strip and surface",
+  "flags": []
+}

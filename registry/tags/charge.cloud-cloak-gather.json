@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "charge.cloud-cloak-gather",
+  "src": {
+    "effects/charge/cloud-cloak-gather.ts": "ad27f625c2291c22da8f03d088f399b73f443aa8428be84e232d0d0f75aaa6bd"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "vapour threads and mist puffs remain",
+  "flags": []
+}

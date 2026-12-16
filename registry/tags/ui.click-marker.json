@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.click-marker",
+  "src": {
+    "effects/ui/click-marker.ts": "8f8c7ef546ffa050024ed0ece08d2697d1c45f87412441233d675676102eff96"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ring, chevrons and motes remain",
+  "flags": []
+}

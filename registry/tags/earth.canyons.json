@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "earth.canyons",
+  "src": {
+    "effects/earth/canyons.ts": "c14e2e38a9075ccf8fb5d8de8102c140d2740801f984753edd8cf68f81a42d83"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "wall",
+    "ledges"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun stripe and haze remain without the rock",
+  "flags": []
+}

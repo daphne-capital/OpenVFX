@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "smoke.vacuum-flask-train-tea",
+  "src": {
+    "effects/smoke/vacuum-flask-train-tea.ts": "c11f9557ddc1a3a9e23b3541d65f132b738c2838ae09fa3dc286ab24797df2d4"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "rim",
+    "collar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tea vapour plume and curls remain; no flask",
+  "flags": [
+    "moving-matter:collar"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "screen.damage-direction",
+  "src": {
+    "effects/screen/damage-direction.ts": "38498458fbf880a4481a57e1cabb8c232746a2079957320c23a31804e008be35"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "edge wedge and notch remain",
+  "kindWords": "directional hit wedge",
+  "flags": []
+}

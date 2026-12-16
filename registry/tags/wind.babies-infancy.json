@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "wind.babies-infancy",
+  "src": {
+    "effects/wind/babies-infancy.ts": "a8e229a8442ee217f11f0d4912462e182da28bd0da59725602e99234aaa30b8b"
+  },
+  "kind": "sweep",
+  "kind2": "glow",
+  "objects": [
+    "probe"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scan wedge, grey image and amber glow remain without the probe",
+  "flags": [
+    "basic-shape:probe"
+  ]
+}

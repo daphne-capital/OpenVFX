@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.tally-stick-notches",
+  "src": {
+    "effects/ambient/tally-stick-notches.ts": "9a02954330282ae781e6eff38d467f09ab6854de8e6bae4deb137d8decbed903"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "tallyStick",
+    "tallyKnife"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "notch and chips need the stick",
+  "kindWords": "carving knife cut",
+  "flags": []
+}

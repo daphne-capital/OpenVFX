@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "slash.sword-and-sorcery",
+  "src": {
+    "effects/slash/sword-and-sorcery.ts": "f2e3eadf25bca50fa684627300f1702b316de14f81e56a754528a19581c5298f"
+  },
+  "kind": "trace",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "keyline, dots and colour blocks remain; no hero drawn",
+  "flags": []
+}

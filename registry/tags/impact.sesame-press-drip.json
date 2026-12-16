@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.sesame-press-drip",
+  "src": {
+    "effects/impact/sesame-press-drip.ts": "1a9efe0acc15afc26319846ede6ae35928ed1c33b8e89c65511665a0ae48ce5c"
+  },
+  "kind": "rings",
+  "kind2": "drops",
+  "objects": [
+    "pressRim",
+    "wedge",
+    "mallet"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripples and oil drips remain without the mallet and wedge",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

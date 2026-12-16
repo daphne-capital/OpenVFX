@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.wrought-iron-rivet-figure",
+  "src": {
+    "effects/ambient/wrought-iron-rivet-figure.ts": "e25bdb4d65d080d2207c652a9a036ae82ad7bfb79bc6fc7da27261d0b8077083"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "ironSpine",
+    "rivets"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bead pops need the iron rivets; nothing remains",
+  "flags": []
+}

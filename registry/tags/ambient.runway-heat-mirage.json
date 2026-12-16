@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.runway-heat-mirage",
+  "src": {
+    "effects/ambient/runway-heat-mirage.ts": "e092a20c6779baf6ddbcc23216eaa677d406fa43a801f75702699320c8cdeea7"
+  },
+  "kind": "shimmer",
+  "kind2": "reflect",
+  "objects": [
+    "tarmacStrip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat mirage shimmer remains without the tarmac",
+  "flags": []
+}

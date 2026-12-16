@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "vehicle.tyre-stack-storage",
+  "src": {
+    "effects/vehicle/tyre-stack-storage.ts": "3713ece88ee2688a1067fa5e6f3cb8bfdde14e33f2b188e2a180ab4d050843c3"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "bayFloor",
+    "stack",
+    "plumb",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tyre stack is the whole effect",
+  "kindWords": "lean check plumb",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

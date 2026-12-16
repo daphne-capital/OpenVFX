@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.kinetics",
+  "src": {
+    "effects/ambient/kinetics.ts": "263d842c6692ada6e26a2b9eb3d7ccf4d04b686819db6da29458a1ca92c59d35"
+  },
+  "kind": "figure",
+  "kind2": null,
+  "objects": [
+    "arms",
+    "legs",
+    "torso"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without the figure only dust and footfalls remain",
+  "flags": []
+}

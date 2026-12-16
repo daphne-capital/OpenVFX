@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.telephony",
+  "src": {
+    "effects/ambient/telephony.ts": "d309603c1dc58fee8e226569177ea8946f2b14490d6e0ce363b89c5dd68cbd1e"
+  },
+  "kind": "lamprow",
+  "kind2": "cord",
+  "objects": [
+    "board",
+    "plugs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamp row and cord snaps remain without the board",
+  "flags": []
+}

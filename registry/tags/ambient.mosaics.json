@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.mosaics",
+  "src": {
+    "effects/ambient/mosaics.ts": "2dd6468667a747fef060747cfde392e3dadb71455ad7bc3b4c9231e65c8a0b46"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "stones"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the flipping stone tiles are the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

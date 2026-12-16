@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.shrink-wrap-luggage",
+  "src": {
+    "effects/ambient/shrink-wrap-luggage.ts": "1ec3bb0fbbfe2ba9e99e004fd91798d42027e7506e1ab73cf0ae0d636a1d51f5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "turntable",
+    "suitcase",
+    "filmSpool"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "film bands need the suitcase to wrap",
+  "kindWords": "film wrap bands",
+  "flags": []
+}

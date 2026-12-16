@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.altimeter-dial-unwind",
+  "src": {
+    "effects/ui/altimeter-dial-unwind.ts": "c7eea126d79fbd46e5dcd75f8be5610c170467c3d4aeab17d42bcde7a90da6b3"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "needle and dial sweep remain with no object",
+  "flags": []
+}

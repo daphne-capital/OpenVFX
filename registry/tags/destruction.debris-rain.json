@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "destruction.debris-rain",
+  "src": {
+    "effects/destruction/debris-rain.ts": "a9aa0cc4bd9466e198210c39ba3d540563508d9f4791f34031a2676d314c41c5"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling debris and dust; no object parts",
+  "flags": []
+}

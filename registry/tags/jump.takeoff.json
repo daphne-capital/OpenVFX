@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "jump.takeoff",
+  "src": {
+    "effects/jump/takeoff.ts": "90f34b55bd5377a37f273f4bcb5c63e0694e6ef31c22675f80015cce3fd40e1a"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "jump"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the dust puffs are the effect",
+  "flags": []
+}

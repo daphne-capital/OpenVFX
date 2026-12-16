@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.tissue-box-flutter",
+  "src": {
+    "effects/ambient/tissue-box-flutter.ts": "12f2b0cfbdef7e29af39fe340b5713d320b4bd07662fe6101b247d16444caad8"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "boxBody",
+    "lidFlap"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flap flutter and lint need the box",
+  "flags": []
+}

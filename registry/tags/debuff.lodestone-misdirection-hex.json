@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "debuff.lodestone-misdirection-hex",
+  "src": {
+    "effects/debuff/lodestone-misdirection-hex.ts": "1b6e8650989fcbabdfcd8d12e4bfdfa1579d1f7ef5cda84b9171267caab5c152"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "compassDial",
+    "needle"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the dial and needle are the readout; only thread remains",
+  "flags": []
+}

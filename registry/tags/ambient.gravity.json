@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.gravity",
+  "src": {
+    "effects/ambient/gravity.ts": "43ec05be839d90ae985d73258f0f222339610a827fb54d34dad8e24ecda06f1b"
+  },
+  "kind": "deform",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the trembling drop and its ripples are the whole effect",
+  "flags": []
+}

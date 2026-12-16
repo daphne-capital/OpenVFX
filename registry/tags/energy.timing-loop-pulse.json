@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "energy.timing-loop-pulse",
+  "src": {
+    "effects/energy/timing-loop-pulse.ts": "39579e9c48b233d5336b416ad4d9ded95ddd7f1283f7a69a377901a0d4a6a592"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "tarmacStrip",
+    "wireLoop",
+    "beacon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pulse rings and field sparks remain without tarmac, loop, beacon",
+  "flags": []
+}

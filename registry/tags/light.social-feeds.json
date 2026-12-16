@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.social-feeds",
+  "src": {
+    "effects/light/social-feeds.ts": "bbac201ee478e20a3be3609c808c9d60c022f1a3774bf88a65196ddb66e64f1b"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "card"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "petal burst, wave and glints remain without the card",
+  "kindWords": "petal ring burst",
+  "flags": []
+}

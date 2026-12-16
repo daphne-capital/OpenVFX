@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.polynesian",
+  "src": {
+    "effects/ambient/polynesian.ts": "877638f82efb063e14634b77765af8689f09e2df925f5b80a4b4c0499281349a"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "hulls"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "cord winding, tightening and knots remain",
+  "flags": [
+    "split-shape:hulls:ambient-hull#hull",
+    "moving-matter:hulls"
+  ]
+}

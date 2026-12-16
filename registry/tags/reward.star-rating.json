@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "reward.star-rating",
+  "src": {
+    "effects/reward/star-rating.ts": "8408c583923719e62b6dae857891798c5bc1828976d335aa7aa1b5160e8692f2"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "slots",
+    "stars"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "burst, rings and sparkles remain without stars",
+  "kindWords": "star rating pop",
+  "flags": []
+}

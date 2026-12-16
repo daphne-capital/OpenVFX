@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "earth.banner-tow-sunset",
+  "src": {
+    "effects/earth/banner-tow-sunset.ts": "715e0d1b2122b10cbdf933c14648ddafe9f2af3d079c802ce9d6896ebf000d61"
+  },
+  "kind": "cord",
+  "kind2": "vapour",
+  "objects": [
+    "grassStrip",
+    "lightAircraft"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rope snap and dust remain without aircraft",
+  "flags": [
+    "moving-matter:lightAircraft"
+  ]
+}

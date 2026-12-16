@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.barn-door-light-cut",
+  "src": {
+    "effects/light/barn-door-light-cut.ts": "c3421317eb825d43f30f054b8da408a2afe4d6b00493d055b2ca9ef2223c3080"
+  },
+  "kind": "lightcast",
+  "kind2": "shadow",
+  "objects": [
+    "standArm"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light wedge and cut edge remain",
+  "flags": []
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.castles",
+  "src": {
+    "effects/ambient/castles.ts": "d31071ec7fa2a16fc7046c9f6f791ac9f74b5fecdc8fe6f8ee8a5dc4a6d43b53"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "gate",
+    "deck",
+    "chains"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only ripple splash and spray remain; the bridge is the effect",
+  "kindWords": "hinged deck lowering",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

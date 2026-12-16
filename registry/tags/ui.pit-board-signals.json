@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ui.pit-board-signals",
+  "src": {
+    "effects/ui/pit-board-signals.ts": "4c8dde24fcdde92b63eea369af5b22ca57342837edb937e4c22261a419f1b2dc"
+  },
+  "kind": "wave",
+  "kind2": "peel",
+  "objects": [
+    "rail",
+    "boards"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the flipping boards are the whole effect",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "transition.iris",
+  "src": {
+    "effects/transition/iris.ts": "7d6cb0489bbeb14d678627524255885c88bb3634712ea727fcc298b3d5879ac5"
+  },
+  "kind": "transition",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "transition"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "iris cover and rim are the whole effect",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.low-health",
+  "src": {
+    "effects/screen/low-health.ts": "adf827d0706f4a366220feff7a109aca960c1635e4ad5480aea0f317193d158c"
+  },
+  "kind": "rim",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pulsing red screen-edge vignette and veins remain",
+  "flags": []
+}

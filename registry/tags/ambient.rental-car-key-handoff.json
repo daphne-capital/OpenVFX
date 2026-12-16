@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.rental-car-key-handoff",
+  "src": {
+    "effects/ambient/rental-car-key-handoff.ts": "6e9cbf3b5ee60e722b6e4475905560b51e7f5fff251731497665842c8ae2c0c1"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "counter",
+    "keyfob"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breathing under-counter glow band remains",
+  "flags": []
+}

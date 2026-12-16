@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.charge-attack-gather",
+  "src": {
+    "effects/buff/charge-attack-gather.ts": "a4aaa911e5783f7fd9a92700452f2bd3ef4603b5969171562f443fb1cda2fefd"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gathering pulsing orb and motes remain",
+  "flags": []
+}

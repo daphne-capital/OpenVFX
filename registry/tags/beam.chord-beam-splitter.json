@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "beam.chord-beam-splitter",
+  "src": {
+    "effects/beam/chord-beam-splitter.ts": "952c71b9900915962127fb35291205b2aa0e1d0eec7b177491bdb88a39bfa106"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "prism"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "beam"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chord beam fan remains without the prism",
+  "flags": []
+}

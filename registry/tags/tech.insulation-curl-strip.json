@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.insulation-curl-strip",
+  "src": {
+    "effects/tech/insulation-curl-strip.ts": "5bf1584495591b66e8ec945000fb66dda45c004d88632bb41cc4e126a26eb7f0"
+  },
+  "kind": "cord",
+  "kind2": "peel",
+  "objects": [
+    "cable",
+    "jaws"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the coiling jacket is the cable; nothing useful remains",
+  "flags": [
+    "moving-matter:cable",
+    "moving-matter:jaws"
+  ]
+}

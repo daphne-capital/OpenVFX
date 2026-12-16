@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.board-games",
+  "src": {
+    "effects/ambient/board-games.ts": "e8dd9b1fe0671c1c7a906ebb153b6a6fa47112f587247691e2c4a6c66f850d9a"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "tower",
+    "die"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only sparks and dust remain; the die is the effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:die"
+  ]
+}

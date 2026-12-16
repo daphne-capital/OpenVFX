@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "energy.energy",
+  "src": {
+    "effects/energy/energy.ts": "5afac6abd67ae51c7c4db03c2a97f1c1b9b34781dc176eba11d120c85dad73a7"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "grass",
+    "hedge",
+    "tower",
+    "rotor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sweeping shadows and pollen remain without the turbine",
+  "flags": []
+}

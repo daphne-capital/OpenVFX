@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.shooting-star",
+  "src": {
+    "effects/cosmic/shooting-star.ts": "40191c36a8b97d585f855f88e424bda99101d4775324d7935f5f29f12ce86a6d"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "streak, flare and lingering trail; nothing to remove",
+  "flags": []
+}

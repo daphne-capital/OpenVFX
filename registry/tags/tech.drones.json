@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.drones",
+  "src": {
+    "effects/tech/drones.ts": "fc9110ba7db151014065703fba2e06425fbe8269f048e207ff47f44e6e389b86"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "rotor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "downdraft dust ring remains",
+  "flags": [
+    "basic-shape:rotor"
+  ]
+}

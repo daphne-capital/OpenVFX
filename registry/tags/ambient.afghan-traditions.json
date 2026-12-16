@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "id": "ambient.afghan-traditions",
+  "src": {
+    "effects/ambient/afghan-traditions.ts": "a7fdaa3a48c4b0d7f15d3136bd1eedd59632562a936cc6c60703a4ced9cfde43"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "roof",
+    "kite",
+    "string",
+    "tail"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust ring burst remains after the kite is removed",
+  "fixes": [
+    "dropped crowd: drawn by sprites, effect matter"
+  ],
+  "flags": [
+    "moving-matter:roof",
+    "moving-matter:kite",
+    "moving-matter:string",
+    "moving-matter:tail"
+  ]
+}

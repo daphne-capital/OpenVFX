@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "energy.energy-weapons",
+  "src": {
+    "effects/energy/energy-weapons.ts": "6bf5c244ecbeb1497d2c5e6811622ff56e418ee46481455e7309640f805287f6"
+  },
+  "kind": "lightcast",
+  "kind2": "glints",
+  "objects": [
+    "emitter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "beam, haze and dust remain without the emitter",
+  "flags": [
+    "basic-shape:emitter"
+  ]
+}

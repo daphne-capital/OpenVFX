@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.sparkle-field",
+  "src": {
+    "effects/ambient/sparkle-field.ts": "c4bc9de3ba96491981cc1a2f5de51e401aac7224a273e6640f37d310257cc362"
+  },
+  "kind": "glints",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "twinkling stars and drifting motes are the whole effect",
+  "flags": []
+}

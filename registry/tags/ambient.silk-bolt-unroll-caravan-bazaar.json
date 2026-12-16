@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.silk-bolt-unroll-caravan-bazaar",
+  "src": {
+    "effects/ambient/silk-bolt-unroll-caravan-bazaar.ts": "d7d55df2ad2c4c91d91982043108de20429d45626a0aa219bd882ec4b476f202"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "tableLip",
+    "silkBolt"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "silk span draping with no bolt to unroll from",
+  "flags": []
+}

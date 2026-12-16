@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "teleport.beam-out",
+  "src": {
+    "effects/teleport/beam-out.ts": "4c8bd1bc44a7b1e9deb28b9175369be34b3a6f0e37e4cb2f2d34b7dc07ad157d"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "column of light rises; no object drawn",
+  "kindWords": "light column ascent",
+  "flags": []
+}

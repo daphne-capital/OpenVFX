@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.chores",
+  "src": {
+    "effects/ambient/chores.ts": "831a0e540029d7ab0597f27fcf1e7addf140bd6fe3ed016b91389142eafd1ea0"
+  },
+  "kind": "sweep",
+  "kind2": "creep",
+  "objects": [
+    "kettle",
+    "cloth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sheen stripe and dull haze remain without kettle",
+  "flags": []
+}

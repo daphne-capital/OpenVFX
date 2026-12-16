@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.salt-flats",
+  "src": {
+    "effects/ambient/salt-flats.ts": "22b162a0057c492f60e61899f3023096d80ad8612a27d85bebb959792c04eb93"
+  },
+  "kind": "rings",
+  "kind2": "reflect",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ripple rings and reflection column remain",
+  "flags": []
+}

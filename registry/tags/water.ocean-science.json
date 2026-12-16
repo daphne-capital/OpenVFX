@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.ocean-science",
+  "src": {
+    "effects/water/ocean-science.ts": "6a99d89561f1f3b2f5bc0ef6dabe4622461243acf2ca84e1122db8ba4ce1d527"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "surface",
+    "floor"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "current loop remains without the surface and floor lines",
+  "flags": []
+}

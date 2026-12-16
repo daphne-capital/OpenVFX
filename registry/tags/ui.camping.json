@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ui.camping",
+  "src": {
+    "effects/ui/camping.ts": "3c304945f3927499720e7c985761a0bb17816659ec882a2554c70c17fb746f50"
+  },
+  "kind": "shadow",
+  "kind2": "glow",
+  "objects": [
+    "listeners"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only firelight and embers remain; the shadows need listeners",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

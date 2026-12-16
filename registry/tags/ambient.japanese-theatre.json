@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.japanese-theatre",
+  "src": {
+    "effects/ambient/japanese-theatre.ts": "00811e72bc65d59232d6ad1dabdda7f4c9db261d49b2e33ac99b47e06595f538"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "mask"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm spot pool and dust remain without the mask",
+  "flags": []
+}

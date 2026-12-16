@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.landmine",
+  "src": {
+    "effects/explosion/landmine.ts": "3df6f0d67ed1b4c2a5286b881a3dcaf8d634b62f8bd253c1dde7ccb6c2415690"
+  },
+  "kind": "spray",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dirt column, clods and scorch are all effect matter",
+  "flags": []
+}

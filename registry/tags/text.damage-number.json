@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "text.damage-number",
+  "src": {
+    "effects/text/damage-number.ts": "1bd48674ad68b766a8f7a6994cffc51386168784385e149f089cee575df43536"
+  },
+  "kind": "glyph",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "burst, droplets and the number remain; no object drawn",
+  "flags": []
+}

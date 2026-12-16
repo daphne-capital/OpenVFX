@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.construction",
+  "src": {
+    "effects/ambient/construction.ts": "963b1f72c79e7e43c3b298443ef49537847a974cd6fe6f7c333840dde5d3cdc5"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "building",
+    "mast",
+    "jib",
+    "hook",
+    "beacon"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the crane's moving jib shadow is the whole effect",
+  "flags": []
+}

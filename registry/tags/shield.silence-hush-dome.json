@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shield.silence-hush-dome",
+  "src": {
+    "effects/shield/silence-hush-dome.ts": "dcaed0c0ba01778f2f971731055bed855ffbd3b09bd73237dc6ca9df9eadd92d"
+  },
+  "kind": "trace",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shield"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; chalk ring and dome are all effect",
+  "flags": []
+}

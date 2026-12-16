@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "status.haste-icon",
+  "src": {
+    "effects/status/haste-icon.ts": "8346c2f3dc020e1c22916ec9347d2dd6cde808f775c61d985e7cbc4d0c2be6c8"
+  },
+  "kind": "other",
+  "kind2": "trail",
+  "objects": [
+    "wing"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chevrons and speed lines remain without the wing",
+  "kindWords": "speed chevron icon",
+  "flags": []
+}

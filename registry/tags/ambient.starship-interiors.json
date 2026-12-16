@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.starship-interiors",
+  "src": {
+    "effects/ambient/starship-interiors.ts": "d9bceb3c770907273f067e5019209f93aa2ade8a1dff37ad354497b54baa9c2e"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "console"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rebooting panel sequence remains without the console",
+  "flags": [
+    "basic-shape:console"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.smoke-test-power-on",
+  "src": {
+    "effects/tech/smoke-test-power-on.ts": "7b6bc7754be2724e331ffdd497d69c369578455d629af6defebf74aa2ddd5287"
+  },
+  "kind": "pathpulse",
+  "kind2": null,
+  "objects": [
+    "breadboard",
+    "toggleSwitch"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "power ring needs the breadboard rails to race",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

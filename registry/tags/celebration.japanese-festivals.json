@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "celebration.japanese-festivals",
+  "src": {
+    "effects/celebration/japanese-festivals.ts": "b7d8caf0f9d23583299927db981f34241da38d534ef1d8a76df7a25d31094f1e"
+  },
+  "kind": "jolt",
+  "kind2": "glow",
+  "objects": [
+    "poles",
+    "bearers",
+    "shrine",
+    "lanterns"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rocking shrine and swinging lanterns are the effect",
+  "flags": []
+}

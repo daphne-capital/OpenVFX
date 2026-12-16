@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.sand-casting-mould-pour",
+  "src": {
+    "effects/earth/sand-casting-mould-pour.ts": "f23ef42dbbacae3d05673b5a4d2696845678bdae198854b2710762f591402011"
+  },
+  "kind": "peel",
+  "kind2": "grains",
+  "objects": [
+    "drag",
+    "cope",
+    "pins"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the mould halves are the panels that lift",
+  "flags": []
+}

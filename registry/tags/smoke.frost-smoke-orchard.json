@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "smoke.frost-smoke-orchard",
+  "src": {
+    "effects/smoke/frost-smoke-orchard.ts": "e1d191888b01ec767bc3cf6bf85900f47f022a0a253830669497d91ec1a1c78d"
+  },
+  "kind": "vapour",
+  "kind2": "flame",
+  "objects": [
+    "frostGround",
+    "smudgePot"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke ribbon, plume and embers remain; ground and pot off",
+  "flags": []
+}

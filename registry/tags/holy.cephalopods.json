@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "holy.cephalopods",
+  "src": {
+    "effects/holy/cephalopods.ts": "59e66b504eaa20441e2246545883c8292cbc0c736199b201e7cab800f26d09c2"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "mantle",
+    "eye"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "holy"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "colour wave needs the mantle it runs over",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

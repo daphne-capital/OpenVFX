@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.pitch-bend-comet-trail",
+  "src": {
+    "effects/cosmic/pitch-bend-comet-trail.ts": "1b6e96386dc7874586ff5429d71af85f1f47a9c0279cde82173eed2e00a6136a"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "comet ribbon and star glints remain",
+  "flags": []
+}

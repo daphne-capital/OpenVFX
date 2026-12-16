@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "vehicle.car-cabin",
+  "src": {
+    "effects/vehicle/car-cabin.ts": "7813fe2e0f1ced43609f02d607cb468a3fd542443eb7b0120e0d9be343e85e63"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "dials"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "needle sweep remains without the dial faces",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.molluscs",
+  "src": {
+    "effects/light/molluscs.ts": "7320e36d0fcea392dfd8ed277864a14148dd392d3b3fe8deb53469d0df776355"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "brick-like nacre tablets with light sweeping layers remain",
+  "flags": []
+}

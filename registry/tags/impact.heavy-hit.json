@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.heavy-hit",
+  "src": {
+    "effects/impact/heavy-hit.ts": "5433b04ee77217a23524c03a7cd8cea95d1f0b7511105d17682765c38f5d72e1"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "burst rings and shard spray remain at the contact point",
+  "flags": []
+}

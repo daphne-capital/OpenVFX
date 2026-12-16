@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "liquid.cauldron-bubbles",
+  "src": {
+    "effects/liquid/cauldron-bubbles.ts": "f5f97a608a43a1e611c6dff7c6bcda311508d1bd5a69e35eb5ceef2722ae4be1"
+  },
+  "kind": "bubbles",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubbles, splashes and vapour remain; no object",
+  "flags": []
+}

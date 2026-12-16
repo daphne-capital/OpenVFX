@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "tech.data-stream",
+  "src": {
+    "effects/tech/data-stream.ts": "085ae5ed1726f1774fd2b810cb0adce7c2ba9ed812ac4fd89593fd228f31dc95"
+  },
+  "kind": "glyph",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling glyph columns with glow remain; no objects",
+  "flags": []
+}

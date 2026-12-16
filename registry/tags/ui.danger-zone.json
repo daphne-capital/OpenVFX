@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.danger-zone",
+  "src": {
+    "effects/ui/danger-zone.ts": "cfd65185b4fe4aec51b3b2c938b3f3ad35f549d763eecc81c6f542335ece8cd8"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the outline, fill and flash are the whole effect",
+  "flags": []
+}

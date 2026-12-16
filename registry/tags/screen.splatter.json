@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "screen.splatter",
+  "src": {
+    "effects/screen/splatter.ts": "99287e209a1261e82bfb47baab27cc3473f4ee5edda780e239809ec903c29b31"
+  },
+  "kind": "drops",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lens splashes and running drips are the whole effect",
+  "flags": []
+}

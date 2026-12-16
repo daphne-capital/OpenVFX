@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.melting-clock-dream-drip",
+  "src": {
+    "effects/liquid/melting-clock-dream-drip.ts": "59e6c0845a5a2a4696976a902bf95d41eab8fc631df3df489ec1200206158f95"
+  },
+  "kind": "deform",
+  "kind2": "liquid",
+  "objects": [
+    "clockFace",
+    "clockHands"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pooling liquid, ripples and drips remain without the clock",
+  "flags": []
+}

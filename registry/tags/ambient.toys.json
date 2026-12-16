@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.toys",
+  "src": {
+    "effects/ambient/toys.ts": "4cfa42052f2db7d57c17a9401a20daa3d42de0e7bc3b2f54f6f0da1840c018e1"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "boards",
+    "top"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the spinning top is the whole effect; sparks and dust remain",
+  "kindWords": "spinning top",
+  "flags": []
+}

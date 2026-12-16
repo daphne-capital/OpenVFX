@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.sandstorm",
+  "src": {
+    "effects/weather/sandstorm.ts": "0003ca3fa89708dba0c4a67133e4a7159ca5929cbed6bda1d992a2c7a4c8a604"
+  },
+  "kind": "grains",
+  "kind2": "fog",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "haze, curtains and grit are the whole effect",
+  "flags": []
+}

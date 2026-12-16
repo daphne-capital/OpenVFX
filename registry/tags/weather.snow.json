@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.snow",
+  "src": {
+    "effects/weather/snow.ts": "c5055e41c4b61a591cb618205de3b2b085e515b47bbe74ed4f38b3baf265f40c"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snowfall remains; no object drawn",
+  "flags": []
+}

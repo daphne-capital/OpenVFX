@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.bullet-ricochet",
+  "src": {
+    "effects/impact/bullet-ricochet.ts": "803b1842e8d4a312b55d054ae53153c26973f59707ee6ae77505873119102e32"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks, tracer and flash remain with no object",
+  "flags": []
+}

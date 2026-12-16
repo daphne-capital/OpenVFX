@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "charge.ground-power",
+  "src": {
+    "effects/charge/ground-power.ts": "cc44b9744e7f499f8ec98b4a9489f8ca1e48748d8437580703aae9200f068ffb"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rocks, cracks and dust remain; nothing to switch off",
+  "flags": []
+}

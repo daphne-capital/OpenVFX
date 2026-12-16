@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.ski-school-lesson-line",
+  "src": {
+    "effects/ambient/ski-school-lesson-line.ts": "feb641cd5b788b31489c4c38f27679dfd6390b3d86e74ebe7146a1ac71ab6397"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "snapping pennant and powder remain",
+  "flags": []
+}

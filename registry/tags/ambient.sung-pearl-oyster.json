@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.sung-pearl-oyster",
+  "src": {
+    "effects/ambient/sung-pearl-oyster.ts": "ea5d665626b6a224d35b498a634dc82a06cfc4711d77bb98345273c802911e50"
+  },
+  "kind": "rings",
+  "kind2": "bubbles",
+  "objects": [
+    "sandBed",
+    "oysterChoir"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "hum rings and pearl bubbles remain without oysters and sand",
+  "flags": []
+}

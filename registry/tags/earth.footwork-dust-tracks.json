@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.footwork-dust-tracks",
+  "src": {
+    "effects/earth/footwork-dust-tracks.ts": "729dd036737a5370510ea8e1a3cf68c3d5f10a105a8d74ae635ee7f15eff9142"
+  },
+  "kind": "deform",
+  "kind2": "grains",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sand bowl, spill and dust remain without the brace",
+  "flags": []
+}

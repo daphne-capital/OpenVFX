@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "liquid.potion-flask",
+  "src": {
+    "effects/liquid/potion-flask.ts": "adc958c3282094394e0b99d0a94d970c8a78e3dc9dbbbf10c27dd687a9461bc7"
+  },
+  "kind": "liquid",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puddle, splash and vapour remain without the glass",
+  "fixes": [
+    "dropped glass: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

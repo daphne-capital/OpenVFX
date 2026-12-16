@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ui.viscous",
+  "src": {
+    "effects/ui/viscous.ts": "ec56caa93911a47ce158da3f8ac504b01ca1b84b25491cb94d8d309f99741d53"
+  },
+  "kind": "liquid",
+  "kind2": "cord",
+  "objects": [
+    "plate",
+    "spoon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "honey pour and coiling rope remain without plate or spoon",
+  "flags": [
+    "basic-shape:plate"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.escape-rooms",
+  "src": {
+    "effects/ambient/escape-rooms.ts": "8105a686da048bd875a04d53ca7077f62a9ece192bbec30ac1a1644b5ad77ea3"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lit ticking digits remain without glass tubes",
+  "flags": []
+}

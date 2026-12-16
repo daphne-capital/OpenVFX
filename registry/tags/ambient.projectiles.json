@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.projectiles",
+  "src": {
+    "effects/ambient/projectiles.ts": "ba5f1ed3f6146042bde6c1929bae660c8e60e84a8872e1f2bfe945dd0f6e4f5a"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "shaft",
+    "head",
+    "fletching"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust trail and streaks remain without the arrow body",
+  "flags": []
+}

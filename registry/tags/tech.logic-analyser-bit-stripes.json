@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "tech.logic-analyser-bit-stripes",
+  "src": {
+    "effects/tech/logic-analyser-bit-stripes.ts": "03af51bdf545019659e596836397189be8f0a767ae2490e510a885e607a8af21"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "signal lanes, cursor and glints remain; the frame is off",
+  "flags": []
+}

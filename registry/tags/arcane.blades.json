@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "arcane.blades",
+  "src": {
+    "effects/arcane/blades.ts": "df611d83e844467f6237a06a431bbe25c5a3f9a34a40085f50539b3819bbdc22"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sheen band and arc trail remain without the blade",
+  "flags": []
+}

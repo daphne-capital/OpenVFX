@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.geologic-time",
+  "src": {
+    "effects/ambient/geologic-time.ts": "58be2145c94a67068e47d9223d59442bebbdc861f9de0100ba9f4b914ced4add"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "coasts"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spreading rift, seam glow and vents remain",
+  "kindWords": "seafloor rift spreading",
+  "flags": []
+}

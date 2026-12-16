@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "summon.manticore-tail-spike-volley",
+  "src": {
+    "effects/summon/manticore-tail-spike-volley.ts": "db2a2f52e68114e83416a1d6176123071ab85b95a8bc5e46529c48344cf8ab0a"
+  },
+  "kind": "other",
+  "kind2": "spray",
+  "objects": [
+    "tailCoil"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "charge"
+    ],
+    "c": [
+      "summon"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the coiled tail is the charge; spikes launch from it",
+  "kindWords": "coil charge volley",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

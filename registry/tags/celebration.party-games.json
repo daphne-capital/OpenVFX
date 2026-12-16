@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "celebration.party-games",
+  "src": {
+    "effects/celebration/party-games.ts": "fa11825df324d81a85109ffb9ad681de0e43ce7ba607bf4d56219e843ba1bb75"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "felt",
+    "die"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "confetti and ring remain; the tumbling die is gone",
+  "flags": [
+    "basic-shape:felt",
+    "moving-matter:die"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.loading-states",
+  "src": {
+    "effects/ambient/loading-states.ts": "e0a667f006f2317fe87ede2b00159c963da5c91b122f4754941c7c3129e1990e"
+  },
+  "kind": "orbit",
+  "kind2": "vapour",
+  "objects": [
+    "lid"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting ring and steam remain without the lid",
+  "flags": []
+}

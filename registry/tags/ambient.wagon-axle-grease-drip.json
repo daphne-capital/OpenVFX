@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.wagon-axle-grease-drip",
+  "src": {
+    "effects/ambient/wagon-axle-grease-drip.ts": "b7fd11861517bc88016b336bf800d7ea3a61840d9a4a2ecff51456797bff675a"
+  },
+  "kind": "drops",
+  "kind2": "vapour",
+  "objects": [
+    "hubBox",
+    "paddle"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "liquid"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "grease drips and warm wisps remain with the hub gone",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:paddle"
+  ]
+}

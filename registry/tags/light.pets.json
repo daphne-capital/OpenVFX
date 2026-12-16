@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "light.pets",
+  "src": {
+    "effects/light/pets.ts": "bcfa2a366107e7d652ccfcf200f5284305446d9f6417879c4b2e844ba3f8081a"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no animal part: droplets, mist and ripples remain",
+  "flags": []
+}

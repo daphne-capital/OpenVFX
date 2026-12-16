@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.nunchaku-whirl-arcs",
+  "src": {
+    "effects/ambient/nunchaku-whirl-arcs.ts": "7c120cff6e45d88558509cac5a2deb55cee97f61c9c65f9f5f11c734dc7c953f"
+  },
+  "kind": "sweep",
+  "kind2": "deform",
+  "objects": [
+    "mat",
+    "chain",
+    "sticks"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "signature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the foam sticks are the effect; only sheen and dust remain",
+  "flags": []
+}

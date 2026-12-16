@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.sunbreak-cloth-pull",
+  "src": {
+    "effects/weather/sunbreak-cloth-pull.ts": "1df43f1c1f2228c2c85197497f03b34ca00af05ef1a708f3a74d6df3a20158fb"
+  },
+  "kind": "fog",
+  "kind2": "lightcast",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sun shafts, veil and rips remain with no scenery",
+  "flags": []
+}

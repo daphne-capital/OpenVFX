@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.camcorder-viewfinder-rec",
+  "src": {
+    "effects/ui/camcorder-viewfinder-rec.ts": "0109c287bad0be7c29854f3af913a9e8c4aa25cddf023d7530e0f8e85f6a12c6"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "brackets, tally and crosshair remain; no object parts",
+  "flags": []
+}

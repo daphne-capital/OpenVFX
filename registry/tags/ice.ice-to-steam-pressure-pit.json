@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.ice-to-steam-pressure-pit",
+  "src": {
+    "effects/ice/ice-to-steam-pressure-pit.ts": "0eb06865e23009696799e4c015e60159ffd6a4a2865727d20f67a8fd54b81874"
+  },
+  "kind": "branch",
+  "kind2": "vapour",
+  "objects": [
+    "rimeShelf",
+    "pressureVent"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam plume and rime chips remain; no icy lip to crack",
+  "flags": []
+}

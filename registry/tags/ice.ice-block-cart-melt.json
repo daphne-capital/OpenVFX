@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ice.ice-block-cart-melt",
+  "src": {
+    "effects/ice/ice-block-cart-melt.ts": "b8b6e14f733cb4a24a31f7ca560c1fdb371be2b3077690c216842f6363985e6b"
+  },
+  "kind": "peel",
+  "kind2": "grains",
+  "objects": [
+    "cartIceBlock",
+    "sawdustCover"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "breeze, grains and mist remain, but the reveal needs the cart",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

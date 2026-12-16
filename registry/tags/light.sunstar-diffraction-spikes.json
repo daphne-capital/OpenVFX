@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "light.sunstar-diffraction-spikes",
+  "src": {
+    "effects/light/sunstar-diffraction-spikes.ts": "c8944cdaa12b3e31aa227035b74bdc0508d6b04c9392c2130445dff5f07a013d"
+  },
+  "kind": "glints",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spikes, corona and glints remain; no object",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.ceremonies",
+  "src": {
+    "effects/ambient/ceremonies.ts": "225598e6c1626f91665d9d741de3fbebab7fb523f789334e7849458562c38f62"
+  },
+  "kind": "spray",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flung petals remain; no thrower is drawn",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.tower-defense",
+  "src": {
+    "effects/ambient/tower-defense.ts": "44331ea2375c7209ef4275d6b61bc089cc0739dd0ca3ac5551bf1caad4a27b76"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "tower",
+    "base"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "grid and range preview remain without the tower",
+  "flags": [
+    "basic-shape:base"
+  ]
+}

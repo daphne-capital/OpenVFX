@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.lakes",
+  "src": {
+    "effects/ambient/lakes.ts": "1e9928a4dbebdcf862cfb4141a6c93c3a769246233669c5bcca6bef16736ddde"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "sky",
+    "shore"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water, reflected sun and midges remain without sky and shore",
+  "flags": []
+}

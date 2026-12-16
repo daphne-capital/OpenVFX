@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "spawn.drop-in",
+  "src": {
+    "effects/spawn/drop-in.ts": "c6cbbbccb57d2682facbf7595fe8c3020d84e8fad9218b4625b4e799e0385bbd"
+  },
+  "kind": "trail",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "streak and landing ring remain; nothing else drawn",
+  "flags": []
+}

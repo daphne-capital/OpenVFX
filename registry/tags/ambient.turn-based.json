@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.turn-based",
+  "src": {
+    "effects/ambient/turn-based.ts": "96fa9fe7c891b08c9da4a3aaa0a49e0eb10f9ee20e369ace8949a2361bc64f69"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "without the fighters only dust, cracks and vignette remain",
+  "kindWords": "camera slide cut",
+  "fixes": [
+    "dropped ranks: drawn by sim, effect matter",
+    "dropped eyes: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

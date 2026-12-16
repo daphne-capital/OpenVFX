@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.emote-icon-reaction-burst",
+  "src": {
+    "effects/ui/emote-icon-reaction-burst.ts": "dc5a1c93a563ffd28b777416f66dd39d3b874593591424f8e08adbea6db278bd"
+  },
+  "kind": "growth",
+  "kind2": "spray",
+  "objects": [
+    "stems",
+    "bloom"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the tulip stems and bloom are the emote",
+  "flags": [
+    "moving-matter:stems"
+  ]
+}

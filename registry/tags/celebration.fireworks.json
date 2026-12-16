@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "celebration.fireworks",
+  "src": {
+    "effects/celebration/fireworks.ts": "5c7676326e97f450e59e46d15f56608a2475a543b3b0b98abf25d3a503eb3d7e"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bursts and rocket trails remain",
+  "flags": []
+}

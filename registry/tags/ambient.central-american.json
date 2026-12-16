@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.central-american",
+  "src": {
+    "effects/ambient/central-american.ts": "65edd9bebbecaaa7034609dbd78ace010f1d184ffa02a75ce61114e3db4bc3ae"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "strap",
+    "post",
+    "shuttle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warp threads and weft remain; loom frame is scenery",
+  "kindWords": "loom weaving",
+  "flags": [
+    "basic-shape:shuttle"
+  ]
+}

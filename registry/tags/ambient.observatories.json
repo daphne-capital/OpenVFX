@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.observatories",
+  "src": {
+    "effects/ambient/observatories.ts": "55a50ac4f43d954ceac19eb6366e9ffadf552a6acbf337673e8e0e6e76ded900"
+  },
+  "kind": "lightcast",
+  "kind2": "sky",
+  "objects": [
+    "dome",
+    "slit"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm spill wedge, motes and star remain without the dome",
+  "flags": []
+}

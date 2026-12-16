@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.flight-simulator-motion-cabin",
+  "src": {
+    "effects/tech/flight-simulator-motion-cabin.ts": "6a4b0034948ec3b21999bc07e86bb19be0c995b6fe7a5ca323f71107fd4efc97"
+  },
+  "kind": "jolt",
+  "kind2": "sweep",
+  "objects": [
+    "cradleBase",
+    "motionCabin",
+    "pitchGauge"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": [
+      "tech"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the pitching cabin is the whole effect",
+  "flags": []
+}

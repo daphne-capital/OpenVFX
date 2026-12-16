@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.inventors-workshops",
+  "src": {
+    "effects/ambient/inventors-workshops.ts": "2261e5070849d676e9d2c40b3611a70e827cce1a779fb571f48163faf3dce365"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "drawer",
+    "bench",
+    "gear"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tumbling springs remain and settle into a heap",
+  "flags": [
+    "moving-matter:drawer",
+    "moving-matter:bench",
+    "moving-matter:gear"
+  ]
+}

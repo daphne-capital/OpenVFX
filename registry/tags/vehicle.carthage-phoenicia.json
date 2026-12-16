@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "vehicle.carthage-phoenicia",
+  "src": {
+    "effects/vehicle/carthage-phoenicia.ts": "9b0a708f27c007706deabaf8698fcd7446729b58f6864cf6e1f889b54aedb9f1"
+  },
+  "kind": "other",
+  "kind2": "liquid",
+  "objects": [
+    "basin",
+    "shells",
+    "pestle"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "destruction"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seeping pale fluid, fragments and spatter remain",
+  "kindWords": "pestle crush impact",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

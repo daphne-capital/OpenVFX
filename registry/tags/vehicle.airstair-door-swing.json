@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "vehicle.airstair-door-swing",
+  "src": {
+    "effects/vehicle/airstair-door-swing.ts": "9b1378329414753308a73f501918f2566ab237d3e08aea8546fbd270b65b63de"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "frame",
+    "panel"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the swinging door panel is the whole effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

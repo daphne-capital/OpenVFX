@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ice.frost-seal-stamping",
+  "src": {
+    "effects/ice/frost-seal-stamping.ts": "20a1b3ef5fdd1e956150edcdbcda4b27b4123c304ce57274ae80786e66aecb48"
+  },
+  "kind": "creep",
+  "kind2": "glints",
+  "objects": [
+    "stampFace"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "frost halo, rime sheen and glints remain without the stamp",
+  "flags": []
+}

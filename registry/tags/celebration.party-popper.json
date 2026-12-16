@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "celebration.party-popper",
+  "src": {
+    "effects/celebration/party-popper.ts": "816825fc8ed94b661364b3b8f2ca6c3236828cdc2fd3f8206751431c40597cf0"
+  },
+  "kind": "spray",
+  "kind2": "strips",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "streamers and confetti remain; no object is drawn",
+  "flags": []
+}

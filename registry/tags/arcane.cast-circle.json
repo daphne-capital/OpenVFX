@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "arcane.cast-circle",
+  "src": {
+    "effects/arcane/cast-circle.ts": "f716f40efd4ee1973935a5c0a04490b35b9fce6dac84cc9a3e97ca31219a6d63"
+  },
+  "kind": "glyph",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rune circle and launch ring remain",
+  "flags": []
+}

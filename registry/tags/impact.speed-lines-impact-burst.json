@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "impact.speed-lines-impact-burst",
+  "src": {
+    "effects/impact/speed-lines-impact-burst.ts": "f68b2e6db274220353e0506b4b1a4f0ca1ea1f95ff2c9d8ad87df558558ac88b"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "paddedShield",
+    "boStaff"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "radial rays and flash remain without shield and staff",
+  "kindWords": "radial speed rays",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.new-high-score-flare",
+  "src": {
+    "effects/ui/new-high-score-flare.ts": "c3c109873bc907949c8d17865abb58931fc5ea40231356a711a745521b82b8d3"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spectrum band over digits, sparkles and motes remain",
+  "flags": []
+}

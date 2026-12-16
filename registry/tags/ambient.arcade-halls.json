@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.arcade-halls",
+  "src": {
+    "effects/ambient/arcade-halls.ts": "835c23c44175dfc908b8143d881185dc667eba465823ebb04a2f318d19a70bcc"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "plate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "marquee bulb chase and glints remain without the sign plate",
+  "flags": []
+}

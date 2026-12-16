@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.wild-mammals",
+  "src": {
+    "effects/ambient/wild-mammals.ts": "a5e9202dade4a6889b34c42b2baa09ad3cad639f8824d2f6bfb1783dc85eda2e"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no object parts; the dust wall is the whole effect",
+  "flags": []
+}

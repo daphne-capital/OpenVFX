@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.fruit-pyramid-stall",
+  "src": {
+    "effects/ambient/fruit-pyramid-stall.ts": "8394e07d46fc896923553ad54f3388688f6c4eb904d4c06faae99e8ffc4d7af8"
+  },
+  "kind": "debris",
+  "kind2": "vapour",
+  "objects": [
+    "board",
+    "fruit"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only thud rings and dust puffs remain; fruit is the effect",
+  "flags": []
+}

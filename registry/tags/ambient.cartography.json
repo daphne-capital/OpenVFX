@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.cartography",
+  "src": {
+    "effects/ambient/cartography.ts": "06bc11d7a1561793f5560d6969fa1ae3b1fc038054ab411f884119a369704381"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "ferry",
+    "ports"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dotted wake and route pings remain on the chart",
+  "flags": [
+    "moving-matter:ferry",
+    "basic-shape:ferry",
+    "basic-shape:ports"
+  ]
+}

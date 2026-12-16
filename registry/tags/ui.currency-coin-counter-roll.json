@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ui.currency-coin-counter-roll",
+  "src": {
+    "effects/ui/currency-coin-counter-roll.ts": "06ea9b39357b879bfb94b555311f2265767ca6836476284f58e468731a264b13"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "lockRing",
+    "housing",
+    "reels",
+    "coinBadge"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the odometer drums are the effect; sparks alone are not",
+  "kindWords": "odometer digit roll",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

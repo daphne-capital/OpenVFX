@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "nature.ukiyo-e",
+  "src": {
+    "effects/nature/ukiyo-e.ts": "700e67ef8bff6fe8200c297193dd047c889c20a82ba47ee7782a2ae1455c8c09"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "knife",
+    "grain",
+    "lip"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "contour trace and curls remain without knife and block",
+  "flags": []
+}

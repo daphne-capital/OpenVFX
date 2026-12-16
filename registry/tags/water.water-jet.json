@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "water.water-jet",
+  "src": {
+    "effects/water/water-jet.ts": "a00c2c71a97ce68bda83f86ddbfe08140c80e7a4022507769cedfa3d1383db56"
+  },
+  "kind": "liquid",
+  "kind2": "spray",
+  "objects": [
+    "nozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stream, drops and splash remain without nozzle",
+  "flags": []
+}

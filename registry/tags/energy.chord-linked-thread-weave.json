@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "energy.chord-linked-thread-weave",
+  "src": {
+    "effects/energy/chord-linked-thread-weave.ts": "c714157bcb7ca785ea00e26ecf0e72592359ef423390cdfd1475817df758112b"
+  },
+  "kind": "cord",
+  "kind2": "rings",
+  "objects": [
+    "bowls"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "energy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing sagging strand and ripples remain",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.petrified",
+  "src": {
+    "effects/debuff/petrified.ts": "98c1e77004e2dac51f9ff2ca66c0a99964ee0a0220d0a5bfbe43881c173a20d6"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "stone creep, cracks and flakes remain; no figure is drawn",
+  "flags": []
+}

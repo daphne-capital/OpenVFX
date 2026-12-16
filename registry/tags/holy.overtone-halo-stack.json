@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "holy.overtone-halo-stack",
+  "src": {
+    "effects/holy/overtone-halo-stack.ts": "c3a28e3d2c56f67a0ce7fd33b421ef61a2abab6e37196554aba9b15e44a01d5e"
+  },
+  "kind": "rings",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "holy"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo rings, chord ribbon and motes; no object",
+  "flags": []
+}

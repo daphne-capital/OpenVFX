@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.cloud-cracking-mallets",
+  "src": {
+    "effects/weather/cloud-cracking-mallets.ts": "c958aa925875d6dc35319b409999577157ba167aa85c68f7160ec9dc8b2909a2"
+  },
+  "kind": "other",
+  "kind2": "drops",
+  "objects": [
+    "cloud",
+    "mallet"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "wake, rain and vapour remain; no cloud to split",
+  "kindWords": "cloud cleaving swing",
+  "flags": []
+}

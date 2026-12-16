@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.hologram",
+  "src": {
+    "effects/tech/hologram.ts": "aeaf6f7cd5076b9b3788df250af534022b6cfc63c865563eb2c11e63fbb0e433"
+  },
+  "kind": "lightcast",
+  "kind2": null,
+  "objects": [
+    "emitter"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "light cone, scan lines and motes remain without emitter and emblem",
+  "fixes": [
+    "dropped emblem: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

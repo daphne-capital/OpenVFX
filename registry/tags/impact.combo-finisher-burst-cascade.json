@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "impact.combo-finisher-burst-cascade",
+  "src": {
+    "effects/impact/combo-finisher-burst-cascade.ts": "df9a44cbee446cdff4380ab6341b80d39a7863af71d5b4767fc59ed2c31b8535"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "bellRim"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rings, sparks and motes remain without the bell rim",
+  "flags": []
+}

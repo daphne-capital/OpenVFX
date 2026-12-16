@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "spawn.cicada-husk-shed",
+  "src": {
+    "effects/spawn/cicada-husk-shed.ts": "98128189329ebad1eab48c1015a089bbf248b40db92161f94f8b401cd86b909c"
+  },
+  "kind": "peel",
+  "kind2": "grains",
+  "objects": [
+    "husk",
+    "rootRing"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "spawn"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only soil, flakes and pollen remain; no shed husk",
+  "flags": []
+}

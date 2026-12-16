@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "nature.thorns",
+  "src": {
+    "effects/nature/thorns.ts": "2463964d037c079ce366747dc60cc91c5aba7016ae973b457a5431715ab16779"
+  },
+  "kind": "branch",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "thorned branches and scattered leaves are all effect matter",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ambient.atmosphere",
+  "src": {
+    "effects/ambient/atmosphere.ts": "fae9f100652b3ca0b9aa7162868a82f6a854aae7275ef57df621621e412a60eb"
+  },
+  "kind": "sky",
+  "kind2": "wash",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pink-edged dusk band and sky tint remain",
+  "flags": []
+}

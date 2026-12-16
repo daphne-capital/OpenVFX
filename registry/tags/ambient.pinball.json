@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.pinball",
+  "src": {
+    "effects/ambient/pinball.ts": "60415d6071ab55a39ce26634a266dfa5189fabe2c9fa81edaa463b4301d379a9"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [
+    "flipper",
+    "ball"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smear, flash and sparks remain as a bat arc",
+  "flags": [
+    "moving-matter:flipper",
+    "moving-matter:ball",
+    "basic-shape:ball"
+  ]
+}

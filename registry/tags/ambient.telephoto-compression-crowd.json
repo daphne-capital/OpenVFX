@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.telephoto-compression-crowd",
+  "src": {
+    "effects/ambient/telephoto-compression-crowd.ts": "19c0f2bca52ee070a5bdf55c2acdfcea936fdf17e162b13f3de91ada104ba4b5"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "farRows",
+    "midRows",
+    "nearRows",
+    "curb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "haze and mist wash remain; no commuter silhouettes",
+  "flags": []
+}

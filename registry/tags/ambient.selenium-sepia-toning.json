@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.selenium-sepia-toning",
+  "src": {
+    "effects/ambient/selenium-sepia-toning.ts": "e8d1e43067b76e153e32b0064a5eb84595dd77e6a6cd4c784f8d8e547cc84cfb"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "plate"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the toning creep needs the print plate as its surface",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

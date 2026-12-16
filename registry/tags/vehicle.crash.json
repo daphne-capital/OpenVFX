@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "vehicle.crash",
+  "src": {
+    "effects/vehicle/crash.ts": "4e4bfbf6d30b663e5f92eae128db1bd86d9efa3d87d73806428ee3e2cf5ea1f8"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "vehicle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glass, scrap and smoke remain; no vehicle drawn",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.villages",
+  "src": {
+    "effects/ambient/villages.ts": "4d5ff5524459f56870acf757e583ecdea7b4b42e9ddc84c4849370238cd84f10"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "chimneys"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke plumes and threads remain without the chimneys",
+  "flags": []
+}

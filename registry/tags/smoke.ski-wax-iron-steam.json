@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "smoke.ski-wax-iron-steam",
+  "src": {
+    "effects/smoke/ski-wax-iron-steam.ts": "663f120b0c547d1bcb1e5d45a03ebccc357be664b2302865228517fe5a1b44db"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "lamp",
+    "bench",
+    "iron"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "curling steam and haze remain without bench and iron",
+  "flags": [
+    "moving-matter:iron"
+  ]
+}

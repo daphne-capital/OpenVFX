@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "vehicle.tyre-warmer-blankets",
+  "src": {
+    "effects/vehicle/tyre-warmer-blankets.ts": "e823bbf1ec26204b2aab2b7a9df9abdd13bbd8a03453ae25773b3f2ea77e65d0"
+  },
+  "kind": "glow",
+  "kind2": "vapour",
+  "objects": [
+    "blanket",
+    "heaterLead"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat glow pulses and steam remain without the blanket",
+  "flags": []
+}

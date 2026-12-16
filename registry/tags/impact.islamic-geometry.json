@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "impact.islamic-geometry",
+  "src": {
+    "effects/impact/islamic-geometry.ts": "d7f6be653cbec5ca7ca4208534d0ed4d00cd5f685a59ad28d7206a0ce079cb7a"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "compass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "strapwork tracing and tile fill remain without the compass",
+  "flags": []
+}

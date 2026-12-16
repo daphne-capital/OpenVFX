@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.heat-haze",
+  "src": {
+    "effects/weather/heat-haze.ts": "4f16c2256e06473996552a3fd7a2f3880d73454e4f28d5ae04d241c3494ebda3"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "all parts are effect matter; nothing to remove",
+  "flags": []
+}

@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "shadow.night-city",
+  "src": {
+    "effects/shadow/night-city.ts": "149b31a1b31e783223c2c43e06af2a27739645519e8962e8fc2a1cb36fe959b8"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "crosswalk",
+    "lamps",
+    "signal"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "trail"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "red ribbon and car streaks remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:lamps",
+    "basic-shape:signal"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "poison.acid-pool",
+  "src": {
+    "effects/poison/acid-pool.ts": "beaab20c8a20941a4347610abe60908b897dd322bbf1d3e84654bf990ee55ab0"
+  },
+  "kind": "liquid",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "poison"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "bubbling pool, droplets and vapour remain",
+  "flags": []
+}

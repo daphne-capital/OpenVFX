@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "ambient.shoe-last-carving",
+  "src": {
+    "effects/ambient/shoe-last-carving.ts": "86cbfab917ccc1ad1f498b223d8e10597603fa386d163136d1bbc1855be5c009"
+  },
+  "kind": "trace",
+  "kind2": "debris",
+  "objects": [
+    "block",
+    "ridges",
+    "gauge",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scribe line and shavings remain without the block",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

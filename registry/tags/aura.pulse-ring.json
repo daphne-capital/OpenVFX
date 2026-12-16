@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "aura.pulse-ring",
+  "src": {
+    "effects/aura/pulse-ring.ts": "43f6483d675e75b10beda6aa61168b94c7f993f6fb3a1f60e09315cd59a36271"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "aura"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "expanding floor ring and sparks remain; no object parts",
+  "flags": []
+}

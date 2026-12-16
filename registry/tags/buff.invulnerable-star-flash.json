@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.invulnerable-star-flash",
+  "src": {
+    "effects/buff/invulnerable-star-flash.ts": "df8c4797a1759dde1a5a6459a53aea0006621c1a5a07947e9040f0e764258b18"
+  },
+  "kind": "glow",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "halo, stars and motes need no character",
+  "flags": []
+}

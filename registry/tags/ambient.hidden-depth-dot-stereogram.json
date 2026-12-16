@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.hidden-depth-dot-stereogram",
+  "src": {
+    "effects/ambient/hidden-depth-dot-stereogram.ts": "3a74dba6cd679294665b90fe8ffd53f3cfa327d4dc547986fe7ac32d17f321ba"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "hiddenRelief"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "repeating dot carpet shimmer remains",
+  "kindWords": "dot stereogram",
+  "flags": []
+}

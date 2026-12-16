@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "tech.biopunk",
+  "src": {
+    "effects/tech/biopunk.ts": "c8946087688bc482e8ad1419bdbf002422c5576bfcb6f0bed6e18b2d011b5194"
+  },
+  "kind": "deform",
+  "kind2": "vapour",
+  "objects": [
+    "clay"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swelling clay wall is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

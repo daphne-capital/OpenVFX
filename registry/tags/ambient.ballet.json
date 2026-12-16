@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ambient.ballet",
+  "src": {
+    "effects/ambient/ballet.ts": "ef0e732a6c51b25c19df175823b6e9ee20142b9598821e05f6f5579fa3a37740"
+  },
+  "kind": "orbit",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "orbiting light arcs and stacked rings remain",
+  "flags": []
+}

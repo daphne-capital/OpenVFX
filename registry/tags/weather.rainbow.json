@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "weather.rainbow",
+  "src": {
+    "effects/weather/rainbow.ts": "315b5b3389d43b29775f64e223a1f0c8dfa51a1a52eacb57bea5ab8e4ee663e0"
+  },
+  "kind": "sky",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rainbow arcs, shimmer and mist; no object",
+  "flags": []
+}

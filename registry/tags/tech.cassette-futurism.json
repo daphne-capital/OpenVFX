@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "tech.cassette-futurism",
+  "src": {
+    "effects/tech/cassette-futurism.ts": "806188f0037794d35db826bb357e2822feda5136fd90f842f0c41805e21281e1"
+  },
+  "kind": "other",
+  "kind2": "glow",
+  "objects": [
+    "case",
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "raster warm-up and text remain without the case and glass",
+  "kindWords": "crt raster warm-up",
+  "flags": []
+}

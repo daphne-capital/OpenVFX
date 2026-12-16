@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.wasteland-dust-storm-wall",
+  "src": {
+    "effects/earth/wasteland-dust-storm-wall.ts": "8a3dcc330e46b5b93b8215266230881d4c92483512129c3a145bd556e82860d6"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "sunDisc"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rolling dust wall and grit remain without the sun",
+  "flags": []
+}

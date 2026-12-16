@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.breakfast-buffet-chafers",
+  "src": {
+    "effects/light/breakfast-buffet-chafers.ts": "c4bf0f242f854ee70d737cc2aa8d43bbfe27e785b06d958572f13108b932aced"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "chaferTray",
+    "heatLamps"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only warm table glow and steam remain",
+  "flags": []
+}

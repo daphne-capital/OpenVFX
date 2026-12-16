@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.iron-sponge-steam-hiss",
+  "src": {
+    "effects/smoke/iron-sponge-steam-hiss.ts": "56f640b427d99c99ec8d65b1372885a6c57242d8527a1e1d59ec5becfff46509"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "sponge"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam bank and wisps remain without the sponge",
+  "flags": []
+}

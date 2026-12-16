@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.lacquered-hush-seal-scroll",
+  "src": {
+    "effects/ambient/lacquered-hush-seal-scroll.ts": "219675628aebf2dea985ede4a43f273593989eeff66bb6e29e85c69ca62d408f"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "silkCords"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "arcane"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lacquer pour and pool remain without the cords",
+  "flags": []
+}

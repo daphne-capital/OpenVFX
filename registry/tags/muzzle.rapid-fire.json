@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "muzzle.rapid-fire",
+  "src": {
+    "effects/muzzle/rapid-fire.ts": "a9ec22503f192936ff29ea19eddd1201b8f48658182488a6d42e88ad5b91c0e7"
+  },
+  "kind": "spray",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "muzzle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "casings, tracers and flashes remain; no object",
+  "flags": []
+}

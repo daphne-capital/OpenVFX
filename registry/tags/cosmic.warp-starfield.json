@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.warp-starfield",
+  "src": {
+    "effects/cosmic/warp-starfield.ts": "a2e5ee6413ce896c4273f150d35039f0938fd2f7f80d1f842e3884cac52ec45b"
+  },
+  "kind": "glints",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "no objects; the stretched star streaks are the effect",
+  "flags": []
+}

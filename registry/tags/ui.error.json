@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "ui.error",
+  "src": {
+    "effects/ui/error.ts": "dfa06c256c3cef4214f6b9766273d9ed3272810a0bf68f72e6086251f046aa5d"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "red cross, shake and sparks need no object parts",
+  "flags": []
+}

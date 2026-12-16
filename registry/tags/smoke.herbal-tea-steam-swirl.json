@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "smoke.herbal-tea-steam-swirl",
+  "src": {
+    "effects/smoke/herbal-tea-steam-swirl.ts": "399cae4c0422f0b8b3776c5991e9f190eae953ec92abf1ee78e06d9f212a79d0"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "mug"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "steam ribbons and wisps remain without the mug",
+  "flags": []
+}

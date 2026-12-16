@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "cosmic.space-trading",
+  "src": {
+    "effects/cosmic/space-trading.ts": "00bb4ab421c4f9da69f8ba8e1509c21ff355becb2d8844a159b936e07ad76278"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "mouth",
+    "ribs",
+    "hull"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "cosmic"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lamps streaming past and flickering remain without corridor or ship",
+  "flags": []
+}

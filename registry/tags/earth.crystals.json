@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "earth.crystals",
+  "src": {
+    "effects/earth/crystals.ts": "a2ca9702d81a91e2f06018e0a1f5af8a41f8056d958e40d39a09437a51e8b1ea"
+  },
+  "kind": "peel",
+  "kind2": "glints",
+  "objects": [
+    "shell"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "seam light and dust remain; geode and crystals are the effect",
+  "fixes": [
+    "dropped crystals: drawn by sprites, effect matter"
+  ],
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "projectile.rocket",
+  "src": {
+    "effects/projectile/rocket.ts": "95503d5ccb5e26b617a83f7b91254a2b6b59ef11fe9f503bdde41682448787be"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "rocket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "projectile"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "smoke trail, flame and blast remain without the rocket",
+  "flags": [
+    "moving-matter:rocket"
+  ]
+}

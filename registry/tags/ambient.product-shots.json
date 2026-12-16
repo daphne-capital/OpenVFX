@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.product-shots",
+  "src": {
+    "effects/ambient/product-shots.ts": "1611e5b10d781a2c1a9d9401216c44caa2eaba3e7629f9e26b9a38f513a70aaa"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "plinth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "key light pool and sheen remain without the plinth",
+  "flags": []
+}

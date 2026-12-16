@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "id": "ambient.logistics",
+  "src": {
+    "effects/ambient/logistics.ts": "a4ddf23c27671d385a57d830b8837e562110354e702c018d260bad26b8c90438"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "belt",
+    "chute",
+    "parcel",
+    "arm",
+    "lamp"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "puffs and shadow remain; the diverter and parcel are the effect",
+  "kindWords": "parcel diverter sort",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "basic-shape:lamp"
+  ]
+}

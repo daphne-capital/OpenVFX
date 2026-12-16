@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.gumball-machine-crank",
+  "src": {
+    "effects/ambient/gumball-machine-crank.ts": "502dcdd6cb24eb2458fe10eb11f40bd9e3c163ec4f8e13cb607511571d97eba7"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [
+    "slotPlate",
+    "coin"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "chime rings and rim glint remain without the coin",
+  "flags": []
+}

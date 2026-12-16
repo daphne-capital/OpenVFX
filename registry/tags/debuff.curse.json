@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "debuff.curse",
+  "src": {
+    "effects/debuff/curse.ts": "8e392997c2bf777ba59bc57c05c528541e7dc807efd5308616512468f8cabb12"
+  },
+  "kind": "glyph",
+  "kind2": "vapour",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glyph ring and smoke chains remain; nothing object-like",
+  "flags": []
+}

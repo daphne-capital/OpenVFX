@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ui.checkpoint-flag-raise",
+  "src": {
+    "effects/ui/checkpoint-flag-raise.ts": "6841a3b4fdcef1e6ee2b16c710fbd01cc4ed5f4ba966689e63269190f7855369"
+  },
+  "kind": "strips",
+  "kind2": "glyph",
+  "objects": [
+    "pole",
+    "pennant"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "save glyph and sparks remain; no flag to raise",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:pennant"
+  ]
+}

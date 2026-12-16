@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "explosion.shockwave",
+  "src": {
+    "effects/explosion/shockwave.ts": "c89365d9b589736759a140db34784af8d9c3d494ac56f43ce41dd245cfe677ff"
+  },
+  "kind": "rings",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "explosion"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pressure rings, dust and debris remain; no object",
+  "flags": []
+}

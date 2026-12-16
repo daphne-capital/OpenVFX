@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "muzzle.barrel-smoke",
+  "src": {
+    "effects/muzzle/barrel-smoke.ts": "a2b449b5ac266338659f81c48a635dbe374f32f753128e21023f102299872659"
+  },
+  "kind": "vapour",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "muzzle"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "curling smoke ribbon and embers remain; no object parts",
+  "flags": []
+}

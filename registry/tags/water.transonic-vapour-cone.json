@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "water.transonic-vapour-cone",
+  "src": {
+    "effects/water/transonic-vapour-cone.ts": "11af3c11005e63a95db92676785eb02df2e3d200ec23c93e4dbf933c41141417"
+  },
+  "kind": "reflect",
+  "kind2": "vapour",
+  "objects": [
+    "saltRim",
+    "courseLine"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "shallow ripples and vapour remain",
+  "flags": []
+}

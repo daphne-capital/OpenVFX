@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "tech.ghosting-double-image-signal",
+  "src": {
+    "effects/tech/ghosting-double-image-signal.ts": "a5a3736a294a6d1a63f2f1ffbc6841a8f911f6ff31840701f6164d17b4977ed4"
+  },
+  "kind": "echo",
+  "kind2": null,
+  "objects": [
+    "setCabinet",
+    "rabbitEars"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "ghost copies need the set to duplicate",
+  "flags": []
+}

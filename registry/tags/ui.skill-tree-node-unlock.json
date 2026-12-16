@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.skill-tree-node-unlock",
+  "src": {
+    "effects/ui/skill-tree-node-unlock.ts": "97be4cca86dff9af6bddb1075b1bc59ec3a0524035770ad87b5b356f0a3bef60"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [
+    "orb"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "starburst, bloom rings and sparks remain without the orb",
+  "flags": []
+}

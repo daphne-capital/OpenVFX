@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "earth.quake",
+  "src": {
+    "effects/earth/quake.ts": "d273e5bf6895becbed46194e0b9af4bb1c7607519abd87dc0527edf8c0c26c5a"
+  },
+  "kind": "jolt",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tremor, cracks and dust remain without the slabs",
+  "fixes": [
+    "dropped slabs: drawn by sprites, effect matter",
+    "dropped pebbles: drawn by sim, effect matter"
+  ],
+  "flags": []
+}

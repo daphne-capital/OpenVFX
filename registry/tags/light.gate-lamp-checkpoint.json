@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.gate-lamp-checkpoint",
+  "src": {
+    "effects/light/gate-lamp-checkpoint.ts": "56b63e2a87a636d538d20bb0f19b1bc34bae3a338aea5459e827038fe3788b8a"
+  },
+  "kind": "flame",
+  "kind2": "glow",
+  "objects": [
+    "wicketLamp",
+    "lightingTaper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame and halo remain without lamp and taper",
+  "flags": []
+}

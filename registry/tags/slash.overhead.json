@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "slash.overhead",
+  "src": {
+    "effects/slash/overhead.ts": "ac9966509f3371237373c9c5d0de7e313ff8fdbccc036e86e359844b1df853d5"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "blade"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "slash"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "edge arc, dust and rocks remain without the blade",
+  "kindWords": "overhead cleave arc",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "teleport.warp-in",
+  "src": {
+    "effects/teleport/warp-in.ts": "410b5c0d074da636df3a501e0a780dbcfd02cb8f2d839e21fcb29e315a00d8c0"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "teleport"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sphere glow, rings and motes remain; no object",
+  "flags": []
+}

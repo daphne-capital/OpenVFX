@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "heal.stealth",
+  "src": {
+    "effects/heal/stealth.ts": "96d72f62dcf88a390ebad13dda142e643afa907d74f1614056e00426d055fb9b"
+  },
+  "kind": "wave",
+  "kind2": null,
+  "objects": [
+    "mantle"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": [
+      "heal"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the mantle skin pattern is the whole effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

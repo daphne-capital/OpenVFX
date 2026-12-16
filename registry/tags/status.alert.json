@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "status.alert",
+  "src": {
+    "effects/status/alert.ts": "50049883c52c5d67b8c23c60d284e331c380e96126e0ca7e00d676cf0f2a1879"
+  },
+  "kind": "glyph",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "status"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "exclamation mark and burst lines remain",
+  "flags": []
+}

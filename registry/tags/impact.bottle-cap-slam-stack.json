@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "impact.bottle-cap-slam-stack",
+  "src": {
+    "effects/impact/bottle-cap-slam-stack.ts": "5d8163422b65a266ede7b81f34ed40d3f31655834a1e4193af3fe8862e7a5649"
+  },
+  "kind": "orbit",
+  "kind2": "trace",
+  "objects": [
+    "slammer"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "scuff arcs and grit remain; the spinning slammer is the effect",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": [
+    "moving-matter:slammer"
+  ]
+}

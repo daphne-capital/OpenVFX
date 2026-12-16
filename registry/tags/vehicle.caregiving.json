@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "vehicle.caregiving",
+  "src": {
+    "effects/vehicle/caregiving.ts": "609c9407b7d0bcd5e39a3719d13ecc8070932ad137b8d8e4b9c016ddda956cc6"
+  },
+  "kind": "lightcast",
+  "kind2": "glow",
+  "objects": [
+    "walls",
+    "lamp",
+    "carer"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light"
+    ],
+    "c": [
+      "vehicle"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "warm door wedges and dust remain without walls",
+  "flags": [
+    "basic-shape:carer"
+  ]
+}

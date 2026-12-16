@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "cosmic.nebula",
+  "src": {
+    "effects/cosmic/nebula.ts": "c930dd1b53becbb9037ea356a2ee643f59dc50c704be290cb8df5c1d70acf4e2"
+  },
+  "kind": "vapour",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "cosmic"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "gas clouds and stars remain; nothing to remove",
+  "flags": []
+}

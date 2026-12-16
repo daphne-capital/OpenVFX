@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "shadow.watching-eyes",
+  "src": {
+    "effects/shadow/watching-eyes.ts": "d4ca87bc266ce18ff9669b9396cb761f2e1d267a8d3e2dd16de3d68f9157b9a4"
+  },
+  "kind": "glints",
+  "kind2": "fog",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "glowing eyes and glints remain; no object",
+  "flags": []
+}

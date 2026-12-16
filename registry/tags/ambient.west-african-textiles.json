@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.west-african-textiles",
+  "src": {
+    "effects/ambient/west-african-textiles.ts": "cb16c1760990371fd48482c9e4665c54611b044bee417645ce5395fbbc21a6b3"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "beams",
+    "shuttle",
+    "warp"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the shuttle carries the trace; cloth alone is static",
+  "flags": []
+}

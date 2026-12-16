@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "portal.door-in-the-sea-dream",
+  "src": {
+    "effects/portal/door-in-the-sea-dream.ts": "a7ae34cd4c2606a2e927a3ace8ca54b3d639fd07ef3a059790dd55e145e1fd43"
+  },
+  "kind": "reflect",
+  "kind2": "glow",
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "water wavelets, foam and sky glow remain without the frame",
+  "flags": []
+}

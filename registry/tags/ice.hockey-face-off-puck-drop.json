@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.hockey-face-off-puck-drop",
+  "src": {
+    "effects/ice/hockey-face-off-puck-drop.ts": "b5a972b9e770e5b035d4a696d9c015bee28f17cc676a5f60adceca6d733d1b52"
+  },
+  "kind": "rings",
+  "kind2": "spray",
+  "objects": [
+    "faceoffDot",
+    "puck"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "echo rings and ice dust remain",
+  "flags": []
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.summer-holidays",
+  "src": {
+    "effects/ambient/summer-holidays.ts": "f0b20484806307d3169624c78e6d2acbd3b7bcb0d9ba07e1744ca1ff7dbc632d"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [
+    "van"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "heat shimmer over tarmac remains without the van",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

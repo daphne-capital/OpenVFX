@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.soil-heating-cable-mats",
+  "src": {
+    "effects/tech/soil-heating-cable-mats.ts": "8689f13e18f993dacf959b79671e548176a2ee87762349228740efd7593d1aae"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "regolithBed",
+    "loomDrum"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "tech"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lit cable lanes and sparks remain",
+  "fixes": [
+    "bare y -> c: little-left"
+  ],
+  "flags": []
+}

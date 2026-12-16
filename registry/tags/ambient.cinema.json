@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.cinema",
+  "src": {
+    "effects/ambient/cinema.ts": "59237e11e50978f18b5650db5a914b1d3266285bb5ba7eb43c7d325503b0bd5a"
+  },
+  "kind": "orbit",
+  "kind2": null,
+  "objects": [
+    "record",
+    "poles",
+    "riders",
+    "roof"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "only pulses, glints and notes remain; no turning carousel",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}

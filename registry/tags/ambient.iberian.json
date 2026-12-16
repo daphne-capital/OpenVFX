@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "ambient.iberian",
+  "src": {
+    "effects/ambient/iberian.ts": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c"
+  },
+  "kind": "strips",
+  "kind2": null,
+  "objects": [
+    "tiers"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "celebration"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "the flaring dress tiers are the whole effect",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": [
+    "moving-matter:tiers"
+  ]
+}

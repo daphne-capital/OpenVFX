@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "earth.sweeping-kick-dust-fan",
+  "src": {
+    "effects/earth/sweeping-kick-dust-fan.ts": "b153589660256089324a964c2345addc90e894622e9fae0ec2795e6c1f6596e4"
+  },
+  "kind": "vapour",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust wave and grit spray with no props",
+  "flags": []
+}

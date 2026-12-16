@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "impact.critical-hit-number-pop",
+  "src": {
+    "effects/impact/critical-hit-number-pop.ts": "a503df29a9bf339f96cde466e943ad60a59ea8dc95180e20880e704e7b92a27c"
+  },
+  "kind": "spray",
+  "kind2": "glyph",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "sparks and star burst remain; the numeral is text",
+  "flags": []
+}

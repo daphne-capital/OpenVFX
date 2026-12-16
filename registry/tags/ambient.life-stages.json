@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.life-stages",
+  "src": {
+    "effects/ambient/life-stages.ts": "bca60237da5811015bc8bc3bb364ef6db2868d221cdf400bf38084b6488a4ebb"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "frame"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "tick marks and years remain without the doorframe",
+  "flags": []
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "earth.muffled-footfall-dust-hex",
+  "src": {
+    "effects/earth/muffled-footfall-dust-hex.ts": "a0e5e2d55818f2680e1408610263745e9692f899f5f3ace0edac52beb7d6c103"
+  },
+  "kind": "vapour",
+  "kind2": "rings",
+  "objects": [
+    "heelPrint"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "earth"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "dust puffs and hush rings remain without the heel",
+  "flags": []
+}

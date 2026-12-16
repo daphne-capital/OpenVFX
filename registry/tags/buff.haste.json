@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "buff.haste",
+  "src": {
+    "effects/buff/haste.ts": "f3ab017ca0d9c19bfd13119009f299817eb2c0fd4a3d58569532f83093258292"
+  },
+  "kind": "vortex",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "buff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "spiral streaks and speed lines remain; no figure drawn",
+  "flags": []
+}

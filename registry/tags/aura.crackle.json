@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "aura.crackle",
+  "src": {
+    "effects/aura/crackle.ts": "4f789a633b9843eeafcfe022b27f865c589f406e2f702b846170e980d4bad7ae"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "arcs and floor sparks remain; no figure in parts",
+  "flags": []
+}

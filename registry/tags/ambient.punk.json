@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.punk",
+  "src": {
+    "effects/ambient/punk.ts": "b1f3dff552ee2fdd5a15b9485ce4e3d993ab385953a945152f7e0b7a960351f6"
+  },
+  "kind": "glyph",
+  "kind2": "debris",
+  "objects": [
+    "sheet"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "falling cut-out letters glue into a row without the sheet",
+  "flags": []
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "nature.leaf-swirl",
+  "src": {
+    "effects/nature/leaf-swirl.ts": "9c2a45646da23e4a08e30aa8c1dd9a814f3d9194964b19bc82c62b0b5b9aec59"
+  },
+  "kind": "vortex",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "leaf and petal swirl remains",
+  "flags": []
+}

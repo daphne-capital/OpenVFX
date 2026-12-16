@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ui.rubber-dome-key-collapse",
+  "src": {
+    "effects/ui/rubber-dome-key-collapse.ts": "3bb0f0c90767afaea67041712fa334ced848c96494a7c8ae9fe86e5e22e28d25"
+  },
+  "kind": "deform",
+  "kind2": "rings",
+  "objects": [
+    "pocket",
+    "dome",
+    "contact"
+  ],
+  "bare": "n",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "click rings and sparks remain; no dome to press",
+  "flags": []
+}

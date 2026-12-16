@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.anime-style",
+  "src": {
+    "effects/ambient/anime-style.ts": "3504f8da869363eb69d8ade8ee51e9edff74d209e5c7b27478f30c0fc6097419"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "dash"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "speed lines and hairlines remain; no object parts",
+  "kindWords": "speed line rush",
+  "flags": []
+}

@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.dieselpunk",
+  "src": {
+    "effects/ambient/dieselpunk.ts": "623bcf06ef605963bb4b1c6e14c411368101eb6bed16ef3eded37386a4bec365"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "mouth"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising smoke plume and embers remain without the pipe",
+  "flags": [
+    "basic-shape:mouth"
+  ]
+}

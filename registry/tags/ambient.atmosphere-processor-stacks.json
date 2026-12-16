@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ambient.atmosphere-processor-stacks",
+  "src": {
+    "effects/ambient/atmosphere-processor-stacks.ts": "975d5408369714f2a107c4a9e276d743332560e5154aaa734cedc19fc36a6f9b"
+  },
+  "kind": "shadow",
+  "kind2": "vapour",
+  "objects": [
+    "towers",
+    "saltPlain"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "rising pale plumes and dust remain without the towers",
+  "flags": []
+}

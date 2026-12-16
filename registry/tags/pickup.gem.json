@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "pickup.gem",
+  "src": {
+    "effects/pickup/gem.ts": "164273862241dc185adda929f40c9a1751b0079657c7ad346c1a59ae21a169eb"
+  },
+  "kind": "glints",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "pickup"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "star glint, shards and twinkles need no object parts",
+  "flags": []
+}

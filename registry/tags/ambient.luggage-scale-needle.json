@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.luggage-scale-needle",
+  "src": {
+    "effects/ambient/luggage-scale-needle.ts": "e4d5c148c29ecb51263f9bac0ea5012dd8d3dd1e602d761db2f493d57e84c82d"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "scaleDial"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "swinging needle and sweep arc remain without dial",
+  "flags": []
+}

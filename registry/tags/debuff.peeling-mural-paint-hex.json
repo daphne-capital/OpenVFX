@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "debuff.peeling-mural-paint-hex",
+  "src": {
+    "effects/debuff/peeling-mural-paint-hex.ts": "cbd32a668b0c3e041f612a4ebdaccc24098f43c4804600ef6ae698bcff65a4ac"
+  },
+  "kind": "peel",
+  "kind2": null,
+  "objects": [
+    "panel"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "debuff"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "curl peels off the panel; nothing meaningful remains",
+  "fixes": [
+    "bare n -> c: plenty-left"
+  ],
+  "flags": []
+}

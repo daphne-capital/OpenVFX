@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.psychedelia",
+  "src": {
+    "effects/ui/psychedelia.ts": "a1951d83f4da564d6ef68e1503d96ab1f54c804b5734636df16526444517c839"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "lamp",
+    "dish"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "oil islands, sheen and beads remain",
+  "kindWords": "oil blob drift",
+  "flags": []
+}

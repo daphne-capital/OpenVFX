@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "fire.afterburner-flame-ring",
+  "src": {
+    "effects/fire/afterburner-flame-ring.ts": "1e0d5dcee17875311f0317b3c6cd32e512cb36bbff7d3b75ae70ac50a854a7ed"
+  },
+  "kind": "other",
+  "kind2": null,
+  "objects": [
+    "jetNozzle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "flame ring and falling threads remain without nozzle",
+  "kindWords": "ring flame ignition",
+  "flags": []
+}

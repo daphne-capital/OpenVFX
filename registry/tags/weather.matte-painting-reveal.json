@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "weather.matte-painting-reveal",
+  "src": {
+    "effects/weather/matte-painting-reveal.ts": "3f102e4ec4a95062b7d2f83e912c29c93ca2c1beff32c026d62f03ae19579134"
+  },
+  "kind": "fog",
+  "kind2": "rim",
+  "objects": [
+    "glassPlate"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "lifting cloud bank and ridge glow remain without glass plate",
+  "flags": []
+}

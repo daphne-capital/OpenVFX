@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "reward.level-up-pillar-burst",
+  "src": {
+    "effects/reward/level-up-pillar-burst.ts": "a571c3fa965e575db797ff9e545a39f31a1caa8c0f989318d070839bc1196aea"
+  },
+  "kind": "glow",
+  "kind2": "rings",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward"
+    ],
+    "c": []
+  },
+  "by": "text:haiku",
+  "at": "2026-12-16T12:00:00.000Z",
+  "passes": 1,
+  "note": "pillar, rings and starburst remain; no figure is drawn",
+  "flags": []
+}
