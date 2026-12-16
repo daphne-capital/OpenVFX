@@ -200,12 +200,7 @@ export function publishedIds(root, sitemaps = []) {
   const lock = readJsonOr(join(root, 'registry', 'pages.lock.json'));
   const ids = new Set();
   if (lock) {
-    const walk = (v) => {
-      if (typeof v === 'string') { const m = /(?:^|\/)effects\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/.exec(v); if (m) ids.add(`${m[1]}.${m[2]}`); else if (/^[a-z0-9-]+\.[a-z0-9-]+$/.test(v)) ids.add(v); }
-      else if (Array.isArray(v)) v.forEach(walk);
-      else if (v && typeof v === 'object') { Object.keys(v).forEach(walk); Object.values(v).forEach(walk); }
-    };
-    walk(lock);
+    for (const id of lock.effects ?? []) ids.add(id);
     return { ids, from: 'registry/pages.lock.json' };
   }
   if (!sitemaps.length) return { ids: null, from: null };
@@ -238,11 +233,12 @@ export async function migrate(id, opts = {}) {
   const src = readFileSync(join(root, file), 'utf8');
   const home = join(root, file);
   const tags = readJsonOr(join(root, tagsFile(id)));
-  const kind = opts.kind ?? tags?.kind;
+  // A one-off (kind 'other' in its tags record, or `--kind -`) declares no kind: only its objects are written.
+  const asked = opts.kind ?? tags?.kind ?? null;
+  const kind = asked === '-' || asked === 'other' ? null : asked;
   const objects = opts.objects ?? tags?.objects;
-  if (!kind || !objects) return refuse('no kind or objects given and no tags record to read them from');
-  const kinds = kindIds(engineRoot) ?? kindIds(root);
-  if (!isKind(kind, kinds)) return refuse(`unknown kind ${kind}`);
+  if (!objects || (kind === null && opts.kind === undefined && !tags)) return refuse('no kind or objects given and no tags record to read them from');
+  if (kind !== null && !isKind(kind, kindIds(engineRoot))) return refuse(`unknown kind ${kind}`);
   const before = await loadDefFromSource(src, home, { root, engineRoot });
   const ev = await partEvidence(id, { root: engineRoot, def: before.def, src });
   const parts = Object.keys(ev.parts);
@@ -251,7 +247,7 @@ export async function migrate(id, opts = {}) {
 
   // Category correction.
   const name = id.split('.')[1];
-  const values = { kind, objects: [...objects] };
+  const values = { ...(kind ? { kind } : {}), objects: [...objects] };
   const current = readFields(src);
   if (opts.category && opts.category !== id.split('.')[0]) {
     const newId = `${opts.category}.${name}`;
@@ -298,7 +294,8 @@ export async function migrate(id, opts = {}) {
     rep.disc.left = again.sites.length + again.unknown;
   }
   // With objects off, what is left (for the record and the job's acceptance).
-  rep.objectsOff = objects.length ? (await bareCheck(after.def, objects, { root: engineRoot })).flags : ['no-objects'];
+  // With objects off, as a game plays it (objects: false) once the file declares them.
+  rep.objectsOff = objects.length ? (await bareCheck(after.def, objects, { root: engineRoot, offStyle: { objects: false } })).flags : ['no-objects'];
 
   // Write.
   if (opts.write) {
@@ -323,8 +320,8 @@ export async function migrate(id, opts = {}) {
     const t = readJsonOr(tpath);
     if (t) {
       const hash = sha256(next);
-      const same = t.kind === kind && JSON.stringify(t.objects) === JSON.stringify(objects);
-      const upd = { ...t, src: { [rep.newFile]: hash }, kind, objects: [...objects] };
+      const same = (t.kind === 'other' ? null : t.kind ?? null) === kind && JSON.stringify(t.objects) === JSON.stringify(objects);
+      const upd = { ...t, src: { [rep.newFile]: hash }, kind: kind ?? 'other', objects: [...objects] };
       if (!same || t.flags?.length) {
         upd.by = `migrate:${opts.by ?? 'agent'}`;
         upd.flags = [];

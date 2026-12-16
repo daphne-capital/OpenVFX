@@ -1,7 +1,10 @@
 // The `review` job type: planned for a requested review on a current gate; accept wants a verdict by someone else
 // and the three theme grades.
 import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, test } from 'node:test';
+import { setFields } from '../../migrate.mjs';
 import { FILE, ID, makeRepo } from '../../fixtures/effect-repo.mjs';
 import review from './review.mjs';
 
@@ -12,8 +15,15 @@ const tags = (extra = {}) => ({ v: 1, id: ID, src: { [FILE]: r.hash(FILE) }, kin
 test('plan and accept a review job', async () => {
   r.json(`registry/tags/${ID}.json`, tags());
   r.records();
+  r.commit('not migrated');
+  assert.equal(review.plan(r.ctx).length, 0, 'an effect not migrated yet is not reviewed');
+  writeFileSync(join(r.root, FILE), setFields(readFileSync(join(r.root, FILE), 'utf8'), { kind: 'glow', objects: ['lamp'] }).src);
+  r.json(`registry/tags/${ID}.json`, tags());
+  r.records();
   const base = r.commit('base');
+  r.ctx.kinds = () => [{ id: 'glow', lead: ID }];
   const [job] = review.plan(r.ctx);
+  assert.equal(job.priority, 1000, 'a kind\'s lead first');
   assert.equal(job.in.id, ID);
   assert.ok(review.brief(job).split('\n').length <= 60);
   const none = review.accept(job, { head: base, changed: [] }, r.ctx);

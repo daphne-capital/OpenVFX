@@ -1,6 +1,6 @@
 // Work queue job type `build`: a new effect for a required keyword that nothing in the library matches, made with the
-// author skill, in a slot. Planned from the coverage gaps (<work>/swarm/gaps.json: [{ k, set?, why?, priority? }],
-// written by the coverage tool), and from effects started earlier and left uncommitted: a worktree on `effect/<id>`
+// author skill, in a slot. Planned from the coverage gaps (registry/compiled/gaps.json from tools/coverage.mjs gaps: required keywords
+// with no link at all), and from effects started earlier and left uncommitted: a worktree on `effect/<id>`
 // with uncommitted files whose effect is not on the target branch. Such a job carries `resume: <that folder>`.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -53,9 +53,11 @@ export default {
       if (busyR.has(u.id)) continue;
       jobs.push({ id: `build-resume-${u.id}`, priority: 10, in: { keyword: null, resume: u } });
     }
-    const gaps = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'gaps.json')) ?? [] : [];
-    for (const g of Array.isArray(gaps) ? gaps : gaps.gaps ?? []) {
-      if (!g?.k || busyK.has(g.k)) continue;
+    // Required closed-set keywords with no link at all (tools/coverage.mjs gaps); also <work>/swarm/gaps.json.
+    const lists = [readJsonOr(join(root, 'registry', 'compiled', 'gaps.json')), ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'gaps.json')) : null];
+    for (const g of lists.flatMap((l) => (Array.isArray(l) ? l : l?.gaps ?? []))) {
+      if (!g?.k || busyK.has(g.k) || g.required === false || (g.have ?? 0) > 0 || (g.best ?? 0) > 0) continue;
+      busyK.add(g.k);
       jobs.push({ id: `build-${slug(g.k)}-${sha256(g.k).slice(0, 6)}`, priority: Number(g.priority) || 0, in: { keyword: g.k, set: g.set ?? null, why: g.why ?? null } });
     }
     return jobs;

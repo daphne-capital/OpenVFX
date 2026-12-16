@@ -36,6 +36,7 @@ export function defectsFor(defects, id) {
   for (const r of rows(defects.seamHiddenStrict)) out.push(`part ${r.part} vanishes at the loop seam: keep it visible across the period boundary`);
   if (has(defects.gate?.oldGateVersion)) out.push(`gate record is from an old gate version: the gate run in this job renews it`);
   if (has(defects.fewerThan3OfFourRoles)) out.push('uses fewer than 3 of the colour roles primary, secondary, accent, core');
+  for (const n of defects.notes ?? []) if (n?.id === id && n.text) out.push(String(n.text));
   return out;
 }
 
@@ -63,6 +64,18 @@ export function recordsProblems(root, rev, id) {
   return errs;
 }
 
+/** core/describe.test.ts for one effect (its test is named '<id>: sounds, feel, ...'), in `dir`. */
+export function describeTest(dir, id) {
+  const pattern = `^${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: `;
+  try {
+    const text = execFileSync(process.execPath, ['--test', `--test-name-pattern=${pattern}`, 'core/describe.test.ts'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return /^# pass [1-9]/m.test(text) ? { ok: true } : { ok: false, why: 'no test ran for it' };
+  } catch (e) {
+    const line = String(e.stdout ?? '').split('\n').find((l) => /error:|AssertionError|expected/i.test(l)) ?? 'it failed';
+    return { ok: false, why: line.trim().slice(0, 200) };
+  }
+}
+
 export default {
   type: 'migrate',
   tier: 'standard',
@@ -81,6 +94,8 @@ export default {
       if (readFields(src)?.kind) continue;
       if (recordState(e.id, root) === 'stale' || recordState(e.id, root) === 'missing') continue;
       const t = readJsonOr(join(root, tagsFile(e.id)));
+      // A flagged record still due a tag pass (tag.plan takes exactly these) waits for it: the two never share one.
+      if (t.flags?.length && (t.passes ?? 1) < 2) continue;
       const to = t.cats?.y?.[0];
       const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
       const listed = defectsFor(defects, e.id);
@@ -98,14 +113,14 @@ export default {
   brief(job) {
     const j = job.in;
     const newId = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
-    const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
+    const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind === 'other' || !j.kind ? '-' : j.kind} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
     return [
       `# Migrate one effect: ${j.id}${newId !== j.id ? ` (becomes ${newId})` : ''}`,
       '',
       'Work only in your slot, on the job branch. Change only the paths listed under MAY CHANGE.',
       'The skill .agents/skills/openvfx-migrate/SKILL.md explains each step; this brief is enough to do them.',
       '',
-      `Kind: ${j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
+      `Kind: ${j.kind === 'other' || !j.kind ? 'none: a one-off, --kind - writes no kind' : j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
       ...(j.flags.length ? [
         `These tags are FLAGGED (${j.flags.join('; ')}). Decide the objects yourself first, from the evidence lines`,
         'in the job input (`evidence`, `sameShape`) and the source. The rule: a part is an object only if it is a thing',
@@ -153,7 +168,7 @@ export default {
     const src = blob.toString('utf8');
     const f = readFields(src);
     const kinds = kindIds(root);
-    if (!f?.kind || !isKind(f.kind, kinds)) errors.push(`kind ${f?.kind} is missing or not a kind`);
+    if (j.kind && j.kind !== 'other' ? !isKind(f?.kind, kinds) : f?.kind !== undefined && !isKind(f.kind, kinds)) errors.push(`kind ${f?.kind} is missing or not a kind`);
     if (!Array.isArray(f?.objects)) errors.push('objects is missing');
     if (j.category && !(f?.aliases ?? []).includes(j.id)) errors.push(`aliases must hold the old id ${j.id}`);
     if (f?.id !== id) errors.push(`id is ${f?.id}, expected ${id}`);
@@ -167,9 +182,14 @@ export default {
       const tags = JSON.parse(blobAt(root, out.head, tagsFile(id))?.toString('utf8') ?? 'null');
       const bare = tags?.bare ?? j.bare;
       if (!bad.length && f.objects.length && bare !== 'n') {
-        const r = await bareCheck(def, f.objects, { root });
+        const r = await bareCheck(def, f.objects, { root, offStyle: { objects: false } });
         if (r.flags.includes('nothing-left')) errors.push(`with objects off nothing is left, but bare is ${bare}: fix the objects or the tags record's bare`);
       }
+    }
+    // The core's description test for this effect, run in the slot where the branch is checked out.
+    if (!errors.length && out.dir && existsSync(join(out.dir, 'core', 'describe.test.ts'))) {
+      const t = describeTest(out.dir, id);
+      if (!t.ok) errors.push(`node --test --test-name-pattern="^${id}: " core/describe.test.ts fails: ${t.why}`);
     }
     return { ok: errors.length === 0, errors, stats: { objects: f?.objects?.length ?? 0, moved: Boolean(j.category) } };
   },

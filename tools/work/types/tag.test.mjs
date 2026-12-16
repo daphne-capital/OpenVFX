@@ -53,3 +53,13 @@ test('collect: a tags record for the effect, none for the control', async () => 
   assert.equal(rec.kind, 'glow');
   assert.ok(rec.src['effects/ambient/fx-migrate-lamp.ts']);
 });
+
+test('a one-off: other:<words> is accepted and stored as kind other with its words', async () => {
+  const one = answer({ kind: 'other:lamp flicker', kind2: 'glow' });
+  assert.deepEqual((await tag.accept(r.job, { model: 'm', effects: [one, control()] }, r.ctx)).errors, []);
+  const [file] = await tag.collect(r.job, { model: 'm', effects: [one, control()] }, r.ctx);
+  assert.equal(file.json.kind, 'other');
+  assert.equal(file.json.kindWords, 'lamp flicker');
+  assert.equal(file.json.kind2, 'glow');
+  assert.deepEqual(file.json.flags.filter((f) => f.startsWith('unknown-kind')), []);
+});

@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, loadDefFromSource, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
+import { readFields } from '../../migrate.mjs';
 import { blobAt, ownShapes, recordsProblems } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
@@ -30,6 +31,8 @@ export default {
       const file = effectFile(k.lead);
       if (!existsSync(join(root, file))) continue;
       const src = readFileSync(join(root, file), 'utf8');
+      // Only once the lead is migrated, so a lead job and a migrate job never edit one file at once.
+      if (!readFields(src)?.kind) continue;
       const have = new Set(await declaredParams(src, join(root, file), root));
       const missing = shared.filter((p) => !have.has(p));
       if (!missing.length) continue;
