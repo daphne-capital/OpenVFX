@@ -133,5 +133,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:31.911Z",
     "src": "23ad0884ba81502754715cb976933aff3f07ce4571230a80af293d7c9f43914d"
-  }
+  },
+  "learned": [
+    "metallic edge glint sliding"
+  ]
 }

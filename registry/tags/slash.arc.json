@@ -134,5 +134,8 @@
     "by": "look:gemini-3-pro",
     "at": "2026-12-16T21:38:30.580Z",
     "src": "e9ce4d46b6a79cf5461ff7a0383bdabfe3057c6a0fcce4bb5f6d2e16eb4a0282"
-  }
+  },
+  "learned": [
+    "knife motion blur afterimage"
+  ]
 }
