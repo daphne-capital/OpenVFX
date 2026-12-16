@@ -70,5 +70,5 @@ test('the seeded record of an effect is current and valid', async () => {
   const rec = JSON.parse(readFileSync(join(ROOT, tagsFile('ambient.baroque')), 'utf8'));
   const e = await partEvidence('ambient.baroque');
   assert.deepEqual(recordProblems(rec, { parts: Object.keys(e.parts) }), []);
-  assert.equal(rec.by, 'text:haiku');
+  assert.match(rec.by, /^(text|look):\S+$/, 'a seeded record names the model that made it');
 });
