@@ -9,9 +9,10 @@ const r = makeRepo();
 after(r.done);
 
 test('plan, accept and verify one migration', async () => {
-  r.json(`registry/tags/${ID}.json`, { v: 1, id: ID, src: { [FILE]: r.hash(FILE) }, kind: 'glow', kind2: null, objects: ['lamp'], bare: 'y', cats: { y: ['ambient'], c: [] }, by: 'text:test', at: 'x', passes: 1, flags: [] });
+  r.json(`registry/tags/${ID}.json`, { v: 1, id: ID, src: { [FILE]: r.hash(FILE) }, kind: 'glow', kind2: null, objects: ['lamp'], bare: 'y', cats: { y: ['ambient'], c: [] }, by: 'text:test', at: 'x', passes: 2, flags: ['basic-shape:lamp'] });
   r.records();
   const base = r.commit('base');
+  // Flagged (after its tag passes): it needs a decision, so it is an agent's migrate job, not automigrate's.
   const jobs = await type.plan(r.ctx);
   assert.equal(jobs.length, 1);
   const job = jobs[0];

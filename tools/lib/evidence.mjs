@@ -10,7 +10,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { kindIds as listKinds } from './kinds.mjs';
@@ -120,7 +119,8 @@ export async function loadDefFromSource(src, home, { root = ROOT, engineRoot = R
     return pathToFileURL(existsSync(a) ? a : b).href;
   };
   const text = src.replace(/(\bfrom\s*|\bimport\s*\(\s*)(['"])(\.{1,2}\/[^'"]+)\2/g, (_, pre, q, spec) => `${pre}${q}${fromHome(spec)}${q}`);
-  const dir = join(tmpdir(), 'openvfx-defs');
+  // Beside the tools, in their scratch folder (ignored by git), so nothing is written outside the checkout.
+  const dir = join(ROOT, '.work', 'defs');
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${process.pid}-${(loads += 1)}-${home.split(/[\\/]/).pop()}`);
   writeFileSync(file, text);

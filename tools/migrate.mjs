@@ -3,6 +3,8 @@
 // category or fix the disc centre dot. Edits only that effect's file and its own records.
 //   node tools/migrate.mjs <id> [--kind k] [--objects a,b | --objects -] [--category c] [--fix disc-hole]
 //                                [--published <sitemap.xml>]... [--by <name>] [--write] [--json] [--root <library root>]
+//   node tools/migrate.mjs auto --agent <name> --slot <n> [--limit k] [--work dir]
+//                                the clean migrations (automigrate jobs), one after another in one slot, no model
 // Without --kind/--objects the values come from registry/tags/<id>.json. Without --write nothing is written: the
 // tool prints what it would change and proves it, the same way.
 // - kind, objects (and aliases) go right after `category` in the definition, by a syntax-aware edit; a second run
@@ -337,7 +339,86 @@ export async function migrate(id, opts = {}) {
 
 // ---------------------------------------------------------------- command line
 
-if (import.meta.main) {
+// ---------------------------------------------------------------- the runner for clean migrations
+
+/**
+ * Takes `automigrate` jobs through the work queue (claimed as `next` claims, accepted as `done` accepts) and does each
+ * with no model: the migration with the job's values, the gate, a review request, a commit on the job branch. A
+ * failure resets the slot, gives the job back with the reason and sets it aside, so `migrate` plans the effect for an
+ * agent. One slot is reused for the whole run and its generated registry is built once. `steps(dir, input, setStep)`
+ * replaces the per-effect work (tests).
+ * Returns { done, failed, rows: [{ id, seconds, result }] }.
+ */
+export async function auto({ agent, slot, limit = Infinity, work, cwd = process.cwd(), log = console.log, steps } = {}) {
+  const { makeContext } = await import('./work/context.mjs');
+  const { next, done, fail } = await import('./work/commands.mjs');
+  const { readJson, writeJsonAtomic } = await import('./work/state.mjs');
+  const { execFileSync } = await import('node:child_process');
+  const ctx = makeContext({ work, cwd });
+  if (!ctx.paths) throw new Error('no work folder: pass --work <dir>, set OPENVFX_WORK, or git config openvfx.work');
+  const S = ctx.paths;
+  const quiet = async (fn) => {
+    const lines = [];
+    const keep = console.log;
+    console.log = (...a) => lines.push(...a.join(' ').split(/\r?\n/));
+    try { return { code: await fn(), lines }; } finally { console.log = keep; }
+  };
+  const sh = (dir, cmd, ...a) => execFileSync(cmd === 'node' ? process.execPath : cmd, a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+  const rows = [];
+  const T0 = performance.now();
+  while (rows.length < limit) {
+    const t0 = performance.now();
+    const got = await quiet(() => next(ctx, { agent, slot: String(slot), tier: 'tool', types: 'automigrate', noRegistry: true }));
+    if (got.code === 3) break;
+    if (got.code !== 0) { log(`next failed: ${got.lines.slice(0, 6).join(' | ')}`); break; }
+    const ref = got.lines.find((l) => l.startsWith('JOB '))?.slice(4).trim();
+    const id0 = ref?.split('/')[1];
+    const claim = id0 ? readJson(S.claim('automigrate', id0)) : null;
+    if (!claim?.dir) { log(`no claim found after next (${id0}): ${JSON.stringify(claim)}`); break; }
+    const job = readJson(S.job('automigrate', id0));
+    const j = job.in;
+    const dir = claim.dir;
+    let step = 'migrate';
+    try {
+      if (steps) { await steps(dir, j, (s1) => { step = s1; }); } else {
+      sh(dir, 'node', 'tools/migrate.mjs', j.id, '--kind', j.kind, '--objects', j.objects.join(',') || '-', '--write', '--by', agent);
+      step = 'gate';
+      sh(dir, 'node', 'tools/check.mjs', j.id);
+      step = 'review request';
+      sh(dir, 'node', 'tools/review.mjs', 'request', j.id, '--author', agent);
+      step = 'commit';
+      const own = [effectFile(j.id), `registry/gate/${j.id}.json`, `registry/review/${j.id}.json`, tagsFile(j.id)];
+      sh(dir, 'git', 'add', '--', ...own);
+      sh(dir, 'git', 'commit', '--quiet', '-m', `Migrate ${j.id}: kind ${j.kind}, objects ${j.objects.join(', ') || 'none'}`);
+      }
+      step = 'done';
+      const d = await quiet(() => done(ctx, ref, { agent }));
+      if (d.code !== 0) throw Object.assign(new Error(d.lines.filter((l) => l.startsWith('- ')).join(' ').slice(0, 400) || d.lines.join(' ').slice(0, 400)), { stderr: '' });
+      rows.push({ id: j.id, seconds: +((performance.now() - t0) / 1000).toFixed(1), result: 'accepted' });
+    } catch (e) {
+      const why = `automigrate ${step} failed: ${String(e.stderr || e.stdout || e.message).trim().split('\n').filter(Boolean).slice(-3).join(' / ').slice(0, 400)}`;
+      try { sh(dir, 'git', 'reset', '--quiet', '--hard', 'HEAD'); } catch { /* fail reports a dirty slot */ }
+      await quiet(() => fail(ctx, ref, { agent, why }));
+      // Set aside at once: an agent takes the effect as a migrate job, with this note.
+      const back = readJson(S.job('automigrate', id0));
+      writeJsonAtomic(S.failed('automigrate', id0), { v: 1, id: id0, type: 'automigrate', at: new Date().toISOString(), notes: back?.notes ?? [{ agent, why }] });
+      rows.push({ id: j.id, seconds: +((performance.now() - t0) / 1000).toFixed(1), result: why });
+    }
+    const r = rows.at(-1);
+    log(`${r.id}  ${r.seconds} s  ${r.result}`);
+  }
+  const ok = rows.filter((r) => r.result === 'accepted').length;
+  log(`${rows.length} effect(s): ${ok} accepted, ${rows.length - ok} given back; ${((performance.now() - T0) / 1000).toFixed(1)} s, ${rows.length ? ((performance.now() - T0) / 1000 / rows.length).toFixed(1) : 0} s each`);
+  return { done: ok, failed: rows.length - ok, rows };
+}
+
+if (import.meta.main && process.argv[2] === 'auto') {
+  const a = process.argv.slice(3);
+  const opt = (n) => { const i = a.indexOf(n); return i === -1 ? undefined : a[i + 1]; };
+  if (!opt('--agent') || opt('--slot') === undefined) { console.error('usage: node tools/migrate.mjs auto --agent <name> --slot <n> [--limit k] [--work dir]'); process.exit(2); }
+  const r = await auto({ agent: opt('--agent'), slot: opt('--slot'), limit: opt('--limit') ? Number(opt('--limit')) : Infinity, work: opt('--work') });
+  process.exit(r.failed ? 1 : 0);
+} else if (import.meta.main) {
   const args = process.argv.slice(2);
   const VALUED = new Set(['--kind', '--objects', '--category', '--fix', '--published', '--root', '--by']);
   const all = (n) => args.flatMap((a, i) => (a === n && args[i + 1] !== undefined ? [args[i + 1]] : []));

@@ -94,7 +94,8 @@ export async function loadTypes(dir = process.env.OPENVFX_WORK_TYPES || TYPES_DI
       if (!mod || mod.type !== name) throw new Error(`its default export must have type: '${name}'`);
       for (const hook of ['plan', 'brief', 'accept']) if (typeof mod[hook] !== 'function') throw new Error(`it has no ${hook}() hook`);
       if (!mod.slot && typeof mod.collect !== 'function') throw new Error('a data type (slot: false) needs a collect() hook');
-      if (!['cheap', 'standard', 'strong'].includes(mod.tier)) throw new Error('tier must be cheap, standard or strong');
+      // 'tool': run by a script, never handed to an agent unless --tier tool is asked for.
+      if (!['cheap', 'standard', 'strong', 'tool'].includes(mod.tier)) throw new Error('tier must be cheap, standard, strong or tool');
       types.set(name, mod);
     } catch (error) {
       errors.push({ file, error: String(error?.message ?? error).split('\n')[0] });

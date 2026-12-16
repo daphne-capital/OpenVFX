@@ -76,36 +76,59 @@ export function describeTest(dir, id) {
   }
 }
 
+/**
+ * Every effect a migration is due for, with the job input: not migrated yet (the file declares no kind), a current
+ * tags record not waiting for a tag pass, and no job of `type` yet. `clean`: nothing to decide (no flags, no listed
+ * defects, no category move, a real kind), so a script migrates it (automigrate); the rest go to agents (migrate).
+ */
+export async function candidates(ctx, type) {
+  const root = rootOf(ctx);
+  const busy = new Set(existingJobs(ctx, type).map((j) => j.in?.id));
+  const defects = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'defects.json')) : null;
+  let published = null;
+  try { published = publishedIds(root, []).ids; } catch { /* no lock: no category moves */ }
+  const out = [];
+  for (const e of ctx?.effects?.() ?? []) {
+    if (busy.has(e.id)) continue;
+    const src = readFileSync(join(root, e.file), 'utf8');
+    if (readFields(src)?.kind) continue;
+    const state = recordState(e.id, root);
+    if (state === 'stale' || state === 'missing') continue;
+    const t = readJsonOr(join(root, tagsFile(e.id)));
+    // A flagged record still due a tag pass (tag.plan takes exactly these) waits for it: the two never share one.
+    if (t.flags?.length && (t.passes ?? 1) < 2) continue;
+    const to = t.cats?.y?.[0];
+    const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
+    const listed = defectsFor(defects, e.id);
+    const input = { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed };
+    out.push({ id: e.id, clean: !input.flags.length && !listed.length && !move && t.kind !== 'other', in: input });
+  }
+  return out;
+}
+
+/** True when the effect's automigrate job was set aside as failed: an agent takes it as a migrate job. */
+export function autoFailed(ctx, id) {
+  const path = ctx?.paths?.failed?.('automigrate', `auto-${id}`) ?? (ctx?.state ? join(ctx.state, 'failed', 'automigrate', `auto-${id}.json`) : null);
+  return Boolean(path && existsSync(path));
+}
+
 export default {
   type: 'migrate',
   tier: 'standard',
   slot: true,
 
+  /** Effects that need a decision: flags, listed defects, a category move, a one-off, or a failed automigrate. */
   async plan(ctx) {
-    const root = rootOf(ctx);
-    const busy = new Set(existingJobs(ctx, 'migrate').map((j) => j.in?.id));
-    const defects = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'defects.json')) : null;
-    let published = null;
-    try { published = publishedIds(root, []).ids; } catch { /* no lock: no category moves */ }
     const jobs = [];
-    for (const e of ctx?.effects?.() ?? []) {
-      if (busy.has(e.id)) continue;
-      const src = readFileSync(join(root, e.file), 'utf8');
-      if (readFields(src)?.kind) continue;
-      if (recordState(e.id, root) === 'stale' || recordState(e.id, root) === 'missing') continue;
-      const t = readJsonOr(join(root, tagsFile(e.id)));
-      // A flagged record still due a tag pass (tag.plan takes exactly these) waits for it: the two never share one.
-      if (t.flags?.length && (t.passes ?? 1) < 2) continue;
-      const to = t.cats?.y?.[0];
-      const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
-      const listed = defectsFor(defects, e.id);
-      const job = { id: `migrate-${e.id}`, effect: e.id, priority: listed.length, in: { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed } };
-      if (job.in.flags.length) {
-        const ev = await partEvidence(e.id, { root });
-        job.in.evidence = Object.fromEntries(Object.entries(ev.parts).map(([n, p]) => [n, p.line]));
-        job.in.sameShape = ev.sameShape.map((g) => `${g.by}: ${g.parts.join(', ')}`);
-      }
-      jobs.push(job);
+    for (const c of await candidates(ctx, 'migrate')) {
+      if (c.clean && !autoFailed(ctx, c.id)) continue;
+      jobs.push({ id: `migrate-${c.id}`, effect: c.id, priority: c.in.defects.length, in: c.in });
+    }
+    for (const job of jobs) {
+      if (!job.in.flags.length) continue;
+      const ev = await partEvidence(job.in.id, { root: rootOf(ctx) });
+      job.in.evidence = Object.fromEntries(Object.entries(ev.parts).map(([n, p]) => [n, p.line]));
+      job.in.sameShape = ev.sameShape.map((g) => `${g.by}: ${g.parts.join(', ')}`);
     }
     return jobs;
   },
