@@ -47,10 +47,13 @@ export default {
     const root = rootOf(ctx);
     const busy = new Set(existingJobs(ctx, 'tag').flatMap((j) => j.in?.ids ?? []));
     const need = [];
+    // Effects a picture judge reported with a wrong object list (<work>/swarm/retag.json), not re-tagged since.
+    const retag = new Map((ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'retag.json')) ?? [] : []).map((x) => [x.e, x.at ?? '']));
     for (const id of effectIds(root)) {
       if (busy.has(id)) continue;
       const state = recordState(id, root);
       if (state === 'missing' || state === 'stale') need.push(id);
+      else if (retag.has(id) && (readJsonOr(join(root, tagsFile(id)))?.at ?? '') < retag.get(id)) need.push(id);
       else if (state === 'flagged' && (readJsonOr(join(root, tagsFile(id)))?.passes ?? 1) < 2) need.push(id);
     }
     const ctl = Object.keys(controls(ctx?.work)).filter((id) => effectIds(root).includes(id));
