@@ -17,8 +17,8 @@ import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
 import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
 import { buildRegistry } from './lib/registry.mjs';
 
-/** Folders only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
-const OWNED_DIRS = ['registry/effects', 'registry/k'];
+/** Files only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
+const OWNED_DIR = 'registry/effects';
 
 function read(path) {
   try {
@@ -35,19 +35,11 @@ function writeAtomic(path, text) {
   renameSync(tmp, path);
 }
 
-/** Generated JSON files under `root` (effect records, keyword index files) that the current code no longer produces. */
+/** Effect records under `root` that the current code no longer produces. */
 function strayRecords(outputs, root = ROOT) {
-  const stray = [];
-  const visit = (rel) => {
-    const dir = join(root, rel);
-    if (!existsSync(dir)) return;
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (e.isDirectory()) visit(`${rel}/${e.name}`);
-      else if (e.name.endsWith('.json') && !outputs.has(`${rel}/${e.name}`)) stray.push(`${rel}/${e.name}`);
-    }
-  };
-  for (const dir of OWNED_DIRS) visit(dir);
-  return stray.sort();
+  const dir = join(root, OWNED_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => `${OWNED_DIR}/${f}`).filter((p) => !outputs.has(p)).sort();
 }
 
 /**
@@ -121,7 +113,7 @@ export async function publish(out, { js = false } = {}) {
       ours = false;
     }
     if (!ours) throw new Error(`${out} is not empty and is not an OpenVFX registry; choose an empty folder`);
-    for (const part of ['files', 'effects', 'gate', 'k', ...(js ? [] : [PLAIN_DIR, PREBUILT_DIR])]) rmSync(join(target, part), { recursive: true, force: true });
+    for (const part of ['files', 'effects', 'gate', ...(js ? [] : [PLAIN_DIR, PREBUILT_DIR])]) rmSync(join(target, part), { recursive: true, force: true });
   }
   let count = 0;
   for (const [path, text] of built.outputs) {
@@ -175,11 +167,12 @@ async function main(argv) {
     console.log(`Wrote ${result.count} files to ${result.out} (${result.index.counts.effects} effects, revision ${result.index.revision}${js ? ', with plain JavaScript' : ''}).`);
     return 0;
   }
-  const { changed, index, warnings, keywords } = await generate();
+  const { changed, index, warnings } = await generate();
   for (const w of warnings) console.warn(`warning: ${w}`);
   console.log(`Registry ${index.version} revision ${index.revision}: ${index.counts.effects} effects (${index.counts.verified} verified), ${index.counts.runtimeSets} runtime sets, ${index.counts.files} source files.`);
-  console.log(`Keyword index registry/k/v1/: ${keywords.effects} effects, ${keywords.presets} presets, ${keywords.keys} keys in ${keywords.files} files.`);
-  console.log(changed.length > 0 ? `Updated: ${changed.slice(0, 20).join(', ')}${changed.length > 20 ? `, and ${changed.length - 20} more` : ''}` : 'No changes.');
+  console.log(changed.length > 0 ? `Updated: ${changed.join(', ')}` : 'No changes.');
+  // The keyword index (registry/k/v1/) is its own step, only when asked: node tools/keywords.mjs does the same.
+  if (argv.includes('--keywords')) return (await import('./keywords.mjs')).main(argv.filter((a) => a !== '--keywords'));
   return 0;
 }
 

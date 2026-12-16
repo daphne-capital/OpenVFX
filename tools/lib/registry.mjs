@@ -6,7 +6,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
-import { keywordOutputs, readPresets } from './keywords.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
@@ -468,16 +467,8 @@ export async function buildRegistry({ js = false } = {}) {
   outputs.set('registry/runtime.json', runtimeText);
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
-  // The split keyword index (registry/k/v1/): effects, and presets from catalog/presets/ when there are any.
-  const presets = readPresets();
-  const keywords = keywordOutputs(await load('core/find.ts'), {
-    records: data.effects.map((e) => e.record), presets: presets.presets,
-    revision: presets.hash ? `${revision}-${presets.hash}` : revision,
-    themes: data.THEMES.map((t) => t.id), elements: data.ELEMENTS.map((e) => e.id),
-  });
-  for (const [path, text] of keywords.outputs) outputs.set(path, text);
   outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js }));
-  return { outputs, sources: [...sources].sort(), index, runtime, keywords: keywords.counts, warnings: [...warningsOf(data), ...presets.warnings, ...keywords.warnings] };
+  return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
 }
 
 function themeFileOf(data, theme) {
@@ -1155,7 +1146,7 @@ function noBuildSection(index) {
     "OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });",
     '</script>',
     '```',
-    '`OpenVFX.play(fx, words, options)` finds the best effect or preset for the words, loads its script once, adds it to the player and plays it; colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element words (`icy`, `toxic`) and a variant named in full become its options, under yours. It resolves with the handle, or null when nothing matches. `OpenVFX.find(words)` gives the matches with their options, best first; `OpenVFX.load(id)` adds one effect\'s script and resolves with its definition. From a terminal: `node vfx.mjs find "red explosion" --code` prints a page that plays the best match.', '',
+    '`OpenVFX.play(fx, words, options)` finds the best effect or link for the words, loads its script once (both, for a pair played as one combination), adds it to the player and plays it; colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element words (`icy`, `toxic`) and a variant named in full become its options, under yours. It always plays something: when no word matches, the nearest kind\'s lead effect, at a low `p`. `OpenVFX.find(words)` gives the matches best first, each with `p` (the chance it fits), `q` (the effect\'s quality), `why` and its options; `OpenVFX.load(id)` adds one effect\'s script and resolves with its definition. To keep a shipped game\'s answers fixed, pass `{ revision }` (the keyword index revision `find` was run against) as the last argument, or copy the line `node vfx.mjs find "red explosion" --code` prints: it names the effect and options inline and needs no index at run time.', '',
     '**Installed files.** Add `--js` and the same files are installed as plain JavaScript, converted from the TypeScript when the registry was built. Every path then ends in `.js` (`vfx/effects/index.js`, `./vfx/core/player.js`), so read `.js` for `.ts` in the import lines of this file. Load them with `<script type="module">` and serve the page over http: a browser does not load modules from a file opened directly.',
     'Install: `node vfx.mjs add explosion.blast --to . --host canvas --theme neon --js`',
     '```js',

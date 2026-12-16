@@ -1,19 +1,21 @@
-// The one resolver: ranking, words that style a play, presets, Chinese, and the split index giving exactly what the
+// The one resolver: ranking, words that style a play, links (pairs, p and q), aliases, the never-empty fallback,
+// blocked terms, Chinese, and the split index giving exactly what the
 // in-memory ranking gives. Fixture: tools/fixtures/find.json (foundation's effects plus rows made for edge cases).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import {
-  EFFECT_CAP, PRESET_CAP, buildIndex, bucketOf, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, words,
+  EFFECT_CAP, LINK_CAP, PRIORS, buildIndex, bucketOf, expandObjects, findIndexed, plan, playCode, playOptions, rank, splitIndex, stem, styleFromWords, words,
 } from './find.ts';
-import type { FindManifest, FindRow, PresetRow } from './find.ts';
+import type { FindManifest, FindRow, IndexInput, KindRow, LinkRow } from './find.ts';
 
 const fixture = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'tools', 'fixtures', 'find.json'), 'utf8')) as {
-  rows: FindRow[]; presets: PresetRow[]; themes: string[]; elements: string[]; queries: string[];
+  rows: FindRow[]; links: LinkRow[]; kinds: KindRow[]; themes: string[]; elements: string[]; queries: string[];
 };
-const { rows, presets, themes, elements } = fixture;
-const opts = { themes, elements, presets };
+const { rows, links, kinds, themes, elements } = fixture;
+const input: IndexInput = { links, kinds };
+const opts = { themes, elements, input };
 const ids = (query: string, o: Parameters<typeof rank>[2] = opts): string[] => rank(rows, query, o).map((m) => m.id);
 
 /** Queries every check below runs: plain words, synonyms, styles, variants, presets, Chinese, nonsense. */
@@ -35,8 +37,7 @@ describe('core/find', () => {
     assert.equal(ids('coins')[0], 'pickup.coin');
     assert.equal(ids('explosion.blast')[0], 'explosion.blast');
     assert.equal(ids('Pickup.Coin')[0], 'pickup.coin');
-    assert.deepEqual(ids('xyzzy'), []);
-    assert.deepEqual(ids(''), []);
+    assert.equal(rank(rows, 'xyzzy', opts)[0]?.kind, 'kind', 'never empty: the nearest kind');
   });
 
   test('synonyms and prefixes', () => {
@@ -69,18 +70,75 @@ describe('core/find', () => {
     assert.deepEqual(styleFromWords(['emerald'], { elemental: false, variants: ['emeraldPlasma'] }), {});
   });
 
-  test('presets are found by their keywords and carry their options; unknown effects are dropped', () => {
+  test('links are found by their keywords and carry their options; unknown effects are dropped', () => {
     const [bead] = rank(rows, 'suanpan heaven bead slide', opts);
-    assert.equal(bead?.kind, 'preset');
+    assert.equal(bead?.kind, 'link');
+    assert.equal(bead?.why, 'judged link abacus-counters/suanpan-heaven-bead-slide');
+    assert.equal(bead?.p, 0.9);
+    assert.equal(bead?.q, 1);
     assert.equal(bead?.id, 'abacus-counters/suanpan-heaven-bead-slide');
     assert.equal(bead?.effect, 'ui.ability-ready-pulse');
     assert.equal(bead?.options.variant, 'alert');
     assert.equal(rank(rows, 'ash storm', opts)[0]?.id, 'storms/ash-storm');
     const red = rank(rows, 'red rain of coins', opts)[0];
     assert.equal(red?.id, 'storms/rain-of-coins');
-    assert.deepEqual(red?.options.colors, ['#ff3030'], 'words given win over the preset');
-    assert.deepEqual(buildIndex(rows, presets).dropped, [{ id: 'lost/nowhere', e: 'no.such-effect' }]);
-    assert.equal(ids('coin', { ...opts, presets: [] })[0], ids('coin')[0], 'an effect before a preset on a tie');
+    assert.deepEqual(red?.options.colors, ['#ff3030'], 'words given win over the link');
+    assert.deepEqual(buildIndex(rows, input).dropped, [{ id: 'lost/nowhere', e: 'no.such-effect' }]);
+  });
+
+  test('results carry p, q and why, and rank by p * q among equal matches', () => {
+    const coin = rank(rows, 'coin', opts);
+    assert.equal(coin[0]?.id, 'pickup.coin');
+    assert.equal(coin[0]?.p, PRIORS.own);
+    assert.equal(coin[0]?.why, 'own keyword');
+    const burst = coin.find((m) => m.id === 'death.coin-burst');
+    assert.ok(burst && Math.abs(burst.q - 0.58) < 1e-9, 'q is the record quality');
+    for (let i = 1; i < coin.length; i += 1) {
+      const [a, b] = [coin[i - 1]!, coin[i]!];
+      assert.ok(a.matched > b.matched || a.p * a.q >= b.p * b.q - 1e-3, `${a.id} before ${b.id}`);
+    }
+    const treasure = rank(rows, 'treasure', opts);
+    assert.deepEqual(treasure.map((m) => [m.effect, m.level]), [['pickup.coin', 'compiled'], ['death.coin-burst', 'compiled']]);
+    assert.match(treasure[0]!.why, /^compiled head:treasure/);
+  });
+
+  test('a pair link plays as one combination', () => {
+    const [pair] = rank(rows, 'storm of coins', opts);
+    assert.equal(pair?.kind, 'link');
+    assert.deepEqual(pair?.steps.map((s) => s.effect), ['weather.blizzard', 'pickup.coin']);
+    assert.deepEqual(pair?.steps.map((s) => s.options), [{ variant: 'ashstorm' }, { colors: ['#ffd700'] }]);
+    assert.equal(playCode(pair as never), "fx.compose([{ effect: 'weather.blizzard', variant: \"ashstorm\" }, { effect: 'pickup.coin', colors: [\"#ffd700\"] }], { x, y, text: '+10' });");
+  });
+
+  test('ids resolve through aliases; objects: false turns off the object parts', () => {
+    assert.equal(ids('explosion.big-blast')[0], 'explosion.blast');
+    const [big] = rank(rows, 'big boom', opts);
+    assert.equal(big?.effect, 'explosion.blast');
+    assert.deepEqual(buildIndex(rows, { aliases: { 'old.coin': 'pickup.coin', 'old.none': 'no.such' } }).aliases, { 'explosion.big-blast': 'explosion.blast', 'old.coin': 'pickup.coin' });
+    const [treasure] = rank(rows, 'treasure', opts);
+    assert.deepEqual(treasure?.options, { parts: { sparkles: { off: true }, motes: { off: true } } });
+    assert.deepEqual(expandObjects({ objects: false, scale: 2 }, undefined), { objects: false, scale: 2 }, 'kept for a player that knows it');
+  });
+
+  test('never empty: the nearest kind, or the first, with its words as options', () => {
+    const [glow] = rank(rows, 'red luminance', opts);
+    assert.equal(glow?.level, 'kind');
+    assert.equal(glow?.effect, 'heal.aura');
+    assert.equal(glow?.p, PRIORS.kind);
+    assert.deepEqual(glow?.options.colors, ['#ff3030']);
+    const [none] = rank(rows, 'qwertyuiop', opts);
+    assert.equal(none?.level, 'kind');
+    assert.equal(none?.p, PRIORS.none);
+    assert.equal(rank(rows, '', opts).length, 1);
+    const [cat] = rank(rows, 'zzz', { themes, elements });
+    assert.equal(cat?.level, 'kind', 'without kinds each category is one');
+  });
+
+  test('blocked terms are never indexed', () => {
+    const blocked = buildIndex(rows, { links, block: ['suanpan', 'ash storm'] });
+    assert.equal(blocked.postings.has('suanpan'), false);
+    assert.equal(blocked.postings.has('=ash storm'), false);
+    assert.equal(blocked.postings.has('heaven'), true);
   });
 
   test('Chinese phrases', () => {
@@ -90,12 +148,13 @@ describe('core/find', () => {
     assert.ok(ids('金币').includes('pickup.coin'));
   });
 
-  test('at most PRESET_CAP presets under one key', () => {
-    const many: PresetRow[] = Array.from({ length: PRESET_CAP + 50 }, (_, i) => ({ id: `p/${i}`, e: 'pickup.coin', k: [`spark number ${i}`] }));
-    const index = buildIndex(rows, many);
+  test('at most LINK_CAP links under one key, the most probable kept', () => {
+    const many: LinkRow[] = Array.from({ length: LINK_CAP + 50 }, (_, i) => ({ id: `p/${i}`, e: 'pickup.coin', k: [`spark number ${i}`], p: i === LINK_CAP + 49 ? 1 : 0.5, level: 'compiled' }));
+    const index = buildIndex(rows, { links: many });
     const list = index.postings.get('spark') ?? [];
-    const presetsIn = list.filter((v, i) => i % 2 === 0 && v >= index.effects.length).length;
-    assert.equal(presetsIn, PRESET_CAP);
+    const linksIn = list.filter((v, i) => i % 2 === 0 && v >= index.effects.length);
+    assert.equal(linksIn.length, LINK_CAP);
+    assert.equal(index.links[linksIn[0]! - index.effects.length]?.id, `p/${LINK_CAP + 49}`);
   });
 
   test('at most EFFECT_CAP effects under one key, those scoring most kept; stop words are no keys', () => {
@@ -109,15 +168,19 @@ describe('core/find', () => {
   });
 
   test('the split index ranks exactly as rank() without prefixes', async () => {
-    const index = buildIndex(rows, presets);
-    for (const buckets of [1, 16, 64]) {
+    const index = buildIndex(rows, input);
+    for (const buckets of [1, 16, 600]) {
       for (const page of [1, 3, 256]) {
-        const files = splitIndex(index, { revision: 'test', themes, elements, buckets, page });
+        const files = splitIndex(index, { registry: 'test', themes, elements, buckets, page });
+        const manifest = JSON.parse(files.get('manifest.json')!) as FindManifest;
+        assert.equal(files.get(`m/${manifest.revision}.json`), files.get('manifest.json'), 'a pinned copy of the manifest');
+        if (buckets === 600) assert.ok(manifest.tables.t && !manifest.files.t, 'a large group lists its hashes in tables');
+        for (const [path, text] of files) if (!path.endsWith('manifest.json') && !path.startsWith('m/')) assert.match(path, /\.[0-9a-f]{8}\.json$/);
         const store = {
-          manifest: files.get('manifest.json') as FindManifest,
+          manifest,
           get: async (path: string) => {
             if (!files.has(path)) throw new Error(`missing ${path}`);
-            return JSON.parse(JSON.stringify(files.get(path)));
+            return JSON.parse(files.get(path)!);
           },
         };
         for (const q of QUERIES) {

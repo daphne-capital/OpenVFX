@@ -1,19 +1,23 @@
-// Finding effects by words: the one resolver every OpenVFX search uses. Given search rows (the registry's effects and,
-// when a library ships them, presets) and a query, it ranks what matches and turns the words that name a colour, an
-// art style (theme), an element or one of the effect's variants into play options. Pure: no DOM, no fetch, no files.
+// Finding effects by words: the one resolver every OpenVFX search uses. Given search rows (the registry's effects),
+// links (keywords answered by an effect or a pair, judged or compiled, each with a probability p) and a query, it
+// ranks what matches and turns the words that name a colour, an art style (theme), an element or one of the effect's
+// variants into play options. Pure: no DOM, no fetch, no files.
 //
-//   rank(rows, 'red explosion')                    -> matches, best first, each with the options its words ask for
-//   buildIndex(rows, presets)                      -> the postings a split keyword index is written from
+//   rank(rows, 'red explosion', { input })         -> matches, best first, each with p, q, why and its options
+//   buildIndex(rows, { links, kinds, aliases })    -> the postings a split keyword index is written from
 //   findIndexed('red explosion', store)            -> the same ranking read from a split index through store.get()
 //   playOptions(match, { x, y }, THEMES, ELEMENTS) -> the object to hand to vfx.play(match.effect, ...)
 //
-// Ranking: the matches with the most query words first, then the highest score, then the effect whose id says the
-// least else (so "coin" gives pickup.coin before death.coin-burst), and an effect before a preset on a tie. A word
-// scores by where it appears: id and title 10, find phrases 8, events and category 6, part, parameter and variant
-// names 4, the description and variant notes 2; a preset's own keywords 10 and its context words (family, domain) 4.
-// A synonym scores 0.7 of what its target scores. The whole query equal to an id, a title, a find phrase or a preset
-// keyword counts as matching every word at 10, and adds 100 for an id, 20 for the others. Chinese runs match find.zh phrases: the same phrase 10, one inside the other 8, a shared
-// pair of characters 3. Colour and art-style words are styling, not subject: "red explosion" searches "explosion".
+// Ranking: the matches with the most query words first, then those the whole query names exactly, then the highest p * q (p: the chance the answer fits the
+// words; q: the effect's quality), then the highest score, then the effect whose id says the least else. An effect
+// found by its own words has p = PRIORS.own scaled by how strongly they matched; a link has the p its judge or compile
+// rule is calibrated to. A word scores by where it appears: id and title 10, find phrases 8, events and category 6,
+// part, parameter and variant names 4, the description and variant notes 2; a link's keywords 10 and its context
+// words (family, domain) 4. A synonym scores 0.7 of what its target scores. The whole query equal to an id, an alias,
+// a title, a find phrase or a link keyword counts as matching every word at 10, and adds 100 for an id or alias, 20
+// for the others. Chinese runs match find.zh phrases: the same phrase 10, one inside the other 8, a shared pair of
+// characters 3. Colour and art-style words are styling, not subject: "red explosion" searches "explosion". When
+// nothing matches, the answer is the lead effect of the nearest kind, at a low p: a query never comes back empty.
 //
 // tools/vfx.mjs carries a copy of this ranking (it is downloaded alone and imports nothing); tools/find.test.mjs
 // checks that both rank a fixture identically. Change both together.
@@ -81,6 +85,7 @@ const phraseOf = (text: unknown): string => String(text ?? '').toLowerCase().tri
 // ---------------------------------------------------------------- rows
 
 /** What search reads of an effect: the registry's index.json entry has every field. */
+/** What search reads of an effect: the registry's index.json entry has every field. */
 export interface FindRow {
   id: string;
   title: string;
@@ -99,27 +104,58 @@ export interface FindRow {
   elemental?: boolean;
   /** Whether the effect flies to a target (a projectile, a beam). */
   target?: boolean;
+  /** Chance a strict review approves it, 0..1 (the registry record's `quality`). Default 1. */
+  quality?: number;
+  /** Earlier ids of this effect: they find it and resolve to it. */
+  aliases?: readonly string[];
+  /** Names of its object parts: what the play option `objects: false` turns off. */
+  objects?: readonly string[];
 }
 
 /** Play options as plain JSON: Styling with the theme and element named by id. */
 export type PlainStyle = Record<string, unknown>;
 
-/** A preset: an effect with ready options, found by its own keywords. */
-export interface PresetRow {
+/** How a result was found, from the surest to the last resort. */
+export type Level = 'own' | 'judged' | 'compiled' | 'kind';
+
+/**
+ * A link: a keyword (a catalogue idea, a common term, a category...) answered by one effect, or a pair played as one
+ * combination, with ready options and the probability `p` that it fits.
+ */
+export interface LinkRow {
+  /** The keyword reference: 'head:fireball', 'idea:<domain>/<idea>', 'cat:explosion'... */
   id: string;
-  /** The effect it plays. */
-  e: string;
-  /** Plain-JSON play options (theme and element by id). */
-  o?: PlainStyle;
+  /** The effect it plays, or a pair. */
+  e: string | readonly string[];
+  /** Plain-JSON play options (theme and element by id); for a pair, one per effect. */
+  o?: PlainStyle | readonly PlainStyle[];
   /** Its keywords: whole phrases, scored as a title is. The first one is its title. */
   k: readonly string[];
   /** Context words (a catalogue family or domain), scored as part names are. */
   more?: readonly string[];
+  /** Probability that the effect fits the keyword (calibrated per judge and grade, or per compile rule). */
+  p: number;
+  level: 'judged' | 'compiled';
 }
+
+/** A kind of effect (glow, burst, beam...): the words that name it and its lead effect, the last-resort answer. */
+export interface KindRow { id: string; words: readonly string[]; lead: string }
+
+/** The probability given to what is not a judged or compiled link: an effect's own words, and the nearest kind. */
+export interface Priors {
+  /** An effect found by its own id, title and find words, at full strength. Weaker words scale it down. */
+  own: number;
+  /** The nearest kind's lead when a query word names the kind. */
+  kind: number;
+  /** The nearest kind's lead when no word matched anything. */
+  none: number;
+}
+export const PRIORS: Priors = { own: 0.8, kind: 0.2, none: 0.05 };
 
 const variantsOf = (row: FindRow): { name: string; about: string }[] =>
   (Array.isArray(row.variants) ? row.variants : []).map((v) => (typeof v === 'string' ? { name: v, about: '' } : { name: String(v?.name ?? ''), about: String(v?.about ?? '') }));
 const paramNames = (row: FindRow): string[] => (Array.isArray(row.params) ? [...(row.params as readonly string[])] : Object.keys(row.params ?? {}));
+const unit = (x: unknown, fallback: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback);
 
 function put(keys: Map<string, number>, key: string, weight: number): void {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
@@ -140,120 +176,197 @@ export function effectKeys(row: FindRow): Map<string, number> {
   latin([...(Array.isArray(row.parts) ? row.parts : []), ...paramNames(row), ...variantsOf(row).map((v) => v.name)].flatMap(nameWords), 4);
   latin([...words(row.use), ...variantsOf(row).flatMap((v) => words(v.about))], 2);
   put(keys, `=${phraseOf(row.id)}`, 100);
+  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
   for (const p of [row.title, ...(row.find?.en ?? []), ...(row.find?.zh ?? [])]) put(keys, `=${phraseOf(p)}`, 20);
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
 
-/** Every search key of a preset with its weight. */
-export function presetKeys(p: PresetRow): Map<string, number> {
+/** Every search key of a link with its weight. */
+export function linkKeys(l: Pick<LinkRow, 'k' | 'more'>): Map<string, number> {
   const keys = new Map<string, number>();
-  for (const phrase of p.k) {
+  for (const phrase of l.k) {
     for (const w of words(phrase)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 10);
     put(keys, `=${phraseOf(phrase)}`, 20);
     for (const run of phraseOf(phrase).match(CJK_RUN) ?? []) putZh(keys, run);
   }
-  for (const w of (p.more ?? []).flatMap(words)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 4);
+  for (const w of (l.more ?? []).flatMap(words)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 4);
   return keys;
 }
 
+/** The keys a blocked term (a brand, a game, a character) would make: none of them is ever indexed. */
+export function blockedKeys(terms: readonly string[]): Set<string> {
+  const out = new Set<string>();
+  for (const term of terms) {
+    const phrase = phraseOf(term);
+    if (!phrase) continue;
+    out.add(`=${phrase}`);
+    const latin = words(phrase);
+    if (latin.length === 1) out.add(stem(latin[0] as string));
+    for (const run of phrase.match(CJK_RUN) ?? []) { out.add(`Z:${run}`); out.add(`z:${run}`); }
+  }
+  return out;
+}
+
+const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+const effectsOf = (l: Pick<LinkRow, 'e'>): string[] => (typeof l.e === 'string' ? [l.e] : [...l.e].map(String));
 /** The order effects are numbered in: fewest id words first, then by id. The number is the last tie-break of a rank. */
-export const effectOrder = (a: FindRow, b: FindRow): number => words(a.id.replace(/[.-]/g, ' ')).length - words(b.id.replace(/[.-]/g, ' ')).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-/** The order presets are numbered in: shortest title first, then by id. */
-export const presetOrder = (a: PresetRow, b: PresetRow): number => words(a.k[0]).length - words(b.k[0]).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+export const effectOrder = (a: FindRow, b: FindRow): number => words(a.id.replace(/[.-]/g, ' ')).length - words(b.id.replace(/[.-]/g, ' ')).length || cmp(a.id, b.id);
+/** The order links are numbered in: shortest title first, then by keyword, then by effect. */
+export const linkOrder = (a: LinkRow, b: LinkRow): number => words(a.k[0]).length - words(b.k[0]).length || cmp(a.id, b.id) || cmp(effectsOf(a).join(' '), effectsOf(b).join(' '));
+
+/** `objects: false` as per-part `off` for an effect whose object parts are known; other options unchanged. */
+export function expandObjects(o: PlainStyle, objects: readonly string[] | undefined): PlainStyle {
+  if (o.objects !== false || !objects || objects.length === 0) return o;
+  const { objects: _off, ...rest } = o;
+  const parts: Record<string, unknown> = { ...(rest.parts && typeof rest.parts === 'object' ? (rest.parts as Record<string, unknown>) : {}) };
+  for (const name of objects) parts[name] = { ...(parts[name] && typeof parts[name] === 'object' ? (parts[name] as object) : {}), off: true };
+  return { ...rest, parts };
+}
 
 // ---------------------------------------------------------------- the index
 
-/** What a ranked match needs of an effect: one row of an effect page. */
+/** What a ranked match needs of an effect: one row of an effect page. `q` is its quality. */
 export interface EffectEntry {
-  id: string; title: string; timing: string; duration: number; needs: string[]; elemental: boolean; variants: string[]; target: boolean;
+  id: string; title: string; timing: string; duration: number; needs: string[]; elemental: boolean; variants: string[]; target: boolean; q: number;
 }
-/** What a ranked match needs of a preset: one row of a preset page. `e` is its effect's number. */
-export interface PresetEntry { id: string; e: number; o: PlainStyle; title: string }
+/** What a ranked match needs of a link: one row of a link page. `e` holds its effects' numbers (one, or a pair). */
+export interface LinkEntry { id: string; e: number[]; o: PlainStyle[]; title: string; p: number; level: 'judged' | 'compiled' }
+/** A kind as the index keeps it: its words as stems and its lead effect's number. */
+export interface KindEntry { id: string; words: string[]; lead: number }
 
-/** At most this many presets are kept under one key: the shortest-titled. A common word still finds the effects. */
-export const PRESET_CAP = 256;
+/** At most this many links are kept under one key: the most probable, then the shortest-titled. */
+export const LINK_CAP = 256;
 /**
  * At most this many effects are kept under one key: the highest weight, then the lowest number. Only a word in very
  * many effects reaches it (with 20,000 effects, a word of their descriptions), and those it drops scored least.
  */
 export const EFFECT_CAP = 2048;
+/**
+ * A posting is [number, value]. For an effect, value = weight * 1000 + its q in thousandths. For a link, value =
+ * (weight * 16 + the words of its title, at most 15) * 1000 + its p * q in thousandths: a query naming only some of
+ * a link's words is a weaker answer ("coin" is not "rain of coins"), so its p counts at the share named.
+ */
+export const PRIOR_SCALE = 1000;
+const encode = (weight: number, prior: number, size = 0): number => (size > 0 ? weight * 16 + Math.min(15, size) : weight) * PRIOR_SCALE + Math.round(unit(prior, 0) * (PRIOR_SCALE - 1));
+/** How many subject words a link's title has (colour words style, they are not subject), for the share a query names. */
+export const titleSize = (title: string): number => Math.max(1, words(title).filter((w) => !STOP_WORDS.has(w) && !Object.hasOwn(COLOR_WORDS, w)).length + (phraseOf(title).match(CJK_RUN) ?? []).length);
 
 /**
- * Postings: for each key, a flat list [number, weight, number, weight, ...]. Effects are numbered 0..effects-1 in
- * `effectOrder`, presets effects.. in `presetOrder`. Presets naming an effect that is not in `rows` are left out.
+ * Postings: for each key, a flat list [number, value, number, value, ...]. Effects are numbered 0..effects-1 in
+ * `effectOrder`, links effects.. in `linkOrder`. Links naming an effect that is not in `rows` are left out.
  */
 export interface FindIndex {
   effects: EffectEntry[];
-  presets: PresetEntry[];
+  links: LinkEntry[];
+  kinds: KindEntry[];
   postings: Map<string, number[]>;
-  /** Presets left out because their effect is unknown, with that effect's id. */
+  /** Earlier ids by the live id they resolve to. */
+  aliases: Record<string, string>;
+  priors: Priors;
+  /** Links left out because an effect is unknown, with that effect's id. */
   dropped: { id: string; e: string }[];
+}
+
+export interface IndexInput {
+  links?: readonly LinkRow[];
+  /** Kinds for the last resort. Without them each category is a kind, led by its first effect. */
+  kinds?: readonly KindRow[];
+  /** An alias table, { old id: live id }, besides each row's own `aliases`. */
+  aliases?: Readonly<Record<string, string>>;
+  /** Terms never indexed. */
+  block?: readonly string[];
+  priors?: Partial<Priors>;
+  cap?: number;
 }
 
 const findEntryOf = (row: FindRow): EffectEntry => ({
   id: row.id, title: row.title, timing: String(row.timing ?? 'once'), duration: Number(row.duration ?? 1),
   needs: [...(row.needs ?? [])], elemental: row.elemental === true, variants: variantsOf(row).map((v) => v.name), target: row.target === true,
+  q: unit(row.quality, 1),
 });
 
-export function buildIndex(rows: readonly FindRow[], presets: readonly PresetRow[] = [], cap = PRESET_CAP): FindIndex {
+export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): FindIndex {
   const sorted = [...rows].sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
+  const aliases: Record<string, string> = {};
+  const alias = (from: string, to: string): void => { if (!number.has(from) && number.has(to)) aliases[from] = to; };
+  for (const row of sorted) for (const a of row.aliases ?? []) alias(String(a), row.id);
+  for (const [from, to] of Object.entries(input.aliases ?? {})) alias(from, String(to));
+  const ordOf = (id: string): number | undefined => number.get(id) ?? number.get(aliases[id] ?? '');
+  const blocked = blockedKeys(input.block ?? []);
   const postings = new Map<string, number[]>();
-  const byKey = new Map<string, number[][]>();
-  sorted.forEach((row, ord) => {
-    for (const [key, w] of effectKeys(row)) {
-      let byWeight = byKey.get(key);
-      if (!byWeight) byKey.set(key, (byWeight = []));
-      (byWeight[w] ??= []).push(ord);
-    }
-  });
-  for (const [key, byWeight] of byKey) postings.set(key, capped(byWeight, EFFECT_CAP));
-  const dropped: { id: string; e: string }[] = [];
-  const kept = presets.filter((p) => {
-    if (number.has(p.e)) return true;
-    dropped.push({ id: p.id, e: p.e });
-    return false;
-  }).sort(presetOrder);
-  // Per key, presets by weight then number; at most `cap` of them.
-  const extra = new Map<string, number[][]>();
-  kept.forEach((p, i) => {
-    const ord = sorted.length + i;
-    for (const [key, w] of presetKeys(p)) {
-      let byWeight = extra.get(key);
-      if (!byWeight) extra.set(key, (byWeight = []));
-      (byWeight[w] ??= []).push(ord);
-    }
-  });
-  for (const [key, byWeight] of extra) postings.set(key, [...(postings.get(key) ?? []), ...capped(byWeight, cap)]);
-  return {
-    effects: sorted.map(findEntryOf),
-    presets: kept.map((p) => ({ id: p.id, e: number.get(p.e) ?? 0, o: p.o ?? {}, title: String(p.k[0] ?? '') })),
-    postings, dropped,
+  const add = (into: Map<string, [number, number][]>, key: string, ord: number, value: number): void => {
+    if (blocked.has(key)) return;
+    let list = into.get(key);
+    if (!list) into.set(key, (list = []));
+    list.push([ord, value]);
   };
+  const byKey = new Map<string, [number, number][]>();
+  sorted.forEach((row, ord) => { for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1))); });
+  for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
+  const entries = sorted.map(findEntryOf);
+  const dropped: { id: string; e: string }[] = [];
+  const kept: { row: LinkRow; ords: number[] }[] = [];
+  for (const row of input.links ?? []) {
+    const ids = effectsOf(row);
+    const ords = ids.map(ordOf);
+    const unknown = ids.find((_, i) => ords[i] === undefined);
+    if (unknown !== undefined || ids.length === 0 || ids.length > 2) dropped.push({ id: row.id, e: unknown ?? ids.join('+') });
+    else kept.push({ row, ords: ords as number[] });
+  }
+  kept.sort((a, b) => linkOrder(a.row, b.row));
+  const links: LinkEntry[] = kept.map(({ row, ords }) => {
+    const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
+    return {
+      id: row.id, e: ords, title: String(row.k[0] ?? ''), p: unit(row.p, 0), level: row.level === 'judged' ? 'judged' : 'compiled',
+      o: ords.map((ord, i) => expandObjects({ ...((given[i] ?? {}) as PlainStyle) }, sorted[ord]?.objects)),
+    };
+  });
+  const extra = new Map<string, [number, number][]>();
+  links.forEach((l, i) => {
+    const prior = l.p * l.e.reduce((q, ord) => q * (entries[ord] as EffectEntry).q, 1);
+    const size = titleSize(l.title);
+    for (const [key, w] of linkKeys(kept[i]!.row)) add(extra, key, sorted.length + i, encode(w, prior, size));
+  });
+  for (const [key, list] of extra) postings.set(key, [...(postings.get(key) ?? []), ...capped(list, input.cap ?? LINK_CAP)]);
+  let kinds: KindEntry[] = [];
+  for (const k of input.kinds ?? []) {
+    const lead = ordOf(k.lead);
+    if (lead === undefined) dropped.push({ id: `kind:${k.id}`, e: k.lead });
+    else kinds.push({ id: k.id, words: [...new Set([...words(k.id), ...k.words.flatMap(words)].filter((w) => !STOP_WORDS.has(w)).map(stem))], lead });
+  }
+  if (kinds.length === 0) {
+    // No kinds: each category is one, led by its best effect (highest quality, then lowest number).
+    const lead = new Map<string, number>();
+    entries.forEach((e, ord) => {
+      const cat = String(sorted[ord]?.category ?? e.id.split('.')[0]);
+      const best = lead.get(cat);
+      if (best === undefined || e.q > (entries[best] as EffectEntry).q) lead.set(cat, ord);
+    });
+    kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
+  }
+  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
 }
 
-/** Numbers by weight as a flat [number, weight, ...] list: highest weight first, then lowest number, at most `cap`. */
-function capped(byWeight: number[][], cap: number): number[] {
+/** Postings as a flat [number, value, ...] list: highest value first, then lowest number, at most `cap`. */
+function capped(list: [number, number][], cap: number): number[] {
+  list.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
   const out: number[] = [];
-  for (let w = byWeight.length - 1; w >= 0 && out.length < cap * 2; w -= 1) {
-    for (const ord of byWeight[w] ?? []) {
-      if (out.length >= cap * 2) break;
-      out.push(ord, w);
-    }
-  }
+  for (const [ord, value] of list.slice(0, cap)) out.push(ord, value);
   return out;
 }
 
-/** FNV-1a over UTF-16 code units: the bucket a key lives in. */
-export function fnv1a(text: string): number {
-  let h = 0x811c9dc5;
+/** FNV-1a over UTF-16 code units: the bucket a key lives in, and a file's content hash. */
+export function fnv1a(text: string, seed = 0x811c9dc5): number {
+  let h = seed >>> 0;
   for (let i = 0; i < text.length; i += 1) {
     h ^= text.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h >>> 0;
 }
+const hex8 = (n: number): string => n.toString(16).padStart(8, '0');
 /** The bucket of a key. Chinese keys go by their first character, so the substrings of one query run share buckets. */
 export const bucketOf = (key: string, buckets: number): number => fnv1a(key.startsWith('z:') || key.startsWith('Z:') ? `z:${key.slice(2, 3)}` : key) % buckets;
 
@@ -320,13 +433,32 @@ export interface Lookup {
   prefixes?(stem: string): Iterable<string>;
 }
 
-/** One ranked candidate: its number, how many query words it matched and its score. */
-export interface Scored { ord: number; matched: number; score: number }
+/**
+ * One ranked candidate: its number, how many query words it matched, its score and its rank value `pq`: p * q, where
+ * an effect's own p is the `own` prior scaled by how strongly its words matched (all query words in its id or title
+ * is full strength) and a link's p is its own times `share`, the share of its title's words the query named.
+ */
+export interface Scored { ord: number; matched: number; score: number; pq: number; share: number; exact: boolean }
 
-/** Score every candidate of a plan, best first. */
-export function score(p: Plan, lookup: Lookup): Scored[] {
+/** How strongly an effect's own words answered: 1 when the query's words all hit its id, title or exact phrase. */
+export const ownFit = (score: number, tokens: number): number => Math.min(1, score / (10 * Math.max(1, tokens)));
+
+/**
+ * Score every candidate of a plan, best first: the most query words matched, then the whole query being its id, title
+ * or keyword, then the highest p * q, then the highest score, then the lowest number. `effects` is how many numbers are effects (the rest are links).
+ */
+export function score(p: Plan, lookup: Lookup, effects = Infinity, priors: Priors = PRIORS): Scored[] {
   const matched = new Map<number, number>();
   const total = new Map<number, number>();
+  const prior = new Map<number, number>();
+  const size = new Map<number, number>();
+  const note = (ord: number, value: number): number => {
+    if (!prior.has(ord)) prior.set(ord, (value % PRIOR_SCALE) / (PRIOR_SCALE - 1));
+    const raw = Math.floor(value / PRIOR_SCALE);
+    if (ord < effects) return raw;
+    size.set(ord, raw % 16);
+    return Math.floor(raw / 16);
+  };
   for (const { alts } of p.tokens) {
     const a = new Map<number, number>();
     const b = new Map<number, number>();
@@ -338,7 +470,11 @@ export function score(p: Plan, lookup: Lookup): Scored[] {
       for (const key of keys) {
         const list = lookup.get(key);
         if (!list) continue;
-        for (let i = 0; i + 1 < list.length; i += 2) into(target, list[i] as number, alt.value ?? (list[i + 1] as number) * alt.factor);
+        for (let i = 0; i + 1 < list.length; i += 2) {
+          const ord = list[i] as number;
+          into(target, ord, alt.value ?? note(ord, list[i + 1] as number) * alt.factor);
+          if (alt.value !== undefined) note(ord, list[i + 1] as number);
+        }
       }
     }
     for (const [ord, v] of b) if (!a.has(ord)) a.set(ord, v);
@@ -349,17 +485,36 @@ export function score(p: Plan, lookup: Lookup): Scored[] {
       total.set(ord, (total.get(ord) ?? 0) + v);
     }
   }
-  // The whole query is this one's id, title, find phrase or preset keyword: it matches every word as a title word
+  // The whole query is this one's id, title, find phrase or link keyword: it matches every word as a title word
   // would, even where a common word's list was capped, and gains the phrase's weight.
   const exact = lookup.get(`=${p.phrase}`) ?? [];
+  const whole = new Set<number>();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i] as number;
+    const w = note(ord, exact[i + 1] as number);
+    whole.add(ord);
     matched.set(ord, p.tokens.length);
-    total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + (exact[i + 1] as number));
+    total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
   const out: Scored[] = [];
-  for (const [ord, m] of matched) out.push({ ord, matched: m, score: total.get(ord) ?? 0 });
-  return out.sort((x, y) => y.matched - x.matched || y.score - x.score || x.ord - y.ord);
+  for (const [ord, m] of matched) {
+    const sc = total.get(ord) ?? 0;
+    const q = prior.get(ord) ?? 1;
+    const share = whole.has(ord) ? 1 : Math.min(1, m / Math.max(1, size.get(ord) ?? 1));
+    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) * q : q * share, share, exact: whole.has(ord) });
+  }
+  return out.sort((x, y) => y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.pq - x.pq || y.score - x.score || x.ord - y.ord);
+}
+
+/** The kind a query is nearest to: the most query words among its words, then the first. Null without kinds. */
+export function nearestKind(p: Plan, kinds: readonly KindEntry[]): { kind: KindEntry; overlap: number } | null {
+  const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
+  let best: { kind: KindEntry; overlap: number } | null = null;
+  for (const kind of kinds) {
+    const overlap = stems.filter((s) => kind.words.some((w) => w === s || (s.length >= 3 && w.startsWith(s)) || (w.length >= 3 && s.startsWith(w)))).length;
+    if (!best || overlap > best.overlap) best = { kind, overlap };
+  }
+  return best;
 }
 
 // ---------------------------------------------------------------- styles from words
@@ -382,30 +537,56 @@ export function styleFromWords(all: readonly string[], effect: Pick<EffectEntry,
   return style;
 }
 
-/** A ranked result: an effect, or a preset of one, with the options to play it with. */
+/** One effect of a match with the options to play it with. */
+export interface MatchStep { effect: string; options: PlainStyle }
+
+/** A ranked result: an effect, a link to one (or to a pair), or the nearest kind's lead, with its options. */
 export interface Match {
-  kind: 'effect' | 'preset';
-  /** The effect's id, or the preset's. */
+  kind: 'effect' | 'link' | 'kind';
+  /** The effect's id, the link's keyword reference, or the kind's id. */
   id: string;
-  /** The effect to play. */
+  /** The (first) effect to play. */
   effect: string;
   title: string;
   matched: number;
   score: number;
-  /** Plain-JSON play options: the preset's, with the query's colour, style, element and variant words laid over. */
+  /** Probability the answer fits the words. */
+  p: number;
+  /** Quality of the effect (of a pair: the product). */
+  q: number;
+  level: Level;
+  /** A few words on how it was found: 'own keyword', 'judged link head:fireball', 'nearest kind glow'... */
+  why: string;
+  /** Plain-JSON play options of the first effect: its link's, with the query's colour, style, element and variant words over. */
   options: PlainStyle;
+  /** Every effect to play with its options: one, or a pair played together as a combination. */
+  steps: MatchStep[];
   timing: string;
   duration: number;
   needs: string[];
   target: boolean;
 }
 
-function matchOf(s: Scored, p: Plan, effect: EffectEntry, preset: PresetEntry | undefined, themes: readonly string[], elements: readonly string[]): Match {
-  const words = styleFromWords(p.all, effect, themes, elements);
+function matchOf(s: Scored, p: Plan, effects: EffectEntry[], link: LinkEntry | undefined, themes: readonly string[], elements: readonly string[]): Match {
+  const steps = effects.map((e, i) => ({ effect: e.id, options: { ...(link?.o[i] ?? {}), ...styleFromWords(p.all, e, themes, elements) } }));
+  const first = effects[0] as EffectEntry;
+  const q = effects.reduce((x, e) => x * e.q, 1);
   return {
-    kind: preset ? 'preset' : 'effect', id: preset ? preset.id : effect.id, effect: effect.id, title: preset ? preset.title : effect.title,
-    matched: s.matched, score: s.score, options: { ...(preset?.o ?? {}), ...words },
-    timing: effect.timing, duration: effect.duration, needs: effect.needs, target: effect.target,
+    kind: link ? 'link' : 'effect', id: link ? link.id : first.id, effect: first.id, title: link ? link.title : first.title,
+    matched: s.matched, score: s.score, p: link ? link.p * s.share : q > 0 ? s.pq / q : 0, q,
+    level: link ? link.level : 'own', why: link ? `${link.level === 'judged' ? 'judged link' : 'compiled'} ${link.id}` : 'own keyword',
+    options: (steps[0] as MatchStep).options, steps,
+    timing: first.timing, duration: Math.max(...effects.map((e) => e.duration)), needs: [...new Set(effects.flatMap((e) => e.needs))], target: effects.some((e) => e.target),
+  };
+}
+
+function kindMatch(p: Plan, near: { kind: KindEntry; overlap: number }, lead: EffectEntry, priors: Priors, themes: readonly string[], elements: readonly string[]): Match {
+  const options = styleFromWords(p.all, lead, themes, elements);
+  const pk = near.overlap > 0 ? priors.kind : priors.none;
+  return {
+    kind: 'kind', id: near.kind.id, effect: lead.id, title: lead.title, matched: near.overlap, score: 0, p: pk, q: lead.q, level: 'kind',
+    why: `nearest kind ${near.kind.id}${near.overlap > 0 ? '' : ' (no word matched)'}`, options, steps: [{ effect: lead.id, options }],
+    timing: lead.timing, duration: lead.duration, needs: lead.needs, target: lead.target,
   };
 }
 
@@ -417,19 +598,20 @@ export interface RankOptions {
   elements?: readonly string[];
   /** Also score a word against longer words it begins ("expl" finds explosion) at a third. Default true. */
   prefix?: boolean;
-  presets?: readonly PresetRow[];
+  /** Links, kinds, aliases and blocked terms to build the index with (built once per object). */
+  input?: IndexInput;
 }
 
-const built = new WeakMap<readonly FindRow[], WeakMap<readonly PresetRow[], { index: FindIndex; lookup: Lookup }>>();
-const NO_PRESETS: readonly PresetRow[] = [];
+const built = new WeakMap<readonly FindRow[], WeakMap<IndexInput, { index: FindIndex; lookup: Lookup }>>();
+const NO_INPUT: IndexInput = {};
 
-/** An in-memory index of rows, built once per rows array (and presets array). */
-export function memoryIndex(rows: readonly FindRow[], presets: readonly PresetRow[] = NO_PRESETS): { index: FindIndex; lookup: Lookup } {
-  let byPresets = built.get(rows);
-  if (!byPresets) built.set(rows, (byPresets = new WeakMap()));
-  let made = byPresets.get(presets);
+/** An in-memory index of rows, built once per rows array and input object. */
+export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INPUT): { index: FindIndex; lookup: Lookup } {
+  let byInput = built.get(rows);
+  if (!byInput) built.set(rows, (byInput = new WeakMap()));
+  let made = byInput.get(input);
   if (!made) {
-    const index = buildIndex(rows, presets);
+    const index = buildIndex(rows, input);
     const latin = [...index.postings.keys()].filter((k) => /^[a-z0-9]+$/.test(k)).sort();
     const prefixes = (s: string): string[] => {
       let lo = 0;
@@ -444,39 +626,65 @@ export function memoryIndex(rows: readonly FindRow[], presets: readonly PresetRo
       return out;
     };
     made = { index, lookup: { get: (k) => index.postings.get(k), prefixes } };
-    byPresets.set(presets, made);
+    byInput.set(input, made);
   }
   return made;
 }
 
-/** Rank effects (and presets) for a query, best first. */
+/** Rank effects and links for a query, best first. Never empty while there is an effect: the nearest kind's lead. */
 export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {}): Match[] {
   const p = plan(query, o.themes);
-  if (p.tokens.length === 0) return [];
-  const { index, lookup } = memoryIndex(rows, o.presets ?? NO_PRESETS);
+  const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use: Lookup = o.prefix === false ? { get: lookup.get } : lookup;
   const n = index.effects.length;
-  return score(p, use).slice(0, o.limit ?? 10).map((s) => {
-    const preset = s.ord >= n ? index.presets[s.ord - n] : undefined;
-    return matchOf(s, p, index.effects[preset ? preset.e : s.ord] as EffectEntry, preset, o.themes ?? [], o.elements ?? []);
+  const themes = o.themes ?? [];
+  const elements = o.elements ?? [];
+  const top = p.tokens.length > 0 ? score(p, use, n, index.priors).slice(0, o.limit ?? 10) : [];
+  if (top.length === 0) {
+    const near = nearestKind(p, index.kinds);
+    return near ? [kindMatch(p, near, index.effects[near.kind.lead] as EffectEntry, index.priors, themes, elements)] : [];
+  }
+  return top.map((s) => {
+    const link = s.ord >= n ? index.links[s.ord - n] : undefined;
+    return matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements);
   });
 }
 
 // ---------------------------------------------------------------- the split index
 
+/** File groups of a split index: t buckets of postings, e pages of effects, l pages of links. */
+export type FileGroup = 't' | 'e' | 'l';
+/** A group with more files than this lists their hashes in table files of TABLE hashes each, not in the manifest. */
+export const INLINE_HASHES = 512;
+export const TABLE = 256;
+
 /** manifest.json of a split keyword index (registry/k/v1/). */
 export interface FindManifest {
   format: number;
+  /** This index's revision: a hash of every file it names. m/<revision>.json is a copy of this manifest. */
   revision: string;
+  /** The registry revision it was built from. */
+  registry: string;
   effects: number;
-  presets: number;
-  /** Bucket files t/0.json .. t/<buckets-1>.json. */
+  links: number;
+  /** Bucket files t/<n>.<hash>.json, n < buckets. */
   buckets: number;
-  /** Rows per page file: e/<n>.json (effects), p/<n>.json (presets). */
+  /** Rows per page file: e/<n>.<hash>.json (effects), l/<n>.<hash>.json (links). */
   page: number;
   themes: string[];
   elements: string[];
   cap: number;
+  priors: Priors;
+  /** The kinds for the last resort: [id, lead effect number, word stems]. */
+  kinds: [string, number, string[]][];
+  /** Earlier ids by the live id. */
+  aliases: Record<string, string>;
+  /**
+   * The content hash of every file by group: `files` lists them in order when a group is small; otherwise `tables`
+   * lists the hashes of x/<group>/<n>.<hash>.json, each the hashes of TABLE files.
+   */
+  files: Partial<Record<FileGroup, string[]>>;
+  tables: Partial<Record<FileGroup, string[]>>;
 }
 
 /** Where a split index's files are read from. `get` returns the parsed JSON of a path inside the index folder. */
@@ -485,18 +693,19 @@ export interface FindStore {
   get(path: string): Promise<unknown>;
 }
 
-/** The path of a bucket file and of the page a number is on. */
-export const bucketPath = (b: number): string => `t/${b}.json`;
-export const effectPagePath = (ord: number, page: number): string => `e/${Math.floor(ord / page)}.json`;
-export const presetPagePath = (n: number, page: number): string => `p/${Math.floor(n / page)}.json`;
-/** An effect page row: [id, title, timing, duration, needs, elemental 0|1, variants, target 0|1]. */
-export type EffectPageRow = [string, string, string, number, string[], 0 | 1, string[], 0 | 1];
-/** A preset page row: [id, effect number, options, title]. */
-export type PresetPageRow = [string, number, PlainStyle, string];
+/** The path of a file of a group with its content hash, and of a table of hashes. */
+export const filePath = (group: FileGroup | `x/${FileGroup}`, n: number, hash: string): string => `${group}/${n}.${hash}.json`;
+/** The page a number is on. */
+export const pageOf = (ord: number, page: number): number => Math.floor(ord / page);
+/** An effect page row: [id, title, timing, duration, needs, elemental 0|1, variants, target 0|1, quality]. */
+export type EffectPageRow = [string, string, string, number, string[], 0 | 1, string[], 0 | 1, number];
+/** A link page row: [keyword ref, effect numbers, options per effect, title, p, 'j' judged | 'c' compiled]. */
+export type LinkPageRow = [string, number[], PlainStyle[], string, number, 'j' | 'c'];
 
-export const effectRow = (e: EffectEntry): EffectPageRow => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0];
-export const presetRow = (p: PresetEntry): PresetPageRow => [p.id, p.e, p.o, p.title];
-const fromEffectRow = (r: EffectPageRow): EffectEntry => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1 });
+export const effectRow = (e: EffectEntry): EffectPageRow => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+export const linkRow = (l: LinkEntry): LinkPageRow => [l.id, l.e, l.o, l.title, l.p, l.level === 'judged' ? 'j' : 'c'];
+const fromEffectRow = (r: EffectPageRow): EffectEntry => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1 });
+const fromLinkRow = (r: LinkPageRow): LinkEntry => ({ id: r[0], e: r[1], o: r[2], title: r[3], p: r[4], level: r[5] === 'j' ? 'judged' : 'compiled' });
 
 /** Bucket count for an index: a power of two giving buckets of about `target` posting numbers each, at least 16. */
 export function bucketsFor(index: FindIndex, target = 2048): number {
@@ -508,63 +717,119 @@ export function bucketsFor(index: FindIndex, target = 2048): number {
 }
 
 /**
- * Every file of a split index, by path inside its folder, as the JSON value to write: manifest.json, t/<bucket>.json
- * ({ key: [number, weight, ...] }), e/<page>.json (effect rows) and p/<page>.json (preset rows). Empty buckets are
- * written as {} so a reader never meets a missing file.
+ * Every file of a split index, by path inside its folder, as JSON text: manifest.json and its copy m/<revision>.json,
+ * t/<bucket>.<hash>.json ({ key: [number, value, ...] }), e/<page>.<hash>.json (effect rows), l/<page>.<hash>.json
+ * (link rows) and, for a large group, x/<group>/<n>.<hash>.json (hash tables). Every name but the manifest's carries
+ * a hash of its content, so a file never changes once written and an unchanged one is never written again. Empty
+ * buckets are written as {} so a reader never meets a missing file.
  */
-export function splitIndex(index: FindIndex, o: { revision: string; themes: readonly string[]; elements: readonly string[]; buckets?: number; page?: number }): Map<string, unknown> {
+export function splitIndex(index: FindIndex, o: { registry: string; themes: readonly string[]; elements: readonly string[]; buckets?: number; page?: number }): Map<string, string> {
   const buckets = o.buckets ?? bucketsFor(index);
   const page = o.page ?? 64;
-  const files = new Map<string, unknown>();
-  const manifest: FindManifest = {
-    format: FIND_FORMAT, revision: o.revision, effects: index.effects.length, presets: index.presets.length,
-    buckets, page, themes: [...o.themes], elements: [...o.elements], cap: PRESET_CAP,
+  const out = new Map<string, string>();
+  const groups: Record<FileGroup, string[]> = { t: [], e: [], l: [] };
+  const write = (group: FileGroup, value: unknown): void => {
+    const text = JSON.stringify(value);
+    const hash = hex8(fnv1a(text));
+    out.set(filePath(group, groups[group].length, hash), text);
+    groups[group].push(hash);
   };
-  files.set('manifest.json', manifest);
   const byBucket: Record<string, number[]>[] = Array.from({ length: buckets }, () => ({}));
   for (const key of [...index.postings.keys()].sort()) (byBucket[bucketOf(key, buckets)] as Record<string, number[]>)[key] = index.postings.get(key) as number[];
-  byBucket.forEach((b, i) => files.set(bucketPath(i), b));
-  for (let i = 0; i < index.effects.length; i += page) files.set(effectPagePath(i, page), index.effects.slice(i, i + page).map(effectRow));
-  for (let i = 0; i < index.presets.length; i += page) files.set(presetPagePath(i, page), index.presets.slice(i, i + page).map(presetRow));
-  return files;
+  for (const b of byBucket) write('t', b);
+  for (let i = 0; i < index.effects.length; i += page) write('e', index.effects.slice(i, i + page).map(effectRow));
+  for (let i = 0; i < index.links.length; i += page) write('l', index.links.slice(i, i + page).map(linkRow));
+  const files: FindManifest['files'] = {};
+  const tables: FindManifest['tables'] = {};
+  for (const group of ['t', 'e', 'l'] as const) {
+    const hashes = groups[group];
+    if (hashes.length <= INLINE_HASHES) {
+      files[group] = hashes;
+      continue;
+    }
+    tables[group] = [];
+    for (let i = 0; i < hashes.length; i += TABLE) {
+      const text = JSON.stringify(hashes.slice(i, i + TABLE));
+      const hash = hex8(fnv1a(text));
+      out.set(filePath(`x/${group}`, i / TABLE, hash), text);
+      tables[group].push(hash);
+    }
+  }
+  const body = {
+    effects: index.effects.length, links: index.links.length, buckets, page, themes: [...o.themes], elements: [...o.elements], cap: LINK_CAP,
+    priors: index.priors, kinds: index.kinds.map((k): [string, number, string[]] => [k.id, k.lead, k.words]), aliases: index.aliases, files, tables,
+  };
+  const text = JSON.stringify(body);
+  const revision = hex8(fnv1a(text)) + hex8(fnv1a(text, 0x01000193));
+  const manifest: FindManifest = { format: FIND_FORMAT, revision, registry: o.registry, ...body };
+  const json = JSON.stringify(manifest);
+  out.set('manifest.json', json);
+  out.set(`m/${revision}.json`, json);
+  return out;
+}
+
+/** The path of file n of a group in a split index: read from the manifest, or from the hash table holding it. */
+export async function pathIn(store: FindStore, group: FileGroup, n: number): Promise<string> {
+  const m = store.manifest;
+  const inline = m.files?.[group];
+  if (inline) {
+    if (n >= inline.length) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+    return filePath(group, n, inline[n] as string);
+  }
+  const t = Math.floor(n / TABLE);
+  const tableHash = m.tables?.[group]?.[t];
+  if (!tableHash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+  const table = (await store.get(filePath(`x/${group}`, t, tableHash))) as string[];
+  const hash = table[n % TABLE];
+  if (!hash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+  return filePath(group, n, hash);
 }
 
 /**
  * Rank a query against a split index: the bucket of every key the query reads, then the pages of the top matches.
- * Gives exactly what rank() gives over the same rows with prefix: false. A failed fetch rejects.
+ * Gives exactly what rank() gives over the same rows and input with prefix: false. A failed fetch rejects.
  */
 export async function findIndexed(query: string, store: FindStore, o: { limit?: number } = {}): Promise<Match[]> {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
   const p = plan(query, m.themes);
-  if (p.tokens.length === 0) return [];
-  const keys = keysOf(p);
-  const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
-  const buckets = await Promise.all(wanted.map((b) => store.get(bucketPath(b)) as Promise<Record<string, number[]>>));
-  const merged = new Map<string, number[]>();
-  for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key] as number[]);
-  const top = score(p, { get: (k) => merged.get(k) }).slice(0, o.limit ?? 10);
   const pages = new Map<string, Promise<unknown[]>>();
-  const page = (path: string): Promise<unknown[]> => {
-    let got = pages.get(path);
-    if (!got) pages.set(path, (got = store.get(path) as Promise<unknown[]>));
+  const page = (group: FileGroup, n: number): Promise<unknown[]> => {
+    const at = `${group}${n}`;
+    let got = pages.get(at);
+    if (!got) pages.set(at, (got = pathIn(store, group, n).then((path) => store.get(path) as Promise<unknown[]>)));
     return got;
   };
-  const effectAt = async (ord: number): Promise<EffectEntry> => fromEffectRow((await page(effectPagePath(ord, m.page)))[ord % m.page] as EffectPageRow);
+  const effectAt = async (ord: number): Promise<EffectEntry> => fromEffectRow((await page('e', pageOf(ord, m.page)))[ord % m.page] as EffectPageRow);
+  let top: Scored[] = [];
+  if (p.tokens.length > 0) {
+    const keys = keysOf(p);
+    const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
+    const buckets = await Promise.all(wanted.map((b) => pathIn(store, 't', b).then((path) => store.get(path) as Promise<Record<string, number[]>>)));
+    const merged = new Map<string, number[]>();
+    for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key] as number[]);
+    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors).slice(0, o.limit ?? 10);
+  }
+  if (top.length === 0) {
+    const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
+    return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
+  }
   return Promise.all(top.map(async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, await effectAt(s.ord), undefined, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], undefined, m.themes, m.elements);
     const n = s.ord - m.effects;
-    const r = (await page(presetPagePath(n, m.page)))[n % m.page] as PresetPageRow;
-    const preset: PresetEntry = { id: r[0], e: r[1], o: r[2], title: r[3] };
-    return matchOf(s, p, await effectAt(preset.e), preset, m.themes, m.elements);
+    const link = fromLinkRow((await page('l', pageOf(n, m.page)))[n % m.page] as LinkPageRow);
+    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   }));
 }
+
+/** A live id for an id that may be an earlier one, by a manifest's alias table. */
+export const liveId = (id: string, aliases: Readonly<Record<string, string>> | undefined): string => (aliases && Object.hasOwn(aliases, id) ? (aliases[id] as string) : id);
 
 // ---------------------------------------------------------------- playing a match
 
 /**
- * The options to play a match with at a place: its plain options with the theme and element ids turned into the
- * library's objects, a target to fly at when the effect needs one and a text when it shows one. `extra` wins.
+ * The options to play one effect of a match with at a place: its plain options with the theme and element ids turned
+ * into the library's objects, a target to fly at when the effect needs one and a text when it shows one. `extra` wins.
  */
 export function playOptions<T extends { id: string }, E extends { id: string }>(
   match: Pick<Match, 'options' | 'needs' | 'target'>, extra: Record<string, unknown> = {}, themes: readonly T[] = [], elements: readonly E[] = [],
@@ -587,14 +852,21 @@ export function playOptions<T extends { id: string }, E extends { id: string }>(
   return { ...o, ...extra };
 }
 
-/** The line of code that plays a match: what `vfx.mjs find --code` and the docs print. */
-export function playCode(match: Pick<Match, 'effect' | 'options' | 'needs' | 'target'>, fx = 'fx'): string {
-  const parts = ['x', 'y'];
-  if (match.target) parts.push('target: [x + 120, y]');
-  if (match.needs.includes('text')) parts.push("text: '+10'");
-  for (const [k, v] of Object.entries(match.options)) {
-    if ((k === 'theme' || k === 'element') && typeof v === 'string') parts.push(`${k}: OpenVFX.${k === 'theme' ? 'THEMES' : 'ELEMENTS'}.find((t) => t.id === '${v}')`);
-    else parts.push(`${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`);
+const optionCode = (options: PlainStyle): string[] => Object.entries(options).map(([k, v]) => ((k === 'theme' || k === 'element') && typeof v === 'string'
+  ? `${k}: OpenVFX.${k === 'theme' ? 'THEMES' : 'ELEMENTS'}.find((t) => t.id === '${v}')`
+  : `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`));
+
+/**
+ * The line of code that plays a match with everything inline (no index needed at run time): what `vfx.mjs find
+ * --code` and the docs print. A pair plays as one combination through fx.compose.
+ */
+export function playCode(match: Pick<Match, 'effect' | 'options' | 'needs' | 'target'> & { steps?: MatchStep[] }, fx = 'fx'): string {
+  const place = ['x', 'y'];
+  if (match.target) place.push('target: [x + 120, y]');
+  if (match.needs.includes('text')) place.push("text: '+10'");
+  if (match.steps && match.steps.length > 1) {
+    const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(', ')} }`);
+    return `${fx}.compose([${steps.join(', ')}], { ${place.join(', ')} });`;
   }
-  return `${fx}.play('${match.effect}', { ${parts.join(', ')} });`;
+  return `${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(', ')} });`;
 }

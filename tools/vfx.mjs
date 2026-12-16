@@ -21,9 +21,10 @@ const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 export const HELP = `OpenVFX: ready-made game effects, copied into your game as checksummed source.
 
   node vfx.mjs search <words> [--limit 10] [--json]     find effects (English or Chinese)
-  node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and presets for words, with the options
+  node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and links for words, with the options
                                                         their colour, style and element words ask for; --code
-                                                        prints a whole page that plays the first
+                                                        prints a whole page that plays the first, inline;
+                                                        --revision <r> pins the answers to one index revision
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
   node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force]
                                                         copy effects and the runtime they need into <dir>/vfx/
@@ -436,8 +437,10 @@ function stem(w) {
 }
 const nameWords = (name) => [.../* @__PURE__ */ new Set([...words(name), ...words(String(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2"))])];
 const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+const PRIORS = { own: 0.8, kind: 0.2, none: 0.05 };
 const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
 const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
+const unit = (x, fallback) => typeof x === "number" && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : fallback;
 function put(keys, key, weight) {
   if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
@@ -457,24 +460,52 @@ function effectKeys(row) {
   latin([...Array.isArray(row.parts) ? row.parts : [], ...paramNames(row), ...variantsOf(row).map((v) => v.name)].flatMap(nameWords), 4);
   latin([...words(row.use), ...variantsOf(row).flatMap((v) => words(v.about))], 2);
   put(keys, `=${phraseOf(row.id)}`, 100);
+  for (const alias of row.aliases ?? []) put(keys, `=${phraseOf(alias)}`, 100);
   for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
   for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
   return keys;
 }
-function presetKeys(p) {
+function linkKeys(l) {
   const keys = /* @__PURE__ */ new Map();
-  for (const phrase of p.k) {
+  for (const phrase of l.k) {
     for (const w of words(phrase)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 10);
     put(keys, `=${phraseOf(phrase)}`, 20);
     for (const run of phraseOf(phrase).match(CJK_RUN) ?? []) putZh(keys, run);
   }
-  for (const w of (p.more ?? []).flatMap(words)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 4);
+  for (const w of (l.more ?? []).flatMap(words)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 4);
   return keys;
 }
-const effectOrder = (a, b) => words(a.id.replace(/[.-]/g, " ")).length - words(b.id.replace(/[.-]/g, " ")).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-const presetOrder = (a, b) => words(a.k[0]).length - words(b.k[0]).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-const PRESET_CAP = 256;
+function blockedKeys(terms) {
+  const out = /* @__PURE__ */ new Set();
+  for (const term of terms) {
+    const phrase = phraseOf(term);
+    if (!phrase) continue;
+    out.add(`=${phrase}`);
+    const latin = words(phrase);
+    if (latin.length === 1) out.add(stem(latin[0]));
+    for (const run of phrase.match(CJK_RUN) ?? []) {
+      out.add(`Z:${run}`);
+      out.add(`z:${run}`);
+    }
+  }
+  return out;
+}
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const effectsOf = (l) => typeof l.e === "string" ? [l.e] : [...l.e].map(String);
+const effectOrder = (a, b) => words(a.id.replace(/[.-]/g, " ")).length - words(b.id.replace(/[.-]/g, " ")).length || cmp(a.id, b.id);
+const linkOrder = (a, b) => words(a.k[0]).length - words(b.k[0]).length || cmp(a.id, b.id) || cmp(effectsOf(a).join(" "), effectsOf(b).join(" "));
+function expandObjects(o, objects) {
+  if (o.objects !== false || !objects || objects.length === 0) return o;
+  const { objects: _off, ...rest } = o;
+  const parts = { ...rest.parts && typeof rest.parts === "object" ? rest.parts : {} };
+  for (const name of objects) parts[name] = { ...parts[name] && typeof parts[name] === "object" ? parts[name] : {}, off: true };
+  return { ...rest, parts };
+}
+const LINK_CAP = 256;
 const EFFECT_CAP = 2048;
+const PRIOR_SCALE = 1e3;
+const encode = (weight, prior, size = 0) => (size > 0 ? weight * 16 + Math.min(15, size) : weight) * PRIOR_SCALE + Math.round(unit(prior, 0) * (PRIOR_SCALE - 1));
+const titleSize = (title) => Math.max(1, words(title).filter((w) => !STOP_WORDS.has(w) && !Object.hasOwn(COLOR_WORDS, w)).length + (phraseOf(title).match(CJK_RUN) ?? []).length);
 const findEntryOf = (row) => ({
   id: row.id,
   title: row.title,
@@ -483,62 +514,93 @@ const findEntryOf = (row) => ({
   needs: [...row.needs ?? []],
   elemental: row.elemental === true,
   variants: variantsOf(row).map((v) => v.name),
-  target: row.target === true
+  target: row.target === true,
+  q: unit(row.quality, 1)
 });
-function buildIndex(rows, presets = [], cap = PRESET_CAP) {
+function buildIndex(rows, input = {}) {
   const sorted = [...rows].sort(effectOrder);
   const number = new Map(sorted.map((r, i) => [r.id, i]));
+  const aliases = {};
+  const alias = (from, to) => {
+    if (!number.has(from) && number.has(to)) aliases[from] = to;
+  };
+  for (const row of sorted) for (const a of row.aliases ?? []) alias(String(a), row.id);
+  for (const [from, to] of Object.entries(input.aliases ?? {})) alias(from, String(to));
+  const ordOf = (id) => number.get(id) ?? number.get(aliases[id] ?? "");
+  const blocked = blockedKeys(input.block ?? []);
   const postings = /* @__PURE__ */ new Map();
+  const add = (into, key, ord, value) => {
+    if (blocked.has(key)) return;
+    let list = into.get(key);
+    if (!list) into.set(key, list = []);
+    list.push([ord, value]);
+  };
   const byKey = /* @__PURE__ */ new Map();
   sorted.forEach((row, ord) => {
-    for (const [key, w] of effectKeys(row)) {
-      let byWeight = byKey.get(key);
-      if (!byWeight) byKey.set(key, byWeight = []);
-      (byWeight[w] ??= []).push(ord);
-    }
+    for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)));
   });
-  for (const [key, byWeight] of byKey) postings.set(key, capped(byWeight, EFFECT_CAP));
+  for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
+  const entries = sorted.map(findEntryOf);
   const dropped = [];
-  const kept = presets.filter((p) => {
-    if (number.has(p.e)) return true;
-    dropped.push({ id: p.id, e: p.e });
-    return false;
-  }).sort(presetOrder);
-  const extra = /* @__PURE__ */ new Map();
-  kept.forEach((p, i) => {
-    const ord = sorted.length + i;
-    for (const [key, w] of presetKeys(p)) {
-      let byWeight = extra.get(key);
-      if (!byWeight) extra.set(key, byWeight = []);
-      (byWeight[w] ??= []).push(ord);
-    }
-  });
-  for (const [key, byWeight] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(byWeight, cap)]);
-  return {
-    effects: sorted.map(findEntryOf),
-    presets: kept.map((p) => ({ id: p.id, e: number.get(p.e) ?? 0, o: p.o ?? {}, title: String(p.k[0] ?? "") })),
-    postings,
-    dropped
-  };
-}
-function capped(byWeight, cap) {
-  const out = [];
-  for (let w = byWeight.length - 1; w >= 0 && out.length < cap * 2; w -= 1) {
-    for (const ord of byWeight[w] ?? []) {
-      if (out.length >= cap * 2) break;
-      out.push(ord, w);
-    }
+  const kept = [];
+  for (const row of input.links ?? []) {
+    const ids = effectsOf(row);
+    const ords = ids.map(ordOf);
+    const unknown = ids.find((_, i) => ords[i] === void 0);
+    if (unknown !== void 0 || ids.length === 0 || ids.length > 2) dropped.push({ id: row.id, e: unknown ?? ids.join("+") });
+    else kept.push({ row, ords });
   }
+  kept.sort((a, b) => linkOrder(a.row, b.row));
+  const links = kept.map(({ row, ords }) => {
+    const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
+    return {
+      id: row.id,
+      e: ords,
+      title: String(row.k[0] ?? ""),
+      p: unit(row.p, 0),
+      level: row.level === "judged" ? "judged" : "compiled",
+      o: ords.map((ord, i) => expandObjects({ ...given[i] ?? {} }, sorted[ord]?.objects))
+    };
+  });
+  const extra = /* @__PURE__ */ new Map();
+  links.forEach((l, i) => {
+    const prior = l.p * l.e.reduce((q, ord) => q * entries[ord].q, 1);
+    const size = titleSize(l.title);
+    for (const [key, w] of linkKeys(kept[i].row)) add(extra, key, sorted.length + i, encode(w, prior, size));
+  });
+  for (const [key, list] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(list, input.cap ?? LINK_CAP)]);
+  let kinds = [];
+  for (const k of input.kinds ?? []) {
+    const lead = ordOf(k.lead);
+    if (lead === void 0) dropped.push({ id: `kind:${k.id}`, e: k.lead });
+    else kinds.push({ id: k.id, words: [...new Set([...words(k.id), ...k.words.flatMap(words)].filter((w) => !STOP_WORDS.has(w)).map(stem))], lead });
+  }
+  if (kinds.length === 0) {
+    const lead = /* @__PURE__ */ new Map();
+    entries.forEach((e, ord) => {
+      const cat = String(sorted[ord]?.category ?? e.id.split(".")[0]);
+      const best = lead.get(cat);
+      if (best === void 0 || e.q > entries[best].q) lead.set(cat, ord);
+    });
+    kinds = [...lead].sort((a, b) => cmp(a[0], b[0])).map(([cat, ord]) => ({ id: cat, words: words(cat).map(stem), lead: ord }));
+  }
+  return { effects: entries, links, kinds, postings, aliases, priors: { ...PRIORS, ...input.priors }, dropped };
+}
+function capped(list, cap) {
+  list.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const out = [];
+  for (const [ord, value] of list.slice(0, cap)) out.push(ord, value);
   return out;
 }
-function fnv1a(text) {
-  let h = 2166136261;
+function fnv1a(text, seed = 2166136261) {
+  let h = seed >>> 0;
   for (let i = 0; i < text.length; i += 1) {
     h ^= text.charCodeAt(i);
     h = Math.imul(h, 16777619) >>> 0;
   }
   return h >>> 0;
 }
+const hex8 = (n) => n.toString(16).padStart(8, "0");
 const bucketOf = (key, buckets) => fnv1a(key.startsWith("z:") || key.startsWith("Z:") ? `z:${key.slice(2, 3)}` : key) % buckets;
 function plan(query, themes = []) {
   const phrase = phraseOf(query);
@@ -579,9 +641,19 @@ function keysOf(p) {
   for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
   return [...keys];
 }
-function score(p, lookup) {
+const ownFit = (score2, tokens) => Math.min(1, score2 / (10 * Math.max(1, tokens)));
+function score(p, lookup, effects = Infinity, priors = PRIORS) {
   const matched = /* @__PURE__ */ new Map();
   const total = /* @__PURE__ */ new Map();
+  const prior = /* @__PURE__ */ new Map();
+  const size = /* @__PURE__ */ new Map();
+  const note = (ord, value) => {
+    if (!prior.has(ord)) prior.set(ord, value % PRIOR_SCALE / (PRIOR_SCALE - 1));
+    const raw = Math.floor(value / PRIOR_SCALE);
+    if (ord < effects) return raw;
+    size.set(ord, raw % 16);
+    return Math.floor(raw / 16);
+  };
   for (const { alts } of p.tokens) {
     const a = /* @__PURE__ */ new Map();
     const b = /* @__PURE__ */ new Map();
@@ -595,7 +667,11 @@ function score(p, lookup) {
       for (const key of keys) {
         const list = lookup.get(key);
         if (!list) continue;
-        for (let i = 0; i + 1 < list.length; i += 2) into(target, list[i], alt.value ?? list[i + 1] * alt.factor);
+        for (let i = 0; i + 1 < list.length; i += 2) {
+          const ord = list[i];
+          into(target, ord, alt.value ?? note(ord, list[i + 1]) * alt.factor);
+          if (alt.value !== void 0) note(ord, list[i + 1]);
+        }
       }
     }
     for (const [ord, v] of b) if (!a.has(ord)) a.set(ord, v);
@@ -607,14 +683,31 @@ function score(p, lookup) {
     }
   }
   const exact = lookup.get(`=${p.phrase}`) ?? [];
+  const whole = /* @__PURE__ */ new Set();
   for (let i = 0; i + 1 < exact.length; i += 2) {
     const ord = exact[i];
+    const w = note(ord, exact[i + 1]);
+    whole.add(ord);
     matched.set(ord, p.tokens.length);
-    total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + exact[i + 1]);
+    total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + w);
   }
   const out = [];
-  for (const [ord, m] of matched) out.push({ ord, matched: m, score: total.get(ord) ?? 0 });
-  return out.sort((x, y) => y.matched - x.matched || y.score - x.score || x.ord - y.ord);
+  for (const [ord, m] of matched) {
+    const sc = total.get(ord) ?? 0;
+    const q = prior.get(ord) ?? 1;
+    const share = whole.has(ord) ? 1 : Math.min(1, m / Math.max(1, size.get(ord) ?? 1));
+    out.push({ ord, matched: m, score: sc, pq: ord < effects ? priors.own * ownFit(sc, p.tokens.length) * q : q * share, share, exact: whole.has(ord) });
+  }
+  return out.sort((x, y) => y.matched - x.matched || Number(y.exact) - Number(x.exact) || y.pq - x.pq || y.score - x.score || x.ord - y.ord);
+}
+function nearestKind(p, kinds) {
+  const stems = [...new Set([...p.tokens.map((t) => t.token), ...p.all].filter((w) => !HAS_CJK.test(w)).map(stem))];
+  let best = null;
+  for (const kind of kinds) {
+    const overlap = stems.filter((s) => kind.words.some((w) => w === s || s.length >= 3 && w.startsWith(s) || w.length >= 3 && s.startsWith(w))).length;
+    if (!best || overlap > best.overlap) best = { kind, overlap };
+  }
+  return best;
 }
 function styleFromWords(all, effect, themes = [], elements = []) {
   const style = {};
@@ -629,30 +722,59 @@ function styleFromWords(all, effect, themes = [], elements = []) {
   if (variant) style.variant = variant;
   return style;
 }
-function matchOf(s, p, effect, preset, themes, elements) {
-  const words2 = styleFromWords(p.all, effect, themes, elements);
+function matchOf(s, p, effects, link, themes, elements) {
+  const steps = effects.map((e, i) => ({ effect: e.id, options: { ...link?.o[i] ?? {}, ...styleFromWords(p.all, e, themes, elements) } }));
+  const first = effects[0];
+  const q = effects.reduce((x, e) => x * e.q, 1);
   return {
-    kind: preset ? "preset" : "effect",
-    id: preset ? preset.id : effect.id,
-    effect: effect.id,
-    title: preset ? preset.title : effect.title,
+    kind: link ? "link" : "effect",
+    id: link ? link.id : first.id,
+    effect: first.id,
+    title: link ? link.title : first.title,
     matched: s.matched,
     score: s.score,
-    options: { ...preset?.o ?? {}, ...words2 },
-    timing: effect.timing,
-    duration: effect.duration,
-    needs: effect.needs,
-    target: effect.target
+    p: link ? link.p * s.share : q > 0 ? s.pq / q : 0,
+    q,
+    level: link ? link.level : "own",
+    why: link ? `${link.level === "judged" ? "judged link" : "compiled"} ${link.id}` : "own keyword",
+    options: steps[0].options,
+    steps,
+    timing: first.timing,
+    duration: Math.max(...effects.map((e) => e.duration)),
+    needs: [...new Set(effects.flatMap((e) => e.needs))],
+    target: effects.some((e) => e.target)
+  };
+}
+function kindMatch(p, near, lead, priors, themes, elements) {
+  const options = styleFromWords(p.all, lead, themes, elements);
+  const pk = near.overlap > 0 ? priors.kind : priors.none;
+  return {
+    kind: "kind",
+    id: near.kind.id,
+    effect: lead.id,
+    title: lead.title,
+    matched: near.overlap,
+    score: 0,
+    p: pk,
+    q: lead.q,
+    level: "kind",
+    why: `nearest kind ${near.kind.id}${near.overlap > 0 ? "" : " (no word matched)"}`,
+    options,
+    steps: [{ effect: lead.id, options }],
+    timing: lead.timing,
+    duration: lead.duration,
+    needs: lead.needs,
+    target: lead.target
   };
 }
 const built = /* @__PURE__ */ new WeakMap();
-const NO_PRESETS = [];
-function memoryIndex(rows, presets = NO_PRESETS) {
-  let byPresets = built.get(rows);
-  if (!byPresets) built.set(rows, byPresets = /* @__PURE__ */ new WeakMap());
-  let made = byPresets.get(presets);
+const NO_INPUT = {};
+function memoryIndex(rows, input = NO_INPUT) {
+  let byInput = built.get(rows);
+  if (!byInput) built.set(rows, byInput = /* @__PURE__ */ new WeakMap());
+  let made = byInput.get(input);
   if (!made) {
-    const index = buildIndex(rows, presets);
+    const index = buildIndex(rows, input);
     const latin = [...index.postings.keys()].filter((k) => /^[a-z0-9]+$/.test(k)).sort();
     const prefixes = (s) => {
       let lo = 0;
@@ -667,27 +789,35 @@ function memoryIndex(rows, presets = NO_PRESETS) {
       return out;
     };
     made = { index, lookup: { get: (k) => index.postings.get(k), prefixes } };
-    byPresets.set(presets, made);
+    byInput.set(input, made);
   }
   return made;
 }
 function rank(rows, query, o = {}) {
   const p = plan(query, o.themes);
-  if (p.tokens.length === 0) return [];
-  const { index, lookup } = memoryIndex(rows, o.presets ?? NO_PRESETS);
+  const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
   const use = o.prefix === false ? { get: lookup.get } : lookup;
   const n = index.effects.length;
-  return score(p, use).slice(0, o.limit ?? 10).map((s) => {
-    const preset = s.ord >= n ? index.presets[s.ord - n] : void 0;
-    return matchOf(s, p, index.effects[preset ? preset.e : s.ord], preset, o.themes ?? [], o.elements ?? []);
+  const themes = o.themes ?? [];
+  const elements = o.elements ?? [];
+  const top = p.tokens.length > 0 ? score(p, use, n, index.priors).slice(0, o.limit ?? 10) : [];
+  if (top.length === 0) {
+    const near = nearestKind(p, index.kinds);
+    return near ? [kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements)] : [];
+  }
+  return top.map((s) => {
+    const link = s.ord >= n ? index.links[s.ord - n] : void 0;
+    return matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
   });
 }
-const bucketPath = (b) => `t/${b}.json`;
-const effectPagePath = (ord, page) => `e/${Math.floor(ord / page)}.json`;
-const presetPagePath = (n, page) => `p/${Math.floor(n / page)}.json`;
-const effectRow = (e) => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0];
-const presetRow = (p) => [p.id, p.e, p.o, p.title];
-const fromEffectRow = (r) => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1 });
+const INLINE_HASHES = 512;
+const TABLE = 256;
+const filePath = (group, n, hash) => `${group}/${n}.${hash}.json`;
+const pageOf = (ord, page) => Math.floor(ord / page);
+const effectRow = (e) => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0, e.q];
+const linkRow = (l) => [l.id, l.e, l.o, l.title, l.p, l.level === "judged" ? "j" : "c"];
+const fromEffectRow = (r) => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1, q: r[8] ?? 1 });
+const fromLinkRow = (r) => ({ id: r[0], e: r[1], o: r[2], title: r[3], p: r[4], level: r[5] === "j" ? "judged" : "compiled" });
 function bucketsFor(index, target = 2048) {
   let numbers = 0;
   for (const list of index.postings.values()) numbers += list.length;
@@ -698,52 +828,105 @@ function bucketsFor(index, target = 2048) {
 function splitIndex(index, o) {
   const buckets = o.buckets ?? bucketsFor(index);
   const page = o.page ?? 64;
-  const files = /* @__PURE__ */ new Map();
-  const manifest = {
-    format: FIND_FORMAT,
-    revision: o.revision,
+  const out = /* @__PURE__ */ new Map();
+  const groups = { t: [], e: [], l: [] };
+  const write = (group, value) => {
+    const text2 = JSON.stringify(value);
+    const hash = hex8(fnv1a(text2));
+    out.set(filePath(group, groups[group].length, hash), text2);
+    groups[group].push(hash);
+  };
+  const byBucket = Array.from({ length: buckets }, () => ({}));
+  for (const key of [...index.postings.keys()].sort()) byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
+  for (const b of byBucket) write("t", b);
+  for (let i = 0; i < index.effects.length; i += page) write("e", index.effects.slice(i, i + page).map(effectRow));
+  for (let i = 0; i < index.links.length; i += page) write("l", index.links.slice(i, i + page).map(linkRow));
+  const files = {};
+  const tables = {};
+  for (const group of ["t", "e", "l"]) {
+    const hashes = groups[group];
+    if (hashes.length <= INLINE_HASHES) {
+      files[group] = hashes;
+      continue;
+    }
+    tables[group] = [];
+    for (let i = 0; i < hashes.length; i += TABLE) {
+      const text2 = JSON.stringify(hashes.slice(i, i + TABLE));
+      const hash = hex8(fnv1a(text2));
+      out.set(filePath(`x/${group}`, i / TABLE, hash), text2);
+      tables[group].push(hash);
+    }
+  }
+  const body = {
     effects: index.effects.length,
-    presets: index.presets.length,
+    links: index.links.length,
     buckets,
     page,
     themes: [...o.themes],
     elements: [...o.elements],
-    cap: PRESET_CAP
+    cap: LINK_CAP,
+    priors: index.priors,
+    kinds: index.kinds.map((k) => [k.id, k.lead, k.words]),
+    aliases: index.aliases,
+    files,
+    tables
   };
-  files.set("manifest.json", manifest);
-  const byBucket = Array.from({ length: buckets }, () => ({}));
-  for (const key of [...index.postings.keys()].sort()) byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
-  byBucket.forEach((b, i) => files.set(bucketPath(i), b));
-  for (let i = 0; i < index.effects.length; i += page) files.set(effectPagePath(i, page), index.effects.slice(i, i + page).map(effectRow));
-  for (let i = 0; i < index.presets.length; i += page) files.set(presetPagePath(i, page), index.presets.slice(i, i + page).map(presetRow));
-  return files;
+  const text = JSON.stringify(body);
+  const revision = hex8(fnv1a(text)) + hex8(fnv1a(text, 16777619));
+  const manifest = { format: FIND_FORMAT, revision, registry: o.registry, ...body };
+  const json = JSON.stringify(manifest);
+  out.set("manifest.json", json);
+  out.set(`m/${revision}.json`, json);
+  return out;
+}
+async function pathIn(store, group, n) {
+  const m = store.manifest;
+  const inline = m.files?.[group];
+  if (inline) {
+    if (n >= inline.length) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+    return filePath(group, n, inline[n]);
+  }
+  const t = Math.floor(n / TABLE);
+  const tableHash = m.tables?.[group]?.[t];
+  if (!tableHash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+  const table = await store.get(filePath(`x/${group}`, t, tableHash));
+  const hash = table[n % TABLE];
+  if (!hash) throw new Error(`OpenVFX: the keyword index has no file ${group}/${n}.`);
+  return filePath(group, n, hash);
 }
 async function findIndexed(query, store, o = {}) {
   const m = store.manifest;
   if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
   const p = plan(query, m.themes);
-  if (p.tokens.length === 0) return [];
-  const keys = keysOf(p);
-  const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
-  const buckets = await Promise.all(wanted.map((b) => store.get(bucketPath(b))));
-  const merged = /* @__PURE__ */ new Map();
-  for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
-  const top = score(p, { get: (k) => merged.get(k) }).slice(0, o.limit ?? 10);
   const pages = /* @__PURE__ */ new Map();
-  const page = (path) => {
-    let got = pages.get(path);
-    if (!got) pages.set(path, got = store.get(path));
+  const page = (group, n) => {
+    const at = `${group}${n}`;
+    let got = pages.get(at);
+    if (!got) pages.set(at, got = pathIn(store, group, n).then((path) => store.get(path)));
     return got;
   };
-  const effectAt = async (ord) => fromEffectRow((await page(effectPagePath(ord, m.page)))[ord % m.page]);
+  const effectAt = async (ord) => fromEffectRow((await page("e", pageOf(ord, m.page)))[ord % m.page]);
+  let top = [];
+  if (p.tokens.length > 0) {
+    const keys = keysOf(p);
+    const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
+    const buckets = await Promise.all(wanted.map((b) => pathIn(store, "t", b).then((path) => store.get(path))));
+    const merged = /* @__PURE__ */ new Map();
+    for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
+    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors).slice(0, o.limit ?? 10);
+  }
+  if (top.length === 0) {
+    const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
+    return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
+  }
   return Promise.all(top.map(async (s) => {
-    if (s.ord < m.effects) return matchOf(s, p, await effectAt(s.ord), void 0, m.themes, m.elements);
+    if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
-    const r = (await page(presetPagePath(n, m.page)))[n % m.page];
-    const preset = { id: r[0], e: r[1], o: r[2], title: r[3] };
-    return matchOf(s, p, await effectAt(preset.e), preset, m.themes, m.elements);
+    const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
+    return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
   }));
 }
+const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function playOptions(match, extra = {}, themes = [], elements = []) {
   const o = { ...match.options };
   if (typeof o.theme === "string") {
@@ -762,50 +945,61 @@ function playOptions(match, extra = {}, themes = [], elements = []) {
   if (match.needs.includes("text") && extra.text === void 0) o.text = "+10";
   return { ...o, ...extra };
 }
+const optionCode = (options) => Object.entries(options).map(([k, v]) => (k === "theme" || k === "element") && typeof v === "string" ? `${k}: OpenVFX.${k === "theme" ? "THEMES" : "ELEMENTS"}.find((t) => t.id === '${v}')` : `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`);
 function playCode(match, fx = "fx") {
-  const parts = ["x", "y"];
-  if (match.target) parts.push("target: [x + 120, y]");
-  if (match.needs.includes("text")) parts.push("text: '+10'");
-  for (const [k, v] of Object.entries(match.options)) {
-    if ((k === "theme" || k === "element") && typeof v === "string") parts.push(`${k}: OpenVFX.${k === "theme" ? "THEMES" : "ELEMENTS"}.find((t) => t.id === '${v}')`);
-    else parts.push(`${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  const place = ["x", "y"];
+  if (match.target) place.push("target: [x + 120, y]");
+  if (match.needs.includes("text")) place.push("text: '+10'");
+  if (match.steps && match.steps.length > 1) {
+    const steps = match.steps.map((s) => `{ ${[`effect: '${s.effect}'`, ...optionCode(s.options)].join(", ")} }`);
+    return `${fx}.compose([${steps.join(", ")}], { ${place.join(", ")} });`;
   }
-  return `${fx}.play('${match.effect}', { ${parts.join(", ")} });`;
+  return `${fx}.play('${match.effect}', { ${[...place, ...optionCode(match.options)].join(", ")} });`;
 }
 {
   COLOR_WORDS,
   EFFECT_CAP,
   ELEMENT_ALIASES,
   FIND_FORMAT,
-  PRESET_CAP,
+  INLINE_HASHES,
+  LINK_CAP,
+  PRIORS,
+  PRIOR_SCALE,
   STOP_WORDS,
   SYNONYMS,
+  TABLE,
   THEME_ALIASES,
+  blockedKeys,
   bucketOf,
-  bucketPath,
   bucketsFor,
   buildIndex,
   effectKeys,
   effectOrder,
-  effectPagePath,
   effectRow,
+  expandObjects,
+  filePath,
   findIndexed,
   fnv1a,
   keysOf,
+  linkKeys,
+  linkOrder,
+  linkRow,
+  liveId,
   memoryIndex,
   nameWords,
+  nearestKind,
+  ownFit,
+  pageOf,
+  pathIn,
   plan,
   playCode,
   playOptions,
-  presetKeys,
-  presetOrder,
-  presetPagePath,
-  presetRow,
   rank,
   score,
   splitIndex,
   stem,
   styleFromWords,
+  titleSize,
   words
 };
 // ---- end of the copy of core/find.ts ----
@@ -817,50 +1011,70 @@ function playCode(match, fx = "fx") {
  */
 export function search(index, query, limit = 10) {
   const byId = new Map(index.effects.map((e) => [e.id, e]));
-  return rank(index.effects, query, { limit, themes: index.themes ?? [] }).map((m) => byId.get(m.id)).filter(Boolean);
+  return rank(index.effects, query, { limit, themes: index.themes ?? [] }).filter((m) => m.kind === 'effect').map((m) => byId.get(m.id)).filter(Boolean);
 }
 
 export { rank, findIndexed, buildIndex, splitIndex, playCode };
 
-/** The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. */
-async function keywordStore(src) {
+/**
+ * The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. With a
+ * revision, that revision's pinned manifest (k/v1/m/<revision>.json), which must exist.
+ */
+async function keywordStore(src, revision) {
   let manifest;
+  if (revision !== undefined && !/^[0-9a-f]{8,32}$/.test(String(revision))) throw new Fail(`--revision takes a keyword index revision (hex), not ${JSON.stringify(revision)}`, 2);
   try {
-    manifest = (await metaJson(src, 'k/v1/manifest.json')).value;
-  } catch {
+    manifest = (await metaJson(src, revision ? `k/v1/m/${revision}.json` : 'k/v1/manifest.json')).value;
+  } catch (error) {
+    if (revision) throw new Fail(`${src.label} has no keyword index revision ${revision}`);
     return null;
   }
   const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   const names = (l) => Array.isArray(l) && l.every((t) => typeof t === 'string' && /^[a-z0-9-]{1,40}$/.test(t));
   if (!manifest || !whole(manifest.buckets, 1 << 20) || manifest.buckets < 1 || !whole(manifest.page, 1 << 16) || manifest.page < 1
-    || !whole(manifest.effects, 1e7) || !whole(manifest.presets, 1e9) || !names(manifest.themes) || !names(manifest.elements)) {
+    || !whole(manifest.effects, 1e7) || !whole(manifest.links, 1e9) || !names(manifest.themes) || !names(manifest.elements)) {
     throw new Fail(`k/v1/manifest.json from ${src.label} is not a keyword index this tool can read`);
   }
-  return { manifest, get: async (path) => (await metaJson(src, `k/v1/${path}`)).value };
+  if (manifest.format !== FIND_FORMAT) throw new Fail(`The keyword index of ${src.label} is format ${manifest.format}; this tool reads format ${FIND_FORMAT}. Update vfx.mjs.`);
+  const FILE = /^(t|e|l|x\/[tel])\/\d{1,7}\.[0-9a-f]{8}\.json$/;
+  return {
+    manifest,
+    get: async (path) => {
+      if (!FILE.test(path)) throw new Fail(`Refused a malformed keyword index file name: ${JSON.stringify(path)}`);
+      return (await metaJson(src, `k/v1/${path}`)).value;
+    },
+  };
 }
 
-/** Matches for words: through the registry's keyword index (presets too) when it has one, else over index.json. */
-export async function findMatches(src, index, query, limit = 5) {
-  const store = await keywordStore(src);
+/**
+ * Matches for words: through the registry's keyword index (links too) when it has one, else over index.json. With a
+ * revision, through that pinned revision of the index. `revision` in the answer names the index revision used.
+ */
+export async function findMatches(src, index, query, limit = 5, revision = undefined) {
+  const store = await keywordStore(src, revision);
   const matches = store ? await findIndexed(query, store, { limit }) : rank(index.effects, query, { limit, themes: index.themes ?? [] });
-  for (const m of matches) if (!ID.test(m.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(m.effect)}`);
-  return { matches, indexed: store !== null };
+  for (const m of matches) for (const step of m.steps) if (!ID.test(step.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(step.effect)}`);
+  return { matches, indexed: store !== null, revision: store?.manifest.revision };
 }
 
 /** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
-export function pageCode(match, index, query) {
+export function pageCode(match, index, query, revision = undefined) {
   const base = `${String(index.registry ?? DEFAULT_SOURCE).replace(/\/?$/, '/')}dist/v${String(index.version ?? '0').split('.')[0]}/`;
-  const [category, name] = match.effect.split('.');
+  const scripts = match.steps.map((s) => {
+    const [category, name] = s.effect.split('.');
+    return `<script src="${base}classic/effects/${category}/${name}.js"></script>`;
+  });
   return [
     '<canvas id="fx" width="640" height="360"></canvas>',
     `<script src="${base}openvfx.js"></script>`,
-    `<script src="${base}classic/effects/${category}/${name}.js"></script>`,
+    ...scripts,
     '<script>',
     "const host = OpenVFX.mountCanvas(document.getElementById('fx'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
     'host.start();',
     'const fx = host.vfx, x = 320, y = 180;',
+    `// The answer to ${JSON.stringify(String(query))}${revision ? ` (keyword index revision ${revision})` : ''}, inline: this line needs no index at run time.`,
     playCode(match),
-    `// Or by words, loading the effect when asked: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y });`,
+    `// Or by words, loading the effect when asked${revision ? ', pinned to the same answers' : ''}: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y }${revision ? `, { revision: '${revision}' }` : ''});`,
     '</script>',
   ].join('\n');
 }
@@ -1321,16 +1535,17 @@ export async function main(argv, out = console.log) {
       const src = openSource(flags.from);
       const index = await loadIndex(src);
       const query = args.join(' ');
-      const { matches, indexed } = await findMatches(src, index, query, Number(flags.limit ?? 5));
+      const { matches, indexed, revision } = await findMatches(src, index, query, Number(flags.limit ?? 5), flags.revision === undefined ? undefined : String(flags.revision));
       if (matches.length === 0) {
         emit({ query, matches }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.`);
         return 0;
       }
-      const lines = matches.map((m, i) => `${String(i + 1).padStart(2)}. ${m.kind === 'preset' ? `${m.id} (preset of ${m.effect})` : m.effect}  ${m.title}${Object.keys(m.options).length ? `  ${JSON.stringify(m.options)}` : ''}`);
-      if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no presets)');
-      const code = flags.code ? pageCode(matches[0], index, query) : undefined;
+      const lines = matches.map((m, i) => `${String(i + 1).padStart(2)}. ${m.steps.map((s) => s.effect).join(' + ')}  ${m.title}  p ${m.p.toFixed(2)} q ${m.q.toFixed(2)}  (${m.why})${m.steps.some((s) => Object.keys(s.options).length) ? `  ${JSON.stringify(m.steps.length > 1 ? m.steps.map((s) => s.options) : m.options)}` : ''}`);
+      if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no links)');
+      else lines.push(`(keyword index revision ${revision}; pin it with --revision ${revision})`);
+      const code = flags.code ? pageCode(matches[0], index, query, revision) : undefined;
       if (code) lines.push('', code);
-      emit({ query, matches, ...(code ? { code } : {}) }, lines.join('\n'));
+      emit({ query, revision, matches, ...(code ? { code } : {}) }, lines.join('\n'));
       return 0;
     }
     case 'info': {

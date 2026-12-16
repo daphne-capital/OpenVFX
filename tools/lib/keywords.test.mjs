@@ -1,64 +1,117 @@
-// The keyword index the registry writes: presets read from catalog/presets/ with their catalogue keywords, bad ones
-// left out with a warning, and the files read back by core/find.ts giving the preset for its idea's title.
+// The keyword index build: judged links over compiled candidates, p from calibration, stale and graded-n links left
+// out, kinds and blocked terms, hashed file names written once, unreferenced files removed, and a no-change rebuild
+// that stops after hashing its inputs.
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import * as find from '../../core/find.ts';
-import { KEYWORD_DIR, keywordOutputs, keywordRow, readPresets } from './keywords.mjs';
+import { KEYWORD_DIR, buildKeywords, keywordRow, readInputs, refText } from './keywords.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'openvfx-keywords-'));
 after(() => rmSync(root, { recursive: true, force: true }));
 
-const records = [
-  { id: 'pickup.coin', title: 'Coin pickup', category: 'pickup', use: 'A coin is collected.', find: { en: ['coin'], zh: ['金币'] }, events: ['pickup.coin'], parts: [{ name: 'coin' }], params: { count: {} }, variants: [{ name: 'gem', about: 'A gem.' }], timing: 'once', duration: 1, needs: ['text'], elemental: false, target: false },
+const effects = [
+  { id: 'pickup.coin', title: 'Coin pickup', category: 'pickup', use: 'A coin is collected.', find: { en: ['coin'], zh: ['金币'] }, events: ['pickup.coin'], parts: ['coin', 'sparkles'], params: { count: {} }, variants: [{ name: 'gem', about: 'A gem.' }], timing: 'once', duration: 1, needs: ['text'], elemental: false, target: false },
   { id: 'explosion.blast', title: 'Explosion', category: 'explosion', use: 'A blast.', find: { en: ['boom'], zh: ['爆炸'] }, events: [], parts: [], params: {}, variants: [], timing: 'once', duration: 1, needs: [], elemental: true, target: false },
+  { id: 'weather.rain', title: 'Rain', category: 'weather', use: 'Rain falls.', find: { en: ['rain'] }, events: [], parts: [], params: {}, variants: [], timing: 'loop', duration: 2, needs: [], elemental: false, target: false },
 ];
 
 function write(path, value) {
   mkdirSync(join(root, path, '..'), { recursive: true });
   writeFileSync(join(root, path), typeof value === 'string' ? value : JSON.stringify(value));
 }
+const indexDir = () => join(root, 'registry', KEYWORD_DIR);
+function store() {
+  const dir = indexDir();
+  return { manifest: JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')), get: async (p) => JSON.parse(readFileSync(join(dir, p), 'utf8')) };
+}
 
-describe('keyword index', () => {
-  test('no catalog/presets folder: no presets, no warning', () => {
-    assert.deepEqual(readPresets(join(root, 'nowhere')), { presets: [], warnings: [], files: 0, hash: '' });
+write('registry/index.json', { name: 'openvfx', revision: 'reg1', themes: ['neon', 'pixel'], effects });
+write('registry/effects/pickup.coin.json', { ...effects[0], quality: 0.58, objects: ['coin'], aliases: ['old.coin'] });
+write('catalog/domains/abacus.json', { id: 'abacus', title: 'Abacus counting', families: [{ id: 'rods', title: 'Wooden Bead Rods', ideas: [{ id: 'bead-slide', title: 'Suanpan Heaven Bead Slide' }] }] });
+write('catalog/presets/abacus.json', { v: 1, links: [
+  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, g: 'y', j: 'audit:strong', h: 'aaa' },
+  { k: 'idea:abacus/no-such-idea', e: 'explosion.blast', o: {}, g: 'c', j: 'text:small', h: 'bbb' },
+  { k: 'idea:abacus/turned-down', e: 'weather.rain', o: {}, g: 'n', j: 'text:small', h: 'ccc' },
+  { k: 'idea:abacus/stale-one', e: 'weather.rain', o: {}, g: 'y', j: 'audit:strong', h: 'old' },
+  { k: 'idea:abacus/bad', e: 7 },
+] });
+write('keywords/links/head.json', { v: 1, links: [
+  { k: 'head:storm of coins', e: ['weather.rain', 'old.coin'], o: [{}, { objects: false }], g: 'y', j: 'audit:strong', h: 'ddd' },
+  { k: 'head:secretbrand', e: 'explosion.blast', o: {}, g: 'y', j: 'audit:strong', h: 'eee' },
+] });
+write('registry/compiled/abacus.json', { v: 1, links: [
+  { k: 'idea:abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, rule: 'words', h: 'aaa' },
+  { k: 'idea:abacus/stale-one', e: 'weather.rain', o: {}, rule: 'words', h: 'new' },
+  { k: 'idea:abacus/ember-shower', e: 'explosion.blast', o: { colors: ['#ff8800'] }, rule: 'kind', h: 'fff' },
+] });
+write('registry/calibration.json', { v: 1, judges: { 'audit:strong': { y: { p: 0.9 } }, 'text:small': { y: { p: 0.26 }, c: { p: 0.04 } } }, compiled: { words: { p: 0.3 }, kind: { p: 0.15 } } });
+write('kinds/burst.json', { v: 1, id: 'burst', title: 'Burst', words: ['explosion', 'pop'], lead: 'explosion.blast' });
+write('keywords/block.json', { v: 1, names: ['secretbrand'] });
+
+describe('keyword index build', () => {
+  test('links: judged replaces compiled, stale and graded n left out, p from calibration', async () => {
+    const r = await readInputs(root);
+    assert.equal(r.counts.judged, 6);
+    assert.equal(r.counts.compiled, 3);
+    assert.equal(r.counts.replaced, 1);
+    assert.equal(r.counts.stale, 1);
+    assert.equal(r.counts.rejected, 1);
+    const by = new Map(r.input.links.map((l) => [`${l.id} ${l.level}`, l]));
+    assert.equal(by.get('idea:abacus/bead-slide judged')?.p, 0.9);
+    assert.equal(by.has('idea:abacus/bead-slide compiled'), false);
+    assert.equal(by.get('idea:abacus/stale-one compiled')?.p, 0.3, 'the stale judged link falls back to the candidate');
+    assert.equal(by.get('idea:abacus/no-such-idea judged')?.p, 0.04);
+    assert.deepEqual(by.get('idea:abacus/bead-slide judged')?.k, ['Suanpan Heaven Bead Slide']);
+    assert.deepEqual(by.get('idea:abacus/no-such-idea judged')?.k, ['no such idea'], 'no catalogue title: the id\'s words');
+    assert.match(r.warnings[0], /1 link\(s\) left out as malformed/);
+    assert.equal(keywordRow({ ...effects[0], quality: 0.5 }).quality, 0.5);
+    assert.deepEqual(refText('cell:explosion/pixel', { kinds: [] }).k, ['pixel explosion', 'explosion pixel']);
   });
 
-  test('presets take their keywords from the catalogue, or their own; bad ones are counted', () => {
-    write('catalog/domains/abacus.json', { id: 'abacus', title: 'Abacus counting', families: [{ id: 'rods', title: 'Wooden Bead Rods', ideas: [{ id: 'bead-slide', title: 'Suanpan Heaven Bead Slide' }] }] });
-    write('catalog/presets/abacus.json', [
-      { id: 'bead-slide', e: 'pickup.coin', o: { variant: 'gem' } },
-      { id: 'abacus/own-words', e: 'explosion.blast', o: { hue: 30 }, k: ['bead burst'] },
-      { id: 'no-such-idea', e: 'pickup.coin', o: {} },
-      { id: 'bad-options', e: 'pickup.coin', o: [1] },
-    ]);
-    write('catalog/presets/broken.json', '{ not json');
-    const r = readPresets(root);
-    assert.deepEqual(r.presets, [
-      { id: 'abacus/bead-slide', e: 'pickup.coin', o: { variant: 'gem' }, k: ['Suanpan Heaven Bead Slide'], more: ['Wooden Bead Rods', 'Abacus counting'] },
-      { id: 'abacus/own-words', e: 'explosion.blast', o: { hue: 30 }, k: ['bead burst'], more: [] },
-    ]);
-    assert.equal(r.files, 2);
-    assert.equal(r.warnings.length, 1);
-    assert.match(r.warnings[0], /3 preset\(s\) left out/);
-    assert.match(r.hash, /^[0-9a-f]{8}$/);
+  test('builds, reads back with p, q, why, pairs, aliases, kinds and blocked terms', async () => {
+    const r = await buildKeywords({ root });
+    assert.equal(r.changed, true);
+    assert.ok(r.written > 0);
+    const s = store();
+    assert.equal(s.manifest.registry, 'reg1');
+    assert.ok(existsSync(join(indexDir(), 'm', `${s.manifest.revision}.json`)));
+    const [bead] = await find.findIndexed('pixel suanpan heaven bead slide', s);
+    assert.equal(bead.kind, 'link');
+    assert.equal(bead.effect, 'pickup.coin');
+    assert.equal(bead.p, 0.9);
+    assert.ok(Math.abs(bead.q - 0.58) < 1e-9);
+    assert.equal(bead.why, 'judged link idea:abacus/bead-slide');
+    assert.deepEqual(bead.options, { variant: 'gem', theme: 'pixel' });
+    const [pair] = await find.findIndexed('storm of coins', s);
+    assert.deepEqual(pair.steps.map((x) => x.effect), ['weather.rain', 'pickup.coin'], 'old.coin resolved through the alias');
+    assert.deepEqual(pair.steps[1].options, { parts: { coin: { off: true } } }, 'objects: false as the object parts off');
+    assert.equal((await find.findIndexed('ember shower', s))[0].why, 'compiled idea:abacus/ember-shower');
+    assert.equal((await find.findIndexed('secretbrand', s))[0].level, 'kind', 'a blocked term finds nothing of its own');
+    const [kind] = await find.findIndexed('red pop', s);
+    assert.equal(kind.level, 'kind');
+    assert.equal(kind.effect, 'explosion.blast');
+    assert.deepEqual(kind.options.colors, ['#ff3030']);
   });
 
-  test('the files are registry/k/v1/ JSON, and read back they find the preset by its idea\'s title', async () => {
-    const { presets } = readPresets(root);
-    const made = keywordOutputs(find, { records, presets: [...presets, { id: 'x/y', e: 'gone.effect', o: {}, k: ['gone'] }], revision: 'r', themes: ['neon', 'pixel'], elements: ['fire'] });
-    assert.ok([...made.outputs.keys()].every((p) => p.startsWith(`registry/${KEYWORD_DIR}/`) && p.endsWith('.json')));
-    assert.equal(made.counts.presets, 2);
-    assert.match(made.warnings[0], /1 preset\(s\) name an effect that does not exist/);
-    const files = new Map([...made.outputs].map(([p, t]) => [p.slice(`registry/${KEYWORD_DIR}/`.length), JSON.parse(t)]));
-    const store = { manifest: files.get('manifest.json'), get: async (p) => files.get(p) };
-    const [best] = await find.findIndexed('pixel suanpan bead slide', store);
-    assert.equal(best.id, 'abacus/bead-slide');
-    assert.equal(best.effect, 'pickup.coin');
-    assert.deepEqual(best.options, { variant: 'gem', theme: 'pixel' });
-    assert.equal((await find.findIndexed('爆炸', store))[0].effect, 'explosion.blast');
-    assert.deepEqual(keywordRow(records[0]).parts, ['coin']);
+  test('a rebuild with nothing changed stops early; a change writes only new files and removes unreferenced ones', async () => {
+    const first = store().manifest.revision;
+    const again = await buildKeywords({ root });
+    assert.equal(again.changed, false);
+    assert.equal(again.revision, first);
+    const forced = await buildKeywords({ root, force: true });
+    assert.equal(forced.written, 0, 'every hashed file is already there');
+    write('keywords/links/cat.json', { v: 1, links: [{ k: 'cat:weather', e: 'weather.rain', o: {}, g: 'y', j: 'audit:strong', h: 'ggg' }] });
+    const changed = await buildKeywords({ root });
+    assert.equal(changed.changed, true);
+    assert.notEqual(changed.revision, first);
+    assert.equal(changed.revisions, 2, 'the earlier revision is kept for pinned games');
+    const pinned = JSON.parse(readFileSync(join(indexDir(), 'm', `${first}.json`), 'utf8'));
+    assert.equal((await find.findIndexed('suanpan bead slide', { manifest: pinned, get: store().get }))[0].effect, 'pickup.coin', 'the pinned revision still answers');
+    const pruned = await buildKeywords({ root, force: true, keep: 1 });
+    assert.ok(pruned.removed > 0);
+    assert.deepEqual(readdirSync(join(indexDir(), 'm')), [`${changed.revision}.json`]);
   });
 });
