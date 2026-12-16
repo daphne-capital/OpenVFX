@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "light.ambient-color-spill-glow",
+  "src": {
+    "effects/light/ambient-color-spill-glow.ts": "d3d478fa9337e6dc06b692f52db098850a4678a1cb203751f64fb236e5fd4dd6"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ambient"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.492Z",
+  "passes": 1,
+  "note": "shifting pools of reflected glow remain",
+  "flags": []
+}

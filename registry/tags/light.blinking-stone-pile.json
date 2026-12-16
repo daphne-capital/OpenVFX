@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.blinking-stone-pile",
+  "src": {
+    "effects/light/blinking-stone-pile.ts": "49fdd671d41f2fcd90ed84d027f412cd409b3f94b9fbdd775301fd261eed1e51"
+  },
+  "kind": "lamprow",
+  "kind2": "glow",
+  "objects": [
+    "stonePile"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "ambient",
+      "portal"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.682Z",
+  "passes": 1,
+  "note": "blinking bulbs, star flares, ground glow and motes remain",
+  "flags": []
+}

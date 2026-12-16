@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.wet-road-reflection",
+  "src": {
+    "effects/light/wet-road-reflection.ts": "fc4c3bd5a511ba586b86afa699f961ba85fda25982dfd9a7adb4cf34a88dd683"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "lanePaint"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "water"
+    ],
+    "c": [
+      "ambient",
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.946Z",
+  "passes": 1,
+  "note": "split: lanePaint is road stripe; wavering reflection and glare remain",
+  "flags": []
+}

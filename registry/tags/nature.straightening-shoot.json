@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "nature.straightening-shoot",
+  "src": {
+    "effects/nature/straightening-shoot.ts": "f053f4ef6178d50651fba843fba3f71777c384ae3176119e0ceea72174e6df84"
+  },
+  "kind": "growth",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "heal"
+    ],
+    "c": [
+      "spawn"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.710Z",
+  "passes": 1,
+  "note": "straightening stem, unfurling leaves and crown remain",
+  "flags": []
+}

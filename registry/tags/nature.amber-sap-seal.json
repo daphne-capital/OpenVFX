@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "nature.amber-sap-seal",
+  "src": {
+    "effects/nature/amber-sap-seal.ts": "dd0646dc4f8e1885c9d70c9ba8ce3840b75f9ff0a03ba8c4b6bc88a575db80a4"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "bark",
+    "split"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "liquid",
+      "heal"
+    ],
+    "c": [
+      "buff"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.656Z",
+  "passes": 1,
+  "note": "oozing amber sap and glints remain",
+  "flags": []
+}

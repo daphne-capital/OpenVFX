@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ambient.blocky-hill-mist",
+  "src": {
+    "effects/ambient/blocky-hill-mist.ts": "8ff4aa26a0122cd9a0e252743664c25c6dd65a0a67a480e368c3baea6fdfed92"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "farBlocks",
+    "blockyHill"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "earth"
+    ],
+    "c": [
+      "ambient",
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.966Z",
+  "passes": 1,
+  "note": "billowing valley mist curtains, wisps and motes remain",
+  "flags": []
+}

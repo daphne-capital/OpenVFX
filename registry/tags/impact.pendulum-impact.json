@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "impact.pendulum-impact",
+  "src": {
+    "effects/impact/pendulum-impact.ts": "f2843f6ba471a87565d59fb0a494a148d8c0bb3224b311a7a16bd198df645be9"
+  },
+  "kind": "jolt",
+  "kind2": "spray",
+  "objects": [
+    "pendulumArm",
+    "pendulumBob"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "fire"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.733Z",
+  "passes": 1,
+  "note": "swing smear, impact flash, shock rings, sparks and debris remain",
+  "flags": []
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "liquid.batter-rise",
+  "src": {
+    "effects/liquid/batter-rise.ts": "5eb84023be5b33c41e91c14549fccf3276635b36215abf7b916fa1188ad6dd52"
+  },
+  "kind": "deform",
+  "kind2": "bubbles",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.570Z",
+  "passes": 1,
+  "note": "rising batter, popping bubbles and steam remain",
+  "flags": []
+}

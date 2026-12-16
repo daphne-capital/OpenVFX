@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.crystal-bounce",
+  "src": {
+    "effects/light/crystal-bounce.ts": "9c9a16aaca4d62cad33cfbc0be51ce685d194c0e78ac6ccea44008dfe6233e7f"
+  },
+  "kind": "trail",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail",
+      "projectile"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.402Z",
+  "passes": 1,
+  "note": "luminous crystal, ribbon trail, rings, shards and glints remain",
+  "flags": []
+}

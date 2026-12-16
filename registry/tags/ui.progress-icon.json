@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "ui.progress-icon",
+  "src": {
+    "effects/ui/progress-icon.ts": "3791c8dbb6d89407c05895fd8f52e6800c402d8151ca4b680bff389a95562e67"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:52.679Z",
+  "passes": 1,
+  "note": "progress well, liquid fill, scale and check",
+  "flags": []
+}

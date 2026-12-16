@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ui.digital-timer-countdown",
+  "src": {
+    "effects/ui/digital-timer-countdown.ts": "541d6e8d2b21e37a553d24ff27fc6df6e695e47ec99c7ffb639f364779b11a28"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "bezel"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "tech"
+    ],
+    "c": [
+      "text"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.844Z",
+  "passes": 1,
+  "note": "floating LED digits, progress bar, scan traces and sparks remain",
+  "flags": []
+}

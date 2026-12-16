@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "water.dark-lake-reflections",
+  "src": {
+    "effects/water/dark-lake-reflections.ts": "01ea8bc0ef6dbf2f8d17466325973b07a9f8a5b33821bb2b04992250b582629d"
+  },
+  "kind": "reflect",
+  "kind2": null,
+  "objects": [
+    "shoreBank"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "ambient"
+    ],
+    "c": [
+      "shadow"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:52.490Z",
+  "passes": 1,
+  "note": "dark water, blurry reflections, ripples and mist remain",
+  "flags": []
+}

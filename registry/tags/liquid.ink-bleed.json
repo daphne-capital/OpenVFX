@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "liquid.ink-bleed",
+  "src": {
+    "effects/liquid/ink-bleed.ts": "26ad47aded85c6d82951e11b96572aa371f74b5df90ac4b8b0e6775935ac49bc"
+  },
+  "kind": "creep",
+  "kind2": "branch",
+  "objects": [
+    "paper"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "text"
+    ],
+    "c": [
+      "debuff",
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.459Z",
+  "passes": 1,
+  "note": "spreading ink blot, capillary halo, veins and spatter remain",
+  "flags": []
+}

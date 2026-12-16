@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.cobble-bob-shadow",
+  "src": {
+    "effects/light/cobble-bob-shadow.ts": "7cafb072049a45896729622fb0f9f95ef99c8ab39d81a4ccd94c6221f0d1d051"
+  },
+  "kind": "shadow",
+  "kind2": "lightcast",
+  "objects": [
+    "cobbles"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "shadow"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.370Z",
+  "passes": 1,
+  "note": "bobbing lamplight pool, rays, cast shadows and motes remain",
+  "flags": []
+}

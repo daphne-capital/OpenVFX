@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "weather.ash-gust",
+  "src": {
+    "effects/weather/ash-gust.ts": "96cef394b7d0464afa2e47c8ef8178edec50da7534626c88ef3ef3f9f1aa65ca"
+  },
+  "kind": "vapour",
+  "kind2": "debris",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "wind"
+    ],
+    "c": [
+      "smoke",
+      "fire"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:52.639Z",
+  "passes": 1,
+  "note": "soot puffs, gust ribbons, cinders and items",
+  "flags": []
+}

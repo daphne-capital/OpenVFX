@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.spark-ignite",
+  "src": {
+    "effects/light/spark-ignite.ts": "b3df3b2637e7baf4d39536761f04fc67da1e263ba65913e93be8fb9e84913242"
+  },
+  "kind": "glow",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "fire",
+      "energy"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.771Z",
+  "passes": 1,
+  "note": "incoming spark, starburst, blooming glow and motes remain",
+  "flags": []
+}

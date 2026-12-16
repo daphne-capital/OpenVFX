@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "reward.bouncing-coin-sparks",
+  "src": {
+    "effects/reward/bouncing-coin-sparks.ts": "26add2a34d21b7c0d0aee0b894d2e045793e5e989b4ee86ee31375e06704e56c"
+  },
+  "kind": "debris",
+  "kind2": "spray",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "reward",
+      "fire",
+      "impact"
+    ],
+    "c": [
+      "pickup"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.626Z",
+  "passes": 1,
+  "note": "bouncing coins, sparks, impact flashes and embers remain",
+  "flags": []
+}

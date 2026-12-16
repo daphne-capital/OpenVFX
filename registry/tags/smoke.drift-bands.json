@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.drift-bands",
+  "src": {
+    "effects/smoke/drift-bands.ts": "f85a8e7f658916427aba4795fd881b83e2155195b6bc5c2e2b85bcd0df426c82"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "wind"
+    ],
+    "c": [
+      "ambient",
+      "weather"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.871Z",
+  "passes": 1,
+  "note": "drifting smoke strata, streamers and wisps remain",
+  "flags": []
+}

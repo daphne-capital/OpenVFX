@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.kingfisher-dive",
+  "src": {
+    "effects/nature/kingfisher-dive.ts": "d616d06f1363bba509a84f7b28d008ec8df47ad97cdea166e6bf30ea9398e468"
+  },
+  "kind": "drops",
+  "kind2": "rings",
+  "objects": [
+    "bird"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature",
+      "impact"
+    ],
+    "c": [
+      "liquid"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.794Z",
+  "passes": 1,
+  "note": "water ripples, splash crown and spray remain",
+  "flags": [
+    "moving-matter:bird"
+  ]
+}

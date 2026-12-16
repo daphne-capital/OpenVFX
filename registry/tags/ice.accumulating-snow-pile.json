@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "ice.accumulating-snow-pile",
+  "src": {
+    "effects/ice/accumulating-snow-pile.ts": "16035f77234d73584f0e1c48095cf1b484eaee6886ffd0d9a6678409b5bdf29f"
+  },
+  "kind": "grains",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "weather"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-16T23:51:53.341Z",
+  "passes": 1,
+  "note": "falling powder, flakes and accumulating snowbank remain",
+  "flags": []
+}
