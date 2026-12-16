@@ -15,7 +15,7 @@ const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } ca
 const clip = (s, n) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
 /** Words a person would use for a keyword ref, for a card. `cache` keeps domain files and lists between calls. */
-export async function keywordText(k, { root = ROOT, cache = new Map(), inputs } = {}) {
+export async function keywordText(k, { root = ROOT, cache = new Map() } = {}) {
   const r = parseRef(k);
   if (!r) return k;
   const once = async (key, make) => { if (!cache.has(key)) cache.set(key, await make()); return cache.get(key); };
@@ -38,7 +38,7 @@ export async function keywordText(k, { root = ROOT, cache = new Map(), inputs } 
     return t?.also?.length ? `${m} (also: ${t.also.join(', ')})` : m;
   }
   if (r.set === 'kind') {
-    const kinds = await once('kinds', () => loadKinds(root, { inputs }));
+    const kinds = await once('kinds', () => loadKinds(root));
     const kd = kinds.find((x) => x.id === m);
     return kd ? `${kd.title}: ${kd.about.split(':').slice(1).join(':').trim() || kd.about}` : m;
   }
@@ -66,15 +66,15 @@ export function effectCard(rec, tag) {
 }
 
 /** Cards for a list of links: { keywords: [{i, k, text}], effects: {id: card}, links: [{i, k, e, o}] }. */
-export async function cardsOf(links, { root = ROOT, inputs, reg, tagOf, cache = new Map() } = {}) {
+export async function cardsOf(links, { root = ROOT, reg, tagOf, cache = new Map() } = {}) {
   reg ??= readRegistry(root);
   const byId = reg.byId ?? new Map(reg.effects.map((e) => [e.id, e]));
-  tagOf ??= loadTags(root, reg, { inputs });
+  tagOf ??= loadTags(root, reg);
   const effects = {};
   const out = [];
   for (const [i, l] of links.entries()) {
     for (const id of [l.e].flat()) effects[id] ??= effectCard(byId.get(id), tagOf(id));
-    out.push({ i: l.i ?? i + 1, k: l.k, text: await keywordText(l.k, { root, cache, inputs }), e: l.e, o: l.o ?? {} });
+    out.push({ i: l.i ?? i + 1, k: l.k, text: await keywordText(l.k, { root, cache }), e: l.e, o: l.o ?? {} });
   }
   return { links: out, effects };
 }
@@ -83,10 +83,10 @@ export async function cardsOf(links, { root = ROOT, inputs, reg, tagOf, cache = 
 export const sheetOf = (link, root = ROOT) => join(root, '.preview', 'links', `${sha256(linkKey(link)).slice(0, 16)}.look.jpg`);
 
 /** Render the strips of many links with one browser. Returns [{ link, out, bytes }]. */
-export async function sheets(links, { root = ROOT, theme = 'neon', software = false, inputs } = {}) {
+export async function sheets(links, { root = ROOT, theme = 'neon', software = false } = {}) {
   const { renderStrips } = await import('./render.mjs');
   const reg = readRegistry(root);
-  const tagOf = loadTags(root, reg, { inputs });
+  const tagOf = loadTags(root, reg);
   const items = links.map((l) => {
     const ids = [l.e].flat();
     const os = Array.isArray(l.e) ? l.o : [l.o];
