@@ -1,0 +1,15 @@
+{
+  "id": "nature.kingfisher-dive",
+  "author": "astra-build-3",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/kingfisher-dive.ts": "d616d06f1363bba509a84f7b28d008ec8df47ad97cdea166e6bf30ea9398e468",
+    "shapes/kingfisher-dive.ts": "aa512e3f3bc16fb6309242e6fc65fb6fd102144ba6ed51aafffb311929ef29c7"
+  },
+  "sheet": "07763bf4f026b041a10074497db6ab7ef744cd8c6a556bf9186a3e7253350028",
+  "at": "2026-12-16T23:29:59.776Z",
+  "history": []
+}

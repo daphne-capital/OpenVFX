@@ -1,0 +1,85 @@
+import { defineEffect, TAU } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
+import { ambientSpill } from '../../shapes/ambient-spill.ts';
+
+type SpillParam = 'radius' | 'depth' | 'separation' | 'bounce' | 'breath' | 'falloff' | 'focus';
+
+function spill(fx: Fx<SpillParam>, calm: boolean) {
+  const { radius, depth, separation, bounce, breath, falloff, focus } = fx.p;
+  const flat = fx.look.solid > 0;
+  const phase = fx.rand.angle();
+  const tilt = fx.rand.range(-0.13, 0.13);
+  const wave = (u: number) => calm ? 0 : Math.sin(phase + TAU * u);
+  const fade = (e: number) => Math.pow(Math.max(0, 1 - e * (flat ? 2.8 : 1)), 2);
+
+  function pool(name: string, color: Role, color2: Role, side: number, width: number,
+    height: number, bend: number, strength: number) {
+    const swell = (u: number) => (1 + breath * wave(u + side * 0.23)) *
+      (flat && side > 0 ? Math.sqrt(strength) : 1);
+    fx.shape(ambientSpill, {
+      name, color, color2,
+      size: [(u) => radius * width * swell(u), (u) => radius * depth * height * swell(u)],
+      pos: (u) => [
+        radius * side * (separation + breath * 0.4 * wave(u)),
+        radius * depth * side * (tilt + breath * wave(u + 0.25)),
+      ],
+      rot: tilt + side * 0.21,
+      glow: flat ? 0 : 0.48,
+      alpha: flat ? 1 : strength,
+      p: { flat: flat ? 1 : 0, bend, falloff },
+      close: flat ? { size: (e) => fade(e * (side ? 1.8 : 1.12)) } : { alpha: fade },
+    });
+  }
+
+  pool('wash', 'secondary', 'primary', 0, 1, 1, 0.28, 0.52);
+  pool('reflection', 'primary', 'secondary', -1, 0.68, 0.7, -0.38, 0.68);
+  pool('bounce', 'accent', 'primary', 1, 0.68, 0.78, 0.3, bounce);
+  pool('hotspot', 'primary', 'core', 0, focus, focus * 0.84, 0.18, 0.8);
+  fx.sound('rise', { volume: 0.12, pitch: 0.76 });
+}
+
+export default defineEffect({
+  id: 'light.ambient-color-spill-glow',
+  title: 'Ambient Color Spill Glow',
+  category: 'light',
+  use: 'Place behind a luminous object to tint its surroundings with slowly shifting pools of reflected color.',
+  find: {
+    en: ['ambient color spill glow', 'colored bounce light', 'soft light bleed', 'diffuse backlight', 'pool of reflected light'],
+    zh: ['环境溢光', '彩色反射光', '柔和背光', '漫射光晕'],
+  },
+  kind: 'glow',
+  objects: [],
+  events: ['objective'],
+  timing: 'sustained',
+  duration: 4,
+  release: 0.68,
+  extent: 2.3,
+  extentMax: 3.7,
+  params: {
+    radius: { default: 2, min: 1, max: 2.6, about: 'Radius of the surrounding wash in units.' },
+    depth: { default: 0.7, min: 0.32, max: 1, about: 'Vertical spread relative to the width.' },
+    separation: { default: 0.31, min: 0.15, max: 0.5, about: 'Distance of the side reflections from the center.' },
+    bounce: { default: 0.7, min: 0.32, max: 1, about: 'Strength of the accent reflection.' },
+    breath: { default: 0.1, min: 0.02, max: 0.19, about: 'How far the light swells and drifts each cycle.' },
+    falloff: { default: 2.3, min: 1.2, max: 4, about: 'How quickly each color fades towards its edges.' },
+    focus: { default: 0.38, min: 0.2, max: 0.62, about: 'Width of the bright central patch.' },
+  },
+  variants: {
+    underglow: {
+      about: 'A low strip of light spilling out from under a sign.',
+      params: { depth: 0.32, separation: 0.48, focus: 0.24 },
+    },
+    hearth: {
+      about: 'A compact amber pool with a restless copper fringe.',
+      colors: ['#ff982b', '#bc3d28', '#ef492f', '#fff1a8'],
+      params: { radius: 1.4, depth: 0.92, breath: 0.18, focus: 0.52 },
+    },
+    moonlight: {
+      about: 'A wide and nearly still patch of pale blue light.',
+      colors: ['#75bfff', '#5359b7', '#79f3da', '#defaff'],
+      params: { depth: 0.94, breath: 0.03, falloff: 1.4, focus: 0.61 },
+    },
+  },
+  build(fx) { spill(fx, false); },
+  reduced(fx) { spill(fx, true); },
+});

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.blocky-hill-mist",
+  "author": "build2-38",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/blocky-hill-mist.ts": "8ff4aa26a0122cd9a0e252743664c25c6dd65a0a67a480e368c3baea6fdfed92",
+    "shapes/ambient-blocky-hill-mist.ts": "21e2d4ac4f11e7240621500b2758681606af7d5318ca18f4057cc7637662ca53"
+  },
+  "sheet": "2a9676783974c66948725c02707c4e836bc41bc5e7835403547b3553aca1051c",
+  "at": "2026-12-16T23:07:33.480Z",
+  "history": []
+}

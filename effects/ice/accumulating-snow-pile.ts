@@ -1,0 +1,85 @@
+import { defineEffect, fade, keys } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { settledSnow } from '../../shapes/settled-snow.ts';
+
+type Params = 'radius' | 'depth' | 'flakes' | 'flakeSize' | 'pace' | 'crust' | 'rounding';
+
+function snowfall(fx: Fx<Params>, calm: boolean) {
+  const p = fx.p;
+  const k = Math.sqrt(fx.intensity);
+  const span = p.radius * k;
+  const depth = p.depth * k;
+  const drop = (calm ? 1.95 : 2.95) * k;
+  const flakes = p.flakes * fx.intensity;
+  const build = keys([0, 0], [0.09, 0.12], [0.44, 0.66], [0.73, 1], [0.82, 1], [0.915, 0.25], [0.955, 0]);
+  const lean = fx.rand.range(-0.25, 0.25);
+
+  // Far grains sink behind the bank. Larger flakes catch the light on their way down.
+  for (const near of [false, true]) {
+    const life = near ? 1.05 : 1.22;
+    const size = p.flakeSize * (near ? 1.15 : 0.7) * (1 + 0.85 * fx.look.edge);
+    fx.sprites({
+      name: near ? 'flakes' : 'powder', sprite: near ? 'flare' : 'mote',
+      count: flakes * (near ? 0.32 : 0.68), emit: 2.92 - life, life,
+      from: { shape: 'box', w: span * 1.55, h: 0.76 * k, at: [0, drop] },
+      gravity: 2 * (drop - 0.31*k) / (life * life), speed: 0,
+      size: [0.55 * size, size], alphaOver: fade(0.13, 0.095),
+      rot: [0, 3.14], spin: calm ? 0 : [-1.6, 1.6],
+      color: near ? ['primary', 'core', 'core'] : ['primary', 'core', 'primary'],
+      wobble: { amp: calm ? 0 : 0.085, freq: 1.1 },
+      glow: 0.22,
+      each(particle) {
+        particle.alpha *= Math.min(1, Math.max(0, particle.y / (0.19 * k)));
+      },
+    });
+  }
+
+  // Each new shelf grows from the same ground line, even during the thaw.
+  function shelf(name: string, x: number, width: number, height: number, delay: number) {
+    const rise = (u: number) => build(u < 0.76 ? 0.76 * Math.pow(u / 0.76, p.pace + delay) : u);
+    const half = (u: number) => height * depth * 0.57 * rise(u);
+    const frame = (u: number) => half(u) / 0.68 + 0.22 * k;
+    fx.shape(settledSnow, {
+      name, at: delay, dur: 3.6 - delay,
+      pos: u => [x * span, 0.8 * half(u)],
+      size: [u => span * width * Math.pow(rise(u), 0.42) / 0.86, frame],
+      color: 'primary', color2: 'secondary', color3: 'core',
+      p: { lean: x === 0 ? lean : -x * 0.36, crust: p.crust, rounding: p.rounding, height: u => half(u) / frame(u) },
+    });
+  }
+  shelf('snowbank', 0, 1, 1, 0.14);
+  shelf('drifts', -0.42, 0.57, 0.46, 0.44);
+  shelf('drifts', 0.38, 0.62, 0.34, 0.68);
+  fx.sound('whoosh', { volume: 0.16 });
+  fx.sound('sparkle', { at: 2.45, volume: 0.24 });
+}
+
+export default defineEffect({
+  id: 'ice.accumulating-snow-pile',
+  title: 'Accumulating snow pile',
+  category: 'ice',
+  use: 'Place on the ground where falling snow should build a layered snowbank before it melts away.',
+  find: {
+    en: ['accumulating snow pile base', 'snow building up on the ground', 'growing snowdrift', 'snowfall settling in layers'],
+    zh: ['地面积雪', '雪堆越积越高', '落雪堆积', '积雪融化'],
+  },
+  events: ['spell.cast'],
+  timing: 'once', duration: 3.6, extent: 2.15, extentMax: 2.75, center: [0, 1.36],
+  elemental: true, kind: 'grains', objects: [],
+  params: {
+    radius: { default: 2, min: 1.25, max: 2.6, about: 'Half the spread of the snow along the ground.' },
+    depth: { default: 1.45, min: 0.75, max: 2.1, about: 'Height of the central mound.' },
+    pace: { default: 0.82, min: 0.44, max: 1.42, about: 'Higher values delay the deepest accumulation.' },
+    crust: { default: 0.38, min: 0.18, max: 0.56, about: 'Fraction of fresh snow capping each layer.' },
+    rounding: { default: 0.52, min: 0.1, max: 0.95, about: 'Prominence of smaller humps in the snow.' },
+    flakes: { default: 125, min: 55, max: 210, about: 'Number of flakes in the shower.' },
+    flakeSize: { default: 0.105, min: 0.065, max: 0.16, about: 'Radius of the largest falling flakes.' },
+  },
+  variants: {
+    dusting: { about: 'A light fall leaves a broad shallow layer.', params: { radius: 2.5, depth: 0.8, flakes: 62, crust: 0.22 } },
+    deep: { about: 'Heavy flakes bury a narrow spot in deep snow.', params: { radius: 1.42, depth: 2, flakes: 185, flakeSize: 0.13 } },
+    frost: { about: 'A short glittering shower leaves a smooth frozen bank.', speed: 1.6, params: { rounding: 0.12, crust: 0.52 }, parts: { drifts: { off: true } } },
+  },
+  build(fx) { snowfall(fx, false); },
+  reduced(fx) { snowfall(fx, true); },
+});

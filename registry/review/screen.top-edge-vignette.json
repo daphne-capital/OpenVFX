@@ -1,0 +1,15 @@
+{
+  "id": "screen.top-edge-vignette",
+  "author": "build2-34",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/top-edge-vignette.ts": "86b5e7c6daad4b3dca91990dc2cc974e198fb02ecebca4d249899966e657381d",
+    "shapes/top-edge-vignette.ts": "14f243340d872a1ca12736f4f0b98d59a50ab7d8da52751749b6a9f47956c015"
+  },
+  "sheet": "36b59eee2463d121590072e07ff60a453075e66ee6c37fe7b271e48467d51bda",
+  "at": "2026-12-16T23:03:43.978Z",
+  "history": []
+}

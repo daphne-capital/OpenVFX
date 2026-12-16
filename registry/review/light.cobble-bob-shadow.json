@@ -1,0 +1,15 @@
+{
+  "id": "light.cobble-bob-shadow",
+  "author": "build2-43",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/cobble-bob-shadow.ts": "7cafb072049a45896729622fb0f9f95ef99c8ab39d81a4ccd94c6221f0d1d051",
+    "shapes/light-cobble-bob-shadow.ts": "ca6d80b5a61dc9512841a1de9c991047b45fb4da6524e0d8dc5e2d6b45a65f2b"
+  },
+  "sheet": "8f637827106da8cf59d3d8e4dc71d100167a5e0d67fb560f7e278d5ca9b9421f",
+  "at": "2026-12-16T23:16:29.410Z",
+  "history": []
+}

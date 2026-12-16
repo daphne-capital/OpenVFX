@@ -1,0 +1,15 @@
+{
+  "id": "liquid.batter-rise",
+  "author": "astra-build-19",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/batter-rise.ts": "5eb84023be5b33c41e91c14549fccf3276635b36215abf7b916fa1188ad6dd52",
+    "shapes/batter-rise.ts": "f8d6760fa9336007400469f5a23ef5c0e0cb68dba0bc6ca271856500d0c4b973"
+  },
+  "sheet": "8cc1977504aef3de9421e1447d4e66c74f22929bf421465a4c7bd48d94cd75b8",
+  "at": "2026-12-16T23:36:11.971Z",
+  "history": []
+}
