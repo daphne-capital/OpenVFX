@@ -171,6 +171,19 @@ describe('core/find', () => {
     assert.equal(index.links[linksIn[0]! - index.effects.length]?.id, `p/${LINK_CAP + 49}`);
   });
 
+  test('pruning a common key keeps the earliest tie and a stronger candidate that arrives last', () => {
+    const k = ['sunstreak'];
+    const many: LinkRow[] = Array.from({ length: 10 }, (_, i) => ({
+      id: `p/${i}`, e: 'pickup.coin', k, p: i === 9 ? 1 : 0.5, level: 'compiled',
+    }));
+    for (const cap of [2, 2.5]) {
+      const index = buildIndex(rows, { links: many, cap });
+      const top = (index.postings.get(k[0]!) ?? []).filter((_, i) => i % 2 === 0);
+      assert.deepEqual(top.map((n) => index.links[n - index.effects.length]?.id), ['p/9', 'p/0']);
+    }
+    assert.equal(buildIndex(rows, { links: many, cap: 0 }).postings.has(k[0]!), false);
+  });
+
   test('at most EFFECT_CAP effects under one key, those scoring most kept; stop words are no keys', () => {
     const many: FindRow[] = Array.from({ length: EFFECT_CAP + 10 }, (_, i) => ({ id: `ambient.e${i}`, title: i < 5 ? 'Glow' : `Thing ${i}`, use: 'a soft glow' }));
     const index = buildIndex(many);

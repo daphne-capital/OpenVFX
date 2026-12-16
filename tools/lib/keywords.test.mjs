@@ -123,8 +123,42 @@ describe('keyword index build', () => {
     assert.equal(changed.revisions, 2, 'the earlier revision is kept for pinned games');
     const pinned = JSON.parse(readFileSync(join(indexDir(), 'm', `${first}.json`), 'utf8'));
     assert.equal((await find.findIndexed('suanpan bead slide', { manifest: pinned, get: store().get }))[0].effect, 'pickup.coin', 'the pinned revision still answers');
-    const pruned = await buildKeywords({ root, force: true, keep: 1 });
+    const pruned = await buildKeywords({ root, keep: 1 });
     assert.ok(pruned.removed > 0);
     assert.deepEqual(readdirSync(join(indexDir(), 'm')), [`${changed.revision}.json`]);
+  });
+
+  test('an incomplete local index repairs itself and a forced build replaces damaged pages', async () => {
+    const dir = join(indexDir(), 'l');
+    const file = join(dir, readdirSync(dir)[0]);
+    const text = readFileSync(file, 'utf8');
+    rmSync(file);
+    assert.equal((await buildKeywords({ root })).written, 1);
+    assert.equal(readFileSync(file, 'utf8'), text);
+    writeFileSync(file, '[]');
+    assert.equal((await buildKeywords({ root, force: true })).written, 1);
+    assert.equal(readFileSync(file, 'utf8'), text);
+  });
+
+  test('catalogue titles and record changes invalidate the index but a planning report does not', async () => {
+    write('registry/compiled/gaps.json', { gaps: [{ k: 'cat:weather' }] });
+    assert.equal((await buildKeywords({ root })).changed, false);
+    write('catalog/domains/abacus.json', { id: 'abacus', title: 'Abacus', families: [{ id: 'rods', ideas: [{ id: 'bead-slide', title: 'Counting rods' }] }] });
+    assert.equal((await buildKeywords({ root })).changed, true);
+    assert.equal((await find.findIndexed('counting rods', store()))[0].effect, 'pickup.coin');
+    write('registry/effects/pickup.coin.json', { ...effects[0], quality: 0 });
+    assert.equal((await buildKeywords({ root })).changed, true);
+    assert.notEqual((await find.findIndexed('counting rods', store()))[0].effect, 'pickup.coin');
+  });
+
+  test('an audit overrides a text judgement and every equivalent candidate, even when listed first', async () => {
+    const l = { k: 'cat:weather', e: 'weather.rain', o: {}, h: h('weather.rain', {}) };
+    write('keywords/links/cat.json', { links: [{ ...l, j: 'audit:judge', g: 'n' }, { ...l, j: 'text:small', g: 'y' }] });
+    write('registry/compiled/sets/cat.json', { links: [{ ...l, rule: 'words' }, { ...l, rule: 'kind' }] });
+    const result = await readInputs(root);
+    assert.equal(result.input.links.some((row) => row.id === l.k), false);
+    assert.equal(result.counts.replaced, 3);
+    assert.equal(result.warnings.length, 1);
+    assert.match(result.warnings[0], /1 link\(s\) left out as malformed/);
   });
 });

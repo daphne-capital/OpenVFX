@@ -85,7 +85,6 @@ const phraseOf = (text: unknown): string => String(text ?? '').toLowerCase().tri
 // ---------------------------------------------------------------- rows
 
 /** What search reads of an effect: the registry's index.json entry has every field. */
-/** What search reads of an effect: the registry's index.json entry has every field. */
 export interface FindRow {
   id: string;
   title: string;
@@ -215,7 +214,8 @@ const effectsOf = (l: Pick<LinkRow, 'e'>): string[] => (typeof l.e === 'string' 
 /** The order effects are numbered in: fewest id words first, then by id. The number is the last tie-break of a rank. */
 export const effectOrder = (a: FindRow, b: FindRow): number => words(a.id.replace(/[.-]/g, ' ')).length - words(b.id.replace(/[.-]/g, ' ')).length || cmp(a.id, b.id);
 /** The order links are numbered in: shortest title first, then by keyword, then by effect. */
-export const linkOrder = (a: LinkRow, b: LinkRow): number => words(a.k[0]).length - words(b.k[0]).length || cmp(a.id, b.id) || cmp(effectsOf(a).join(' '), effectsOf(b).join(' '));
+const linkTie = (a: LinkRow, b: LinkRow): number => cmp(a.id, b.id) || cmp(typeof a.e === 'string' ? a.e : a.e.join(' '), typeof b.e === 'string' ? b.e : b.e.join(' '));
+export const linkOrder = (a: LinkRow, b: LinkRow): number => words(a.k[0]).length - words(b.k[0]).length || linkTie(a, b);
 
 /** `objects: false` as per-part `off` for an effect whose object parts are known; other options unchanged. */
 export function expandObjects(o: PlainStyle, objects: readonly string[] | undefined): PlainStyle {
@@ -305,30 +305,47 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
   const ordOf = (id: string): number | undefined => number.get(id) ?? number.get(aliases[id] ?? '');
   const blocked = blockedKeys(input.block ?? []);
   const postings = new Map<string, number[]>();
-  const add = (into: Map<string, [number, number][]>, key: string, ord: number, value: number): void => {
-    if (blocked.has(key)) return;
+  const add = (into: Map<string, [number, number][]>, key: string, ord: number, value: number, cap: number): void => {
+    if (cap === 0 || blocked.has(key)) return;
     let list = into.get(key);
     if (!list) into.set(key, (list = []));
     list.push([ord, value]);
+    // A common word can occur millions of times. A posting outside the best cap so far can never
+    // make the final list, including on ties. Prune in batches to bound memory while building it.
+    if (cap > 0 && list.length >= cap * 2) list.sort(postingOrder).length = cap;
   };
   const byKey = new Map<string, [number, number][]>();
-  sorted.forEach((row, ord) => { for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1))); });
+  sorted.forEach((row, ord) => { for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)), EFFECT_CAP); });
   for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
   const entries = sorted.map(findEntryOf);
   const dropped: { id: string; e: string }[] = [];
-  const kept: { row: LinkRow; ords: number[] }[] = [];
+  const kept: { row: LinkRow; ords: number[]; length: number }[] = [];
   for (const row of input.links ?? []) {
     const ids = effectsOf(row);
     const ords = ids.map(ordOf);
     const unknown = ids.find((_, i) => ords[i] === undefined);
     if (unknown !== undefined || ids.length === 0 || ids.length > 2) dropped.push({ id: row.id, e: unknown ?? ids.join('+') });
-    else kept.push({ row, ords: ords as number[] });
+    else kept.push({ row, ords: ords as number[], length: words(row.k[0]).length });
   }
-  kept.sort((a, b) => linkOrder(a.row, b.row));
-  const links: LinkEntry[] = kept.map(({ row, ords }) => {
+  kept.sort((a, b) => a.length - b.length || linkTie(a.row, b.row));
+  const extra = new Map<string, [number, number][]>();
+  const cap = Math.max(0, Math.trunc(input.cap ?? LINK_CAP));
+  let previous: LinkRow | undefined;
+  let keys = new Map<string, number>();
+  let size = 0;
+  const links: LinkEntry[] = kept.map(({ row, ords }, i) => {
+    const title = String(row.k[0] ?? '');
+    const p = unit(row.p, 0);
+    const prior = p * ords.reduce((q, ord) => q * (entries[ord] as EffectEntry).q, 1);
+    if (row.k !== previous?.k || row.more !== previous.more) {
+      keys = linkKeys(row);
+      size = titleSize(title);
+      previous = row;
+    }
+    for (const [key, w] of keys) add(extra, key, sorted.length + i, encode(w, prior, size), cap);
     const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
     return {
-      id: row.id, e: ords, title: String(row.k[0] ?? ''), p: unit(row.p, 0), level: row.level === 'judged' ? 'judged' : 'compiled',
+      id: row.id, e: ords, title, p, level: row.level === 'judged' ? 'judged' : 'compiled',
       o: ords.map((ord, i) => {
         const o: PlainStyle = { ...((given[i] ?? {}) as PlainStyle) };
         // An effect that draws nothing without its objects keeps them.
@@ -337,14 +354,10 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
       }),
     };
   });
-  const extra = new Map<string, [number, number][]>();
-  links.forEach((l, i) => {
-    const prior = l.p * l.e.reduce((q, ord) => q * (entries[ord] as EffectEntry).q, 1);
-    const size = titleSize(l.title);
-    for (const [key, w] of linkKeys(kept[i]!.row)) add(extra, key, sorted.length + i, encode(w, prior, size));
-  });
-  for (const [key, list] of extra) postings.set(key, [...(postings.get(key) ?? []), ...capped(list, input.cap ?? LINK_CAP)]);
-  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + (input.cap ?? LINK_CAP));
+  kept.length = 0;
+  for (const [key, list] of extra) postings.set(key, [...(postings.get(key) ?? []), ...capped(list, cap)]);
+  extra.clear();
+  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + cap);
   let kinds: KindEntry[] = [];
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
@@ -408,9 +421,11 @@ function addTranslations(postings: Map<string, number[]>, tables: IndexInput['i1
   }
 }
 
+const postingOrder = (a: [number, number], b: [number, number]): number => b[1] - a[1] || a[0] - b[0];
+
 /** Postings as a flat [number, value, ...] list: highest value first, then lowest number, at most `cap`. */
 function capped(list: [number, number][], cap: number): number[] {
-  list.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  list.sort(postingOrder);
   const out: number[] = [];
   for (const [ord, value] of list.slice(0, cap)) out.push(ord, value);
   return out;

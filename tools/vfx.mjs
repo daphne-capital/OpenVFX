@@ -493,7 +493,8 @@ function blockedKeys(terms) {
 const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const effectsOf = (l) => typeof l.e === "string" ? [l.e] : [...l.e].map(String);
 const effectOrder = (a, b) => words(a.id.replace(/[.-]/g, " ")).length - words(b.id.replace(/[.-]/g, " ")).length || cmp(a.id, b.id);
-const linkOrder = (a, b) => words(a.k[0]).length - words(b.k[0]).length || cmp(a.id, b.id) || cmp(effectsOf(a).join(" "), effectsOf(b).join(" "));
+const linkTie = (a, b) => cmp(a.id, b.id) || cmp(typeof a.e === "string" ? a.e : a.e.join(" "), typeof b.e === "string" ? b.e : b.e.join(" "));
+const linkOrder = (a, b) => words(a.k[0]).length - words(b.k[0]).length || linkTie(a, b);
 function expandObjects(o, objects) {
   if (o.objects !== false || !objects || objects.length === 0) return o;
   const { objects: _off, ...rest } = o;
@@ -529,15 +530,16 @@ function buildIndex(rows, input = {}) {
   const ordOf = (id) => number.get(id) ?? number.get(aliases[id] ?? "");
   const blocked = blockedKeys(input.block ?? []);
   const postings = /* @__PURE__ */ new Map();
-  const add = (into, key, ord, value) => {
-    if (blocked.has(key)) return;
+  const add = (into, key, ord, value, cap2) => {
+    if (cap2 === 0 || blocked.has(key)) return;
     let list = into.get(key);
     if (!list) into.set(key, list = []);
     list.push([ord, value]);
+    if (cap2 > 0 && list.length >= cap2 * 2) list.sort(postingOrder).length = cap2;
   };
   const byKey = /* @__PURE__ */ new Map();
   sorted.forEach((row, ord) => {
-    for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)));
+    for (const [key, w] of effectKeys(row)) add(byKey, key, ord, encode(w, unit(row.quality, 1)), EFFECT_CAP);
   });
   for (const [key, list] of byKey) postings.set(key, capped(list, EFFECT_CAP));
   const entries = sorted.map(findEntryOf);
@@ -548,32 +550,42 @@ function buildIndex(rows, input = {}) {
     const ords = ids.map(ordOf);
     const unknown = ids.find((_, i) => ords[i] === void 0);
     if (unknown !== void 0 || ids.length === 0 || ids.length > 2) dropped.push({ id: row.id, e: unknown ?? ids.join("+") });
-    else kept.push({ row, ords });
+    else kept.push({ row, ords, length: words(row.k[0]).length });
   }
-  kept.sort((a, b) => linkOrder(a.row, b.row));
-  const links = kept.map(({ row, ords }) => {
+  kept.sort((a, b) => a.length - b.length || linkTie(a.row, b.row));
+  const extra = /* @__PURE__ */ new Map();
+  const cap = Math.max(0, Math.trunc(input.cap ?? LINK_CAP));
+  let previous;
+  let keys = /* @__PURE__ */ new Map();
+  let size = 0;
+  const links = kept.map(({ row, ords }, i) => {
+    const title = String(row.k[0] ?? "");
+    const p = unit(row.p, 0);
+    const prior = p * ords.reduce((q, ord) => q * entries[ord].q, 1);
+    if (row.k !== previous?.k || row.more !== previous.more) {
+      keys = linkKeys(row);
+      size = titleSize(title);
+      previous = row;
+    }
+    for (const [key, w] of keys) add(extra, key, sorted.length + i, encode(w, prior, size), cap);
     const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
     return {
       id: row.id,
       e: ords,
-      title: String(row.k[0] ?? ""),
-      p: unit(row.p, 0),
+      title,
+      p,
       level: row.level === "judged" ? "judged" : "compiled",
-      o: ords.map((ord, i) => {
-        const o = { ...given[i] ?? {} };
+      o: ords.map((ord, i2) => {
+        const o = { ...given[i2] ?? {} };
         if (sorted[ord]?.bare === "n" && o.objects === false) delete o.objects;
         return expandObjects(o, sorted[ord]?.objects);
       })
     };
   });
-  const extra = /* @__PURE__ */ new Map();
-  links.forEach((l, i) => {
-    const prior = l.p * l.e.reduce((q, ord) => q * entries[ord].q, 1);
-    const size = titleSize(l.title);
-    for (const [key, w] of linkKeys(kept[i].row)) add(extra, key, sorted.length + i, encode(w, prior, size));
-  });
-  for (const [key, list] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(list, input.cap ?? LINK_CAP)]);
-  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + (input.cap ?? LINK_CAP));
+  kept.length = 0;
+  for (const [key, list] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(list, cap)]);
+  extra.clear();
+  addTranslations(postings, input.i18n, blocked, EFFECT_CAP + cap);
   let kinds = [];
   for (const k of input.kinds ?? []) {
     const lead = ordOf(k.lead);
@@ -628,8 +640,9 @@ function addTranslations(postings, tables, blocked, cap) {
     }
   }
 }
+const postingOrder = (a, b) => b[1] - a[1] || a[0] - b[0];
 function capped(list, cap) {
-  list.sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  list.sort(postingOrder);
   const out = [];
   for (const [ord, value] of list.slice(0, cap)) out.push(ord, value);
   return out;

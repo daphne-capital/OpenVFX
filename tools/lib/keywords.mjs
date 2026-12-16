@@ -27,12 +27,13 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
-import { compiledDir, isCurrent } from './links.mjs';
+import { compiledDir, forgetHashes, isCurrent, linkKey } from './links.mjs';
+import { bestJudged, pOfGrade, pOfRule, UNMEASURED_JUDGE, UNMEASURED_RULE } from './calibrate.mjs';
 
 /** The folder of the index inside a registry, and its format's folder. */
 export const KEYWORD_DIR = 'k/v1';
 /** p for a judge's grade or a compile rule that calibration.json does not list yet. */
-export const DEFAULT_P = { y: 0.5, c: 0.1, compiled: 0.2 };
+export const DEFAULT_P = { ...UNMEASURED_JUDGE, compiled: UNMEASURED_RULE };
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -68,10 +69,19 @@ function inputFiles(root, registry) {
   const one = (rel) => { if (existsSync(join(root, rel))) files.push([rel, join(root, rel)]); };
   const all = (rel) => { for (const f of jsonFiles(join(root, rel))) files.push([`${rel}/${f}`, join(root, rel, f)]); };
   if (existsSync(join(registry, 'index.json'))) files.push(['registry/index.json', join(registry, 'index.json')]);
+  for (const f of jsonFiles(join(registry, 'effects'))) files.push([`registry/effects/${f}`, join(registry, 'effects', f)]);
+  // Judgements depend on the source hash even if the registry has not yet been regenerated.
+  const effects = join(root, 'effects');
+  if (existsSync(effects)) {
+    for (const category of readdirSync(effects, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
+      for (const f of readdirSync(join(effects, category)).filter((f) => f.endsWith('.ts')).sort()) one(`effects/${category}/${f}`);
+    }
+  }
+  all('catalog/domains');
   all('catalog/presets');
   all('keywords/links');
   const compiled = compiledDir(root);
-  for (const f of jsonFiles(compiled)) files.push([`compiled/${f}`, join(compiled, f)]);
+  for (const f of jsonFiles(compiled)) if (f !== 'gaps.json') files.push([`compiled/${f}`, join(compiled, f)]);
   for (const f of jsonFiles(join(compiled, 'sets'))) files.push([`compiled/sets/${f}`, join(compiled, 'sets', f)]);
   one('registry/calibration.json');
   all('kinds');
@@ -113,6 +123,7 @@ export function refText(ref, ctx) {
  * terms and priors. Returns { rows, input, themes, registry, counts, warnings }.
  */
 export async function readInputs(root = ROOT, registry = join(root, 'registry')) {
+  forgetHashes();
   const warnings = [];
   const index = readJson(join(registry, 'index.json'));
   const rows = index.effects.map((entry) => {
@@ -120,8 +131,6 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     return keywordRow(existsSync(path) ? { ...readJson(path), ...entry } : entry);
   });
   const calibration = existsSync(join(root, 'registry', 'calibration.json')) ? readJson(join(root, 'registry', 'calibration.json')) : {};
-  const pJudged = (j, g) => calibration?.judges?.[j]?.[g]?.p ?? DEFAULT_P[g] ?? 0;
-  const pCompiled = (rule) => calibration?.compiled?.[rule]?.p ?? DEFAULT_P.compiled;
   const priors = {};
   for (const name of ['own', 'kind', 'none']) if (typeof calibration?.[name]?.p === 'number') priors[name] = calibration[name].p;
 
@@ -138,6 +147,8 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
           for (const idea of f.ideas ?? []) d.ideas.set(idea.id, { title: idea.title, family: f.title, domain: value.title });
         }
       }
+      // Candidates arrive one domain at a time. Keep a small window for cross-domain references.
+      if (domains.size >= 16) domains.delete(domains.keys().next().value);
       domains.set(id, d);
     }
     return domains.get(id);
@@ -157,10 +168,10 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   const ctx = { domain, head, kinds };
 
   const skipped = [];
-  const read = (dir, level) => {
-    const out = [];
+  function* read(dir, level) {
     const at = isAbsolute(dir) ? dir : join(root, dir);
     for (const f of jsonFiles(at)) {
+      if (level === 'compiled' && f === 'gaps.json') continue; // planning report, never candidates
       let list;
       try {
         list = linksIn(readJson(join(at, f)));
@@ -178,42 +189,45 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
           && (l.o === undefined || (pair ? Array.isArray(l.o) && l.o.length === 2 && l.o.every(isObject) : isObject(l.o)))
           && (level === 'compiled' ? typeof l.rule === 'string' : ['y', 'c', 'n'].includes(l.g) && typeof l.j === 'string');
         if (!ok) skipped.push(`${dir}/${f}: ${JSON.stringify(l).slice(0, 80)}`);
-        else out.push({ ...l, level, file: `${dir}/${f}` });
+        else yield l;
       }
     }
-    return out;
-  };
-  const judged = [...read('catalog/presets', 'judged'), ...read('keywords/links', 'judged')];
-  const compiled = [...read(compiledDir(root), 'compiled'), ...read(join(compiledDir(root), 'sets'), 'compiled')];
-  // A judged link replaces the compiled candidate with the same keyword, effect and hash. One whose hash no longer
-  // matches its effect files and options (tools/lib/links.mjs isCurrent) is stale: it is left out, and a candidate
-  // for the same keyword stands until it is judged again.
-  const ke = (l) => `${l.k}\u0000${JSON.stringify(l.e)}`;
-  const candidates = new Map();
-  for (const c of compiled) {
-    const list = candidates.get(ke(c)) ?? [];
-    list.push(c);
-    candidates.set(ke(c), list);
   }
-  const replaced = new Set();
+  // Keep a key for each current judgement, including rejections. Stream the much larger candidate set
+  // straight into the resolver rows, without an array and a map of all candidates and a second copy of each.
+  const decisions = new Map();
+  const links = [];
+  let judged = 0;
+  let compiled = 0;
+  let replaced = 0;
   let stale = 0;
   let rejected = 0;
-  const live = [];
-  for (const j of judged) {
-    if (!isCurrent(root, j)) {
-      stale += 1;
-      continue;
+  let previous;
+  const append = (l, level, p) => {
+    // Adjacent candidates for the same idea share the title and context words.
+    if (previous?.id !== l.k) previous = { id: l.k, ...refText(l.k, ctx) };
+    links.push({ id: previous.id, k: previous.k, more: previous.more, e: l.e, o: l.o ?? (Array.isArray(l.e) ? [{}, {}] : {}), p, level });
+  };
+  for (const dir of ['catalog/presets', 'keywords/links']) {
+    for (const j of read(dir, 'judged')) {
+      judged++;
+      if (!isCurrent(root, j)) { stale++; continue; }
+      const key = linkKey(j);
+      const prior = decisions.get(key);
+      decisions.set(key, prior ? bestJudged([prior, j]) : j);
     }
-    const match = candidates.get(ke(j))?.find((c) => c.h === j.h);
-    if (match) replaced.add(match);
-    if (j.g === 'n') {
-      rejected += 1;
-      continue;
-    }
-    live.push({ ...j, p: pJudged(j.j, j.g) });
   }
-  for (const c of compiled) if (!replaced.has(c)) live.push({ ...c, p: pCompiled(c.rule) });
-  const links = live.map((l) => ({ id: l.k, e: l.e, o: l.o ?? (Array.isArray(l.e) ? [{}, {}] : {}), p: l.p, level: l.level, ...refText(l.k, ctx) }));
+  for (const j of decisions.values()) {
+    if (j.g === 'n') { rejected++; continue; }
+    append(j, 'judged', pOfGrade(j.j, j.g, calibration));
+  }
+  for (const dir of [compiledDir(root), join(compiledDir(root), 'sets')]) {
+    for (const c of read(dir, 'compiled')) {
+      compiled++;
+      if (decisions.has(linkKey(c))) { replaced++; continue; }
+      append(c, 'compiled', pOfRule(c.rule, calibration));
+    }
+  }
 
   let block = [];
   if (existsSync(join(root, 'keywords', 'block.json'))) {
@@ -236,7 +250,7 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   return {
     rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
     input: { links, kinds, aliases, block, priors, i18n },
-    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged: judged.length, compiled: compiled.length, replaced: replaced.size, stale, rejected, links: links.length, kinds: kinds.length, blocked: block.length },
+    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,
   };
 }
@@ -270,16 +284,35 @@ function writeAtomic(path, text) {
   renameSync(tmp, path);
 }
 
+/** Only reuse a complete revision. Listing each folder once avoids a stat per link page. */
+function complete(dir, revision, find) {
+  try {
+    const text = readFileSync(join(dir, 'manifest.json'), 'utf8');
+    const manifest = JSON.parse(text);
+    if (manifest.revision !== revision || text !== readFileSync(join(dir, 'm', `${revision}.json`), 'utf8')) return false;
+    const folders = new Map();
+    for (const path of namedBy(dir, manifest, find)) {
+      const at = path.lastIndexOf('/');
+      const folder = path.slice(0, at);
+      if (!folders.has(folder)) folders.set(folder, new Set(readdirSync(join(dir, folder))));
+      if (!folders.get(folder).has(path.slice(at + 1))) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Write a built index into `dir` (registry/k/v1): only files not already there (every name but manifest.json carries
  * its content's hash), manifest.json when it changed; then remove every file no kept manifest in m/ names. `keep`
  * keeps that many of the newest revisions' manifests (default all: games pinned to an old revision keep working).
  */
-export function writeIndex(dir, files, find, { keep = Infinity } = {}) {
+export function writeIndex(dir, files, find, { keep = Infinity, verify = false } = {}) {
   let written = 0;
   for (const [path, text] of files) {
     const at = join(dir, path);
-    if (path === 'manifest.json' ? existsSync(at) && readFileSync(at, 'utf8') === text : existsSync(at)) continue;
+    if (existsSync(at) && (!verify && !path.endsWith('manifest.json') && !path.startsWith('m/') || readFileSync(at, 'utf8') === text)) continue;
     writeAtomic(at, text);
     written += 1;
   }
@@ -319,27 +352,32 @@ export function writeIndex(dir, files, find, { keep = Infinity } = {}) {
  */
 export async function buildKeywords({ root = ROOT, registry = join(root, 'registry'), force = false, keep = Infinity, find } = {}) {
   const started = Date.now();
-  const findSource = readFileSync(join(ROOT, 'core', 'find.ts'), 'utf8');
+  const findSource = [join(ROOT, 'core', 'find.ts'), import.meta.filename, join(import.meta.dirname, 'calibrate.mjs'), join(import.meta.dirname, 'links.mjs'), join(ROOT, 'elements', 'index.ts')]
+    .map((file) => readFileSync(file, 'utf8')).join('\0');
   const hash = inputsHash(root, findSource, registry);
   const dir = join(registry, KEYWORD_DIR);
   const stamp = join(registry, 'k', 'build.json');
-  const last = existsSync(stamp) ? readJson(stamp) : null;
-  if (!force && last?.inputs === hash && existsSync(join(dir, 'manifest.json')) && existsSync(join(dir, 'm', `${last.revision}.json`))) {
+  let last;
+  try { last = readJson(stamp); } catch { /* a missing or invalid build receipt forces a rebuild */ }
+  const f = find ?? (await import('../../core/find.ts'));
+  const same = last?.inputs === hash;
+  if (!force && same && (keep === Infinity || jsonFiles(join(dir, 'm')).length <= keep) && complete(dir, last.revision, f)) {
     return { changed: false, revision: last.revision, counts: last.counts, warnings: [], ms: { total: Date.now() - started } };
   }
-  const f = find ?? (await import('../../core/find.ts'));
   const read = await readInputs(root, registry);
   const { ELEMENTS } = await import('../../elements/index.ts');
   const t1 = Date.now();
   const index = f.buildIndex(read.rows, read.input);
+  // The split pass allocates the JSON for the entire index. Drop the source rows first.
+  read.input.links.length = 0;
   const t2 = Date.now();
   const files = f.splitIndex(index, { registry: read.registry, themes: read.themes, elements: ELEMENTS.map((e) => e.id) });
   const t3 = Date.now();
-  const wrote = writeIndex(dir, files, f, { keep });
+  const wrote = writeIndex(dir, files, f, { keep, verify: force || same });
   const revision = JSON.parse(files.get('manifest.json')).revision;
   const counts = { ...read.counts, effects: index.effects.length, links: index.links.length, dropped: index.dropped.length, keys: index.postings.size, files: files.size };
   writeAtomic(stamp, `${JSON.stringify({ inputs: hash, revision, counts })}\n`);
   const warnings = [...read.warnings];
-  if (index.dropped.length > 0) warnings.push(`${index.dropped.length} link(s) or kind(s) name an effect that does not exist, for example: ${index.dropped.slice(0, 5).map((d) => `${d.id} -> ${d.e}`).join('; ')}`);
+  if (index.dropped.length > 0) warnings.push(`${index.dropped.length} link(s) or kind(s) name an unavailable effect (missing or zero quality), for example: ${index.dropped.slice(0, 5).map((d) => `${d.id} -> ${d.e}`).join('; ')}`);
   return { changed: true, revision, counts, ...wrote, warnings, ms: { read: t1 - started, index: t2 - t1, split: t3 - t2, write: Date.now() - t3, total: Date.now() - started } };
 }
