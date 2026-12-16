@@ -71,3 +71,27 @@ test('plan, brief and accept a fix job; the next review avoids author and fixer'
   assert.deepEqual(again.avoid.sort(), ['fixer', 'maker']);
   assert.match(review.brief(again), /two flat themes on a light backdrop/);
 });
+
+test('an effect that fails the gate becomes a gate-mode fix job with the failing checks as notes', () => {
+  const g = makeRepo();
+  try {
+    // No gate record: the effect fails the gate as it is now.
+    mkdirSync(join(g.root, '.preview', 'check'), { recursive: true });
+    writeFileSync(join(g.root, '.preview', 'check', `${ID}.json`), JSON.stringify({ id: ID, checks: [
+      { id: 'colours-all-seen', level: 'fail', detail: 'the accent is never drawn' },
+      { id: 'reach', level: 'pass', detail: 'ok' },
+    ] }));
+    const job = fix.plan(g.ctx).find((j) => j.in.gate);
+    assert.equal(job.id, `fix-gate-${ID}`);
+    assert.equal(job.in.notes, 'colours-all-seen: the accent is never drawn');
+    assert.equal(fix.ready(job, g.ctx), true);
+    const brief = fix.brief(job, g.ctx);
+    assert.match(brief, /fails the gate/);
+    assert.match(brief, /the accent is never drawn/);
+    assert.ok(brief.split('\n').length <= 60);
+    // Once it passes the gate, the job is no longer ready and nothing new is planned.
+    g.records();
+    assert.equal(fix.ready(job, g.ctx), false);
+    assert.equal(fix.plan(g.ctx).filter((j) => j.in.gate).length, 0);
+  } finally { g.done(); }
+});

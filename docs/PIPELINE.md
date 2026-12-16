@@ -79,7 +79,7 @@ preserves these filters and the exclusion of authors and fixers from their own r
 | `screen` | 1 effect, picture | standard | no | a quick picture grade and theme grades in the tags record; never an approval |
 | `migrate` | 1 effect | standard | yes | the effect file with `kind`/`objects`/`aliases`, defects fixed, current gate, review requested |
 | `automigrate` | 1 effect | tool | yes | a clean migration made by `node tools/migrate.mjs auto`, with no model |
-| `fix` | 1 effect | standard | yes | a rejected effect fixed as its review notes say, gate passed, review requested again |
+| `fix` | 1 effect | standard | yes | a rejected effect fixed as its review notes say, or an effect that fails the gate fixed as its failing checks say; gate passed, review requested again |
 | `lead` | 1 kind | strong | yes | the kind's lead effect widened to the kind's shared parameters and modes |
 | `build` | 1 effect | standard | yes | a new effect for a build gap: a benchmark request nothing fits, or a required keyword with no match |
 | `review` | 1 effect | strong | yes | a critic verdict through `tools/review.mjs`; theme grades into the tags record |

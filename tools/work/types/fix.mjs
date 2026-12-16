@@ -1,11 +1,13 @@
 // Work queue job type `fix`: one rejected effect, in a slot. The agent fixes exactly what the reviewer's notes name in
 // that effect file (and its own shape file), looks at the result, runs the gate, requests review again and commits.
-// Planned for every effect whose review record is a rejection of the source as it is now (nothing fixed since).
+// Planned for every effect whose review record is a rejection of the source as it is now (nothing fixed since), and
+// for every effect that fails the gate as it is now (gate mode: the gate's failing checks are the notes).
 // The fixer becomes the review request's author, so `review` never hands the next review to it (see review.mjs).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
+import { verifiedOf } from '../../lib/registry.mjs';
 import { readFields } from '../../migrate.mjs';
 import migrate, { LF_LINE, OLD_GATE_LINES, blobAt, currentDefects, describeTest, jsonAt, ownShapes, recordsProblems, sourceCurrent } from './migrate.mjs';
 import { linkCounts } from './review.mjs';
@@ -13,6 +15,14 @@ import { linkCounts } from './review.mjs';
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 
 /** The fixer renews the request on the changed source, keeping the rejection in its history. */
+/** The failing checks of an effect's last gate run (.preview/check/<id>.json), one line each, for a gate-mode job. */
+function gateNotes(root, id) {
+  const report = readJsonOr(join(root, '.preview', 'check', `${id}.json`));
+  const r = Array.isArray(report) ? report[0] : report;
+  const fails = (r?.checks ?? []).filter((c) => c?.level === 'fail').map((c) => `${c.id}: ${String(c.detail ?? '').slice(0, 600)}`);
+  return fails.length ? fails.join('\n') : `Run node tools/check.mjs ${id} and fix every check it marks FAIL.`;
+}
+
 function fixProblems(j, root, rev, base) {
   const review = jsonAt(root, rev, `registry/review/${j.id}.json`);
   const tags = !!(blobAt(root, rev, tagsFile(j.id)) || (base && blobAt(root, base, tagsFile(j.id))));
@@ -52,11 +62,31 @@ export default {
         in: { id: e.id, notes: r.notes ?? '', scores: r.scores ?? null, reviewer: r.reviewer ?? null, author: r.author ?? null, at, shapes: ownShapes(src), oldGate },
       });
     }
+    // Gate mode: an effect that fails the gate is hidden from search. One job per source state.
+    const planned = new Set(jobs.map((j) => j.in.id));
+    const busyGate = new Set(old.filter((j) => j.in?.gate).map((j) => `${j.in.id}@${j.in.src}`));
+    const registered = new Map((ctx?.registry?.()?.effects ?? []).map((x) => [x.id, x.verified]));
+    for (const e of ctx?.effects?.() ?? []) {
+      if (planned.has(e.id)) continue;
+      if (registered.size ? registered.get(e.id) !== false : verifiedOf(e.id, root)) continue;
+      const src = readFileSync(join(root, e.file), 'utf8');
+      const hash = sha256(src).slice(0, 12);
+      if (busyGate.has(`${e.id}@${hash}`)) continue;
+      const id = ids.has(`fix-gate-${e.id}`) ? `fix-gate-${e.id}-${hash.slice(0, 8)}` : `fix-gate-${e.id}`;
+      jobs.push({
+        id, effect: e.id, priority: 500 + Math.min(499, links.get(e.id) ?? 0),
+        in: { id: e.id, gate: true, src: hash, notes: gateNotes(root, e.id), scores: null, reviewer: null, author: null, at: null, shapes: ownShapes(src), oldGate: true },
+      });
+    }
     return jobs;
   },
 
   ready(job, ctx) {
     const root = rootOf(ctx);
+    if (job.in.gate) {
+      const file = join(root, effectFile(job.in.id));
+      return existsSync(file) && sha256(readFileSync(file, 'utf8')).slice(0, 12) === job.in.src && !verifiedOf(job.in.id, root);
+    }
     const r = readJsonOr(join(root, 'registry', 'review', `${job.in.id}.json`));
     return r?.verdict === 'reject' && (!job.in.at || job.in.at === r.at) && sourceCurrent(root, r.source);
   },
@@ -66,9 +96,9 @@ export default {
     const defects = currentDefects(j, ctx);
     const scores = Object.entries(j.scores ?? {}).map(([k, v]) => `${k} ${v}`).join(', ');
     return [
-      `# Fix the rejected effect ${j.id}`,
-      '',
-      `${j.reviewer ?? 'A reviewer'} rejected it${scores ? ` (scores: ${scores})` : ''}. Their notes:`,
+      ...(j.gate
+        ? [`# Fix the effect ${j.id}: it fails the gate`, '', 'It is hidden from search until it passes. The gate (node tools/check.mjs) fails these checks:']
+        : [`# Fix the rejected effect ${j.id}`, '', `${j.reviewer ?? 'A reviewer'} rejected it${scores ? ` (scores: ${scores})` : ''}. Their notes:`]),
       ...String(j.notes || '(no notes)').split('\n').map((l) => `> ${l}`),
       ...defects.map((d) => `> Additional defect: ${d}`),
       '',

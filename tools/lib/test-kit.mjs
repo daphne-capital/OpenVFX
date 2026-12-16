@@ -4,8 +4,8 @@
 // mirror of the repository under .preview/gate-test/: a byte copy of the gate, the core and everything the gate
 // imports, with the fixtures placed in the mirror's effects/ folder. The gate then runs exactly as it does for real
 // effects (its own scan, import, behaviour checks and browser measurements), and nothing in the repository changes.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const REPO = join(import.meta.dirname, '..', '..');
@@ -16,6 +16,13 @@ const SCRATCH = join(REPO, '.preview', 'gate-test');
 const PARTS = ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'registry', 'kinds', 'tools/check.mjs', 'tools/render.mjs', 'tools/lib', 'tools/stage'];
 
 const isTest = (path) => /\.test\.(?:ts|mjs)$/.test(path) || /[\\/]fixtures(?:[\\/]|$)/.test(path);
+/**
+ * Generated registry outputs the gate never reads. Left out of a mirror: they are large, a machine may keep them on
+ * another disk behind a link (which cannot be copied without the right to make symbolic links), and a tool that
+ * rebuilds them inside a mirror must never write through such a link into the real ones.
+ */
+const GENERATED = /^registry[\\/](?:compiled|effects|js|k|pages)(?:[\\/]|$)/;
+const copied = (src) => !isTest(src) && !GENERATED.test(relative(REPO, src)) && !lstatSync(src).isSymbolicLink();
 
 /** Path of an effect id inside a root: 'impact.hit-spark' is effects/impact/hit-spark.ts. */
 export const fileOf = (id) => {
@@ -32,7 +39,7 @@ export function mirror(label) {
   rmSync(root, { recursive: true, force: true });
   for (const part of PARTS) {
     const from = join(REPO, part);
-    if (existsSync(from)) cpSync(from, join(root, part), { recursive: true, filter: (src) => !isTest(src) });
+    if (existsSync(from)) cpSync(from, join(root, part), { recursive: true, filter: copied });
   }
   mkdirSync(join(root, 'effects'), { recursive: true });
   const modules = new Map();
