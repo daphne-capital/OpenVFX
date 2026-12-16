@@ -83,3 +83,17 @@ test('catalog files are written only when changed', () => {
     assert.equal(JSON.parse(readFileSync(file, 'utf8')).families[0].ideas[0].text, 'no match yet');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('a stale judged link is left out and the compiled candidate stands in', () => {
+  const domain = { id: 'd', families: [{ id: 'f', ideas: [{ id: 'a', title: 'A' }] }] };
+  const calibration = { judges: { 'text:m': { y: { p: 0.9 } } }, compiled: { words: { p: 0.6 } } };
+  const judged = [{ k: 'idea:d/a', e: 'fire.wall', g: 'y', j: 'text:m', h: 'old' }];
+  const compiled = [{ k: 'idea:d/a', e: 'impact.big', rule: 'words', h: 'new' }];
+  const stale = [];
+  const page = domainPage(domain, { judged, compiled, calibration, quality: () => 1, threshold: 0.5, current: (l) => l.h !== 'old', stale });
+  assert.equal(page.families[0].ideas[0].match.e, 'impact.big');
+  assert.equal(page.families[0].ideas[0].match.p, 0.6);
+  assert.deepEqual(stale, judged);
+  const fresh = domainPage(domain, { judged, compiled, calibration, quality: () => 1, threshold: 0.5 });
+  assert.equal(fresh.families[0].ideas[0].match.e, 'fire.wall');
+});

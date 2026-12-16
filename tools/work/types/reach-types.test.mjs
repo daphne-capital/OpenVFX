@@ -77,20 +77,35 @@ function repoFixture() {
   return f;
 }
 
-test('names: asks each unusual word once, refuses a control, collect adds names and checked words', () => {
+test('names: every word in two different batches, controls hidden, a name needs two independent flags', () => {
   const f = repoFixture();
   try {
-    const [job, ...rest] = names.plan(f.ctx);
-    assert.equal(rest.length, 0);
-    assert.ok(job.in.words.includes('Quiller') && job.in.words.includes('Brontex'));
-    assert.ok(job.in.controls.every((c) => NAME_CONTROLS.includes(c) && job.in.words.includes(c)));
-    assert.equal(names.accept(job, { names: ['Brontex'] }).ok, true);
-    assert.equal(names.accept(job, { names: [job.in.controls[0]] }).ok, false);
-    assert.equal(names.accept(job, { names: ['Nothere'] }).ok, false);
-    const [file] = names.collect(job, { names: ['Brontex'] }, f.ctx);
+    f.ctx.state = join(f.work, 'state');
+    const jobs = names.plan(f.ctx);
+    assert.equal(jobs.length, 2);
+    assert.notEqual(jobs[0].id, jobs[1].id);
+    for (const job of jobs) {
+      assert.ok(job.in.words.includes('Quiller') && job.in.words.includes('Brontex'));
+      assert.equal(job.in.controls, undefined);
+      assert.match(names.brief(job), /NOT blocked/);
+    }
+    const [ja, jb] = jobs;
+    const planted = ja.in.words.filter((w) => NAME_CONTROLS.includes(w));
+    assert.equal(planted.length, 2);
+    assert.equal(names.accept(ja, { names: ['Brontex'] }, f.ctx).ok, true);
+    assert.equal(names.accept(ja, { names: [planted[0]] }, f.ctx).ok, false);
+    assert.equal(names.accept(ja, { names: ['Nothere'] }, f.ctx).ok, false);
+    const save = (file) => writeFileSync(join(f.root, file.path), JSON.stringify(file.json));
+    let [file] = names.collect(ja, { names: ['Brontex', 'Quiller'] }, f.ctx);
+    assert.deepEqual(file.json.names, []);
+    assert.deepEqual(file.json.pending, { Brontex: [ja.id], Quiller: [ja.id] });
+    save(file);
+    [file] = names.collect(ja, { names: ['Brontex'] }, f.ctx); // the same job twice is not a second judge
+    assert.deepEqual(file.json.names, []);
+    [file] = names.collect(jb, { names: ['Brontex'] }, f.ctx);
     assert.deepEqual(file.json.names, ['Brontex']);
-    assert.deepEqual(file.json.checked, ['brontex', 'quiller']);
-    writeFileSync(join(f.root, file.path), JSON.stringify(file.json));
+    assert.deepEqual(file.json.pending, { Quiller: [ja.id] });
+    f.ctx.known = () => new Set(jobs.map((j) => j.id));
     assert.deepEqual(names.plan(f.ctx), []);
   } finally { f.done(); }
 });
@@ -100,10 +115,12 @@ test('translate: script, known words, coverage and controls are checked; collect
   try {
     f.ctx.registry = () => ({ effects: [{ id: 'fire.wall', title: 'Fire wall', category: 'fire', find: { en: ['flame wall'] } }, { id: 'ice.shard', title: 'Ice shard', category: 'ice' }] });
     f.ctx.kinds = () => [];
+    f.ctx.state = join(f.work, 'state');
     const jobs = (await translate.plan(f.ctx));
     const zh = jobs.find((j) => j.in.lang === 'zh');
     assert.ok(zh && jobs.some((j) => j.in.lang === 'fr') && !jobs.some((j) => j.in.lang === 'en'));
-    assert.ok(zh.in.controls.includes('fire') && zh.in.terms.includes('explosion'));
+    assert.equal(zh.in.controls, undefined);
+    assert.ok(zh.in.terms.includes('fire') && zh.in.terms.includes('explosion'));
     const answer = {};
     const dict = { fire: '火', ice: '冰', explosion: '爆炸', wall: '墙', shard: '碎片', flame: '火焰', neon: '霓虹', toon: '卡通', pixel: '像素' };
     for (const t of zh.in.terms) answer[t.split(' ').map((w) => dict[w] ?? `字${w.length}`).join('')] = t.split(' ');

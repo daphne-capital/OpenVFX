@@ -20,7 +20,7 @@ test('steps: a missing tool is "not present", a failure only with --strict; the 
   assert.deepEqual(runSteps(list, { run }).steps.map((s) => s.state), ['pass', 'absent', 'report']);
   assert.equal(runSteps([{ name: 'a', cmd: ['no'], present: true }], { run }).ok, false);
   assert.equal(runSteps([{ name: 'a', cmd: ['no'], present: true }], { run, skip: ['a'] }).ok, true);
-  assert.deepEqual(steps(resolve(HERE, '..'), { since: 'main' }).map((s) => s.name), ['types', 'tests', 'gate', 'coverage', 'pages', 'hygiene', 'resolve', 'drawn']);
+  assert.deepEqual(steps(resolve(HERE, '..'), { since: 'main' }).map((s) => s.name), ['types', 'tests', 'gate', 'coverage', 'pages', 'hygiene', 'index', 'resolve', 'drawn']);
 });
 
 test('judgePush: only the target branch needs a passing, clean check of that exact commit', () => {

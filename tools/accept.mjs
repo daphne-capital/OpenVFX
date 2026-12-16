@@ -11,7 +11,8 @@
 //          answered from --vfx (default: this checkout); http(s) imports and fetch are refused.
 //   page   an HTML page with script tags. One headless browser loads it; addresses under
 //          https://openvfx.ai/registry/dist/v0/ are answered from --dist (default dist/prebuilt/v0, made by
-//          node tools/prebuilt.mjs); every other request is refused.
+//          node tools/prebuilt.mjs), the rest of https://openvfx.ai/registry/ (the keyword index k/v1/, effect
+//          records) from --registry (default registry/); every other request is refused.
 // It passes only if the snippet played an effect and a frame of that player was not empty. Hosts not covered yet:
 // bundled browser games (canvas, three, phaser, pixi through ./vfx imports in a page), the overlay, and engines that
 // read baked sprite sheets.
@@ -26,6 +27,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 export const HOSTS = ['node', 'page'];
 export const LIMIT_MS = 20_000;
 export const DIST_URL = 'https://openvfx.ai/registry/dist/v0/';
+export const REGISTRY_URL = 'https://openvfx.ai/registry/';
 
 // ------------------------------------------------------------------------------------------------ trials
 
@@ -90,23 +92,23 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 let vfx = '';
 export function initialize(data) { vfx = data.vfx; }
-const inside = (u) => u.startsWith(vfx) || u.startsWith('openvfx-probe:');
-const shimmed = (u) => /\\/core\\/(player|index)\\.ts$/.test(u);
+const shimmed = (u) => u.startsWith(vfx) && u.endsWith('/core/player.ts');
+// The player module is answered by a shim that watches every player made, whoever imports it (the trial itself, a
+// host, the core entry). Only the shim itself reaches the real module.
 export async function resolve(spec, ctx, next) {
   if (/^(https?|data):/.test(spec)) throw new Error('a trial may not import from the network: ' + spec);
   const parent = ctx.parentURL ?? '';
-  if (!inside(parent)) {
-    let url = null;
+  let url = null;
+  if (!parent.startsWith(vfx) && !parent.startsWith('openvfx-probe:')) {
     const m = spec.match(/^(?:\\.\\.?\\/)*vfx\\/(.+)$/);
     if (m) url = new URL(m[1], vfx).href;
     else if (spec === 'openvfx') url = new URL('core/index.ts', vfx).href;
-    if (url) {
-      if (url.endsWith('.js') && !existsSync(fileURLToPath(url)) && existsSync(fileURLToPath(url.slice(0, -3) + '.ts'))) url = url.slice(0, -3) + '.ts';
-      if (shimmed(url)) return { url: 'openvfx-probe:' + encodeURIComponent(url), shortCircuit: true };
-      return { url, shortCircuit: true };
-    }
+    if (url && url.endsWith('.js') && !existsSync(fileURLToPath(url)) && existsSync(fileURLToPath(url.slice(0, -3) + '.ts'))) url = url.slice(0, -3) + '.ts';
   }
-  return next(spec, ctx);
+  if (url) return shimmed(url) ? { url: 'openvfx-probe:' + encodeURIComponent(url), shortCircuit: true } : { url, shortCircuit: true };
+  const found = await next(spec, ctx);
+  if (!parent.startsWith('openvfx-probe:') && shimmed(found.url)) return { url: 'openvfx-probe:' + encodeURIComponent(found.url), shortCircuit: true };
+  return found;
 }
 export async function load(url, ctx, next) {
   if (url.startsWith('openvfx-probe:')) {
@@ -195,17 +197,19 @@ export const PAGE_PROBE = `<script>(() => {
 })();</script>`;
 
 /** Run page snippets in one headless browser. Returns one result per code. */
-export async function runPages(codes, { dist = join(ROOT, 'dist', 'prebuilt', 'v0'), limit = LIMIT_MS } = {}) {
+export async function runPages(codes, { dist = join(ROOT, 'dist', 'prebuilt', 'v0'), registry = join(ROOT, 'registry'), limit = LIMIT_MS } = {}) {
   const { openPage } = await import(pathToFileURL(join(ROOT, 'tools', 'lib', 'browser.mjs')).href);
   const { page, close } = await openPage({ width: 640, height: 360 });
   const results = [];
   try {
     await page.route('**/*', async (route) => {
       const url = route.request().url();
-      if (url.startsWith(DIST_URL)) {
-        const file = join(dist, decodeURIComponent(url.slice(DIST_URL.length).split('?')[0]));
-        if (!file.startsWith(resolve(dist)) || !existsSync(file)) return route.fulfill({ status: 404, body: 'not found' });
-        return route.fulfill({ status: 200, body: readFileSync(file), contentType: extname(file) === '.js' ? 'text/javascript' : 'application/octet-stream' });
+      const base = url.startsWith(DIST_URL) ? [DIST_URL, dist] : url.startsWith(REGISTRY_URL) ? [REGISTRY_URL, registry] : null;
+      if (base) {
+        const file = resolve(base[1], decodeURIComponent(url.slice(base[0].length).split('?')[0].split('#')[0]));
+        if (!file.startsWith(resolve(base[1])) || !existsSync(file)) return route.fulfill({ status: 404, body: 'not found' });
+        const type = { '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain' }[extname(file)] ?? 'application/octet-stream';
+        return route.fulfill({ status: 200, body: readFileSync(file), contentType: type, headers: { 'access-control-allow-origin': '*' } });
       }
       if (url.startsWith('http://trial.invalid/')) return route.continue();
       return route.abort();
@@ -268,7 +272,7 @@ async function main(argv) {
   }
   if (cmd === 'run' && argv[1]) {
     const host = flag('--host', argv[1].endsWith('.html') ? 'page' : 'node');
-    const r = await runTrial(readFileSync(resolve(argv[1]), 'utf8'), host, { vfx: flag('--vfx', ROOT), dist: flag('--dist', join(ROOT, 'dist', 'prebuilt', 'v0')) });
+    const r = await runTrial(readFileSync(resolve(argv[1]), 'utf8'), host, { vfx: flag('--vfx', ROOT), dist: flag('--dist', join(ROOT, 'dist', 'prebuilt', 'v0')), registry: flag('--registry', join(ROOT, 'registry')) });
     console.log(`${r.pass ? 'PASS' : 'FAIL'} host ${host}: ${r.plays} play(s), ${r.drew ? 'drew' : 'drew nothing'}, ${r.ms} ms${r.timedOut ? ', timed out' : ''}${r.errors.length ? `\n  ${r.errors.join('\n  ')}` : ''}`);
     return r.pass ? 0 : 1;
   }

@@ -6,7 +6,7 @@
 //   node tools/release.mjs verify-push              what the hook runs: git passes the pushed refs on stdin
 //
 // check runs, in order: types, tests, gate (the registry matches the sources and their gate records), coverage,
-// pages, hygiene, resolve; with --since <ref>, also "drawn": which effects draw differently since <ref>. A step whose
+// pages, hygiene, index (builds the generated keyword index), resolve; with --since <ref>, also "drawn": which effects draw differently since <ref>. A step whose
 // tool is not in this checkout is reported "not present" (a failure only with --strict). The result is stored under
 // the work folder (release/<commit>.json; without a work folder, in the git folder), never committed.
 // verify-push refuses a push of the target branch (git config openvfx.target, default main) unless a passing check
@@ -33,6 +33,8 @@ export function steps(root, { since } = {}) {
     { name: 'coverage', cmd: [node, 'tools/coverage.mjs', 'check'], tool: 'tools/coverage.mjs' },
     { name: 'pages', cmd: [node, 'tools/pages.mjs', 'check'], tool: 'tools/pages.mjs' },
     { name: 'hygiene', cmd: [node, 'tools/hygiene.mjs', 'check'], tool: 'tools/hygiene.mjs' },
+    // The keyword index is generated, never committed: build it from this commit's sources, then resolve through it.
+    { name: 'index', cmd: [node, 'tools/keywords.mjs'], tool: 'tools/keywords.mjs' },
     { name: 'resolve', cmd: [node, 'tools/resolve-check.mjs'], tool: 'tools/resolve-check.mjs' },
   ];
   // Not a failure: what it lists is what a reviewer should look at before the release.

@@ -45,3 +45,31 @@ test('score: pass rate per host', () => {
   assert.deepEqual(score([{ stats: { host: 'node', pass: true } }, { stats: { host: 'node', pass: false } }, { stats: { host: 'page', pass: true } }]),
     [{ host: 'node', trials: 2, passed: 1, rate: 0.5 }, { host: 'page', trials: 1, passed: 1, rate: 1 }]);
 });
+
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { runPages } from './accept.mjs';
+
+// One headless browser: only when asked (OPENVFX_ACCEPT_BROWSER=1) and the prebuilt runtime exists.
+const DIST = join(resolve(import.meta.dirname, '..'), 'dist', 'prebuilt', 'v0');
+test('page host: a script-tag page that plays passes, one that plays nothing fails', { skip: process.env.OPENVFX_ACCEPT_BROWSER !== '1' || !existsSync(DIST) }, async () => {
+  const head = '<canvas width="640" height="360"></canvas>\n<script src="https://openvfx.ai/registry/dist/v0/openvfx.js"></script>\n';
+  const mount = "const host = OpenVFX.mountCanvas(document.querySelector('canvas'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS }); host.start();";
+  const [byWords, none] = await runPages([
+    `${head}<script>${mount} OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });</script>`,
+    `${head}<script>${mount}</script>`,
+  ], { limit: 12000 });
+  assert.equal(byWords.pass, true, JSON.stringify(byWords));
+  assert.equal(none.pass, false);
+});
+
+test('node host: a player made inside a host (the probe host) is watched too', () => {
+  const r = runNode(`import { createProbe } from './vfx/hosts/probe.ts';
+import { neon } from './vfx/themes/neon.ts';
+import wall from './vfx/effects/fire/wall.ts';
+const probe = createProbe({ theme: neon, effects: [wall] });
+probe.vfx.play('fire.wall', { x: 320, y: 180 });
+probe.advance(0.1);
+`);
+  assert.equal(r.pass, true, JSON.stringify(r));
+});
