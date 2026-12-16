@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildMatcher, compile, compileDomain, RULES, draw } from './presets.mjs';
@@ -44,6 +44,23 @@ test('compile is deterministic on three fixture domains and writes only changed 
   // Two kinds assigned to a family make a pair candidate.
   const assigned = { families: { hearth: ['spray', 'glow'] } };
   assert.ok(compileDomain(m, DOMAINS[0], assigned).some((l) => l.rule === 'pair' && Array.isArray(l.e) && l.o.length === 2));
+});
+
+test('a variant that hides all other layers keeps the prop when compiled', async () => {
+  const root = makeRoot();
+  const domain = structuredClone(DOMAINS[0]);
+  domain.families[0].ideas[0].title = 'Soft gentle version soft gentle version ember spray burst';
+  const indexPath = join(root, 'registry', 'index.json');
+  const reg = JSON.parse(readFileSync(indexPath, 'utf8'));
+  reg.effects.find((e) => e.id === 'fire.ember-spray').variants[0].about = 'soft gentle version ember spray burst';
+  writeFileSync(indexPath, JSON.stringify(reg));
+  writeFileSync(join(root, 'catalog', 'domains', 'alpha.json'), JSON.stringify(domain));
+  const report = await compile({ root, workers: 1 });
+  assert.equal(report.keptObjects, reg.effects.length);
+  const links = JSON.parse(readFileSync(join(root, 'registry', 'compiled', 'alpha.json'), 'utf8')).links;
+  const ember = links.find((l) => l.k.endsWith('/ember-spray-burst') && l.e === 'fire.ember-spray');
+  assert.equal(ember.o.variant, 'soft');
+  assert.equal(ember.o.objects, undefined);
 });
 
 test('draw plays a link without a browser', async () => {

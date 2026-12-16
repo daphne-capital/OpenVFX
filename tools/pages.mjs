@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isCurrent } from './lib/links.mjs';
+import { bestJudged, pOfLink, pOfRule } from './lib/calibrate.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 export const LOCK = 'registry/pages.lock.json';
@@ -198,14 +199,7 @@ const linksOf = (doc) => (Array.isArray(doc) ? doc : doc?.links ?? []);
 
 /** The probability of a link (judged by its judge's grade, else the compiled rule's prior). */
 export function probability(link, calibration) {
-  if (link.j && link.g) {
-    const p = calibration?.judges?.[link.j]?.[link.g]?.p;
-    if (typeof p === 'number') return p;
-    if (link.j.startsWith('audit:') || link.j === 'critic' || link.j === 'user') return link.g === 'y' ? 0.9 : link.g === 'c' ? 0.5 : 0;
-    return 0;
-  }
-  const p = calibration?.compiled?.[link.rule ?? '']?.p ?? calibration?.compiled?.default?.p;
-  return typeof p === 'number' ? p : 0;
+  return link.j && link.g ? pOfLink(link, calibration) : pOfRule(link.rule, calibration);
 }
 
 /** The few lines that play a link, for the classic runtime (`OpenVFX` global; `fx` is the host's vfx). */
@@ -235,15 +229,17 @@ export function bestLinks(judged, compiled, calibration, quality, current = () =
   // A judged link whose hash no longer matches its effect files is stale: it is not shown, and the compiled candidate
   // (with its prior) stands in until the link is judged again.
   for (const l of judged) {
-    if (current(l)) byKey.set(key(l), l);
-    else if (stale) stale.push(l);
+    if (!current(l)) { stale?.push(l); continue; }
+    const prior = byKey.get(key(l));
+    byKey.set(key(l), prior?.j ? bestJudged([prior, l]) : l);
   }
   const best = new Map();
   for (const l of byKey.values()) {
+    if (l.g === 'n') continue;
     const ids = Array.isArray(l.e) ? l.e : [l.e];
-    if (ids.some((id) => quality(id) === null)) continue; // not served
+    if (ids.some((id) => !(quality(id) > 0))) continue;
     const p = probability(l, calibration);
-    const q = Math.min(...ids.map((id) => quality(id)));
+    const q = ids.reduce((product, id) => product * quality(id), 1);
     const cur = best.get(l.k);
     if (!cur || p * q > cur.p * cur.q) best.set(l.k, { link: l, p, q });
   }

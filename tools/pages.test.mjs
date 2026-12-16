@@ -3,9 +3,22 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkLock, domainPage, lockText, makeLock, readSitemap, sitemapUrls, snippet, writeCatalog } from './pages.mjs';
+import { bestLinks, checkLock, domainPage, lockText, makeLock, readSitemap, sitemapUrls, snippet, writeCatalog } from './pages.mjs';
 
 const LANGS = ['en', 'zh', 'fr'];
+
+test('page matches honour the most trusted judge and the quality of both effects', () => {
+  const base = { k: 'cat:fire', e: 'fire.wall', o: {}, h: 'f' };
+  const text = { ...base, j: 'text:small', g: 'y' };
+  const rejection = { ...base, j: 'audit:strong', g: 'n' };
+  for (const list of [[text, rejection], [rejection, text]]) {
+    assert.equal(bestLinks(list, [{ ...base, rule: 'member' }], {}, () => 1).size, 0);
+  }
+  const pair = { ...text, e: ['fire.wall', 'fire.glow'], j: 'audit:strong' };
+  assert.equal(bestLinks([pair], [], {}, () => 0.5).get(base.k).q, 0.25);
+  assert.equal(bestLinks([pair], [], {}, (id) => id === 'fire.glow' ? 0 : 1).size, 0);
+});
+
 const world = {
   effects: [
     { id: 'fire.wall', category: 'fire', elemental: true, aliases: [] },

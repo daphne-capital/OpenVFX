@@ -52,3 +52,15 @@ export function qOf(rec) {
   if (q && typeof q === 'object') return q.served === false ? 0 : Number(q.q) || 0;
   return 0;
 }
+
+/** The same eligibility rule the keyword index uses. A live id takes precedence over any alias. */
+export function servedIds(reg) {
+  const ids = new Set(reg.effects.map((e) => e.id));
+  const served = new Set(reg.effects.filter((e) => e.verified !== false && (e.quality === undefined || qOf(e) > 0)).map((e) => e.id));
+  const add = (alias, id) => { if (!ids.has(alias) && served.has(id)) served.add(alias); };
+  for (const e of reg.effects) for (const alias of e.aliases ?? []) add(alias, e.id);
+  for (const [alias, id] of Object.entries(reg.aliases ?? {})) add(alias, id);
+  return served;
+}
+
+export const canServe = (served, e) => Array.isArray(e) ? e.every((id) => served.has(id)) : served.has(e);

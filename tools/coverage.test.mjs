@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { join } from 'node:path';
-import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { measure, checkLines, gapsOf, buildGapsOf, numbersText } from './coverage.mjs';
 import { compile } from './presets.mjs';
 import { makeRoot } from './fixtures/links/root.mjs';
@@ -48,4 +48,21 @@ test('a stale judged link falls back to the compiled prior', async () => {
   const m = await measure(root);
   assert.equal(m.judged.stale, 1);
   assert.ok(m.sets.cat.gaps.some((g) => g.k === 'cat:fire'));
+});
+
+test('a link the resolver cannot serve never counts towards coverage', async () => {
+  const root = makeRoot();
+  const file = join(root, 'registry', 'index.json');
+  const registry = JSON.parse(readFileSync(file, 'utf8'));
+  const e = 'fire.flame-burst';
+  registry.effects.find((effect) => effect.id === e).quality = 0;
+  writeFileSync(file, JSON.stringify(registry));
+  const l = { k: 'cat:fire', e, o: {}, g: 'y', j: 'audit:strong', h: linkHash(root, e, {}) };
+  mkdirSync(join(root, 'keywords', 'links'), { recursive: true });
+  writeFileSync(join(root, 'keywords', 'links', 'cat.json'), linkFileText([l]));
+  const m = await measure(root);
+  assert.equal(m.sets.cat.covered, 0);
+  assert.equal(m.best.get(l.k)?.p, 0);
+  const gaps = gapsOf(m).gaps.map((g) => g.k);
+  assert.equal(gaps.length, new Set(gaps).size);
 });

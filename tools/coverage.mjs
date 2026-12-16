@@ -3,15 +3,15 @@
 //   node tools/coverage.mjs calibrate        registry/calibration.json from links graded by two judges (appends history)
 //   node tools/coverage.mjs numbers [--json] the round's numbers, at most 25 lines (--json: everything)
 //   node tools/coverage.mjs check            exit 1 when a required set is not fully tagged or covered; lists the gaps
-//   node tools/coverage.mjs gaps             registry/compiled/gaps.json: the ranked list the judging types plan from
+//   node tools/coverage.mjs gaps [--check]   write ranked gaps and optionally report what still blocks release
 // Reads judged links (catalog/presets, keywords/links), compiled candidates (registry/compiled, when compiled) and
 // keywords/required.json. Option: --work <dir> (the work folder, see tools/lib/workroot.mjs).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/effects.mjs';
 import { calibrate, bestJudged, pOfLink, pOfRule } from './lib/calibrate.mjs';
-import { compiledDir, isCurrent, linkKey, parseRef, readLinkFile, SETS, writeIfChanged } from './lib/links.mjs';
-import { loadKinds, loadTags, readRegistry } from './lib/links-bridge.mjs';
+import { compiledDir, forgetHashes, isCurrent, linkKey, parseRef, readLinkFile, SETS, writeIfChanged } from './lib/links.mjs';
+import { canServe, loadKinds, loadTags, readRegistry, servedIds } from './lib/links-bridge.mjs';
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const listJson = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.json')).sort().map((n) => join(dir, n)) : []);
@@ -29,7 +29,7 @@ export function judgedLinks(root) {
 
 /** Compiled candidates, one file at a time: calls fn(links, file). Returns the number of files. */
 export function eachCompiled(root, fn) {
-  const files = [...listJson(compiledDir(root)).filter((f) => !f.endsWith('gaps.json')), ...listJson(join(compiledDir(root), 'sets'))];
+  const files = [...listJson(compiledDir(root)).filter((f) => f !== join(compiledDir(root), 'gaps.json')), ...listJson(join(compiledDir(root), 'sets'))];
   for (const f of files) fn(readLinkFile(f), f);
   return files.length;
 }
@@ -38,7 +38,7 @@ export function eachCompiled(root, fn) {
  * Best p per keyword ref. A current judged link replaces the compiled candidate with the same k, e and h; a stale
  * judged link counts for nothing (its keyword falls back to the compiled prior). Returns Map k -> { p, e, by }.
  */
-export function bestByKeyword(root, table, { judged = judgedLinks(root), compiled = true } = {}) {
+export function bestByKeyword(root, table, { judged = judgedLinks(root), compiled = true, served = servedIds(readRegistry(root)) } = {}) {
   const best = new Map();
   const offer = (k, p, e, by) => { const b = best.get(k); if (!b || p > b.p) best.set(k, { p, e, by }); };
   const groups = new Map();
@@ -46,13 +46,13 @@ export function bestByKeyword(root, table, { judged = judgedLinks(root), compile
   const counted = new Map();
   for (const [key, list] of groups) {
     const b = bestJudged(list);
-    offer(b.k, pOfLink(b, table), b.e, b.j);
+    if (b.g !== 'n' && canServe(served, b.e)) offer(b.k, pOfLink(b, table), b.e, b.j);
     counted.set(key, true);
   }
   // Every keyword of a judged link is a keyword, even when its links are all stale.
   for (const l of judged) if (!best.has(l.k)) best.set(l.k, { p: 0, e: null, by: 'stale' });
   let files = 0;
-  if (compiled) files = eachCompiled(root, (links) => { for (const c of links) if (!counted.has(linkKey(c))) offer(c.k, pOfRule(c.rule, table), c.e, c.rule); });
+  if (compiled) files = eachCompiled(root, (links) => { for (const c of links) if (canServe(served, c.e) && !counted.has(linkKey(c))) offer(c.k, pOfRule(c.rule, table), c.e, c.rule); });
   return { best, compiledFiles: files };
 }
 
@@ -76,12 +76,14 @@ function catalogue(root, { refs = false } = {}) {
 
 /** Everything numbers, check and gaps need. */
 export async function measure(root = ROOT, { ideas = true } = {}) {
+  forgetHashes();
   const reg = readRegistry(root);
+  const served = servedIds(reg);
   const req = requiredOf(root);
   const threshold = req.threshold ?? 0.5;
   const table = readJson(join(root, 'registry', 'calibration.json')) ?? {};
   const judged = judgedLinks(root);
-  const { best, compiledFiles } = bestByKeyword(root, table, { judged });
+  const { best, compiledFiles } = bestByKeyword(root, table, { judged, served });
   const members = await setMembers(root, reg);
   const tagOf = loadTags(root, reg);
 
@@ -91,12 +93,15 @@ export async function measure(root = ROOT, { ideas = true } = {}) {
   const groups = new Map();
   for (const l of judged) if (!l.stale) (groups.get(linkKey(l)) ?? groups.set(linkKey(l), []).get(linkKey(l))).push(l);
   const judgedKeys = new Set(groups.keys());
-  for (const [key, list] of groups) { const b = bestJudged(list); if (pOfLink(b, table) >= threshold) note(b.k, key); }
+  for (const [key, list] of groups) {
+    const b = bestJudged(list);
+    if (b.g !== 'n' && canServe(served, b.e) && pOfLink(b, table) >= threshold) note(b.k, key);
+  }
   // Candidates no judge has graded yet, per closed-set keyword: a gap with any left goes to judging, not to building.
   const unjudged = new Map();
   eachCompiled(root, (links) => {
     for (const c of links) {
-      if (parseRef(c.k)?.domain || judgedKeys.has(linkKey(c))) continue;
+      if (parseRef(c.k)?.domain || !canServe(served, c.e) || judgedKeys.has(linkKey(c))) continue;
       unjudged.set(c.k, (unjudged.get(c.k) ?? 0) + 1);
       if (pOfRule(c.rule, table) >= threshold) note(c.k, linkKey(c));
     }
@@ -115,7 +120,7 @@ export async function measure(root = ROOT, { ideas = true } = {}) {
   for (const e of reg.effects) {
     const t = tagOf(e.id);
     if (!t?.cats || !Array.isArray(t.cats.y)) untagged.cat.push(e.id);
-    if (!t?.themes || !reg.themes.every((th) => typeof t.themes[th] === 'string')) untagged.theme.push(e.id);
+    if (!t?.themes || !reg.themes.every((th) => ['y', 'c', 'n'].includes(t.themes[th]))) untagged.theme.push(e.id);
   }
   for (const s of ['cat', 'theme']) tagged[s] = { effects: reg.effects.length, tagged: reg.effects.length - untagged[s].length, missing: untagged[s] };
 
@@ -124,8 +129,9 @@ export async function measure(root = ROOT, { ideas = true } = {}) {
     const cat = catalogue(root);
     let above = 0;
     let sum = 0;
-    for (const [k, b] of best) if (k.startsWith('idea:')) { sum += b.p; if (b.p >= threshold) above += 1; }
-    idea = { keywords: cat.n, above, share: cat.n ? above / cat.n : 0, expected: cat.n ? sum / cat.n : 0, withCandidates: [...best.keys()].filter((k) => k.startsWith('idea:')).length };
+    let withCandidates = 0;
+    for (const [k, b] of best) if (k.startsWith('idea:') && b.e) { withCandidates++; sum += b.p; if (b.p >= threshold) above += 1; }
+    idea = { keywords: cat.n, above, share: cat.n ? above / cat.n : 0, expected: cat.n ? sum / cat.n : 0, withCandidates };
   }
   const compiledAt = (() => { try { return statSync(compiledDir(root)).mtime.toISOString(); } catch { return null; } })();
   return { threshold, idea, sets, tagged, judged: { links: judged.length, stale: judged.filter((l) => l.stale).length }, compiled: { files: compiledFiles, at: compiledAt }, calibration: { at: table.at ?? null, judges: table.judges ?? {}, compiled: table.compiled ?? {} }, best, tagOf, reg };
@@ -163,7 +169,7 @@ export function gapsOf(m) {
   const out = [];
   const order = ['cat', 'theme', 'cell', 'kind', 'head', 'element', 'event', 'genre'];
   const req = order.filter((s) => m.sets[s]?.required && s !== 'head');
-  for (const s of [...req, 'head', ...order.filter((x) => !m.sets[x]?.required)]) for (const g of m.sets[s]?.gaps ?? []) out.push({ ...g, set: s, required: m.sets[s].required });
+  for (const s of [...req, 'head', ...order.filter((x) => x !== 'head' && !m.sets[x]?.required)]) for (const g of m.sets[s]?.gaps ?? []) out.push({ ...g, set: s, required: m.sets[s].required });
   // Ideas below the threshold, by the kind of their best candidate's effect.
   const kinds = new Map();
   for (const [k, b] of m.best) {
@@ -235,6 +241,10 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(lines.length ? 1 : 0);
   } else if (cmd === 'gaps') {
     const m = await measure(root);
+    if (argv.includes('--check')) {
+      const lines = checkLines(m);
+      console.log(lines.length ? lines.join('\n') : 'every required set is tagged and covered');
+    }
     const g = gapsOf(m);
     writeIfChanged(join(compiledDir(root), 'gaps.json'), `${JSON.stringify(g)}\n`);
     console.log(`registry/compiled/gaps.json: ${g.gaps.length} closed-set gap(s) (${g.gaps.filter((x) => x.required).length} required), ${g.kinds.length} kind(s) with ideas below the threshold`);
@@ -247,7 +257,7 @@ if (import.meta.filename === process.argv[1]) {
       console.log(`${join(w.work, 'swarm', 'gaps.json')}: ${b.gaps.length} gap(s) for build (required, every candidate judged)`);
     }
   } else {
-    console.error('usage: node tools/coverage.mjs calibrate | numbers [--json] | check | gaps   [--work dir]');
+    console.error('usage: node tools/coverage.mjs calibrate | numbers [--json] | check | gaps [--check]   [--work dir]');
     process.exit(2);
   }
 }

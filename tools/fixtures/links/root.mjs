@@ -62,7 +62,17 @@ export function makeRoot({ tags = true } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'openvfx-links-'));
   const fx = effects();
   put(root, 'registry/index.json', { themes: ['neon', 'pixel', 'toon'], customise: { options: ['colors', 'variant', 'theme', 'params', 'parts', 'scale', 'speed', 'glow'], partOptions: ['off', 'colors', 'size'] }, effects: fx });
-  for (const e of fx) { const [c, n] = e.id.split('.'); put(root, `effects/${c}/${n}.ts`, `// ${e.id}\nexport default {};\n`); }
+  for (const e of fx) {
+    const [c, n] = e.id.split('.');
+    // The soft variant leaves only the prop. A compiled candidate must keep that prop visible.
+    put(root, `effects/${c}/${n}.ts`, `export default {
+      id: '${e.id}', timing: '${e.timing}', duration: 1.2, params: {}, events: [], extent: 2,
+      variants: { soft: { parts: { main: { off: true } } }, wild: {} },
+      build(fx) {
+        for (const name of ['main', 'prop']) fx.sprites({ name, count: 1, color: 'core', sprite: 'disc', size: 1, life: 1.2 });
+      },
+    };\n`);
+  }
   for (const f of ['elements/index.ts', 'events/vocabulary.ts', 'events/bindings.ts', 'site/genres.ts']) cpSync(join(REAL, f), join(root, f));
   for (const d of DOMAINS) put(root, `catalog/domains/${d.id}.json`, d);
   const kind = (id, title, words) => put(root, `kinds/${id}.json`, { v: 1, id, title, about: title, draws: title, words, params: { size: 'how big' }, modes: ['once'], lead: null, not: [] });

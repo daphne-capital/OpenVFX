@@ -13,7 +13,7 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { ROOT } from './lib/effects.mjs';
-import { canon, coloursIn, compiledDir, effectHash, hashOf, linkFileText, linkProblems, listsOf, readLinkFile, sortLinks, words, writeIfChanged } from './lib/links.mjs';
+import { canon, coloursIn, compiledDir, effectFile, effectHash, forgetHashes, hashOf, linkFileText, linkProblems, listsOf, playable, readLinkFile, sortLinks, words, writeIfChanged } from './lib/links.mjs';
 import { loadKinds, loadTags, qOf, readRegistry } from './lib/links-bridge.mjs';
 
 /** How a compiled candidate was made. Calibration measures each rule, so there are few. */
@@ -48,7 +48,7 @@ export function buildMatcher({ root = ROOT, reg } = {}) {
   const fx = reg.effects.filter((e) => qOf(e) > 0).sort((a, b) => (a.id < b.id ? -1 : 1)).map((rec) => {
     const tag = tagOf(rec.id) ?? {};
     const w = effectWords(rec);
-    return { rec, id: rec.id, kind: tag.kind ?? null, kind2: tag.kind2 ?? null, objects: tag.objects ?? [], w, norm: 1 + Math.sqrt(w.size) / 6, q: qOf(rec) };
+    return { rec, id: rec.id, kind: tag.kind ?? null, kind2: tag.kind2 ?? null, objects: tag.objects ?? [], bare: tag.bare, w, norm: 1 + Math.sqrt(w.size) / 6, q: qOf(rec) };
   });
   const df = new Map();
   for (const f of fx) for (const t of f.w.keys()) df.set(t, (df.get(t) ?? 0) + 1);
@@ -109,13 +109,48 @@ function pickVariant(m, f, q) {
   return best?.name;
 }
 
-/** Settings for effect f serving query q: variant, colours from the cue, objects off unless the idea is its own. */
+/**
+ * A variant can turn off all the parts except the prop, even if the base effect draws fine without it.
+ * Play each combination once per theme before compiling. Use the same frame requirement as draw and
+ * resolve-check. Only the small set that needs the prop travels to the domain workers.
+ */
+export async function requiredObjects(m) {
+  const { stage, sampleTimes, seek } = await import('./lib/behave.mjs');
+  const { THEMES } = await import('../themes/index.ts');
+  const keep = new Map();
+  for (const f of m.fx) {
+    if (!f.objects.length || f.bare === 'n') continue;
+    const def = (await import(pathToFileURL(join(m.root, effectFile(f.id))).href)).default;
+    const times = sampleTimes(def, 12);
+    const hidden = playable({ objects: false }, f.objects);
+    for (const variant of ['', ...(f.rec.variants ?? []).map((v) => v.name)]) {
+      const style = variant ? { ...hidden, variant } : hidden;
+      for (const theme of THEMES) {
+        const s = stage(def, { theme, style });
+        let drawn = 0;
+        for (const t of times) {
+          const frame = seek(s, def, t);
+          if (frame.markCount + frame.vertCount + frame.items.length > 0) drawn++;
+          if (drawn >= Math.ceil(times.length / 3)) break;
+        }
+        if (drawn < Math.ceil(times.length / 3)) {
+          if (!keep.has(f.id)) keep.set(f.id, new Set());
+          keep.get(f.id).add(variant);
+          break;
+        }
+      }
+    }
+  }
+  return keep;
+}
+
+/** Hide unrelated props only when the chosen variant still draws across the themes. */
 function settingsFor(m, f, q, colours, { own = false, extra = {} } = {}) {
   const o = {};
   const variant = pickVariant(m, f, q);
   if (variant) o.variant = variant;
   if (colours.length) o.colors = colours;
-  if (!own && f.objects.length) o.objects = false;
+  if (!own && f.objects.length && f.bare !== 'n' && !m.keepObjects?.get(f.id)?.has(variant ?? '')) o.objects = false;
   return { ...o, ...extra };
 }
 
@@ -292,8 +327,8 @@ const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } ca
 function compileFiles(m, names) {
   const res = { files: 0, written: 0, links: 0, ideas: 0, rules: {} };
   for (const name of names) {
-    const d = readJson(join(m.root, 'catalog', 'domains', name));
-    if (!d) continue;
+    const d = JSON.parse(readFileSync(join(m.root, 'catalog', 'domains', name), 'utf8'));
+    if (!Array.isArray(d?.families)) throw new Error(`Missing families in catalog/domains/${name}`);
     const links = compileDomain(m, d, readJson(join(m.root, 'catalog', 'kinds', name)));
     res.files += 1;
     res.links += links.length;
@@ -306,14 +341,18 @@ function compileFiles(m, names) {
 
 if (!isMainThread && workerData?.task === 'compile') {
   const m = buildMatcher({ root: workerData.root });
+  m.keepObjects = workerData.keepObjects;
   parentPort.postMessage(compileFiles(m, workerData.names));
 }
 
 export async function compile({ root = ROOT, domain, set, workers } = {}) {
   const t0 = performance.now();
+  forgetHashes();
   const total = { files: 0, written: 0, links: 0, ideas: 0, rules: {} };
   const addUp = (r) => { for (const k of ['files', 'written', 'links', 'ideas']) total[k] += r[k]; for (const [k, v] of Object.entries(r.rules)) total.rules[k] = (total.rules[k] ?? 0) + v; };
   const m = buildMatcher({ root });
+  m.keepObjects = await requiredObjects(m);
+  total.keptObjects = [...m.keepObjects.values()].reduce((n, v) => n + v.size, 0);
   if (!set) {
     const names = domain ? [`${domain}.json`] : domainFiles(root);
     const n = Math.max(1, Math.min(workers ?? Math.max(1, availableParallelism() - 2), 8, Math.ceil(names.length / 200)));
@@ -321,7 +360,7 @@ export async function compile({ root = ROOT, domain, set, workers } = {}) {
     else {
       const chunks = Array.from({ length: n }, (_, i) => names.filter((_, j) => j % n === i));
       const results = await Promise.all(chunks.map((c) => new Promise((ok, fail) => {
-        const w = new Worker(new URL(import.meta.url), { workerData: { task: 'compile', root, names: c } });
+        const w = new Worker(new URL(import.meta.url), { workerData: { task: 'compile', root, names: c, keepObjects: m.keepObjects } });
         w.once('message', ok);
         w.once('error', fail);
       })));
@@ -376,7 +415,6 @@ export function validate({ root = ROOT, files } = {}) {
 
 /** Play links without a browser. Returns [{ link, verdict, drawn, changed, warnings }]. */
 export async function draw(links, { root = ROOT, samples = 12 } = {}) {
-  const { playable } = await import('./lib/links.mjs');
   const url = (p) => pathToFileURL(join(root, p)).href;
   const { stage, sampleTimes, seek, digest } = await import(url('tools/lib/behave.mjs'));
   const { THEMES } = await import(url('themes/index.ts'));
@@ -441,6 +479,7 @@ if (isMainThread && import.meta.filename === process.argv[1]) {
   if (cmd === 'compile') {
     const r = await compile({ domain: a.domain, set: a.set, workers: a.workers ? Number(a.workers) : undefined });
     console.log(`compiled ${r.files} domain(s), ${r.ideas} ideas, ${r.links} candidates; ${r.written} file(s) written; ${(r.ms / 1000).toFixed(1)} s`);
+    console.log(`Kept objects for ${r.keptObjects} base or variant settings that otherwise draw too little.`);
     console.log(`by rule: ${Object.entries(r.rules).sort().map(([k, v]) => `${k} ${v}`).join(', ')}`);
     if (r.sets) console.log(`sets: ${Object.entries(r.sets).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   } else if (cmd === 'validate') {
