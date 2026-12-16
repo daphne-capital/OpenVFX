@@ -1,17 +1,17 @@
 {
   "id": "death.shatter",
-  "author": "neon",
+  "author": "fix-9",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/death/shatter.ts": "2789305d889abefda56f2276dd07e0b0f2f28a3093971a2ce1a8ef826d931d5b",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/shatter.ts": "62b3d8ec4c740643a9340c2a03fad449632192b948fe9b521d8738414106213d",
+    "effects/death/shatter.ts": "b57468fc95b4e2cfe01d4e73eb73b21599f9c9c0b73c977d77009a23b01ace62",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shatter.ts": "5c00a7ede9a96efd872c9b840f16c81466d61e32d68b43930377257775eb8f14",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "83e3d21c1ed53dbe6c119d6963296c5d2aa07c8dac53ad0dcde7c6c4ed628b0f",
-  "at": "2026-12-14T06:44:05.423Z",
+  "sheet": "17e46321be8aac6c428cea93d655d437505a68c3b86c4263844f779f6cc7d553",
+  "at": "2026-12-16T14:30:13.402Z",
   "history": []
 }

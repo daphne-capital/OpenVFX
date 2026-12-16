@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.coin-shower",
   "src": {
-    "effects/reward/coin-shower.ts": "0db0fe01789a95fe87abdfd1d08c67ff1547f0fff7b2911ad728c052fc7b8255"
+    "effects/reward/coin-shower.ts": "093ecaf9e179ad65245b7f57e4bd3e94db38d72b4bfc7df94a71ca73cb3f18b4"
   },
   "kind": "debris",
   "kind2": "spray",

@@ -40,17 +40,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pix = fx.look.theme.pixel > 0;
 
   const marchRate = fx.p.marchSpeed;
-  const swingAmp = (calm ? 0.14 : 0.42) * fx.p.pendulumSwing;
+  const marchDur = PERIOD / marchRate;
+  const swingAmp = (calm ? 0.16 : 0.46) * fx.p.pendulumSwing;
   const bobAmp = calm ? 0.25 : Math.min(1.4, 0.7 + 0.3 * marchRate);
   const introAlpha = flat ? 1 : fade(0.18, 0);
   const closeAlpha = flat ? keys([0, 1], [GONE, 1], [0.98, 0], [1, 0]) : keys([0, 1], [GONE, 0], [1, 0]);
   const introSize = (u: number): number => quad * (0.28 + 0.72 * ease.outBack(u));
 
   // Hand-off phase so the intro arrives smoothly at phase 0 right when the standing loop begins at OPEN.
-  const introPhase = (u: number): number => (1 + ((u - 1) * (OPEN / PERIOD) * marchRate) % 1) % 1;
-  const standPhase = (u: number): number => (u * marchRate) % 1;
-  const introSwing = (u: number): number => Math.sin((u - 1) * (OPEN / PERIOD) * TAU) * swingAmp;
-  const standSwing = (u: number): number => Math.sin(u * TAU) * swingAmp;
+  const introPhase = (u: number): number => (1 + ((u - 1) * (OPEN / marchDur)) % 1) % 1;
+  const standPhase = (u: number): number => u % 1;
+  const introSwing = (u: number): number => Math.sin((u - 1) * (OPEN / PERIOD) * TAU * 2) * swingAmp;
+  const standSwing = (u: number): number => Math.sin(u * TAU * 2) * swingAmp;
 
   // ---- 1. Swinging carved brass cuckoo-clock pendulum hanging beneath the wooden balcony stage
   fx.shape(cuckooPendulum, {
@@ -62,22 +63,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color2: 'accent',
     color3: 'core',
     alpha: introAlpha,
-    glow: flat ? 0.1 : 0.42,
+    glow: flat ? 0.08 : 0.2,
     p: { angle: introSwing, solid: flat ? 1 : 0 },
   });
   fx.shape(cuckooPendulum, {
     name: 'clockPendulum',
     at: OPEN,
+    dur: PERIOD,
     size: quad,
     color: 'secondary',
     color2: 'accent',
     color3: 'core',
-    glow: flat ? 0.1 : 0.42,
+    glow: flat ? 0.08 : 0.2,
     p: { angle: standSwing, solid: flat ? 1 : 0 },
     close: { size: closeScale, alpha: closeAlpha },
   });
 
-  // ---- 2. Painted wooden chalet cabinet, twin arched doorways, balcony stage & overhead brass lamp
+  // ---- 2. Painted wooden chalet cabinet, twin arched doorways, balcony stage & overhead brass lamp (behind figures)
   const stageParams = { stageLen: fx.p.stageLength, lamp: fx.p.lampGlow, solid: flat ? 1 : 0 };
   fx.shape(cuckooClockStage, {
     name: 'clockStage',
@@ -88,22 +90,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color2: 'primary',
     color3: 'accent',
     alpha: introAlpha,
-    glow: flat ? 0.08 : 0.16,
+    glow: flat ? 0.06 : 0.08,
     p: { ...stageParams, phase: introPhase },
   });
   fx.shape(cuckooClockStage, {
     name: 'clockStage',
     at: OPEN,
+    dur: marchDur,
     size: quad,
     color: 'secondary',
     color2: 'primary',
     color3: 'accent',
-    glow: flat ? 0.08 : 0.16,
+    glow: flat ? 0.06 : 0.08,
     p: { ...stageParams, phase: standPhase },
     close: { size: closeScale, alpha: closeAlpha },
   });
 
-  // ---- 3. Eight-figure carved wooden villager procession & dynamic stretching overhead lamp shadows
+  // ---- 3. Carved wooden villager procession & dynamic stretching overhead lamp shadows (drawn over the stage & lamp cone)
   const marchParams = {
     count: fx.p.figureCount,
     stageLen: fx.p.stageLength,
@@ -120,17 +123,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color2: 'core',
     color3: 'accent',
     alpha: introAlpha,
-    glow: flat ? 0.1 : 0.14,
+    glow: flat ? 0.08 : 0.12,
     p: { ...marchParams, phase: introPhase },
   });
   fx.shape(cuckooMarchFigures, {
     name: 'marchFigures',
     at: OPEN,
+    dur: marchDur,
     size: quad,
     color: 'primary',
     color2: 'core',
     color3: 'accent',
-    glow: flat ? 0.1 : 0.14,
+    glow: flat ? 0.08 : 0.12,
     p: { ...marchParams, phase: standPhase },
     close: { size: closeScale, alpha: closeAlpha },
   });
@@ -145,7 +149,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: 'flare',
       rate: chimeRate,
       life: [0.45, 0.85],
-      from: { shape: 'box', w: 0.9 * fx.p.stageLength * quad, h: 0.28 * quad, at: [0, 0.46 * quad] },
+      from: { shape: 'box', w: 0.9 * fx.p.stageLength * quad, h: 0.22 * quad, at: [0, 0.62 * quad] },
       dir: UP,
       spread: 0.75,
       speed: [0.18 * scale, 0.48 * scale],
@@ -156,7 +160,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: chimeAlphaOver,
       spin: calm || pix ? 0 : [-2.2, 2.2],
       color: ['core', 'accent', 'primary'],
-      glow: flat ? 0.18 : 0.95,
+      glow: flat ? 0.18 : 0.85,
       close: { size: keys([0, 1], [0.4, 0]) },
     });
     // Crisp celebratory chime puff when the hourly parade finishes.
@@ -167,7 +171,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       count: Math.max(4, fx.p.chimeSparks * 0.45) * k,
       emit: 0.18,
       life: [0.22, 0.38],
-      from: { shape: 'box', w: 0.7 * quad, h: 0.2 * quad, at: [0, 0.35 * quad] },
+      from: { shape: 'box', w: 0.7 * quad, h: 0.2 * quad, at: [0, 0.38 * quad] },
       dir: UP,
       spread: 1.1,
       speed: [0.35 * scale, 0.85 * scale],
@@ -177,11 +181,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: fall(0.35),
       ...(flat ? {} : { alphaOver: fall(0.45) }),
       color: ['core', 'accent'],
-      glow: flat ? 0.2 : 1,
+      glow: flat ? 0.2 : 0.9,
     });
   }
 
-  // ---- 5. Fine carved workshop sawdust & lantern dust specks drifting gently down under real gravity
+  // ---- 5. Fine carved workshop sawdust & lantern dust specks drifting gently down from beneath the balcony
   const dustRate = fx.p.woodDust * fx.intensity;
   const dustSizeOver = flat ? keys([0, 0.45], [0.2, 1], [0.75, 0.8], [1, 0]) : keys([0, 0.25], [0.2, 1], [0.78, 0.8], [1, 0.2]);
   const dustAlphaOver = flat ? undefined : fade(0.15, 0.35);
@@ -191,7 +195,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sprite: 'mote',
       rate: dustRate,
       life: [0.5, 0.9],
-      from: { shape: 'box', w: 0.92 * fx.p.stageLength * quad, h: 0.22 * quad, at: [0, -0.05 * quad] },
+      from: { shape: 'box', w: 0.9 * fx.p.stageLength * quad, h: 0.14 * quad, at: [0, -0.38 * quad] },
       dir: UP,
       spread: 1.5,
       speed: [0.08 * scale, 0.26 * scale],
@@ -202,18 +206,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: dustSizeOver,
       alphaOver: dustAlphaOver,
       color: ['primary', 'secondary', 'core'],
-      glow: flat ? 0.15 : 0.82,
+      glow: flat ? 0.14 : 0.72,
       close: { size: keys([0, 1], [0.4, 0]) },
     });
   }
 
-  // ---- 6. Warm overhead brass stage lantern light pulsing gently with the hourly parade
+  // ---- 6. Warm overhead brass stage lantern light pulsing gently at the gable lamp
   fx.light({
     name: 'light',
-    pos: [0, 0.18 * quad],
+    pos: [0, 0.30 * quad],
     color: 'primary',
-    intensity: (u) => (0.65 + 0.35 * fx.p.lampGlow) * (0.9 + 0.1 * Math.cos(u * TAU * 2)),
-    radius: S * 2.8,
+    intensity: (u) => (flat ? 0.28 : 0.45 + 0.25 * fx.p.lampGlow) * (0.9 + 0.1 * Math.cos(u * TAU * 2)),
+    radius: S * (flat ? 1.8 : 2.4),
     close: { alpha: keys([0, 1], [GONE, 0], [1, 0]) },
   });
 
@@ -248,7 +252,7 @@ export default defineEffect({
   source: 'cuckoo-clock-hour-figures/mossbell-eight-figure-march',
   params: {
     stageSize: { default: 1.3, min: 0.75, max: 1.85, about: 'Half-size of the carved cuckoo-clock chalet and balcony stage in units.' },
-    figureCount: { default: 8, min: 3, max: 8, about: 'Number of carved wooden villagers marching in single file across the stage.' },
+    figureCount: { default: 4, min: 2, max: 6, about: 'Number of carved wooden villagers marching in single file across the stage.' },
     marchSpeed: { default: 1.0, min: 0.5, max: 2.0, about: 'Pace of the hourly villager parade marching from the left hut to the right.' },
     stageLength: { default: 1.0, min: 0.65, max: 1.25, about: 'Horizontal span of the painted wooden parade stage and twin doorway huts.' },
     shadowStretch: { default: 1.0, min: 0.25, max: 1.85, about: 'How far each villager shadow stretches along the floorboards away from the centre lamp.' },
@@ -259,24 +263,24 @@ export default defineEffect({
   },
   variants: {
     blackForestMidnight: {
-      about: 'Hushed midnight chalet with warm amber lantern glow, long stretching floor shadows and a six-figure parade.',
+      about: 'Hushed midnight chalet with warm amber lantern glow, long stretching floor shadows and a five-figure parade.',
       colors: ['#ffd166', '#4a3531', '#f4a261'],
       speed: 0.8,
-      params: { figureCount: 6, shadowStretch: 1.7, lampGlow: 1.65, chimeSparks: 16 },
+      params: { figureCount: 5, shadowStretch: 1.7, lampGlow: 1.65, chimeSparks: 16 },
     },
     festivalNoon: {
-      about: 'Bright painted Alpine festival clock with all eight villagers marching briskly under vivid rising chime sparkles.',
+      about: 'Bright painted Alpine festival clock with six villagers marching briskly under vivid rising chime sparkles.',
       colors: ['#fff1d0', '#2a9d8f', '#e76f51'],
-      params: { figureCount: 8, marchSpeed: 1.65, stageLength: 1.2, pendulumSwing: 1.6, chimeSparks: 22 },
+      params: { figureCount: 6, marchSpeed: 1.65, stageLength: 1.2, pendulumSwing: 1.6, chimeSparks: 22 },
     },
     frostChalet: {
       about: 'Winter-carved alpine ice clock with a slow serene procession and abundant falling frost dust.',
       colors: ['#caf0f8', '#0077b6', '#90e0ef'],
-      params: { figureCount: 5, marchSpeed: 0.7, woodDust: 24, lampGlow: 1.35 },
+      params: { figureCount: 4, marchSpeed: 0.7, woodDust: 24, lampGlow: 1.35 },
     },
     quietMantel: {
-      about: 'Compact tabletop mantel clock with a narrow four-figure balcony, no swinging pendulum and soft chimes.',
-      params: { stageSize: 0.9, stageLength: 0.72, figureCount: 4, chimeSparks: 4 },
+      about: 'Compact tabletop mantel clock with a narrow three-figure balcony, no swinging pendulum and soft chimes.',
+      params: { stageSize: 0.9, stageLength: 0.72, figureCount: 3, chimeSparks: 4 },
       parts: { clockPendulum: { off: true } },
       volume: 0.6,
     },

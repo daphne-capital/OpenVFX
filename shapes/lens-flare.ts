@@ -49,8 +49,8 @@ vec4 shape(vec2 uv) {
   float corona = EDGE * p_bloom * border * max(0.72 * halo(max(d, 0.0), 0.2), 0.62 * halo(r, 0.9));
   float a = max(body, corona);
   float coreMix = smoothstep(R * 0.46, 0.0, r);
-  float tipMix = smoothstep(R * 0.3, R * 0.88, r);
-  vec3 col = mix(c0, c2, tipMix * 0.38);
+  float tipMix = smoothstep(R * 0.24, R * 0.78, r);
+  vec3 col = mix(c0, c2, tipMix * 0.62);
   col = mix(col, c1, coreMix);
   return vec4(inked(col, d), a);
 }`,
@@ -82,10 +82,10 @@ export const lensStreak = defineShape({
   float border = smoothstep(0.98, 0.74, ax) * smoothstep(0.98, 0.55, ay);
   float glowA = EDGE * p_bloom * border * 0.78 * halo(max(d, 0.0), 0.5) * pow(clamp(1.0 - ax / 0.94, 0.0, 1.0), 1.25);
   float a = max(body, glowA);
-  // Keep the streak luminous primary->core (only a subtle secondary edge at the far tips) so flat themes stay bright.
-  float coreMix = smoothstep(0.78, 0.0, ax) * smoothstep(max(halfH * 1.2, 0.08), 0.0, ay);
-  vec3 col = mix(c0, c2, smoothstep(0.45, 0.92, ax) * 0.35);
-  col = mix(col, c1, coreMix * 0.88);
+  // Hot white core at the source, transitioning cleanly through primary into secondary along the anamorphic wings.
+  float coreMix = smoothstep(0.42, 0.0, ax) * smoothstep(max(halfH * 0.85, 0.06), 0.0, ay);
+  vec3 col = mix(c0, c2, smoothstep(0.14, 0.68, ax) * 0.88);
+  col = mix(col, c1, coreMix * 0.86);
   // Thin optical filament has no heavy cartoon ink outline so it never turns dark in toon.
   return vec4(col, a);
 }`,
@@ -109,7 +109,7 @@ export const lensHalo = defineShape({
   float border = smoothstep(0.98, 0.82, max(abs(uv.x), abs(uv.y)));
   float glowA = EDGE * p_bloom * border * 0.65 * halo(abs(d), p_width * 2.4 + 0.04);
   float a = max(line, glowA);
-  vec3 col = mix(c0, c1, smoothstep(p_radius - p_width, p_radius + p_width, r) * 0.65);
+  vec3 col = mix(c0, c1, smoothstep(p_radius - p_width, p_radius + p_width, r) * 0.38);
   return vec4(col, a);
 }`,
 });
@@ -191,7 +191,7 @@ vec4 shape(vec2 uv) {
       float radial = clamp(length(dp) / max(r, 0.01), 0.0, 1.0);
       float hollow = mix(0.38 + 0.62 * pow(radial, 1.4), 0.85, flatTheme);
       float rim = 1.0 - smoothstep(0.0, max(r * 0.24, 0.014), abs(dHex + r * 0.1));
-      vec3 dCol = mix(gCol, c2, rim * 0.48);
+      vec3 dCol = mix(gCol, c2, rim * 0.55);
       float w = on * discCov * hollow * discShare[i] * mix(0.42, 0.44, flatTheme);
       accumCol += dCol * w;
       accumA = max(accumA, w);

@@ -1,0 +1,15 @@
+{
+  "id": "ambient.ancient-egypt",
+  "author": "build-2",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/ancient-egypt.ts": "76ea7c5ea7e4850923ebf764c5b44f346624ecbf737fae6dfbbf9b90c2468ecd",
+    "shapes/ambient-ancient-egypt.ts": "54978c1955e2c9593a380bbb0315222f2f4b838066221e82f3b604ac32a423d4"
+  },
+  "sheet": "c7d87917129bf003181e2ab037b9539b0420b2e9cde01a5a2cd2ceac44746518",
+  "at": "2026-12-16T13:19:22.658Z",
+  "history": []
+}

@@ -1,15 +1,15 @@
 {
   "id": "dash.burst",
-  "author": "neon",
+  "author": "fix-24",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/dash/burst.ts": "99b4ff3ff79f60c63dd2884fb8b7f7f6fc9817a4d3a1ecdf849e0dc783c330aa",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+    "effects/dash/burst.ts": "c8c7398e9bb6e656ef6a72ab2899bd8a297d12e5f49895eafde28902e84ab38a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "984b94ff1c0ea9b3d883f0f388568bd88204175a0daaee1ab5ae9511e986dc65",
-  "at": "2026-12-14T06:29:02.471Z",
+  "sheet": "810bc002294e23f6523bc7ae97cb63c6996c82eaa664067964c5ec146244d969",
+  "at": "2026-12-16T15:04:22.702Z",
   "history": []
 }

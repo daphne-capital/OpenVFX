@@ -245,6 +245,8 @@ export default defineEffect({
   id: 'trail.weapon',
   title: 'Weapon trail',
   category: 'trail',
+  kind: 'trail',
+  objects: [],
   use: 'A sharp swoosh that follows a weapon tip as the game moves it, appearing only during fast swings and vanishing when the weapon stops. Attach with follow and drive live speed via handle.set("follow", 1) and handle.set("speed", unitsPerSec).',
   find: {
     en: ['weapon trail', 'sword trail', 'blade trail', 'weapon swoosh', 'melee trail', 'blade ribbon', 'swing trail', 'katana trail'],
@@ -271,9 +273,9 @@ export default defineEffect({
   },
   variants: {
     katana: {
-      about: 'A razor-thin steel-cyan draw: short snappy trail, high speed threshold, bright sparks and no trailing wake.',
-      colors: ['#6be8ff', '#1b4fd6', '#ffffff'],
-      params: { length: 0.08, width: 0.24, minSpeed: 5.5, edge: 0.48, sparks: 18, wake: 0 },
+      about: 'A razor-sharp steel-cyan draw: wide sweeping arc, crisp cutting edge, bright tip glint and sparks with no trailing wake.',
+      colors: ['#1ab2ff', '#143eb0', '#eefcff'],
+      params: { length: 0.15, width: 0.36, minSpeed: 4.2, edge: 0.52, sparks: 24, tipGlow: 1.45, wake: 0, swingReach: 2.05 },
       parts: { wake: { off: true } },
       pitch: 1.35,
     },
@@ -285,10 +287,10 @@ export default defineEffect({
       pitch: 0.72,
     },
     dagger: {
-      about: 'A quick venom-green flick: compact, narrow, high-speed blade trail with a short tail and no tip star.',
-      colors: ['#63ff8b', '#137a3a', '#e6ff99'],
+      about: 'A quick venom-green flick: tight, high-speed blade arc with a dark emerald wake, lively sparks and no tip star.',
+      colors: ['#1cd65a', '#0c632e', '#d6ff6b'],
       speed: 1.35,
-      params: { length: 0.06, width: 0.2, swingReach: 1.05, sparks: 6, tipGlow: 0 },
+      params: { length: 0.14, width: 0.34, minSpeed: 1.2, edge: 0.42, wake: 1.15, swingReach: 1.35, sparks: 16, tipGlow: 0 },
       parts: { tip: { off: true } },
       pitch: 1.45,
     },

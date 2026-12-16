@@ -1,17 +1,17 @@
 {
   "id": "lightning.chain",
-  "author": "neon",
+  "author": "fix-14",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/lightning/chain.ts": "27a03e0cc1d0b97a58cecce9c2dcdf411cc7044309ce66ecbaa5f3b4eae77cd0",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/lightning/chain.ts": "cef1faa9f59449e3eff41e0e4d3b4f43ed1d471c9c98783be91a0f623b05871a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/chain-bolt.ts": "745611909587d07b954332087f99ba2e63c189122559109fab6134418cfa4b79",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "cd63c535877eba1dbef7e993d0050b38f9ec6871e16c8a326616841294b70656",
-  "at": "2026-12-14T08:48:48.000Z",
+  "sheet": "ec7a66fc99327f912b514f8053f3e36787cd0868d9e727f1cfc065d95dc3ceb9",
+  "at": "2026-12-16T14:39:50.047Z",
   "history": []
 }

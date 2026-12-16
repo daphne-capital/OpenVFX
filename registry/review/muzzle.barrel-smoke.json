@@ -1,15 +1,15 @@
 {
   "id": "muzzle.barrel-smoke",
-  "author": "neon",
+  "author": "fix-5",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/muzzle/barrel-smoke.ts": "a2b449b5ac266338659f81c48a635dbe374f32f753128e21023f102299872659",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+    "effects/muzzle/barrel-smoke.ts": "d916309153bee8a67e10251e6d5f379bc4714f7652d436aacd62b751ae02c638",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "7b75851274d6edd40f8e5b64c15a3b784b8ffffc784f240e01a96d1e542cfb8c",
-  "at": "2026-12-14T14:53:56.685Z",
+  "sheet": "8f917c35efa531945d191cb85e3255860d777288fb75c75eb32d0b96f06c30d1",
+  "at": "2026-12-16T14:20:19.966Z",
   "history": []
 }

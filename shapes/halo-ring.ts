@@ -32,6 +32,8 @@ export const haloRing = defineShape({
     lift: 0.001,
     /** Soft outer glow strength on glowing themes (0..1). */
     bloom: 1,
+    /** Layer pass: 0 draws the shaded halo ring body (c0 front, c1 back/aura); 1 draws the specular shine & star crest (c0). */
+    mode: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
   float invA = 1.0 / max(ASPECT, 0.25);
@@ -64,51 +66,78 @@ export const haloRing = defineShape({
 
   vec2 nrm = k0 < 1e-4 ? vec2(0.0, -1.0) : q / k0;
   float baseHalf = p_width * 0.5;
-  // Crisp visibility cutoff: pixel themes stay solid down to p_width 0.015 (never vanishing at normal rim sizes),
-  // while smooth/toon themes cut cleanly before sub-pixel breakup even at small cell sizes.
-  float visible = PIXEL > 0.0 ? step(0.015, p_width) : step(max(0.015, 1.15 * px), baseHalf);
+  // Smooth/clean visibility cutoff: never drops slim rings at small render sizes, yet vanishes cleanly as p_width -> 0.
+  float visible = PIXEL > 0.0
+    ? step(0.012, p_width)
+    : (EDGE > 0.2 ? smoothstep(0.004, 0.016, p_width) : step(0.012, p_width));
 
   // Subtle front-arc weight in smooth themes; solid uniform thickness in pixel themes so thin sides never break.
-  float front = smoothstep(0.85, -0.85, nrm.y);
-  float halfW = baseHalf * mix(1.0, 0.86 + 0.16 * front, step(PIXEL, 0.0));
+  float front = smoothstep(0.75, -0.75, nrm.y);
+  float minHalf = EDGE > 0.2 ? 0.55 * px : 0.85 * px;
+  float rawHalf = baseHalf * mix(1.0, 0.86 + 0.16 * front, step(PIXEL, 0.0));
+  float halfW = max(rawHalf, minHalf * visible);
   float d = abs(sd) - halfW;
-  // In pixel art, keep any visible ring at least ~1.05 art pixels wide so the ellipse stays unbroken everywhere.
-  float ringCover = PIXEL > 0.0 ? step(abs(sd), max(halfW, 1.05 * pxArt)) * visible : fill(d) * visible;
+  float edgeFade = (1.0 - smoothstep(0.9, 1.0, abs(uv.x))) * (1.0 - smoothstep(0.9, 1.0, abs(uv.y)));
 
   // Travelling specular shine gliding round the ring every period, plus a crisp star glint at its crest.
   float ang = atan(q.y, q.x);
   float sAng = 6.2831853 * (p_shineTurns * U + p_phase);
   float dAng = atan(sin(ang - sAng), cos(ang - sAng));
-  float glintBand = clamp(p_shine, 0.0, 1.5) * exp(-dAng * dAng * 6.5);
 
-  vec2 sPos = vec2(a * cos(sAng), b * sin(sAng));
-  vec2 gRel = pc - sPos;
-  float gLen = max(p_width * 2.5 + 0.05, pxArt * 2.4);
-  float gArm = max(p_width * 0.36, pxArt * 0.9);
-  float dCross = min(
-    max(abs(gRel.x) - gLen, abs(gRel.y) - gArm * max(0.28, 1.0 - abs(gRel.x) / max(gLen, 1e-4))),
-    max(abs(gRel.y) - gLen * 0.85, abs(gRel.x) - gArm * max(0.28, 1.0 - abs(gRel.y) / max(gLen * 0.85, 1e-4)))
-  );
-  float starMask = step(0.05, p_shine) * visible;
-  float starCover = (PIXEL > 0.0 ? step(dCross, 0.0) : fillw(dCross, gLen * 1.4)) * starMask;
+  if (p_mode > 0.5) {
+    float shineAmt = clamp(p_shine, 0.0, 1.5);
+    float starMask = step(0.05, shineAmt) * visible;
+    float glintArc = shineAmt * exp(-dAng * dAng * 2.1);
 
-  // Soft outer halo and shine bloom on glowing themes, kept strictly inside the quad border.
+    // Specular highlight ribbon riding inside the ring body (inset in toon so it stays inside the ink outline).
+    float hiHalf = EDGE > 0.2 ? halfW * 0.78 : halfW * 0.62;
+    float dHi = abs(sd) - max(hiHalf, 0.55 * px);
+    float bandCover = 0.0;
+    if (PIXEL > 0.0) {
+      bandCover = step(abs(sd), max(halfW * 0.9, 1.0 * pxArt)) * step(0.28, glintArc) * starMask;
+    } else if (EDGE > 0.2) {
+      float coreShape = fill(dHi);
+      bandCover = coreShape * clamp(0.32 * shineAmt + 0.85 * glintArc, 0.0, 1.0) * starMask;
+    } else {
+      bandCover = fill(dHi) * step(0.26, glintArc) * starMask;
+    }
+
+    // Crisp 4-point star glint at the travelling shine crest.
+    vec2 sPos = vec2(a * cos(sAng), b * sin(sAng));
+    vec2 gRel = pc - sPos;
+    float gLen = max(p_width * 2.5 + 0.055, pxArt * 2.5);
+    float gArm = max(p_width * 0.38, pxArt * 0.95);
+    float dCross = min(
+      max(abs(gRel.x) - gLen, abs(gRel.y) - gArm * max(0.28, 1.0 - abs(gRel.x) / max(gLen, 1e-4))),
+      max(abs(gRel.y) - gLen * 0.85, abs(gRel.x) - gArm * max(0.28, 1.0 - abs(gRel.y) / max(gLen * 0.85, 1e-4)))
+    );
+    float starCover = (PIXEL > 0.0 ? step(dCross, 0.0) : fillw(dCross, gLen * 1.4)) * starMask;
+
+    // Soft bloom around the travelling glint and star on glowing themes.
+    float haloR = min(0.2, p_width * 1.1 + 0.05);
+    float arcGlow = EDGE * 0.62 * p_bloom * halo(max(d, 0.0), haloR) * glintArc * edgeFade * starMask;
+    float starGlow = EDGE * 0.78 * p_bloom * shineAmt * halo(length(gRel), gLen * 1.65) * edgeFade * starMask;
+    float solidCover = max(bandCover, starCover);
+    float cover = max(solidCover, max(arcGlow, starGlow));
+    vec3 rgb = mix(c1, c0, clamp(0.65 + 0.35 * max(solidCover, glintArc), 0.0, 1.0));
+    return vec4(rgb, cover);
+  }
+
+  // Ring body pass (mode 0): c0 leads the luminous front arc, c1 shades the back arc, outer bevel and outer aura.
+  float ringCover = PIXEL > 0.0 ? step(abs(sd), max(halfW, 1.05 * pxArt)) * visible : fill(d) * visible;
   float haloR = min(0.22, p_width * 1.35 + 0.055);
-  float edgeFade = (1.0 - smoothstep(0.9, 1.0, abs(uv.x))) * (1.0 - smoothstep(0.9, 1.0, abs(uv.y)));
-  float glowA = EDGE * 0.72 * p_bloom * halo(max(d, 0.0), haloR) * (1.0 + 0.55 * glintBand) * edgeFade * visible;
-  float starGlow = EDGE * 0.76 * p_bloom * clamp(p_shine, 0.0, 1.5) * halo(length(gRel), gLen * 1.6) * edgeFade * starMask;
-  float solidCover = max(ringCover, starCover);
-  float cover = max(solidCover, max(glowA, starGlow));
+  float glowA = EDGE * 0.7 * p_bloom * halo(max(d, 0.0), haloR) * edgeFade * visible;
+  float cover = max(ringCover, glowA);
 
-  // Proportional ink distance keeps toon outlines crisp even as the halo thins.
   float inkD = d * max(1.0, 0.1 / max(halfW, 1e-4));
-  float innerCore = clamp(1.0 - abs(sd) / max(halfW * 1.15, 1e-4), 0.0, 1.0);
-  // Subtle depth shading from back arc to bright front arc, catching hot c1 along the core and travelling shine.
-  vec3 ringTone = c0 * (0.76 + 0.24 * front);
-  vec3 ringHot = mix(ringTone, c1, clamp(innerCore * (0.38 + 0.3 * EDGE) + glintBand * 0.85, 0.0, 1.0));
-  vec3 rimRgb = inked(ringHot, inkD);
-  vec3 solidRgb = mix(rimRgb, c1, clamp(starCover, 0.0, 1.0));
-  vec3 outRgb = mix(mix(c0, c1, clamp(glintBand * 0.65, 0.0, 1.0)), solidRgb, clamp(solidCover / max(cover, 1e-4), 0.0, 1.0));
+  float edgeFrac = clamp(abs(sd) / max(halfW, 1e-4), 0.0, 1.0);
+  float toneMix = PIXEL > 0.0
+    ? step(0.46, front)
+    : clamp(front * 0.82 + (1.0 - edgeFrac) * 0.32 - 0.14, 0.0, 1.0);
+  vec3 ringTone = mix(c1, c0, toneMix) * (0.82 + 0.18 * front);
+  vec3 rimRgb = inked(ringTone, inkD);
+  vec3 auraRgb = mix(c1, c0, 0.28 + 0.42 * front);
+  vec3 outRgb = mix(auraRgb, rimRgb, clamp(ringCover / max(cover, 1e-4), 0.0, 1.0));
   return vec4(outRgb, cover);
 }`,
 });

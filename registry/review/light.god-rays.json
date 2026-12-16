@@ -1,16 +1,16 @@
 {
   "id": "light.god-rays",
-  "author": "neon",
+  "author": "fix-2",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/god-rays.ts": "fc38b761115d9e0718ae929abfff0307d0036761a00dab68d924dbbafc0b6f16",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/god-rays.ts": "0424d0a1ae59dcb78786c0dc1e02a3a13b72355079711f457acca78daea11522"
+    "effects/light/god-rays.ts": "50d15e9227cb32fd28e84148f3ed904dc190c1b80b123d72609c0bb9d6f73c92",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/god-rays.ts": "49a977664bfb689a31e14c4ab0d106a34c83d80aba31643f666f714fae364579"
   },
-  "sheet": "e2063b05d220193e9ac4cd4d9ac31e7451afc7b7f5ca6d47a32e232ca16ac415",
-  "at": "2026-12-14T08:45:12.434Z",
+  "sheet": "d89c89e8efc50414cdbc475cef8fc086aa6c1122796dc0c7adcde3644d1beffb",
+  "at": "2026-12-16T14:20:40.098Z",
   "history": []
 }

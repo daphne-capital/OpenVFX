@@ -366,6 +366,8 @@ export default defineEffect({
   id: 'destruction.crack-spread',
   title: 'Spreading cracks',
   category: 'destruction',
+  kind: 'branch',
+  objects: [],
   use: 'Cracks spread and branch across a surface before it breaks: play it at the impact spot, raise the live "damage" input from 0 to 1 as hits accumulate, and stop it when the surface heals or shatters.',
   find: {
     en: ['cracks', 'spreading cracks', 'fracture', 'crack web', 'spiderweb crack', 'cracked glass', 'cracked ice', 'damage cracks', 'cracked screen'],
@@ -380,7 +382,6 @@ export default defineEffect({
   // At size 3.6 the web quad spans 3.6 / 0.84 = 4.29 units, with flying chips inside 4.5.
   extentMax: 4.6,
   elemental: true,
-  source: 'destruction/star-crack-ring',
   params: {
     branches: { default: 7, min: 4, max: 12, about: 'Primary radial cracks radiating from the impact point; rounded to a whole number.' },
     size: { default: 1.8, min: 0.7, max: 3.6, about: 'Radius of the cracked surface area in units; 1.8 covers a shield or pane, 3.6 a wide wall or screen.' },
@@ -415,9 +416,11 @@ export default defineEffect({
       volume: 1.25,
     },
     hairline: {
-      about: 'Early impact cracks: a small, quiet star of fine cracks at low damage with no outer rings.',
-      params: { damage: 0.3, size: 1.1, branches: 5, width: 0.65, rings: 0, chips: 0.6 },
-      volume: 0.6,
+      about: 'Early impact cracks: fine, crisp branching fractures radiating from the hit with no spiderweb rings.',
+      colors: ['#5246e5', '#231d6b', '#12b8c9'],
+      blend: 'normal',
+      params: { damage: 0.62, size: 1.85, branches: 8, width: 0.85, jagged: 0.85, forks: 1.7, rings: 0, chips: 1 },
+      volume: 0.65,
     },
   },
   build(fx) {

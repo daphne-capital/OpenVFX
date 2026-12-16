@@ -159,6 +159,8 @@ export default defineEffect({
   id: 'death.soul-rise',
   title: 'Soul leaves body',
   category: 'death',
+  kind: 'vapour',
+  objects: [],
   use: 'A defeated enemy or fallen character gives up its spirit: play at the body on the floor as a quiet teardrop wisp sways upward and fades.',
   find: {
     en: ['soul rise', 'spirit leaves body', 'ghost wisp', 'enemy death spirit', 'soul departure', 'wisp ascend', 'gentle death'],
@@ -178,7 +180,7 @@ export default defineEffect({
     wispSize: { default: 1, min: 0.55, max: 1.6, about: 'Size multiplier for the teardrop wisp body.' },
     tail: { default: 1, min: 0, max: 2, about: 'Length and fullness of the wispy tail trailing behind the spirit; 0 hides the tail.' },
     flicker: { default: 1, min: 0, max: 2.2, about: 'How strongly the wisp edge ripples and flickers as it rises; 0 keeps a smooth silhouette.' },
-    motes: { default: 3, min: 0, max: 14, about: 'Number of small pale motes trailing behind the ascending spirit.' },
+    motes: { default: 3, min: 0, max: 14, about: 'Number of small pale motes trailing behind the ascending spirit; 0 for none.' },
     ringSize: { default: 1, min: 0.4, max: 1.8, about: 'Radius multiplier for the faint ring left on the floor where the spirit began.' },
   },
   variants: {
@@ -200,10 +202,11 @@ export default defineEffect({
       parts: { floorRing: { off: true } },
     },
     faint: {
-      about: 'A small, quiet departure for minor foes: short climb, petite wisp, slim tail and a single trailing mote.',
-      opacity: 0.85,
+      about: 'A quiet, subdued misty-slate departure for minor foes: short climb, petite wisp, slim tail and soft glow.',
+      colors: ['#60aeb8', '#2e6478', '#d8f4f8'],
+      blend: 'normal',
       volume: 0.55,
-      params: { rise: 1.2, wispSize: 0.65, sway: 0.16, tail: 0.4, motes: 1, ringSize: 0.6 },
+      params: { rise: 1.25, wispSize: 0.9, sway: 0.14, tail: 0.78, flicker: 0.3, motes: 2, ringSize: 1.05 },
     },
     ascend: {
       about: 'A serene, tall ascension rising straight up in pale gold and sky light with a wide ring and trailing motes.',

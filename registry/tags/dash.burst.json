@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.burst",
   "src": {
-    "effects/dash/burst.ts": "99b4ff3ff79f60c63dd2884fb8b7f7f6fc9817a4d3a1ecdf849e0dc783c330aa"
+    "effects/dash/burst.ts": "c8c7398e9bb6e656ef6a72ab2899bd8a297d12e5f49895eafde28902e84ab38a"
   },
   "kind": "spray",
   "kind2": "trail",

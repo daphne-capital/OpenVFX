@@ -55,7 +55,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const st = strandSeeds[i]!;
     fx.ribbon({
       name: 'streaks', loop: false, dur: 0.28, segments: 20,
-      color: ['secondary', 'primary', 'core'], glow: 0.9,
+      color: i % 2 === 0 ? ['secondary', 'secondary', 'primary', 'core'] : ['primary', 'accent', 'accent', 'core'], glow: 0.9,
       taper: ribbonTaper,
       head: ramp(0.32, 1, ease.outCubic),
       tail: keys([0, 0], [0.32, 0], [1, 1]),
@@ -99,7 +99,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'line', from: [-R * 0.44, 0.12], to: [-R * 0.44 + lean * H * 0.9, H * 0.94] },
     dir: Math.PI, spread: 0.18, speed: [3.6, 6.0], drag: 4.8, gravity: -0.6,
     size: [0.038 * lineScale, 0.062 * lineScale], aspect: [3.4, 5.4], sizeOver: fall(0.25),
-    color: ['core', 'primary', 'accent'], glow: 1,
+    color: ['core', 'accent', 'primary'], glow: 1,
   });
 
   // ---- Standing buff: soft slipstream glow, light spinning foot draft, wrapping air streaks,
@@ -108,7 +108,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const breathe = pulse(2);
     fx.shape(glow, {
       name: 'glow', pos: [lean * H * 0.42, H * 0.5], size: [R * 0.95, H * 0.66],
-      color: 'primary', color2: 'core', glow: 0.8,
+      color: 'secondary', color2: 'primary', glow: 0.8,
       alpha: (u) => (calm ? 0.15 : 0.12 + 0.08 * breathe(u)),
       p: { power: 1.9 },
       close: { alpha: keys([0, 1], [0.5, 0]) },
@@ -139,7 +139,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.ribbon({
       name: 'streaks',
       segments: 26,
-      color: ['secondary', 'primary', 'core', 'core'],
+      color: i % 2 === 0 ? ['secondary', 'secondary', 'primary', 'core'] : ['primary', 'accent', 'accent', 'core'],
       glow: 0.88,
       taper: ribbonTaper,
       path: (s, u) => {
@@ -192,7 +192,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.038 * lineScale, 0.064 * lineScale], aspect: [3.4, 5.8],
     sizeOver: keys([0, 0.25], [0.16, 1], [0.7, 0.85], [1, 0]),
     alphaOver: fade(0.08, 0.28),
-    color: ['core', 'primary', 'accent'], glow: 0.95,
+    color: ['core', 'accent', 'secondary'], glow: 0.95,
     close: shrinkOut,
   });
 
@@ -203,7 +203,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'chevrons',
     pos: [chevX, 0.28],
     size: [0.58 * chevScale, 0.34 * chevScale],
-    color: 'primary', color2: 'core', color3: 'accent', glow: 0.95,
+    color: 'accent', color2: 'core', color3: 'primary', glow: 0.95,
     p: {
       pulses: 4,
       count: 3,
@@ -229,7 +229,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     fx.ribbon({
       name: 'streaks', when: 'stop', at: 0.03, dur: stopDur, segments: 22,
-      color: ['secondary', 'primary', 'core'], glow: 0.84,
+      color: i % 2 === 0 ? ['secondary', 'secondary', 'primary', 'core'] : ['primary', 'accent', 'accent', 'core'], glow: 0.84,
       taper: ribbonTaper,
       tail: keys([0, 0], [0.16, 0], [0.94, 1]),
       head: 1,
@@ -256,7 +256,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.036 * lineScale, 0.056 * lineScale], aspect: [2.8, 4.6],
     sizeOver: keys([0, 1], [0.65, 0.8], [1, 0]),
     alphaOver: fade(0.05, 0),
-    color: ['core', 'primary', 'secondary'], glow: 0.9,
+    color: ['core', 'accent', 'secondary'], glow: 0.9,
   });
 
   // ---- Sound and camera feel
@@ -272,6 +272,8 @@ export default defineEffect({
   id: 'buff.haste',
   title: 'Haste',
   category: 'buff',
+  kind: 'vortex',
+  objects: [],
   use: 'A character moves faster while the buff lasts: spiralling air streaks wrap the body, speed lines flick off the back and small chevrons ripple at ankle height. Place at their feet facing +x and stop when the buff ends.',
   find: {
     en: ['haste', 'speed buff', 'swiftness', 'agility', 'quickness', 'sprint', 'tailwind', 'fast movement', 'wind wrap'],
@@ -313,9 +315,9 @@ export default defineEffect({
       shake: 1.5,
     },
     nimble: {
-      about: 'A light rogue agility buff: tight, thin wisps wrapping close to the body with no floor draft or glow.',
-      colors: ['#7ce8ff', '#2a6ef5', '#ffffff'],
-      params: { streaks: 3, radius: 0.45, width: 0.055, height: 1.25, lines: 12, chevrons: 0.75 },
+      about: 'A light rogue agility buff: tight, swift wisps wrapping close to the body with no floor draft or glow.',
+      colors: ['#169cf0', '#1d4ed8', '#08b8a0'],
+      params: { streaks: 5, spin: 3, radius: 0.5, width: 0.1, height: 1.4, lines: 24, chevrons: 1.05 },
       parts: { footDraft: { off: true }, glow: { off: true } },
       volume: 0.7,
     },

@@ -1,15 +1,15 @@
 {
   "id": "trail.weapon",
-  "author": "neon",
+  "author": "fix-20",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/weapon.ts": "8aa03246f4bc397c98e028ebcf651f24f6e47349da5f2177f958e03dcc6e60dd",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b"
+    "effects/trail/weapon.ts": "aaf22bc42338055c62ed0a3c97de313ab483e6ace69672bba2d46e8f15cf2d97",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "sheet": "d5f46240496fd51667d340239f17fade51dc060bf9f9fcd46e561902e6385310",
-  "at": "2026-12-14T14:01:26.761Z",
+  "sheet": "ea1b4579d57721db0688b4ff1b1dcbf9a5bf1dfe235fcd21dcba793abcdb6dfd",
+  "at": "2026-12-16T14:57:05.303Z",
   "history": []
 }

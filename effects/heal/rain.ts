@@ -26,17 +26,28 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const n = fx.intensity;
   const cloudK = fx.p.cloud;
   const soft = fx.look.edge > 0.2;
-  const coarse = fx.look.theme.pixel > 0;
   const solid = fx.look.solid;
   const chunk = fx.look.chunk;
 
-  // Over a light background some themes shift `core` to a saturated ink or yellow; use `core` only when it is near-white
-  // and brighter than `good`, so healing drops never get stray yellow or blue streaks over light backdrops.
+  // Over a light background some themes shift `core` to a saturated ink or yellow; when not recoloured use `core` only
+  // when it is near-white and brighter than `good`, so default healing drops stay crisp healing green over light backdrops.
   const coreRgb = fx.look.rgb.core;
   const hot: Role = lum(coreRgb) > lum(fx.look.rgb.good) && Math.min(coreRgb[0], coreRgb[1], coreRgb[2]) > 0.55 ? 'core' : 'good';
-  // Brief bright sparkle leaving the cloud, then pure luminous healing green for most of the fall.
-  const dropColor: readonly Role[] = [hot, 'good', 'good', 'good'];
-  const sparkleColor: readonly Role[] = [hot, 'good', 'good'];
+  // When a game or variant supplies colours (globally or per part), paint with all four roles (`primary`, `secondary`,
+  // `accent`, `core`) so multi-colour lists read clearly across cloud, pool, drops, rings, sparkles and blooms.
+  const rc = (part: string): boolean => fx.recoloured(part);
+  const poolColor: Role = rc('pool') ? 'accent' : 'good';
+  const poolColor2: Role = rc('pool') ? 'primary' : hot;
+  const cloudColor: Role = rc('cloud') ? 'secondary' : 'good';
+  const cloudColor2: Role = rc('cloud') ? 'primary' : hot;
+  const dropColor: readonly Role[] = rc('drops') ? ['core', 'primary', 'primary', 'primary'] : [hot, 'good', 'good', 'good'];
+  const ringColor: readonly Role[] = rc('rings') ? ['accent', 'accent', 'primary'] : [hot, 'good', 'good', 'good'];
+  const sparkleColor: readonly Role[] = rc('sparkles') ? ['core', 'accent', 'accent'] : [hot, 'good', 'good'];
+  const heroDropColor: readonly Role[] = rc('blooms') ? ['core', 'primary'] : [hot, 'good'];
+  const bloomColor: Role = rc('blooms') ? 'accent' : 'good';
+  const bloomColor2: Role = rc('blooms') ? 'core' : hot;
+  const bloomSparkleColor: readonly Role[] = rc('blooms') ? ['core', 'accent', 'accent'] : [hot, 'good', 'good'];
+  const lightColor: Role = rc('light') ? 'primary' : 'good';
 
   // Soft themes blur small marks inward, so plus-sparkles and drops get slightly more weight there.
   const plusW = 1 + 0.42 * fx.look.edge;
@@ -54,10 +65,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const landAt = Math.min(0.55, 0.16 + fallDur * 0.78);
 
   // Clean endings: flat themes shrink solidly to 0 before release ends (no grey ghosts or pixel checkerboards).
-  const closeCloudSize = keys([0, 1], [0.2, 0.92], [0.78, 0]);
-  const closeCloudAlpha = soft ? keys([0, 1], [0.15, 0.9], [0.84, 0]) : keys([0, 1], [0.76, 1], [0.82, 0]);
-  const closePoolSize = keys([0, 1], [0.25, 0.95], [0.82, 0]);
-  const closePoolAlpha = soft ? keys([0, 1], [0.2, 0.9], [0.86, 0]) : keys([0, 1], [0.8, 1], [0.85, 0]);
+  const closeCloud = soft
+    ? { size: keys([0, 1], [0.2, 0.92], [0.78, 0]), alpha: keys([0, 1], [0.15, 0.9], [0.84, 0]) }
+    : { size: keys([0, 1], [0.2, 0.92], [0.78, 0]) };
+  const closePool = soft
+    ? { size: keys([0, 1], [0.25, 0.95], [0.82, 0]), alpha: keys([0, 1], [0.2, 0.9], [0.86, 0]) }
+    : { size: keys([0, 1], [0.22, 0.92], [0.72, 0]) };
   const closeDrops = solid > 0
     ? { size: keys([0, 1], [0.52, 0.9], [0.84, 0]) }
     : { alpha: keys([0, 1], [0.5, 1], [0.88, 0]) };
@@ -79,7 +92,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Faint pool of healing light lying on the ground under the cloud.
   const poolW = half * 1.15;
   const poolH = half * 0.82;
-  const poolFill = coarse ? 0 : soft ? 0.18 : 0.16;
+  const poolFill = soft ? 0.18 : 0;
   const poolRim = 0.042 * Math.sqrt(chunk);
   const poolShimmer = calm ? 0 : 0.06;
 
@@ -90,12 +103,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: 0.18,
     dur: 0.42,
     size: [poolW, poolH],
-    color: 'good',
-    color2: hot,
+    color: poolColor,
+    color2: poolColor2,
     glow: soft ? 0.62 : 0.12,
     alpha: soft ? fade(0.35, 0) : 1,
     p: {
-      radius: ramp(0.25, 0.78, ease.outCubic),
+      radius: ramp(0.06, 0.78, ease.outCubic),
       rim: poolRim,
       fill: poolFill,
       shimmer: 0,
@@ -107,12 +120,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: 0.6,
     dur: PERIOD,
     size: [poolW, poolH],
-    color: 'good',
-    color2: hot,
+    color: poolColor,
+    color2: poolColor2,
     glow: soft ? 0.62 : 0.12,
     alpha: soft ? (u) => 0.72 + 0.14 * pulse(1)(u) : 1,
     p: { radius: 0.78, rim: poolRim, fill: poolFill, shimmer: poolShimmer },
-    close: { size: closePoolSize, alpha: closePoolAlpha },
+    close: closePool,
   });
 
   // ---- 2. Soft low cloud of healing glow hovering ~3 units above the area.
@@ -128,8 +141,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: OPEN,
       pos: cloudPos,
       size: [cloudW * 1.15, cloudH * 1.35],
-      color: 'good',
-      color2: hot,
+      color: cloudColor,
+      color2: cloudColor2,
       glow: 0.85,
       alpha: ramp(0, 0.34, ease.outCubic),
       p: { radius: 0.92, power: 2.1 },
@@ -140,12 +153,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: PERIOD,
       pos: cloudPos,
       size: [cloudW * 1.15, cloudH * 1.35],
-      color: 'good',
-      color2: hot,
+      color: cloudColor,
+      color2: cloudColor2,
       glow: 0.85,
       alpha: (u) => 0.3 + 0.08 * pulse(1)(u),
       p: { radius: 0.92, power: 2.1 },
-      close: { size: closeCloudSize, alpha: closeCloudAlpha },
+      close: closeCloud,
     });
   }
 
@@ -156,8 +169,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: OPEN,
     pos: cloudPos,
     size: [cloudW, cloudH],
-    color: 'good',
-    color2: hot,
+    color: cloudColor,
+    color2: cloudColor2,
     glow: soft ? 0.72 : 0.12,
     alpha: soft ? ramp(0.15, 0.92, ease.outCubic) : 1,
     p: { billow: cloudK, pulse: 0, glow: soft ? 0.8 : 0, scale: ramp(0.22, 1, ease.outBack) },
@@ -168,12 +181,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: PERIOD,
     pos: cloudPos,
     size: [cloudW, cloudH],
-    color: 'good',
-    color2: hot,
+    color: cloudColor,
+    color2: cloudColor2,
     glow: soft ? 0.72 : 0.12,
     alpha: soft ? (u) => 0.86 + 0.08 * pulse(1)(u) : 1,
     p: { billow: cloudK, pulse: calm ? 0 : 0.85, glow: soft ? 0.8 : 0, scale: 1 },
-    close: { size: closeCloudSize, alpha: closeCloudAlpha },
+    close: closeCloud,
   });
 
   // ---- 3. Steady thin drops of healing light falling from the cloud underside.
@@ -194,7 +207,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     aspect: [4.8 * fx.p.dropLength, 7.6 * fx.p.dropLength],
     rot: 'velocity',
     color: dropColor,
-    alpha: coarse ? 1 : 0.92,
+    alpha: solid > 0 ? 1 : 0.92,
     alphaOver: 1,
     glow: soft ? 0.88 : 0.18,
     each: clipDrop,
@@ -203,7 +216,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. Small ripple rings on the floor where drops land.
   // Heavy-outline cartoon themes ink both sides of a thin 'ring' mark into a black circle; there a bright 'mote'
-  // disc splash keeps the healing green vivid with a crisp outer ink line.
+  // disc splash keeps the colour vivid with a crisp outer ink line.
   const floorBox = { shape: 'box' as const, w: W * 0.84, h: W * 0.42, at: [0, 0] as const };
   const ringRate = dropRate * 0.55;
   const ringSprite = fx.look.outline > 0.08 ? 'mote' : 'ring';
@@ -217,10 +230,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: fx.look.outline > 0.08
       ? ([0.11 * fx.p.ringSize, 0.17 * fx.p.ringSize] as const)
       : ([0.23 * fx.p.ringSize, 0.36 * fx.p.ringSize] as const),
-    sizeOver: ramp(0.3, 1, ease.outCubic),
-    color: dropColor,
-    alpha: coarse ? 1 : 0.85,
-    alphaOver: fade(0.08, 0.45),
+    sizeOver: solid > 0 ? keys([0, 0.35], [0.35, 1], [0.72, 0.85], [1, 0]) : ramp(0.3, 1, ease.outCubic),
+    color: ringColor,
+    alpha: solid > 0 ? 1 : 0.85,
+    alphaOver: solid > 0 ? 1 : fade(0.08, 0.45),
     glow: soft ? 0.78 : 0.12,
   };
   fx.sprites({ ...ringSpec, at: landAt, rate: ringRate, close: shrinkOut });
@@ -243,8 +256,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: bump(0.28),
       rot: [-0.1, 0.1] as const,
       color: sparkleColor,
-      alpha: coarse ? 1 : 0.96,
-      alphaOver: fade(0.1, 0.35),
+      alpha: solid > 0 ? 1 : 0.96,
+      alphaOver: solid > 0 ? 1 : fade(0.1, 0.35),
       glow: soft ? 0.94 : 0.16,
     };
     fx.sprites({ ...sparkleSpec, at: landAt, rate: sparkleRate, close: shrinkOut });
@@ -255,10 +268,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const bloomCount = calm ? 0 : Math.round(fx.p.blooms);
   const heroFall = 0.36;
   const vHero = (H + 0.2) / heroFall;
-  const bloomClose = {
-    size: keys([0, 1], [0.42, 0]),
-    alpha: keys([0, 1], [0.42, 1], [0.46, 0]),
-  };
+  const bloomClose = solid > 0
+    ? { size: keys([0, 1], [0.42, 0]) }
+    : { size: keys([0, 1], [0.42, 0]), alpha: keys([0, 1], [0.42, 1], [0.46, 0]) };
   for (let j = 0; j < bloomCount; j += 1) {
     const lane = bloomCount > 1 ? j / (bloomCount - 1) - 0.5 : 0;
     const jitter = (fx.rand.next() - 0.5) * (0.32 / Math.max(1, bloomCount));
@@ -286,7 +298,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: 0.095 * dropW,
       aspect: 6.2 * fx.p.dropLength,
       rot: 'velocity',
-      color: [hot, 'good'],
+      color: heroDropColor,
       alpha: 1,
       alphaOver: 1,
       glow: soft ? 1 : 0.25,
@@ -304,24 +316,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
       loop: true,
       pos: [bx, by],
       size: bloomSize,
-      color: 'good',
-      color2: hot,
+      color: bloomColor,
+      color2: bloomColor2,
       glow: soft ? 0.92 : 0.2,
       alpha: (u) => {
         if (u >= activeWindow) return 0;
         const w = u / activeWindow;
-        return solid > 0 ? (w < 0.84 ? 1 : 0) : fall(0.22, ease.out)(w);
+        return solid > 0 ? (w < 0.86 ? 1 : 0) : fall(0.22, ease.out)(w);
       },
       p: {
         radius: (u) => 0.16 + 0.68 * ease.outCubic(clamp01(u / activeWindow)),
         width: (u) => {
           const w = clamp01(u / activeWindow);
-          return solid > 0 ? 0.16 * (1 - ease.out(w)) : 0.14 * (1 - 0.8 * ease.out(w));
+          return solid > 0 ? 0.16 * Math.max(0, 1 - w / 0.86) : 0.14 * (1 - 0.8 * ease.out(w));
         },
         core: (u) => {
-          if (coarse) return 0;
           const w = clamp01(u / activeWindow);
-          return (soft ? 0.72 : 0.42) * (1 - ease.outCubic(w));
+          return (soft ? 0.72 : 0.85) * (1 - ease.outCubic(w));
         },
         bloom: soft ? 1 : 0,
       },
@@ -348,9 +359,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
         size: [0.13 * plusW, 0.19 * plusW],
         sizeOver: bump(0.28),
         rot: [-0.1, 0.1],
-        color: sparkleColor,
+        color: bloomSparkleColor,
         alpha: 1,
-        alphaOver: fade(0.08, 0.35),
+        alphaOver: solid > 0 ? 1 : fade(0.08, 0.35),
         glow: soft ? 1 : 0.2,
         close: shrinkOut,
       });
@@ -361,7 +372,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.light({
     name: 'light',
     pos: [0, H * 0.45],
-    color: 'good',
+    color: lightColor,
     intensity: (u) => 0.7 + 0.25 * pulse(1)(u),
     radius: W * 1.15,
     close: { alpha: keys([0, 1], [0.8, 0]) },
@@ -377,6 +388,8 @@ export default defineEffect({
   id: 'heal.rain',
   title: 'Healing rain',
   category: 'heal',
+  kind: 'drops',
+  objects: ['cloud'],
   use: 'A spell heals everyone in an area by raining light from an overhead cloud: play it at the ground centre of the area and stop it when the spell ends.',
   find: {
     en: ['healing rain', 'heal rain', 'rain of light', 'aoe heal', 'area heal', 'party heal', 'restoration rain', 'healing shower', 'regen rain'],

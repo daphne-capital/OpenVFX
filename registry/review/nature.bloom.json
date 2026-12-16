@@ -1,17 +1,17 @@
 {
   "id": "nature.bloom",
-  "author": "neon",
+  "author": "fix-15",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/bloom.ts": "a3d606a5469af21e89d517a84a16fdfe804f80d918dbfec342515717fd6f2f15",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/nature/bloom.ts": "1e90396cf6950ce8418170fe3caa048c312778da416241952dd472f37dfab069",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/bloom.ts": "3ed84712db8824c09c0ee5932f116a1e04c26d2f9f3de24e64ae01ca68cd0e5b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "13ca9295274a7f3d4f2c69a74b43bcb26538fd5cd3c6743f493fd4f3adfb8084",
-  "at": "2026-12-14T08:43:15.920Z",
+  "sheet": "774f36d29da7dfbef0f07c7b3648408206c26ee91d559a63b91077c7d5a222fa",
+  "at": "2026-12-16T14:40:32.459Z",
   "history": []
 }

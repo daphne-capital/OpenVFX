@@ -29,9 +29,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const k = Math.sqrt(fx.intensity);
   const soft = fx.look.edge > 0.2;
   const chunk = fx.look.chunk;
-  // Over a light background some themes turn `core` into dark ink; keep the halo's highlight luminous there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const goldLight: readonly Role[] = [hot, 'gold', 'gold'];
+  // Over a light background some themes turn `core` into dark ink; keep the default gold highlight luminous there.
+  // When a game or variant recolours the effect (or a single part), paint through primary, secondary and accent.
+  const hotDefault: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  const roleFor = (part: string, role: 'primary' | 'secondary' | 'accent'): Role => {
+    if (fx.recoloured(part)) return role;
+    return role === 'accent' ? hotDefault : 'gold';
+  };
+  const haloMain = roleFor('halo', 'primary');
+  const haloSec = roleFor('halo', 'secondary');
+  const haloAcc = roleFor('halo', 'accent');
+  const outerMain = roleFor('outerRing', 'primary');
+  const outerSec = roleFor('outerRing', 'secondary');
+  const glowSec = roleFor('underGlow', 'secondary');
+  const glowMain = roleFor('underGlow', 'primary');
+  const twinkleColors: readonly Role[] = [roleFor('twinkles', 'accent'), roleFor('twinkles', 'accent'), roleFor('twinkles', 'primary')];
+  const moteColors: readonly Role[] = [roleFor('motes', 'secondary'), roleFor('motes', 'primary'), roleFor('motes', 'secondary')];
 
   // Quad dimensions: quadW holds the ring + bloom; quadH leaves room for the foreshortened ellipse plus stop lift.
   const quadW = R * ROOM * k;
@@ -71,9 +84,36 @@ function make(fx: Fx<Params>, calm: boolean): void {
       (u) => quadW * (0.86 + 0.14 * ease.outCubic(u)),
       (u) => quadH * (0.86 + 0.14 * ease.outCubic(u)),
     ],
-    color: 'gold',
-    color2: hot,
-    glow: 0.9,
+    color: haloMain,
+    color2: haloSec,
+    glow: 0.78,
+    p: {
+      radius: ringRadius,
+      tilt,
+      width: keys([0, ringW * 0.78], [0.4, ringW * 0.96], [1, ringW]),
+      shine: 0,
+      shineTurns: 0,
+      phase,
+      baseY: BASE_Y,
+      lift: LIFT_SENTINEL,
+      bloom: ramp(0.55, 1, ease.out),
+      mode: 0,
+    },
+    close: haloClose,
+  });
+
+  fx.shape(haloRing, {
+    name: 'halo',
+    loop: false,
+    dur: OPEN,
+    pos: (u) => [0, H + quadShiftY + drop * (1 - ease.outCubic(u))],
+    size: [
+      (u) => quadW * (0.86 + 0.14 * ease.outCubic(u)),
+      (u) => quadH * (0.86 + 0.14 * ease.outCubic(u)),
+    ],
+    color: haloAcc,
+    color2: haloMain,
+    glow: 0.82,
     p: {
       radius: ringRadius,
       tilt,
@@ -84,6 +124,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       baseY: BASE_Y,
       lift: LIFT_SENTINEL,
       bloom: ramp(0.55, 1, ease.out),
+      mode: 1,
     },
     close: haloClose,
   });
@@ -97,9 +138,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: OPEN,
     pos: (u) => [0, H + drop * 0.72 * (1 - ease.outCubic(u))],
     size: [outerW, outerH],
-    color: 'gold',
-    color2: hot,
-    glow: 0.85,
+    color: outerMain,
+    color2: outerSec,
+    glow: 0.75,
     p: {
       radius: ramp(0.86 / ROOM, 0.66 / ROOM, ease.outCubic),
       tilt,
@@ -110,6 +151,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       baseY: 0,
       lift: LIFT_SENTINEL,
       bloom: keys([0, 0.3], [0.25, 0.9], [0.88, 0]),
+      mode: 0,
     },
   });
 
@@ -120,9 +162,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
       at: 0.16,
       pos: (u) => [0, H - 0.44 * R + bobY(u) * 0.55],
       size: [R * 1.2 * k, R * 0.85 * k],
-      color: 'gold',
-      color2: hot,
-      glow: 1,
+      color: glowSec,
+      color2: glowMain,
+      glow: 0.9,
       alpha: (u) => 0.34 + 0.14 * breathe(u),
       p: { power: 1.45 },
       close: {
@@ -137,9 +179,32 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: OPEN,
     pos: (u) => [0, H + quadShiftY + bobY(u)],
     size: [quadW, quadH],
-    color: 'gold',
-    color2: hot,
-    glow: 0.9,
+    color: haloMain,
+    color2: haloSec,
+    glow: 0.78,
+    p: {
+      radius: ringRadius,
+      tilt,
+      width: ringW,
+      shine: 0,
+      shineTurns,
+      phase,
+      baseY: BASE_Y,
+      lift: LIFT_SENTINEL,
+      bloom: (u) => 0.88 + 0.18 * breathe(u),
+      mode: 0,
+    },
+    close: haloClose,
+  });
+
+  fx.shape(haloRing, {
+    name: 'halo',
+    at: OPEN,
+    pos: (u) => [0, H + quadShiftY + bobY(u)],
+    size: [quadW, quadH],
+    color: haloAcc,
+    color2: haloMain,
+    glow: 0.82,
     p: {
       radius: ringRadius,
       tilt,
@@ -150,6 +215,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       baseY: BASE_Y,
       lift: LIFT_SENTINEL,
       bloom: (u) => 0.88 + 0.18 * breathe(u),
+      mode: 1,
     },
     close: haloClose,
   });
@@ -168,8 +234,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: bump(0.42),
       alphaOver: bump(0.42),
       spin: calm ? 0 : [-1.8, 1.8],
-      color: goldLight,
-      glow: 1,
+      color: twinkleColors,
+      glow: 0.85,
       close: shrinkOut,
     });
   }
@@ -192,8 +258,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.065, 0.11],
       sizeOver: keys([0, 0.3], [0.16, 1], [0.76, 0.78], [1, 0]),
       alphaOver: fade(0.12, 0.35),
-      color: goldLight,
-      glow: 1,
+      color: moteColors,
+      glow: 0.85,
       close: shrinkOut,
     });
 
@@ -214,15 +280,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.055, 0.095],
       sizeOver: keys([0, 0.85], [0.65, 0.9], [1, 0]),
       alphaOver: fade(0.05, 0.15),
-      color: goldLight,
-      glow: 1,
+      color: moteColors,
+      glow: 0.85,
     });
   }
 
   fx.light({
     name: 'light',
     pos: [0, H],
-    color: 'gold',
+    color: roleFor('light', 'primary'),
     intensity: (u) => 0.75 + 0.22 * breathe(u),
     radius: R * 3.4,
     close: { alpha: keys([0, 1], [0.72, 0]) },
@@ -237,6 +303,8 @@ export default defineEffect({
   id: 'holy.halo',
   title: 'Halo',
   category: 'holy',
+  kind: 'rim',
+  objects: [],
   use: 'A ring of saintly light hovers above a character\'s head while they are blessed or protected. Play at the character\'s position and stop when the blessing ends.',
   find: {
     en: ['halo', 'holy halo', 'angel halo', 'saintly ring', 'divine crown', 'blessed', 'invincible', 'holy buff', 'angelic'],
@@ -251,7 +319,6 @@ export default defineEffect({
   center: [0, 0.95],
   // At radius 1.55, height 1.95 and bob 0.28, outer descent ring and lifted halo stay within 3.65 units from [0, 0.95].
   extentMax: 3.7,
-  source: 'buffs/sky-crown-descent',
   params: {
     radius: { default: 0.85, min: 0.45, max: 1.55, about: 'Horizontal radius of the halo ring in units; 0.85 sits neatly over a character\'s head.' },
     height: { default: 1.15, min: 0.5, max: 1.95, about: 'Height the halo hovers above the origin, in units.' },
@@ -262,8 +329,8 @@ export default defineEffect({
       default: 1, min: -3, max: 3,
       about: 'Turns the travelling shine makes around the halo every 2 s; negative reverses direction, 0 holds it still. Rounded to a whole number.',
     },
-    motes: { default: 10, min: 0, max: 28, about: 'Soft motes drifting gently downward from the halo per second.' },
-    twinkles: { default: 3, min: 0, max: 12, about: 'Small star glints twinkling along the halo rim per second.' },
+    motes: { default: 10, min: 0, max: 28, about: 'Soft motes drifting gently downward from the halo per second; 0 for none.' },
+    twinkles: { default: 3, min: 0, max: 12, about: 'Small star glints twinkling along the halo rim per second; 0 for none.' },
   },
   variants: {
     seraph: {
@@ -283,10 +350,9 @@ export default defineEffect({
       params: { radius: 0.5, height: 0.85, bob: 0.2, motes: 4, twinkles: 6 },
     },
     minimal: {
-      about: 'A quiet passive halo: a slim, steady pale-ivory ring with no bob, motes, outer ring or under-glow.',
-      colors: ['#fff4cc', '#d4b46a', '#ffffff'],
-      opacity: 0.85,
-      params: { rim: 0.07, bob: 0, motes: 0, twinkles: 0 },
+      about: 'A quiet passive halo: a slim, steady warm-gold ring with no bob, motes, outer ring or under-glow.',
+      colors: ['#e6be68', '#9e6e18', '#fff5d6'],
+      params: { rim: 0.085, bob: 0, motes: 0, twinkles: 0 },
       parts: { outerRing: { off: true }, underGlow: { off: true } },
     },
     eclipse: {

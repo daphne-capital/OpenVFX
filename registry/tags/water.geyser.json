@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.geyser",
   "src": {
-    "effects/water/geyser.ts": "360423daa6911fa63fb0f6199ec12e597b983cbc26d43b6ca5eb6c13fe3ea327"
+    "effects/water/geyser.ts": "306a474e92e215e3283c73c6e6be2fe9450b202d626b962a705af8c6458d3590"
   },
   "kind": "spray",
   "kind2": "vapour",

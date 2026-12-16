@@ -63,13 +63,15 @@ export const pressureWave = defineShape({
 
   float hot = 1.0 - clamp(abs(dCrest) / max(crestHalf, 0.004), 0.0, 1.0);
   vec3 crestCol = mix(c0, c1, 0.42 + 0.58 * hot);
-  vec3 innerCol = mix(c2, c0, 0.65);
-  vec3 bandCol = mix(c2, c0, 0.35 + 0.55 * rip);
+  vec3 innerCol = mix(c2, c0, 0.25);
+  vec3 bandCol = mix(c2, c0, 0.30 + 0.55 * rip);
+  vec3 haloCol = mix(c0, c1, 0.35);
 
   // Crisp secondary ridge on flat/pixel themes; soft ripples carry the interior on glowing themes.
   float innerVis = innerA * mix(0.88, 0.24, EDGE);
   float cover = clamp(max(max(crestA, max(inkA, innerVis)), max(bandA, bloomA)), 0.0, 1.0);
-  vec3 col = bandCol;
+  float bloomShare = bloomA / max(bloomA + bandA, 1e-4);
+  vec3 col = mix(bandCol, haloCol, bloomShare * 0.65);
   if (inkA > 0.001) {
     col = mix(col, INK, clamp(inkA / max(max(inkA, bandA), 1e-4), 0.0, 1.0));
   }

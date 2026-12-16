@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, pulse, TAU } from '../../core/index.ts';
-import type { Closing, Fx, Particle, Rgb, Role } from '../../core/index.ts';
+import type { Closing, Fx, Particle } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { godRays } from '../../shapes/god-rays.ts';
 
@@ -9,8 +9,6 @@ type Params = 'beams' | 'angle' | 'strength' | 'width' | 'fan' | 'reach' | 'area
 // toon (15 fps -> 90 frames) and pixel (12 fps -> 72 frames).
 const PERIOD = 6;
 const RELEASE = 0.75;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Both normal and reduced-motion versions share one builder. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -28,16 +26,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const flat = fx.look.solid > 0;
   const soft = fx.look.edge > 0.2;
 
-  // Sunlight uses the warm gold role (recolourable by Styling.colors, hue and saturation) paired with core
-  // where core is lighter than gold; over light backgrounds neon turns core dark blue, so keep gold bright there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const beamRole: Role = 'gold';
-  const tintRole: Role = 'primary';
-
   // Soft themes fade the shafts smoothly while retracting slightly; flat and pixel themes narrow the shafts to zero
-  // width early so they never leave a faded grey patch or checkered slab on close.
+  // width cleanly without alpha fading, then drop alpha to zero once hidden so they never leave a ghost or pop.
   const raysClose: Closing = flat
-    ? { p: { width: keys([0, 1], [0.62, 0]), reach: keys([0, 1], [0.62, 0.1]) }, alpha: keys([0, 1], [0.62, 1], [0.74, 0]) }
+    ? {
+        p: { width: keys([0, 1], [0.62, 0]), reach: keys([0, 1], [0.62, 0.12]) },
+        alpha: keys([0, 1], [0.63, 1], [0.66, 0]),
+      }
     : { alpha: fall(0, ease.out), p: { reach: keys([0, 1], [0.9, 0.2]) } };
   const dustClose = { size: keys([0, 1], [0.34, 0]) };
 
@@ -47,11 +42,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const breathe = pulse(1);
     fx.shape(glow, {
       name: 'canopyGlow',
-      pos: [topX, halfH * 0.68],
-      size: [halfW * 0.9, halfH * 0.28],
-      color: beamRole, color2: hot, glow: 0.85,
-      alpha: (u) => (calm ? 0.18 : 0.15 + 0.08 * breathe(u)) * Math.min(1.2, strength),
-      p: { power: 2.1 },
+      pos: [topX, halfH * 0.66],
+      size: [halfW * 0.86, halfH * 0.34],
+      color: 'primary', color2: 'core', glow: 0.85,
+      alpha: (u) => (calm ? 0.14 : 0.11 + 0.06 * breathe(u)) * Math.min(1.2, strength),
+      p: { power: 2.3 },
       close: { alpha: keys([0, 1], [0.6, 0]) },
     });
   }
@@ -61,11 +56,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'rays',
     pos: [0, 0],
     size: [halfW, halfH],
-    color: beamRole,
-    color2: hot,
-    color3: tintRole,
-    glow: soft ? 0.92 : 0.25,
-    alpha: Math.min(1, 0.88 + 0.12 * Math.min(1, strength)),
+    color: 'primary',
+    color2: 'secondary',
+    color3: 'core',
+    glow: soft ? 0.92 : 0.2,
+    alpha: flat ? 1 : Math.min(1, 0.88 + 0.12 * Math.min(1, strength)),
     p: {
       beams,
       angle,
@@ -74,6 +69,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       fan,
       reach,
       calm: calm ? 1 : 0,
+      flat: flat ? 1 : 0,
     },
     close: raysClose,
   });
@@ -89,8 +85,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const inBeam = 0.5 + 0.5 * Math.cos(cross * beams * Math.PI);
     const twinkle = 0.5 + 0.5 * Math.sin(p.u * TAU * 2 + p.r[0] * TAU);
     const lit = 0.35 + 0.65 * inBeam * (0.65 + 0.35 * twinkle);
-    p.alpha *= lit * floorFade * sideFade;
-    p.size *= 0.82 + 0.28 * inBeam;
+    if (flat) {
+      const mask = floorFade * sideFade;
+      p.size *= mask < 0.25 ? 0 : (0.55 + 0.65 * lit) * mask;
+    } else {
+      p.alpha *= lit * floorFade * sideFade;
+      p.size *= 0.82 + 0.28 * inBeam;
+    }
   };
 
   if (dustRate > 0) {
@@ -105,10 +106,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 0.5, gravity: -0.14,
       wobble: calm ? { amp: 0.05, freq: 0.25 } : { amp: 0.16, freq: 0.45 },
       size: [0.046 * Math.sqrt(scaleArea), 0.084 * Math.sqrt(scaleArea)],
-      sizeOver: keys([0, 0.2], [0.2, 1], [0.8, 0.9], [1, 0]),
-      alphaOver: fade(0.2, 0.28),
-      color: [hot, beamRole, beamRole],
-      glow: 0.95,
+      sizeOver: flat ? keys([0, 0], [0.18, 1], [0.82, 0.9], [1, 0]) : keys([0, 0.2], [0.2, 1], [0.8, 0.9], [1, 0]),
+      alphaOver: flat ? 1 : fade(0.2, 0.28),
+      color: ['core', 'primary', 'secondary'],
+      glow: soft ? 0.95 : 0.2,
       each: catchLight,
       close: dustClose,
     });
@@ -125,10 +126,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 0.6, gravity: -0.1,
       size: [0.07 * Math.sqrt(scaleArea), 0.115 * Math.sqrt(scaleArea)],
       sizeOver: keys([0, 0], [0.45, 1], [1, 0]),
-      alphaOver: fade(0.3, 0.35),
+      alphaOver: flat ? 1 : fade(0.3, 0.35),
       spin: calm ? 0 : [-0.45, 0.45],
-      color: [hot, beamRole],
-      glow: 1,
+      color: ['core', 'primary'],
+      glow: soft ? 1 : 0.25,
       each: catchLight,
       close: dustClose,
     });
@@ -139,7 +140,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.light({
     name: 'light',
     pos: [-angle * halfH * 0.15, halfH * 0.2],
-    color: beamRole,
+    color: 'primary',
     intensity: (u) => (calm ? 0.72 : 0.6 + 0.25 * lightPulse(u)) * Math.min(1.4, strength),
     radius: area * 1.4,
     close: { alpha: fall(0, ease.out) },
@@ -154,6 +155,8 @@ export default defineEffect({
   id: 'light.god-rays',
   title: 'Light rays',
   category: 'light',
+  kind: 'lightcast',
+  objects: [],
   use: 'Shafts of sunlight slant through a window, canopy or clouds with fine dust specks drifting through them. Play it centred on the lit area and stop it when the light fades.',
   find: {
     en: ['god rays', 'light rays', 'sunbeams', 'sun shafts', 'crepuscular rays', 'window light', 'canopy light', 'beams of light', 'dust beams'],

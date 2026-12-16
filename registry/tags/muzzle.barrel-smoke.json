@@ -2,7 +2,7 @@
   "v": 1,
   "id": "muzzle.barrel-smoke",
   "src": {
-    "effects/muzzle/barrel-smoke.ts": "a2b449b5ac266338659f81c48a635dbe374f32f753128e21023f102299872659"
+    "effects/muzzle/barrel-smoke.ts": "d916309153bee8a67e10251e6d5f379bc4714f7652d436aacd62b751ae02c638"
   },
   "kind": "vapour",
   "kind2": "trail",

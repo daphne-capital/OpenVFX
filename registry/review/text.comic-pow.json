@@ -1,17 +1,17 @@
 {
   "id": "text.comic-pow",
-  "author": "neon",
+  "author": "fix-19",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/text/comic-pow.ts": "56414625830f17576eadda7283edf739556dbfee9f4caca50365d5c7aea77c95",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/comic-pow.ts": "dc10ccf15044e1397987d68b66d18b26d6a2880116785c06891deb0c85bcaab6",
+    "effects/text/comic-pow.ts": "ca408f98a440afa85eb8ce7e9e35dff7055034e26553b7203b6037955d154951",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/comic-pow.ts": "0842662b64e4c8ad39258d05cdc7c31286223c7bf4f03ba9915a8830a0790794",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "2698ce0202556b22d24083cc4a957e7a90edef84e375f994ff99471e386052bc",
-  "at": "2026-12-14T14:13:15.634Z",
+  "sheet": "8af4dd90e6af70cb39b281ceece80e8021f03a0d8ec497a0fde2d3942e910c89",
+  "at": "2026-12-16T14:50:56.047Z",
   "history": []
 }

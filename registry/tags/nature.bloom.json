@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bloom",
   "src": {
-    "effects/nature/bloom.ts": "a3d606a5469af21e89d517a84a16fdfe804f80d918dbfec342515717fd6f2f15"
+    "effects/nature/bloom.ts": "1e90396cf6950ce8418170fe3caa048c312778da416241952dd472f37dfab069"
   },
   "kind": "growth",
   "kind2": null,

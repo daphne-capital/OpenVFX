@@ -1,16 +1,16 @@
 {
   "id": "destruction.glass-shatter",
-  "author": "neon",
+  "author": "fix-10",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/glass-shatter.ts": "4f61b1c77e264ba37b20f26dc977eb98fe00da9223bf60831d89947beb46500a",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/destruction/glass-shatter.ts": "aca3fe121f288773f3530c08d3f461168e809c0adb5a5e2cb5b4b012d706c2a0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/glass.ts": "1d2b127d98f8a8e31387431530b7a351beee09329783f81a1c5b220d97e8b02e"
   },
-  "sheet": "8f4277c1248a9d0a4d6571b68687c1d2a1af2ed3af5a046c70fdd143d7cfd6da",
-  "at": "2026-12-14T06:21:27.973Z",
+  "sheet": "b25aca626798e05aac5d28d73eeed45e190aa2df7c805b9325dce5f4cb0face0",
+  "at": "2026-12-16T14:29:44.064Z",
   "history": []
 }

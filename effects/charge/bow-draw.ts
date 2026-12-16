@@ -231,6 +231,8 @@ export default defineEffect({
   id: 'charge.bow-draw',
   title: 'Bow draw',
   category: 'charge',
+  kind: 'glow',
+  objects: [],
   use: 'An archer draws a charged shot: place at the arrow tip pointing along +x while holding the draw, and stop it when the arrow fires.',
   find: {
     en: ['bow draw', 'charged arrow', 'archery charge', 'arrow glint', 'bow charge', 'aiming glint', 'charged shot', 'sniper glint'],
@@ -267,8 +269,8 @@ export default defineEffect({
       params: { sharpness: 0.65, sightSpread: 0.14, motes: 34, fillTime: 1.25 },
     },
     quickdraw: {
-      about: 'A rapid snapshot: locks to full charge in under half a second with a compact star and brisk release.',
-      params: { fillTime: 0.4, starSize: 0.48, shaftLength: 1.1, pulseSize: 0.8, motes: 8 },
+      about: 'A rapid snapshot: locks to full charge in under half a second with a bold compact star, brisk rails and lively motes.',
+      params: { fillTime: 0.4, starSize: 0.64, sharpness: 1.25, shaftLength: 1.45, pulseSize: 1.05, motes: 20 },
       pitch: 1.25,
       speed: 1.15,
     },
@@ -280,9 +282,10 @@ export default defineEffect({
       pitch: 0.8,
     },
     stealth: {
-      about: 'A quiet hunter sight: slender emerald aiming rails and a small pinpoint glint with no motes or camera kick.',
-      colors: ['#52e685', '#177a4a', '#c8ff6b'],
-      params: { starSize: 0.42, sharpness: 0.6, motes: 0, pulseSize: 0.7 },
+      about: 'A quiet hunter sight: long slender emerald aiming rails, a crisp glint and reticle pulse with no halo, motes or camera kick.',
+      colors: ['#1cd474', '#0b6b40', '#54f0a0'],
+      blend: 'normal',
+      params: { starSize: 0.58, sharpness: 0.85, shaftLength: 2.05, sightSpread: 0.16, motes: 0, pulseSize: 1.4, streakReach: 2.05 },
       parts: { glow: { off: true } },
       volume: 0.45,
       shake: 0,

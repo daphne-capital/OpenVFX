@@ -131,7 +131,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     drag: 2.1, gravity: fx.p.gravity * 0.85,
     size: [0.05, 0.08], aspect: pixel ? [1.3, 2.2] : [2.6, 4.8],
     sizeOver: fall(0.35, ease.out), alphaOver: fall(0.45),
-    color: ['core', 'primary', 'secondary'], glow: soft ? 0.95 : 0.2,
+    color: ['core', 'primary', 'secondary', 'accent'], glow: soft ? 0.95 : 0.2,
   });
 
   // ---- 4 & 5. Primary angular shards + secondary floor-shatter glitter (two sims from one shared seed so
@@ -224,7 +224,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
           life: Math.min(SIM_END - 0.04, rng.range(0.72, 1.0)),
           big,
           bounced: false,
-          tone: rng.next(),
+          tone: (panePhase + i * 0.61803398875) % 1,
           r: rng.next(),
         });
       }
@@ -314,8 +314,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
         const aspect = Math.max(1.3, sh.aspect * (0.8 + 0.45 * (1 - face)));
 
         // Paint strictly by theme roles (`core`, `primary`, `secondary`, `accent`) so any recolour reaches every shard.
-        // Majority primary glass with secondary bevel depth and rare accent highlights keeps the palette cohesive.
-        const baseRole: Role = sh.tone < 0.68 ? 'primary' : sh.tone < 0.9 ? 'secondary' : 'accent';
+        // Primary leads with real secondary and accent shares across every shard size so 3-colour palettes read clearly.
+        const baseRole: Role = sh.tone < 0.5 ? 'primary' : sh.tone < 0.75 ? 'secondary' : 'accent';
         const color: Role = flashing ? 'core' : baseRole;
         const alpha = soft ? (0.88 + 0.12 * glint) * clamp01(1 - Math.max(0, u - 0.76) / 0.24) : 1;
 
@@ -375,7 +375,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
         // Twinkling sparkle on the floor: pops into crisp bright core glints as chips settle.
         const tw = 0.5 + 0.5 * Math.sin(gl.age * (calm ? 8 : 22) + gl.phase);
         const bright = tw > 0.6;
-        const role: Role = bright ? 'core' : gl.r < 0.76 ? 'primary' : 'accent';
+        const role: Role = bright ? 'core' : gl.r < 0.46 ? 'primary' : gl.r < 0.73 ? 'secondary' : 'accent';
         const size = gl.size * env * (0.78 + 0.55 * tw);
 
         pen.mark({
@@ -430,6 +430,8 @@ export default defineEffect({
   id: 'destruction.glass-shatter',
   title: 'Glass shatter',
   category: 'destruction',
+  kind: 'debris',
+  objects: [],
   use: 'A window, pane or bottle shatters from an impact: cracks race across the glass before angular shards burst toward +x, tumble in the light and break into glitter on the floor. Place it at the impact point.',
   find: {
     en: ['glass shatter', 'shatter', 'break glass', 'window break', 'broken glass', 'glass shards', 'bottle smash', 'pane shatter', 'crystal break'],
@@ -485,8 +487,8 @@ export default defineEffect({
   variants: {
     bottle: {
       about: 'A green glass bottle smashing: a narrow pane bursting into small fast shards and bright floor glitter.',
-      colors: ['#7dff9a', '#1e7a42', '#e8fff0'],
-      params: { paneSize: 0.55, paneAspect: 0.4, shards: 18, shardSize: 0.7, push: 5.0, cracks: 6 },
+      colors: ['#1eb854', '#0e592b', '#6ec418', '#b8f268'],
+      params: { paneSize: 0.72, paneAspect: 0.42, shards: 28, shardSize: 0.95, push: 4.4, cracks: 6, glitter: 5 },
       pitch: 1.35, volume: 0.85,
     },
     stainedGlass: {
@@ -497,12 +499,12 @@ export default defineEffect({
     },
     windshield: {
       about: 'A wide tempered windshield crumbling: dense spiderweb cracks bursting into dozens of fine chips that drop steeply.',
-      colors: ['#b8eeff', '#4d8fb8', '#ffffff'],
+      colors: ['#4cb8e6', '#25668c', '#7bc8e2', '#f2fbff'],
       params: { paneSize: 1.15, paneAspect: 1.4, cracks: 14, shards: 48, shardSize: 0.55, push: 2.2, gravity: 15, glitter: 4 },
     },
     crystal: {
       about: 'A heavy crystal barrier breaking: big slow-tumbling blue chunks pushed far forward with no floor glitter.',
-      colors: ['#5ce6ff', '#2255ff', '#d4f8ff'],
+      colors: ['#38d4ff', '#1e4ee6', '#7294ff', '#e0faff'],
       params: { paneSize: 1.3, shardSize: 1.75, shards: 14, push: 6.5, tumble: 0.65, glitter: 0 },
       parts: { glitter: { off: true } }, pitch: 0.7, shake: 1.6,
     },

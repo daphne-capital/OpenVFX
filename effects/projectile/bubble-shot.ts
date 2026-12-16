@@ -55,6 +55,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     ? 1
     : (u: number): number => (u < snapStart ? 1 : Math.max(0, 1 - (u - snapStart) / Math.max(0.01, 1 - snapStart)));
 
+  const smallBoost = Math.max(0, 0.62 - size);
   fx.shape(wobbleBubble, {
     name: 'bubble',
     dur: bubbleDur,
@@ -66,7 +67,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     glow: flat ? 0 : 0.82,
     p: {
       radius: bubbleRadius,
-      rim: flat ? 0.13 : 0.088,
+      rim: flat ? Math.min(0.22, 0.14 + smallBoost * 0.22) : Math.min(0.14, 0.092 + smallBoost * 0.12),
       wobble,
       freq: calm ? 1 : Math.max(2, Math.round(flight * 3.5)),
       tint: 0.34,
@@ -96,10 +97,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
       drag: 2.2,
       gravity: -1.1,
       wobble: { amp: 0.07 * Math.max(0.3, wobble), freq: 3.4 },
-      size: [Math.max(0.11, size * 0.28), Math.max(0.16, size * 0.44)],
+      size: [Math.max(0.14, size * 0.3), Math.max(0.19, size * 0.46)],
       sizeOver: trailShrink,
       alphaOver: flat ? undefined : fall(0.55),
-      color: ['core', 'accent'] as readonly Role[],
+      color: ['primary', 'accent'] as readonly Role[],
       glow: flat ? 0 : 0.95,
       world: true,
     });
@@ -120,7 +121,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.055, 0.085],
       sizeOver: trailShrink,
       alphaOver: flat ? undefined : fall(0.5),
-      color: ['core', 'primary'] as readonly Role[],
+      color: ['primary', 'secondary', 'core'] as readonly Role[],
       glow: flat ? 0 : 0.95,
       world: true,
     });
@@ -255,6 +256,8 @@ export default defineEffect({
   id: 'projectile.bubble-shot',
   title: 'Bubble shot',
   category: 'projectile',
+  kind: 'bubbles',
+  objects: [],
   use: 'A slow, wobbly bubble floats toward a target and pops into droplets and mist on arrival. Give it a start and optional target.',
   find: {
     en: ['bubble shot', 'bubble projectile', 'water bubble', 'soap bubble', 'floating orb', 'bubble spell', 'water shot', 'pop bubble'],
@@ -290,7 +293,8 @@ export default defineEffect({
     },
     tiny: {
       about: 'A quick tiny bubble pellet: small, brisk and steady with minimal trail and a crisp little pop.',
-      params: { size: 0.3, speed: 6.5, wobble: 0.35, trail: 2, droplets: 8, mist: 2 },
+      colors: ['#00c8e8', '#1b499e', '#ff5e8a'],
+      params: { size: 0.38, speed: 5.2, range: 3.4, wobble: 0.35, trail: 3, droplets: 12, mist: 3 },
     },
     frost: {
       about: 'A chilled ice bubble: crisp icy blue sphere with almost no wobble that snaps into sharp droplets without mist.',

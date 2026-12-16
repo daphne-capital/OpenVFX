@@ -63,7 +63,7 @@ vec4 shape(vec2 uv) {
 
   // 2. Lower-right curved bounce reflection inside the bubble (gives clear 3D glass depth and secondary sheen).
   vec2 bc = rot2(0.76) * (s - vec2(0.36, -0.37));
-  float dBounce = (length(bc / vec2(0.32, 0.115)) - 1.0) * 0.1;
+  float dBounce = (length(bc / vec2(0.35, 0.13)) - 1.0) * 0.1;
   float bounceA = fill(dBounce) * body * mix(0.68, 1.0, S) * step(max(0.02, 2.2 * px), R * 0.2);
   col = bubbleOver(vec4(c2, bounceA), col);
 
@@ -76,12 +76,12 @@ vec4 shape(vec2 uv) {
   float rimA = max(rimFill, rimHalo) * rimOn;
   float crest = max(stroke(d + rimW * 0.5, max(rimW * 0.32, 0.7 * PIXEL)), (1.0 - S) * EDGE * 0.65 * halo(abs(d + rimW * 0.5), rimW));
   vec3 rimBase = mix(c0, c2, 0.22 + 0.52 * irid);
-  vec3 rimC = mix(rimBase, c1, clamp(crest * mix(0.68, 0.45, S), 0.0, 1.0));
+  vec3 rimC = mix(rimBase, c1, clamp(crest * mix(0.68, 0.28, S), 0.0, 1.0));
   col = bubbleOver(vec4(rimC, clamp(rimA, 0.0, 1.0)), col);
 
   // 4. Crisp outer boundary tint in c2 so the bubble keeps a clear edge on light backgrounds too.
   float dOut = d + rimW * 0.18;
-  float outW = max(rimW * 0.24, 0.75 * PIXEL * S);
+  float outW = max(rimW * 0.28, 0.85 * PIXEL * S);
   float outA = stroke(dOut, outW) * mix(0.7, 1.0, S) * rimOn;
   col = bubbleOver(vec4(c2, outA), col);
 

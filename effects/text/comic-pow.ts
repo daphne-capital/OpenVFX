@@ -90,19 +90,20 @@ function make(fx: Fx<Params>, calm: boolean): void {
     return opp - 0.11 * wob * Math.sin(w * 2 * TAU + 0.7) * (1 - w);
   };
 
-  // ---- 1. Radial comic action lines bursting outward from behind the balloon (0.01..0.34 s).
+  // ---- 1. Radial comic action lines bursting outward from behind the balloon (0.01..0.47 s).
   if (lines > 0.02) {
+    const lineWeight = Math.min(1.4, 0.65 + 0.4 * lines);
     fx.shape(comicLines, {
-      name: 'lines', at: 0.01, dur: 0.33, size: (1.55 + 0.45 * lines) * S, rot: tilt * 0.4,
+      name: 'lines', at: 0.01, dur: 0.46, size: (1.72 + 0.48 * lines) * S, rot: tilt * 0.4,
       color: 'accent', color2: 'secondary', glow: 0.7,
       p: {
-        inner: ramp(0.24, 0.56, ease.outCubic),
-        outer: ramp(0.4, 0.94, ease.outExpo),
-        thick: keys([0, 0.65 * Math.min(1.4, 0.6 + 0.4 * lines)], [0.35, 0.55 * Math.min(1.4, 0.6 + 0.4 * lines)], [0.9, 0], [1, 0]),
+        inner: ramp(0.24, 0.52, ease.outCubic),
+        outer: ramp(0.45, 0.94, ease.outExpo),
+        thick: keys([0, 0.8 * lineWeight], [0.45, 0.68 * lineWeight], [0.9, 0], [1, 0]),
         count: Math.round(12 + 4 * lines),
         phase,
       },
-      alpha: flat ? keys([0, 1], [0.9, 1], [1, 0]) : fall(0.42, ease.out),
+      alpha: flat ? keys([0, 1], [0.9, 1], [1, 0]) : fall(0.5, ease.out),
     });
   }
 
@@ -130,7 +131,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
 
   // ---- 3. Bold comic word tilted the opposite way: themes with thin font outlines also get a crisp ink drop-shadow.
-  const baseTextSize = 0.78 * wordSize * S;
+  const baseTextSize = 0.8 * wordSize * S;
   if (fx.look.theme.font.outline < 0.15) {
     const shadowOff = 0.045 * S;
     fx.text({
@@ -155,18 +156,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (sparks >= 1) {
     fx.sprites({
       name: 'sparks', at: 0.01, sprite: 'flare', count: Math.max(3, Math.round(sparks * 0.55)) * n, emit: 0.03,
-      life: [0.34, 0.58], from: { shape: 'ring', r: 0.75 * S },
+      life: [0.36, 0.6], from: { shape: 'ring', r: 0.75 * S },
       speed: calm ? [1.1 * S, 2.2 * S] : [2.2 * S, 4.4 * S], drag: 3.4, gravity: 3.2 * S,
-      size: [0.13 * S * P, 0.23 * S * P], sizeOver: keys([0, 0.4], [0.18, 1.05], [0.78, 0.8], [1, 0]),
-      rot: [0, TAU], spin: calm ? 0 : [-5, 5], alphaOver: fade(0.05, 0.25),
-      color: ['accent', 'gold', 'secondary'], glow: 0.85,
+      size: [0.145 * S * P, 0.245 * S * P], sizeOver: keys([0, 0.4], [0.18, 1.05], [0.78, 0.82], [1, 0]),
+      rot: [0, TAU], spin: calm ? 0 : [-5, 5], alphaOver: flat ? keys([0, 1], [0.85, 1], [1, 0]) : fade(0.05, 0.25),
+      color: ['accent', 'accent', 'gold'], glow: 0.85,
     });
     fx.sprites({
       name: 'sparks', at: 0.01, sprite: 'spark', count: Math.max(3, Math.round(sparks * 0.55)) * n, emit: 0.03,
-      life: [0.24, 0.44], from: { shape: 'ring', r: 0.82 * S },
+      life: [0.26, 0.46], from: { shape: 'ring', r: 0.82 * S },
       speed: calm ? [1.6 * S, 3.0 * S] : [3.2 * S, 6.2 * S], drag: 4.5, gravity: 4.2 * S,
-      size: [0.065 * S * P, 0.105 * S * P], aspect: [2.0, 3.6], sizeOver: fall(0.35), alphaOver: fall(0.4),
-      color: [hot, 'accent', 'secondary'], glow: 0.9,
+      size: [0.075 * S * P, 0.12 * S * P], aspect: [2.0, 3.6], sizeOver: fall(0.35),
+      alphaOver: flat ? keys([0, 1], [0.85, 1], [1, 0]) : fall(0.4),
+      color: ['accent', 'accent', 'secondary'], glow: 0.9,
     });
   }
 
@@ -194,7 +196,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     life: [0.09, 0.14], from: { shape: 'ring', r: 0.24 * S },
     speed: [1.8 * S, 3.6 * S], drag: 5, gravity: 2.5 * S,
     size: [0.065 * S * P, 0.11 * S * P], sizeOver: keys([0, 0.9], [0.65, 0.85], [1, 0]),
-    alphaOver: fade(0.05, 0.2), color: ['accent', 'gold', 'secondary'], glow: 0.9,
+    alphaOver: fade(0.05, 0.2), color: ['accent', 'accent', 'gold'], glow: 0.9,
   });
 
   // ---- 6. Light, camera feel, and sounds.
@@ -211,6 +213,8 @@ export default defineEffect({
   id: 'text.comic-pow',
   title: 'Comic impact word',
   category: 'text',
+  kind: 'glyph',
+  objects: ['balloon'],
   use: 'A comic-book sound word bursts out of a heavy hit: place at the contact point and pass text such as "POW!", "BAM!" or "WHAM!".',
   find: {
     en: ['comic pow', 'pow', 'bam', 'wham', 'comic hit', 'onomatopoeia', 'impact word', 'cartoon hit', 'starburst text'],

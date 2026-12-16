@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.halo",
   "src": {
-    "effects/holy/halo.ts": "44b1dcab4bb855daf14878b2e94670ff1c92c4bc25627b277c92a106b5aae0ad"
+    "effects/holy/halo.ts": "49d04437a878ae6cbe6ee12959ae6984b55c593226643e7dd9cfa542140d3da1"
   },
   "kind": "rim",
   "kind2": "glow",

@@ -380,6 +380,8 @@ export default defineEffect({
   id: 'reward.coin-shower',
   title: 'Coin shower',
   category: 'reward',
+  kind: 'debris',
+  objects: [],
   use: 'A jackpot or big treasure payout: play where the coins erupt so a fountain of flipping gold coins arcs up, bounces once and settles.',
   find: {
     en: ['coin shower', 'coin fountain', 'jackpot', 'treasure', 'gold rain', 'loot fountain', 'coins burst', 'big reward', 'payout'],
@@ -392,7 +394,6 @@ export default defineEffect({
   center: [0, 1.35],
   // At height 4.5, spread 3.4 and bounce 0.78, bouncing coins reach ~5.5 units from the frame centre.
   extentMax: 5.5,
-  source: 'loot/coin-shower-arc',
   params: {
     coins: { default: 36, min: 20, max: 60, about: 'Number of coins bursting out in the fountain; rounded to a whole number.' },
     height: { default: 2.8, min: 1.4, max: 4.5, about: 'Peak height of the coin fountain arcs above the origin, in units.' },
@@ -412,9 +413,9 @@ export default defineEffect({
       shake: 1.4,
     },
     silver: {
-      about: 'A crisp shower of silver coins: cool bright platinum discs tumbling swiftly with lively bounce and sharp glints.',
-      colors: ['#dce6f2', '#8fa4bd', '#ffffff'],
-      params: { coins: 34, flipSpeed: 1.7, bounce: 0.65, coinSize: 0.14, glint: 1.5 },
+      about: 'A crisp shower of silver coins: cool platinum discs with steel-shaded backs tumbling swiftly with lively bounce and icy glints.',
+      colors: ['#8da4bf', '#506784', '#6ea0d4'],
+      params: { coins: 38, flipSpeed: 1.7, bounce: 0.65, coinSize: 0.165, sparkles: 26, glint: 1.5 },
       pitch: 1.22,
     },
     ruby: {
@@ -425,8 +426,9 @@ export default defineEffect({
       pitch: 1.1,
     },
     small: {
-      about: 'A modest pouch of coins: twenty small, low-arcing pieces with light sparkles, low bounce and no gold dust.',
-      params: { coins: 20, height: 1.6, spread: 1.0, coinSize: 0.11, sparkles: 8, bounce: 0.25 },
+      about: 'A modest pouch of coins: a light handful of warm, low-arcing pieces with soft sparkles, low bounce and no gold dust.',
+      colors: ['#e09418', '#9e5408', '#ffc83d'],
+      params: { coins: 24, height: 1.75, spread: 1.45, coinSize: 0.145, sparkles: 16, bounce: 0.26 },
       parts: { motes: { off: true } },
       volume: 0.65,
       shake: 0,

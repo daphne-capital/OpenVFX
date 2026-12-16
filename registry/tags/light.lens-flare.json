@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lens-flare",
   "src": {
-    "effects/light/lens-flare.ts": "6fe419d1f2277e2a12e1d5ff3b67767c65ffcb842669b8235c57da32080e0b33"
+    "effects/light/lens-flare.ts": "6c2b9aa27f0a7e60b980b2f9d0f483cc9a4e60edc52ef4fa1c89084626be49c4"
   },
   "kind": "glints",
   "kind2": "glow",

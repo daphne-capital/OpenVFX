@@ -1,17 +1,17 @@
 {
   "id": "explosion.shockwave",
-  "author": "neon",
+  "author": "fix-4",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/explosion/shockwave.ts": "c89365d9b589736759a140db34784af8d9c3d494ac56f43ce41dd245cfe677ff",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/shockwave.ts": "912af0ebe0a0f665efc347bfabc2e93c4b0d6a7a08b8f5364c8e5c2073be8abd",
+    "effects/explosion/shockwave.ts": "8a3d7bb73d3c1df12bb05c554b291fb82678fc4767c13760a667986dba555ba0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/shockwave.ts": "e780655e0e8b8498e282d6fde640d53d10fc8ca6ecf27d74045df652cb687958",
     "shapes/warp.ts": "29c4f3f77c4616ffae88424b7ff749a219c82ab83e55f9e6a7f503d02ba58458"
   },
-  "sheet": "ef4079d234defafe3ff3f6b89c4b5234eabdce191e9ac099168581ff4e1ce308",
-  "at": "2026-12-14T07:59:17.936Z",
+  "sheet": "dd720e96c0112ff4fa7b170812e9dacb057103257a5e3b042eeea0262ac49168",
+  "at": "2026-12-16T14:21:31.169Z",
   "history": []
 }

@@ -1,0 +1,16 @@
+{
+  "id": "ambient.mindfulness",
+  "author": "build-19",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/mindfulness.ts": "6b9365d4769041fbc68ce743178391bddc7e734f231592baf27bdaf1ed99fd2d",
+    "shapes/ambient-mindfulness.ts": "6b50a359565e72716db32527dae6cca23150af89a073a1c3bfbf37eb7b2cc06d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "bcecb51f4c4e274b6dbac0097b946da6af8a179fa1cdc05cea8afcba75393231",
+  "at": "2026-12-16T14:28:50.660Z",
+  "history": []
+}

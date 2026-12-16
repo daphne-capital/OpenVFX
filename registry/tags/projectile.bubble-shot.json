@@ -2,7 +2,7 @@
   "v": 1,
   "id": "projectile.bubble-shot",
   "src": {
-    "effects/projectile/bubble-shot.ts": "274a4940a5bb9f7fc0ea8c5199a60d660034cd7f8a1607f1da9011504cfca33b"
+    "effects/projectile/bubble-shot.ts": "51af6d942c62007e9fd9b25fb4ac6e7f927acffa57787523b655e08823d62fba"
   },
   "kind": "bubbles",
   "kind2": "spray",

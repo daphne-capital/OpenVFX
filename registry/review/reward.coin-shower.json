@@ -1,16 +1,16 @@
 {
   "id": "reward.coin-shower",
-  "author": "neon",
+  "author": "fix-18",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/reward/coin-shower.ts": "0db0fe01789a95fe87abdfd1d08c67ff1547f0fff7b2911ad728c052fc7b8255",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/reward/coin-shower.ts": "093ecaf9e179ad65245b7f57e4bd3e94db38d72b4bfc7df94a71ca73cb3f18b4",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "c91c95d4d5e636faef682f15a4d3296128d07cb373dccd7e2545f67a24cb708e",
-  "at": "2026-12-14T13:04:44.642Z",
+  "sheet": "7b9a640e4af8761f37845c39372e2e4e5ba9a1865f310e8804dd22028b85f4b9",
+  "at": "2026-12-16T14:50:19.671Z",
   "history": []
 }

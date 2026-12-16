@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "3bf8880adeefb319f611f750d28d47a89161c8d3c20490b955ff1c9a6147199c"
+    "effects/destruction/crack-spread.ts": "25ad232350dd335c4c722d3a59b74564d51be3903c6bb2d1aa68139b47704b52"
   },
   "kind": "branch",
   "kind2": null,

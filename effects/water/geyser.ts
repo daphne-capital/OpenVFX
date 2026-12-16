@@ -369,6 +369,8 @@ export default defineEffect({
   id: 'water.geyser',
   title: 'Geyser',
   category: 'water',
+  kind: 'spray',
+  objects: ['dome'],
   use: 'A pressurized column of water erupts from the ground, breaks into a wide umbrella of falling drops and floor splashes, then collapses into lingering mist. Place it at ground level.',
   find: {
     en: ['geyser', 'water geyser', 'water jet', 'water column', 'fountain', 'eruption', 'water pillar', 'spout', 'hydro burst'],
@@ -409,11 +411,12 @@ export default defineEffect({
       params: { height: 3.6, width: 0.88, bubbles: 36, drops: 88, splashes: 54, mist: 44 },
     },
     oil: {
-      about: 'A heavy dark gusher that multiplies over bright scenes: thick slow column and heavy raining droplets.',
-      colors: ['#3b2f63', '#151026', '#7968a8'],
-      blend: 'multiply',
+      about: 'A heavy dark crude-oil gusher with glossy petrol sheen: thick slow column and heavy raining droplets.',
+      colors: ['#433f4a', '#17151c', '#a39378'],
+      blend: 'normal',
       speed: 0.8,
-      params: { height: 4.5, width: 1.05, spray: 0.85, mist: 16 },
+      particleSize: 1.15,
+      params: { height: 4.5, width: 1.05, spray: 0.85, drops: 84, mist: 16 },
     },
     tidal: {
       about: 'A colossal ocean blowhole: towering broad column with a wide umbrella of drops, heavy splashes and stronger rumble.',

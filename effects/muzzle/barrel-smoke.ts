@@ -64,7 +64,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: keys([0, heatR * (flat ? 1.22 : 0.58)], [0.3, heatR * (flat ? 1.06 : 0.5)], [0.78, heatR * 0.32], [0.94, 0], [1, 0]),
       color: 'accent', color2: 'core', glow: flat ? 0 : 0.85,
       alpha: flat ? keys([0, 1], [0.92, 1], [0.96, 0], [1, 0]) : fall(0.22, ease.out),
-      p: { radius: 0.62, bloom: flat ? 0 : 0.5 },
+      p: { radius: 0.62, hole: -0.1, bloom: flat ? 0 : 0.5 },
     });
     fx.light({
       name: 'light', dur: heatDur, color: 'accent',
@@ -194,6 +194,8 @@ export default defineEffect({
   id: 'muzzle.barrel-smoke',
   title: 'Barrel smoke',
   category: 'muzzle',
+  kind: 'vapour',
+  objects: [],
   use: 'A thin, curling ribbon of smoke rises from a hot gun barrel after firing; place at the barrel tip to follow a muzzle flash.',
   find: {
     en: ['barrel smoke', 'gun smoke', 'muzzle smoke', 'gunsmoke', 'smoking barrel', 'hot barrel', 'aftermath smoke', 'smoke wisp'],
@@ -230,10 +232,10 @@ export default defineEffect({
     },
     silenced: {
       about: 'A suppressed shot: a slender, slow wisp of cool steel smoke with no tip glow and no embers.',
-      colors: ['#8cb8d9', '#4c6278', '#bfe6ff'],
+      colors: ['#63a9de', '#446c8f', '#a6dcff'],
       speed: 0.8,
-      opacity: 0.85,
-      params: { amount: 7, curl: 0.7, thickness: 0.14, heat: 0, embers: 0, puff: 0.5 },
+      glow: 0.75,
+      params: { amount: 14, curl: 0.7, height: 2.55, thickness: 0.21, heat: 0, embers: 0, puff: 1.0 },
     },
     plasma: {
       about: 'An energy weapon venting heat: bright cyan-violet vapour curling tightly from a hot emitter.',

@@ -94,7 +94,12 @@ function make(fx: Fx<Param>, calm: boolean): void {
     const w = fx.p.streakWidth * (1.08 - 0.36 * edgeDist) * Math.sqrt(k);
     const dur = 0.24 + 0.05 * (1 - edgeDist);
     const at = 0.004 * (i % 3);
-    const palette: readonly Role[] = i % 3 === 1 ? ['secondary', 'accent', 'core'] : ['secondary', 'primary', 'core'];
+    const palette: readonly Role[] =
+      i % 3 === 1
+        ? ['secondary', 'accent', 'core']
+        : i % 3 === 2
+          ? ['secondary', 'secondary', 'core']
+          : ['primary', 'primary', 'core'];
 
     fx.ribbon({
       name: 'streaks',
@@ -159,8 +164,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       alphaOver: fade(0.04, 0.3),
       rot: [0, TAU],
       spin: [-2.2, 2.2],
-      color: ['core', 'primary', 'secondary'],
-      glow: soft ? 0.38 : 0.2,
+      color: ['primary', 'secondary', 'secondary'],
+      glow: soft ? 0.52 : 0.2,
     });
     if (wakeDust >= 1) {
       fx.sprites({
@@ -181,8 +186,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
         alphaOver: fade(0.04, 0.3),
         rot: [0, TAU],
         spin: [-1.8, 1.8],
-        color: ['primary', 'secondary'],
-        glow: soft ? 0.28 : 0.14,
+        color: 'secondary',
+        glow: soft ? 0.38 : 0.14,
       });
     }
   }
@@ -224,6 +229,8 @@ export default defineEffect({
   id: 'dash.burst',
   title: 'Dash',
   category: 'dash',
+  kind: 'spray',
+  objects: [],
   use: 'A character dashes along the ground. Play it at their feet where the dash starts, pointed along the dash direction.',
   find: {
     en: ['dash', 'ground dash', 'dodge', 'sprint burst', 'speed lines', 'kickoff', 'lunge', 'evade', 'boost'],
@@ -239,12 +246,12 @@ export default defineEffect({
   elemental: true,
   params: {
     length: { default: 2.7, min: 1.2, max: 4.4, about: 'How far ahead along +x the speed streaks reach, in units.' },
-    dust: { default: 12, min: 0, max: 28, about: 'How many dust puffs kick back along -x from the feet.' },
+    dust: { default: 12, min: 0, max: 28, about: 'How many dust puffs kick back along -x from the feet (0 for none).' },
     streaks: { default: 6, min: 3, max: 10, about: 'How many speed streaks are drawn along the dash path; rounded to a whole number.' },
     streakWidth: { default: 0.18, min: 0.08, max: 0.34, about: 'Thickness of the main speed streaks in units.' },
     spread: { default: 0.85, min: 0.3, max: 1.4, about: 'Vertical height band across the character that the speed streaks fill, in units.' },
     ringSize: { default: 1.0, min: 0.45, max: 1.9, about: 'Radius of the floor air ring that pops at the start point, in units.' },
-    pebbles: { default: 10, min: 0, max: 24, about: 'How many small pebbles skitter back off the floor.' },
+    pebbles: { default: 10, min: 0, max: 24, about: 'How many small pebbles skitter back off the floor (0 for none).' },
     kick: { default: 1, min: 0.4, max: 1.7, about: 'How hard the dust and pebbles kick back along -x: 0.4 is a light step, 1.7 a forceful launch.' },
   },
   variants: {

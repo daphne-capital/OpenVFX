@@ -89,7 +89,7 @@ vec4 shape(vec2 uv) {
   // Faceted crystalline body colour: deeper c2 facets, brighter c0 planes, upper-left specular bevel.
   float facetTone = hash21(vec2(id1 * 3.19 + 0.7, sSeed * 7.7));
   float bevel = clamp(dot(uv, vec2(-0.55, 0.75)) * 0.55 + 0.45, 0.0, 1.0);
-  vec3 bodyCol = mix(c2, c0, clamp(0.25 + 0.55 * facetTone + 0.25 * bevel, 0.0, 1.0));
+  vec3 bodyCol = mix(c2, c0, clamp(0.12 + 0.68 * facetTone + 0.2 * bevel, 0.0, 1.0));
   bodyCol = mix(bodyCol, c1, clamp(0.18 * bevel + 0.65 * p_flare, 0.0, 1.0));
   // Soft themes: translucent crystal body (brighter near rim); flat themes: crisp opaque crystal facets.
   float rimFactor = smoothstep(-0.38, 0.0, dBody);

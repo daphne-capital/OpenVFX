@@ -29,7 +29,7 @@ vec4 shape(vec2 uv) {
   for (int i = 0; i < 3; i++) {
     float fi = float(i);
     float on = step(fi, p_count - 0.5);
-    float lead = 1.0 - fi * 0.25;
+    float lead = 1.0 - fi * 0.42;
 
     // Animated rippling mode
     float ti = fract(ph - fi * 0.16);
@@ -81,11 +81,11 @@ vec4 shape(vec2 uv) {
   // Hot centre ridge inside each chevron, shading to primary and accent on trailing chevrons.
   float hot = 1.0 - smoothstep(-bestHalfW, 0.0, bestD);
   vec3 base = mix(c2, c0, clamp(bestLead, 0.0, 1.0));
-  vec3 fillCol = mix(base, c1, clamp(hot * (0.55 + 0.35 * EDGE), 0.0, 1.0));
+  vec3 fillCol = mix(base, c1, clamp(hot * (0.35 + 0.28 * EDGE), 0.0, 1.0));
   // Scale distance for ink so thin chevrons get a crisp border rather than turning all ink in toon.
   float inkD = bestD * max(1.0, 0.14 / max(bestHalfW, 1e-4));
   vec3 solidRgb = inked(fillCol, inkD);
-  vec3 rgb = mix(c0, solidRgb, clamp(solidA / max(cover, 1e-4), 0.0, 1.0));
+  vec3 rgb = mix(base, solidRgb, clamp(solidA / max(cover, 1e-4), 0.0, 1.0));
   return vec4(rgb, cover);
 }`,
 });
@@ -120,11 +120,11 @@ export const hasteDraft = defineShape({
   float cover = clamp(max(solidA, glowA), 0.0, 1.0);
   if (cover <= 0.001) return vec4(c0, 0.0);
 
-  vec3 base = mix(c2, c0, smoothstep(0.25, 0.72, w1));
-  vec3 hotCol = mix(base, c1, smoothstep(0.58, 0.84, w1) * 0.7);
+  vec3 base = mix(c2, c0, smoothstep(0.42, 0.78, w1));
+  vec3 hotCol = mix(base, c1, smoothstep(0.64, 0.86, w1) * 0.6);
   float inkD = d1 * max(1.0, 0.15 / max(hw1, 1e-4));
   vec3 solidRgb = inked(hotCol, inkD);
-  vec3 rgb = mix(c0, solidRgb, clamp(solidA / max(cover, 1e-4), 0.0, 1.0));
+  vec3 rgb = mix(base, solidRgb, clamp(solidA / max(cover, 1e-4), 0.0, 1.0));
   return vec4(rgb, cover);
 }`,
 });

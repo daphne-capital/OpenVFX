@@ -1,16 +1,16 @@
 {
   "id": "heal.rain",
-  "author": "neon",
+  "author": "fix-12",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/heal/rain.ts": "02f21d05fb558bb782ad44821edac80af4683119d084c8b0f06a106a715e719a",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/heal-rain.ts": "2a9b51f96563e5a045f3e3233b2af221b59ed3ac018d4187e4c80a1bbc7abfa2"
+    "effects/heal/rain.ts": "9fa7e8f30fec1e9f3cf9134d1b41c080e7a8da0f34c43536f51d614d597686d6",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/heal-rain.ts": "42c55ce3bc634cdd8ebf67e8abe2a19713cf7d46eedec5960e5d89fe2759d237"
   },
-  "sheet": "f997f3802ef958e4f81509a87f4ea2075d05bd33d3d743d8e63e86da7c4485dc",
-  "at": "2026-12-14T07:52:15.059Z",
+  "sheet": "ce35b0feac95d32715f540ab7030ca0b9fc68bded2e7460447d176da049c54da",
+  "at": "2026-12-16T14:44:09.739Z",
   "history": []
 }

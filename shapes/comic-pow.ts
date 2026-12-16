@@ -120,9 +120,10 @@ export const comicLines = defineShape({
   float r0 = p_inner * (0.85 + 0.25 * h1);
   float r1 = p_outer * (0.78 + 0.22 * h2);
   float t = clamp((r - r0) / max(r1 - r0, 0.02), 0.0, 1.0);
-  // Sharp needle taper: widest near mid-inner, pointed at both ends.
-  float taper = sin(t * 3.14159265) * (1.0 - 0.35 * t);
-  float halfAng = 0.095 * p_thick * taper;
+  // Sharp needle taper: bold graphic wedges in toon, crisp separated rays in pixel, sleeker needles in soft neon.
+  float taper = sin(t * 3.14159265) * (1.0 - 0.25 * t);
+  float flatBoost = PIXEL > 0.0 ? 1.25 : (EDGE < 0.2 ? 1.7 : 1.1);
+  float halfAng = 0.1 * flatBoost * p_thick * taper;
   float dAng = (f - halfAng) * max(r, 0.15) * (6.2831853 / nL);
   float dRad = max(r0 - r, r - r1);
   float d = max(dAng, dRad);
@@ -130,7 +131,8 @@ export const comicLines = defineShape({
   float bodyA = fillw(d, 0.15);
   float haloA = EDGE * 0.45 * halo(max(d, 0.0), 0.045) * step(r0 - 0.05, r) * step(r, r1 + 0.05);
   float alpha = clamp(max(bodyA, haloA), 0.0, 1.0);
-  vec3 col = mix(c1, c0, smoothstep(0.15, 0.75, 1.0 - t));
+  // Inner root blends from c1 while the visible outer action spikes shine in c0.
+  vec3 col = mix(c1, c0, smoothstep(0.08, 0.45, t));
   return vec4(col, alpha);
 }`,
 });

@@ -20,6 +20,7 @@ interface Shard {
   bounces: number;
   bounceFlash: number;
   bounceX: number;
+  bounceY: number;
   phase: number;
   role: Role;
   rand: number;
@@ -57,7 +58,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color: 'primary',
     color2: 'core',
     color3: 'secondary',
-    glow: soft ? 0.72 : 0.1,
+    glow: soft ? 0.45 : 0.1,
     alpha: 1,
     p: {
       crack: (u) => (u < breakU ? ease.outCubic(u / breakU) : 1),
@@ -74,7 +75,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     if (soft) {
       fx.shape(glow, {
         name: 'flash', at: crackTime, dur: 0.1, size: ramp(0.65 * S * k, 1.15 * S * k, ease.outExpo),
-        color: 'primary', color2: 'core', alpha: ramp(0.65, 0, ease.out), glow: 1, p: { power: 2.1 },
+        color: 'primary', color2: 'core', alpha: ramp(0.65, 0, ease.out), glow: 0.7, p: { power: 2.1 },
       });
     }
     fx.shape(burst, {
@@ -82,8 +83,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: flat
         ? keys([0, 0.4 * S * k], [0.22, 1.1 * S * k], [1, 0])
         : ramp(0.45 * S * k, 1.2 * S * k, ease.outExpo),
-      rot: fx.rand.angle(), color: 'primary', color2: 'core',
-      alpha: flat ? 1 : fall(0.25, ease.out), glow: soft ? 0.85 : 0.12,
+      rot: fx.rand.angle(), color: 'accent', color2: 'core',
+      alpha: flat ? 1 : fall(0.25, ease.out), glow: soft ? 0.55 : 0.12,
       p: { spikes: 9, sharp: 2.5, inner: ramp(0.24, 0.08), jitter: 0.55 },
     });
   }
@@ -94,13 +95,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'shock', at: crackTime, dur: ringDur, size: ringSize,
-      color: 'primary', color2: 'core', glow: 0,
+      color: 'accent', color2: 'core', glow: 0,
       p: { radius: ramp(0.26, 0.94, ease.outCubic), width: ramp(0.14, 0) },
     });
   } else {
     fx.shape(ring, {
       name: 'shock', at: crackTime, dur: ringDur, size: ringSize,
-      color: 'primary', color2: 'core', alpha: fall(0.18, ease.out), glow: 0.85,
+      color: 'accent', color2: 'core', alpha: fall(0.18, ease.out), glow: 0.5,
       p: { radius: ramp(0.24, 0.94, ease.outCubic), width: ramp(0.13, 0.02, ease.out), bloom: 0.65 },
     });
   }
@@ -113,7 +114,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const shardScale = fx.p.shardSize * S / Math.pow(chunk, 0.78);
   const restitution = fx.p.bounce;
   const baseGrav = 19.5 * S;
-  const roles: readonly Role[] = ['primary', 'primary', 'secondary', 'accent'];
+  const roles: readonly Role[] = ['primary', 'secondary', 'accent'];
 
   const init = (): ShardState => ({ rng: new Rng(simSeed), shards: [], spawned: false });
 
@@ -144,11 +145,11 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const sz = rng.range(0.095, 0.175) * shardScale;
         const aspect = rng.range(1.4, 2.45);
         const spin = calm ? rng.range(-2.4, 2.4) : rng.sign() * rng.range(6.5, 15.5);
-        const role = roles[rng.int(roles.length)] ?? 'primary';
+        const role = roles[i % roles.length] ?? 'primary';
         s.shards.push({
           x, y,
           vx, vy, rot: rng.angle(), spin, size: sz, aspect,
-          age: 0, life, bounces: 0, bounceFlash: 0, bounceX: x, phase: rng.angle(), role, rand: rng.next(),
+          age: 0, life, bounces: 0, bounceFlash: 0, bounceX: x, bounceY: floorY, phase: rng.angle(), role, rand: rng.next(),
         });
       }
     }
@@ -156,7 +157,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const g = baseGrav * io.gravity;
     const hDrag = Math.exp(-1.45 * dt);
     const vDrag = Math.exp(-(Math.abs(io.gravity) < 0.05 ? 1.45 : 0.25) * dt);
-    const bounceActive = io.gravity > 0.05;
+    const activeFloorY = io.floor ? io.floor.y : floorY;
+    const activeBounce = io.floor ? io.floor.bounce : restitution;
+    const activeFriction = io.floor ? io.floor.friction : 0.65;
+    const bounceActive = io.gravity > 0.05 || Boolean(io.floor);
 
     for (let i = s.shards.length - 1; i >= 0; i -= 1) {
       const p = s.shards[i]!;
@@ -174,26 +178,27 @@ function make(fx: Fx<Params>, calm: boolean): void {
         p.y += p.vy * dt;
         p.rot += p.spin * dt;
 
-        if (bounceActive && p.y <= floorY) {
-          p.y = floorY;
+        if (bounceActive && p.y <= activeFloorY) {
+          p.y = activeFloorY;
           if (p.bounces === 0 && p.vy < -0.25 * S) {
             p.bounces = 1;
             p.bounceFlash = 1;
             p.bounceX = p.x;
-            if (restitution > 0.02) {
-              p.vy = Math.abs(p.vy) * restitution * rng.range(0.84, 1.16);
-              p.vx *= 0.68;
+            p.bounceY = activeFloorY;
+            if (activeBounce > 0.02) {
+              p.vy = Math.abs(p.vy) * activeBounce * rng.range(0.84, 1.16);
+              p.vx *= Math.max(0.1, 1 - 0.5 * activeFriction);
               p.spin = -p.spin * 0.55;
             } else {
               p.vy = 0;
-              p.vx *= 0.3;
+              p.vx *= Math.max(0.05, 1 - 0.85 * activeFriction);
               p.spin *= 0.15;
             }
           } else {
             // After the single bounce, shards settle and slide briefly along the floor line before fading.
             p.bounces = 2;
             p.vy = 0;
-            p.vx *= Math.exp(-8 * dt);
+            p.vx *= Math.exp(-(4 + 6 * activeFriction) * dt);
             p.spin *= Math.exp(-9 * dt);
           }
         }
@@ -208,7 +213,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         // Specular glint as each angular facet turns toward the light, plus a crisp catch-light on floor bounce.
         const glintWave = Math.max(0, Math.sin(p.rot * 2 + p.phase));
         const glint = Math.max(glintWave ** 5, p.bounceFlash * 0.95);
-        const hot = glint > 0.52 || p.age < 0.04;
+        const hot = glint > 0.72;
         const color: Role = hot ? 'core' : p.role;
 
         if (flat) {
@@ -219,12 +224,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
           if (sz > 0.004) {
             pen.mark({
               x: p.x, y: p.y, size: sz, aspect: p.aspect, rot: p.rot,
-              sprite: 'shard', color, alpha: 1, glow: hot ? 0.5 : 0.1, rand: p.rand,
+              sprite: 'shard', color, alpha: 1, glow: hot ? 0.45 : 0.08, rand: p.rand,
             });
             // Crisp floor-bounce catch-light glint at the impact point on the floor line.
             if (p.bounceFlash > 0.22 && u < 0.88) {
               pen.mark({
-                x: p.bounceX, y: floorY, size: p.size * 0.75 * p.bounceFlash, aspect: 1, rot: 0,
+                x: p.bounceX, y: p.bounceY, size: p.size * 0.75 * p.bounceFlash, aspect: 1, rot: 0,
                 sprite: 'flare', color: 'core', alpha: 1, glow: 0.4, rand: p.rand,
               });
             }
@@ -235,13 +240,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
           if (alpha > 0.004) {
             pen.mark({
               x: p.x, y: p.y, size: sz, aspect: p.aspect, rot: p.rot,
-              sprite: 'shard', color, alpha, glow: hot ? 1 : 0.65, rand: p.rand,
+              sprite: 'shard', color, alpha, glow: hot ? 0.85 : 0.32, rand: p.rand,
             });
-            // Inner bright specular facet highlight so crystal shards read crisply on both dark and light backgrounds.
-            pen.mark({
-              x: p.x, y: p.y, size: sz * 0.52, aspect: p.aspect * 0.9, rot: p.rot,
-              sprite: 'shard', color: 'core', alpha: alpha * (0.35 + 0.65 * glint), glow: 0.95, rand: p.rand,
-            });
+            // Inner bright specular facet highlight when a facet catches the light.
+            if (glint > 0.25) {
+              pen.mark({
+                x: p.x, y: p.y, size: sz * 0.5, aspect: p.aspect * 0.9, rot: p.rot,
+                sprite: 'shard', color: 'core', alpha: alpha * glint * 0.75, glow: 0.85, rand: p.rand,
+              });
+            }
             if (glint > 0.62 && u < 0.88) {
               pen.mark({
                 x: p.x, y: p.y, size: sz * 1.25, aspect: 1, rot: p.rot * 0.4,
@@ -251,7 +258,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
             // Floor-bounce catch-light spark marking the floor line when each shard bounces.
             if (p.bounceFlash > 0.1 && u < 0.9) {
               pen.mark({
-                x: p.bounceX, y: floorY, size: sz * 1.05 * p.bounceFlash, aspect: 1, rot: 0,
+                x: p.bounceX, y: p.bounceY, size: sz * 1.05 * p.bounceFlash, aspect: 1, rot: 0,
                 sprite: 'flare', color: 'core', alpha: p.bounceFlash * 0.9, glow: 1, rand: p.rand,
               });
             }
@@ -269,13 +276,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     life: [0.15, 0.28], from: { shape: 'box', w: 0.85 * S, h: 1.15 * S },
     speed: calm ? [1.2 * S, 2.4 * S] : [3.8 * S * fx.p.throw, 7.2 * S * fx.p.throw],
     drag: 5.2, gravity: 5 * S, size: [0.05 * S, 0.08 * S], aspect: [2.2, 4.2],
-    sizeOver: fall(0.25), alphaOver: fall(0.4), color: ['core', 'primary', 'accent'], glow: 1,
+    sizeOver: fall(0.25), alphaOver: fall(0.4), color: ['accent', 'primary', 'core'], glow: 0.65,
   });
   fx.sprites({
     name: 'glints', at: crackTime + 0.01, sprite: 'flare', count: Math.round(5 + fx.p.shards * 0.14) * k, emit: 0.06,
     life: [0.16, 0.3], from: { shape: 'box', w: 0.95 * S, h: 1.25 * S },
     speed: [0.4 * S, 1.5 * S], drag: 3.5, size: [0.08 * S, 0.145 * S],
-    sizeOver: bump(0.25), spin: calm ? 0 : [-4, 4], color: ['core', 'primary'], glow: 1,
+    sizeOver: bump(0.25), spin: calm ? 0 : [-4, 4], color: ['accent', 'core'], glow: 0.75,
   });
 
   // ---- 6. Cold puff of motes hanging at the centre after the shatter.
@@ -286,7 +293,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       fx.shape(glow, {
         name: 'motes', at: crackTime, dur: remain * 0.72,
         size: ramp(0.65 * S, 1.25 * S, ease.outCubic),
-        color: 'secondary', color2: 'primary', glow: 0.85,
+        color: 'secondary', color2: 'primary', glow: 0.45,
         alpha: keys([0, 0], [0.12, 0.28 * Math.min(1.4, moteCount / 16)], [1, 0]),
         p: { power: 1.8 },
       });
@@ -298,7 +305,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [0.45 * S, 1.45 * S], drag: 3.1, gravity: 0.65 * S,
       size: [0.048 * S, 0.088 * S], sizeOver: keys([0, 0.25], [0.14, 1], [0.76, 0.82], [1, 0]),
       alphaOver: fade(0.08, 0.36), wobble: { amp: 0.09 * S, freq: 1.9 },
-      color: ['core', 'primary', 'secondary'], glow: 1,
+      color: ['primary', 'secondary', 'accent'], glow: 0.45,
     });
   }
 
@@ -320,6 +327,8 @@ export default defineEffect({
   id: 'death.shatter',
   title: 'Shatter',
   category: 'death',
+  kind: 'spray',
+  objects: [],
   use: 'A frozen, crystal or glass creature breaks apart on death: place it at the creature\'s centre above its floor line.',
   find: {
     en: ['shatter', 'crystal death', 'ice shatter', 'frozen death', 'glass break', 'creature shatter', 'splinter', 'shards'],
@@ -340,7 +349,7 @@ export default defineEffect({
     throw: { default: 1, min: 0.5, max: 1.7, about: 'How fast and far the shards fly outward and upward when the body bursts.' },
     bounce: { default: 0.36, min: 0, max: 0.7, about: 'How high shards bounce off the floor line; 0 lands dead, 0.7 skips lively.' },
     crackTime: { default: 0.08, min: 0.04, max: 0.22, about: 'Seconds the bright crack lines race across the body before it bursts.' },
-    motes: { default: 16, min: 0, max: 36, about: 'How many cold motes and frost vapour hang at the centre after the shatter.' },
+    motes: { default: 16, min: 0, max: 36, about: 'How many cold motes and frost vapour hang at the centre after the shatter; 0 for none.' },
     floor: { default: 0.95, min: 0.4, max: 1.5, about: 'Distance below the centre to the floor line where shards bounce, as a share of size.' },
   },
   variants: {
@@ -371,7 +380,8 @@ export default defineEffect({
     },
     mini: {
       about: 'A small crystal or tiny ice sprite popping into a handful of light chips with no shock ring.',
-      params: { size: 0.55, shards: 14, shardSize: 0.75, throw: 0.85, motes: 8 },
+      colors: ['#1ec8ff', '#164ea8', '#7c5cff'],
+      params: { size: 0.72, shards: 20, shardSize: 1, throw: 0.82, bounce: 0.46, motes: 16 },
       parts: { shock: { off: true } },
       volume: 0.7,
       shake: 0.4,

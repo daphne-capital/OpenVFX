@@ -56,7 +56,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.1,
       size: R * 0.34,
       color: 'core',
-      color2: 'primary',
+      color2: 'accent',
       glow: soft ? 1 : 0.2,
       alpha: flat ? 1 : fall(0.25, ease.out),
       p: {
@@ -81,7 +81,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: quad,
     color: 'primary',
     color2: calm ? 'primary' : 'core',
-    color3: 'secondary',
+    color3: 'accent',
     glow: soft ? (calm ? 0.32 : 0.58) : 0.15,
     alpha: flat
       ? 1
@@ -123,7 +123,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: waveDur + 0.02,
     size: quad * 0.98,
     color: 'secondary',
-    color2: 'primary',
+    color2: 'accent',
     color3: 'secondary',
     glow: soft ? (calm ? 0.2 : 0.38) : 0.1,
     alpha: flat
@@ -259,7 +259,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: calm ? 0 : [-10, 10],
       sizeOver: keys([0, 0.55], [0.14, 1], [0.74, 0.88], [1, 0]),
       alphaOver: fade(0.05, 0.18),
-      color: ['core', 'primary', 'secondary'],
+      color: ['accent', 'primary', 'secondary'],
       glow: soft ? 0.5 : 0,
     });
   }
@@ -282,7 +282,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       rot: 'velocity',
       sizeOver: keys([0, 0.6], [0.18, 1], [0.7, 0.7], [1, 0]),
       alphaOver: fall(0.45, ease.out),
-      color: ['core', 'primary', 'secondary'],
+      color: ['accent', 'primary', 'secondary'],
       glow: 0.9,
     });
   }
@@ -320,15 +320,16 @@ export default defineEffect({
   // At radius 7.5 the pressure wave quad reaches 7.5 / 0.88 = 8.52 units.
   extentMax: 8.8,
   elemental: true,
+  kind: 'rings',
+  objects: [],
   needs: ['scene-image'],
-  source: 'bullet-hell/shockwave-scrub',
   params: {
     radius: { default: 5, min: 2, max: 7.5, about: 'How far the shockwave ring races outward, in units; 5 is a wide pressure wave.' },
     dust: { default: 1, min: 0, max: 2.5, about: 'Amount of dust kicked up into the ground curtain as the wave passes; 0 leaves clean air.' },
     waveSpeed: { default: 0.5, min: 0.3, max: 0.68, about: 'Seconds the main pressure ring takes to race out to its full radius.' },
     thickness: { default: 1, min: 0.4, max: 2.0, about: 'Thickness of the rippling air band and its bright leading edge.' },
     ripples: { default: 2.5, min: 1, max: 5, about: 'Number of faint compression ripples trailing inside the air ring.' },
-    debris: { default: 18, min: 0, max: 44, about: 'Pieces of light debris shoved outward by the blast front.' },
+    debris: { default: 18, min: 0, max: 44, about: 'Pieces of light debris shoved outward by the blast front; 0 for none.' },
     dustLift: { default: 1, min: 0.4, max: 2.0, about: 'How high the kicked-up dust curtain lifts before falling back behind the wave.' },
     distortion: { default: 1, min: 0, max: 2.2, about: 'Strength of the air ripple turbulence along the crest and its scene-warp refraction.' },
   },

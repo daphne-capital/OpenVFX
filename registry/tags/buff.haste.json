@@ -2,7 +2,7 @@
   "v": 1,
   "id": "buff.haste",
   "src": {
-    "effects/buff/haste.ts": "f3ab017ca0d9c19bfd13119009f299817eb2c0fd4a3d58569532f83093258292"
+    "effects/buff/haste.ts": "53ca908ca820653d34b9bef3b21f5711e636e5dfcedcd3d26ed0cff8cb334329"
   },
   "kind": "vortex",
   "kind2": "trail",

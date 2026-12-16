@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.soul-rise",
   "src": {
-    "effects/death/soul-rise.ts": "9bcddc3159b77088a547a12ee123755e58ff8ca7c97ce84caac7674d2c36b472"
+    "effects/death/soul-rise.ts": "c2bf3cba9ce7a36ea92a76442118bb911ad667796b100d7b08e15d690ded8206"
   },
   "kind": "vapour",
   "kind2": "glow",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-shatter",
   "src": {
-    "effects/destruction/glass-shatter.ts": "4f61b1c77e264ba37b20f26dc977eb98fe00da9223bf60831d89947beb46500a"
+    "effects/destruction/glass-shatter.ts": "aca3fe121f288773f3530c08d3f461168e809c0adb5a5e2cb5b4b012d706c2a0"
   },
   "kind": "debris",
   "kind2": "branch",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.shatter",
   "src": {
-    "effects/death/shatter.ts": "2789305d889abefda56f2276dd07e0b0f2f28a3093971a2ce1a8ef826d931d5b"
+    "effects/death/shatter.ts": "b57468fc95b4e2cfe01d4e73eb73b21599f9c9c0b73c977d77009a23b01ace62"
   },
   "kind": "spray",
   "kind2": "debris",

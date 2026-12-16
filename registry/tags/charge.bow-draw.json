@@ -2,7 +2,7 @@
   "v": 1,
   "id": "charge.bow-draw",
   "src": {
-    "effects/charge/bow-draw.ts": "2f7187485883d35d7e3fc64fd64ac6ec649e7e7c8a87758e984b560b6e9ebdd4"
+    "effects/charge/bow-draw.ts": "54220115607c0f8af80eaf896e5a38856a47947a9f69e3bbc9c60ed099a511ff"
   },
   "kind": "glow",
   "kind2": "glints",

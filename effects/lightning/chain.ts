@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role, Vec2 } from '../../core/index.ts';
+import type { Fx, Vec2 } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { chainBolt } from '../../shapes/chain-bolt.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -10,8 +10,6 @@ type Params = 'hops' | 'hopDelay' | 'forks' | 'reach' | 'zigzag' | 'thickness' |
 // together once around 0.36 s and fades cleanly by 0.58 s (matching the brief's 0.6 s fade); 0.68 s also accommodates
 // max hops=6 at hopDelay=0.085 s without clipping.
 const DURATION = 0.68;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Both versions share one builder; `calm` is the reduced-motion one: steady hops without crackle, flicker or shake. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -27,9 +25,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   const chunk = fx.look.chunk;
-
-  // Keep core white-hot on dark backgrounds, and primary on light neon backgrounds where core turns dark ink.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
 
   // ---- Build zigzag hop points from origin [0, 0] to target (or along +x when no target is passed).
   const hasTarget = fx.target !== null;
@@ -119,7 +114,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
     fx.shape(chainBolt, {
       name: 'bolts', at: tStart, dur, pos: mid, size: [quadW, quadH], rot: ang,
-      color: hot, color2: 'primary', color3: 'secondary', glow: 0.92, alpha: alphaCurve,
+      color: 'core', color2: 'primary', color3: 'secondary', glow: 0.92, alpha: alphaCurve,
       p: {
         halfLen,
         width: widthCurve,
@@ -147,13 +142,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     if (flat) {
       fx.shape(solidRing, {
         name: 'rings', at: tHit, dur: hitDur, pos: b, size: ringR * 1.25,
-        color: 'primary', color2: hot, glow: 0,
+        color: 'primary', color2: 'core', glow: 0,
         p: { radius: ramp(0.18, 0.86, ease.outCubic), width: ramp(0.22, 0) },
       });
     } else {
       fx.shape(ring, {
         name: 'rings', at: tHit, dur: hitDur, pos: b, size: ringR * 1.35,
-        color: 'primary', color2: hot, glow: 0.9, alpha: fall(0.25, ease.out),
+        color: 'primary', color2: 'core', glow: 0.9, alpha: fall(0.25, ease.out),
         p: { radius: ramp(0.16, 0.84, ease.outCubic), width: ramp(0.15, 0.03, ease.out) },
       });
     }
@@ -165,13 +160,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.sprites({
       name: 'nodes', at: 0, sprite: 'glow', count: 1, life: 0.16, from: { shape: 'point', at: [0, 0] },
       speed: 0, size: 0.65 * k, sizeOver: ramp(0.75, 1.1, ease.out), alphaOver: ramp(0.85, 0, ease.out),
-      color: [hot, 'primary'], glow: 1,
+      color: ['core', 'primary'], glow: 1,
     });
   }
   fx.sprites({
     name: 'nodes', at: 0, sprite: 'flare', count: 1, life: 0.12, from: { shape: 'point', at: [0, 0] },
     speed: 0, size: 0.36 * k, sizeOver: keys([0, 0.6], [0.25, 1.15], [1, 0]), alphaOver: fall(0.4),
-    rot: fx.rand.angle(), spin: calm ? 0 : 4, color: [hot, 'primary'], glow: 0.95,
+    rot: fx.rand.angle(), spin: calm ? 0 : 4, color: ['core', 'primary'], glow: 0.95,
   });
 
   for (let i = 0; i < hops; i += 1) {
@@ -185,13 +180,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
       fx.sprites({
         name: 'nodes', at: tHit, sprite: 'glow', count: 1, life: hitDur, from: { shape: 'point', at: b },
         speed: 0, size: (0.62 + 0.18 * falloff) * k, sizeOver: ramp(0.75, 1.1, ease.out),
-        alphaOver: ramp(0.78 * falloff, 0, ease.out), color: [hot, 'primary'], glow: 1,
+        alphaOver: ramp(0.78 * falloff, 0, ease.out), color: ['core', 'primary'], glow: 1,
       });
     }
     fx.sprites({
       name: 'nodes', at: tHit, sprite: 'flare', count: 1, life: 0.12, from: { shape: 'point', at: b },
       speed: 0, size: (0.28 + 0.12 * falloff) * k, sizeOver: keys([0, 0.55], [0.25, 1.15], [1, 0]), alphaOver: fall(0.4),
-      rot: fx.rand.angle(), spin: calm ? 0 : (i % 2 === 0 ? 4 : -4), color: [hot, 'primary'], glow: 0.95,
+      rot: fx.rand.angle(), spin: calm ? 0 : (i % 2 === 0 ? 4 : -4), color: ['core', 'primary'], glow: 0.95,
     });
 
     // Crisp sparks bursting outward at each struck point and arcing downward under real gravity.
@@ -203,7 +198,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         emit: 0.02, life: [spLifeMin, spLifeMax], from: { shape: 'disc', r: 0.08, at: b },
         speed: calm ? [1.1, 2.2] : [2.5, 5.4], drag: 4.5, gravity: 8.5,
         size: [0.048, 0.076], aspect: [2.4, 4.2], sizeOver: fall(0.3), alphaOver: fade(0.04, 0.3),
-        color: [hot, 'primary', 'secondary'], glow: 0.95,
+        color: ['core', 'primary', 'secondary'], glow: 0.95,
       });
     }
 
@@ -214,7 +209,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       emit: 0.03, life: [mLifeMax * 0.55, mLifeMax], from: { shape: 'disc', r: 0.22, at: b },
       speed: [0.35, 1.15], drag: 3.0, gravity: -1.2,
       size: [0.046, 0.076], sizeOver: bump(0.28), alphaOver: fade(0.08, 0.35),
-      color: [hot, 'primary', 'secondary'], glow: 0.9,
+      color: ['core', 'primary', 'secondary'], glow: 0.9,
     });
 
     // Timed electric zap per hop, subtly rising in pitch along the relay.
@@ -245,6 +240,8 @@ export default defineEffect({
   id: 'lightning.chain',
   title: 'Chain lightning',
   category: 'lightning',
+  kind: 'branch',
+  objects: [],
   use: 'A jagged bolt leaps sideways from target to target with spark bursts and small rings at every point; play at the caster and pass target (or omit for +x).',
   find: {
     en: ['chain lightning', 'forked lightning', 'arc lightning', 'electric chain', 'lightning spell', 'jumping bolt', 'shock chain', 'tesla'],
@@ -258,7 +255,6 @@ export default defineEffect({
   // At reach 7.2, zigzag 1.5, jagged 0.5 and sparks 22, the final target & sparks reach x ~ 8.3 (5.9 from center x = 2.4).
   extentMax: 6.1,
   elemental: true,
-  source: 'elemental-magic/chain-bolt-relay',
   params: {
     hops: { default: 4, min: 2, max: 6, about: 'Number of targets the bolt leaps across in sequence; rounded to a whole number.' },
     hopDelay: { default: 0.07, min: 0.03, max: 0.085, about: 'Seconds between one point being struck and the bolt jumping to the next.' },
@@ -267,7 +263,7 @@ export default defineEffect({
     zigzag: { default: 0.85, min: 0.2, max: 1.5, about: 'Sideways zigzag offset of intermediate target points, in units.' },
     thickness: { default: 0.125, min: 0.055, max: 0.22, about: 'Width of the main bolt channel on the first hop, in units.' },
     jagged: { default: 0.26, min: 0.08, max: 0.5, about: 'How sharply each hop kinks sideways along its span, in units.' },
-    sparks: { default: 10, min: 0, max: 22, about: 'Electric sparks bursting off each struck target point.' },
+    sparks: { default: 10, min: 0, max: 22, about: 'Electric sparks bursting off each struck target point; 0 for none.' },
   },
   variants: {
     storm: {

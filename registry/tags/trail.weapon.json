@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.weapon",
   "src": {
-    "effects/trail/weapon.ts": "8aa03246f4bc397c98e028ebcf651f24f6e47349da5f2177f958e03dcc6e60dd"
+    "effects/trail/weapon.ts": "aaf22bc42338055c62ed0a3c97de313ab483e6ace69672bba2d46e8f15cf2d97"
   },
   "kind": "trail",
   "kind2": null,

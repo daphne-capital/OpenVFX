@@ -2,7 +2,7 @@
   "v": 1,
   "id": "lightning.chain",
   "src": {
-    "effects/lightning/chain.ts": "27a03e0cc1d0b97a58cecce9c2dcdf411cc7044309ce66ecbaa5f3b4eae77cd0"
+    "effects/lightning/chain.ts": "cef1faa9f59449e3eff41e0e4d3b4f43ed1d471c9c98783be91a0f623b05871a"
   },
   "kind": "branch",
   "kind2": "rings",

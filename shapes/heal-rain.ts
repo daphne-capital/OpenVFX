@@ -39,16 +39,20 @@ vec4 shape(vec2 uv) {
   float flatBot = -q.y - 0.28;
   d = -smin(-d, -flatBot, 0.07);
 
-  float edgeFade = (1.0 - smoothstep(0.82, 0.97, abs(uv.x))) * (1.0 - smoothstep(0.80, 0.97, abs(uv.y)));
-  // In soft themes, blend the cloud body seamlessly into its mist halo with no hard inner seam; in flat themes, keep fill().
+  float isSoft = step(0.2, EDGE);
+  float edgeFade = mix(1.0, (1.0 - smoothstep(0.82, 0.97, abs(uv.x))) * (1.0 - smoothstep(0.80, 0.97, abs(uv.y))), isSoft);
+  // In soft themes, blend the cloud body seamlessly into its mist halo with no hard inner seam; in flat themes, keep solid fill().
   float softBody = smoothstep(0.14, -0.10, d) * edgeFade;
-  float body = mix(fill(d) * edgeFade, softBody, EDGE);
+  float body = mix(fill(d), softBody, EDGE);
   float mist = EDGE * p_glow * 0.62 * halo(max(d, 0.0), 0.26) * edgeFade;
-  float a = max(body, mist) * smoothstep(0.0, 0.08, p_scale);
+  float scaleGate = mix(step(0.02, p_scale), smoothstep(0.0, 0.08, p_scale), isSoft);
+  float a = max(body, mist) * scaleGate;
 
-  // Luminous underbelly highlight where light drops emerge, blending seamlessly across the soft cloud.
-  float belly = smoothstep(0.38, -0.26, q.y) * smoothstep(0.76, 0.08, abs(q.x));
-  vec3 tint = mix(c0, c1, belly * mix(0.36, 0.68, EDGE));
+  // Luminous underbelly highlight where light drops emerge: smooth blend in soft themes, crisp cel band in flat themes.
+  float softBelly = smoothstep(0.38, -0.26, q.y) * smoothstep(0.76, 0.08, abs(q.x));
+  float flatBelly = smoothstep(0.10, -0.12, q.y) * smoothstep(0.70, 0.22, abs(q.x));
+  float belly = mix(flatBelly * 0.68, softBelly * 0.72, isSoft);
+  vec3 tint = mix(c0, c1, belly);
   vec3 col = inked(tint, d);
   return vec4(mix(mix(c0, tint, 0.45), col, clamp(body / max(a, 0.0001), 0.0, 1.0)), a);
 }`,
@@ -56,12 +60,12 @@ vec4 shape(vec2 uv) {
 
 /**
  * A faint pool of healing light lying flat on the floor under the cloud. Kept delicate so it supports the falling
- * rain and floor blooms rather than competing with them: soft radial glow in neon, light un-inked wash with a gentle
- * inner ring in toon, and a clean dotted shimmer rim in pixel (zero checkerboard dithering).
+ * rain and floor blooms rather than competing with them: soft radial glow in neon, crisp solid light rings in toon
+ * (no translucent grey wash), and a crisp dashed shimmer rim in pixel (zero checkerboard dithering).
  */
 export const healPool = defineShape({
   name: 'heal-pool',
-  about: 'A faint ground pool of healing light under the cloud, soft in neon and clean in flat themes.',
+  about: 'A faint ground pool of healing light under the cloud, soft in neon and crisp solid rings in flat themes.',
   params: { radius: 0.78, rim: 0.045, fill: 0.2, shimmer: 0.06 },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
@@ -69,31 +73,42 @@ export const healPool = defineShape({
   float rad = p_radius * (1.0 + p_shimmer * (breath - 0.5));
   float edgeFade = 1.0 - smoothstep(0.86, 0.98, r);
 
-  if (PIXEL > 0.0) {
-    // Crisp dashed shimmer rim in pixel art so it reads as a faint pool of light without dither blocks.
+  if (EDGE <= 0.2) {
+    if (rad < 0.04) return vec4(c0, 0.0);
     float ang = atan(uv.y, uv.x) + U * 0.5235988;
-    float dash = step(0.15, sin(ang * 12.0));
-    float dRim = abs(r - rad) - max(p_rim * 0.55, PIXEL * 0.65);
-    float a = fill(dRim) * dash * edgeFade;
-    return vec4(c0, a);
+    float outerW = max(p_rim * 0.60, PIXEL * 0.65);
+    float dRim = abs(r - rad) - outerW;
+    if (PIXEL > 0.0) {
+      // Crisp dashed shimmer rim in pixel art so it reads as a light pool without dither blocks.
+      float dash = step(0.12, sin(ang * 12.0));
+      float a = fill(dRim) * dash;
+      return vec4(c0, a);
+    }
+    // Crisp solid outer ring with delicate inner shimmer arcs in toon/flat themes (full alpha, zero grey ghosts).
+    float outer = fill(dRim);
+    float innerRad = rad * 0.62;
+    float dInner = abs(r - innerRad) - p_rim * 0.36;
+    float innerArcs = fill(dInner) * step(0.25, sin(ang * 6.0));
+    float a = max(outer, innerArcs);
+    vec3 col = mix(c0, c1, innerArcs * (1.0 - outer));
+    return vec4(col, a);
   }
 
   float dRim = abs(r - rad) - p_rim * 0.5;
-  float rimA = fill(dRim) * mix(0.62, 0.34, EDGE) * edgeFade;
+  float rimA = fill(dRim) * 0.38 * edgeFade;
   float softPool = EDGE * 0.42 * pow(clamp(1.0 - r / max(rad, 0.01), 0.0, 1.0), 1.45) * (0.85 + 0.15 * breath) * edgeFade;
-  float toonWash = (1.0 - EDGE) * p_fill * fill(r - rad) * edgeFade;
   float glowA = EDGE * 0.30 * halo(max(dRim, 0.0), 0.18) * edgeFade;
 
-  float a = max(max(rimA, glowA), max(softPool, toonWash));
-  // Kept un-inked so the pool reads as a faint pool of light rather than a hard cartoon puddle.
-  vec3 col = mix(c0, c1, 0.35 * (1.0 - smoothstep(0.0, rad, r)));
+  float a = max(max(rimA, glowA), softPool);
+  vec3 col = mix(c0, c1, 0.45 * (1.0 - smoothstep(0.0, rad, r)));
   return vec4(col, a);
 }`,
 });
 
 /**
- * A bright floor bloom where a stronger healing drop lands: an expanding glowing ring around a soft radiant centre
- * flash. Drawn without heavy ink so thin expanding rings stay bright healing colour in cartoon themes too.
+ * A bright floor bloom where a stronger healing drop lands: an expanding glowing ring around a radiant centre flash.
+ * Drawn without heavy ink so thin expanding rings stay vivid in cartoon themes, shrinking cleanly by width/radius in
+ * flat themes with zero translucent fade ghosts.
  */
 export const healBloom = defineShape({
   name: 'heal-bloom',
@@ -101,14 +116,22 @@ export const healBloom = defineShape({
   params: { radius: 0.65, width: 0.1, core: 0.45, bloom: 1 },
   glsl: `vec4 shape(vec2 uv) {
   float r = length(uv);
+  if (EDGE <= 0.2) {
+    float rim = p_width > 0.008 ? fill(abs(r - p_radius) - max(p_width, PIXEL * 1.1) * 0.5) : 0.0;
+    float cRad = p_radius * 0.42 * p_core;
+    float coreDisc = cRad > max(0.015, PIXEL * 0.7) ? fill(r - cRad) : 0.0;
+    float a = max(rim, coreDisc);
+    vec3 col = mix(c0, c1, coreDisc);
+    return vec4(col, a);
+  }
   float edgeFade = 1.0 - smoothstep(0.86, 0.98, r);
   float w = max(p_width, PIXEL * 1.1);
   float dRim = abs(r - p_radius) - w * 0.5;
   float rim = fill(dRim) * edgeFade;
   float haloA = EDGE * p_bloom * 0.65 * halo(max(dRim, 0.0), w * 1.8 + 0.06) * edgeFade;
-  float center = p_core * (1.0 - smoothstep(0.0, max(0.05, p_radius * 0.9), r)) * mix(fill(r - p_radius * 0.45), 1.0, EDGE) * edgeFade;
+  float center = p_core * (1.0 - smoothstep(0.0, max(0.05, p_radius * 0.9), r)) * edgeFade;
   float a = max(max(rim, haloA), center);
-  vec3 col = mix(c0, c1, clamp(0.45 + 0.45 * center, 0.0, 1.0));
+  vec3 col = mix(c0, c1, clamp(0.15 + 0.80 * center, 0.0, 1.0));
   return vec4(col, a);
 }`,
 });

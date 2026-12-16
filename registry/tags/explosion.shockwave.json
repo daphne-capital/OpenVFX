@@ -2,7 +2,7 @@
   "v": 1,
   "id": "explosion.shockwave",
   "src": {
-    "effects/explosion/shockwave.ts": "c89365d9b589736759a140db34784af8d9c3d494ac56f43ce41dd245cfe677ff"
+    "effects/explosion/shockwave.ts": "8a3d7bb73d3c1df12bb05c554b291fb82678fc4767c13760a667986dba555ba0"
   },
   "kind": "rings",
   "kind2": "shimmer",

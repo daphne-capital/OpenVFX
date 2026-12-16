@@ -9,6 +9,7 @@ type Params = 'radius' | 'flowers' | 'height' | 'petals' | 'petalPop' | 'pollen'
 const UP = Math.PI / 2;
 const DURATION = 2.0;
 const ROOM = 1.24;
+const PETAL_ROLES: readonly Role[] = ['primary', 'secondary', 'accent'];
 
 interface FlowerSpot {
   x: number;
@@ -97,7 +98,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       spin: fx.rand.angle(),
       scale: (0.88 + fx.rand.next() * 0.24) * H,
       swayPhase: fx.rand.angle(),
-      petalRole: i % 2 === 0 ? 'accent' : 'primary',
+      petalRole: PETAL_ROLES[i % PETAL_ROLES.length]!,
     });
   }
   spots.sort((a, b) => b.y - a.y);
@@ -219,6 +220,8 @@ export default defineEffect({
   id: 'nature.bloom',
   title: 'Flower bloom',
   category: 'nature',
+  kind: 'growth',
+  objects: ['flowers'],
   use: 'Flowers spring up around a spot, open one after another with pops of petals and drifting pollen, then sway, close and sink back. Play it on the ground where life blooms.',
   find: {
     en: ['flower bloom', 'bloom', 'flowers', 'sprout', 'blossom', 'nature magic', 'spring', 'petals', 'pollen', 'flora'],
