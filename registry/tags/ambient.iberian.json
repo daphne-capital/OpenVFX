@@ -28,5 +28,120 @@
   ],
   "flags": [
     "moving-matter:tiers"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "tiered skirt ripple",
+        "cascading dress ruffles",
+        "flamenco skirt wave",
+        "rippling layered dress",
+        "dancer skirt outline",
+        "wavy tiered skirt",
+        "spinning dress tiers",
+        "flared gown ripples"
+      ],
+      "c": [
+        "flowing fabric wave",
+        "wavy layered arcs",
+        "stage dancer flourish",
+        "swirling hem lines",
+        "spanish dance ripple",
+        "cloth cascade motion",
+        "glowing skirt tiers",
+        "ribbon ruffle motion",
+        "rhythmic dress sway",
+        "waltz skirt shimmer",
+        "layered frill wave"
+      ],
+      "l": [
+        "folk dance scene",
+        "rhythm game stage",
+        "character emote",
+        "costume accent",
+        "ballroom turn",
+        "carnival parade",
+        "musical performance",
+        "cultural festival",
+        "stylish spin"
+      ]
+    },
+    "zh": {
+      "e": [
+        "弗拉门戈裙摆波浪",
+        "层叠荷叶边波动",
+        "舞裙旋转特效"
+      ],
+      "c": [
+        "裙摆飞扬",
+        "舞蹈华彩",
+        "波浪花边",
+        "霓虹舞裙轮廓"
+      ],
+      "l": [
+        "西班牙风情",
+        "节庆舞台"
+      ]
+    },
+    "variants": {
+      "festive": {
+        "e": [
+          "sparkling festive skirt wave",
+          "fast multi tier ruffles"
+        ],
+        "c": [
+          "lively celebration dress",
+          "glittering rapid dance flare",
+          "party skirt shimmer"
+        ]
+      },
+      "elegant": {
+        "e": [
+          "slow graceful skirt ripple",
+          "soft elegant dress wave"
+        ],
+        "c": [
+          "gentle ballroom twirl",
+          "subtle understated ruffle",
+          "smooth flowing hem"
+        ]
+      },
+      "abanico": {
+        "e": [
+          "wide sweeping fan skirt",
+          "broad stately dress cascade"
+        ],
+        "c": [
+          "dramatic wide hem flare",
+          "grand slow ruffle spread",
+          "sweeping gown fan"
+        ]
+      },
+      "gitana": {
+        "e": [
+          "red and gold ruffles",
+          "golden crested crimson skirt"
+        ],
+        "c": [
+          "classic red dance dress",
+          "crimson gold hem flare",
+          "fiery red gold cascade"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny background skirt wave",
+          "small subtle dress flourish"
+        ],
+        "c": [
+          "compact dancer ruffle",
+          "distant mini twirl",
+          "petite skirt ripple"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T22:23:47.762Z",
+    "src": "f8a037660275bba3808123af9f982bab22f7c8d843195d29d16e471c5399255c"
+  }
 }

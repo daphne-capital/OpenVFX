@@ -22,5 +22,121 @@
   "at": "2026-12-16T22:13:33.641Z",
   "passes": 1,
   "note": "all parts are the storm wall and rain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "advancing storm cloud wall",
+        "shrinking zone storm barrier",
+        "rolling rainstorm bank",
+        "slanted rain storm front",
+        "billowing dark weather wall",
+        "approaching thunderstorm curtain",
+        "zone edge storm cloud"
+      ],
+      "c": [
+        "heavy rain cloud moving",
+        "ominous storm boundary",
+        "driving rain sheets",
+        "dark billowing cloudbank",
+        "map border hazard wall",
+        "sweeping downpour front",
+        "windswept storm mist",
+        "looming storm tempest",
+        "arena shrinking wall",
+        "moving rain cloud",
+        "monsoon cloud wall",
+        "stormy horizon wave"
+      ],
+      "l": [
+        "survival arena hazard",
+        "multiplayer match timer",
+        "out of bounds danger",
+        "dramatic weather change",
+        "sea voyage storm",
+        "open world weather",
+        "chase tension backdrop",
+        "apocalyptic sky",
+        "boss fight weather"
+      ]
+    },
+    "zh": {
+      "e": [
+        "逼近风暴云墙",
+        "缩圈毒圈风暴墙",
+        "斜雨滚云锋面"
+      ],
+      "c": [
+        "暴雨云层推进",
+        "雷暴边界",
+        "乌云雨幕",
+        "安全区边缘"
+      ],
+      "l": [
+        "生存竞技场",
+        "地图边界警告",
+        "恶劣天气"
+      ]
+    },
+    "variants": {
+      "squall": {
+        "e": [
+          "sudden fast rain squall",
+          "heavy leaning windstorm"
+        ],
+        "c": [
+          "rapid driving downpour",
+          "gusty ocean squall",
+          "slanted fierce storm"
+        ]
+      },
+      "smoke": {
+        "e": [
+          "towering dark smoke wall",
+          "wildfire smoke front"
+        ],
+        "c": [
+          "billowing black soot cloud",
+          "ash and smoke barrier",
+          "burning horizon haze"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "closing poison gas wall",
+          "green toxic zone barrier"
+        ],
+        "c": [
+          "acid rain hazard front",
+          "noxious green smog",
+          "chemical cloud creeping"
+        ]
+      },
+      "mini": {
+        "e": [
+          "low drizzle cloud bank",
+          "small localized rain shower"
+        ],
+        "c": [
+          "compact mist wall",
+          "narrow alley drizzle",
+          "light passing shower"
+        ]
+      },
+      "hush": {
+        "e": [
+          "pale still fog boundary",
+          "calm mist map edge"
+        ],
+        "c": [
+          "quiet eerie white haze",
+          "silent border fog",
+          "soft ghostly barrier"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T22:23:47.743Z",
+    "src": "6ac6db8f1117b9ceef80ed8955df83b4f060c891196db8004862782ab9256d07"
+  }
 }

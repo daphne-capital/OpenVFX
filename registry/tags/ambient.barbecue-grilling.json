@@ -21,5 +21,99 @@
   "at": "2026-12-16T22:13:33.693Z",
   "passes": 1,
   "note": "all parts are smoke, heat and embers",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "top down grill smoke ring",
+        "cooking smoke halo rings",
+        "charcoal grill embers",
+        "curling roast smoke",
+        "smoldering cooking ring",
+        "circular smoker haze",
+        "wobbly steam smoke halo"
+      ],
+      "c": [
+        "hot grill heat glow",
+        "rising food steam",
+        "smoking meat aroma",
+        "woodfire cooking smoke",
+        "glowing coal sparks",
+        "kitchen stove steam",
+        "backyard cookout smoke",
+        "circular smoke aura",
+        "simmering heat ring",
+        "sizzling hearth smoke",
+        "camp stove wisps",
+        "warm ember circle"
+      ],
+      "l": [
+        "cooking minigame",
+        "camping survival scene",
+        "tavern hearth",
+        "restaurant sim prop",
+        "outdoor picnic",
+        "food crafting station",
+        "cozy warm fire",
+        "roasting firepit",
+        "aroma cloud"
+      ]
+    },
+    "zh": {
+      "e": [
+        "烧烤烟圈光环",
+        "烤炉袅袅青烟",
+        "炭火火星烟雾"
+      ],
+      "c": [
+        "烹饪热气",
+        "烟熏光圈",
+        "烤肉香味烟",
+        "篝火做饭"
+      ],
+      "l": [
+        "料理小游戏",
+        "露营场景",
+        "美食制作台"
+      ]
+    },
+    "variants": {
+      "mesquite": {
+        "e": [
+          "heavy mesquite grill smoke",
+          "thick hickory smoker ring"
+        ],
+        "c": [
+          "dark dense woodsmoke",
+          "hot orange ember glow",
+          "slow roast charcoal haze"
+        ]
+      },
+      "wisp": {
+        "e": [
+          "thin pale smoke wisp",
+          "subtle light steam halo"
+        ],
+        "c": [
+          "quiet gentle aroma ring",
+          "faint clean vapor",
+          "delicate single ring"
+        ]
+      },
+      "cauldron": {
+        "e": [
+          "poison green cauldron smoke",
+          "bubbling witch brew vapor"
+        ],
+        "c": [
+          "toxic green fume ring",
+          "alchemy pot steam",
+          "acidic magical mist"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T22:23:47.743Z",
+    "src": "a37c5a6baf7972061b0df6be3a52ee4174cd2f183f87092b879f9c92fecfa61b"
+  }
 }

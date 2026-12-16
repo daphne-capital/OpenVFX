@@ -24,5 +24,121 @@
   "at": "2026-12-16T22:13:33.915Z",
   "passes": 1,
   "note": "pool water, glints and droplets remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sunken brick pool filling",
+        "rectangular bathhouse pool",
+        "tiled water basin filling",
+        "ancient cistern filling",
+        "masonry pool water rising",
+        "stepped stone bath",
+        "courtyard pool draining"
+      ],
+      "c": [
+        "water filling basin",
+        "brick floor pool",
+        "shimmering water surface",
+        "stone reservoir",
+        "water ripples in tank",
+        "marble bath pool",
+        "draining rectangular pool",
+        "glinting still water",
+        "sunken water court",
+        "walled swimming basin",
+        "ritual water pool",
+        "brick lined pond"
+      ],
+      "l": [
+        "temple courtyard",
+        "city builder bathhouse",
+        "ancient ruins water",
+        "palace spa",
+        "oasis water basin",
+        "historical strategy building",
+        "dungeon water puzzle",
+        "flooding room",
+        "sacred pool"
+      ]
+    },
+    "zh": {
+      "e": [
+        "砖砌大浴池注水",
+        "古浴场蓄水",
+        "台阶水池注满"
+      ],
+      "c": [
+        "矩形蓄水池",
+        "池水波光粼粼",
+        "水池排水",
+        "石砖水塘"
+      ],
+      "l": [
+        "神庙庭院",
+        "古代遗迹",
+        "城建澡堂"
+      ]
+    },
+    "variants": {
+      "monsoon": {
+        "e": [
+          "monsoon rainwater pool",
+          "heavy rain filling basin"
+        ],
+        "c": [
+          "splashing deep blue pool",
+          "fast stormy cistern",
+          "rain flooded courtyard"
+        ]
+      },
+      "ancient": {
+        "e": [
+          "murky ruined brick pool",
+          "stagnant old cistern"
+        ],
+        "c": [
+          "overgrown mossy bath",
+          "weathered stone basin",
+          "half empty ruin tank"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small courtyard plunge pool",
+          "compact two step bath"
+        ],
+        "c": [
+          "tiny brick basin",
+          "indoor spa tub",
+          "miniature stone pool"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlit silver bath",
+          "nighttime glittering pool"
+        ],
+        "c": [
+          "pale shimmering basin",
+          "calm night reflection",
+          "silvery water rising"
+        ]
+      },
+      "temple": {
+        "e": [
+          "sacred temple water tank",
+          "golden stepped ritual bath"
+        ],
+        "c": [
+          "wide ceremonial pool",
+          "holy shrine basin",
+          "ornate sanctuary pool"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T22:23:47.743Z",
+    "src": "dc25b6a89db2c95a00e115c979d94f3a21e718065c7cb882ef8be943c4b92c54"
+  }
 }
