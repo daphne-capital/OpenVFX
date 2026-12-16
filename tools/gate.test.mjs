@@ -24,6 +24,9 @@ const ALL = readdirSync(join(FIXTURES, 'effects')).flatMap((category) =>
  * further still.
  */
 const BITES = [
+  // Not a gate fixture: the migrate tests' lamp (tools/migrate.test.mjs). It lives with the fixtures, so the gate
+  // runs on it too; its row records what the gate says of a half-finished effect.
+  ['ambient.fx-migrate-lamp', ['events-known', 'has-sound', 'param-reach', 'params-enough', 'variants-enough'], ['parts-at-ends']],
   ['impact.fx-clean', [], []],
   ['impact.fx-bad-definition', ['definition'], []],
   ['impact.fx-math-random', ['deterministic', 'seek-equals-step', 'source-rules'], []],
@@ -406,12 +409,23 @@ describe('events-fit: an event\'s kind against how the effect ends', () => {
   });
 });
 
+/**
+ * The whole library through the offline gate takes about 2 s of CPU per effect (70 minutes for 1,875 effects), and
+ * it grows with the library, so by default a fixed spread of SAMPLE effects is checked (every effect at an even step
+ * through the sorted list, the same ones every run) and OPENVFX_ALL_EFFECTS=1 checks them all. The gate itself, on each
+ * real effect, is `node tools/check.mjs --all --no-look`; each gate record proves a full pass of its own effect.
+ */
+const SAMPLE = 20;
+
 describe('the real effects pass the offline gate', () => {
-  test('every effect in effects/ passes source rules and behaviour checks', async () => {
+  const all = process.env.OPENVFX_ALL_EFFECTS === '1';
+  test(`${all ? 'every effect' : `${SAMPLE} effects spread through`} effects/ ${all ? 'passes' : 'pass'} source rules and behaviour checks${all ? '' : ' (OPENVFX_ALL_EFFECTS=1: every effect)'}`, async () => {
     const { checkEffects } = await import('./check.mjs');
     const { effectFiles } = await import('./lib/effects.mjs');
-    const ids = effectFiles().map((f) => f.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.'));
-    assert.ok(ids.length >= 12, `only ${ids.length} effects found`);
+    const every = effectFiles().map((f) => f.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.')).sort();
+    assert.ok(every.length >= 12, `only ${every.length} effects found`);
+    const step = all ? 1 : Math.max(1, Math.floor(every.length / SAMPLE));
+    const ids = every.filter((_, i) => i % step === 0);
     const failing = [];
     for (const r of await checkEffects(ids, { look: false })) {
       const v = verdict(r);

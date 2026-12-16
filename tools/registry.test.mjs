@@ -70,7 +70,9 @@ describe('generated files', () => {
     for (const h of index.hosts) assert.ok(text.includes(`### --host ${h} `), `llms.txt sets up host ${h}`);
     const coverage = JSON.parse(built.outputs.get('registry/coverage.json'));
     assert.ok(text.includes(`(${coverage.events.bound} of ${coverage.events.of} answered)`));
-    assert.deepEqual(Object.keys(coverage), ['effects', 'categories', 'events', 'themes', 'elements', 'hosts']);
+    assert.deepEqual(Object.keys(coverage), ['effects', 'categories', 'events', 'themes', 'elements', 'hosts', 'kinds']);
+    assert.ok(text.includes(`## Kinds (${coverage.kinds.covered} of ${coverage.kinds.of} have effects)`), 'llms.txt lists the kinds');
+    for (const id of Object.keys(coverage.kinds.kinds)) assert.ok(text.includes(`- \`${id}\`: `), `llms.txt lists kind ${id}`);
   });
 });
 
