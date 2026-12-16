@@ -118,6 +118,8 @@ describe('core/find', () => {
     const [treasure] = rank(rows, 'treasure', opts);
     assert.deepEqual(treasure?.options, { parts: { sparkles: { off: true }, motes: { off: true } } });
     assert.deepEqual(expandObjects({ objects: false, scale: 2 }, undefined), { objects: false, scale: 2 }, 'kept for a player that knows it');
+    const bare = rows.map((r) => (r.id === 'pickup.coin' ? { ...r, bare: 'n' } : r));
+    assert.deepEqual(rank(bare, 'treasure', { ...opts, input: { links } })[0]?.options, {}, 'objects stay on an effect that draws nothing without them');
   });
 
   test('never empty: the nearest kind, or the first, with its words as options', () => {

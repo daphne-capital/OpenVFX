@@ -49,6 +49,7 @@ export function keywordRow(record) {
     ...(Array.isArray(record.aliases) ? { aliases: record.aliases.map(String) } : {}),
     // objects: false is a play option for an effect whose file declares its objects; for one whose objects come from
     // its tags record the index turns it into those parts' off.
+    ...(typeof record.bare === 'string' ? { bare: record.bare } : {}),
     ...(Array.isArray(record.objects) && record.objectsFrom === 'tags' ? { objects: record.objects.map(String) } : {}),
   };
 }

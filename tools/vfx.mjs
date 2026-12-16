@@ -559,7 +559,11 @@ function buildIndex(rows, input = {}) {
       title: String(row.k[0] ?? ""),
       p: unit(row.p, 0),
       level: row.level === "judged" ? "judged" : "compiled",
-      o: ords.map((ord, i) => expandObjects({ ...given[i] ?? {} }, sorted[ord]?.objects))
+      o: ords.map((ord, i) => {
+        const o = { ...given[i] ?? {} };
+        if (sorted[ord]?.bare === "n" && o.objects === false) delete o.objects;
+        return expandObjects(o, sorted[ord]?.objects);
+      })
     };
   });
   const extra = /* @__PURE__ */ new Map();

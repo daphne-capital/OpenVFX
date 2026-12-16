@@ -110,6 +110,8 @@ export interface FindRow {
   aliases?: readonly string[];
   /** Names of its object parts: what the play option `objects: false` turns off. */
   objects?: readonly string[];
+  /** Whether it still draws with its objects off: 'y', 'c' (partly) or 'n' (then a link's `objects: false` is ignored). */
+  bare?: string;
 }
 
 /** Play options as plain JSON: Styling with the theme and element named by id. */
@@ -321,7 +323,12 @@ export function buildIndex(rows: readonly FindRow[], input: IndexInput = {}): Fi
     const given = Array.isArray(row.o) ? row.o : [row.o ?? {}];
     return {
       id: row.id, e: ords, title: String(row.k[0] ?? ''), p: unit(row.p, 0), level: row.level === 'judged' ? 'judged' : 'compiled',
-      o: ords.map((ord, i) => expandObjects({ ...((given[i] ?? {}) as PlainStyle) }, sorted[ord]?.objects)),
+      o: ords.map((ord, i) => {
+        const o: PlainStyle = { ...((given[i] ?? {}) as PlainStyle) };
+        // An effect that draws nothing without its objects keeps them.
+        if (sorted[ord]?.bare === 'n' && o.objects === false) delete o.objects;
+        return expandObjects(o, sorted[ord]?.objects);
+      }),
     };
   });
   const extra = new Map<string, [number, number][]>();
