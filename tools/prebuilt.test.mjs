@@ -436,6 +436,88 @@ describe('in a copy of the tree', () => {
   });
 });
 
+describe('effects by words in the classic runtime (find, load, play)', () => {
+  const BASE = 'https://registry.test/registry/';
+  /**
+   * A page with no browser: openvfx.js loaded by a script tag at BASE/dist/v0/, a keyword index at BASE/k/v1/ made from
+   * the effect sources, and a document whose script tags run the built effect scripts.
+   */
+  async function page() {
+    const find = await source('core/find.ts');
+    const effects = [];
+    for (const file of src.effects) effects.push((await source(file)).default);
+    const rows = effects.map((d) => ({ id: d.id, title: d.title, category: d.category, use: d.use, find: d.find, events: d.events, params: Object.keys(d.params), variants: Object.keys(d.variants ?? {}), timing: d.timing, duration: d.duration, needs: d.needs ?? [], elemental: d.elemental === true }));
+    const index = find.splitIndex(find.buildIndex(rows), { revision: 'r1', themes: ['neon', 'toon', 'pixel'], elements: ['fire', 'ice'], buckets: 8 });
+    const appended = [];
+    const fetched = [];
+    const context = vm.createContext({
+      console, setTimeout, URL,
+      fetch: async (url) => {
+        fetched.push(url);
+        const path = String(url).replace(`${BASE}k/v1/`, '').replace(/\?.*$/, '');
+        const body = index.get(path);
+        return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => JSON.parse(JSON.stringify(body)) };
+      },
+      document: {
+        currentScript: { src: `${BASE}dist/v0/openvfx.js` },
+        createElement: () => ({ src: '', async: false, onload: null, onerror: null }),
+        head: {
+          appendChild(script) {
+            appended.push(script.src);
+            setTimeout(() => {
+              const path = script.src.replace(`${BASE}dist/v0/`, '');
+              if (!built.files.has(path)) return script.onerror();
+              vm.runInContext(text(path), context, { filename: path });
+              script.onload();
+            }, 1);
+          },
+        },
+      },
+    });
+    vm.runInContext(text('openvfx.js'), context, { filename: 'openvfx.js' });
+    return { V: context[GLOBAL], appended, fetched };
+  }
+
+  test('find reads the split index from beside the runtime and turns words into options', async () => {
+    const { V, fetched } = await page();
+    const [best] = await V.find('red explosion');
+    assert.equal(best.effect, 'explosion.blast');
+    assert.deepEqual(JSON.parse(JSON.stringify(best.options)), { colors: ['#ff3030'] });
+    assert.ok(fetched.every((u) => u.startsWith(`${BASE}k/v1/`)), fetched.join(' '));
+    assert.ok(fetched.some((u) => /\/t\/\d+\.json\?r=r1$/.test(u)), 'buckets are fetched with the revision');
+    assert.equal((await V.find('xyzzy')).length, 0);
+  });
+
+  test('load adds an effect script once, however often and however soon it is asked for', async () => {
+    const { V, appended } = await page();
+    const [a, b] = await Promise.all([V.load('explosion.blast'), V.load('explosion.blast')]);
+    assert.equal(a, b);
+    assert.equal(a.id, 'explosion.blast');
+    assert.equal(await V.load('explosion.blast'), a);
+    assert.deepEqual(appended, [`${BASE}dist/v0/classic/effects/explosion/blast.js`]);
+    assert.deepEqual(idsIn(V), ['explosion.blast']);
+    await assert.rejects(V.load('../../evil'), /not an effect id/);
+    await assert.rejects(V.load('nope.missing'), /could not load/);
+    await assert.rejects(V.load('nope.missing'), /could not load/, 'a failed load can be tried again');
+    assert.equal(appended.length, 3);
+  });
+
+  test('play finds, loads, adds and plays the best match with its options; nothing found gives null', async () => {
+    const { V, appended } = await page();
+    const fx = V.createVfx({ theme: V.neon, effects: V.EFFECTS });
+    const handle = await V.play(fx, 'pixel coin', { x: 10, y: 20 });
+    assert.equal(handle.alive, true);
+    assert.equal(fx.has('pickup.coin'), true, 'added to the player, so it plays by id and answers events from now on');
+    fx.update(0.1);
+    const f = fx.frame();
+    assert.ok(f.markCount + f.vertCount + f.items.length > 0, 'it draws');
+    assert.equal((await V.play(fx, 'pixel coin', { x: 0, y: 0 })).alive, true);
+    assert.equal(appended.length, 1, 'the script was added once');
+    assert.equal(await V.play(fx, 'xyzzy'), null);
+    assert.equal(fx.cue('pickup.coin').alive, true);
+  });
+});
+
 describe('writing and verifying', () => {
   test('writePrebuilt writes v<major>/ under the folder it is given, and verifyPrebuilt agrees', async () => {
     const out = temp();
@@ -1423,6 +1505,52 @@ describe('a registry published with --js: node tools/registry.mjs --out <dir> --
     await publish(again);
     assert.deepEqual(tree(again), files);
     for (const path of files) assert.ok(readFileSync(join(again, path)).equals(readFileSync(join(plainOut, path))), path);
+  });
+
+  test('the by-words example of llms.txt, served exactly as printed, finds, loads and draws its effect', { skip: noBrowser, timeout: 180_000 }, async () => {
+    const example = [...section.matchAll(/```html\n([\s\S]*?)\n```/g)][1]?.[1];
+    assert.ok(example, 'the section has a second html example');
+    assert.equal([...example.matchAll(/<script src=/g)].length, 1, 'the runtime only');
+    const live = '/registry/';
+    const asked = [];
+    const outside = [];
+    const view = await openPage({ width: 640, height: 360 });
+    try {
+      await view.page.route(/^https?:\/\//, (route) => {
+        const url = new URL(route.request().url());
+        if (url.href === 'https://openvfx.ai/game.html') {
+          return route.fulfill({ status: 200, contentType: 'text/html', body: `<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><body style="margin:0;background:#000">\n${example}\n</body>\n` });
+        }
+        const file = url.origin === 'https://openvfx.ai' && url.pathname.startsWith(live) ? join(out, ...url.pathname.slice(live.length).split('/')) : null;
+        if (!file || !existsSync(file)) {
+          outside.push(url.href);
+          return route.abort();
+        }
+        asked.push(url.pathname.slice(live.length));
+        return route.fulfill({ status: 200, contentType: typeOf(url.pathname), body: readFileSync(file) });
+      });
+      await view.page.goto('https://openvfx.ai/game.html');
+      const lit = await view.page.waitForFunction(() => {
+        const canvas = document.querySelector('canvas');
+        const copy = document.createElement('canvas');
+        copy.width = canvas.width;
+        copy.height = canvas.height;
+        const pen = copy.getContext('2d');
+        pen.drawImage(canvas, 0, 0);
+        const data = pen.getImageData(0, 0, copy.width, copy.height).data;
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 90) count += 1;
+        return count > 400 ? count : 0;
+      }, null, { timeout: 60_000, polling: 50 }).then((handle) => handle.jsonValue(), (error) => `nothing was drawn: ${error.message}`);
+      assert.deepEqual(outside, [], 'the page asked for nothing but the files of the registry');
+      assert.deepEqual(view.problems, []);
+      assert.equal(typeof lit, 'number', String(lit));
+      const v = `${PREBUILT_DIR}/${lineOf(built.version)}/`;
+      assert.ok(asked.includes(`${v}classic/effects/explosion/blast.js`), asked.join(' '));
+      assert.ok(asked.every((p) => p.startsWith(v) ? ['openvfx.js', 'classic/effects/explosion/blast.js'].includes(p.slice(v.length)) : /^k\/v1\/(?:manifest|[tep]\/\d+)\.json$/.test(p)), `fetched only the runtime, the one effect and index files: ${asked.join(' ')}`);
+    } finally {
+      await view.close();
+    }
   });
 
   test('the script-tag example of llms.txt, opened from disk exactly as printed, loads the runtime and one effect and draws', { skip: noBrowser, timeout: 180_000 }, async () => {

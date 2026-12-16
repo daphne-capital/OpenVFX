@@ -437,6 +437,7 @@ export function createProbe(options: ProbeOptions): Probe {
     clear: () => inner.clear(),
     setOptions: (o) => inner.setOptions(o),
     has: (effect) => inner.has(effect),
+    add: (defs) => inner.add(defs),
     get time() { return inner.time; },
     get active() { return inner.active; },
     get look() { return inner.look; },

@@ -34,6 +34,7 @@ import type { Color, VfxOptions } from '../core/types.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
 import { frameClock } from './lib/clock.ts';
+import { warmAdded } from './lib/warm.ts';
 
 export interface CanvasHost {
   /** The player: play, cue, sequence, compose and the rest, in the canvas's CSS pixels. */
@@ -97,7 +98,9 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   if (!gl) throw new Error('OpenVFX needs WebGL2, which this browser or device does not provide.');
   const renderer = createGl2Renderer(gl);
   const scene = createSceneTexture(gl);
-  const vfx = createVfx({ unit: 48, ...options, yDown: true, sceneImage: options.scene !== undefined });
+  // Effects added later (vfx.add) are warmed as they are added.
+  const vfx = warmAdded(createVfx({ unit: 48, ...options, yDown: true, sceneImage: options.scene !== undefined }),
+    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: options.scene !== undefined }, options.warm)));
   const warmed = renderer.warm(warmList({ ...options, sceneImage: options.scene !== undefined }, options.warm));
   const back = options.background;
   const fillColor = back === undefined || typeof back === 'function' ? null : backgroundColor(back);

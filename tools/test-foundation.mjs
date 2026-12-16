@@ -7,6 +7,7 @@ const tests = [
   'core/curve.test.ts',
   'core/custom.test.ts',
   'core/define.test.ts',
+  'core/find.test.ts',
   'core/flat.test.ts',
   'core/frame.test.ts',
   'core/layers.test.ts',
@@ -15,6 +16,7 @@ const tests = [
   'core/style.test.ts',
   'hosts/canvas.test.ts',
   'hosts/hosts.test.ts',
+  'tools/find.test.mjs',
   'tools/lib/foundation.test.mjs',
 ];
 

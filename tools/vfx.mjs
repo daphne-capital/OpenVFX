@@ -21,6 +21,9 @@ const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 export const HELP = `OpenVFX: ready-made game effects, copied into your game as checksummed source.
 
   node vfx.mjs search <words> [--limit 10] [--json]     find effects (English or Chinese)
+  node vfx.mjs find <words> [--code] [--limit 5] [--json]  the best effects and presets for words, with the options
+                                                        their colour, style and element words ask for; --code
+                                                        prints a whole page that plays the first
   node vfx.mjs info <id> [--json]                       parameters, events, timing and a snippet
   node vfx.mjs add <id>... [--to <dir>] [--host canvas] [--theme neon] [--events] [--elements] [--js] [--force]
                                                         copy effects and the runtime they need into <dir>/vfx/
@@ -99,7 +102,7 @@ function parseArgs(argv) {
   const words = [];
   const flags = { host: [], theme: [] };
   const valued = new Set(['to', 'from', 'host', 'theme', 'limit']);
-  const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js']);
+  const switches = new Set(['json', 'events', 'elements', 'force', 'help', 'js', 'code']);
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (!arg.startsWith('--')) {
@@ -317,100 +320,549 @@ async function openRegistry(from, js = false) {
 
 // ---------------------------------------------------------------- search
 
-/** A small synonym table: words players and agents use that the effects' own phrases may not. */
+// ---- core/find.ts, copied as JavaScript by node tools/find-sync.mjs: do not edit here ----
+const FIND_FORMAT = 1;
 const SYNONYMS = {
-  boom: ['explosion'], explode: ['explosion'], bomb: ['explosion'], grenade: ['explosion'], kaboom: ['explosion'],
-  coin: ['coin', 'pickup'], money: ['coin'], gold: ['coin'], loot: ['pickup'], gem: ['coin'], score: ['coin'],
-  hit: ['impact'], damage: ['impact'], punch: ['impact'], sword: ['slash'], blade: ['slash'], attack: ['slash'],
-  bullet: ['projectile'], gun: ['projectile'], missile: ['projectile'], arrow: ['projectile'], spell: ['projectile', 'lightning'],
-  health: ['heal'], hp: ['heal'], potion: ['heal'], electric: ['lightning'], electricity: ['lightning'], shock: ['lightning'],
-  teleport: ['portal'], gate: ['portal'], barrier: ['shield'], protect: ['shield'], armor: ['shield'], armour: ['shield'],
-  wipe: ['transition'], fade: ['transition'], scene: ['transition'], storm: ['rain', 'lightning'], water: ['rain'],
-  爆炸: ['explosion'], 爆: ['explosion'], 金币: ['coin'], 硬币: ['coin'], 钱: ['coin'], 拾取: ['pickup'], 打击: ['impact'],
-  命中: ['impact'], 受伤: ['impact'], 刀: ['slash'], 剑: ['slash'], 斩: ['slash'], 子弹: ['projectile'], 射击: ['projectile'],
-  治疗: ['heal'], 加血: ['heal'], 闪电: ['lightning'], 雷: ['lightning'], 护盾: ['shield'], 传送: ['portal'], 雨: ['rain'],
-  转场: ['transition'], 过场: ['transition'],
+  boom: ["explosion"],
+  explode: ["explosion"],
+  bomb: ["explosion"],
+  grenade: ["explosion"],
+  kaboom: ["explosion"],
+  coin: ["coin", "pickup"],
+  money: ["coin"],
+  gold: ["coin"],
+  loot: ["pickup"],
+  gem: ["coin"],
+  score: ["coin"],
+  hit: ["impact"],
+  damage: ["impact"],
+  punch: ["impact"],
+  sword: ["slash"],
+  blade: ["slash"],
+  attack: ["slash"],
+  bullet: ["projectile"],
+  gun: ["projectile"],
+  missile: ["projectile"],
+  arrow: ["projectile"],
+  spell: ["projectile", "lightning"],
+  health: ["heal"],
+  hp: ["heal"],
+  potion: ["heal"],
+  electric: ["lightning"],
+  electricity: ["lightning"],
+  shock: ["lightning"],
+  teleport: ["portal"],
+  gate: ["portal"],
+  barrier: ["shield"],
+  protect: ["shield"],
+  armor: ["shield"],
+  armour: ["shield"],
+  wipe: ["transition"],
+  fade: ["transition"],
+  scene: ["transition"],
+  storm: ["rain", "lightning"],
+  water: ["rain"],
+  爆炸: ["explosion"],
+  爆: ["explosion"],
+  金币: ["coin"],
+  硬币: ["coin"],
+  钱: ["coin"],
+  拾取: ["pickup"],
+  打击: ["impact"],
+  命中: ["impact"],
+  受伤: ["impact"],
+  刀: ["slash"],
+  剑: ["slash"],
+  斩: ["slash"],
+  子弹: ["projectile"],
+  射击: ["projectile"],
+  治疗: ["heal"],
+  加血: ["heal"],
+  闪电: ["lightning"],
+  雷: ["lightning"],
+  护盾: ["shield"],
+  传送: ["portal"],
+  雨: ["rain"],
+  转场: ["transition"],
+  过场: ["transition"]
 };
-const CJK_RUN = /[\u3400-\u9fff\uf900-\ufaff]+/g;
-const HAS_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
-const words = (text) => String(text).toLowerCase().match(/[a-z0-9]+/g) ?? [];
-
+const COLOR_WORDS = {
+  red: "#ff3030",
+  orange: "#ff8800",
+  yellow: "#ffff00",
+  gold: "#ffd700",
+  green: "#22dd55",
+  cyan: "#00ffff",
+  blue: "#0080ff",
+  violet: "#8800ff",
+  purple: "#9800ff",
+  pink: "#ff66c4",
+  white: "#ffffff",
+  black: "#000000",
+  silver: "#c0c0c0",
+  teal: "#00b3b3",
+  magenta: "#ff00ff",
+  golden: "#ffd700",
+  lime: "#bfff00",
+  amber: "#ffbf00",
+  turquoise: "#40e0d0",
+  aqua: "#00ffff"
+};
+const THEME_ALIASES = { cartoon: "toon", pixelated: "pixel" };
+const ELEMENT_ALIASES = {
+  electric: "lightning",
+  electrical: "lightning",
+  electricity: "lightning",
+  fiery: "fire",
+  flaming: "fire",
+  icy: "ice",
+  frost: "ice",
+  frozen: "ice",
+  toxic: "poison",
+  magical: "arcane"
+};
+const STOP_WORDS = /* @__PURE__ */ new Set(["a", "an", "the", "and", "of", "for", "with", "on", "vfx", "effects", "effect"]);
+const CJK = "[\\u3400-\\u9fff\\uf900-\\ufaff]";
+const CJK_RUN = new RegExp(`${CJK}+`, "g");
+const HAS_CJK = new RegExp(CJK);
+const ZH_SUB_MAX = 12;
+const MARKS = new RegExp("[\\u0300-\\u036f]", "g");
+const words = (text) => String(text ?? "").normalize("NFD").replace(MARKS, "").toLowerCase().match(/[a-z0-9]+/g) ?? [];
 function stem(w) {
-  if (w.length > 4 && w.endsWith('ies')) return `${w.slice(0, -3)}y`;
+  if (w.length > 4 && w.endsWith("ies")) return `${w.slice(0, -3)}y`;
   if (w.length > 4 && /(ches|shes|xes|sses)$/.test(w)) return w.slice(0, -2);
-  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
   return w;
 }
-
-/** A part or parameter name as search words: the whole name ('sparkspeed') and its camelCase words ('spark', 'speed'). */
-const nameWords = (name) => [...new Set([...words(name), ...words(String(name).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))])];
-
-/** An entry's variants as { name, about }: an older index lists only their names. */
-const variantsOf = (e) => (Array.isArray(e.variants) ? e.variants : []).map((v) => (typeof v === 'string' ? { name: v, about: '' } : { name: String(v?.name ?? ''), about: String(v?.about ?? '') }));
-
-function fieldsOf(e) {
-  return [
-    { weight: 10, words: [...words(e.id.replace(/[.-]/g, ' ')), ...words(e.title)].map(stem) },
-    { weight: 8, words: (e.find?.en ?? []).flatMap(words).map(stem) },
-    { weight: 6, words: [...(e.events ?? []).flatMap(words), ...words(e.category)].map(stem) },
-    // Its named parts, parameters and variants: a game that wants to change "the ring" or "sparkSpeed" finds the effect.
-    { weight: 4, words: [...(Array.isArray(e.parts) ? e.parts : []), ...Object.keys(e.params ?? {}), ...variantsOf(e).map((v) => v.name)].flatMap(nameWords).map(stem) },
-    { weight: 2, words: [...words(e.use), ...variantsOf(e).flatMap((v) => words(v.about))].map(stem) },
-  ];
+const nameWords = (name) => [.../* @__PURE__ */ new Set([...words(name), ...words(String(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2"))])];
+const phraseOf = (text) => String(text ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+const variantsOf = (row) => (Array.isArray(row.variants) ? row.variants : []).map((v) => typeof v === "string" ? { name: v, about: "" } : { name: String(v?.name ?? ""), about: String(v?.about ?? "") });
+const paramNames = (row) => Array.isArray(row.params) ? [...row.params] : Object.keys(row.params ?? {});
+function put(keys, key, weight) {
+  if (key && (keys.get(key) ?? 0) < weight) keys.set(key, weight);
 }
-
-function latinScore(token, fields) {
-  const s = stem(token);
-  let best = 0;
-  for (const f of fields) {
-    for (const w of f.words) {
-      if (w === s) best = Math.max(best, f.weight);
-      else if (s.length >= 3 && w.startsWith(s)) best = Math.max(best, f.weight / 3);
+function putZh(keys, phrase) {
+  put(keys, `Z:${phrase}`, 10);
+  if (phrase.length > ZH_SUB_MAX) return;
+  for (let i = 0; i < phrase.length; i += 1) for (let j = i + 1; j <= phrase.length; j += 1) put(keys, `z:${phrase.slice(i, j)}`, 8);
+}
+function effectKeys(row) {
+  const keys = /* @__PURE__ */ new Map();
+  const latin = (list, weight) => {
+    for (const w of list) if (!STOP_WORDS.has(w)) put(keys, stem(w), weight);
+  };
+  latin([...words(row.id.replace(/[.-]/g, " ")), ...words(row.title)], 10);
+  latin((row.find?.en ?? []).flatMap(words), 8);
+  latin([...(row.events ?? []).flatMap(words), ...words(row.category)], 6);
+  latin([...Array.isArray(row.parts) ? row.parts : [], ...paramNames(row), ...variantsOf(row).map((v) => v.name)].flatMap(nameWords), 4);
+  latin([...words(row.use), ...variantsOf(row).flatMap((v) => words(v.about))], 2);
+  put(keys, `=${phraseOf(row.id)}`, 100);
+  for (const p of [row.title, ...row.find?.en ?? [], ...row.find?.zh ?? []]) put(keys, `=${phraseOf(p)}`, 20);
+  for (const p of row.find?.zh ?? []) putZh(keys, phraseOf(p));
+  return keys;
+}
+function presetKeys(p) {
+  const keys = /* @__PURE__ */ new Map();
+  for (const phrase of p.k) {
+    for (const w of words(phrase)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 10);
+    put(keys, `=${phraseOf(phrase)}`, 20);
+    for (const run of phraseOf(phrase).match(CJK_RUN) ?? []) putZh(keys, run);
+  }
+  for (const w of (p.more ?? []).flatMap(words)) if (!STOP_WORDS.has(w)) put(keys, stem(w), 4);
+  return keys;
+}
+const effectOrder = (a, b) => words(a.id.replace(/[.-]/g, " ")).length - words(b.id.replace(/[.-]/g, " ")).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const presetOrder = (a, b) => words(a.k[0]).length - words(b.k[0]).length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const PRESET_CAP = 256;
+const EFFECT_CAP = 2048;
+const findEntryOf = (row) => ({
+  id: row.id,
+  title: row.title,
+  timing: String(row.timing ?? "once"),
+  duration: Number(row.duration ?? 1),
+  needs: [...row.needs ?? []],
+  elemental: row.elemental === true,
+  variants: variantsOf(row).map((v) => v.name),
+  target: row.target === true
+});
+function buildIndex(rows, presets = [], cap = PRESET_CAP) {
+  const sorted = [...rows].sort(effectOrder);
+  const number = new Map(sorted.map((r, i) => [r.id, i]));
+  const postings = /* @__PURE__ */ new Map();
+  const byKey = /* @__PURE__ */ new Map();
+  sorted.forEach((row, ord) => {
+    for (const [key, w] of effectKeys(row)) {
+      let byWeight = byKey.get(key);
+      if (!byWeight) byKey.set(key, byWeight = []);
+      (byWeight[w] ??= []).push(ord);
+    }
+  });
+  for (const [key, byWeight] of byKey) postings.set(key, capped(byWeight, EFFECT_CAP));
+  const dropped = [];
+  const kept = presets.filter((p) => {
+    if (number.has(p.e)) return true;
+    dropped.push({ id: p.id, e: p.e });
+    return false;
+  }).sort(presetOrder);
+  const extra = /* @__PURE__ */ new Map();
+  kept.forEach((p, i) => {
+    const ord = sorted.length + i;
+    for (const [key, w] of presetKeys(p)) {
+      let byWeight = extra.get(key);
+      if (!byWeight) extra.set(key, byWeight = []);
+      (byWeight[w] ??= []).push(ord);
+    }
+  });
+  for (const [key, byWeight] of extra) postings.set(key, [...postings.get(key) ?? [], ...capped(byWeight, cap)]);
+  return {
+    effects: sorted.map(findEntryOf),
+    presets: kept.map((p) => ({ id: p.id, e: number.get(p.e) ?? 0, o: p.o ?? {}, title: String(p.k[0] ?? "") })),
+    postings,
+    dropped
+  };
+}
+function capped(byWeight, cap) {
+  const out = [];
+  for (let w = byWeight.length - 1; w >= 0 && out.length < cap * 2; w -= 1) {
+    for (const ord of byWeight[w] ?? []) {
+      if (out.length >= cap * 2) break;
+      out.push(ord, w);
     }
   }
-  return best;
+  return out;
 }
-
-function tokenScore(token, e, fields) {
-  if (HAS_CJK.test(token)) {
-    let best = 0;
-    for (const p of e.find?.zh ?? []) if (p.includes(token) || token.includes(p)) best = Math.max(best, p === token ? 10 : 8);
-    for (let i = 0; best === 0 && i + 2 <= token.length; i += 1) if ((e.find?.zh ?? []).some((p) => p.includes(token.slice(i, i + 2)))) best = 3;
-    for (const [key, syns] of Object.entries(SYNONYMS)) {
-      if (/^[a-z]/.test(key) || !token.includes(key)) continue;
-      for (const syn of syns) best = Math.max(best, 0.7 * latinScore(syn, fields));
-    }
-    return best;
+function fnv1a(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
   }
-  let best = latinScore(token, fields);
-  for (const syn of SYNONYMS[token] ?? SYNONYMS[stem(token)] ?? []) best = Math.max(best, 0.7 * latinScore(syn, fields));
-  return best;
+  return h >>> 0;
 }
+const bucketOf = (key, buckets) => fnv1a(key.startsWith("z:") || key.startsWith("Z:") ? `z:${key.slice(2, 3)}` : key) % buckets;
+function plan(query, themes = []) {
+  const phrase = phraseOf(query);
+  const all = words(phrase);
+  const themeSet = new Set(themes);
+  const isStyle = (w) => STOP_WORDS.has(w) || Object.hasOwn(COLOR_WORDS, w) || themeSet.has(THEME_ALIASES[w] ?? w);
+  const latin = [...new Set(all)];
+  const subject = latin.filter((w) => !isStyle(w));
+  const cjk = [...new Set(phrase.match(CJK_RUN) ?? [])];
+  const terms = subject.length > 0 || cjk.length > 0 ? [...subject, ...cjk] : latin;
+  const tokens = terms.map((token) => ({ token, alts: altsOf(token) }));
+  return { phrase, all, tokens };
+}
+function latinAlts(word, factor, group) {
+  const s = stem(word);
+  return [{ key: s, factor, group }, ...s.length >= 3 ? [{ key: s, factor: factor / 3, group, prefix: true }] : []];
+}
+function altsOf(token) {
+  if (!HAS_CJK.test(token)) {
+    const syns = SYNONYMS[token] ?? SYNONYMS[stem(token)] ?? [];
+    return [...latinAlts(token, 1, "a"), ...syns.flatMap((syn) => latinAlts(syn, 0.7, "s"))];
+  }
+  const alts = [{ key: `Z:${token}`, factor: 1, group: "a" }, { key: `z:${token}`, factor: 1, group: "a" }];
+  if (token.length <= ZH_SUB_MAX + 8) {
+    for (let i = 0; i < token.length; i += 1) for (let j = i + 1; j <= token.length; j += 1) {
+      if (j - i < token.length) alts.push({ key: `Z:${token.slice(i, j)}`, factor: 0, value: 8, group: "a" });
+    }
+  }
+  for (let i = 0; i + 2 <= token.length; i += 1) alts.push({ key: `z:${token.slice(i, i + 2)}`, factor: 0, value: 3, group: "b" });
+  for (const [key, syns] of Object.entries(SYNONYMS)) {
+    if (/^[a-z]/.test(key) || !token.includes(key)) continue;
+    for (const syn of syns) alts.push(...latinAlts(syn, 0.7, "s"));
+  }
+  return alts;
+}
+function keysOf(p) {
+  const keys = /* @__PURE__ */ new Set([`=${p.phrase}`]);
+  for (const t of p.tokens) for (const a of t.alts) if (!a.prefix) keys.add(a.key);
+  return [...keys];
+}
+function score(p, lookup) {
+  const matched = /* @__PURE__ */ new Map();
+  const total = /* @__PURE__ */ new Map();
+  for (const { alts } of p.tokens) {
+    const a = /* @__PURE__ */ new Map();
+    const b = /* @__PURE__ */ new Map();
+    const s = /* @__PURE__ */ new Map();
+    const into = (m, ord, v) => {
+      if (v > (m.get(ord) ?? 0)) m.set(ord, v);
+    };
+    for (const alt of alts) {
+      const target = alt.group === "a" ? a : alt.group === "b" ? b : s;
+      const keys = alt.prefix ? [...lookup.prefixes?.(alt.key) ?? []].filter((k) => k !== alt.key) : [alt.key];
+      for (const key of keys) {
+        const list = lookup.get(key);
+        if (!list) continue;
+        for (let i = 0; i + 1 < list.length; i += 2) into(target, list[i], alt.value ?? list[i + 1] * alt.factor);
+      }
+    }
+    for (const [ord, v] of b) if (!a.has(ord)) a.set(ord, v);
+    for (const [ord, v] of s) into(a, ord, v);
+    for (const [ord, v] of a) {
+      if (v <= 0) continue;
+      matched.set(ord, (matched.get(ord) ?? 0) + 1);
+      total.set(ord, (total.get(ord) ?? 0) + v);
+    }
+  }
+  const exact = lookup.get(`=${p.phrase}`) ?? [];
+  for (let i = 0; i + 1 < exact.length; i += 2) {
+    const ord = exact[i];
+    matched.set(ord, p.tokens.length);
+    total.set(ord, Math.max(total.get(ord) ?? 0, 10 * p.tokens.length) + exact[i + 1]);
+  }
+  const out = [];
+  for (const [ord, m] of matched) out.push({ ord, matched: m, score: total.get(ord) ?? 0 });
+  return out.sort((x, y) => y.matched - x.matched || y.score - x.score || x.ord - y.ord);
+}
+function styleFromWords(all, effect, themes = [], elements = []) {
+  const style = {};
+  const palette = [...new Set(all.map((w) => COLOR_WORDS[w]).filter((c) => typeof c === "string"))].slice(0, 4);
+  if (palette.length > 0) style.colors = palette;
+  const theme = all.map((w) => THEME_ALIASES[w] ?? w).find((w) => themes.includes(w));
+  if (theme) style.theme = theme;
+  const element = all.map((w) => ELEMENT_ALIASES[w] ?? w).find((w) => elements.includes(w));
+  if (effect.elemental && element) style.element = element;
+  const said = ` ${all.join(" ")} `;
+  const variant = effect.variants.find((name) => said.includes(` ${words(String(name).replace(/([a-z0-9])([A-Z])/g, "$1 $2")).join(" ")} `));
+  if (variant) style.variant = variant;
+  return style;
+}
+function matchOf(s, p, effect, preset, themes, elements) {
+  const words2 = styleFromWords(p.all, effect, themes, elements);
+  return {
+    kind: preset ? "preset" : "effect",
+    id: preset ? preset.id : effect.id,
+    effect: effect.id,
+    title: preset ? preset.title : effect.title,
+    matched: s.matched,
+    score: s.score,
+    options: { ...preset?.o ?? {}, ...words2 },
+    timing: effect.timing,
+    duration: effect.duration,
+    needs: effect.needs,
+    target: effect.target
+  };
+}
+const built = /* @__PURE__ */ new WeakMap();
+const NO_PRESETS = [];
+function memoryIndex(rows, presets = NO_PRESETS) {
+  let byPresets = built.get(rows);
+  if (!byPresets) built.set(rows, byPresets = /* @__PURE__ */ new WeakMap());
+  let made = byPresets.get(presets);
+  if (!made) {
+    const index = buildIndex(rows, presets);
+    const latin = [...index.postings.keys()].filter((k) => /^[a-z0-9]+$/.test(k)).sort();
+    const prefixes = (s) => {
+      let lo = 0;
+      let hi = latin.length;
+      while (lo < hi) {
+        const mid = lo + hi >> 1;
+        if (latin[mid] < s) lo = mid + 1;
+        else hi = mid;
+      }
+      const out = [];
+      for (let i = lo; i < latin.length && latin[i].startsWith(s); i += 1) out.push(latin[i]);
+      return out;
+    };
+    made = { index, lookup: { get: (k) => index.postings.get(k), prefixes } };
+    byPresets.set(presets, made);
+  }
+  return made;
+}
+function rank(rows, query, o = {}) {
+  const p = plan(query, o.themes);
+  if (p.tokens.length === 0) return [];
+  const { index, lookup } = memoryIndex(rows, o.presets ?? NO_PRESETS);
+  const use = o.prefix === false ? { get: lookup.get } : lookup;
+  const n = index.effects.length;
+  return score(p, use).slice(0, o.limit ?? 10).map((s) => {
+    const preset = s.ord >= n ? index.presets[s.ord - n] : void 0;
+    return matchOf(s, p, index.effects[preset ? preset.e : s.ord], preset, o.themes ?? [], o.elements ?? []);
+  });
+}
+const bucketPath = (b) => `t/${b}.json`;
+const effectPagePath = (ord, page) => `e/${Math.floor(ord / page)}.json`;
+const presetPagePath = (n, page) => `p/${Math.floor(n / page)}.json`;
+const effectRow = (e) => [e.id, e.title, e.timing, e.duration, e.needs, e.elemental ? 1 : 0, e.variants, e.target ? 1 : 0];
+const presetRow = (p) => [p.id, p.e, p.o, p.title];
+const fromEffectRow = (r) => ({ id: r[0], title: r[1], timing: r[2], duration: r[3], needs: r[4], elemental: r[5] === 1, variants: r[6], target: r[7] === 1 });
+function bucketsFor(index, target = 2048) {
+  let numbers = 0;
+  for (const list of index.postings.values()) numbers += list.length;
+  let n = 16;
+  while (numbers / n > target && n < 65536) n *= 2;
+  return n;
+}
+function splitIndex(index, o) {
+  const buckets = o.buckets ?? bucketsFor(index);
+  const page = o.page ?? 64;
+  const files = /* @__PURE__ */ new Map();
+  const manifest = {
+    format: FIND_FORMAT,
+    revision: o.revision,
+    effects: index.effects.length,
+    presets: index.presets.length,
+    buckets,
+    page,
+    themes: [...o.themes],
+    elements: [...o.elements],
+    cap: PRESET_CAP
+  };
+  files.set("manifest.json", manifest);
+  const byBucket = Array.from({ length: buckets }, () => ({}));
+  for (const key of [...index.postings.keys()].sort()) byBucket[bucketOf(key, buckets)][key] = index.postings.get(key);
+  byBucket.forEach((b, i) => files.set(bucketPath(i), b));
+  for (let i = 0; i < index.effects.length; i += page) files.set(effectPagePath(i, page), index.effects.slice(i, i + page).map(effectRow));
+  for (let i = 0; i < index.presets.length; i += page) files.set(presetPagePath(i, page), index.presets.slice(i, i + page).map(presetRow));
+  return files;
+}
+async function findIndexed(query, store, o = {}) {
+  const m = store.manifest;
+  if (m.format !== FIND_FORMAT) throw new Error(`OpenVFX: this keyword index is format ${m.format}; this runtime reads format ${FIND_FORMAT}.`);
+  const p = plan(query, m.themes);
+  if (p.tokens.length === 0) return [];
+  const keys = keysOf(p);
+  const wanted = [...new Set(keys.map((k) => bucketOf(k, m.buckets)))];
+  const buckets = await Promise.all(wanted.map((b) => store.get(bucketPath(b))));
+  const merged = /* @__PURE__ */ new Map();
+  for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
+  const top = score(p, { get: (k) => merged.get(k) }).slice(0, o.limit ?? 10);
+  const pages = /* @__PURE__ */ new Map();
+  const page = (path) => {
+    let got = pages.get(path);
+    if (!got) pages.set(path, got = store.get(path));
+    return got;
+  };
+  const effectAt = async (ord) => fromEffectRow((await page(effectPagePath(ord, m.page)))[ord % m.page]);
+  return Promise.all(top.map(async (s) => {
+    if (s.ord < m.effects) return matchOf(s, p, await effectAt(s.ord), void 0, m.themes, m.elements);
+    const n = s.ord - m.effects;
+    const r = (await page(presetPagePath(n, m.page)))[n % m.page];
+    const preset = { id: r[0], e: r[1], o: r[2], title: r[3] };
+    return matchOf(s, p, await effectAt(preset.e), preset, m.themes, m.elements);
+  }));
+}
+function playOptions(match, extra = {}, themes = [], elements = []) {
+  const o = { ...match.options };
+  if (typeof o.theme === "string") {
+    const theme = themes.find((t) => t.id === o.theme);
+    if (theme) o.theme = theme;
+    else delete o.theme;
+  }
+  if (typeof o.element === "string") {
+    const element = elements.find((e) => e.id === o.element);
+    if (element) o.element = element;
+    else delete o.element;
+  }
+  const x = typeof extra.x === "number" ? extra.x : 0;
+  const y = typeof extra.y === "number" ? extra.y : 0;
+  if (match.target && extra.target === void 0) o.target = [x + 120, y];
+  if (match.needs.includes("text") && extra.text === void 0) o.text = "+10";
+  return { ...o, ...extra };
+}
+function playCode(match, fx = "fx") {
+  const parts = ["x", "y"];
+  if (match.target) parts.push("target: [x + 120, y]");
+  if (match.needs.includes("text")) parts.push("text: '+10'");
+  for (const [k, v] of Object.entries(match.options)) {
+    if ((k === "theme" || k === "element") && typeof v === "string") parts.push(`${k}: OpenVFX.${k === "theme" ? "THEMES" : "ELEMENTS"}.find((t) => t.id === '${v}')`);
+    else parts.push(`${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  }
+  return `${fx}.play('${match.effect}', { ${parts.join(", ")} });`;
+}
+{
+  COLOR_WORDS,
+  EFFECT_CAP,
+  ELEMENT_ALIASES,
+  FIND_FORMAT,
+  PRESET_CAP,
+  STOP_WORDS,
+  SYNONYMS,
+  THEME_ALIASES,
+  bucketOf,
+  bucketPath,
+  bucketsFor,
+  buildIndex,
+  effectKeys,
+  effectOrder,
+  effectPagePath,
+  effectRow,
+  findIndexed,
+  fnv1a,
+  keysOf,
+  memoryIndex,
+  nameWords,
+  plan,
+  playCode,
+  playOptions,
+  presetKeys,
+  presetOrder,
+  presetPagePath,
+  presetRow,
+  rank,
+  score,
+  splitIndex,
+  stem,
+  styleFromWords,
+  words
+};
+// ---- end of the copy of core/find.ts ----
 
 /**
- * Rank effects for a query: most query words matched first, then the strongest matches. Among equals the effect whose
- * id says the least else comes first, so "coin" gives pickup.coin before death.coin-burst however many effects there are.
+ * Rank effects for a query (core/find.ts): most query words matched first, then the strongest matches, then the
+ * effect whose id says the least else, so "coin" gives pickup.coin before death.coin-burst however many effects there
+ * are. Here a word also scores against longer words it begins ("expl" finds explosions).
  */
 export function search(index, query, limit = 10) {
-  const q = String(query).toLowerCase().trim();
-  const tokens = [...words(q), ...(q.match(CJK_RUN) ?? [])];
-  if (tokens.length === 0) return [];
-  const ranked = [];
-  for (const e of index.effects) {
-    const fields = fieldsOf(e);
-    let matched = 0;
-    let score = 0;
-    for (const t of tokens) {
-      const s = tokenScore(t, e, fields);
-      if (s > 0) matched += 1;
-      score += s;
-    }
-    if (q === e.id) score += 100;
-    if (q === e.title.toLowerCase() || (e.find?.en ?? []).includes(q) || (e.find?.zh ?? []).includes(q)) score += 20;
-    if (matched > 0) ranked.push({ e, matched, score, idWords: words(e.id.replace(/[.-]/g, ' ')).length });
+  const byId = new Map(index.effects.map((e) => [e.id, e]));
+  return rank(index.effects, query, { limit, themes: index.themes ?? [] }).map((m) => byId.get(m.id)).filter(Boolean);
+}
+
+export { rank, findIndexed, buildIndex, splitIndex, playCode };
+
+/** The registry's split keyword index (k/v1/), or null when it has none. Its numbers are checked before use. */
+async function keywordStore(src) {
+  let manifest;
+  try {
+    manifest = (await metaJson(src, 'k/v1/manifest.json')).value;
+  } catch {
+    return null;
   }
-  ranked.sort((a, b) => b.matched - a.matched || b.score - a.score || a.idWords - b.idWords || (a.e.id < b.e.id ? -1 : 1));
-  return ranked.slice(0, limit).map((r) => r.e);
+  const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+  const names = (l) => Array.isArray(l) && l.every((t) => typeof t === 'string' && /^[a-z0-9-]{1,40}$/.test(t));
+  if (!manifest || !whole(manifest.buckets, 1 << 20) || manifest.buckets < 1 || !whole(manifest.page, 1 << 16) || manifest.page < 1
+    || !whole(manifest.effects, 1e7) || !whole(manifest.presets, 1e9) || !names(manifest.themes) || !names(manifest.elements)) {
+    throw new Fail(`k/v1/manifest.json from ${src.label} is not a keyword index this tool can read`);
+  }
+  return { manifest, get: async (path) => (await metaJson(src, `k/v1/${path}`)).value };
+}
+
+/** Matches for words: through the registry's keyword index (presets too) when it has one, else over index.json. */
+export async function findMatches(src, index, query, limit = 5) {
+  const store = await keywordStore(src);
+  const matches = store ? await findIndexed(query, store, { limit }) : rank(index.effects, query, { limit, themes: index.themes ?? [] });
+  for (const m of matches) if (!ID.test(m.effect)) throw new Fail(`Refused a malformed effect id from the keyword index: ${JSON.stringify(m.effect)}`);
+  return { matches, indexed: store !== null };
+}
+
+/** A whole page that plays a match: the runtime, that effect's script, a canvas and the play call. */
+export function pageCode(match, index, query) {
+  const base = `${String(index.registry ?? DEFAULT_SOURCE).replace(/\/?$/, '/')}dist/v${String(index.version ?? '0').split('.')[0]}/`;
+  const [category, name] = match.effect.split('.');
+  return [
+    '<canvas id="fx" width="640" height="360"></canvas>',
+    `<script src="${base}openvfx.js"></script>`,
+    `<script src="${base}classic/effects/${category}/${name}.js"></script>`,
+    '<script>',
+    "const host = OpenVFX.mountCanvas(document.getElementById('fx'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
+    'host.start();',
+    'const fx = host.vfx, x = 320, y = 180;',
+    playCode(match),
+    `// Or by words, loading the effect when asked: OpenVFX.play(host.vfx, ${JSON.stringify(String(query))}, { x, y });`,
+    '</script>',
+  ].join('\n');
 }
 
 function distance(a, b) {
@@ -864,6 +1316,23 @@ export async function main(argv, out = console.log) {
       emit(hits, hits.length > 0 ? hits.map(printEntry).join('\n') : `No effect matches "${args.join(' ')}". Try a plainer word, such as hit, pickup, rain or explosion.`);
       return 0;
     }
+    case 'find': {
+      if (args.length === 0) throw new Fail('Give some words to find: node vfx.mjs find "red explosion" --code', 2);
+      const src = openSource(flags.from);
+      const index = await loadIndex(src);
+      const query = args.join(' ');
+      const { matches, indexed } = await findMatches(src, index, query, Number(flags.limit ?? 5));
+      if (matches.length === 0) {
+        emit({ query, matches }, `Nothing matches "${query}". Try a plainer word, such as hit, pickup, rain or explosion.`);
+        return 0;
+      }
+      const lines = matches.map((m, i) => `${String(i + 1).padStart(2)}. ${m.kind === 'preset' ? `${m.id} (preset of ${m.effect})` : m.effect}  ${m.title}${Object.keys(m.options).length ? `  ${JSON.stringify(m.options)}` : ''}`);
+      if (!indexed) lines.push('(searched index.json: this registry has no keyword index, so no presets)');
+      const code = flags.code ? pageCode(matches[0], index, query) : undefined;
+      if (code) lines.push('', code);
+      emit({ query, matches, ...(code ? { code } : {}) }, lines.join('\n'));
+      return 0;
+    }
     case 'info': {
       if (args.length !== 1) throw new Fail('Give one effect id: node vfx.mjs info impact.hit-spark', 2);
       // With --js, or in a folder whose install is JavaScript, the record and its file names are the JavaScript ones.
@@ -929,7 +1398,7 @@ export async function main(argv, out = console.log) {
       return 0;
     }
     default:
-      throw new Fail(`Unknown command "${command}". Commands: search, info, add, list, verify, update. Run: node vfx.mjs help`, 2);
+      throw new Fail(`Unknown command "${command}". Commands: search, find, info, add, list, verify, update. Run: node vfx.mjs help`, 2);
   }
 }
 

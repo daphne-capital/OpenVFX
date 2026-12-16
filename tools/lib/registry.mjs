@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
+import { keywordOutputs, readPresets } from './keywords.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { stripComments } from './scan.mjs';
 import { variantPair } from '../vfx.mjs';
@@ -467,8 +468,16 @@ export async function buildRegistry({ js = false } = {}) {
   outputs.set('registry/runtime.json', runtimeText);
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
+  // The split keyword index (registry/k/v1/): effects, and presets from catalog/presets/ when there are any.
+  const presets = readPresets();
+  const keywords = keywordOutputs(await load('core/find.ts'), {
+    records: data.effects.map((e) => e.record), presets: presets.presets,
+    revision: presets.hash ? `${revision}-${presets.hash}` : revision,
+    themes: data.THEMES.map((t) => t.id), elements: data.ELEMENTS.map((e) => e.id),
+  });
+  for (const [path, text] of keywords.outputs) outputs.set(path, text);
   outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js }));
-  return { outputs, sources: [...sources].sort(), index, runtime, warnings: warningsOf(data) };
+  return { outputs, sources: [...sources].sort(), index, runtime, keywords: keywords.counts, warnings: [...warningsOf(data), ...presets.warnings, ...keywords.warnings] };
 }
 
 function themeFileOf(data, theme) {
@@ -1136,6 +1145,17 @@ function noBuildSection(index) {
     '</script>',
     '```',
     `The script of an effect is \`classic/effects/<category>/<name>.js\` for the id \`<category>.<name>\`: add one tag for each effect the game plays, after \`openvfx.js\` and before mounting a host. \`${dist}openvfx.all.js\` is the runtime with all ${index.counts.effects} effects in one file, for trying things out: it grows with every effect the library gains. The same files are ES modules at the paths of the source files: \`import { mountCanvas } from '${dist}hosts/canvas.js'\`, \`import blast from '${dist}effects/explosion/blast.js'\`. \`${dist}manifest.json\` lists every file with its size. The folder is rewritten by each release, so do not pin its files with \`integrity\`.`, '',
+    '**By words, in a few lines.** The runtime finds effects by words in the registry\'s keyword index (`k/v1/`) and adds the matching effect\'s script when asked, so this page needs no effect script tag. Serve it over http(s): a page opened from disk cannot fetch the index.',
+    '```html',
+    '<canvas width="640" height="360"></canvas>',
+    `<script src="${dist}openvfx.js"></script>`,
+    '<script>',
+    "const host = OpenVFX.mountCanvas(document.querySelector('canvas'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });",
+    'host.start();',
+    "OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });",
+    '</script>',
+    '```',
+    '`OpenVFX.play(fx, words, options)` finds the best effect or preset for the words, loads its script once, adds it to the player and plays it; colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element words (`icy`, `toxic`) and a variant named in full become its options, under yours. It resolves with the handle, or null when nothing matches. `OpenVFX.find(words)` gives the matches with their options, best first; `OpenVFX.load(id)` adds one effect\'s script and resolves with its definition. From a terminal: `node vfx.mjs find "red explosion" --code` prints a page that plays the best match.', '',
     '**Installed files.** Add `--js` and the same files are installed as plain JavaScript, converted from the TypeScript when the registry was built. Every path then ends in `.js` (`vfx/effects/index.js`, `./vfx/core/player.js`), so read `.js` for `.ts` in the import lines of this file. Load them with `<script type="module">` and serve the page over http: a browser does not load modules from a file opened directly.',
     'Install: `node vfx.mjs add explosion.blast --to . --host canvas --theme neon --js`',
     '```js',
