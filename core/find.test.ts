@@ -219,6 +219,23 @@ describe('core/find', () => {
     }
   });
 
+  test('each answer once: an effect found by its own words and by a link with the same options is listed once', async () => {
+    const same: LinkRow = { id: 'tag:pickup.coin:en:c:1', k: ['coin pickup'], e: 'pickup.coin', o: {}, p: 0.5, level: 'compiled' };
+    const gem: LinkRow = { id: 'tag:pickup.coin#gem:en:c:1', k: ['coin pickup'], e: 'pickup.coin', o: { variant: 'gem' }, p: 0.5, level: 'compiled' };
+    const o = { ...opts, input: { ...input, links: [...links, same, gem] }, prefix: false, limit: 8 };
+    const got = rank(rows, 'coin pickup', o);
+    const coins = got.filter((m) => m.effect === 'pickup.coin');
+    assert.equal(coins.filter((m) => Object.keys(m.options).length === 0).length, 1, 'the plain coin once, at its better place');
+    assert.ok(coins.some((m) => (m.options.colors as string[] | undefined)?.[0] === '#ffd700'), 'the gold coin of another link is another answer');
+    assert.equal(coins[0]?.level, 'own', 'the own words rank it first and the duplicate link is dropped');
+    assert.equal(coins.filter((m) => m.options.variant === 'gem').length, 1, 'the same effect with another variant is another answer');
+    assert.ok(got.length <= 8);
+    const files = splitIndex(buildIndex(rows, o.input), { registry: 'test', themes, elements, buckets: 16, page: 3 });
+    const manifest = JSON.parse(files.get('manifest.json')!) as FindManifest;
+    const store = { manifest, get: async (path: string) => JSON.parse(files.get(path)!) };
+    assert.deepEqual(await findIndexed('coin pickup', store, { limit: 8 }), got, 'the split index drops the same duplicates');
+  });
+
   test('a query reads one bucket per key, and Chinese keys share their first character\'s bucket', () => {
     assert.equal(bucketOf('z:暴风雪', 64), bucketOf('Z:暴', 64));
     assert.equal(bucketOf('coin', 64), bucketOf('coin', 64));

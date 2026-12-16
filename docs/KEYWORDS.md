@@ -86,11 +86,13 @@ pass the gate is never served. Results are ranked by `p * q`, and both numbers a
 ## Open search and the benchmark
 
 There is no fixed list of keywords to cover. Any words can be sent, and the index returns the closest effects it has,
-best first. Search words make this work: each phrase becomes a link with the match probability `p` of its level
-(0.8, 0.5 and 0.25 until measured), and a variant's phrases play that variant. Results rank by `p * q`, so when two
-effects share a phrase, the one it describes more exactly comes first. The benchmark measures each level: of the
-graded results found through it, the share judged `y`. `registry/calibration.json` `tag.<level>.p` replaces the
-starting value once measured.
+best first. Search words make this work: an effect's exact phrases join its own words, so a request naming only
+some of their words still finds it; every close or loose phrase becomes a link with the match probability `p` of its
+level (0.5 and 0.25 until measured; exact matches count like the effect's own words, 0.8), and a variant's phrases
+are links that play that variant. Results rank by `p * q`, so when two effects share a phrase, the one it describes
+more exactly comes first, and one answer (the same effects with the same options) is listed once. The benchmark
+measures each level: of the graded results found through it, the share judged `y`. `registry/calibration.json`
+`tag.<level>.p` replaces the starting value once measured.
 
 The open-query benchmark measures how well any words are answered:
 

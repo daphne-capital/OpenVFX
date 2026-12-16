@@ -11,9 +11,11 @@
 // A plain list (an answer written before levels) counts as close.
 //
 // The `words` job type writes them (tools/work/types/words.mjs). The keyword index reads them (tools/lib/keywords.mjs):
-// each phrase becomes one link with its level's p, id `tag:<effect>[#<variant>]:<lang>:<level>:<n>`, and a variant's
-// phrases play that variant. Search ranks by p * q, so it picks the closest. They are data, never part of the effect
-// file, so writing them leaves every judged link current.
+// an effect's exact phrases join its own find phrases, so a query naming only some of their words still finds it as
+// strongly as its own words do (an effect's own words have p PRIORS.own, the same as TAG_P.e). Every other phrase
+// becomes one link with its level's p, id `tag:<effect>[#<variant>]:<lang>:<level>:<n>`, and a variant's phrases play
+// that variant. Search ranks by p * q, so it picks the closest. They are data, never part of the effect file, so
+// writing them leaves every judged link current.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

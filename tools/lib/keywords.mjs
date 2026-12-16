@@ -23,15 +23,17 @@
 //   keywords/block.json                 terms that are never indexed
 //   keywords/i18n/<lang>.json           { v, lang, terms: { term in that language: [english tokens] } }
 //   catalog/domains/<domain>.json       idea and family titles (else their ids' words)
-//   registry/tags/<id>.json             `search` and `learned`: search words, one link per phrase with the p of its
-//                                       closeness level; a variant's phrases play that variant (tools/lib/searchwords.mjs)
+//   registry/tags/<id>.json             `search` and `learned`: search words (tools/lib/searchwords.mjs). An effect's
+//                                       exact phrases join its own find phrases (every word counts, as for its own
+//                                       words); close and loose phrases become one link each with the p of their
+//                                       level; a variant's phrases become links that play that variant
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
 import { compiledDir, forgetHashes, isCurrent, linkKey } from './links.mjs';
 import { bestJudged, pOfGrade, pOfRule, UNMEASURED_JUDGE, UNMEASURED_RULE } from './calibrate.mjs';
-import { TAG_P, blockedTerms, searchOf } from './searchwords.mjs';
+import { TAG_P, blockedTerms, phraseOf, searchOf } from './searchwords.mjs';
 
 /** The folder of the index inside a registry, and its format's folder. */
 export const KEYWORD_DIR = 'k/v1';
@@ -253,10 +255,13 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     }
     i18n[String(value.lang ?? f.slice(0, -5))] = Object.fromEntries(Object.entries(terms).filter(([, v]) => Array.isArray(v) && v.every((t) => typeof t === 'string')));
   }
-  // Search words from the tags records: one link per phrase, with its closeness level's p; a variant's phrases play it.
+  // Search words from the tags records. An effect's exact phrases are its own words: they join its find phrases, so
+  // a query naming some of their words still scores as it would on the effect's own words. Close and loose phrases
+  // are one link each with their level's p; a variant's phrases, at every level, are links that play the variant.
   const blockedSet = blockedTerms(root);
   let tagged = 0;
   let tagLinks = 0;
+  let tagOwn = 0;
   for (const row of rows) {
     const path = join(root, 'registry', 'tags', `${row.id}.json`);
     if (!existsSync(path)) continue;
@@ -266,8 +271,15 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     const names = new Set((row.variants ?? []).map((v) => v.name));
     const n = new Map();
     let any = false;
+    const own = { en: [...(row.find?.en ?? [])], zh: [...(row.find?.zh ?? [])] };
+    const seen = { en: new Set(own.en.map(phraseOf)), zh: new Set(own.zh.map(phraseOf)) };
     for (const t of s) {
       if (t.variant && !names.has(t.variant)) continue;
+      if (!t.variant && t.level === 'e') {
+        if (!seen[t.lang].has(t.text)) { seen[t.lang].add(t.text); own[t.lang].push(t.text); tagOwn++; }
+        any = true;
+        continue;
+      }
       const key = `${row.id}${t.variant ? `#${t.variant}` : ''}:${t.lang}:${t.level}`;
       n.set(key, (n.get(key) ?? 0) + 1);
       links.push({ id: `tag:${key}:${n.get(key)}`, k: [t.text], more: [row.title], e: row.id, o: t.variant ? { variant: t.variant } : {}, p: tagP[t.level], level: 'compiled' });
@@ -275,13 +287,14 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
       any = true;
     }
     if (any) tagged++;
+    if (own.en.length !== (row.find?.en ?? []).length || own.zh.length !== (row.find?.zh ?? []).length) row.find = { ...(row.find ?? {}), en: own.en, zh: own.zh };
   }
   const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
     rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
     input: { links, kinds, aliases, block, priors, i18n },
-    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, tagged, tagLinks, links: links.length, kinds: kinds.length, blocked: block.length },
+    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, tagged, tagLinks, tagOwn, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,
   };
 }

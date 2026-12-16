@@ -84,7 +84,7 @@ test('seed, run through the keyword index, grade and report', async () => {
 
   // The learned words now reach the index too.
   const inputs = await readInputs(root);
-  assert.ok(inputs.input.links.some((l) => l.e === 'fire.burst' && l.k[0] === 'blast' && l.id.includes(':en:e:')), 'a learned query is an exact search word');
+  assert.ok(inputs.rows.find((x) => x.id === 'fire.burst').find.en.includes('blast'), 'a learned query is an exact search word: one of the effect\'s own words');
 });
 
 test('write jobs: one idea per domain; never the title, at most half of its words', () => {

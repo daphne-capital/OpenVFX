@@ -851,6 +851,19 @@ function memoryIndex(rows, input = NO_INPUT) {
   }
   return made;
 }
+const canonical = (v) => {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v && typeof v === "object") return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
+  return JSON.stringify(v) ?? "null";
+};
+const answerOf = (m) => canonical(m.steps.map((s) => [s.effect, s.options]));
+const keep = (out, seen, m, limit) => {
+  const a = answerOf(m);
+  if (out.length < limit && !seen.has(a)) {
+    seen.add(a);
+    out.push(m);
+  }
+};
 function rank(rows, query, o = {}) {
   const p = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
@@ -858,15 +871,20 @@ function rank(rows, query, o = {}) {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const top = p.tokens.length > 0 ? score(p, use, n, index.priors).slice(0, o.limit ?? 10) : [];
+  const limit = o.limit ?? 10;
+  const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
   if (top.length === 0) {
     const near = nearestKind(p, index.kinds);
     return near ? [kindMatch(p, near, index.effects[near.kind.lead], index.priors, themes, elements)] : [];
   }
-  return top.map((s) => {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const s of top) {
+    if (out.length >= limit) break;
     const link = s.ord >= n ? index.links[s.ord - n] : void 0;
-    return matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements);
-  });
+    keep(out, seen, matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord]), link, themes, elements), limit);
+  }
+  return out;
 }
 const INLINE_HASHES = 512;
 const TABLE = 256;
@@ -971,18 +989,27 @@ async function findIndexed(query, store, o = {}) {
     const buckets = await Promise.all(wanted.map((b) => pathIn(store, "t", b).then((path) => store.get(path))));
     const merged = /* @__PURE__ */ new Map();
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key]);
-    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors).slice(0, o.limit ?? 10);
+    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
   }
   if (top.length === 0) {
     const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
     return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
   }
-  return Promise.all(top.map(async (s) => {
+  const matchAt = async (s) => {
     if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], void 0, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page("l", pageOf(n, m.page)))[n % m.page]);
     return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
-  }));
+  };
+  const limit = o.limit ?? 10;
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (let i = 0; i < top.length && out.length < limit; ) {
+    const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
+    i += batch.length;
+    for (const match of await Promise.all(batch.map(matchAt))) keep(out, seen, match, limit);
+  }
+  return out;
 }
 const liveId = (id, aliases) => aliases && Object.hasOwn(aliases, id) ? aliases[id] : id;
 function playOptions(match, extra = {}, themes = [], elements = []) {
@@ -1028,6 +1055,7 @@ function playCode(match, fx = "fx") {
   SYNONYMS,
   TABLE,
   THEME_ALIASES,
+  answerOf,
   blockedKeys,
   bucketOf,
   bucketsFor,

@@ -716,7 +716,24 @@ export function memoryIndex(rows: readonly FindRow[], input: IndexInput = NO_INP
   return made;
 }
 
-/** Rank effects and links for a query, best first. Never empty while there is an effect: the nearest kind's lead. */
+/** JSON with object keys in order, so equal options give equal text. */
+const canonical = (v: unknown): string => {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`;
+  if (v && typeof v === 'object') return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(',')}}`;
+  return JSON.stringify(v) ?? 'null';
+};
+/** What a match plays: its effects with their options. Two matches that play the same thing are one answer. */
+export const answerOf = (m: Match): string => canonical(m.steps.map((s) => [s.effect, s.options]));
+/** Add a match unless an earlier (better) one plays the same thing; at most `limit`. */
+const keep = (out: Match[], seen: Set<string>, m: Match, limit: number): void => {
+  const a = answerOf(m);
+  if (out.length < limit && !seen.has(a)) { seen.add(a); out.push(m); }
+};
+
+/**
+ * Rank effects and links for a query, best first, each answer once (an effect found by its own words and by a link
+ * with the same options is listed at its better place). Never empty while there is an effect: the nearest kind's lead.
+ */
 export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {}): Match[] {
   const p = plan(query, o.themes);
   const { index, lookup } = memoryIndex(rows, o.input ?? NO_INPUT);
@@ -724,15 +741,20 @@ export function rank(rows: readonly FindRow[], query: string, o: RankOptions = {
   const n = index.effects.length;
   const themes = o.themes ?? [];
   const elements = o.elements ?? [];
-  const top = p.tokens.length > 0 ? score(p, use, n, index.priors).slice(0, o.limit ?? 10) : [];
+  const limit = o.limit ?? 10;
+  const top = p.tokens.length > 0 ? score(p, use, n, index.priors) : [];
   if (top.length === 0) {
     const near = nearestKind(p, index.kinds);
     return near ? [kindMatch(p, near, index.effects[near.kind.lead] as EffectEntry, index.priors, themes, elements)] : [];
   }
-  return top.map((s) => {
+  const out: Match[] = [];
+  const seen = new Set<string>();
+  for (const s of top) {
+    if (out.length >= limit) break;
     const link = s.ord >= n ? index.links[s.ord - n] : undefined;
-    return matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements);
-  });
+    keep(out, seen, matchOf(s, p, (link ? link.e : [s.ord]).map((ord) => index.effects[ord] as EffectEntry), link, themes, elements), limit);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- the split index
@@ -893,18 +915,28 @@ export async function findIndexed(query: string, store: FindStore, o: { limit?: 
     const buckets = await Promise.all(wanted.map((b) => pathIn(store, 't', b).then((path) => store.get(path) as Promise<Record<string, number[]>>)));
     const merged = new Map<string, number[]>();
     for (const bucket of buckets) for (const key of keys) if (bucket && Object.hasOwn(bucket, key)) merged.set(key, bucket[key] as number[]);
-    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors).slice(0, o.limit ?? 10);
+    top = score(p, { get: (k) => merged.get(k) }, m.effects, m.priors);
   }
   if (top.length === 0) {
     const near = nearestKind(p, (m.kinds ?? []).map(([id, lead, w]) => ({ id, lead, words: w })));
     return near ? [kindMatch(p, near, await effectAt(near.kind.lead), m.priors, m.themes, m.elements)] : [];
   }
-  return Promise.all(top.map(async (s) => {
+  const matchAt = async (s: Scored): Promise<Match> => {
     if (s.ord < m.effects) return matchOf(s, p, [await effectAt(s.ord)], undefined, m.themes, m.elements);
     const n = s.ord - m.effects;
     const link = fromLinkRow((await page('l', pageOf(n, m.page)))[n % m.page] as LinkPageRow);
     return matchOf(s, p, await Promise.all(link.e.map(effectAt)), link, m.themes, m.elements);
-  }));
+  };
+  // As rank(): each answer once. Fetch the pages of a few more candidates at a time until the list is full.
+  const limit = o.limit ?? 10;
+  const out: Match[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < top.length && out.length < limit;) {
+    const batch = top.slice(i, i + Math.max(1, limit - out.length) + 2);
+    i += batch.length;
+    for (const match of await Promise.all(batch.map(matchAt))) keep(out, seen, match, limit);
+  }
+  return out;
 }
 
 /** A live id for an id that may be an earlier one, by a manifest's alias table. */

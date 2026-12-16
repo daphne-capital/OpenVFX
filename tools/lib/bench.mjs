@@ -135,12 +135,13 @@ export function report(runData, { grades, misses }) {
   let graded = 0, top1 = 0, top3 = 0, close1 = 0, close3 = 0, ungraded = 0;
   const tagMisses = [];
   const gaps = [];
-  // The measured p of each search-word level: of graded results found through a tag link of that level, the share y.
-  const levels = { e: { y: 0, c: 0, n: 0 }, c: { y: 0, c: 0, n: 0 }, l: { y: 0, c: 0, n: 0 } };
+  // The measured p of each way a result is found: an effect's own words (its find phrases and its exact search words,
+  // PRIORS.own) and each level of search-word link (a variant's exact phrases are e links): of graded results, the share y.
+  const levels = { own: { y: 0, c: 0, n: 0 }, e: { y: 0, c: 0, n: 0 }, c: { y: 0, c: 0, n: 0 }, l: { y: 0, c: 0, n: 0 } };
   for (const r of runData?.results ?? []) {
     const g = r.top.map((t) => grades.get(resultKey(r.q, t.e, t.o))?.g);
     r.top.forEach((t, i) => {
-      const level = /\btag:[^ ]*:[a-z]{2}:([ecl]):\d+/.exec(t.why ?? '')?.[1];
+      const level = /^own\b/.test(t.why ?? '') ? 'own' : /\btag:[^ ]*:[a-z]{2}:([ecl]):\d+/.exec(t.why ?? '')?.[1];
       if (level && g[i]) levels[level][g[i]]++;
     });
     ungraded += g.filter((x) => !x).length;

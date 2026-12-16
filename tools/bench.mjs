@@ -25,7 +25,7 @@ function print(r) {
   console.log(`  acceptable at rank 1: ${r.top1}%   in the top 3: ${r.top3}%   (close counted too: ${r.close1}% / ${r.close3}%)`);
   console.log(`  search-word misses (an existing effect fits): ${r.tagMisses.length}   build gaps (nothing fits): ${r.gaps.length}`);
   const lv = Object.entries(r.levels).map(([k, v]) => `${k} ${v.p ?? '-'} (${v.graded})`).join('   ');
-  console.log(`  search-word levels, measured p = share graded y (results graded): ${lv}`);
+  console.log(`  measured p = share graded y (results graded), by how a result was found: ${lv}`);
   for (const m of r.tagMisses.slice(0, 5)) console.log(`    miss "${m.q}" -> ${m.fit}`);
   for (const g of r.gaps.slice(0, 5)) console.log(`    gap  "${g.q}"${g.note ? `: ${g.note}` : ''}`);
 }
