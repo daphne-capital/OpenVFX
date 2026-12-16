@@ -124,8 +124,9 @@ function typecheck(dir) {
   };
   writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify(config));
   return new Promise((done) => {
-    execFile(process.execPath, [join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', join(dir, 'tsconfig.json')], { cwd: dir, encoding: 'utf8', timeout: 180_000 }, (error, stdout) => {
-      done({ code: error ? error.code : 0, stdout });
+    execFile(process.execPath, [join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', join(dir, 'tsconfig.json')], { cwd: dir, encoding: 'utf8', timeout: 180_000 }, (error, stdout, stderr) => {
+      const failure = error?.killed ? 'TypeScript exceeded the 180 second limit.' : error?.message;
+      done({ code: error ? error.code ?? 1 : 0, stdout: [stdout, stderr, failure].filter(Boolean).join('\n') });
     });
   });
 }
@@ -997,12 +998,19 @@ describe('customising effects', () => {
         if (line) infoLines.push(line);
       }
     }
+    // Each printed line is a complete statement. Bound TypeScript's control-flow analysis as the library
+    // grows. Every line still runs in order, on the same player, before the first update.
+    const examples = [];
+    for (let start = 0; start < infoLines.length; start += 160) {
+      const name = `playExamples${start}`;
+      examples.push(`function ${name}() {`, ...infoLines.slice(start, start + 160), '}', `${name}();`);
+    }
     const result = await bundleConsumer(game, [
       ...imports,
       'const x = 120;',
       'const y = 80;',
       ...ex.code,
-      ...infoLines,
+      ...examples,
       ...docPlays,
       'fx.update(0.1);',
       'fx.frame();',

@@ -115,7 +115,7 @@ if (import.meta.filename === process.argv[1]) {
     const item = items.find((i) => i.id === args._[0]);
     if (!item) fail(`No queue item "${args._[0]}". Try: node tools/queue.mjs list`, 2);
     console.log(JSON.stringify(item, null, 2));
-    console.log(`\nTo make it: node tools/queue.mjs claim ${item.id}, then node tools/new.mjs ${item.id}, then follow docs/AUTHORING.md.`);
+    console.log(`\nRun node tools/queue.mjs claim ${item.id}, then node tools/slot.mjs open <slot> ${item.id}. In that slot, run node tools/new.mjs ${item.id} and follow docs/AUTHORING.md.`);
   } else if (command === 'claim' && args._.length === 1) {
     const id = args._[0];
     const item = items.find((i) => i.id === id);
@@ -129,7 +129,7 @@ if (import.meta.filename === process.argv[1]) {
     }
     console.log(`Claimed ${id}: the branch effect/${id} now exists.`);
     console.log(`Work on it in your slot's worktree, one reused worktree per agent, so other agents' files are never in your way:\n  node tools/slot.mjs open <slot> ${id}`);
-    console.log(`Push the branch early (git push -u origin effect/${id}) so agents on other machines see the claim.`);
+    console.log('The claim is local to this repository. Coordinate with other machines before starting work.');
   } else if (command === 'verify') {
     const bad = items.map((i) => ({ id: i.id, problems: itemProblems(i, items) })).filter((r) => r.problems.length > 0);
     for (const r of bad) console.log(`${r.id}: ${r.problems.join('; ')}`);
