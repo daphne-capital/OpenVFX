@@ -548,7 +548,7 @@ export async function buildRegistry({ js = false } = {}) {
   for (const { record } of data.effects) outputs.set(`registry/effects/${record.id}.json`, json({ format: FORMAT, ...record }));
   outputs.set('registry/coverage.json', json(coverageOf(data)));
   // The short page's example words and the effect they find among the effects (the keyword index may add links).
-  const words = 'ammo pickup';
+  const words = 'coin pickup';
   const answer = (await load('core/find.ts')).rank(index.effects, words, { themes: index.themes, prefix: false })[0]?.effect ?? data.effects[0].record.id;
   outputs.set('registry/llms.txt', llmsText(data, index, runtime, { js, words, answer }));
   outputs.set('registry/llms-full.txt', llmsFullText(data, index, runtime, { js }));
@@ -1266,7 +1266,7 @@ function kindsSection(data) {
  * few working lines for each way to get there; everything else is one line each, and the full reference
  * (every effect, host, option and event) is llms-full.txt. Every code block in it is run by a test.
  */
-export function llmsText(data, index, runtime, { js = false, words = 'ammo pickup', answer = 'pickup.coin' } = {}) {
+export function llmsText(data, index, runtime, { js = false, words = 'coin pickup', answer = 'pickup.coin' } = {}) {
   const dist = prebuiltBase(index.registry, index.version);
   const L = [];
   L.push('# OpenVFX', '');
