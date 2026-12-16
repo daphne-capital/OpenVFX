@@ -1389,6 +1389,8 @@ function drawnParts(record, withText = false) {
 /**
  * Show two colours, dim the first drawn part and switch off the last one. Dimming also works on shadows and
  * white highlights, where a white tint can leave a part unchanged. Move one parameter toward its far end.
+ * For continuous positive ranges choose the larger proportional change, as for doubling or halving
+ * a radius. For counts choose the direction that adds or removes the most particles.
  */
 export function customiseExample(record) {
   const text = Array.isArray(record.needs) && record.needs.includes('text');
@@ -1402,10 +1404,12 @@ export function customiseExample(record) {
   const param = Object.entries(record.params ?? {}).find(([, p]) => p.max > p.min);
   if (param) {
     const [name, p] = param;
-    const to = p.max - p.default >= p.default - p.min ? p.max : p.min;
+    const discrete = [p.default, p.min, p.max].every(Number.isInteger);
+    const increase = !discrete && p.min > 0 ? p.max / p.default >= p.default / p.min : p.max - p.default >= p.default - p.min;
+    const to = increase ? p.max : p.min;
     const v = p.default + (to - p.default) / 2;
     // Keep counts integral. Rounding a narrow range can give the default or a number outside the range.
-    const rounded = [p.default, p.min, p.max].every(Number.isInteger) ? Math.round(v) : Number(v.toPrecision(2));
+    const rounded = discrete ? Math.round(v) : Number(v.toPrecision(2));
     const value = rounded !== p.default && rounded >= p.min && rounded <= p.max ? rounded : to;
     opts.push(`params: { ${key(name)}: ${value} }`);
   }

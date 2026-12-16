@@ -10,15 +10,13 @@ import { join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { after, before, describe, test } from 'node:test';
 import { build } from 'esbuild';
+import { STOP_WORDS } from '../core/find.ts';
 import { ROOT, effectFiles, effectIndexSource } from './lib/effects.mjs';
 import { writePlain } from './lib/plain.mjs';
 import { browserStatus } from './lib/test-kit.mjs';
 import { buildRegistry, interfaceMembers, sha256 } from './lib/registry.mjs';
 import { publish, staleFiles } from './registry.mjs';
 import { comboExample, customiseExample, endlessExamples, effectIndexSource as installedIndexSource, main as vfxMain, restyleExample, search as searchIndex, stackedExample, takeExample, variantExample } from './vfx.mjs';
-// The keyword index a published registry carries is built from the effects only here: the checkout's generated
-// compiled candidates (registry/compiled/, millions of links) are not this test's input.
-process.env.OPENVFX_COMPILED = mkdtempSync(join(tmpdir(), 'openvfx-no-compiled-'));
 
 const VFX = join(ROOT, 'tools', 'vfx.mjs');
 const temps = [];
@@ -27,6 +25,8 @@ const temp = (name = 'x') => {
   temps.push(dir);
   return dir;
 };
+// Publishing here tests the effects and judged links without the checkout's generated candidate files.
+process.env.OPENVFX_COMPILED = temp('no-compiled');
 
 /** Run the tool as a separate process (async, so this process's HTTP server keeps answering). */
 function run(args, cwd = ROOT, script = VFX) {
@@ -35,6 +35,20 @@ function run(args, cwd = ROOT, script = VFX) {
       done({ code: error ? (typeof error.code === 'number' ? error.code : 1) : 0, stdout, stderr });
     });
   });
+}
+
+/**
+ * Run the tool's main() in this process, for an argument list too long for one command line (every effect id: the
+ * Windows limit is 32,767 characters). Gives what run() gives; main() awaits, so the HTTP server here keeps answering.
+ */
+async function runHere(args) {
+  const out = [];
+  try {
+    const code = await vfxMain(args, (text) => out.push(text));
+    return { code, stdout: out.join('\n'), stderr: '' };
+  } catch (error) {
+    return { code: typeof error?.code === 'number' ? error.code : 1, stdout: out.join('\n'), stderr: error instanceof Error ? error.stack ?? error.message : String(error) };
+  }
 }
 
 /** Every file under a folder, as sorted forward-slash paths. */
@@ -253,7 +267,7 @@ describe('add from the checkout', () => {
     const index = JSON.parse(readFileSync(join(ROOT, 'registry', 'index.json'), 'utf8'));
     const game = temp('everything');
     const ids = index.effects.map((e) => e.id);
-    const r = await run(['add', ...ids, '--to', game, '--host', index.hosts.join(','), '--theme', 'all', '--events', '--elements', '--from', ROOT]);
+    const r = await runHere(['add', ...ids, '--to', game, '--host', index.hosts.join(','), '--theme', 'all', '--events', '--elements', '--from', ROOT]);
     assert.equal(r.code, 0, r.stderr);
     const check = await typecheck(game);
     assert.equal(check.code, 0, check.stdout);
@@ -387,13 +401,18 @@ describe('search and info', () => {
 });
 
 describe('customising effects', () => {
+  // All three passes check the same published examples. Fetch each one once through the real command.
+  const examples = new Map();
   /** `node vfx.mjs info <id>` against the published registry, run in this process. */
   const info = async (id) => {
+    if (examples.has(id)) return examples.get(id);
     let text = '';
     assert.equal(await vfxMain(['info', id, '--from', base], (t) => { text = t; }), 0);
+    examples.set(id, text);
     return text;
   };
-  const index = () => JSON.parse(readFileSync(join(registryDir, 'index.json'), 'utf8'));
+  let published;
+  const index = () => published ??= JSON.parse(readFileSync(join(registryDir, 'index.json'), 'utf8'));
   const record = (id) => JSON.parse(readFileSync(join(registryDir, 'effects', `${id}.json`), 'utf8'));
 
   test('the index lists exactly the options Styling and PartStyle declare in core/types.ts', () => {
@@ -438,18 +457,33 @@ describe('customising effects', () => {
 
   test('search finds an effect by the name of one of its parts, parameters or variants, or a word of a variant', async () => {
     const all = index();
+    // An effect whose quality is 0 (rejected, or not passing the gate) is never served by search (core/find.ts).
+    const served = (e) => e.quality > 0;
+    const names = (e) => {
+      // The resolver omits stop words. Choose the longest indexed word of each description.
+      const aboutWords = e.variants.map((v) => v.about.split(/[^A-Za-z]+/).filter((w) => !STOP_WORDS.has(w.toLowerCase())).sort((a, b) => b.length - a.length)[0]).filter(Boolean);
+      return [...e.parts, ...Object.keys(e.params), ...e.variants.map((v) => v.name), ...aboutWords];
+    };
     let tried = 0;
     for (const e of all.effects) {
-      const aboutWords = e.variants.map((v) => v.about.split(/[^A-Za-z]+/).sort((a, b) => b.length - a.length)[0]).filter(Boolean);
-      for (const name of [...e.parts, ...Object.keys(e.params), ...e.variants.map((v) => v.name), ...aboutWords]) {
-        tried += 1;
+      for (const name of [e.id, ...names(e)]) {
         // Every match is asked for: a common word such as "light" is in more effects than any fixed limit.
-        assert.ok(searchIndex(all, name, all.effects.length).some((hit) => hit.id === e.id), `searching "${name}" finds ${e.id}`);
+        const hits = searchIndex(all, name, all.effects.length);
+        assert.deepEqual(hits.filter((hit) => !served(hit)).map((hit) => hit.id), [], `searching "${name}" serves no effect of quality 0`);
+        tried += 1;
+        if (served(e)) assert.ok(hits.some((hit) => hit.id === e.id), `searching "${name}" finds ${e.id}`);
       }
     }
     assert.ok(tried > 0);
+    // The rule holds whatever the library holds today: the same index with one served effect set to quality 0.
+    const dropped = all.effects.find((e) => served(e) && names(e).length > 0);
+    const without = { ...all, effects: all.effects.map((e) => (e === dropped ? { ...e, quality: 0 } : e)) };
+    for (const name of [dropped.id, ...names(dropped)]) {
+      assert.ok(searchIndex(all, name, all.effects.length).some((hit) => hit.id === dropped.id), `searching "${name}" finds ${dropped.id}`);
+      assert.ok(!searchIndex(without, name, all.effects.length).some((hit) => hit.id === dropped.id), `searching "${name}" never gives ${dropped.id} at quality 0`);
+    }
     // Through the command line too, with a camelCase parameter name typed in lower case.
-    const camel = all.effects.flatMap((e) => Object.keys(e.params).filter((n) => /[A-Z]/.test(n)).map((n) => ({ id: e.id, n })))[0];
+    const camel = all.effects.filter(served).flatMap((e) => Object.keys(e.params).filter((n) => /[A-Z]/.test(n)).map((n) => ({ id: e.id, n })))[0];
     if (camel) {
       const r = await run(['search', camel.n.toLowerCase(), '--json', '--limit', String(all.effects.length), '--from', base]);
       assert.equal(r.code, 0, r.stderr);
@@ -505,7 +539,7 @@ describe('customising effects', () => {
    * effect that runs until stopped, over its release after stop(), so parts that only draw the ending count too.
    * `midway(handle, fx)`, when given, is called `midwayStep` steps in (two unless said), after a '--' line in the log.
    */
-  function trace(options, act, seconds = 0.56, release = 0, midway = null, midwayStep = 2) {
+  function trace(options, act, seconds = 0.56, release = 0, midway = null, midwayStep = 2, dense = false) {
     const log = [];
     const warnings = [];
     const fx = mods.createVfx({
@@ -536,7 +570,10 @@ describe('customising effects', () => {
       // Keep the first frame and the twelve regular samples. A short, delayed flash can start and finish
       // between the first two frames of a long play. Sample at 100 ms too when that gap reaches past it.
       const dt = i < 0 ? 1 / 60 : i < 8 || release === 0 ? seconds / 8 : release / 4;
-      if (i === 0 && dt > 5 / 60) {
+      if (dense) {
+        const steps = Math.ceil(dt * 60);
+        for (let j = 0; j < steps; j++) sample(dt / steps);
+      } else if (i === 0 && dt > 5 / 60) {
         sample(5 / 60);
         sample(dt - 5 / 60);
       } else sample(dt);
@@ -567,7 +604,8 @@ describe('customising effects', () => {
     const r = record(id);
     const context = Object.fromEntries(Object.entries(options).filter(([k]) => CONTEXT.has(k)));
     // `o` is the options, or a function of the player that makes them (for a callback that plays on it).
-    const play = (o) => trace(sys, (fx) => fx.play(id, { ...context, ...(typeof o === 'function' ? o(fx) : o) }), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0);
+    const host = { sceneImage: r.needs.includes('scene-image'), ...sys };
+    const play = (o, dense = false) => trace(host, (fx) => fx.play(id, { ...context, ...(typeof o === 'function' ? o(fx) : o) }), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0, null, 2, dense);
     const plain = play({});
     assert.deepEqual(plain.warnings, [], `${id} plays without warnings`);
     const all = play(make);
@@ -597,7 +635,11 @@ describe('customising effects', () => {
       } else if (key === 'parts') {
         for (const [part, style] of Object.entries(value)) {
           assert.ok(r.parts.some((p) => p.name === part), `${id} has a part named ${part}`);
-          assert.notEqual(play({ parts: { [part]: style } }).log, plain.log, `${id}: parts.${part} changes what is drawn`);
+          const partOnly = { parts: { [part]: style } };
+          // A brief flash anywhere in the play can fall between regular samples. Compare at 60 Hz in that case.
+          if (play(partOnly).log === plain.log) {
+            assert.notEqual(play(partOnly, true).log, play({}, true).log, `${id}: parts.${part} changes what is drawn`);
+          }
         }
       } else if (key === 'params') {
         for (const [param, v] of Object.entries(value)) {
@@ -625,7 +667,8 @@ describe('customising effects', () => {
     const r = record(id);
     const opts = new Function('x', 'y', `return (${p[3]});`)(0, 0);
     const changes = new Function('x', 'y', `return (${s[1]});`)(0, 0);
-    const play = (c, step = 2) => trace({}, (fx) => fx.play(id, opts), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0, c ? (h) => h.style(c) : null, step);
+    const host = { sceneImage: r.needs.includes('scene-image') };
+    const play = (c, step = 2, dense = false) => trace(host, (fx) => fx.play(id, opts), Math.max(0.56, r.duration), ['loop', 'sustained', 'reactive'].includes(r.timing) ? r.release : 0, c ? (h) => h.style(c) : null, step, dense);
     // An effect that is over two steps in (a burst of sparks a fifth of a second long: every later frame is the same
     // empty one) is restyled one frame in instead, while it is drawn.
     const late = play(null).log.split('\n--\n')[1].split('\n');
@@ -641,9 +684,9 @@ describe('customising effects', () => {
         // A part that is over by then (a flash two frames long, a burst of sparks at the start of a long effect) is
         // restyled as soon as the play has its handle instead, before its first frame: the restyle must change it then.
         if (key === 'parts' && play(one, whole).log === plain.log) {
-          const early = play(one, -1);
+          const early = play(one, -1, true);
           assert.deepEqual(early.warnings, [], `${id}: no warnings`);
-          assert.notEqual(early.log, play(null, -1).log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
+          assert.notEqual(early.log, play(null, -1, true).log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
         } else if (whole === 0) assert.notEqual(play(one, 0).log, plain.log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
         else assert.notEqual(play(one).log, plain.log, `${id}: restyling with ${JSON.stringify(one)} changes it`);
       }
@@ -922,7 +965,7 @@ describe('customising effects', () => {
   test('the examples type-check and run in a game, exactly as printed', async () => {
     const all = index();
     const game = temp('customise');
-    const r = await run(['add', ...all.effects.map((e) => e.id), '--to', game, '--host', all.defaults.host, '--theme', 'all', '--events', '--elements', '--from', base]);
+    const r = await runHere(['add', ...all.effects.map((e) => e.id), '--to', game, '--host', all.defaults.host, '--theme', 'all', '--events', '--elements', '--from', base]);
     assert.equal(r.code, 0, r.stderr);
     const ex = llmsExamples();
     // The docs' own examples too, after the llms.txt ones they repeat.
