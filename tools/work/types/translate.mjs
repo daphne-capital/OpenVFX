@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readJson } from '../state.mjs';
 
 export const UNIT = 300;
 const hash = (s) => createHash('sha256').update(s).digest('hex');
@@ -80,10 +81,21 @@ export default {
   async plan(ctx) {
     const { terms } = await sourceTerms(ctx);
     const known = ctx.known('translate');
+    // Collecting a partial translation shifts chunk boundaries. Reserve pending terms by language,
+    // even when the next 300-word chunk would have a different job id.
+    const reserved = new Map();
+    if (ctx.paths) for (const id of known) {
+      if (readJson(ctx.paths.done('translate', id))?.collected) continue;
+      const job = readJson(ctx.paths.job('translate', id));
+      if (!job?.in?.lang || !Array.isArray(job.in.terms)) throw new Error(`Invalid translation job ${id}`);
+      const { lang, terms } = job.in;
+      if (!reserved.has(lang)) reserved.set(lang, new Set());
+      for (const term of terms) reserved.get(lang).add(term);
+    }
     const jobs = [];
     for (const lang of await languages()) {
       const done = answered(ctx.readJson(`keywords/i18n/${lang}.json`));
-      const todo = terms.filter((t) => !done(t));
+      const todo = terms.filter((t) => !done(t) && !reserved.get(lang)?.has(t));
       for (let i = 0; i < todo.length; i += UNIT) {
         const chunk = todo.slice(i, i + UNIT);
         const id = `t-${lang}-${createHash('sha256').update(chunk.join('\n')).digest('hex').slice(0, 10)}`;
@@ -134,7 +146,12 @@ export default {
     const got = new Set(Object.values(out).flat().filter((w) => typeof w === 'string').map((w) => w.toLowerCase()));
     const covered = job.in.terms.filter((t) => words(t).every((w) => got.has(w))).length;
     if (covered < 0.9 * job.in.terms.length) errors.push(`only ${covered} of ${job.in.terms.length} terms are answered (at least 90% are needed)`);
-    for (const c of readControls(ctx, job.id)) {
+    const controls = readControls(ctx, job.id);
+    const expected = Object.keys(CONTROLS).filter((c) => job.in.terms.includes(c));
+    if (ctx.state && (!Array.isArray(controls) || controls.length !== expected.length || expected.some((c) => !controls.includes(c)))) {
+      return { ok: false, errors: ['the translation controls are missing or incomplete'] };
+    }
+    for (const c of controls) {
       const want = CONTROLS[c]?.[job.in.lang] ?? [];
       const keys = Object.entries(out).filter(([, v]) => Array.isArray(v) && v.map((w) => String(w).toLowerCase()).includes(c)).map(([k]) => k.toLowerCase().trim());
       if (want.length && !keys.some((k) => want.includes(k))) errors.push('a control term was translated wrongly');

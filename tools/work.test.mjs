@@ -82,7 +82,11 @@ describe('data jobs', () => {
     assert.equal(jobOf(first.out), 'demo/d-alpha');
     assert.match(first.out, /^INPUT .+d-alpha\.json/m);
     assert.match(first.out, /^OUTPUT .+out[\\/]demo[\\/]d-alpha\.json/m);
-    assert.match(first.out, /^DONE  node tools\/work\.mjs done demo\/d-alpha --agent a1$/m);
+    const followup = first.out.split(/\r?\n/).filter((s) => /^(DONE|GIVE BACK|LONG JOB) /.test(s));
+    const folder = `--work "${s.work}"`;
+    assert.equal(followup[0], `DONE  node tools/work.mjs done demo/d-alpha --agent a1 ${folder}`);
+    assert.equal(followup.length, 3);
+    assert.ok(followup.every((s) => s.includes(folder)));
     assert.ok(first.out.split('\n').length < 80);
     assert.equal(jobOf(s.run('next', '--agent', 'a1').out), 'demo/d-alpha');
     assert.equal(s.run('next', '--agent', 'a2').code, 3);

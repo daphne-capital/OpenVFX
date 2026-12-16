@@ -368,9 +368,11 @@ async function show(ctx, type, id, claim, heading) {
   lines.push(...body.slice(0, BRIEF_LINES));
   if (body.length > BRIEF_LINES) lines.push(`(brief cut at ${BRIEF_LINES} lines)`);
   lines.push('---');
-  lines.push(`DONE  node tools/work.mjs done ${ref} --agent ${agent}`);
-  lines.push(`GIVE BACK  node tools/work.mjs fail ${ref} --agent ${agent} --why "<what stopped you>"`);
-  lines.push(`LONG JOB  node tools/work.mjs beat ${ref} --agent ${agent}   (at least every ${LEASE_MINUTES / 2} minutes)`);
+  // A one-command override must also reach the commands a worker copies from the brief.
+  const folder = ctx.explicitWork ? ` --work "${ctx.work}"` : '';
+  lines.push(`DONE  node tools/work.mjs done ${ref} --agent ${agent}${folder}`);
+  lines.push(`GIVE BACK  node tools/work.mjs fail ${ref} --agent ${agent}${folder} --why "<what stopped you>"`);
+  lines.push(`LONG JOB  node tools/work.mjs beat ${ref} --agent ${agent}${folder}   (at least every ${LEASE_MINUTES / 2} minutes)`);
   console.log(lines.join('\n'));
   return 0;
 }

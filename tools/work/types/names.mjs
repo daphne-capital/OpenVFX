@@ -82,7 +82,11 @@ export default {
     const given = new Set(job.in.words);
     const unknown = out.names.filter((n) => !given.has(n));
     if (unknown.length) errors.push(`these are not words from the list: ${unknown.slice(0, 5).join(', ')}`);
-    if (out.names.some((n) => readControls(ctx, job.id).includes(n))) errors.push('an ordinary word was listed as a name: list only real brands, games, studios, franchises and characters');
+    const controls = readControls(ctx, job.id);
+    if (ctx.state && (!Array.isArray(controls) || new Set(controls).size !== PER_JOB || controls.some((w) => !CONTROLS.includes(w) || !given.has(w)))) {
+      return { ok: false, errors: ['the name controls are missing or incomplete'] };
+    }
+    if (out.names.some((n) => controls.includes(n))) errors.push('an ordinary word was listed as a name: list only real brands, games, studios, franchises and characters');
     if (out.names.length > job.in.words.length / 4) errors.push('more than a quarter of the words are listed as names: list only real names');
     return { ok: errors.length === 0, errors, stats: { names: out.names.length } };
   },

@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { makeState, writeJsonAtomic } from '../state.mjs';
 import screen, { fileHash, lookOf, sheetOf } from './screen.mjs';
 
 function fixture() {
@@ -119,6 +120,8 @@ test('names: every word in two different batches, controls hidden, a name needs 
     assert.deepEqual(file.json.pending, { Quiller: [ja.id] });
     f.ctx.known = () => new Set(jobs.map((j) => j.id));
     assert.deepEqual(names.plan(f.ctx), []);
+    rmSync(join(f.ctx.state, 'controls', 'names', ja.id + '.json'));
+    assert.equal(names.accept(ja, { names: [] }, f.ctx).ok, false);
   } finally { f.done(); }
 });
 
@@ -147,8 +150,34 @@ test('translate: script, known words, coverage and controls are checked; collect
     wrong['水'] = ['fire'];
     r = await translate.accept(zh, wrong, f.ctx);
     assert.match(r.errors.join(), /control/);
+    rmSync(join(f.ctx.state, 'controls', 'translate', zh.id + '.json'));
+    assert.equal((await translate.accept(zh, answer, f.ctx)).ok, false);
     const [file] = translate.collect(zh, { 火: ['fire'] }, f.ctx);
     assert.deepEqual(file.json, { v: 1, lang: 'zh', terms: { 火: ['fire'] } });
+  } finally { f.done(); }
+});
+
+test('translate: partial collection cannot reassign terms from later batches', async () => {
+  const f = repoFixture();
+  try {
+    const ctx = f.ctx;
+    ctx.state = join(f.work, 'state');
+    ctx.paths = makeState(ctx.state);
+    const terms = Array.from({ length: 601 }, (_, i) => ({ k: 'item' + i }));
+    const head = join(f.root, 'keywords', 'head.json');
+    writeJsonAtomic(head, { terms });
+    const planned = await translate.plan(ctx);
+    ctx.known = () => new Set(planned.map((j) => j.id));
+    for (const job of planned) writeJsonAtomic(ctx.paths.job('translate', job.id), job);
+    const first = planned.find((j) => j.in.lang === 'es');
+    writeJsonAtomic(ctx.paths.done('translate', first.id), { collected: { at: 'then' } });
+    // One entry from the first assignment is unanswered. The other batches are still out.
+    const words = terms.slice(0, 299).map(({ k }) => k);
+    writeJsonAtomic(join(f.root, 'keywords', 'i18n', 'es.json'), { terms: { ejemplo: words } });
+    const more = await translate.plan(ctx);
+    assert.equal(more.length, 1);
+    assert.equal(more[0].in.lang, 'es');
+    assert.deepEqual(more[0].in.terms.filter((w) => w.startsWith('item')), ['item299']);
   } finally { f.done(); }
 });
 

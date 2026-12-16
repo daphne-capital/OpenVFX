@@ -49,6 +49,7 @@ export function makeContext({ work, cwd = process.cwd() } = {}) {
     here: here ? resolve(here) : null,
     targetDir,
     work: roots.work,
+    explicitWork: !!work,
     state: roots.state,
     target: roots.target,
     paths,
