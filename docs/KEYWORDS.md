@@ -101,8 +101,9 @@ and the old address redirects.
 ## Checks
 
 After `npm install`, run `node tools/release.mjs check --strict --logs` on a clean checkout. It checks types and
-the generated registry, compiles preset candidates, runs the tests, checks coverage, pages and hygiene, builds
-the keyword index and checks resolution. Full logs go in `.work/release/<commit>/`. The push hook requires a
+the generated registry, compiles preset candidates, builds the keyword index and browser bundle, runs the tests
+and checks coverage, pages, hygiene and resolution. Set `OPENVFX_ACCEPT_BROWSER=1` to include the headless
+browser trial of the example at the top of this page. Full logs go in `.work/release/<commit>/`. The push hook requires a
 complete, passing run on the same commit with a clean tree at both ends. A run with `--skip` is diagnostic only.
 
 Add `--since <ref>` to list effects that draw differently since that commit (`node tools/digest.mjs diff <ref>`).

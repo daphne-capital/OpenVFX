@@ -5,8 +5,8 @@
 //   node tools/release.mjs hook [--remove]          install (or remove) the pre-push hook of this checkout
 //   node tools/release.mjs verify-push              what the hook runs: git passes the pushed refs on stdin
 //
-// Run after npm install. Verify the generated registry and compile candidates before testing publication, measuring
-// coverage and building the keyword index. With --since <ref>, also report which effects draw differently.
+// Run after npm install. Prepare the index and browser bundle before any tests use them, including the
+// public quickstart on a fresh checkout. With --since <ref>, also report which effects draw differently.
 // --logs keeps full output under .work/release/<commit>/. The summary lives under <work>/release/<commit>.json
 // or in the git folder. Partial checks are useful diagnostics. Only a complete, clean check of the exact commit
 // permits a push of the target branch (git config openvfx.target, default main).
@@ -29,12 +29,13 @@ export function steps(root, { since } = {}) {
     { name: 'types', cmd: [npx, 'tsc', '--noEmit', '-p', 'tsconfig.json'], tool: 'tsconfig.json' },
     { name: 'gate', cmd: [node, 'tools/registry.mjs', '--verify'], tool: 'tools/registry.mjs' },
     { name: 'compile', cmd: [node, 'tools/presets.mjs', 'compile'], tool: 'tools/presets.mjs' },
+    // Both inputs of the browser acceptance trial must describe the registry verified above.
+    { name: 'index', cmd: [node, 'tools/keywords.mjs'], tool: 'tools/keywords.mjs' },
+    { name: 'bundle', cmd: [node, 'tools/prebuilt.mjs'], tool: 'tools/prebuilt.mjs' },
     { name: 'tests', cmd: [npm, 'test', '--silent'], tool: 'package.json' },
     { name: 'coverage', cmd: [node, 'tools/coverage.mjs', 'check'], tool: 'tools/coverage.mjs' },
     { name: 'pages', cmd: [node, 'tools/pages.mjs', 'check'], tool: 'tools/pages.mjs' },
     { name: 'hygiene', cmd: [node, 'tools/hygiene.mjs', 'check'], tool: 'tools/hygiene.mjs' },
-    // The keyword index is generated, never committed: build it from this commit's sources, then resolve through it.
-    { name: 'index', cmd: [node, 'tools/keywords.mjs'], tool: 'tools/keywords.mjs' },
     { name: 'resolve', cmd: [node, 'tools/resolve-check.mjs'], tool: 'tools/resolve-check.mjs' },
   ];
   // Not a failure: what it lists is what a reviewer should look at before the release.

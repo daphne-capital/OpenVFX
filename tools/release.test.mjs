@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { HOOK_MARK, check, installHook, judgePush, runSteps, saveResult, steps } from './release.mjs';
 
 const HERE = resolve(import.meta.dirname);
-const releaseSteps = ['types', 'gate', 'compile', 'tests', 'coverage', 'pages', 'hygiene', 'index', 'resolve'];
+const releaseSteps = ['types', 'gate', 'compile', 'index', 'bundle', 'tests', 'coverage', 'pages', 'hygiene', 'resolve'];
 const passing = (commit) => ({ v: 2, commit, endCommit: commit, ok: true, dirty: false, steps: releaseSteps.map((name) => ({ name, state: 'pass' })) });
 const line = (sha, ref = 'refs/heads/main') => `refs/heads/x ${sha} ${ref} ${'0'.repeat(40)}`;
 
@@ -27,6 +27,8 @@ test('steps: a missing tool is "not present", a failure only with --strict; the 
   assert.deepEqual(plan.map((s) => s.name), [...releaseSteps, 'drawn']);
   assert.deepEqual(plan.find((s) => s.name === 'compile').cmd.slice(1), ['tools/presets.mjs', 'compile']);
   assert.deepEqual(plan.find((s) => s.name === 'gate').cmd.slice(1), ['tools/registry.mjs', '--verify']);
+  assert.deepEqual(plan.find((s) => s.name === 'index').cmd.slice(1), ['tools/keywords.mjs']);
+  assert.deepEqual(plan.find((s) => s.name === 'bundle').cmd.slice(1), ['tools/prebuilt.mjs']);
 });
 
 test('a failed test run names the test and error before the TAP totals, with its full log available', () => {
@@ -59,6 +61,7 @@ test('judgePush: only the target branch needs a passing, clean check of that exa
     for (const changes of [
       { v: 1 }, { dirty: undefined }, { ok: undefined }, { commit: b }, { endCommit: c },
       { steps: null }, { steps: [] }, { steps: full.steps.slice(1) },
+      { steps: full.steps.filter((s) => s.name !== 'bundle') },
       { steps: [...full.steps, full.steps[0]] }, { since: 'main' },
       ...['skipped', 'absent', 'fail', 'report'].map((state) => ({
         steps: full.steps.map((s) => s.name === 'tests' ? { ...s, state } : s),
