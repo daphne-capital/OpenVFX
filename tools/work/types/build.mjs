@@ -1,11 +1,14 @@
-// Work queue job type `build`: a new effect for a required keyword that nothing in the library matches, made with the
-// author skill, in a slot. Planned from required coverage gaps after judging has exhausted their candidates,
-// and from unfinished effect/<id> worktrees or saved draft sources. Both are read-only inputs.
+// Work queue job type `build`: a new effect for words nothing in the library matches, made with the author skill,
+// in a slot. Planned from the open-query benchmark's build gaps (a grader said no effect shows the request, and the
+// latest run still finds none: tools/lib/bench.mjs), from required coverage gaps after judging has exhausted their
+// candidates (when a keyword set is required), and from unfinished effect/<id> worktrees or saved draft sources.
+// Both are read-only inputs.
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, isEffectId, isKind, kindIds, readJsonOr, sha256 } from '../../lib/evidence.mjs';
 import { compiledDir } from '../../lib/links.mjs';
+import { openGaps } from '../../lib/bench.mjs';
 import { buildGapsOf } from '../../coverage.mjs';
 import { readFields } from '../../migrate.mjs';
 import { allowedBy } from '../state.mjs';
@@ -128,6 +131,12 @@ export default {
       busyK.add(g.k);
       jobs.push({ id: `build-${slug(g.k)}-${sha256(g.k).slice(0, 6)}`, priority: Number(g.priority) || 0, in: { keyword: g.k, set: g.set ?? null, why: g.why ?? null } });
     }
+    // Benchmark requests that nothing fits.
+    for (const g of ctx?.work ? openGaps(root, ctx.work) : []) {
+      if (busyK.has(g.q)) continue;
+      busyK.add(g.q);
+      jobs.push({ id: `build-${slug(g.q)}-${sha256(g.q).slice(0, 6)}`, priority: 5, in: { keyword: g.q, set: 'bench', why: g.note || null } });
+    }
     return jobs;
   },
 
@@ -162,7 +171,7 @@ export default {
         ] : ['The original has no new custom shape. Use the shared shapes already in the slot.']),
         'Leave all other files in place. Never copy old records, queue entries or generated files.',
       ] : [
-        `"${j.keyword}" still needs a match${j.set ? ` (required set ${j.set})` : ''}. ${j.why ?? ''}`,
+        `"${j.keyword}" still needs a match${j.set === 'bench' ? ' (a benchmark request no effect fits)' : j.set ? ` (required set ${j.set})` : ''}. ${j.why ?? ''}`,
         'In the target checkout run node tools/vfx.mjs find "<keyword>" and read registry/llms.txt. If an effect',
         'already fits, give the job back with fail --why "<id> fits: <one line>".',
         'Choose an id <category>.<name> in kebab case, no brand, game or character names.',

@@ -23,15 +23,21 @@
 //   keywords/block.json                 terms that are never indexed
 //   keywords/i18n/<lang>.json           { v, lang, terms: { term in that language: [english tokens] } }
 //   catalog/domains/<domain>.json       idea and family titles (else their ids' words)
+//   registry/tags/<id>.json             `search`: the words a tagger wrote after looking at the effect. Its `en` and
+//                                       `zh` join the effect's own find phrases; each variant's phrases become one
+//                                       link that plays that variant (tools/lib/searchwords.mjs)
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { ROOT } from './effects.mjs';
 import { compiledDir, forgetHashes, isCurrent, linkKey } from './links.mjs';
 import { bestJudged, pOfGrade, pOfRule, UNMEASURED_JUDGE, UNMEASURED_RULE } from './calibrate.mjs';
+import { blockedTerms, phraseOf, searchOf } from './searchwords.mjs';
 
 /** The folder of the index inside a registry, and its format's folder. */
 export const KEYWORD_DIR = 'k/v1';
+/** p of a variant's own search words: the `own` prior of core/find.ts, until calibration measures it. */
+export const OWN_P = 0.8;
 /** p for a judge's grade or a compile rule that calibration.json does not list yet. */
 export const DEFAULT_P = { ...UNMEASURED_JUDGE, compiled: UNMEASURED_RULE };
 
@@ -77,6 +83,7 @@ function inputFiles(root, registry) {
       for (const f of readdirSync(join(effects, category)).filter((f) => f.endsWith('.ts')).sort()) one(`effects/${category}/${f}`);
     }
   }
+  all('registry/tags');
   all('catalog/domains');
   all('catalog/presets');
   all('keywords/links');
@@ -245,12 +252,33 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     }
     i18n[String(value.lang ?? f.slice(0, -5))] = Object.fromEntries(Object.entries(terms).filter(([, v]) => Array.isArray(v) && v.every((t) => typeof t === 'string')));
   }
+  // Search words from the tags records: more find phrases for the effect, and one link per described variant.
+  const blockedSet = blockedTerms(root);
+  let tagged = 0;
+  let variantLinks = 0;
+  for (const row of rows) {
+    const path = join(root, 'registry', 'tags', `${row.id}.json`);
+    if (!existsSync(path)) continue;
+    let s;
+    try { s = searchOf(readJson(path), blockedSet); } catch (error) { warnings.push(`registry/tags/${row.id}.json: ${error.message}`); continue; }
+    if (!s || (!s.en.length && !s.zh.length && !Object.keys(s.variants).length)) continue;
+    tagged++;
+    const ownEn = new Set((row.find?.en ?? []).map(phraseOf));
+    const ownZh = new Set((row.find?.zh ?? []).map(phraseOf));
+    row.find = { ...(row.find ?? {}), en: [...(row.find?.en ?? []), ...s.en.filter((p) => !ownEn.has(p))], zh: [...(row.find?.zh ?? []), ...s.zh.filter((p) => !ownZh.has(p))] };
+    const names = new Set((row.variants ?? []).map((v) => v.name));
+    for (const [name, phrases] of Object.entries(s.variants)) {
+      if (!names.has(name)) continue;
+      links.push({ id: `tag:${row.id}#${name}`, k: phrases, more: [row.title], e: row.id, o: { variant: name }, p: priors.own ?? OWN_P, level: 'compiled' });
+      variantLinks++;
+    }
+  }
   const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
     rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
     input: { links, kinds, aliases, block, priors, i18n },
-    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, links: links.length, kinds: kinds.length, blocked: block.length },
+    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, tagged, variantLinks, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,
   };
 }

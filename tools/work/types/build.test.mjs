@@ -177,6 +177,39 @@ test('build waits for judging and keeps the priority and reason for an exhausted
   } finally { sandbox.done(); }
 });
 
+test('a benchmark request that nothing fits becomes one build job', async () => {
+  const sandbox = makeRepo();
+  try {
+    const { root, work, ctx } = sandbox;
+    const top = [{ e: 'fire.burst', o: {} }, { e: 'water.bubbles', o: {} }];
+    mkdirSync(join(work, 'bench', 'runs'), { recursive: true });
+    writeFileSync(join(work, 'bench', 'runs', 'latest.json'), JSON.stringify({ revision: 'r1', results: [
+      { q: 'frost nova', from: 'catalog', top },
+      { q: 'soda fizz', from: 'catalog', top },
+      { q: 'half graded', from: 'catalog', top },
+    ] }));
+    mkdirSync(join(root, 'keywords', 'bench', 'grades'), { recursive: true });
+    writeFileSync(join(root, 'keywords', 'bench', 'grades', 'bg-1.json'), JSON.stringify({ by: 'test', at: '2026-12-16T00:00:00Z', items: [
+      { q: 'frost nova', e: 'fire.burst', o: {}, g: 'n', gap: true, note: 'an icy ring bursting outward' },
+      { q: 'frost nova', e: 'water.bubbles', o: {}, g: 'n' },
+      { q: 'soda fizz', e: 'fire.burst', o: {}, g: 'n' },
+      { q: 'soda fizz', e: 'water.bubbles', o: {}, g: 'y' },
+      { q: 'half graded', e: 'fire.burst', o: {}, g: 'n', gap: true },
+    ] }));
+    const jobs = await build.plan(ctx);
+    assert.deepEqual(jobs.map((j) => j.in.keyword), ['frost nova']);
+    assert.equal(jobs[0].in.set, 'bench');
+    assert.equal(jobs[0].in.why, 'an icy ring bursting outward');
+    assert.match(jobs[0].id, /^build-frost-nova-[0-9a-f]{6}$/);
+    assert.match(build.brief(jobs[0]), /benchmark request no effect fits/);
+    // An open job for the same request is not planned twice.
+    const dir = ctx.paths.dir('jobs', 'build');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, `${jobs[0].id}.json`), JSON.stringify(jobs[0]));
+    assert.deepEqual(await build.plan(ctx), []);
+  } finally { sandbox.done(); }
+});
+
 test('plan from gaps, accept one new effect', async () => {
   mkdirSync(join(r.work, 'swarm'), { recursive: true });
   writeFileSync(join(r.work, 'swarm', 'gaps.json'), JSON.stringify([{ k: 'head:lamp glow', set: 'head', priority: 3 }]));
