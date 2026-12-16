@@ -60,6 +60,63 @@ export function headQueries(root) {
   return { v: 1, source: 'head', queries };
 }
 
+/**
+ * The closed keyword sets as requests (all but head, which headQueries covers): every category, art style, category
+ * in a style, kind, element, game event and genre, worded the way a developer asks for it.
+ */
+export async function setQueries(root) {
+  const { closedSets } = await import('../presets.mjs');
+  const { readRegistry, loadKinds } = await import('./links-bridge.mjs');
+  const sets = await closedSets(root, readRegistry(root), loadKinds(root).filter((k) => k.id !== 'other'));
+  const kinds = new Map(loadKinds(root).map((k) => [k.id, k]));
+  const say = {
+    cat: (m) => `${m.member.replace(/-/g, ' ')} effect`,
+    theme: (m) => `${m.member} style effect`,
+    cell: (m) => `${m.theme} ${m.cat.replace(/-/g, ' ')} effect`,
+    kind: (m) => phraseOf(kinds.get(m.member)?.title ?? m.member.replace(/-/g, ' ')),
+    element: (m) => `${m.member} element effect`,
+    event: (m) => m.member.split('.').reverse().join(' ').replace(/-/g, ' '),
+    genre: (m) => `${phraseOf(m.text).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()} effects`,
+  };
+  const queries = [];
+  for (const [set, list] of Object.entries(sets)) {
+    if (!say[set]) continue;
+    for (const m of list) queries.push({ q: phraseOf(say[set](m)), from: `${set}:${m.member}` });
+  }
+  return { v: 1, source: 'sets', queries };
+}
+
+/**
+ * How much of the whole list has a request: each closed set's members, and the catalogue's domains, families and
+ * ideas. { sets: { <set>: [done, of] }, domains: [done, of], families: [done, of], ideas: [done, of] }.
+ */
+export async function progress(root) {
+  const queries = loadQueries(root);
+  const from = new Set(queries.map((q) => q.from));
+  const asked = new Set(queries.map((q) => q.q));
+  // A member counts as asked when its own request was, by whichever list asked it first.
+  const wording = new Map([...headQueries(root).queries, ...(await setQueries(root)).queries].map((q) => [q.from, q.q]));
+  const done = (key) => from.has(key) || asked.has(wording.get(key));
+  const out = { sets: {} };
+  const { closedSets } = await import('../presets.mjs');
+  const { readRegistry, loadKinds } = await import('./links-bridge.mjs');
+  const sets = await closedSets(root, readRegistry(root), loadKinds(root).filter((k) => k.id !== 'other'));
+  for (const [set, list] of Object.entries(sets)) out.sets[set] = [list.filter((m) => done(`${set}:${m.member}`)).length, list.length];
+  const dir = join(root, 'catalog', 'domains');
+  let d = 0, dn = 0, f = 0, fn = 0, i = 0, n = 0;
+  for (const name of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')) : []) {
+    const dom = readJson(join(dir, name));
+    let anyD = false;
+    for (const fam of dom?.families ?? []) {
+      let anyF = false;
+      for (const idea of fam.ideas ?? []) { n++; if (from.has(`idea:${dom.id}/${idea.id}`)) { i++; anyF = true; } }
+      fn++; if (anyF) { f++; anyD = true; }
+    }
+    dn++; if (anyD) d++;
+  }
+  return { ...out, domains: [d, dn], families: [f, fn], ideas: [i, n] };
+}
+
 /** Every grade, the latest per result key: Map<key, item>. Also misses per query: Map<q, [{ fit, gap, note, at }]>. */
 export function loadGrades(root) {
   const dir = join(root, BENCH_DIR, 'grades');

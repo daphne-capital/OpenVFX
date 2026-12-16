@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { headQueries, loadGrades, loadQueries, report, resultKey, run } from '../../lib/bench.mjs';
 import { buildKeywords, readInputs } from '../../lib/keywords.mjs';
-import bench, { PER_GRADE } from './bench.mjs';
+import bench, { PER_GRADE, sampleIdeas } from './bench.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'openvfx-bench-'));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -87,14 +87,19 @@ test('seed, run through the keyword index, grade and report', async () => {
   assert.ok(inputs.rows.find((x) => x.id === 'fire.burst').find.en.includes('blast'), 'a learned query is an exact search word: one of the effect\'s own words');
 });
 
-test('write jobs: one idea per domain; never the title, at most half of its words', () => {
+test('write jobs cover the whole catalogue breadth first; never the title, at most half of its words', () => {
   const [job] = bench.plan(ctx).filter((j) => j.in.mode === 'write');
-  assert.equal(job.in.ideas.length, 3, 'one idea from each of the three domains');
+  assert.equal(job.in.ideas.length, 6, 'every idea of the catalogue, while the backlog is under a wave');
+  const domainOf = (i) => i.ref.split('/')[0];
+  assert.equal(new Set(job.in.ideas.slice(0, 3).map(domainOf)).size, 3, 'one idea of every domain before a second of any');
+  assert.equal(new Set(job.in.ideas.slice(3).map(domainOf)).size, 3);
+  assert.deepEqual(sampleIdeas(root, 6, new Set(job.in.ideas.slice(0, 5).map((i) => i.ref))).map((i) => i.ref), [job.in.ideas[5].ref], 'only ideas without a request');
   assert.ok(bench.brief(job).split('\n').length <= 60);
-  const [a, b, c] = job.in.ideas;
-  const out = { by: 'text:test', queries: [{ ref: a.ref, q: 'glowing crack in rock' }, { ref: b.ref, q: 'steam from a pot' }, { ref: c.ref, q: 'fog over the docks' }] };
+  const words = ['glowing crack in rock', 'steam from a pot', 'fog over the docks', 'sparks off a grinder', 'leaf swirl in wind', 'ink drop spreading'];
+  const out = { by: 'text:test', queries: job.in.ideas.map((i, n) => ({ ref: i.ref, q: words[n] })) };
   assert.deepEqual(bench.accept(job, out, ctx).errors, []);
-  const bad = { by: 'text:test', queries: [{ ref: a.ref, q: a.title }, { ref: b.ref, q: `${b.title.split(' ').slice(0, 2).join(' ')}` }, { ref: c.ref, q: 'steam from a pot' }] };
+  const [a, b] = job.in.ideas;
+  const bad = { by: 'text:test', queries: out.queries.map((x, n) => (n === 0 ? { ref: a.ref, q: a.title } : n === 1 ? { ref: b.ref, q: `${b.title.split(' ').slice(0, 2).join(' ')}` } : x)) };
   const errors = bench.accept(job, bad, ctx).errors.join('\n');
   assert.match(errors, /is the title/);
   assert.match(errors, /more than half of the title's words/);

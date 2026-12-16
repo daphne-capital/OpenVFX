@@ -1,6 +1,8 @@
 // Work queue job type `bench`: the open-query benchmark's model work (tools/lib/bench.mjs). Two kinds of job:
-//   write  40 sampled catalogue ideas -> one short request each, the words a developer or an agent would send for
-//          it (never its title). Collected as keywords/bench/queries/<job>.json. Planned until 1,000 exist.
+//   write  40 catalogue ideas -> one short request each, the words a developer or an agent would send for it (never
+//          its title). Collected as keywords/bench/queries/<job>.json. The whole catalogue is covered, breadth first:
+//          one idea of every domain, then a second (from another family), and so on until every idea has a request.
+//          Paced: new write jobs only while fewer than WAVE written requests wait for grading.
 //   grade  13 queries of the latest run (`node tools/bench.mjs run`) with their top results -> y, c or n for each
 //          result; when none fits, an existing effect that would (`fit`) or `gap` (nothing does). Collected as
 //          keywords/bench/grades/<job>.json; a `fit` also teaches search: the query joins that effect's `learned`
@@ -12,7 +14,8 @@ import { latestRun, loadGrades, loadQueries, resultKey } from '../../lib/bench.m
 import { blockedTerms, enProblem, phraseOf } from '../../lib/searchwords.mjs';
 import { pictures } from './words.mjs';
 
-export const WRITTEN = 1000;
+/** At most this many written requests wait for a grade before more are written. */
+export const WAVE = 1000;
 export const PER_WRITE = 40;
 export const PER_GRADE = 13;
 const LEARNED_MAX = 40;
@@ -29,29 +32,53 @@ const uniqueId = (prefix, text, previous) => {
   return id;
 };
 
-/** Ideas for write jobs: one per domain, domains in a fixed hashed order, skipping ideas already used. */
-function sampleIdeas(root, count, used) {
+/**
+ * The next `count` catalogue ideas without a request, breadth first: every domain gets its next idea before any gets
+ * one more, and within a domain the family with the fewest requests goes first. Domains, families and ideas are taken
+ * in a fixed hashed order, so the sample is spread and the same on every machine.
+ */
+export function sampleIdeas(root, count, used) {
   const dir = join(root, 'catalog', 'domains');
   const names = existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.json')) : [];
   names.sort((a, b) => sha256(`bench:${a}`).localeCompare(sha256(`bench:${b}`)));
-  const out = [];
+  const domains = [];
   for (const name of names) {
-    if (out.length >= count) break;
     const d = readJsonOr(join(dir, name));
-    const ideas = (d?.families ?? []).flatMap((f) => (f.ideas ?? []).map((i) => ({ ref: `idea:${d.id}/${i.id}`, title: i.title, cue: i.cue ?? '', domain: d.title, family: f.title })));
-    const free = ideas.filter((i) => !used.has(i.ref)).sort((a, b) => sha256(a.ref).localeCompare(sha256(b.ref)));
-    if (free.length) out.push(free[0]);
+    const families = (d?.families ?? []).map((f) => {
+      const ideas = (f.ideas ?? []).map((i) => ({ ref: `idea:${d.id}/${i.id}`, title: i.title, cue: i.cue ?? '', domain: d.title, family: f.title }));
+      const free = ideas.filter((i) => !used.has(i.ref)).sort((a, b) => sha256(a.ref).localeCompare(sha256(b.ref)));
+      return { key: sha256(`${d.id}/${f.id ?? f.title}`), used: ideas.length - free.length, free };
+    });
+    if (families.some((f) => f.free.length)) domains.push({ used: families.reduce((n, f) => n + f.used, 0), families });
+  }
+  const out = [];
+  for (let level = Math.min(...domains.map((d) => d.used)); out.length < count && domains.length; level++) {
+    for (const d of domains) {
+      if (out.length >= count) break;
+      if (d.used > level) continue;
+      const f = d.families.filter((x) => x.free.length).sort((a, b) => a.used - b.used || a.key.localeCompare(b.key))[0];
+      if (!f) continue;
+      out.push(f.free.shift());
+      f.used++;
+      d.used++;
+    }
+    for (let i = domains.length - 1; i >= 0; i--) if (!domains[i].families.some((f) => f.free.length)) domains.splice(i, 1);
   }
   return out;
 }
 
 function planWrites(ctx, history, previous) {
   const root = ctx.root;
-  const used = new Set(loadQueries(root).map((q) => q.from).filter((f) => f.startsWith('idea:')));
-  let have = used.size;
-  for (const j of history) if (j.in?.mode === 'write' && pending(ctx, j)) for (const i of j.in.ideas ?? []) { used.add(i.ref); have++; }
-  if (have >= WRITTEN) return [];
-  const ideas = sampleIdeas(root, WRITTEN - have, used);
+  const written = loadQueries(root).filter((q) => q.from.startsWith('idea:'));
+  const used = new Set(written.map((q) => q.from));
+  // Requests not yet fully graded in the latest run (or not run yet) and requests still being written: the backlog.
+  const run = latestRun(ctx.work);
+  const { grades } = run ? loadGrades(root) : { grades: new Map() };
+  const settled = new Set((run?.results ?? []).filter((r) => r.top.every((t) => grades.has(resultKey(r.q, t.e, t.o)))).map((r) => r.q));
+  let backlog = written.filter((q) => !settled.has(q.q)).length;
+  for (const j of history) if (j.in?.mode === 'write' && pending(ctx, j)) for (const i of j.in.ideas ?? []) { used.add(i.ref); backlog++; }
+  if (backlog >= WAVE) return [];
+  const ideas = sampleIdeas(root, WAVE - backlog, used);
   const jobs = [];
   for (let i = 0; i < ideas.length; i += PER_WRITE) {
     const batch = ideas.slice(i, i + PER_WRITE);

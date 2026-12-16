@@ -97,8 +97,12 @@ measures each level: of the graded results found through it, the share judged `y
 The open-query benchmark measures how well any words are answered:
 
 - `keywords/bench/queries/<name>.json` holds requests as games and agents send them. `node tools/bench.mjs seed`
-  writes `head.json` from the head keywords. The others are short requests written from sampled catalogue ideas,
-  never using the idea's own title.
+  writes `head.json` from the head keywords and `sets.json` from every member of the closed sets (categories, art
+  styles, a category in a style, kinds, elements, game events, genres). The others are short requests written from
+  catalogue ideas, never using the idea's own title. They cover the whole catalogue breadth first: one idea of every
+  domain, then a second from another family, and so on until every idea has been asked, paced so that at most a
+  wave of 1,000 written requests waits for grading. `node tools/bench.mjs report` shows how much of the whole list
+  has been asked.
 - `keywords/bench/grades/<job>.json` holds a judge's grade for each result: `y` they would use it, `c` close, `n`
   not what was asked. When no result is `y`, the judge names an existing effect that fits (a search-word miss) or
   marks a gap (nothing in the library shows it).
