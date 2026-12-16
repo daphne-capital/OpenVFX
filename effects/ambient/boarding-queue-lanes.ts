@@ -268,6 +268,8 @@ export default defineEffect({
   id: 'ambient.boarding-queue-lanes',
   title: 'Boarding Queue Lanes',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['laneCarpet', 'stanchions', 'latchRings'],
   source: 'boarding-queue-lanes/amber-lane-rope-unspool',
   use: 'Stanchion posts set down and braided queue ropes unspool lane by lane across a boarding hall carpet, pulling taut in overhead light before sagging into plush curves; play where a queue or zone barrier opens.',
   find: {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.coiled-spring-toy-stair-walk",
   "src": {
-    "effects/ambient/coiled-spring-toy-stair-walk.ts": "c7e97c643eb0526ff5125b6004e2224630b763ba8c5d57c22da7e47f8b6f25e3"
+    "effects/ambient/coiled-spring-toy-stair-walk.ts": "d1537a2daa0cbde6b9d2c7140f9f3505a8650fe9bb529470cf0fca119844c49d"
   },
   "kind": "pathpulse",
   "kind2": null,

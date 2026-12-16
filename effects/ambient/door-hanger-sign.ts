@@ -304,6 +304,8 @@ export default defineEffect({
   id: 'ambient.door-hanger-sign',
   title: 'Do Not Disturb Door Hanger',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['hangerCard', 'brassKnob'],
   source: 'door-hanger-sign/do-not-disturb-hanger-knob-sway',
   use: 'A hotel door hanger hooked over a brass knob swings when the door shuts and settles in shrinking arcs against the wood. Drive sway and settle live with handle.set() and stop it when removed.',
   find: {

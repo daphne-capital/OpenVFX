@@ -399,6 +399,8 @@ export default defineEffect({
   id: 'ambient.bugs',
   title: 'Insect swarm',
   category: 'ambient',
+  kind: 'flock',
+  objects: [],
   use: 'A tight cloud of gnats or flies hovers and darts erratically over a swamp, carcass or lamp; place it where the swarm buzzes and stop it to scatter them.',
   find: {
     en: ['insect swarm', 'bugs', 'gnats', 'flies', 'swarm', 'midges', 'mosquitos', 'buzzing', 'wasps', 'moths'],

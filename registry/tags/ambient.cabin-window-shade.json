@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cabin-window-shade",
   "src": {
-    "effects/ambient/cabin-window-shade.ts": "c31fe46a83be9449e167e7f75f4a09cc99d72f12206b30bf466970597271e0d5"
+    "effects/ambient/cabin-window-shade.ts": "e9cdcbc714c5531d788562a5221667ee17bd92bad6df3dff92c788288955fbf2"
   },
   "kind": "sweep",
   "kind2": "lamprow",

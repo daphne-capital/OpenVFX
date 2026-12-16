@@ -125,6 +125,8 @@ export default defineEffect({
   id: 'ambient.cinema',
   title: 'Spindle match',
   category: 'ambient',
+  kind: 'orbit',
+  objects: ['record', 'poles', 'riders', 'roof'],
   use: 'A match cut for a music or level beat: a record turns, then its centre label lifts and becomes the roof of a carousel that never changes its turn. Place it at the middle of a screen or a stage.',
   find: {
     en: ['record', 'vinyl', 'carousel', 'merry-go-round', 'match cut', 'music', 'jukebox', 'turntable', 'fairground'],

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/construction.ts": "963b1f72c79e7e43c3b298443ef49537847a974cd6fe6f7c333840dde5d3cdc5",
+    "effects/ambient/construction.ts": "81d0f8da60f0dba30db33b5f76cfa5d89f7d3b21905cb6484c45dbf6fd0bbcda",
     "shapes/ambient-construction.ts": "cd851a879372a6cff884333c992faa6fe8e090493eca11eb31128b47ec541148",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "c448fcde",
   "warned": [],
   "numbers": {
     "particles": 24,

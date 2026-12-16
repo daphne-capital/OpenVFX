@@ -70,6 +70,8 @@ export default defineEffect({
   id: 'ambient.balkan',
   title: 'Bell belt',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['belt', 'bells'],
   use: 'A masked dancer or a festival walker wears a leather belt of heavy bells whose swing ripples along it with each step. Play it at the belt, on the hips, for as long as they walk.',
   find: {
     en: ['bell belt', 'bells', 'kukeri', 'heavy bells', 'ripple', 'swinging bells', 'folk dance bells', 'leather belt', 'cowbells', 'balkan festival'],

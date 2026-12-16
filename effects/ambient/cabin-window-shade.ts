@@ -211,6 +211,8 @@ export default defineEffect({
   id: 'ambient.cabin-window-shade',
   title: 'Cabin Window Shade',
   category: 'ambient',
+  kind: 'sweep',
+  objects: ['shade', 'rails'],
   source: 'cabin-window-shade/shade-slider-rail-glide',
   use: 'A ribbed plastic airliner window shade glides down its grooved side rails in even stepped clicks, flashing each passing notch as the outside sky narrows; place at a window or cabin porthole.',
   find: {

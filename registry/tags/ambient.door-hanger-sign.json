@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.door-hanger-sign",
   "src": {
-    "effects/ambient/door-hanger-sign.ts": "92c660c674ba48f5f8516b04aeee06581ee6001c1e3ce7ef1410cb777e46489c"
+    "effects/ambient/door-hanger-sign.ts": "2c39c5f726413a505e2ec8ccaccb0ae8df0c5e58b9b4b19b55673d661dceb89d"
   },
   "kind": "jolt",
   "kind2": null,

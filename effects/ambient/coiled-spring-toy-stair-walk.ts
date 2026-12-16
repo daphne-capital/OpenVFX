@@ -167,6 +167,8 @@ export default defineEffect({
   id: 'ambient.coiled-spring-toy-stair-walk',
   title: 'Coiled Spring Toy Stair Walk',
   category: 'ambient',
+  kind: 'pathpulse',
+  objects: ['table', 'coil'],
   use: 'A tall sprung tin wire coil stands on a tabletop while a bright ripple crest runs down from the top turn to the bottom, bending each loop as it passes and rebounding back up; place on a bench or prop and stop when leaving.',
   find: {
     en: [

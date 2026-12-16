@@ -1,15 +1,15 @@
 {
   "id": "ambient.cuckoo-clock-hour-figures",
-  "author": "neon",
+  "author": "runner-2",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/cuckoo-clock-hour-figures.ts": "86ec5eaf77e35f06dc58cedf78addb040073afdb578a6d217747e48950e84105",
+    "effects/ambient/cuckoo-clock-hour-figures.ts": "5472f31d316e139a74458e3082cda0f458760ad26bf0c789ef8a9bdebe3d45b2",
     "shapes/ambient-cuckoo-clock-hour-figures.ts": "bb3a66d5c7d898942252b578853e2394a69b5d941d09f422412b331e9560dccc"
   },
   "sheet": "8630254c6c61d459e2a7003f55f5664dea5490a9a53309a9e0ae631509afa9d0",
-  "at": "2026-12-15T12:42:37.865Z",
+  "at": "2026-12-16T03:55:20.155Z",
   "history": []
 }

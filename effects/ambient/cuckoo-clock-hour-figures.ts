@@ -230,6 +230,8 @@ export default defineEffect({
   id: 'ambient.cuckoo-clock-hour-figures',
   title: 'Cuckoo Clock Hour Figures',
   category: 'ambient',
+  kind: 'figure',
+  objects: ['clockPendulum', 'clockStage', 'marchFigures'],
   use: 'At the top of the hour carved wooden villagers step out of a painted chalet hut and march in single file across a lit balcony stage, casting stretching shadows beneath the centre lamp while a brass pendulum swings below.',
   find: {
     en: ['cuckoo clock', 'hour figures', 'clockwork parade', 'wooden villagers', 'chalet clock', 'pendulum stage', 'automaton march'],

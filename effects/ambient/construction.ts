@@ -149,6 +149,8 @@ export default defineEffect<Params>({
   id: 'ambient.construction',
   title: 'Construction crane',
   category: 'ambient',
+  kind: 'shadow',
+  objects: ['building', 'mast', 'jib', 'hook', 'beacon'],
   use: 'A half-built area in the background: a tower crane turns slowly, its jib casting a moving shadow on the unfinished floors. Play it behind a building-site or work-zone scene and stop it when the scene ends.',
   find: {
     en: ['construction site', 'tower crane', 'building site', 'crane swinging', 'under construction', 'scaffolding', 'work in progress', 'unfinished building'],

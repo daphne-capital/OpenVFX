@@ -233,6 +233,8 @@ export default defineEffect({
   id: 'ambient.backdrop-paper-roll',
   title: 'Backdrop Paper Roll',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['paperRoll'],
   source: 'backdrop-paper-roll/seamless-roll-drop-wall',
   use: 'A studio seamless paper roll mounted in wall brackets releases and unwinds straight down into a lit cyclorama backdrop with drifting dust and a floor-curl settle.',
   find: {
