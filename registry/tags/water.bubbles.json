@@ -6,21 +6,19 @@
   },
   "kind": "bubbles",
   "kind2": null,
-  "objects": [
-    "vent"
-  ],
+  "objects": [],
   "bare": "y",
   "cats": {
     "y": [
       "water"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "bubbles rise without the vent",
-  "flags": [
-    "basic-shape:vent"
-  ]
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.798Z",
+  "passes": 2,
+  "note": "nothing to remove; bubbles and surface pops remain",
+  "flags": []
 }

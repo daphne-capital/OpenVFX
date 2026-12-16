@@ -14,14 +14,17 @@
   "bare": "n",
   "cats": {
     "y": [
-      "vehicle"
+      "vehicle",
+      "wind"
     ],
-    "c": []
+    "c": [
+      "dash"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "speed streaks remain; no jacket to flap",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.469Z",
+  "passes": 2,
+  "note": "only speed streaks remain; no cloth",
   "flags": [
     "moving-matter:jacket",
     "moving-matter:hem",

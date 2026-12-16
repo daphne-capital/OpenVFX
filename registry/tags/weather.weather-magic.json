@@ -12,14 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "weather"
+      "weather",
+      "summon"
     ],
-    "c": []
+    "c": [
+      "water",
+      "arcane"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rain, drops and rings remain without the bowl",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:47.454Z",
+  "passes": 2,
+  "note": "water level, rings and rain remain; no bowl",
   "flags": [
     "moving-matter:bowl"
   ]

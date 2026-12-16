@@ -14,16 +14,17 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "liquid"
     ],
     "c": [
-      "vehicle"
+      "destruction"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "flood sheets and spray remain without the hull",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:47.320Z",
+  "passes": 2,
+  "note": "flood sheets, pool and spray remain; no hull or valves",
   "flags": [
     "basic-shape:lamps"
   ]

@@ -5,7 +5,7 @@
     "effects/water/rain-wringing-towels.ts": "2c9b27ee802b9059929a37bf922df04df6a78ea15d8d495089dd552e94de6a31"
   },
   "kind": "drops",
-  "kind2": "deform",
+  "kind2": null,
   "objects": [
     "clothesline",
     "towelSheet"
@@ -13,14 +13,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "weather"
     ],
-    "c": []
+    "c": [
+      "ambient",
+      "liquid"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "rain drops and mist remain; no towel or line",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.998Z",
+  "passes": 2,
+  "note": "rain, puddle and mist remain; no towel or line",
   "flags": [
     "moving-matter:clothesline"
   ]

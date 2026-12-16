@@ -5,21 +5,24 @@
     "effects/water/sea-giants.ts": "4b4cafa43179e1ddd515eea621c6063b1bd5bbc7e2e24a276bc26db13ab7eaf9"
   },
   "kind": "spray",
-  "kind2": "liquid",
+  "kind2": "rings",
   "objects": [
     "whale"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "water"
+      "water",
+      "impact"
     ],
-    "c": []
+    "c": [
+      "summon"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "splash, crash and ripples remain without the whale",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.760Z",
+  "passes": 2,
+  "note": "splash, wall of water and rings remain; no whale",
   "flags": [
     "moving-matter:whale"
   ]

@@ -12,14 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
+      "earth",
       "vehicle"
     ],
-    "c": []
+    "c": [
+      "jump"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "sand fan and dust plumes remain without the crest",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.723Z",
+  "passes": 2,
+  "note": "sand sheet, grains and dust plumes remain; no dune lip",
   "flags": [
     "moving-matter:crestLip"
   ]

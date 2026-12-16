@@ -7,8 +7,6 @@
   "kind": "strips",
   "kind2": null,
   "objects": [
-    "mortar",
-    "shrouds",
     "canopy",
     "pilotChute"
   ],
@@ -17,15 +15,16 @@
     "y": [
       "vehicle"
     ],
-    "c": []
+    "c": [
+      "dash",
+      "explosion"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "the parachute canopy is the whole effect",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:47.210Z",
+  "passes": 2,
+  "note": "shroud lines, dust and pop remain; no canopy",
   "flags": [
-    "moving-matter:mortar",
-    "moving-matter:shrouds",
     "moving-matter:canopy",
     "moving-matter:pilotChute"
   ]

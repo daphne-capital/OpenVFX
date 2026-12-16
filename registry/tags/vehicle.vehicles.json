@@ -12,16 +12,17 @@
   "bare": "y",
   "cats": {
     "y": [
+      "vehicle",
       "smoke"
     ],
     "c": [
-      "vehicle"
+      "fire"
     ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "heat, steam and smoke remain without the tire",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.648Z",
+  "passes": 2,
+  "note": "smoke, sparks and rubber patch remain; no wheel",
   "flags": [
     "moving-matter:tire"
   ]

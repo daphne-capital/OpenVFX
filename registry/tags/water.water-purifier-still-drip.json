@@ -4,25 +4,25 @@
   "src": {
     "effects/water/water-purifier-still-drip.ts": "d1043ee753537075234ce089a0ac6b7fb91000d7b265ea93171b0cf7b3ef42d0"
   },
-  "kind": "vapour",
+  "kind": "flame",
   "kind2": "drops",
   "objects": [
     "drum",
     "firebox"
   ],
-  "bare": "y",
+  "bare": "c",
   "cats": {
     "y": [
+      "fire",
       "water"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "steam, drips and embers remain without drum and firebox",
-  "flags": [
-    "moving-matter:drum",
-    "moving-matter:firebox"
-  ]
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:47.282Z",
+  "passes": 2,
+  "note": "embers, steam and drips remain; no firebox flame",
+  "flags": []
 }

@@ -4,8 +4,8 @@
   "src": {
     "effects/weather/cloud-topiary-clipping.ts": "45c274c7b38be880aed523c463d6258830a6a584cec54930b2ac183c00f92b48"
   },
-  "kind": "spray",
-  "kind2": "vapour",
+  "kind": "vapour",
+  "kind2": "trace",
   "objects": [
     "cumulusCloud",
     "gardenShears"
@@ -13,17 +13,17 @@
   "bare": "c",
   "cats": {
     "y": [
-      "weather"
+      "weather",
+      "nature"
     ],
-    "c": []
+    "c": [
+      "ambient"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "shear sparks, crumbs and mist remain as particles",
-  "fixes": [
-    "bare y -> c: little-left"
-  ],
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:47.248Z",
+  "passes": 2,
+  "note": "cut seam, crumbs and mist remain; no cloud or shears",
   "flags": [
     "moving-matter:gardenShears"
   ]

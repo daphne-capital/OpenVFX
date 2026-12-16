@@ -7,20 +7,22 @@
   "kind": "fog",
   "kind2": null,
   "objects": [
-    "land",
     "scout"
   ],
   "bare": "y",
   "cats": {
     "y": [
-      "weather"
+      "screen",
+      "ambient"
     ],
-    "c": []
+    "c": [
+      "light"
+    ]
   },
-  "by": "text:haiku",
-  "at": "2026-12-16T12:00:00.000Z",
-  "passes": 1,
-  "note": "fog lift, rim and motes remain without the scout",
+  "by": "text:claude-haiku-5-5",
+  "at": "2026-12-16T04:13:46.896Z",
+  "passes": 2,
+  "note": "veil and revealed ground remain; no scout token",
   "flags": [
     "basic-shape:scout"
   ]
