@@ -85,10 +85,48 @@ host.start(); host.vfx.play('explosion.blast', { x: 320, y: 180 });
 </script>
 ```
 
+**By words, in a few lines.** The runtime finds effects by words in the registry's keyword index and loads the
+matching effect's script when asked, so a page needs no effect script tag at all:
+
+```html
+<canvas width="640" height="360"></canvas>
+<script src="https://openvfx.ai/registry/dist/v0/openvfx.js"></script>
+<script>
+const host = OpenVFX.mountCanvas(document.querySelector('canvas'), { theme: OpenVFX.neon, effects: OpenVFX.EFFECTS });
+host.start();
+OpenVFX.play(host.vfx, 'red explosion', { x: 320, y: 180 });
+</script>
+```
+
+- `OpenVFX.play(fx, words, options)` finds the best match for the words, loads its effect script, adds the effect
+  to the player (`fx.add`) and plays it with the options the words and its link ask for under yours; a link to a pair
+  loads both and plays them as one combination (`fx.compose`). It always plays something: with no word matched, the
+  nearest kind's lead effect, at a low `p`. It resolves with the handle.
+- `OpenVFX.find(words, { limit })` resolves with the matches, best first: `{ kind, id, effect, title, p, q, level,
+  why, options, steps, ... }`, `kind` being `'effect'`, `'link'` or `'kind'`, `steps` every effect to play with its
+  options (two for a pair), ranked by `p * q`. Colour words (`red`, `gold`), art styles (`pixel`, `cartoon`), element
+  words for effects that take one (`icy`, `toxic`) and an effect's variant named in full become `options`.
+- `OpenVFX.load(id)` adds one effect's script and resolves with its definition (an earlier id loads the live one). It adds each script once however
+  often it is asked for, and answers from `OpenVFX.EFFECTS` for an effect already there (with `openvfx.all.js`).
+- The index is fetched from `k/v1/` beside the runtime's registry, the scripts from the runtime's own folder. Pass
+  `{ index: '<url>/k/v1/', scripts: '<url>/dist/v0/' }` as the last argument of any of the three to read them from
+  elsewhere. These three need the page served over http(s): a page opened from disk cannot fetch the index, so use
+  the script tags below there. One search fetches `manifest.json`, one small bucket file per word and the page of each
+  match ([REGISTRY.md](REGISTRY.md#the-keyword-index)).
+- **Pinning.** The index is rebuilt as links are judged, so the same words can give a better answer tomorrow. To keep
+  a shipped game's answers fixed, pass `{ revision: '<r>' }` (the index revision; `node vfx.mjs find` prints it) to
+  `find`, `load` or `play`: they then read that revision's manifest, `k/v1/m/<r>.json`, which stays published with
+  its files. Or pass `{ index }` pointing at a pinned copy of the registry. Or take no index at all at run time:
+- `node vfx.mjs find "red explosion" --code` prints the same page with the effect's own script tag and a plain
+  `fx.play` line (an `fx.compose` line for a pair) naming the effect and its options inline, which also works opened
+  from disk.
+- ES modules: the resolver is exported from the core entry (`findIndexed`, `rank`, `playOptions`, `playCode`), so a
+  module build can read a keyword index through its own `get(path)`.
+
 `openvfx.js` is the runtime. It defines one global, `OpenVFX`, which holds everything the hosts, themes, elements,
 event bindings and `core/index.ts` export, under the same names. So every example in
-[INTEGRATIONS.md](INTEGRATIONS.md) works with `OpenVFX.` in place of an import. It also holds `VERSION` and
-`EFFECTS`, the list of loaded effects, which starts empty.
+[INTEGRATIONS.md](INTEGRATIONS.md) works with `OpenVFX.` in place of an import. It also holds `VERSION`,
+`EFFECTS`, the list of loaded effects, which starts empty, and `find`, `load` and `play` above.
 
 Each effect is one more script: `classic/effects/<category>/<name>.js` for the id `<category>.<name>`. Load the
 runtime first, then the effect scripts, then mount a host: a host takes its effects when it is mounted. A script in

@@ -10,7 +10,8 @@
 //             share one copy of the core through the files in chunks/. A page on another site can import them only
 //             when the server answers with access-control-allow-origin.
 //   classic   openvfx.js defines the global OpenVFX (every host, theme and element, the bindings, the sound and feel
-//             hosts and what core/index.ts exports) with an empty OpenVFX.EFFECTS list. Each
+//             hosts, what core/index.ts exports, and find, load and play, which find effects by words in the
+//             registry's keyword index and add their scripts on demand) with an empty OpenVFX.EFFECTS list. Each
 //             classic/effects/<category>/<name>.js adds one effect to that list, using the core already in the page.
 //             openvfx.all.js is the runtime with every effect already in the list. These are plain script tags: they
 //             need no header from the server and they work in a page opened from disk.
@@ -206,9 +207,18 @@ function runtimeSource(src, version, linked, effects) {
     ...cores.map((file, i) => `import * as core${i} from './${file}';`),
     ...effects.map((file, i) => `import effect${i} from './${file}';`),
     ...runtimeFiles(src).map((file) => `export * from './${file}';`),
+    "import { createKeywords as openvfxKeywords } from './hosts/lib/keywords.ts';",
+    "import { THEMES as openvfxThemes } from './themes/index.ts';",
+    "import { ELEMENTS as openvfxElements } from './elements/index.ts';",
     `if (globalThis.${GLOBAL} && globalThis.${GLOBAL}._prebuilt) throw new Error(${JSON.stringify(`OpenVFX: the runtime was loaded twice on this page. Keep one script tag for it: openvfx.js with the effect scripts after it, or openvfx.all.js alone.`)});`,
     `export const VERSION = ${JSON.stringify(version)};`,
     `export const EFFECTS = [${effects.map((_, i) => `effect${i}`).join(', ')}];`,
+    '// Effects by words: find(words), load(id) and play(fx, words, options), reading the registry\'s keyword index',
+    '// (hosts/lib/keywords.ts). Where this script was loaded from says where the index and the effect scripts are.',
+    "const keywords = openvfxKeywords({ effects: EFFECTS, themes: openvfxThemes, elements: openvfxElements, from: typeof document === 'object' && document && document.currentScript && document.currentScript.src || undefined });",
+    'export const find = keywords.find;',
+    'export const load = keywords.load;',
+    'export const play = keywords.play;',
     `const cores = { ${cores.map((file, i) => `${JSON.stringify(file)}: core${i}`).join(', ')} };`,
     '// What an effect script links to. Not for a game to call.',
     'export const _prebuilt = {',
@@ -334,7 +344,7 @@ export function runClassic(scripts) {
 function checkGlobal(src, modules, runtime, all, effects) {
   const owners = new Map();
   for (const file of runtimeFiles(src)) for (const name of modules.exportsOf(file)) owners.set(name, [...(owners.get(name) ?? []), file]);
-  const own = ['VERSION', 'EFFECTS', '_prebuilt'];
+  const own = ['VERSION', 'EFFECTS', '_prebuilt', 'find', 'load', 'play'];
   const taken = own.filter((name) => owners.has(name));
   if (taken.length > 0) throw new Error(`The classic runtime keeps ${taken.map((n) => `"${n}"`).join(', ')} for itself, and ${taken.map((n) => owners.get(n).join(', ')).join(', ')} exports the same name. Rename the export.`);
   for (const [name, code] of [['openvfx.js', runtime], ['openvfx.all.js', all]]) {

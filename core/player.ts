@@ -504,6 +504,35 @@ class System {
     this.limiter = new FlashLimiter(options.flashSafe !== false);
   }
 
+  /**
+   * Install effects after the player was made: from then on they play by id, answer the game events no installed
+   * effect answered before them and can be named in a combo, as if they had been given to createVfx. An id already
+   * installed keeps its first definition (the same definition again is ignored; a different one warns once).
+   * Returns the definitions that were new, which a host warms. `options.effects` then lists them too.
+   */
+  add(defs: EffectDef | readonly EffectDef[]): EffectDef[] {
+    const list = Array.isArray(defs) ? defs : [defs];
+    const added: EffectDef[] = [];
+    for (const def of list as readonly EffectDef[]) {
+      if (!def || typeof def.id !== 'string' || !Array.isArray(def.events)) {
+        this.warn(`OpenVFX: add() was given something that is not an effect definition: ${String((def as { id?: unknown } | undefined)?.id ?? def)}.`);
+        continue;
+      }
+      const had = this.effects.get(def.id);
+      if (had) {
+        if (had !== def) this.warn(`OpenVFX: the effect "${def.id}" is already installed; add() keeps the first definition.`);
+        continue;
+      }
+      this.effects.set(def.id, def);
+      for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
+      // Former ids of a late effect resolve too; an installed id or an earlier former id keeps its meaning.
+      for (const former of def.aliases ?? []) if (!this.effects.has(former) && !this.aliases.has(former)) this.aliases.set(former, def);
+      added.push(def);
+    }
+    if (added.length > 0) this.options = { ...this.options, effects: [...this.options.effects, ...added] };
+    return added;
+  }
+
   /** The look an effect is drawn with under a style: the game's art style and backdrop unless the style asks for its own. */
   lookFor(def: EffectDef, st: Style, own: Element | null | undefined): Look {
     const element = own === undefined ? this.look.element : own;
@@ -864,6 +893,13 @@ export interface Vfx {
   setOptions?(options: { reducedMotion?: boolean; density?: number }): void;
   /** Whether an effect or a combo of that name can be played. */
   has(effect: string): boolean;
+  /**
+   * Install effects after the player was made, for example one a page loaded on demand: from then on they play by
+   * id, are cued by the game events they list (where no installed effect answered first) and can be steps of a combo.
+   * An id already installed keeps its first definition. Returns the definitions that were new; the hosts build their
+   * shaders as they are added. Optional here only so a wrapper written before it still fits this type.
+   */
+  add?(effects: EffectDef | readonly EffectDef[]): EffectDef[];
   readonly time: number;
   readonly active: number;
   readonly look: Look;
@@ -871,10 +907,10 @@ export interface Vfx {
   readonly options: VfxOptions;
 }
 
-/** The player createVfx gives: a Vfx that certainly has setOptions, sequence and compose. */
+/** A player with setOptions, sequence and compose. createVfx gives one that has add as well. */
 export type VfxPlayer = Vfx & Required<Pick<Vfx, 'setOptions' | 'sequence' | 'compose'>>;
 
-export function createVfx(options: VfxOptions): VfxPlayer {
+export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, 'add'>> {
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
@@ -891,6 +927,7 @@ export function createVfx(options: VfxOptions): VfxPlayer {
     compose: (steps, shared) => sys.groups.keep(compose(plays, steps, shared)),
     setOptions: (o) => sys.setOptions(o),
     has: (effect) => sys.named(effect) !== undefined || sys.comboOf(effect) !== undefined,
+    add: (defs) => sys.add(defs),
     get time() { return sys.time; },
     get active() { return sys.insts.length; },
     get look() { return sys.look; },

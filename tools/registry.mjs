@@ -171,6 +171,8 @@ async function main(argv) {
   for (const w of warnings) console.warn(`warning: ${w}`);
   console.log(`Registry ${index.version} revision ${index.revision}: ${index.counts.effects} effects (${index.counts.verified} verified), ${index.counts.runtimeSets} runtime sets, ${index.counts.files} source files.`);
   console.log(changed.length > 0 ? `Updated: ${changed.join(', ')}` : 'No changes.');
+  // The keyword index (registry/k/v1/) is its own step, only when asked: node tools/keywords.mjs does the same.
+  if (argv.includes('--keywords')) return (await import('./keywords.mjs')).main(argv.filter((a) => a !== '--keywords'));
   return 0;
 }
 

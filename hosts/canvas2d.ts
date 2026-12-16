@@ -35,6 +35,7 @@
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import type { Vfx } from '../core/player.ts';
+import type { EffectDef } from '../core/types.ts';
 import { createCanvas2dRenderer } from '../render/canvas2d/renderer.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { WarmReport } from '../render/gl2/renderer.ts';
@@ -99,13 +100,25 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   own[15] = 1;
   /** The warm-up of each player met so far. */
   const warmed = new WeakMap<Vfx, Promise<WarmReport>>();
+  /** The effect list each player was last warmed for: a player that added effects since (vfx.add) gets them warmed. */
+  const warmedFor = new WeakMap<Vfx, readonly EffectDef[]>();
   const warm = (vfx: Vfx): Promise<WarmReport> => {
     let done = warmed.get(vfx);
     if (!done) {
       done = disposed ? renderer.warm([]) : backup()?.warm(vfx) ?? renderer.warm(warmList(vfx.options, options.warm));
       warmed.set(vfx, done);
+      warmedFor.set(vfx, vfx.options.effects);
     }
     return done;
+  };
+  const warmAdded = (vfx: Vfx): void => {
+    const before = warmedFor.get(vfx);
+    const now = vfx.options.effects;
+    if (!before || before === now) return;
+    warmedFor.set(vfx, now);
+    const had = new Set(before);
+    const added = now.filter((d) => !had.has(d));
+    if (added.length > 0 && !disposed) void renderer.warm(warmList({ ...vfx.options, effects: added }, options.warm)).catch(() => undefined);
   };
   return {
     warm,
@@ -114,6 +127,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       const cpu = backup();
       if (cpu) return cpu.draw(ctx, vfx, width, height, pixelRatio);
       if (!warmed.has(vfx)) void warm(vfx);
+      else warmAdded(vfx);
       let w: number;
       let h: number;
       let ratio: number;

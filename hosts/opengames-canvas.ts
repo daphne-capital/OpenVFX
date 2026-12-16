@@ -20,6 +20,7 @@
 // on the board while the camera moves. `fx.sequence`, `fx.compose` and `fx.preload` are the shared bridge's.
 import { warmList } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { warmAdded } from './lib/warm.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
 import { createOpenGamesBridge } from './opengames2d.ts';
@@ -56,7 +57,8 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
   const scene = createSceneTexture(gl);
   const viewProj = new Float32Array(16);
   const pan = (x: number, y: number): number => Math.max(-1, Math.min(1, (2 * stage.worldToScreen(x, y).x) / Math.max(1, stage.width) - 1)) * 0.7;
-  const bridge = createOpenGamesBridge(options, (o) => createVfx({ ...o, yDown: true, sceneImage: true }), pan);
+  const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
+    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: true }, options.warm))), pan);
   const warmed = renderer.warm(warmList({ ...options, sceneImage: true }, options.warm));
 
   /** World to clip space, read from the stage's own projection: it is affine, so three points give all of it. */

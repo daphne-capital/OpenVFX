@@ -33,6 +33,7 @@ import { compose, sequence } from '../core/compose.ts';
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
 import type { EffectDef, FeelEvent, Handle, PlayOptions, SoundEvent, SoundName, Step, Styling, VfxOptions } from '../core/types.ts';
 import { createGl2Renderer, hasWarp } from '../render/gl2/renderer.ts';
@@ -226,7 +227,21 @@ export function createOpenGamesBridge(
     signal: on?.signal,
     warn: on?.warn,
   };
-  const build = (): Vfx => make({ unit: 48, ...rest, density: clamp01(level), reducedMotion: reduced, on: callbacks });
+  /** Effects the game added to a player (vfx.add): a player made again for reduced motion gets them too. */
+  const added: EffectDef[] = [];
+  const build = (): Vfx => {
+    const made = make({ unit: 48, ...rest, density: clamp01(level), reducedMotion: reduced, on: callbacks });
+    const add = made.add;
+    if (add) {
+      if (added.length > 0) add(added);
+      made.add = (effects) => {
+        const fresh = add(effects);
+        added.push(...fresh);
+        return fresh;
+      };
+    }
+    return made;
+  };
   let vfx = build();
   const zoomEnvelope = (): number => Math.max(0, 1 - (vfx.time - punchAt) / ZOOM_SETTLE);
   // Chains and groups play each step through these, on the player current when the step starts.
@@ -344,7 +359,8 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
   // Stereo pan from where the effect is on screen, using the matrix of the last frame drawn.
   const pan = (x: number, y: number): number =>
     lastViewProj[15] === 0 ? 0 : Math.max(-1, Math.min(1, (lastViewProj[0] ?? 0) * x + (lastViewProj[4] ?? 0) * y + (lastViewProj[12] ?? 0))) * 0.7;
-  const bridge = createOpenGamesBridge(options, (o) => createVfx({ ...o, yDown: true, sceneImage: true }), pan);
+  const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
+    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: true }, options.warm))), pan);
   const warmed = renderer.warm(warmList({ ...options, sceneImage: true }, options.warm));
   return {
     get vfx() { return bridge.vfx; },

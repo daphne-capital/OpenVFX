@@ -35,6 +35,7 @@ import type { WarmOptions } from '../core/describe.ts';
 import type { ClipArea, Frame, Styled } from '../core/frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from '../core/glsl.ts';
 import { createVfx } from '../core/player.ts';
+import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
 import type { VfxOptions } from '../core/types.ts';
 import { createGl2Renderer } from '../render/gl2/renderer.ts';
@@ -220,6 +221,8 @@ export function withCamera(vfx: Vfx, matrix: () => Affine): ReturnType<typeof cr
     sequence: (steps, shared) => sequence(seen, steps, shared),
     compose: (steps, shared) => compose(seen, steps, shared),
     has: (effect) => vfx.has(effect),
+    // A player made before add() existed cannot take effects later: nothing is added.
+    add: (defs) => vfx.add?.(defs) ?? [],
     get time() { return vfx.time; },
     get active() { return vfx.active; },
     get look() { return vfx.look; },
@@ -311,7 +314,8 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
   }
   const renderer = createGl2Renderer(gl);
   // sceneImage is forced off even if a caller slips it in: with it on, a warp would draw neither itself nor its fallback.
-  const vfx = createVfx({ unit: 48, ...vfxOptions, yDown: true, sceneImage: false });
+  const vfx = warmAdded(createVfx({ unit: 48, ...vfxOptions, yDown: true, sceneImage: false }),
+    (added) => renderer.warm(warmList({ ...vfxOptions, effects: added, sceneImage: false }, warm)));
   const warmed = renderer.warm(warmList({ ...vfxOptions, sceneImage: false }, warm));
   const matrix: Affine = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   // A camera is kept and turned into a matrix at draw time, after sync(), so a resize in the same frame is honoured.

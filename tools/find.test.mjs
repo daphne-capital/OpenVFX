@@ -1,0 +1,42 @@
+// tools/vfx.mjs is downloaded alone, so it carries a copy of core/find.ts. This proves the copy is current and that
+// both rank the fixture identically, in memory (with and without prefixes, with links and kinds) and through a split index.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, test } from 'node:test';
+import * as core from '../core/find.ts';
+import { currentCopy, findCopy } from './find-sync.mjs';
+import * as vfx from './vfx.mjs';
+
+const ROOT = join(import.meta.dirname, '..');
+const fixture = JSON.parse(readFileSync(join(ROOT, 'tools', 'fixtures', 'find.json'), 'utf8'));
+const { rows, links, kinds, themes, elements, queries } = fixture;
+const input = { links, kinds };
+
+describe('vfx.mjs search is core/find.ts', () => {
+  test('vfx.mjs holds the current copy (node tools/find-sync.mjs rewrites it)', () => {
+    assert.equal(currentCopy(), findCopy());
+  });
+
+  test('both rank the fixture identically', () => {
+    for (const prefix of [true, false]) {
+      for (const given of [{}, input]) {
+        const o = { themes, elements, input: given, prefix, limit: 12 };
+        for (const q of queries) assert.deepEqual(vfx.rank(rows, q, o), core.rank(rows, q, o), `"${q}" prefix ${prefix}, ${given.links?.length ?? 0} links`);
+      }
+    }
+  });
+
+  test('search() keeps its shape: index entries, best first', () => {
+    const index = { themes, effects: rows };
+    assert.deepEqual(vfx.search(index, 'coin', 3).map((e) => e.id), core.rank(rows, 'coin', { themes, limit: 3 }).map((m) => m.id));
+    assert.equal(vfx.search(index, 'coin', 1)[0], rows.find((r) => r.id === 'pickup.coin'));
+  });
+
+  test('both read a split index identically', async () => {
+    const files = core.splitIndex(core.buildIndex(rows, input), { registry: 't', themes, elements, buckets: 32, page: 4 });
+    assert.deepEqual(vfx.splitIndex(vfx.buildIndex(rows, input), { registry: 't', themes, elements, buckets: 32, page: 4 }), files);
+    const store = { manifest: JSON.parse(files.get('manifest.json')), get: async (p) => JSON.parse(files.get(p)) };
+    for (const q of queries) assert.deepEqual(await vfx.findIndexed(q, store, { limit: 6 }), await core.findIndexed(q, store, { limit: 6 }), q);
+  });
+});

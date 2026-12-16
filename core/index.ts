@@ -17,3 +17,6 @@ export type { ElementSpec, Library, Permutation, ThemeChanges } from './mix.ts';
 export { describeEffect } from './describe.ts';
 export type { DescribeOptions, EffectSummary } from './describe.ts';
 export type { LayerUse } from './layers.ts';
+// Finding effects by words: the resolver over a split keyword index (findIndexed) or rows in memory (rank).
+export { FIND_FORMAT, findIndexed, liveId, playCode, playOptions, rank } from './find.ts';
+export type { FindManifest, FindRow, FindStore, Level, LinkRow, Match, MatchStep } from './find.ts';
