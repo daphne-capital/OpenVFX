@@ -20,6 +20,7 @@ import { Worker } from 'node:worker_threads';
 import { describeEffect } from '../core/index.ts';
 import { resolveStyle } from '../core/resolve.ts';
 import { THEMES } from '../themes/index.ts';
+import { measure, sampleTimes, seek, stage } from './lib/behave.mjs';
 import { openPage } from './lib/browser.mjs';
 import { bundle } from './lib/bundle.mjs';
 import { ROOT, effectFiles, fileOfEffect } from './lib/effects.mjs';
@@ -28,7 +29,8 @@ import { RECOLOURS, STOPS } from './lib/custom.mjs';
 import { FADES, fadeCounts, fadeLine, fadeVerdict } from './lib/fades.mjs';
 import { LIGHT_LEVEL } from './lib/light.mjs';
 import { doubtful, mixJobs, mixVerdict, seenOf, variantJobs, variantsVerdict } from './lib/mixes.mjs';
-import { GATE_DIR, GATE_VERSION, gatePath, readRecord, readSignatures, recordProblem, sourceHashes } from './lib/records.mjs';
+import { discsOf, keywordChecks, readKinds } from './lib/kinds.mjs';
+import { GATE_DIR, GATE_VERSION, gatePath, readRecord, readSignatures, readTags, recordProblem, sourceHashes } from './lib/records.mjs';
 import { scanEffect } from './lib/scan.mjs';
 import { shapePortable } from './lib/portable.mjs';
 import { parseArgs } from './render.mjs';
@@ -56,7 +58,47 @@ async function checkOffline(id) {
   }
   // Whether its shapes can be written as WGSL for a WebGPU renderer. A 'note': reported, and it fails nothing yet.
   add(await shapePortable(scan.shapes));
+  try {
+    for (const check of keywordsOf(def)) add(check);
+  } catch (error) {
+    add({ id: 'keywords', ok: false, level: 'fail', detail: `its kind, objects or aliases could not be checked: ${error instanceof Error ? error.message : String(error)}` });
+  }
   return { result, def };
+}
+
+/** Every effect id in the library, from the files, once per run. */
+let liveIds = null;
+const effectIds = () => (liveIds ??= new Set(effectFiles().map((f) => f.replace(/^effects\//, '').replace(/\.ts$/, '').replace('/', '.'))));
+let kindSet = null;
+
+/** Whether an effect still draws anything played with `objects: false`, at the standard sample times (neon, dark). */
+export function drawsWithoutObjects(def) {
+  const s = stage(def, { style: { objects: false } });
+  for (const t of sampleTimes(def)) {
+    const m = measure(seek(s, def, t), def.center);
+    if (m.energy > 1e-6 || m.ribbon > 1e-6 || m.shapes > 1e-6 || m.posts > 1e-6 || m.text > 1e-6) return true;
+  }
+  return false;
+}
+
+/**
+ * The keyword checks (tools/lib/kinds.mjs keywordChecks): a declared kind exists, declared objects are parts it
+ * draws and it still draws without them, declared former ids are not live ids; `no-kind` warns when it declares no
+ * kind, and `disc-hole-zero` when a disc shape draws the centre dot. Nothing here fails an effect that declares none
+ * of kind, objects and aliases. The kinds, live ids and tags record can be given in place of the repository's (tests).
+ */
+export function keywordsOf(def, { kinds, liveIds: live, tags } = {}) {
+  kindSet ??= new Set(readKinds().keys());
+  const theme = THEMES[0];
+  const normal = describeEffect(def, theme).layers;
+  const reduced = describeEffect(def, theme, { reduced: true }).layers;
+  const parts = [...new Set([...normal, ...reduced].map((u) => u.name).filter((n) => typeof n === 'string'))];
+  const objects = Array.isArray(def.objects) && def.objects.length > 0 && def.objects.every((n) => parts.includes(n));
+  return keywordChecks({
+    def, kinds: kinds ?? kindSet, parts, liveIds: live ?? effectIds(), tags: tags === undefined ? readTags(def.id) : tags,
+    bareDraws: objects ? drawsWithoutObjects(def) : undefined,
+    discs: discsOf([...normal, ...reduced]),
+  });
 }
 
 /**
