@@ -122,7 +122,7 @@ function claimsOf(S) {
   return out;
 }
 
-export async function next(ctx, { agent, slot, tier, types: only } = {}) {
+export async function next(ctx, { agent, slot, tier, types: only, noRegistry } = {}) {
   const S = needState(ctx);
   if (!agent || typeof agent !== 'string' || !ID.test(agent)) throw new UsageError('next needs --agent <name> (letters, digits, dot, dash, underscore).');
   if (slot !== undefined && !/^[a-z0-9][a-z0-9-]{0,40}$/i.test(String(slot))) throw new UsageError('--slot is letters, digits and hyphens.');
@@ -152,6 +152,7 @@ export async function next(ctx, { agent, slot, tier, types: only } = {}) {
     if (!index || !Array.isArray(index.jobs)) continue;
     if (index.slot && slot === undefined) continue;
     if (tiers && !tiers.includes(index.tier)) continue;
+    if (index.tier === 'tool' && !tiers?.includes('tool')) continue;
     if (names && !names.includes(index.type)) continue;
     const taken = new Set([...idsIn(S.dir('claims', index.type)), ...idsIn(S.dir('done', index.type)), ...idsIn(S.dir('failed', index.type))]);
     let n = 0;
@@ -171,7 +172,7 @@ export async function next(ctx, { agent, slot, tier, types: only } = {}) {
       continue;
     }
     if (c.slot) {
-      const opened = openSlotJob(ctx, c.type, c.id, String(slot), claim);
+      const opened = openSlotJob(ctx, c.type, c.id, String(slot), claim, { noRegistry });
       if (!opened.ok) {
         removeFile(S.claim(c.type, c.id));
         console.log(`Could not open ${c.type}/${c.id} in slot ${slot}; the job stays open.\n${opened.error}`);
@@ -187,7 +188,7 @@ export async function next(ctx, { agent, slot, tier, types: only } = {}) {
   return 3;
 }
 
-function openSlotJob(ctx, type, id, slot, claim) {
+function openSlotJob(ctx, type, id, slot, claim, { noRegistry = false } = {}) {
   const branch = `work/${type}/${id}`;
   const job = readJson(ctx.paths.job(type, id));
   try {
@@ -203,6 +204,7 @@ function openSlotJob(ctx, type, id, slot, claim) {
     const effect = effectOf(job);
     if (effect) args.push('--effect', effect);
     if (ctx.work) args.push('--work', ctx.work);
+    if (noRegistry) args.push('--no-registry');
     const printed = execFileSync(process.execPath, args, { cwd: ctx.root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     const dir = printed.match(/^Work in (.+)$/m)?.[1]?.trim();
     return { ok: true, fields: { branch, base, dir } };

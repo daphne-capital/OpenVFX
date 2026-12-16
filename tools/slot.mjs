@@ -6,7 +6,7 @@
 // a slot never holds anything that is not also in git, apart from work in progress.
 //
 //   node tools/slot.mjs open <slot> <id> [--domain d]...                 put slot <slot> on the claimed branch effect/<id>
-//   node tools/slot.mjs open <slot> --branch <name> [--effect <id>] [--base <ref>] [--domain d]...
+//   node tools/slot.mjs open <slot> --branch <name> [--effect <id>] [--base <ref>] [--domain d]... [--no-registry]
 //                                                                        put slot <slot> on any branch (made from
 //                                                                        --base when it does not exist yet)
 //   node tools/slot.mjs status                                           every slot: branch, uncommitted files, commits
@@ -37,6 +37,7 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith('--')) { out._.push(a); continue; }
+    if (a === '--no-registry') { out.noRegistry = true; continue; }
     const key = a.slice(2), value = argv[i + 1];
     if (value === undefined || value.startsWith('--')) fail(`--${key} needs a value`, 2);
     if (key === 'domain') out.domain.push(value); else out[key] = value;
@@ -131,7 +132,10 @@ if (command === 'open' && (args._.length === 2 && !args.branch || args._.length 
   const modules = join(dir, 'node_modules');
   if (!existsSync(modules) && !isJunction(modules) && existsSync(join(MAIN, 'node_modules'))) symlinkSync(join(MAIN, 'node_modules'), modules, 'junction');
   try {
-    if (existsSync(join(dir, 'tools', 'registry.mjs'))) execFileSync(process.execPath, ['tools/registry.mjs'], { cwd: dir, stdio: ['ignore', 'ignore', 'pipe'] });
+    // --no-registry: a slot that already has a generated registry keeps it (a runner reusing one slot for effects
+    // whose ids do not change saves the 45 s rebuild); a slot without one still gets it.
+    const skip = args.noRegistry && existsSync(join(dir, 'effects', 'index.ts'));
+    if (!skip && existsSync(join(dir, 'tools', 'registry.mjs'))) execFileSync(process.execPath, ['tools/registry.mjs'], { cwd: dir, stdio: ['ignore', 'ignore', 'pipe'] });
   } catch (error) {
     fail(`The slot is on ${branch}, but generating the registry there failed:\n${String(error.stderr ?? error.message).slice(0, 2000)}`);
   }
