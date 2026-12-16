@@ -8,10 +8,11 @@
 // Planted controls (a keyword with a deliberately mismatched effect, or a link the audit accepted) sit among the
 // links; which ones is kept under the work folder (<state>/controls/<type>/<job>.json), never in the job. A job that
 // grades a mismatched control "y" is rejected; control results go into the job's stats for calibration.
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { GRADES, compiledDir, compiledPathOf, fileOfRef, judgeKind, linkFileText, linkKey, linkHash, listsOf, mergeLinks, readLinkFile, settingsProblems, sha256 } from './links.mjs';
-import { loadTags, readRegistry } from './links-bridge.mjs';
+import { GRADES, compiledDir, compiledPathOf, fileOfRef, forgetHashes, isCurrent, judgeKind, linkFileText, linkKey, linkHash, linkProblems, listsOf, mergeLinks, readLinkFile, settingsProblems, sha256 } from './links.mjs';
+import { canServe, loadTags, readRegistry, servedIds } from './links-bridge.mjs';
+import { jobLock } from '../work/state.mjs';
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const listJson = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.json')).sort().map((n) => join(dir, n)) : []);
@@ -22,57 +23,116 @@ const FIXES = new Set(['variant', 'colors', 'objects', 'params']);
 /** Stable order from a string: places controls and draws samples, so plans repeat exactly. */
 export const hashNum = (s) => parseInt(sha256(s).slice(0, 8), 16);
 
-/** Every committed judged link whose hash still matches its effect files. */
-export function currentJudged(root) {
+/** Every current grade. An older effect's settings can be judged again, without carrying its grade forward. */
+export function currentJudged(root, retry) {
+  forgetHashes();
   const out = [];
   for (const f of [...listJson(join(root, 'catalog', 'presets')), ...listJson(join(root, 'keywords', 'links'))]) {
-    for (const l of readLinkFile(f)) { try { if (linkHash(root, l.e, l.o) === l.h) out.push(l); } catch {} }
+    for (const l of readLinkFile(f)) {
+      let h;
+      try { h = linkHash(root, l.e, l.o); } catch { continue; }
+      if (h === l.h) out.push(l);
+      else retry?.push({ k: l.k, e: l.e, o: l.o, h });
+    }
   }
   return out;
 }
 
-/** Link keys already in a job of this type, in any state. */
-function inFlight(ctx, type) {
-  const keys = new Set();
-  const dir = ctx.paths?.dir('jobs', type);
-  for (const f of dir ? listJson(dir) : []) for (const l of readJson(f)?.in?.links ?? []) keys.add(linkKey(l));
-  return keys;
-}
-
 const controlsPath = (ctx, type, id) => (ctx.state ? join(ctx.state, 'controls', type, `${id}.json`) : null);
 export const readControls = (ctx, type, id) => { const p = controlsPath(ctx, type, id); return p ? readJson(p) ?? {} : {}; };
+
+/** A missing answer key must never turn a planted control into a published judgement. */
+function checkedControls(ctx, type, job, count) {
+  const ctl = readControls(ctx, type, job.id);
+  const entries = Object.entries(ctl);
+  if (entries.length !== (ctx.state ? count : 0) ||
+    entries.some(([i, value]) => !['good', 'mismatch'].includes(value) || !job.in.links.some((l) => String(l.i) === i))) {
+    throw new Error(`${type}/${job.id} has missing or invalid controls`);
+  }
+  return ctl;
+}
+
+/** Retire only an untouched batch. Hold the lock used by next/done and keep both originals for recovery. */
+export function retireOpenJob(ctx, type, id) {
+  const s = ctx.paths;
+  const release = jobLock(s, type, id);
+  if (!release) return false;
+  try {
+    if ([s.claim, s.done, s.failed, s.out].some((path) => existsSync(path(type, id)))) return false;
+    const dir = join(ctx.state, 'superseded', type);
+    mkdirSync(dir, { recursive: true });
+    const archive = mkdtempSync(join(dir, `${id}-`));
+    renameSync(s.job(type, id), join(archive, 'job.json'));
+    const ctl = controlsPath(ctx, type, id);
+    if (existsSync(ctl)) renameSync(ctl, join(archive, 'controls.json'));
+    s.event({ ev: 'supersede', type, id });
+    return true;
+  } finally { release(); }
+}
+
+/** A real assignment reserves that exact keyword, effect and source/settings hash. Controls reserve nothing. */
+function inFlight(ctx, type, controls, eligible, needs, byKey) {
+  const keys = new Set();
+  const dir = ctx.paths?.dir('jobs', type);
+  for (const f of dir ? listJson(dir) : []) {
+    const job = readJson(f);
+    if (!job?.in?.links) throw new Error(`Invalid ${type} job at ${f}`);
+    const closed = existsSync(ctx.paths.done(type, job.id)) || existsSync(ctx.paths.failed(type, job.id));
+    let ctl;
+    try { ctl = checkedControls(ctx, type, job, controls); } catch { ctl = null; }
+    const links = job.in.links.filter((l) => !ctl?.[l.i]);
+    if (!closed && (!ctl ||
+      job.in.links.some((l) => !canServe(eligible, l.e) || !isCurrent(ctx.root, l)) ||
+      links.some((l) => !needs(l, byKey.get(linkKey(l)) ?? [])))) {
+      if (retireOpenJob(ctx, type, job.id)) continue;
+      console.warn(`${type}/${job.id}: inputs changed, keeping existing work for the coordinator`);
+    }
+    for (const l of links) keys.add(linkKey(l));
+  }
+  return keys;
+}
 
 /**
  * Links that may need this judge, best first, each with the judged links that share its k, e and h.
  * 'compiled': compiled candidates of the gaps (registry/compiled/gaps.json), closed sets first, then catalogue ideas
  * of the kinds that unlock most. 'judged': every judged link, required-set keywords first.
  */
-function pool(root, source) {
+function pool(root, source, reg) {
   const gaps = readJson(join(compiledDir(root), 'gaps.json'));
-  const judged = currentJudged(root);
+  const retry = [];
+  const judged = currentJudged(root, source === 'compiled' ? retry : undefined);
   const byKey = new Map();
   for (const l of judged) (byKey.get(linkKey(l)) ?? byKey.set(linkKey(l), []).get(linkKey(l))).push(l);
   const out = [];
   if (source === 'compiled') {
+    // Read each domain once. Keep only the sampled keys from it, never all compiled catalogue rows.
+    const sets = (gaps?.gaps ?? []).map((g) => g.k);
+    const ideas = (gaps?.kinds ?? []).flatMap((x) => x.sample);
+    const wanted = new Set([...sets, ...ideas]);
     const cache = new Map();
     const compiledFor = (k) => {
       const f = compiledPathOf(root, k);
       if (!cache.has(f)) {
         const m = new Map();
-        for (const c of readLinkFile(f)) (m.get(c.k) ?? m.set(c.k, []).get(c.k)).push(c);
+        for (const c of readLinkFile(f)) if (wanted.has(c.k)) (m.get(c.k) ?? m.set(c.k, []).get(c.k)).push(c);
         cache.set(f, m);
       }
       return cache.get(f).get(k) ?? [];
     };
-    const keys = [...(gaps?.gaps ?? []).map((g) => g.k), ...(gaps?.kinds ?? []).flatMap((x) => x.sample)];
-    for (const k of keys) for (const c of compiledFor(k)) out.push({ link: { k: c.k, e: c.e, o: c.o, h: c.h }, judged: byKey.get(linkKey(c)) ?? [] });
+    const add = (c) => out.push({ link: { k: c.k, e: c.e, o: c.o, h: c.h }, judged: byKey.get(linkKey(c)) ?? [] });
+    for (const k of sets) for (const c of compiledFor(k)) add(c);
+    // A stale judgement can concern a long-tail keyword outside this round's sample. Only re-offer
+    // settings that are still valid for the current effect, and only after the closed sets.
+    const lists = listsOf(reg, root);
+    for (const c of retry) if (!linkProblems(c, reg.byId, lists, { judged: false }).length) add(c);
+    for (const k of ideas) for (const c of compiledFor(k)) add(c);
   } else {
     const required = new Set((gaps?.gaps ?? []).filter((g) => g.required).map((g) => g.k));
     const groups = [...byKey.values()].map((list) => ({ link: { k: list[0].k, e: list[0].e, o: list[0].o, h: list[0].h }, judged: list }));
     groups.sort((a, b) => (required.has(b.link.k) - required.has(a.link.k)) || hashNum(linkKey(a.link)) - hashNum(linkKey(b.link)));
     out.push(...groups);
   }
-  return { out, judged };
+  return { out, judged, byKey };
 }
 
 /** A deliberately mismatched effect for a keyword: from another category than the link's own effect. */
@@ -103,19 +163,20 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
       reg.byId = new Map(reg.effects.map((e) => [e.id, e]));
       const tagOf = loadTags(root, reg);
       const { cardsOf } = await import('../links.mjs');
-      const busy = inFlight(ctx, type);
+      const eligible = servedIds(reg);
+      const { out, judged, byKey } = pool(root, source, reg);
+      const busy = inFlight(ctx, type, controls, eligible, needs, byKey);
       const known = ctx.known?.(type) ?? new Set();
-      const { out, judged } = pool(root, source);
       const todo = [];
       const seen = new Set();
       for (const x of out) {
         const key = linkKey(x.link);
-        if (seen.has(key) || busy.has(key) || !needs(x.link, x.judged)) continue;
+        if (!canServe(eligible, x.link.e) || seen.has(key) || busy.has(key) || !needs(x.link, x.judged) || !isCurrent(root, x.link)) continue;
         seen.add(key);
         todo.push(x.link);
       }
-      const served = reg.effects.filter((e) => e.verified).map((e) => e.id).sort();
-      const knownGood = judged.filter((l) => judgeKind(l.j) === 'audit' && l.g === 'y').sort((a, b) => hashNum(linkKey(a)) - hashNum(linkKey(b)));
+      const served = reg.effects.filter((e) => eligible.has(e.id)).map((e) => e.id).sort();
+      const knownGood = judged.filter((l) => canServe(eligible, l.e) && judgeKind(l.j) === 'audit' && l.g === 'y').sort((a, b) => hashNum(linkKey(a)) - hashNum(linkKey(b)));
       const real = per - (ctx.state ? controls : 0);
       const jobs = [];
       const cache = new Map();
@@ -143,12 +204,20 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
         const ctl = Object.fromEntries(all.map((x, n) => [n + 1, x.expect]).filter(([, v]) => v));
         const p = controlsPath(ctx, type, id);
         if (p && Object.keys(ctl).length) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, `${JSON.stringify(ctl)}\n`); }
-        jobs.push({ id, in: input, priority: Math.max(0, 9 - Math.floor(at / real / 20)) });
+        // Preserve gap order within each tier. Otherwise next breaks the first twenty ties by job hash.
+        jobs.push({ id, in: input, priority: Math.max(0, 9 - at / real / 20) });
       }
       return jobs;
     },
 
     brief: (job) => briefText(job),
+
+    ready(job, ctx) {
+      try { checkedControls(ctx, type, job, controls); } catch { return false; }
+      forgetHashes();
+      const eligible = servedIds(ctx.registry?.() ?? readRegistry(ctx.root));
+      return job.in.links.every((l) => canServe(eligible, l.e) && isCurrent(ctx.root, l));
+    },
 
     accept(job, out, ctx) {
       const errors = [];
@@ -183,7 +252,9 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
         }
       }
       for (const i of want.keys()) if (!got.has(i)) errors.push(`link ${i} has no answer`);
-      const ctl = readControls(ctx, type, job.id);
+      let ctl;
+      try { ctl = checkedControls(ctx, type, job, controls); }
+      catch (err) { return { ok: false, errors: [err.message] }; }
       const stats = { links: want.size, y: 0, c: 0, n: 0, controls: { mismatch: 0, mismatchY: 0, known: 0, knownAgree: 0 } };
       for (const [i, a] of got) {
         if (GRADES.includes(a.g)) stats[a.g] += 1;
@@ -196,25 +267,34 @@ export function makeJudgeType({ type, tier, per, controls = 0, judge, source, ne
 
     collect(job, out, ctx) {
       const root = ctx.root;
-      const ctl = readControls(ctx, type, job.id);
+      const ctl = checkedControls(ctx, type, job, controls);
       const j = `${judge}:${out.model}`;
       const links = [];
+      // A worker can be holding an old card while a migration lands. Keep the other answers, but
+      // never re-hash a correction or report an object list against a version the judge never saw.
+      forgetHashes();
+      const eligible = servedIds(ctx.registry?.() ?? readRegistry(root));
+      const reports = [];
+      let stale = 0;
       for (const a of out.links) {
         if (ctl[a.i]) continue;
         const l = job.in.links.find((x) => x.i === a.i);
         if (!l) continue;
+        if (!canServe(eligible, l.e) || !isCurrent(root, l)) { stale++; continue; }
+        if (a.t === 'objects') reports.push(a);
         const base = { k: l.k, e: l.e };
         if (a.o !== undefined) {
-          links.push({ ...base, o: a.o, g: a.g, j, h: linkHash(root, l.e, a.o), ...(a.r ? { r: a.r } : {}) });
-          if (a.a) links.push({ ...base, o: l.o, g: a.a, j, h: l.h });
+          const h = linkHash(root, l.e, a.o);
+          links.push({ ...base, o: a.o, g: a.g, j, h, ...(a.r ? { r: a.r } : {}) });
+          if (a.a && h !== l.h) links.push({ ...base, o: l.o, g: a.a, j, h: l.h });
         } else links.push({ ...base, o: l.o, g: a.g, j, h: l.h, ...(a.r ? { r: a.r } : {}) });
       }
       // Effects whose object list a judge saw to be wrong go to the tag job again (<work>/swarm/retag.json).
-      const reports = out.links.filter((a) => a.t === 'objects' && !ctl[a.i]);
+      if (stale) console.warn(`${type}/${job.id}: left out ${stale} answer(s) for changed or unavailable effects`);
       if (reports.length && ctx.work) {
         const file = join(ctx.work, 'swarm', 'retag.json');
         const list = readJson(file) ?? [];
-        const seen = new Set(list.map((x) => x.e));
+        const seen = new Set(list.filter((x) => x.job === job.id).map((x) => x.e));
         const at = new Date().toISOString();
         for (const a of reports) {
           for (const e of [job.in.links.find((x) => x.i === a.i)?.e].flat().filter(Boolean)) {

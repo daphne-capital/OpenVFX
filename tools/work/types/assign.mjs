@@ -4,9 +4,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadKinds } from '../../lib/links-bridge.mjs';
+import { retireOpenJob } from '../../lib/judging.mjs';
+import { sha256 } from '../../lib/links.mjs';
+import { idsIn } from '../state.mjs';
 
 export const PER = 200;
-const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
+const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
+const familiesOf = (d) => (d?.families ?? []).map((f) => ({ ref: `${d.id}/${f.id}`, title: f.title, summary: f.summary ?? '', ideas: (f.ideas ?? []).slice(0, 6).map((i) => i.title) }));
 
 /** The catalogue cut into fixed runs of whole domains of about 200 families: the same cut every time. */
 export function chunks(root) {
@@ -17,7 +21,7 @@ export function chunks(root) {
   for (const n of names) {
     const d = readJson(join(dir, n));
     if (!d) continue;
-    const fams = (d.families ?? []).map((f) => ({ ref: `${d.id}/${f.id}`, title: f.title, summary: f.summary ?? '', ideas: (f.ideas ?? []).slice(0, 6).map((i) => i.title) }));
+    const fams = familiesOf(d);
     if (!cur || (cur.families.length && cur.families.length + fams.length > PER)) out.push((cur = { first: d.id, domains: [], families: [] }));
     cur.domains.push(d.id);
     cur.families.push(...fams);
@@ -43,6 +47,26 @@ const kindOf = (line) => String(line).split(':')[0];
 
 const assignedIn = (root, domain) => readJson(join(root, 'catalog', 'kinds', `${domain}.json`))?.families ?? {};
 
+/** A catalogue insertion can move many chunk boundaries. Reserve families by reference across old
+ * batches, giving an active worker precedence over an untouched batch covering the same family. */
+function reserveJobs(ctx, needed) {
+  const s = ctx.paths;
+  if (!s) return;
+  const batches = [];
+  for (const id of idsIn(s.dir('jobs', 'assign')).sort()) {
+    const done = readJson(s.done('assign', id));
+    if (done?.collected) continue;
+    const held = !!done || [s.claim, s.out, s.failed].some((p) => existsSync(p('assign', id)));
+    const job = readJson(s.job('assign', id));
+    const lines = job.in.families.map((f) => typeof f === 'string' ? f : familyLine(f));
+    batches.push({ id, held, lines });
+  }
+  for (const { id, held, lines } of batches.sort((a, b) => Number(b.held) - Number(a.held))) {
+    if (!held && lines.some((line) => needed.get(refOf(line)) !== line) && retireOpenJob(ctx, 'assign', id)) continue;
+    for (const line of lines) needed.delete(refOf(line));
+  }
+}
+
 export default {
   type: 'assign', tier: 'cheap', slot: false,
 
@@ -50,14 +74,24 @@ export default {
     const all = loadKinds(ctx.root);
     if (!all.length) return [];
     const kinds = [...all.filter((k) => k.id !== OTHER).map(kindLine), `${OTHER}: no kind draws it (a specific machine, creature or one-off action)`];
+    const groups = chunks(ctx.root);
+    const needed = new Map();
+    for (const c of groups) {
+      const done = new Map(c.domains.map((d) => [d, assignedIn(ctx.root, d)]));
+      for (const f of c.families) {
+        const [d, fam] = f.ref.split('/');
+        if (!done.get(d)?.[fam]) needed.set(f.ref, familyLine(f));
+      }
+    }
+    reserveJobs(ctx, needed);
     const known = ctx.known?.('assign') ?? new Set();
     const jobs = [];
-    for (const c of chunks(ctx.root)) {
-      const id = `assign-${c.first}`;
-      if (known.has(id)) continue;
-      const done = new Map(c.domains.map((d) => [d, assignedIn(ctx.root, d)]));
-      const families = c.families.filter((f) => { const [d, fam] = f.ref.split('/'); return !done.get(d)?.[fam]; });
-      if (families.length) jobs.push({ id, in: { kinds, families: families.map(familyLine) } });
+    for (const c of groups) {
+      const families = c.families.map((f) => needed.get(f.ref)).filter(Boolean);
+      if (!families.length) continue;
+      const base = `assign-${c.first}`;
+      const id = known.has(base) ? `${base}-${sha256(families.join('\n')).slice(0, 12)}` : base;
+      if (!known.has(id)) jobs.push({ id, in: { kinds, families } });
     }
     return jobs;
   },
@@ -109,9 +143,21 @@ export default {
       const [d, fam] = ref.split('/');
       (byDomain.get(d) ?? byDomain.set(d, {}).get(d))[fam] = ks;
     }
-    return [...byDomain].sort(([a], [b]) => (a < b ? -1 : 1)).map(([d, fams]) => {
-      const merged = { ...assignedIn(ctx.root, d), ...fams };
-      return { path: `catalog/kinds/${d}.json`, json: { v: 1, families: Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]])) } };
+    // A family's text or assignment can change while the worker holds the job. Keep current work
+    // and let plan give an edited, still-unassigned family a fresh card.
+    const shown = new Set(job.in.families.map((f) => typeof f === 'string' ? f : familyLine(f)));
+    return [...byDomain].sort(([a], [b]) => (a < b ? -1 : 1)).flatMap(([d, fams]) => {
+      const merged = assignedIn(ctx.root, d);
+      const rows = familiesOf(readJson(join(ctx.root, 'catalog', 'domains', `${d}.json`)));
+      let changed = false;
+      for (const f of rows) {
+        const key = f.ref.split('/')[1];
+        if (!fams[key] || merged[key] || !shown.has(familyLine(f))) continue;
+        merged[key] = fams[key];
+        changed = true;
+      }
+      if (!changed) return [];
+      return [{ path: `catalog/kinds/${d}.json`, json: { v: 1, families: Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]])) } }];
     });
   },
 };
