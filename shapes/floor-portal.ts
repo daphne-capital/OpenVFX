@@ -99,18 +99,20 @@ vec4 shape(vec2 uv) {
   float haloA = EDGE * 0.56 * halo(max(d, 0.0), 0.16) * smoothstep(-0.04, 0.0, d) * bound;
   vec4 col = vec4(c0, haloA);
 
-  // Faint receding bright crest inside the funnel walls, pulling the eye downward.
-  float reach = smoothstep(p_voidSize * 0.95, p_voidSize * 1.72, s.r) * (1.0 - smoothstep(0.84, 0.96, s.r));
-  float ridge = s.swirl * (0.5 + 0.5 * s.rings);
-  float crestA = max(fillw((0.87 - ridge) * 0.28, 0.18), EDGE * 0.68 * pow(ridge, 5.0)) * reach * 0.72;
-  col = rimOver(vec4(mix(c0, c1, 0.42 * ridge), clamp(crestA, 0.0, 1.0)), col);
+  // Receding bright spiral crests inside the funnel walls: crisp cel arcs on flat themes, silky glow on soft themes.
+  float reach = smoothstep(p_voidSize * 0.85, p_voidSize * 1.48, s.r) * (1.0 - smoothstep(0.80, 0.92, s.r));
+  float ridge = pow(s.swirl, 2.2) * (0.58 + 0.42 * s.rings);
+  float flatCrest = fillw((0.76 - ridge) * 0.26, 0.16) * 0.88;
+  float softCrest = EDGE * 0.78 * pow(s.swirl * (0.5 + 0.5 * s.rings), 3.6);
+  float crestA = mix(flatCrest, softCrest, smoothstep(0.15, 0.35, EDGE)) * reach;
+  col = rimOver(vec4(mix(c0, c1, clamp(0.72 + 0.28 * ridge, 0.0, 1.0)), clamp(crestA, 0.0, 1.0)), col);
 
   // The glowing portal lip where the floor opens up.
   float dRim = abs(d + rimW) - rimW;
   float meet = 0.5 + 0.5 * cos(s.arms * (s.ang - s.rot));
   float rimA = max(fill(dRim), EDGE * 0.88 * halo(max(dRim, 0.0), 0.09) * bound) * step(0.002, rimW);
-  float hot = max(stroke(d + rimW, max(rimW * 0.42, 0.004)), EDGE * halo(abs(d + rimW), rimW * 1.4));
-  col = rimOver(vec4(mix(c0, c1, clamp(hot * (0.55 + 0.45 * meet), 0.0, 1.0)), rimA), col);
+  float hot = max(stroke(d + rimW * 1.08, max(rimW * 0.58, 0.004)), EDGE * halo(abs(d + rimW), rimW * 1.4));
+  col = rimOver(vec4(mix(c0, c1, clamp(hot * (0.85 + 0.15 * meet), 0.0, 1.0)), rimA), col);
 
   return vec4(inked(col.rgb, d), col.a * bound);
 }`,
@@ -163,9 +165,9 @@ export const floorColumn = defineShape({
   // Flat themes (toon & pixel): sleek, tapered rising light rays soaring cleanly above the floor portal.
   // Staggered heights read as a shimmering vertical light column instead of flat solid bars.
   float pxMin = max(PIXEL * 0.52, 0.0);
-  float w0 = max(halfW * 0.088 * (1.0 - 0.72 * h), pxMin);
-  float w1 = max(halfW * 0.062 * (1.0 - 0.76 * h), pxMin * 0.85);
-  float w2 = max(halfW * 0.048 * (1.0 - 0.80 * h), pxMin * 0.75);
+  float w0 = max(halfW * 0.135 * (1.0 - 0.68 * h), pxMin);
+  float w1 = max(halfW * 0.092 * (1.0 - 0.72 * h), pxMin * 0.85);
+  float w2 = max(halfW * 0.068 * (1.0 - 0.76 * h), pxMin * 0.75);
   float b0 = abs(uv.x) - w0;
   float b1 = abs(abs(uv.x) - halfW * 0.44) - w1;
   float b2 = abs(abs(uv.x) - halfW * 0.78) - w2;
@@ -175,14 +177,14 @@ export const floorColumn = defineShape({
   float cut0 = step(h, breath0) * (1.0 - smoothstep(breath0 - 0.16, breath0, h));
   float cut1 = step(h, breath1) * (1.0 - smoothstep(breath1 - 0.16, breath1, h));
   float cut2 = step(h, breath2) * (1.0 - smoothstep(breath2 - 0.16, breath2, h));
-  float flatBase = smoothstep(-0.52, -0.18, uv.y);
+  float flatBase = smoothstep(-0.62, -0.10, uv.y);
   float ray0 = fillw(b0, max(halfW * 0.15, 0.06)) * cut0 * flatBase * live;
   float ray1 = fillw(b1, max(halfW * 0.13, 0.05)) * cut1 * flatBase * live;
   float ray2 = fillw(b2, max(halfW * 0.11, 0.05)) * cut2 * flatBase * live;
   float rays = max(ray0, max(ray1, ray2));
   // Keep pixel alpha solid where rays exist so pixel art never dithers into a checkerboard.
-  float flatA = PIXEL > 0.0 ? step(0.42, rays) * step(0.15, str) * live : rays * str * 0.72;
-  vec3 flatRgb = mix(c0, c1, clamp(ray0 * 0.55 + (1.0 - h) * 0.25, 0.0, 1.0));
+  float flatA = PIXEL > 0.0 ? step(0.42, rays) * step(0.15, str) * live : rays * str * 0.86;
+  vec3 flatRgb = mix(c0, c1, clamp(0.55 + ray0 * 0.45 + ray1 * 0.25 + (1.0 - h) * 0.15, 0.0, 1.0));
 
   float isSoft = step(0.2, EDGE);
   return vec4(mix(flatRgb, softRgb, isSoft), mix(flatA, softA, isSoft));

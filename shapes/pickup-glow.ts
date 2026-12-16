@@ -58,7 +58,7 @@ export const pickupColumn = defineShape({
   float d3 = max(abs(uv.x - p_width * 0.48) - w3, max(y3a - h, h - y3b));
   float dRib = min(d1, min(d2, d3));
   float flatA = fill(dRib * 2.4) * step(0.1, p_strength);
-  vec3 flatRgb = mix(c0, c1, clamp((1.0 - h) * 0.7, 0.0, 1.0));
+  vec3 flatRgb = mix(c0, c1, clamp((1.0 - h) * 0.95 + 0.12, 0.0, 1.0));
 
   float useSoft = smoothstep(0.15, 0.35, EDGE);
   float a = mix(flatA, softA, useSoft) * edgeMask;
@@ -110,7 +110,7 @@ vec4 shape(vec2 uv) {
   d = min(d, length(q) - 0.065 * sc);
 
   float body = fill(d * 2.1) * vis * edgeMask;
-  float hot = fill((d + armW * 0.46) * 2.4) * vis * edgeMask;
+  float hot = fill((d + armW * 0.28) * 2.4) * vis * edgeMask;
   float glowA = EDGE * p_bloom * 0.58 * halo(max(d, 0.0), 0.14 * sc + 0.02) * vis * edgeMask;
 
   float a = max(body, glowA);

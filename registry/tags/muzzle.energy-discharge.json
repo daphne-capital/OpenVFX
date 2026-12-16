@@ -2,7 +2,7 @@
   "v": 1,
   "id": "muzzle.energy-discharge",
   "src": {
-    "effects/muzzle/energy-discharge.ts": "e0a21d4eed41d5e34d1512fecbffec18a8c59c269cc42ad95431bd6b707f8159"
+    "effects/muzzle/energy-discharge.ts": "b4ab751b5ad154d121bf259a266cf6f2c0e1282b2759c6bd187de0faac167ee0"
   },
   "kind": "other",
   "kind2": null,

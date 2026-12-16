@@ -37,8 +37,8 @@ vec4 shape(vec2 uv) {
   float glowA = EDGE * p_bloom * 0.62 * halo(max(d, 0.0), effW * 2.2 + 0.032) * (1.0 - smoothstep(0.88, 1.0, r));
   float a = max(body, glowA) * shown;
   // Scale ink distance on thin blades so cartoon outlines stay crisp instead of swallowing the colour.
-  float inkD = d * max(1.0, 0.15 / max(effW, 1e-4));
-  vec3 col = inked(mix(c1, c0, smoothstep(0.0, L * 0.62, r)), inkD);
+  float inkD = d * max(1.0, 0.11 / max(effW, 1e-4));
+  vec3 col = inked(mix(c1, c0, smoothstep(0.0, L * 0.42, r)), inkD);
   return vec4(col, a);
 }`,
 });
@@ -72,8 +72,8 @@ vec4 shape(vec2 uv) {
   float body = fillw(d, max(effW * 2.5, 0.06));
   float glowA = EDGE * p_bloom * 0.72 * halo(max(d, 0.0), effW * 2.6 + 0.04) * (1.0 - smoothstep(0.88, 1.0, r));
   float a = max(body, glowA) * shown;
-  float inkD = d * max(1.0, 0.17 / max(effW, 1e-4));
-  vec3 col = inked(mix(c1, c0, smoothstep(C * 0.45, L * 0.72, r)), inkD);
+  float inkD = d * max(1.0, 0.12 / max(effW, 1e-4));
+  vec3 col = inked(mix(c1, c0, smoothstep(C * 0.25, L * 0.42, r)), inkD);
   return vec4(col, a);
 }`,
 });

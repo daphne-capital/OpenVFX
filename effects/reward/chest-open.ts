@@ -26,9 +26,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   const chunk = fx.look.chunk;
-  // Over a light background some themes darken `core` to deep ink; keep golden light warm and bright there.
+  // Over a light background some themes darken `core` to deep ink; keep un-recoloured golden light warm and bright there.
+  // When recoloured (whole effect or per-part), paint primary, secondary and accent so every colour in a game's list shows.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const warmTrail: readonly Role[] = [hot, 'gold', 'gold'];
+  const cPrim = (part: string): Role => (fx.recoloured(part) ? 'primary' : 'gold');
+  const cSec = (part: string): Role => (fx.recoloured(part) ? 'secondary' : 'gold');
+  const cAcc = (part: string): Role => (fx.recoloured(part) ? 'accent' : hot);
+  const moteTrail: readonly Role[] = [cAcc('motes'), cPrim('motes'), cSec('motes')];
+  const sparkleTrail: readonly Role[] = [cAcc('sparkles'), cAcc('sparkles'), cPrim('sparkles')];
 
   const rayStart = 0.14;
   const rayDur = RAY_END - rayStart;
@@ -45,8 +50,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dur: 0.96,
         pos: floorPos,
         size: (u) => (u >= 0.96 ? 0 : poolR * 0.92),
-        color: 'gold',
-        color2: hot,
+        color: cPrim('pool'),
+        color2: cAcc('pool'),
         glow: 0,
         p: {
           radius: keys([0, 0.24], [0.22, 0.76], [0.65, 0.84], [1, 0.88]),
@@ -60,8 +65,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dur: 0.42,
         pos: floorPos,
         size: (u) => (u >= 0.96 ? 0 : poolR * 1.18 * k),
-        color: 'gold',
-        color2: hot,
+        color: cSec('pool'),
+        color2: cPrim('pool'),
         glow: 0,
         p: { radius: ramp(0.24, 0.94, ease.outCubic), width: ramp(0.14, 0) },
       });
@@ -73,8 +78,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dur: 1.18,
         pos: floorPos,
         size: ramp(poolR * 0.38, poolR * 1.25, ease.outCubic),
-        color: 'gold',
-        color2: hot,
+        color: cPrim('pool'),
+        color2: cAcc('pool'),
         glow: 0.85,
         alpha: keys([0, 0], [0.14, 0.74], [0.56, 0.56], [1, 0]),
         p: { power: 1.65 },
@@ -86,8 +91,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
         dur: 0.44,
         pos: floorPos,
         size: poolR * 1.18 * k,
-        color: 'gold',
-        color2: hot,
+        color: cSec('pool'),
+        color2: cPrim('pool'),
         alpha: fall(0.18, ease.out),
         glow: 0.75,
         p: { radius: ramp(0.18, 0.92, ease.outCubic), width: ramp(0.14, 0.02, ease.out), bloom: 0.6 },
@@ -104,8 +109,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
     dur: seamDur,
     pos: [0, 0],
     size: [(u) => (u >= 0.98 ? 0 : opening * 0.78), (u) => (u >= 0.98 ? 0 : 0.44)],
-    color: 'gold',
-    color2: hot,
+    color: cPrim('seam'),
+    color2: cAcc('seam'),
     glow: soft ? 0.95 : 0.14,
     alpha: 1,
     p: {
@@ -132,9 +137,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     // Place uv.y = -0.86 (the chest opening mouth inside the shader) right on y = 0.
     pos: [0, rayHalfH * 0.86],
     size: [(u) => (u >= 0.97 ? 0 : rayHalfW), (u) => (u >= 0.97 ? 0 : rayHalfH)],
-    color: 'gold',
-    color2: hot,
-    color3: 'gold',
+    color: cPrim('rays'),
+    color2: cAcc('rays'),
+    color3: cSec('rays'),
     glow: soft ? 0.9 : 0.14,
     alpha: flat ? 1 : keys([0, 0], [0.08, 1], [0.55, 0.92], [1, 0]),
     p: {
@@ -178,7 +183,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.25], [0.14, 1], [0.76, 0.82], [1, 0]),
     alphaOver: fade(0.06, 0.34),
     wobble: { amp: 0.08, freq: 2.1 },
-    color: warmTrail,
+    color: moteTrail,
     glow: soft ? 1 : 0.25,
   });
 
@@ -202,7 +207,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       alphaOver: fade(0.06, 0.32),
       rot: [0, 1.57],
       spin: calm ? 0 : [-4, 4],
-      color: warmTrail,
+      color: sparkleTrail,
       glow: soft ? 1 : 0.3,
     });
   }
@@ -213,7 +218,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: 0,
     dur: 1.32,
     pos: [0, 0.35],
-    color: 'gold',
+    color: cPrim('light'),
     intensity: keys([0, 0.2], [0.11, 0.75], [0.18, calm ? 1.4 : 2.3], [0.55, 1.15], [1, 0]),
     radius: rayHeight * 1.8 + 1.5,
   });
@@ -228,6 +233,7 @@ export default defineEffect({
   id: 'reward.chest-open',
   title: 'Chest open',
   category: 'reward',
+  objects: [],
   use: 'A treasure chest or loot box opens: light leaks from the seam, a fan of rays bursts upward and gold motes spill out like a fountain. Place it on the chest opening.',
   find: {
     en: ['chest open', 'treasure chest', 'loot box', 'open chest', 'treasure reveal', 'loot burst', 'golden rays', 'reward fountain'],
@@ -247,7 +253,7 @@ export default defineEffect({
     rays: { default: 7, min: 3, max: 11, about: 'Number of distinct light shafts in the upward fan; rounded to a whole number.' },
     opening: { default: 0.9, min: 0.45, max: 1.6, about: 'Width of the chest seam and opening slit in units; 0.9 suits a standard treasure chest.' },
     fountain: { default: 1, min: 0.5, max: 1.7, about: 'How high and wide the fountain of gold motes and sparkles leaps before drifting down.' },
-    sparkles: { default: 18, min: 0, max: 38, about: 'How many small twinkling star sparkles spill out with the motes.' },
+    sparkles: { default: 18, min: 0, max: 38, about: 'How many small twinkling star sparkles spill out with the motes; 0 turns them off.' },
     pool: { default: 1.35, min: 0, max: 2.4, about: 'Radius of the soft pool of light spreading across the floor around the chest, in units; 0 turns it off.' },
   },
   variants: {

@@ -1,0 +1,16 @@
+{
+  "id": "nature.beetles",
+  "author": "build-34",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/beetles.ts": "8a3bd9b2f9cbfc40c746d960cb1b124cd3ea72fa44a9fb65dd5d48a7ef7f3087",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/nature-beetles.ts": "64fde3888bfa3eed49b51ea9b4def3e761cb76a7cc5e8f3c3705bfaa1a020740"
+  },
+  "sheet": "ae555a15b1c98fb7bb810d98d27cf7522f86f64d8b7c0211b8f2338eeac454ea",
+  "at": "2026-12-16T15:43:30.213Z",
+  "history": []
+}

@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { levelColumn } from '../../shapes/level-column.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -13,8 +13,6 @@ const CLIMB_DUR = 0.6;
 const TOP_AT = CLIMB_START + CLIMB_DUR;
 // Soft rings get extra quad margin with radius and width divided by ROOM so their outer halo never clips at uv = +-1.
 const ROOM = 1.38;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for full and reduced-motion versions so both stay in sync. */
 function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
@@ -31,32 +29,30 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   const pixelated = fx.look.theme.pixel > 0;
-  // Over a light background some themes darken `core` (deep blue in neon), which would smudge a golden celebration;
-  // keep `core` where it is brighter than `gold`, else stay in warm `gold`.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const warmTrail: readonly Role[] = [hot, 'gold', 'gold', 'secondary'];
+  const warmTrail: readonly Role[] = ['core', 'gold', 'gold'];
+  const coolTrail: readonly Role[] = ['accent', 'secondary', 'secondary'];
 
   // ---- 1. Bright ring spreading on the floor around the feet.
   if (flat) {
     fx.shape(solidRing, {
       name: 'floorRing', space: 'ground', dur: 0.78, size: R * 1.32,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'gold', color2: 'core', glow: 0,
       p: { radius: ramp(0.18, 0.92, ease.outCubic), width: keys([0, 0.22], [0.22, 0.16], [0.8, 0.06], [0.94, 0], [1, 0]) },
     });
     fx.shape(solidRing, {
       name: 'floorRing', space: 'ground', at: 0.08, dur: 0.54, size: R * 0.96,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'secondary', color2: 'gold', glow: 0,
       p: { radius: ramp(0.22, 0.88, ease.out), width: keys([0, 0.15], [0.74, 0.05], [0.92, 0], [1, 0]) },
     });
   } else {
     fx.shape(ring, {
       name: 'floorRing', space: 'ground', dur: 0.9, size: R * 1.35 * ROOM,
-      color: 'gold', color2: hot, glow: 0.95, alpha: keys([0, 0.55], [0.08, 1], [0.55, 0.75], [1, 0]),
+      color: 'gold', color2: 'core', glow: 0.95, alpha: keys([0, 0.55], [0.08, 1], [0.55, 0.75], [1, 0]),
       p: { radius: ramp(0.18 / ROOM, 0.9 / ROOM, ease.outCubic), width: ramp(0.18 / ROOM, 0.03 / ROOM, ease.out) },
     });
     fx.shape(ring, {
       name: 'floorRing', space: 'ground', at: 0.06, dur: 0.64, size: R * 0.96 * ROOM,
-      color: 'gold', color2: hot, glow: 0.85, alpha: keys([0, 0.2], [0.12, 0.7], [1, 0]),
+      color: 'secondary', color2: 'gold', glow: 0.85, alpha: keys([0, 0.2], [0.12, 0.75], [1, 0]),
       p: { radius: ramp(0.24 / ROOM, 0.86 / ROOM, ease.out), width: ramp(0.12 / ROOM, 0.025 / ROOM, ease.out) },
     });
   }
@@ -76,7 +72,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
         (u) => H * 0.56 * (u < 0.94 ? 1 : 0),
       ]
       : [R * 1.2, H * 0.56],
-    color: 'gold', color2: hot, color3: 'secondary', glow: 0.9,
+    color: 'gold', color2: 'core', color3: 'secondary', glow: 0.9,
     p: { climb: climbCurve, fade: colFade, pillars, width: 0.74, phase },
   });
 
@@ -91,7 +87,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
       name: 'climbRing', at: CLIMB_START, dur: CLIMB_DUR + 0.06,
       pos: climbPos,
       size: [ramp(R * 0.94, R * 1.1, ease.out), ramp(R * (hoopY - 0.04), R * (hoopY + 0.04), ease.out)],
-      color: 'gold', color2: hot, glow: 0,
+      color: 'gold', color2: 'accent', glow: 0,
       p: { radius: 0.82, width: keys([0, hoopW * 0.85], [0.15, hoopW], [0.84, hoopW * 0.85], [0.95, 0], [1, 0]) },
     });
   } else {
@@ -99,7 +95,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
       name: 'climbRing', at: CLIMB_START, dur: CLIMB_DUR + 0.08,
       pos: climbPos,
       size: [ramp(R * 0.94 * ROOM, R * 1.14 * ROOM, ease.out), ramp(R * 0.3 * ROOM, R * 0.38 * ROOM, ease.out)],
-      color: 'gold', color2: hot, glow: 1,
+      color: 'gold', color2: 'accent', glow: 1,
       alpha: keys([0, 0.35], [0.1, 1], [0.86, 1], [1, 0]),
       p: { radius: 0.84 / ROOM, width: keys([0, 0.16 / ROOM], [0.5, 0.18 / ROOM], [1, 0.04 / ROOM]) },
     });
@@ -111,7 +107,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
     fx.shape(glow, {
       name: 'burst', at: TOP_AT - 0.04, dur: calm ? 0.45 : 0.36,
       pos: [0, H], size: ramp(0.6 * burstS, 1.55 * burstS, ease.outExpo),
-      color: 'gold', color2: hot, glow: 1,
+      color: 'gold', color2: 'accent', glow: 1,
       alpha: calm ? keys([0, 0], [0.25, 0.65], [1, 0]) : keys([0, 0], [0.12, 0.95], [1, 0]),
       p: { power: 1.65 },
     });
@@ -120,14 +116,14 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
     fx.shape(solidRing, {
       name: 'burst', at: TOP_AT - 0.02, dur: 0.42,
       pos: [0, H], size: 1.42 * burstS,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'secondary', color2: 'accent', glow: 0,
       p: { radius: ramp(0.28, 0.94, ease.outCubic), width: keys([0, 0.18], [0.7, 0.06], [0.92, 0], [1, 0]) },
     });
   } else {
     fx.shape(ring, {
       name: 'burst', at: TOP_AT - 0.02, dur: 0.48,
       pos: [0, H], size: 1.5 * burstS * ROOM,
-      color: 'gold', color2: hot, glow: 0.95,
+      color: 'secondary', color2: 'accent', glow: 0.95,
       alpha: calm ? keys([0, 0], [0.22, 0.65], [1, 0]) : fall(0.2, ease.out),
       p: { radius: ramp(0.2 / ROOM, 0.92 / ROOM, ease.outCubic), width: ramp(0.18 / ROOM, 0.025 / ROOM, ease.out) },
     });
@@ -139,7 +135,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
       size: flat
         ? keys([0, 0.92 * burstS], [0.24, 1.36 * burstS], [0.72, 0.62 * burstS], [0.92, 0], [1, 0])
         : ramp(0.65 * burstS, 1.38 * burstS, ease.outExpo),
-      rot: burstRot, color: 'gold', color2: hot, glow: 0.95,
+      rot: burstRot, color: 'gold', color2: 'core', glow: 0.95,
       alpha: flat ? 1 : fall(0.28, ease.out),
       p: { spikes: 8, sharp: 2.05, inner: ramp(0.32, 0.14), jitter: 0.2 },
     });
@@ -150,7 +146,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
   const starChunk = 1 / Math.sqrt(fx.look.chunk);
   fx.sprites({
     name: 'stars', at: TOP_AT - 0.02, sprite: 'star',
-    count: starCount, emit: 0.05,
+    count: starCount * 0.55, emit: 0.05,
     life: flat ? [0.75, 0.98] : [0.8, 1.06],
     from: { shape: 'ring', r: R * 0.34, at: [0, H] },
     dir: UP, spread: 4.5,
@@ -163,6 +159,22 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
     rot: [0, TAU], spin: calm ? [-0.8, 0.8] : [-2.8, 2.8],
     alphaOver: flat ? 1 : fade(0.06, 0.35),
     color: warmTrail, glow: 0.95,
+  });
+  fx.sprites({
+    name: 'stars', at: TOP_AT - 0.01, sprite: 'star',
+    count: starCount * 0.45, emit: 0.06,
+    life: flat ? [0.72, 0.96] : [0.78, 1.04],
+    from: { shape: 'ring', r: R * 0.36, at: [0, H] },
+    dir: UP, spread: 4.5,
+    speed: calm ? [1.1, 2.0] : [1.7, 3.2],
+    gravity: 3.6, drag: 1.45,
+    size: [0.18 * starS * starChunk, 0.3 * starS * starChunk],
+    sizeOver: flat
+      ? keys([0, 0.45], [0.14, 1], [0.72, 0.86], [0.88, 0.35], [0.94, 0], [1, 0])
+      : keys([0, 0.35], [0.14, 1], [0.75, 0.85], [1, 0.15]),
+    rot: [0, TAU], spin: calm ? [-0.8, 0.8] : [-2.8, 2.8],
+    alphaOver: flat ? 1 : fade(0.06, 0.35),
+    color: coolTrail, glow: 0.95,
   });
 
   // ---- 6. Golden sparks and twinkling motes raining down from the burst around the character.
@@ -179,7 +191,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
       size: [0.06, 0.095], aspect: [2.0, 3.4],
       sizeOver: flat ? keys([0, 0.55], [0.14, 1], [0.74, 0.45], [0.9, 0], [1, 0]) : bump(0.18),
       alphaOver: flat ? 1 : fade(0.06, 0.4),
-      color: [hot, 'gold', 'gold'], glow: 1,
+      color: ['core', 'accent', 'gold'], glow: 1,
     });
     fx.sprites({
       name: 'sparks', at: TOP_AT + 0.02, sprite: 'mote',
@@ -193,7 +205,7 @@ function makeLevelUp(fx: Fx<Param>, calm: boolean): void {
       sizeOver: flat ? keys([0, 0.5], [0.15, 1], [0.72, 0.5], [0.9, 0], [1, 0]) : bump(0.22),
       alphaOver: flat ? 1 : fade(0.08, 0.38),
       wobble: { amp: 0.09, freq: 2.0 },
-      color: warmTrail, glow: 1,
+      color: coolTrail, glow: 1,
     });
   }
 
@@ -228,6 +240,8 @@ export default defineEffect({
   id: 'reward.level-up',
   title: 'Level up',
   category: 'reward',
+  kind: 'rings',
+  objects: [],
   use: 'A character gains a level: a bright floor ring, rising light pillars, a climbing body ring, an overhead star burst and rising LEVEL UP text. Play it at the character feet.',
   find: {
     en: ['level up', 'levelup', 'rank up', 'promotion', 'upgrade', 'character level', 'celebration', 'pillar of light'],
@@ -241,14 +255,13 @@ export default defineEffect({
   // At height 3.4, radius 1.8, burstSize 1.6, starSize 1.6, textSize 0.76, everything stays inside 4.8 units from center.
   extentMax: 4.8,
   needs: ['text'],
-  source: 'buffs/ground-ring-rise',
   params: {
     height: { default: 2.25, min: 1.3, max: 3.4, about: 'How high above the feet the climbing ring rises and bursts, in units.' },
     stars: { default: 14, min: 4, max: 32, about: 'How many stars burst out overhead and rain down around the character.' },
     radius: { default: 1.15, min: 0.6, max: 1.8, about: 'Radius of the floor ring and light column around the character, in units.' },
     pillars: { default: 6, min: 3, max: 8, about: 'Number of thin light pillars rising from the floor ring edge; rounded to a whole number.' },
     starSize: { default: 1, min: 0.55, max: 1.6, about: 'Size of the bursting stars, as a share of the usual size.' },
-    sparks: { default: 24, min: 0, max: 54, about: 'How many golden sparks and glints shower down from the overhead burst.' },
+    sparks: { default: 24, min: 0, max: 54, about: 'How many golden sparks and glints shower down from the overhead burst (0 for none).' },
     burstSize: { default: 1, min: 0.5, max: 1.6, about: 'Size of the celebratory burst ring and flash above the head.' },
     textSize: { default: 0.54, min: 0.3, max: 0.78, about: 'Cap height of the rising LEVEL UP text in units.' },
   },

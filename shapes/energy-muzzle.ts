@@ -26,9 +26,12 @@ export const energyStreak = defineShape({
   float glowR = min(0.24, 0.06 + pxW * 1.6);
   float g = EDGE * 0.72 * p_bloom * halo(max(d, 0.0), glowR) * alive;
   float a = max(inside, g);
-  float hot = clamp(1.0 - abs(uv.y) / max(pxW, 0.015), 0.0, 1.0) * (1.0 - 0.5 * ax);
-  vec3 fillCol = mix(c0, c1, hot * hot);
-  vec3 col = mix(mix(c2, c0, 0.6), fillCol, inside);
+  float tip = smoothstep(0.32, 0.95, ax);
+  float hot = clamp(1.0 - abs(uv.y) / max(pxW, 0.015), 0.0, 1.0) * (1.0 - 0.6 * ax);
+  vec3 bodyCol = mix(c0, c2, tip * 0.72);
+  vec3 fillCol = mix(bodyCol, c1, hot * hot);
+  vec3 haloCol = mix(c0, c2, 0.5 + 0.42 * tip);
+  vec3 col = mix(haloCol, fillCol, inside);
   return vec4(col, a);
 }`,
 });
@@ -66,9 +69,11 @@ export const barrelRing = defineShape({
   // Brighter front (+x) arc, slightly deeper back (-x) arc to sell the 3D barrel-axis perspective.
   float front = smoothstep(-0.85, 0.85, n.x);
   float spine = clamp(1.0 - dPhys / max(pxW * 0.55, 0.01), 0.0, 1.0);
-  vec3 rimCol = mix(mix(c2, c0, 0.45 + 0.55 * front), c1, spine * (0.5 + 0.5 * front));
+  vec3 baseCol = mix(c2, c0, 0.15 + 0.75 * front);
+  vec3 rimCol = mix(baseCol, c1, spine * (0.2 + 0.55 * front));
   vec3 body = mix(rimCol, inked(rimCol, d), smoothstep(0.048, 0.11, pxW));
-  vec3 col = mix(c0, body, inside);
+  vec3 haloCol = mix(c2, c0, 0.35 * front);
+  vec3 col = mix(haloCol, body, inside);
   return vec4(col, a);
 }`,
 });

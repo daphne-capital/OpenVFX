@@ -36,6 +36,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       glow: soft ? 1 : 0, alpha: flat ? 1 : fall(0.35, ease.out),
       p: {
         radius: flat ? keys([0, 0.45], [0.3, 0.85], [0.7, 0.65], [1, 0]) : ramp(0.45, 0.85, ease.outExpo),
+        hole: -1,
         bloom: soft ? 0.8 : 0,
       },
     });
@@ -43,18 +44,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(disc, {
       name: 'flash', dur: 0.11, size: Math.max(0.14, 0.15 * glintR), color: 'primary', color2: 'core',
       glow: soft ? 0.7 : 0, alpha: flat ? 1 : keys([0, 0], [0.3, 0.75], [1, 0]),
-      p: { radius: flat ? keys([0, 0.15], [0.35, 0.65], [1, 0]) : ramp(0.25, 0.65, ease.out), bloom: soft ? 0.5 : 0 },
+      p: { radius: flat ? keys([0, 0.15], [0.35, 0.65], [1, 0]) : ramp(0.25, 0.65, ease.out), hole: -1, bloom: soft ? 0.5 : 0 },
     });
   }
 
   // ---- 2. Two thin bright lines crossing in an X at the contact point (0..0.19 s) ----
   // Snaps open razor-thin, holds crisp through the frozen beat, then slices thin to zero.
-  const crossDur = Math.min(0.28, 0.11 + pause);
+  const crossDur = Math.min(0.28, 0.14 + pause);
   const crossHold = clamp01((0.02 + pause * 0.85) / crossDur);
-  const crossBaseW = pixel ? 0.068 : flat ? 0.052 : 0.032;
+  const crossBaseW = pixel ? 0.068 : flat ? 0.074 : 0.036;
   fx.shape(parryCross, {
     name: 'cross', dur: crossDur, size: crossR, rot: (fx.rand.next() - 0.5) * 0.16,
-    color: 'primary', color2: 'core', glow: soft ? 1 : 0,
+    color: 'primary', color2: 'core', glow: soft ? 0.88 : 0,
     alpha: flat ? 1 : keys([0, 1], [crossHold, 1], [0.85, 0.55], [1, 0]),
     p: {
       length: keys([0, 0.42], [0.14, 0.94], [crossHold, 0.94], [1, 0.98]),
@@ -66,13 +67,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 3. Crisp four-point star glint opening in the hot core (0.025..0.20 s) ----
   const glintAt = calm ? 0.02 : 0.025;
-  const glintDur = Math.min(DURATION - glintAt - 0.13, 0.12 + pause * 0.85);
+  const glintDur = Math.min(DURATION - glintAt - 0.12, 0.145 + pause * 0.85);
   const glintPeak = clamp01((pause * 0.65 + 0.03) / glintDur);
-  const glintW = pixel ? 0.088 : flat ? 0.072 : 0.046;
+  const glintW = pixel ? 0.092 : flat ? 0.095 : 0.05;
   fx.shape(parryGlint, {
     name: 'glint', at: glintAt, dur: glintDur, size: glintR,
     rot: calm ? 0 : ramp(-0.06, 0.06, ease.out),
-    color: 'accent', color2: 'core', glow: soft ? 1 : 0,
+    color: 'accent', color2: 'core', glow: soft ? 0.88 : 0,
     alpha: flat ? 1 : keys([0, 0.3], [0.2, 1], [0.82, 0.88], [1, 0]),
     p: {
       radius: keys([0, 0.18], [0.22, 0.94], [glintPeak, 0.94], [1, 0]),
@@ -86,7 +87,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 4. The frozen-beat ring: holds still for `pause` (~4 frames) before racing outward ----
   const ringAt = 0.01;
-  const ringDur = Math.min(DURATION - ringAt - 0.1, 0.18 + pause);
+  const ringDur = Math.min(DURATION - ringAt - 0.1, 0.21 + pause);
   const releaseU = clamp01(pause / ringDur);
   const ringRadius = (u: number): number => {
     if (u <= releaseU) return 0.25;
@@ -94,9 +95,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
     return 0.25 + 0.68 * ease.outCubic(t);
   };
   if (flat) {
-    const baseW = 0.078 * Math.sqrt(chunk);
+    const baseW = 0.105 * Math.sqrt(chunk);
     fx.shape(solidRing, {
-      name: 'ring', at: ringAt, dur: ringDur, size: ringR, color: 'primary', color2: 'core', glow: 0,
+      name: 'ring', at: ringAt, dur: ringDur, size: ringR, color: 'accent', color2: 'primary', glow: 0,
       p: {
         radius: ringRadius,
         width: (u) => {
@@ -108,18 +109,18 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', at: ringAt, dur: ringDur, size: ringR, color: 'primary', color2: 'core', glow: 0.95,
+      name: 'ring', at: ringAt, dur: ringDur, size: ringR, color: 'core', color2: 'accent', glow: 0.85,
       alpha: (u) => {
-        if (u <= releaseU) return 0.56;
+        if (u <= releaseU) return 0.62;
         const t = (u - releaseU) / Math.max(1e-4, 1 - releaseU);
-        return (calm ? 0.82 : 1) * (1 - t) ** 2;
+        return (calm ? 0.84 : 1) * (1 - t) ** 1.65;
       },
       p: {
         radius: ringRadius,
         width: (u) => {
-          if (u <= releaseU) return 0.048;
+          if (u <= releaseU) return 0.052;
           const t = (u - releaseU) / Math.max(1e-4, 1 - releaseU);
-          return 0.11 - 0.095 * ease.out(t);
+          return 0.115 - 0.098 * ease.out(t);
         },
         bloom: 0.95,
       },
@@ -144,7 +145,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: flat ? [0.044, 0.066] : [0.036, 0.056], aspect: [aspectScale * 0.78, aspectScale * 1.25],
       sizeOver: flat ? keys([0, 0.8], [0.15, 1], [0.76, 0.85], [0.95, 0]) : keys([0, 0.75], [0.12, 1], [0.7, 0.85], [1, 0]),
       alphaOver: fade(0.04, 0.32),
-      color: ['core', 'primary', 'accent'], glow: 1,
+      color: ['core', 'accent', 'primary'], glow: 1,
     });
   }
 
@@ -162,6 +163,8 @@ export default defineEffect({
   id: 'impact.parry',
   title: 'Parry',
   category: 'impact',
+  kind: 'glints',
+  objects: [],
   use: 'A perfectly timed deflection: crossed bright lines, a crisp star glint, a frozen beat before the ring snaps out, and straight sparks deflected back toward the attacker (-x). Play it at the contact point pointing along the incoming blow.',
   find: {
     en: ['parry', 'deflect', 'perfect block', 'just guard', 'counter', 'riposte', 'clash', 'blade parry', 'glint'],
@@ -178,7 +181,7 @@ export default defineEffect({
   elemental: true,
   params: {
     glintSize: { default: 1.25, min: 0.45, max: 2, about: 'Half-size of the crisp four-point star glint at the hot core, in units.' },
-    sparks: { default: 9, min: 0, max: 24, about: 'How many long, straight sparks shoot back toward the attacker (-x).' },
+    sparks: { default: 9, min: 0, max: 24, about: 'How many long, straight sparks shoot back toward the attacker (-x); 0 for none.' },
     crossSize: { default: 1.5, min: 0.55, max: 2.3, about: 'Half-length of the two bright lines crossing in an X at the contact point, in units.' },
     crossAngle: { default: 0.72, min: 0.25, max: 1.3, about: 'Half-angle between the two crossed clash lines in radians; 0.72 is a balanced X.' },
     ringSize: { default: 1.45, min: 0.6, max: 2.2, about: 'Radius the shock ring races out to after the frozen beat, in units.' },
@@ -206,9 +209,10 @@ export default defineEffect({
       shake: 1.6,
     },
     quick: {
-      about: 'A fast, light deflection for rapid multi-hit parries: short pause, compact X and a handful of brisk sparks.',
-      speed: 1.35,
-      params: { glintSize: 0.65, crossSize: 0.85, ringSize: 0.9, pause: 0.02, sparks: 5, sparkLength: 0.7 },
+      about: 'A fast, light deflection for rapid multi-hit parries: emerald-teal flash, short pause, compact X and a handful of brisk sparks.',
+      colors: ['#10b981', '#0e7490', '#fef08a'],
+      speed: 1.4,
+      params: { glintSize: 1.0, crossSize: 1.2, ringSize: 1.25, pause: 0.04, sparks: 8, sparkLength: 0.9 },
       hitstop: 0.5, volume: 0.75,
     },
     clean: {

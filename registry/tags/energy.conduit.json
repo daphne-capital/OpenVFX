@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.conduit",
   "src": {
-    "effects/energy/conduit.ts": "589fb77dc8742fc59f3ab13716934f3a41b7edbf54bedf0f8a0b5ae09a10f18b"
+    "effects/energy/conduit.ts": "1eb49824b6b49b6a8f5d91687bc759ff1a1bb160b1ec311379a9d65d49c7f664"
   },
   "kind": "pathpulse",
   "kind2": null,

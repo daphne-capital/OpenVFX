@@ -1,17 +1,17 @@
 {
   "id": "holy.smite",
-  "author": "neon",
+  "author": "fix-37",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/smite.ts": "3c41a7ed8d5b63fb7901322f50f894076d7ffe9b111f091c169787740efc36e5",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/smite.ts": "2e9ee0bfe1d067d86fc2c044f455da0746a057f3a7616b2d77e8cd59a0e36295",
+    "effects/holy/smite.ts": "407e8087930d31e56e3ec43ee3cf8a16d34f3a54a597924b1fa2bf8b60c9ca92",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/smite.ts": "21ae8b2de59976f43335b2bf161724aa2819b0de754dcb2c179519778fb4200c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "50a7eab4a17a42683618eaebe3f10910ba1c38c16e3749f4e7ff3e78947295cd",
-  "at": "2026-12-14T07:39:46.014Z",
+  "sheet": "63bd7ea4554701801445b097911725454497fb7726c2e9136462109ac3e1dd07",
+  "at": "2026-12-16T15:39:55.977Z",
   "history": []
 }

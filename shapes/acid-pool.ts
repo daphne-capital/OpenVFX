@@ -21,6 +21,8 @@ export const acidPuddle = defineShape({
     solid: 0,
     /** 1 while looping normally; 0 holds surface motion still for reduced motion. */
     flow: 1,
+    /** 1 deepens c1 for the un-recoloured single-hue acid body; 0 keeps c1 at full strength when a second colour is given. */
+    deep: 0,
   },
   glsl: `vec4 shape(vec2 uv) {
   const float TAU = 6.2831853;
@@ -51,19 +53,24 @@ export const acidPuddle = defineShape({
   vec2 seedOff = vec2(fract(p_phase * 7.13) * 4.0, fract(p_phase * 13.7) * 4.0);
   float n1 = fbm(uv * 2.9 + drift + seedOff);
   float n2 = fbm(uv * 4.6 - drift * 0.8 + seedOff + vec2(3.1, 1.7));
-  float liquid = smoothstep(0.28, 0.78, 0.62 * n1 + 0.38 * n2);
-  // Subtle concentric depth: darker deep toxic centre, brighter shallower edge.
-  float depthShade = mix(0.42, 0.82, smoothstep(0.0, 0.85, rn));
-  vec3 deepAcid = c0 * mix(0.38, 0.56, S);
-  vec3 midAcid = mix(deepAcid, c0, clamp(depthShade * 0.55 + liquid * 0.55, 0.0, 1.0));
-  midAcid = mix(midAcid, mix(c0, c1, 0.45), smoothstep(0.62, 0.92, liquid) * 0.45);
+  float liquid = smoothstep(0.24, 0.78, 0.62 * n1 + 0.38 * n2);
 
-  // Bright, uneven glowing rim around the pool perimeter (c0 + c1 chartreuse highlight).
-  float rimW = max(p_rim, 1.35 * PIXEL * S);
+  // Two churning liquid colours across the interior: deep/subsurface c1 swirling into main c0.
+  vec3 subAcid = c1 * mix(1.0, mix(0.42, 0.58, S), clamp(p_deep, 0.0, 1.0));
+  float bodyMix = clamp(liquid * 0.86 + (rn - 0.34) * 0.42 + 0.09, 0.0, 1.0);
+  bodyMix = mix(bodyMix, smoothstep(0.32, 0.68, bodyMix), S * 0.65);
+  vec3 midAcid = mix(subAcid, c0, bodyMix);
+
+  // Frothy bright reactive veins on the highest churn crests (c2).
+  float foamVeins = smoothstep(0.64, 0.9, liquid) * smoothstep(0.18, 0.82, rn);
+  midAcid = mix(midAcid, c2, foamVeins * 0.58);
+
+  // Bright, uneven glowing rim around the pool perimeter (c2 reactive edge).
+  float rimW = max(p_rim * 1.38, 1.75 * PIXEL * S);
   float rimFactor = 1.0 - smoothstep(0.0, rimW, max(-d, 0.0));
-  float rimHot = 1.0 - smoothstep(0.0, rimW * 0.46, abs(d + rimW * 0.34));
-  vec3 poolRgb = mix(midAcid, mix(c0, c1, 0.62), rimFactor * 0.92);
-  poolRgb = mix(poolRgb, mix(c1, c2, 0.58), rimHot * (0.72 + 0.22 * (1.0 - S)));
+  float rimHot = 1.0 - smoothstep(0.0, rimW * 0.52, abs(d + rimW * 0.36));
+  vec3 poolRgb = mix(midAcid, mix(c0, c2, 0.78), rimFactor * 0.92);
+  poolRgb = mix(poolRgb, c2, rimHot * (0.82 + 0.14 * (1.0 - S)));
 
   // Surface bubbles: swell smoothly into glossy domes and pop into expanding surface rings (seamless over U).
   float bubCount = clamp(floor(p_bubbles + 0.5), 0.0, 6.0);
@@ -85,7 +92,7 @@ export const acidPuddle = defineShape({
     float swell = smoothstep(0.04, 0.66, bu) * (1.0 - smoothstep(0.66, 0.72, bu));
     float popT = clamp((bu - 0.68) / 0.28, 0.0, 1.0);
     float popOn = step(0.68, bu) * (1.0 - step(0.96, bu));
-    float maxR = (0.09 + 0.05 * h1) * max(p_radius / 0.72, 0.65);
+    float maxR = (0.095 + 0.055 * h1) * max(p_radius / 0.72, 0.65);
     float curR = maxR * (0.28 + 0.72 * swell);
     float bd = length(uv - bc) - curR;
     float dome = live * swell * fill(bd * 3.2);
@@ -103,13 +110,13 @@ export const acidPuddle = defineShape({
 
   // Layer bubbles and pop rings cleanly over the liquid pool interior.
   float insideMask = smoothstep(0.02, -0.02, d);
-  poolRgb = mix(poolRgb, mix(c1, c0, 0.25), clamp(bubGlow * insideMask * 0.85, 0.0, 1.0));
-  poolRgb = mix(poolRgb, c2, clamp(max(bubSpec, bubRing * 0.92) * insideMask, 0.0, 1.0));
+  poolRgb = mix(poolRgb, mix(c0, c2, 0.65), clamp(bubGlow * insideMask * 0.88, 0.0, 1.0));
+  poolRgb = mix(poolRgb, c2, clamp(max(bubSpec, bubRing * 0.94) * insideMask, 0.0, 1.0));
   poolRgb = inked(poolRgb, d);
 
   // Soft radioactive rim halo on glowing themes only; flat themes keep crisp solid edge.
-  float haloA = (1.0 - S) * EDGE * 0.62 * halo(max(d, 0.0), 0.16) * guard;
-  vec3 haloRgb = mix(c0, c1, 0.45);
+  float haloA = (1.0 - S) * EDGE * 0.64 * halo(max(d, 0.0), 0.17) * guard;
+  vec3 haloRgb = mix(c0, c2, 0.55);
 
   float a = bodyA + haloA * (1.0 - bodyA);
   vec3 rgb = (poolRgb * bodyA + haloRgb * haloA * (1.0 - bodyA)) / max(a, 1e-4);

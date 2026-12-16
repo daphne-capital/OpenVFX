@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.graze-sparks",
   "src": {
-    "effects/energy/graze-sparks.ts": "2e7a6ab91a0893cf9e1981aaa8f045a6f03ed142862a9a421509c2d712d83309"
+    "effects/energy/graze-sparks.ts": "268e23cc4ca8ae442356e9d6aa27ac826b51e2beb0556b3939c05fdc7d25ebb5"
   },
   "kind": "spray",
   "kind2": "trail",

@@ -98,13 +98,13 @@ vec4 shape(vec2 uv) {
   float spiral = 0.5 + 0.5 * cos(2.0 * ang - t1 + 4.2 * log(max(rr, 0.06)));
   float n = fbm(rot2(t1 * 0.25) * stretched * 2.4 + vec2(3.1, 1.7));
 
-  // Deep void darkness in the core, faint coloured swirl bands mid-void, brightening slightly near the torn lip.
-  vec3 voidDark = c2 * mix(0.16, 0.22, S);
-  float swirlMask = smoothstep(0.16, 0.84, rr) * smoothstep(1.05, 0.62, rr);
-  float band = smoothstep(0.42, 0.88, spiral) * (0.55 + 0.45 * n) * swirlMask;
-  vec3 col = mix(voidDark, c1, band * mix(0.52, 0.58, S));
+  // Deep void darkness in the core, rich coloured swirl bands mid-void, brightening slightly near the torn lip.
+  vec3 voidDark = c2 * mix(0.2, 0.24, S);
+  float swirlMask = smoothstep(0.12, 0.78, rr) * smoothstep(1.06, 0.56, rr);
+  float band = smoothstep(0.32, 0.85, spiral) * (0.55 + 0.45 * n) * swirlMask;
+  vec3 col = mix(voidDark, c1, clamp(band * mix(0.76, 0.72, S) + smoothstep(0.25, 0.95, rr) * mix(0.22, 0.16, S), 0.0, 0.88));
   float nearLip = 1.0 - smoothstep(-0.1, -0.005, s.d);
-  col = mix(col, c0, (1.0 - nearLip) * 0.24 * s.flick);
+  col = mix(col, c0, (1.0 - nearLip) * 0.22 * s.flick);
 
   return vec4(col, body);
 }`,
@@ -114,7 +114,7 @@ export const riftEdge = defineShape({
   name: 'rift-edge',
   about:
     'The glowing, unevenly flickering crackling rim around a vertical space tear: c0 energy edge, hot c1 filament ' +
-    'and soft outer halo on glowing themes. Shares the same geometry parameters as riftTear.',
+    'and soft c2 outer halo on glowing themes. Shares the same geometry parameters as riftTear.',
   params: {
     ...RIFT_PARAMS,
     /** Base thickness of the glowing rim band in isotropic uv units. */
@@ -133,7 +133,8 @@ vec4 shape(vec2 uv) {
   float dRim = abs(s.d) - rw * 0.5;
 
   float band = fillw(dRim, max(rw * 2.2, 0.08));
-  float hot = max(stroke(s.d, max(rw * 0.28, S * 0.65 * PIXEL)), (1.0 - S) * EDGE * 0.72 * halo(abs(s.d), rw * 0.85));
+  float hotW = max(rw * mix(0.26, 0.23, S) * (0.7 + 0.45 * s.flick), S * 0.65 * PIXEL);
+  float hot = max(stroke(s.d, hotW), (1.0 - S) * EDGE * 0.72 * halo(abs(s.d), rw * 0.92));
 
   // Soft outer energy halo on glowing themes, tapering before the quad edges so it never clips.
   float edgeFade = (1.0 - smoothstep(0.86, 1.0, abs(uv.x))) * (1.0 - smoothstep(0.86, 1.0, abs(uv.y)));
@@ -142,11 +143,14 @@ vec4 shape(vec2 uv) {
   float cover = max(band, outer);
   if (cover < 0.001) return vec4(0.0);
 
-  vec3 rimRgb = mix(c0, c1, clamp(hot * (0.58 + 0.42 * s.flick), 0.0, 1.0));
+  float hotMix = mix(clamp(hot * (0.62 + 0.38 * s.flick), 0.0, 1.0), smoothstep(0.35, 0.65, hot) * 0.96, S);
+  vec3 rimRgb = mix(c0, c1, hotMix);
   // Keep toon's ink outline only as a crisp outer contour on the rim so the glowing rim colour reads bold and bright.
   float outerInkD = (s.d - rw * 0.5) * 1.4;
   vec3 solidRgb = inked(rimRgb, outerInkD);
-  vec3 outCol = mix(c0, solidRgb, clamp(band / max(cover, 0.0001), 0.0, 1.0));
+  float haloT = clamp(0.32 + 0.68 * smoothstep(0.0, rw * 2.0 + 0.05, max(dRim, 0.0)), 0.0, 1.0);
+  vec3 haloCol = mix(c0, c2, haloT);
+  vec3 outCol = mix(haloCol, solidRgb, clamp(band / max(cover, 0.0001), 0.0, 1.0));
   return vec4(outCol, cover);
 }`,
 });

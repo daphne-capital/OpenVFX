@@ -52,11 +52,13 @@ export const starBadge = defineShape({
     // Empty unearned slot: crisp recessed outline (not inked so it stays readable and coloured in flat themes).
     float ow = max(p_outline * sc, PIXEL * 1.15);
     float dRing = abs(d + ow * 0.35) - ow * 0.5;
-    float strokeA = fillw(dRing, 0.3);
+    float strokeA = fillw(dRing, 0.18);
     float innerA = p_slotFill * fill(d);
-    float glowA = EDGE * 0.32 * halo(max(dRing, 0.0), 0.12 * sc);
+    float glowA = EDGE * 0.36 * halo(max(dRing, 0.0), 0.14 * sc);
     float alpha = clamp(max(max(strokeA, glowA), innerA), 0.0, 1.0) * edgeFade;
-    vec3 col = mix(c2, c0, 0.52 + 0.38 * strokeA);
+    float rimHi = smoothstep(ow * 0.35, -ow * 0.25, d + ow * 0.35) * strokeA;
+    vec3 baseCol = mix(c2, c0, 0.32 + 0.62 * strokeA);
+    vec3 col = mix(baseCol, c1, rimHi * 0.42);
     return vec4(col, alpha);
   }
 

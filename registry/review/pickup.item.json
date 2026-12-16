@@ -1,16 +1,16 @@
 {
   "id": "pickup.item",
-  "author": "neon",
+  "author": "fix-49",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/pickup/item.ts": "c1efa361a70a86d4c37b0ff27a23af3f1d3c156181b901b65c36a264cacc3cc6",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/pickup/item.ts": "8ad4d86b0d65eb72d6fe5a42ce8f51dbaaf884de4f5b502b5ed1f50d00ff7a72",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "0f6856d89bec2cd381ad2320c8083794392cfc8e39c73b7302e24bf7def8d02a",
-  "at": "2026-12-14T08:51:15.651Z",
+  "sheet": "018176ef706f115f2a68de7eaee8bcf9dd17da7d49698785efc1caf7a80a2cfa",
+  "at": "2026-12-16T16:08:45.005Z",
   "history": []
 }

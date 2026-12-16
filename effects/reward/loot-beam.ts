@@ -16,13 +16,15 @@ const RELEASE = 0.45;
 // Extra quad margin on floor rings so outer glow never clips against quad edges.
 const ROOM = 1.25;
 
-// Rarity tiers 0..4 map to the five roles specified by the brief.
+// Rarity tiers 0..4 map to the five roles specified by the brief, each paired with a supporting accent role.
 const RARITY_ROLES: readonly Role[] = ['light', 'good', 'primary', 'accent', 'gold'];
+const RARITY_SUB: readonly Role[] = ['light', 'good', 'secondary', 'secondary', 'accent'];
 
 /** Shared builder for full and reduced-motion versions. */
 function make(fx: Fx<Params>, calm: boolean): void {
   const tier = Math.max(0, Math.min(4, Math.round(fx.p.rarity)));
   const role = RARITY_ROLES[tier] ?? 'accent';
+  const sub = RARITY_SUB[tier] ?? 'secondary';
   const H = fx.p.height;
   const W = fx.p.width;
   const ringR = fx.p.ringSize;
@@ -39,10 +41,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const lightBg = fx.look.backdrop === 'light';
   const bloom = soft ? (lightBg ? 0.6 : 1) : 0;
 
-  // Use core as highlight only when it is near-white (onLight themes shift core to saturated dark blue, yellow or orange).
-  const coreRgb = fx.look.rgb.core;
-  const hot: Role = Math.min(coreRgb[0], coreRgb[1], coreRgb[2]) > 0.65 ? 'core' : role;
-  const motePaint: readonly Role[] = [hot, role, role];
+  const hot: Role = 'core';
+  const motePaint: readonly Role[] = [hot, sub, sub];
+  const glintPaint: readonly Role[] = [hot, sub, role];
 
   // Pillar quad sizing: h0 = 0.08 sits at floor y = 0 and h1 = 0.94 sits at y = H; extra margin prevents quad clipping.
   const pillarSpan = 0.94 - 0.08;
@@ -50,13 +51,22 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pillarHalfW = W * (soft ? 1.9 : 1.25);
   const pillarUvW = soft ? 0.31 : Math.min(0.6, 0.47 * Math.sqrt(chunk));
   const pillarPos: readonly [number, number] = [0, (0.5 - 0.08) * 2 * pillarHalfH];
+  // Outer base flare wrapping the lower portion of the beam in the supporting role.
+  const flareHalfH = (H * 0.62) / (2 * pillarSpan);
+  const flareHalfW = W * (soft ? 2.2 : 1.62);
+  const flarePos: readonly [number, number] = [0, (0.5 - 0.08) * 2 * flareHalfH];
   const introPhase = ramp(-OPEN / PERIOD, 0);
   const pillarCommon = { width: pillarUvW, taper, shimmer, calm: calm ? 1 : 0, bloom };
+  const flareCommon = { width: pillarUvW, taper: Math.min(0.86, taper + 0.10), shimmer, calm: calm ? 1 : 0, bloom };
 
-  // Closing curves: narrow pillar cleanly to zero on flat and soft themes alike, then zero quad size so no pop.
+  // Closing curves: narrow outer flare in first, then main pillar cleanly to zero on flat and soft themes alike.
   const pillarClose = {
     p: { width: keys([0, 1], [0.6, 0]) },
     size: keys([0, 1], [0.62, 1], [0.65, 0]),
+  };
+  const flareClose = {
+    p: { width: keys([0, 1], [0.44, 0]) },
+    size: keys([0, 1], [0.46, 1], [0.49, 0]),
   };
   const shrinkOut = { size: keys([0, 1], [0.4, 0]) };
   const breathe = pulse(1);
@@ -65,7 +75,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ringQuad = ringR * ROOM;
   if (flat) {
     fx.shape(solidRing, {
-      name: 'ring', loop: false, space: 'ground', dur: 0.32, size: ringQuad * 1.15, color: role, color2: hot, glow: 0,
+      name: 'ring', loop: false, space: 'ground', dur: 0.32, size: ringQuad * 1.15, color: sub, color2: hot, glow: 0,
       p: {
         radius: ramp(0.22 / ROOM, 0.88 / ROOM, ease.outCubic),
         width: keys([0, 0.14 * chunk / ROOM], [0.25, 0.11 * chunk / ROOM], [0.85, 0.02 / ROOM], [0.92, 0]),
@@ -73,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       close: { size: keys([0, 1], [0.45, 0]) },
     });
     fx.shape(solidRing, {
-      name: 'ring', at: 0.08, space: 'ground', size: ringQuad, color: role, color2: hot, glow: 0,
+      name: 'ring', at: 0.08, space: 'ground', size: ringQuad, color: sub, color2: hot, glow: 0,
       p: {
         radius: (u) => (0.64 + (calm ? 0.04 : 0.14 * breathe(u))) / ROOM,
         width: (u) => ((0.065 + 0.025 * breathe(u)) * chunk) / ROOM,
@@ -82,13 +92,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', loop: false, space: 'ground', dur: 0.34, size: ringQuad * 1.15, color: role, color2: hot, glow: 0.9,
+      name: 'ring', loop: false, space: 'ground', dur: 0.34, size: ringQuad * 1.15, color: sub, color2: hot, glow: 0.9,
       alpha: keys([0, 0.8], [0.18, 0.95], [1, 0]),
       p: { radius: ramp(0.2 / ROOM, 0.92 / ROOM, ease.outCubic), width: ramp(0.15 / ROOM, 0.025 / ROOM, ease.out), bloom: 0.85 },
       close: { alpha: keys([0, 1], [0.45, 0]) },
     });
     fx.shape(ring, {
-      name: 'ring', at: 0.08, space: 'ground', size: ringQuad, color: role, color2: hot, glow: 0.75,
+      name: 'ring', at: 0.08, space: 'ground', size: ringQuad, color: sub, color2: hot, glow: 0.75,
       alpha: (u) => (lightBg ? 0.65 : 0.55) + 0.28 * breathe(u),
       p: {
         radius: (u) => (0.64 + (calm ? 0.04 : 0.14 * breathe(u))) / ROOM,
@@ -103,7 +113,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     const glowScale = lightBg ? 0.45 : 1;
     fx.shape(glow, {
-      name: 'glow', space: 'ground', size: ringR * 1.15, color: role, color2: hot, glow: 0.95,
+      name: 'glow', space: 'ground', size: ringR * 1.15, color: sub, color2: role, glow: 0.95,
       alpha: (u) => (0.42 + 0.16 * breathe(u)) * glowScale, p: { power: 1.9 },
       close: { alpha: keys([0, 1], [0.65, 0]), size: keys([0, 1], [0.7, 0]) },
     });
@@ -114,7 +124,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   }
 
-  // ---- 3. Tall pillar of light: shoots up in 0.15 s, then holds seamlessly over the 2 s period.
+  // ---- 3. Tall pillar of light: outer base flare + main shaft shoot up in 0.15 s, then hold seamlessly over 2 s.
+  fx.shape(lootPillar, {
+    name: 'pillar', loop: false, dur: OPEN,
+    pos: flarePos, size: [flareHalfW, flareHalfH],
+    color: sub, color2: role, glow: soft ? 0.82 : 0.12,
+    alpha: soft ? 0.8 : 1,
+    p: { ...flareCommon, reach: ramp(0.06, 1, ease.outExpo), loop: 0, phase: introPhase },
+    close: { p: { width: keys([0, 1], [0.45, 0]) }, size: keys([0, 1], [0.48, 0]) },
+  });
+  fx.shape(lootPillar, {
+    name: 'pillar', at: OPEN,
+    pos: flarePos, size: [flareHalfW, flareHalfH],
+    color: sub, color2: role, glow: soft ? 0.82 : 0.12,
+    alpha: soft ? 0.8 : 1,
+    p: { ...flareCommon, reach: 1, loop: 1, phase: 0 },
+    close: flareClose,
+  });
   fx.shape(lootPillar, {
     name: 'pillar', loop: false, dur: OPEN,
     pos: pillarPos, size: [pillarHalfW, pillarHalfH],
@@ -167,7 +193,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'crown', loop: false, at: OPEN * 0.65, dur: 0.24,
       pos: [0, crownY], size: (u) => starR * (0.15 + 0.85 * ease.outBack(u)),
       rot: calm ? 0 : (u) => (u - 1) * 0.4,
-      color: role, color2: hot, glow: soft ? 0.95 : 0.2,
+      color: sub, color2: hot, glow: soft ? 0.95 : 0.2,
       p: { radius: 0.82, spikes, sharp: 2.1, inner: 0.24, bloom },
       close: { size: keys([0, 1], [0.45, 0]) },
     });
@@ -176,7 +202,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       pos: [0, crownY],
       size: (u) => starR * (0.86 + (calm ? 0.05 : 0.2 * (0.5 + 0.5 * Math.sin(u * TAU * 2)))),
       rot: calm ? 0 : (u) => u * TAU * (tier >= 4 ? 1 / 6 : 1 / 4),
-      color: role, color2: hot, glow: soft ? 0.95 : 0.2,
+      color: sub, color2: hot, glow: soft ? 0.95 : 0.2,
       p: { radius: 0.82, spikes, sharp: 2.1, inner: 0.24, bloom },
       close: { size: keys([0, 1], [0.56, 0]) },
     });
@@ -191,7 +217,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: pix ? keys([0, 0.35], [0.24, 1], [0.74, 0.8], [1, 0]) : bump(0.3),
       rot: pix ? 0 : [0, 1.5], spin: calm || pix ? 0 : [-2.4, 2.4],
       alphaOver: pix ? fade(0.04, 0) : fade(0.1, 0.32),
-      color: motePaint, glow: 1, close: shrinkOut,
+      color: glintPaint, glow: 1, close: shrinkOut,
     });
   }
 
@@ -212,6 +238,8 @@ export default defineEffect({
   id: 'reward.loot-beam',
   title: 'Loot beam',
   category: 'reward',
+  kind: 'glow',
+  objects: [],
   use: 'A tall rarity-coloured pillar of light marks a dropped item so players can spot it across the map; play at the item and stop it on pickup.',
   find: {
     en: ['loot beam', 'item beam', 'drop beam', 'rarity pillar', 'legendary drop', 'loot pillar', 'item drop light', 'beacon'],
@@ -226,13 +254,12 @@ export default defineEffect({
   center: [0, 3.8],
   // At height 11 with a crown at the top (y ~ 11.7): 11.7 - 3.8 = 7.9 units from center.
   extentMax: 8.2,
-  source: 'loot/beam-from-the-crate',
   params: {
-    rarity: { default: 3, min: 0, max: 4, about: 'Rarity tier 0..4 picking the role (light, good, primary, accent, gold) and adding a twinkling top crown at tiers 3 and 4.' },
+    rarity: { default: 3, min: 0, max: 4, about: 'Rarity tier 0..4 picking the role (light, good, primary, accent, gold) and adding a twinkling top crown at tiers 3 and 4 (0 for none).' },
     height: { default: 8, min: 3.5, max: 11, about: 'Height of the light pillar in units; 8 stands tall enough to spot across a map.' },
     width: { default: 0.72, min: 0.28, max: 1.25, about: 'Width of the light pillar at its bright base, in units.' },
     ringSize: { default: 0.95, min: 0.45, max: 1.8, about: 'Radius of the breathing floor ring around the dropped item, in units.' },
-    motes: { default: 16, min: 0, max: 40, about: 'Motes rising slowly inside the pillar per second.' },
+    motes: { default: 16, min: 0, max: 40, about: 'Motes rising slowly inside the pillar per second (0 for none).' },
     crownSize: { default: 1, min: 0.4, max: 1.8, about: 'Size of the twinkling star crown at the top of tier 3 and 4 beams.' },
     shimmer: { default: 1, min: 0, max: 2, about: 'Strength of the rising light shimmer and breathing pulse along the pillar.' },
     taper: { default: 0.48, min: 0.15, max: 0.9, about: 'How strongly the pillar narrows from its bright base toward the top.' },

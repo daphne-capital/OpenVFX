@@ -1,16 +1,16 @@
 {
   "id": "energy.emp",
-  "author": "neon",
+  "author": "fix-29",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/energy/emp.ts": "c930fbd412d031ef51d206e566b792f505c9cc24b082979c7248bfe271f44cf1",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/emp.ts": "453158b386c346ae1bcfa576a78633aeb68a617497f04a06c96f0e29257a38ca"
+    "effects/energy/emp.ts": "f39f63b9b12a9592a96e2d0c8bc4917ca91329e7a0b87177d3d68b903fe4f204",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/emp.ts": "1c4a9f7f96ef02fe412d7a7be7044c87823f3330564737882052e1c61ed1b97d"
   },
-  "sheet": "8bc74ab8be287817fcebc85cc185cc4febc8cf7206cd5613dd4bc1620b040d38",
-  "at": "2026-12-14T07:38:12.708Z",
+  "sheet": "d434cf399b4df098a484f9d2eb0a4f5e97b780f7aa3ce24737477bacdeaf28f3",
+  "at": "2026-12-16T15:17:48.661Z",
   "history": []
 }

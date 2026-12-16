@@ -1,5 +1,5 @@
 import { bump, clamp01, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { ring } from '../../shapes/basic.ts';
 import { relicDisc, relicRays } from '../../shapes/relic-rays.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -10,7 +10,6 @@ const DURATION = 1.6;
 // Phase timings: the glow rises overhead over RISE, holds proudly for `hold`, then folds & shrinks into the player.
 const RISE = 0.28;
 const ROOM = 1.2;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Both normal and reduced-motion versions share one builder; `calm` holds the ray fan still and softens motion. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -27,8 +26,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pulseAt = RISE + hold * 0.42;
   const pulseDur = Math.min(0.38, Math.max(0.22, hold * 0.42));
 
-  // Keep gold pure on light backdrops (where neon's `core` turns dark navy, which would smudge a golden relic glow).
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
   const phase = fx.rand.angle();
 
   // Overhead y-position over the full hero span [0..endAt]: rises from player to overhead H, holds, then drops into player.
@@ -55,7 +52,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'rays', at: rayStart, dur: raySpan,
     pos: (u) => [0, yAt(rayStart + u * raySpan)],
     size: rayReach,
-    color: 'gold', color2: hot, color3: 'gold', glow: flat ? 0 : 0.82,
+    color: 'gold', color2: 'accent', color3: 'secondary', glow: flat ? 0 : 0.82,
     p: {
       rays: Math.round(fx.p.rays),
       open: (u) => {
@@ -85,7 +82,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'disc', dur: endAt,
     pos: (u) => [0, yAt(u * endAt)],
     size: discQuad,
-    color: 'gold', color2: hot, color3: 'gold', glow: flat ? 0 : 0.78,
+    color: 'gold', color2: 'accent', color3: 'secondary', glow: flat ? 0 : 0.78,
     p: {
       radius: (u) => {
         const t = u * endAt;
@@ -106,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const minW = fx.look.theme.pixel > 0 ? 0.09 / ROOM : 0.04 / ROOM;
     fx.shape(solidRing, {
       name: 'pulseRing', at: pulseAt, dur: pulseDur, pos: [0, H], size: pulseRingSize * ROOM,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'secondary', color2: 'accent', glow: 0,
       p: {
         radius: ramp(0.24 / ROOM, 0.86 / ROOM, ease.outCubic),
         width: keys([0, w0], [0.45, Math.max(minW, w0 * 0.55)], [0.78, minW], [0.92, 0]),
@@ -115,7 +112,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'pulseRing', at: pulseAt, dur: pulseDur, pos: [0, H], size: pulseRingSize * ROOM,
-      color: 'gold', color2: hot, glow: 0.82, alpha: keys([0, 0], [0.16, 0.85], [0.75, 0.35], [1, 0]),
+      color: 'secondary', color2: 'accent', glow: 0.82, alpha: keys([0, 0], [0.16, 0.85], [0.75, 0.35], [1, 0]),
       p: {
         radius: ramp(0.24 / ROOM, 0.88 / ROOM, ease.outCubic),
         width: ramp(0.11 / ROOM, 0.02 / ROOM, ease.out),
@@ -137,7 +134,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.16 * twinkleScale, 0.26 * twinkleScale],
       sizeOver: keys([0, 0.1], [0.3, 1], [0.7, 0.85], [1, 0]),
       alphaOver: fade(0.08, 0.28), spin: calm ? 0 : [-2.5, 2.5],
-      color: [hot, hot, 'gold'], glow: 1,
+      color: ['core', 'gold', 'accent'], glow: 1,
     });
   }
 
@@ -152,7 +149,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: calm ? [0.5, 1.0] : [0.95, 2.1], drag: 4.5, gravity: -1.1,
     size: [0.095 * sparkScale, 0.155 * sparkScale], sizeOver: bump(0.28),
     alphaOver: fade(0.05, 0.35), spin: calm ? 0 : [-4, 4],
-    color: [hot, 'gold'], glow: 0.95,
+    color: ['core', 'accent'], glow: 0.95,
   });
   fx.sprites({
     name: 'absorb', sprite: 'mote', count: Math.round(5 * fx.intensity),
@@ -160,7 +157,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'disc', r: 0.14, at: [0, 0.16] },
     speed: [0.45, 1.2], drag: 3.2, gravity: -1.3,
     size: [0.048 * sparkScale, 0.078 * sparkScale], sizeOver: fall(0.35),
-    alphaOver: fade(0.06, 0.35), color: ['gold', hot], glow: 0.85,
+    alphaOver: fade(0.06, 0.35), color: ['secondary', 'gold'], glow: 0.85,
   });
 
   // ---- Warm overhead golden light that rises, pulses once and fades as it absorbs into the player.
@@ -189,6 +186,8 @@ export default defineEffect({
   id: 'pickup.key',
   title: 'Key item pickup',
   category: 'pickup',
+  kind: 'glow',
+  objects: [],
   use: 'A key, relic or quest item is found: a golden halo and turning fan of light rays rise and hold proudly overhead, pulse once, then fold into the player.',
   find: {
     en: ['key pickup', 'key item', 'relic pickup', 'quest item', 'treasure hold', 'important item', 'overhead rays', 'item fanfare'],
@@ -209,7 +208,7 @@ export default defineEffect({
     spin: { default: 0.22, min: -0.7, max: 0.7, about: 'Turns per second the fan of rays rotates; negative turns the other way, 0 holds still.' },
     height: { default: 1.15, min: 0.55, max: 1.85, about: 'Height above the origin where the item glow and rays hold overhead, in units.' },
     discSize: { default: 0.46, min: 0.24, max: 0.85, about: 'Radius of the glowing gold disc behind the overhead item, in units.' },
-    twinkles: { default: 10, min: 0, max: 26, about: 'Number of twinkling sparkles appearing around the overhead glow during the hold.' },
+    twinkles: { default: 10, min: 0, max: 26, about: 'Number of twinkling sparkles appearing around the overhead glow during the hold; 0 for none.' },
   },
   variants: {
     relic: {

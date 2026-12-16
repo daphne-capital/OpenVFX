@@ -91,8 +91,8 @@ function buildHeavyLand(fx: Fx<Param>, calm: boolean): void {
     at: 0,
     dur: ringDur,
     size: ringR * ROOM,
-    color: 'primary',
-    color2: 'accent',
+    color: 'accent',
+    color2: 'primary',
     alpha: 1,
     glow: soft ? 0.62 : 0.15,
     p: {
@@ -111,7 +111,7 @@ function buildHeavyLand(fx: Fx<Param>, calm: boolean): void {
       dur: ringDur * 0.85,
       size: ringR * 0.78 * ROOM,
       color: 'secondary',
-      color2: 'primary',
+      color2: 'accent',
       alpha: 1,
       glow: soft ? 0.25 : 0,
       p: {
@@ -169,7 +169,7 @@ function buildHeavyLand(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.28], [0.18, 1.02], [0.72, 1.15], [1, 0]),
     rot: [0, TAU],
     spin: [-1.1, 1.1],
-    color: ['primary', 'primary', 'secondary'],
+    color: 'accent',
     alpha: soft ? 0.78 : 0.92,
     alphaOver: keys([0, 0.2], [0.12, 1], [0.66, 0.84], [1, 0]),
     glow: soft ? 0.28 : 0,
@@ -253,7 +253,7 @@ function buildHeavyLand(fx: Fx<Param>, calm: boolean): void {
           // Shrink cleanly away over the final quarter of life (no alpha dithering in flat themes).
           const scale = u < 0.74 ? 1 : Math.max(0, 1 - ease.in((u - 0.74) / 0.26));
           if (scale > 0.04) {
-            const col: Role = p.tone < 0.55 ? 'primary' : 'secondary';
+            const col: Role = p.tone < 0.42 ? 'primary' : p.tone < 0.74 ? 'secondary' : 'accent';
             pen.mark({
               x: p.x,
               y: p.y,
@@ -290,7 +290,7 @@ function buildHeavyLand(fx: Fx<Param>, calm: boolean): void {
       size: [0.055, 0.095],
       sizeOver: fall(0.45),
       alphaOver: fall(0.55),
-      color: ['primary', 'secondary', 'secondary'],
+      color: 'accent',
       glow: soft ? 0.45 : 0,
     });
   }
@@ -306,6 +306,8 @@ export default defineEffect({
   id: 'jump.heavy-land',
   title: 'Heavy landing',
   category: 'jump',
+  kind: 'rings',
+  objects: [],
   use: 'A character lands hard from a great height: a flat shock ring, a thick skirt of rolling ground dust, hopping pebbles and a shallow floor dent. Play it at their feet on touchdown.',
   find: {
     en: ['heavy landing', 'hard land', 'stomp landing', 'ground landing', 'fall impact', 'landing dust', 'heavy drop', 'superhero landing'],
@@ -327,7 +329,7 @@ export default defineEffect({
     pebbles: { default: 14, min: 4, max: 32, about: 'How many pebbles hop up from the impact and bounce back onto the ground; rounded to a whole number.' },
     hop: { default: 1, min: 0.45, max: 1.7, about: 'How high the hopping pebbles launch before gravity pulls them back down.' },
     dentSize: { default: 0.95, min: 0.45, max: 1.6, about: 'Radius of the shallow dark dent ring left under the feet at size 1, in units.' },
-    grit: { default: 18, min: 0, max: 40, about: 'How many fine gravel specks spray outward from beneath the feet on impact.' },
+    grit: { default: 18, min: 0, max: 40, about: 'How many fine gravel specks spray outward from beneath the feet on impact; 0 for none.' },
   },
   variants: {
     mud: {

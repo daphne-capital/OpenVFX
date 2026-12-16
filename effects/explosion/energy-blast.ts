@@ -38,7 +38,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(disc, {
       name: 'flash', dur: 0.075, size: ramp(R * 0.55, R * 0.9, ease.outExpo),
       color: 'core', color2: 'core', glow: 1, alpha: soft ? fall(0.35) : 1,
-      p: { radius: 0.56, bloom: soft ? 0.85 : 0 },
+      p: { radius: 0.56, hole: -0.1, bloom: soft ? 0.85 : 0 },
     });
   }
 
@@ -139,7 +139,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(plasmaArcs, {
       name: 'arcs', at: 0.04, dur: 0.4,
       size: (u) => (u > 0.94 ? 0 : arcQuad),
-      color: 'core', color2: 'primary', color3: 'accent',
+      color: 'core', color2: 'primary', color3: 'secondary',
       glow: soft ? 0.95 : 0.2,
       alpha: flat ? 1 : keys([0, 0], [0.08, 1], [0.74, 0.9], [0.95, 0]),
       p: {
@@ -199,6 +199,8 @@ export default defineEffect({
   id: 'explosion.energy-blast',
   title: 'Plasma explosion',
   category: 'explosion',
+  kind: 'rings',
+  objects: [],
   use: 'A clean sci-fi detonation with no fire or smoke: a destroyed drone, turret or energy grenade. Play it where the blast occurs.',
   find: {
     en: ['plasma explosion', 'energy blast', 'sci-fi explosion', 'drone explosion', 'energy grenade', 'plasma burst', 'ion blast', 'clean blast'],
@@ -218,7 +220,7 @@ export default defineEffect({
     rings: { default: 1.9, min: 1.1, max: 3, about: 'How far the outer shockwave ring expands, as a multiple of the shell radius.' },
     ringWidth: { default: 1, min: 0.4, max: 2.2, about: 'Thickness of the upright and ground shockwave rings.' },
     shellThick: { default: 1, min: 0.4, max: 2, about: 'Wall thickness of the hollowing plasma shell before it thins away.' },
-    motes: { default: 26, min: 0, max: 60, about: 'Number of bright square and diamond motes flying out and winking off.' },
+    motes: { default: 26, min: 0, max: 60, about: 'Number of bright square and diamond motes flying out and winking off; 0 for none.' },
     spread: { default: 1, min: 0.5, max: 1.8, about: 'How far the geometric motes travel outward before winking out.' },
   },
   variants: {

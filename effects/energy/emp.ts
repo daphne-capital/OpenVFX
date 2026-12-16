@@ -47,7 +47,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     color2: calm ? 'primary' : 'core',
     alpha: calm ? keys([0, 0.18], [0.24, 0.56], [0.75, 0.36], [1, 0]) : fall(0.45, ease.out),
     glow: calm ? 0.4 : 0.9,
-    p: { radius: 0.72, hole: calm ? 0 : ramp(0, 0.48, ease.in), bloom: calm ? 0.35 : 0.7 },
+    p: { radius: 0.72, hole: calm ? -1 : ramp(0.08, 0.48, ease.in), bloom: calm ? 0.35 : 0.7 },
   });
   if (!calm) {
     fx.shape(burst, {
@@ -55,7 +55,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.11,
       size: keys([0, 0.35 * pop], [0.28, 1.1 * pop], [1, 0]),
       rot: fx.rand.angle(),
-      color: 'primary',
+      color: 'accent',
       color2: 'core',
       alpha: fall(0.35, ease.out),
       glow: 0.95,
@@ -91,14 +91,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     at: calm ? 0.02 : 0.022,
     dur: sweepDur * 0.94,
     size: R * 0.96 * ROOM,
-    color: calm ? 'secondary' : 'accent',
-    color2: calm ? 'primary' : 'core',
-    color3: 'primary',
+    color: 'accent',
+    color2: calm ? 'accent' : 'core',
+    color3: 'secondary',
     alpha: calm ? keys([0, 0], [0.28, 0.38], [0.76, 0.28], [1, 0]) : keys([0, 0.9], [0.7, 0.84], [1, 0]),
     glow: calm ? 0.35 : 0.78,
     p: {
       radius: ramp(0.1 / ROOM, 0.95 / ROOM, ease.outCubic),
-      width: keys([0, baseWidth * 1.08], [0.45, baseWidth * 0.82], [0.85, baseWidth * 0.36], [1, 0]),
+      width: keys([0, baseWidth * 1.15], [0.45, baseWidth * 0.92], [0.85, baseWidth * 0.44], [1, 0]),
       arcs: fx.p.arcs * 1.15,
       crackle: calm ? 0 : 24,
       bloom: calm ? 0.3 : 0.9,
@@ -113,7 +113,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: 0.2,
       flash: true,
       color: 'primary',
-      color2: 'core',
+      color2: 'accent',
       alpha: keys([0, 0], [0.16, 1], [0.68, 0.82], [1, 0]),
       p: {
         strength: fx.p.interference,
@@ -181,7 +181,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.22], [0.18, 1.15], [0.58, 0.78], [1, 0]),
       alpha: 0.98,
       alphaOver: fade(0.05, 0.32),
-      color: ['core', 'primary', 'secondary'],
+      color: ['accent', 'accent', 'primary'],
       glow: 1,
       each: fizzleFlicker,
     });
@@ -204,7 +204,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.3], [0.16, 1], [0.7, 0.75], [1, 0]),
       alpha: 0.95,
       alphaOver: fade(0.06, 0.32),
-      color: ['core', 'primary', 'secondary'],
+      color: ['secondary', 'secondary', 'primary'],
       glow: 1,
     });
   }
@@ -228,6 +228,8 @@ export default defineEffect({
   id: 'energy.emp',
   title: 'EMP',
   category: 'energy',
+  kind: 'rings',
+  objects: [],
   use: 'An electromagnetic pulse disables machines and electronics across an area: play it at the pulse origin.',
   find: {
     en: ['emp', 'electromagnetic pulse', 'pulse', 'electric shockwave', 'jammer', 'disable', 'ion blast', 'static interference', 'emp grenade'],

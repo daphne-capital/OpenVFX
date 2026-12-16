@@ -2,7 +2,7 @@
   "v": 1,
   "id": "jump.heavy-land",
   "src": {
-    "effects/jump/heavy-land.ts": "8d3ee147339984d8727fe675136c62987d179d8aa002b9eb06199fc5cd5b9328"
+    "effects/jump/heavy-land.ts": "038d40cd9ee28dd02dcf0d43feabd63ee5ab384e0d07738dfcff902de9eb63f7"
   },
   "kind": "rings",
   "kind2": "spray",

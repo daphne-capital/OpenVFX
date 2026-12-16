@@ -37,8 +37,18 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const chunkRoot = Math.sqrt(fx.look.chunk);
 
-  // Use core when it is brighter than the acid green; on light backdrops where neon turns core to dark ink, use gold.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'gold';
+  // Keep classic toxic green/gold acid when un-recoloured; when recoloured (whole effect or part), map all three
+  // customisable roles (primary, secondary, accent) across the liquid body, deep churn, glowing rim and particles.
+  const hotPlain: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'gold';
+  const poolRec = fx.recoloured('pool');
+  const poolMain: Role = poolRec ? 'primary' : 'good';
+  const poolSub: Role = poolRec ? 'secondary' : 'good';
+  const poolBright: Role = poolRec ? 'accent' : 'gold';
+  const bubRec = fx.recoloured('bubbles');
+  const dropRec = fx.recoloured('droplets');
+  const fizzRec = fx.recoloured('fizz');
+  const vapRec = fx.recoloured('vapour');
+  const lightRole: Role = fx.recoloured('light') ? 'primary' : 'good';
   const phase = fx.rand.next();
   const creep = calm ? 0 : fx.p.creep;
   const rimW = 0.07 * fx.p.rim * (solid > 0 ? Math.min(1.35, chunkRoot) : 1);
@@ -53,13 +63,15 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
     phase,
     solid,
     flow: calm ? 0 : 1,
+    deep: poolRec ? 0 : 1,
   };
   const shrinkFast = { size: keys([0, 1], [0.35, 0]) };
 
   // ---- 1. Soft floor acid glow beneath the pool (soft-light themes only).
   if (soft) {
     fx.shape(glow, {
-      name: 'pool', space: 'ground', size: quad * 1.05, color: 'good', color2: 'gold', glow: 1,
+      name: 'pool', space: 'ground', size: quad * 1.05,
+      color: poolRec ? 'secondary' : 'good', color2: poolBright, glow: 1,
       alpha: (u) => 0.28 + 0.08 * pulse(1)(u),
       p: { power: 1.85 },
       close: { size: closePool, alpha: keys([0, 1], [0.85, 0]) },
@@ -70,12 +82,12 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
   fx.shape(acidPuddle, {
     name: 'pool', loop: false, space: 'ground', dur: OPEN,
     size: (u) => quad * (0.14 + 0.86 * ease.outBack(u)),
-    color: 'good', color2: 'gold', color3: hot, glow: 0.65,
+    color: poolMain, color2: poolSub, color3: poolBright, glow: 0.65,
     p: { ...puddleParams, flow: 0 },
   });
   fx.shape(acidPuddle, {
     name: 'pool', space: 'ground', at: OPEN, size: quad,
-    color: 'good', color2: 'gold', color3: hot, glow: 0.65,
+    color: poolMain, color2: poolSub, color3: poolBright, glow: 0.65,
     p: puddleParams,
     close: { size: closePool },
   });
@@ -89,7 +101,7 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
       size: [0.09 / chunkRoot, 0.16 / chunkRoot],
       sizeOver: keys([0, 0.2], [0.72, 1.05], [0.85, 1.25], [1, 0]),
       alphaOver: keys([0, 0.2], [0.2, 1], [0.78, 0.9], [1, 0]),
-      color: ['good', 'gold', hot], glow: 0.85,
+      color: bubRec ? ['accent', 'secondary', 'primary'] : ['good', 'gold', hotPlain], glow: 0.85,
       close: shrinkFast,
     });
     // Small expanding pop rings on the acid surface.
@@ -100,7 +112,7 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
         size: [0.12 / chunkRoot, 0.22 / chunkRoot],
         sizeOver: ramp(0.25, 1.25, ease.outCubic),
         alphaOver: fade(0.1, 0.45),
-        color: [hot, 'gold', 'good'], glow: 0.9,
+        color: bubRec ? ['accent', 'primary', 'secondary'] : [hotPlain, 'gold', 'good'], glow: 0.9,
         close: shrinkFast,
       });
     }
@@ -117,7 +129,7 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
         size: [0.068 / chunkRoot, 0.11 / chunkRoot], aspect: [1.3, 1.9], rot: 'velocity',
         sizeOver: keys([0, 0.55], [0.18, 1], [0.8, 0.85], [1, 0]),
         alphaOver: fade(0.06, 0.24),
-        color: [hot, 'gold', 'good'], glow: 0.95,
+        color: dropRec ? ['accent', 'primary', 'secondary'] : [hotPlain, 'gold', 'good'], glow: 0.95,
         close: shrinkFast,
       });
     }
@@ -130,7 +142,7 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
       from: { shape: 'disc', r: R * 0.98 }, speed: [0.35, 0.95], drag: 2.8,
       size: [0.05 / chunkRoot, 0.082 / chunkRoot], aspect: [1.5, 2.6],
       sizeOver: fall(0.35), alphaOver: fade(0.08, 0.38),
-      color: [hot, 'gold', 'good'], glow: 1,
+      color: fizzRec ? ['accent', 'secondary', 'primary'] : [hotPlain, 'gold', 'good'], glow: 1,
       close: shrinkFast,
     });
   }
@@ -149,7 +161,7 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
       size: soft ? [0.14 * puffScale, 0.24 * puffScale] : [0.075 * puffScale, 0.12 * puffScale],
       aspect: soft ? [1.5, 2.2] : [1.15, 1.6], rot: UP,
       sizeOver: keys([0, 0.25], [0.22, 0.95], [0.78, 1.2], [1, 0]),
-      color: ['gold', 'good', 'good'],
+      color: vapRec ? ['secondary', 'primary', 'secondary'] : ['gold', 'good', 'good'],
       alpha: soft ? 0.58 : 0.85, alphaOver: fade(0.16, 0.4), glow: 0.7,
       close: { size: keys([0, 1], [0.5, 0]), alpha: keys([0, 1], [0.55, 0]) },
     });
@@ -164,14 +176,14 @@ function buildPool(fx: Fx<Param>, calm: boolean): void {
       size: [0.052 / chunkRoot, 0.088 / chunkRoot], aspect: [1.5, 2.3], rot: UP,
       sizeOver: keys([0, 0.25], [0.18, 1], [0.74, 0.75], [1, 0]),
       alphaOver: fade(0.14, 0.38),
-      color: [hot, 'gold', 'good'], glow: 0.95,
+      color: vapRec ? ['accent', 'secondary', 'primary'] : [hotPlain, 'gold', 'good'], glow: 0.95,
       close: { size: keys([0, 1], [0.45, 0]), alpha: keys([0, 1], [0.5, 0]) },
     });
   }
 
   // ---- 7. Floor glow light and looping acid hiss/fizz sound.
   fx.light({
-    name: 'light', pos: [0, 0.15], color: 'good',
+    name: 'light', pos: [0, 0.15], color: lightRole,
     intensity: (u) => (0.75 + 0.2 * pulse(1)(u)) * k,
     radius: R * 2.6 + 0.8,
     close: { alpha: keys([0, 1], [0.85, 0]) },
@@ -186,6 +198,8 @@ export default defineEffect({
   id: 'poison.acid-pool',
   title: 'Acid pool',
   category: 'poison',
+  kind: 'liquid',
+  objects: [],
   use: 'A bubbling pool of acid or toxic waste lies on the floor, spitting fizzing droplets and thin vapour until stopped. Play it on the ground hazard spot.',
   find: {
     en: ['acid pool', 'toxic pool', 'poison puddle', 'acid spill', 'ooze hazard', 'bubbling acid', 'toxic waste', 'slime pool'],
@@ -203,13 +217,13 @@ export default defineEffect({
   extentMax: 4.3,
   params: {
     radius: { default: 1.4, min: 0.65, max: 2.6, about: 'Radius of the acid pool on the floor in units; 1.4 is a hazard wider than a character.' },
-    bubbleRate: { default: 12, min: 0, max: 32, about: 'Bubbles swelling, popping and spitting droplets across the pool per second.' },
+    bubbleRate: { default: 12, min: 0, max: 32, about: 'Bubbles swelling, popping and spitting droplets across the pool per second (0 for none).' },
     rim: { default: 1, min: 0.4, max: 2.2, about: 'Width and brightness of the uneven glowing acid rim around the pool.' },
     creep: { default: 1, min: 0, max: 2.2, about: 'How much the pool edge creeps out and back each 2 s loop; 0 holds the edge still.' },
     spit: { default: 1, min: 0.4, max: 1.8, about: 'How high spat acid droplets leap when surface bubbles pop.' },
-    vapour: { default: 10, min: 0, max: 26, about: 'Thin wisps of toxic vapour rising off the pool per second.' },
+    vapour: { default: 10, min: 0, max: 26, about: 'Thin wisps of toxic vapour rising off the pool per second (0 for none).' },
     vapourRise: { default: 1, min: 0.45, max: 1.7, about: 'How high the rising vapour wisps drift above the floor, as a share of the usual height.' },
-    fizz: { default: 14, min: 0, max: 34, about: 'Tiny sizzling fizz sparks popping on the pool surface and around its edge per second.' },
+    fizz: { default: 14, min: 0, max: 34, about: 'Tiny sizzling fizz sparks popping on the pool surface and around its edge per second (0 for none).' },
   },
   variants: {
     radioactive: {

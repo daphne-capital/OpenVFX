@@ -22,17 +22,23 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pix = fx.look.theme.pixel > 0 ? 1.3 : 1;
   const chunk = fx.look.chunk;
 
-  // Luminance-guarded highlight: over light backgrounds neon turns core into deep ink, so fall back to good there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
-  const lightToGood: readonly Role[] = [hot, 'good', 'good', 'good'];
+  // Luminance-guarded highlight for default theme playback: over light backgrounds neon turns core into deep ink,
+  // so fall back to good there. When recoloured (whole effect or part), paint every requested role on every backdrop.
+  const re = fx.recoloured();
+  const defaultHot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
+  const isRecoloured = (part: string): boolean => re || fx.recoloured(part);
+  const subRole = (part: string): Role => (isRecoloured(part) ? 'secondary' : 'good');
+  const hiRole = (part: string): Role => (isRecoloured(part) ? 'accent' : defaultHot);
   // Soft themes blur thin cross arms, so scale crosses slightly larger there to keep crisp weight.
   const plus = (1 + 0.35 * fx.look.edge) * fx.p.crossSize;
 
   // 1. Floor ring at the feet: snaps open swiftly as the light column launches upward.
   const ringSize = 1.2 * R * k;
+  const ringOuter = subRole('ring');
+  const ringInner = hiRole('ring');
   if (flat) {
     fx.shape(solidRing, {
-      name: 'ring', space: 'ground', dur: 0.4, size: ringSize, color: 'good', color2: hot, glow: 0,
+      name: 'ring', space: 'ground', dur: 0.4, size: ringSize, color: ringOuter, color2: ringInner, glow: 0,
       p: {
         radius: ramp(0.24, 0.9, ease.outCubic),
         width: keys([0, 0.16 * pix], [0.22, 0.13 * pix], [0.64, 0.075 * pix], [0.78, 0]),
@@ -40,7 +46,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', space: 'ground', dur: 0.38, size: ringSize, color: 'good', color2: hot, glow: 0.9,
+      name: 'ring', space: 'ground', dur: 0.38, size: ringSize, color: ringOuter, color2: ringInner, glow: 0.9,
       alpha: keys([0, 0.4], [0.14, 0.95], [0.72, 0.38], [1, 0]),
       p: {
         radius: ramp(0.24, 0.9, ease.outCubic),
@@ -55,7 +61,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const colHalfH = 0.5 * H * k;
   fx.shape(healColumn, {
     name: 'column', dur: 0.68, pos: [0, colHalfH], size: [colHalfW, colHalfH],
-    color: 'good', color2: hot, glow: flat ? 0.15 : 0.95,
+    color: 'good', color2: hiRole('column'), glow: flat ? 0.15 : 0.95,
     alpha: flat ? 1 : keys([0, 0.45], [0.14, 1], [0.72, 0.62], [1, 0]),
     p: {
       // Launches immediately from 0.14 and reaches top at ~0.30 s (0.44 of 0.68 s).
@@ -72,14 +78,16 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // 3. Gentle glow wrapping the body and dimming. Soft themes use a luminous aura; flat themes use clean outer
   // rising light arcs that frame the wash and thin to zero width with no grey fade.
+  const glowRe = isRecoloured('bodyGlow');
   if (soft) {
     fx.shape(glow, {
       name: 'bodyGlow', at: 0.02, dur: 0.72, pos: [0, 0.46 * H], size: [1.05 * R * k, 0.54 * H * k],
-      color: 'good', color2: hot, glow: 0.95,
+      color: glowRe ? 'secondary' : 'good', color2: glowRe ? 'good' : defaultHot, glow: 0.95,
       alpha: keys([0, 0], [0.22, calm ? 0.4 : 0.58], [0.7, 0.28], [1, 0]),
       p: { power: 1.55 },
     });
   } else {
+    const ribbonColors: readonly Role[] = glowRe ? ['accent', 'secondary'] : [defaultHot, 'good'];
     for (const side of [-1, 1] as const) {
       fx.ribbon({
         name: 'bodyGlow', at: 0.04, dur: 0.46,
@@ -93,12 +101,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
         tail: keys([0, 0], [0.36, 0], [0.9, 0.96], [1, 1]),
         width: keys([0, 0.085 * chunk], [0.28, 0.1 * chunk], [0.78, 0.04 * chunk], [0.9, 0]),
         taper: (s) => Math.sin(s * Math.PI),
-        color: [hot, 'good'], alpha: 1, glow: 0, segments: 18,
+        color: ribbonColors, alpha: 1, glow: 0, segments: 18,
       });
     }
   }
 
   // 4. Plus signs bursting outward from the body and floating up, swaying gently, gone cleanly by 0.94 s.
+  const crossColors: readonly Role[] = isRecoloured('crosses')
+    ? ['accent', 'good', 'secondary']
+    : [defaultHot, 'good', 'good', 'good'];
   fx.sprites({
     name: 'crosses', at: 0.06, sprite: 'cross', count: fx.p.crosses * fx.intensity, emit: 0.12,
     life: [0.58, 0.76],
@@ -109,11 +120,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.14 * plus, 0.23 * plus],
     sizeOver: keys([0, 0.25], [0.14, 1], [0.78, 0.86], [0.93, 0.28], [1, 0]),
     alphaOver: fade(0.08, 0.26),
-    color: lightToGood, glow: 0.95,
+    color: crossColors, glow: 0.95,
   });
 
   // 5. Soft light motes rising up and fanning out with the healing wash.
   if (fx.p.motes >= 1) {
+    const moteColors: readonly Role[] = isRecoloured('motes')
+      ? ['accent', 'accent', 'good', 'secondary']
+      : [defaultHot, 'good', 'good', 'good'];
     fx.sprites({
       name: 'motes', at: 0.02, sprite: 'mote', count: fx.p.motes * fx.intensity, emit: 0.15,
       life: [0.5, 0.72],
@@ -123,7 +137,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.07, 0.125],
       sizeOver: keys([0, 0.3], [0.16, 1], [0.76, 0.8], [1, 0]),
       alphaOver: fade(0.08, 0.3),
-      color: lightToGood, glow: 1,
+      color: moteColors, glow: 1,
     });
   }
 
@@ -142,6 +156,8 @@ export default defineEffect({
   id: 'heal.burst',
   title: 'Instant heal',
   category: 'heal',
+  kind: 'glow',
+  objects: [],
   use: 'A potion, spell or medkit restores health in one go. Play it at the character\'s feet for a quick upward wash of healing light.',
   find: {
     en: ['instant heal', 'heal burst', 'potion heal', 'medkit', 'health restore', 'heal flash', 'cure', 'recovery'],
@@ -160,7 +176,7 @@ export default defineEffect({
     radius: { default: 1.05, min: 0.55, max: 1.8, about: 'Radius of the floor ring and width of the healing burst, in units.' },
     columnWidth: { default: 1, min: 0.45, max: 1.8, about: 'Thickness of the rising column of light relative to the floor ring.' },
     crossSize: { default: 1, min: 0.55, max: 1.8, about: 'Size of the floating plus signs.' },
-    motes: { default: 14, min: 0, max: 32, about: 'How many soft light motes rise up with the healing wash.' },
+    motes: { default: 14, min: 0, max: 32, about: 'How many soft light motes rise up with the healing wash; 0 for none.' },
     sway: { default: 1, min: 0, max: 2.2, about: 'How widely the rising plus signs and motes sway side to side; 0 rises straight.' },
     lift: { default: 1, min: 0.45, max: 1.65, about: 'How far outward and upward the plus signs and motes burst and float.' },
   },

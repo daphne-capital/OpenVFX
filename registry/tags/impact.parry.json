@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.parry",
   "src": {
-    "effects/impact/parry.ts": "5381f3a9355544b1e194197f72fcae5096bf168abf1654b60501bff28660e471"
+    "effects/impact/parry.ts": "96a9df9c47f0aa9dcd2e97d585047aba30138f024b4fe7f268fa8ae4841188e8"
   },
   "kind": "glints",
   "kind2": "spray",

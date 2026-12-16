@@ -32,8 +32,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // and narrowing so they never show a grey ghost or a checkerboard.
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  // Over a light background some themes turn `core` into a dark ink colour; keep the bright highlight warm gold there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  // Keep warm gold on the default sunburst; when recoloured (whole effect or per-part), map directly onto
+  // primary, secondary, accent and core so 2-, 3- and 4-colour palettes show every colour on dark and light.
+  const mainFor = (part: string): Role => (fx.recoloured(part) ? 'primary' : 'gold');
+  const secFor = (part: string): Role => (fx.recoloured(part) ? 'secondary' : 'gold');
+  const accFor = (part: string): Role => (fx.recoloured(part) ? 'accent' : 'gold');
+  // Over a light background some un-recoloured themes turn `core` into dark ink; keep the default highlight warm gold
+  // there, while letting any game recolour use `core` directly.
+  const hotFor = (part: string): Role =>
+    fx.recoloured(part) || lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
 
   // ---- 1. Turning sunburst rays behind the origin: spin up in 0.4 s, hold turning for `hold` s, then fade/retract.
   const rayQuad = R * 1.08;
@@ -80,7 +87,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     return peak * (1 - ease.inOut(e));
   };
   fx.shape(victoryRays, {
-    name: 'rays', dur: totalDur, size: raySize, color: 'gold', color2: hot, glow: soft ? 0.5 : 0, alpha: rayAlpha,
+    name: 'rays', dur: totalDur, size: raySize, color: mainFor('rays'), color2: secFor('rays'), glow: soft ? 0.5 : 0, alpha: rayAlpha,
     p: {
       reach: rayReach, rays: rayCount, width: rayBeam, angle: rayAngle,
       hub: 0.24, alt: 0.18, shimmer: calm ? 0 : 0.6,
@@ -90,7 +97,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 2. Soft golden aura behind the centre (glowing themes only).
   if (soft) {
     fx.shape(glow, {
-      name: 'glow', dur: totalDur, size: R * 0.88, color: 'gold', color2: hot, glow: 0.55,
+      name: 'glow', dur: totalDur, size: R * 0.88, color: secFor('glow'), color2: accFor('glow'), glow: 0.55,
       alpha: (u) => {
         const t = u * totalDur;
         if (t < OPEN) return 0.36 * ease.out(t / OPEN);
@@ -106,35 +113,67 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ringR = fx.p.ringSize * (1 + 0.14 * (k - 1));
   if (flat) {
     fx.shape(solidRing, {
-      name: 'ring', at: 0.04, dur: 0.55, size: ringR, color: 'gold', color2: hot, glow: 0,
-      p: { radius: ramp(0.14, 0.88, ease.outCubic), width: ramp(0.18, 0, ease.out) },
+      name: 'ring', at: 0.04, dur: 0.64, size: ringR, color: accFor('ring'), color2: hotFor('ring'), glow: 0,
+      p: { radius: ramp(0.14, 0.9, ease.outCubic), width: ramp(0.21, 0, ease.out) },
     });
   } else {
     fx.shape(ring, {
-      name: 'ring', at: 0.04, dur: calm ? 0.65 : 0.58, size: ringR * ROOM, color: 'gold', color2: hot, glow: calm ? 0.5 : 0.8,
+      name: 'ring', at: 0.04, dur: calm ? 0.65 : 0.58, size: ringR * ROOM, color: accFor('ring'), color2: hotFor('ring'), glow: calm ? 0.5 : 0.8,
       alpha: keys([0, 0], [0.14, calm ? 0.55 : 0.82], [0.55, calm ? 0.4 : 0.62], [1, 0]),
       p: { radius: ramp(0.14 / ROOM, 0.86 / ROOM, ease.outCubic), width: ramp(0.14 / ROOM, 0.025 / ROOM, ease.out), bloom: 0.65 },
     });
   }
 
-  // ---- 4. Bright star burst popping at the centre as the rays open.
+  // ---- 4. Bright star burst popping at the centre as the rays open, then gleaming through the hold.
   const starR = fx.p.starSize * (1 + 0.18 * (k - 1));
-  const starDur = calm ? 0.65 : 0.78;
+  const starAt = 0.02;
+  const starDur = totalDur - starAt;
   const starRot0 = fx.rand.angle();
-  const starSizeCurve = flat
-    ? keys([0, 0.14], [0.18, 1.06], [0.36, 0.96], [0.7, 0.72], [0.92, 0], [1, 0])
-    : keys([0, 0.14], [0.18, 1.06], [0.4, 0.94], [1, 0.5]);
+  const starPopEnd = 0.56;
+  const starHold = flat ? 0.86 : 0.7;
+  const starSize = (u: number): number => {
+    const t = u * starDur;
+    if (t < 0.14) return starR * (0.16 + 0.92 * ease.outCubic(t / 0.14));
+    if (t < starPopEnd) return starR * (1.08 - (1.08 - starHold) * ease.inOut((t - 0.14) / (starPopEnd - 0.14)));
+    if (t <= OPEN + hold - starAt) {
+      const pulse = calm ? 0 : 0.04 * Math.sin(((t - starPopEnd) / Math.max(hold, 0.2)) * TAU * 1.5);
+      return starR * (starHold + pulse);
+    }
+    const e = Math.min(1, (t - (OPEN + hold - starAt)) / FADE);
+    if (flat) return e >= 0.72 ? 0 : starR * starHold * (1 - ease.in(e / 0.72));
+    return starR * (starHold - 0.24 * ease.in(e));
+  };
+  const starAlpha = (u: number): number => {
+    if (flat) return 1;
+    const t = u * starDur;
+    const peak = soft ? 0.9 : 0.95;
+    const holdA = soft ? 0.7 : 0.84;
+    if (t < 0.1) return peak * (0.25 + 0.75 * ease.out(t / 0.1));
+    if (t < starPopEnd) return peak - (peak - holdA) * ease.inOut((t - 0.1) / (starPopEnd - 0.1));
+    if (t <= OPEN + hold - starAt) return holdA;
+    const e = Math.min(1, (t - (OPEN + hold - starAt)) / FADE);
+    return holdA * (1 - ease.inOut(e));
+  };
+  const starInnerEnd = flat ? 0.48 : 0.42;
+  const starInner = (u: number): number => {
+    const t = u * starDur;
+    if (t < starPopEnd) return 0.36 + (starInnerEnd - 0.36) * ease.out(t / starPopEnd);
+    return starInnerEnd;
+  };
   fx.shape(burst, {
-    name: 'star', at: 0.02, dur: starDur, size: (u) => starR * starSizeCurve(u),
-    rot: (u) => starRot0 + (calm ? 0 : 0.45 * ease.outCubic(u)),
-    color: 'gold', color2: hot, glow: soft ? 0.72 : 0,
-    alpha: flat ? 1 : keys([0, 0.25], [0.14, 0.92], [0.58, 0.68], [1, 0]),
-    p: { radius: 0.88, spikes: 8, sharp: 2.0, inner: ramp(0.36, 0.18, ease.out), jitter: 0.08 },
+    name: 'star', at: starAt, dur: starDur, size: starSize,
+    rot: (u) => {
+      const t = u * starDur;
+      return starRot0 + (calm ? 0 : 0.45 * ease.outCubic(Math.min(1, t / 0.7)) - omega * 0.25 * t);
+    },
+    color: accFor('star'), color2: hotFor('star'), glow: soft ? 0.72 : 0,
+    alpha: starAlpha,
+    p: { radius: 0.88, spikes: 8, sharp: 2.0, inner: starInner, jitter: 0.08 },
   });
 
   // ---- 5. Sparkles twinkling in the rays: an opening pop plus sustained twinkles while the rays hold.
   // Flat themes enlarge small marks by `chunk`, so keep their base size proportionate to avoid blobs.
-  const spScale = flat ? 0.78 : 1.0;
+  const spScale = flat ? 0.88 : 1.0;
   const twinkle = keys([0, 0], [0.15, 1], [0.45, 0.35], [0.72, 0.95], [1, 0]);
   const sparkleCount = fx.p.sparkles * fx.intensity;
   const popSparkles = Math.round(sparkleCount * 0.32);
@@ -147,7 +186,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'ring', r: R * 0.28 }, speed: calm ? [0.55 * R, 1.15 * R] : [1.05 * R, 2.25 * R],
       drag: 3.0, gravity: -0.6,
       size: [0.18 * spScale, 0.32 * spScale], sizeOver: twinkle, rot: [0, 1.57], spin: calm ? 0 : [-2.0, 2.0],
-      color: [hot, 'gold'], glow: 0.9, alphaOver: fade(0.08, 0.3),
+      color: [hotFor('sparkles'), accFor('sparkles')], glow: 0.9, alphaOver: fade(0.08, 0.3),
     });
   }
   if (holdSparkles >= 1) {
@@ -156,7 +195,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'disc', r: R * 0.9 }, speed: [0.12, 0.4], drag: 1.8, gravity: -0.5,
       orbit: calm ? 0 : [omega * 0.35, omega * 0.7],
       size: [0.17 * spScale, 0.3 * spScale], sizeOver: twinkle, rot: [0, 1.57], spin: calm ? 0 : [-1.5, 1.5],
-      color: [hot, 'gold'], glow: 0.9, alphaOver: fade(0.08, 0.3),
+      color: [hotFor('sparkles'), accFor('sparkles')], glow: 0.9, alphaOver: fade(0.08, 0.3),
     });
   }
 
@@ -168,13 +207,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'disc', r: R * 0.74 }, dir: Math.PI / 2, spread: 1.4, speed: [0.35, 0.95],
       drag: 1.6, gravity: -0.85, wobble: { amp: 0.07, freq: 1.5 },
       size: [0.065 * spScale, 0.115 * spScale], sizeOver: bump(0.3),
-      color: [hot, 'gold'], glow: 0.9, alphaOver: fade(0.12, 0.35),
+      color: [hotFor('motes'), accFor('motes')], glow: 0.9, alphaOver: fade(0.12, 0.35),
     });
   }
 
   // ---- 7. Warm golden light, subtle celebratory camera feel, and victorious audio cues.
   fx.light({
-    name: 'light', dur: totalDur, color: 'gold', radius: R * 3.4,
+    name: 'light', dur: totalDur, color: mainFor('light'), radius: R * 3.4,
     intensity: (u) => {
       const t = u * totalDur;
       if (t < OPEN) return 1.5 * ease.out(t / OPEN);
@@ -195,6 +234,7 @@ export default defineEffect({
   id: 'celebration.victory-rays',
   title: 'Victory burst',
   category: 'celebration',
+  objects: [],
   use: 'A triumphant sunburst of turning light rays behind a trophy, character or banner when the player wins or claims a big reward.',
   find: {
     en: ['victory rays', 'victory burst', 'sunburst', 'god rays', 'win screen', 'celebration', 'results screen', 'triumph', 'jackpot'],
@@ -214,7 +254,7 @@ export default defineEffect({
     rayWidth: { default: 0.56, min: 0.24, max: 0.78, about: 'Share of the circle filled by the rays: 0.24 thin beams, 0.78 broad fans.' },
     starSize: { default: 1.25, min: 0.5, max: 2.0, about: 'Size of the bright starburst that pops at the centre, in units.' },
     ringSize: { default: 1.8, min: 0.8, max: 3.2, about: 'Radius of the expanding celebration ring in units.' },
-    sparkles: { default: 32, min: 0, max: 60, about: 'How many twinkling sparkles appear in the rays over the celebration.' },
+    sparkles: { default: 32, min: 0, max: 60, about: 'How many twinkling sparkles and motes appear in the rays over the celebration (0 for none).' },
   },
   variants: {
     royal: {

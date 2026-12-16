@@ -52,29 +52,29 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const zipEase = (u: number): number => (calm ? u : 0.22 * u + 0.78 * ease.in(u));
 
   // ---- 1. Soft glow where the item lay, visibly gathering and shrinking into the small bright dot.
-  const originDur = 0.085;
+  const originDur = 0.105;
   if (soft) {
     fx.shape(glow, {
       name: 'origin', at: 0, dur: originDur,
-      size: (u) => 0.78 * origS * ramp(1, 0.18, ease.in)(u),
-      color: 'primary', color2: 'core', glow: 1,
-      alpha: keys([0, 0.72], [0.55, 0.68], [1, 0]),
+      size: (u) => 0.92 * origS * ramp(1, 0.2, ease.in)(u),
+      color: 'secondary', color2: 'primary', glow: 1,
+      alpha: keys([0, 0.78], [0.55, 0.7], [1, 0]),
       p: { radius: 0.92, power: 1.9 },
     });
   }
   fx.shape(disc, {
     name: 'origin', at: 0, dur: originDur,
-    size: (u) => (flat ? 0.48 * Math.sqrt(chunk) : 0.36) * origS * keys([0, 1], [0.58, 0.52], [0.94, 0.16], [1, 0])(u),
+    size: (u) => (flat ? 0.58 * Math.sqrt(chunk) : 0.44) * origS * keys([0, 1], [0.55, 0.62], [0.92, 0.18], [1, 0])(u),
     color: 'primary', color2: 'core', glow: soft ? 0.85 : 0.1,
-    alpha: flat ? keys([0, 1], [0.92, 1], [0.96, 0]) : keys([0, 0.75], [0.65, 0.9], [1, 0]),
+    alpha: flat ? keys([0, 1], [0.92, 1], [0.96, 0]) : keys([0, 0.78], [0.65, 0.92], [1, 0]),
     // Negative hole keeps d strictly < -0.2 at r = 0 so toon ink never puts a speck in the centre.
     p: { radius: 0.74, hole: -0.25, bloom: 0.85 },
   });
 
   // ---- 2. Short curved comet tail trailing behind the zipping dot along the arc.
-  const tailFrac = Math.min(0.85, 0.36 + 0.22 * tailScale);
-  const tailWidth = (flat ? 0.135 : 0.17) * Math.min(1.55, 0.55 + 0.45 * tailScale) * Math.sqrt(chunk);
-  const tailDur = travel + 0.03;
+  const tailFrac = Math.min(0.88, 0.44 + 0.24 * tailScale);
+  const tailWidth = (flat ? 0.22 : 0.21) * Math.min(1.55, 0.55 + 0.45 * tailScale) * Math.sqrt(chunk);
+  const tailDur = travel + 0.035;
   const arriveU = travel / tailDur;
   fx.ribbon({
     name: 'tail', at: tStart, dur: tailDur, segments: 20,
@@ -85,19 +85,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const catchUp = u > arriveU ? (u - arriveU) / (1 - arriveU) : 0;
       return Math.min(1, Math.max(0, h - tailFrac * (1 - catchUp * 0.96)));
     },
-    width: (u) => tailWidth * keys([0, 0.55], [0.22, 1], [0.84, 0.82], [0.97, 0], [1, 0])(u),
-    taper: (s) => Math.pow(s, 0.75),
-    color: ['secondary', 'primary', 'core'],
-    alpha: flat ? keys([0, 1], [0.95, 1], [0.98, 0]) : keys([0, 0.88], [0.82, 0.92], [1, 0]),
+    width: (u) => tailWidth * keys([0, 0.6], [0.22, 1], [0.84, 0.85], [0.97, 0], [1, 0])(u),
+    taper: (s) => Math.pow(s, 0.6),
+    color: ['secondary', 'secondary', 'primary'],
+    alpha: flat ? keys([0, 1], [0.95, 1], [0.98, 0]) : keys([0, 0.9], [0.82, 0.94], [1, 0]),
     glow: 0.85,
   });
 
   // ---- 3. Small bright dot zipping along the curve to the player.
-  const dotSize = (flat ? 0.145 * Math.sqrt(chunk) : 0.135) * (0.85 + 0.15 * origS);
+  const dotSize = (flat ? 0.21 * Math.sqrt(chunk) : 0.185) * (0.85 + 0.15 * origS);
   fx.shape(disc, {
     name: 'orb', at: tStart, dur: travel,
     pos: (u) => bez(zipEase(u)),
-    size: (u) => dotSize * keys([0, 0.8], [0.2, 1.05], [0.85, 0.95], [1, 0.7])(u),
+    size: (u) => dotSize * keys([0, 0.82], [0.2, 1.06], [0.85, 0.96], [1, 0.72])(u),
     color: 'primary', color2: 'core', glow: soft ? 1 : 0.15,
     alpha: flat ? 1 : keys([0, 0.92], [0.15, 1], [0.95, 1], [1, 0]),
     p: { radius: 0.72, hole: -0.25, bloom: 0.9 },
@@ -106,57 +106,57 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(glow, {
       name: 'orb', at: tStart, dur: travel,
       pos: (u) => bez(zipEase(u)),
-      size: dotSize * 2.5,
+      size: dotSize * 2.6,
       color: 'primary', color2: 'core', glow: 1,
-      alpha: keys([0, 0.65], [0.2, 0.8], [0.9, 0.72], [1, 0]),
+      alpha: keys([0, 0.68], [0.2, 0.82], [0.9, 0.74], [1, 0]),
       p: { radius: 0.92, power: 2.1 },
     });
   }
 
   // ---- 4. Small crisp pop of light at the player when the dot lands (long enough to land cleanly on 12 fps pixel).
-  const popDur = Math.min(0.145, endRoom * 0.78);
+  const popDur = Math.min(0.145, endRoom * 0.76);
   if (soft) {
     fx.shape(glow, {
-      name: 'pop', at: tArrive - 0.01, dur: popDur * 1.1,
+      name: 'pop', at: tArrive - 0.01, dur: popDur,
       pos: dest,
-      size: (u) => 0.7 * popS * ramp(0.45, 1.1, ease.outCubic)(u),
+      size: (u) => 0.82 * popS * ramp(0.45, 1.12, ease.outCubic)(u),
       color: 'primary', color2: 'core', glow: 1,
-      alpha: keys([0, 0.95], [0.24, 0.85], [0.94, 0], [1, 0]),
+      alpha: keys([0, 0.95], [0.24, 0.85], [0.9, 0], [1, 0]),
       p: { radius: 0.92, power: 1.9 },
     });
   }
   fx.shape(disc, {
     name: 'pop', at: tArrive - 0.005, dur: popDur,
     pos: dest,
-    size: (u) => (flat ? 0.44 * Math.sqrt(chunk) : 0.32) * popS * keys([0, 0.82], [0.22, 1], [0.68, 0.52], [0.92, 0], [1, 0])(u),
+    size: (u) => (flat ? 0.54 * Math.sqrt(chunk) : 0.4) * popS * keys([0, 0.82], [0.24, 1], [0.7, 0.56], [0.92, 0], [1, 0])(u),
     color: 'primary', color2: 'core', glow: soft ? 1 : 0.15,
-    alpha: flat ? keys([0, 1], [0.91, 1], [0.94, 0]) : fall(0.18, ease.out),
+    alpha: flat ? keys([0, 1], [0.9, 1], [0.93, 0]) : fall(0.18, ease.out),
     p: { radius: 0.76, hole: -0.25, bloom: 0.85 },
   });
 
   // ---- 5. Thin ring that opens and fades cleanly at the player by ~0.4 s.
   const ringDur = Math.min(0.19, endRoom);
-  const ringHalf = 0.68 * popS * ROOM;
-  if (flat) {
-    const band = pix ? 0.175 : 0.115 * Math.sqrt(chunk);
+  const ringHalf = 0.8 * popS * ROOM;
+  if (flat || pix) {
+    const band = (pix ? 0.21 : 0.16) * Math.sqrt(chunk);
     fx.shape(solidRing, {
       name: 'ring', at: tArrive, dur: ringDur,
       pos: dest,
-      size: ringHalf, color: 'primary', color2: 'core', glow: 0,
+      size: ringHalf, color: 'secondary', color2: 'core', glow: soft ? 0.65 : 0,
       p: {
         radius: ramp(0.22 / ROOM, 0.86 / ROOM, ease.outCubic),
-        width: keys([0, band * 0.9 / ROOM], [0.2, band / ROOM], [0.64, band * 0.65 / ROOM], [0.84, 0], [1, 0]),
+        width: keys([0, band * 0.9 / ROOM], [0.2, band / ROOM], [0.62, band * 0.72 / ROOM], [0.8, 0], [1, 0]),
       },
     });
   } else {
     fx.shape(ring, {
       name: 'ring', at: tArrive, dur: ringDur,
       pos: dest,
-      size: ringHalf, color: 'primary', color2: 'core', glow: 0.85,
-      alpha: keys([0, 0.9], [0.32, 0.72], [0.95, 0], [1, 0]),
+      size: ringHalf, color: 'secondary', color2: 'core', glow: 0.85,
+      alpha: keys([0, 0.92], [0.32, 0.76], [0.95, 0], [1, 0]),
       p: {
         radius: ramp(0.22 / ROOM, 0.86 / ROOM, ease.outCubic),
-        width: ramp(0.1 / ROOM, 0.025 / ROOM, ease.out),
+        width: ramp(0.13 / ROOM, 0.032 / ROOM, ease.out),
         bloom: 0.8,
       },
     });
@@ -164,7 +164,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 6. One or two small motes drifting upward from the player on real buoyancy (negative gravity).
   const to0 = dest();
-  const moteMaxLife = Math.min(0.19, endRoom);
+  const moteMaxLife = Math.min(0.18, Math.max(0.08, endRoom - 0.035));
   fx.sprites({
     name: 'motes', sprite: 'mote', at: tArrive, emit: 0.035, count: fx.p.motes * fx.intensity,
     life: [moteMaxLife * 0.7, moteMaxLife],
@@ -173,10 +173,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     speed: [1.35 * popS, 2.25 * popS],
     gravity: -3.6,
     drag: 0.95,
-    size: [0.068, 0.115],
+    size: [0.085, 0.14],
     sizeOver: keys([0, 0.3], [0.18, 1], [0.68, 0.78], [0.94, 0], [1, 0]),
     alphaOver: fade(0.06, 0.28),
-    color: ['core', 'primary', 'secondary'],
+    color: ['core', 'secondary', 'primary'],
     glow: 0.95,
   });
 
@@ -196,6 +196,8 @@ export default defineEffect({
   id: 'pickup.item',
   title: 'Item pickup',
   category: 'pickup',
+  kind: 'trail',
+  objects: [],
   use: 'An ordinary item, ammo box or crafting material is collected: play where the item lay with target set to the player.',
   find: {
     en: ['item pickup', 'collect item', 'loot vacuum', 'ammo pickup', 'material collect', 'quick pickup', 'absorb drop'],
@@ -215,7 +217,7 @@ export default defineEffect({
     curve: { default: 0.55, min: 0, max: 1, about: 'How far the zipping path bows into an arc; 0 flies straight to the player.' },
     tail: { default: 1, min: 0.2, max: 2, about: 'Length and width of the short tail trailing behind the zipping dot.' },
     originSize: { default: 1, min: 0.4, max: 1.8, about: 'Size of the soft glow where the item lay before it shrinks into the dot.' },
-    motes: { default: 2, min: 0, max: 10, about: 'Number of small motes that drift upward after the pop at the player.' },
+    motes: { default: 2, min: 0, max: 10, about: 'Number of small motes that drift upward after the pop at the player (0 for none).' },
   },
   variants: {
     ammo: {
@@ -236,10 +238,12 @@ export default defineEffect({
     },
     whisper: {
       about: 'A tiny, quiet rapid-vacuum pickup for dense drop streams: fast, compact, with minimal glow and quieter sound.',
+      colors: ['#5c92d6', '#2e5594', '#dceeff'],
+      blend: 'normal',
       speed: 1.35,
       volume: 0.45,
-      params: { originSize: 0.55, popSize: 0.6, travel: 0.1, tail: 0.5, motes: 1 },
-      parts: { origin: { opacity: 0.65 } },
+      params: { originSize: 0.72, popSize: 0.75, travel: 0.1, tail: 0.75, motes: 1 },
+      parts: { origin: { opacity: 0.85 } },
     },
     energy: {
       about: 'A bright cyan energy cell absorbed along a high sweeping arc with a bold tail and brisk pop.',

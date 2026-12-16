@@ -80,9 +80,10 @@ vec4 shape(vec2 uv) {
   float auraA = (1.0 - S) * EDGE * p_bloom * 0.62 * (1.0 - 0.55 * rFrac) * halo(max(dCross, 0.0), auraR) * edgeFade * on;
   float hubGlow = (1.0 - S) * EDGE * p_bloom * 0.52 * halo(max(length(uv) - hubR * 0.35, 0.0), max(hubR * 1.4, 0.1)) * edgeFade * on;
 
-  // Composite: tapered golden halo -> razor-sharp golden star blades -> hot inner spine.
-  vec4 col = vec4(mix(c0, c2, 0.25 * rFrac), clamp(max(auraA, hubGlow), 0.0, 1.0));
-  vec3 bladeRgb = mix(c0, c2, 0.22 * rFrac);
+  // Composite: tapered outer halo -> razor-sharp graded star blades -> hot inner spine.
+  float tipMix = smoothstep(0.05, 0.65, rFrac);
+  vec4 col = vec4(mix(c0, c2, 0.88 * tipMix), clamp(max(auraA, hubGlow), 0.0, 1.0));
+  vec3 bladeRgb = mix(c0, c2, 0.85 * tipMix);
   col = critOver(vec4(bladeRgb, bodyA), col);
   col = critOver(vec4(c1, coreA * mix(0.95, 1.0, S)), col);
 

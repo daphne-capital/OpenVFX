@@ -1,17 +1,17 @@
 {
   "id": "heal.revive",
-  "author": "neon",
+  "author": "fix-35",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/heal/revive.ts": "76d3732e09abde315387eda57ce35522767010d429f4a45e428cd3eb82866d7e",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/revive-shaft.ts": "f652d57d54feadedeedd84f375be229a09e49217b9f3dd45261c983df87f4f2b",
+    "effects/heal/revive.ts": "673eab55d7360dc204d5aae4bbbab015b7e327708239024c38dea17822595126",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/revive-shaft.ts": "92c5bfef3fe09d51413d4136f44d619e385d0de54a391d87992f0e29de85f989",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "b1d5bd3c9b3d92f2931a23298292a264d67fb5c510d7baa4d450f19c814a8a4f",
-  "at": "2026-12-14T07:41:52.272Z",
+  "sheet": "ea8c75bcb7b51726ed06b425355770fcf6f78e2017432a664a5054ed011bc652",
+  "at": "2026-12-16T15:31:33.707Z",
   "history": []
 }

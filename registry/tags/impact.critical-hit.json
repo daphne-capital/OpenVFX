@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.critical-hit",
   "src": {
-    "effects/impact/critical-hit.ts": "64f5cea1f1d48c9a7fbd0615fceaa099f722de1af1687e7d43c4379cf44dd153"
+    "effects/impact/critical-hit.ts": "7e356f2f6caf3cf2c745d5766c3d41a1f6036c0f5166f7be3d5c8d871c5774d0"
   },
   "kind": "glints",
   "kind2": null,

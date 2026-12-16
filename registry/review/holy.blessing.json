@@ -1,16 +1,16 @@
 {
   "id": "holy.blessing",
-  "author": "neon",
+  "author": "fix-36",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/blessing.ts": "66994216fb12cc56e234612b06945cd83beec35b618c46e3b4541c9acbec5315",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/blessing-cone.ts": "04791a54e4c84e7a7dc083d5f4f6f1ac17fa566cabf09d57835caa044217ea28"
+    "effects/holy/blessing.ts": "9838e02f34d5b8ecec8d7ce41264be0b8543f8a3365643499990282a96f4a5f3",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/blessing-cone.ts": "ad5de0d052ab0ef74ed1a2d78003fdf7a2b7016920a6c37abdc32a0c8df04b97"
   },
-  "sheet": "61dc68bba4c5dc1be3ddd242cc2b75c9608eee611f1bfbf1ebc76a177879eb9e",
-  "at": "2026-12-14T07:38:03.011Z",
+  "sheet": "76a88531fd831634262330e1121802215a98ad7aace17a8550c545d86beda9f3",
+  "at": "2026-12-16T15:35:29.229Z",
   "history": []
 }

@@ -49,12 +49,13 @@ export const blessingCone = defineShape({
   float lateralSoft = pow(clamp(1.0 - ax, 0.0, 1.0), 1.35);
   float shaftSoft = pow(shaftWave, 1.65) * (1.0 - smoothstep(0.45, 1.0, ax));
   float softA = (lateralSoft * 0.68 + shaftSoft * 0.36 * breath) * vEnv;
-  // Warm deeper shade at outer edge, rich c0 mid-cone, luminous c1 core spine & shafts.
-  vec3 outerTint = mix(c2, c0, 0.55);
-  vec3 softRgb = mix(outerTint, c0, smoothstep(0.0, 0.55, 1.0 - ax));
-  softRgb = mix(softRgb, c1, clamp(lateralSoft * 0.42 + shaftSoft * 0.45, 0.0, 1.0));
+  // Rich c2 outer flanks and lower apron, luminous c0 mid-cone, bright c1 shafts & upper spine.
+  float outerWeight = clamp(smoothstep(0.32, 0.80, ax) * 0.85 + smoothstep(0.56, 0.95, h) * 0.50, 0.0, 1.0);
+  vec3 softRgb = mix(c0, c2, outerWeight);
+  float hiWeight = clamp(shaftSoft * 0.64 + lateralSoft * (1.0 - smoothstep(0.32, 0.88, h)) * 0.38, 0.0, 1.0);
+  softRgb = mix(softRgb, c1, hiWeight);
 
-  // Hard-edged flat themes (toon & pixel): crisp solid stylized sunbeam shafts with zero alpha dithering.
+  // Hard-edged flat themes (toon & pixel): crisp solid stylized sunbeam shafts with zero alpha fading.
   float vClip = step(0.08, h) * step(h, p_drop) * step(curveBottom, 0.97);
   float shaftCell = abs(fract((nx * 0.5 + 0.5) * nShafts + 0.5) - 0.5) * 2.0;
   float bandW = (0.38 + 0.2 * (1.0 - min(ax, 1.0))) * openW;
@@ -62,11 +63,13 @@ export const blessingCone = defineShape({
   float dShaft = (shaftCell - bandW) * (halfW / max(nShafts, 1.0));
   float flatBody = fillw(dShaft, max(0.05, halfW * 0.16)) * flatInside;
   float flatCore = fillw(dShaft + 0.032 * openW, max(0.04, halfW * 0.12)) * flatInside * step(ax, 0.58);
-  vec3 flatRgb = mix(c0, c1, clamp(flatCore * 0.78 + (1.0 - h) * 0.2, 0.0, 1.0));
-  // Stay cleanly above pixel's 0.6 solid threshold (no checkerboard) and 0 outside.
-  float flatA = step(0.5, flatBody) * (PIXEL > 0.0 ? 0.88 : 0.78);
+  float outerBand = step(0.45, ax);
+  float innerHi = step(0.5, flatCore);
+  vec3 flatRgb = mix(c0, c2, outerBand);
+  flatRgb = mix(flatRgb, c1, innerHi);
+  float flatA = step(0.5, flatBody);
 
-  float isSoft = smoothstep(0.15, 0.35, EDGE);
+  float isSoft = smoothstep(0.20, 0.35, EDGE);
   float a = mix(flatA, softA, isSoft) * live;
   vec3 rgb = mix(flatRgb, softRgb, isSoft);
   return vec4(rgb, a);

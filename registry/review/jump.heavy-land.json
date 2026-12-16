@@ -1,16 +1,16 @@
 {
   "id": "jump.heavy-land",
-  "author": "neon",
+  "author": "fix-43",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/jump/heavy-land.ts": "8d3ee147339984d8727fe675136c62987d179d8aa002b9eb06199fc5cd5b9328",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/jump/heavy-land.ts": "038d40cd9ee28dd02dcf0d43feabd63ee5ab384e0d07738dfcff902de9eb63f7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/dent.ts": "e3d5f84dd8cf5b4d4519d0bcb93c4a4e69f4cf92dd4b53eb689e83f333867d66"
   },
-  "sheet": "dca6f33f128076ca2b7b10897af63080c13d17737d7a8cbed80a5a14f450dbd2",
-  "at": "2026-12-14T07:57:51.030Z",
+  "sheet": "0954ab4187d2ab09420e4bdd8cc5cc1bcf195e873d151c3edfacb3ce40eeabf8",
+  "at": "2026-12-16T15:52:29.705Z",
   "history": []
 }

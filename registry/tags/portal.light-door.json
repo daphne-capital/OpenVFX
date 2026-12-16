@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.light-door",
   "src": {
-    "effects/portal/light-door.ts": "69a3f0aa834081b82f444ab07f8c30687996f9e1660d72a28bab301a3217e2a5"
+    "effects/portal/light-door.ts": "d82d97e141d88cd589bb579bc5d0aae6fd375828f07940c0e78b22e0eb5800a0"
   },
   "kind": "glow",
   "kind2": null,

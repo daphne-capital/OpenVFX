@@ -1,17 +1,17 @@
 {
   "id": "reward.chest-open",
-  "author": "neon",
+  "author": "fix-55",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/reward/chest-open.ts": "23ea1f5c8d69e1cb579d28b688336dd1a878e6c5fe1a9c7d61e5b3057360a029",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/chest-open.ts": "dfc73613e7f3b6b037e7554256088723f6ca2877150ac8e99b334725a59e2cd1",
+    "effects/reward/chest-open.ts": "22dfad85586de06d0412418a31522bd6832e39d3596e193742b26106020644d5",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/chest-open.ts": "7c30f29dbb638f1123a185a4cccdbb68a29974090acdf71f7440a22a580d376b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "04afaeb9f7eee878b6be18b4fd2ce97c46e2e92657119bd745026f702386d2f1",
-  "at": "2026-12-14T09:52:27.318Z",
+  "sheet": "8609498e3673c727dcc5fc39cd993b3d625719702e054f5725444e9bb3581d9d",
+  "at": "2026-12-16T16:25:28.784Z",
   "history": []
 }

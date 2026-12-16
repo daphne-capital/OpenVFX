@@ -41,7 +41,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'airRing', at: 0.01, dur: 0.19, size: [ringSizeX, ringSizeY],
-      color: 'primary', color2: 'core', glow: 0,
+      color: 'secondary', color2: 'core', glow: 0,
       p: {
         radius: ramp(0.28 / ROOM, 0.88 / ROOM, ease.outCubic),
         width: (u) => (u > 0.92 ? 0 : (ringW * (1 - ease.in(u / 0.92))) / ROOM),
@@ -50,7 +50,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'airRing', at: 0.01, dur: 0.19, size: [ringSizeX, ringSizeY],
-      color: 'primary', color2: 'core', glow: 0.75,
+      color: 'secondary', color2: 'core', glow: 0.75,
       alpha: keys([0, 0.78 * ringScale], [0.22, 0.92 * ringScale], [0.88, 0], [1, 0]),
       p: {
         radius: ramp(0.26 / ROOM, 0.88 / ROOM, ease.outCubic),
@@ -147,8 +147,9 @@ export default defineEffect({
   center: [0.3, 0],
   extentMax: 3.6,
   elemental: true,
+  kind: 'rings',
+  objects: [],
   needs: ['scene-image'],
-  source: 'fighting-games/impact-ring',
   params: {
     size: { default: 1, min: 0.5, max: 1.8, about: 'Overall scale of the blunt contact disc, bent air ring and comic impact lines.' },
     lineCount: { default: 8, min: 4, max: 14, about: 'Number of short, thick comic impact lines flicking out around the disc; rounded to a whole number.' },
@@ -156,7 +157,7 @@ export default defineEffect({
     lineWidth: { default: 1, min: 0.5, max: 1.8, about: 'Thickness of the comic impact lines: 0.5 crisp strokes, 1.8 bold wedges.' },
     squash: { default: 0.32, min: 0, max: 0.55, about: 'How much the contact disc and air ring flatten along the blow: 0 is round, 0.55 heavily squashed.' },
     forwardBias: { default: 0.65, min: 0, max: 1, about: 'How strongly the impact lines favour the +x forward side: 0 is even all round, 1 concentrates them forward.' },
-    droplets: { default: 7, min: 0, max: 18, about: 'Small droplets and dust specks hopping off the far side of the impact.' },
+    droplets: { default: 7, min: 0, max: 18, about: 'Small droplets and dust specks hopping off the far side of the impact; 0 for none.' },
     airWarp: { default: 1, min: 0, max: 2, about: 'Strength of the expanding ring of bent air around the hit.' },
   },
   variants: {

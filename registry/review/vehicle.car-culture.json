@@ -1,0 +1,15 @@
+{
+  "id": "vehicle.car-culture",
+  "author": "build-40",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/vehicle/car-culture.ts": "d34958372153242f99131b9546538045a2a0d6f1e981bae97b27d8179cd5c31a",
+    "shapes/vehicle-car-culture.ts": "77ad95a889190027be8564a67530540f2a72ce6093696b1ed9d1a207e49c6ef9"
+  },
+  "sheet": "519cdac87b5ca6ce973dbb9d038ecfbb945167c60eec47fe245414636916f7bf",
+  "at": "2026-12-16T16:15:30.208Z",
+  "history": []
+}

@@ -80,8 +80,10 @@ export const reviveShaft = defineShape({
   float coreBand = fill(abs(uv.x) - mainW * (0.42 + 0.18 * p_bright)) * mainFill;
 
   float a = mix(flatA, softA, EDGE);
-  vec3 softCol = mix(mix(c0, c2, 0.28 * (1.0 - ray1)), c1, clamp(coreRay * (0.55 + 0.35 * p_bright) + baseGlow * 0.7, 0.0, 1.0));
-  vec3 flatCol = mix(mix(c0, c2, 0.32 * sideFill * (1.0 - mainFill)), c1, clamp(coreBand * (0.72 + 0.28 * p_bright) + flatBase * 0.35, 0.0, 1.0));
+  float sideCurtain = clamp(smoothstep(0.28, 0.85, xNorm) * 0.72 + 0.25 * (1.0 - ray1), 0.0, 0.88);
+  vec3 softCol = mix(mix(c0, c2, sideCurtain), c1, clamp(coreRay * (0.45 + 0.30 * p_bright) + baseGlow * 0.55, 0.0, 0.92));
+  float isSide = sideFill * (1.0 - mainFill);
+  vec3 flatCol = mix(mix(c0, c2, 0.92 * isSide), c1, clamp(coreBand * (0.72 + 0.24 * p_bright) + flatBase * 0.40, 0.0, 1.0));
   vec3 rgb = mix(flatCol, softCol, EDGE);
   return vec4(rgb, a);
 }`,

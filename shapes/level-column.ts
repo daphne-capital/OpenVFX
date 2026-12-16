@@ -40,7 +40,10 @@ export const levelColumn = defineShape({
   if (baseW < 0.004) return vec4(0.0);
 
   float minD = 10.0;
-  float glowSum = 0.0;
+  float minD0 = 10.0;
+  float minD2 = 10.0;
+  float glow0 = 0.0;
+  float glow2 = 0.0;
   for (int i = 0; i < 8; i += 1) {
     float on = step(float(i) + 0.5, count);
     float ang = (float(i) / count + p_phase + PLAY * 0.35) * 6.2831853 + 0.28;
@@ -56,10 +59,16 @@ export const levelColumn = defineShape({
     float dY = max(lift - h, h - tip);
     float dX = abs(uv.x - px) - w;
     float dShaft = max(dX, dY * 0.9);
-    minD = min(minD, mix(10.0, dShaft, on));
+    float dActive = mix(10.0, dShaft, on);
+    minD = min(minD, dActive);
+    float isSec = mod(float(i), 2.0);
+    minD0 = min(minD0, mix(dActive, 10.0, isSec));
+    minD2 = min(minD2, mix(10.0, dActive, isSec));
     float softX = exp(-pow((uv.x - px) / max(w * 2.5, 0.02), 2.0));
     float softY = smoothstep(lift - 0.01, lift + 0.1, h) * (1.0 - smoothstep(tip - 0.14, tip + 0.02, h));
-    glowSum += softX * softY * (0.55 + 0.35 * abs(sin(ang))) * on;
+    float g = softX * softY * (0.55 + 0.35 * abs(sin(ang))) * on;
+    glow0 += g * (1.0 - isSec);
+    glow2 += g * isSec;
   }
 
   // Soft cylindrical light veil on glowing themes only (flat themes draw pure crisp tapering shafts).
@@ -67,12 +76,17 @@ export const levelColumn = defineShape({
   float veil = EDGE * 0.42 * smoothstep(1.12, 0.12, cylX) * bodyMask * (0.55 + 0.45 * frontBoost);
 
   float sharpA = fill(minD) * bodyMask;
+  float glowSum = glow0 + glow2;
   float softA = EDGE * clamp(glowSum * 0.68 + veil, 0.0, 0.95);
   float alpha = mix(max(sharpA, softA) * p_fade, sharpA, flatMode);
   if (alpha <= 0.003) return vec4(0.0);
 
-  vec3 col = mix(c2, c0, smoothstep(0.0, 0.75, 1.0 - cylX * 0.5));
-  col = mix(col, c1, clamp(frontBoost * 0.72 + sharpA * 0.35, 0.0, 1.0));
+  // Even pillars draw in c0, odd pillars in c2; the soft cylindrical veil stays mostly c0 with c2 near the base.
+  float sharpSec = step(minD2, minD0);
+  float softSec = (glow2 + veil * 0.35 * smoothstep(0.0, 0.75, 1.0 - h)) / max(glowSum + veil * 0.65, 1e-4);
+  float secMix = mix(softSec, sharpSec, clamp(sharpA + flatMode, 0.0, 1.0));
+  vec3 col = mix(c0, c2, secMix);
+  col = mix(col, c1, clamp(frontBoost * 0.45, 0.0, 1.0));
   vec3 outRgb = mix(col, inked(col, minD), sharpA * flatMode * 0.45);
   return vec4(outRgb, alpha);
 }`,

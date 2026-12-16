@@ -1,5 +1,5 @@
 import { clamp01, defineEffect, ease, fade, fall, keys, lerp, pulse, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { burst, glow } from '../../shapes/basic.ts';
 import { riftEdge, riftTear } from '../../shapes/rift.ts';
 
@@ -13,8 +13,6 @@ const OPEN = 0.3;
 const RELEASE = 0.55;
 // Slit vertical half-length inside its quad, leaving room for sharp tips and halo.
 const LEN = 0.82;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Pinch curves over the release (0 at stop, 1 at end): both ends race inward and snap shut cleanly by e = 0.58. */
 const pinchLen = (e: number): number => {
@@ -51,7 +49,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const slitIso = (W * 0.5) / halfH;
   const phase = fx.rand.next();
   const baseRim = (pixelTheme ? 0.075 : flat ? 0.086 * Math.sqrt(chunk) : 0.056) * fx.p.rim;
-  const hotRole: Role = Math.abs(lum(fx.look.rgb.core) - lum(fx.look.rgb.primary)) > 0.08 ? 'core' : 'accent';
 
   const baseGeom = {
     len: LEN,
@@ -75,13 +72,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
   fx.shape(riftEdge, {
     name: 'edge', loop: false, dur: OPEN, size: [halfW, halfH],
-    color: 'primary', color2: hotRole, glow: 0.9,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: 0.9,
     p: { ...baseGeom, len: openLen, open: openWide, flicker: 0, rim: baseRim * 1.25 }, close: closeTear,
   });
 
   if (soft && !calm) {
     fx.shape(glow, {
-      name: 'edge', loop: false, dur: 0.18, size: [W * 1.2, H * 0.7], color: 'primary', color2: hotRole,
+      name: 'edge', loop: false, dur: 0.18, size: [W * 1.2, H * 0.7], color: 'primary', color2: 'accent',
       glow: 1, alpha: ramp(0.75, 0, ease.out), p: { power: 1.7 },
     });
   }
@@ -92,7 +89,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'fragments', loop: false, sprite: 'shard', count: fx.p.burst * k, emit: 0.05, life: [0.24, 0.44],
       from: { shape: 'box', w: W * 0.35, h: H * 0.75 }, speed: calm ? [1.2, 2.5] : [2.8, 5.8], drag: 4.5, gravity: 4.5,
       size: [0.065, 0.115], aspect: [1.3, 2.3], rot: [0, TAU], spin: calm ? 0 : [-8, 8],
-      sizeOver: fall(0.35), alphaOver: fall(0.45), color: [hotRole, 'primary', 'secondary'], glow: 0.85,
+      sizeOver: fall(0.35), alphaOver: fall(0.45), color: ['accent', 'primary', 'secondary'], glow: 0.85,
     });
   }
 
@@ -104,7 +101,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   });
   fx.shape(riftEdge, {
     name: 'edge', at: OPEN, size: [halfW, halfH],
-    color: 'primary', color2: hotRole, glow: 0.9,
+    color: 'primary', color2: 'accent', color3: 'secondary', glow: 0.9,
     p: { ...baseGeom, rim: baseRim }, close: closeTear,
   });
 
@@ -116,7 +113,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'box', w: W * 0.58, h: H * 0.62 }, speed: [0.12, 0.36], drag: 1.5,
       orbit: calm ? 0 : [0.4, 0.9], wobble: { amp: 0.06, freq: 1.4 },
       size: [0.045, 0.085], sizeOver: keys([0, 0.15], [0.25, 1], [0.78, 0.85], [1, 0]),
-      alphaOver: fade(0.15, 0.25), color: [hotRole, 'primary', 'accent'], glow: 0.95,
+      alphaOver: fade(0.15, 0.25), color: ['accent', 'accent', 'primary'], glow: 0.95,
       close: { size: keys([0, 1], [0.35, 0]) },
     });
   }
@@ -130,7 +127,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       pull: { to: [0, 0], over: (u) => ease.in(u) },
       size: [0.065, 0.115], aspect: [1.2, 2.1], rot: [0, TAU], spin: calm ? 0 : [-5, 5],
       sizeOver: keys([0, 0.2], [0.18, 1], [0.78, 0.85], [1, 0]),
-      alphaOver: fade(0.1, 0.22), color: ['primary', 'secondary', hotRole], glow: 0.7,
+      alphaOver: fade(0.1, 0.22), color: ['secondary', 'primary', 'accent'], glow: 0.7,
       close: { size: keys([0, 1], [0.3, 0]) },
     });
   }
@@ -141,7 +138,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       name: 'sparks', at: OPEN, sprite: 'spark', rate: 9 * crackle * n, life: [0.25, 0.5],
       from: { shape: 'box', w: W * 0.95, h: H * 0.8 }, speed: calm ? [0.8, 1.8] : [2.0, 4.6],
       drag: 4.0, gravity: 5.5, size: [0.042, 0.072], aspect: [2.2, 4.0], rot: 'velocity',
-      sizeOver: fall(0.35), alphaOver: fade(0.08, 0.35), color: [hotRole, 'primary', 'accent'], glow: 1,
+      sizeOver: fall(0.35), alphaOver: fade(0.08, 0.35), color: ['accent', 'accent', 'primary'], glow: 1,
       close: { size: keys([0, 1], [0.28, 0]) },
     });
   }
@@ -181,7 +178,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         const y = yPos + lerp(-yTilt * 0.5, yTilt * 0.5, s) + midJag;
         return [x, y];
       },
-      color: ['primary', hotRole, 'primary'],
+      color: ['primary', 'accent', 'accent', 'primary'],
       alpha: 1,
       glow: 1,
       // Shrink solid to 0 width first, then drop alpha to 0 once already invisible (zero ghost, zero pop).
@@ -197,14 +194,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(burst, {
       name: 'edge', when: 'stop', at: snapAt, dur: RELEASE * 0.26,
       size: flat ? keys([0, peakSnap * 0.35], [0.32, peakSnap], [0.85, peakSnap * 0.25], [1, 0]) : ramp(W * 0.35, peakSnap, ease.outExpo),
-      rot: fx.rand.angle(), color: 'primary', color2: hotRole,
+      rot: fx.rand.angle(), color: 'primary', color2: 'accent',
       alpha: flat ? keys([0, 1], [0.88, 1], [1, 0]) : fall(0.25), glow: 1,
       p: { spikes: 7, sharp: 2.5, inner: ramp(0.28, 0.06), jitter: 0.6 },
     });
   } else if (soft) {
     fx.shape(glow, {
       name: 'edge', when: 'stop', at: snapAt, dur: RELEASE * 0.26, size: W * 0.7,
-      color: 'primary', color2: hotRole, alpha: keys([0, 0], [0.35, 0.7], [1, 0]), glow: 0.9,
+      color: 'primary', color2: 'accent', alpha: keys([0, 0], [0.35, 0.7], [1, 0]), glow: 0.9,
     });
   }
 
@@ -215,7 +212,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: calm ? [1.0, 2.0] : [2.4, 5.2], drag: 5.5, gravity: 4,
       size: [0.055, 0.095], aspect: [1.5, 2.6], rot: 'velocity',
       sizeOver: keys([0, 1], [0.6, 0.75], [1, 0]), alphaOver: fade(0.05, 0),
-      color: [hotRole, 'primary', 'secondary'], glow: 0.9,
+      color: ['accent', 'primary', 'secondary'], glow: 0.9,
     });
   }
 
@@ -241,6 +238,7 @@ export default defineEffect({
   id: 'portal.rift',
   title: 'Rift',
   category: 'portal',
+  objects: [],
   use: 'A ragged vertical tear in space rips open and crackles until stopped, then pinches shut from both ends: place it where the rift hovers.',
   find: {
     en: ['rift', 'space tear', 'dimensional rift', 'void tear', 'crack in space', 'portal slit', 'fissure portal', 'warp tear'],
@@ -261,7 +259,7 @@ export default defineEffect({
     crackle: { default: 1, min: 0, max: 2.5, about: 'How intensely the edges crackle, jump arcs across the gap and spit sparks; 0 is quiet.' },
     jaggedness: { default: 1, min: 0.15, max: 2.0, about: 'How ragged and toothed the torn edges are: 0.2 nearly smooth slit, 2 deeply jagged tear.' },
     rim: { default: 1, min: 0.4, max: 2.2, about: 'Thickness of the glowing energy edge framing the rift.' },
-    motes: { default: 10, min: 0, max: 28, about: 'Slowly drifting motes glowing inside the dark rift per second.' },
+    motes: { default: 10, min: 0, max: 28, about: 'Slowly drifting motes glowing inside the dark rift per second; 0 for none.' },
     fragments: { default: 8, min: 0, max: 24, about: 'Torn edge fragments drifting outward and pulled back per second.' },
     burst: { default: 14, min: 0, max: 36, about: 'Shards thrown out when the rift rips open and when it pinches shut.' },
   },

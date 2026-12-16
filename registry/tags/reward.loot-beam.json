@@ -2,7 +2,7 @@
   "v": 1,
   "id": "reward.loot-beam",
   "src": {
-    "effects/reward/loot-beam.ts": "803b73a346f7d337a1c4c19e3f89c72fa113506bbbbdaf732aff13a03415289e"
+    "effects/reward/loot-beam.ts": "603165c91b727a21f1cacaf58fa450a3579247120a4e009c6492d5688f8dd514"
   },
   "kind": "glow",
   "kind2": "motes",

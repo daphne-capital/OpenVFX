@@ -20,8 +20,8 @@ interface BlinkWindow {
 function scheduleBlinks(count: number): readonly BlinkWindow[] {
   const n = Math.max(1, Math.min(4, Math.round(count)));
   // Minimum 0.335 s between blink starts keeps flash rate strictly under 3 times per second even at max blinks = 4.
-  const step = n === 4 ? 0.335 : n === 3 ? 0.34 : n === 2 ? 0.42 : 0.36;
-  const duty = n === 4 ? 0.44 : n === 3 ? 0.54 : n === 2 ? 0.58 : 0.84;
+  const step = n === 4 ? 0.335 : n === 3 ? 0.34 : n === 2 ? 0.42 : 0.64;
+  const duty = n === 4 ? 0.44 : n === 3 ? 0.54 : n === 2 ? 0.58 : 0.90;
   const out: BlinkWindow[] = [];
   for (let i = 0; i < n; i += 1) {
     const start = i * step;
@@ -47,8 +47,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   const blinks = scheduleBlinks(fx.p.blinks);
   const last = blinks[blinks.length - 1] ?? { start: 0, end: 0.3, strength: 1 };
-  // Final puff & foot ring trigger right on the last blink and finish cleanly before DURATION.
-  const vanishAt = last.start + 0.04;
+  // Final puff & foot ring trigger right on the last blink (or as a single blink pops) and finish cleanly before DURATION.
+  const vanishAt = blinks.length === 1 ? last.end - 0.10 : last.start + 0.04;
   const outlineEnd = Math.min(DURATION - 0.14, last.end + 0.02);
 
   // Quad dimensions: padded interior coordinates (1.36) keep the standing silhouette (feet at y = 0, head at y = 1.62*S)
@@ -68,11 +68,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     for (let i = 0; i < blinks.length; i += 1) {
       const b = blinks[i];
       if (b && t >= b.start && t <= b.end) {
-        if (flat) return b.strength;
         const localU = (t - b.start) / Math.max(1e-4, b.end - b.start);
+        // A single long blink visibly contracts and thins slightly before popping so it reads as alive, not frozen.
+        const singleTaper = blinks.length === 1 ? lerp(1.0, 0.78, ease.in(localU)) : 1.0;
+        if (flat) return b.strength * singleTaper;
         // Crisp retro snap ON at each blink start, with a brief soft release at the end of the pulse.
         const fallEnv = Math.min(1, (1 - localU) / 0.16);
-        return b.strength * fallEnv;
+        return b.strength * singleTaper * fallEnv;
       }
     }
     return 0;
@@ -86,7 +88,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const b = blinks[i];
       if (b && t >= b.start) idx = i;
     }
-    return idx * 0.63 + 0.12 * u;
+    return idx * 0.63 + (blinks.length === 1 ? 0.85 : 0.12) * u;
   };
 
   // Flat themes shrink particles cleanly to zero without entering semi-transparent ghost/checker bands.
@@ -147,11 +149,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
       const isLast = i === blinks.length - 1;
       const cnt = Math.max(2, Math.round((isLast ? 7 : 3) * k));
       const emitW = 0.04;
-      const maxLife = Math.min(0.30, Math.max(0.14, DURATION - 0.10 - emitW - b.start));
+      const sparkAt = blinks.length === 1 ? vanishAt : b.start + 0.01;
+      const maxLife = Math.min(0.30, Math.max(0.14, DURATION - 0.10 - emitW - sparkAt));
       fx.sprites({
         name: 'sparks',
         sprite: isLast ? 'spark' : 'mote',
-        at: b.start + 0.01,
+        at: sparkAt,
         count: cnt,
         emit: emitW,
         life: [maxLife * 0.65, maxLife],
@@ -173,7 +176,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 4. Expanding ring at the feet on the last blink (part: ring)
-  const ringDur = Math.min(0.40, Math.max(0.20, DURATION - 0.08 - vanishAt));
+  const ringDur = Math.min(blinks.length === 1 ? 0.56 : 0.40, Math.max(0.20, DURATION - 0.08 - vanishAt));
   if (ringR > 0.02) {
     if (flat) {
       fx.shape(solidRing, {
@@ -213,7 +216,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   }
 
   // ---- 5. Small retro vanish puff & rising wisps on the last blink (part: puff)
-  const puffMaxLife = Math.min(0.38, Math.max(0.16, DURATION - 0.12 - vanishAt));
+  const puffMaxLife = Math.min(blinks.length === 1 ? 0.54 : 0.38, Math.max(0.16, DURATION - 0.12 - vanishAt));
   if (puffCount >= 1) {
     const nPuff = puffCount * k;
     // Soft small vanish clouds expanding at body centre and rising gently by buoyancy.
@@ -300,6 +303,8 @@ export default defineEffect({
   id: 'death.flicker-out',
   title: 'Flicker out',
   category: 'death',
+  kind: 'rim',
+  objects: [],
   use: 'An old-school arcade vanish: a defeated character or enemy silhouette blinks on and off weaker each time before popping into a small puff and a ring at the feet. Play it at their feet.',
   find: {
     en: ['flicker out', 'blink out', 'retro death', 'sprite vanish', 'arcade death', 'disappear', 'defeat vanish', 'blink'],
@@ -352,8 +357,8 @@ export default defineEffect({
     },
     quick: {
       about: 'A brisk one-blink pop for small enemies: compact silhouette that flashes once and vanishes in a tidy puff.',
-      speed: 1.25,
-      params: { blinks: 1, size: 0.72, echo: 0.5, puff: 8, ring: 0.85 },
+      speed: 1.35,
+      params: { blinks: 1, size: 0.78, rim: 0.15, echo: 0.65, puff: 12, ring: 0.95 },
     },
   },
   build(fx) {

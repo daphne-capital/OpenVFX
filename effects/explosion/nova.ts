@@ -44,7 +44,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       glow: soft ? 0.55 : 0.1,
       alpha: flat
         ? keys([0, 0], [0.1, 1], [0.94, 1], [1, 0])
-        : keys([0, 0], [0.14, Math.min(0.76, 0.46 * wakeAmt)], [0.58, Math.min(0.5, 0.28 * wakeAmt)], [1, 0]),
+        : keys([0, 0], [0.14, Math.min(0.86, 0.62 * wakeAmt)], [0.58, Math.min(0.6, 0.38 * wakeAmt)], [1, 0]),
       p: {
         radius: ramp(target * 0.76, target * 0.96, ease.outCubic),
         width: flat ? keys([0, wakeW * 0.95], [0.48, wakeW * 0.78], [0.92, 0], [1, 0]) : ramp(wakeW * 1.12, wakeW * 0.58),
@@ -62,7 +62,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       space: 'ground',
       dur: calm ? 0.3 : 0.19,
       size: ramp(0.7 * fSize, 1.55 * fSize * (R / 3), ease.outCubic),
-      color: 'primary',
+      color: 'secondary',
       color2: 'core',
       glow: calm ? 0.35 : 1,
       alpha: calm ? keys([0, 0], [0.3, 0.3], [1, 0]) : keys([0, 0.92], [0.28, 0.68], [1, 0]),
@@ -91,7 +91,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       color2: 'core',
       glow: 1,
       alpha: flat ? 1 : fall(0.35),
-      p: { radius: 0.78, bloom: 0.6 },
+      p: { radius: 0.78, hole: -0.2, bloom: 0.6 },
     });
   } else {
     fx.shape(disc, {
@@ -103,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       color2: 'secondary',
       glow: 0.25,
       alpha: flat ? 1 : keys([0, 0], [0.32, 0.32], [1, 0]),
-      p: { radius: 0.75, bloom: 0.25 },
+      p: { radius: 0.75, hole: -0.2, bloom: 0.25 },
     });
   }
 
@@ -226,7 +226,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.065, 0.11],
       sizeOver: keys([0, 0.4], [0.2, 1], [0.75, 0.72], [1, 0]),
       alphaOver: fade(0.08, 0.32),
-      color: ['core', 'primary', 'secondary'],
+      color: ['primary', 'secondary'],
       glow: 1,
     });
   }
@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'explosion.nova',
   title: 'Nova',
   category: 'explosion',
+  kind: 'rings',
+  objects: [],
   use: 'A caster releases their element in a ragged ground ring around their feet (fire nova, frost nova, holy nova). Play it at the caster feet.',
   find: {
     en: ['nova', 'frost nova', 'fire nova', 'holy nova', 'ring burst', 'aoe burst', 'elemental ring', 'radial blast', 'shock ring'],
@@ -269,8 +271,8 @@ export default defineEffect({
     bandWidth: { default: 0.28, min: 0.12, max: 0.55, about: 'Thickness of the expanding elemental band as a share of the nova radius.' },
     jagged: { default: 1, min: 0.1, max: 2, about: 'How ragged and spiky the leading edge is: 0.1 is a smooth ring, 2 is fiercely jagged.' },
     spikes: { default: 14, min: 6, max: 24, about: 'Number of elemental spikes or flame licks round the leading edge; rounded to a whole number.' },
-    shards: { default: 22, min: 0, max: 48, about: 'Elemental shards and licks burst outward along the leading edge on the floor.' },
-    sparks: { default: 26, min: 0, max: 60, about: 'Sparks and embers leaving the expanding edge outward and upward.' },
+    shards: { default: 22, min: 0, max: 48, about: 'Elemental shards and licks burst outward along the leading edge on the floor; 0 for none.' },
+    sparks: { default: 26, min: 0, max: 60, about: 'Sparks and embers leaving the expanding edge outward and upward; 0 for none.' },
     wake: { default: 1, min: 0, max: 2, about: 'Visibility and thickness of the lingering elemental ring left on the floor; 0 leaves no wake.' },
     flashSize: { default: 1, min: 0.4, max: 1.8, about: 'Size of the bright elemental flash at the caster centre.' },
   },

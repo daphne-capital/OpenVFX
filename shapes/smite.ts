@@ -37,22 +37,25 @@ vec4 shape(vec2 uv) {
 
   float dh = smiteArm(uv, p_horiz, p_thick);
   float dv = smiteArm(uv.yx, p_vert, p_thick);
-  float d = min(dh, dv);
+  float dCard = min(dh, dv);
+  float dDiag = 1e3;
   if (p_diag > 0.01) {
     vec2 duv = rot2(0.78539816) * uv;
-    float dd = min(smiteArm(duv, p_diag, p_thick * 0.55), smiteArm(duv.yx, p_diag, p_thick * 0.55));
-    d = min(d, dd);
+    dDiag = min(smiteArm(duv, p_diag, p_thick * 0.62), smiteArm(duv.yx, p_diag, p_thick * 0.62));
   }
+  float d = min(dCard, dDiag);
   if (p_core > 0.005) {
     d = min(d, length(uv) - p_core);
   }
 
   float body = fill(d * 1.45) * vis * edgeMask;
-  float hot = fill((d + p_thick * 0.48) * 1.6) * vis * edgeMask;
+  float hot = fill((d + p_thick * 0.42) * 1.6) * vis * edgeMask;
   float glowA = EDGE * p_bloom * 0.72 * halo(max(d, 0.0), 0.22) * vis * edgeMask;
 
   float a = max(body, glowA);
-  vec3 fillRgb = mix(c0, c1, clamp(hot / max(body, 1e-4), 0.0, 1.0));
+  float isDiag = step(dDiag, dCard) * step(0.01, p_diag);
+  vec3 baseRgb = mix(c0, c2, isDiag);
+  vec3 fillRgb = mix(baseRgb, c1, clamp(hot / max(body, 1e-4), 0.0, 1.0));
   vec3 inkedRgb = inked(fillRgb, d * 1.25);
   vec3 glowRgb = mix(c2, c0, clamp(halo(max(d, 0.0), 0.14), 0.0, 1.0));
   vec3 rgb = mix(glowRgb, inkedRgb, clamp(body / max(a, 1e-4), 0.0, 1.0));
@@ -132,33 +135,37 @@ vec4 shape(vec2 uv) {
   float dHilt = bladeBox(vec2(p.x, p.y - (guardY + hiltH * 0.5)), vec2(bw * 0.18, hiltH * 0.52));
   float dPommel = bladeDiamond(vec2(p.x, p.y - (guardY + hiltH + bw * 0.10)), bw * 0.34, bw * 0.34);
 
-  float d = min(min(dBlade, dGuard), min(dHilt, dPommel));
+  float dFurn = min(dGuard, min(dHilt, dPommel));
+  float d = min(dBlade, dFurn);
 
   // Bottom-to-top dissolution into rising shimmering wisps; glow vanishes cleanly with the eroded body.
   float yNorm = clamp(p.y / L, 0.0, 1.0);
   float wisp = vnoise(vec2(p.x * 4.5 / max(bw, 0.25) + s0, p.y * 2.2 - p_dissolve * 6.5));
   float front = p_dissolve * 1.48 - 0.22;
   float erode = max(front - yNorm + (wisp - 0.5) * 0.32, 0.0);
-  float dEroded = d + erode * bw * 1.75;
+  float erodeOff = erode * bw * 1.75;
+  float dEroded = d + erodeOff;
   float intact = 1.0 - smoothstep(0.0, 0.55, erode);
   float vis = step(p_dissolve, 0.992) * step(px * 0.35, bw * (1.0 - erode * 1.45));
 
   float invScale = 1.0 / max(max(p_hw, p_hh), 0.5);
   float dUv = dEroded * invScale;
-  // Bright central fuller spine down the blade and center of the crossguard.
-  float spineW = halfW * 0.44;
-  float dCore = (dEroded + max(spineW * 0.62, 0.04)) * invScale;
+  // Bright central fuller spine down the blade and luminous jewel at the crossguard heart.
+  float dSpine = dBlade + erodeOff + max(halfW * 0.56, 0.03);
+  float dGem = length(vec2(p.x, p.y - guardY)) - bw * 0.22 + erodeOff;
+  float dCore = min(dSpine, dGem) * invScale;
 
   float body = fill(dUv * 2.4) * vis * edgeMask;
   float core = fill(dCore * 2.6) * vis * edgeMask;
   float glowA = EDGE * p_bloom * 0.78 * halo(max(dEroded, 0.0) * invScale, 0.17) * intact * vis * edgeMask;
 
   float a = max(body, glowA);
+  float isFurn = step(dFurn, dBlade);
   float hotMix = clamp(core / max(body, 1e-4), 0.0, 1.0);
-  float sheen = 0.68 + 0.32 * (1.0 - yNorm);
-  vec3 bladeRgb = mix(c2, mix(c0, c1, hotMix * 0.85 + 0.15 * sheen), clamp(body * 1.15, 0.0, 1.0));
+  vec3 baseRgb = mix(c0, c2, isFurn);
+  vec3 bladeRgb = mix(baseRgb, c1, hotMix);
   bladeRgb = inked(bladeRgb, dUv * 1.45);
-  vec3 glowRgb = mix(c2, c0, clamp(halo(max(dEroded, 0.0) * invScale, 0.11), 0.0, 1.0));
+  vec3 glowRgb = mix(c2, baseRgb, clamp(halo(max(dEroded, 0.0) * invScale, 0.11), 0.0, 1.0));
   vec3 rgb = mix(glowRgb, bladeRgb, clamp(body / max(a, 1e-4), 0.0, 1.0));
   return vec4(rgb, clamp(a, 0.0, 1.0));
 }`,
@@ -212,15 +219,16 @@ export const holyRays = defineShape({
   float vis = step(0.012, p_width) * step(0.06, p_reach) * step(px * 0.45, halfW) * inFan;
 
   float body = fill(d * 2.4) * tipFade * vis * edgeMask;
-  float core = fill((d + halfW * 0.45) * 2.6) * tipFade * vis * edgeMask;
+  float core = fill((d + halfW * 0.56) * 2.6) * tipFade * vis * edgeMask;
   float glowA = EDGE * p_bloom * 0.52 * halo(max(d, 0.0), 0.085) * tipFade * vis * edgeMask;
 
   float a = max(body, glowA);
-  vec3 fillRgb = mix(c0, c1, clamp(core / max(body, 1e-4), 0.0, 1.0));
+  vec3 rayBase = mix(c0, c2, mod(idx, 2.0));
+  vec3 fillRgb = mix(rayBase, c1, clamp(core / max(body, 1e-4), 0.0, 1.0));
   // Keep ink outlines proportional to the wedge width so narrow rays stay bright gold, not dark needles.
   float inkD = d * max(1.0, 0.12 / max(halfW, 0.01));
   vec3 bodyRgb = inked(fillRgb, inkD);
-  vec3 rgb = mix(c2, bodyRgb, clamp(body / max(a, 1e-4), 0.0, 1.0));
+  vec3 rgb = mix(rayBase, bodyRgb, clamp(body / max(a, 1e-4), 0.0, 1.0));
   return vec4(rgb, clamp(a, 0.0, 1.0));
 }`,
 });

@@ -68,10 +68,12 @@ export const lootPillar = defineShape({
   float a = max(body, glowA);
 
   // Bright inner core shaft (c1) inside the coloured sheath (c0), strongest near the item at the bottom.
+  // Smooth glowing gradient in soft themes; crisp cel-shaded core stripe in flat (toon/pixel) themes.
   float inner = 1.0 - clamp(ax / max(halfW, 0.001), 0.0, 1.0);
-  float coreMask = smoothstep(0.38, 0.86, inner + 0.2 * (1.0 - hn) + 0.14 * shimmer);
-  vec3 hi = mix(c0 * 1.22, c1, 0.78);
-  vec3 rgb = mix(c0, hi, coreMask * mix(0.65, 0.94, EDGE));
+  float coreField = inner + 0.16 * (1.0 - hn) + 0.12 * shimmer;
+  float coreMask = smoothstep(mix(0.60, 0.32, EDGE), mix(0.66, 0.82, EDGE), coreField);
+  vec3 hi = mix(c1, mix(c0 * 1.15, c1, 0.88), EDGE);
+  vec3 rgb = mix(c0, hi, coreMask * mix(0.92, 0.95, EDGE));
 
   // Scale ink outline proportionally to local shaft width so the slender upper beam never turns all ink in toon.
   float inkD = d * max(1.0, 0.24 / max(halfW, 0.001));

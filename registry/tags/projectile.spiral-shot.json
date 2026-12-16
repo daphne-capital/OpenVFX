@@ -2,7 +2,7 @@
   "v": 1,
   "id": "projectile.spiral-shot",
   "src": {
-    "effects/projectile/spiral-shot.ts": "9468f89b4022e0ae8bb16b6077af2d49739c07046b9f8ad4b02bae16e33c00b0"
+    "effects/projectile/spiral-shot.ts": "0116b9fb80dd61413cf6d913011da48fc49f22735c84e8859c287012744643c7"
   },
   "kind": "trail",
   "kind2": "rings",

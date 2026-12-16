@@ -2,7 +2,7 @@
   "v": 1,
   "id": "explosion.nova",
   "src": {
-    "effects/explosion/nova.ts": "c9437a6a6c67fd83a1c992dd1c6fe6cf777e1e1b9b133007522a1f69e26a30ab"
+    "effects/explosion/nova.ts": "0cb9c84695d0f1e432ec66d785f24e1087557a55c90c9bca278609a63e13fdd8"
   },
   "kind": "rings",
   "kind2": "spray",

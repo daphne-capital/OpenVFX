@@ -37,7 +37,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: keys([0, 0.24 * S], [0.28, 0.2 * S], [0.84, 0.08 * S], [1, 0]),
       color: 'secondary', color2: 'primary', glow: 0.25,
       alpha: keys([0, 1], [0.84, 1], [0.95, 0]),
-      p: { radius: 0.78, bloom: 0 },
+      p: { radius: 0.78, hole: -0.1, bloom: 0 },
     });
   }
 
@@ -48,7 +48,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: keys([0, 0.22 * S], [0.18, 0.5 * S], [0.58, 0.34 * S], [1, 0]),
     color: 'primary', color2: 'core', glow: 1,
     alpha: keys([0, 1], [0.74, 1], [0.95, 0]),
-    p: { radius: 0.74, bloom: soft ? 1 : 0 },
+    p: { radius: 0.74, hole: -0.1, bloom: soft ? 1 : 0 },
   });
 
   // ---- 3. Short horizontal anamorphic lens streak piercing cleanly across the emitter (0.00..0.14 s).
@@ -124,7 +124,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       tail: keys([0, 0], [0.28, 0.05], [1, 1]),
       width: keys([0, w0], [0.38, w0 * 0.88], [0.85, 0]),
       taper: (s) => Math.sin(s * Math.PI),
-      color: ['secondary', 'primary', 'core'],
+      color: ['secondary', 'secondary', 'primary', 'core'],
       alpha: keys([0, 1], [0.76, 1], [0.9, 0]),
       glow: 1, segments: 10,
     });
@@ -139,7 +139,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       speed: [moteSpeed * 0.65, moteSpeed * 1.25], drag: 2.8, gravity: 1.8,
       size: [0.036 * Math.sqrt(S), 0.07 * Math.sqrt(S)], aspect: [1.15, 2.0], rot: 'velocity',
       sizeOver: keys([0, 0.75], [0.18, 1], [0.68, 0.75], [1, 0]),
-      alphaOver: fall(0.74), color: ['core', 'primary', 'secondary'], glow: 1,
+      alphaOver: fall(0.74), color: ['core', 'primary', 'secondary', 'secondary'], glow: 1,
     });
   }
 
@@ -158,6 +158,7 @@ export default defineEffect({
   id: 'muzzle.energy-discharge',
   title: 'Energy weapon flash',
   category: 'muzzle',
+  objects: [],
   use: 'A laser, plasma or railgun fires: place it at the emitter tip pointing along +x (rotation sets the barrel direction).',
   find: {
     en: ['energy muzzle', 'laser flash', 'plasma flash', 'sci-fi muzzle', 'blaster flash', 'energy discharge', 'railgun muzzle', 'beam muzzle'],
@@ -176,8 +177,8 @@ export default defineEffect({
     ringCount: { default: 1, min: 0, max: 4, about: 'Number of thin upright rings snapping forward around the barrel axis; 0 leaves none. Rounded to a whole number.' },
     ringTravel: { default: 1.1, min: 0.35, max: 2.4, about: 'Distance the upright rings travel forward along +x as they expand and fade, in units.' },
     streakLength: { default: 1.15, min: 0.4, max: 2.4, about: 'Half-length of the horizontal lens streak across the emitter, in units.' },
-    arcs: { default: 3, min: 0, max: 6, about: 'Number of small forward energy arcs spitting out from the emitter; rounded to a whole number.' },
-    motes: { default: 7, min: 0, max: 20, about: 'Number of bright ion motes spitting forward along the barrel axis.' },
+    arcs: { default: 3, min: 0, max: 6, about: 'Number of small forward energy arcs spitting out from the emitter; 0 for none. Rounded to a whole number.' },
+    motes: { default: 7, min: 0, max: 20, about: 'Number of bright ion motes spitting forward along the barrel axis; 0 for none.' },
     reach: { default: 1.6, min: 0.7, max: 3.0, about: 'How far forward the small energy arcs and ion motes spit along +x, in units.' },
     coolTime: { default: 0.3, min: 0.14, max: 0.34, about: 'Seconds the emitter stays faintly glowing as it cools after the shot.' },
   },

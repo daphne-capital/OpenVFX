@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { conduitCable, conduitNode, conduitPackets } from '../../shapes/conduit.ts';
 
@@ -11,8 +11,6 @@ const PERIOD = 2;
 // Quick solid opening: source socket pops on and the carrier line zips across to the target.
 const OPEN = 0.2;
 const RELEASE = 0.48;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Both versions share one builder; `calm` is the reduced-motion one: steady carrier, pulses breathe in place. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -29,9 +27,6 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
   const chunk = fx.look.chunk;
-
-  // Pick a bright highlight role that never turns dark ink over light backgrounds (neon turns core to deep ink on light).
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.primary) ? 'core' : 'primary';
 
   // Live endpoint: tracks handle.aim() / PlayOptions.target whenever the game moves it; defaults along +x.
   const endPt = (): readonly [number, number] => fx.target ?? [defaultLen, 0];
@@ -85,7 +80,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: () => midPt(),
     size: [() => halfSpan() + endMargin, bandH],
     rot: () => linkAngle(),
-    color: 'primary', color2: 'secondary', color3: hot,
+    color: 'primary', color2: 'secondary', color3: 'core',
     glow: 0.45,
     p: {
       halfSpan: () => halfSpan(),
@@ -98,13 +93,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(conduitNode, {
     name: 'nodes', loop: false, dur: OPEN, pos: [0, 0],
     size: (u) => nodeQuad * (0.4 + 0.6 * ease.outBack(u)),
-    color: 'primary', color2: hot, color3: 'secondary', glow: 0.75,
+    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
     p: { radius: 0.68, pulse: ramp(0.8, 0, ease.out), flat: flat ? 1 : 0 },
   });
   fx.shape(conduitNode, {
     name: 'nodes', loop: false, at: OPEN * 0.45, dur: OPEN * 0.55, pos: () => endPt(),
     size: (u) => nodeQuad * (0.25 + 0.75 * ease.outBack(u)),
-    color: 'primary', color2: hot, color3: 'secondary', glow: 0.75,
+    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
     p: { radius: 0.68, pulse: ramp(0.7, 0, ease.out), flat: flat ? 1 : 0 },
   });
 
@@ -114,7 +109,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: () => midPt(),
     size: [() => halfSpan() + endMargin, bandH],
     rot: () => linkAngle(),
-    color: 'primary', color2: 'secondary', color3: hot,
+    color: 'primary', color2: 'secondary', color3: 'core',
     glow: 0.45,
     p: {
       halfSpan: () => halfSpan(),
@@ -135,7 +130,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: () => midPt(),
     size: [() => halfSpan() + endMargin, bandH],
     rot: () => linkAngle(),
-    color: hot, color2: 'primary', color3: 'secondary',
+    color: 'core', color2: 'primary', color3: 'secondary',
     glow: 0.95,
     p: {
       halfSpan: () => halfSpan(),
@@ -153,13 +148,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- Terminal sockets at both origin and target that pulse subtly as packets depart and arrive.
   fx.shape(conduitNode, {
     name: 'nodes', at: OPEN, pos: [0, 0], size: nodeQuad,
-    color: 'primary', color2: hot, color3: 'secondary', glow: 0.75,
+    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
     p: { radius: 0.68, pulse: nodePulse(false), flat: flat ? 1 : 0 },
     close: closeNode,
   });
   fx.shape(conduitNode, {
     name: 'nodes', at: OPEN, pos: () => endPt(), size: nodeQuad,
-    color: 'primary', color2: hot, color3: 'secondary', glow: 0.75,
+    color: 'primary', color2: 'core', color3: 'secondary', glow: 0.75,
     p: { radius: 0.68, pulse: nodePulse(true), flat: flat ? 1 : 0 },
     close: closeNode,
   });
@@ -168,13 +163,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'light', pos: [0, 0], size: nodeR * 2.1,
-      color: 'primary', color2: hot, glow: 0.9,
+      color: 'primary', color2: 'core', glow: 0.9,
       alpha: (u) => 0.18 + 0.22 * nodePulse(false)(u), p: { power: 1.9 },
       close: { alpha: keys([0, 1], [0.46, 0]) },
     });
     fx.shape(glow, {
       name: 'light', at: OPEN * 0.5, pos: () => endPt(), size: nodeR * 2.1,
-      color: 'primary', color2: hot, glow: 0.9,
+      color: 'primary', color2: 'core', glow: 0.9,
       alpha: (u) => 0.18 + 0.22 * nodePulse(true)(u), p: { power: 1.9 },
       close: { alpha: keys([0, 1], [0.46, 0]) },
     });
@@ -189,7 +184,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'ring', r: nodeR * 0.55 },
       speed: calm ? [0.7, 1.3] : [1.6, 3.2], drag: 3.2, gravity: 6.2,
       size: [0.044, 0.068], aspect: [2.4, 3.8], sizeOver: fall(0.3), alphaOver: fade(0.05, 0.35),
-      color: [hot, 'primary', 'secondary'], glow: 0.95, close: closeFast,
+      color: ['core', 'primary', 'secondary'], glow: 0.95, close: closeFast,
     });
     // Target-end sparks shift cleanly to the live target position via each().
     fx.sprites({
@@ -197,7 +192,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: { shape: 'ring', r: nodeR * 0.55 },
       speed: calm ? [0.7, 1.3] : [1.6, 3.2], drag: 3.2, gravity: 6.2,
       size: [0.044, 0.068], aspect: [2.4, 3.8], sizeOver: fall(0.3), alphaOver: fade(0.05, 0.35),
-      color: [hot, 'primary', 'secondary'], glow: 0.95, close: closeFast,
+      color: ['core', 'primary', 'secondary'], glow: 0.95, close: closeFast,
       each(p) {
         const [ex, ey] = endPt();
         p.x += ex;
@@ -213,7 +208,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     from: { shape: 'point' },
     speed: [0.08, 0.3], drag: 2.2, gravity: -0.9,
     size: [0.038, 0.064], sizeOver: bump(0.35), alphaOver: fade(0.1, 0.3),
-    color: [hot, 'primary'], glow: 0.85, close: closeFast,
+    color: ['core', 'primary'], glow: 0.85, close: closeFast,
     each(p) {
       const [ex, ey] = endPt();
       const s = 0.08 + 0.84 * p.r[0];
@@ -234,14 +229,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
       life: [0.14, 0.24], from: { shape: 'ring', r: nodeR * 0.58 },
       speed: calm ? [0.7, 1.3] : [1.5, 2.8], drag: 3.8, gravity: 5.5,
       size: [0.044, 0.068], aspect: [2.4, 3.8], sizeOver: stopShrink, alphaOver: fade(0.04, 0),
-      color: [hot, 'primary'], glow: 0.9,
+      color: ['core', 'primary'], glow: 0.9,
     });
     fx.sprites({
       name: 'sparks', when: 'stop', sprite: 'spark', count: Math.max(3, sparkCount * 0.3) * k, emit: 0.04,
       life: [0.14, 0.24], from: { shape: 'ring', r: nodeR * 0.58 },
       speed: calm ? [0.7, 1.3] : [1.5, 2.8], drag: 3.8, gravity: 5.5,
       size: [0.044, 0.068], aspect: [2.4, 3.8], sizeOver: stopShrink, alphaOver: fade(0.04, 0),
-      color: [hot, 'primary'], glow: 0.9,
+      color: ['core', 'primary'], glow: 0.9,
       each(p) {
         const [ex, ey] = endPt();
         p.x += ex;
@@ -275,6 +270,8 @@ export default defineEffect({
   id: 'energy.conduit',
   title: 'Power conduit',
   category: 'energy',
+  kind: 'pathpulse',
+  objects: ['cable'],
   use: 'Energy flowing calmly along a cable, pipe or power link between two points: play at the source and pass target (or call handle.aim) for the destination.',
   find: {
     en: ['power conduit', 'conduit', 'energy link', 'power cable', 'data line', 'energy flow', 'tether', 'pipe', 'circuit', 'power transfer'],

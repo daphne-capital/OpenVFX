@@ -27,14 +27,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const isMidStreak = streak >= 1.35;
   const mainRole: Role = isMidStreak ? 'gold' : 'primary';
   const tailRole: Role = isHighStreak ? 'gold' : isMidStreak ? 'primary' : 'secondary';
-  const scrapeColors: readonly Role[] = [tailRole, mainRole, 'core'];
+  const scrapeColors: readonly Role[] = [tailRole, tailRole, mainRole];
   const coreColors: readonly Role[] = [mainRole, 'core', 'core'];
   const sparkColors: readonly Role[] = isHighStreak
-    ? ['core', 'gold', 'gold']
+    ? ['core', 'gold', 'secondary']
     : isMidStreak
       ? ['core', 'gold', 'primary']
-      : ['core', 'primary', 'primary'];
-  const moteColors: readonly Role[] = isMidStreak ? ['core', 'gold'] : ['core', 'primary'];
+      : ['core', 'primary', 'secondary'];
+  const moteColors: readonly Role[] = isMidStreak ? ['core', 'gold', 'secondary'] : ['core', 'secondary', 'secondary'];
 
   // Grazing arc passing across the closest point (0, 0) along +x and curving gently away from the hitbox rim below.
   const scrapeY = (x: number): number => {
@@ -56,7 +56,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.ribbon({
     name: 'scrape', dur: 0.195, path: scrapePath, head, tail,
     width: bodyWidth, taper: (s) => Math.sin(s * Math.PI) ** 0.55,
-    color: scrapeColors, alpha: 1, glow: 0.85, segments: 20,
+    color: scrapeColors, alpha: 1, glow: 0.6, segments: 20,
   });
   fx.ribbon({
     name: 'scrape', dur: 0.16, path: scrapePath, head,
@@ -69,8 +69,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Stays wide enough to avoid turning into an all-ink hairline in toon, and vanishes cleanly early.
   const ringQuad = fx.p.ringSize * ROOM * (0.88 + 0.12 * streak);
   fx.shape(ring, {
-    name: 'ring', dur: 0.12, size: ringQuad, color: mainRole, color2: 'core',
-    alpha: soft ? fall(0.3, ease.out) : 1, glow: soft ? 0.9 : 0.35,
+    name: 'ring', dur: 0.12, size: ringQuad, color: tailRole, color2: mainRole,
+    alpha: soft ? fall(0.3, ease.out) : 1, glow: soft ? 0.75 : 0.3,
     p: {
       radius: ramp(0.22 / ROOM, 0.85 / ROOM, ease.outCubic),
       width: flat
@@ -96,10 +96,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     emit: 0.04, life: [0.095, 0.16], from: { shape: 'point' },
     dir: 0.26, spread: calm ? fx.p.spread * 0.55 : fx.p.spread,
     speed: [speed * 0.5, speed], drag: 3.0, gravity: 3.6,
-    size: [0.032, 0.056], aspect: [3.4 * sLen, 6.2 * sLen],
-    sizeOver: keys([0, 0.72], [0.14, 1], [0.72, 0.65], [1, 0]),
+    size: [0.036, 0.062], aspect: [3.4 * sLen, 6.2 * sLen],
+    sizeOver: keys([0, 0.72], [0.14, 1], [0.7, 0.65], [0.92, 0], [1, 0]),
     alphaOver: fall(0.32),
-    color: sparkColors, glow: 1,
+    color: sparkColors, glow: 0.85,
     each(p) {
       // Born directly along the curved grazing edge while preserving real speed, drag, gravity and wind.
       const s = hash01(playSeed, p.i, 19);
@@ -115,10 +115,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'motes', sprite: 'mote', at: 0.025, count: moteCount,
     emit: 0.04, life: [0.08, 0.135], from: { shape: 'point' },
     dir: 0.28, spread: 0.85, speed: [0.7, 2.2], drag: 2.6, gravity: -2.4,
-    size: [0.026, 0.046],
-    sizeOver: keys([0, 0.35], [0.22, 1], [0.72, 0.55], [1, 0]),
+    size: [0.032, 0.054],
+    sizeOver: keys([0, 0.35], [0.22, 1], [0.66, 0.6], [0.86, 0], [1, 0]),
     alphaOver: fall(0.28),
-    color: moteColors, glow: 0.9,
+    color: moteColors, glow: 0.75,
     each(p) {
       const s = hash01(playSeed + 71, p.i, 37);
       const x0 = lerp(-len * 0.08, len * 0.48, s);
@@ -142,6 +142,8 @@ export default defineEffect({
   id: 'energy.graze-sparks',
   title: 'Graze sparks',
   category: 'energy',
+  kind: 'spray',
+  objects: [],
   use: 'A bullet passes very close to the player without hitting; place it at the closest point on the hitbox edge, pointing along the bullet\'s travel (+x), and pass a rising graze streak as intensity.',
   find: {
     en: ['graze', 'graze sparks', 'near miss', 'bullet graze', 'close call', 'hull scrape', 'skim sparks', 'bullet hell'],
@@ -173,8 +175,9 @@ export default defineEffect({
       pitch: 1.35,
     },
     whisper: {
-      about: 'A feather-light skim for dense bullet curtains: a thin, short flick with no blink ring or contact glint.',
-      params: { sparks: 6, scrapeLength: 0.85, scrapeWidth: 0.08, sparkLength: 0.65, spread: 0.22 },
+      about: 'A feather-light skim for dense bullet curtains: a sleek, compact flick with no blink ring or contact glint.',
+      colors: ['#24e098', '#0c6b6b', '#e8fff6'],
+      params: { sparks: 12, scrapeLength: 1.28, scrapeWidth: 0.14, curve: 0.12, sparkSpeed: 7.2, sparkLength: 1.05, spread: 0.32 },
       parts: { ring: { off: true }, glint: { off: true } },
       volume: 0.55,
     },
@@ -198,7 +201,6 @@ export default defineEffect({
       params: { scrapeLength: 2.0, scrapeWidth: 0.32, curve: 0.32, ringSize: 0.7, sparks: 28, spread: 1.05 },
     },
   },
-  source: 'bullet-hell/skimmed-hull-scrape',
   build(fx) {
     make(fx, false);
   },

@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role, Vec2 } from '../../core/index.ts';
+import type { Fx, Role, Vec2 } from '../../core/index.ts';
 import { burst, glow, ring } from '../../shapes/basic.ts';
 import { solidRing } from '../../shapes/solid.ts';
 import { starBadge } from '../../shapes/star-badge.ts';
@@ -12,7 +12,6 @@ const APPROACH = 0.095;
 const CLOSE_START = 1.32;
 const CLOSE_END = 1.52;
 const RING_ROOM = 1.2;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /**
  * Shared builder for full and reduced-motion (`calm`) plays.
@@ -33,10 +32,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const n = fx.intensity;
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  const pixel = fx.look.theme.pixel > 0;
-  // Over a light background some themes darken `core` into an ink shade; keep the star highlight brighter than gold.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const sparklePaint: readonly Role[] = [hot, 'gold', 'gold'];
+  const sparklePaint: readonly Role[] = ['accent', 'accent', 'core'];
+  const fleckPaint: readonly Role[] = ['accent', 'core', 'gold'];
   // Quad half-size matches starBadge's inner radius (0.72) so baseR is the visible star radius.
   const baseQuad = baseR / 0.72;
 
@@ -85,22 +82,22 @@ function make(fx: Fx<Param>, calm: boolean): void {
         return [bx + jx, by + jy];
       },
       size: slotQuad,
-      color: 'gold', color2: hot, color3: 'secondary', glow: 0.25,
-      alpha: isEarned
-        ? (soft ? keys([0, 0.55], [0.06, 0.78], [0.92, 0.78], [1, 0]) : keys([0, 0.9], [0.92, 0.9], [1, 0]))
-        : (soft
-          ? (u) => {
+      color: 'gold', color2: 'accent', color3: 'secondary', glow: 0.42,
+      alpha: flat
+        ? 1
+        : isEarned
+          ? keys([0, 0.65], [0.06, 0.85], [0.92, 0.85], [1, 0])
+          : (u) => {
             const age = u * slotDur;
-            const intro = 0.55 + 0.45 * Math.min(1, age / 0.08);
-            return 0.74 * intro * closeAt(age);
-          }
-          : keys([0, 0.9], [0.96, 0.9], [1, 0])),
+            const intro = 0.65 + 0.35 * Math.min(1, age / 0.08);
+            return 0.88 * intro * closeAt(age);
+          },
       p: {
         radius: 0.72,
         inner: plump,
         fill: 0,
-        outline: 0.095 * Math.sqrt(fx.look.chunk),
-        slotFill: pixel ? 0 : soft ? 0.14 : 0.2,
+        outline: 0.13 * Math.sqrt(fx.look.chunk),
+        slotFill: flat ? 0 : 0.22,
         gleam: 0,
         shrink: (u) => {
           const age = u * slotDur;
@@ -121,22 +118,24 @@ function make(fx: Fx<Param>, calm: boolean): void {
 
     if (soft) {
       fx.shape(glow, {
-        name: 'burst', at: hit, dur: isLast ? 0.44 : 0.28, pos: [bx, by],
-        size: ramp(starQuad * 0.8 * burstScale, starQuad * 1.28 * burstScale, ease.outCubic),
-        color: 'gold', color2: hot, glow: 1,
-        alpha: keys([0, 0], [0.1, isLast ? 0.82 : 0.55], [1, 0]),
+        name: 'burst', at: hit, dur: isLast ? 0.48 : 0.32, pos: [bx, by],
+        size: ramp(starQuad * 0.85 * burstScale, starQuad * 1.32 * burstScale, ease.outCubic),
+        color: 'accent', color2: 'gold', glow: 1,
+        alpha: keys([0, 0], [0.1, isLast ? 0.85 : 0.6], [1, 0]),
         p: { radius: 0.88, power: 1.75 },
       });
     }
     if (!calm) {
       fx.shape(burst, {
-        name: 'burst', at: hit, dur: isLast ? 0.22 : 0.16, pos: [bx, by],
-        size: ramp(starQuad * 0.72 * burstScale, starQuad * 1.18 * burstScale, ease.outExpo),
-        rot: fx.rand.angle(), color: 'gold', color2: hot, glow: 0.92,
-        alpha: soft ? fall(0.35) : keys([0, 1], [0.74, 1], [1, 0]),
+        name: 'burst', at: hit, dur: isLast ? 0.28 : 0.21, pos: [bx, by],
+        size: flat
+          ? keys([0, starQuad * 0.78 * burstScale], [0.44, starQuad * 1.24 * burstScale], [1, 0])
+          : ramp(starQuad * 0.78 * burstScale, starQuad * 1.24 * burstScale, ease.outExpo),
+        rot: fx.rand.angle(), color: 'accent', color2: 'core', glow: 0.92,
+        alpha: flat ? 1 : fall(0.35),
         p: {
-          radius: ramp(0.86, soft ? 0.68 : 0.08, ease.in),
-          spikes: isLast ? 10 : 8, sharp: 2.0, inner: ramp(0.38, 0.14), jitter: 0.45,
+          radius: ramp(0.88, flat ? 0.2 : 0.68, ease.in),
+          spikes: isLast ? 10 : 8, sharp: 2.0, inner: ramp(0.4, 0.15), jitter: 0.45,
         },
       });
     }
@@ -144,21 +143,21 @@ function make(fx: Fx<Param>, calm: boolean): void {
     // Impact ring: solidRing thins cleanly to 0 in toon/pixel without black ink wireframes or scattered dots.
     if (flat) {
       fx.shape(solidRing, {
-        name: 'rings', at: hit, dur: isLast ? 0.28 : 0.22, pos: [bx, by],
-        size: starQuad * 1.25 * burstScale, color: 'gold', color2: hot, glow: 0,
+        name: 'rings', at: hit, dur: isLast ? 0.34 : 0.26, pos: [bx, by],
+        size: starQuad * 1.28 * burstScale, color: 'accent', color2: 'core', glow: 0,
         p: {
           radius: ramp(0.28, 0.86, ease.outCubic),
-          width: ramp(0.2, 0),
+          width: ramp(0.24, 0),
         },
       });
     } else {
       fx.shape(ring, {
-        name: 'rings', at: hit, dur: isLast ? 0.32 : 0.24, pos: [bx, by],
-        size: starQuad * 1.25 * burstScale * RING_ROOM,
-        color: 'gold', color2: hot, glow: 0.88, alpha: fall(0.22, ease.out),
+        name: 'rings', at: hit, dur: isLast ? 0.36 : 0.28, pos: [bx, by],
+        size: starQuad * 1.28 * burstScale * RING_ROOM,
+        color: 'accent', color2: 'core', glow: 0.88, alpha: fall(0.22, ease.out),
         p: {
           radius: ramp(0.22 / RING_ROOM, 0.88 / RING_ROOM, ease.outCubic),
-          width: ramp(0.15 / RING_ROOM, 0.024 / RING_ROOM, ease.out),
+          width: ramp(0.18 / RING_ROOM, 0.024 / RING_ROOM, ease.out),
           bloom: 0.75,
         },
       });
@@ -218,14 +217,14 @@ function make(fx: Fx<Param>, calm: boolean): void {
           const dt = Math.max(0, age - hit);
           return -tiltSign * 0.09 * slam * Math.exp(-dt * 16) * Math.sin(dt * 30);
         },
-      color: 'gold', color2: hot, color3: 'secondary', glow: 0.72,
-      alpha: soft
-        ? (u) => {
+      color: 'gold', color2: 'core', color3: 'secondary', glow: 0.72,
+      alpha: flat
+        ? 1
+        : (u) => {
           const age = startAt + u * starDur;
           const fadeIn = Math.min(1, (age - startAt) / 0.045);
           return fadeIn * (age > CLOSE_START ? closeAt(age) : 1);
-        }
-        : keys([0, 1], [0.97, 1], [1, 0]),
+        },
       p: {
         radius: 0.72,
         inner: plump,
@@ -258,8 +257,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
         life: [maxLife * 0.62, maxLife], from: { shape: 'ring', r: baseR * 0.62 * boost, at: [bx, by] },
         speed: calm ? [0.8 * baseR, 1.8 * baseR] : [2.1 * baseR * burstScale, 4.1 * baseR * burstScale],
         drag: 3.4, gravity: (calm ? 1.6 : 4.2) * baseR,
-        size: [0.095 * baseR, 0.175 * baseR], sizeOver: bump(0.24),
-        rot: [0, 1.57], spin: [-4, 4], alphaOver: fade(0.06, 0.42),
+        size: [0.11 * baseR, 0.2 * baseR], sizeOver: bump(0.24),
+        rot: [0, 1.57], spin: [-4, 4], alphaOver: flat ? () => 1 : fade(0.06, 0.42),
         color: sparklePaint, glow: 0.95,
       });
 
@@ -270,8 +269,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
           life: [maxLife * 0.5, maxLife * 0.82], from: { shape: 'ring', r: baseR * 0.58 * boost, at: [bx, by] },
           speed: calm ? [1.0 * baseR, 2.0 * baseR] : [2.5 * baseR * burstScale, 4.8 * baseR * burstScale],
           drag: 4.0, gravity: (calm ? 2.2 : 5.5) * baseR,
-          size: [0.042 * baseR, 0.072 * baseR], aspect: [2.2, 3.6], sizeOver: fall(0.35),
-          alphaOver: fall(0.48), color: sparklePaint, glow: 1,
+          size: [0.048 * baseR, 0.08 * baseR], aspect: [2.2, 3.6], sizeOver: fall(0.35),
+          alphaOver: flat ? () => 1 : fall(0.48), color: fleckPaint, glow: 1,
         });
       }
     }
@@ -304,6 +303,7 @@ export default defineEffect({
   id: 'reward.star-rating',
   title: 'Star rating',
   category: 'reward',
+  objects: ['slots', 'stars'],
   use: 'A results screen awards zero to three stars in a row: empty outlines appear and each earned star slams in with a gold fill, ring, sparkles and row jolt. Play it centred on the results banner.',
   find: {
     en: ['star rating', 'three stars', 'level clear stars', 'rating stars', 'results stars', 'stage clear', 'rank stars', 'score stars'],
@@ -322,7 +322,7 @@ export default defineEffect({
     starSize: { default: 0.7, min: 0.42, max: 0.92, about: 'Radius of each star badge in units; the last earned star finishes larger.' },
     step: { default: 0.35, min: 0.18, max: 0.42, about: 'Seconds between consecutive star slams.' },
     arch: { default: 0.2, min: -0.35, max: 0.55, about: 'Vertical lift of the middle star relative to the outer stars in units; 0 lays them in a flat row.' },
-    sparkles: { default: 12, min: 0, max: 26, about: 'Number of twinkling sparkles and glinting flecks bursting from each star when it slams in.' },
+    sparkles: { default: 12, min: 0, max: 26, about: 'Number of twinkling sparkles and glinting flecks bursting from each star when it slams in (0 for none).' },
     plump: { default: 0.46, min: 0.34, max: 0.58, about: 'Star inner valley ratio: 0.34 is a sharp pointed star, 0.58 a plump cartoon star.' },
     slam: { default: 1, min: 0.25, max: 1.6, about: 'Strength of the slam-down scale, squash-and-bounce and row shake on each earned star.' },
   },
@@ -348,9 +348,9 @@ export default defineEffect({
       params: { stars: 3, plump: 0.56, step: 0.21, slam: 1.55, spacing: 1.32 },
     },
     failed: {
-      about: 'Zero stars earned: three dim silver-blue outlines appear in a flat row with no slams, sparkles or burst.',
-      colors: ['#7c8fa6', '#3d4c5e', '#c5d4e6'],
-      params: { stars: 0, arch: 0, sparkles: 0 },
+      about: 'Zero stars earned: three clear slate-blue outlines appear in a flat row with no slams, sparkles or burst.',
+      colors: ['#6b8ec4', '#2c4268', '#c8dcff'],
+      params: { stars: 0, starSize: 0.78, arch: 0, sparkles: 0 },
       parts: { burst: { off: true } },
     },
   },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "explosion.energy-blast",
   "src": {
-    "effects/explosion/energy-blast.ts": "1c188d69fb73a0ee765ae348667c2f770be5ba5cadc8a7fc17feebc71b769eed"
+    "effects/explosion/energy-blast.ts": "2eb81f970bf4e483b553259f63c63aaf5594819e7fae98099fb698d91186eff1"
   },
   "kind": "rings",
   "kind2": null,

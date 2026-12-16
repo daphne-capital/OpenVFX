@@ -71,8 +71,8 @@ vec4 shape(vec2 uv) {
 
   // Deep luminous plasma mid-body (c0 -> c2 toward rim) so crawling surface arcs and the bright shell pop with crisp contrast.
   float rimShade = smoothstep(0.22, 0.92, nr);
-  vec3 plasma = mix(c0, c2, rimShade * (0.55 + 0.25 * (1.0 - swirl)) * (1.0 - 0.32 * p_beat));
-  plasma = mix(plasma, mix(c0, c1, 0.32), swirl * 0.34 * (1.0 - S));
+  vec3 plasma = mix(c0, c2, rimShade * (0.64 + 0.26 * (1.0 - swirl)) * (1.0 - 0.22 * p_beat));
+  plasma = mix(plasma, mix(c0, c1, 0.32), swirl * 0.26 * (1.0 - S) * (1.0 - 0.45 * rimShade));
   vec3 col = mix(plasma, c1, clamp(core * (0.82 + 0.18 * p_beat) + hiFlat * 0.85, 0.0, 1.0));
 
   // Crisp luminous outer shell rim that flickers and brightens on each 1 Hz beat.
@@ -179,7 +179,7 @@ vec4 shape(vec2 uv) {
 
     float line = PIXEL > 0.0 ? step(d, w)
                : (S > 0.5 ? 1.0 - smoothstep(w - uvPx, w + uvPx, d) : stroke(d, w));
-    float g = (1.0 - S) * EDGE * p_bloom * 0.82 * halo(max(d - w, 0.0), w * 3.8 + 0.05);
+    float g = (1.0 - S) * EDGE * p_bloom * 0.68 * halo(max(d - w, 0.0), w * 2.8 + 0.035);
 
     cov = max(cov, line * mask);
     glowA = max(glowA, g * mask);
@@ -187,8 +187,8 @@ vec4 shape(vec2 uv) {
   }
 
   float a = max(cov, glowA);
-  // Keep c0 vivid around the arc glow and c1 sharp right on the bolt filament so arcs read boldly over the orb.
-  vec3 col = mix(c0, c1, clamp(0.2 + 0.72 * hot, 0.0, 1.0));
+  // Keep c0 vivid across the crackling arc and c1 sharp right down the center filament so arcs read boldly over the orb.
+  vec3 col = mix(c0, c1, clamp((0.14 + 0.58 * hot * hot) * (1.0 - 0.35 * S), 0.0, 0.72));
   return vec4(col, a);
 }`,
 });
@@ -273,7 +273,7 @@ vec4 shape(vec2 uv) {
     float glint = pow(max(0.0, cos(eAng - orbAng)), 8.0);
 
     // Ring thickness swells subtly at the orbiting glint and slightly thinner on the far back side.
-    float depthScale = isFront > 0.5 ? 1.08 : 0.84;
+    float depthScale = isFront > 0.5 ? 1.08 : 0.90;
     float w = max(baseW * depthScale * (0.85 + 0.35 * glint), PIXEL * 0.62);
 
     float line = PIXEL > 0.0 ? step(dRing, w)
@@ -294,17 +294,17 @@ vec4 shape(vec2 uv) {
     cov = max(cov, line * mask);
     beadCov = max(beadCov, bFill * on);
     glowA = max(glowA, max(g * on * glowSide, bGlow * on));
-    hot = max(hot, max((0.25 + 0.65 * glint + 0.28 * p_beat) * line * mask, bFill * on));
+    hot = max(hot, max((0.08 + 0.78 * glint + 0.16 * p_beat) * line * mask, bFill * on));
     minD = min(minD, mix(10.0, dRing - w, mask));
   }
 
   float solidCov = max(cov, beadCov);
   float a = max(solidCov, glowA);
-  // Subtle depth tint: front rings brighter toward c0/c1, back rings slightly deeper toward c2.
-  vec3 baseCol = p_half > 0.0 ? c0 : mix(c0, c2, 0.42);
+  // Subtle depth tint: front rings vivid c0 with bright c1 glints, back rings deepened subtly toward c2.
+  vec3 baseCol = p_half > 0.0 ? c0 : mix(c0, c2, 0.30);
   vec3 col = mix(baseCol, c1, clamp(hot * (1.0 - 0.28 * S) + beadCov * 0.85, 0.0, 1.0));
   // Subtle scaled ink edge on rings in outlined themes so they pop on light backgrounds without turning all ink.
-  float inkD = minD * max(1.0, 0.055 / max(baseW, 1e-4));
+  float inkD = minD * max(1.0, 0.048 / max(baseW, 1e-4));
   col = mix(col, inked(col, inkD), cov * S);
   return vec4(col, a);
 }`,

@@ -27,8 +27,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const lift = fx.p.liftSpeed * (calm ? 0.65 : 1);
   const startTurn = fx.rand.next();
 
-  // Pick core when it is brighter than gold; on light backgrounds where a theme turns core dark, keep gold luminous.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  // Keep the shaft centre luminous on light themes where default core darkens; never override game recolours.
+  const shaftCore: Role = fx.recoloured() || lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
   const shaftAlpha = flat
     ? keys([0, 1], [0.87, 1], [0.89, 0])
     : keys([0, 0], [0.05, 0.78], [0.22, 0.72], [0.64, 0.94], [0.76, 0.78], [0.96, 0], [1, 0]);
@@ -42,7 +42,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'shaft', at: 0, dur: 2.16,
     pos: [0, shaftH * 0.46],
     size: [1.34 * shaftW, 0.58 * shaftH],
-    color: 'gold', color2: hot, color3: 'good',
+    color: 'gold', color2: shaftCore, color3: 'secondary',
     glow: soft ? 0.85 : 0.15,
     alpha: shaftAlpha,
     p: {
@@ -74,7 +74,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     spin: calm ? [-0.4, 0.4] : [-2.2, 2.2],
     sizeOver: keys([0, 0.2], [0.14, 1], [0.76, 0.85], [1, 0]),
     alphaOver: fade(0.1, 0.28),
-    color: [hot, 'gold', 'good'],
+    color: ['core', 'gold', 'secondary'],
     glow: 0.9,
   });
 
@@ -84,7 +84,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(traceRing, {
     name: 'floorRing', space: 'ground', at: 0.2, dur: 1.44,
     size: R * 1.32,
-    color: 'gold', color2: hot,
+    color: 'accent', color2: 'core',
     glow: soft ? 0.85 : 0.1,
     alpha: flat ? keys([0, 1], [0.92, 1], [0.95, 0]) : keys([0, 0], [0.08, 0.95], [0.8, 0.82], [0.97, 0], [1, 0]),
     p: {
@@ -109,7 +109,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     size: [0.082, 0.135],
     sizeOver: keys([0, 0.2], [0.16, 1], [0.74, 0.82], [1, 0]),
     alphaOver: fade(0.1, 0.28),
-    color: [hot, 'good', 'gold'],
+    color: ['core', 'accent', 'gold'],
     glow: 0.95,
   });
 
@@ -122,7 +122,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         (u) => 1.38 * bloomS * keys([0, 0.2], [0.22, 1], [0.6, 1.18], [1, 0.5])(u),
         (u) => 1.56 * bloomS * keys([0, 0.2], [0.22, 1], [0.6, 1.24], [1, 0.5])(u),
       ],
-      color: 'gold', color2: hot, glow: 1,
+      color: 'accent', color2: 'core', glow: 1,
       alpha: keys([0, 0], [0.2, 0.88], [0.55, 0.48], [0.96, 0], [1, 0]),
       p: { radius: 0.92, power: 1.85 },
     });
@@ -133,7 +133,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       pos: [0, 0.52],
       size: (u) => 1.15 * bloomS * keys([0, 0.15], [0.28, 1], [0.62, 0.75], [0.92, 0], [1, 0])(u),
       rot: ramp(0, 0.35, ease.out),
-      color: 'good', color2: hot, glow: 0.1,
+      color: 'accent', color2: 'core', glow: 0.1,
       alpha: keys([0, 1], [0.91, 1], [0.93, 0]),
       p: { radius: 0.85, spikes: 8, sharp: 2.1, inner: 0.28, jitter: 0.2 },
     });
@@ -149,7 +149,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     sizeOver: keys([0, 0.2], [0.22, 1], [0.74, 0.55], [1, 0]),
     rot: [0, 1.5], spin: [-1.5, 1.5],
     alphaOver: fade(0.08, 0.34),
-    color: [hot, 'gold', 'good'],
+    color: ['core', 'accent', 'gold'],
     glow: 0.95,
   });
 
@@ -159,7 +159,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     const wb = pix ? 0.18 : 0.12 * Math.sqrt(chunk);
     fx.shape(solidRing, {
       name: 'waveRing', space: 'ground', at: 1.38, dur: 0.66,
-      size: waveQuad, color: 'good', color2: hot, glow: 0,
+      size: waveQuad, color: 'secondary', color2: 'accent', glow: 0,
       p: {
         radius: ramp(0.24 / ROOM, 0.88 / ROOM, ease.outCubic),
         width: keys([0, wb * 0.9 / ROOM], [0.2, wb / ROOM], [0.64, wb * 0.7 / ROOM], [0.8, 0], [1, 0]),
@@ -168,8 +168,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'waveRing', space: 'ground', at: 1.38, dur: 0.72,
-      size: waveQuad, color: 'good', color2: hot, glow: 0.85,
-      alpha: keys([0, 0], [0.12, 0.85], [0.65, 0.4], [0.96, 0], [1, 0]),
+      size: waveQuad, color: 'secondary', color2: 'accent', glow: 0.85,
+      alpha: keys([0, 0], [0.12, 0.92], [0.65, 0.45], [0.96, 0], [1, 0]),
       p: {
         radius: ramp(0.24 / ROOM, 0.88 / ROOM, ease.outCubic),
         width: ramp(0.11 / ROOM, 0.025 / ROOM, ease.out),
@@ -199,6 +199,8 @@ export default defineEffect({
   id: 'heal.revive',
   title: 'Revive',
   category: 'heal',
+  kind: 'glow',
+  objects: [],
   use: 'A fallen ally is brought back to life: play on the floor at the body as a shaft of light descends, traces a ring, lifts motes and blooms.',
   find: {
     en: ['revive', 'resurrection', 'resurrect ally', 'bring back to life', 'revival beam', 'holy revive', 'phoenix revive'],
@@ -214,7 +216,7 @@ export default defineEffect({
     shaftWidth: { default: 1, min: 0.45, max: 1.8, about: 'Width of the descending light shaft in units; 1 wraps a single character.' },
     shaftHeight: { default: 3.4, min: 2, max: 5, about: 'Height of the light column reaching down onto the body, in units.' },
     motes: { default: 18, min: 4, max: 44, about: 'Number of glowing motes rising slowly up the shaft during the lift.' },
-    petals: { default: 10, min: 0, max: 28, about: 'Number of light feathers or petals drifting down through the shaft.' },
+    petals: { default: 10, min: 0, max: 28, about: 'Number of light feathers or petals drifting down through the shaft (0 for none).' },
     ringRadius: { default: 1, min: 0.55, max: 1.8, about: 'Radius of the floor ring that traces itself around the body, in units.' },
     waveReach: { default: 2, min: 1, max: 3.4, about: 'How far the final floor ring pushes out at the revival bloom, in units.' },
     bloomSize: { default: 1, min: 0.45, max: 1.8, about: 'Size of the soft revival bloom and radiant flares at the peak of the lift.' },

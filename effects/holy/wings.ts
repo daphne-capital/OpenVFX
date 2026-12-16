@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, keys, pulse, ramp, TAU } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { glow } from '../../shapes/basic.ts';
 import { holyWings } from '../../shapes/wings.ts';
 
@@ -11,8 +11,6 @@ const PERIOD = 2;
 const OPEN = 0.5;
 /** Closing window after stop(): wings fold inward and break into drifting feathers. */
 const RELEASE = 0.85;
-
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for full and reduced-motion versions. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -33,10 +31,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const quadH = span * 0.82;
   const wingPos: readonly [number, number] = [0, 0.22 * (span / 2.2)];
 
-  // Over dark backgrounds `core` is warm near-white (brighter than `gold`), lighting the shoulder roots;
-  // over light backgrounds some themes turn `core` into dark ink, so keep `gold` as the bright root highlight there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const plumePaint: readonly Role[] = [hot, 'gold', 'gold', 'secondary'];
+  const plumePaint: readonly Role[] = ['core', 'gold', 'secondary'];
 
   const wingCommon = { feathers, arch, bloom: soft ? 1 : 0 };
   // On stop: wings sweep inward to fold over the first half of the release, then shrink cleanly away as feathers break free.
@@ -61,8 +56,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dur: OPEN,
       pos: [0, wingPos[1] - 0.02],
       size: [ramp(0.25, glowW, ease.outCubic), ramp(0.25, glowH, ease.outCubic)],
-      color: 'gold',
-      color2: hot,
+      color: 'secondary',
+      color2: 'gold',
       glow: 0.72,
       alpha: (u) => (darkBg ? 0.34 : 0.24) * Math.min(1.4, rootGlow) * ease.outCubic(u),
       p: { radius: 0.92, power: 1.75 },
@@ -72,8 +67,8 @@ function make(fx: Fx<Params>, calm: boolean): void {
       at: OPEN,
       pos: [0, wingPos[1] - 0.02],
       size: [glowW, glowH],
-      color: 'gold',
-      color2: hot,
+      color: 'secondary',
+      color2: 'gold',
       glow: 0.72,
       alpha: (u) => (darkBg ? 0.32 : 0.22) * Math.min(1.4, rootGlow) * (calm ? 1 : 0.86 + 0.14 * breathe(u)),
       p: { radius: 0.92, power: 1.75 },
@@ -95,7 +90,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: wingPos,
     size: [introW, introH],
     color: 'gold',
-    color2: hot,
+    color2: 'core',
     color3: 'secondary',
     glow: 0.52,
     alpha: soft ? fade(0.14, 0) : 1,
@@ -108,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: wingPos,
     size: [introW, introH],
     color: 'gold',
-    color2: hot,
+    color2: 'core',
     color3: 'primary',
     glow: 0.62,
     alpha: soft ? (u) => 0.84 * fade(0.18, 0)(u) : 1,
@@ -122,7 +117,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: wingPos,
     size: [quadW, quadH],
     color: 'gold',
-    color2: hot,
+    color2: 'core',
     color3: 'secondary',
     glow: 0.52,
     p: { ...wingCommon, tier: 0, open: 1, beats, beatAmp },
@@ -134,7 +129,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     pos: wingPos,
     size: [quadW, quadH],
     color: 'gold',
-    color2: hot,
+    color2: 'core',
     color3: 'primary',
     glow: 0.62,
     alpha: soft ? 0.84 : 1,
@@ -218,7 +213,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       wobble: calm ? undefined : { amp: 0.12, freq: 1.1 },
       size: [0.052, 0.09],
       sizeOver: keys([0, 0.3], [0.16, 1], [0.78, 0.85], [1, 0.15]),
-      color: [hot, 'gold', 'gold'],
+      color: ['core', 'gold', 'gold'],
       alphaOver: fade(0.14, 0.3),
       glow: 0.9,
       close: particleClose,
@@ -267,7 +262,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     drag: 1.4,
     size: [0.052, 0.088],
     sizeOver: stopShrink,
-    color: [hot, 'gold'],
+    color: ['core', 'gold'],
     alphaOver: soft ? fade(0.08, 0.4) : fade(0.06, 0),
     glow: 0.95,
   });
@@ -293,6 +288,8 @@ export default defineEffect({
   id: 'holy.wings',
   title: 'Wings of light',
   category: 'holy',
+  kind: 'figure',
+  objects: ['wings', 'plumes'],
   use: 'Two great wings of light unfold behind a character, beat slowly while shedding feathers, and fold into feathers when stopped: play it at the character\'s back.',
   find: {
     en: ['wings of light', 'angel wings', 'holy wings', 'seraph wings', 'light wings', 'divine wings', 'feathered wings', 'ascension wings'],

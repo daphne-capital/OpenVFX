@@ -62,13 +62,13 @@ export const novaBand = defineShape({
   float across = clamp((r - rIn) / max(rOut - rIn, 0.001), 0.0, 1.0);
   // Vivid elemental gradient: deep c2 trailing wake -> bright c0 body -> hot c1 leading frontier.
   float streak = 0.88 + 0.28 * n2;
-  vec3 baseCol = mix(c2, c0, smoothstep(0.04, 0.5, across));
-  float hot = smoothstep(0.48, 0.9, across) * clamp(p_crest, 0.0, 1.5);
+  vec3 baseCol = mix(c2, c0, smoothstep(0.12, 0.62, across));
+  float hot = smoothstep(0.54, 0.92, across) * clamp(p_crest, 0.0, 1.5);
   // Extra incandescent brilliance right along the ragged leading tips.
-  float tipBoost = smoothstep(0.74, 0.98, across) * (0.6 + 0.4 * ridgeA);
+  float tipBoost = smoothstep(0.76, 0.98, across) * (0.6 + 0.4 * ridgeA);
   vec3 bandRgb = mix(baseCol * streak, c1, clamp(max(hot * 0.88, tipBoost), 0.0, 1.0));
   vec3 bodyRgb = inked(bandRgb, inkD);
-  vec3 glowRgb = mix(c0, c1, 0.45 * across);
+  vec3 glowRgb = mix(c2, mix(c0, c1, 0.45 * across), smoothstep(0.18, 0.72, across));
   vec3 rgb = mix(glowRgb, bodyRgb, clamp(bodyA / max(alpha, 0.0001), 0.0, 1.0));
   return vec4(rgb, alpha);
 }`,
@@ -112,9 +112,10 @@ export const novaWake = defineShape({
   float glowA = EDGE * 0.48 * p_bloom * halo(max(d, 0.0), 0.11) * edgeFade * (1.0 - p_erode);
   float alpha = max(bodyA, glowA);
 
-  vec3 col = mix(c2, c0, smoothstep(0.22, 0.82, field));
+  vec3 col = mix(c2, c0, smoothstep(0.32, 0.88, field));
   vec3 bodyRgb = inked(col, inkD);
-  vec3 rgb = mix(c0, bodyRgb, clamp(bodyA / max(alpha, 0.0001), 0.0, 1.0));
+  vec3 glowRgb = mix(c2, c0, 0.28 * smoothstep(0.32, 0.88, field));
+  vec3 rgb = mix(glowRgb, bodyRgb, clamp(bodyA / max(alpha, 0.0001), 0.0, 1.0));
   return vec4(rgb, alpha);
 }`,
 });

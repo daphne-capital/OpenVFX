@@ -1,17 +1,17 @@
 {
   "id": "impact.parry",
-  "author": "neon",
+  "author": "fix-41",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/impact/parry.ts": "5381f3a9355544b1e194197f72fcae5096bf168abf1654b60501bff28660e471",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/parry.ts": "04ca69e1d19437be8b13a1c389ca1fe3087a8be0721356af6bc637cd5d0b6a83",
+    "effects/impact/parry.ts": "96a9df9c47f0aa9dcd2e97d585047aba30138f024b4fe7f268fa8ae4841188e8",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/parry.ts": "b2c9b9e13517cdebde5012e42e6ea602ae16974a0cb0fc4b24b5a70cb8dd099d",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "a9687167b543e055e31814721ff7c83aaa361c69b0e1aacaa8d83d4db106bb89",
-  "at": "2026-12-14T07:52:05.015Z",
+  "sheet": "28b807f552f0ba3858a4796956953223b5b28776bd14734fa0ed89fd28eb75fb",
+  "at": "2026-12-16T15:47:31.055Z",
   "history": []
 }

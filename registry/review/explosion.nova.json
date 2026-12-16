@@ -1,16 +1,16 @@
 {
   "id": "explosion.nova",
-  "author": "neon",
+  "author": "fix-33",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/explosion/nova.ts": "c9437a6a6c67fd83a1c992dd1c6fe6cf777e1e1b9b133007522a1f69e26a30ab",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/nova.ts": "cb008eda127ef7d53ccec4c357c4740b90a18997cfcb557079a2ec3d48398c04"
+    "effects/explosion/nova.ts": "0cb9c84695d0f1e432ec66d785f24e1087557a55c90c9bca278609a63e13fdd8",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/nova.ts": "ae868311231da16b0d1e6eae28554962d32f1214b17b0db10e3a9315420954e1"
   },
-  "sheet": "190132805e045ced6c65563a20a8b2dc704c7e4b4475668fb038e65f63c487dd",
-  "at": "2026-12-14T07:33:08.908Z",
+  "sheet": "fa166e9833704047773bdf5968ae1a2cb9df5c15ddc936421735f50d297b1254",
+  "at": "2026-12-16T15:28:33.457Z",
   "history": []
 }

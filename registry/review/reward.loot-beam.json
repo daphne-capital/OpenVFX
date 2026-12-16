@@ -1,17 +1,17 @@
 {
   "id": "reward.loot-beam",
-  "author": "neon",
+  "author": "fix-58",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/reward/loot-beam.ts": "803b73a346f7d337a1c4c19e3f89c72fa113506bbbbdaf732aff13a03415289e",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/loot-beam.ts": "3605a2bf37a3355327a09d8a7a2ebe688c61a612b0a0b58d75f24fbe30a23a4d",
+    "effects/reward/loot-beam.ts": "603165c91b727a21f1cacaf58fa450a3579247120a4e009c6492d5688f8dd514",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/loot-beam.ts": "372176b0b7a2f098fdb6a075f8f9fe9fdea46d80407a39bbf3d5eb344ff01f7b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "c372aeed1b0ebc0dcd719f4c6c414e792375d3c53203e330448d7051c8dfe8a6",
-  "at": "2026-12-14T09:40:59.285Z",
+  "sheet": "a13d3dd6c73a19174273a7cee84da97969e6d86d74ff0a0a9055244e7a050680",
+  "at": "2026-12-16T16:28:35.649Z",
   "history": []
 }

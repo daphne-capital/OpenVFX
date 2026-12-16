@@ -65,12 +65,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // ---- 1. Floor spill (ground space): opening + standing seamless loop ----
   fx.shape(floorSpill, {
     name: 'spill', space: 'ground', loop: false, dur: OPEN, pos: spillPos, size: spillQuad,
-    color: 'primary', color2: 'core', glow: soft ? 0.78 : 0, alpha: spillAlpha,
+    color: 'secondary', color2: 'primary', glow: soft ? 0.78 : 0, alpha: spillAlpha,
     p: { base: halfW, fan: spillFarHalf, length: spillLen, pad: spillPadY, open: introOpen, reach: introSpillReach, pulse: 0, flat: flat ? 1 : 0 },
   });
   fx.shape(floorSpill, {
     name: 'spill', space: 'ground', at: OPEN, pos: spillPos, size: spillQuad,
-    color: 'primary', color2: 'core', glow: soft ? 0.78 : 0, alpha: spillAlpha,
+    color: 'secondary', color2: 'primary', glow: soft ? 0.78 : 0, alpha: spillAlpha,
     p: { base: halfW, fan: spillFarHalf, length: spillLen, pad: spillPadY, open: 1, reach: 1, pulse: beat, flat: flat ? 1 : 0 },
     close: { size: closeSpillQuad, p: { open: closeOpen, reach: closeSpillReach } },
   });
@@ -80,13 +80,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(glow, {
       name: 'interior', loop: false, dur: OPEN, pos: doorPos,
       size: [halfW * 1.45 + 0.35, halfH * 1.2 + 0.3],
-      color: 'primary', color2: 'core', glow: 1,
+      color: 'secondary', color2: 'primary', glow: 1,
       alpha: (u) => 0.24 * introOpen(u), p: { power: 1.9 },
     });
     fx.shape(glow, {
       name: 'interior', at: OPEN, pos: doorPos,
       size: [halfW * 1.45 + 0.35, halfH * 1.2 + 0.3],
-      color: 'primary', color2: 'core', glow: 1,
+      color: 'secondary', color2: 'primary', glow: 1,
       alpha: (u) => 0.24 + 0.06 * beat * breathe(u), p: { power: 1.9 },
       close: { size: closeDoorQuad, alpha: keys([0, 1], [0.7, 0.3], [0.88, 0]) },
     });
@@ -152,7 +152,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dir: 0, spread: 0.42, speed: [1.15 * drift, 2.55 * drift], drag: 0.68, gravity: -0.75,
       size: moteSize, sizeOver: moteSizeOver, alphaOver: moteAlpha,
       wobble: calm ? undefined : { amp: 0.06, freq: 1.4 },
-      color: ['core', 'accent', 'primary'], glow: 1,
+      color: ['core', 'secondary', 'primary'], glow: 1,
     });
 
     // Standing looping stream drifting out along +x.
@@ -161,7 +161,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dir: 0, spread: 0.45, speed: [1.0 * drift, 2.45 * drift], drag: 0.65, gravity: -0.8,
       size: moteSize, sizeOver: moteSizeOver, alphaOver: moteAlpha,
       wobble: calm ? { amp: 0.02, freq: 0.8 } : { amp: 0.08, freq: 1.6 },
-      color: ['core', 'accent', 'primary'], glow: 1, close: closeMotes,
+      color: ['core', 'secondary', 'primary'], glow: 1, close: closeMotes,
     });
   }
 
@@ -185,6 +185,8 @@ export default defineEffect({
   id: 'portal.light-door',
   title: 'Door of light',
   category: 'portal',
+  kind: 'glow',
+  objects: ['frame'],
   use: 'A tall rectangular doorway of light for a level exit or room passage: splits open from a vertical line, spills light across the floor and drifts motes out along +x.',
   find: {
     en: ['door of light', 'light door', 'exit door', 'level exit', 'doorway', 'glowing door', 'room exit', 'portal door'],

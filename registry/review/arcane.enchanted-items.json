@@ -1,0 +1,16 @@
+{
+  "id": "arcane.enchanted-items",
+  "author": "build-30",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/enchanted-items.ts": "08e352b4ec8833475562f704768cac1c653a1c9077beff06c2f8630346572105",
+    "shapes/arcane-enchanted-items.ts": "31da39888cfb0b5d41a7e29b73cbc870c12c60eb440a42c507f31625e8f60162",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "f809bcda968681ad78285f93d0f3d6922e0475b13694c9b594d65a466c4666bd",
+  "at": "2026-12-16T15:28:22.011Z",
+  "history": []
+}

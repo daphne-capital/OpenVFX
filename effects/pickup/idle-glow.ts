@@ -1,5 +1,5 @@
 import { defineEffect, ease, fade, fall, keys, pulse } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { glow, ring } from '../../shapes/basic.ts';
 import { pickupColumn, pickupGlint } from '../../shapes/pickup-glow.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -10,7 +10,6 @@ const UP = Math.PI / 2;
 // 2 s period: 30 drawings at 15 fps (toon) and 24 at 12 fps (pixel), so stepped themes loop without stuttering.
 const PERIOD = 2;
 const RELEASE = 0.4;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 // Clean solid shrink-shut on stop() well before release ends, so flat themes leave no hairline or pixel speck.
 const closeRing = keys([0, 1], [0.62, 0]);
@@ -31,10 +30,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const colH = fx.p.columnHeight * S;
   const ringW = fx.p.ringWidth;
 
-  // Use 'core' as the hot highlight when it is lighter than 'gold'; on light neon backdrops 'core' turns deep ink,
-  // so keep 'gold' as the luminous pickup hue there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const pickupGrad: readonly Role[] = [hot, 'gold', 'gold'];
+  const twinkleGrad: readonly Role[] = ['accent', 'accent', 'primary'];
+  const moteGrad: readonly Role[] = ['accent', 'primary', 'secondary'];
 
   // Smooth 0 -> 1 -> 0 breath per 2 s period: exact match at u = 0 and u = 1 for a seamless loop.
   const breathe = pulse(1);
@@ -50,8 +47,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'ring',
       space: 'ground',
       size: (u) => baseRingR * (0.76 + 0.12 * breath * breathe(u)),
-      color: 'gold',
-      color2: hot,
+      color: 'secondary',
+      color2: 'primary',
       glow: 0.9,
       alpha: (u) => 0.24 + 0.16 * breath * breathe(u),
       p: { radius: 0.88, power: 1.85 },
@@ -64,8 +61,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'ring',
       space: 'ground',
       size: ringQuad,
-      color: 'gold',
-      color2: hot,
+      color: 'secondary',
+      color2: 'primary',
       glow: 0.2,
       p: {
         radius: (u) => (0.62 + 0.1 * breath * breathe(u)) / room,
@@ -78,8 +75,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       name: 'ring',
       space: 'ground',
       size: ringQuad,
-      color: 'gold',
-      color2: hot,
+      color: 'accent',
+      color2: 'primary',
       glow: 0.85,
       alpha: (u) => 0.65 + 0.3 * Math.min(1, breath * breathe(u)),
       p: {
@@ -96,8 +93,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
     name: 'column',
     pos: [0, colH * 0.56],
     size: [0.95 * S, colH * 0.66],
-    color: 'gold',
-    color2: hot,
+    color: 'secondary',
+    color2: 'accent',
     glow: soft ? 0.88 : 0.25,
     p: {
       width: (u) => 0.72 + 0.08 * breath * breathe(u),
@@ -126,7 +123,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       sizeOver: keys([0, 0], [0.22, 1], [0.5, 0.72], [0.76, 0.96], [1, 0]),
       rot: 0,
       alphaOver: fade(0.16, 0.26),
-      color: pickupGrad,
+      color: twinkleGrad,
       glow: 0.95,
       close: closeParticles,
     });
@@ -149,7 +146,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       sizeOver: keys([0, 0.2], [0.18, 1], [0.78, 0.75], [1, 0.05]),
       alphaOver: fade(0.14, 0.3),
       wobble: { amp: 0.06 * S, freq: 1.4 },
-      color: pickupGrad,
+      color: moteGrad,
       glow: 0.95,
       close: closeParticles,
     });
@@ -171,8 +168,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
     name: 'glint',
     pos: [0, Math.min(0.46 * S, colH * 0.48)],
     size: 0.72 * fx.p.glintSize * S,
-    color: 'gold',
-    color2: hot,
+    color: 'primary',
+    color2: 'accent',
     glow: soft ? 1 : 0.4,
     p: {
       sweep: glintSweep,
@@ -186,7 +183,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
   fx.light({
     name: 'light',
     pos: [0, 0.42 * S],
-    color: 'gold',
+    color: 'primary',
     intensity: (u) => 0.45 + 0.3 * Math.min(1, breath * breathe(u)),
     radius: 2.2 * S + 0.6,
     close: { alpha: fall(0, ease.out) },
@@ -201,6 +198,8 @@ export default defineEffect({
   id: 'pickup.idle-glow',
   title: 'Pickup glow',
   category: 'pickup',
+  kind: 'glow',
+  objects: [],
   use: 'Marks an item lying in the world so the player sees it can be picked up; place at the item base on the ground and stop it when collected.',
   find: {
     en: ['pickup glow', 'item glow', 'loot shimmer', 'ground pickup', 'collectible marker', 'item sparkle', 'idle shimmer'],
@@ -217,12 +216,12 @@ export default defineEffect({
   extentMax: 5.8,
   params: {
     size: { default: 1.0, min: 0.5, max: 2.0, about: 'Overall size of the floor ring, light column and glint; 1 fits an item one unit wide.' },
-    twinkles: { default: 3, min: 0, max: 10, about: 'Average number of tiny star twinkles blinking around the item at varying heights.' },
+    twinkles: { default: 3, min: 0, max: 10, about: 'Average number of tiny star twinkles blinking around the item at varying heights (0 for none).' },
     columnHeight: { default: 1.6, min: 0.6, max: 2.4, about: 'Height of the faint glow column rising above the floor ring at size 1, in units.' },
     ringWidth: { default: 1.0, min: 0.45, max: 2.2, about: 'Thickness of the breathing ring on the floor, as a share of the usual width.' },
     breath: { default: 1.0, min: 0.1, max: 2.0, about: 'How deeply the floor ring and glow column breathe in and out each 2 s loop.' },
     glintSize: { default: 1.0, min: 0.4, max: 1.8, about: 'Size of the highlight glint that crosses the item once per loop.' },
-    motes: { default: 4, min: 0, max: 14, about: 'Gentle light motes rising up the column per second.' },
+    motes: { default: 4, min: 0, max: 14, about: 'Gentle light motes rising up the column per second (0 for none).' },
   },
   variants: {
     rare: {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "jump.takeoff",
   "src": {
-    "effects/jump/takeoff.ts": "90f34b55bd5377a37f273f4bcb5c63e0694e6ef31c22675f80015cce3fd40e1a"
+    "effects/jump/takeoff.ts": "a61f8806c0b5454e035f390ed84d1cd1e2c14baa7a1ae98c28ce854ec1b47608"
   },
   "kind": "vapour",
   "kind2": "rings",

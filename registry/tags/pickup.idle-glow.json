@@ -2,7 +2,7 @@
   "v": 1,
   "id": "pickup.idle-glow",
   "src": {
-    "effects/pickup/idle-glow.ts": "92fe14f0bcb511e4e7520e5a824c2b85ec3b238ef6bc349d4bfdf1ed41f9237f"
+    "effects/pickup/idle-glow.ts": "de4a91247bed2452de30b76bf619e0c6fc8465fa6a8f49840b6db5ac1c24160d"
   },
   "kind": "glow",
   "kind2": "glints",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.burst",
   "src": {
-    "effects/heal/burst.ts": "3f82d32e52e04086ade2a1ce12502787751c6b35594ec89a4536661d8d9432a5"
+    "effects/heal/burst.ts": "eb2cf597648cf342b520c9aa8df201b17d10cd86cddbdb5c3e211953cb02a3e5"
   },
   "kind": "glow",
   "kind2": "motes",

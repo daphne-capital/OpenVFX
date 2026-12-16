@@ -38,11 +38,16 @@ export const bladeCut = defineShape({
   float glowR = min(0.16, 0.045 + pxW * 1.3);
   float g = EDGE * 0.65 * p_bloom * halo(max(d, 0.0), glowR) * step(0.005, p_edgeW);
   float a = max(inside, g);
-  // Hot core along each edge spine, primary across the body, secondary in the outer halo.
+  // Hot core along each edge spine, primary along the inner cutting lip, secondary along the outer bevel, tips and outer halo.
   float spine = clamp(1.0 - dEdgeY / max(pxW, 0.012), 0.0, 1.0);
-  vec3 fillCol = mix(c0, c1, spine * spine);
+  float tip = smoothstep(0.24, 0.82, ax);
+  float outerLip = smoothstep(-pxW * 0.15, pxW * 0.52, abs(uv.y) - sep) * smoothstep(0.04, 0.32, p_split);
+  float secMix = clamp(max(outerLip * 0.88, tip * 0.68 + p_split * 0.36), 0.0, 0.92);
+  vec3 baseCol = mix(c0, c2, secMix);
+  float coreAmt = spine * spine * (1.0 - 0.25 * p_split) * (1.0 - 0.25 * tip);
+  vec3 fillCol = mix(baseCol, c1, coreAmt);
   vec3 body = mix(fillCol, inked(fillCol, d), smoothstep(0.048, 0.115, pxW));
-  vec3 col = mix(mix(c2, c0, 0.55), body, inside);
+  vec3 col = mix(mix(c2, c0, 0.45), body, inside);
   return vec4(col, a);
 }`,
 });

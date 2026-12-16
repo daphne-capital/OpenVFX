@@ -32,14 +32,14 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ringShape = flat ? solidRing : ring;
   fx.shape(ringShape, {
     name: 'ring', space: 'ground', dur: 0.27, size: ringR * ROOM * k,
-    color: 'primary', color2: 'core', glow: flat ? 0.1 : 0.78,
-    alpha: flat ? 1 : keys([0, 0.9], [0.3, 0.85], [1, 0]),
+    color: 'primary', color2: 'core', glow: flat ? 0.1 : 0.58,
+    alpha: flat ? 1 : keys([0, 0.96], [0.45, 0.88], [1, 0]),
     p: {
       radius: ramp(0.18 / ROOM, 0.88 / ROOM, ease.outCubic),
       width: flat
         ? keys([0, (0.21 * Math.sqrt(chunk)) / ROOM], [0.5, (0.14 * Math.sqrt(chunk)) / ROOM], [0.95, 0])
-        : ramp(0.15 / ROOM, 0.015 / ROOM, ease.out),
-      ...(flat ? {} : { bloom: 0.85 }),
+        : ramp(0.16 / ROOM, 0.018 / ROOM, ease.out),
+      ...(flat ? {} : { bloom: 0.75 }),
     },
   });
 
@@ -47,19 +47,19 @@ function make(fx: Fx<Params>, calm: boolean): void {
   // Split into symmetric left and right jets with leading billows and a low trailing tail so the sideways squirt
   // reads immediately in both top-down and side-view perspectives.
   const halfDust = Math.max(1, Math.round(dustTotal * 0.5 * n));
-  const puffSizeOver = keys([0, 0.45], [0.22, 1], [0.68, 0.82], [1, 0]);
-  const puffAlphaOver = fade(0.05, 0.48);
+  const puffSizeOver = keys([0, 0.5], [0.22, 1], [0.7, 0.85], [1, 0]);
+  const puffAlphaOver = fade(0.05, 0.52);
 
   for (const side of [-1, 1] as const) {
     const dir = side > 0 ? 0.14 : Math.PI - 0.14;
     fx.sprites({
-      name: 'puffs', sprite: 'puff', count: halfDust, emit: 0.03, life: [0.19, 0.27],
+      name: 'puffs', sprite: 'puff', count: halfDust, emit: 0.03, life: [0.2, 0.28],
       from: { shape: 'box', w: 0.16 * scale, h: 0.06 * scale, at: [side * 0.18 * scale, 0.05 * scale] },
       dir, spread: 0.32, speed: [3.5 * squirt * scale, 6.2 * squirt * scale], drag: 6.2, gravity: -0.75,
-      size: soft ? [0.17 * scale, 0.3 * scale] : [0.12 * scale, 0.2 * scale], sizeOver: puffSizeOver,
-      alpha: soft ? 0.64 : 1, alphaOver: puffAlphaOver,
+      size: soft ? [0.22 * scale, 0.35 * scale] : [0.15 * scale, 0.24 * scale], sizeOver: puffSizeOver,
+      alpha: soft ? 0.9 : 1, alphaOver: puffAlphaOver,
       rot: [0, TAU], spin: calm ? 0 : [side * -4.5, side * -1.8],
-      color: ['core', 'primary', 'secondary'], glow: soft ? 0.22 : 0,
+      color: 'secondary', glow: soft ? 0.14 : 0,
     });
   }
 
@@ -72,7 +72,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       dir: UP, spread: 1.15, speed: [3.2 * hop * scale, 4.9 * hop * scale], drag: 1.8, gravity: 15.0,
       size: [0.044 * scale * speckScale, 0.072 * scale * speckScale],
       sizeOver: keys([0, 0.6], [0.16, 1], [0.7, 0.8], [1, 0]),
-      alphaOver: fade(0.04, 0.38), color: ['core', 'primary', 'secondary'], glow: soft ? 0.9 : 0,
+      alphaOver: fade(0.04, 0.38), color: ['core', 'secondary'], glow: soft ? 0.6 : 0,
     });
   }
 
@@ -103,6 +103,8 @@ export default defineEffect({
   id: 'jump.takeoff',
   title: 'Jump dust',
   category: 'jump',
+  kind: 'vapour',
+  objects: [],
   use: 'A character leaves the ground: two fast sideways dust puffs, a flat ground ring and a few hopping specks. Play it at their feet on jump.',
   find: {
     en: ['jump dust', 'takeoff', 'jump puff', 'leap dust', 'foot puff', 'hop dust', 'push off'],
@@ -120,9 +122,9 @@ export default defineEffect({
     dust: { default: 8, min: 2, max: 24, about: 'Total dust puffs squirting left and right along the floor.' },
     squirt: { default: 1, min: 0.5, max: 1.5, about: 'How fast and far the left and right dust puffs shoot out sideways.' },
     ringSize: { default: 1, min: 0.5, max: 1.5, about: 'Radius the flat ground ring widens to under the feet, in units.' },
-    specks: { default: 4, min: 0, max: 14, about: 'How many small specks hop up from the feet on takeoff.' },
+    specks: { default: 4, min: 0, max: 14, about: 'How many small specks hop up from the feet on takeoff (0 for none).' },
     hop: { default: 1, min: 0.5, max: 1.6, about: 'How high the specks and upward air streaks hop.' },
-    lift: { default: 4, min: 0, max: 12, about: 'Number of brief upward air-push streaks at the moment of pushing off.' },
+    lift: { default: 4, min: 0, max: 12, about: 'Number of brief upward air-push streaks at the moment of pushing off (0 for none).' },
   },
   variants: {
     mud: {
@@ -148,7 +150,7 @@ export default defineEffect({
       about: 'A light nimble hop for a small creature or short jump: compact ring, two tiny puffs and three specks.',
       volume: 0.6,
       pitch: 1.35,
-      params: { size: 0.6, dust: 4, specks: 3, ringSize: 0.65, lift: 2 },
+      params: { size: 0.72, dust: 6, specks: 3, ringSize: 0.8, squirt: 0.8, hop: 0.85, lift: 2 },
     },
     superJump: {
       about: 'A charged power leap: golden burst with a wide ground ring, full sideways clouds and high-flying specks.',

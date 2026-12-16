@@ -174,12 +174,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(disc, {
     name: 'orbs', dur: flight, pos: orbA, size: (u) => orbSizeA(u) * 1.48,
     color: 'primary', color2: 'core', glow: flat ? 0 : 0.85,
-    p: { radius: 0.54, bloom: soft ? 1 : 0 },
+    p: { radius: 0.54, hole: -0.1, bloom: soft ? 1 : 0 },
   });
   fx.shape(disc, {
     name: 'orbs', dur: flight, pos: orbB, size: (u) => orbSizeB(u) * 1.48,
     color: 'accent', color2: 'core', glow: flat ? 0 : 0.85,
-    p: { radius: 0.54, bloom: soft ? 1 : 0 },
+    p: { radius: 0.54, hole: -0.1, bloom: soft ? 1 : 0 },
   });
 
   // ---- Arrival merge: the two orbs collide into one brighter starburst, shockwave ring, sparks and lingering embers.
@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'projectile.spiral-shot',
   title: 'Twin spiral shot',
   category: 'projectile',
+  kind: 'trail',
+  objects: [],
   use: 'Two glowing orbs twist around each other in a braided double helix toward a target, merging in a bright burst and shockwave ring on the "hit" signal.',
   find: {
     en: ['spiral shot', 'twin shot', 'double helix', 'helix projectile', 'braided bolt', 'twisting orbs', 'twin orbs', 'spiral spell'],
@@ -305,9 +307,9 @@ export default defineEffect({
       parts: { launch: { off: true } },
     },
     needle: {
-      about: 'A razor-fast plasma stitch: tiny heads tightly wound on thin bright threads for a crisp impact.',
-      colors: ['#3df5ff', '#0077ff', '#d9ff4d'],
-      params: { orbit: 0.25, twist: 7.5, flight: 0.24, orbSize: 0.14, ribbon: 0.13, impact: 0.65, embers: 16 },
+      about: 'A razor-fast plasma stitch: tight heads streaking far on crisp bright threads for a sharp impact.',
+      colors: ['#009ce0', '#0044d6', '#5ec200'],
+      params: { orbit: 0.28, twist: 7.5, flight: 0.3, reach: 6.6, orbSize: 0.19, trail: 0.32, ribbon: 0.19, impact: 0.9, embers: 30, sparks: 22 },
     },
     solar: {
       about: 'Twin sun-flares: large golden orbs in a broad, leisurely spiral that erupts in a wide burst.',

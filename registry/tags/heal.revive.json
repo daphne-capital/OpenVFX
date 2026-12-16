@@ -2,7 +2,7 @@
   "v": 1,
   "id": "heal.revive",
   "src": {
-    "effects/heal/revive.ts": "76d3732e09abde315387eda57ce35522767010d429f4a45e428cd3eb82866d7e"
+    "effects/heal/revive.ts": "673eab55d7360dc204d5aae4bbbab015b7e327708239024c38dea17822595126"
   },
   "kind": "glow",
   "kind2": "rings",

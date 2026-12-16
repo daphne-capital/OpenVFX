@@ -37,7 +37,7 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
   const speed = fx.p.speed * (calm ? 0.78 : 1);
   const innerSpeed = speed * fx.p.innerRatio;
   const orbR = fx.p.orbSize * k * (calm ? 1.15 : 1);
-  const innerR = orbR * 0.68;
+  const innerR = orbR * 0.74;
   const pulseAmp = calm ? fx.p.pulse * 0.25 : fx.p.pulse;
   const spinRate = calm ? 0 : fx.p.spin;
   const flashR = fx.p.flashSize * k;
@@ -67,7 +67,7 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
       size: flat
         ? keys([0, flashR * 0.85], [0.35, flashR * 1.16], [0.74, flashR * 0.52], [1, 0])
         : ramp(flashR * 0.55, flashR * 1.2, ease.outExpo),
-      rot: burstRot, color: 'primary', color2: 'core', glow: 0.9,
+      rot: burstRot, color: 'accent', color2: 'core', glow: 0.9,
       alpha: flat ? 1 : fall(0.3, ease.out),
       p: { spikes: Math.min(12, Math.max(6, count)), sharp: 1.5, inner: ramp(0.5, 0.24), jitter: 0.24 },
     });
@@ -79,20 +79,20 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
       : ramp(flashR * 0.45, flashR * 0.72, ease.outExpo),
     color: 'primary', color2: 'core', glow: 0.9,
     alpha: flat ? 1 : fall(0.35, ease.out),
-    p: { radius: 0.85, bloom: 0.7 },
+    p: { radius: 0.85, bloom: 0.7, hole: -1 },
   });
 
   // ---- 2. Expanding pop ring at the origin: gives arcade punch as the character pops into orbs.
   if (flat) {
     fx.shape(solidRing, {
       name: 'ring', at: 0.01, dur: calm ? 0.32 : 0.25, size: flashR * 1.25,
-      color: 'primary', color2: 'core', glow: 0,
+      color: 'secondary', color2: 'core', glow: 0,
       p: { radius: ramp(0.2, 0.92, ease.outCubic), width: ramp(0.22, 0, ease.out) },
     });
   } else {
     fx.shape(ring, {
       name: 'ring', at: 0.01, dur: calm ? 0.34 : 0.27, size: flashR * 1.3,
-      color: 'primary', color2: 'core', glow: 0.85,
+      color: 'secondary', color2: 'core', glow: 0.85,
       alpha: calm ? keys([0, 0], [0.22, 0.7], [1, 0]) : fall(0.2, ease.out),
       p: { radius: ramp(0.18, 0.92, ease.outCubic), width: ramp(0.18, 0.02, ease.out) },
     });
@@ -114,14 +114,14 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
     fx.sprites({
       name: 'outerOrbs', sprite: 'glow', at: 0.03, count, life: orbLife,
       speed: 0, size: orbR * 2.15, sizeOver: orbSizeOver,
-      color: ['core', 'primary', 'secondary'], alpha: 0.65, alphaOver: orbAlphaOver, glow: 1,
+      color: ['primary', 'secondary', 'secondary'], alpha: 0.65, alphaOver: orbAlphaOver, glow: 1,
       each: outerMove,
     });
   }
   fx.sprites({
     name: 'outerOrbs', sprite: 'disc', at: 0.03, count, life: orbLife,
     speed: 0, size: orbR * orbChunk, sizeOver: orbSizeOver,
-    color: ['core', 'primary', 'primary', 'secondary'], alphaOver: orbAlphaOver, glow: 0.65,
+    color: ['core', 'primary', 'secondary', 'secondary'], alphaOver: orbAlphaOver, glow: 0.65,
     each: outerMove,
   });
   // Unlined themes (neon, pixel) get a pulsing bright core heart inside each orb; outlined themes keep one clean inked disc.
@@ -135,7 +135,7 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
   }
 
   // ---- 4. Inner ring of N smaller orbs at half speed, turned half a step.
-  // Stays in the main colour family (core -> primary -> secondary) so toon/pixel never crossfade into muddy grey.
+  // Painted in the accent role so the inner ring reads as a distinct layer and all three colour roles carry real weight.
   const innerLife = flat ? 0.84 : 0.88;
   const innerMove = ringMotion(innerSpeed, 0.14, halfStep, spinRate * 0.85, pulseAmp, 2.5, seedPhase + Math.PI * 0.5);
 
@@ -143,21 +143,21 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
     fx.sprites({
       name: 'innerOrbs', sprite: 'glow', at: 0.05, count, life: innerLife,
       speed: 0, size: innerR * 2.05, sizeOver: orbSizeOver,
-      color: ['core', 'primary', 'secondary'], alpha: 0.58, alphaOver: orbAlphaOver, glow: 1,
+      color: ['core', 'accent', 'accent'], alpha: 0.58, alphaOver: orbAlphaOver, glow: 1,
       each: innerMove,
     });
   }
   fx.sprites({
     name: 'innerOrbs', sprite: 'disc', at: 0.05, count, life: innerLife,
     speed: 0, size: innerR * orbChunk, sizeOver: orbSizeOver,
-    color: ['core', 'primary', 'secondary'], alphaOver: orbAlphaOver, glow: 0.65,
+    color: ['core', 'accent', 'accent'], alphaOver: orbAlphaOver, glow: 0.65,
     each: innerMove,
   });
   if (!hasOutline) {
     fx.sprites({
       name: 'innerOrbs', sprite: 'disc', at: 0.05, count, life: innerLife,
       speed: 0, size: innerR * 0.48 * orbChunk, sizeOver: coreSizeOver,
-      color: ['core', 'core', 'primary'], alphaOver: orbAlphaOver, glow: 0.95,
+      color: ['core', 'core', 'accent'], alphaOver: orbAlphaOver, glow: 0.95,
       each: ringMotion(innerSpeed, 0.14, halfStep, spinRate * 0.85, pulseAmp * 1.2, 2.5, seedPhase + Math.PI * 0.5 + 0.5),
     });
   }
@@ -167,9 +167,9 @@ function makeBurst(fx: Fx<Param>, calm: boolean): void {
     const sparkCount = fx.p.sparks * fx.intensity;
     fx.sprites({
       name: 'sparks', sprite: 'spark', at: 0.01, count: sparkCount, emit: 0.05,
-      life: flat ? [0.22, 0.4] : [0.26, 0.48], from: { shape: 'ring', r: 0.36 },
+      life: flat ? [0.28, 0.48] : [0.32, 0.56], from: { shape: 'ring', r: 0.36 },
       speed: calm ? [speed * 0.85, speed * 1.35] : [speed * 1.2, speed * 2.1], drag: 3.2,
-      size: [0.055, 0.085], aspect: [2.0, 3.2],
+      size: [0.075, 0.11], aspect: [2.0, 3.2],
       sizeOver: flat ? keys([0, 0.6], [0.15, 1], [0.7, 0.45], [0.85, 0], [1, 0]) : bump(0.18),
       alphaOver: flat ? 1 : fade(0.05, 0.4),
       color: ['core', 'accent', 'accent'], glow: 0.95,
@@ -192,6 +192,8 @@ export default defineEffect({
   id: 'death.eight-way-burst',
   title: 'Defeat burst',
   category: 'death',
+  kind: 'rings',
+  objects: [],
   use: 'A player or enemy is defeated in classic arcade style and pops into symmetric pulsing rings of orbs. Play it at the character centre.',
   find: {
     en: ['defeat burst', 'eight way burst', 'death burst', 'arcade death', 'death orbs', 'enemy death', 'player death', 'orb ring'],
@@ -212,18 +214,18 @@ export default defineEffect({
     pulse: { default: 0.28, min: 0, max: 0.55, about: 'How strongly each orb pulses in size as it flies out; 0 keeps the orbs steady.' },
     spin: { default: 0, min: -2.5, max: 2.5, about: 'Angular twist of the rings in radians per second; 0 flies straight out, non-zero curves into a pinwheel.' },
     flashSize: { default: 1.2, min: 0.4, max: 2.2, about: 'Size of the opening flash and pop ring at the origin, in units.' },
-    sparks: { default: 16, min: 0, max: 40, about: 'How many small energy sparks shoot out from the pop ahead of the orbs.' },
+    sparks: { default: 16, min: 0, max: 40, about: 'How many small energy sparks shoot out from the pop ahead of the orbs; 0 for none.' },
   },
   variants: {
     boss: {
       about: 'A dramatic boss defeat: sixteen large, fast-pulsing crimson-gold orbs spiralling outward with heavy shake.',
-      colors: ['#ff3b5c', '#ff9d2e', '#fff4b8'],
+      colors: ['#ff3b5c', '#ff9d2e', '#ffd84d'],
       params: { orbs: 16, speed: 4.4, orbSize: 0.38, pulse: 0.45, spin: 1.4, flashSize: 1.8, sparks: 32 },
       shake: 1.8, hitstop: 1.5, volume: 1.25,
     },
     retro: {
       about: 'A pure arcade burst: crisp eight-way orbs in chunky pixel art with no pop ring or extra sparks.',
-      colors: ['#3cf0ff', '#1e6bff', '#ffffff'], pixel: 3, fps: 12, edge: 0, solid: 0.85,
+      colors: ['#3cf0ff', '#1e6bff', '#6e45ff'], pixel: 3, fps: 12, edge: 0, solid: 0.85,
       params: { orbs: 8, speed: 3.0, orbSize: 0.32, pulse: 0.4, sparks: 0 },
       parts: { ring: { off: true } },
     },
@@ -233,15 +235,16 @@ export default defineEffect({
       params: { orbs: 12, speed: 3.6, innerRatio: 0.65, spin: 2.2, orbSize: 0.26 },
     },
     mini: {
-      about: 'A compact defeat pop for small enemies: four crisp orbs with a tight reach and no inner ring.',
-      scale: 0.65,
-      params: { orbs: 4, speed: 2.2, orbSize: 0.26, flashSize: 0.75, sparks: 6 },
+      about: 'A compact defeat pop for small enemies: four crisp crimson-orange orbs with a tight reach and no inner ring.',
+      colors: ['#ff4d2e', '#9e1946', '#ffaa00'],
+      scale: 0.78,
+      params: { orbs: 4, speed: 2.2, orbSize: 0.36, flashSize: 1.05, sparks: 10 },
       parts: { innerOrbs: { off: true } },
       shake: 0.4, volume: 0.65,
     },
     phantom: {
       about: 'A ghostly green dissipation: six slow orbs drifting apart with a dim flash and no pop ring.',
-      colors: ['#6bffb8', '#1f7a68', '#d9fff0'], speed: 0.7,
+      colors: ['#6bffb8', '#1f7a68', '#38d9a9'], speed: 0.7,
       params: { orbs: 6, speed: 2.4, innerRatio: 0.35, orbSize: 0.34, pulse: 0.15, sparks: 22 },
       parts: { ring: { off: true }, flash: { opacity: 0.5 } },
     },

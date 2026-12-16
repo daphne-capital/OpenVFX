@@ -121,11 +121,16 @@ vec4 shape(vec2 uv) {
   float glowA = EDGE * p_bloom * 0.42 * halo(max(d, 0.0), 0.11) * edgeFade;
   float alpha = max(body, glowA) * edgeFade;
 
-  // Brightest at the shoulder roots (c1), warm radiant main colour across plumes (c0), subtle tip shade (c2).
+  // Brightest at the shoulder roots and quills (c1), warm radiant main colour across inner plumes (c0), sweeping secondary shade across outer primaries (c2).
   float rootDist = length((p - vec2(0.16, 0.04)) * vec2(1.05, 1.15));
-  float rootBright = exp(-rootDist * 3.5) * (0.68 + 0.32 * isCovert);
-  vec3 plumeCol = mix(c0, c2, smoothstep(0.55, 1.0, bestS) * (0.28 + 0.20 * bestF) * (1.0 - 0.65 * isCovert));
-  float hotMix = clamp(rootBright * 0.78 + bestQuill * (0.18 + 0.14 * isCovert) + isCovert * 0.08, 0.0, 0.85);
+  float rootBright = exp(-rootDist * 4.2) * (0.62 + 0.38 * isCovert) * (0.35 + 0.65 * openAmt);
+  float tipMix = mix(
+    smoothstep(0.24, 0.80, bestS) * (0.72 + 0.24 * bestF),
+    smoothstep(0.45, 0.96, bestS) * (0.28 + 0.20 * bestF),
+    isCovert
+  );
+  vec3 plumeCol = mix(c0, c2, tipMix);
+  float hotMix = clamp(rootBright * 0.58 + bestQuill * (0.22 + 0.16 * isCovert) + isCovert * 0.06, 0.0, 0.72);
   vec3 col = mix(plumeCol, c1, hotMix);
 
   // Apply crisp ink outlines on flat themes, keeping outer halos soft on glowing themes.

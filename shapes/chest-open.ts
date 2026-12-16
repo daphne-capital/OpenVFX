@@ -4,7 +4,7 @@ import { defineShape } from '../core/define.ts';
 /** A crisp horizontal line of light leaking from the chest lid seam before the burst. */
 export const chestSeam = defineShape({
   name: 'chest-seam',
-  about: 'A glowing horizontal slit of light leaking from a chest seam (c0 warm gold, c1 hot core).',
+  about: 'A glowing horizontal slit of light leaking from a chest seam (c0 main light, c1 bright accent core).',
   params: {
     /** Half-width of the horizontal slit in uv units. */
     width: 0.78,
@@ -53,8 +53,8 @@ vec4 shape(vec2 uv) {
 export const chestRays = defineShape({
   name: 'chest-rays',
   about:
-    'A widening upward fan of golden light shafts bursting out of a chest opening at the bottom of the quad ' +
-    '(c0 warm gold, c1 blazing core, c2 deeper outer glow).',
+    'A widening upward fan of light shafts bursting out of a chest opening at the bottom of the quad ' +
+    '(c0 main rays, c1 bright mouth and spine, c2 outer shafts and tips).',
   params: {
     /** Half-angle of the fan in radians (0.25 narrow, 1.05 very wide). */
     fan: 0.75,
@@ -148,11 +148,13 @@ vec4 shape(vec2 uv) {
   float softA = clamp(max(max(softShaft, softGlow), max(wash, max(mouthFill, mouthGlow))) * inFan * aboveMouth, 0.0, 1.0);
   float a = mix(softA, flatA, S);
 
-  // Colour: blazing c1 core at the chest mouth and down each shaft's spine, shifting to warm c0 gold.
+  // Colour: blazing c1 at the chest mouth and lower shaft spines, rich c0 mid-body, c2 sweeping through outer rays and upper tips.
   float spine = clamp(1.0 - abs(f + sway) / max(shaftW, 0.01), 0.0, 1.0);
-  float nearMouth = smoothstep(0.68, 0.0, lenT);
-  vec3 col = mix(c2, c0, clamp(0.45 + 0.55 * nearMouth, 0.0, 1.0));
-  col = mix(col, c1, clamp(0.55 * nearMouth * nearMouth + 0.42 * spine * nearMouth + 0.55 * mouthFill, 0.0, 1.0));
+  float nearMouth = smoothstep(0.65, 0.0, lenT);
+  float outerMix = clamp(smoothstep(0.38, 0.9, lenT) * 0.85 + 0.28 * cellNorm * cellNorm, 0.0, 1.0);
+  vec3 col = mix(c0, c2, outerMix);
+  float hotMix = clamp(0.54 * nearMouth * nearMouth + 0.36 * spine * nearMouth + 0.65 * mouthFill, 0.0, 1.0);
+  col = mix(col, c1, hotMix);
   // Scale ink distance so toon outlines stay a delicate rim and never swallow thin golden shafts.
   float inkScale = max(1.0, 0.14 / max(min(shaftUvHalfW, max(mouthH, 0.04)), 0.01));
   vec3 outCol = mix(col, inked(col, flatUnion * inkScale), S);

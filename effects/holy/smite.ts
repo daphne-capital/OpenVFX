@@ -33,10 +33,13 @@ function make(fx: Fx<Param>, calm: boolean): void {
   const ringR = fx.p.ringRadius * S;
   const rayCount = Math.round(fx.p.rayCount);
 
-  // Use 'core' for the white-hot centre when it is lighter than 'gold'; on light neon backdrops 'core' turns deep ink,
-  // so keep 'gold' as the main holy hue and let 'core' accent only where it stays luminous.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const holyGrad: readonly Role[] = [hot, 'gold', 'gold'];
+  // Default holy palette stays golden; when the effect or a part is recoloured, map across primary, secondary and core
+  // so every colour in a game's list shows on a real share of the strike over both dark and light backdrops.
+  const defaultHot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
+  const main = (part: string): Role => (fx.recoloured(part) ? 'primary' : 'gold');
+  const sec = (part: string): Role => (fx.recoloured(part) ? 'secondary' : 'gold');
+  const hot = (part: string): Role => (fx.recoloured(part) ? 'core' : defaultHot);
+  const grad = (part: string): readonly Role[] => [hot(part), main(part), sec(part)];
 
   // ---- 1. Four-point glint high in the sky above the target, vanishing cleanly as the blade drops out of it ----
   const dropDist = calm ? len * 0.28 : len * 0.46;
@@ -47,9 +50,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     dur: 0.11,
     pos: [0, skyY],
     size: (0.9 + 0.25 * guard) * S,
-    color: 'gold',
-    color2: hot,
-    color3: 'gold',
+    color: main('glint'),
+    color2: hot('glint'),
+    color3: sec('glint'),
     glow: soft ? 1 : 0.45,
     p: {
       horiz: keys([0, 0.35], [0.42, 0.9], [0.78, 0.65], [1, 0]),
@@ -70,8 +73,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       at: HIT_AT,
       dur: 0.48,
       size: ringQuad,
-      color: 'gold',
-      color2: hot,
+      color: sec('ring'),
+      color2: hot('ring'),
       glow: 0.45,
       p: {
         radius: ramp(0.14, 0.86, ease.outCubic),
@@ -85,8 +88,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       at: HIT_AT,
       dur: 0.5,
       size: ringQuad,
-      color: 'gold',
-      color2: hot,
+      color: sec('ring'),
+      color2: hot('ring'),
       alpha: keys([0, 0], [0.1, 0.96], [0.65, 0.58], [1, 0]),
       glow: 0.85,
       p: {
@@ -104,9 +107,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     dur: 0.62,
     pos: [0, raySize * 0.82],
     size: [raySize * 1.08, raySize],
-    color: 'gold',
-    color2: hot,
-    color3: 'gold',
+    color: main('rays'),
+    color2: hot('rays'),
+    color3: sec('rays'),
     glow: soft ? 0.85 : 0.35,
     p: {
       rays: rayCount,
@@ -135,9 +138,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     dur: bladeDur,
     pos: bladePos,
     size: [hw, hh],
-    color: 'gold',
-    color2: hot,
-    color3: 'gold',
+    color: main('blade'),
+    color2: hot('blade'),
+    color3: sec('blade'),
     glow: soft ? 0.92 : 0.3,
     p: {
       hw,
@@ -159,9 +162,9 @@ function make(fx: Fx<Param>, calm: boolean): void {
     dur: calm ? 0.26 : 0.24,
     pos: [0, 0.06 * S],
     size: flashSize,
-    color: 'gold',
-    color2: hot,
-    color3: 'gold',
+    color: main('impactFlash'),
+    color2: hot('impactFlash'),
+    color3: sec('impactFlash'),
     glow: soft ? 1 : 0.45,
     p: {
       horiz: keys([0, 0.3], [0.2, 0.92], [0.72, 0.85], [1, 0]),
@@ -182,8 +185,8 @@ function make(fx: Fx<Param>, calm: boolean): void {
       dur: 0.32,
       pos: [0, 0.1 * S],
       size: ramp(0.95 * S, 1.65 * S, ease.outCubic),
-      color: 'gold',
-      color2: hot,
+      color: sec('impactFlash'),
+      color2: hot('impactFlash'),
       alpha: keys([0, 0], [0.12, calm ? 0.48 : 0.7], [1, 0]),
       glow: 0.95,
       p: { radius: 0.9, power: 1.85 },
@@ -208,7 +211,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     aspect: [2.4, 4.2],
     sizeOver: fall(0.35),
     alphaOver: fade(0.05, 0.35),
-    color: holyGrad,
+    color: grad('impactFlash'),
     glow: 0.95,
   });
 
@@ -234,7 +237,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       rot: [-0.85, 0.85],
       spin: calm ? [-0.7, 0.7] : [-1.5, 1.5],
       wobble: { amp: 0.22 * S, freq: 2.4 },
-      color: [hot, 'gold', 'gold'],
+      color: grad('feathers'),
       alphaOver: fade(0.12, 0.28),
       glow: soft ? 0.82 : 0.25,
     });
@@ -259,7 +262,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     sizeOver: keys([0, 0.25], [0.18, 1], [0.75, 0.85], [1, 0.06]),
     alphaOver: fade(0.1, 0.3),
     wobble: { amp: 0.08 * S, freq: 2.2 },
-    color: holyGrad,
+    color: grad('motes'),
     glow: 0.95,
   });
 
@@ -280,7 +283,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     sizeOver: bump(0.32),
     rot: 0,
     alphaOver: fade(0.12, 0.35),
-    color: [hot, 'gold', 'gold'],
+    color: [hot('motes'), hot('motes'), main('motes')],
     glow: 1,
   });
 
@@ -290,7 +293,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     at: HIT_AT,
     dur: 0.75,
     pos: [0, 0.8 * S],
-    color: 'gold',
+    color: main('light'),
     intensity: keys([0, 0], [0.08, calm ? 1.5 : 2.8], [0.35, 1.4], [1, 0]),
     radius: (3.2 + ringR) * 1.35,
   });
@@ -313,6 +316,8 @@ export default defineEffect({
   id: 'holy.smite',
   title: 'Smite',
   category: 'holy',
+  kind: 'glints',
+  objects: ['blade'],
   use: 'A blade of holy light drops from the sky onto a foe, bursts in a four-point flash, floor ring and upward rays, then dissolves into rising motes; place at the target on the ground.',
   find: {
     en: ['holy smite', 'smite', 'divine strike', 'heavenly sword', 'light blade', 'paladin smite', 'judgment', 'holy spear', 'sacred strike'],
@@ -332,7 +337,7 @@ export default defineEffect({
     bladeWidth: { default: 0.52, min: 0.24, max: 0.85, about: 'Width of the blade in units at size 1; narrow reads as a spear, wide as a greatsword.' },
     guard: { default: 1.0, min: 0.0, max: 1.7, about: 'Width of the winged crossguard on the hilt; 0 makes a sleek spear, 1.7 a grand greatsword.' },
     ringRadius: { default: 1.9, min: 0.9, max: 3.0, about: 'Radius of the glowing ring of light bursting along the floor at size 1, in units.' },
-    feathers: { default: 16, min: 0, max: 36, about: 'Number of feathers of light drifting gently downward around the strike.' },
+    feathers: { default: 16, min: 0, max: 36, about: 'Number of feathers of light drifting gently downward around the strike; 0 for none.' },
     motes: { default: 28, min: 6, max: 60, about: 'Number of bright motes and glints rising skyward as the blade dissolves.' },
   },
   variants: {

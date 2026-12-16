@@ -103,7 +103,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
         name: 'sparks', sprite: 'spark', at: 0.02, emit: 0.035, count: back, life: [0.13, 0.26],
         from: cutLine, dir: ang + Math.PI, spread: 0.22, speed: [sparkSpeed * 0.38, sparkSpeed * 0.76], drag: 4.8, gravity: 5.5,
         size: [0.042, 0.072], aspect: [2.4, 4.4], sizeOver: keys([0, 1], [0.55, 0.85], [1, 0]),
-        alphaOver: fall(0.72), color: ['core', 'primary', 'secondary'], glow: 0.95,
+        alphaOver: fall(0.72), color: ['primary', 'secondary'], glow: 0.95,
       });
     }
   }
@@ -117,7 +117,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       from: cutLine, dir: ang, spread: 0.3, speed: [dropSpeed * 0.45, dropSpeed], drag: 2.6, gravity: 11,
       size: [0.058, 0.095], aspect: [1.35, 2.1], rot: 'velocity',
       sizeOver: keys([0, 0.72], [0.15, 1], [0.7, 0.85], [1, 0]),
-      alphaOver: fall(0.76), color: ['core', 'primary', 'secondary'], glow: soft ? 0.65 : 0.1,
+      alphaOver: fall(0.76), color: ['primary', 'secondary'], glow: soft ? 0.65 : 0.1,
     });
   }
 
@@ -135,7 +135,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'edges', sprite: 'mote', at: 0.085, emit: 0.04, count: edgeCount, life: [0.12, 0.2],
     from: { shape: 'line', from: [-ca * halfLine * 0.62, -sa * halfLine * 0.62], to: [ca * halfLine * 0.62, sa * halfLine * 0.62] },
     dir: ang, spread: 0.45, speed: [0.4, 1.3], drag: 4, gravity: 1.5,
-    size: [0.045, 0.072], sizeOver: bump(0.25), alphaOver: fall(0.7), color: ['core', 'primary'], glow: 0.9,
+    size: [0.045, 0.072], sizeOver: bump(0.25), alphaOver: fall(0.7), color: ['core', 'primary', 'secondary'], glow: 0.9,
     each: peelOut,
   });
 
@@ -150,6 +150,8 @@ export default defineEffect({
   id: 'impact.blade-hit',
   title: 'Blade hit',
   category: 'impact',
+  kind: 'spray',
+  objects: [],
   use: 'A sword, axe or claw cuts into a target: place it on the contact point and match cutAngle (or rotation) to the blade.',
   find: {
     en: ['blade hit', 'sword hit', 'cut', 'slice', 'slash hit', 'claw mark', 'gash', 'melee cut', 'cleave'],
@@ -165,7 +167,7 @@ export default defineEffect({
   params: {
     cutLength: { default: 2.4, min: 1.1, max: 4.5, about: 'Total length of the cut line across the target, in units; 2.4 reaches cleanly past a character.' },
     cutAngle: { default: 0.48, min: -1.57, max: 1.57, about: 'Angle of the blade cut in radians: 0 is horizontal, 0.48 diagonal, 1.57 vertical.' },
-    sparkCount: { default: 14, min: 0, max: 36, about: 'Number of bright sparks sprayed tightly along the cut line.' },
+    sparkCount: { default: 14, min: 0, max: 36, about: 'Number of bright sparks sprayed tightly along the cut line; 0 for none.' },
     cutWidth: { default: 1, min: 0.45, max: 2.2, about: 'Thickness of the blade line and its splitting edges: 0.45 is a fine katana, 2.2 a heavy cleaver.' },
     splitGap: { default: 1, min: 0.25, max: 2.2, about: 'How wide the cut splits open from the middle before the two glowing edges fade.' },
     droplets: { default: 10, min: 0, max: 28, about: 'Number of droplets and chips sprayed along the cut line; 0 leaves sparks only.' },
@@ -190,9 +192,9 @@ export default defineEffect({
       parts: { edges: { off: true } },
     },
     dagger: {
-      about: 'A quick dagger nick: a short, fast near-horizontal cut with a small flash and a light flick of sparks.',
-      speed: 1.35,
-      params: { cutLength: 1.3, cutAngle: 0.12, cutWidth: 0.65, splitGap: 0.55, sparkCount: 8, droplets: 4, sparkSpeed: 6.5, flashSize: 0.45 },
+      about: 'A quick dagger nick: a short, fast near-horizontal jade-steel cut with a sharp glint and a tight flick of sparks.',
+      colors: ['#14b8a6', '#0f4c5c', '#e6fffb'], speed: 1.2,
+      params: { cutLength: 1.85, cutAngle: 0.12, cutWidth: 0.95, splitGap: 0.85, sparkCount: 14, droplets: 6, sparkSpeed: 7.5, flashSize: 0.82 },
     },
     plasma: {
       about: 'An energy-blade slice: a glowing violet-cyan cut that splits wide and sheds crackling sparks without droplets.',

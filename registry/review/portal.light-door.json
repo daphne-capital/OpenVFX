@@ -1,16 +1,16 @@
 {
   "id": "portal.light-door",
-  "author": "neon",
+  "author": "fix-53",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/portal/light-door.ts": "69a3f0aa834081b82f444ab07f8c30687996f9e1660d72a28bab301a3217e2a5",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
+    "effects/portal/light-door.ts": "d82d97e141d88cd589bb579bc5d0aae6fd375828f07940c0e78b22e0eb5800a0",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-door.ts": "5ee96d43a869c6fa7c06b37803fdf99dde4e9755c4221e099a5649a4fb37e6db"
   },
-  "sheet": "9e28b3e13a3ea3968f6d158921fc5c85d9e6b0b5b301d2eabd4437036a1db5ca",
-  "at": "2026-12-14T09:32:59.975Z",
+  "sheet": "1ab090112767d78a4e919bc71dc66d36770a77aa8564aa40346a02acdfb098af",
+  "at": "2026-12-16T16:16:12.293Z",
   "history": []
 }

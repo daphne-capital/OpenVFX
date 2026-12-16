@@ -93,7 +93,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     loop: false,
     dur: OPEN,
     size: (u) => ringQuad * openRingScale(u),
-    color: 'primary',
+    color: 'accent',
     color2: 'core',
     color3: 'secondary',
     glow: soft ? 0.85 : 0.25,
@@ -115,7 +115,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     loop: false,
     dur: OPEN,
     size: (u) => ringQuad * openRingScale(u),
-    color: 'primary',
+    color: 'accent',
     color2: 'core',
     color3: 'secondary',
     glow: soft ? 0.95 : 0.3,
@@ -144,7 +144,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'rings',
     at: OPEN,
     size: (u) => ringQuad * (1 + 0.035 * pulseAmp * beat(u)),
-    color: 'primary',
+    color: 'accent',
     color2: 'core',
     color3: 'secondary',
     glow: soft ? 0.85 : 0.25,
@@ -190,7 +190,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'rings',
     at: OPEN,
     size: (u) => ringQuad * (1 + 0.035 * pulseAmp * beat(u)),
-    color: 'primary',
+    color: 'accent',
     color2: 'core',
     color3: 'secondary',
     glow: soft ? 0.95 : 0.3,
@@ -215,7 +215,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.05, 0.09],
       sizeOver: keys([0, 0.15], [0.16, 1], [0.76, 0.75], [1, 0]),
       alphaOver: fade(0.08, 0.25),
-      color: ['core', 'accent', 'primary'],
+      color: ['accent', 'core', 'primary'],
       glow: 0.95,
       close: shutMotes,
     });
@@ -245,7 +245,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.05, 0.085],
       sizeOver: keys([0, 0.7], [0.2, 1], [0.75, 0.7], [1, 0]),
       alphaOver: 1,
-      color: ['core', 'primary'],
+      color: ['accent', 'core', 'primary'],
       glow: 1,
     });
   }
@@ -259,6 +259,8 @@ export default defineEffect({
   id: 'energy.orb',
   title: 'Energy orb',
   category: 'energy',
+  kind: 'glow',
+  objects: [],
   use: 'A floating power core, magic orb or charged object hovering in place: place it at the orb centre and stop it when collected or spent.',
   find: {
     en: ['energy orb', 'power core', 'magic orb', 'floating orb', 'plasma sphere', 'charged orb', 'energy ball', 'mana orb'],
@@ -281,7 +283,7 @@ export default defineEffect({
     ringSpeed: { default: 1, min: -3, max: 3, about: 'Whole orbits the ring glints complete per 2 s loop; negative reverses direction, 0 holds still.' },
     pulse: { default: 1.0, min: 0.2, max: 2.4, about: 'Strength of the once-a-second swell and brightness beat.' },
     shell: { default: 1.0, min: 0.4, max: 2.2, about: 'Thickness multiplier for the flickering outer shell and orbital rings.' },
-    motes: { default: 10, min: 0, max: 28, about: 'Charged energy motes drifting around the orb per second.' },
+    motes: { default: 10, min: 0, max: 28, about: 'Charged energy motes drifting around the orb per second; 0 for none.' },
   },
   variants: {
     reactor: {

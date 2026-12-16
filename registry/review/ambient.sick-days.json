@@ -1,0 +1,15 @@
+{
+  "id": "ambient.sick-days",
+  "author": "build-28",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sick-days.ts": "46a31e0daa3e90dfd575ceb0006177e9e1095003d4618a43384a72480a7e622f",
+    "shapes/ambient-sick-days.ts": "2e55fe15b8908bbf268fc1ecca501eb5d9490a76a6aa21d4e8fffd6c7fdbc03e"
+  },
+  "sheet": "28fbf5b1d9eb5b448ab4ef23bee183e3c62a3253b767b98e48d8684882e335e3",
+  "at": "2026-12-16T15:13:54.973Z",
+  "history": []
+}

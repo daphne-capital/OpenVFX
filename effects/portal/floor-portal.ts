@@ -193,7 +193,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.065, 0.115],
       sizeOver: moteSize,
       alphaOver: fade(0.08, 0.2),
-      color: ['core', 'primary', 'secondary'],
+      color: ['core', 'core', 'primary', 'secondary'],
       glow: soft ? 1 : 0.25,
       close: shrinkOut,
     });
@@ -212,7 +212,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       size: [0.056, 0.095],
       sizeOver: moteSize,
       alphaOver: fade(0.06, 0.22),
-      color: ['core', 'primary'],
+      color: ['core', 'core', 'primary'],
       glow: soft ? 1 : 0.22,
       close: shrinkOut,
     });
@@ -272,6 +272,8 @@ export default defineEffect({
   id: 'portal.floor-portal',
   title: 'Floor portal',
   category: 'portal',
+  kind: 'vortex',
+  objects: [],
   use: 'A flat glowing portal opens on the ground for characters or objects to drop into or rise out of. Play it on the floor and stop it to close it with a pop.',
   find: {
     en: ['floor portal', 'ground portal', 'trapdoor portal', 'warp pad', 'sinkhole portal', 'teleport circle', 'floor vortex', 'drop portal'],
@@ -297,7 +299,7 @@ export default defineEffect({
     depth: { default: 3, min: 1, max: 6, about: 'How many concentric sinking depth contours fall inward toward the dark centre; rounded to a whole number.' },
     rim: { default: 1, min: 0.35, max: 2.4, about: 'Width of the glowing portal rim around the floor opening, as a share of the usual width.' },
     column: { default: 1, min: 0, max: 2, about: 'Height and strength of the faint column of light rising off the portal; 0 leaves the floor disc alone.' },
-    motes: { default: 16, min: 0, max: 40, about: 'Motes drawn in and down into the floor portal per second.' },
+    motes: { default: 16, min: 0, max: 40, about: 'Motes drawn in and down into the floor portal per second; 0 for none.' },
     voidSize: { default: 0.34, min: 0.12, max: 0.62, about: 'Size of the dark sinking centre, as a share of the portal radius.' },
   },
   variants: {

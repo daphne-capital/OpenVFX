@@ -1,17 +1,17 @@
 {
   "id": "pickup.idle-glow",
-  "author": "neon",
+  "author": "fix-48",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/pickup/idle-glow.ts": "92fe14f0bcb511e4e7520e5a824c2b85ec3b238ef6bc349d4bfdf1ed41f9237f",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/pickup-glow.ts": "34a530a956f103575602dd336f4e4087d8c8764f26d858106b272d9e9d86a81e",
+    "effects/pickup/idle-glow.ts": "de4a91247bed2452de30b76bf619e0c6fc8465fa6a8f49840b6db5ac1c24160d",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/pickup-glow.ts": "121704a5bc1007b6f39c0c08e6d68447c0bb729ab1a3c014f27801ded04d18f7",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "da11f2f15ccf8c2f140aa04b77d89052feb4c793120a006470733c9abf8b6dd3",
-  "at": "2026-12-14T09:12:45.976Z",
+  "sheet": "3a5f81a934ddcd873d3474f27c14f560d3a608ca77f48e4fa229b19acb32046a",
+  "at": "2026-12-16T16:04:47.155Z",
   "history": []
 }

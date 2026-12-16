@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.blessing",
   "src": {
-    "effects/holy/blessing.ts": "66994216fb12cc56e234612b06945cd83beec35b618c46e3b4541c9acbec5315"
+    "effects/holy/blessing.ts": "9838e02f34d5b8ecec8d7ce41264be0b8543f8a3365643499990282a96f4a5f3"
   },
   "kind": "lightcast",
   "kind2": "motes",

@@ -1,5 +1,5 @@
 import { bump, defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx, Role } from '../../core/index.ts';
 import { ring, screenTint } from '../../shapes/basic.ts';
 import { critStar } from '../../shapes/crit-star.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -11,7 +11,6 @@ const DURATION = 0.6;
 const STAR_ROOM = 1.2;
 // Margin inside the ring quad so the shock ring's glow never clips.
 const RING_ROOM = 1.22;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Shared builder for normal and reduced-motion (`calm`) modes. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -22,9 +21,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const ratio = fx.p.starRatio;
   const sw = fx.p.starWidth;
 
-  // On light backgrounds neon turns `core` deep navy; keep the critical hit's hot highlight bright gold there.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.gold) ? 'core' : 'gold';
-  const goldTrail: readonly Role[] = [hot, 'gold', 'gold'];
+  const lineColors: readonly Role[] = ['core', 'accent', 'accent'];
+  const sparkColors: readonly Role[] = ['secondary', 'secondary', 'secondary'];
+  const moteColors: readonly Role[] = ['core', 'accent', 'accent'];
+  const softGlow = flat ? 0 : 0.72;
 
   // ---- 1. Signature four-point star glint: snaps open, holds razor-crisp for ~0.12 s, then shrinks cleanly to a
   // point by 0.22 s (no alpha fade ghost in flat themes).
@@ -39,7 +39,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   fx.shape(critStar, {
     name: 'star', dur: starDur, size: starQuad,
-    color: 'gold', color2: hot, color3: 'gold', glow: flat ? 0.2 : 0.95,
+    color: 'primary', color2: 'core', color3: 'secondary', glow: flat ? 0 : 0.75,
     alpha: flat ? 1 : keys([0, 1], [0.7, 1], [0.96, 0], [1, 0]),
     p: {
       len: starLenCurve,
@@ -57,10 +57,10 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'lines', at: 0.008, sprite: 'spark', count: Math.round(fx.p.lineCount * fx.intensity),
     emit: 0.02, life: [0.11, 0.17],
     from: { shape: 'ring', r: 0.48 * k }, speed: [lineSpeed * 0.58, lineSpeed], drag: 5.8,
-    size: [0.036, 0.052], aspect: [6.2, 11.2],
+    size: [0.044, 0.064], aspect: [6.2, 11.2],
     sizeOver: keys([0, 0.35], [0.18, 1], [0.72, 0.65], [1, 0]),
-    alphaOver: fall(0.32),
-    color: goldTrail, glow: 1,
+    alphaOver: flat ? 1 : fall(0.32),
+    color: lineColors, glow: softGlow,
   });
 
   // ---- 3. Sharp shock ring firing out cleanly from the contact point.
@@ -68,7 +68,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'ring', at: 0.01, dur: 0.22, size: ringQuad,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'accent', color2: 'secondary', glow: 0,
       p: {
         radius: ramp(0.14 / RING_ROOM, 0.92 / RING_ROOM, ease.outExpo),
         width: ramp(0.11 * Math.sqrt(chunk), 0, ease.out),
@@ -77,7 +77,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   } else {
     fx.shape(ring, {
       name: 'ring', at: 0.01, dur: 0.22, size: ringQuad,
-      color: 'gold', color2: hot, glow: 0.9,
+      color: 'accent', color2: 'secondary', glow: 0.75,
       alpha: keys([0, 0.95], [0.35, 0.8], [0.92, 0], [1, 0]),
       p: {
         radius: ramp(0.14 / RING_ROOM, 0.92 / RING_ROOM, ease.outExpo),
@@ -93,42 +93,42 @@ function make(fx: Fx<Params>, calm: boolean): void {
     emit: 0.025, life: [0.16, 0.34],
     from: { shape: 'arc', r: 0.28 * k, a0: -0.55, a1: 0.55 },
     dir: 0, spread: 1.05, speed: calm ? [3.6, 6.8] : [6.5, 12.2], drag: 4.8, gravity: 5.8,
-    size: [0.052, 0.085], aspect: [2.6, 4.8],
-    sizeOver: fall(0.28), alphaOver: fall(0.38),
-    color: goldTrail, glow: 1,
+    size: [0.06, 0.095], aspect: [2.6, 4.8],
+    sizeOver: fall(0.28), alphaOver: flat ? 1 : fall(0.38),
+    color: sparkColors, glow: softGlow,
   });
 
   // ---- 5. Whole-screen brighten once at low strength (flash: true, single pulse; dropped in reduced motion).
   if (fx.p.flash > 0.01) {
     fx.post(screenTint, {
-      name: 'flash', dur: 0.13, color: 'gold', flash: true,
+      name: 'flash', dur: 0.13, color: 'primary', flash: true,
       alpha: keys([0, 0], [0.18, Math.min(0.26, 0.15 * fx.p.flash)], [1, 0]),
       p: { radial: 0.2 },
     });
   }
 
-  // ---- 6. Pinch pop & lingering gold motes: as the star shrinks to a point around 0.19 s, it pops into an airy
-  // constellation of gold motes that drift gently upward and hang cleanly to 0.59 s.
+  // ---- 6. Pinch pop & lingering motes: as the star shrinks to a point around 0.19 s, it pops into an airy
+  // constellation of motes that drift gently upward and hang cleanly to 0.59 s.
   fx.sprites({
     name: 'motes', at: 0.18, sprite: 'flare', count: 1, life: 0.11,
     from: { shape: 'point' }, speed: 0,
-    size: 0.18 * k, sizeOver: bump(0.28), alphaOver: bump(0.28),
-    spin: calm ? 0 : 2.5, color: [hot, 'gold'], glow: 1,
+    size: 0.22 * k, sizeOver: bump(0.28), alphaOver: flat ? 1 : bump(0.28),
+    spin: calm ? 0 : 2.5, color: ['core', 'accent'], glow: softGlow,
   });
   fx.sprites({
     name: 'motes', at: 0.19, emit: 0.04, sprite: 'mote', count: Math.round(fx.p.motes * fx.intensity),
     life: [0.27, 0.36],
     from: { shape: 'disc', r: 0.32 * k }, speed: calm ? [0.7, 1.5] : [1.4, 3.2], drag: 3.4, gravity: -0.75,
-    size: [0.06, 0.105],
+    size: [0.075, 0.125],
     sizeOver: keys([0, 0.3], [0.16, 1], [0.72, 0.85], [1, 0]),
-    alphaOver: fade(0.08, 0.38),
+    alphaOver: flat ? 1 : fade(0.08, 0.38),
     wobble: { amp: 0.07, freq: 2.2 },
-    color: goldTrail, glow: 1,
+    color: moteColors, glow: softGlow,
   });
 
   // ---- Light, audio & camera feel.
   fx.light({
-    name: 'light', dur: 0.24, color: 'gold',
+    name: 'light', dur: 0.24, color: 'primary',
     intensity: keys([0, 2.1], [0.45, 1.5], [1, 0]), radius: 3.8 * k,
   });
 
@@ -145,6 +145,8 @@ export default defineEffect({
   id: 'impact.critical-hit',
   title: 'Critical hit',
   category: 'impact',
+  kind: 'glints',
+  objects: [],
   use: 'A rare, extra-damage strike lands on a target: a sharp golden four-point star glint holds crisp amid radial camera-burst lines and +x sparks, brightens the screen once, and pops into lingering gold motes.',
   find: {
     en: ['critical hit', 'crit', 'crit spark', 'critical strike', 'gold glint', 'star flash', 'heavy crit', 'super hit'],
@@ -194,9 +196,10 @@ export default defineEffect({
       pitch: 1.2,
     },
     subtle: {
-      about: 'A crisp, restrained crit for rapid combos: a shorter glint, fewer lines and no screen flash or shock ring.',
-      scale: 0.78,
-      params: { starLength: 1.25, lineCount: 8, sparks: 8, motes: 5, flash: 0 },
+      about: 'A crisp, restrained amber crit for rapid combos: a shorter, punchier glint, fewer lines and no screen flash or shock ring.',
+      colors: ['#ff8c1a', '#b83200', '#ffe066'],
+      blend: 'normal',
+      params: { starLength: 1.45, starRatio: 0.65, starWidth: 1.25, lineCount: 10, sparks: 10, motes: 8, flash: 0 },
       parts: { ring: { off: true }, flash: { off: true } },
       shake: 0.4, hitstop: 0.4, volume: 0.7,
     },

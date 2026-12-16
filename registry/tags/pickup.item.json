@@ -2,7 +2,7 @@
   "v": 1,
   "id": "pickup.item",
   "src": {
-    "effects/pickup/item.ts": "c1efa361a70a86d4c37b0ff27a23af3f1d3c156181b901b65c36a264cacc3cc6"
+    "effects/pickup/item.ts": "8ad4d86b0d65eb72d6fe5a42ce8f51dbaaf884de4f5b502b5ed1f50d00ff7a72"
   },
   "kind": "trail",
   "kind2": null,

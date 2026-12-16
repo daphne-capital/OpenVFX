@@ -2,7 +2,7 @@
   "v": 1,
   "id": "portal.floor-portal",
   "src": {
-    "effects/portal/floor-portal.ts": "ce566ec02a78fe7355ae4104cac8bf1ef76766017dd6c24afb4fa98798367f9e"
+    "effects/portal/floor-portal.ts": "f2c7804df6fbf5c25bfe9379912f9e91d22fb625153176b35d4c3f7bcfd0d732"
   },
   "kind": "vortex",
   "kind2": "glow",

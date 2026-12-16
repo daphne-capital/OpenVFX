@@ -2,7 +2,7 @@
   "v": 1,
   "id": "poison.acid-pool",
   "src": {
-    "effects/poison/acid-pool.ts": "beaab20c8a20941a4347610abe60908b897dd322bbf1d3e84654bf990ee55ab0"
+    "effects/poison/acid-pool.ts": "4d727290f7e0d7dbe3dd92de1ceac9dfc417e042505b2d605704d17410f42eef"
   },
   "kind": "liquid",
   "kind2": "bubbles",

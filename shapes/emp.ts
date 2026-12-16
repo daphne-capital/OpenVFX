@@ -38,7 +38,7 @@ vec4 shape(vec2 uv) {
     * (0.016 + w * 0.55) * min(arcAmt, 2.0);
   float dMain = dBase + jMain;
   float mainA = stroke(dMain, w * 0.5);
-  float coreA = stroke(dMain, w * 0.24);
+  float coreA = stroke(dMain, w * 0.18);
 
   // Secondary leaping arcs: jagged electric filaments jumping in and out along intermittent pockets of the rim.
   float jArc = (empKink(ang + SEED * 1.7 + 0.23, 20.0, s1 + 19.0) * 0.72
@@ -55,8 +55,9 @@ vec4 shape(vec2 uv) {
   float safe = 1.0 - smoothstep(0.84, 0.98, r);
   float body = max(mainA, arcA);
   float a = clamp(max(body, glowA), 0.0, 1.0) * wFade * safe;
-  vec3 col = mix(c2, c0, clamp(body * 0.85 + glowA * 0.55, 0.0, 1.0));
-  col = mix(col, c1, clamp(max(coreA, arcA * 0.78), 0.0, 1.0));
+  vec3 col = mix(c2, c0, clamp(mainA * 0.92 + glowA * 0.35, 0.0, 1.0));
+  col = mix(col, c2, clamp(arcA * (1.0 - mainA * 0.75) * 0.85, 0.0, 1.0));
+  col = mix(col, c1, clamp(coreA * mix(0.42, 0.88, EDGE) + arcA * 0.25 * EDGE, 0.0, 1.0));
   return vec4(col, a);
 }`,
 });

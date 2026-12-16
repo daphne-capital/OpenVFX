@@ -1,16 +1,16 @@
 {
   "id": "holy.wings",
-  "author": "neon",
+  "author": "fix-39",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/wings.ts": "9f2534d46936f0adadd403a9ec79891a60300a54bc052360199e6cb57ed05e28",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/wings.ts": "167472bb7e2cbfd6f5ac0423623415b62121b2acf1c2af79effbd48cff051525"
+    "effects/holy/wings.ts": "ab038a4beffc4c89050aa4aaf318f3db3e47b543ead50a3fa9fca686b3aa9ff4",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/wings.ts": "0068a0d21890823e492eea854793aea497b2d022504de5f86e4697130d08fb4c"
   },
-  "sheet": "0cc90df73864fd979de6e3c362a4acee828462979e774ac0e422ea4f59ff55e8",
-  "at": "2026-12-14T07:50:12.118Z",
+  "sheet": "6f439f0e7ab6317de015168bddd124fefe87eeb36afceb6d29c7e0d5223a3696",
+  "at": "2026-12-16T15:44:10.425Z",
   "history": []
 }

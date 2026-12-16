@@ -76,7 +76,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
     color: 'core',
     color2: 'primary',
     color3: 'secondary',
-    glow: 0.95,
+    glow: soft ? 0.95 : 0.15,
     p: {
       hw: halfW,
       hh: halfH,
@@ -106,7 +106,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       color2: 'accent',
       color3: 'secondary',
       alpha: soft ? 0.72 : 1,
-      glow: 0.9,
+      glow: soft ? 0.9 : 0.15,
       p: {
         hw: halfW,
         hh: halfH,
@@ -136,7 +136,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       color: 'core',
       color2: 'primary',
       color3: 'secondary',
-      glow: 0.9,
+      glow: soft ? 0.9 : 0.15,
       p: {
         hw: halfW,
         hh: halfH,
@@ -184,7 +184,7 @@ function make(fx: Fx<Param>, calm: boolean): void {
       color2: 'core',
       alpha: 1,
       glow: soft ? 1 : 0.25,
-      p: { radius: 0.66, bloom: soft ? 0.9 : 0 },
+      p: { radius: 0.66, hole: -0.1, bloom: soft ? 0.9 : 0 },
       close: { size: nodeClose, alpha: nodeAlphaClose },
     });
     const ringRoom = 1.35;
@@ -347,6 +347,8 @@ export default defineEffect({
   id: 'lightning.arc',
   title: 'Electric arc',
   category: 'lightning',
+  kind: 'branch',
+  objects: [],
   use: 'A crackling electric arc held between two points, such as a tesla coil, stun gun or electrodes. Play it at one end and aim it live at the other.',
   find: {
     en: ['electric arc', 'lightning arc', 'tesla coil', 'stun gun', 'electrodes', 'taser', 'arc lightning', 'electric tether', 'plasma arc'],
@@ -375,8 +377,8 @@ export default defineEffect({
   variants: {
     stunGun: {
       about: 'A tight stun-gun taser gap: short, rapid violet-white crackle with small electrodes and no side branches.',
-      colors: ['#d8c4ff', '#6c3dff', '#ffffff'],
-      params: { reach: 1.7, thickness: 0.065, jag: 0.22, crackle: 12, bow: 0.08, branchRate: 0, nodeSize: 0.22 },
+      colors: ['#9b5cff', '#4318b8', '#f0e6ff'],
+      params: { reach: 1.9, thickness: 0.085, jag: 0.24, crackle: 12, bow: 0.08, branchRate: 0, nodeSize: 0.27 },
     },
     tesla: {
       about: 'A high-voltage Tesla coil jump: long reach, wild jagged kinks, frequent branches, deep bow and heavy sparks.',
@@ -397,9 +399,9 @@ export default defineEffect({
     },
     quiet: {
       about: 'A calm low-power lab conduit: slender emerald-cyan filament, gentle crackle, tiny nodes and minimal sparks.',
-      colors: ['#45f0c8', '#158a78', '#d9fff6'],
+      colors: ['#16b892', '#095c50', '#c4fff0'],
       volume: 0.45,
-      params: { thickness: 0.055, jag: 0.16, crackle: 3, bow: 0.1, branchRate: 0, sparks: 6, nodeSize: 0.18 },
+      params: { thickness: 0.075, jag: 0.16, crackle: 3, bow: 0.1, branchRate: 0, sparks: 8, nodeSize: 0.25 },
       parts: { filaments: { off: true } },
     },
   },
