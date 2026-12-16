@@ -28,5 +28,106 @@
   "note": "split: sentinel is statue, rimHalo is edge light",
   "flags": [
     "split-shape:sentinel:earth-bridge-parapet-statue-moonwalk#wardenSentinel"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "glowing stone statue",
+        "awakened bridge guardian",
+        "hooded plinth figure",
+        "statue chest lantern",
+        "animated stone figure",
+        "shifting plinth statue",
+        "lit stone guardian",
+        "pedestal statue wake"
+      ],
+      "c": [
+        "haunted statue glow",
+        "sentinel rim light",
+        "stone figure aura",
+        "gargoyle wake up",
+        "cold mist pedestal",
+        "moving castle statue",
+        "guardian chest core",
+        "gritty foot sparks",
+        "creepy night statue",
+        "monument comes alive",
+        "glowing stone eyes",
+        "ancient bridge guard"
+      ],
+      "l": [
+        "gothic castle",
+        "dark fantasy boss",
+        "bridge ambush",
+        "dungeon guardian",
+        "haunted courtyard",
+        "stealth patrol",
+        "medieval ruins",
+        "eerie atmosphere"
+      ]
+    },
+    "zh": {
+      "e": [
+        "桥头石像苏醒",
+        "发光石雕守卫",
+        "基座石像移动",
+        "月下活化雕像"
+      ],
+      "c": [
+        "石像轮廓光",
+        "寒冷雾气基座",
+        "胸口提灯光",
+        "碎石火花"
+      ],
+      "l": [
+        "哥特城堡",
+        "遗迹守卫"
+      ]
+    },
+    "variants": {
+      "frostbound": {
+        "e": [
+          "ice blue rim statue",
+          "glacial mist guardian"
+        ],
+        "c": [
+          "frosty midnight sentinel",
+          "abundant frost glints"
+        ]
+      },
+      "emberWarden": {
+        "e": [
+          "amber lantern basalt",
+          "forge lit stone guard"
+        ],
+        "c": [
+          "fiery grit sparks",
+          "mistless warm statue"
+        ]
+      },
+      "tallObelisk": {
+        "e": [
+          "towering bridge colossus",
+          "tall obelisk sentinel"
+        ],
+        "c": [
+          "narrow lunar rim",
+          "wide heavy plinth"
+        ]
+      },
+      "silentWatch": {
+        "e": [
+          "still quiet rail guard",
+          "dim compact statue"
+        ],
+        "c": [
+          "silent frost glints",
+          "calm motionless watch"
+        ]
+      }
+    },
+    "by": "look:gemini-2.5-pro",
+    "at": "2026-12-16T21:38:31.239Z",
+    "src": "2b48c600856b909ddda4d9e59d345adc82a7be6d7937a953d52ce34417c459dd"
+  }
 }

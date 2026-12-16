@@ -25,5 +25,110 @@
   "fixes": [
     "bare n -> c: plenty-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "stage mask change",
+        "mask switching",
+        "expression change",
+        "shifting masks",
+        "comedy tragedy mask",
+        "sliding mask",
+        "persona switch"
+      ],
+      "c": [
+        "disguise change",
+        "identity shift",
+        "changing faces",
+        "masquerade mask",
+        "two faced",
+        "jester mask",
+        "actor mask",
+        "mood swing",
+        "trickster reveal",
+        "ripple ring swap",
+        "face morph",
+        "role switch"
+      ],
+      "l": [
+        "carnival act",
+        "stage magic",
+        "illusionist trick",
+        "puppet show",
+        "circus performance",
+        "deception skill",
+        "boss phase change",
+        "character stance swap",
+        "theatrical flourish"
+      ]
+    },
+    "zh": {
+      "e": [
+        "变脸特效",
+        "面具切换",
+        "舞台面具"
+      ],
+      "c": [
+        "表情变换",
+        "假面揭示",
+        "小丑变脸",
+        "戏剧面具"
+      ],
+      "l": [
+        "伪装技能",
+        "嘉年华表演",
+        "身份切换"
+      ]
+    },
+    "variants": {
+      "gilded": {
+        "e": [
+          "golden carnival mask",
+          "gilded stage mask"
+        ],
+        "c": [
+          "amber ring mask",
+          "royal masquerade",
+          "luxury mask change"
+        ]
+      },
+      "quickChange": {
+        "e": [
+          "rapid mask switch",
+          "fast face change"
+        ],
+        "c": [
+          "five mask routine",
+          "slapstick disguise",
+          "speedy persona flip"
+        ]
+      },
+      "ghostly": {
+        "e": [
+          "pale blank mask",
+          "ghostly mask drift"
+        ],
+        "c": [
+          "phantom visage",
+          "eerie hollow face",
+          "cold spirit mask"
+        ]
+      },
+      "grotesque": {
+        "e": [
+          "exaggerated grotesque mask",
+          "oversized leer mask"
+        ],
+        "c": [
+          "caricature face",
+          "twisted comic mask",
+          "bold seam visage"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.284Z",
+    "src": "6a8fda3ed6cfd4f514337d965a0f3675ea178795a43a6cfd9e6e120d78d06925"
+  }
 }

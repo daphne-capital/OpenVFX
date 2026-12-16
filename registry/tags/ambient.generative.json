@@ -19,5 +19,119 @@
   "passes": 1,
   "note": "strokes and sink glow are the whole effect",
   "kindWords": "flow field strokes",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "flowing parallel lines",
+        "curved flow lines",
+        "magnetic field lines",
+        "animated streamlines",
+        "vector field lines",
+        "current comb",
+        "sweeping line pattern"
+      ],
+      "c": [
+        "abstract wave lines",
+        "generative art",
+        "minimalist backdrop",
+        "particle flow lines",
+        "wind stream lines",
+        "fluid lines",
+        "ribbon lines",
+        "dynamic line art",
+        "cyber background",
+        "subtle ui motion",
+        "airflow visual"
+      ],
+      "l": [
+        "pause screen",
+        "loading backdrop",
+        "title screen art",
+        "modern ui background",
+        "tech presentation",
+        "meditative visual",
+        "audio visualizer feel",
+        "sleek wallpaper",
+        "calm interface"
+      ]
+    },
+    "zh": {
+      "e": [
+        "流场线条",
+        "流动细线",
+        "磁力线动效"
+      ],
+      "c": [
+        "生成艺术",
+        "抽象流动背景",
+        "丝状流线",
+        "界面动态背景"
+      ],
+      "l": [
+        "暂停界面",
+        "极简壁纸"
+      ]
+    },
+    "variants": {
+      "dense": {
+        "e": [
+          "dense hairline flow",
+          "fine combed lines"
+        ],
+        "c": [
+          "grainy line field",
+          "silky thread strokes",
+          "packed flow strands"
+        ]
+      },
+      "whirl": {
+        "e": [
+          "pink amber vortex",
+          "hot glowing sink"
+        ],
+        "c": [
+          "tight gravity swirl",
+          "bright attractor ring",
+          "neon flow whirl"
+        ]
+      },
+      "calm": {
+        "e": [
+          "gentle slow lines",
+          "barely bent current"
+        ],
+        "c": [
+          "peaceful flow backdrop",
+          "soft drifting lines",
+          "tranquil line motion"
+        ]
+      },
+      "ink": {
+        "e": [
+          "bold blue brush lines",
+          "ink flow strokes"
+        ],
+        "c": [
+          "clean painterly curves",
+          "thick blue ribbons",
+          "minimal ink current"
+        ]
+      },
+      "panel": {
+        "e": [
+          "card flow panel",
+          "tooltip line backdrop"
+        ],
+        "c": [
+          "compact flow widget",
+          "small ui accent",
+          "mini line field"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.147Z",
+    "src": "fef47add93498d7827db0e1e5fc7eabb3da600da541328aa6debf6f9e999cdb1"
+  }
 }

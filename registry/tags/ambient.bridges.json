@@ -27,5 +27,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the bridge structure and its load are the whole effect",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "loaded suspension bridge",
+        "sagging bridge cable",
+        "convoy crossing bridge",
+        "bridge structural flex",
+        "suspension span traffic",
+        "bridge tension animation",
+        "bending bridge deck"
+      ],
+      "c": [
+        "bridge physics simulation",
+        "tower lean stress",
+        "stretching hanger cables",
+        "vehicles crossing span",
+        "structural load test",
+        "water reflection bridge",
+        "bridge strain visual",
+        "cable stayed flex",
+        "civil engineering diagram",
+        "highway bridge convoy",
+        "heavy traffic span",
+        "bridge weight indicator"
+      ],
+      "l": [
+        "bridge builder game",
+        "city builder",
+        "logistics sim",
+        "infrastructure",
+        "physics puzzle",
+        "structural mechanics",
+        "river crossing",
+        "transport network"
+      ]
+    },
+    "zh": {
+      "e": [
+        "悬索桥承重",
+        "吊桥拉索下垂",
+        "车队过桥动画"
+      ],
+      "c": [
+        "桥梁受力演示",
+        "大桥交通载荷",
+        "悬索张力变化",
+        "水面桥影"
+      ],
+      "l": [
+        "造桥游戏",
+        "工程物理模拟",
+        "城市交通"
+      ]
+    },
+    "variants": {
+      "heavy": {
+        "e": [
+          "heavy convoy bridge",
+          "deeply bowed bridge cable"
+        ],
+        "c": [
+          "extreme bridge stress",
+          "overloaded span flex",
+          "six truck convoy"
+        ]
+      },
+      "quiet": {
+        "e": [
+          "quiet night bridge",
+          "single truck crossing"
+        ],
+        "c": [
+          "light traffic span",
+          "gentle bridge load",
+          "calm evening crossing"
+        ]
+      },
+      "frost": {
+        "e": [
+          "frozen winter bridge",
+          "icy blue bridge crossing"
+        ],
+        "c": [
+          "pale frost span",
+          "slow snowy convoy",
+          "chilly river bridge"
+        ]
+      },
+      "harp": {
+        "e": [
+          "tall harp cable bridge",
+          "dense fine hangers"
+        ],
+        "c": [
+          "bright slender bridge",
+          "closely spaced suspenders",
+          "high tower span"
+        ]
+      },
+      "rush": {
+        "e": [
+          "rush hour bridge",
+          "busy multi-convoy span"
+        ],
+        "c": [
+          "heavy traffic rush",
+          "wide bustling bridge",
+          "jolting hanger cables"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.788Z",
+    "src": "791a5c516c206c969081078297052f0dd6f40f65dcd22448130cb09ef48e087b"
+  }
 }

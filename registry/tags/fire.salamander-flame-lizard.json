@@ -24,5 +24,118 @@
   "at": "2026-12-16T21:36:16.568Z",
   "passes": 2,
   "note": "coal bed, hearth ring, heat shimmer, ash flakes and embers remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "fire salamander",
+        "flaming lizard",
+        "salamander on coals",
+        "burning spine lizard",
+        "ember lizard creature",
+        "mythic fire newt",
+        "coal bed salamander"
+      ],
+      "c": [
+        "elemental fire pet",
+        "hearth spirit",
+        "lava lizard",
+        "fire elemental familiar",
+        "flaming reptile",
+        "glowing coal nest",
+        "fiery crest creature",
+        "summoned flame beast",
+        "magma bed creature",
+        "fireplace guardian",
+        "cinder lizard"
+      ],
+      "l": [
+        "fantasy creature",
+        "alchemy familiar",
+        "fire elemental",
+        "dungeon hearth",
+        "monster idle",
+        "rpg summon",
+        "forge mascot",
+        "mythical beast",
+        "ambient fire creature"
+      ]
+    },
+    "zh": {
+      "e": [
+        "火蜥蜴",
+        "烈焰蝾螈",
+        "炭火火蜥蜴"
+      ],
+      "c": [
+        "火焰精灵宠物",
+        "脊火蜥蜴",
+        "壁炉火兽"
+      ],
+      "l": [
+        "火元素召唤",
+        "奇幻魔宠"
+      ]
+    },
+    "variants": {
+      "forgeCinder": {
+        "e": [
+          "blacksmith forge salamander",
+          "crimson cinder lizard"
+        ],
+        "c": [
+          "tall spine fire",
+          "intense forge embers",
+          "gold fissure coals"
+        ]
+      },
+      "blueBrimstone": {
+        "e": [
+          "blue brimstone lizard",
+          "azure fire salamander"
+        ],
+        "c": [
+          "sulfur blue coals",
+          "superheated blue reptile",
+          "electric blue hearth"
+        ]
+      },
+      "dyingHearth": {
+        "e": [
+          "cooling hearth lizard",
+          "sleepy coal salamander"
+        ],
+        "c": [
+          "dull resting coals",
+          "quiet dying embers",
+          "calm ash drift"
+        ]
+      },
+      "jadeAlchemy": {
+        "e": [
+          "jade alchemical newt",
+          "emerald flame salamander"
+        ],
+        "c": [
+          "green alchemy fire",
+          "viridian slag lizard",
+          "emerald dorsal flames"
+        ]
+      },
+      "volcanicGiant": {
+        "e": [
+          "giant volcanic salamander",
+          "wide magma nest"
+        ],
+        "c": [
+          "huge ember lizard",
+          "heavy volcanic ash",
+          "billowing lava shimmer"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.331Z",
+    "src": "f94b561b49ba4ef24ae84f020db98dc6f7ede9f9c9f6193cb61057ccc3d3fad2"
+  }
 }

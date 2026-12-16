@@ -27,5 +27,115 @@
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "triangular sailboat",
+        "sailboat tacking",
+        "wooden boat turning",
+        "sail gybe",
+        "water reflection boat",
+        "sailing vessel turn",
+        "wind driven sail"
+      ],
+      "c": [
+        "merchant vessel",
+        "curved hull sailboat",
+        "boat changing course",
+        "water ripple wake",
+        "ocean sailing",
+        "wind streaks sail",
+        "maritime boat",
+        "small sailing craft",
+        "coastal sailboat",
+        "rippling boat reflection",
+        "tacking maneuver"
+      ],
+      "l": [
+        "sea trade route",
+        "naval strategy map",
+        "harbor ambient",
+        "pirate sea",
+        "island voyage",
+        "adventure overworld",
+        "maritime sim",
+        "ocean travel"
+      ]
+    },
+    "zh": {
+      "e": [
+        "三角帆船转向",
+        "帆船换舷",
+        "水面帆影倒影",
+        "古帆船航行"
+      ],
+      "c": [
+        "商船转舵",
+        "风帆摆动",
+        "船尾水波纹"
+      ],
+      "l": [
+        "海上贸易",
+        "航海地图特效"
+      ]
+    },
+    "variants": {
+      "calm": {
+        "e": [
+          "calm breeze sailboat",
+          "gentle glittering sea turn"
+        ],
+        "c": [
+          "peaceful slow sail drift",
+          "mild ocean wind"
+        ],
+        "l": [
+          "sunny coast voyage"
+        ]
+      },
+      "squall": {
+        "e": [
+          "storm squall sail snap",
+          "sharp heeling boat turn"
+        ],
+        "c": [
+          "heavy wind sea spray",
+          "rough storm tacking"
+        ],
+        "l": [
+          "tempest sailing"
+        ]
+      },
+      "midnight": {
+        "e": [
+          "moonlit pale sailboat",
+          "night water long reflection"
+        ],
+        "c": [
+          "still midnight sea crossing",
+          "quiet dark ocean vessel"
+        ],
+        "l": [
+          "nocturnal voyage"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny distant sailboat",
+          "small coastal skiff"
+        ],
+        "c": [
+          "miniature map boat",
+          "low sail horizon craft"
+        ],
+        "l": [
+          "overworld sea icon"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.124Z",
+    "src": "ae52aa4cf8c8bbf01e2e45bc852b20f49d492dd95a79e3e0c97b5733f486b724"
+  }
 }

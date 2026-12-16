@@ -20,5 +20,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "haze and sweeping beams remain without dancer outlines",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sweeping club beams",
+        "dance floor haze",
+        "nightclub fog beams",
+        "crisscrossing spotlights",
+        "smoky dancefloor lights",
+        "low rolling club fog",
+        "stage haze spotlights"
+      ],
+      "c": [
+        "concert light beams",
+        "dancer silhouettes",
+        "underground club mood",
+        "sweeping laser beams",
+        "dry ice floor fog",
+        "dark club atmosphere",
+        "spotlight sweep",
+        "disco smoke haze",
+        "venue lighting",
+        "party fog beams",
+        "backlit crowd outlines",
+        "moody stage smoke"
+      ],
+      "l": [
+        "rhythm game stage",
+        "cyberpunk club",
+        "music venue ambient",
+        "noir nightlife",
+        "concert hall",
+        "dj booth background",
+        "dark wave aesthetic",
+        "after dark scene",
+        "urban nightlife"
+      ]
+    },
+    "zh": {
+      "e": [
+        "夜店光束烟雾",
+        "舞池探照灯",
+        "舞台低空薄雾"
+      ],
+      "c": [
+        "交错聚光灯",
+        "剪影舞者",
+        "暗夜俱乐部",
+        "干冰雾气"
+      ],
+      "l": [
+        "音乐节舞台",
+        "赛博夜生活"
+      ]
+    },
+    "variants": {
+      "toxic": {
+        "e": [
+          "green toxic fog",
+          "sickly green beams"
+        ],
+        "c": [
+          "chemical lab haze",
+          "acid green smoke",
+          "swamp rave lights"
+        ]
+      },
+      "blood": {
+        "e": [
+          "crimson club haze",
+          "red vampire beams"
+        ],
+        "c": [
+          "blood red spotlights",
+          "slow scarlet fog",
+          "dark crimson club"
+        ]
+      },
+      "rave": {
+        "e": [
+          "fast rave beams",
+          "six sweeping spotlights"
+        ],
+        "c": [
+          "high energy club lights",
+          "rapid strobe sweep",
+          "packed dancefloor beams"
+        ]
+      },
+      "mist": {
+        "e": [
+          "tall thick mist",
+          "graveyard fog beam"
+        ],
+        "c": [
+          "empty misty room",
+          "single beam fog",
+          "eerie quiet haze"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.399Z",
+    "src": "5bda44d893432de6f76737a5b6cd9d59cd12fe59496e040d3898014c10a1d558"
+  }
 }

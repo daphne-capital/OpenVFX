@@ -20,5 +20,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "drops, splash crowns and ripples remain without the pendant",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "falling droplet",
+        "dripping water",
+        "ceiling leak",
+        "pipe leak",
+        "droplet splash",
+        "drip ripple",
+        "hanging drop"
+      ],
+      "c": [
+        "teardrop fall",
+        "water droplet",
+        "puddle ripple",
+        "crown splash",
+        "wet ceiling",
+        "faucet drip",
+        "slow leak",
+        "condensation drop",
+        "plop ripple",
+        "rain leak",
+        "oozing drop",
+        "surface ring"
+      ],
+      "l": [
+        "damp dungeon",
+        "sewer level",
+        "underground cavern",
+        "ambient cave",
+        "rainy roof",
+        "horror hallway",
+        "abandoned lab",
+        "dungeon atmosphere",
+        "wet floor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水滴下落",
+        "屋顶滴水",
+        "管道漏水"
+      ],
+      "c": [
+        "钟乳石水滴",
+        "落水涟漪",
+        "水花溅起",
+        "滴答水珠"
+      ],
+      "l": [
+        "潮湿洞穴",
+        "地下城环境"
+      ]
+    },
+    "variants": {
+      "acid": {
+        "e": [
+          "acid drip",
+          "corrosive leak"
+        ],
+        "c": [
+          "toxic green drop",
+          "sizzling acid splash",
+          "venomous drip"
+        ]
+      },
+      "blood": {
+        "e": [
+          "blood drip",
+          "crimson droplet"
+        ],
+        "c": [
+          "slow ruby drop",
+          "horror blood leak",
+          "thick red drip"
+        ]
+      },
+      "cave": {
+        "e": [
+          "cavern stalactite drip",
+          "tall cave drop"
+        ],
+        "c": [
+          "long water fall",
+          "delicate wide ripple",
+          "quiet cavern drip"
+        ]
+      },
+      "honey": {
+        "e": [
+          "honey drip",
+          "amber syrup drop"
+        ],
+        "c": [
+          "thick golden stretch",
+          "viscous honey leak",
+          "slow sticky drop"
+        ]
+      },
+      "oil": {
+        "e": [
+          "oil drip",
+          "black pipe leak"
+        ],
+        "c": [
+          "slick dark drop",
+          "glossy grease drip",
+          "industrial oil leak"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.724Z",
+    "src": "ed1b78405c599865948eec20473e25c25e0b025c79d8a845c7b11c6ef18bbd77"
+  }
 }

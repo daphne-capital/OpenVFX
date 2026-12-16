@@ -21,5 +21,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flashes are reflections off the spokes",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "spoked wheel glint",
+        "spinning spokes flash",
+        "gleaming wheel disc",
+        "sunlit wheel rim",
+        "rotating spoke flare",
+        "bright spoke blur",
+        "wheel rim sparkle",
+        "metallic wheel spin"
+      ],
+      "c": [
+        "bicycle spoke glint",
+        "radial light flash",
+        "spinning rim shimmer",
+        "motion blur wheel",
+        "sunbeam across wheel",
+        "chrome spoke shimmer",
+        "rolling wheel gleam",
+        "rotating wire wheel",
+        "diagonal sun flare",
+        "metallic disc spin",
+        "fast wheel blur",
+        "rim light streak"
+      ],
+      "l": [
+        "movement speed trail",
+        "vehicle wheel spin",
+        "sunny afternoon",
+        "racing wheel",
+        "dash momentum",
+        "urban park scene",
+        "sports mobility",
+        "kinetic motion"
+      ]
+    },
+    "zh": {
+      "e": [
+        "轮椅辐条反光",
+        "旋转车轮闪光",
+        "阳光车辐闪烁"
+      ],
+      "c": [
+        "银色旋转轮盘",
+        "金属辐条炫光",
+        "高速轮圈虚影"
+      ],
+      "l": [
+        "低角度阳光",
+        "车轮滚动"
+      ]
+    },
+    "variants": {
+      "goldenHour": {
+        "e": [
+          "sunset wheel glint",
+          "amber sunlit spokes"
+        ],
+        "c": [
+          "brass wheel flash",
+          "warm sunset rays",
+          "golden rim sparks"
+        ]
+      },
+      "fullSpeed": {
+        "e": [
+          "high speed wheel",
+          "rapid silver blur"
+        ],
+        "c": [
+          "dense spinning spokes",
+          "fast metallic disc",
+          "bright rim sparks"
+        ]
+      },
+      "slowRoll": {
+        "e": [
+          "slow wheel roll",
+          "gentle spoke flash"
+        ],
+        "c": [
+          "unhurried white glints",
+          "sparse bold spokes",
+          "quiet sunlit wheel"
+        ]
+      },
+      "moonlitChrome": {
+        "e": [
+          "moonlit chrome wheel",
+          "night spoke glint"
+        ],
+        "c": [
+          "indigo star flares",
+          "cool evening gleam",
+          "narrow moon beam"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.861Z",
+    "src": "9a8b781f8bac0aed7c867fb282705f35518ce4b3e6799bb9c16df19293269d91"
+  }
 }

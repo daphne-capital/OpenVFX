@@ -22,5 +22,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "swinging needle and sweep arc remain without dial",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "hanging weight scale",
+        "baggage scale dial",
+        "airport check in gauge",
+        "spring balance needle",
+        "suitcase weight dial",
+        "weighing scale pointer",
+        "overshooting gauge needle"
+      ],
+      "c": [
+        "analog meter needle",
+        "round weighing dial",
+        "hooked balance scale",
+        "mechanical dial gauge",
+        "pointer bounce settle",
+        "needle swing indicator",
+        "airport baggage check",
+        "luggage weigh in",
+        "ticked dial readout",
+        "scale needle glint",
+        "pressure gauge needle"
+      ],
+      "l": [
+        "travel terminal prop",
+        "station counter ui",
+        "inventory weight check",
+        "encumbrance meter",
+        "tycoon airport scene",
+        "shop weighing animation",
+        "steampunk meter",
+        "vintage clockwork gauge"
+      ]
+    },
+    "zh": {
+      "e": [
+        "行李秤指针",
+        "挂秤表盘",
+        "值机称重表",
+        "弹簧秤指针回弹"
+      ],
+      "c": [
+        "复古黄铜刻度盘",
+        "机械重量仪表",
+        "表针摆动指示"
+      ],
+      "l": [
+        "机场值机场景",
+        "负重检测提示",
+        "车站行李台"
+      ]
+    },
+    "variants": {
+      "vintageBrass": {
+        "e": [
+          "burnished brass scale",
+          "railway luggage dial"
+        ],
+        "c": [
+          "heavy suitcase bounce",
+          "warm antique brass gauge"
+        ],
+        "l": [
+          "classic train station scale"
+        ]
+      },
+      "overweightAlarm": {
+        "e": [
+          "overweight luggage alarm",
+          "red zone weight warning"
+        ],
+        "c": [
+          "overloaded bag alert",
+          "sparking warning dial",
+          "scarlet amber danger meter"
+        ],
+        "l": [
+          "baggage limit exceeded"
+        ]
+      },
+      "carryOnLight": {
+        "e": [
+          "lightweight cabin bag scale",
+          "silver carry on dial"
+        ],
+        "c": [
+          "low weight quick settle",
+          "compact silver gauge"
+        ],
+        "l": [
+          "featherlight baggage check"
+        ]
+      },
+      "nightTerminal": {
+        "e": [
+          "backlit night airport scale",
+          "cobalt glowing weight dial"
+        ],
+        "c": [
+          "late night departures gauge",
+          "indigo backlit meter",
+          "slow fine tick dial"
+        ],
+        "l": [
+          "midnight terminal check in"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.428Z",
+    "src": "e4d5c148c29ecb51263f9bac0ea5012dd8d3dd1e602d761db2f493d57e84c82d"
+  }
 }

@@ -20,5 +20,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glowing spore fountain and drift remain without the pod",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "mushroom spore cloud",
+        "glowing fungus puff",
+        "rising spore fountain",
+        "drifting mushroom particles",
+        "popping toadstool spores",
+        "floating spore canopy",
+        "plant pod spore release"
+      ],
+      "c": [
+        "glowing forest dust",
+        "magical mushroom burst",
+        "swaying floating specks",
+        "fungal cloud eruption",
+        "drifting woodland motes",
+        "botanical particle puff",
+        "shroom dust release",
+        "soft glowing pollen cloud",
+        "mycelium burst effect",
+        "floating nature sparkles"
+      ],
+      "l": [
+        "enchanted forest ambient",
+        "poison mushroom hazard",
+        "druid nature spell",
+        "cavern flora interaction",
+        "foraging pickup burst",
+        "sleep powder cloud",
+        "swamp creature attack",
+        "alchemical herb harvest",
+        "fantasy undergrowth vfx"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蘑菇孢子喷发",
+        "发光孢子云",
+        "真菌喷粉",
+        "飘散孢子"
+      ],
+      "c": [
+        "荧光菌菇喷雾",
+        "森林微光尘埃",
+        "毒蘑菇孢子",
+        "飘落花粉颗粒"
+      ],
+      "l": [
+        "奇幻森林特效",
+        "自然魔法微粒"
+      ]
+    },
+    "variants": {
+      "bioluminescent": {
+        "e": [
+          "teal glowing cavern spores",
+          "emerald twinkling mushroom puff"
+        ],
+        "c": [
+          "luminous cave fungus burst",
+          "tall glowing spore canopy",
+          "chartreuse night shroom dust"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "toxic green violet spores",
+          "venomous toadstool mist"
+        ],
+        "c": [
+          "poison mushroom gas puff",
+          "noxious fungal cloud",
+          "acidic shroom hazard"
+        ]
+      },
+      "pollen": {
+        "e": [
+          "golden drifting flower pollen",
+          "meadow breeze pollen cloud"
+        ],
+        "c": [
+          "sunny yellow plant dust",
+          "floating spring bloom motes",
+          "warm windblown pollen"
+        ]
+      },
+      "fairy": {
+        "e": [
+          "rose mint fairy puffball",
+          "tiny sparkling woodland spores"
+        ],
+        "c": [
+          "pastel magic mushroom puff",
+          "delicate lingering forest dust",
+          "small enchanted spore pop"
+        ]
+      },
+      "giant": {
+        "e": [
+          "giant towering mushroom burst",
+          "colossal cavern spore umbrella"
+        ],
+        "c": [
+          "massive dense fungal cloud",
+          "huge slow falling spores",
+          "oversized shroom eruption"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.332Z",
+    "src": "1c6f59ebc831874d7e9f5e501b8d7bfc3df53395b3365d114ca94c5996eb1b45"
+  }
 }

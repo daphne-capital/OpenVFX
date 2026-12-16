@@ -20,5 +20,110 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "drop, lens, sparkles and ripple remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "single falling droplet",
+        "water drop sparkle",
+        "dripping water bead",
+        "falling dew drop",
+        "sparkling liquid drop",
+        "glass rim drip",
+        "lens water drop"
+      ],
+      "c": [
+        "clean water splash",
+        "tiny ripple ring",
+        "star glint landing",
+        "refracting water drop",
+        "falling tear drop",
+        "soothing heal drop",
+        "cooldown ready ping",
+        "clear liquid drip",
+        "pure water glisten",
+        "caustic light bead",
+        "freshness icon effect",
+        "morning leaf drip"
+      ],
+      "l": [
+        "ui refresh cue",
+        "minimalist feedback",
+        "potion pickup",
+        "healing spell",
+        "calm status buff",
+        "hydration alert",
+        "meditation visual",
+        "nature ambience",
+        "mana restore"
+      ]
+    },
+    "zh": {
+      "e": [
+        "滴眼液水珠",
+        "单滴水珠闪光",
+        "晶莹露珠滴落",
+        "水滴星芒"
+      ],
+      "c": [
+        "水珠涟漪",
+        "折射液滴",
+        "治愈水滴",
+        "冷却刷新提示"
+      ],
+      "l": [
+        "清新界面反馈",
+        "恢复特效"
+      ]
+    },
+    "variants": {
+      "dew": {
+        "e": [
+          "morning aqua dewdrop",
+          "sparkling morning drip"
+        ],
+        "c": [
+          "cool aqua bead",
+          "slow falling dew",
+          "crisp white glints"
+        ]
+      },
+      "mercury": {
+        "e": [
+          "falling quicksilver bead",
+          "silver mercury droplet"
+        ],
+        "c": [
+          "heavy metallic drop",
+          "tight liquid metal ring",
+          "brisk silver drip"
+        ]
+      },
+      "elixir": {
+        "e": [
+          "golden elixir droplet",
+          "warm healing potion drop"
+        ],
+        "c": [
+          "amber tonic drip",
+          "golden caustic ripple",
+          "magic vial drop"
+        ]
+      },
+      "minimal": {
+        "e": [
+          "plain single water drop",
+          "clean minimal drip"
+        ],
+        "c": [
+          "subtle ui bead",
+          "no ripple drop",
+          "quiet refresh dot"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.618Z",
+    "src": "8acf6c5ac43ca62533b181da98e0d7903b59aaaa867d7ccdb883809c76bb2a6e"
+  }
 }

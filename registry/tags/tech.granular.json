@@ -22,5 +22,117 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "falling sand stream, splash and glints remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "draining hourglass timer",
+        "flowing sand stream",
+        "glass timer countdown",
+        "sand piling bottom",
+        "animated hourglass icon",
+        "falling grains stream",
+        "transparent sandglass",
+        "trickling sand timer"
+      ],
+      "c": [
+        "turn timer ui",
+        "waiting indicator",
+        "loading hourglass",
+        "time limit visual",
+        "clockwork sand flow",
+        "alchemy glass timer",
+        "elapsed time icon",
+        "shifting sand pile",
+        "antique timekeeper",
+        "magic time spell",
+        "countdown widget",
+        "desert sand glass"
+      ],
+      "l": [
+        "board game timer",
+        "puzzle countdown",
+        "rpg turn clock",
+        "loading screen",
+        "time manipulation",
+        "wizard study",
+        "trivia clock",
+        "strategy game"
+      ]
+    },
+    "zh": {
+      "e": [
+        "沙漏倒计时",
+        "玻璃沙漏流沙",
+        "细沙下落堆积",
+        "计时沙漏动效"
+      ],
+      "c": [
+        "回合计时器",
+        "时间流逝图标",
+        "加载沙漏",
+        "魔法时间沙漏"
+      ],
+      "l": [
+        "解谜倒计时",
+        "桌游计时",
+        "等待提示"
+      ]
+    },
+    "variants": {
+      "golden": {
+        "e": [
+          "warm gold sand hourglass",
+          "classic wide glass timer"
+        ],
+        "c": [
+          "steady golden flow",
+          "rich amber sandglass"
+        ]
+      },
+      "moon": {
+        "e": [
+          "pale blue moon dust",
+          "glittering silver powder"
+        ],
+        "c": [
+          "slim celestial hourglass",
+          "fast starry sand flow"
+        ]
+      },
+      "mini": {
+        "e": [
+          "compact pocket hourglass",
+          "small hud corner timer"
+        ],
+        "c": [
+          "thin minimal glass",
+          "tiny countdown icon"
+        ]
+      },
+      "coarse": {
+        "e": [
+          "heavy pouring gravel",
+          "thick glass wide neck"
+        ],
+        "c": [
+          "slow chunky stone grains",
+          "coarse pebble timer"
+        ]
+      },
+      "trickle": {
+        "e": [
+          "almost empty hourglass",
+          "final thin sand thread"
+        ],
+        "c": [
+          "last moments trickle",
+          "nearly out of time"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.244Z",
+    "src": "65cf80b8591febb22c2753e5b38b97eccfdff202ed5cbd042f335d288cbace71"
+  }
 }

@@ -24,5 +24,101 @@
   "fixes": [
     "dropped slopeTrinkets: drawn by sprites, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "slanted rug armchair",
+        "sliding armchair curse",
+        "tilted floor rug hex",
+        "angled parlour carpet",
+        "creeping chair hex",
+        "chevron slope curse"
+      ],
+      "c": [
+        "off balance floor debuff",
+        "sloped room illusion",
+        "vertigo floor magic",
+        "shifting gravity rug",
+        "drifting plush chair",
+        "dust trail sliding chair",
+        "unsteady footing hex",
+        "house gravity curse",
+        "skewed ground status",
+        "disorientation debuff",
+        "sliding carpet trap"
+      ],
+      "l": [
+        "haunted mansion hex",
+        "confuse status effect",
+        "poltergeist furniture",
+        "balance loss",
+        "whimsical room curse",
+        "dizzy debuff",
+        "gravity distortion",
+        "sustained floor trap"
+      ]
+    },
+    "zh": {
+      "e": [
+        "倾斜地板扶手椅诅咒",
+        "地毯滑行椅子减益",
+        "斜坡重力诅咒"
+      ],
+      "c": [
+        "失衡地板陷阱",
+        "眩晕倾斜房间",
+        "家具滑动魔咒"
+      ],
+      "l": [
+        "鬼屋异象",
+        "混乱异常状态"
+      ]
+    },
+    "variants": {
+      "crimsonParlour": {
+        "e": [
+          "crimson velvet sliding armchair",
+          "gilded chevron parlour rug"
+        ],
+        "c": [
+          "steep red carpet slope",
+          "long dramatic chair shadow"
+        ]
+      },
+      "emeraldGravityHex": {
+        "e": [
+          "glowing jade gravity slope",
+          "emerald arcane floor arrows"
+        ],
+        "c": [
+          "rapid sliding jade rug",
+          "bright green dizzy stars"
+        ]
+      },
+      "galleonCabin": {
+        "e": [
+          "rolling ship cabin tilt",
+          "midnight indigo swaying chair"
+        ],
+        "c": [
+          "nautical deck pitch hex",
+          "tumbling cabin trinkets"
+        ]
+      },
+      "subtleCreak": {
+        "e": [
+          "barely crooked floorboard tilt",
+          "gentle compact sliding rug"
+        ],
+        "c": [
+          "subtle slow creeping dust",
+          "quiet mild floor slant"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.698Z",
+    "src": "712b75caa33fb2f4f0c25d9526828dd0c0f70aba59dbf4084cf1f97f4f147f51"
+  }
 }

@@ -18,5 +18,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "dust veil, sunbeams and clearing band remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sandstorm fading to clear",
+        "desert dust clearing",
+        "clearing dust dome",
+        "settling sandstorm haze",
+        "sunbeams piercing dust",
+        "opening desert sky",
+        "post storm sky clear"
+      ],
+      "c": [
+        "falling sand particles",
+        "layered desert horizon",
+        "clearing dusty air",
+        "fanning sunlight dome",
+        "sinking dust curtain",
+        "brightening sky arch",
+        "sunlit canyon haze",
+        "calming dust storm",
+        "amber horizon mist",
+        "warm settling grit"
+      ],
+      "l": [
+        "desert weather transition",
+        "after the storm",
+        "wasteland sunrise mood",
+        "dunes vista reveal",
+        "outdoor level clear",
+        "boss storm ended",
+        "arid landscape ambiance",
+        "open world sky change",
+        "western canyon scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "沙尘沉降转晴",
+        "沙暴散去放晴",
+        "沙漠尘霾消散",
+        "穿透沙尘阳光"
+      ],
+      "c": [
+        "晴空穹顶显现",
+        "金色斜射光柱",
+        "落尘地平线",
+        "干热天色转清"
+      ],
+      "l": [
+        "沙漠天气转换",
+        "暴风后放晴",
+        "荒原场景氛围"
+      ]
+    },
+    "variants": {
+      "ostraneDawn": {
+        "e": [
+          "rust ochre desert dawn",
+          "azure sky band clearing"
+        ],
+        "c": [
+          "pale gold draining haze",
+          "crisp blue desert morning",
+          "red sand sunrise clear"
+        ]
+      },
+      "kilnStormEnd": {
+        "e": [
+          "heavy amber storm clearing",
+          "thick dust six sunbeams"
+        ],
+        "c": [
+          "dense falling desert grit",
+          "blazing basin sun shafts",
+          "intense post sandstorm sky"
+        ]
+      },
+      "vesperCool": {
+        "e": [
+          "amethyst twilight desert clear",
+          "violet mesa evening haze"
+        ],
+        "c": [
+          "cool slate dusk sky",
+          "purple desert sunset clearing",
+          "soft evening dust settle"
+        ]
+      },
+      "saltFlatNoon": {
+        "e": [
+          "bleached salt flat clearing",
+          "midday bright desert shafts"
+        ],
+        "c": [
+          "high noon pale gold haze",
+          "clean glint free sunbeams",
+          "sunbaked dry lake sky"
+        ]
+      },
+      "mesaWindow": {
+        "e": [
+          "narrow canyon sky arch",
+          "two sharp mesa sunbeams"
+        ],
+        "c": [
+          "compact cliff dust clearing",
+          "gentle canyon haze drop",
+          "small desert window light"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.716Z",
+    "src": "9249ec18c41788daadfe9d8b54a7b05bcaa9fda73a9ba69bf991d4ce6aca0c43"
+  }
 }

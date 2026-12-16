@@ -30,5 +30,118 @@
     "moving-matter:branch",
     "moving-matter:blossoms",
     "moving-matter:grass"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "drifting tree petals",
+        "fluttering blossom shower",
+        "petals settling on grass",
+        "windblown flower snow",
+        "canopy shedding petals",
+        "tumble of spring petals",
+        "blossom branch drift"
+      ],
+      "c": [
+        "floral wind particles",
+        "gentle petal rain",
+        "floating pink petals",
+        "garden breeze drift",
+        "peaceful nature fall",
+        "flower snowfall",
+        "springtime atmosphere",
+        "swaying blossom leaves",
+        "delicate petal flurry",
+        "serene floral drift",
+        "tree branch shedding",
+        "soft falling foliage"
+      ],
+      "l": [
+        "shrine courtyard",
+        "peaceful village",
+        "romantic cutscene",
+        "cozy farming game",
+        "seasonal weather",
+        "meditative scene",
+        "spring festival"
+      ]
+    },
+    "zh": {
+      "e": [
+        "花瓣飘落",
+        "樱花瓣纷飞",
+        "枝头落英缤纷"
+      ],
+      "c": [
+        "春风吹落花瓣",
+        "飘落的花雨",
+        "草地落花"
+      ],
+      "l": [
+        "春季氛围",
+        "唯美过场",
+        "庭院景色"
+      ]
+    },
+    "variants": {
+      "apple": {
+        "e": [
+          "white apple tree petals",
+          "blush white blossom fall"
+        ],
+        "c": [
+          "slow heavy branch drift",
+          "pale fruit tree flowers",
+          "soft orchard snow"
+        ]
+      },
+      "autumn": {
+        "e": [
+          "orange gold autumn leaves",
+          "tumbling fall foliage"
+        ],
+        "c": [
+          "windy autumn leaf fall",
+          "golden leaf drift",
+          "crisp fall breeze"
+        ]
+      },
+      "gale": {
+        "e": [
+          "sideways petal storm",
+          "fierce blossom gale"
+        ],
+        "c": [
+          "thick windblown flurry",
+          "horizontal flower blast",
+          "gusting petal torrent"
+        ]
+      },
+      "still": {
+        "e": [
+          "calm straight petal drop",
+          "still afternoon blossom"
+        ],
+        "c": [
+          "sparse vertical drift",
+          "thick ground petal bed",
+          "windless garden fall"
+        ]
+      },
+      "shrine": {
+        "e": [
+          "shrine path large petals",
+          "narrow sacred blossom row"
+        ],
+        "c": [
+          "low hanging floral branch",
+          "big drifting petals",
+          "temple garden petals"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.020Z",
+    "src": "6fb28a663d9b437e6eec239e2aafd24572bd19f7ac0e0d43f2e2e20f486b605f"
+  }
 }

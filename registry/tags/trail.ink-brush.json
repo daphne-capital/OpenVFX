@@ -25,5 +25,120 @@
   "note": "underStroke, stroke, bristles, flecks and splatter remain",
   "flags": [
     "moving-matter:brushHead"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "ink brushstroke trail",
+        "wet ink ribbon",
+        "calligraphic slash",
+        "ragged paint stroke",
+        "bristle ink trail",
+        "drying ink sweep",
+        "splattering brush",
+        "oriental ink smear"
+      ],
+      "c": [
+        "ink wash motion",
+        "sumi ink slash",
+        "artistic cursor trail",
+        "paint flick",
+        "chinese ink stroke",
+        "textured brush smear",
+        "wet pigment trail",
+        "ink drop flecks",
+        "expressive sword ink",
+        "hand painted streak",
+        "rough bristle sweep",
+        "calligraphy smear"
+      ],
+      "l": [
+        "ink style action",
+        "samurai slash style",
+        "art game vfx",
+        "drawing tool effect",
+        "east asian aesthetic",
+        "painterly combat",
+        "wuxia slash",
+        "brush magic"
+      ]
+    },
+    "zh": {
+      "e": [
+        "毛笔笔触拖尾",
+        "水墨轨迹",
+        "书法笔锋",
+        "飞白墨迹"
+      ],
+      "c": [
+        "墨水飞溅",
+        "水墨画笔刷",
+        "国风墨韵拖尾"
+      ],
+      "l": [
+        "水墨动作特效",
+        "绘画笔触效果"
+      ]
+    },
+    "variants": {
+      "sumi": {
+        "e": [
+          "charcoal sumi brushwork",
+          "coarse dry ink stroke"
+        ],
+        "c": [
+          "traditional black ink",
+          "slate ink drops",
+          "rough sumi flecks"
+        ]
+      },
+      "vermilion": {
+        "e": [
+          "vermilion red ink stroke",
+          "crimson seal paint"
+        ],
+        "c": [
+          "wet red gold brush",
+          "bold scarlet brushstroke",
+          "glossy vermilion sweep"
+        ]
+      },
+      "drySketch": {
+        "e": [
+          "scratchy charcoal sketch",
+          "broken dry bristle line"
+        ],
+        "c": [
+          "rough pencil brush",
+          "narrow dry ink flecks",
+          "splatterless sketch stroke"
+        ]
+      },
+      "calligraphy": {
+        "e": [
+          "cobalt calligraphy sweep",
+          "lush blue ink brush"
+        ],
+        "c": [
+          "slow deliberate brushwork",
+          "blue ink splatter arc",
+          "long hold calligraphy"
+        ]
+      },
+      "watercolor": {
+        "e": [
+          "watercolor paint wash",
+          "soft teal violet brush"
+        ],
+        "c": [
+          "translucent pigment trail",
+          "gentle wet wash stroke",
+          "smooth aquarelle sweep"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.069Z",
+    "src": "2be139dd4cac1d466dae7edc63a6afbf7bad6aff4539209ab884e0b091318a95"
+  }
 }

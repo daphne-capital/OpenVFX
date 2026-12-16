@@ -27,5 +27,118 @@
   "note": "powder and drifts remain",
   "flags": [
     "moving-matter:brush"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "sweeping bone brush",
+        "cleaning fossil rib",
+        "dusting dinosaur bone",
+        "brush clearing sand",
+        "fossil cleaning tool",
+        "sweeping dig powder",
+        "uncovering rock bone"
+      ],
+      "c": [
+        "relic brushing",
+        "excavating skeleton",
+        "archaeologist brush",
+        "dusting ancient bone",
+        "fine powder sweep",
+        "artifact cleaning",
+        "sediment brushing",
+        "digging mini game",
+        "bone reveal dust",
+        "curatorial prep",
+        "sand dusting brush",
+        "fossil uncover"
+      ],
+      "l": [
+        "museum sim game",
+        "dinosaur dig game",
+        "treasure hunt ui",
+        "cozy crafting",
+        "discovery mini game",
+        "geology lab",
+        "ancient ruins dig",
+        "collection screen"
+      ]
+    },
+    "zh": {
+      "e": [
+        "毛刷清理化石",
+        "恐龙骨骼扫尘",
+        "考古刷土动画"
+      ],
+      "c": [
+        "化石修复刷子",
+        "细沙粉末飘散",
+        "文物清灰特效"
+      ],
+      "l": [
+        "挖掘小游戏",
+        "博物馆模拟"
+      ]
+    },
+    "variants": {
+      "chalk": {
+        "e": [
+          "white chalk brushing",
+          "bleached bone dust",
+          "thick limestone powder"
+        ],
+        "c": [
+          "pale plaster cloud",
+          "snowy dig dust"
+        ]
+      },
+      "amber": {
+        "e": [
+          "desert canyon fossil",
+          "red sandstone brush",
+          "golden sand drift"
+        ],
+        "c": [
+          "badlands dig dust",
+          "warm ochre powder"
+        ]
+      },
+      "careful": {
+        "e": [
+          "gentle specimen brush",
+          "delicate lab dusting",
+          "light fine strokes"
+        ],
+        "c": [
+          "fragile relic clean",
+          "careful restoration"
+        ]
+      },
+      "scrub": {
+        "e": [
+          "fast vigorous scrub",
+          "heavy billowing dust",
+          "rapid bone sweep"
+        ],
+        "c": [
+          "energetic dig brush",
+          "thick flying grit"
+        ]
+      },
+      "tiny": {
+        "e": [
+          "small tooth brush",
+          "tiny shell fossil",
+          "miniature specimen dig"
+        ],
+        "c": [
+          "micro fossil clean",
+          "short delicate brush"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.139Z",
+    "src": "23738e9186f434f8c753d06b6ed8876955fc9660268fff8accb8fe03f1c41e4d"
+  }
 }

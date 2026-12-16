@@ -23,5 +23,113 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the routes darken on the parchment; without it they float",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "heat revealed map routes",
+        "appearing x marks parchment",
+        "magic ink map reveal",
+        "warming parchment secret trail",
+        "hidden treasure routes bloom",
+        "old paper x reveal",
+        "lamp heated secret map",
+        "fading in map crosses"
+      ],
+      "c": [
+        "quest map unlock",
+        "pirate parchment clue",
+        "secret trail drawing",
+        "red x treasure spots",
+        "mysterious ink emerging",
+        "adventure chart reveal",
+        "antique scroll routes",
+        "buried loot map clue",
+        "invisible writing heat reveal",
+        "navigation map appear",
+        "hidden locations chart"
+      ],
+      "l": [
+        "swashbuckler quest ui",
+        "escape room paper clue",
+        "detective cipher reveal",
+        "adventure game discovery",
+        "nautical exploration menu",
+        "puzzle clue uncovered",
+        "rpg bounty map",
+        "story clue cutscene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "烘烤显影藏宝图",
+        "羊皮纸隐形墨水",
+        "隐藏路线与红叉显现",
+        "海盗地图秘密路径"
+      ],
+      "c": [
+        "灯火显字古地图",
+        "宝藏标记渐显",
+        "任务线索羊皮卷",
+        "秘密航线揭晓"
+      ],
+      "l": [
+        "航海探险线索",
+        "解谜道具揭示"
+      ]
+    },
+    "variants": {
+      "faded": {
+        "e": [
+          "faded antique stained map",
+          "thin ink old scroll",
+          "dim lamp worn parchment"
+        ],
+        "c": [
+          "chest found ancient chart",
+          "delicate faded route lines",
+          "dusty weathered secret map"
+        ]
+      },
+      "lantern": {
+        "e": [
+          "bright orange lantern map",
+          "ship cabin lamp reveal",
+          "bold dark routes parchment"
+        ],
+        "c": [
+          "warm firelit pirate chart",
+          "vivid orange glow scroll",
+          "captain table map clue"
+        ]
+      },
+      "crowded": {
+        "e": [
+          "multi treasure five routes",
+          "crowded many x map",
+          "busy multiple loot chart"
+        ],
+        "c": [
+          "packed secret spots map",
+          "several fast emerging trails",
+          "treasure island multi marks"
+        ]
+      },
+      "blueprint": {
+        "e": [
+          "cyan architectural heist map",
+          "straight line blue schematic",
+          "cool blueprint secret plan"
+        ],
+        "c": [
+          "ship deck blueprint reveal",
+          "tactical heist layout map",
+          "clean straight cyan chart"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.801Z",
+    "src": "a3fe43f62641a9decb2bbf876546d3dfc0c09d508de33ca2998ebf893711f6c6"
+  }
 }

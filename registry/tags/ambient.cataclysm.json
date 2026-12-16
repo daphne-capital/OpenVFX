@@ -21,5 +21,126 @@
   "passes": 1,
   "note": "shell, flash and nebula remain as the blast",
   "kindWords": "stellar blast",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "collapsing star blast",
+        "supernova shockwave",
+        "star implosion explosion",
+        "dying star burst",
+        "stellar core explosion",
+        "cosmic nebula blast",
+        "radial star collapse"
+      ],
+      "c": [
+        "imploding energy ring",
+        "starburst core flash",
+        "expanding nebula shell",
+        "celestial explosion",
+        "space shockwave",
+        "galactic blast",
+        "ragged plasma shell",
+        "stellar debris cloud",
+        "sun exploding",
+        "energy core meltdown"
+      ],
+      "l": [
+        "boss death explosion",
+        "sci fi superweapon",
+        "space battle finale",
+        "world ending cutscene",
+        "final wave ultimate",
+        "cosmic horror climax",
+        "space shooter boss",
+        "apocalyptic burst",
+        "epic destruction",
+        "end of universe",
+        "planet core shatter"
+      ]
+    },
+    "zh": {
+      "e": [
+        "超新星爆发",
+        "恒星坍缩",
+        "星核爆炸",
+        "恒星死亡"
+      ],
+      "c": [
+        "宇宙冲击波",
+        "星云爆发",
+        "向内坍缩爆炸"
+      ],
+      "l": [
+        "宇宙终极武器",
+        "星际大战",
+        "首领自爆"
+      ]
+    },
+    "variants": {
+      "nova": {
+        "e": [
+          "blue white star burst",
+          "hot fast stellar shell",
+          "thin bright filaments"
+        ],
+        "c": [
+          "blinding blue flash",
+          "intense hot explosion",
+          "brilliant white core"
+        ]
+      },
+      "ember": {
+        "e": [
+          "dying red giant",
+          "orange fire shell",
+          "cooling gas cloud"
+        ],
+        "c": [
+          "slow ragged flame",
+          "fiery ember nebula",
+          "smoldering red star"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small star collapse",
+          "tight compact core",
+          "toy sun burst"
+        ],
+        "c": [
+          "minor boss pop",
+          "short shock shell",
+          "compact cosmic flash"
+        ]
+      },
+      "slow": {
+        "e": [
+          "slow motion supernova",
+          "lingering star collapse",
+          "drawn out stellar blast"
+        ],
+        "c": [
+          "cinematic slow explosion",
+          "cutscene core meltdown",
+          "extended nebula expansion"
+        ]
+      },
+      "void": {
+        "e": [
+          "violet void collapse",
+          "dark hearted implosion",
+          "purple shadow blast"
+        ],
+        "c": [
+          "long dark filaments",
+          "gasless void shell",
+          "abyssal star death"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.879Z",
+    "src": "ed1731d0bff85270f73ffa49dc34dfd8b74acdbc093a9bcc2e64f8b6edee29c2"
+  }
 }

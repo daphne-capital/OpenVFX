@@ -18,5 +18,123 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "orbiting stars and twinkles remain; nothing is an object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "orbiting stun stars",
+        "dizzy stars overhead",
+        "cartoon daze ring",
+        "stun status icon",
+        "circling stars halo",
+        "knocked out stars",
+        "head injury stars"
+      ],
+      "c": [
+        "disoriented status icon",
+        "confused stars ring",
+        "ko overhead indicator",
+        "spinning stars halo",
+        "dazed debuff badge",
+        "incapacitated sign",
+        "staggered status icon",
+        "seeing stars effect",
+        "comic dizzy halo",
+        "twinkling stun ring"
+      ],
+      "l": [
+        "fighting game dizzy",
+        "crowd control stun",
+        "slapstick cartoon hit",
+        "rpg stun debuff",
+        "brawler ko cue",
+        "concussion visual",
+        "boss stagger indicator",
+        "bonk head reaction"
+      ]
+    },
+    "zh": {
+      "e": [
+        "眩晕星星",
+        "头顶转圈星星",
+        "晕眩状态",
+        "击晕图标"
+      ],
+      "c": [
+        "眼冒金星",
+        "头晕光环",
+        "击倒眩晕",
+        "卡通眩晕"
+      ],
+      "l": [
+        "硬直控制",
+        "格斗眩晕提示"
+      ]
+    },
+    "variants": {
+      "knockout": {
+        "e": [
+          "heavy ko golden stars",
+          "five fast gold stars",
+          "wide slanted knockout ring"
+        ],
+        "c": [
+          "big sparkling ko halo",
+          "severe concussion stars",
+          "rapid golden dizzy"
+        ]
+      },
+      "dazed": {
+        "e": [
+          "mild three star daze",
+          "slow tight level stars",
+          "simple cartoon dizzy"
+        ],
+        "c": [
+          "light bonk star ring",
+          "subtle three star halo",
+          "gentle stun orbit"
+        ]
+      },
+      "sleepy": {
+        "e": [
+          "dreamy lavender stun stars",
+          "pale violet lazy stars",
+          "lineless purple daze"
+        ],
+        "c": [
+          "high tilted pastel stars",
+          "groggy violet halo",
+          "woozy lilac star orbit"
+        ]
+      },
+      "shocked": {
+        "e": [
+          "electric cyan shock stun",
+          "six sharp lightning stars",
+          "crackling electric daze"
+        ],
+        "c": [
+          "paralysis spark halo",
+          "reverse spinning shock stars",
+          "zapped cyan stun ring"
+        ]
+      },
+      "birds": {
+        "e": [
+          "playful coral dizzy marks",
+          "warm gold diamond orbit",
+          "jaunty cartoon birdies"
+        ],
+        "c": [
+          "chirping style dizzy halo",
+          "whimsical coral stun",
+          "comic head bonk ring"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.306Z",
+    "src": "8b257e3d8c075227a1cc0832cf6115c5cdc02f3f54aeabc1046ee0d0a819ad01"
+  }
 }

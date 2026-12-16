@@ -22,5 +22,102 @@
   "at": "2026-12-16T21:36:23.420Z",
   "passes": 2,
   "note": "Cherenkov cone, fleck, ring, specks",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "cherenkov radiation cone",
+        "glowing particle wake",
+        "diving charged particle",
+        "luminous triangular wake",
+        "underwater radiation flash",
+        "shock cone particle",
+        "charged bolt dive",
+        "cone trail stopping ring"
+      ],
+      "c": [
+        "atomic core gleam",
+        "cooling pool flash",
+        "ion beam wake",
+        "radiant liquid streak",
+        "submerged light dart",
+        "radioactive spark trail",
+        "mach cone glow",
+        "glass tank streak",
+        "blue energy dart",
+        "fizzing particle dive"
+      ],
+      "l": [
+        "nuclear power plant",
+        "sci fi reactor",
+        "underwater lab",
+        "radioactive hazard",
+        "physics effect",
+        "energy projectile",
+        "submarine sonar gleam",
+        "toxic facility"
+      ]
+    },
+    "zh": {
+      "e": [
+        "切伦科夫蓝光锥",
+        "水中辐射尾迹",
+        "反应堆蓝光粒子"
+      ],
+      "c": [
+        "核辐射粒子光锥",
+        "水下高能光束",
+        "带电粒子光晕"
+      ],
+      "l": [
+        "核电站场景",
+        "科幻反应堆特效"
+      ]
+    },
+    "variants": {
+      "reactor": {
+        "e": [
+          "deep blue reactor cone",
+          "needle thin clear wake"
+        ],
+        "c": [
+          "clean cooling pool trail",
+          "sharp blue cherenkov streak"
+        ]
+      },
+      "murky": {
+        "e": [
+          "murky water dim cone",
+          "thick glowing haze trail"
+        ],
+        "c": [
+          "cloudy tank short wake",
+          "foggy diffuse radiation"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "sickly green fallout cone",
+          "radioactive green glow trail"
+        ],
+        "c": [
+          "broad acid radiation wake",
+          "big toxic stopping ring"
+        ]
+      },
+      "quick": {
+        "e": [
+          "fast short particle flash",
+          "brief stub cone gleam"
+        ],
+        "c": [
+          "snappy bright fleck dart",
+          "instant bubble free flash"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.930Z",
+    "src": "79a19931d03adcec40d20e118164f8ac8a1570198417c48b4c61b117d22b2968"
+  }
 }

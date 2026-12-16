@@ -23,5 +23,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "only the sunrise bloom and dust remain without the wall",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sunlit plastered wall",
+        "morning light on wall",
+        "rising sun wall wash",
+        "eave shadow plaster",
+        "warming clay facade",
+        "banded sunrise glow",
+        "daybreak wall lighting"
+      ],
+      "c": [
+        "sunbeam climbing wall",
+        "textured stucco backdrop",
+        "rural house exterior",
+        "warm morning gradient",
+        "angled sunlight bands",
+        "soft dust in sunbeam",
+        "countryside facade light",
+        "adobe wall sunrise",
+        "fading sunlight backdrop",
+        "painted wall glow",
+        "eaves casting shade"
+      ],
+      "l": [
+        "day cycle start",
+        "peaceful village morning",
+        "cozy farm backdrop",
+        "pastoral story scene",
+        "waking up sequence",
+        "time lapse sunlight",
+        "mediterranean warmth",
+        "calm morning mood"
+      ]
+    },
+    "zh": {
+      "e": [
+        "黎明赭石墙",
+        "晨光拂过粉墙",
+        "屋檐日出光影",
+        "乡村墙面破晓"
+      ],
+      "c": [
+        "暖阳照墙",
+        "墙面晨曦渐变",
+        "土墙日光"
+      ],
+      "l": [
+        "清晨村庄",
+        "昼夜交替"
+      ]
+    },
+    "variants": {
+      "blushDawn": {
+        "e": [
+          "rosy pink dawn wall",
+          "slow wine tinted sunrise"
+        ],
+        "c": [
+          "first light blush plaster",
+          "deep magenta morning wall",
+          "early sunrise rose wash"
+        ]
+      },
+      "midday": {
+        "e": [
+          "bright pale midday wall",
+          "fast noon sunlight wash"
+        ],
+        "c": [
+          "sun drenched bright plaster",
+          "minimal shadow afternoon wall",
+          "high sun light backdrop"
+        ]
+      },
+      "longEaves": {
+        "e": [
+          "tall wall deep eave shadow",
+          "narrow banded roof shade"
+        ],
+        "c": [
+          "long overhang shaded wall",
+          "layered sunlit facade stripes",
+          "deep roof shadow backdrop"
+        ]
+      },
+      "cottage": {
+        "e": [
+          "wide dusty cottage wall",
+          "small rustic sunlit wall"
+        ],
+        "c": [
+          "broad sunlight bands cottage",
+          "cozy village house plaster",
+          "dusty golden hut wall"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.105Z",
+    "src": "19046993749dae1e83764fe483e90f073c84a2da1a04cb960604435860f7e9dc"
+  }
 }

@@ -21,5 +21,112 @@
   "flags": [],
   "learned": [
     "glowing ring"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "breathing golden halo",
+        "pulsing crown ring",
+        "expanding shrinking halo",
+        "rhythmic holy ring",
+        "inhaling exhaling aura",
+        "floating angel ring",
+        "looping divine halo",
+        "contracting light crown",
+        "glowing halo pulse"
+      ],
+      "c": [
+        "sacred golden circle",
+        "celestial aura loop",
+        "sparkling halo dust",
+        "serene character halo",
+        "meditative light ring",
+        "holy presence loop",
+        "tilted glowing crown",
+        "radiant ring pulse",
+        "heavenly idle aura",
+        "blessed character ring"
+      ],
+      "l": [
+        "rpg cleric idle",
+        "angelic character state",
+        "peaceful shrine glow",
+        "sacred buff loop",
+        "fantasy deity aura",
+        "spiritual meditation",
+        "holy npc indicator",
+        "calm golden ring"
+      ]
+    },
+    "zh": {
+      "e": [
+        "呼吸圣环",
+        "律动金色光环",
+        "天使头顶呼吸光圈",
+        "神圣舒张光环"
+      ],
+      "c": [
+        "圣洁待机光圈",
+        "循环神圣光晕",
+        "星尘金色光环"
+      ],
+      "l": [
+        "神圣角色状态",
+        "冥想光环特效"
+      ]
+    },
+    "variants": {
+      "seraph": {
+        "e": [
+          "burning bold gold halo",
+          "large starry seraphic ring",
+          "deep slow fiery gold crown"
+        ],
+        "c": [
+          "grand blazing golden aura",
+          "bright star filled halo",
+          "mighty celestial crown"
+        ]
+      },
+      "saint": {
+        "e": [
+          "quiet silver white halo",
+          "thin subtle silver ring",
+          "delicate clean white crown"
+        ],
+        "c": [
+          "humble pale silver aura",
+          "barely pulsing fine halo",
+          "dustless gentle light ring"
+        ]
+      },
+      "meditate": {
+        "e": [
+          "blue violet meditation ring",
+          "slow trance breathing aura",
+          "cool indigo flat crown"
+        ],
+        "c": [
+          "calm psychic breath loop",
+          "zen violet energy ring",
+          "wide shoulder trance halo"
+        ]
+      },
+      "fervent": {
+        "e": [
+          "fast restless devotion halo",
+          "rapid triple breath ring",
+          "frenzied bright light crown"
+        ],
+        "c": [
+          "intense rapid halo pulse",
+          "rushing dust zealous aura",
+          "energetic quick glowing ring"
+        ]
+      }
+    },
+    "by": "look:gemini-4-neon-high",
+    "at": "2026-12-16T21:38:30.278Z",
+    "src": "fc05f77ed56f5b0517e89d198a103a3920288fbb89bf24d985487576467895f4"
+  }
 }

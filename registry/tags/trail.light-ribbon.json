@@ -18,5 +18,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glowing ribbon is all effect matter",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "luminous motion trail",
+        "silky light ribbon",
+        "gliding energy streamer",
+        "curved neon trail",
+        "fairy light tail",
+        "sparkling comet ribbon",
+        "smooth glowing wake",
+        "magic wand trail"
+      ],
+      "c": [
+        "dash afterimage ribbon",
+        "projectile light tail",
+        "flying wisp trail",
+        "graceful beam curve",
+        "celestial light strand",
+        "vehicle boost trail",
+        "cursor light streamer",
+        "ethereal ribbon glide",
+        "energy swoosh",
+        "dancing light thread",
+        "fast glider wake",
+        "bright arc tail"
+      ],
+      "l": [
+        "platformer dash",
+        "racing boost",
+        "magic spell follow",
+        "fairy companion",
+        "rhythm game trail",
+        "sci fi thruster",
+        "menu cursor vfx",
+        "fantasy glide"
+      ]
+    },
+    "zh": {
+      "e": [
+        "光带拖尾",
+        "流光丝带",
+        "发光轨迹",
+        "能量光尾"
+      ],
+      "c": [
+        "流星尾迹",
+        "冲刺光痕",
+        "精灵光丝"
+      ],
+      "l": [
+        "移动拖尾特效",
+        "魔法光轨"
+      ]
+    },
+    "variants": {
+      "comet": {
+        "e": [
+          "golden comet tail",
+          "blazing star ribbon"
+        ],
+        "c": [
+          "bright gold meteor wake",
+          "long warm flare trail",
+          "shooting star streamer"
+        ]
+      },
+      "whisper": {
+        "e": [
+          "thin cyan silk thread",
+          "delicate blue light line"
+        ],
+        "c": [
+          "serene wavy filament",
+          "minimalist cyan strand",
+          "aura free light wire"
+        ]
+      },
+      "sprint": {
+        "e": [
+          "speed boost streak",
+          "short sprint energy trail"
+        ],
+        "c": [
+          "fast dash wake",
+          "hot core zip line",
+          "snappy turbo ribbon"
+        ]
+      },
+      "prism": {
+        "e": [
+          "magenta gold prism trail",
+          "iridescent energy ribbon"
+        ],
+        "c": [
+          "vivid colorful light wake",
+          "shimmering rainbow motes",
+          "bright prism streamer"
+        ]
+      },
+      "phantom": {
+        "e": [
+          "dark violet shadow ribbon",
+          "phantom dark trail"
+        ],
+        "c": [
+          "ghostly purple wake",
+          "shadow step streamer",
+          "dark smoke light ribbon"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.069Z",
+    "src": "d64131539353a77ba2f5ab3414b9f1d0771aefbe9467ba6136ac23a2d7ef8232"
+  }
 }

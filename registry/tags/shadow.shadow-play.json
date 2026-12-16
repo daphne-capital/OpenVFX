@@ -20,5 +20,106 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the walking silhouette remains without the doorway",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "autonomous shadow figure",
+        "shadow rising from floor",
+        "walking doorway silhouette",
+        "runaway shadow person",
+        "animated cast shadow",
+        "ghostly walking shadow",
+        "shadow leaving doorway"
+      ],
+      "c": [
+        "stretching dark silhouette",
+        "lit doorway threshold",
+        "floor shadow stands up",
+        "creepy shadow escape",
+        "dissolving shadow person",
+        "sentient silhouette",
+        "eerie threshold figure",
+        "supernatural shadow walk",
+        "shadow self separating",
+        "spooky silhouette stride",
+        "dark double walking",
+        "vanishing shadow trail"
+      ],
+      "l": [
+        "supernatural story",
+        "fairy tale magic",
+        "gothic horror",
+        "cutscene beat",
+        "mystery narrative",
+        "eerie room entrance",
+        "indie adventure",
+        "paranormal event"
+      ]
+    },
+    "zh": {
+      "e": [
+        "独自走开的影子",
+        "活体黑影",
+        "门口分离影子",
+        "站起行走的剪影"
+      ],
+      "c": [
+        "影子逃跑",
+        "灵异黑影",
+        "门框光影",
+        "消散人影"
+      ],
+      "l": [
+        "奇幻剧情",
+        "超自然事件",
+        "恐怖过场"
+      ]
+    },
+    "variants": {
+      "giant": {
+        "e": [
+          "towering giant shadow walk",
+          "huge slow striding silhouette"
+        ],
+        "c": [
+          "tall looming doorway shadow",
+          "long step giant silhouette"
+        ]
+      },
+      "skulk": {
+        "e": [
+          "thin quick skulking shadow",
+          "darting slender silhouette"
+        ],
+        "c": [
+          "fast fleeing doorway shadow",
+          "rapidly crumbling shadow"
+        ]
+      },
+      "haunt": {
+        "e": [
+          "pale ghostly lingering shadow",
+          "slow drifting phantom figure"
+        ],
+        "c": [
+          "dustless eerie pale shadow",
+          "lingering floor apparition"
+        ]
+      },
+      "ember": {
+        "e": [
+          "furnace lit glowing shadow",
+          "ember trailing shadow figure"
+        ],
+        "c": [
+          "fiery doorway silhouette",
+          "sparking walking shadow"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.636Z",
+    "src": "2b6c2f0840288d02ceff6ec8ddfb1484def3bb952f543601ef9eab6d89238d36"
+  }
 }

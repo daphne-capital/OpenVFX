@@ -23,5 +23,120 @@
     "fog",
     "mist",
     "haze"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "drifting fog banks",
+        "layered ground mist",
+        "creeping floor fog",
+        "rolling mist clouds",
+        "parting low vapor",
+        "billowing ground clouds",
+        "slow floor haze"
+      ],
+      "c": [
+        "thick fog layer",
+        "floating mist wisps",
+        "murky air blanket",
+        "vapor hugging ground",
+        "eerie low clouds",
+        "drifting vapor bank",
+        "dense morning vapor",
+        "creeping fog curls",
+        "soft atmospheric mist",
+        "misty floor overlay"
+      ],
+      "l": [
+        "spooky horror ambiance",
+        "haunted forest floor",
+        "marshland atmosphere",
+        "stealth visibility cover",
+        "mysterious dungeon floor",
+        "fog of war",
+        "early dawn mood",
+        "gothic cemetery scene",
+        "chilly night air"
+      ]
+    },
+    "zh": {
+      "e": [
+        "低空飘动雾气",
+        "贴地翻涌薄雾",
+        "分层浓雾带",
+        "缓慢流动地雾"
+      ],
+      "c": [
+        "消散水雾",
+        "贴地云雾",
+        "氤氲雾缕",
+        "阴沉雾霾层"
+      ],
+      "l": [
+        "恐怖墓地氛围",
+        "沼泽瘴气场景",
+        "清晨森林环境"
+      ]
+    },
+    "variants": {
+      "graveyard": {
+        "e": [
+          "midnight blue grey mist",
+          "spooky cemetery ground fog"
+        ],
+        "c": [
+          "creeping pale tombstone fog",
+          "wide gap night mist",
+          "haunted midnight vapor"
+        ]
+      },
+      "swamp": {
+        "e": [
+          "chartreuse marsh miasma",
+          "dense green bog fog"
+        ],
+        "c": [
+          "toxic rolling swamp vapor",
+          "heavy green mire mist",
+          "murky wetland fumes"
+        ]
+      },
+      "coastal": {
+        "e": [
+          "rolling coastal sea mist",
+          "tall ocean fog banks"
+        ],
+        "c": [
+          "brisk shoreline harbor fog",
+          "sweeping marine vapor",
+          "wide pale seaside mist"
+        ]
+      },
+      "morning": {
+        "e": [
+          "golden cream sunrise mist",
+          "quiet dawn ground haze"
+        ],
+        "c": [
+          "warm thin morning vapor",
+          "calm early light fog",
+          "clean puff free mist"
+        ]
+      },
+      "abyss": {
+        "e": [
+          "deep violet arcane fog",
+          "dark purple abyssal mist"
+        ],
+        "c": [
+          "reverse drifting shadow fog",
+          "heavy cursed violet curls",
+          "eldritch dark vapor bank"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.716Z",
+    "src": "1228e487eed84ba962d77ed0037306f8711d9c9abc396084e2c499b287b7b5c7"
+  }
 }

@@ -20,5 +20,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "shockwave ring, afterglow and sparks remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "thunderclap shockwave ring",
+        "amphitheatre bench light wave",
+        "tiered seating sound ripple",
+        "clap flash shock ring",
+        "stadium applause wave",
+        "handclap acoustic burst"
+      ],
+      "c": [
+        "curved bench afterimage",
+        "expanding sonic ring",
+        "crowd cheer pulse",
+        "bright cross impact flash",
+        "festive spark confetti ring",
+        "radial clap wave",
+        "stage performance pulse",
+        "echoing sound rings",
+        "arena applause ripple",
+        "concussive palm blast",
+        "concentric theatre glow",
+        "celebration shockwave"
+      ],
+      "l": [
+        "rhythm game perfect hit",
+        "arena victory cheer",
+        "bardic crowd buff",
+        "stage show climax",
+        "colosseum roar wave",
+        "martial arts thunderclap",
+        "festival celebration burst",
+        "boss stun clap"
+      ]
+    },
+    "zh": {
+      "e": [
+        "击掌声浪冲击波",
+        "剧场看台光波",
+        "掌声扩散光环"
+      ],
+      "c": [
+        "拍手闪光冲击",
+        "观众席余晖波纹",
+        "庆典彩纸震波",
+        "阶梯看台回响"
+      ],
+      "l": [
+        "音游完美击打",
+        "竞技场欢呼特效"
+      ]
+    },
+    "variants": {
+      "veshFirstClap": {
+        "e": [
+          "torchlit stone amphitheatre clap",
+          "warm amber bench shockwave"
+        ],
+        "c": [
+          "crisp torchlight palm strike",
+          "golden stone tier afterglow",
+          "bright spark arena clap"
+        ]
+      },
+      "grandEncore": {
+        "e": [
+          "standing ovation triple shockwave",
+          "grand encore confetti burst"
+        ],
+        "c": [
+          "thunderous full hall applause",
+          "dense celebration sparks",
+          "wide festive triple rings"
+        ]
+      },
+      "hushedSolo": {
+        "e": [
+          "quiet intimate chamber clap",
+          "gentle low force sound ring"
+        ],
+        "c": [
+          "dim stone room pulse",
+          "soft solo handclap",
+          "minimal no confetti ripple"
+        ]
+      },
+      "bardicResonance": {
+        "e": [
+          "sapphire silver tiered shockwave",
+          "five tier harmonic clap"
+        ],
+        "c": [
+          "blue acoustic crest rings",
+          "silver bardic amphitheatre wave",
+          "triple blue sonic ripples"
+        ]
+      },
+      "stageSnap": {
+        "e": [
+          "fast front row palm crack",
+          "tight snappy stage flash"
+        ],
+        "c": [
+          "quick fading bench glow",
+          "crisp minimal spark snap",
+          "brisk short range clap"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.112Z",
+    "src": "ffa9f57d6336604aa1e0fcd3c8eb3f3dafe10e031e46cb271b5e03f76fabf9e1"
+  }
 }

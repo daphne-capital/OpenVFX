@@ -21,5 +21,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "only shadow, taps and steam remain; the teapot is the effect",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "bouncing cartoon teapot",
+        "magical jumping teapot",
+        "steaming lively teapot",
+        "rattling teapot lid",
+        "squash and stretch pot",
+        "sentient tea kettle",
+        "hopping tabletop crockery"
+      ],
+      "c": [
+        "enchanted furniture",
+        "fairy tale kitchen",
+        "puffing steam pot",
+        "whimsical magic prop",
+        "playful teapot",
+        "lively tableware",
+        "boiling tea puff",
+        "charmed household item",
+        "cartoonish hop",
+        "tapping tabletop",
+        "magic servant",
+        "bewitched kitchenware"
+      ],
+      "l": [
+        "fantasy tavern",
+        "witch cottage",
+        "cozy cooking game",
+        "poltergeist prop",
+        "magic castle",
+        "tea party scene",
+        "whimsical ambience",
+        "idle pet prop",
+        "enchanted manor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "跳舞的魔法茶壶",
+        "跳跃冒气茶壶",
+        "活过来的茶壶"
+      ],
+      "c": [
+        "魔法家具",
+        "拟人器物",
+        "茶壶掀盖",
+        "奇幻厨房"
+      ],
+      "l": [
+        "童话城堡",
+        "女巫小屋"
+      ]
+    },
+    "variants": {
+      "kettle": {
+        "e": [
+          "steaming copper kettle",
+          "fast hopping brass pot"
+        ],
+        "c": [
+          "heavy steam clouds",
+          "low quick kettle bounce",
+          "boiling stovetop kettle"
+        ]
+      },
+      "lazy": {
+        "e": [
+          "sleepy rocking teapot",
+          "drowsy wobbling pot"
+        ],
+        "c": [
+          "barely lifting lid",
+          "slow gentle sway",
+          "tiny wisp of steam"
+        ]
+      },
+      "bouncy": {
+        "e": [
+          "rubbery high jumping pot",
+          "wildly hopping teapot"
+        ],
+        "c": [
+          "big squash and stretch",
+          "flying teapot lid",
+          "energetic circling hop"
+        ]
+      },
+      "tiny": {
+        "e": [
+          "miniature dancing teacup",
+          "small shelf teapot"
+        ],
+        "c": [
+          "little nimble crockery",
+          "petite charmed pot",
+          "tiny hopping china"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.071Z",
+    "src": "7ae37f271b72b5b23ee7a75e7e19520e44f8ef61ced41894506c306867f63075"
+  }
 }

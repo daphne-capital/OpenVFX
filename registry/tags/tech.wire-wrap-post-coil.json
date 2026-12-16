@@ -26,5 +26,106 @@
   "note": "coil, seat ring, glints and flecks remain",
   "flags": [
     "moving-matter:tool"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "wire wrapping terminal pin",
+        "coiling wire around post",
+        "helical wire wrap animation",
+        "electronic pin coil wind",
+        "spiral wire wrapping tool",
+        "wrapping copper onto pin",
+        "circuit post wire connection"
+      ],
+      "c": [
+        "hardware assembly effect",
+        "electrical terminal binding",
+        "circuit board wiring vfx",
+        "metallic coil gleam",
+        "pin header connection",
+        "solderless wire joint",
+        "copper wire spiral",
+        "tech repair node spark",
+        "electronic craft animation",
+        "coil winding completion ring",
+        "wiring connection confirm"
+      ],
+      "l": [
+        "engineering puzzle game",
+        "circuit builder feedback",
+        "robotics workshop action",
+        "retro computer repair",
+        "tinkering crafting sim",
+        "factory assembly ui",
+        "hardware hacking effect",
+        "electrical upgrade ping"
+      ]
+    },
+    "zh": {
+      "e": [
+        "绕线柱缠绕线圈",
+        "铜线绕柱接线",
+        "电路端子绕线"
+      ],
+      "c": [
+        "电子元件装配特效",
+        "螺旋绕线工具",
+        "金属接线反光"
+      ],
+      "l": [
+        "电路拼装游戏",
+        "硬件维修动画"
+      ]
+    },
+    "variants": {
+      "copperBench": {
+        "e": [
+          "bare copper brass post coil",
+          "classic workbench wire wrap"
+        ],
+        "c": [
+          "warm gold pin winding",
+          "amber copper glint wrap",
+          "traditional electronics pin"
+        ]
+      },
+      "silverWrap": {
+        "e": [
+          "fine silver wire wrap",
+          "dense tinned coil turns"
+        ],
+        "c": [
+          "crisp white cyan glints",
+          "high density pin coil",
+          "precision silver terminal"
+        ]
+      },
+      "heavyLug": {
+        "e": [
+          "heavy gauge lug coil",
+          "thick wire spark shower"
+        ],
+        "c": [
+          "big industrial terminal post",
+          "wide pitch sturdy wrap",
+          "power lug wire wind"
+        ]
+      },
+      "quickTest": {
+        "e": [
+          "quick two turn tack wrap",
+          "fast prototype pin coil"
+        ],
+        "c": [
+          "brief test wire wind",
+          "clean no fleck wrap",
+          "rapid circuit tack"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.887Z",
+    "src": "d837ec9cc7844c489c70edd07d0631fc48f4f163b3280f48c4fff397b3fd45cc"
+  }
 }

@@ -29,5 +29,108 @@
   ],
   "flags": [
     "moving-matter:skater"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "figure skating spiral",
+        "skater carving ice arc",
+        "graceful ice arabesque",
+        "one leg skate glide",
+        "carved rink ribbon",
+        "ice blade sweep",
+        "skating push off",
+        "gleaming skate trail"
+      ],
+      "c": [
+        "ice dancer",
+        "rink performance",
+        "frozen lake skate",
+        "elegant glide",
+        "frost ribbon trail",
+        "winter athlete",
+        "skate edge carve",
+        "figure routine",
+        "ice show move",
+        "blade sparkles",
+        "gliding silhouette"
+      ],
+      "l": [
+        "winter sports game",
+        "rhythm skating",
+        "ice arena",
+        "championship gala",
+        "graceful motion",
+        "winter tournament",
+        "ballet on ice",
+        "artistic sports"
+      ]
+    },
+    "zh": {
+      "e": [
+        "花样滑冰燕式",
+        "冰刀弧线滑行",
+        "冰面刻痕弧光",
+        "滑冰优雅滑翔"
+      ],
+      "c": [
+        "冰场表演",
+        "单足滑冰",
+        "冰屑拖尾"
+      ],
+      "l": [
+        "冰雪运动",
+        "冰上舞蹈"
+      ]
+    },
+    "variants": {
+      "spotlightGala": {
+        "e": [
+          "evening exhibition gala",
+          "indigo rink spotlight glide",
+          "golden sash ice arc"
+        ],
+        "c": [
+          "sparkling show skater",
+          "blue ice performance"
+        ]
+      },
+      "crimsonSolo": {
+        "e": [
+          "scarlet championship solo",
+          "crimson skater trail",
+          "heavy push ice spray"
+        ],
+        "c": [
+          "dramatic red routine",
+          "fiery rink glide"
+        ]
+      },
+      "dawnPractice": {
+        "e": [
+          "calm morning rink practice",
+          "soft lilac teal glide",
+          "gentle unhurried skate"
+        ],
+        "c": [
+          "quiet dawn rehearsal",
+          "peaceful ice arc"
+        ]
+      },
+      "compactEdge": {
+        "e": [
+          "tight short rink spiral",
+          "emerald blue edge carve",
+          "crisp technical skate"
+        ],
+        "c": [
+          "sharp clean blade line",
+          "precision figure move"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.087Z",
+    "src": "fcdb73c6cd67f78729b7a634cba289919df7832b77fab9a817ce648396834cbf"
+  }
 }

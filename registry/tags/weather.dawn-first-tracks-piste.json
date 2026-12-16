@@ -20,5 +20,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "alpenglow sun crest and spindrift remain without the ridge",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "ski tracks snow bowl",
+        "sunrise over snowy peaks",
+        "carving fresh ski lines",
+        "alpine morning reveal",
+        "snowy mountain dawn",
+        "fresh powder ski slope"
+      ],
+      "c": [
+        "mountain sunrise",
+        "ski slope vista",
+        "winter peak glow",
+        "twin ski trails",
+        "snowy valley sunrise",
+        "morning mountain blush",
+        "frost sparkle ridge",
+        "ski run intro",
+        "alpine ski piste",
+        "snow spindrift breeze",
+        "cold peak sunrise",
+        "winter diorama reveal"
+      ],
+      "l": [
+        "skiing game",
+        "winter sports",
+        "stage intro",
+        "mountain level",
+        "snowboarding ui",
+        "resort map",
+        "chapter reveal",
+        "scenic postcard"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雪道晨曦首滑",
+        "雪山日出粉雪痕",
+        "雪峰晨光雪坡"
+      ],
+      "c": [
+        "高山日出",
+        "双板滑痕",
+        "粉雪山谷",
+        "日照金山"
+      ],
+      "l": [
+        "滑雪游戏",
+        "冬季运动",
+        "关卡开场"
+      ]
+    },
+    "variants": {
+      "alpenglowRose": {
+        "e": [
+          "rose pink summit sunrise",
+          "cobalt blue hour shadows"
+        ],
+        "c": [
+          "apricot ridge highlights",
+          "classic rosy mountain dawn",
+          "warm pink alpine glow"
+        ]
+      },
+      "glacierBlue": {
+        "e": [
+          "glacier cyan ice dawn",
+          "indigo valley frost sparkles"
+        ],
+        "c": [
+          "high altitude crisp light",
+          "sparse cold spindrift",
+          "pale blue winter peaks"
+        ]
+      },
+      "apricotGold": {
+        "e": [
+          "golden peach morning break",
+          "wide sunlit track carves"
+        ],
+        "c": [
+          "brisk warm peak glow",
+          "steep golden ski slopes",
+          "sunny apricot dawn"
+        ]
+      },
+      "twilightCalm": {
+        "e": [
+          "quiet lavender first light",
+          "untracked twin distant peaks"
+        ],
+        "c": [
+          "slow gentle dawn blush",
+          "no ski tracks calm",
+          "peaceful purple ridge"
+        ]
+      },
+      "freshPowder": {
+        "e": [
+          "deep powder snow bowl",
+          "billowing spindrift ski run"
+        ],
+        "c": [
+          "bold twin carved lines",
+          "three low snowy peaks",
+          "wide open piste run"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.543Z",
+    "src": "0fdac3d12d5fb0efce9a38f4541008156a17e336efc1e5834eb139f9bc4118ee"
+  }
 }

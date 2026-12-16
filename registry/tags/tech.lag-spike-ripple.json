@@ -24,5 +24,110 @@
   "fixes": [
     "bare n -> c: plenty-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "lag glitch",
+        "connection stutter",
+        "horizontal band shear",
+        "rubberbanding glitch",
+        "network stutter",
+        "screen tearing wall",
+        "sliced glitch ripple"
+      ],
+      "c": [
+        "digital jitter",
+        "ping spike",
+        "data desync",
+        "horizontal glitch bands",
+        "glitch displacement",
+        "signal desync",
+        "corrupted architecture",
+        "jittering slices",
+        "stepped glitch",
+        "cyber glitch",
+        "echo scan bars",
+        "frame jitter"
+      ],
+      "l": [
+        "simulation breakdown",
+        "cyberpunk corridor",
+        "digital distortion",
+        "reality glitch",
+        "hacking disruption",
+        "virtual world error",
+        "high latency",
+        "broken server",
+        "system instability"
+      ]
+    },
+    "zh": {
+      "e": [
+        "网络卡顿错位",
+        "延迟撕裂",
+        "画面横向错位",
+        "丢包故障"
+      ],
+      "c": [
+        "故障条纹抖动",
+        "信号不同步",
+        "赛博空间故障",
+        "掉帧卡顿"
+      ],
+      "l": [
+        "虚拟世界异常",
+        "黑客干扰"
+      ]
+    },
+    "variants": {
+      "packetStorm": {
+        "e": [
+          "severe packet storm",
+          "heavy network glitch"
+        ],
+        "c": [
+          "crimson cyan shear",
+          "rapid latency bursts",
+          "dense glitch sparks"
+        ]
+      },
+      "crtDrift": {
+        "e": [
+          "phosphor crt drift",
+          "green monitor shear"
+        ],
+        "c": [
+          "slow wide glitch bands",
+          "retro screen sway",
+          "dense scan ribbons"
+        ]
+      },
+      "microStutter": {
+        "e": [
+          "subtle micro stutter",
+          "fine horizontal jitter"
+        ],
+        "c": [
+          "narrow glitch slices",
+          "quick snap distortion",
+          "clean wall tremble"
+        ]
+      },
+      "frameDrop": {
+        "e": [
+          "heavy frame drop",
+          "chunky violet shear"
+        ],
+        "c": [
+          "frozen slab glitch",
+          "bold purple echo bars",
+          "blocky horizontal tear"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.834Z",
+    "src": "4d48198b117fe8853f719c3389317e780ca5ae10664eb953b690e8f3043940b5"
+  }
 }

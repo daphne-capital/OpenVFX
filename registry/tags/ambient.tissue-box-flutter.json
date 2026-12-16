@@ -21,5 +21,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flap flutter and lint need the box",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "fluttering facial tissue box",
+        "breeze lifting box lid",
+        "waving tissue paper sheet",
+        "tabletop napkin box flutter",
+        "open flap cardboard box",
+        "soft breeze paper wave",
+        "paper tissue dispenser"
+      ],
+      "c": [
+        "gentle draft paper motion",
+        "hinged paper lid opening",
+        "floating lint specks",
+        "bedside box breeze",
+        "delicate napkin wave",
+        "indoor draft cue",
+        "fluttering white sheet",
+        "small carton flap bounce",
+        "cozy room air movement",
+        "soft domestic breeze",
+        "desk box flutter"
+      ],
+      "l": [
+        "cozy bedroom scene",
+        "quiet home interior",
+        "slice of life room",
+        "peaceful morning window",
+        "relaxing tabletop prop",
+        "domestic ambient loop",
+        "calm indoor mood",
+        "pastel desk detail",
+        "gentle room breeze",
+        "wholesome daily sim"
+      ]
+    },
+    "zh": {
+      "e": [
+        "纸巾盒微风掀盖",
+        "抽纸轻柔飘动",
+        "纸盒翻盖轻颤",
+        "桌面抽纸盒吹风"
+      ],
+      "c": [
+        "微风吹动纸巾",
+        "纸片轻扬絮尘",
+        "室内穿堂风提示",
+        "柔和纸盒投影"
+      ],
+      "l": [
+        "温馨家居细节",
+        "日常桌面氛围"
+      ]
+    },
+    "variants": {
+      "lilacPastel": {
+        "e": [
+          "lilac cardboard tissue box",
+          "cream tissue slow flap lift"
+        ],
+        "c": [
+          "soft lavender tabletop box",
+          "unhurried pastel lid bounce"
+        ],
+        "l": [
+          "gentle bedroom pastel"
+        ]
+      },
+      "mintBreeze": {
+        "e": [
+          "cool mint window draft box",
+          "brisk fluttering mint tissue"
+        ],
+        "c": [
+          "lively high flap breeze",
+          "wide paper whisper draft"
+        ],
+        "l": [
+          "open window morning"
+        ]
+      },
+      "peachWarm": {
+        "e": [
+          "warm peach bedside box",
+          "deep lamp shadow tall tissue"
+        ],
+        "c": [
+          "wide peach cardboard box",
+          "low evening light napkin"
+        ],
+        "l": [
+          "cozy nightstand lamp"
+        ]
+      },
+      "stillMini": {
+        "e": [
+          "compact travel tissue box",
+          "quiet shallow flap peek"
+        ],
+        "c": [
+          "lint free tiny paper box",
+          "still pocket tissue carton"
+        ],
+        "l": [
+          "minimal desk prop"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.498Z",
+    "src": "12f2b0cfbdef7e29af39fe340b5713d320b4bd07662fe6101b247d16444caad8"
+  }
 }

@@ -20,5 +20,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "ice line and spreading sheet remain without the plane",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "twin jet contrails",
+        "plane exhaust trail",
+        "wingtip vapor lines",
+        "high sky cloud streak",
+        "streaming airplane wake",
+        "icy jet plume",
+        "diffusing flight trail",
+        "curved sky contrail"
+      ],
+      "c": [
+        "fighter jet wake",
+        "aeroplane streak",
+        "sky ribbon",
+        "flight path trail",
+        "cloud streak",
+        "supersonic trail",
+        "airstream wake",
+        "aerobatic smoke",
+        "wing wake",
+        "glider trail",
+        "misty exhaust"
+      ],
+      "l": [
+        "flight simulator",
+        "dogfight combat",
+        "sky racing",
+        "aerial showcase",
+        "aviation backdrop",
+        "airspace ambiance",
+        "open sky",
+        "air show"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飞机尾迹",
+        "喷气尾云",
+        "高空凝结尾",
+        "翼尖拉烟"
+      ],
+      "c": [
+        "战机尾流",
+        "飞行轨迹",
+        "云带拖尾"
+      ],
+      "l": [
+        "空战背景",
+        "飞行模拟"
+      ]
+    },
+    "variants": {
+      "sunset": {
+        "e": [
+          "sunset contrail",
+          "warm dusk jet trail",
+          "orange rose vapor sheet"
+        ],
+        "c": [
+          "twilight sky streak",
+          "golden hour wake"
+        ]
+      },
+      "thin": {
+        "e": [
+          "thin high altitude line",
+          "single narrow contrail",
+          "fine cold sky streak"
+        ],
+        "c": [
+          "distant faint plane trail",
+          "minimalist vapor line"
+        ]
+      },
+      "storm": {
+        "e": [
+          "turbulent storm contrail",
+          "dark grey sheared trail",
+          "rough wind torn wake"
+        ],
+        "c": [
+          "stormy sky plume",
+          "overcast jet exhaust"
+        ]
+      },
+      "heavy": {
+        "e": [
+          "heavy bomber contrail",
+          "broad milky jet wake",
+          "wide wing vapor trail"
+        ],
+        "c": [
+          "thick cargo plane trail",
+          "massive sky plume"
+        ]
+      },
+      "ember": {
+        "e": [
+          "fiery jet exhaust",
+          "sparking ember trail",
+          "hot afterburner streak"
+        ],
+        "c": [
+          "burning plane wake",
+          "flame exhaust plume"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.658Z",
+    "src": "eeb75386574077a0ca1befbba2b3c59a75e67697d3d814a4277464daa8491e03"
+  }
 }

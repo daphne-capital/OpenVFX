@@ -26,5 +26,120 @@
   "note": "powder blooms, puffs, tap rings and lamplight remain",
   "flags": [
     "moving-matter:furPuff"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "makeup powder cloud",
+        "double tap dust bloom",
+        "talcum dust puff",
+        "billowing powder cloud",
+        "vanity dust bloom",
+        "fluffy chalk puff",
+        "patted powder smoke",
+        "lit dust cloud"
+      ],
+      "c": [
+        "baking flour dust",
+        "soft dust burst",
+        "sparkling powder motes",
+        "gymnast chalk puff",
+        "settling dust plume",
+        "sunbeam powder dust",
+        "makeup pad tap",
+        "poof dust cloud",
+        "magical fairy dust",
+        "lightweight smoke poof",
+        "double puff impact",
+        "airy dust swell"
+      ],
+      "l": [
+        "dress up minigame",
+        "baroque salon scene",
+        "backstage theatre prop",
+        "bakery counter action",
+        "costume change vfx",
+        "cozy crafting poof",
+        "climbing chalk cue",
+        "historical drama detail"
+      ]
+    },
+    "zh": {
+      "e": [
+        "粉扑扑粉",
+        "散粉烟雾",
+        "化妆粉尘",
+        "白色粉团"
+      ],
+      "c": [
+        "面粉扬尘",
+        "镁粉轻拍",
+        "柔和烟尘"
+      ],
+      "l": [
+        "换装小游戏",
+        "复古梳妆台"
+      ]
+    },
+    "variants": {
+      "boudoir": {
+        "e": [
+          "ivory boudoir powder",
+          "golden lamplight dust"
+        ],
+        "c": [
+          "plush warm cream puff",
+          "lingering vanity motes",
+          "salon dressing dust"
+        ]
+      },
+      "rouge": {
+        "e": [
+          "carmine rouge blush",
+          "red makeup powder puff"
+        ],
+        "c": [
+          "sparkling pink dust",
+          "brisk blush tap",
+          "rosy cosmetic cloud"
+        ]
+      },
+      "sneeze": {
+        "e": [
+          "giant powder sneeze",
+          "oversized flour explosion"
+        ],
+        "c": [
+          "comical big dust cloud",
+          "tall buoyant billows",
+          "messy huge poof"
+        ]
+      },
+      "dainty": {
+        "e": [
+          "light dainty powder tap",
+          "subtle small dust puff"
+        ],
+        "c": [
+          "compact tabletop bloom",
+          "quick airy poof",
+          "gentle low dust"
+        ]
+      },
+      "velvetPlum": {
+        "e": [
+          "velvet plum powder",
+          "deep violet dust cloud"
+        ],
+        "c": [
+          "dark purple smoke poof",
+          "fast settling shadow dust",
+          "mystic plum puff"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.964Z",
+    "src": "0bd10004d3174e1e6f3886356158fdaa06c50b9e8ae220c63223c69cb4bd2fe0"
+  }
 }

@@ -18,5 +18,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glowing print and rising motes remain; nothing to switch off",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "glowing footstep print",
+        "shining bare footprint",
+        "luminous foot print",
+        "enchanted footstep mark",
+        "sparkling floor footprint",
+        "fading magic step",
+        "radiant ground track"
+      ],
+      "c": [
+        "invisible enemy tracks",
+        "spirit walk marks",
+        "tracking clue print",
+        "phantom step glow",
+        "rising footstep motes",
+        "lit trail marker",
+        "ethereal shoe print",
+        "mystic walk trail",
+        "touchdown step ring",
+        "glowing trail clue",
+        "supernatural footprints"
+      ],
+      "l": [
+        "stealth tracker vision",
+        "detective sense",
+        "haunted house clue",
+        "fantasy rpg walking",
+        "spirit realm traversal",
+        "boss walk cycle",
+        "dungeon investigation",
+        "stealth detection",
+        "magical forest path"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光脚印",
+        "魔法足迹",
+        "幽灵荧光脚印"
+      ],
+      "c": [
+        "闪烁步印",
+        "符文足迹微粒",
+        "显影追踪脚印"
+      ],
+      "l": [
+        "侦探视觉线索",
+        "灵界行走",
+        "奇幻步态特效"
+      ]
+    },
+    "variants": {
+      "spectral": {
+        "e": [
+          "cyan ghost apparition print",
+          "pale mist phantom footprint"
+        ],
+        "c": [
+          "slow fading spirit print",
+          "icy cyan haunt step",
+          "sparkless spectral track"
+        ]
+      },
+      "ember": {
+        "e": [
+          "fiery magma boot print",
+          "molten glowing footstep"
+        ],
+        "c": [
+          "burning ember sole",
+          "lava step rune",
+          "orange gold fire track"
+        ]
+      },
+      "arcane": {
+        "e": [
+          "violet wizard sigil step",
+          "arcane diamond wisp print"
+        ],
+        "c": [
+          "purple magic sole",
+          "wide ripple spell step",
+          "toeless rune track"
+        ]
+      },
+      "beast": {
+        "e": [
+          "glowing emerald pawprint",
+          "predator three toed track"
+        ],
+        "c": [
+          "monster beast footprint",
+          "green animal trail",
+          "dense low beast motes"
+        ]
+      },
+      "faerie": {
+        "e": [
+          "tiny fairy sparkle step",
+          "pink gold woodland print"
+        ],
+        "c": [
+          "twinkling star footstep",
+          "quick fading sprite track",
+          "delicate pixie footprint"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.689Z",
+    "src": "d3e5dd44dd4c71d6b2aa860d932fb7e97cd55384f199ebe507d9b711bd160b94"
+  }
 }

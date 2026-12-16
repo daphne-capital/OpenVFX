@@ -21,5 +21,109 @@
   "at": "2026-12-16T21:36:52.474Z",
   "passes": 2,
   "note": "water surface, ink drop, spreading rings and threads remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "ink diffusion",
+        "spreading ink",
+        "ink ring",
+        "sumi ink bloom",
+        "water dye bloom",
+        "dark ink ripple",
+        "ink swirl"
+      ],
+      "c": [
+        "watercolor bloom",
+        "feathered ring",
+        "expanding stain",
+        "dark halo",
+        "inkblot spread",
+        "pond surface",
+        "brush wash",
+        "liquid pigment",
+        "organic ring",
+        "ink tendrils",
+        "bleeding dye",
+        "ink puddle"
+      ],
+      "l": [
+        "east asian art",
+        "corruption mark",
+        "dark magic",
+        "ink wash game",
+        "zen pond",
+        "signature stamp",
+        "shadow spell",
+        "painting effect",
+        "mystic ritual"
+      ]
+    },
+    "zh": {
+      "e": [
+        "墨滴晕染",
+        "水墨扩散",
+        "墨水入水"
+      ],
+      "c": [
+        "颜料晕开",
+        "墨圈涟漪",
+        "水墨风特效",
+        "羽毛状墨痕"
+      ],
+      "l": [
+        "国风美术",
+        "暗影腐蚀印记"
+      ]
+    },
+    "variants": {
+      "crimson": {
+        "e": [
+          "crimson ink bloom",
+          "red dye in water"
+        ],
+        "c": [
+          "bleeding water ring",
+          "scarlet ink tendrils",
+          "red stain spread"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny ink drop",
+          "quick mini ring"
+        ],
+        "c": [
+          "small puddle blot",
+          "brief dye droplet",
+          "compact ink mark"
+        ]
+      },
+      "slowBloom": {
+        "e": [
+          "slow ink bloom",
+          "heavy ominous stain"
+        ],
+        "c": [
+          "wide feathered rings",
+          "lingering dark diffusion",
+          "calm slow spread"
+        ]
+      },
+      "pure": {
+        "e": [
+          "clean ink ring",
+          "waterless ink halo"
+        ],
+        "c": [
+          "minimal stamp ring",
+          "bare pigment halo",
+          "crisp overlay mark"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.724Z",
+    "src": "bc97afad96e1319dfa8afcaad0381bf1a2f6a8b7388f604a4dcec99111b71db2"
+  }
 }

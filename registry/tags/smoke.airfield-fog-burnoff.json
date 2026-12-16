@@ -21,5 +21,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "mist lift and dew remain without tarmac and lamps",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "clearing runway fog",
+        "rolling mist peel back",
+        "morning fog clearing",
+        "airfield mist lifting",
+        "tarmac fog reveal",
+        "runway lights emerging",
+        "peeling ground fog sheet",
+        "evaporating dawn fog"
+      ],
+      "c": [
+        "fog lifting off ground",
+        "mist rolling away",
+        "runway clearing weather",
+        "airport tarmac reveal",
+        "ground haze dissipating",
+        "weather clearing transition",
+        "morning mist burnoff",
+        "curling fog roll",
+        "wet pavement reveal",
+        "sunrise fog clearing",
+        "airport apron mist"
+      ],
+      "l": [
+        "flight sim takeoff",
+        "aviation weather transition",
+        "dawn scene reveal",
+        "airport level intro",
+        "weather change effect",
+        "early morning mood",
+        "aerodrome ambience",
+        "outdoor fog transition"
+      ]
+    },
+    "zh": {
+      "e": [
+        "机场晨雾散去",
+        "跑道浓雾卷开",
+        "停机坪雾气消散",
+        "晨雾褪去特效"
+      ],
+      "c": [
+        "地面雾气卷走",
+        "湿润跑道显露",
+        "机场灯带亮起"
+      ],
+      "l": [
+        "飞行模拟起飞",
+        "清晨天气转晴",
+        "机场场景过渡"
+      ]
+    },
+    "variants": {
+      "amberDawn": {
+        "e": [
+          "golden sunrise airfield fog",
+          "warm amber dawn mist"
+        ],
+        "c": [
+          "sunlit morning tarmac reveal",
+          "glowing amber fog peel",
+          "early sunrise runway clear"
+        ]
+      },
+      "coldMarine": {
+        "e": [
+          "heavy coastal marine fog",
+          "chilly grey sea mist"
+        ],
+        "c": [
+          "thick slow coastal fog",
+          "cold slate tarmac mist",
+          "dense harbour fog lift"
+        ]
+      },
+      "runwayClear": {
+        "e": [
+          "fast crosswind runway clear",
+          "brisk lit runway reveal"
+        ],
+        "c": [
+          "quick windy fog burnoff",
+          "bright edge lights tarmac",
+          "rapid airport strip clear"
+        ]
+      },
+      "compactPad": {
+        "e": [
+          "helipad fog clearing",
+          "compact landing pad mist"
+        ],
+        "c": [
+          "small apron fog peel",
+          "narrow helipad mist lift",
+          "clean landing zone reveal"
+        ]
+      },
+      "silentApron": {
+        "e": [
+          "unlit dark tarmac fog",
+          "no lights runway mist"
+        ],
+        "c": [
+          "dark concrete mist peel",
+          "pure rolling ground fog",
+          "dim quiet apron clear"
+        ]
+      }
+    },
+    "by": "look:gemini-4-neon-high",
+    "at": "2026-12-16T21:38:31.560Z",
+    "src": "6cecb314a6b85a148a9f1391cfa2f14a7ee70e08c4d7b80d878429ecc13eb3b7"
+  }
 }

@@ -18,5 +18,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flash, rings and arcs remain; no object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sci-fi energy detonation",
+        "electric plasma shockwave",
+        "glowing energy ring blast",
+        "pulse grenade explosion",
+        "clean neon detonation",
+        "arcing plasma explosion",
+        "futuristic energy pop"
+      ],
+      "c": [
+        "emp shockwave",
+        "turret destruction blast",
+        "laser core detonation",
+        "smokeless energy burst",
+        "shield overload pop",
+        "reactor burst",
+        "electric pulse ring",
+        "photon blast",
+        "energy shell rupture",
+        "cybernetic explosion",
+        "high tech blast",
+        "crackling energy ring"
+      ],
+      "l": [
+        "space shooter",
+        "mecha combat",
+        "cyberpunk action",
+        "futuristic combat",
+        "twin stick shooter",
+        "robot defeat",
+        "arcade laser game",
+        "sci-fi boss"
+      ]
+    },
+    "zh": {
+      "e": [
+        "等离子体爆炸",
+        "科幻能量冲击波",
+        "无烟能量爆破"
+      ],
+      "c": [
+        "无人机爆炸",
+        "电磁脉冲爆开",
+        "电弧能量环",
+        "能量手雷"
+      ],
+      "l": [
+        "太空射击",
+        "机甲战斗",
+        "未来科幻"
+      ]
+    },
+    "variants": {
+      "ion": {
+        "e": [
+          "ice blue ion burst",
+          "jagged electric ion blast"
+        ],
+        "c": [
+          "emp arc shockwave",
+          "crisp cyan pulse",
+          "fast lightning ring"
+        ]
+      },
+      "antimatter": {
+        "e": [
+          "violet antimatter blast",
+          "deep purple energy detonation"
+        ],
+        "c": [
+          "thick dark energy shell",
+          "heavy antimatter rings",
+          "geometric void motes"
+        ]
+      },
+      "micro": {
+        "e": [
+          "tiny drone pop",
+          "micro energy cell blast"
+        ],
+        "c": [
+          "small snappy plasma pop",
+          "compact turret fizz",
+          "mini sci-fi burst"
+        ]
+      },
+      "overcharge": {
+        "e": [
+          "emerald reactor overcharge",
+          "green plasma core burst"
+        ],
+        "c": [
+          "fierce double ring blast",
+          "overloaded energy surge",
+          "swarming green sparks"
+        ]
+      },
+      "clean": {
+        "e": [
+          "clean golden shockwave",
+          "crisp shield break ring"
+        ],
+        "c": [
+          "minimal double ring pop",
+          "sleek gold energy sphere",
+          "pure shockwave burst"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.095Z",
+    "src": "1c188d69fb73a0ee765ae348667c2f770be5ba5cadc8a7fc17feebc71b769eed"
+  }
 }

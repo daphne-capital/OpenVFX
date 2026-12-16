@@ -27,5 +27,120 @@
   "note": "curling wax steam, molten drips and resin haze remain",
   "flags": [
     "moving-matter:iron"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "workshop bench steam",
+        "hanging lamp workbench",
+        "ironing steam table",
+        "lit crafting table",
+        "ski tuning bench",
+        "steaming cabin desk",
+        "overhead lamp vapour",
+        "hot iron bench plume"
+      ],
+      "c": [
+        "cozy workshop haze",
+        "warm spotlight steam",
+        "gliding iron vapour",
+        "artisan worktable",
+        "melted wax mist",
+        "steamy repair table",
+        "alpine lodge bench",
+        "wooden desk lamp glow",
+        "rising bench clouds",
+        "heated tool vapour",
+        "illuminated steam puffs",
+        "active crafting station"
+      ],
+      "l": [
+        "winter sports lodge",
+        "mountain cabin scene",
+        "gear upgrade station",
+        "equipment maintenance",
+        "cozy crafting loop",
+        "alpine hub interior",
+        "preparation minigame",
+        "workshop idle prop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "滑雪板打蜡蒸汽",
+        "工作台吊灯",
+        "热熨斗水汽",
+        "木屋工坊蒸汽"
+      ],
+      "c": [
+        "工坊热气",
+        "温暖灯光烟雾",
+        "制作台蒸汽"
+      ],
+      "l": [
+        "冬季滑雪小屋",
+        "装备维护"
+      ]
+    },
+    "variants": {
+      "amberBench": {
+        "e": [
+          "amber lit wax bench",
+          "warm pre dawn workshop"
+        ],
+        "c": [
+          "golden lamp table",
+          "generous curling vapour",
+          "cozy glowing workroom"
+        ]
+      },
+      "coldDawn": {
+        "e": [
+          "frosty blue workshop",
+          "cold morning bench mist"
+        ],
+        "c": [
+          "chilly shadow worktable",
+          "pale winter cabin light",
+          "icy dawn lamp haze"
+        ]
+      },
+      "hotRaceWax": {
+        "e": [
+          "high heat ski tune",
+          "fast race wax steam"
+        ],
+        "c": [
+          "tall busy steam plumes",
+          "brisk full bench ironing",
+          "steady melted drips"
+        ]
+      },
+      "pineResin": {
+        "e": [
+          "forest cabin workbench",
+          "warm pine resin haze"
+        ],
+        "c": [
+          "dense floating resin motes",
+          "shadowed wood cabin bench",
+          "gentle low wax vapour"
+        ]
+      },
+      "compactVise": {
+        "e": [
+          "compact ski vise bench",
+          "small quiet wax table"
+        ],
+        "c": [
+          "short plank worktable",
+          "light subtle iron wisps",
+          "calm narrow tune station"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.964Z",
+    "src": "663f120b0c547d1bcb1e5d45a03ebccc357be664b2302865228517fe5a1b44db"
+  }
 }

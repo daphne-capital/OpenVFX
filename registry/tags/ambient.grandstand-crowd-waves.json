@@ -26,5 +26,120 @@
   "fixes": [
     "bare n -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "stadium audience wave",
+        "bleacher crowd wave",
+        "floodlit grandstand",
+        "rippling stadium crowd",
+        "cheering bleacher rows",
+        "arena seating wave",
+        "lit stadium bleachers"
+      ],
+      "c": [
+        "camera flashes crowd",
+        "floodlight towers",
+        "sports arena stand",
+        "stepped stadium seats",
+        "spectator wave",
+        "night game lights",
+        "cheering audience",
+        "raceway grandstand",
+        "ballpark bleachers",
+        "matchday lights",
+        "tiered spectator stand",
+        "sparkling crowd flashes"
+      ],
+      "l": [
+        "sports game background",
+        "racing circuit prop",
+        "football stadium",
+        "championship venue",
+        "athletics track",
+        "esports arena",
+        "victory celebration",
+        "tournament crowd",
+        "evening match"
+      ]
+    },
+    "zh": {
+      "e": [
+        "看台人浪",
+        "体育场聚光灯看台",
+        "阶梯观众席波浪"
+      ],
+      "c": [
+        "赛场闪光灯",
+        "球场照明塔",
+        "欢呼观众席",
+        "赛道看台"
+      ],
+      "l": [
+        "体育竞技背景",
+        "锦标赛欢呼"
+      ]
+    },
+    "variants": {
+      "sunsetDerby": {
+        "e": [
+          "sunset stadium stand",
+          "golden dusk bleachers"
+        ],
+        "c": [
+          "amber evening derby",
+          "warm sunset shadows",
+          "lively dusk flashes"
+        ]
+      },
+      "nightMatch": {
+        "e": [
+          "midnight stadium lights",
+          "night match grandstand"
+        ],
+        "c": [
+          "crisp floodlight stripes",
+          "eight tier night stand",
+          "electric arena glow"
+        ]
+      },
+      "cupFinal": {
+        "e": [
+          "championship crowd wave",
+          "cup final bleachers"
+        ],
+        "c": [
+          "emerald gold stand",
+          "dense camera flashes",
+          "fast tall wave"
+        ]
+      },
+      "quietWarmup": {
+        "e": [
+          "quiet warmup bleachers",
+          "calm pre match stand"
+        ],
+        "c": [
+          "three tier bleachers",
+          "gentle empty stand",
+          "no wave stadium"
+        ]
+      },
+      "tracksideBox": {
+        "e": [
+          "compact trackside bleachers",
+          "sideline seating box"
+        ],
+        "c": [
+          "small four tier stand",
+          "tight sideline rows",
+          "evening track box"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.399Z",
+    "src": "902605f7c196f000a64aca4bd0d36b4fa3d3489465135b2cf449a2a4d6883c94"
+  }
 }

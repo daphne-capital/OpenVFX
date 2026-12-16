@@ -18,5 +18,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "dew sparkles and step trail remain; nothing is an object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sparkling dew footprints",
+        "alternating walking footprints",
+        "dawn meadow footsteps",
+        "morning walk step trail",
+        "sunlit grass footprints",
+        "twinkling footprint path",
+        "sunrise ground steps",
+        "glowing step chain"
+      ],
+      "c": [
+        "fitness step reward",
+        "habit streak footprints",
+        "wellness walking trail",
+        "pedometer progress trail",
+        "meadow path steps",
+        "cozy walking tracks",
+        "morning stroll trail",
+        "early light footsteps",
+        "glinting shoe prints",
+        "nature trail steps",
+        "peaceful journey path",
+        "daily goal footsteps"
+      ],
+      "l": [
+        "cozy game ui",
+        "wellness app reward",
+        "daily quest complete",
+        "hiking game",
+        "sunrise mood",
+        "exploration progress",
+        "calm milestone"
+      ]
+    },
+    "zh": {
+      "e": [
+        "晨露脚印轨迹",
+        "日出步数足迹",
+        "闪亮脚印小径"
+      ],
+      "c": [
+        "每日步数动画",
+        "清晨草地脚印",
+        "步行打卡特效",
+        "露珠闪烁足迹"
+      ],
+      "l": [
+        "休闲游戏界面",
+        "健康打卡奖励"
+      ]
+    },
+    "variants": {
+      "goldenDawn": {
+        "e": [
+          "honey gold sunrise footsteps",
+          "warm dawn sparkling steps"
+        ],
+        "c": [
+          "abundant dew long walk",
+          "golden morning ray trail",
+          "sunny eight step path"
+        ]
+      },
+      "frostMeadow": {
+        "e": [
+          "frosted grass boot prints",
+          "pale blue icy footsteps"
+        ],
+        "c": [
+          "winter morning frost trail",
+          "crisp cold meadow steps",
+          "sharp ice glint tracks"
+        ]
+      },
+      "roseHorizon": {
+        "e": [
+          "pink amber daybreak footsteps",
+          "rose sunrise curving trail"
+        ],
+        "c": [
+          "soft pastel dawn walk",
+          "lingering pink sparkle steps",
+          "gentle curved meadow path"
+        ]
+      },
+      "dryPath": {
+        "e": [
+          "compact four step ui trail",
+          "clean dry path footprints"
+        ],
+        "c": [
+          "brisk minimal step feedback",
+          "no spray subtle footsteps",
+          "short walking indicator"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.561Z",
+    "src": "6ac3850c10f3775fb729fd240b052026a917841b8b6e667979fd787d796299d5"
+  }
 }

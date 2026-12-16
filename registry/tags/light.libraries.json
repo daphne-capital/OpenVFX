@@ -21,5 +21,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "lamp pools and beams remain without the lamps",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "green lamp pools",
+        "library table lamps",
+        "row of desk lamps",
+        "overlapping light pools",
+        "reading table glow",
+        "bankers lamp row",
+        "shaded table lights"
+      ],
+      "c": [
+        "study hall lights",
+        "archive table glow",
+        "lamp light cones",
+        "indoor table lighting",
+        "warm desk glow",
+        "bookshop lamps",
+        "office desk lights",
+        "dim reading lights",
+        "downward lamp beams",
+        "classic table lamps",
+        "quiet study lighting"
+      ],
+      "l": [
+        "detective office",
+        "university hall",
+        "late night study",
+        "mystery investigation",
+        "cozy interior",
+        "noir reading room",
+        "museum archive",
+        "scholar desk",
+        "quiet night indoors"
+      ]
+    },
+    "zh": {
+      "e": [
+        "图书馆台灯光斑",
+        "绿罩台灯",
+        "长桌灯光池"
+      ],
+      "c": [
+        "阅览室台灯",
+        "银行家灯",
+        "光锥重叠",
+        "书房灯光"
+      ],
+      "l": [
+        "深夜自习",
+        "档案馆场景"
+      ]
+    },
+    "variants": {
+      "brass": {
+        "e": [
+          "brass archive lamps",
+          "warm amber lamp row"
+        ],
+        "c": [
+          "antique desk lighting",
+          "golden study glow",
+          "vintage brass shades"
+        ]
+      },
+      "cold": {
+        "e": [
+          "cold blue reading lamps",
+          "pale night lamp beams"
+        ],
+        "c": [
+          "chilly archive light",
+          "thin white light cones",
+          "cool midnight study"
+        ]
+      },
+      "candle": {
+        "e": [
+          "single dim desk lamp",
+          "dusty solo reading light"
+        ],
+        "c": [
+          "lonely study glow",
+          "one lamp pool",
+          "quiet book spotlight"
+        ]
+      },
+      "grand": {
+        "e": [
+          "five broad library lamps",
+          "long hall light band"
+        ],
+        "c": [
+          "grand reading hall",
+          "continuous table glow",
+          "wide banquet lamps"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.905Z",
+    "src": "207c4413af0c76f31bfa541fd00b5c8ede49da4e4e9090be8cbc100773174485"
+  }
 }

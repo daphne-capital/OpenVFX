@@ -21,5 +21,109 @@
   "flags": [],
   "learned": [
     "sun"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "moving windowpane sun patch",
+        "four pane sunlight projection",
+        "sliding floor sun square",
+        "window shadow grid",
+        "creeping daylight patch",
+        "sunlit window mullions",
+        "passing sun rectangle"
+      ],
+      "c": [
+        "indoor sunlight shift",
+        "time passing light",
+        "wall and floor sun",
+        "tilted window reflection",
+        "drifting room dust",
+        "warm sunlit floorboards",
+        "window frame glow",
+        "afternoon sun square",
+        "skewed daylight pane",
+        "soft room sunbeam"
+      ],
+      "l": [
+        "cozy bedroom ambiance",
+        "time lapse interior",
+        "peaceful home scene",
+        "visual novel background",
+        "quiet library mood",
+        "day cycle indicator",
+        "nostalgic room light",
+        "slice of life scene",
+        "calm indoor atmosphere"
+      ]
+    },
+    "zh": {
+      "e": [
+        "窗户光斑移动",
+        "四格窗影阳光",
+        "地板滑动日照",
+        "室内窗格投影"
+      ],
+      "c": [
+        "墙面移动阳光",
+        "日光微尘漂浮",
+        "时光流逝窗光",
+        "斜射窗框光影"
+      ],
+      "l": [
+        "温馨居家氛围",
+        "视觉小说背景",
+        "昼夜交替室内光"
+      ]
+    },
+    "variants": {
+      "dawn": {
+        "e": [
+          "rose dawn window patch",
+          "early sunrise floor light"
+        ],
+        "c": [
+          "long soft pink sunlight",
+          "dusty daybreak room glow",
+          "warm blush morning pane"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlit window floor patch",
+          "pale blue moonlight square"
+        ],
+        "c": [
+          "crisp night window bars",
+          "cool lunar room light",
+          "quiet midnight window glow"
+        ]
+      },
+      "stained": {
+        "e": [
+          "stained glass floor light",
+          "colorful church window patch"
+        ],
+        "c": [
+          "bold tinted window projection",
+          "cathedral glass sun square",
+          "vivid mosaic room light"
+        ]
+      },
+      "still": {
+        "e": [
+          "still stationary window patch",
+          "small motionless sun square"
+        ],
+        "c": [
+          "clean dust free sun patch",
+          "quiet fixed room light",
+          "minimal steady window glow"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.342Z",
+    "src": "dae846ff5e67f214e5419b47904df57d3dc14daf52862119abb592488f65e454"
+  }
 }

@@ -25,5 +25,118 @@
   "note": "hanging drop, falling bead, ripples, splash",
   "flags": [
     "moving-matter:spout"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "falling water droplet",
+        "swelling hanging drop",
+        "single drop with ripple",
+        "ceiling water leak",
+        "liquid drop falling",
+        "spout dripping loop",
+        "drop splash ring",
+        "hanging bead snapping"
+      ],
+      "c": [
+        "damp dungeon ambient",
+        "plumbing leak vfx",
+        "stalactite drip",
+        "water surface rings",
+        "slow liquid fall",
+        "rain off eaves",
+        "wet cavern atmosphere",
+        "condensation drop",
+        "dripping liquid loop",
+        "surface tension drop"
+      ],
+      "l": [
+        "underground level",
+        "sewer environment",
+        "quiet tension mood",
+        "bathroom prop animation",
+        "abandoned basement",
+        "rainy shelter scene",
+        "pixel cave detail"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水滴下落",
+        "漏水水滴",
+        "屋檐滴水"
+      ],
+      "c": [
+        "水滴涟漪",
+        "洞穴滴水",
+        "水管渗漏"
+      ],
+      "l": [
+        "潮湿地牢氛围",
+        "静谧环境细节"
+      ]
+    },
+    "variants": {
+      "leaky": {
+        "e": [
+          "fast leaky faucet",
+          "rapid small water drops",
+          "quick pattering leak"
+        ],
+        "c": [
+          "broken pipe trickle",
+          "frequent tiny ripples"
+        ]
+      },
+      "heavy": {
+        "e": [
+          "huge slow heavy drop",
+          "thick elongated drip",
+          "big splash droplet"
+        ],
+        "c": [
+          "swollen heavy glob",
+          "dramatic slow fall"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "glowing green acid drip",
+          "toxic slime droplet",
+          "radioactive sewer leak"
+        ],
+        "c": [
+          "poisonous ooze drop",
+          "chemical vat leak",
+          "neon green sludge drip"
+        ]
+      },
+      "blood": {
+        "e": [
+          "dark red blood drip",
+          "crimson blood droplet",
+          "slow dripping blood"
+        ],
+        "c": [
+          "horror crypt leak",
+          "creepy red liquid drop",
+          "macabre blood ripple"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny micro droplet",
+          "small quiet drip",
+          "miniature leak no splash"
+        ],
+        "c": [
+          "subtle prop drip",
+          "delicate tiny bead"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.036Z",
+    "src": "efe13b12a15539841e4af22f8aff9cee759bf5c35be0d5b12f35ade49cc767e2"
+  }
 }

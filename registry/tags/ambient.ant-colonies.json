@@ -22,5 +22,109 @@
   "at": "2026-12-16T21:36:07.396Z",
   "passes": 2,
   "note": "all parts are the scent road",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "glowing pheromone trail",
+        "winding insect highway",
+        "foraging ant path",
+        "brightening scent lane",
+        "crawling glowing stream",
+        "bug traffic trail",
+        "luminous ground path"
+      ],
+      "c": [
+        "insect march",
+        "winding light ribbon",
+        "swarm pathfinding",
+        "resource supply line",
+        "glowing breadcrumb trail",
+        "curved traffic flow",
+        "scent motes",
+        "colony route",
+        "tiny moving dots",
+        "active trade route",
+        "pulsing pathway",
+        "bug swarm line"
+      ],
+      "l": [
+        "strategy logistics",
+        "nature simulation",
+        "colony sim",
+        "hive mind",
+        "pathfinding visual",
+        "forest floor",
+        "tracking scent",
+        "navigation guide",
+        "ecosystem traffic"
+      ]
+    },
+    "zh": {
+      "e": [
+        "发光蚂蚁信息素路",
+        "蜿蜒蚁群路径",
+        "气味追踪光道"
+      ],
+      "c": [
+        "昆虫行进路线",
+        "觅食光带",
+        "虫群交通线",
+        "地面发光轨迹"
+      ],
+      "l": [
+        "策略物流线",
+        "生态模拟"
+      ]
+    },
+    "variants": {
+      "highway": {
+        "e": [
+          "busy rush hour trail",
+          "blazing wide ant lane"
+        ],
+        "c": [
+          "crowded forager stream",
+          "heavy insect traffic",
+          "bright swarm expressway"
+        ]
+      },
+      "trickle": {
+        "e": [
+          "faint lone ant thread",
+          "sparse narrow scent line"
+        ],
+        "c": [
+          "two quiet foragers",
+          "thin dim bug path",
+          "weak trickle trail"
+        ]
+      },
+      "ember": {
+        "e": [
+          "glowing fire ant trail",
+          "hot orange insect path"
+        ],
+        "c": [
+          "fiery red pheromone lane",
+          "sparking ember swarm",
+          "burning bug stream"
+        ]
+      },
+      "winding": {
+        "e": [
+          "long curving scent road",
+          "meandering misty trail"
+        ],
+        "c": [
+          "extended winding ant path",
+          "slow drifting scent specks",
+          "twisting colony route"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.071Z",
+    "src": "99939fdb9e23706ca44933445fedc04c1e1323ad003a9e929db07d9b02165523"
+  }
 }

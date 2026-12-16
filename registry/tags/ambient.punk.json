@@ -22,5 +22,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "falling cut-out letters glue into a row without the sheet",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "ransom lettering",
+        "paper cutout banner",
+        "cutout title reveal",
+        "mismatched paper letters",
+        "glued paper headline",
+        "collage text banner",
+        "falling paper letters",
+        "torn paper title"
+      ],
+      "c": [
+        "diy flyer text",
+        "pasted word reveal",
+        "scrapbook title",
+        "newspaper cutout text",
+        "magazine letter collage",
+        "sticker letter drop",
+        "fluttering paper tiles",
+        "punk rock banner",
+        "street poster lettering",
+        "crafted title card",
+        "handmade paper sign"
+      ],
+      "l": [
+        "title screen reveal",
+        "chapter heading",
+        "indie zine style",
+        "underground flyer",
+        "anarchy aesthetic",
+        "grunge ui text",
+        "papercraft transition",
+        "boss name card",
+        "stage title pop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "拼贴剪报文字",
+        "勒索信字体",
+        "碎纸片标题",
+        "剪纸拼贴横幅"
+      ],
+      "c": [
+        "朋克拼贴特效",
+        "纸片飘落粘贴",
+        "手工标题出现"
+      ],
+      "l": [
+        "章节标题动画",
+        "独立杂志风"
+      ]
+    },
+    "variants": {
+      "xerox": {
+        "e": [
+          "photocopied flyer text",
+          "stiff straight paper scraps"
+        ],
+        "c": [
+          "clean edge cutout letters",
+          "rattling monochrome flyer",
+          "flat copy shop banner"
+        ]
+      },
+      "riot": {
+        "e": [
+          "acid color cutout letters",
+          "huge crooked paper scraps"
+        ],
+        "c": [
+          "neon pink yellow collage",
+          "chaotic loud title drop",
+          "wild oversized paper banner"
+        ]
+      },
+      "tiny": {
+        "e": [
+          "small quick paper headline",
+          "mini tidy cutout letters"
+        ],
+        "c": [
+          "compact label paste",
+          "snappy little scrap text"
+        ]
+      },
+      "glued": {
+        "e": [
+          "messy wet glue lettering",
+          "curling paper corners"
+        ],
+        "c": [
+          "shiny glue dabs",
+          "sticky pasted scraps",
+          "peeling collage banner"
+        ]
+      },
+      "slow": {
+        "e": [
+          "slow drifting paper letters",
+          "patient one by one paste"
+        ],
+        "c": [
+          "gentle floating cutouts",
+          "unhurried collage assembly"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.930Z",
+    "src": "b1f3dff552ee2fdd5a15b9485ce4e3d993ab385953a945152f7e0b7a960351f6"
+  }
 }

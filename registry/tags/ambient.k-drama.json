@@ -26,5 +26,119 @@
   "note": "breath cloud, snow flakes, lit flakes and light remain",
   "flags": [
     "basic-shape:lamp"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "frosty breath puff",
+        "lamp lit snow",
+        "winter breath mist",
+        "snow under streetlamp",
+        "exhaling cold air",
+        "glowing snow flurry",
+        "misty winter sigh"
+      ],
+      "c": [
+        "falling snowflakes",
+        "streetlamp glow",
+        "chilly night air",
+        "soft winter flakes",
+        "romantic snow glow",
+        "cold air vapor",
+        "drifting snow particles",
+        "evening lamp haze",
+        "quiet winter street",
+        "breath vapor puff",
+        "warm light snow"
+      ],
+      "l": [
+        "visual novel romance",
+        "emotional dialogue",
+        "story cutscene",
+        "winter evening",
+        "dating sim moment",
+        "cozy cold night",
+        "bittersweet mood",
+        "narrative drama"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冬夜白气哈气",
+        "路灯下飘雪",
+        "寒夜呼出白雾",
+        "暖光雪花飘落"
+      ],
+      "c": [
+        "浪漫告白雪景",
+        "初雪微光",
+        "寒冷呼吸雾气",
+        "夜色飞雪"
+      ],
+      "l": [
+        "剧情过场",
+        "恋爱对话氛围"
+      ]
+    },
+    "variants": {
+      "blizzard": {
+        "e": [
+          "heavy snowstorm flakes",
+          "swirling winter blizzard"
+        ],
+        "c": [
+          "fast blowing snow",
+          "thick windy flurry",
+          "harsh snow squall"
+        ]
+      },
+      "whisper": {
+        "e": [
+          "soft whisper breath",
+          "sparse slow snowflakes"
+        ],
+        "c": [
+          "dim streetlamp glow",
+          "hushed winter sigh",
+          "gentle quiet snowfall"
+        ]
+      },
+      "blossom": {
+        "e": [
+          "falling cherry petals",
+          "pink blossom drift"
+        ],
+        "c": [
+          "spring petal shower",
+          "romantic flower petals",
+          "lamp lit blossoms"
+        ]
+      },
+      "frozen": {
+        "e": [
+          "freezing mist cloud",
+          "blue lamp cold breath"
+        ],
+        "c": [
+          "subzero winter fog",
+          "heavy icy exhale",
+          "still frosty night"
+        ]
+      },
+      "dark": {
+        "e": [
+          "unlit night snowfall",
+          "darkness cold breath"
+        ],
+        "c": [
+          "no lamp snow",
+          "pitch dark winter air",
+          "shadowy snow drift"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.263Z",
+    "src": "ee205523d3884393649b9e2cbc79dbf0fbea9bc1cde66ea72b0d586af662a364"
+  }
 }

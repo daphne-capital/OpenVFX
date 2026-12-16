@@ -27,5 +27,113 @@
   "note": "haul cable, shadows, snow flurries and glints remain",
   "flags": [
     "moving-matter:chairs"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "swinging ski lift chairs",
+        "alpine chairlift moving",
+        "hanging lift seats",
+        "overhead cable car line",
+        "ski resort lift",
+        "swaying lift chairs",
+        "moving ski cable"
+      ],
+      "c": [
+        "gondola haul line",
+        "pendulum chair sway",
+        "snow slope shadows",
+        "winter lift loop",
+        "mountain tramway",
+        "suspended steel chairs",
+        "drifting snow flurries",
+        "ski slope background",
+        "aerial lift cable",
+        "gliding mountain chairs"
+      ],
+      "l": [
+        "winter resort level",
+        "skiing game",
+        "snowy mountain scene",
+        "alpine village",
+        "cold weather ambient",
+        "snowboarding slope",
+        "mountain lodge",
+        "holiday winter ui",
+        "chilly wind ambiance",
+        "arctic expedition",
+        "cozy ski chalet"
+      ]
+    },
+    "zh": {
+      "e": [
+        "滑雪缆车",
+        "吊椅索道",
+        "缆车吊椅摇晃",
+        "高山缆绳"
+      ],
+      "c": [
+        "雪地阴影移动",
+        "空中吊椅",
+        "雪山索道"
+      ],
+      "l": [
+        "滑雪场场景",
+        "冬日雪山"
+      ]
+    },
+    "variants": {
+      "alpineMorning": {
+        "e": [
+          "sunny morning ski lift",
+          "cobalt uphill chairs",
+          "crisp icy snow"
+        ],
+        "c": [
+          "bright blue alpine chairs",
+          "light morning flurries",
+          "clear winter climb"
+        ]
+      },
+      "galeSway": {
+        "e": [
+          "stormy wind rocked lift",
+          "crimson rescue chairs",
+          "blizzard cable sway"
+        ],
+        "c": [
+          "wildly rocking seats",
+          "dense mountain snow",
+          "fast gale haul"
+        ]
+      },
+      "duskDescent": {
+        "e": [
+          "twilight downhill lift",
+          "amber gold chairs",
+          "violet snow shadows"
+        ],
+        "c": [
+          "floodlit evening descent",
+          "dusk ski return",
+          "sunset mountain cable"
+        ]
+      },
+      "calmLodge": {
+        "e": [
+          "stopped station chairlift",
+          "widely spaced teal chairs",
+          "soft gentle idle sway"
+        ],
+        "c": [
+          "calm windless lift",
+          "clear air no snow",
+          "quiet lodge chairs"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.879Z",
+    "src": "6934a694f34346a03a24d3c614f39769a46d51bc05431a21dacecb9251193562"
+  }
 }

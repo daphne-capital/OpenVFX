@@ -20,5 +20,117 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "shockwave rings and seam sparks remain without the planks",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "wooden floor stomp wave",
+        "hardwood plank tremor",
+        "foot stomp wood ripple",
+        "glowing floorboard shock",
+        "dojo stance floor wave",
+        "wood plank shock rings",
+        "vibrating timber floor"
+      ],
+      "c": [
+        "rippling wood boards",
+        "glowing board seams",
+        "circular plank disc",
+        "heavy footfall shockwave",
+        "bending floor grain",
+        "sumo stomp tremor",
+        "kung fu stance ripple",
+        "floorboard dust kick",
+        "concentric timber wave",
+        "wooden stage impact",
+        "resonant floor thump"
+      ],
+      "l": [
+        "martial arts battle",
+        "dojo duel stance",
+        "kabuki foot stamp",
+        "traditional hall fight",
+        "fighting game intro",
+        "monk stance activation",
+        "heavy character step",
+        "wooden arena tremor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "重踏木地板震波",
+        "木板缝隙震荡发光",
+        "脚跟跺地震颤"
+      ],
+      "c": [
+        "道场木地板波纹",
+        "马步落地光环",
+        "震动木纹冲击波"
+      ],
+      "l": [
+        "武术起手跺脚",
+        "和室对决震地"
+      ]
+    },
+    "variants": {
+      "hinokiDojo": {
+        "e": [
+          "cypress dojo gold rings",
+          "sunlit wooden floor wave"
+        ],
+        "c": [
+          "pale timber warm seams",
+          "golden traditional hall stomp",
+          "warm wood shock ripple"
+        ]
+      },
+      "jadeStance": {
+        "e": [
+          "celadon jade stance rings",
+          "dark teal timber tremor"
+        ],
+        "c": [
+          "four swift jade waves",
+          "bright rising stance sparks",
+          "emerald martial floor ripple"
+        ]
+      },
+      "crimsonThunder": {
+        "e": [
+          "vermilion heavy thunder stomp",
+          "deep bowing red wood wave"
+        ],
+        "c": [
+          "thick dust ring crimson stomp",
+          "wide fierce red tremor",
+          "powerful scarlet floor slam"
+        ]
+      },
+      "quietCedar": {
+        "e": [
+          "single indigo cedar ripple",
+          "calm restrained wood tremor"
+        ],
+        "c": [
+          "slow settling dark boards",
+          "dustless quiet stance step",
+          "gentle purple plank wave"
+        ]
+      },
+      "frostPlank": {
+        "e": [
+          "glacial blue floorboard tremor",
+          "frost lit timber rings"
+        ],
+        "c": [
+          "crisp icy plank shockwave",
+          "frozen wooden floor ripple",
+          "cold blue board seams"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.672Z",
+    "src": "cbbd9bd97ce8ba3c5aad20f0189667b4f47252de43ca3ed794c326177bbf20c6"
+  }
 }

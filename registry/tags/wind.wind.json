@@ -22,5 +22,126 @@
   "fixes": [
     "dropped leaf: drawn by sim, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "corkscrewing leaf updraft spiral",
+        "leaves swirling upward in wind",
+        "wind ribbon lifting dry leaves",
+        "skittering leaf caught in gust",
+        "rising leaf helix air trail",
+        "leaves tumbling down from spiral",
+        "vertical swirl of fluttering leaves"
+      ],
+      "c": [
+        "autumn breeze swirl",
+        "dancing leaves air current",
+        "helical wind wisps",
+        "small ground eddy",
+        "fluttering foliage gust",
+        "rising wind ribbon",
+        "playful breeze lift",
+        "leaf cyclone swirl",
+        "swirling woodland air",
+        "gust lifting foliage"
+      ],
+      "l": [
+        "forest path ambience",
+        "seasonal park scene",
+        "cozy nature exploration",
+        "wind spirit cue",
+        "quiet countryside trail",
+        "autumnal cutscene detail",
+        "outdoor park breeze",
+        "serene woodland mood"
+      ]
+    },
+    "zh": {
+      "e": [
+        "落叶螺旋升空",
+        "旋风卷起枯叶飘落",
+        "气流缎带托起树叶"
+      ],
+      "c": [
+        "秋风落叶打旋",
+        "地面小旋风吹叶",
+        "树叶盘旋飞舞"
+      ],
+      "l": [
+        "林间小路微风",
+        "秋季自然环境特效"
+      ]
+    },
+    "variants": {
+      "autumn": {
+        "e": [
+          "russet gold autumn leaves",
+          "classic fall foliage spiral"
+        ],
+        "c": [
+          "flashing amber turning leaves",
+          "warm orange leaf gust"
+        ],
+        "l": [
+          "october forest path"
+        ]
+      },
+      "twister": {
+        "e": [
+          "fast tight leaf twister",
+          "high swirling dust devil"
+        ],
+        "c": [
+          "dense multi leaf vortex",
+          "sudden tall foliage whirl"
+        ],
+        "l": [
+          "blustery storm gust"
+        ]
+      },
+      "breeze": {
+        "e": [
+          "single leaf gentle lift",
+          "clean wisp free breeze"
+        ],
+        "c": [
+          "small quiet floating curl",
+          "soft dustless leaf float"
+        ],
+        "l": [
+          "calm afternoon garden"
+        ]
+      },
+      "giant": {
+        "e": [
+          "huge single leaf spiral",
+          "broad slow heavy drop"
+        ],
+        "c": [
+          "oversized foliage air lift",
+          "massive canopy leaf swirl"
+        ],
+        "l": [
+          "giant world tree forest"
+        ]
+      },
+      "ghost": {
+        "e": [
+          "pale cold spectral leaves",
+          "haunted wood dustless swirl"
+        ],
+        "c": [
+          "eerie frosty floating foliage",
+          "chilly ghostly leaf curl"
+        ],
+        "l": [
+          "spooky autumn graveyard"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.321Z",
+    "src": "71ebb01b6cdb07b8e0c009e9cb526e28cbfd8346aad314aec52762ab36ef9655"
+  }
 }

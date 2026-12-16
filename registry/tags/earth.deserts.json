@@ -23,5 +23,109 @@
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "blowing sand dune crest",
+        "shifting desert sand",
+        "windblown sand ridge",
+        "sand spilling off dune",
+        "drifting sand hill",
+        "desert dune profile",
+        "sand grains hopping slope"
+      ],
+      "c": [
+        "arid wind gust",
+        "sandy slope drift",
+        "golden ridge drift",
+        "dry wind ripples",
+        "cresting sand plume",
+        "desert landscape prop",
+        "blowing grit cloud",
+        "windswept sand peak",
+        "wasteland sand drift",
+        "dune ridge haze",
+        "golden sand hill",
+        "saltation sand grains"
+      ],
+      "l": [
+        "desert biome ambience",
+        "arid survival scene",
+        "caravan travel background",
+        "oasis map decoration",
+        "dry wasteland weather",
+        "side scroller desert",
+        "environmental sand breeze",
+        "hot climate terrain"
+      ]
+    },
+    "zh": {
+      "e": [
+        "流动沙丘",
+        "风吹沙丘",
+        "沙脊扬沙"
+      ],
+      "c": [
+        "沙漠沙坡",
+        "飞沙走石",
+        "风沙飘移",
+        "沙粒滑落"
+      ],
+      "l": [
+        "沙漠场景",
+        "荒漠环境",
+        "风沙天气"
+      ]
+    },
+    "variants": {
+      "red": {
+        "e": [
+          "red sand dune",
+          "crimson desert ridge"
+        ],
+        "c": [
+          "harsh red crest",
+          "rusty red desert sand",
+          "rust colored dune"
+        ]
+      },
+      "white": {
+        "e": [
+          "white gypsum dune",
+          "pale white sand hill"
+        ],
+        "c": [
+          "cool fine white sand",
+          "bleached desert crest",
+          "salt flat sand drift"
+        ]
+      },
+      "storm": {
+        "e": [
+          "fierce dune sandstorm",
+          "heavy blowing sand gale"
+        ],
+        "c": [
+          "thick flying sand dust",
+          "fast desert squall",
+          "blinding grit gusts"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small tan sand mound",
+          "low trickling dune"
+        ],
+        "c": [
+          "tiny desert drift",
+          "subtle sand trickle",
+          "miniature sand ridge"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.956Z",
+    "src": "61764f5e2c401cf4df93382290eeb5b5d08b0a5b5ff0d810a3e2317023cd6bfe"
+  }
 }

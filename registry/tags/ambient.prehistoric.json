@@ -26,5 +26,118 @@
   "fixes": [
     "bare n -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "long neck dinosaur strolling",
+        "sauropod wading in ferns",
+        "dino stepping through foliage",
+        "bending ferns under footsteps",
+        "long neck dino walk",
+        "giant beast parting ferns",
+        "swaying prehistoric fronds",
+        "walking dinosaur spore dust"
+      ],
+      "c": [
+        "ancient reptile walk cycle",
+        "tall grass bending wave",
+        "heavy footsteps in bushes",
+        "lush fern bed rustle",
+        "leafy undergrowth parting",
+        "primeval forest stroll",
+        "creature brushing foliage",
+        "dino feet kicking pollen",
+        "springy fern fronds",
+        "herbivore walking loop",
+        "giant animal grass wake"
+      ],
+      "l": [
+        "dinosaur game background",
+        "primeval era ambiance",
+        "nature documentary vibe",
+        "side scroller jungle",
+        "creature tracking clue",
+        "ancient earth scene",
+        "wildlife habitat loop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "长颈恐龙踏蕨",
+        "巨兽拨开蕨草",
+        "史前蕨类摇曳"
+      ],
+      "c": [
+        "雷龙漫步草丛",
+        "脚步拨草波浪",
+        "林下孢子飞扬",
+        "巨型生物行进"
+      ],
+      "l": [
+        "远古丛林背景",
+        "史前生物氛围"
+      ]
+    },
+    "variants": {
+      "jungle": {
+        "e": [
+          "lush deep green jungle ferns",
+          "tall tropical snapping fronds"
+        ],
+        "c": [
+          "dense rainforest foliage wake",
+          "steamy emerald undergrowth",
+          "vibrant green dino walk"
+        ]
+      },
+      "autumn": {
+        "e": [
+          "rust gold autumn ferns",
+          "dry fall foliage spore dust"
+        ],
+        "c": [
+          "amber sparse brittle grass",
+          "harvest colored fern bed",
+          "dusty dry prehistoric brush"
+        ]
+      },
+      "ferns": {
+        "e": [
+          "invisible creature parting ferns",
+          "unseen beast foliage wake"
+        ],
+        "c": [
+          "ghostly footsteps in grass",
+          "hidden monster moving bushes",
+          "only swaying ferns dust"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "toxic yellow green swamp ferns",
+          "poison marsh pale dino"
+        ],
+        "c": [
+          "heavy noxious spore cloud",
+          "sickly bog foliage wake",
+          "venomous mire undergrowth"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny baby dino trotting",
+          "small fast stride short ferns"
+        ],
+        "c": [
+          "little critter quick rustle",
+          "nimble mini reptile walk",
+          "short grass fast patter"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.256Z",
+    "src": "54d579ea3283925ea295861ede7659cd6fd9b474df223e86b2aca78432275741"
+  }
 }

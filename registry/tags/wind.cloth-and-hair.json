@@ -26,5 +26,108 @@
   "note": "billowing sheet, wind streaks, fluff and sheen remain",
   "flags": [
     "basic-shape:pegs"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "clothesline sheet",
+        "laundry in wind",
+        "hanging sheet flapping",
+        "windy clothesline",
+        "billowing bedsheet",
+        "pegged cloth blowing",
+        "drying laundry wind"
+      ],
+      "c": [
+        "waving fabric",
+        "cloth simulation",
+        "hanging curtain wind",
+        "fabric billowing",
+        "flag flapping",
+        "windy yard",
+        "linen rippling",
+        "cloth folds moving",
+        "hanging drape gust",
+        "towel on line",
+        "breezy textile"
+      ],
+      "l": [
+        "village background",
+        "cozy town scene",
+        "weather indicator",
+        "outdoor courtyard",
+        "slice of life",
+        "peaceful countryside",
+        "breezy afternoon",
+        "environmental detail"
+      ]
+    },
+    "zh": {
+      "e": [
+        "晾衣绳床单",
+        "风吹晾晒衣物",
+        "飘动白布",
+        "迎风鼓起布单"
+      ],
+      "c": [
+        "布料飘动",
+        "风中旗帜",
+        "窗帘摆动",
+        "织物波动"
+      ],
+      "l": [
+        "乡村院落",
+        "天气表现"
+      ]
+    },
+    "variants": {
+      "storm": {
+        "e": [
+          "stormy laundry wind",
+          "fierce flapping sheet"
+        ],
+        "c": [
+          "gale blown clothesline",
+          "heavy wind cloth whip",
+          "storm gust fabric"
+        ]
+      },
+      "heavyLinen": {
+        "e": [
+          "wet blanket hanging",
+          "heavy sagging cloth"
+        ],
+        "c": [
+          "slow swaying linen",
+          "thick draped sheet",
+          "damp laundry line"
+        ]
+      },
+      "banner": {
+        "e": [
+          "festival cloth banner",
+          "fluttering bunting flag"
+        ],
+        "c": [
+          "golden parade banner",
+          "celebration pennant",
+          "pleated waving banner"
+        ]
+      },
+      "dusk": {
+        "e": [
+          "evening breeze sheet",
+          "twilight hanging cloth"
+        ],
+        "c": [
+          "violet dusk laundry",
+          "calm night breeze fabric",
+          "gentle sunset clothesline"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.952Z",
+    "src": "4fd847217f7ac9cfee97b6e60770fa1c969b44ec6d9bae82e2283053126fb909"
+  }
 }

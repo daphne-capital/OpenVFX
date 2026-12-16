@@ -22,5 +22,125 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flags snapping in gusts remain without the string",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "fluttering prayer banners",
+        "hanging cloth flags",
+        "mountain ridge flags",
+        "windblown string flags",
+        "rippling shrine banners",
+        "colorful flag line",
+        "snapping cloth pennants"
+      ],
+      "c": [
+        "draped banner cord",
+        "flapping festival bunting",
+        "high altitude flags",
+        "temple cord pennants",
+        "wind wave banners",
+        "tattered cloth flags",
+        "swaying flag string",
+        "billowing color flags",
+        "sacred summit banners",
+        "camp string flags"
+      ],
+      "l": [
+        "mountain monastery",
+        "summit checkpoint",
+        "alpine expedition",
+        "pilgrimage trail",
+        "highland camp",
+        "windy cliff scene",
+        "adventure basecamp",
+        "peaceful mountain shrine",
+        "cliffside bridge",
+        "sacred peak",
+        "weather reactive prop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "风马旗",
+        "经幡飘动",
+        "彩色祈祷旗",
+        "绳索挂旗"
+      ],
+      "c": [
+        "山顶彩旗",
+        "随风翻飞旗帜",
+        "寺庙旗串"
+      ],
+      "l": [
+        "雪山垭口",
+        "高原营地"
+      ]
+    },
+    "variants": {
+      "storm": {
+        "e": [
+          "gale whipped flags",
+          "fast flat flapping",
+          "flying torn cloth scraps"
+        ],
+        "c": [
+          "deep violent ripples",
+          "stormy mountain pass",
+          "fierce wind pennants"
+        ]
+      },
+      "still": {
+        "e": [
+          "calm gentle flag breeze",
+          "smooth clean cloth",
+          "slow peaceful sway"
+        ],
+        "c": [
+          "untorn neat edges",
+          "tranquil ridge banners",
+          "soft mild wind"
+        ]
+      },
+      "weathered": {
+        "e": [
+          "sun bleached faded flags",
+          "badly frayed cloth edges",
+          "loose hanging threads"
+        ],
+        "c": [
+          "old worn banners",
+          "ancient temple pennants",
+          "ragged weathered fabric"
+        ]
+      },
+      "festival": {
+        "e": [
+          "ten bright festive flags",
+          "dense crowded flag string",
+          "deep swaying line"
+        ],
+        "c": [
+          "feast day banners",
+          "vivid celebration bunting",
+          "joyful bright pennants"
+        ]
+      },
+      "dawn": {
+        "e": [
+          "gold and rose flags",
+          "first light ridge banners",
+          "warm sunrise bunting"
+        ],
+        "c": [
+          "steady morning breeze",
+          "amber pink cloth line",
+          "early dawn pennants"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.204Z",
+    "src": "826b2339509e7e358b08944eea0d9d605725c898afd17e31b5b2bb0c696d8e03"
+  }
 }

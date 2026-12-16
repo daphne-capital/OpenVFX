@@ -22,5 +22,105 @@
   "at": "2026-12-16T21:36:10.276Z",
   "passes": 2,
   "note": "dust coat, sunbeam shaft, dust puffs and motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rising dust plume",
+        "sunlit dust puffs",
+        "dirt cloud rising",
+        "kicked up dust",
+        "ground dust burst",
+        "sunbeam dust motes"
+      ],
+      "c": [
+        "dirt puff",
+        "dry earth cloud",
+        "billowing dust",
+        "sunlight ray dust",
+        "settling dirt patch",
+        "animal dust cloud",
+        "floating dust specks",
+        "ground puff",
+        "warm dirt plume",
+        "sandy puff"
+      ],
+      "l": [
+        "wildlife ambient",
+        "desert ground",
+        "safari scene",
+        "nature environment",
+        "dry trail",
+        "outdoor earth",
+        "footstep dust",
+        "wilderness resting"
+      ]
+    },
+    "zh": {
+      "e": [
+        "扬尘尘土",
+        "阳光灰尘",
+        "沙尘浴",
+        "尘土飞扬"
+      ],
+      "c": [
+        "光束微尘",
+        "泥土烟尘",
+        "动物打滚扬尘"
+      ],
+      "l": [
+        "草原环境",
+        "荒野地面"
+      ]
+    },
+    "variants": {
+      "redEarth": {
+        "e": [
+          "red dirt cloud",
+          "rust dust plume"
+        ],
+        "c": [
+          "outback red dust",
+          "terracotta dirt puff",
+          "red clay cloud"
+        ]
+      },
+      "snowPuff": {
+        "e": [
+          "shaking off snow",
+          "white powder puff"
+        ],
+        "c": [
+          "snow dust cloud",
+          "frost powder drift",
+          "light winter puff"
+        ]
+      },
+      "stampede": {
+        "e": [
+          "herd dust storm",
+          "massive stampede cloud"
+        ],
+        "c": [
+          "wide dirt billows",
+          "heavy running dust",
+          "thundering earth cloud"
+        ]
+      },
+      "hush": {
+        "e": [
+          "tiny dust puff",
+          "quiet small dirt cloud"
+        ],
+        "c": [
+          "subtle ground dust",
+          "faint sunbeam mote",
+          "small animal puff"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.795Z",
+    "src": "5e1436ebd9aa3242d5ac1249da88ad3e564ce2d7a29e4987a7b3644a540556ae"
+  }
 }

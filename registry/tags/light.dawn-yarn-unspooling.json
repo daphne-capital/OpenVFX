@@ -18,5 +18,112 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glowing unspooling strands and dew remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rolling yarn ball light",
+        "unwinding glowing thread",
+        "unspooling yarn trail",
+        "luminous rolling skein",
+        "braided light yarn",
+        "glowing wool ball roll",
+        "unraveling light strands"
+      ],
+      "c": [
+        "dawn light ribbon",
+        "weaving thread vfx",
+        "rolling light orb trail",
+        "glowing string path",
+        "magic yarn guide",
+        "morning dew trail",
+        "floating luminous fibers",
+        "guiding thread spell",
+        "silk spool unwind",
+        "hillside light roll",
+        "radiant string weave",
+        "dreamy yarn glow"
+      ],
+      "l": [
+        "cozy fantasy vfx",
+        "crafting magic",
+        "storyteller transition",
+        "sunrise quest guide",
+        "whimsical trail",
+        "textile magic",
+        "morning cutscene",
+        "folktale light"
+      ]
+    },
+    "zh": {
+      "e": [
+        "晨光毛线球滚动",
+        "发光丝线解卷",
+        "编织光缕拖尾"
+      ],
+      "c": [
+        "晨露光丝轨迹",
+        "发光线团路径",
+        "魔法丝线指引",
+        "黎明彩带滚动"
+      ],
+      "l": [
+        "治愈奇幻特效",
+        "编织魔法过渡"
+      ]
+    },
+    "variants": {
+      "pearlMorning": {
+        "e": [
+          "rose pearl dawn yarn",
+          "pastel sunrise thread unwind",
+          "pale gold lavender strands"
+        ],
+        "c": [
+          "abundant rising morning dew",
+          "soft four strand roll",
+          "dreamy pastel light trail"
+        ]
+      },
+      "heatherWeave": {
+        "e": [
+          "violet amber braided yarn",
+          "thick heather moorland thread",
+          "steep rolling weave trail"
+        ],
+        "c": [
+          "bold wavy light braid",
+          "five strand purple gold",
+          "autumn hillside skein"
+        ]
+      },
+      "briskBobbin": {
+        "e": [
+          "fast single copper thread",
+          "oversized spinning bobbin",
+          "rapid gold yarn roll"
+        ],
+        "c": [
+          "brisk glowing spool",
+          "swift single light string",
+          "energetic copper skein"
+        ]
+      },
+      "mistyHollow": {
+        "e": [
+          "silver teal misty yarn",
+          "cool twin light threads",
+          "valley fog unwind trail"
+        ],
+        "c": [
+          "pale cyan twin strands",
+          "quiet misty skein roll",
+          "cool morning dew thread"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.992Z",
+    "src": "fea1f022ac918b93eeae072c42d4e99bdfec414fa49fcb159dc455f6776feb78"
+  }
 }

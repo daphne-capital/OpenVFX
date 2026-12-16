@@ -21,5 +21,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "silver thread and glints remain without spider",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "spider descending on silk line",
+        "hanging glowing spider cord",
+        "arachnid dropping from ceiling",
+        "shimmering vertical cobweb rope",
+        "spider rappelling down thread",
+        "rafter hanging silk strand",
+        "reeling spider web line"
+      ],
+      "c": [
+        "climbing silk cord",
+        "swaying vertical web thread",
+        "sparkling spider drop",
+        "ceiling beam silk tether",
+        "magical hanging strand",
+        "beaded silk rope",
+        "storyteller spider entrance",
+        "descending cave spider",
+        "glistening web drop",
+        "mythic silk lifeline",
+        "dangling spider silhouette",
+        "vertical glowing filament"
+      ],
+      "l": [
+        "folklore cutscene beat",
+        "dungeon ceiling hazard",
+        "fantasy climbing rope",
+        "spooky attic ambience",
+        "mythological storytelling",
+        "cave entrance reveal",
+        "magical clue drop",
+        "platformer rope drop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蜘蛛顺丝垂降动画",
+        "房梁悬垂发光蛛丝",
+        "蜘蛛吊线升降特效"
+      ],
+      "c": [
+        "闪烁丝线垂落",
+        "垂直编织蛛网线",
+        "摇曳微光银丝",
+        "神话蜘蛛登场"
+      ],
+      "l": [
+        "民间传说过场",
+        "洞穴悬垂机关",
+        "奇幻攀爬绳索"
+      ]
+    },
+    "variants": {
+      "moonlit": {
+        "e": [
+          "moonlit blue white spider silk",
+          "cold glowing slow spider descent"
+        ],
+        "c": [
+          "pale lunar hanging thread",
+          "nocturnal silver web drop",
+          "frosty moonlight silk cord"
+        ]
+      },
+      "gold": {
+        "e": [
+          "golden legendary spider thread",
+          "thick beaded gold silk strand"
+        ],
+        "c": [
+          "large gold spider descent",
+          "mythic treasure web line",
+          "bright gilded silk rope"
+        ]
+      },
+      "swift": {
+        "e": [
+          "fast spider drop fine thread",
+          "rapid reeling silk line"
+        ],
+        "c": [
+          "quick ambush spider descent",
+          "snappy thin web cord",
+          "sudden ceiling spider drop"
+        ]
+      },
+      "ghost": {
+        "e": [
+          "ghostly empty swaying silk thread",
+          "faint cold spiderless strand"
+        ],
+        "c": [
+          "phantom floating web line",
+          "eerie dust drifting filament",
+          "haunted invisible spider cord"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.604Z",
+    "src": "e5c4f715e377fc2cd2e42130da0a46c2e001f99b8c2d786343a119eea6c7a4c6"
+  }
 }

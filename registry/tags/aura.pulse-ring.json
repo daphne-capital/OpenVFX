@@ -21,5 +21,120 @@
   "flags": [],
   "learned": [
     "area of effect"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "expanding floor rings",
+        "ground radar pulse",
+        "periodic shockwave ring",
+        "ticked boundary aura",
+        "concentric ground waves",
+        "healing zone pulse",
+        "compass ring pulse",
+        "repeating area ring"
+      ],
+      "c": [
+        "ally buff zone",
+        "sonar sweep circle",
+        "pulsing ground circle",
+        "tactical ping ring",
+        "aura radius indicator",
+        "floor beacon wave",
+        "aoe spell boundary",
+        "radiating floor circle",
+        "pinging scanner ring",
+        "team support zone",
+        "beating energy ring"
+      ],
+      "l": [
+        "moba support skill",
+        "capture point ring",
+        "healer ground indicator",
+        "stealth detection ping",
+        "tower defense range",
+        "rhythm game beat",
+        "sci fi radar scan",
+        "objective marker pulse",
+        "strategy unit aura"
+      ]
+    },
+    "zh": {
+      "e": [
+        "地面扩散脉冲环",
+        "脚下范围光波",
+        "周期性光环扩散"
+      ],
+      "c": [
+        "雷达声呐扫描圈",
+        "范围增益光圈",
+        "团队辅助领域"
+      ],
+      "l": [
+        "治疗区域提示",
+        "占点范围特效",
+        "战术扫描波纹"
+      ]
+    },
+    "variants": {
+      "regen": {
+        "e": [
+          "green healing pulse ring",
+          "emerald regen zone aura"
+        ],
+        "c": [
+          "restorative double wave circle",
+          "soft green health ring",
+          "gentle recovery floor pulse"
+        ]
+      },
+      "ward": {
+        "e": [
+          "golden defense bastion ring",
+          "thick gold barrier pulse"
+        ],
+        "c": [
+          "slow beating shield zone",
+          "protective golden perimeter aura",
+          "armored ward floor circle"
+        ]
+      },
+      "beacon": {
+        "e": [
+          "cyan tactical radar ping",
+          "rapid triple sonar echoes"
+        ],
+        "c": [
+          "wide sci fi scanner ring",
+          "crisp compass sweep pulse",
+          "clean blue detection wave"
+        ]
+      },
+      "curse": {
+        "e": [
+          "purple crimson curse pulse",
+          "violet hex ground waves"
+        ],
+        "c": [
+          "creeping debuff floor zone",
+          "sparking dark magic ring",
+          "ominous purple drain aura"
+        ]
+      },
+      "compact": {
+        "e": [
+          "tight personal pulse ring",
+          "small fast self aura"
+        ],
+        "c": [
+          "close range character ring",
+          "subtle compact foot pulse",
+          "miniature personal buff circle"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.070Z",
+    "src": "43f6483d675e75b10beda6aa61168b94c7f993f6fb3a1f60e09315cd59a36271"
+  }
 }

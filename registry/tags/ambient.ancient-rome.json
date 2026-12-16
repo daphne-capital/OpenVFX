@@ -23,5 +23,109 @@
   "fixes": [
     "bare n -> c: plenty-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "roman aqueduct shadows",
+        "sliding arcade shadows",
+        "arched stone bridge",
+        "sunlit aqueduct channel",
+        "moving shadow stripes",
+        "classical water bridge",
+        "arched viaduct scenery"
+      ],
+      "c": [
+        "ancient stone bridge",
+        "flowing canal",
+        "classical architecture",
+        "stone piers",
+        "sunlight glints",
+        "mediterranean ruins",
+        "arched colonnade",
+        "hillside waterway",
+        "historical backdrop",
+        "sun casting shadows",
+        "ancient engineering",
+        "water reflections"
+      ],
+      "l": [
+        "empire city builder",
+        "historical strategy",
+        "ancient world",
+        "sunny landscape",
+        "scenic background",
+        "travel montage",
+        "time passing",
+        "cultural landmark",
+        "golden age"
+      ]
+    },
+    "zh": {
+      "e": [
+        "古罗马水道桥",
+        "石拱门滑动阴影",
+        "高架引水渠"
+      ],
+      "c": [
+        "石拱廊",
+        "阳光水渠",
+        "古典石桥",
+        "历史遗迹"
+      ],
+      "l": [
+        "城市建造背景",
+        "地中海风景"
+      ]
+    },
+    "variants": {
+      "noon": {
+        "e": [
+          "harsh midday aqueduct",
+          "bright noon sun arches"
+        ],
+        "c": [
+          "short vertical shadows",
+          "glaring sunlit channel",
+          "high sun stone bridge"
+        ]
+      },
+      "dusk": {
+        "e": [
+          "red sunset aqueduct",
+          "long creeping shadows"
+        ],
+        "c": [
+          "evening stone arches",
+          "low crimson sun",
+          "twilight water channel"
+        ]
+      },
+      "ruin": {
+        "e": [
+          "weathered broken arcade",
+          "dry ruined piers"
+        ],
+        "c": [
+          "thick worn arches",
+          "pale dull canal",
+          "abandoned stone viaduct"
+        ]
+      },
+      "mini": {
+        "e": [
+          "diorama stone arches",
+          "tiny aqueduct thumbnail"
+        ],
+        "c": [
+          "compact roman bridge",
+          "close up arcade",
+          "miniature water arches"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.071Z",
+    "src": "76b948234b2e8a4fe9edaff74fe6160001e3ff92e0b47a5293518f404a825246"
+  }
 }

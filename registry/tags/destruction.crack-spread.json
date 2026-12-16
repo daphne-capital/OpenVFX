@@ -18,5 +18,111 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "cracks, impact glow and chips remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "branching impact fracture",
+        "radial fracture web",
+        "expanding shatter lines",
+        "concentric stress cracks",
+        "growing surface crack",
+        "impact point spiderweb"
+      ],
+      "c": [
+        "shattering windshield web",
+        "breaking ice surface",
+        "progressive damage overlay",
+        "wall fissure network",
+        "cracking shield surface",
+        "jagged fissure spread",
+        "fractured lens overlay",
+        "stressed brittle surface",
+        "hit accumulation cracks",
+        "radial smash cracks",
+        "pre shatter fracture"
+      ],
+      "l": [
+        "helmet visor damage",
+        "low durability visual",
+        "breakable block crack",
+        "mining rock progress",
+        "impact decal",
+        "boss armor breaking",
+        "glass window hit",
+        "screen impact"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蛛网状裂纹扩散",
+        "放射状碎裂纹",
+        "受击表面裂痕"
+      ],
+      "c": [
+        "玻璃碎裂纹路",
+        "冰面裂开特效",
+        "护盾受损裂纹"
+      ],
+      "l": [
+        "屏幕碎屏效果",
+        "耐久度破损提示"
+      ]
+    },
+    "variants": {
+      "glass": {
+        "e": [
+          "shattered safety glass web",
+          "fine crisp window hairlines"
+        ],
+        "c": [
+          "dense windshield crack rings",
+          "sharp glass splinter radial"
+        ]
+      },
+      "ice": {
+        "e": [
+          "cracking pale blue glacier",
+          "jagged cobalt ice fracture"
+        ],
+        "c": [
+          "heavy flying ice chips",
+          "frozen lake stress web"
+        ]
+      },
+      "stone": {
+        "e": [
+          "thick jagged stone fissures",
+          "cracking rock earth branches"
+        ],
+        "c": [
+          "solid masonry impact cracks",
+          "dark non glowing fissures"
+        ]
+      },
+      "critical": {
+        "e": [
+          "critical crimson fracture overload",
+          "pulsing red full damage"
+        ],
+        "c": [
+          "glowing amber breaking point",
+          "about to shatter web"
+        ]
+      },
+      "hairline": {
+        "e": [
+          "small early hairline star",
+          "low damage fine crack"
+        ],
+        "c": [
+          "minimal ringless impact mark",
+          "first chip fracture star"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.698Z",
+    "src": "3bf8880adeefb319f611f750d28d47a89161c8d3c20490b955ff1c9a6147199c"
+  }
 }

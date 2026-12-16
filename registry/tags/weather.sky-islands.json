@@ -20,5 +20,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "falling sheet, spray and mist remain without the ledge",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "cliff edge water fall",
+        "vertical rushing water column",
+        "foaming stream into mist",
+        "hanging cliffside cascade",
+        "plummeting water ribbon",
+        "floating cliff waterfall",
+        "base mist splash pool"
+      ],
+      "c": [
+        "plunging river stream",
+        "frothy falling water sheet",
+        "bouncing waterfall droplets",
+        "cloud plunge stream",
+        "highland rock fall",
+        "sheer drop water flow",
+        "misty cataract base",
+        "looping water curtain",
+        "cliff lip spill stream",
+        "airy sky falls",
+        "tumbling spray mist"
+      ],
+      "l": [
+        "floating realm level",
+        "fantasy canyon scenery",
+        "adventure platformer background",
+        "magical highland vista",
+        "serene nature landmark",
+        "rpg world map detail",
+        "zen mountain backdrop",
+        "cloud kingdom environment"
+      ]
+    },
+    "zh": {
+      "e": [
+        "浮空岛瀑布",
+        "悬崖垂落飞瀑",
+        "云端倾泻水流"
+      ],
+      "c": [
+        "泡沫水帘飞溅",
+        "崖边水雾瀑布",
+        "凌空奔流溪瀑"
+      ],
+      "l": [
+        "奇幻天空之城",
+        "平台跳跃关卡风景",
+        "仙境山崖远景"
+      ]
+    },
+    "variants": {
+      "torrent": {
+        "e": [
+          "roaring wide waterfall",
+          "heavy fast water torrent"
+        ],
+        "c": [
+          "thick booming mist plume",
+          "powerful broad cascade",
+          "intense foaming deluge"
+        ]
+      },
+      "trickle": {
+        "e": [
+          "thin narrow water trickle",
+          "slow delicate stream thread"
+        ],
+        "c": [
+          "light gentle cliff drip",
+          "slender quiet waterfall",
+          "sparse mist thin fall"
+        ]
+      },
+      "lava": {
+        "e": [
+          "glowing orange lavafall",
+          "molten magma cliff spill"
+        ],
+        "c": [
+          "volcanic lava cascade",
+          "fiery rock ledge pour",
+          "hot glowing lava stream"
+        ]
+      },
+      "frozen": {
+        "e": [
+          "half frozen icy waterfall",
+          "slow crawling glacial fall"
+        ],
+        "c": [
+          "chilled blue ice stream",
+          "sparse frozen cliff drip",
+          "winter frost cascade"
+        ]
+      }
+    },
+    "by": "look:gemini-3.1-pro",
+    "at": "2026-12-16T21:38:31.220Z",
+    "src": "c18c47c3aa2c1aa8075f13dccbc52fd01aa8f500de0390adae0fc0ce46e6fcca"
+  }
 }

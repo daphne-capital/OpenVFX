@@ -24,5 +24,118 @@
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "soil heating cables",
+        "ground heating grid",
+        "unspooling heat wires",
+        "rolling cable drum",
+        "glowing heat lanes",
+        "thawing soil mat",
+        "heated ground lines"
+      ],
+      "c": [
+        "laying power cables",
+        "thermal floor grid",
+        "permafrost thaw",
+        "cable drum rollout",
+        "glowing wire tracks",
+        "steam rising soil",
+        "underfloor heating coils",
+        "electric heat strips",
+        "planetary base building",
+        "surface cable laying",
+        "heated farm plot"
+      ],
+      "l": [
+        "colony builder",
+        "terraforming tech",
+        "base construction",
+        "greenhouse farming",
+        "sci-fi agriculture",
+        "arctic outpost",
+        "industrial ground work",
+        "tile placement"
+      ]
+    },
+    "zh": {
+      "e": [
+        "土壤加热电缆",
+        "地热电缆垫",
+        "滚筒铺设加热线"
+      ],
+      "c": [
+        "解冻土壤电网",
+        "发光热力网格",
+        "铺设电缆滚筒"
+      ],
+      "l": [
+        "殖民地建设",
+        "温室农业",
+        "基地建造"
+      ]
+    },
+    "variants": {
+      "veyraAmber": {
+        "e": [
+          "amber soil heating",
+          "warm regolith heating"
+        ],
+        "c": [
+          "glowing amber lanes",
+          "rising thaw steam",
+          "slate soil rollout"
+        ]
+      },
+      "cryoGrid": {
+        "e": [
+          "cryo cable lattice",
+          "icy cyan cable grid"
+        ],
+        "c": [
+          "dense indigo grid",
+          "fast cryo rollout",
+          "crisp spark cables"
+        ]
+      },
+      "copperBus": {
+        "e": [
+          "heavy copper heating bars",
+          "wide copper bus mat"
+        ],
+        "c": [
+          "slow terrace rollout",
+          "broad thermal bands",
+          "thick copper lines"
+        ]
+      },
+      "emeraldHydro": {
+        "e": [
+          "greenhouse hydroponic mat",
+          "emerald heating cables"
+        ],
+        "c": [
+          "lime glowing lines",
+          "dense hydroponic vapour",
+          "brisk greenhouse rollout"
+        ]
+      },
+      "cleanTrace": {
+        "e": [
+          "clean cable rollout",
+          "spark free heating grid"
+        ],
+        "c": [
+          "pure glowing traces",
+          "no steam cable mat",
+          "minimal drum spool"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.489Z",
+    "src": "8689f13e18f993dacf959b79671e548176a2ee87762349228740efd7593d1aae"
+  }
 }

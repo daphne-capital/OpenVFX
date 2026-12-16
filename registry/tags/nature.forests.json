@@ -20,5 +20,121 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "dappled light and motes remain without the trunks",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "shifting leaf shadows",
+        "tree canopy dapples",
+        "swaying ground light",
+        "filtered tree sunlight",
+        "forest ground shimmer",
+        "dancing light spots",
+        "overhead foliage light"
+      ],
+      "c": [
+        "komorebi light",
+        "woods ambient light",
+        "sunlit glade floor",
+        "breezy tree shade",
+        "dappled ground overlay",
+        "shadowed forest clearing",
+        "leafy sun spots",
+        "mottled sunlight",
+        "natural light pool",
+        "canopy shadow sway",
+        "floating forest motes",
+        "sunny grove patch"
+      ],
+      "l": [
+        "peaceful woods",
+        "nature ambience",
+        "outdoor level lighting",
+        "hiking trail",
+        "campground mood",
+        "tranquil meadow",
+        "park atmosphere",
+        "environmental shader",
+        "exploration backdrop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "斑驳树影",
+        "林间光斑",
+        "树冠漏光"
+      ],
+      "c": [
+        "森林地面光影",
+        "摇曳日光",
+        "树叶阴影",
+        "林地氛围"
+      ],
+      "l": [
+        "自然环境光",
+        "静谧森林",
+        "野外场景"
+      ]
+    },
+    "variants": {
+      "dusk": {
+        "e": [
+          "sunset forest light",
+          "amber dusk dapples"
+        ],
+        "c": [
+          "golden hour canopy",
+          "long evening shadows",
+          "warm twilight glade"
+        ]
+      },
+      "jungle": {
+        "e": [
+          "rainforest canopy light",
+          "dense jungle dapples"
+        ],
+        "c": [
+          "tropical leaf shade",
+          "thick foliage flecks",
+          "falling jungle leaves"
+        ]
+      },
+      "breezy": {
+        "e": [
+          "windy canopy shimmer",
+          "gusty leaf shadows"
+        ],
+        "c": [
+          "fast swaying dapples",
+          "blustery woodland light",
+          "shaking tree shade"
+        ]
+      },
+      "still": {
+        "e": [
+          "calm midday dapples",
+          "still noon sunlight"
+        ],
+        "c": [
+          "windless forest shade",
+          "steady quiet light",
+          "motionless canopy spots"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlight through trees",
+          "blue night dapples"
+        ],
+        "c": [
+          "silver lunar canopy",
+          "nocturnal woods glow",
+          "pale midnight forest"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.284Z",
+    "src": "8892382fbb85ba7c28786b68f778e2f95d72b5ceee56aa37db6c37a46f345c4c"
+  }
 }

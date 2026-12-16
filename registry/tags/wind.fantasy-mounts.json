@@ -24,5 +24,108 @@
   "note": "tightening strap, stitching, click ring, sheen and dust remain",
   "flags": [
     "moving-matter:saddle"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "belt buckle snap",
+        "tightening saddle strap",
+        "cinching horse girth",
+        "leather belt fasten",
+        "buckle click flash",
+        "pulling strap taut",
+        "harness buckle lock"
+      ],
+      "c": [
+        "equip gear strap",
+        "armor strap fasten",
+        "horse riding prep",
+        "mount summon ready",
+        "leather harness pull",
+        "stitched belt gleam",
+        "equipment lock in",
+        "strap pull animation",
+        "stable preparation",
+        "fasten belt",
+        "cavalry gear up"
+      ],
+      "l": [
+        "rpg inventory equip",
+        "mount ui feedback",
+        "medieval stable",
+        "adventure departure",
+        "crafting leatherwork",
+        "knight preparation",
+        "western ranch",
+        "loadout confirm"
+      ]
+    },
+    "zh": {
+      "e": [
+        "收紧马肚带",
+        "皮带扣紧闪光",
+        "鞍具系紧特效",
+        "坐骑上鞍"
+      ],
+      "c": [
+        "皮革绑带拉紧",
+        "卡扣锁定",
+        "装备穿戴反馈",
+        "马具准备"
+      ],
+      "l": [
+        "奇幻坐骑",
+        "装备界面提示"
+      ]
+    },
+    "variants": {
+      "saddlery": {
+        "e": [
+          "brown leather buckle",
+          "brass saddle strap"
+        ],
+        "c": [
+          "classic horse tack",
+          "rustic farm saddle",
+          "plain stitched leather"
+        ]
+      },
+      "enchanted": {
+        "e": [
+          "glowing violet harness",
+          "magical mount strap"
+        ],
+        "c": [
+          "arcane saddle buckle",
+          "sparkling summoned steed",
+          "purple magic belt"
+        ]
+      },
+      "quick": {
+        "e": [
+          "fast buckle snap",
+          "quick strap cinch"
+        ],
+        "c": [
+          "hurried saddle up",
+          "rapid harness lock",
+          "speedy mount equip"
+        ]
+      },
+      "heavy": {
+        "e": [
+          "warhorse heavy girth",
+          "wide armored strap"
+        ],
+        "c": [
+          "dusty heavy buckle",
+          "thick battle harness",
+          "sturdy cavalry belt"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.952Z",
+    "src": "9196b40930de479153b446b8671198886eb638c1caeeec7c18f635919a355419"
+  }
 }

@@ -18,5 +18,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "all parts are light; no buildings or cars drawn",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "blurred city lights",
+        "night traffic bokeh",
+        "headlight bokeh discs",
+        "defocused street lights",
+        "urban night bokeh",
+        "passing car smears",
+        "boulevard light blur",
+        "bokeh light cluster"
+      ],
+      "c": [
+        "dreamy bokeh circles",
+        "rainy window lights",
+        "highway light blur",
+        "soft glowing orbs",
+        "camera lens bokeh",
+        "nighttime traffic glow",
+        "streaking car lights",
+        "ambient city backdrop",
+        "cinematic depth blur",
+        "neon street reflections",
+        "blurred avenue traffic",
+        "evening window glare"
+      ],
+      "l": [
+        "lo fi background",
+        "visual novel night",
+        "racing menu backdrop",
+        "urban romance mood",
+        "cyberpunk atmosphere",
+        "late night drive",
+        "noir city ambiance",
+        "chill menu overlay"
+      ]
+    },
+    "zh": {
+      "e": [
+        "城市夜景光斑",
+        "车灯虚化",
+        "夜景散景",
+        "街道焦外光斑"
+      ],
+      "c": [
+        "尾灯拖影",
+        "镜头虚化光点",
+        "雨夜霓虹"
+      ],
+      "l": [
+        "赛博夜景背景",
+        "都市氛围"
+      ]
+    },
+    "variants": {
+      "orrenvaleRush": {
+        "e": [
+          "rainy boulevard rush",
+          "ruby taillight smears",
+          "wet street traffic blur"
+        ],
+        "c": [
+          "sodium streetlamp bokeh",
+          "busy night avenue"
+        ]
+      },
+      "neonRain": {
+        "e": [
+          "cyberpunk neon bokeh",
+          "magenta cyan rain lights",
+          "huge aperture discs"
+        ],
+        "c": [
+          "wet neon street blur",
+          "electric night orbs"
+        ]
+      },
+      "midnightQuiet": {
+        "e": [
+          "quiet midnight bokeh",
+          "late night indigo lights",
+          "slow soft street orbs"
+        ],
+        "c": [
+          "calm rose blue blur",
+          "empty 3am avenue"
+        ]
+      },
+      "amberCabRank": {
+        "e": [
+          "golden amber bokeh",
+          "warm taxi rank lights",
+          "copper city glow"
+        ],
+        "c": [
+          "dense golden light orbs",
+          "cozy evening street blur"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.408Z",
+    "src": "91616a763d13f2cef506808a55ccdb8a7a7d1e64fba2907a5b7a6f177097e529"
+  }
 }

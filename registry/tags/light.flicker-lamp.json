@@ -26,5 +26,121 @@
     "light flicker",
     "lamp",
     "lantern"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "blinking light bulb",
+        "sputtering lamp",
+        "faulty light fixture",
+        "shorting light bulb",
+        "erratic ceiling light",
+        "dying light bulb",
+        "flickering light pool"
+      ],
+      "c": [
+        "broken light glow",
+        "guttering flame pool",
+        "intermittent lamp glow",
+        "power surge light",
+        "dimming floor light",
+        "sparks and flicker",
+        "glare star pulse",
+        "weak light halo",
+        "stuttering bulb",
+        "overhead fixture glow",
+        "sputtering wall lamp",
+        "fading light pool"
+      ],
+      "l": [
+        "horror hallway",
+        "haunted house",
+        "abandoned building",
+        "power outage",
+        "creepy basement",
+        "eerie atmosphere",
+        "survival horror",
+        "dark dungeon",
+        "spooky tension"
+      ]
+    },
+    "zh": {
+      "e": [
+        "闪烁灯光",
+        "坏掉的灯泡",
+        "忽明忽暗的灯",
+        "频闪灯"
+      ],
+      "c": [
+        "接触不良",
+        "走廊灯光",
+        "将熄火光",
+        "故障灯源"
+      ],
+      "l": [
+        "恐怖氛围",
+        "停电场景"
+      ]
+    },
+    "variants": {
+      "fluorescent": {
+        "e": [
+          "sickly green tube light",
+          "buzzing neon flicker"
+        ],
+        "c": [
+          "pale green hospital light",
+          "sparking fluorescent glare",
+          "cold hallway tube"
+        ]
+      },
+      "candle": {
+        "e": [
+          "guttering wax candle",
+          "dying oil lamp wick"
+        ],
+        "c": [
+          "warm amber candle flicker",
+          "small golden light pool",
+          "gentle candlelit glow"
+        ]
+      },
+      "emergency": {
+        "e": [
+          "failing red alarm light",
+          "red bulkhead lamp"
+        ],
+        "c": [
+          "crimson emergency flicker",
+          "red alert corridor glow",
+          "dimming warning lamp"
+        ]
+      },
+      "lantern": {
+        "e": [
+          "dusty streetlamp pool",
+          "flickering glass lantern"
+        ],
+        "c": [
+          "broad lamppost glow",
+          "soft street light dip",
+          "dusty lantern halo"
+        ]
+      },
+      "dying": {
+        "e": [
+          "dying filament glow",
+          "barely lit bulb"
+        ],
+        "c": [
+          "tiny choked light pool",
+          "faint trembling lamp",
+          "almost dead light"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.981Z",
+    "src": "69e7aaa271d4b9a572e5b07fdb8a1c64f6ea869c6e0f7b49f9b0a6aaf1c9a719"
+  }
 }

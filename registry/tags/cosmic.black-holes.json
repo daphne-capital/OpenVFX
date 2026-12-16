@@ -20,5 +20,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "ring arcs and halo remain without the lens body",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "gravitational lensing ring",
+        "bending light ring",
+        "merging light arcs",
+        "cosmic alignment ring",
+        "galaxy lensing effect",
+        "closing halo arcs",
+        "warped starlight ring",
+        "gravity bent light"
+      ],
+      "c": [
+        "celestial eclipse ring",
+        "splitting halo arcs",
+        "space distortion ring",
+        "astrophysics light bend",
+        "orbital alignment flash",
+        "curved light smears",
+        "glowing orbital halo",
+        "cosmic lens flare",
+        "syzygy ring",
+        "light bending aura"
+      ],
+      "l": [
+        "astronomy visual",
+        "sci fi scanner lock",
+        "deep space phenomenon",
+        "celestial event cue",
+        "space mystery visual",
+        "gravity anomaly",
+        "star map discovery",
+        "relic alignment",
+        "cosmic convergence"
+      ]
+    },
+    "zh": {
+      "e": [
+        "引力透镜环",
+        "引力透镜",
+        "光线弯曲环",
+        "星系对齐光环"
+      ],
+      "c": [
+        "引力光弧",
+        "宇宙透镜",
+        "闭合光环",
+        "天体交汇"
+      ],
+      "l": [
+        "天体物理",
+        "深空奇景"
+      ]
+    },
+    "variants": {
+      "quasar": {
+        "e": [
+          "golden quasar lens ring",
+          "thin bright gold halo"
+        ],
+        "c": [
+          "glinting hot light circle",
+          "sparkling amber alignment",
+          "crisp golden gravity ring"
+        ]
+      },
+      "arcs": {
+        "e": [
+          "broken lensing light arcs",
+          "open twin curved smears"
+        ],
+        "c": [
+          "near miss gravity arcs",
+          "unclosed swinging light curves",
+          "partial celestial lens"
+        ]
+      },
+      "giant": {
+        "e": [
+          "giant cold blue lens ring",
+          "wide thick icy halo"
+        ],
+        "c": [
+          "massive galaxy cluster lens",
+          "broad bright blue circle",
+          "heavy cosmic blue ring"
+        ]
+      },
+      "wisp": {
+        "e": [
+          "delicate pale violet ring",
+          "faint hairline gravity arc"
+        ],
+        "c": [
+          "subtle dim purple halo",
+          "wispy thin light circle",
+          "quiet lavender lensing"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.034Z",
+    "src": "96e4f00937a4b71fc4f5211b9eb98521aed29ba1f2a4ceab3e2e911ee08d887c"
+  }
 }

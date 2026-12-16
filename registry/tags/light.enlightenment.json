@@ -27,5 +27,112 @@
   "at": "2026-12-16T21:36:16.113Z",
   "passes": 2,
   "note": "only lamp glow and light remain without the cabinet",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "opening cabinet drawers",
+        "sliding storage trays",
+        "cascading drawer reveal",
+        "illuminated collector cabinet",
+        "sequential drawers opening",
+        "glinting drawer labels",
+        "stacked drawers animation"
+      ],
+      "c": [
+        "loot drawer reveal",
+        "inventory cabinet open",
+        "archive filing drawers",
+        "sparkling tray labels",
+        "curio shelf opening",
+        "relic display reveal",
+        "treasure drawer slide",
+        "catalog item showcase",
+        "antique desk drawers",
+        "staggered tray open",
+        "spotlighted storage unit",
+        "specimen case reveal"
+      ],
+      "l": [
+        "collection screen ui",
+        "museum adventure",
+        "gacha reward open",
+        "crafting bench ui",
+        "mystery clue search",
+        "cozy organizer game",
+        "library archive",
+        "shop display vfx"
+      ]
+    },
+    "zh": {
+      "e": [
+        "展示柜抽屉依次拉开",
+        "收藏柜发光开启",
+        "金属标签闪光抽屉"
+      ],
+      "c": [
+        "宝物抽屉展示",
+        "博物馆标本柜",
+        "图鉴解锁开箱",
+        "层叠滑出托盘"
+      ],
+      "l": [
+        "收集界面特效",
+        "解谜翻找抽屉"
+      ]
+    },
+    "variants": {
+      "grand": {
+        "e": [
+          "six wide museum drawers",
+          "grand tall cabinet open",
+          "slow steady six tray reveal"
+        ],
+        "c": [
+          "large archive chest",
+          "stately gallery display",
+          "impressive collection case"
+        ]
+      },
+      "drawerPair": {
+        "e": [
+          "two large sliding drawers",
+          "double drawer bright glint",
+          "big twin tray reveal"
+        ],
+        "c": [
+          "simple two tier cabinet",
+          "slow duo drawer open",
+          "large label sparkle"
+        ]
+      },
+      "emerald": {
+        "e": [
+          "emerald silver velvet cabinet",
+          "fast green drawer reveal",
+          "bright lamp jewel drawers"
+        ],
+        "c": [
+          "luxury green showcase",
+          "quick silver trim slide",
+          "vivid velvet tray open"
+        ]
+      },
+      "dim": {
+        "e": [
+          "dark unlit cellar cabinet",
+          "dim shadow drawers sliding",
+          "glintless dark storage open"
+        ],
+        "c": [
+          "moody basement drawers",
+          "quiet unlit archive",
+          "gloomy wood tray slide"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.992Z",
+    "src": "1e8c491414b5aabc354fe08f9a7f1f82c13530370d6cc31a8c0a9ff8163412df"
+  }
 }

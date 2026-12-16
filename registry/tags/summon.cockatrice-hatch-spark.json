@@ -25,5 +25,120 @@
   "at": "2026-12-16T21:36:42.952Z",
   "passes": 2,
   "note": "heat shimmer, curling steam, cracks and sparks remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "egg hatching",
+        "glowing monster egg",
+        "egg crack burst",
+        "incubating egg",
+        "steaming egg nest",
+        "fiery egg hatch",
+        "rocking egg",
+        "creature egg spawn"
+      ],
+      "c": [
+        "dragon egg hatch",
+        "pet egg hatching",
+        "sparking nest mound",
+        "magic egg glow",
+        "shell cracking flash",
+        "simmering brood nest",
+        "egg eruption ring",
+        "hatching countdown",
+        "warm glowing clutch",
+        "curling egg steam",
+        "beast birth effect",
+        "summon egg pop"
+      ],
+      "l": [
+        "creature collector",
+        "pet breeding game",
+        "gacha egg reveal",
+        "boss spawn telegraph",
+        "fantasy hatchery",
+        "nest hazard",
+        "roguelike spawn",
+        "loot egg crack"
+      ]
+    },
+    "zh": {
+      "e": [
+        "怪兽蛋孵化",
+        "破壳特效",
+        "孵化火花",
+        "巨蛋裂开"
+      ],
+      "c": [
+        "宠物孵蛋",
+        "冒烟巢穴",
+        "蛋壳发光"
+      ],
+      "l": [
+        "抽蛋演出",
+        "怪物生成"
+      ]
+    },
+    "variants": {
+      "venom": {
+        "e": [
+          "acid green egg",
+          "toxic hatching egg",
+          "poison brood nest"
+        ],
+        "c": [
+          "caustic egg sparks",
+          "venomous shell cracks"
+        ]
+      },
+      "ember": {
+        "e": [
+          "volcanic fire egg",
+          "lava nest hatch",
+          "crimson cinder egg"
+        ],
+        "c": [
+          "fiery hatch eruption",
+          "burning dragon nest"
+        ]
+      },
+      "quiet": {
+        "e": [
+          "dormant egg nest",
+          "calm incubating egg",
+          "gentle steaming clutch"
+        ],
+        "c": [
+          "peaceful warm egg",
+          "quiet brooding glow"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small monster egg",
+          "compact mini nest",
+          "tiny hatching clutch"
+        ],
+        "c": [
+          "little critter egg",
+          "light nest steam"
+        ]
+      },
+      "colossus": {
+        "e": [
+          "giant boss egg",
+          "colossal smoldering nest",
+          "violent rocking egg"
+        ],
+        "c": [
+          "massive blazing cracks",
+          "titan egg hatch"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.258Z",
+    "src": "1b09fa014ba063db2844e227bd6ee67585ab7fc9fb4161e92aa19c81c5116719"
+  }
 }

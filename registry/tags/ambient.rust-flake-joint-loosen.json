@@ -22,5 +22,111 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "scales peel from the cuirass; nothing remains without it",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rusty breastplate",
+        "flaking armor",
+        "shedding rust scales",
+        "corroded chestplate",
+        "rusting iron armor",
+        "armor rust peeling",
+        "iron chestplate flaking"
+      ],
+      "c": [
+        "rust particles falling",
+        "oxidized metal scales",
+        "weathered knight armor",
+        "decaying plate mail",
+        "crumbling rust crust",
+        "rusty metal flakes",
+        "ancient armor decay",
+        "flaking iron plate",
+        "armor shedding debris",
+        "metal corrosion chips",
+        "suit of armor waking"
+      ],
+      "l": [
+        "statue coming alive",
+        "animated armor boss",
+        "dungeon guardian idle",
+        "ruined fortress prop",
+        "medieval rpg armor",
+        "abandoned knight relic",
+        "golem joint creaking",
+        "aged metal wear",
+        "dark fantasy idle",
+        "stone floor debris"
+      ]
+    },
+    "zh": {
+      "e": [
+        "生锈胸甲",
+        "盔甲掉锈",
+        "铁甲剥落",
+        "锈片脱落"
+      ],
+      "c": [
+        "腐蚀护甲",
+        "氧化铁屑",
+        "古老铠甲",
+        "铁皮起壳"
+      ],
+      "l": [
+        "盔甲苏醒",
+        "地牢守卫",
+        "风化金属"
+      ]
+    },
+    "variants": {
+      "ancientOchre": {
+        "e": [
+          "thick ochre rust crust",
+          "heavy burnt orange flaking"
+        ],
+        "c": [
+          "warm rust dust plumes",
+          "heavily corroded iron plate",
+          "dry thick metal scales"
+        ]
+      },
+      "seaWallSalt": {
+        "e": [
+          "verdigris salt patina flaking",
+          "coastal green rust armor"
+        ],
+        "c": [
+          "sea breeze corroded plate",
+          "glinting teal amber scales",
+          "salt damaged metal"
+        ]
+      },
+      "bareSteel": {
+        "e": [
+          "pale bare steel armor",
+          "silver metal scale shedding"
+        ],
+        "c": [
+          "exposed clean iron plate",
+          "thin lilac steel flakes",
+          "dustless armor polish"
+        ]
+      },
+      "dormantWarden": {
+        "e": [
+          "sparse crimson bronze flakes",
+          "dormant sentinel armor"
+        ],
+        "c": [
+          "slow gentle rust drift",
+          "dull matte bronze scales",
+          "quiet sleeping guardian"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.513Z",
+    "src": "c59ec37ec6a0fb5f3b2b9bd769b74c195d3e7052a1e318e59d308dc3fe3e08c1"
+  }
 }

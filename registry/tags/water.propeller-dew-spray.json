@@ -26,5 +26,107 @@
   "note": "dew crown and droplets remain; no blades or cone",
   "flags": [
     "moving-matter:blades"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "airplane prop water burst",
+        "spinning blade mist ring",
+        "propeller hub radial splash",
+        "flinging dew off rotor",
+        "plane nose cone spray",
+        "rotary water fling burst",
+        "wet propeller startup puff"
+      ],
+      "c": [
+        "biplane engine start",
+        "radial mist explosion",
+        "spinning fan water shake",
+        "flying droplets halo",
+        "aviation takeoff effect",
+        "wet rotor spin up",
+        "circular spray burst",
+        "cockpit start splash",
+        "shimmering water crown",
+        "rotating blades mist",
+        "airstrip dawn startup"
+      ],
+      "l": [
+        "flight sim startup",
+        "vintage aircraft hangar",
+        "prop plane adventure",
+        "morning runway scene",
+        "seaplane launch detail",
+        "early flight preparation",
+        "retro aviation game",
+        "wet engine ignition"
+      ]
+    },
+    "zh": {
+      "e": [
+        "螺旋桨甩水雾",
+        "飞机桨毂晨露飞溅",
+        "旋转桨叶水花环"
+      ],
+      "c": [
+        "飞机启动喷雾",
+        "离心水滴四溅",
+        "清晨跑道起飞",
+        "桨尖水珠扩散"
+      ],
+      "l": [
+        "飞行模拟特效",
+        "复古航空场景"
+      ]
+    },
+    "variants": {
+      "dawnSilver": {
+        "e": [
+          "cool silver blue fine mist",
+          "grey dawn two blade spray"
+        ],
+        "c": [
+          "sparkling chilly morning prop",
+          "pale silver dew halo",
+          "classic twin blade startup"
+        ]
+      },
+      "sunbreakGold": {
+        "e": [
+          "golden sunrise three blade spray",
+          "amber tipped wide water arcs"
+        ],
+        "c": [
+          "warm brisk sunbreak glints",
+          "glowing dawn triple prop",
+          "bright orange morning splash"
+        ]
+      },
+      "heavySoak": {
+        "e": [
+          "heavy four blade rain fling",
+          "thick falling soaked drops"
+        ],
+        "c": [
+          "broad spinner wet beads",
+          "drenched dull rain shower",
+          "storm soaked quad prop"
+        ]
+      },
+      "quickCrank": {
+        "e": [
+          "compact brisk starter puff",
+          "tight bush plane dew burst"
+        ],
+        "c": [
+          "short quick crank splash",
+          "small light aircraft spin",
+          "snappy narrow mist ring"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.280Z",
+    "src": "72f36b087953a7f277a80de546a1d6e3a2d2976a5d86ba4cf313feb1002b18d3"
+  }
 }

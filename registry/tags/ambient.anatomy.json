@@ -22,5 +22,120 @@
   "at": "2026-12-16T21:36:07.441Z",
   "passes": 2,
   "note": "all parts are the pulsing vessels",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "beating heart vessels",
+        "pulsing vascular network",
+        "glowing vein pulse",
+        "circulatory light wave",
+        "branching blood flow",
+        "internal organ pulse",
+        "vascular heartbeat"
+      ],
+      "c": [
+        "biological pulse",
+        "glowing veins",
+        "bloodstream wave",
+        "body scan",
+        "living tissue",
+        "cardiac rhythm",
+        "throbbing node",
+        "organic branching",
+        "medical hologram",
+        "vital pulse",
+        "x-ray vision",
+        "vein network"
+      ],
+      "l": [
+        "medical ui",
+        "health monitor",
+        "sci-fi scan",
+        "low health indicator",
+        "bio horror",
+        "surgical screen",
+        "healing buff",
+        "infection spread",
+        "vitality meter"
+      ]
+    },
+    "zh": {
+      "e": [
+        "心跳血管脉冲",
+        "发光血管网络",
+        "体内循环波"
+      ],
+      "c": [
+        "透视脉搏",
+        "血脉流动",
+        "生物体征",
+        "器官搏动"
+      ],
+      "l": [
+        "医疗扫描",
+        "生命值指示"
+      ]
+    },
+    "variants": {
+      "capillary": {
+        "e": [
+          "fine capillary web",
+          "thin rapid vessel pulse"
+        ],
+        "c": [
+          "delicate micro veins",
+          "fast branching flutter",
+          "dense vessel mesh"
+        ]
+      },
+      "artery": {
+        "e": [
+          "thick pulsing arteries",
+          "heavy slow heartbeat"
+        ],
+        "c": [
+          "strong blood surge",
+          "major vessel flow",
+          "deep cardiac throb"
+        ]
+      },
+      "neural": {
+        "e": [
+          "blue nerve network",
+          "firing neural synapses"
+        ],
+        "c": [
+          "electric nerve flutter",
+          "cold nervous system",
+          "brain signal branches"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "poisoned green veins",
+          "toxic bloodstream"
+        ],
+        "c": [
+          "sickly venom spread",
+          "infected vessel pulse",
+          "corrupted circulation"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny organ badge",
+          "compact vein icon"
+        ],
+        "c": [
+          "small pulse emblem",
+          "miniature vascular slot",
+          "hud heart indicator"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.071Z",
+    "src": "6970ad07d9b6a904527cf5688409e58e9f609d9bc2d63285c79bc1d1f66659b6"
+  }
 }

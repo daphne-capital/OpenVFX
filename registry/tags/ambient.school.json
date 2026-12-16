@@ -22,5 +22,110 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "sunbeam and drifting chalk dust remain without the eraser",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "chalkboard eraser dust",
+        "wiping blackboard dust",
+        "sunlit dust particles",
+        "floating chalk clouds",
+        "window light dust motes",
+        "glittering chalk specks",
+        "classroom sunbeam dust"
+      ],
+      "c": [
+        "drifting indoor dust",
+        "slanted window light",
+        "sparkling air particles",
+        "board wiping puff",
+        "afternoon sun rays",
+        "powder drifting in light",
+        "shimmering room beam",
+        "chalk puff clouds",
+        "diagonal light ray",
+        "floating study dust",
+        "soft indoor rays"
+      ],
+      "l": [
+        "nostalgic school scene",
+        "quiet study room",
+        "slice of life ambient",
+        "visual novel classroom",
+        "dusty old attic",
+        "peaceful lecture hall",
+        "after school atmosphere",
+        "academic interior mood",
+        "warm indoor ambience"
+      ]
+    },
+    "zh": {
+      "e": [
+        "黑板粉笔灰",
+        "阳光里的粉笔灰",
+        "黑板擦扬尘",
+        "教室光束灰尘"
+      ],
+      "c": [
+        "窗边光柱",
+        "漂浮微尘",
+        "午后光束",
+        "丁达尔灰尘"
+      ],
+      "l": [
+        "校园日常",
+        "怀旧教室",
+        "放学后氛围"
+      ]
+    },
+    "variants": {
+      "dusty": {
+        "e": [
+          "heavy dusty classroom beam",
+          "thick chalk dust clouds"
+        ],
+        "c": [
+          "abandoned schoolroom dust",
+          "broad beam dense motes",
+          "old attic floating dust"
+        ]
+      },
+      "morning": {
+        "e": [
+          "cool morning window sunbeam",
+          "pale blue early light shaft"
+        ],
+        "c": [
+          "narrow crisp dawn ray",
+          "quiet morning dust glints",
+          "fresh early classroom light"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "golden afternoon classroom beam",
+          "after school sunset sunbeam"
+        ],
+        "c": [
+          "warm orange slanted rays",
+          "nostalgic dusk chalk dust",
+          "late day amber light shaft"
+        ]
+      },
+      "cleanup": {
+        "e": [
+          "fast blackboard cleanup clouds",
+          "heavy erasing chalk puffs"
+        ],
+        "c": [
+          "rapid wide board wiping",
+          "messy chalk dust bursts",
+          "energetic classroom cleaning"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.513Z",
+    "src": "b84157e612747d2ccd6291ff0038eda1fc7c80f9809e3a33ebd04c6323a617aa"
+  }
 }

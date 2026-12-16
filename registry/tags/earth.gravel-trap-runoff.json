@@ -20,5 +20,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "stone and dust spray remain without the trap bed",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "tire gravel spray",
+        "car wheel dirt burst",
+        "skidding stone shower",
+        "gravel wake spray",
+        "flying pebbles roost",
+        "wheel spin grit",
+        "off track gravel"
+      ],
+      "c": [
+        "racing tire dust",
+        "rally car spray",
+        "drift gravel cloud",
+        "dirt bike roost",
+        "spinout stone dust",
+        "trackside gravel",
+        "wheel kickup rocks",
+        "braking dirt spray",
+        "skid dust plume",
+        "loose stone splash",
+        "mud flap spray",
+        "tire traction dust"
+      ],
+      "l": [
+        "racing game vfx",
+        "rally sim drift",
+        "offroad driving",
+        "kart skid dust",
+        "track runoff area",
+        "car crash debris",
+        "motocross jump",
+        "arcade racer"
+      ]
+    },
+    "zh": {
+      "e": [
+        "赛车砂石区飞溅",
+        "轮胎卷起碎石",
+        "漂移沙砾喷射"
+      ],
+      "c": [
+        "拉力赛尘土尾流",
+        "侧滑碎石尘雾",
+        "冲出赛道扬尘"
+      ],
+      "l": [
+        "竞速游戏特效",
+        "越野赛车反馈"
+      ]
+    },
+    "variants": {
+      "rallyRoost": {
+        "e": [
+          "ochre rally dust",
+          "chunky dirt roost",
+          "clay track spray"
+        ],
+        "c": [
+          "heavy offroad plume",
+          "brown gravel cloud"
+        ]
+      },
+      "wetShale": {
+        "e": [
+          "wet slate gravel",
+          "rainy track spray",
+          "heavy grey stones"
+        ],
+        "c": [
+          "damp shale splash",
+          "slick dark pebble wake"
+        ]
+      },
+      "kerbClip": {
+        "e": [
+          "chicane curb clip",
+          "high speed grit flash",
+          "racing kerb sparks"
+        ],
+        "c": [
+          "narrow track spray",
+          "apex clip debris"
+        ]
+      },
+      "duskChalk": {
+        "e": [
+          "pale chalk dust veil",
+          "sunset limestone spray",
+          "lingering dusk cloud"
+        ],
+        "c": [
+          "white gravel haze",
+          "dry twilight dust"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.139Z",
+    "src": "185a58c0e9fa5fe374a1d4c6c1d7b7a880bab9646eeb6abb29c2d24e4e07a79b"
+  }
 }

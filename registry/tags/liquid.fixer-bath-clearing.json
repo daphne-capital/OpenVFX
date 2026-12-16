@@ -20,5 +20,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "milky film draining off a glassy surface remains",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "photo darkroom tray",
+        "clearing bath",
+        "draining film",
+        "wet plate clear",
+        "chemical wash",
+        "meniscus drain",
+        "photo developing"
+      ],
+      "c": [
+        "cloudy liquid",
+        "glassy tray",
+        "surface sheen",
+        "liquid recede",
+        "diagonal wipe",
+        "film rinse",
+        "glossy reflection",
+        "murky to clear",
+        "chemical bath",
+        "wet sheen",
+        "cleansing wash",
+        "tray liquid"
+      ],
+      "l": [
+        "photography game",
+        "alchemy plate",
+        "detective darkroom",
+        "tile cleanse",
+        "cleaning minigame",
+        "mystery clue",
+        "lab experiment",
+        "window wipe",
+        "purify surface"
+      ]
+    },
+    "zh": {
+      "e": [
+        "暗房定影液",
+        "显影盘变清",
+        "药液退去"
+      ],
+      "c": [
+        "玻璃光泽",
+        "乳白液膜消散",
+        "冲洗相片",
+        "洁净表面"
+      ],
+      "l": [
+        "摄影暗房",
+        "炼金清洗"
+      ]
+    },
+    "variants": {
+      "safelightRuby": {
+        "e": [
+          "ruby safelight bath",
+          "red darkroom wash"
+        ],
+        "c": [
+          "crimson chemical tray",
+          "slow dense clear",
+          "classic photo lab"
+        ]
+      },
+      "rapidFix": {
+        "e": [
+          "rapid fixer bath",
+          "fast chemical clear"
+        ],
+        "c": [
+          "brisk right drain",
+          "bubbly quick wash",
+          "double speed rinse"
+        ]
+      },
+      "opalPlate": {
+        "e": [
+          "opal wet plate",
+          "iridescent violet clear"
+        ],
+        "c": [
+          "pearl meniscus ribbons",
+          "billowing glassy sheen",
+          "opalescent tray"
+        ]
+      },
+      "amberBath": {
+        "e": [
+          "amber chemical bath",
+          "vintage golden wash"
+        ],
+        "c": [
+          "warm honey tray",
+          "smooth bubbleless clear",
+          "retro sepia rinse"
+        ]
+      },
+      "stillGlass": {
+        "e": [
+          "crystal clear rinse",
+          "top down glass wash"
+        ],
+        "c": [
+          "minimal thin drain",
+          "clean glass tray",
+          "quiet clear sheet"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.724Z",
+    "src": "87eae5d084a01c61a9c1d20e75cb74e9a6841da9433d7c217e83316f6f7bbbef"
+  }
 }

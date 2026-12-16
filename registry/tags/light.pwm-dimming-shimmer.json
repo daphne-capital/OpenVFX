@@ -20,5 +20,110 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "breathing halo and pulse ring remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "dimming glass lightbulb",
+        "breathing filament bulb",
+        "pulsing dimmer light",
+        "shimmering glass bulb",
+        "soft pulsing lamp",
+        "gentle bulb shimmer",
+        "glowing display bulb",
+        "rhythmic dimming lamp"
+      ],
+      "c": [
+        "incandescent bulb glow",
+        "pulsing light halo",
+        "warm glass globe",
+        "breathing lamp aura",
+        "vintage filament glow",
+        "ambient bulb pulse",
+        "concentric light rings",
+        "softly swelling bulb",
+        "showcase cabinet bulb",
+        "gentle lamp flicker",
+        "cozy indoor lightbulb",
+        "electric bulb breathing"
+      ],
+      "l": [
+        "cozy shop interior",
+        "museum display lighting",
+        "ambient room prop",
+        "idle lamp animation",
+        "electronics bench prop",
+        "standby light indicator",
+        "warm evening mood",
+        "curio cabinet decor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "调光灯丝微闪",
+        "呼吸渐明灯泡",
+        "展柜玻璃灯微光",
+        "脉冲调光光晕"
+      ],
+      "c": [
+        "白炽灯泡呼吸",
+        "柔和灯光起伏",
+        "同心圆微光波纹",
+        "暖光陈列灯泡"
+      ],
+      "l": [
+        "温馨室内灯光",
+        "博物馆展柜氛围"
+      ]
+    },
+    "variants": {
+      "amberCabinet": {
+        "e": [
+          "honey amber cabinet bulb",
+          "tungsten brass display lamp"
+        ],
+        "c": [
+          "slow two second breath",
+          "dusty warm showcase light",
+          "vintage amber filament"
+        ]
+      },
+      "phosphorLab": {
+        "e": [
+          "cyan mint workbench led",
+          "cool lab driver lamp"
+        ],
+        "c": [
+          "fast one second shimmer",
+          "vivid cyan concentric bands",
+          "clean dustless tech bulb"
+        ]
+      },
+      "nightEmber": {
+        "e": [
+          "cosy coral nursery bulb",
+          "deep dipping bedside ember"
+        ],
+        "c": [
+          "compact quiet night halo",
+          "calm settling bedroom dust",
+          "soft sleep lamp pulse"
+        ]
+      },
+      "gallerySpot": {
+        "e": [
+          "bright museum showcase globe",
+          "large golden gallery lamp"
+        ],
+        "c": [
+          "broad warm wash halo",
+          "lively rising warmth glints",
+          "radiant exhibition bulb"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.201Z",
+    "src": "fde6786201d8d605647a359a4b7faf08fcf38f2843fea981e7bf21affab6af16"
+  }
 }

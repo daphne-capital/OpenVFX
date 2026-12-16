@@ -18,5 +18,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "streak and head need no object; all effect",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "gunshot streak",
+        "flying bullet line",
+        "high velocity tracer",
+        "blazing bullet trail",
+        "fast gunfire streak",
+        "hitscan line",
+        "muzzle to target line",
+        "glowing bullet zip"
+      ],
+      "c": [
+        "rifle bullet streak",
+        "pistol shot trail",
+        "ballistic line",
+        "supersonic round",
+        "laser bolt streak",
+        "gunfire whiz",
+        "shot vapor trail",
+        "tapered bullet flash",
+        "machine gun tracer",
+        "armor piercing streak",
+        "narrow energy bolt",
+        "rapid fire line"
+      ],
+      "l": [
+        "shooter weapon vfx",
+        "fps gunfire",
+        "top down gun",
+        "modern combat shot",
+        "tactical rifle fire",
+        "arcade gun blast",
+        "firearm effect",
+        "sci fi blaster line"
+      ]
+    },
+    "zh": {
+      "e": [
+        "曳光弹轨迹",
+        "子弹划痕",
+        "枪弹拖尾",
+        "高速弹道线"
+      ],
+      "c": [
+        "步枪子弹线",
+        "狙击弹迹",
+        "即时命中射线"
+      ],
+      "l": [
+        "枪战射击特效",
+        "现代武器弹道"
+      ]
+    },
+    "variants": {
+      "sniper": {
+        "e": [
+          "sniper bullet streak",
+          "high calibre gold tracer"
+        ],
+        "c": [
+          "long smoky shot line",
+          "heavy rifle wake",
+          "lingering sniper vapor"
+        ]
+      },
+      "smg": {
+        "e": [
+          "smg bullet zip",
+          "submachine gun tracer"
+        ],
+        "c": [
+          "short thin shot streak",
+          "ultra fast rapid round",
+          "needle thin gunfire"
+        ]
+      },
+      "plasma": {
+        "e": [
+          "railgun plasma streak",
+          "violet cyan energy shot"
+        ],
+        "c": [
+          "superheated laser line",
+          "thick glowing rail bolt",
+          "sci fi slipstream shot"
+        ]
+      },
+      "incendiary": {
+        "e": [
+          "incendiary red tracer",
+          "burning crimson bullet"
+        ],
+        "c": [
+          "fiery heat trail shot",
+          "glowing red round",
+          "flaming bullet streak"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.998Z",
+    "src": "c923c7ecc22fda39e715c4b1d7e87c4268f5f5678b8c1999cfc891e7ed630e28"
+  }
 }

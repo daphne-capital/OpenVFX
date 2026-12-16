@@ -21,5 +21,129 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "current loop remains without the surface and floor lines",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "global ocean circulation loop",
+        "warm cold water cycle",
+        "ocean current diagram",
+        "water flow loop overlay",
+        "thermohaline ribbon cycle",
+        "sinking rising sea stream",
+        "marine circulation infographic"
+      ],
+      "c": [
+        "flowing current ribbons",
+        "water cycle animation",
+        "map current overlay",
+        "sea stream loop",
+        "oceanic flow lines",
+        "aquatic circuit diagram",
+        "convection current visual",
+        "water drift arrows",
+        "hydrology flow chart",
+        "circular water stream"
+      ],
+      "l": [
+        "climate science ui",
+        "educational map overlay",
+        "strategy sea map",
+        "weather chart visual",
+        "nautical navigation hud",
+        "geography presentation",
+        "marine biology screen",
+        "planet simulation",
+        "minimalist flow hud"
+      ]
+    },
+    "zh": {
+      "e": [
+        "大洋传送带",
+        "洋流循环图",
+        "温盐环流动画",
+        "海洋环流示意"
+      ],
+      "c": [
+        "洋流流向线",
+        "海水循环轨迹",
+        "地图水流覆盖",
+        "冷暖洋流环"
+      ],
+      "l": [
+        "气象海洋界面",
+        "地理科普图标"
+      ]
+    },
+    "variants": {
+      "arctic": {
+        "e": [
+          "glacial ice blue current loop",
+          "slow polar water circulation"
+        ],
+        "c": [
+          "thin pale arctic ribbons",
+          "cold ocean drift diagram"
+        ],
+        "l": [
+          "polar climate map"
+        ]
+      },
+      "tropic": {
+        "e": [
+          "tropical turquoise coral loop",
+          "warm lively ocean swell"
+        ],
+        "c": [
+          "equatorial sea current",
+          "bright warm water ribbon"
+        ],
+        "l": [
+          "island weather chart"
+        ]
+      },
+      "deep": {
+        "e": [
+          "heavy indigo abyssal loop",
+          "thick slow deep sea current"
+        ],
+        "c": [
+          "dark benthic water flow",
+          "deep ocean return ribbon"
+        ],
+        "l": [
+          "abyssal hydrology"
+        ]
+      },
+      "mini": {
+        "e": [
+          "compact map corner current",
+          "small fast thin flow loop"
+        ],
+        "c": [
+          "minimap sea circulation",
+          "bubble free tiny current"
+        ],
+        "l": [
+          "hud corner icon"
+        ]
+      },
+      "swift": {
+        "e": [
+          "fast racing ocean current",
+          "rapid multi lap flow streaks"
+        ],
+        "c": [
+          "high speed water circulation",
+          "bright surging current loop"
+        ],
+        "l": [
+          "jet stream sea flow"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.855Z",
+    "src": "6a99d89561f1f3b2f5bc0ef6dabe4622461243acf2ca84e1122db8ba4ce1d527"
+  }
 }

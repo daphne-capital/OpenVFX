@@ -20,5 +20,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "orbiting light arcs and stacked rings remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "spinning light rings",
+        "stacked halo rings",
+        "whirling ribbon column",
+        "orbiting spin trails",
+        "vertical light vortex",
+        "dancing aura rings",
+        "rising spiral rings",
+        "twirling magic column"
+      ],
+      "c": [
+        "character spin aura",
+        "graceful swirl trails",
+        "ascending energy rings",
+        "magical level up",
+        "summon ring pillar",
+        "glowing ribbon tornado",
+        "fairy dance swirl",
+        "power up spiral",
+        "elegant light pillar",
+        "sparkling spin aura",
+        "double helix trails",
+        "circular aura stack"
+      ],
+      "l": [
+        "rhythm dance game",
+        "magic buff",
+        "transformation sequence",
+        "stage performance",
+        "rpg skill cast",
+        "hero entrance",
+        "upgrade aura",
+        "fantasy elegance"
+      ]
+    },
+    "zh": {
+      "e": [
+        "旋转光环柱",
+        "芭蕾旋转光带",
+        "螺旋上升光环",
+        "舞者环绕拖尾"
+      ],
+      "c": [
+        "升级光柱",
+        "角色转身光效",
+        "魔法螺旋光圈",
+        "星光旋涡"
+      ],
+      "l": [
+        "音乐舞蹈游戏",
+        "变身特效",
+        "增益光环"
+      ]
+    },
+    "variants": {
+      "fouette": {
+        "e": [
+          "rapid tight spin rings",
+          "tall narrow ring stack"
+        ],
+        "c": [
+          "fast ballet turns",
+          "dense spiral column"
+        ]
+      },
+      "halo": {
+        "e": [
+          "wide golden halo rings",
+          "slow grand light turn"
+        ],
+        "c": [
+          "lingering gold aura",
+          "broad majestic rings"
+        ]
+      },
+      "starlight": {
+        "e": [
+          "pale blue night rings",
+          "starry rising motes"
+        ],
+        "c": [
+          "celestial moonlight spin",
+          "cool starlight aura"
+        ]
+      },
+      "ember": {
+        "e": [
+          "fiery orange spin rings",
+          "flame dance trails"
+        ],
+        "c": [
+          "ember spark twirl",
+          "burning fingertip arcs"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.933Z",
+    "src": "ef0e732a6c51b25c19df175823b6e9ee20142b9598821e05f6f5579fa3a37740"
+  }
 }

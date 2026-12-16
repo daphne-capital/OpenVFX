@@ -23,5 +23,118 @@
     "rainbow",
     "northern lights",
     "aurora lights"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "colorful sky arch",
+        "curved spectrum bands",
+        "shimmering color arc",
+        "sparkling rainbow arch",
+        "multicolor horizon bow",
+        "misty foot rainbow",
+        "arching prism light"
+      ],
+      "c": [
+        "post storm sky bow",
+        "luminous color bridge",
+        "pastel sky band",
+        "glowing weather arch",
+        "sunlit rain mist bow",
+        "iridescent light curve",
+        "radiant seven colors",
+        "dreamy color ribbon",
+        "fading sky arch",
+        "soft atmospheric spectrum",
+        "magical sky bridge"
+      ],
+      "l": [
+        "happy ending sky",
+        "fairy tale meadow",
+        "cozy valley clearing",
+        "whimsical fantasy backdrop",
+        "sunny spring clearing",
+        "hopeful story beat",
+        "level clear sky",
+        "peaceful nature vista"
+      ]
+    },
+    "zh": {
+      "e": [
+        "天空彩虹拱桥",
+        "雨后七彩虹光",
+        "微光彩虹圆弧"
+      ],
+      "c": [
+        "双层光谱彩带",
+        "云雾虹光特效",
+        "闪耀彩虹弧线"
+      ],
+      "l": [
+        "童话梦幻天空",
+        "雨过天晴氛围",
+        "温馨通关背景"
+      ]
+    },
+    "variants": {
+      "double": {
+        "e": [
+          "twin concentric rainbows",
+          "bold outer spectrum arc"
+        ],
+        "c": [
+          "vivid dual color bow",
+          "rich sunlit double arch",
+          "bright twin sky arcs"
+        ]
+      },
+      "faint": {
+        "e": [
+          "delicate pale sunbow",
+          "subtle high sky fragment"
+        ],
+        "c": [
+          "wispy single color arc",
+          "soft barely visible bow",
+          "mistless faint rainbow"
+        ]
+      },
+      "aurora": {
+        "e": [
+          "northern lights sky arch",
+          "cyan violet emerald arc"
+        ],
+        "c": [
+          "magical aurora ribbon",
+          "luminous polar light bow",
+          "shimmering neon sky arch"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "golden hour sunset rainbow",
+          "warm coral amber arch"
+        ],
+        "c": [
+          "rose tinted evening bow",
+          "low misty dusk rainbow",
+          "warm evening spectrum"
+        ]
+      },
+      "mini": {
+        "e": [
+          "compact garden rainbow",
+          "small fountain mist bow"
+        ],
+        "c": [
+          "slender miniature arc",
+          "tiny spray prism arch",
+          "petite yard rainbow"
+        ]
+      }
+    },
+    "by": "look:gemini-3.1-pro",
+    "at": "2026-12-16T21:38:31.220Z",
+    "src": "315b5b3389d43b29775f64e223a1f0c8dfa51a1a52eacb57bea5ab8e4ee663e0"
+  }
 }

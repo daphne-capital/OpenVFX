@@ -23,5 +23,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "bead pops need the iron rivets; nothing remains",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sequential popping rivets",
+        "climbing metal studs",
+        "riveted iron bar burst",
+        "vertical rivet sequence",
+        "iron bolts snapping",
+        "rivet column spark burst",
+        "crown rivet explosion"
+      ],
+      "c": [
+        "metal plate rivets",
+        "iron latch unlocking",
+        "rising bolt flashes",
+        "industrial pillar sparks",
+        "overpressure bolt pop",
+        "boiler seam bursting",
+        "steel beam fasteners",
+        "cascading metal flashes",
+        "forged iron column",
+        "top ring shockwave",
+        "metallic stud charge"
+      ],
+      "l": [
+        "steampunk lock open",
+        "factory machinery",
+        "blacksmith craft finish",
+        "dungeon gate unlatch",
+        "iron golem wake",
+        "vault door mechanism",
+        "mechanical charge meter",
+        "heavy metal ui",
+        "industrial puzzle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "锻铁铆钉连爆",
+        "铁柱铆钉弹出",
+        "铆钉逐级迸裂"
+      ],
+      "c": [
+        "金属铆钉火花",
+        "蒸汽锅炉崩钉",
+        "铁栓连锁闪光"
+      ],
+      "l": [
+        "蒸汽朋克机关",
+        "锻造解锁特效",
+        "工业机械故障"
+      ]
+    },
+    "variants": {
+      "forgeEmber": {
+        "e": [
+          "white hot forge rivets",
+          "fiery amber rivet burst"
+        ],
+        "c": [
+          "molten bronze ironwork",
+          "blazing crown sparks",
+          "smoldering metal studs"
+        ]
+      },
+      "verdigrisGate": {
+        "e": [
+          "oxidized verdigris rivets",
+          "weathered patina iron gate"
+        ],
+        "c": [
+          "turquoise mint flashes",
+          "aged copper ironwork",
+          "slow deliberate bolt climb"
+        ]
+      },
+      "rapidChain": {
+        "e": [
+          "rapid eight rivet cascade",
+          "overloaded bolt chain"
+        ],
+        "c": [
+          "accelerating snap burst",
+          "tall packed rivet seam",
+          "fast structural failure"
+        ]
+      },
+      "compactClasp": {
+        "e": [
+          "small iron clasp pop",
+          "four rivet latch snap"
+        ],
+        "c": [
+          "compact hinge mechanism",
+          "short clean metal burst",
+          "restrained spark clasp"
+        ]
+      },
+      "coldFrame": {
+        "e": [
+          "sparkless iron rivet bar",
+          "clean rivet flash climb"
+        ],
+        "c": [
+          "minimal metal frame",
+          "no spark bolt sequence",
+          "pure ring flash bar"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.409Z",
+    "src": "e25bdb4d65d080d2207c652a9a036ae82ad7bfb79bc6fc7da27261d0b8077083"
+  }
 }

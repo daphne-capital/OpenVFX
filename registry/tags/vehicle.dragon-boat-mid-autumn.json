@@ -28,5 +28,110 @@
   "flags": [
     "basic-shape:boats",
     "basic-shape:drum"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "boat drum water rings",
+        "rhythmic river ripples",
+        "paddling pulse rings",
+        "bow wake concentric rings",
+        "pulsing boat ripples",
+        "festival boat wake",
+        "water beat shockwave",
+        "rowing rhythm rings"
+      ],
+      "c": [
+        "top down water rings",
+        "expanding pond ripples",
+        "boat hull wake",
+        "sound wave on water",
+        "concentric liquid pulse",
+        "river current rings",
+        "kayak bow ripples",
+        "canoe water disturbance",
+        "sonar water rings",
+        "shimmering lake ripples",
+        "percussion water waves"
+      ],
+      "l": [
+        "boat race mini game",
+        "rhythm rowing game",
+        "autumn river festival",
+        "top down sailing",
+        "peaceful river scene",
+        "water surface feedback",
+        "audio beat visualizer",
+        "harbor vessel motion",
+        "nautical game hud"
+      ]
+    },
+    "zh": {
+      "e": [
+        "龙舟鼓点波纹",
+        "河面节奏涟漪",
+        "船头扩散水环"
+      ],
+      "c": [
+        "划船节拍水波",
+        "同心水面波纹",
+        "俯视船尾航迹",
+        "鼓声震动水圈"
+      ],
+      "l": [
+        "龙舟竞渡",
+        "中秋夜河",
+        "水上节奏游戏"
+      ]
+    },
+    "variants": {
+      "sprint": {
+        "e": [
+          "final sprint drum ripples",
+          "fast six beat rings"
+        ],
+        "c": [
+          "rapid rowing pulse",
+          "long rushing boat wake",
+          "sharp race ripples"
+        ]
+      },
+      "moonlit": {
+        "e": [
+          "moonlit river rings",
+          "silver autumn water ripples"
+        ],
+        "c": [
+          "night boat drum pulse",
+          "glittering moon water",
+          "slow silver ripples"
+        ]
+      },
+      "storm": {
+        "e": [
+          "stormy ragged ripples",
+          "rough water spray wake"
+        ],
+        "c": [
+          "choppy river rings",
+          "torn water ripples",
+          "crowded storm waves"
+        ]
+      },
+      "glass": {
+        "e": [
+          "glass calm water ring",
+          "still pond single ripple"
+        ],
+        "c": [
+          "clean round ripple",
+          "mirror lake pulse",
+          "unbent calm ring"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.893Z",
+    "src": "17b755245c365a8736e05132f383c3a4bdd8849f90a20c46df9429b7ac4f3aa0"
+  }
 }

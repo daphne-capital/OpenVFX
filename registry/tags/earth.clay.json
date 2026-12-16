@@ -18,5 +18,106 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "press dent, ridges and crumbs remain; no object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "pressed hand impression",
+        "soft surface handprint",
+        "palm indentation",
+        "rippled clay stamp",
+        "sinking hand dent",
+        "rebounding palm mark",
+        "molded hand imprint",
+        "squished putty print"
+      ],
+      "c": [
+        "contour ridge ripple",
+        "wet mud handprint",
+        "finger press mark",
+        "elastic surface dent",
+        "pottery clay stamp",
+        "tactile squish mark",
+        "sculpted palm hollow",
+        "soft dough imprint",
+        "expanding clay ripples",
+        "crumbling edge press",
+        "fingerprint indent",
+        "yielding earth mark"
+      ],
+      "l": [
+        "crafting minigame",
+        "pottery studio",
+        "tracking clue",
+        "baking game",
+        "touch feedback",
+        "tactile ui",
+        "claymation style",
+        "muddy footprint"
+      ]
+    },
+    "zh": {
+      "e": [
+        "粘土手掌印",
+        "软泥按压凹痕",
+        "手印回弹",
+        "面团掌印"
+      ],
+      "c": [
+        "褶皱压痕",
+        "陶泥印记",
+        "泥巴掌印",
+        "软质凹陷"
+      ],
+      "l": [
+        "陶艺制作",
+        "触控反馈"
+      ]
+    },
+    "variants": {
+      "mud": {
+        "e": [
+          "dark brown mud print",
+          "wet muddy hollow"
+        ],
+        "c": [
+          "slow filling mire dent",
+          "big wet mud crumbs"
+        ]
+      },
+      "wax": {
+        "e": [
+          "warm yellow wax press",
+          "springy candle wax print"
+        ],
+        "c": [
+          "smooth quick rebound",
+          "pale wax seal dent"
+        ]
+      },
+      "deep": {
+        "e": [
+          "deep heavy palm dent",
+          "six wide clay wrinkles"
+        ],
+        "c": [
+          "crumbling deep stamp",
+          "forceful hand press"
+        ]
+      },
+      "petite": {
+        "e": [
+          "small pink putty print",
+          "tiny delicate handprint"
+        ],
+        "c": [
+          "little tight wrinkles",
+          "petite soft dent"
+        ]
+      }
+    },
+    "by": "look:gemini-2.5-pro",
+    "at": "2026-12-16T21:38:31.239Z",
+    "src": "efc6a47f5e102f427484908ea89421b58598295a7cb215045b8642d470bb361d"
+  }
 }

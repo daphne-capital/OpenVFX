@@ -27,5 +27,119 @@
   "note": "knot, threads, light pulse, tip bursts and fibres remain",
   "flags": [
     "basic-shape:lens"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "three ended knot",
+        "triskelion light thread",
+        "glowing triple cord",
+        "unraveling puzzle knot",
+        "three tip flare",
+        "luminous knotted cord",
+        "paradox string pulse"
+      ],
+      "c": [
+        "trefoil string loop",
+        "microscope ring view",
+        "impossible knot diagram",
+        "light traveling cord",
+        "triple spark tips",
+        "arcane knotted line",
+        "weird fiber specimen",
+        "glowing yarn loop",
+        "energy circuit knot",
+        "three way filament",
+        "mysterious cord sigil",
+        "curious riddle glyph"
+      ],
+      "l": [
+        "brainteaser unlock",
+        "esoteric mystery clue",
+        "alchemy lab specimen",
+        "surreal logic puzzle",
+        "sci fi anomaly",
+        "riddle discovery moment",
+        "eldritch curiosity",
+        "detective inspection lens"
+      ]
+    },
+    "zh": {
+      "e": [
+        "三端悖论线结",
+        "发光绳结脉冲",
+        "不可能的线头"
+      ],
+      "c": [
+        "三叉丝线",
+        "镜圈观察",
+        "绳端同时闪光",
+        "奇异结扣"
+      ],
+      "l": [
+        "解谜触发",
+        "神秘异常物"
+      ]
+    },
+    "variants": {
+      "silk": {
+        "e": [
+          "golden spider silk",
+          "fine swaying filament"
+        ],
+        "c": [
+          "delicate gold strand",
+          "tiny tip glint",
+          "hair thin fiber"
+        ]
+      },
+      "rope": {
+        "e": [
+          "heavy hemp knot",
+          "thick cord pulse"
+        ],
+        "c": [
+          "stiff braided rope",
+          "slow filling glow",
+          "chunky knotted twine"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "glowing green thread",
+          "acidic fiber burst"
+        ],
+        "c": [
+          "toxic strand spark",
+          "spitting green fuzz",
+          "poisonous knot light"
+        ]
+      },
+      "tangle": {
+        "e": [
+          "wild knotted tangle",
+          "messy loose strands"
+        ],
+        "c": [
+          "sprawling long ends",
+          "fast erratic pulse",
+          "big chaotic knot"
+        ]
+      },
+      "quiet": {
+        "e": [
+          "minimal bare knot",
+          "clean unadorned thread"
+        ],
+        "c": [
+          "no lens ring",
+          "simple light loop",
+          "plain quiet pulse"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.488Z",
+    "src": "33aa2f522925b1c132862bb8a22add582951954f4e04082cd39cad1716e79256"
+  }
 }

@@ -23,5 +23,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glowing molten gather and drips remain; furnace and pipe are props",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "glassblower pipe",
+        "molten glass orb",
+        "sagging glass drop",
+        "furnace glass dip",
+        "glowing glass gob",
+        "glass workshop gather",
+        "liquid glass ball"
+      ],
+      "c": [
+        "glory hole furnace",
+        "kiln dipping",
+        "melting glass",
+        "glowing furnace arch",
+        "artisanal glasswork",
+        "glass craft animation",
+        "molten drop sagging",
+        "hot molten glob",
+        "pipe dipping furnace",
+        "smithing workshop",
+        "glass studio bench",
+        "viscous glowing drop"
+      ],
+      "l": [
+        "crafting bench idle",
+        "medieval workshop",
+        "artisan minigame",
+        "smelting heat",
+        "foundry glow",
+        "sparks and embers",
+        "heat crafting",
+        "cozy workshop scene",
+        "handcraft station"
+      ]
+    },
+    "zh": {
+      "e": [
+        "吹制玻璃",
+        "玻璃挑料",
+        "融化玻璃液球"
+      ],
+      "c": [
+        "玻璃熔炉",
+        "玻璃工坊",
+        "热玻璃水滴",
+        "吹管蘸料"
+      ],
+      "l": [
+        "手工制作",
+        "锻造台动画"
+      ]
+    },
+    "variants": {
+      "cobalt": {
+        "e": [
+          "cobalt blue glass",
+          "blue molten glass"
+        ],
+        "c": [
+          "streaked blue glass",
+          "cool blue furnace",
+          "sapphire glass gather"
+        ]
+      },
+      "ruby": {
+        "e": [
+          "ruby red glass",
+          "crimson molten glass"
+        ],
+        "c": [
+          "heavy red teardrop",
+          "gold streaked red glass",
+          "slow crimson pour"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small glass gather",
+          "short blowpipe dip"
+        ],
+        "c": [
+          "quick small gob",
+          "compact glass craft",
+          "fast light gather"
+        ]
+      },
+      "huge": {
+        "e": [
+          "large glass gather",
+          "long sagging teardrop"
+        ],
+        "c": [
+          "giant molten gob",
+          "long pipe glassblowing",
+          "heavy bright gather"
+        ]
+      },
+      "gob": {
+        "e": [
+          "standalone glass gob",
+          "floating molten drop"
+        ],
+        "c": [
+          "molten glass only",
+          "falling glass lump",
+          "mould drop gather"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.399Z",
+    "src": "259cd60989db275ffd7d98affb9d82ce96e2f37fa0371820b92e16b5d17a3d83"
+  }
 }

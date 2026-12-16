@@ -21,5 +21,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "shallow ripples and vapour remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "shallow puddle reflection",
+        "shimmering rain sheet",
+        "rippled mirror pool",
+        "flat water mirage",
+        "desert salt puddle",
+        "evaporating water sheet",
+        "sky reflecting puddle",
+        "horizontal water shimmer"
+      ],
+      "c": [
+        "sunlit puddle ripples",
+        "salt pan sheen",
+        "thin standing water",
+        "blurred water reflection",
+        "glistening flat pool",
+        "bright shallow pond",
+        "wet desert flat",
+        "dry lake water film",
+        "distorted stripe reflection",
+        "evaporating ground sheen",
+        "shallow brine pool",
+        "glinting surface ripples"
+      ],
+      "l": [
+        "land speed racing",
+        "desert track weather",
+        "arid flatlands prop",
+        "after rain ground",
+        "sci fi desert vista",
+        "minimalist reflection",
+        "racing course surface",
+        "hot weather ambience"
+      ]
+    },
+    "zh": {
+      "e": [
+        "盐湖倒影",
+        "浅水镜面",
+        "水面波光",
+        "干涸盐滩水洼"
+      ],
+      "c": [
+        "薄水涟漪",
+        "沙漠海市蜃楼",
+        "水膜蒸发"
+      ],
+      "l": [
+        "盐滩赛道",
+        "雨后反光"
+      ]
+    },
+    "variants": {
+      "bonnevilleNoon": {
+        "e": [
+          "blinding noon salt glare",
+          "high noon rippled mirror"
+        ],
+        "c": [
+          "white cyan desert sheen",
+          "blurred red track line",
+          "harsh midday puddle"
+        ]
+      },
+      "dawnMirror": {
+        "e": [
+          "dawn rose water mirror",
+          "lavender sunrise puddle"
+        ],
+        "c": [
+          "calm first light reflection",
+          "pastel flat water sheen",
+          "still morning lakebed"
+        ]
+      },
+      "alkaliBasin": {
+        "e": [
+          "mineral turquoise brine flat",
+          "alkali salt crust puddle"
+        ],
+        "c": [
+          "hexagonal salt ridges",
+          "wide teal brine sheet",
+          "brisk mineral ripples"
+        ]
+      },
+      "narrowStrip": {
+        "e": [
+          "small narrow water strip",
+          "compact gate puddle"
+        ],
+        "c": [
+          "crisp thin line reflection",
+          "light rain patch",
+          "tight shimmering puddle"
+        ]
+      },
+      "stillSalt": {
+        "e": [
+          "clean still water mirror",
+          "quiet flat reflection"
+        ],
+        "c": [
+          "minimal smooth puddle",
+          "calm clear surface sheen",
+          "no motes mirror pool"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.185Z",
+    "src": "11af3c11005e63a95db92676785eb02df2e3d200ec23c93e4dbf933c41141417"
+  }
 }

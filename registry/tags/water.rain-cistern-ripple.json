@@ -20,5 +20,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "drop, beads and wet ring remain without the jar",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "water drop hitting clay pot",
+        "falling droplet on ceramic vessel",
+        "beads rolling down jar sides",
+        "wet puddle ring around pot",
+        "rainwater splashing earthenware rim",
+        "dripping glazed pottery jar",
+        "single drop pottery splash"
+      ],
+      "c": [
+        "rainy rooftop pottery",
+        "ceramic vessel water drip",
+        "clay urn rain impact",
+        "courtyard water jar",
+        "wet sheen on pottery",
+        "puddle spreading under vase",
+        "rain onset detail",
+        "trickling droplets on clay",
+        "earthenware jug splash",
+        "glazed pot rim hit",
+        "quiet rain drop prop"
+      ],
+      "l": [
+        "village rooftop scene",
+        "cozy rainy afternoon",
+        "ancient town courtyard",
+        "weather change cue",
+        "relaxing rain ambiance",
+        "sunny tiled roof prop",
+        "calm storm beginning",
+        "rustic home exterior"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雨滴落陶罐水珠",
+        "瓦罐沿水花滚落",
+        "陶缸底座湿润水圈"
+      ],
+      "c": [
+        "屋顶蓄水罐滴水",
+        "釉面陶壶溅水",
+        "水珠顺罐身滑落",
+        "初雨落缸涟漪"
+      ],
+      "l": [
+        "古镇雨天氛围",
+        "乡村屋檐道具"
+      ]
+    },
+    "variants": {
+      "terracotta": {
+        "e": [
+          "warm orange clay sky drop",
+          "sunlit reddish glazed pot"
+        ],
+        "c": [
+          "clear blue splash three beads",
+          "crisp red earth jar",
+          "bright sunny clay vessel"
+        ]
+      },
+      "celadon": {
+        "e": [
+          "pale jade glossy ceramic jar",
+          "mirror sheen green cistern"
+        ],
+        "c": [
+          "slow heavy drop jade pot",
+          "wide wet ring pale pottery",
+          "lustrous celadon rain urn"
+        ]
+      },
+      "monsoonDrop": {
+        "e": [
+          "fast storm drop slate jar",
+          "heavy splash five brisk beads"
+        ],
+        "c": [
+          "lively monsoon rim spray",
+          "dark rainy tempest pot",
+          "hard hitting storm droplet"
+        ]
+      },
+      "duskClay": {
+        "e": [
+          "compact matte evening clay jar",
+          "quiet drizzle twin beads"
+        ],
+        "c": [
+          "soft no spray dusk pot",
+          "gentle twilight matte urn",
+          "subtle subdued rain drip"
+        ]
+      },
+      "amberGlaze": {
+        "e": [
+          "honey glazed golden rooftop jar",
+          "warm amber dusk rim glow"
+        ],
+        "c": [
+          "old town glossy yellow pot",
+          "golden reflection wide puddle",
+          "caramel ceramic rain vessel"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.280Z",
+    "src": "aef47221194b3df37888d69f7e7e59e788a6aaaa7b3dedc22c494e5f54804be2"
+  }
 }

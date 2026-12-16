@@ -21,5 +21,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "tone rings and chime motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "lit glass staircase",
+        "ascending sound wave rings",
+        "climbing tone ripples",
+        "musical light steps",
+        "staircase acoustic rings",
+        "glowing pitch stairs",
+        "step by step tone"
+      ],
+      "c": [
+        "expanding ellipse ripples",
+        "rising harmonic pulse",
+        "audio scale visualization",
+        "illuminated translucent rungs",
+        "frequency test ladder",
+        "echoing top step",
+        "melodic light climb",
+        "crystal step waves",
+        "sonar stair pulses",
+        "sequential step glow"
+      ],
+      "l": [
+        "rhythm game feedback",
+        "audio puzzle solved",
+        "level up melody",
+        "calibration check cue",
+        "sci fi hall transition",
+        "minimalist sound visual",
+        "meditative chime cue",
+        "ascending combo meter",
+        "piano scale visual"
+      ]
+    },
+    "zh": {
+      "e": [
+        "听力测试声环",
+        "玻璃阶梯音阶光环",
+        "逐级上升声波",
+        "发光音高台阶"
+      ],
+      "c": [
+        "谐波攀升光圈",
+        "透明阶梯涟漪",
+        "顶层余音光环",
+        "音频校准阶梯"
+      ],
+      "l": [
+        "音乐解谜通关",
+        "音游反馈特效",
+        "极简声学可视化"
+      ]
+    },
+    "variants": {
+      "amberChime": {
+        "e": [
+          "warm amber acoustic stairs",
+          "amber to ivory tone rings"
+        ],
+        "c": [
+          "sunlit hall chime steps",
+          "golden ascending glass rungs",
+          "soft warm harmonic ladder"
+        ]
+      },
+      "highOctave": {
+        "e": [
+          "high pitch frosted stairs",
+          "brisk eight step ice rings"
+        ],
+        "c": [
+          "bright silver treble ripples",
+          "slender high octave climb",
+          "crisp crystalline tone check"
+        ]
+      },
+      "quietBooth": {
+        "e": [
+          "minimal four step audio test",
+          "quiet booth soft rings"
+        ],
+        "c": [
+          "clean mote free glass stairs",
+          "tight subtle sound check",
+          "understated calm tone ladder"
+        ]
+      },
+      "grandStair": {
+        "e": [
+          "grand architectural glass stairs",
+          "wide resonant tone rings"
+        ],
+        "c": [
+          "tall monumental acoustic climb",
+          "expansive concert hall ripples",
+          "broad dramatic chime staircase"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.342Z",
+    "src": "fe42cd93cfa9d922e35f7b474d4075b1675165bd5c296e020faa704e3a03a7b8"
+  }
 }

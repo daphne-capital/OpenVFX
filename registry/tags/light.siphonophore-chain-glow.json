@@ -23,5 +23,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the travelling fuse needs its chain to run along",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "hanging deep sea filament",
+        "downward bioluminescent pulse",
+        "glowing ocean colony chain",
+        "burning fuse underwater stem",
+        "cascading marine light beads",
+        "swaying luminous sea tendril",
+        "deep ocean creature glow"
+      ],
+      "c": [
+        "jellyfish tentacle light pulse",
+        "travelling spark down cord",
+        "abyssal marine bioluminescence",
+        "vertical glowing bead chain",
+        "drifting plankton sparkles",
+        "fading vertical light trail",
+        "underwater neon tendril",
+        "ethereal sea organism",
+        "downward energy ripple",
+        "glowing coral filament",
+        "luminous ocean strand"
+      ],
+      "l": [
+        "deep ocean exploration",
+        "abyssal trench level",
+        "alien underwater biome",
+        "submarine dive atmosphere",
+        "magical forest vine glow",
+        "mysterious aquatic ambience",
+        "scuba cavern background",
+        "sci fi marine life"
+      ]
+    },
+    "zh": {
+      "e": [
+        "深海管水母发光",
+        "生物荧光链条下传",
+        "海底发光丝体"
+      ],
+      "c": [
+        "水下脉冲光珠",
+        "深海荧光触须",
+        "曳光引信水母链"
+      ],
+      "l": [
+        "深海探索场景",
+        "海底幽暗氛围",
+        "异星海洋生物"
+      ]
+    },
+    "variants": {
+      "abyssalBlue": {
+        "e": [
+          "electric cyan deep trench pulse",
+          "fast indigo bioluminescent chain"
+        ],
+        "c": [
+          "deep sea blue glow run",
+          "tightly packed cyan beads",
+          "abyssal blue light tendril"
+        ]
+      },
+      "crimsonFuse": {
+        "e": [
+          "crimson gold warning cascade",
+          "hot coral glowing fuse"
+        ],
+        "c": [
+          "burning red underwater chain",
+          "wide swaying orange lanterns",
+          "fiery marine alert pulse"
+        ]
+      },
+      "ghostFilament": {
+        "e": [
+          "pale violet translucent filament",
+          "slow creeping ghost tendril"
+        ],
+        "c": [
+          "delicate lavender sea strand",
+          "sparkless sinking plankton",
+          "faint spectral deep sea"
+        ]
+      },
+      "emeraldLanterns": {
+        "e": [
+          "emerald mint zooid chain",
+          "short plump green sea beads"
+        ],
+        "c": [
+          "reef edge green bioluminescence",
+          "swaying mint glow lanterns",
+          "lush emerald ocean sparks"
+        ]
+      }
+    },
+    "by": "look:gemini-3.1-pro",
+    "at": "2026-12-16T21:38:30.979Z",
+    "src": "3a9bcbc71989c00c59376ee5ffe39036992cd5f8266734f80ccaf938eb8b7005"
+  }
 }

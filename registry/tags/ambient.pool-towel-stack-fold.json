@@ -23,5 +23,107 @@
   "fixes": [
     "bare n -> c: plenty-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "striped bath towel folding",
+        "fabric corner tucking flat",
+        "neat cloth stack crease",
+        "cotton towel sheen sweep",
+        "resort towel tidy fold",
+        "layered linen settling",
+        "striped cloth corner fold"
+      ],
+      "c": [
+        "clean laundry folding",
+        "hotel housekeeping action",
+        "soft fabric lint puffs",
+        "crisp cloth crease",
+        "tidy textile stack",
+        "sunlit beach towel",
+        "sparkling folded fabric",
+        "plush cloth settle ring",
+        "freshly folded linens",
+        "cozy chore completion",
+        "neat stacking animation",
+        "cleanliness glint sweep"
+      ],
+      "l": [
+        "hotel management game",
+        "resort tycoon",
+        "cozy tidying game",
+        "spa simulator",
+        "housekeeping task",
+        "summer vacation",
+        "satisfying chore"
+      ]
+    },
+    "zh": {
+      "e": [
+        "条纹泳池毛巾折叠",
+        "毛巾折角抚平",
+        "叠放浴巾扫光"
+      ],
+      "c": [
+        "棉絮微尘飘散",
+        "整齐布艺收纳",
+        "折痕微光特效"
+      ],
+      "l": [
+        "度假村经营",
+        "温馨整理游戏",
+        "水疗馆模拟"
+      ]
+    },
+    "variants": {
+      "cabanaStripe": {
+        "e": [
+          "azure coral striped towel",
+          "double corner resort tuck"
+        ],
+        "c": [
+          "bright poolside sun sheen",
+          "lush sparkling crease",
+          "classic beach stack"
+        ]
+      },
+      "spaStack": {
+        "e": [
+          "tall sage cream spa stack",
+          "five plush towel layers"
+        ],
+        "c": [
+          "slow drifting cotton lint",
+          "calm ringless linen fold",
+          "luxury wellness tower"
+        ]
+      },
+      "sunWarm": {
+        "e": [
+          "golden terracotta bath sheet",
+          "brisk single corner tuck"
+        ],
+        "c": [
+          "warm radiant sheen sweep",
+          "sparkling sunlit fold",
+          "toasty earth tone towel"
+        ]
+      },
+      "handTowel": {
+        "e": [
+          "compact lavender hand towel",
+          "thin two layer crisp fold"
+        ],
+        "c": [
+          "neat lintless small cloth",
+          "gentle lilac corner tuck",
+          "mini bathroom linen"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.827Z",
+    "src": "cce76e1ed681a6d27070b3756f21243b6c1ddc8038b72432882969dfc182d46b"
+  }
 }

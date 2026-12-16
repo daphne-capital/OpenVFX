@@ -23,5 +23,110 @@
   "fixes": [
     "dropped valve: drawn by sprites, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "train chimney smoke",
+        "rising steam clouds",
+        "billowing smokestack puffs",
+        "locomotive exhaust smoke",
+        "chugging steam column",
+        "boiler chimney plume",
+        "factory stack steam"
+      ],
+      "c": [
+        "puffy white smoke",
+        "rhythmic steam puffs",
+        "rising vapor column",
+        "industrial exhaust cloud",
+        "engine stack vapor",
+        "hot glowing firebox",
+        "wind blown smoke",
+        "continuous chimney puffs",
+        "pressurized steam hiss",
+        "steamboat funnel smoke",
+        "thick rising billows",
+        "idle boiler puffs"
+      ],
+      "l": [
+        "train management sim",
+        "steampunk airship",
+        "old train station",
+        "industrial factory",
+        "wild west train",
+        "cozy cabin chimney",
+        "furnace room ambience",
+        "ship engine room",
+        "city builder smoke"
+      ]
+    },
+    "zh": {
+      "e": [
+        "蒸汽火车排烟",
+        "烟囱上升白烟",
+        "锅炉蒸汽云柱",
+        "机车待机喷气"
+      ],
+      "c": [
+        "翻滚烟团",
+        "工厂烟囱排汽",
+        "蒸汽朋克废气",
+        "炉膛微光烟柱"
+      ],
+      "l": [
+        "铁路模拟场景",
+        "工业城市装饰"
+      ]
+    },
+    "variants": {
+      "coal": {
+        "e": [
+          "dark coal smoke plume",
+          "thick dirty soot exhaust"
+        ],
+        "c": [
+          "heavy grey chimney smoke",
+          "ember lit coal stack",
+          "slow dense furnace smoke"
+        ]
+      },
+      "idle": {
+        "e": [
+          "slow idling steam puffs",
+          "low lazy engine vapor"
+        ],
+        "c": [
+          "gentle single valve hiss",
+          "calm resting boiler",
+          "soft periodic steam"
+        ]
+      },
+      "express": {
+        "e": [
+          "fast express train smoke",
+          "tall rushing steam plume"
+        ],
+        "c": [
+          "high speed leaning exhaust",
+          "rapid chugging steam",
+          "full steam locomotive"
+        ]
+      },
+      "toy": {
+        "e": [
+          "cute toy train puffs",
+          "tiny pastel steam clouds"
+        ],
+        "c": [
+          "miniature model train smoke",
+          "playful bright puffs",
+          "small clean cotton puffs"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.016Z",
+    "src": "d4a31f86171885d7866340ff335cf028cea53e28fa4f98c879bf5ef06509ee28"
+  }
 }

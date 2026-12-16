@@ -22,5 +22,110 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "glints and flash remain without the stone",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rotating cut gemstone",
+        "sparkling faceted jewel",
+        "glinting round gem",
+        "spinning diamond shine",
+        "starburst gem gleam",
+        "radiant crystal facets",
+        "shimmering treasure stone"
+      ],
+      "c": [
+        "jewelry shine",
+        "precious stone glimmer",
+        "loot drop sparkle",
+        "crystal twinkle",
+        "four point star glint",
+        "gemstone aura",
+        "polished stone gleam",
+        "collectible gem glow",
+        "sparkling pickup",
+        "glittering charm",
+        "faceted orb shimmer"
+      ],
+      "l": [
+        "match three game",
+        "rpg loot",
+        "treasure chest reward",
+        "inventory highlight",
+        "luxury ui shine",
+        "buff active glow",
+        "magic amulet",
+        "arcade collectible",
+        "rare item gleam",
+        "fantasy shop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "宝石切面闪光",
+        "钻石星芒闪烁",
+        "旋转宝石光泽",
+        "珠宝璀璨光芒"
+      ],
+      "c": [
+        "水晶反光",
+        "宝物闪耀",
+        "稀有道具微光",
+        "四芒星闪光"
+      ],
+      "l": [
+        "三消宝石",
+        "宝箱战利品"
+      ]
+    },
+    "variants": {
+      "sapphire": {
+        "e": [
+          "deep blue sapphire glint",
+          "blue gemstone sparkle"
+        ],
+        "c": [
+          "cool azure jewel shine",
+          "ice blue cut gem",
+          "royal blue crystal gleam"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny fast gem sparkle",
+          "small jewel quick glint"
+        ],
+        "c": [
+          "compact diamond twinkle",
+          "petite charm shimmer",
+          "tight micro gem flash"
+        ]
+      },
+      "steady": {
+        "e": [
+          "still gem soft glint",
+          "steady jewel subtle gleam"
+        ],
+        "c": [
+          "calm constant crystal glow",
+          "motionless stone shine",
+          "gentle idle gem highlight"
+        ]
+      },
+      "blaze": {
+        "e": [
+          "blazing giant gem flash",
+          "huge radiant diamond burst"
+        ],
+        "c": [
+          "intense wide jewel sparks",
+          "dazzling mega gemstone",
+          "blinding treasure shine"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.019Z",
+    "src": "ad85cbb7e852055953d7231f47a257b272270320772b74c113670537a42af6a4"
+  }
 }

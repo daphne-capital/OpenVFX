@@ -20,5 +20,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "mist blocks and settling puffs remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "stacking mist bricks",
+        "framed fog block wall",
+        "rising vapour masonry",
+        "timber framed mist gate",
+        "building cloud blocks",
+        "sealing fog partition",
+        "mist courses stacking",
+        "wooden frame smoke gate"
+      ],
+      "c": [
+        "boss arena fog gate",
+        "blocking mist wall",
+        "summoned cloud barrier",
+        "magical smoke barricade",
+        "rising misty doorway",
+        "layered vapour blocks",
+        "wooden portal mist",
+        "vapor brick construction",
+        "solidifying fog screen",
+        "spectral masonry wall",
+        "river mist blockade"
+      ],
+      "l": [
+        "boss room seal",
+        "arena lockdown",
+        "defensive spell",
+        "dungeon doorway",
+        "fantasy barrier",
+        "zone boundary",
+        "summon wall"
+      ]
+    },
+    "zh": {
+      "e": [
+        "雾砖砌墙升起",
+        "木框迷雾屏障",
+        "云雾砖块堆叠",
+        "雾墙封门"
+      ],
+      "c": [
+        "首领房雾门",
+        "魔法雾气结界",
+        "蒸汽砖墙",
+        "召唤迷雾障壁"
+      ],
+      "l": [
+        "区域封锁",
+        "防御法术"
+      ]
+    },
+    "variants": {
+      "riverDawn": {
+        "e": [
+          "pearl river mist bricks",
+          "cedar frame dawn wall"
+        ],
+        "c": [
+          "slate blue fog courses",
+          "cool morning vapour gate",
+          "clean riverside barrier"
+        ]
+      },
+      "lanternKiln": {
+        "e": [
+          "amber glowing mist bricks",
+          "warm kiln steam wall"
+        ],
+        "c": [
+          "plump gold vapour blocks",
+          "dark timber lantern gate",
+          "steaming golden courses"
+        ]
+      },
+      "frostCourse": {
+        "e": [
+          "glacier cyan frost bricks",
+          "winter ice mist wall"
+        ],
+        "c": [
+          "fast nine course stack",
+          "dripping frozen barrier",
+          "crisp cold fog blocks"
+        ]
+      },
+      "quietWeir": {
+        "e": [
+          "low four brick mist screen",
+          "compact calm fog wall"
+        ],
+        "c": [
+          "slender puffless blocks",
+          "gentle riverbank barrier",
+          "quiet minimal mist gate"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.853Z",
+    "src": "2bfb13844d91d47904952dc7d61a9501d7b13dac911b1d620c75d9b48514049c"
+  }
 }

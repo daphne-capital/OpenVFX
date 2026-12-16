@@ -18,5 +18,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "point glints and lens rays remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "four point star flash",
+        "sharp light glint",
+        "specular flash",
+        "glinting star",
+        "quick star shine",
+        "cross star flare",
+        "gleam on metal"
+      ],
+      "c": [
+        "coin shine",
+        "sword gleam",
+        "gem shimmer",
+        "sniper reflection",
+        "eye catching flash",
+        "bright pinpoint gleam",
+        "blinking star flare",
+        "polished steel flash",
+        "halo star gleam",
+        "tiny light flash",
+        "weapon ready shine"
+      ],
+      "l": [
+        "item pickup cue",
+        "parry timing flash",
+        "hidden loot hint",
+        "interactable highlight",
+        "crit ready cue",
+        "clean ui shine",
+        "stealth danger cue",
+        "shiny badge highlight"
+      ]
+    },
+    "zh": {
+      "e": [
+        "星芒闪光",
+        "高光一闪",
+        "刀锋反光",
+        "狙击镜反光"
+      ],
+      "c": [
+        "金属光泽",
+        "十字星闪",
+        "宝物闪亮",
+        "锐利微光"
+      ],
+      "l": [
+        "交互提示光",
+        "弹反提示",
+        "闪耀亮点"
+      ]
+    },
+    "variants": {
+      "scope": {
+        "e": [
+          "sniper scope flash",
+          "red anamorphic glint"
+        ],
+        "c": [
+          "crimson optic flare",
+          "horizontal red glare",
+          "enemy aim warning"
+        ]
+      },
+      "blade": {
+        "e": [
+          "steel blade flash",
+          "cold silver sword gleam"
+        ],
+        "c": [
+          "cyan katana shine",
+          "razor edge flash",
+          "spinning metal glint"
+        ]
+      },
+      "treasure": {
+        "e": [
+          "golden treasure sparkle",
+          "six ray jewel gleam"
+        ],
+        "c": [
+          "gold coin flash",
+          "diamond core shimmer",
+          "rich loot twinkle"
+        ]
+      },
+      "lens": {
+        "e": [
+          "prismatic camera flare",
+          "eight ray optical glint"
+        ],
+        "c": [
+          "violet cyan halo flare",
+          "wide glass reflection",
+          "blinking lens gleam"
+        ]
+      },
+      "subtle": {
+        "e": [
+          "small distant glint",
+          "minimal four point shine"
+        ],
+        "c": [
+          "subtle ui star cue",
+          "tiny quiet gleam",
+          "soft pinpoint shimmer"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.342Z",
+    "src": "793248141d0d7b62011a022157872b4f50436ee244fc4fe0acb79d6bb8446e5e"
+  }
 }

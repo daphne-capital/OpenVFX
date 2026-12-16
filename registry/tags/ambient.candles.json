@@ -22,5 +22,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "bending flame, halo and smoke remain without the candle",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "bending candle flame",
+        "windblown wax candle",
+        "flickering flame in draft",
+        "swaying candle light",
+        "candle flame leaning sideways",
+        "draft blowing candle",
+        "upright wax candle glow",
+        "guttering small flame"
+      ],
+      "c": [
+        "room draft indicator",
+        "spooky candle flicker",
+        "warm candle halo",
+        "wax stick flame",
+        "gentle flame wobble",
+        "air gust on fire",
+        "tabletop candle glow",
+        "wisp of candle smoke",
+        "reactive flame animation",
+        "indoor flame light",
+        "cozy lantern glow"
+      ],
+      "l": [
+        "haunted manor room",
+        "medieval tavern table",
+        "horror draft cue",
+        "stealth open door",
+        "gothic interior",
+        "cozy reading nook",
+        "seance table",
+        "dungeon wall sconce"
+      ]
+    },
+    "zh": {
+      "e": [
+        "烛火随风摇曳",
+        "穿堂风吹蜡烛",
+        "摇摆小火苗",
+        "蜡烛火光光晕"
+      ],
+      "c": [
+        "提灯火苗",
+        "微风烛焰",
+        "室内烛光"
+      ],
+      "l": [
+        "古堡暗室氛围",
+        "恐怖风声提示"
+      ]
+    },
+    "variants": {
+      "gale": {
+        "e": [
+          "violent gale thrashing flame",
+          "flat blown candle sparks"
+        ],
+        "c": [
+          "hard gust flame spray",
+          "wild storm draft candle",
+          "flailing ember flame"
+        ]
+      },
+      "steady": {
+        "e": [
+          "still sheltered candle flame",
+          "calm steady wax light"
+        ],
+        "c": [
+          "quiet unbothered flame",
+          "gentle barely leaning light",
+          "peaceful still candle"
+        ]
+      },
+      "teaLight": {
+        "e": [
+          "small round tea light",
+          "short stub wax candle"
+        ],
+        "c": [
+          "tiny tight pool glow",
+          "miniature bedside candle",
+          "compact votive flame"
+        ]
+      },
+      "ghost": {
+        "e": [
+          "cold blue ghost candle",
+          "haunted spirit flame halo"
+        ],
+        "c": [
+          "eerie spectral blue fire",
+          "smoky haunted room flame",
+          "chilly phantom light"
+        ]
+      },
+      "torch": {
+        "e": [
+          "tall wild wall torch",
+          "large torch flame halo"
+        ],
+        "c": [
+          "waxless flaring torchlight",
+          "bright dungeon torch fire",
+          "big flickering sconce"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.123Z",
+    "src": "a54eeea0d36f591e40e4cdbcd4b45298f39074a3fc61c4ed69b129768cccd389"
+  }
 }

@@ -18,5 +18,112 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "falling icicles, frost and splinters remain; no object parts",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "falling ice spikes",
+        "icicle shower aoe",
+        "dropping frost spears",
+        "vertical icicle strike",
+        "shattering icicle barrage",
+        "sky falling ice lances",
+        "ground impact icicles",
+        "raining frost needles"
+      ],
+      "c": [
+        "ice meteor shower",
+        "cryo rain attack",
+        "winter spell zone",
+        "hail spike bombardment",
+        "aoe frost bombardment",
+        "shattering ice splinters",
+        "arctic spike drop",
+        "frozen arrow rain",
+        "targeted ice drops",
+        "cave ceiling icicles"
+      ],
+      "l": [
+        "mage aoe attack",
+        "action rpg spell",
+        "boss arena hazard",
+        "winter dungeon trap",
+        "elemental ice magic",
+        "tactical area skill",
+        "frost wizard skill",
+        "ice cavern danger"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冰锥天降法术",
+        "高空冰刺齐射",
+        "冰棱坠落碎裂"
+      ],
+      "c": [
+        "暴风雪冰雨范围技",
+        "冰霜矛雨打击",
+        "地面冰锥轰炸"
+      ],
+      "l": [
+        "法师范围攻击",
+        "冰洞落石陷阱"
+      ]
+    },
+    "variants": {
+      "glacier": {
+        "e": [
+          "massive blue glacier lances",
+          "five huge falling icicles"
+        ],
+        "c": [
+          "booming frost cloud drop",
+          "giant heavy ice spears"
+        ]
+      },
+      "flurry": {
+        "e": [
+          "rapid slender icicle flurry",
+          "twelve fast falling needles"
+        ],
+        "c": [
+          "wide area crystal patter",
+          "brisk sliding ice splinters"
+        ]
+      },
+      "crystal": {
+        "e": [
+          "amethyst violet crystal rain",
+          "pink purple falling shards"
+        ],
+        "c": [
+          "lively bouncing gem splinters",
+          "mist free amethyst shower"
+        ]
+      },
+      "precision": {
+        "e": [
+          "pinpoint focused icicle strike",
+          "tight narrow four spike drop"
+        ],
+        "c": [
+          "crisp target warning drop",
+          "swift accurate frost strike"
+        ]
+      },
+      "barrage": {
+        "e": [
+          "heavy blizzard icicle barrage",
+          "wide zone twelve large spikes"
+        ],
+        "c": [
+          "thick frost puff bombardment",
+          "screen shaking ice storm"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.547Z",
+    "src": "9c219e8b1d711bb72cdafe019267d8fbb201766119b8ca107b570f5bfc894695"
+  }
 }

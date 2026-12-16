@@ -21,5 +21,124 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the bars and ramp are the whole effect",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "salt blocks sliding ramp",
+        "rectangular slabs chute unload",
+        "row of salt bricks",
+        "caravan cargo chute",
+        "blocks sliding onto sand",
+        "stacking mineral slabs",
+        "ramp unloading bricks",
+        "lining up salt blocks",
+        "sand bed block row"
+      ],
+      "c": [
+        "trading goods delivery",
+        "brick chute stacking",
+        "warehouse ramp unload",
+        "desert cargo drop",
+        "mineral trade blocks",
+        "neat row of slabs",
+        "construction block slide",
+        "sliding cargo puffs",
+        "masonry base row",
+        "supply chute unloading"
+      ],
+      "l": [
+        "trade sim delivery",
+        "city builder resource",
+        "desert merchant camp",
+        "ancient commerce scene",
+        "logistics game unload",
+        "crafting material drop",
+        "settlement supply visual",
+        "factory conveyor chute"
+      ]
+    },
+    "zh": {
+      "e": [
+        "盐块滑下木坡",
+        "沙地盐砖排成行",
+        "商队斜坡卸盐块",
+        "矿物砖块滑槽堆叠"
+      ],
+      "c": [
+        "沙漠货物卸载",
+        "砖块滑落扬尘",
+        "整齐基础砖排"
+      ],
+      "l": [
+        "贸易模拟装卸",
+        "沙漠商队物资"
+      ]
+    },
+    "variants": {
+      "caravanSalt": {
+        "e": [
+          "ivory salt cedar ramp",
+          "ochre sand white puffs",
+          "sun bleached trade slabs"
+        ],
+        "c": [
+          "classic desert salt delivery",
+          "warm wood chute blocks",
+          "bright salt caravan unload"
+        ]
+      },
+      "longCourse": {
+        "e": [
+          "seven bar wide row",
+          "long sand bed slide",
+          "brisk lively rocking slabs"
+        ],
+        "c": [
+          "extended trading stack",
+          "long dusty brick course",
+          "busy caravan cargo line"
+        ]
+      },
+      "steepChute": {
+        "e": [
+          "pink halite heavy slabs",
+          "tall steep chute slide",
+          "bold chalk streak drop"
+        ],
+        "c": [
+          "steep ramp rose salt",
+          "fast thick mineral bricks",
+          "heavy pink crystal blocks"
+        ]
+      },
+      "quietStack": {
+        "e": [
+          "three slender evening bars",
+          "dustless gentle quiet slide",
+          "cool dusk neat stack"
+        ],
+        "c": [
+          "minimal calm block row",
+          "subtle clean slab unload",
+          "peaceful twilight cargo"
+        ]
+      },
+      "duneGold": {
+        "e": [
+          "amber gold mineral bricks",
+          "fierce glare crystal glints",
+          "blazing sunlit gold slabs"
+        ],
+        "c": [
+          "bright golden bullion slide",
+          "shimmering desert ore bars",
+          "radiant sun streaked stack"
+        ]
+      }
+    },
+    "by": "look:gemini-4-neon-high",
+    "at": "2026-12-16T21:38:30.351Z",
+    "src": "ae9253a9fd327d9def4388d81acd4d1b0d897b7c44e2304c519e6d3775b3f2fb"
+  }
 }

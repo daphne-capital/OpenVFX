@@ -21,5 +21,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "breath haze and kiai ring remain without figures",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "martial arts shout ring",
+        "dojo floor mist",
+        "breath clouds gathering",
+        "sonic shockwave release",
+        "expanding shout wave",
+        "cold dojo vapour",
+        "karate shout pulse",
+        "charging breath haze"
+      ],
+      "c": [
+        "wooden floor mist",
+        "battle cry shockwave",
+        "chi charge release",
+        "focus aura wave",
+        "winter training breath",
+        "energy ring burst",
+        "circular sound blast",
+        "meditation mist build",
+        "spirit shout ripple",
+        "expanding air ring",
+        "floor haze dispersal",
+        "martial stance buildup"
+      ],
+      "l": [
+        "fighting game charge",
+        "dojo sparring match",
+        "action combat skill",
+        "monk ability vfx",
+        "boss roar attack",
+        "training hall scene",
+        "knockback aura skill",
+        "samurai duel moment"
+      ]
+    },
+    "zh": {
+      "e": [
+        "道场气合",
+        "呵气白雾",
+        "声波冲击环",
+        "武道怒吼"
+      ],
+      "c": [
+        "寒气吐息",
+        "木地板雾气",
+        "蓄力震荡波"
+      ],
+      "l": [
+        "格斗蓄力",
+        "武馆对决"
+      ]
+    },
+    "variants": {
+      "winterDawn": {
+        "e": [
+          "winter morning dojo breath",
+          "frosty cyan shout wave"
+        ],
+        "c": [
+          "freezing dawn training",
+          "dense cold breath clouds",
+          "wide winter shockwave"
+        ]
+      },
+      "lanternDojo": {
+        "e": [
+          "warm cedar lantern dojo",
+          "golden evening mist hall"
+        ],
+        "c": [
+          "amber vermilion floorboards",
+          "heavy warm floor haze",
+          "dusk training hall"
+        ]
+      },
+      "quietSpar": {
+        "e": [
+          "two fighter spar mist",
+          "compact dojo face off"
+        ],
+        "c": [
+          "light subtle breath haze",
+          "small restrained shout",
+          "quiet duel stance"
+        ]
+      },
+      "stormKiai": {
+        "e": [
+          "electric storm kiai",
+          "intense sonic shockwave"
+        ],
+        "c": [
+          "indigo cyan shout blast",
+          "rapid breath charge",
+          "forceful energy ring"
+        ]
+      },
+      "stillAir": {
+        "e": [
+          "clean dojo breath clouds",
+          "still air floor mist"
+        ],
+        "c": [
+          "neat gathering vapour",
+          "calm wooden hall haze",
+          "minimal loose mist"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.964Z",
+    "src": "46aa48ab5ede1b09d7d9cb02f0b55f620e37591b3be412a739569d16bba48897"
+  }
 }

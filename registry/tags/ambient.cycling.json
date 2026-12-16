@@ -26,5 +26,108 @@
   "note": "split: shadow and spokes remain while rim and lamp are props",
   "flags": [
     "basic-shape:rim"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "spinning bike wheel",
+        "wheel under streetlamp",
+        "flickering spoked wheel",
+        "strobe wheel illusion",
+        "spinning bicycle spokes",
+        "motion blur bike wheel",
+        "ghostly spinning wheel"
+      ],
+      "c": [
+        "night cycling wheel",
+        "turning wire wheel",
+        "blinking street light wheel",
+        "spinning rim glints",
+        "rotating wheel smear",
+        "flickering lamppost glow",
+        "blurred wheel disc",
+        "urban night bike",
+        "freezing spoke motion",
+        "wheel rotation strobe"
+      ],
+      "l": [
+        "lonely night street",
+        "noir urban backdrop",
+        "late night ride",
+        "retro neon street",
+        "broken lamp ambience",
+        "bicycle race ui",
+        "moody city alley",
+        "dreamy night loop",
+        "loading spinner wheel"
+      ]
+    },
+    "zh": {
+      "e": [
+        "路灯下的自行车轮",
+        "频闪车轮",
+        "旋转车辐",
+        "闪烁路灯单车"
+      ],
+      "c": [
+        "车轮残影",
+        "夜间骑行",
+        "车轮视觉暂留",
+        "旋转车圈"
+      ],
+      "l": [
+        "深夜街景",
+        "故障路灯氛围"
+      ]
+    },
+    "variants": {
+      "sodium": {
+        "e": [
+          "orange sodium lamp wheel",
+          "warm streetlamp bike wheel"
+        ],
+        "c": [
+          "amber night cycling",
+          "slow tired street flicker",
+          "thick warm wheel blur"
+        ]
+      },
+      "neonRim": {
+        "e": [
+          "pink cyan neon bike wheel",
+          "neon rim sparking wheel"
+        ],
+        "c": [
+          "fast cyber night cycling",
+          "bright rim sparks",
+          "synthwave bicycle spokes"
+        ]
+      },
+      "racer": {
+        "e": [
+          "fast road racer wheel",
+          "fine spoked racing bicycle"
+        ],
+        "c": [
+          "dense fast spinning spokes",
+          "speed bike wheel strobe",
+          "high speed cycling rim"
+        ]
+      },
+      "ghost": {
+        "e": [
+          "haunted ghost bike wheel",
+          "spectral blurred wheel disc"
+        ],
+        "c": [
+          "phantom spinning rim",
+          "eerie shadow bicycle",
+          "spooky fading wheel"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.222Z",
+    "src": "f2a0983f7935c63a4e2ef6100ef14a7224674b86719609e83c38f6a2c888d079"
+  }
 }

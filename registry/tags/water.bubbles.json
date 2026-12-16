@@ -20,5 +20,121 @@
   "at": "2026-12-16T04:13:46.798Z",
   "passes": 2,
   "note": "nothing to remove; bubbles and surface pops remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rising water bubbles",
+        "bubble stream",
+        "rising bubble column",
+        "seabed bubble vent",
+        "floating air bubbles",
+        "submerged bubble plume",
+        "bubbling underwater stream",
+        "popping water bubbles"
+      ],
+      "c": [
+        "scuba breath bubbles",
+        "fish tank bubbler",
+        "aerator bubbles",
+        "boiling liquid bubbles",
+        "oxygen bubble trail",
+        "sunken chest bubbles",
+        "cauldron bubbles",
+        "fizzing liquid column",
+        "breathing underwater",
+        "wobbling rising bubbles",
+        "aquatic vent stream",
+        "drowning bubbles"
+      ],
+      "l": [
+        "underwater level ambience",
+        "ocean floor detail",
+        "potion brewing effect",
+        "submarine leak",
+        "swimming trail",
+        "sea cave background",
+        "coral reef life",
+        "water hazard cue",
+        "liquid environment"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水下上升气泡",
+        "海底气泡柱",
+        "水中空气泡流"
+      ],
+      "c": [
+        "潜水员呼吸气泡",
+        "鱼缸增氧气泡",
+        "沸腾液体气泡"
+      ],
+      "l": [
+        "海底场景氛围",
+        "水下关卡装饰",
+        "游泳轨迹特效"
+      ]
+    },
+    "variants": {
+      "thermal": {
+        "e": [
+          "hydrothermal vent bubbles",
+          "fast large boiling column"
+        ],
+        "c": [
+          "vigorous geyser bubbles",
+          "splitting hot spring stream",
+          "tall seabed eruption"
+        ]
+      },
+      "diver": {
+        "e": [
+          "scuba diver exhale bubbles",
+          "narrow cool blue stream"
+        ],
+        "c": [
+          "small breathing bubbles",
+          "gentle swimmer air trail",
+          "ventless diver bubbles"
+        ]
+      },
+      "acid": {
+        "e": [
+          "toxic green acid bubbles",
+          "bubbling poison vat"
+        ],
+        "c": [
+          "huge wobbling slime bubbles",
+          "corrosive chemical boil",
+          "slow green cauldron fizz"
+        ]
+      },
+      "champagne": {
+        "e": [
+          "sparkling golden champagne fizz",
+          "tiny brisk rising bubbles"
+        ],
+        "c": [
+          "carbonated soda stream",
+          "effervescent gold bubbles",
+          "straight sparkling drink fizz"
+        ]
+      },
+      "deep": {
+        "e": [
+          "sparse abyssal seep bubbles",
+          "slow teal violet bubbles"
+        ],
+        "c": [
+          "quiet deep ocean drift",
+          "faint trench air seep",
+          "calm dark water bubbles"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.848Z",
+    "src": "535ed939c85ebe800f4da57815fcdd37da20102f6a26ac45968cd3f79bb46c22"
+  }
 }

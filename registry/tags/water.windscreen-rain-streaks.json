@@ -20,5 +20,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "beads and streaks remain on any glass",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rainy windshield glass",
+        "sliding window droplets",
+        "cockpit glass rain",
+        "streaking rain beads",
+        "wet canopy screen",
+        "merging raindrop trails"
+      ],
+      "c": [
+        "rain on glass",
+        "car window rain",
+        "visor water drops",
+        "dripping glass panel",
+        "raindrop slide",
+        "wet windshield overlay",
+        "aircraft canopy rain",
+        "water beads trickling",
+        "stormy glass view",
+        "window streak weather",
+        "helmet visor rain",
+        "glass condensation drip"
+      ],
+      "l": [
+        "racing game",
+        "flight sim",
+        "driving cockpit",
+        "mech hud",
+        "rainy atmosphere",
+        "first person visor",
+        "stormy night",
+        "vehicle interior"
+      ]
+    },
+    "zh": {
+      "e": [
+        "挡风玻璃雨痕",
+        "座舱盖雨水流淌",
+        "水珠滑落融合"
+      ],
+      "c": [
+        "车窗雨滴",
+        "玻璃水迹",
+        "面罩雨水",
+        "雨天座舱视角"
+      ],
+      "l": [
+        "赛车雨天",
+        "飞行模拟",
+        "第一人称雨景"
+      ]
+    },
+    "variants": {
+      "nightApproach": {
+        "e": [
+          "night cockpit rain",
+          "amber cyan runway glints"
+        ],
+        "c": [
+          "dark rainy glass",
+          "twinkling landing reflections",
+          "nocturnal canopy streaks"
+        ]
+      },
+      "stormSquall": {
+        "e": [
+          "heavy downpour canopy",
+          "thick fast rain channels"
+        ],
+        "c": [
+          "wide squall windshield",
+          "dense hammering drops",
+          "stormy merging streams"
+        ]
+      },
+      "dawnDrizzle": {
+        "e": [
+          "rose gold morning drizzle",
+          "slow creeping raindrops"
+        ],
+        "c": [
+          "delicate dawn trails",
+          "sparse gentle beads",
+          "warm sunrise glass"
+        ]
+      },
+      "dryRun": {
+        "e": [
+          "tinted canopy lone trails",
+          "minimal slow droplets"
+        ],
+        "c": [
+          "sleek clean glass",
+          "no extra rain glints",
+          "sparse quiet streaks"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.543Z",
+    "src": "4a26577029eb2429901a42cd08682f2a61c5cb0eae1fb8f66e3fb757e925939b"
+  }
 }

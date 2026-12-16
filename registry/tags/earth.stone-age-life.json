@@ -23,5 +23,118 @@
   "fixes": [
     "dropped flake: drawn by sprites, effect matter"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "flint knapping strike",
+        "stone flake split",
+        "rock fracture ripples",
+        "chipped stone spark",
+        "sharp flake flying off",
+        "prehistoric tool strike",
+        "glassy rock crack",
+        "directional rock impact"
+      ],
+      "c": [
+        "stone on stone hit",
+        "concentric crack arcs",
+        "flying stone shard",
+        "mining hit spark",
+        "arrowhead making",
+        "blunt rock blow",
+        "mineral cleave",
+        "chisel impact",
+        "tool forging hit",
+        "splintering rock"
+      ],
+      "l": [
+        "survival game",
+        "primitive crafting",
+        "gather stone",
+        "caveman era",
+        "rock melee hit",
+        "weapon sharpening",
+        "harvest node",
+        "archaeology",
+        "earth impact"
+      ]
+    },
+    "zh": {
+      "e": [
+        "打制石器",
+        "燧石击打",
+        "石片剥落"
+      ],
+      "c": [
+        "岩石崩裂",
+        "石块敲击",
+        "贝壳状断口"
+      ],
+      "l": [
+        "生存制作",
+        "原始时代"
+      ]
+    },
+    "variants": {
+      "obsidian": {
+        "e": [
+          "volcanic glass strike",
+          "violet black fracture"
+        ],
+        "c": [
+          "sharp thin rock shard",
+          "dark glassy cleave",
+          "pale obsidian chips"
+        ]
+      },
+      "heavy": {
+        "e": [
+          "heavy rock smash",
+          "large stone flake split"
+        ],
+        "c": [
+          "wide fracture wave",
+          "thick stone chip spray",
+          "powerful hammer blow"
+        ]
+      },
+      "fine": {
+        "e": [
+          "pressure flaking",
+          "delicate stone trim"
+        ],
+        "c": [
+          "tiny flint chip",
+          "tight fine ripples",
+          "precision stone work"
+        ]
+      },
+      "shatter": {
+        "e": [
+          "radial stone shatter",
+          "full circle rock burst"
+        ],
+        "c": [
+          "exploding rock chips",
+          "omnidirectional stone crack",
+          "crushed flint spray"
+        ]
+      },
+      "ember": {
+        "e": [
+          "flint and pyrite spark",
+          "fire starting strike"
+        ],
+        "c": [
+          "glowing orange chips",
+          "tinder ignition spark",
+          "hot rock strike"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.524Z",
+    "src": "f6b63e8902625fb4b3cc673a2212743b08ad664cde9aff320d33d3d4205db910"
+  }
 }

@@ -29,5 +29,108 @@
     "moving-matter:jacket",
     "moving-matter:hem",
     "moving-matter:sleeves"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "flapping biker jacket",
+        "billowing coat in wind",
+        "windswept rider clothes",
+        "jacket hem fluttering",
+        "high speed cloth ripple",
+        "motorcycle wind streaks"
+      ],
+      "c": [
+        "streaming fabric tail",
+        "gusting wind cloth",
+        "flying jacket sleeves",
+        "fast road airflow",
+        "rushing air streaks",
+        "wind tunnel cloth",
+        "speeding rider trail",
+        "snap of fabric",
+        "open road wind",
+        "fluttering hem lines",
+        "tailwind cloth motion"
+      ],
+      "l": [
+        "bike racing",
+        "highway chase",
+        "moto runner",
+        "open road cruise",
+        "arcade biker",
+        "chase scene",
+        "wind rush",
+        "speed sensation",
+        "side scrolling racer"
+      ]
+    },
+    "zh": {
+      "e": [
+        "骑手夹克飘动",
+        "机车尾流风衣",
+        "高速衣摆翻飞",
+        "气流速度线"
+      ],
+      "c": [
+        "布料迎风猎猎",
+        "摩托高速气流",
+        "公路风速线条"
+      ],
+      "l": [
+        "摩托竞速",
+        "公路追逐",
+        "高速奔驰"
+      ]
+    },
+    "variants": {
+      "stunt": {
+        "e": [
+          "wildly flapping stunt coat",
+          "violent wind jacket"
+        ],
+        "c": [
+          "loose thrashing fabric",
+          "turbulent gust jacket",
+          "extreme speed cloth"
+        ]
+      },
+      "leather": {
+        "e": [
+          "stiff black leather coat",
+          "heavy biker leather"
+        ],
+        "c": [
+          "short rigid jacket hem",
+          "dull steel riding coat",
+          "minimal flap leather"
+        ]
+      },
+      "scarlet": {
+        "e": [
+          "long scarlet riding cape",
+          "flowing red biker coat"
+        ],
+        "c": [
+          "streaming crimson jacket",
+          "slow cruise red cloak",
+          "long trailing red cloth"
+        ]
+      },
+      "dusk": {
+        "e": [
+          "calm dusk highway breeze",
+          "gentle teal jacket flutter"
+        ],
+        "c": [
+          "soft twilight wind streaks",
+          "evening cruise cloth",
+          "quiet road breeze"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.383Z",
+    "src": "c2bbc1cbf0a737f5d21a5b9d2eecbf5bd1017b3661e62ac0d01930163271a16b"
+  }
 }

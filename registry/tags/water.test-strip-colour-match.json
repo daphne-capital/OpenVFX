@@ -21,5 +21,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "tint ring and drops remain without strip and surface",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "litmus paper dip",
+        "ph paper test",
+        "chemical strip reading",
+        "color changing strip",
+        "water chemistry check",
+        "dipping test stick",
+        "liquid assay dip",
+        "reagent pad color"
+      ],
+      "c": [
+        "pool water testing",
+        "lab strip immersion",
+        "dye diffusion ripple",
+        "chemistry sample check",
+        "aquarium water test",
+        "color indicator ring",
+        "paper dipped in pool",
+        "tinted water rings",
+        "purity check animation",
+        "scientific dip test",
+        "acidity reading cue",
+        "reagent tint spread"
+      ],
+      "l": [
+        "science lab minigame",
+        "pool maintenance sim",
+        "forensic analysis ui",
+        "alchemy quality check",
+        "diagnostic scan result",
+        "educational chemistry",
+        "puzzle clue reveal",
+        "water safety inspect"
+      ]
+    },
+    "zh": {
+      "e": [
+        "试纸检测",
+        "酸碱试纸",
+        "水质测试",
+        "试纸变色"
+      ],
+      "c": [
+        "化学试剂扩散",
+        "泳池氯检",
+        "显色波纹"
+      ],
+      "l": [
+        "科学实验",
+        "解谜线索检验"
+      ]
+    },
+    "variants": {
+      "poolLime": {
+        "e": [
+          "swimming pool lime test",
+          "blue pool green reading"
+        ],
+        "c": [
+          "safe chlorine indicator",
+          "fresh lime color pad",
+          "clean pool check"
+        ]
+      },
+      "acidAmber": {
+        "e": [
+          "acidic amber test",
+          "orange acid ph reading"
+        ],
+        "c": [
+          "low ph warning tint",
+          "thick orange reagent ring",
+          "four pad acid check"
+        ]
+      },
+      "alkaliViolet": {
+        "e": [
+          "alkaline violet test",
+          "purple base titration"
+        ],
+        "c": [
+          "high ph indigo reading",
+          "glowing violet diffusion",
+          "deep alkaline pool dip"
+        ]
+      },
+      "quickDip": {
+        "e": [
+          "quick single pad dip",
+          "fast pocket test strip"
+        ],
+        "c": [
+          "snappy ui status test",
+          "brief minimal check",
+          "compact strip reading"
+        ]
+      },
+      "stillRing": {
+        "e": [
+          "calm dye diffusion",
+          "gentle soft tint ring"
+        ],
+        "c": [
+          "no splash water test",
+          "smooth quiet color ring",
+          "serene pool reading"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.185Z",
+    "src": "8c23b398ebc1a328119b6edd7e969a67a55c7c406feb32af387a3e81d924a1ef"
+  }
 }

@@ -27,5 +27,109 @@
   "note": "tow rope, snap glint and ground dust remain",
   "flags": [
     "moving-matter:lightAircraft"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "aircraft tow rope snap",
+        "plane pulling tow line",
+        "whipping banner rope",
+        "small plane grass takeoff",
+        "taut aircraft tow cable",
+        "prop plane kicking dust",
+        "airfield grass strip launch",
+        "plane banner pickup"
+      ],
+      "c": [
+        "propeller plane dust cloud",
+        "sunset runway launch",
+        "slack cable whipping tight",
+        "meadow airstrip takeoff",
+        "bush plane revving",
+        "turf dust plume",
+        "aviator banner tow",
+        "biplane launch cue",
+        "rope snapping straight",
+        "grass airfield dust"
+      ],
+      "l": [
+        "flight simulator takeoff",
+        "sunset aviation scene",
+        "coastal banner plane",
+        "summer beach plane",
+        "retro flying game",
+        "crop duster takeoff",
+        "airshow launch effect",
+        "warm dusk sky scene",
+        "rural airstrip vibe"
+      ]
+    },
+    "zh": {
+      "e": [
+        "日落拖曳横幅",
+        "飞机牵引绳绷直",
+        "草地跑道起飞扬尘",
+        "轻型飞机拖绳"
+      ],
+      "c": [
+        "螺旋桨飞机起飞",
+        "黄昏机场跑道",
+        "绳索甩直",
+        "起飞尘土"
+      ],
+      "l": [
+        "飞行游戏场景",
+        "日落航空"
+      ]
+    },
+    "variants": {
+      "goldenStrip": {
+        "e": [
+          "amber sunset grass strip",
+          "golden dust plume takeoff"
+        ],
+        "c": [
+          "warm meadow airstrip",
+          "heavy loose tow rope",
+          "orange dusk runway"
+        ]
+      },
+      "duskCrimson": {
+        "e": [
+          "crimson twilight airstrip",
+          "magenta sunset tow launch"
+        ],
+        "c": [
+          "long taut launch rope",
+          "brisk dusk rope snap",
+          "deep red sky takeoff"
+        ]
+      },
+      "dawnDew": {
+        "e": [
+          "cool dawn grass strip",
+          "morning silver blue runway"
+        ],
+        "c": [
+          "gentle morning engine rev",
+          "soft low dawn dust",
+          "early misty airstrip"
+        ]
+      },
+      "cleanTakeoff": {
+        "e": [
+          "dustless tow rope snap",
+          "crisp tight launch line"
+        ],
+        "c": [
+          "compact clean plane cue",
+          "no ground dust takeoff",
+          "sharp rope pull"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.949Z",
+    "src": "715e0d1b2122b10cbdf933c14648ddafe9f2af3d079c802ce9d6896ebf000d61"
+  }
 }

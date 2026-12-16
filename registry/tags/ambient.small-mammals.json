@@ -25,5 +25,119 @@
   "note": "dust ring, chips, arcing dots",
   "flags": [
     "basic-shape:acorn"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "burying nuts",
+        "acorn stash",
+        "hiding food",
+        "stashing crumbs",
+        "nut crumbs",
+        "burying seeds",
+        "squirrel hoard",
+        "critter stash"
+      ],
+      "c": [
+        "arcing crumbs",
+        "digging holes",
+        "foraging dust",
+        "nut nibble",
+        "forest foraging",
+        "ground pits",
+        "small animal burrow",
+        "scattering seeds",
+        "woodland stash",
+        "autumn gathering",
+        "hiding acorns"
+      ],
+      "l": [
+        "cozy nature",
+        "woodland wildlife",
+        "autumn level",
+        "foraging mechanic",
+        "forest ambience",
+        "cute animal",
+        "wildlife behavior",
+        "park critter"
+      ]
+    },
+    "zh": {
+      "e": [
+        "松鼠藏坚果",
+        "埋藏橡果",
+        "小动物储粮",
+        "啃坚果碎屑"
+      ],
+      "c": [
+        "松鼠囤粮",
+        "森林小兽觅食",
+        "种子埋入土坑"
+      ],
+      "l": [
+        "森林野生动物",
+        "秋季自然场景"
+      ]
+    },
+    "variants": {
+      "pantry": {
+        "e": [
+          "large nut pantry",
+          "wide seed stash",
+          "many buried crumbs"
+        ],
+        "c": [
+          "busy critter hoard",
+          "big autumn cache"
+        ]
+      },
+      "frost": {
+        "e": [
+          "snowy nut cache",
+          "winter snow bury",
+          "icy winter stash"
+        ],
+        "c": [
+          "frosty food hoard",
+          "cold ground pits"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny mouse nibble",
+          "quick chipmunk stash",
+          "small seed bury"
+        ],
+        "c": [
+          "brief critter bite",
+          "compact nut crumbs"
+        ]
+      },
+      "deep": {
+        "e": [
+          "deep ground burial",
+          "slow careful bury",
+          "high arc nut stash"
+        ],
+        "c": [
+          "deep winter hole",
+          "heavy buried acorns"
+        ]
+      },
+      "plain": {
+        "e": [
+          "bare burying dots",
+          "minimal ground pits",
+          "simple stash particles"
+        ],
+        "c": [
+          "clean sinking pellets",
+          "no dust bury"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.129Z",
+    "src": "3cd12358d891b6c71eed58514e0c056d40bd65c988b3455b226bbd08c5cfe485"
+  }
 }

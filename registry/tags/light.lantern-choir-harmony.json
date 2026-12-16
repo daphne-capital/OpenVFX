@@ -22,5 +22,106 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "chime rings and motes remain; the glow was the lanterns",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "paired glowing lanterns",
+        "singing paper lanterns",
+        "string hung twin lamps",
+        "alternating lantern pulse",
+        "musical lantern rings",
+        "festoon lantern duo",
+        "swaying festival lamps",
+        "glowing chime lanterns"
+      ],
+      "c": [
+        "lantern string lights",
+        "expanding chime rings",
+        "warm night lanterns",
+        "ribbed round lamps",
+        "floating lantern motes",
+        "pulsing duo lights",
+        "rhythm glow lamps",
+        "resonant light rings",
+        "cozy street lanterns",
+        "breeze swaying lamps",
+        "musical chord light",
+        "paper lamp aura"
+      ],
+      "l": [
+        "lantern festival",
+        "rhythm game cue",
+        "harbour night market",
+        "evening parade",
+        "music puzzle",
+        "serene town square",
+        "peaceful ambience",
+        "audio reactive prop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "双灯笼和声光",
+        "悬挂纸灯笼",
+        "节庆双灯笼",
+        "灯笼共鸣光环"
+      ],
+      "c": [
+        "绳挂暖灯",
+        "交替发光灯笼",
+        "和弦光晕",
+        "漂浮光点灯笼"
+      ],
+      "l": [
+        "夜市花灯",
+        "音乐节奏反馈"
+      ]
+    },
+    "variants": {
+      "harbourAmber": {
+        "e": [
+          "honey gold harbour lanterns",
+          "sunset amber festoon"
+        ],
+        "c": [
+          "warm waterfront lamps",
+          "golden festival pair"
+        ]
+      },
+      "twilightThird": {
+        "e": [
+          "cyan violet evening lanterns",
+          "indigo chime harmony"
+        ],
+        "c": [
+          "cool twilight lamps",
+          "deep sag purple rope"
+        ]
+      },
+      "unisonBell": {
+        "e": [
+          "ivory rose unison lanterns",
+          "crystal chime bell pair"
+        ],
+        "c": [
+          "close synchronized lamps",
+          "pink white glowing duo"
+        ]
+      },
+      "stillVigil": {
+        "e": [
+          "motionless vigil lanterns",
+          "still quiet paper lamps"
+        ],
+        "c": [
+          "calm steady lantern pair",
+          "silent warm glow"
+        ]
+      }
+    },
+    "by": "look:gemini-2.5-pro",
+    "at": "2026-12-16T21:38:30.447Z",
+    "src": "b4171e1e26847c95635ad7cba5b6f3c452f5df184ead0a0692241bde1e65b09d"
+  }
 }

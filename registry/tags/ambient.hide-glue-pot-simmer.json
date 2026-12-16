@@ -29,5 +29,108 @@
   "flags": [
     "moving-matter:jacket",
     "moving-matter:innerPot"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "simmering glue pot",
+        "warming craft glue boiler",
+        "bubbling workshop pot",
+        "heated double wall pot",
+        "melting adhesive kettle",
+        "steaming woodworking kettle",
+        "low burner glue warmer"
+      ],
+      "c": [
+        "steaming metal pot",
+        "glowing burner flames",
+        "bubbling amber liquid",
+        "craftsman bench warmer",
+        "boiling artisan kettle",
+        "rising pot steam",
+        "hot resin cauldron",
+        "simmering brew pot",
+        "luthier workshop pot",
+        "warm heated vessel"
+      ],
+      "l": [
+        "crafting station",
+        "carpentry workshop",
+        "alchemy lab prop",
+        "cozy maker studio",
+        "medieval craft room",
+        "potion brewing",
+        "artisan shop ambience",
+        "violin maker bench",
+        "idle workshop prop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "熬胶锅文火加热",
+        "双层隔水融胶锅",
+        "木工加热胶水壶",
+        "沸腾琥珀热胶锅"
+      ],
+      "c": [
+        "冒热气工坊炖锅",
+        "炉火加热熔锅",
+        "炼金沸腾小锅"
+      ],
+      "l": [
+        "木工制作台",
+        "手工工坊道具",
+        "炼药锅氛围"
+      ]
+    },
+    "variants": {
+      "coldStart": {
+        "e": [
+          "freshly lit glue pot",
+          "pale straw warming pot"
+        ],
+        "c": [
+          "low flame gentle wisp",
+          "starting simmer boiler",
+          "mild early heat pot"
+        ]
+      },
+      "honeyBoil": {
+        "e": [
+          "boiling honey amber glue",
+          "hot bubbling glue pot"
+        ],
+        "c": [
+          "bright flame thick steam",
+          "vigorous golden simmer",
+          "rich amber boiling pot"
+        ]
+      },
+      "alchemist": {
+        "e": [
+          "emerald resin copper cauldron",
+          "arcane alchemist burner pot"
+        ],
+        "c": [
+          "violet spirit flame cauldron",
+          "bubbling green potion pot",
+          "mystical glowing brew"
+        ]
+      },
+      "benchMini": {
+        "e": [
+          "mini benchtop glue pot",
+          "compact steamless warmer"
+        ],
+        "c": [
+          "quiet small workshop pot",
+          "background prop boiler",
+          "tiny clean glue kettle"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.776Z",
+    "src": "d0766e7d3c2b04a74965a1ec288a486ffdca62fcac3962bde8fcbf6c4b89029c"
+  }
 }

@@ -25,5 +25,108 @@
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "wavering van mirage",
+        "hot asphalt distortion",
+        "horizontal heat ripples",
+        "shimmering vehicle haze",
+        "desert road shimmer",
+        "wavy tarmac illusion",
+        "sunbaked road mirage"
+      ],
+      "c": [
+        "rising heat waves",
+        "air distortion strips",
+        "sweltering afternoon haze",
+        "optical heat refraction",
+        "melting horizon effect",
+        "wobbling distance view",
+        "highway shimmer effect",
+        "warm air turbulence",
+        "flickering van silhouette",
+        "convection ripples",
+        "scorching street vapor",
+        "scanline mirage wobble"
+      ],
+      "l": [
+        "road trip scene",
+        "desert highway backdrop",
+        "hot weather ambiance",
+        "vacation travel vibe",
+        "arid wasteland effect",
+        "sunny coastal road",
+        "nostalgic summer mood",
+        "racing track heat"
+      ]
+    },
+    "zh": {
+      "e": [
+        "海市蜃楼",
+        "热浪扭曲",
+        "柏油路热气"
+      ],
+      "c": [
+        "高温闪烁",
+        "夏日热浪",
+        "公路蒸腾"
+      ],
+      "l": [
+        "酷暑场景",
+        "荒漠热风",
+        "假日公路"
+      ]
+    },
+    "variants": {
+      "scorcher": {
+        "e": [
+          "extreme heatwave mirage",
+          "stretched sliver distortion"
+        ],
+        "c": [
+          "blistering tarmac haze",
+          "intense rising dust motes",
+          "severe thermal breakup"
+        ]
+      },
+      "seaside": {
+        "e": [
+          "gentle coastal van shimmer",
+          "blue white beach van"
+        ],
+        "c": [
+          "mild ocean breeze haze",
+          "soft cloud shadow mirage",
+          "calm seaside heatwave"
+        ]
+      },
+      "dusk": {
+        "e": [
+          "twilight purple road mirage",
+          "slow evening heat shimmer"
+        ],
+        "c": [
+          "sunset rose van haze",
+          "warm dusk air wave",
+          "fading twilight distortion"
+        ]
+      },
+      "glitchy": {
+        "e": [
+          "glitching horizontal van strips",
+          "rapid sliced signal distortion"
+        ],
+        "c": [
+          "jittery broken mirage",
+          "fast horizontal tear",
+          "unstable scanline flicker"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.471Z",
+    "src": "f0b20484806307d3169624c78e6d2acbd3b7bcb0d9ba07e1744ca1ff7dbc632d"
+  }
 }

@@ -20,5 +20,121 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "caustic light net and ripples remain; no object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "underwater caustic net",
+        "swimming pool caustics",
+        "shimmering water mesh",
+        "aquarium floor shimmer",
+        "voronoi water light",
+        "wavy sunlight lattice",
+        "submerged light pattern"
+      ],
+      "c": [
+        "pool floor reflection",
+        "water surface refraction",
+        "dancing seabed light",
+        "reef floor sunlight",
+        "shallow water ripples",
+        "lagoon bottom glow",
+        "ocean floor caustics",
+        "rippling light web",
+        "wet floor reflections",
+        "sunlit pool bottom",
+        "aquatic shimmer overlay",
+        "submerged caustic mesh"
+      ],
+      "l": [
+        "underwater level ambient",
+        "bathhouse water scene",
+        "coral reef backdrop",
+        "spa pool lighting",
+        "seafloor environment",
+        "diving game lighting",
+        "tropical lagoon mood",
+        "water temple floor",
+        "marine tank display"
+      ]
+    },
+    "zh": {
+      "e": [
+        "水底焦散",
+        "泳池波光",
+        "水族箱光网",
+        "水下光斑"
+      ],
+      "c": [
+        "水面折射光",
+        "池底晃动光纹",
+        "海底阳光网",
+        "波纹光影"
+      ],
+      "l": [
+        "水下关卡",
+        "海洋场景"
+      ]
+    },
+    "variants": {
+      "pool": {
+        "e": [
+          "bright blue pool caustics",
+          "fine lively swimming pool"
+        ],
+        "c": [
+          "clear turquoise water mesh",
+          "fast sunny pool floor",
+          "crisp shallow light net"
+        ]
+      },
+      "deep": {
+        "e": [
+          "deep tank dim caustics",
+          "slow large dark cells"
+        ],
+        "c": [
+          "abyssal floor light web",
+          "faint deep water shimmer",
+          "sparse muted sea bottom"
+        ]
+      },
+      "golden": {
+        "e": [
+          "warm golden sunset caustics",
+          "amber shallow bed light"
+        ],
+        "c": [
+          "wide gold light lines",
+          "glinting late sun water",
+          "golden hour seabed mesh"
+        ]
+      },
+      "storm": {
+        "e": [
+          "choppy jagged storm caustics",
+          "rough sweeping wave mesh"
+        ],
+        "c": [
+          "turbulent torn water light",
+          "fast chaotic reef shimmer",
+          "windy surface light net"
+        ]
+      },
+      "still": {
+        "e": [
+          "calm glassy water caustics",
+          "slow gentle large cells"
+        ],
+        "c": [
+          "peaceful still tank light",
+          "soft smooth floor web",
+          "tranquil waveless shimmer"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.942Z",
+    "src": "b6e5a64e776d8620dc70b2f80fe747d3b085e7ff1b9ef73901d87a500f2571e8"
+  }
 }

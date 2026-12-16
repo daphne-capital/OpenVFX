@@ -20,5 +20,124 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "heat veil, crown and hex ring remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rising heat wave aura",
+        "thermal distortion debuff",
+        "wavy heat ribbons",
+        "overheated status effect",
+        "shimmering fever aura",
+        "heat stroke debuff",
+        "ground ring thermal veil"
+      ],
+      "c": [
+        "waving air distortion",
+        "hot vapor ribbons",
+        "feverish status vfx",
+        "desert heat debuff",
+        "rising mirage waves",
+        "scorching crown ring",
+        "sweltering aura",
+        "radiating heat curse",
+        "exhaustion heat haze",
+        "sickness fever effect",
+        "thermal column aura",
+        "flickering warm sparks"
+      ],
+      "l": [
+        "desert survival debuff",
+        "plague fever status",
+        "fire dungeon heat",
+        "overheat mechanic",
+        "sunstroke ailment",
+        "rpg sickness",
+        "environmental heat",
+        "alchemical vapor"
+      ]
+    },
+    "zh": {
+      "e": [
+        "热浪扭曲减益",
+        "高烧热雾光环",
+        "升腾热气波纹"
+      ],
+      "c": [
+        "中暑异常状态",
+        "灼热海市蜃楼",
+        "头顶炽热光圈",
+        "过热状态特效"
+      ],
+      "l": [
+        "沙漠高温减益",
+        "瘟疫发热状态"
+      ]
+    },
+    "variants": {
+      "copperFever": {
+        "e": [
+          "copper heat haze aura",
+          "warm bronze fever debuff",
+          "torchlight shimmer curse"
+        ],
+        "c": [
+          "steady warm ribbons",
+          "amber fever veil",
+          "classic heat sickness"
+        ]
+      },
+      "desertMirage": {
+        "e": [
+          "blistering desert mirage",
+          "violent heat ripple debuff",
+          "kiln heat shimmer aura"
+        ],
+        "c": [
+          "scorching sunstroke hex",
+          "tall dense spark haze",
+          "intense sand heat waves"
+        ]
+      },
+      "sicklyMiasma": {
+        "e": [
+          "toxic swamp fever aura",
+          "green gold miasma debuff",
+          "poisonous heat haze"
+        ],
+        "c": [
+          "falling ash plague aura",
+          "sickly green vapor waves",
+          "swamp fever miasma"
+        ]
+      },
+      "frostbiteBurn": {
+        "e": [
+          "cold burn refraction aura",
+          "icy violet chill shimmer",
+          "freezer burn debuff"
+        ],
+        "c": [
+          "frost mirage waves",
+          "chilling purple distortion",
+          "hypothermia shimmer hex"
+        ]
+      },
+      "lowSimmer": {
+        "e": [
+          "mild fever shimmer",
+          "subtle low heat haze",
+          "gentle warm debuff"
+        ],
+        "c": [
+          "compact thermal aura",
+          "slow simmering pulse",
+          "light fever status"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.772Z",
+    "src": "9f8d634cca68d98390231811973abec8747ea04c55ee3b9052c600e2122d961b"
+  }
 }

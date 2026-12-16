@@ -24,5 +24,110 @@
   "at": "2026-12-16T21:36:09.090Z",
   "passes": 2,
   "note": "sprouting bean, root, stem, leaves, crumbs and dew remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "bean sprout growing",
+        "seed sprouting roots",
+        "stem pushing through soil",
+        "two leaf seedling",
+        "cotyledon leaves opening",
+        "underground seed germination",
+        "sprouting plant animation"
+      ],
+      "c": [
+        "shoot emerging from dirt",
+        "root and stem growth",
+        "tiny green sapling",
+        "soil crumb sprout",
+        "botanical growth cycle",
+        "fresh spring shoot",
+        "crop sprouting",
+        "seed splitting open",
+        "young plant unfurling",
+        "nature growth burst",
+        "garden plot sprout",
+        "leaf bud opening"
+      ],
+      "l": [
+        "farming sim growth",
+        "nature magic heal",
+        "springtime renewal",
+        "ecosystem bloom",
+        "harvest prep",
+        "green thumb reward",
+        "farm level up",
+        "druid life cast",
+        "cozy gardening"
+      ]
+    },
+    "zh": {
+      "e": [
+        "种子发芽",
+        "豆芽生长",
+        "幼苗破土",
+        "生根发芽"
+      ],
+      "c": [
+        "植物萌芽",
+        "小苗长叶",
+        "泥土冒芽",
+        "嫩芽展开"
+      ],
+      "l": [
+        "农场种植",
+        "生命复苏"
+      ]
+    },
+    "variants": {
+      "giant": {
+        "e": [
+          "towering giant beanstalk",
+          "tall stem huge leaves"
+        ],
+        "c": [
+          "massive magic sprout",
+          "deep bean big shoot",
+          "oversized vine growth"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny cress sprout",
+          "quick small green shoot"
+        ],
+        "c": [
+          "short shallow seedling",
+          "micro herb sprouting",
+          "delicate baby plant"
+        ]
+      },
+      "autumn": {
+        "e": [
+          "gold rust autumn seedling",
+          "late season hooked sprout"
+        ],
+        "c": [
+          "amber fall plant shoot",
+          "slow opening bronze leaves",
+          "bent dry stem sprout"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "glowing violet toxic sprout",
+          "poisonous thick vine shoot"
+        ],
+        "c": [
+          "purple venomous plant",
+          "corrupted stiff stem",
+          "blighted magic sprout"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.774Z",
+    "src": "0b1fa722cd01f54347a2e3eba2c81a8d843f7be58b638c6104e5711e01d459cb"
+  }
 }

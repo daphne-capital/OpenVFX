@@ -20,5 +20,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "diagonal sheen band remains without the frame",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "diagonal shine streak",
+        "sweeping gloss band",
+        "metallic sheen sweep",
+        "glint across button",
+        "card foil flash",
+        "light sweep highlight",
+        "specular sheen pass"
+      ],
+      "c": [
+        "button ready glint",
+        "rare card shimmer",
+        "polished ui highlight",
+        "logo gloss sweep",
+        "banner shine effect",
+        "sliding light reflection",
+        "glass reflection sweep",
+        "call to action gleam",
+        "chrome sheen wipe",
+        "collectible card luster",
+        "menu button gleam"
+      ],
+      "l": [
+        "gacha card reveal",
+        "store item promo",
+        "skill ready indicator",
+        "achievement badge polish",
+        "trading card game ui",
+        "premium shop button",
+        "title screen polish",
+        "reward claim button"
+      ]
+    },
+    "zh": {
+      "e": [
+        "扫光特效",
+        "按钮斜向流光",
+        "卡牌闪卡光泽",
+        "高光扫过"
+      ],
+      "c": [
+        "金属反光条",
+        "技能就绪闪光",
+        "图标高光掠过"
+      ],
+      "l": [
+        "抽卡稀有卡面",
+        "商店按钮提示"
+      ]
+    },
+    "variants": {
+      "gold": {
+        "e": [
+          "golden foil card gleam",
+          "warm gold shine band"
+        ],
+        "c": [
+          "gilded sparkle sweep",
+          "legendary gold card sheen",
+          "wide amber luster pass"
+        ]
+      },
+      "card": {
+        "e": [
+          "portrait trading card glint",
+          "tall vertical card sheen"
+        ],
+        "c": [
+          "steep diagonal card flash",
+          "collectible portrait gloss",
+          "upright card foil sweep"
+        ]
+      },
+      "holographic": {
+        "e": [
+          "holographic foil rainbow sheen",
+          "prismatic iridescent card gleam"
+        ],
+        "c": [
+          "cyan violet double stripe",
+          "holo trading card shimmer",
+          "rainbow prism light sweep"
+        ]
+      },
+      "button": {
+        "e": [
+          "clean azure button glint",
+          "wide bar ready gleam"
+        ],
+        "c": [
+          "crisp single shine band",
+          "simple blue cta flash",
+          "no sparkle button gloss"
+        ]
+      },
+      "badge": {
+        "e": [
+          "square emblem emerald gleam",
+          "compact green icon shine"
+        ],
+        "c": [
+          "brisk square badge glint",
+          "small icon sheen sweep",
+          "medal surface flash"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.292Z",
+    "src": "345d2d19e87967495f56044ea631c03873f2d9a49deaa66b721b08d6b97d17b8"
+  }
 }

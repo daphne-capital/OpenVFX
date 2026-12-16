@@ -27,5 +27,109 @@
   "note": "dust veil, haze, stinging grit",
   "flags": [
     "basic-shape:window"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "dusty ruined building",
+        "blowing sand over ruins",
+        "tower in sandstorm",
+        "swirling wasteland clouds",
+        "abandoned tower storm",
+        "gritty wind swept ruin",
+        "lit window in storm",
+        "desert storm skyline"
+      ],
+      "c": [
+        "billowing dust clouds",
+        "desolate outpost",
+        "weather hazard scene",
+        "apocalypse background",
+        "decaying skyscraper",
+        "windy barren land",
+        "ruined watchtower",
+        "blowing grit and haze",
+        "stormy desert landmark",
+        "sheltered beacon light"
+      ],
+      "l": [
+        "survival game menu",
+        "harsh climate ambience",
+        "scavenger map icon",
+        "dystopian world map",
+        "barren frontier mood",
+        "environmental hazard",
+        "bleak horizon"
+      ]
+    },
+    "zh": {
+      "e": [
+        "废墟沙尘暴",
+        "残塔风沙",
+        "废土风暴"
+      ],
+      "c": [
+        "末日建筑",
+        "荒漠狂风",
+        "风沙迷雾"
+      ],
+      "l": [
+        "生存游戏背景",
+        "末世荒原氛围"
+      ]
+    },
+    "variants": {
+      "duststorm": {
+        "e": [
+          "howling thick duststorm",
+          "blinding sand wall",
+          "heavy grit gale"
+        ],
+        "c": [
+          "fierce desert wind",
+          "dense blinding storm",
+          "tiny glowing slit"
+        ]
+      },
+      "snow": {
+        "e": [
+          "blizzard over ruined tower",
+          "whiteout snowstorm ruin",
+          "drifting pale snow clouds"
+        ],
+        "c": [
+          "frozen wasteland outpost",
+          "cold glowing winter window",
+          "arctic ruin storm"
+        ]
+      },
+      "ember": {
+        "e": [
+          "fiery ash storm",
+          "burning tower ember clouds",
+          "red orange firestorm"
+        ],
+        "c": [
+          "inferno over ruins",
+          "glowing burnt windows",
+          "volcanic fallout haze"
+        ]
+      },
+      "clearing": {
+        "e": [
+          "breaking dust storm",
+          "clearing sky over ruin",
+          "thin fading haze"
+        ],
+        "c": [
+          "bright open tower window",
+          "storm subsiding ambience",
+          "calm after sandstorm"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.036Z",
+    "src": "98254d4bb72f063b96897d7e7512fb6d1ff85dafdd0086219ab5237f338f20c6"
+  }
 }

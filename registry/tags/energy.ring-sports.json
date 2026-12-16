@@ -26,5 +26,110 @@
   "note": "ropes, press glow and loose tape remain",
   "flags": [
     "basic-shape:posts"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "boxing ring ropes",
+        "wrestling rope bounce",
+        "vibrating arena ropes",
+        "ring perimeter wave",
+        "rope lean deflection",
+        "square ring cables",
+        "bouncing fight ropes"
+      ],
+      "c": [
+        "ring edge impact",
+        "elastic rope sag",
+        "fighting arena floor",
+        "cable whip ripple",
+        "corner post ring",
+        "rope rebound motion",
+        "combat ring mat",
+        "stretching boundary rope",
+        "trembling ring wire",
+        "wrestler whip bounce",
+        "top down fight ring",
+        "flying ring tape"
+      ],
+      "l": [
+        "pro wrestling game",
+        "arcade boxing match",
+        "brawler arena boundary",
+        "sports fighting stage",
+        "knockback into ropes",
+        "tag team ring vfx",
+        "gym sparring ring",
+        "championship match floor",
+        "cage match boundary"
+      ]
+    },
+    "zh": {
+      "e": [
+        "拳击台围绳波动",
+        "摔角擂台弹绳",
+        "围绳震颤特效",
+        "擂台绳索回弹"
+      ],
+      "c": [
+        "绳索受力弯曲",
+        "俯视格斗擂台",
+        "绷紧缆绳抖动",
+        "擂台胶带飞溅"
+      ],
+      "l": [
+        "拳击体育游戏",
+        "摔角竞技场边缘"
+      ]
+    },
+    "variants": {
+      "taut": {
+        "e": [
+          "tight steel ring cable",
+          "fast taut wire vibration"
+        ],
+        "c": [
+          "stiff thin rope shiver",
+          "high tension cable twang",
+          "minimal sag steel rope"
+        ]
+      },
+      "slack": {
+        "e": [
+          "loose slack boxing ropes",
+          "deep sagging old cables"
+        ],
+        "c": [
+          "slow wobbling worn ropes",
+          "heavy loose ring bounce",
+          "long lingering rope sway"
+        ]
+      },
+      "arena": {
+        "e": [
+          "red gold arena ring",
+          "big championship wrestling ring"
+        ],
+        "c": [
+          "grand stage fight ropes",
+          "dramatic flying tape ring",
+          "main event boxing mat"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small tabletop fight ring",
+          "miniature boxing ring"
+        ],
+        "c": [
+          "compact clean rope square",
+          "tiny toy wrestling ring",
+          "minimal small ring mat"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.369Z",
+    "src": "f4b2df9d9d6f9883f9dc57611ae33c1e22485eefc32a883f60023073f3afbf64"
+  }
 }

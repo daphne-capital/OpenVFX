@@ -20,5 +20,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "wake, foam and spray remain without the serpent hump",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "serpent breach",
+        "sea monster arch",
+        "monster coil emerging",
+        "spined hump surfacing",
+        "arched serpent back",
+        "aquatic beast breach",
+        "lake monster hump",
+        "water dragon coil"
+      ],
+      "c": [
+        "ocean creature surfacing",
+        "spiky water arch",
+        "churning wake splash",
+        "whitewater spray arc",
+        "submerging sea beast",
+        "rolling water ridge",
+        "deep sea ambush",
+        "serpentine surface swell",
+        "boss water emergence",
+        "giant eel arch",
+        "foaming sea breach",
+        "dorsal spines rising"
+      ],
+      "l": [
+        "nautical boss fight",
+        "ocean hazard warning",
+        "harbour monster sighting",
+        "pirate voyage encounter",
+        "deep water ambush",
+        "maritime fantasy",
+        "sea travel danger",
+        "naval battle vfx"
+      ]
+    },
+    "zh": {
+      "e": [
+        "海蛇跃水",
+        "海怪拱背",
+        "水怪破浪",
+        "巨蛇浮水"
+      ],
+      "c": [
+        "深海巨兽",
+        "水花尾迹",
+        "海面涌动"
+      ],
+      "l": [
+        "航海遭遇",
+        "海洋首领"
+      ]
+    },
+    "variants": {
+      "leviathan": {
+        "e": [
+          "colossal cobalt breach",
+          "giant deep sea ridge"
+        ],
+        "c": [
+          "towering monster surge",
+          "heavy spray curtain",
+          "massive ocean wake"
+        ]
+      },
+      "abyssalGlow": {
+        "e": [
+          "bioluminescent sea serpent",
+          "glowing abyssal coil"
+        ],
+        "c": [
+          "midnight cyan foam",
+          "neon teal water breach",
+          "dark glowing spines"
+        ]
+      },
+      "shallowSkim": {
+        "e": [
+          "shallow water skim",
+          "low harbour serpent"
+        ],
+        "c": [
+          "quick calm surface ridge",
+          "subtle sea sighting",
+          "low spray wake"
+        ]
+      },
+      "maelstrom": {
+        "e": [
+          "storm sea serpent",
+          "emerald maelstrom breach"
+        ],
+        "c": [
+          "furious tempest wake",
+          "rapid rolling spines",
+          "stormy windblown spray"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.185Z",
+    "src": "8859a6c0b2d628db818377becb11dfe145e26d8995701cb5a4578dfe0076a108"
+  }
 }

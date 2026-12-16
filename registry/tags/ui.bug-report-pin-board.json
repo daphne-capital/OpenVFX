@@ -26,5 +26,109 @@
   "flags": [
     "moving-matter:bugTicket",
     "moving-matter:pushPin"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "pinned paper ticket",
+        "tacking note card",
+        "pushpin card drop",
+        "corkboard note landing",
+        "bug ticket pinned",
+        "bulletin board card",
+        "pinned memo drop"
+      ],
+      "c": [
+        "thumbtack impact ring",
+        "bouncing cork crumbs",
+        "task card pinned",
+        "quest notice tacked",
+        "paper slip landing",
+        "issue tracker card",
+        "clipboard ticket drop",
+        "notice board pin",
+        "pinned checklist",
+        "settling paper note",
+        "office board memo",
+        "detective board clue"
+      ],
+      "l": [
+        "quest board ui",
+        "management game task",
+        "mystery clue board",
+        "task board drop",
+        "dev sim notification",
+        "to do list pop",
+        "bounty poster tack",
+        "investigation wall",
+        "workspace popup"
+      ]
+    },
+    "zh": {
+      "e": [
+        "图钉钉住纸条",
+        "故障工单落下",
+        "软木板便签卡"
+      ],
+      "c": [
+        "任务卡片钉入",
+        "公告板图钉",
+        "纸片弹跳落位",
+        "碎屑飞溅"
+      ],
+      "l": [
+        "悬赏板界面",
+        "模拟经营提示"
+      ]
+    },
+    "variants": {
+      "urgentRed": {
+        "e": [
+          "urgent red ticket",
+          "high severity bug card"
+        ],
+        "c": [
+          "crimson warning note",
+          "heavy bounce pin",
+          "critical issue drop"
+        ]
+      },
+      "gentlePin": {
+        "e": [
+          "gentle card pin",
+          "soft quiet note drop"
+        ],
+        "c": [
+          "calm paper placement",
+          "crumb free tack",
+          "subtle shadow card"
+        ]
+      },
+      "stickyNote": {
+        "e": [
+          "yellow sticky note",
+          "teal pushpin memo"
+        ],
+        "c": [
+          "yellow note slip",
+          "jaunty bouncing sticky",
+          "compact yellow card"
+        ]
+      },
+      "nightTriage": {
+        "e": [
+          "indigo night ticket",
+          "dark mode triage card"
+        ],
+        "c": [
+          "violet swift pin",
+          "after hours memo",
+          "cool purple note drop"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.680Z",
+    "src": "ef975ba5071e01287e0ef786641d174ea5d21514dc786c65975d37e24fb78bd3"
+  }
 }

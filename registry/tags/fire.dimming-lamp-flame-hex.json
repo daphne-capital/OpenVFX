@@ -22,5 +22,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "tarnish creep and flame remain without the brass lamp",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "fading oil lamp",
+        "cursed oil lantern",
+        "dimming lantern flame",
+        "dying lamp light",
+        "hexed lantern",
+        "kerosene lamp dimming",
+        "corrupted lamp flame"
+      ],
+      "c": [
+        "glass chimney lantern",
+        "tarnishing brass lantern",
+        "flickering lamp wick",
+        "creeping curse rings",
+        "smoking lantern top",
+        "expiring light source",
+        "sanity drain lamp",
+        "haunted lantern glow",
+        "darkening light debuff",
+        "antique table lamp",
+        "shrinking lantern fire"
+      ],
+      "l": [
+        "horror atmosphere",
+        "dark dungeon light",
+        "curse debuff",
+        "stealth darkness",
+        "gothic adventure",
+        "ghostly presence",
+        "fuel running low",
+        "spooky interior"
+      ]
+    },
+    "zh": {
+      "e": [
+        "渐暗油灯",
+        "诅咒提灯",
+        "灯火萎缩"
+      ],
+      "c": [
+        "黄铜油灯",
+        "灯烟袅袅",
+        "腐蚀诅咒",
+        "微弱灯芯"
+      ],
+      "l": [
+        "恐怖氛围",
+        "照明减弱"
+      ]
+    },
+    "variants": {
+      "verdigrisCurse": {
+        "e": [
+          "verdigris bronze lantern",
+          "cold green tarnish curse"
+        ],
+        "c": [
+          "oxidized antique lamp",
+          "pinched white cold flame",
+          "corroded haunted lantern"
+        ]
+      },
+      "hearthAmber": {
+        "e": [
+          "warm gilded tavern lamp",
+          "bright golden brass lantern"
+        ],
+        "c": [
+          "resisting amber lamp flame",
+          "cozy inn oil lamp",
+          "lively warm lantern light"
+        ]
+      },
+      "dyingVioletWick": {
+        "e": [
+          "pale violet dying lantern",
+          "ghostly purple smoke lamp"
+        ],
+        "c": [
+          "nocturnal curse wick",
+          "heavy smoking hexed lamp",
+          "eerie purple lantern fade"
+        ]
+      },
+      "quietSconce": {
+        "e": [
+          "compact bedside oil lamp",
+          "smokeless small lantern"
+        ],
+        "c": [
+          "quiet dimming night lamp",
+          "gentle tarnish mini lamp",
+          "clean tiny brass lantern"
+        ]
+      },
+      "keeperLantern": {
+        "e": [
+          "tall watchman storm lantern",
+          "broad brass keeper lamp"
+        ],
+        "c": [
+          "heavy smoke storm lamp",
+          "lighthouse keeper lantern",
+          "bold cursed watch lamp"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.107Z",
+    "src": "56958da81dfccdffb3450a726a80f4526ab3c657760e1d111b78ca754f5b36cc"
+  }
 }

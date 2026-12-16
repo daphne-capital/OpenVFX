@@ -21,5 +21,106 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "sun stripe and haze remain without the rock",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "moving sunlight band",
+        "sweeping cliff sunbeam",
+        "layered rock sunlight",
+        "sedimentary cliff glow",
+        "diagonal wall sunbeam",
+        "strata light sweep",
+        "scrolling canyon beam",
+        "sunlit cliff ledges"
+      ],
+      "c": [
+        "banded cliff wall",
+        "desert canyon backdrop",
+        "passing sun ray",
+        "striated rock face",
+        "warm cliff lighting",
+        "glinting rock ledges",
+        "gorge wall shadows",
+        "red rock strata",
+        "sandstone wall light",
+        "creeping dawn ray",
+        "valley cliff backdrop",
+        "banded stone texture"
+      ],
+      "l": [
+        "western landscape",
+        "desert level",
+        "outdoor backdrop",
+        "time of day loop",
+        "exploration scenic",
+        "arid biome",
+        "parallax cliff",
+        "ambient environment"
+      ]
+    },
+    "zh": {
+      "e": [
+        "峡谷岩壁日光带",
+        "岩层斜阳光斑",
+        "崖壁扫光",
+        "日出峡谷光带"
+      ],
+      "c": [
+        "层状岩壁",
+        "荒漠崖壁背景",
+        "移动阳光条",
+        "岩石阶梯反光"
+      ],
+      "l": [
+        "西部荒野",
+        "自然环境光"
+      ]
+    },
+    "variants": {
+      "dawn": {
+        "e": [
+          "rose gold dawn stripe",
+          "blue shadow cliff"
+        ],
+        "c": [
+          "first light gorge",
+          "cool morning canyon"
+        ]
+      },
+      "noon": {
+        "e": [
+          "thin white noon beam",
+          "harsh midday rock"
+        ],
+        "c": [
+          "pale bright cliff",
+          "quick hot sun stripe"
+        ]
+      },
+      "slot": {
+        "e": [
+          "narrow slot canyon",
+          "tight layered gorge"
+        ],
+        "c": [
+          "slow tall rock stripe",
+          "deep shadowed cliff"
+        ]
+      },
+      "still": {
+        "e": [
+          "steady calm cliff beam",
+          "smooth hazeless rock"
+        ],
+        "c": [
+          "quiet background wall",
+          "soft flat strata"
+        ]
+      }
+    },
+    "by": "look:gemini-2.5-pro",
+    "at": "2026-12-16T21:38:31.239Z",
+    "src": "c14e2e38a9075ccf8fb5d8de8102c140d2740801f984753edd8cf68f81a42d83"
+  }
 }

@@ -21,5 +21,119 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "the rim halo traces the dome and needs it",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "underwater glass dome",
+        "submerged city dome",
+        "ocean floor habitat",
+        "seafloor dome habitat",
+        "glowing underwater dome",
+        "deep sea dome city",
+        "ribbed glass biodome"
+      ],
+      "c": [
+        "underwater base lights",
+        "deep ocean colony",
+        "submerged biodome",
+        "aquatic dome shelter",
+        "seafloor colony dome",
+        "pulsing dome halo",
+        "glowing habitat dome",
+        "underwater research base",
+        "sunken city lights",
+        "glass dome beacon",
+        "underwater shelter glow"
+      ],
+      "l": [
+        "ocean floor scene",
+        "deep sea exploration",
+        "underwater level hub",
+        "sci fi colony",
+        "marine base landmark",
+        "submerged world map",
+        "deep ocean ambience",
+        "underwater safe zone",
+        "nighttime sea outpost"
+      ]
+    },
+    "zh": {
+      "e": [
+        "海底玻璃穹顶",
+        "水下城市灯光",
+        "深海生态穹顶"
+      ],
+      "c": [
+        "海底基地照明",
+        "水下栖息地",
+        "深海城市光晕"
+      ],
+      "l": [
+        "海底探险场景",
+        "深海据点",
+        "水下避难所"
+      ]
+    },
+    "variants": {
+      "nightWatch": {
+        "e": [
+          "quiet night dome",
+          "dim indigo dome lights"
+        ],
+        "c": [
+          "calm deep sea watch",
+          "faint cyan rim glow",
+          "darkened underwater base"
+        ]
+      },
+      "amberHaven": {
+        "e": [
+          "golden underwater dome",
+          "warm amber habitat glow"
+        ],
+        "c": [
+          "cozy seafloor haven",
+          "thick ribbed golden dome",
+          "bright amber dome lights"
+        ]
+      },
+      "surgeAlert": {
+        "e": [
+          "red alert dome",
+          "crimson pressure alarm dome"
+        ],
+        "c": [
+          "flashing underwater emergency",
+          "urgent pulsing dome halo",
+          "hull warning dome lights"
+        ]
+      },
+      "bioluminescent": {
+        "e": [
+          "bioluminescent glass dome",
+          "teal violet reef dome"
+        ],
+        "c": [
+          "glowing reef habitat",
+          "panoramic abyssal dome",
+          "sparkling marine biodome"
+        ]
+      },
+      "outpost": {
+        "e": [
+          "small seafloor research pod",
+          "compact underwater outpost"
+        ],
+        "c": [
+          "miniature diving habitat",
+          "tiny ribbed glass pod",
+          "quiet marine station"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:29.848Z",
+    "src": "d6413ab0d9ac8f29bd8922373f60dfd4aa6cf2983b1b07e7aa368e3e81ac6f25"
+  }
 }

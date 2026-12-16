@@ -22,5 +22,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "light sliding down the tower face is the whole effect",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sunlit mudbrick tower",
+        "daybreak lighting facade",
+        "light sweeping down tower",
+        "layered clay fortress",
+        "desert watchtower sunrise",
+        "sunbeam sliding down wall",
+        "shadow to sunlight tower",
+        "morning glow on stone"
+      ],
+      "c": [
+        "day night transition",
+        "ancient citadel dawn",
+        "rising sun orb",
+        "warm wall illumination",
+        "time passing visual",
+        "desert architecture",
+        "stacked earth monument",
+        "golden hour facade",
+        "awakening fortress",
+        "twilight light sweep"
+      ],
+      "l": [
+        "new day cutscene",
+        "strategy turn start",
+        "desert kingdom",
+        "city builder dawn",
+        "historical adventure",
+        "rest until morning",
+        "oasis settlement",
+        "time lapse ambient",
+        "ancient world"
+      ]
+    },
+    "zh": {
+      "e": [
+        "破晓土塔",
+        "晨光掠过塔壁",
+        "夯土高塔日出"
+      ],
+      "c": [
+        "光影滑落",
+        "沙漠古堡",
+        "黎明光晕"
+      ],
+      "l": [
+        "昼夜交替",
+        "新的一天"
+      ]
+    },
+    "variants": {
+      "desert": {
+        "e": [
+          "golden desert clay tower",
+          "dusty warm sunrise wall"
+        ],
+        "c": [
+          "coarse sandy masonry",
+          "arid morning sunbeam",
+          "shimmering desert dust"
+        ]
+      },
+      "cold": {
+        "e": [
+          "cold blue morning tower",
+          "pale winter dawn light"
+        ],
+        "c": [
+          "chilly grey stone wall",
+          "low oblique sun",
+          "crisp sparse air"
+        ]
+      },
+      "noon": {
+        "e": [
+          "high noon overhead light",
+          "fast flat sun sweep"
+        ],
+        "c": [
+          "midday bright tower",
+          "harsh vertical sun",
+          "quick daylight flash"
+        ]
+      },
+      "keep": {
+        "e": [
+          "broad fortified stone keep",
+          "heavy thick wall sunrise"
+        ],
+        "c": [
+          "slow sparkling dawn",
+          "massive citadel tower",
+          "solid bastion light"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.164Z",
+    "src": "1f5b94e7d59d63fee79c8f53da074822e2b208d4532aaddb789a88d1b09b8b1e"
+  }
 }

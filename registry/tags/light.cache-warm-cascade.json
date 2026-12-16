@@ -20,5 +20,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "row-by-row flame cascade and motes remain without the wall",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "tiered candle cascade",
+        "lighting rows bottom up",
+        "stacked lantern wall",
+        "stepped shrine candles",
+        "sequential shelf lights",
+        "climbing row lights",
+        "altar candle tiers",
+        "illuminated shelf stack"
+      ],
+      "c": [
+        "rows lighting up",
+        "votive candle rack",
+        "server rack warm up",
+        "bank of glowing tiles",
+        "temple lantern rows",
+        "stepped pyramid lights",
+        "memory bank power up",
+        "glowing ledger shelves",
+        "rising light wave",
+        "cascade power sequence",
+        "stacked votive glow",
+        "ascending light tiers"
+      ],
+      "l": [
+        "ritual awakening",
+        "fantasy temple scene",
+        "system boot sequence",
+        "sanctuary activation",
+        "dungeon altar",
+        "monastery atmosphere",
+        "archive room glow",
+        "ceremonial lighting"
+      ]
+    },
+    "zh": {
+      "e": [
+        "阶梯烛墙点亮",
+        "逐层亮灯",
+        "神龛灯架级联",
+        "层叠灯墙"
+      ],
+      "c": [
+        "排灯依次亮起",
+        "供灯墙",
+        "预热级联"
+      ],
+      "l": [
+        "寺庙仪式",
+        "系统启动预热"
+      ]
+    },
+    "variants": {
+      "tallowShrine": {
+        "e": [
+          "beeswax shrine candles",
+          "terracotta candle altar",
+          "warm amber votive wall"
+        ],
+        "c": [
+          "flickering temple rows",
+          "dense candle motes"
+        ]
+      },
+      "lanternCrypt": {
+        "e": [
+          "cyan crypt lanterns",
+          "spectral blue tomb stack",
+          "six tier ghost lamps"
+        ],
+        "c": [
+          "brisk spirit cascade",
+          "tall cold stone lights"
+        ]
+      },
+      "kilnPreheat": {
+        "e": [
+          "blazing kiln shelves",
+          "vermilion furnace rack",
+          "hot ember oven tiers"
+        ],
+        "c": [
+          "intense forge preheat",
+          "fiery shelf cascade"
+        ]
+      },
+      "quietLedger": {
+        "e": [
+          "silver gold archive shelf",
+          "compact three tier ledger",
+          "quiet library rack glow"
+        ],
+        "c": [
+          "clean minimal tile stack",
+          "soft calm shelf cascade"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.408Z",
+    "src": "8e297c52ea960e2f9f730ffebeff9bf3cade4c04031f99013bce268cb96887f4"
+  }
 }

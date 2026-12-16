@@ -23,5 +23,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "trail ribbon and echo arcs remain without mat and handles",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "jump rope trail",
+        "glowing skipping arc",
+        "swinging rope ribbon",
+        "exercise mat glow",
+        "rhythmic light loop",
+        "skipping arc echoes",
+        "turning rope glow",
+        "luminous jump loop"
+      ],
+      "c": [
+        "gym rope swing",
+        "cardio rhythm trail",
+        "whipping light arc",
+        "looping ribbon glow",
+        "floor mat sparks",
+        "swinging chord trail",
+        "double echo arcs",
+        "sport workout glow",
+        "tempo rope swing",
+        "neon jump rope",
+        "curved light sweep",
+        "fitness motion trail"
+      ],
+      "l": [
+        "rhythm minigame",
+        "boxing training",
+        "gym workout",
+        "sports arcade",
+        "timing challenge",
+        "fitness game",
+        "playground game",
+        "athletic warmup"
+      ]
+    },
+    "zh": {
+      "e": [
+        "跳绳光弧",
+        "节奏光带环",
+        "跳绳轨迹特效"
+      ],
+      "c": [
+        "运动垫火花",
+        "甩绳残影",
+        "循环光带"
+      ],
+      "l": [
+        "健身训练",
+        "节奏小游戏"
+      ]
+    },
+    "variants": {
+      "dawnGym": {
+        "e": [
+          "sunrise amber rope",
+          "morning gym arc"
+        ],
+        "c": [
+          "warm cream ribbons",
+          "rising chalk dust",
+          "dawn conditioning mat"
+        ]
+      },
+      "doubleUnder": {
+        "e": [
+          "fast sprint rope",
+          "cyan double under"
+        ],
+        "c": [
+          "high tempo loop",
+          "electric cyan blur",
+          "tall rapid arc"
+        ]
+      },
+      "slowWarmup": {
+        "e": [
+          "slow warmup rope",
+          "mint gold arc"
+        ],
+        "c": [
+          "unhurried wide loop",
+          "thin crisp ribbon",
+          "gentle practice swing"
+        ]
+      },
+      "neonStudio": {
+        "e": [
+          "midair neon arcs",
+          "magenta violet rope"
+        ],
+        "c": [
+          "floating light ribbons",
+          "compact studio loop",
+          "bright purple arc"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.477Z",
+    "src": "55b701a55fe489d2b585f183c4c195934e16f7a111074f0067d1764ff58f01bb"
+  }
 }

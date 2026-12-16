@@ -18,5 +18,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "cone glints and chime rings remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "metallic glint chime rings",
+        "dancing hem light ripples",
+        "rhythmic bell ring glints",
+        "traveling sparkle sound rings",
+        "metal fringe shimmer wave",
+        "sweeping chime circles",
+        "glinting skirt light wave",
+        "sparkling acoustic rings"
+      ],
+      "c": [
+        "wind chime sparkle rings",
+        "metallic twinkle trail",
+        "sound wave glint ripple",
+        "rhythmic step shimmer",
+        "silver bell light pulse",
+        "ceremonial dance aura",
+        "ringing starlight glints",
+        "soft chime pulse wave",
+        "glittering fringe sway",
+        "musical sparkle ripples",
+        "tinkling light circles"
+      ],
+      "l": [
+        "rhythm game feedback",
+        "festival dance ambiance",
+        "bard music aura",
+        "celebration trail effect",
+        "enchanted garment shimmer",
+        "melodic magic idle",
+        "cultural dance scene"
+      ]
+    },
+    "zh": {
+      "e": [
+        "金属锥铃光波",
+        "舞裙金属闪光涟漪",
+        "铃铛声波光环"
+      ],
+      "c": [
+        "律动星芒微光",
+        "银饰清脆波纹",
+        "节庆舞步闪烁",
+        "风铃扩散圆环"
+      ],
+      "l": [
+        "音乐律动光效",
+        "庆典氛围特效"
+      ]
+    },
+    "variants": {
+      "jingle": {
+        "e": [
+          "fast rattling tight rings",
+          "busy rapid metallic glints"
+        ],
+        "c": [
+          "quick lively bell shimmer",
+          "energetic step sparkle wave",
+          "dense small chime circles"
+        ]
+      },
+      "slow": {
+        "e": [
+          "slow wide solemn chime rings",
+          "measured graceful bell ripples"
+        ],
+        "c": [
+          "gentle spaced light circles",
+          "calm ceremonial pulse",
+          "soft unhurried glint wave"
+        ]
+      },
+      "gold": {
+        "e": [
+          "warm golden lamplight chimes",
+          "clean gold metallic rings"
+        ],
+        "c": [
+          "amber glint bell ripples",
+          "speckless gold skirt shine",
+          "firelit brass shimmer"
+        ]
+      },
+      "frost": {
+        "e": [
+          "cold silver frost chime rings",
+          "pale ice blue metallic shimmer"
+        ],
+        "c": [
+          "winter night bell glints",
+          "wide icy silver sparkle",
+          "chilly blue starlight rings"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.256Z",
+    "src": "a068eb12d8a597000c25ec57d229044dcd0b1b31a16d057ae62bf9088270c024"
+  }
 }

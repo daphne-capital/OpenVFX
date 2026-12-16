@@ -23,5 +23,120 @@
   "fixes": [
     "bare n -> c: plenty-left"
   ],
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rain soaking cracked earth",
+        "spreading wet soil stains",
+        "parched ground turning dark",
+        "raindrop rings on dirt",
+        "drought breaking rain",
+        "merging wet earth patches",
+        "darkening dry mud"
+      ],
+      "c": [
+        "expanding raindrop splashes",
+        "cracked mud soaking wet",
+        "rain hitting arid ground",
+        "damp spots growing",
+        "moisture spreading on soil",
+        "top down rain splash",
+        "parched clay tiles",
+        "wet patches merging",
+        "dust puffs from drops",
+        "seasonal rain arrival"
+      ],
+      "l": [
+        "farming game watering",
+        "weather change ground",
+        "drought relief cutscene",
+        "crop field irrigation",
+        "top down rpg rain",
+        "nature revival moment",
+        "strategy map rainfall",
+        "garden soil moisture",
+        "desert bloom start"
+      ]
+    },
+    "zh": {
+      "e": [
+        "季风初雨润湿裂土",
+        "干裂土地变湿变暗",
+        "雨滴砸落干土扩散",
+        "龟裂泥地浸湿"
+      ],
+      "c": [
+        "水渍蔓延融合",
+        "久旱逢甘霖",
+        "俯视地面雨点",
+        "泥土起尘溅落"
+      ],
+      "l": [
+        "农场浇水特效",
+        "干旱解除过场",
+        "天气变化地表"
+      ]
+    },
+    "variants": {
+      "downpour": {
+        "e": [
+          "sudden heavy rain soak",
+          "fast torrential ground drench"
+        ],
+        "c": [
+          "rapid cloudburst dirt splash",
+          "dense fast raindrop burst",
+          "instant field soaking"
+        ]
+      },
+      "sprinkle": {
+        "e": [
+          "sparse scattered rain spots",
+          "light drizzle dry clay"
+        ],
+        "c": [
+          "few lone raindrop stains",
+          "gentle spaced wet dots",
+          "mild light shower marks"
+        ]
+      },
+      "parched": {
+        "e": [
+          "red desert floor rain",
+          "dusty scorched earth drops"
+        ],
+        "c": [
+          "wide cracked crimson clay",
+          "heavy dust splash impact",
+          "baked red soil droplets"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "acid green toxic rain",
+          "poisonous droplets on ground"
+        ],
+        "c": [
+          "glowing green venom stains",
+          "corrosive blight field rain",
+          "hazardous radioactive drops"
+        ]
+      },
+      "mini": {
+        "e": [
+          "small garden pot watering",
+          "tiny flower bed soak"
+        ],
+        "c": [
+          "miniature soil patch rain",
+          "compact planter wet spots",
+          "small dirt square drops"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.716Z",
+    "src": "828c7940b05319a10c5be373ed7f68717839baa1daf988b3d43487bd103f7b29"
+  }
 }

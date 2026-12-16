@@ -21,5 +21,109 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "rising smoke threads and sparks remain; flue is scenery",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "chimney flue smoke",
+        "braided smoke ribbons",
+        "rooftop chimney plume",
+        "stove pipe wisps",
+        "terracotta chimney",
+        "thin chimney threads",
+        "house roof smoke",
+        "kitchen vent smoke"
+      ],
+      "c": [
+        "cottage chimney trail",
+        "swaying smoke strands",
+        "fireplace exhaust",
+        "cozy home smoke",
+        "slender vertical smoke",
+        "twisting roof vapour",
+        "woodstove flue plume",
+        "bakery chimney wisps",
+        "ambient town smoke",
+        "curling flue exhaust",
+        "gentle chimney drift",
+        "lit chimney pot"
+      ],
+      "l": [
+        "medieval town skyline",
+        "city builder house",
+        "cozy village backdrop",
+        "dusk settlement ambience",
+        "rpg rooftop scene",
+        "winter cabin warmth",
+        "isometric building vfx",
+        "peaceful hamlet life"
+      ]
+    },
+    "zh": {
+      "e": [
+        "屋顶炊烟",
+        "烟囱袅袅",
+        "陶土烟囱",
+        "细长烟丝"
+      ],
+      "c": [
+        "炉灶排烟",
+        "傍晚炊烟",
+        "民居烟雾"
+      ],
+      "l": [
+        "城镇建造",
+        "村庄背景"
+      ]
+    },
+    "variants": {
+      "eveningSupper": {
+        "e": [
+          "dusk supper chimney",
+          "warm amber hearth plume"
+        ],
+        "c": [
+          "terracotta dusk roof",
+          "ivory evening smoke",
+          "glowing dinner fire"
+        ]
+      },
+      "firstThread": {
+        "e": [
+          "single thin smoke line",
+          "delicate kindling wisp"
+        ],
+        "c": [
+          "straight still air thread",
+          "faint starter fire smoke",
+          "hairline chimney trail"
+        ]
+      },
+      "hearthGust": {
+        "e": [
+          "windblown chimney smoke",
+          "sparking roaring flue"
+        ],
+        "c": [
+          "gusty sideways plume",
+          "lively chimney sparks",
+          "thick crosswind smoke"
+        ]
+      },
+      "quietEmber": {
+        "e": [
+          "sleepy late night chimney",
+          "quiet dying ember smoke"
+        ],
+        "c": [
+          "two slow thin wisps",
+          "calm night roof flue",
+          "gentle low embers"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.964Z",
+    "src": "cf51299444d2208877e8b7bf58861cd771494b73d60f7745884fda0e7b0d7253"
+  }
 }

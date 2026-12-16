@@ -27,5 +27,120 @@
   "note": "shockwave, dust puffs and clay clods remain",
   "flags": [
     "moving-matter:tamper"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "rammed earth construction",
+        "tamping layered dirt mound",
+        "stepped clay hill rising",
+        "earth rammer pounding",
+        "layered soil fortification",
+        "building dirt shelter mound",
+        "pounding compacted soil layers"
+      ],
+      "c": [
+        "mud wall building",
+        "soil compaction effect",
+        "layered dirt pyramid",
+        "tamping dust puffs",
+        "earth mound raising",
+        "flood defense levee",
+        "storm refuge construction",
+        "flying dirt clods",
+        "ground tamping impact",
+        "terraced clay embankment",
+        "manual tamper hammering",
+        "rising earthen rampart"
+      ],
+      "l": [
+        "city builder construction",
+        "base fortification",
+        "survival shelter build",
+        "strategy tile upgrade",
+        "coastal storm prep",
+        "worker building loop",
+        "settlement defense",
+        "civil engineering"
+      ]
+    },
+    "zh": {
+      "e": [
+        "夯土筑丘",
+        "黏土避难丘",
+        "分层夯土"
+      ],
+      "c": [
+        "土堆筑造",
+        "夯锤砸土",
+        "防风土堤",
+        "泥块飞溅"
+      ],
+      "l": [
+        "建造动画",
+        "基地防御",
+        "城建施工"
+      ]
+    },
+    "variants": {
+      "monsoonClay": {
+        "e": [
+          "wet monsoon clay mound",
+          "dark coastal earth layers"
+        ],
+        "c": [
+          "tall six course mound",
+          "heavy wet clod spray",
+          "brisk mud tamping"
+        ]
+      },
+      "limestoneChalk": {
+        "e": [
+          "pale chalk earthwork",
+          "limestone sandstone layers"
+        ],
+        "c": [
+          "billowing white dust puffs",
+          "rapid light tamping",
+          "pale coastal mound"
+        ]
+      },
+      "lowBerm": {
+        "e": [
+          "low flood berm",
+          "two layer dirt embankment"
+        ],
+        "c": [
+          "wide early earthwork",
+          "slow clodless tamping",
+          "gentle levee build"
+        ]
+      },
+      "bastion": {
+        "e": [
+          "red ochre earthen bastion",
+          "heavy fortified clay mound"
+        ],
+        "c": [
+          "broad compaction shockwave",
+          "towering tamper strikes",
+          "red clay stronghold"
+        ]
+      },
+      "quietSettle": {
+        "e": [
+          "dustless settling mound",
+          "quiet background earthwork"
+        ],
+        "c": [
+          "soft soil settling",
+          "no tamper dirt mound",
+          "calm construction finish"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.956Z",
+    "src": "2627505e3e7df06cc610b94949a0250c7f24bd529b0d2467d7f97685dfde75d9"
+  }
 }

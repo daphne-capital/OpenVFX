@@ -21,5 +21,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "flecks and ripple remain; no strap or bells to shiver",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "hanging strap bells",
+        "curved harness chime",
+        "saddle strap bells",
+        "swaying bell garland",
+        "trembling pack chimes",
+        "shaking harness chimes",
+        "caravan strap jingles"
+      ],
+      "c": [
+        "bell sound ripple",
+        "hanging metal chimes",
+        "animal tack bells",
+        "wagon harness ornament",
+        "pack animal trim",
+        "rhythmic bell sway",
+        "ringing bell arc",
+        "glinting leather strap",
+        "tinkling bell row",
+        "swinging small bells",
+        "chime shimmer wave",
+        "desert merchant tack"
+      ],
+      "l": [
+        "desert caravan scene",
+        "trade route travel",
+        "merchant wagon idle",
+        "pack mule ambient",
+        "wandering trader camp",
+        "silk road journey",
+        "rustic travel prop",
+        "nomad tent ornament"
+      ]
+    },
+    "zh": {
+      "e": [
+        "驼铃摇晃",
+        "马具铜铃",
+        "皮带挂铃"
+      ],
+      "c": [
+        "商队铃铛",
+        "铃声波纹",
+        "鞍具装饰",
+        "微光铃链"
+      ],
+      "l": [
+        "沙漠商队",
+        "旅途氛围"
+      ]
+    },
+    "variants": {
+      "brassCaravan": {
+        "e": [
+          "gold desert bells",
+          "burnished brass strap"
+        ],
+        "c": [
+          "amber glint harness",
+          "saddle brown leather",
+          "sunlit caravan tack"
+        ]
+      },
+      "silkNight": {
+        "e": [
+          "moonlit silver bells",
+          "night pass chimes"
+        ],
+        "c": [
+          "cyan indigo harness",
+          "rapid silver shimmer",
+          "seven night bells"
+        ]
+      },
+      "heavyTrot": {
+        "e": [
+          "dusty trot bells",
+          "copper pack chimes"
+        ],
+        "c": [
+          "brisk swinging copper",
+          "kicked up trail dust",
+          "fast chime rhythm"
+        ]
+      },
+      "quietHalt": {
+        "e": [
+          "calm camp bells",
+          "gentle jade chimes"
+        ],
+        "c": [
+          "slow resting sway",
+          "short quiet strap",
+          "three soft bells"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.488Z",
+    "src": "3ae560222e7f16bf87496a4ffe98c03b4a7ba5bb560c0d859bf811d1e3b6fee6"
+  }
 }

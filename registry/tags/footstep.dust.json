@@ -18,5 +18,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "dust puff and specks remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "running dust cloud",
+        "shoe step dust",
+        "walking dust cloud",
+        "dirt kick puff",
+        "character step dust",
+        "tiny dust cloud",
+        "ground step puff"
+      ],
+      "c": [
+        "sprint kick up",
+        "platformer run cloud",
+        "gravel kick specks",
+        "dash start puff",
+        "dry dirt step",
+        "scuff cloud",
+        "quick dust burst",
+        "boot step smoke",
+        "stride dust",
+        "light dirt puff",
+        "trail dust cloud"
+      ],
+      "l": [
+        "character movement",
+        "platformer locomotion",
+        "top down walking",
+        "movement feedback",
+        "action game juice",
+        "running animation",
+        "ground contact",
+        "desert walk",
+        "footwork effect"
+      ]
+    },
+    "zh": {
+      "e": [
+        "脚步扬尘",
+        "奔跑尘土",
+        "足迹灰尘"
+      ],
+      "c": [
+        "踩踏尘烟",
+        "跑步小烟雾",
+        "起跑扬沙"
+      ],
+      "l": [
+        "角色移动特效",
+        "横版跑动反馈"
+      ]
+    },
+    "variants": {
+      "sprint": {
+        "e": [
+          "sprint dust plume",
+          "hard running kick"
+        ],
+        "c": [
+          "fast gravel spray",
+          "heavy dash dust",
+          "full speed step"
+        ]
+      },
+      "sand": {
+        "e": [
+          "desert sand footstep",
+          "golden sand kick"
+        ],
+        "c": [
+          "grainy beach step",
+          "dune running spray",
+          "dry sand puff"
+        ]
+      },
+      "snow": {
+        "e": [
+          "powdery snow footstep",
+          "fluffy snow kick"
+        ],
+        "c": [
+          "winter step puff",
+          "sparkling snow cloud",
+          "cold powder step"
+        ]
+      },
+      "sneak": {
+        "e": [
+          "quiet tiptoe dust",
+          "stealth sneak step"
+        ],
+        "c": [
+          "tiny subtle wisp",
+          "soft silent footstep",
+          "minimal creep puff"
+        ]
+      },
+      "ash": {
+        "e": [
+          "volcanic ash footstep",
+          "glowing cinder step"
+        ],
+        "c": [
+          "ember soot puff",
+          "hot ash kick",
+          "charcoal ground step"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.331Z",
+    "src": "12db6dbbe3a51b17e0dbbc26e82940d8c1b41ffa021cd2499d75afce05d9c8a4"
+  }
 }

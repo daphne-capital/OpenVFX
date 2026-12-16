@@ -22,5 +22,107 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "raking wave and fibre glints remain without the card",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "stamped medical card",
+        "health record card",
+        "glowing seal card",
+        "vaccination pass",
+        "clinic check card",
+        "medical stamp card",
+        "verified paper card"
+      ],
+      "c": [
+        "immunization card",
+        "stamped certificate",
+        "document inspection",
+        "paper sheen sweep",
+        "official stamp glow",
+        "border checkpoint pass",
+        "id card shimmer",
+        "health certificate",
+        "printed checklist card",
+        "hospital form ui",
+        "textured document",
+        "approval seal card"
+      ],
+      "l": [
+        "detective desk ui",
+        "papers inspection game",
+        "clinic sim ui",
+        "medical menu card",
+        "passport check",
+        "archive inventory",
+        "lore document",
+        "bureaucracy game"
+      ]
+    },
+    "zh": {
+      "e": [
+        "疫苗卡印章",
+        "医疗记录卡",
+        "盖章发光卡片"
+      ],
+      "c": [
+        "健康证明卡片",
+        "纸纹光泽扫描",
+        "检验通行证"
+      ],
+      "l": [
+        "桌面审查界面",
+        "档案文件展示"
+      ]
+    },
+    "variants": {
+      "archivalCream": {
+        "e": [
+          "cream paper certificate",
+          "sepia cotton card",
+          "green verified stamp"
+        ],
+        "c": [
+          "vintage clinic card",
+          "warm archival pass"
+        ]
+      },
+      "clinicFresh": {
+        "e": [
+          "blue clinic pass",
+          "cyan medical stamp",
+          "completed dose card"
+        ],
+        "c": [
+          "clean hospital card",
+          "bright health record"
+        ]
+      },
+      "amberDrawer": {
+        "e": [
+          "aged yellow document",
+          "red stamped file",
+          "old desk card"
+        ],
+        "c": [
+          "weathered dossier card",
+          "crimson seal paper"
+        ]
+      },
+      "plainCard": {
+        "e": [
+          "simple stamped card",
+          "plain paper record",
+          "minimal form card"
+        ],
+        "c": [
+          "clean document icon",
+          "unembellished pass"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.000Z",
+    "src": "6e339f865fc3ad721be1435f79fd504571b3320954ca248501455ffc1cd1a16c"
+  }
 }

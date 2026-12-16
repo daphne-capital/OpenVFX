@@ -20,5 +20,113 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "confetti burst and drifting strips remain; nothing is an object",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "tossed confetti handful",
+        "drifting paper confetti",
+        "fluttering confetti cluster",
+        "crowd cheer confetti",
+        "floating paper scraps",
+        "updraft confetti flutter",
+        "falling rectangular papers",
+        "stage confetti toss"
+      ],
+      "c": [
+        "audience celebration paper",
+        "confetti scatter air",
+        "gentle confetti drop",
+        "glinting paper strip",
+        "theater curtain call",
+        "confetti toss animation",
+        "fluttering festive scraps",
+        "light confetti shower",
+        "colorful paper drift",
+        "applause confetti puff",
+        "swirling paper bits"
+      ],
+      "l": [
+        "concert crowd cheer",
+        "victory wave effect",
+        "showtime stage ambiance",
+        "street carnival crowd",
+        "award moment scatter",
+        "casual win flourish",
+        "performance encore",
+        "festive event scatter"
+      ]
+    },
+    "zh": {
+      "e": [
+        "手抛彩纸飘落",
+        "观众席撒纸屑",
+        "翻飞纸片彩纸",
+        "气流托起纸屑"
+      ],
+      "c": [
+        "演出谢幕彩纸",
+        "轻盈纸条散落",
+        "欢呼撒花纸片",
+        "节日彩纸飞舞"
+      ],
+      "l": [
+        "剧场舞台氛围",
+        "庆典欢呼特效"
+      ]
+    },
+    "variants": {
+      "gala": {
+        "e": [
+          "golden gala paper drift",
+          "large gold cream confetti",
+          "slow luxury gold scatter"
+        ],
+        "c": [
+          "elegant awards confetti",
+          "champagne gala paper float",
+          "classy slow gold scraps"
+        ]
+      },
+      "carnival": {
+        "e": [
+          "bright carnival paper flutter",
+          "pink blue yellow confetti",
+          "dense fast festival toss"
+        ],
+        "c": [
+          "vibrant street party scraps",
+          "lively colorful crowd scatter",
+          "energetic parade confetti"
+        ]
+      },
+      "snowfall": {
+        "e": [
+          "white paper snow drift",
+          "slow pale confetti fall",
+          "wintery white scraps float"
+        ],
+        "c": [
+          "quiet white ticker snow",
+          "soft falling white slips",
+          "serene paper blizzard"
+        ]
+      },
+      "ember": {
+        "e": [
+          "burnt orange ash flutter",
+          "firework paper ash fall",
+          "falling scorched ember scraps"
+        ],
+        "c": [
+          "aftermath glowing ash",
+          "warm orange paper fallout",
+          "swept down cinder bits"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.801Z",
+    "src": "5fc00360a3dc6286a3ec2606a752692e99dd517ac4fb0e3bf715e8907968ac9b"
+  }
 }

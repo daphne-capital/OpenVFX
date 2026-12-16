@@ -22,5 +22,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "warm halo and glints remain; loupe and dial are objects",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "watch face inspect",
+        "round magnifying lens",
+        "clock dial glow",
+        "loupe magnification circle",
+        "enamel watch face",
+        "circular lens zoom",
+        "bezel ring glow",
+        "timepiece inspection"
+      ],
+      "c": [
+        "glass lens distortion",
+        "round zoom bubble",
+        "jeweller inspect ring",
+        "pocket watch face",
+        "clockwork detail zoom",
+        "item inspection halo",
+        "relic close up",
+        "optical glint circle",
+        "glass glare pulse",
+        "craftsman lamp glow",
+        "magnifying circle",
+        "dial tick ring"
+      ],
+      "l": [
+        "crafting minigame",
+        "hidden object game",
+        "detective clue",
+        "inventory inspect",
+        "antique shop",
+        "watchmaker workshop",
+        "appraisal ui",
+        "puzzle zoom"
+      ]
+    },
+    "zh": {
+      "e": [
+        "表盘放大镜",
+        "珐琅表盘光晕",
+        "放大镜检视"
+      ],
+      "c": [
+        "镜头膨胀效果",
+        "钟表细节放大",
+        "台灯光环"
+      ],
+      "l": [
+        "物品鉴赏",
+        "解谜放大"
+      ]
+    },
+    "variants": {
+      "amberBench": {
+        "e": [
+          "amber lamp inspect",
+          "golden halo loupe"
+        ],
+        "c": [
+          "antique bench glow",
+          "warm drifting dust",
+          "long amber halo"
+        ]
+      },
+      "jewellerMacro": {
+        "e": [
+          "macro watch loupe",
+          "chronometer dial zoom"
+        ],
+        "c": [
+          "heavy bezel lens",
+          "deep magnification swell",
+          "dense tick dial"
+        ]
+      },
+      "cobaltKiln": {
+        "e": [
+          "blue enamel glaze",
+          "cobalt porcelain dial"
+        ],
+        "c": [
+          "cool optical glints",
+          "crisp blue glare",
+          "brief focus pulse"
+        ]
+      },
+      "pocketMini": {
+        "e": [
+          "compact loupe check",
+          "mini watch inspect"
+        ],
+        "c": [
+          "slim bezel ring",
+          "quick ui inspect",
+          "small lens pulse"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.861Z",
+    "src": "c1c1b9b061e4eedd9a617b549679f97c955c88bd0fd2c1653496bb52f776030e"
+  }
 }

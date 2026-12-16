@@ -18,5 +18,121 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "rising steam; nothing to remove",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "curling steam wisps",
+        "hot food aroma",
+        "coffee cup steam",
+        "gentle rising vapour",
+        "wavy steam trails",
+        "simmering pot steam",
+        "soft upward mist",
+        "looping warm steam"
+      ],
+      "c": [
+        "soup bowl wisps",
+        "thermal water mist",
+        "tea aroma lines",
+        "fresh baked steam",
+        "heat haze rising",
+        "cooking pot vapour",
+        "swaying thin smoke",
+        "cauldron rising fumes",
+        "hot meal scent",
+        "evaporating heat mist",
+        "ambient sauna vapour",
+        "warm surface haze"
+      ],
+      "l": [
+        "cozy cafe ambience",
+        "onsen spa level",
+        "cooking game feedback",
+        "tavern meal prop",
+        "potion brewing idle",
+        "blacksmith cooled sword",
+        "relaxing bath scene",
+        "warm drink indicator"
+      ]
+    },
+    "zh": {
+      "e": [
+        "袅袅热气",
+        "上升蒸汽",
+        "热茶白气",
+        "温泉雾气"
+      ],
+      "c": [
+        "热食香气",
+        "咖啡热气",
+        "弯曲水汽",
+        "微弱白烟"
+      ],
+      "l": [
+        "温泉场景",
+        "美食特效"
+      ]
+    },
+    "variants": {
+      "teacup": {
+        "e": [
+          "teacup rising wisps",
+          "narrow hot drink steam"
+        ],
+        "c": [
+          "three delicate aroma curls",
+          "small food bowl vapour",
+          "light coffee mug mist"
+        ]
+      },
+      "hotSpring": {
+        "e": [
+          "wide hot spring mist",
+          "onsen thermal pool steam"
+        ],
+        "c": [
+          "broad thick vapour pool",
+          "heavy spa surface haze",
+          "abundant steaming puffs"
+        ]
+      },
+      "cooling": {
+        "e": [
+          "cooling forged blade steam",
+          "crisp blue quench wisps"
+        ],
+        "c": [
+          "straight cool metal vapor",
+          "sparkling condensation mist",
+          "freshly tempered sword"
+        ]
+      },
+      "toxic": {
+        "e": [
+          "toxic cauldron fumes",
+          "acid green rising vapour"
+        ],
+        "c": [
+          "noxious poison mist",
+          "bubbling witch brew smoke",
+          "heavy curling venom haze"
+        ]
+      },
+      "bathhouse": {
+        "e": [
+          "golden sauna steam",
+          "warm bathhouse mist"
+        ],
+        "c": [
+          "lush glowing spa clouds",
+          "soft amber bath vapour",
+          "cozy humid steam room"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.964Z",
+    "src": "f6471c4574a18799d35d05ffe9d6b3dcb3b502218cf303c7cce903226c53a0f1"
+  }
 }

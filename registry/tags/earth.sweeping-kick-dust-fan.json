@@ -18,5 +18,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "dust wave and grit spray with no props",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "curling ground dust",
+        "sweeping sand plume",
+        "low footwork dust",
+        "kicked up sand wave",
+        "billowing dirt arc",
+        "sliding dust trail",
+        "shin sweep dirt cloud",
+        "floor skid dust fan"
+      ],
+      "c": [
+        "dojo sand kick",
+        "dash dust cloud",
+        "skid stop dirt",
+        "ground slide puff",
+        "flying sand grit",
+        "martial kick trail",
+        "dusty arena sweep",
+        "rolling dirt billow",
+        "combat foot dust",
+        "low attack trail"
+      ],
+      "l": [
+        "fighting game",
+        "action combat",
+        "kung fu training",
+        "desert duel",
+        "character dash",
+        "dodge roll",
+        "sports slide",
+        "monk strike",
+        "training yard"
+      ]
+    },
+    "zh": {
+      "e": [
+        "扫腿扬尘",
+        "地面沙浪",
+        "踢沙尘扇"
+      ],
+      "c": [
+        "滑步尘雾",
+        "武术踢尘",
+        "扬沙特效"
+      ],
+      "l": [
+        "格斗游戏",
+        "闪避滑铲"
+      ]
+    },
+    "variants": {
+      "courtyardClay": {
+        "e": [
+          "red clay dust wave",
+          "terracotta yard sweep"
+        ],
+        "c": [
+          "heavy ochre grit",
+          "thick clay plume",
+          "warm dirt kick"
+        ]
+      },
+      "chalkRing": {
+        "e": [
+          "white chalk dust skim",
+          "practice ring sweep"
+        ],
+        "c": [
+          "pale powder puff",
+          "brisk low chalk cloud",
+          "light arena dust"
+        ]
+      },
+      "stormWall": {
+        "e": [
+          "tall golden sand wave",
+          "deep curling dust wall"
+        ],
+        "c": [
+          "gale sand billow",
+          "huge desert sweep",
+          "rolling storm crest"
+        ]
+      },
+      "ashYard": {
+        "e": [
+          "volcanic ash sweep",
+          "charcoal ember dust"
+        ],
+        "c": [
+          "burning cinder grit",
+          "dark soot wave",
+          "ash pit kick"
+        ]
+      },
+      "snapFlick": {
+        "e": [
+          "quick ankle flick dust",
+          "compact sand skim"
+        ],
+        "c": [
+          "short snappy dirt puff",
+          "narrow foot flick",
+          "fast settling dust"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:30.524Z",
+    "src": "b153589660256089324a964c2345addc90e894622e9fae0ec2795e6c1f6596e4"
+  }
 }

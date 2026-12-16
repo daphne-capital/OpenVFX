@@ -26,5 +26,108 @@
   "note": "vapour tail, sea ring, splash crown, spray, ice chunks and steam remain",
   "flags": [
     "moving-matter:cometCore"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "icy meteor water splashdown",
+        "frozen projectile sea strike",
+        "towering splash crown rings",
+        "glacier comet ocean crash",
+        "diagonal comet water hit",
+        "ice meteorite splash plume",
+        "frozen bolide sea plunge"
+      ],
+      "c": [
+        "cosmic ice water crash",
+        "expanding ocean impact rings",
+        "foaming water crown eruption",
+        "streaking frost comet fall",
+        "skyfall sea splash",
+        "crashing frozen asteroid",
+        "splashing water droplets crown",
+        "orbital ice drop",
+        "celestial splashdown vfx",
+        "dramatic ocean plunge",
+        "cold meteorite strike",
+        "water surface eruption"
+      ],
+      "l": [
+        "naval battle bombardment",
+        "ice spell water hit",
+        "cataclysm cutscene vfx",
+        "boss attack sea impact",
+        "space debris splashdown",
+        "fantasy storm strike",
+        "oceanic event trigger",
+        "sci-fi planetary drop"
+      ]
+    },
+    "zh": {
+      "e": [
+        "冰彗星坠海",
+        "陨冰砸落水花",
+        "冰陨石海面溅射"
+      ],
+      "c": [
+        "冲天水冠",
+        "扩散海面波纹",
+        "高空拖尾坠落"
+      ],
+      "l": [
+        "海战打击特效",
+        "冰系大招落水",
+        "天体坠落"
+      ]
+    },
+    "variants": {
+      "glacialImpact": {
+        "e": [
+          "cyan white ocean splashdown",
+          "midnight sea foaming crown"
+        ],
+        "c": [
+          "bright glacial comet plunge",
+          "tall dark water eruption",
+          "vivid icy splash rings"
+        ]
+      },
+      "emberAblation": {
+        "e": [
+          "fiery atmospheric entry comet",
+          "amber heated ice shards"
+        ],
+        "c": [
+          "blazing reentry splashdown",
+          "long burning streak tail",
+          "superheated meteor splash"
+        ]
+      },
+      "deepSeaPlunge": {
+        "e": [
+          "massive mountain icefall plunge",
+          "giant teal ocean crater"
+        ],
+        "c": [
+          "monumental slow splashdown",
+          "billowing sea impact steam",
+          "oversized glacial boulder drop"
+        ]
+      },
+      "highAirGlaze": {
+        "e": [
+          "slender silver frost meteor",
+          "crisp small water splash"
+        ],
+        "c": [
+          "fast compact ice drop",
+          "delicate high altitude streak",
+          "neat tidy sea ring"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:31.015Z",
+    "src": "79015271d2bdd89af51c1690029b9b8eed2b1bb9f0855599e555f02a23f4f791"
+  }
 }

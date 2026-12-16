@@ -20,5 +20,118 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "amber sun pool and warm rings remain without the cobbles",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "hot stone glow",
+        "heated basalt pebbles",
+        "glowing river cobbles",
+        "thermal stone aura",
+        "sun warmed rocks",
+        "spa stones shimmer"
+      ],
+      "c": [
+        "radiating pebble cluster",
+        "heat shimmer wisps",
+        "healing rock aura",
+        "resting camp stones",
+        "sunlight on rocks",
+        "warmth ring pulse",
+        "smooth cobble sheen",
+        "rising heat motes",
+        "cozy stone hearth",
+        "hot spring pebbles",
+        "radiant basalt cluster",
+        "soothing rock glow"
+      ],
+      "l": [
+        "camp rest point",
+        "healing shrine",
+        "relaxation spa scene",
+        "sunlit riverbank",
+        "cozy rpg checkpoint",
+        "nature rest aura",
+        "warm sanctuary",
+        "calming idle glow"
+      ]
+    },
+    "zh": {
+      "e": [
+        "热石按摩微光",
+        "暖石光晕",
+        "阳光鹅卵石光效"
+      ],
+      "c": [
+        "河滩暖石",
+        "温泉热石",
+        "石块热浪微光",
+        "治愈暖石"
+      ],
+      "l": [
+        "营地休息点",
+        "温泉疗愈氛围"
+      ]
+    },
+    "variants": {
+      "riverAmber": {
+        "e": [
+          "honey amber basalt",
+          "golden riverbank pebbles"
+        ],
+        "c": [
+          "afternoon sun cobbles",
+          "rising golden motes",
+          "amber stone cluster"
+        ]
+      },
+      "spaHearth": {
+        "e": [
+          "crimson copper massage stones",
+          "five hot spa rocks"
+        ],
+        "c": [
+          "steaming thermal wisps",
+          "red hot cobble cluster",
+          "sauna stone glow"
+        ]
+      },
+      "singleMonolith": {
+        "e": [
+          "single glowing basalt rock",
+          "solitary heated boulder"
+        ],
+        "c": [
+          "lone sunset monolith",
+          "wide golden warmth rings",
+          "one big warm stone"
+        ]
+      },
+      "jadeSpring": {
+        "e": [
+          "sunlit jade pebbles",
+          "sparkling river jade stones"
+        ],
+        "c": [
+          "cool spring cobbles",
+          "shimmering green rocks",
+          "four bright jade stones"
+        ]
+      },
+      "duskCooling": {
+        "e": [
+          "twilight cooling stones",
+          "rose plum stone afterglow"
+        ],
+        "c": [
+          "dimming dusk pebbles",
+          "gentle evening stone warmth",
+          "two quiet dusk rocks"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:33.112Z",
+    "src": "324ed9eddef1720001e83c4f4537eae7730ef8b899d14811fd94d65a2f65a7c7"
+  }
 }

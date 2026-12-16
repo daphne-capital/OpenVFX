@@ -18,5 +18,120 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "all parts are effect matter; nothing to remove",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "rising heat waves",
+        "wavy air distortion",
+        "shimmering thermal ripples",
+        "warping hot air",
+        "ground mirage ripples",
+        "convection air waves",
+        "heat refraction lines"
+      ],
+      "c": [
+        "sizzling ground air",
+        "rippling desert air",
+        "scorching wavy lines",
+        "rising thermal currents",
+        "undulating heat bands",
+        "blurred hot atmosphere",
+        "radiating ground warmth",
+        "air warp overlay",
+        "sweltering air shimmer",
+        "hot pavement waves"
+      ],
+      "l": [
+        "volcano level ambiance",
+        "summer afternoon mood",
+        "engine exhaust glow",
+        "desert biome weather",
+        "furnace room air",
+        "fire hazard warmth",
+        "sunbaked wasteland",
+        "forge heat atmosphere",
+        "sci fi thruster air"
+      ]
+    },
+    "zh": {
+      "e": [
+        "热浪扭曲空气",
+        "高温上升波纹",
+        "海市蜃楼折射",
+        "地表热气蒸腾"
+      ],
+      "c": [
+        "炎热波动气流",
+        "空气折射涟漪",
+        "炙烤沙漠热气",
+        "热对流波浪"
+      ],
+      "l": [
+        "火山熔岩氛围",
+        "引擎尾气热浪",
+        "夏日柏油路特效"
+      ]
+    },
+    "variants": {
+      "desert": {
+        "e": [
+          "scorching amber desert waves",
+          "midday sand mirage shimmer"
+        ],
+        "c": [
+          "tall golden heat ripples",
+          "bright dune horizon mirage",
+          "glinting arid air warp"
+        ]
+      },
+      "volcanic": {
+        "e": [
+          "volcanic magma air warp",
+          "turbulent crimson heat waves"
+        ],
+        "c": [
+          "blistering orange ember haze",
+          "fast lava air distortion",
+          "fiery caldera thermal shimmer"
+        ]
+      },
+      "asphalt": {
+        "e": [
+          "hot asphalt road mirage",
+          "shallow pavement heat refraction"
+        ],
+        "c": [
+          "wide low highway shimmer",
+          "glint free street heat",
+          "summer tarmac air ripple"
+        ]
+      },
+      "subtle": {
+        "e": [
+          "subtle torch air shimmer",
+          "narrow delicate heat lines"
+        ],
+        "c": [
+          "gentle exhaust heat warp",
+          "light brazier air ripple",
+          "soft faint thermal waves"
+        ]
+      },
+      "arcane": {
+        "e": [
+          "violet cyan reality warp",
+          "arcane magic rift shimmer"
+        ],
+        "c": [
+          "slow sinuous ethereal waves",
+          "mystic portal air distortion",
+          "supernatural purple haze"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.716Z",
+    "src": "4f16c2256e06473996552a3fd7a2f3880d73454e4f28d5ae04d241c3494ebda3"
+  }
 }

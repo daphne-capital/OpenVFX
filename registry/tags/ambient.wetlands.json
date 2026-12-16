@@ -21,5 +21,116 @@
   "at": "2026-12-16T21:36:35.993Z",
   "passes": 2,
   "note": "seeping silt, rising bubbles, surface ripples",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "swamp bubbles side view",
+        "underwater gas seep",
+        "bubbles popping at surface",
+        "silt cloud rising bubbles",
+        "muddy pond bubble stream",
+        "surface dome popping",
+        "vertical bubble trail",
+        "wobbling underwater bubbles"
+      ],
+      "c": [
+        "murky water ambient",
+        "stagnant pool gas",
+        "aquatic floor vent",
+        "popping water rings",
+        "bayou water life",
+        "submerged gas leak",
+        "festering mire bubbles",
+        "pond floor silt",
+        "liquid surface disturbance",
+        "side scroller water vfx"
+      ],
+      "l": [
+        "platformer swamp level",
+        "toxic bog biome",
+        "witch cauldron mire",
+        "fishing spot hint",
+        "nature pond scene",
+        "dungeon flooded room",
+        "creepy marsh atmosphere"
+      ]
+    },
+    "zh": {
+      "e": [
+        "沼泽气泡",
+        "水底冒泡泡",
+        "湿地沼气"
+      ],
+      "c": [
+        "水面涟漪破裂",
+        "泥底气泡柱",
+        "池塘冒泡"
+      ],
+      "l": [
+        "横版湿地关卡",
+        "神秘泥潭氛围"
+      ]
+    },
+    "variants": {
+      "methane": {
+        "e": [
+          "sickly green marsh gas",
+          "toxic swamp methane seep",
+          "glowing green bog bubbles"
+        ],
+        "c": [
+          "noxious muddy gas column",
+          "poisonous green mire"
+        ]
+      },
+      "boiling": {
+        "e": [
+          "boiling hot spring bubbles",
+          "fast bubbling thermal pool",
+          "splashing hot water vent"
+        ],
+        "c": [
+          "rapid rolling boil",
+          "steaming geyser surface"
+        ]
+      },
+      "still": {
+        "e": [
+          "quiet deep pool bubbles",
+          "slow sparse pond rings",
+          "calm serene water seep"
+        ],
+        "c": [
+          "clear lingering ripples",
+          "peaceful lonely bubble"
+        ]
+      },
+      "mini": {
+        "e": [
+          "tiny puddle gas seep",
+          "small simmering pot bubbles",
+          "miniature surface fizz"
+        ],
+        "c": [
+          "narrow little bubble trail",
+          "compact shallow boil"
+        ]
+      },
+      "abyss": {
+        "e": [
+          "deep dark abyssal bubbles",
+          "slow giant trench bubbles",
+          "murky deep sea vent"
+        ],
+        "c": [
+          "clean dark water column",
+          "huge rising ocean bubbles"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.036Z",
+    "src": "af36936c3b6dedf6be4aebbcea688b4a187b376ca07b3ce3772a01a15d5a3493"
+  }
 }

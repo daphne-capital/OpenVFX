@@ -20,5 +20,108 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "mist plume, curl wisps and haze remain without the pipe",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "vent pipe smoke plume",
+        "idling breather vapour",
+        "curling pipe oil smoke",
+        "nozzle rhythmic mist",
+        "machine exhaust wisp",
+        "breathing vent haze",
+        "rising engine vapour",
+        "mechanical pipe steam"
+      ],
+      "c": [
+        "factory vent smoke",
+        "idle motor fumes",
+        "car engine breather",
+        "warm rising oil haze",
+        "exhaust nozzle puffs",
+        "workshop pipe fume",
+        "steaming valve vent",
+        "vertical curling mist",
+        "greasy smoke column",
+        "hot machinery vapour",
+        "looping exhaust ribbon"
+      ],
+      "l": [
+        "racing pit lane",
+        "industrial factory",
+        "car mechanic sim",
+        "engine room",
+        "steampunk machinery",
+        "vehicle idle",
+        "garage environment"
+      ]
+    },
+    "zh": {
+      "e": [
+        "变速箱油雾烟",
+        "排气管呼吸烟柱",
+        "曲轴箱通气油雾",
+        "怠速机油蒸汽"
+      ],
+      "c": [
+        "引擎喷口烟雾",
+        "车间管道废气",
+        "赛车维修区烟",
+        "机械热气缭绕"
+      ],
+      "l": [
+        "汽车修理",
+        "工业机械"
+      ]
+    },
+    "variants": {
+      "pitWallIdle": {
+        "e": [
+          "golden amber idle mist",
+          "race garage breather haze"
+        ],
+        "c": [
+          "slow curling steel vent",
+          "warm rich rafter vapour",
+          "pit stop motor smoke"
+        ]
+      },
+      "hotGearbox": {
+        "e": [
+          "overheated crimson vapour",
+          "spitting hot oil droplets"
+        ],
+        "c": [
+          "rapid pulsing tall plume",
+          "copper red engine fumes",
+          "boiling sump exhaust"
+        ]
+      },
+      "coldStartup": {
+        "e": [
+          "blue grey morning mist",
+          "gentle cold vent puffs"
+        ],
+        "c": [
+          "droplet free warmup smoke",
+          "compact chilly exhaust",
+          "pale slow engine vapour"
+        ]
+      },
+      "cleanVent": {
+        "e": [
+          "narrow straight vent column",
+          "minimal thin pipe mist"
+        ],
+        "c": [
+          "ribbonless workshop vent",
+          "crisp glinting nozzle",
+          "subtle tidy steam line"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:39.853Z",
+    "src": "46733e6ba7591af2a33be0e95922bcb2a3635a73de169d4fa73b9dfb2161d51a"
+  }
 }

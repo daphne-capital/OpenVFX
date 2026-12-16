@@ -22,5 +22,121 @@
   "at": "2026-12-16T12:00:00.000Z",
   "passes": 1,
   "note": "gust ring and dust fan remain without the grass field",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "radial grass wind wave",
+        "expanding ground gust ring",
+        "circular dust shockwave",
+        "outward field wind blast",
+        "flattening grass shock ring",
+        "top down air burst",
+        "ground impact dust ring"
+      ],
+      "c": [
+        "radial dust ripple",
+        "wind flattening meadow",
+        "landing shockwave ring",
+        "billowing air ring",
+        "grass sunburst wave",
+        "circular wind ripple",
+        "explosive air pressure ring",
+        "dust cloud ring expansion",
+        "radial debris wave",
+        "field stomp wave",
+        "downward blast ripple"
+      ],
+      "l": [
+        "superhero landing",
+        "boss stomp attack",
+        "helicopter wash",
+        "wind magic spell",
+        "meteor ground impact",
+        "open world weather",
+        "action rpg aoe",
+        "power slam shockwave",
+        "storm gust",
+        "battlefield blast"
+      ]
+    },
+    "zh": {
+      "e": [
+        "地面下击暴流尘环",
+        "圆形风浪压倒草丛",
+        "扩散尘扇冲击波",
+        "草地径向气浪"
+      ],
+      "c": [
+        "落地冲击波",
+        "风压尘圈",
+        "草浪散开",
+        "空气爆裂波纹"
+      ],
+      "l": [
+        "重踏范围技",
+        "气象风暴"
+      ]
+    },
+    "variants": {
+      "prairieSquall": {
+        "e": [
+          "golden prairie wind squall",
+          "wheat field dust blast"
+        ],
+        "c": [
+          "wide ochre grass wave",
+          "late summer gust ring",
+          "broad flattened meadow"
+        ]
+      },
+      "coldDowndraft": {
+        "e": [
+          "cold slate blue downdraft",
+          "crisp arctic wind ring"
+        ],
+        "c": [
+          "turbulent cold air burst",
+          "fast blue gust shockwave",
+          "chilly stormy field blast"
+        ]
+      },
+      "redEarthGale": {
+        "e": [
+          "red earth desert gale",
+          "terracotta radial dust blast"
+        ],
+        "c": [
+          "arid scrub grit ring",
+          "dense red clay wind fan",
+          "outback dry dust wave"
+        ]
+      },
+      "meadowBreeze": {
+        "e": [
+          "soft meadow breeze ring",
+          "gentle thin grass ripple"
+        ],
+        "c": [
+          "light field wind puff",
+          "delicate smooth air wave",
+          "quiet whisper gust"
+        ]
+      },
+      "pureGrassWave": {
+        "e": [
+          "clean grass wind wave",
+          "dustless meadow ripple"
+        ],
+        "c": [
+          "pure bent grass ring",
+          "clear air field wave",
+          "no dust lawn gust"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:40.019Z",
+    "src": "11bf1a1c4df5c36f25effb67f42020638ade777788aed4ea74303770ab7d44cc"
+  }
 }

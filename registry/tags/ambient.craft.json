@@ -25,5 +25,119 @@
   "note": "ink line, shade, sheen, drops and paper grain remain",
   "flags": [
     "basic-shape:nib"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "swelling ink outline",
+        "fountain pen loop",
+        "pear ink sketch",
+        "tapered nib line",
+        "inked pear stroke",
+        "variable width stroke"
+      ],
+      "c": [
+        "animated ink outline",
+        "thick thin pen line",
+        "calligraphic curve",
+        "drawing pear shape",
+        "wet ink trace",
+        "nib pressure curve",
+        "hand inked loop",
+        "expressive ink line",
+        "stylized pen sketch",
+        "looping ink contour",
+        "illustrator pen stroke",
+        "dip pen line"
+      ],
+      "l": [
+        "sketchbook game ui",
+        "art studio craft",
+        "journal drawing effect",
+        "drawing minigame",
+        "paper craft style",
+        "storybook illustration",
+        "handcrafted aesthetic",
+        "ink art transition",
+        "notebook margin art"
+      ]
+    },
+    "zh": {
+      "e": [
+        "钢笔粗细线条",
+        "手绘梨形墨线",
+        "笔尖压感绘线"
+      ],
+      "c": [
+        "书法笔触",
+        "墨水勾线",
+        "钢笔素描"
+      ],
+      "l": [
+        "手账插画",
+        "绘画小游戏",
+        "手绘风格"
+      ]
+    },
+    "variants": {
+      "calligraphy": {
+        "e": [
+          "broad flat calligraphy nib",
+          "crisp thick thin strokes"
+        ],
+        "c": [
+          "steady formal ink hand",
+          "clean ribbon pen line",
+          "classic dip nib curve"
+        ]
+      },
+      "scribble": {
+        "e": [
+          "fast shaky ink doodle",
+          "trembling thin sketch line"
+        ],
+        "c": [
+          "nervous quick scribble",
+          "unshaded rough pen loop",
+          "jittery notebook sketch"
+        ]
+      },
+      "blueprint": {
+        "e": [
+          "blue drafting pen line",
+          "steady technical ink trace"
+        ],
+        "c": [
+          "even blue draughtsman stroke",
+          "clean architecture ink curve",
+          "splatter free blue outline"
+        ]
+      },
+      "brush": {
+        "e": [
+          "heavy loaded red brush",
+          "thick wet paint stroke"
+        ],
+        "c": [
+          "spitting ink drop brush",
+          "bold swelling sumi line",
+          "warm crimson brush curve"
+        ]
+      },
+      "tiny": {
+        "e": [
+          "tiny margin ink doodle",
+          "small delicate thin pear"
+        ],
+        "c": [
+          "clean miniature sketch line",
+          "minimal grain small drawing",
+          "dainty corner pen stroke"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-16T21:38:32.622Z",
+    "src": "114f136390dedb837b735d4ee4ed64afc208ed45a53cbfb8268c8b1dce972050"
+  }
 }
