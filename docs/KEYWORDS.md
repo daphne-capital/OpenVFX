@@ -100,7 +100,11 @@ and the old address redirects.
 
 ## Checks
 
-`node tools/release.mjs check` runs every check in one command (types, tests, gate, coverage, pages, hygiene, the
-keyword index and a resolve check) and prints one summary; with `--since <ref>` it also lists the effects that draw
-differently since that commit (`node tools/digest.mjs diff <ref>`). `node tools/accept.mjs` measures, per host,
+After `npm install`, run `node tools/release.mjs check --strict --logs` on a clean checkout. It checks types and
+the generated registry, compiles preset candidates, runs the tests, checks coverage, pages and hygiene, builds
+the keyword index and checks resolution. Full logs go in `.work/release/<commit>/`. The push hook requires a
+complete, passing run on the same commit with a clean tree at both ends. A run with `--skip` is diagnostic only.
+
+Add `--since <ref>` to list effects that draw differently since that commit (`node tools/digest.mjs diff <ref>`).
+`node tools/accept.mjs` measures, per host,
 how often code written from the public instructions alone gets a playing effect from a keyword.
