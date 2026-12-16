@@ -59,3 +59,78 @@ test('screen: jobs only for effects with a current sheet and no screen yet; outp
     assert.deepEqual(screen.plan(f.ctx), []);
   } finally { f.done(); }
 });
+
+import names, { CONTROLS as NAME_CONTROLS } from './names.mjs';
+import translate from './translate.mjs';
+import acceptType from './accept.mjs';
+import { readFileSync } from 'node:fs';
+
+function repoFixture() {
+  const f = fixture();
+  mkdirSync(join(f.root, 'catalog', 'domains'), { recursive: true });
+  mkdirSync(join(f.root, 'keywords'), { recursive: true });
+  writeFileSync(join(f.root, 'catalog', 'domains', 'x.json'), JSON.stringify({ id: 'x', families: [{ id: 'f', ideas: [
+    { id: 'a', title: 'A', cue: 'A glow over Quiller fields, then Quiller hills and the Brontex tower.' },
+    { id: 'b', title: 'B', cue: 'Sparks near Brontex.' }] }] }));
+  writeFileSync(join(f.root, 'keywords', 'block.json'), JSON.stringify({ v: 1, names: [] }));
+  f.ctx.readJson = (p) => { try { return JSON.parse(readFileSync(join(f.root, p), 'utf8')); } catch { return null; } };
+  return f;
+}
+
+test('names: asks each unusual word once, refuses a control, collect adds names and checked words', () => {
+  const f = repoFixture();
+  try {
+    const [job, ...rest] = names.plan(f.ctx);
+    assert.equal(rest.length, 0);
+    assert.ok(job.in.words.includes('Quiller') && job.in.words.includes('Brontex'));
+    assert.ok(job.in.controls.every((c) => NAME_CONTROLS.includes(c) && job.in.words.includes(c)));
+    assert.equal(names.accept(job, { names: ['Brontex'] }).ok, true);
+    assert.equal(names.accept(job, { names: [job.in.controls[0]] }).ok, false);
+    assert.equal(names.accept(job, { names: ['Nothere'] }).ok, false);
+    const [file] = names.collect(job, { names: ['Brontex'] }, f.ctx);
+    assert.deepEqual(file.json.names, ['Brontex']);
+    assert.deepEqual(file.json.checked, ['brontex', 'quiller']);
+    writeFileSync(join(f.root, file.path), JSON.stringify(file.json));
+    assert.deepEqual(names.plan(f.ctx), []);
+  } finally { f.done(); }
+});
+
+test('translate: script, known words, coverage and controls are checked; collect merges', async () => {
+  const f = repoFixture();
+  try {
+    f.ctx.registry = () => ({ effects: [{ id: 'fire.wall', title: 'Fire wall', category: 'fire', find: { en: ['flame wall'] } }, { id: 'ice.shard', title: 'Ice shard', category: 'ice' }] });
+    f.ctx.kinds = () => [];
+    const jobs = (await translate.plan(f.ctx));
+    const zh = jobs.find((j) => j.in.lang === 'zh');
+    assert.ok(zh && jobs.some((j) => j.in.lang === 'fr') && !jobs.some((j) => j.in.lang === 'en'));
+    assert.ok(zh.in.controls.includes('fire') && zh.in.terms.includes('explosion'));
+    const answer = {};
+    const dict = { fire: '火', ice: '冰', explosion: '爆炸', wall: '墙', shard: '碎片', flame: '火焰', neon: '霓虹', toon: '卡通', pixel: '像素' };
+    for (const t of zh.in.terms) answer[t.split(' ').map((w) => dict[w] ?? `字${w.length}`).join('')] = t.split(' ');
+    answer['火'] = ['fire'];
+    let r = await translate.accept(zh, answer, f.ctx);
+    assert.equal(r.ok, true, r.errors.join('; '));
+    r = await translate.accept(zh, { ...answer, wall: ['wall'] }, f.ctx);
+    assert.match(r.errors.join(), /script/);
+    r = await translate.accept(zh, { ...answer, 墙: ['banana'] }, f.ctx);
+    assert.match(r.errors.join(), /English words/);
+    const wrong = Object.fromEntries(Object.entries(answer).filter(([k]) => k !== '火' && k !== '火焰'));
+    wrong['水'] = ['fire'];
+    r = await translate.accept(zh, wrong, f.ctx);
+    assert.match(r.errors.join(), /control/);
+    const [file] = translate.collect(zh, { 火: ['fire'] }, f.ctx);
+    assert.deepEqual(file.json, { v: 1, lang: 'zh', terms: { 火: ['fire'] } });
+  } finally { f.done(); }
+});
+
+test('accept type: a malformed output is refused; a run is measured, pass or fail', async () => {
+  const job = { id: 'a-node-x', in: { keyword: 'fire wall', host: 'node', llms: 'registry/llms.txt' } };
+  assert.match(acceptType.brief(job), /Read only this file/);
+  assert.equal((await acceptType.accept(job, {})).ok, false);
+  const failed = await acceptType.accept(job, { code: 'console.log(1);\n', effect: 'fire.wall' });
+  assert.equal(failed.ok, true);
+  assert.equal(failed.stats.pass, false);
+  const passed = await acceptType.accept(job, { code: "import { createVfx } from './vfx/core/player.ts';\nimport { neon } from './vfx/themes/neon.ts';\nimport w from './vfx/effects/fire/wall.ts';\ncreateVfx({ theme: neon, effects: [w] }).play('fire.wall', { x: 0, y: 0 });\n" });
+  assert.equal(passed.stats.pass, true);
+  assert.deepEqual(acceptType.collect(job, {}), []);
+});
