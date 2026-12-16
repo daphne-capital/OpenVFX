@@ -1,17 +1,17 @@
 {
   "id": "reward.checkpoint",
-  "author": "neon",
+  "author": "fix2-3",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/reward/checkpoint.ts": "e1b75331db81b3b34618c211caafd808b9f0a031136e831db6dfcf4fa07c7ae2",
-    "shapes/basic.ts": "e9ccf2bc5ce59da4a6e6053a68e132819b1abd9de5f548cdd6f6477fcc149c4b",
-    "shapes/flag.ts": "10cf168fd6f2172b5ebecf5e8e2bc43e8cb72553045cb9837a676b67150bc8ca",
+    "effects/reward/checkpoint.ts": "4c3f82d86ccffdea41f1e9f85dc58a443d0edaa0322f29df4e586787cd9bc14c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/flag.ts": "295ce7de88d62a0532290cf296a4f610b62833225d411135ef1bf662466b119c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "sheet": "31db41decada9c834b5675f72be0e0772a071745f5e93db96fd8c459cf5b2a47",
-  "at": "2026-12-14T09:33:42.538Z",
+  "sheet": "5352628ab424b9f0e02487c9169d177b5e512b95c17f710a3ca3f3a66ca0cd22",
+  "at": "2026-12-16T22:15:04.523Z",
   "history": []
 }

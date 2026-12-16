@@ -69,18 +69,18 @@ export const checkpointFlag = defineShape({
   float sheenPos = fx - (wy / max(p_height, 0.1)) * 0.22;
   float snap = exp(-pow((sheenPos - p_ripple) * 4.8, 2.0)) * p_flash;
   float fold = clamp(0.5 + 0.5 * slope * 2.4, 0.0, 1.0);
-  float trim = smoothstep(0.58, 0.74, vFrac) * (1.0 - smoothstep(0.84, 0.95, vFrac));
-  float hoist = 1.0 - smoothstep(0.0, 0.16, fx);
+  float trim = smoothstep(0.54, 0.70, vFrac) * (1.0 - smoothstep(0.86, 0.96, vFrac));
+  float hoist = 1.0 - smoothstep(0.0, 0.28, fx);
 
   float isSoft = smoothstep(0.05, 0.4, EDGE);
   // Soft themes: glowing luminous ribbon of light with subtle cloth folds and bright trim.
-  vec3 softCol = mix(c0, c2, trim * 0.65 + (1.0 - fold) * 0.2);
-  softCol = mix(softCol, c1, clamp(snap * 0.85 + fold * 0.35 + hoist * 0.45, 0.0, 1.0));
+  vec3 softCol = mix(c0, c2, clamp(trim * 0.85 + (1.0 - fold) * 0.28, 0.0, 1.0));
+  softCol = mix(softCol, c1, clamp(snap * 0.9 + max(fold - 0.45, 0.0) * 0.65 + hoist * 0.78, 0.0, 1.0));
 
   // Flat/pixel themes: crisp cel-shaded pennant with bold c2 trim stripe and angled c1 light sheen.
   vec3 flatCol = c0;
-  flatCol = mix(flatCol, c2, fillw(0.45 - trim, 0.1));
-  flatCol = mix(flatCol, c1, fillw(0.62 - (snap * 0.95 + fold * 0.26 + hoist * 0.4), 0.1));
+  flatCol = mix(flatCol, c2, fillw(0.40 - trim, 0.1));
+  flatCol = mix(flatCol, c1, fillw(0.45 - (snap * 0.95 + max(fold - 0.50, 0.0) * 0.85 + hoist * 0.78), 0.1));
   vec3 col = mix(flatCol, softCol, isSoft);
 
   // Keep toon ink proportional when the flag is small or furled so it never collapses into a solid black smudge.

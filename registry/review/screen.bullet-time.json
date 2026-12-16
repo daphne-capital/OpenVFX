@@ -1,0 +1,15 @@
+{
+  "id": "screen.bullet-time",
+  "author": "build2-1",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/screen/bullet-time.ts": "8fa847ba508bacd0fecfa3c1e8fe750cefce88513f770344909983ae390375cd",
+    "shapes/bullet-time.ts": "3e9c9dfac0680a907e73344727322948252f97aa12d20a8e1b570971efe02880"
+  },
+  "sheet": "d7ed0acbbede405d102a25423094681813f2f5b1fd26e380f92181e66cfbffe0",
+  "at": "2026-12-16T22:23:18.262Z",
+  "history": []
+}

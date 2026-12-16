@@ -27,8 +27,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const chunk = fx.look.chunk;
   const soft = fx.look.edge > 0.2;
   const flat = fx.look.solid > 0;
-  // Over a light background some themes darken `core` into deep ink; keep the highlight bright and recolourable.
+  // Over a light background some themes darken `core` into deep ink; keep the default highlight bright.
   const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
+  const role = (part: string, base: Role, custom: Role): Role => (fx.recoloured(part) ? custom : base);
   const targetNow = (): Vec2 => fx.target ?? [reach, 0];
 
   // ---- 1. Origin heart / plus flash (`heart`): pops where the pickup lay and rises 0.3 units as it fades/shrinks.
@@ -39,15 +40,15 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'heart', dur: flat ? 0.31 : 0.35,
     pos: (u) => [0, rise * ease.outCubic(u)],
     size: heartSize * 1.42 * k,
-    color: 'good', color2: hot, glow: soft ? 0.85 : 0.15,
+    color: role('heart', 'good', 'primary'), color2: role('heart', hot, 'accent'), glow: soft ? 0.85 : 0.15,
     alpha: soft ? keys([0, 0.55], [0.15, 1], [0.62, 0.85], [1, 0]) : 1,
-    p: { size: heartPop, medkit, gloss: 0.6 },
+    p: { size: heartPop, medkit, gloss: 0.78 },
   });
   if (soft) {
     fx.shape(glow, {
       name: 'heart', dur: 0.25,
       pos: (u) => [0, rise * 0.7 * ease.outCubic(u)],
-      size: heartSize * 1.95 * k, color: 'good', color2: hot, glow: 1,
+      size: heartSize * 1.95 * k, color: role('heart', 'good', 'secondary'), color2: role('heart', hot, 'primary'), glow: 1,
       alpha: keys([0, 0.6], [0.2, 0.78], [1, 0]), p: { radius: 0.9, power: 1.9 },
     });
   }
@@ -85,9 +86,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
     },
     draw(s, pen: Pen, t, io) {
       const dst = fx.target ?? [reach, 0];
+      const plusRec = fx.recoloured('pluses');
       // Gravity shapes how high the leaping arcs loft; top-down (gravity: 0) keeps a flatter direct curve.
       const gScale = 0.42 + 0.58 * clamp01(io.gravity * 0.5 + 0.5);
+      let idx = 0;
       for (const p of s.items) {
+        const i = idx;
+        idx += 1;
         const age = t - p.delay;
         if (age >= 0 && age < p.dur) {
           const u = clamp01(age / p.dur);
@@ -99,7 +104,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
           const arrive = u > 0.8 ? 1 - (u - 0.8) / 0.2 : 1;
           const sz = (p.size / Math.sqrt(chunk)) * (flat ? pop * arrive : 0.55 + 0.45 * pop * arrive);
           if (sz > 0.02) {
-            const col: Role = u < 0.2 || u > 0.78 ? hot : 'good';
+            const col: Role = plusRec
+              ? (u < 0.2 || u > 0.78 ? 'accent' : (i % 2 === 1 ? 'secondary' : 'primary'))
+              : (u < 0.2 || u > 0.78 ? hot : 'good');
             pen.mark({
               x, y, size: sz, rot: p.rot, sprite: 'cross', color: col,
               alpha: soft ? pop * arrive : 1, glow: soft ? 0.9 : 0, rand: p.r,
@@ -143,8 +150,12 @@ function make(fx: Fx<Params>, calm: boolean): void {
       },
       draw(s, pen: Pen, t, io) {
         const dst = fx.target ?? [reach, 0];
+        const moteRec = fx.recoloured('motes');
         const gScale = 0.42 + 0.58 * clamp01(io.gravity * 0.5 + 0.5);
+        let idx = 0;
         for (const p of s.items) {
+          const i = idx;
+          idx += 1;
           const age = t - p.delay;
           if (age >= 0 && age < p.dur) {
             const u = clamp01(age / p.dur);
@@ -156,7 +167,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
             const arrive = u > 0.78 ? 1 - (u - 0.78) / 0.22 : 1;
             const sz = (p.size / Math.sqrt(chunk)) * (flat ? pop * arrive : 0.5 + 0.5 * pop * arrive);
             if (sz > 0.015) {
-              const col: Role = u < 0.3 ? hot : 'good';
+              const col: Role = moteRec
+                ? (u < 0.32 || i % 3 === 0 ? 'accent' : 'secondary')
+                : (u < 0.3 ? hot : 'good');
               // Subtle trail bead behind the leaping mote in soft themes so the curving flight path reads at a glance.
               if (soft && u > 0.08 && u < 0.9) {
                 const uPrev = Math.max(0, u - 0.1);
@@ -165,7 +178,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
                 const px = p.sx + (dst[0] - p.sx) * progP + io.wind * 0.08 * loftP;
                 const py = p.sy + (dst[1] - p.sy) * progP + p.arc * gScale * loftP + p.sway * loftP;
                 pen.mark({
-                  x: px, y: py, size: sz * 0.7, sprite: 'mote', color: 'good',
+                  x: px, y: py, size: sz * 0.7, sprite: 'mote', color: moteRec ? 'secondary' : 'good',
                   alpha: 0.48 * pop * arrive, glow: 0.9, rand: p.r,
                 });
               }
@@ -185,7 +198,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     name: 'blink', at: 0.26, dur: 0.21,
     pos: targetNow,
     size: (u) => (0.2 + 0.34 * bump(0.26)(u)) * k,
-    rot: 0, color: 'good', color2: hot, glow: soft ? 0.95 : 0.15,
+    rot: 0, color: role('blink', 'good', 'accent'), color2: role('blink', hot, 'primary'), glow: soft ? 0.95 : 0.15,
     alpha: soft ? keys([0, 0], [0.22, 0.85], [1, 0]) : 1,
     p: {
       radius: flat ? keys([0, 0.15], [0.26, 0.86], [0.85, 0.02], [1, 0]) : 0.86,
@@ -195,7 +208,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (soft) {
     fx.shape(glow, {
       name: 'blink', at: 0.25, dur: 0.25, pos: targetNow,
-      size: 0.88 * k, color: 'good', color2: hot, glow: 1,
+      size: 0.88 * k, color: role('blink', 'good', 'secondary'), color2: role('blink', hot, 'accent'), glow: 1,
       alpha: keys([0, 0], [0.26, 0.78], [1, 0]), p: { radius: 0.9, power: 1.8 },
     });
   }
@@ -205,7 +218,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     life: [0.14, 0.19], from: { shape: 'disc', r: 0.24, at: [reach, 0] },
     dir: UP, spread: 1.0, speed: [0.45, 0.95], gravity: -1.8, drag: 1.5,
     size: [0.08, 0.13], sizeOver: bump(0.3), alphaOver: fade(0.1, 0.4),
-    rot: 0, color: [hot, 'good'], glow: soft ? 0.95 : 0.1,
+    rot: 0, color: fx.recoloured('blink') ? ['accent', 'primary'] : [hot, 'good'], glow: soft ? 0.95 : 0.1,
     each: (p) => {
       if (fx.target) {
         p.x += fx.target[0] - reach;
@@ -222,13 +235,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
   if (flat) {
     fx.shape(solidRing, {
       name: 'ring', space: 'ground', at: 0.25, dur: 0.26, pos: footPos,
-      size: ringSize * 1.15 * k, color: 'good', color2: hot, glow: 0,
+      size: ringSize * 1.15 * k, color: role('ring', 'good', 'secondary'), color2: role('ring', hot, 'accent'), glow: 0,
       p: { radius: ramp(0.18, 0.86, ease.outCubic), width: keys([0, 0.18], [0.55, 0.12], [0.88, 0], [1, 0]) },
     });
   } else {
     fx.shape(ring, {
       name: 'ring', space: 'ground', at: 0.25, dur: 0.3, pos: footPos,
-      size: ringSize * 1.2 * k, color: 'good', color2: hot, glow: 0.78,
+      size: ringSize * 1.2 * k, color: role('ring', 'good', 'secondary'), color2: role('ring', hot, 'accent'), glow: 0.78,
       alpha: keys([0, 0], [0.18, 0.85], [1, 0]),
       p: { radius: ramp(0.16, 0.86, ease.outCubic), width: ramp(0.14, 0.03, ease.out), bloom: 0.7 },
     });
@@ -236,7 +249,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
 
   // ---- 6. Gentle scene light (`light`) ----
   fx.light({
-    name: 'light', dur: 0.52, pos: [reach * 0.5, 0.1], color: 'good', radius: 3.2 * k,
+    name: 'light', dur: 0.52, pos: [reach * 0.5, 0.1], color: role('light', 'good', 'primary'), radius: 3.2 * k,
     intensity: keys([0, 0.9], [0.22, 0.55], [0.58, 1.15], [1, 0]),
   });
 
@@ -250,6 +263,8 @@ export default defineEffect({
   id: 'pickup.heart',
   title: 'Health pickup',
   category: 'pickup',
+  kind: 'motes',
+  objects: [],
   use: 'The player grabs a heart, medkit or health orb: a flash pops and rises where it lay while plus signs and motes arc into the player (pass target) and a gentle ring opens at their feet.',
   find: {
     en: ['health pickup', 'heart pickup', 'medkit', 'health orb', 'collect heart', 'heal pickup', 'hp restore', 'life pickup'],
@@ -268,7 +283,7 @@ export default defineEffect({
     arcHeight: { default: 0.65, min: 0.15, max: 1.3, about: 'How high the curving arcs of plus signs and motes bow upward in flight, in units.' },
     heartSize: { default: 0.56, min: 0.25, max: 0.9, about: 'Size of the initial heart or plus flash where the pickup lay, in units.' },
     medkit: { default: 0, min: 0, max: 1, about: 'Shape of the pickup flash: 0 is a heart, 1 is a medical plus sign.' },
-    motes: { default: 7, min: 0, max: 18, about: 'Number of glowing motes leaping along the arcs beside the plus signs.' },
+    motes: { default: 7, min: 0, max: 18, about: 'Number of glowing motes leaping along the arcs beside the plus signs (0 for none).' },
     ringSize: { default: 0.82, min: 0.4, max: 1.6, about: 'Radius of the gentle ring opening at the player\'s feet on contact, in units.' },
   },
   variants: {

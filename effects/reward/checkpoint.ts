@@ -1,5 +1,5 @@
 import { defineEffect, ease, fade, fall, keys, ramp } from '../../core/index.ts';
-import type { Fx, Rgb, Role } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
 import { disc, glow, ring } from '../../shapes/basic.ts';
 import { checkpointFlag } from '../../shapes/flag.ts';
 import { solidRing } from '../../shapes/solid.ts';
@@ -9,7 +9,6 @@ type Params = 'poleHeight' | 'ringSize' | 'flagSize' | 'swallowtail' | 'wave' | 
 const DURATION = 1.5;
 const UP = Math.PI / 2;
 const ROOM = 1.22;
-const lum = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
 /** Both normal and reduced-motion builds share one function; `calm` softens the flag wave and removes zoom punch. */
 function make(fx: Fx<Params>, calm: boolean): void {
@@ -25,31 +24,27 @@ function make(fx: Fx<Params>, calm: boolean): void {
   const pixel = fx.look.theme.pixel > 0;
   const chunk = fx.look.chunk;
 
-  // Guard against themes (neon on light) where `core` turns dark blue over pale backgrounds.
-  const hot: Role = lum(fx.look.rgb.core) > lum(fx.look.rgb.good) ? 'core' : 'good';
-  const goodToGold: readonly Role[] = [hot, 'good', 'gold'];
-
-  // ---- 1. Floor ring in the good role spreading outward when the checkpoint is touched, plus a gentle snap echo.
+  // ---- 1. Floor ring spreading outward when the checkpoint is touched, plus a gentle snap echo.
   if (flat) {
     fx.shape(solidRing, {
       name: 'ring', space: 'ground', dur: 0.62, size: ringR * ROOM,
-      color: 'good', color2: hot, glow: 0,
+      color: 'primary', color2: 'core', glow: 0,
       p: { radius: ramp(0.12 / ROOM, 0.96 / ROOM, ease.outCubic), width: ramp(0.14 / ROOM, 0) },
     });
     fx.shape(solidRing, {
       name: 'ring', space: 'ground', at: rise, dur: 0.44, size: ringR * 0.76 * ROOM,
-      color: 'gold', color2: hot, glow: 0,
+      color: 'secondary', color2: 'accent', glow: 0,
       p: { radius: ramp(0.18 / ROOM, 0.92 / ROOM, ease.outCubic), width: ramp(0.1 / ROOM, 0) },
     });
   } else {
     fx.shape(ring, {
       name: 'ring', space: 'ground', dur: 0.66, size: ringR * ROOM,
-      color: 'good', color2: hot, glow: 0.85, alpha: fall(0.25, ease.out),
+      color: 'primary', color2: 'core', glow: 0.85, alpha: fall(0.25, ease.out),
       p: { radius: ramp(0.1 / ROOM, 0.96 / ROOM, ease.outCubic), width: ramp(0.13 / ROOM, 0.025 / ROOM, ease.out), bloom: 0.7 },
     });
     fx.shape(ring, {
       name: 'ring', space: 'ground', at: rise, dur: 0.5, size: ringR * 0.78 * ROOM,
-      color: 'gold', color2: hot, glow: 0.75, alpha: keys([0, 0], [0.15, 0.65], [1, 0]),
+      color: 'secondary', color2: 'accent', glow: 0.75, alpha: keys([0, 0], [0.15, 0.65], [1, 0]),
       p: { radius: ramp(0.16 / ROOM, 0.94 / ROOM, ease.outCubic), width: ramp(0.09 / ROOM, 0.02 / ROOM, ease.out), bloom: 0.6 },
     });
   }
@@ -65,7 +60,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     tail: 0,
     width: keys([0, poleW * 0.9], [uPoleTop, poleW], [0.76, poleW * 0.85], [0.96, 0]),
     taper: (s) => 0.72 + 0.28 * Math.sin(s * Math.PI),
-    color: ['good', 'good', hot],
+    color: ['secondary', 'primary', 'core'],
     alpha: flat ? 1 : keys([0, 0.9], [0.72, 0.85], [1, 0]),
     glow: soft ? 0.88 : 0.15,
   });
@@ -88,7 +83,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       return [flagAnchorX, flagStartY + (flagTopY - flagStartY) * climb];
     },
     size: (u) => (flat && u > 0.91 ? 0 : flagQuad),
-    color: 'good', color2: hot, color3: 'gold',
+    color: 'primary', color2: 'accent', color3: 'secondary',
     glow: soft ? 0.78 : 0.12,
     alpha: flat ? 1 : keys([0, 0.65], [0.08, 0.95], [uFadeStart, 0.92], [1, 0]),
     p: {
@@ -127,7 +122,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
     fx.shape(glow, {
       name: 'finial', at: finialAt, dur: finialDur, pos: [0, H],
       size: keys([0, 0.1 * fScale], [0.08, 0.44 * fScale], [0.28, 0.26 * fScale], [0.88, 0.2 * fScale], [1, 0.04 * fScale]),
-      color: 'good', color2: hot, glow: 1,
+      color: 'accent', color2: 'core', glow: 1,
       alpha: keys([0, 0], [0.06, 0.95], [0.3, 0.68], [0.86, 0.48], [1, 0]),
       p: { power: 1.85 },
     });
@@ -135,9 +130,9 @@ function make(fx: Fx<Params>, calm: boolean): void {
   fx.shape(disc, {
     name: 'finial', at: finialAt, dur: finialDur, pos: [0, H],
     size: keys([0, 0.04 * fScale], [0.08, 0.15 * fScale], [0.25, 0.098 * fScale], [0.88, 0.085 * fScale], [0.98, 0]),
-    color: 'gold', color2: hot, glow: soft ? 0.92 : 0.15,
+    color: 'accent', color2: 'core', glow: soft ? 0.92 : 0.15,
     alpha: flat ? 1 : keys([0, 0.6], [0.08, 1], [0.3, 0.85], [0.88, 0.68], [1, 0]),
-    p: { radius: 0.72, bloom: soft ? 0.65 : 0 },
+    p: { radius: 0.72, bloom: soft ? 0.65 : 0, hole: -1 },
   });
 
   // ---- 5. Motes rising gently around the vertical pole with real buoyant gravity.
@@ -152,7 +147,7 @@ function make(fx: Fx<Params>, calm: boolean): void {
       size: [0.045, 0.075],
       sizeOver: keys([0, 0.25], [0.18, 1], [0.72, 0.78], [0.95, 0]),
       alphaOver: flat ? 1 : fade(0.12, 0.38),
-      color: goodToGold, glow: soft ? 0.95 : 0.2,
+      color: ['core', 'primary', 'secondary'], glow: soft ? 0.95 : 0.2,
     });
   }
 
@@ -168,13 +163,13 @@ function make(fx: Fx<Params>, calm: boolean): void {
       sizeOver: keys([0, 0.25], [0.18, 1], [0.7, 0.72], [0.95, 0]),
       rot: [0, 1.5], spin: calm ? 0 : [-3.5, 3.5],
       alphaOver: flat ? 1 : fade(0.06, 0.35),
-      color: [hot, 'gold', 'good'], glow: soft ? 0.95 : 0.2,
+      color: ['core', 'accent', 'secondary'], glow: soft ? 0.95 : 0.2,
     });
   }
 
   // ---- 7. Warm checkpoint light, bright two-note chime, and gentle snap zoom.
   fx.light({
-    name: 'light', pos: [0, H * 0.72], dur: 1.38, color: 'good',
+    name: 'light', pos: [0, H * 0.72], dur: 1.38, color: 'primary',
     intensity: keys([0, 0.85 * k], [uTop, 1.45 * k], [0.45, 0.7 * k], [1, 0]),
     radius: Math.max(2.5, ringR * 2.4),
   });
@@ -190,6 +185,8 @@ export default defineEffect({
   id: 'reward.checkpoint',
   title: 'Checkpoint reached',
   category: 'reward',
+  kind: 'strips',
+  objects: ['flag'],
   use: 'The player reaches a checkpoint or save post: place it at the base of the post on the ground so the flag runs up and snaps open overhead.',
   find: {
     en: ['checkpoint', 'save point', 'flag', 'flagpole', 'progress saved', 'checkpoint flag', 'banner', 'respawn point'],
@@ -202,15 +199,14 @@ export default defineEffect({
   center: [0, 0.75],
   // At poleHeight 2.5, ringSize 1.9, flagSize 1.6, the rising sparkles/motes and wide floor ring reach ~3.4 units from center.
   extentMax: 3.6,
-  source: 'platformers/flag-unfurls-on-touch',
   params: {
     poleHeight: { default: 1.5, min: 0.8, max: 2.5, about: 'Height the flag runs up the vertical pole in units; 1.5 stands just above a character.' },
     ringSize: { default: 1.05, min: 0.45, max: 1.9, about: 'Radius of the checkpoint ring spreading on the floor, in units.' },
     flagSize: { default: 1, min: 0.5, max: 1.6, about: 'Overall size of the snapping pennant flag: 0.5 a tiny marker, 1.6 a grand banner.' },
     swallowtail: { default: 0.35, min: 0, max: 1, about: 'Shape of the flag fly end: 0 is a pointed triangular pennant, 1 is a notched swallowtail banner.' },
     wave: { default: 1, min: 0.15, max: 2.2, about: 'Strength of the cloth ripple and breeze wave across the flag.' },
-    motes: { default: 14, min: 0, max: 32, about: 'How many bright motes drift up along the pole.' },
-    sparkles: { default: 7, min: 0, max: 18, about: 'Sparkles that burst around the top of the pole when the flag snaps open.' },
+    motes: { default: 14, min: 0, max: 32, about: 'How many bright motes drift up along the pole (0 for none).' },
+    sparkles: { default: 7, min: 0, max: 18, about: 'Sparkles that burst around the top of the pole when the flag snaps open (0 for none).' },
     riseTime: { default: 0.3, min: 0.14, max: 0.52, about: 'Seconds the flag takes to run up the pole before snapping open at the top.' },
   },
   variants: {
@@ -229,7 +225,7 @@ export default defineEffect({
     },
     mini: {
       about: 'A compact micro checkpoint for tight levels: a short pole, small pennant, tight ring and quiet chime.',
-      params: { poleHeight: 0.95, flagSize: 0.62, ringSize: 0.6, motes: 6, sparkles: 4 },
+      params: { poleHeight: 1.0, flagSize: 0.72, ringSize: 0.7, motes: 8, sparkles: 5 },
       volume: 0.7, pitch: 1.3,
     },
     campfire: {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "pickup.heart",
   "src": {
-    "effects/pickup/heart.ts": "ba6ca3d20284fecea50c2a7998be12eab88acbd8ea36eb2579e1f7e5cfcb79e6"
+    "effects/pickup/heart.ts": "d874946f40ee156b988bd930aa2b2361d041c77fe2721ffda65707b485e49906"
   },
   "kind": "motes",
   "kind2": "rings",
