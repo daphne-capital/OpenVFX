@@ -25,5 +25,11 @@
   "fixes": [
     "bare n -> c: little-left"
   ],
-  "flags": []
+  "flags": [],
+  "themes": {
+    "neon": "c",
+    "toon": "y",
+    "pixel": "c"
+  },
+  "themesBy": "critic:pilot-review"
 }

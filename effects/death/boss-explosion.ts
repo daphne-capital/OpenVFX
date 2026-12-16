@@ -205,7 +205,7 @@ function buildBossDeath(fx: Fx<Param>, calm: boolean): void {
         color2: 'core',
         alpha: 1,
         glow: 0.85,
-        p: { radius: 0.72, bloom: 0.5 },
+        p: { radius: 0.72, bloom: 0.5, hole: -1 },
       });
     } else {
       fx.shape(burst, {
@@ -313,7 +313,7 @@ function buildBossDeath(fx: Fx<Param>, calm: boolean): void {
     dur: ringDur * 0.8,
     size: ringR * 0.84 * ROOM,
     color: 'accent',
-    color2: 'primary',
+    color2: 'secondary',
     alpha: 1,
     glow: 0.85,
     p: {
@@ -350,7 +350,7 @@ function buildBossDeath(fx: Fx<Param>, calm: boolean): void {
       dur: Math.min(tail * 0.86, 1.52),
       size: ramp(bloomR * 1.35, bloomR * 1.65, ease.outCubic),
       color: 'secondary',
-      color2: 'primary',
+      color2: 'accent',
       glow: 1,
       alpha: keys([0, 0.95], [0.18, 0.78], [0.65, 0.22], [1, 0]),
       p: { radius: 0.84, power: 1.65 },
@@ -396,7 +396,7 @@ function buildBossDeath(fx: Fx<Param>, calm: boolean): void {
     color2: 'core',
     alpha: 1,
     glow: 1,
-    p: { radius: 0.76, bloom: 0.9 },
+    p: { radius: 0.76, bloom: 0.9, hole: -1 },
   });
 
   // Inner blinding heart shining inside the bloom, collapsing earlier so the outer body reveals colour.
@@ -413,7 +413,7 @@ function buildBossDeath(fx: Fx<Param>, calm: boolean): void {
     color2: 'core',
     alpha: 1,
     glow: 1,
-    p: { radius: 0.76, bloom: 0.6 },
+    p: { radius: 0.76, bloom: 0.6, hole: -1 },
   });
 
   // Billowing radiant clouds expanding outward from the climax bloom (no muddy dark smoke dot at the centre).
@@ -549,6 +549,7 @@ export default defineEffect({
   id: 'death.boss-explosion',
   title: 'Boss death',
   category: 'death',
+  objects: [],
   use: 'A defeated boss breaks apart in a multi-beat finale: cracking light beams and quickening blasts build to a pause, a blinding bloom, a floor shockwave and drifting embers. Play it at the boss centre.',
   find: {
     en: ['boss death', 'boss explosion', 'boss defeat', 'final explosion', 'light beams death', 'finale explosion', 'climax blast'],

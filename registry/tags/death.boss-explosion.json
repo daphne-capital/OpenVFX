@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.boss-explosion",
   "src": {
-    "effects/death/boss-explosion.ts": "6516f3ed059a2e0a75280fdf64a2446c93d9dbdba8d26f32e62dca4bc28fd476"
+    "effects/death/boss-explosion.ts": "dec8880f98bf32b2b442a6b4d61bc9e7dc73dd1fc63b75525ec60dbdf6bacbcb"
   },
   "kind": "other",
   "kind2": "rings",
