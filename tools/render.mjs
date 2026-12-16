@@ -17,6 +17,7 @@
 //                                  restyle it as a game can (Styling in core/types.ts), as JSON, theme by id. JSON
 //                                  holds no picture or callback: no image in shapes, sprite or clip mask, and no
 //                                  sounds callback, follow or onEnd.
+//            --options file.json  the same as --style, read from a JSON file (a link's settings, for example)
 //            --text 123456         the play's text option (a damage number, a word; default +25), in every sheet mode
 //            --frames 8 --cell 320 --out file.png --software
 //            --scene   draw over a test picture handed to the effect as the scene image, so its warps run
@@ -327,6 +328,50 @@ export async function renderSheet(variants, { frames = 12, cell = 192, software 
   }
 }
 
+/**
+ * Many small strips with one browser: each item is { rows: [{ effect, style, theme?, bg?, label? }], out } and
+ * becomes a JPEG at `out` (no PNG), `frames` moments of the play as styled, each row one effect. The JPEG quality
+ * steps down until the file is at most `maxBytes`. Returns [{ out, bytes, warnings }] in the order given.
+ */
+export async function renderStrips(items, { frames = 4, cell = 192, software = false, maxBytes = 60000 } = {}) {
+  const { bundle } = await import('./lib/bundle.mjs');
+  const { openPage } = await import('./lib/browser.mjs');
+  const { span } = await import('./lib/behave.mjs');
+  const { resolveStyle } = await import('../core/resolve.ts');
+  const ids = [...new Set(items.flatMap((it) => it.rows.map((r) => r.effect)))];
+  const defs = new Map();
+  for (const id of ids) defs.set(id, (await import(`../${fileOfEffect(id)}`)).default);
+  const script = await bundle('tools/stage/stage.ts', { only: ids.map(fileOfEffect) });
+  const { page, problems, warnings, close } = await openPage({ script, software });
+  const done = [];
+  try {
+    for (const it of items) {
+      // One set of moments for the strip: from its first row's play as styled.
+      const def = defs.get(it.rows[0].effect);
+      const st = resolveStyle(def, [it.rows[0].style ?? {}], () => {});
+      const played = styledRun(def, span(def), { speed: st.speed, delay: st.delay, hold: Number(it.rows[0].style?.hold) });
+      // A loop is shown while it runs: its fade after stop() would take one of the few moments.
+      const times = Number.isFinite(played.stopAt) && played.stopAt > played.start
+        ? Array.from({ length: frames }, (_, i) => played.start + 0.012 + ((played.stopAt - 0.018 - played.start - 0.012) * i) / Math.max(1, frames - 1))
+        : timelineOf(played, frames);
+      const before = warnings.length;
+      const url = await page.evaluate(windowSheet, [it.rows, times, cell, it.rows.map((r) => r.label ?? r.effect)]);
+      if (problems.length > 0) throw new Error(`Browser reported problems:\n${problems.join('\n')}`);
+      let jpg;
+      for (const q of [0.8, 0.7, 0.6, 0.5, 0.4]) {
+        jpg = Buffer.from((await page.evaluate(lookCopy, [url, LOOK.edge, q])).split(',')[1], 'base64');
+        if (jpg.length <= maxBytes) break;
+      }
+      mkdirSync(dirname(it.out), { recursive: true });
+      writeFileSync(it.out, jpg);
+      done.push({ out: it.out, bytes: jpg.length, warnings: warnings.slice(before) });
+    }
+    return done;
+  } finally {
+    await close();
+  }
+}
+
 if (import.meta.filename === process.argv[1]) {
   const argv = process.argv.slice(2);
   const args = parseArgs(argv);
@@ -371,6 +416,7 @@ if (import.meta.filename === process.argv[1]) {
       '                               option are JSON. A picture and a callback are not, so these cannot be given here:',
       '                               the game\'s own pictures (an image in shapes, a part\'s picture sprite, a clip mask),',
       '                               sounds callbacks, follow and onEnd.',
+      '  --options file.json          the same as --style, read from a JSON file',
       '  --takes n                    takes 1 to n by number (Styling.vary) side by side at one moment, framed on extentMax:',
       '                               look for any that does not look right. One take over time: --style \'{"vary":7}\'',
       '  --at s  --amount a           with --takes: the moment (default 0.3 of a burst\'s run, or a loop once running),',
@@ -453,6 +499,15 @@ if (import.meta.filename === process.argv[1]) {
     stop(error instanceof Error ? error.message : String(error));
   }
   let style;
+  if (args.options === true) stop('--options needs the path of a JSON file holding the style.');
+  if (args.options !== undefined && args.style !== undefined) stop('--options and --style each give the style: give one.');
+  if (args.options !== undefined) {
+    try {
+      args.style = readFileSync(String(args.options), 'utf8');
+    } catch {
+      stop(`--options: cannot read ${args.options}.`);
+    }
+  }
   if (args.style !== undefined) {
     try {
       style = JSON.parse(String(args.style));
