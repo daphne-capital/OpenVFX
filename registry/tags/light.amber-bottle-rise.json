@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.amber-bottle-rise",
+  "src": {
+    "effects/light/amber-bottle-rise.ts": "4cc6637c3278c089f4022dda445681ff026da22f103396ab5b9bfee19a7eaa0a"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [
+    "bottle"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "arcane",
+      "aura"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.059Z",
+  "passes": 1,
+  "note": "light beam, ground pool, wisps and motes remain",
+  "flags": []
+}

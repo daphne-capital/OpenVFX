@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.arena-lights-dip",
+  "src": {
+    "effects/light/arena-lights-dip.ts": "2f66eb2e158ecaf89469a848a1c308f35f3dc4c71e3ebb86b0e72cc7fa338962"
+  },
+  "kind": "lightcast",
+  "kind2": "wash",
+  "objects": [
+    "rig"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "screen"
+    ],
+    "c": [
+      "lightning",
+      "energy"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.319Z",
+  "passes": 1,
+  "note": "floor pool, beams, flares, sparks and dim wash remain",
+  "flags": []
+}

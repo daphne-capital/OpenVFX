@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "water.bamboo-boat-spray",
+  "src": {
+    "effects/water/bamboo-boat-spray.ts": "804e5ac83c69ba3f40592508fa1e1ad8a09059ed45ff793b687dd4711872e41e"
+  },
+  "kind": "spray",
+  "kind2": "rings",
+  "objects": [
+    "bambooProw"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid",
+      "vehicle"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.444Z",
+  "passes": 1,
+  "note": "water crest, spray arcs, droplets, mist and glints remain",
+  "flags": [
+    "moving-matter:bambooProw"
+  ]
+}

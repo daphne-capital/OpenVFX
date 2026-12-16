@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.bedding-folds-sink",
+  "src": {
+    "effects/ambient/bedding-folds-sink.ts": "c644ba8ee8e7882f52a4aceb1756ed3a3ebb4d1e4c626cf469cfa87b0e357f57"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "bedding"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.504Z",
+  "passes": 1,
+  "note": "creases, hollow, fold lines and lint remain",
+  "flags": []
+}

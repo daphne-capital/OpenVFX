@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "liquid.bark-hollow-overflow",
+  "src": {
+    "effects/liquid/bark-hollow-overflow.ts": "cae1d40bd955147685db6dbd39f98bf267ee7d3f8134ecf35cb055587c55abba"
+  },
+  "kind": "liquid",
+  "kind2": "drops",
+  "objects": [
+    "barkHollow"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "water",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.366Z",
+  "passes": 1,
+  "note": "stream, brim, catch pool, droplets and splash remain",
+  "flags": []
+}

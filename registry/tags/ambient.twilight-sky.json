@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.twilight-sky",
+  "src": {
+    "effects/ambient/twilight-sky.ts": "a4bd23735f4c775ec30441646fc8bd2ff39cd65ed4bcb174c4f4f9f96c0c2974"
+  },
+  "kind": "wash",
+  "kind2": "sky",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "screen",
+      "weather"
+    ],
+    "c": [
+      "transition"
+    ]
+  },
+  "by": "text:gemini-3.1-flash-lite",
+  "at": "2026-12-16T23:03:30.412Z",
+  "passes": 1,
+  "note": "sky gradient, afterglow, alpenglow, clouds and stars",
+  "flags": []
+}
