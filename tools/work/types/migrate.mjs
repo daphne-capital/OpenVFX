@@ -5,6 +5,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import ts from 'typescript';
 import {
   ROOT, bareCheck, effectFile, existingJobs, isKind, kindIds, loadDefFromSource, partEvidence, readJsonOr, recordState, sha256,
   tagsFile,
@@ -23,6 +25,11 @@ export function ownShapes(src) {
 /** Raw bytes of a file at a revision, or null. */
 export function blobAt(root, rev, path) {
   try { return execFileSync('git', ['-C', root, 'cat-file', 'blob', `${rev}:${path}`], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }); } catch { return null; }
+}
+
+/** An empty revision reads the index, including exactly the changes staged for this batch. */
+export function jsonAt(root, rev, path) {
+  return JSON.parse(blobAt(root, rev, path)?.toString('utf8') ?? 'null');
 }
 
 /** Defects listed for one effect in <work>/swarm/defects.json (the quality survey's format). */
@@ -52,26 +59,51 @@ export function mismatch(blob, hash, path, what) {
   return what;
 }
 
-/** Gate and review records on a revision against the files on that revision; problems as text. */
-export function recordsProblems(root, rev, id) {
+/** Gate and review records must name the same effect and every shape it imports, on this revision. */
+export function recordsProblems(root, rev, id, { verdicts = ['requested', 'approve'], tags = false } = {}) {
   const errs = [];
-  const gate = JSON.parse(blobAt(root, rev, `registry/gate/${id}.json`)?.toString('utf8') ?? 'null');
+  const gate = jsonAt(root, rev, `registry/gate/${id}.json`);
   const file = effectFile(id);
+  const blobs = new Map();
+  const get = (path) => {
+    if (!blobs.has(path)) blobs.set(path, blobAt(root, rev, path));
+    return blobs.get(path);
+  };
   if (!gate) errs.push(`no gate record registry/gate/${id}.json: run node tools/check.mjs ${id}`);
   else {
+    if (gate.id !== id) errs.push(`gate record belongs to ${gate.id}, expected ${id}`);
     if (gate.gate !== GATE_VERSION) errs.push(`gate record is from gate version ${gate.gate}, the gate is ${GATE_VERSION}`);
     if (gate.pass !== true || gate.looked !== true) errs.push('gate record is not a full pass');
     if (!gate.source?.[file]) errs.push(`gate record does not cover ${file}`);
     for (const [path, hash] of Object.entries(gate.source ?? {})) {
-      const blob = blobAt(root, rev, path);
+      const blob = get(path);
       if (!blob || sha256(blob) !== hash) errs.push(mismatch(blob, hash, path, `gate record does not match ${path} as committed: run the gate again and commit its record`));
+      if (!blob) continue;
+      // The gate follows imports from effects to shapes and between shapes. Check the same graph
+      // here so stripping a changed shape from both records cannot make an old verdict current.
+      const prefix = path === file ? '../../shapes/' : './';
+      for (const dep of ts.preProcessFile(blob.toString('utf8')).importedFiles) {
+        if (!dep.fileName.startsWith(prefix)) continue;
+        const shape = `shapes/${dep.fileName.slice(prefix.length)}`;
+        if (!gate.source[shape]) errs.push(`gate record does not cover ${shape}`);
+      }
     }
   }
-  const review = JSON.parse(blobAt(root, rev, `registry/review/${id}.json`)?.toString('utf8') ?? 'null');
-  if (!review || !['requested', 'approve'].includes(review.verdict)) errs.push(`review not requested: node tools/review.mjs request ${id} --author <you>`);
-  else for (const [path, hash] of Object.entries(review.source ?? {})) {
-    const blob = blobAt(root, rev, path);
-    if (!blob || sha256(blob) !== hash) { errs.push(mismatch(blob, hash, path, `review request does not match ${path} as committed: request it again`)); break; }
+  const review = jsonAt(root, rev, `registry/review/${id}.json`);
+  if (!review || !verdicts.includes(review.verdict)) {
+    errs.push(verdicts.includes('requested') ? `review not requested: node tools/review.mjs request ${id} --author <you>` : 'no verdict recorded: node tools/review.mjs verdict ...');
+  } else {
+    if (review.id !== id) errs.push(`review record belongs to ${review.id}, expected ${id}`);
+    if (!review.author?.trim()) errs.push('the review request has no author');
+    if (!review.source?.[file] || !isDeepStrictEqual(review.source, gate?.source)) errs.push(`review source does not match the gate for ${id}`);
+    for (const [path, hash] of Object.entries(review.source ?? {})) {
+      const blob = get(path);
+      if (!blob || sha256(blob) !== hash) { errs.push(mismatch(blob, hash, path, `review request does not match ${path} as committed: request it again`)); break; }
+    }
+  }
+  if (tags) {
+    const t = jsonAt(root, rev, tagsFile(id));
+    if (t?.id !== id || !get(file) || t.src?.[file] !== sha256(get(file))) errs.push(`tags record does not match ${file}: refresh it for the final source`);
   }
   return errs;
 }
@@ -107,6 +139,8 @@ export async function candidates(ctx, type) {
     const state = recordState(e.id, root);
     if (state === 'stale' || state === 'missing') continue;
     const t = readJsonOr(join(root, tagsFile(e.id)));
+    // A screen job can seed a record with just the picture grades. Wait for the text pass.
+    if (!t?.kind || !Array.isArray(t.objects)) continue;
     // A flagged record still due a tag pass (tag.plan takes exactly these) waits for it: the two never share one.
     if (t.flags?.length && (t.passes ?? 1) < 2) continue;
     const to = t.cats?.y?.[0];
@@ -126,6 +160,15 @@ export async function candidates(ctx, type) {
   return out;
 }
 
+/**
+ * The defects to put in a brief: those the job was planned with, and any listed for the effect since. A job's input
+ * is written once, so a defect found after planning would otherwise never reach the agent who takes the job.
+ */
+export function currentDefects(input, ctx) {
+  const listed = ctx?.work ? defectsFor(readJsonOr(join(ctx.work, 'swarm', 'defects.json')), input.id) : [];
+  return [...new Set([...(input.defects ?? []), ...listed])];
+}
+
 /** True when every file a record names still has the hash it recorded (nothing changed since). */
 export function sourceCurrent(root, source) {
   const list = Object.entries(source ?? {});
@@ -140,9 +183,13 @@ export const OLD_GATE_LINES = [
   'look at the result.',
 ];
 
+function autoFailurePath(ctx, id) {
+  return ctx?.paths?.failed?.('automigrate', `auto-${id}`) ?? (ctx?.state ? join(ctx.state, 'failed', 'automigrate', `auto-${id}.json`) : null);
+}
+
 /** True when the effect's automigrate job was set aside as failed: an agent takes it as a migrate job. */
 export function autoFailed(ctx, id) {
-  const path = ctx?.paths?.failed?.('automigrate', `auto-${id}`) ?? (ctx?.state ? join(ctx.state, 'failed', 'automigrate', `auto-${id}.json`) : null);
+  const path = autoFailurePath(ctx, id);
   return Boolean(path && existsSync(path));
 }
 
@@ -154,8 +201,11 @@ export default {
   /** Effects that need a decision: flags, listed defects, a category move, a one-off, or a failed automigrate. */
   async plan(ctx) {
     const jobs = [];
+    // A defect reported after a tool job was created is surfaced by the runner. Once it has
+    // handed the effect back, a person can take it. Never offer both branches at once.
+    const auto = new Set(existingJobs(ctx, 'automigrate').map((j) => j.in?.id));
     for (const c of await candidates(ctx, 'migrate')) {
-      if (c.clean && !autoFailed(ctx, c.id)) continue;
+      if ((c.clean || auto.has(c.id)) && !autoFailed(ctx, c.id)) continue;
       jobs.push({ id: `migrate-${c.id}`, effect: c.id, priority: c.in.defects.length, in: c.in });
     }
     for (const job of jobs) {
@@ -167,8 +217,18 @@ export default {
     return jobs;
   },
 
-  brief(job) {
-    const j = job.in;
+  ready(job, ctx) {
+    const root = rootOf(ctx);
+    const id = job.in.id;
+    const review = readJsonOr(join(root, 'registry', 'review', `${id}.json`));
+    // A new rejection goes through the fix queue first. A tag pass can also be in flight.
+    return !(review?.verdict === 'reject' && sourceCurrent(root, review.source)) && ['ok', 'flagged'].includes(recordState(id, root));
+  },
+
+  brief(job, ctx) {
+    const j = { ...job.in, defects: currentDefects(job.in, ctx) };
+    const failure = autoFailurePath(ctx, j.id);
+    const reason = failure && readJsonOr(failure)?.notes?.at(-1)?.why;
     const newId = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
     const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind === 'other' || !j.kind ? '-' : j.kind} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
     return [
@@ -177,6 +237,7 @@ export default {
       'Work only in your slot, on the job branch. Change only the paths listed under MAY CHANGE.',
       'The skill .agents/skills/openvfx-migrate/SKILL.md explains each step; this brief is enough to do them.',
       LF_LINE,
+      ...(reason ? [`Earlier automation stopped here: ${reason}`] : []),
       ...(j.oldGate ? OLD_GATE_LINES : []),
       '',
       `Kind: ${j.kind === 'other' || !j.kind ? 'none: a one-off, --kind - writes no kind' : j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
@@ -199,7 +260,8 @@ export default {
       '   Change nothing else. Keep every option working (colours by role, params, variants, parts).',
       '3. If anything drawn changed (the disc fix, a defect fix), render and look, at most 8 pictures:',
       `   node tools/render.mjs ${newId} --matrix   (open only the .look.jpg it prints)`,
-      '   Fix what looks wrong, render again; three rounds at most.',
+      '   Render, look and fix for three rounds. After the matrix, render only what needs checking.',
+      `   After source edits refresh the tags: node tools/migrate.mjs ${newId} --write --by <your name>`,
       '4. Objects off must still draw unless bare is n:',
       `   node tools/tags.mjs bare ${newId}`,
       '   "nothing-left" with bare y or c: your object list is wrong; fix it (step 1 again).',
@@ -232,9 +294,10 @@ export default {
     if (j.category && !(f?.aliases ?? []).includes(j.id)) errors.push(`aliases must hold the old id ${j.id}`);
     if (f?.id !== id) errors.push(`id is ${f?.id}, expected ${id}`);
     if (j.category && blobAt(root, out.head, effectFile(j.id))) errors.push(`${effectFile(j.id)} is still on the branch`);
-    errors.push(...recordsProblems(root, out.head, id));
+    errors.push(...recordsProblems(root, out.head, id, { verdicts: ['requested'], tags: true }));
     if (Array.isArray(f?.objects) && !errors.length) {
-      const { def } = await loadDefFromSource(src, join(root, file), { root });
+      const slot = out.dir && existsSync(join(out.dir, file)) ? out.dir : root;
+      const { def } = await loadDefFromSource(src, join(slot, file), { root: slot });
       const ev = await partEvidence(id, { root, def, src });
       const bad = f.objects.filter((o) => !ev.parts[o]);
       if (bad.length) errors.push(`not parts: ${bad.join(', ')}`);
@@ -257,12 +320,7 @@ export default {
     const root = rootOf(ctx);
     const j = job.in;
     const id = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
-    const gate = readJsonOr(join(root, 'registry', 'gate', `${id}.json`));
-    const errors = [];
-    if (!gate) errors.push(`no gate record for ${id}`);
-    else for (const [path, hash] of Object.entries(gate.source ?? {})) {
-      if (!existsSync(join(root, path)) || sha256(readFileSync(join(root, path))) !== hash) errors.push(`gate record does not match ${path} on the target`);
-    }
+    const errors = recordsProblems(root, '', id, { verdicts: ['requested'], tags: true });
     return { ok: errors.length === 0, errors };
   },
 };

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { ROOT } from './lib/evidence.mjs';
+import { writeEffectIndex } from './lib/effects.mjs';
 import { fixDiscHoles, migrate, publishedIds, readFields, setFields } from './migrate.mjs';
 
 const DEF = `import { defineEffect } from '../../core/index.ts';
@@ -102,8 +103,13 @@ test('a whole migration on a throwaway root: proof, disc fix, category move, ref
   writeFileSync(sm, `<urlset><url><loc>https://example.org/effects/ambient/fx-migrate-lamp/</loc></url></urlset>`);
   assert.match((await migrate(id, { root, category: 'light', published: [sm] })).refused, /is published/);
   writeFileSync(sm, '<urlset></urlset>');
+  const index = join(root, 'effects', 'index.ts');
+  writeEffectIndex({ root });
+  assert.match(readFileSync(index, 'utf8'), /ambient\/fx-migrate-lamp\.ts/);
   const moved = await migrate(id, { root, category: 'light', published: [sm], fix: ['disc-hole'], write: true });
   assert.equal(moved.ok, true, moved.refused);
+  assert.doesNotMatch(readFileSync(index, 'utf8'), /ambient\/fx-migrate-lamp\.ts/);
+  assert.match(readFileSync(index, 'utf8'), /light\/fx-migrate-lamp\.ts/);
   const nf = join(root, 'effects', 'light', 'fx-migrate-lamp.ts');
   assert.equal(existsSync(join(root, 'effects', 'ambient', 'fx-migrate-lamp.ts')), false);
   const f = readFields(readFileSync(nf, 'utf8'));

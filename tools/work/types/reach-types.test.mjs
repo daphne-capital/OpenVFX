@@ -57,6 +57,18 @@ test('screen: jobs only for effects with a current sheet and no screen yet; outp
     assert.equal(merged.screen.src, hash);
     f.tags['fire.wall'] = merged;
     assert.deepEqual(screen.plan(f.ctx), []);
+    assert.deepEqual(screen.collect(jobs[0], good, f.ctx), [], 'a second collection preserves the first observation');
+    const themes = { neon: 'c', toon: 'c', pixel: 'y' };
+    f.tags['fire.wall'] = { ...fresh.json, screen: undefined, themes, themesBy: 'critic:person' };
+    const critic = screen.collect(jobs[0], good, f.ctx)[0].json;
+    assert.equal(critic.themesBy, 'critic:person');
+    assert.deepEqual(critic.themes, themes);
+    assert.equal(critic.screen.src, hash);
+    writeFileSync(join(f.root, 'effects', 'fire', 'wall.ts'), 'export default { updated: true };\n');
+    assert.deepEqual(screen.collect(jobs[0], good, f.ctx), [], 'a stale sheet cannot be graded against the new source');
+    const next = fileHash(f.root, 'effects/fire/wall.ts');
+    writeFileSync(lookOf(sheetOf(f.work, 'fire.wall', next)), 'new jpg');
+    assert.notEqual(screen.plan(f.ctx)[0].id, jobs[0].id);
   } finally { f.done(); }
 });
 

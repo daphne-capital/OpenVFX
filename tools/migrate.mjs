@@ -22,9 +22,11 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 import ts from 'typescript';
+import { writeEffectIndex } from './lib/effects.mjs';
 import {
-  ROOT, bareCheck, bareGrade, digests, effectFile, isKind, kindIds, loadDefFromSource, loadEngine, partEvidence, readJsonOr,
+  ROOT, bareCheck, bareGrade, digests, effectFile, fileHash, isEffectId, isKind, kindIds, loadDefFromSource, loadEngine, partEvidence, readJsonOr,
   recording, recordText, sha256, tagsFile,
 } from './lib/evidence.mjs';
 
@@ -337,6 +339,9 @@ export async function migrate(id, opts = {}) {
       }
       if (JSON.stringify(upd) !== JSON.stringify(t)) { writeFileSync(tpath, recordText(upd)); rep.tags = 'updated'; } else rep.tags = 'unchanged';
     }
+    // A category move or a reused slot can leave a stale import in the generated effect list.
+    // The gate bundles only its own inputs, but the queue's description test imports the whole list.
+    if (existsSync(join(root, 'effects', 'index.ts'))) writeEffectIndex({ root });
   }
   rep.ok = true;
   rep.ms = Math.round(performance.now() - T0);
@@ -350,18 +355,21 @@ export async function migrate(id, opts = {}) {
 /**
  * Takes `automigrate` jobs through the work queue (claimed as `next` claims, accepted as `done` accepts) and does each
  * with no model: the migration with the job's values, the gate, a review request, a commit on the job branch. A
- * failure resets the slot, gives the job back with the reason and sets it aside, so `migrate` plans the effect for an
- * agent. One slot is reused for the whole run and its generated registry is built once. `steps(dir, input, setStep)`
+ * failure saves just the runner's edits and sets the job aside for manual migration. An interrupted or unexpected
+ * edit stops the runner with the claim intact. One slot is reused for the whole run. `steps(dir, input, setStep)`
  * replaces the per-effect work (tests).
  * Returns { done, failed, rows: [{ id, seconds, result }] }.
  */
 export async function auto({ agent, slot, limit = Infinity, work, cwd = process.cwd(), log = console.log, steps } = {}) {
   const { makeContext } = await import('./work/context.mjs');
   const { next, done, fail } = await import('./work/commands.mjs');
-  const { readJson, writeJsonAtomic } = await import('./work/state.mjs');
+  const { readJson, takeLock } = await import('./work/state.mjs');
+  const { currentDefects } = await import('./work/types/migrate.mjs');
   const { execFileSync } = await import('node:child_process');
   const ctx = makeContext({ work, cwd });
   if (!ctx.paths) throw new Error('no work folder: pass --work <dir>, set OPENVFX_WORK, or git config openvfx.work');
+  if (!agent || slot == null) throw new Error('automigrate needs --agent <name> --slot <n>');
+  if (limit !== Infinity && (!Number.isSafeInteger(limit) || limit < 0)) throw new Error('--limit must be a non-negative integer');
   const S = ctx.paths;
   const quiet = async (fn) => {
     const lines = [];
@@ -376,39 +384,73 @@ export async function auto({ agent, slot, limit = Infinity, work, cwd = process.
     const t0 = performance.now();
     const got = await quiet(() => next(ctx, { agent, slot: String(slot), tier: 'tool', types: 'automigrate', noRegistry: true }));
     if (got.code === 3) break;
-    if (got.code !== 0) { log(`next failed: ${got.lines.slice(0, 6).join(' | ')}`); break; }
+    if (got.code !== 0) throw new Error(`next failed: ${got.lines.slice(0, 6).join(' | ')}`);
     const ref = got.lines.find((l) => l.startsWith('JOB '))?.slice(4).trim();
     const id0 = ref?.split('/')[1];
-    const claim = id0 ? readJson(S.claim('automigrate', id0)) : null;
-    if (!claim?.dir) { log(`no claim found after next (${id0}): ${JSON.stringify(claim)}`); break; }
-    const job = readJson(S.job('automigrate', id0));
-    const j = job.in;
-    const dir = claim.dir;
-    let step = 'migrate';
+    if (!id0 || ref !== `automigrate/${id0}`) throw new Error(`expected an automigrate job, got ${ref}`);
+    const release = takeLock(join(S.locks, 'slots', `${String(slot).toLowerCase()}.lock`), Infinity);
+    if (!release) throw new Error(`Slot ${slot} is in use. Check its claim before resuming.`);
     try {
-      if (steps) { await steps(dir, j, (s1) => { step = s1; }); } else {
-      sh(dir, 'node', 'tools/migrate.mjs', j.id, '--kind', j.kind, '--objects', j.objects.join(',') || '-', '--write', '--by', agent);
-      step = 'gate';
-      sh(dir, 'node', 'tools/check.mjs', j.id);
-      step = 'review request';
-      sh(dir, 'node', 'tools/review.mjs', 'request', j.id, '--author', agent);
-      step = 'commit';
+      const j = readJson(S.job('automigrate', id0))?.in;
+      if (!isEffectId(j?.id) || id0 !== `auto-${j.id}`) throw new Error(`invalid job input for ${ref}`);
       const own = [effectFile(j.id), `registry/gate/${j.id}.json`, `registry/review/${j.id}.json`, tagsFile(j.id)];
-      sh(dir, 'git', 'add', '--', ...own);
-      sh(dir, 'git', 'commit', '--quiet', '-m', `Migrate ${j.id}: kind ${j.kind}, objects ${j.objects.join(', ') || 'none'}`);
+      const claim = () => readJson(S.claim('automigrate', id0));
+      const first = claim();
+      const dir = first?.dir;
+      const git = (...args) => sh(dir, 'git', ...args).trimEnd();
+      function changes() {
+        const held = claim();
+        if (!dir || held?.agent !== agent || held.at !== first.at || held.dir !== dir || held.slot !== String(slot)
+            || held.branch !== `work/${ref}` || git('branch', '--show-current') !== held.branch) {
+          throw new Error(`Slot ${slot} no longer holds ${ref} for ${agent}. Inspect it before resuming.`);
+        }
+        const paths = git('status', '--porcelain=v1', '-z', '--no-renames', '--untracked-files=all').split('\0').filter(Boolean).map((p) => p.slice(3));
+        if (paths.some((p) => !own.includes(p))) throw new Error(`Slot ${slot} has edits outside ${ref}. Inspect them before resuming.`);
+        return paths;
       }
-      step = 'done';
-      const d = await quiet(() => done(ctx, ref, { agent }));
-      if (d.code !== 0) throw Object.assign(new Error(d.lines.filter((l) => l.startsWith('- ')).join(' ').slice(0, 400) || d.lines.join(' ').slice(0, 400)), { stderr: '' });
-      rows.push({ id: j.id, seconds: +((performance.now() - t0) / 1000).toFixed(1), result: 'accepted' });
-    } catch (e) {
-      const why = `automigrate ${step} failed: ${String(e.stderr || e.stdout || e.message).trim().split('\n').filter(Boolean).slice(-3).join(' / ').slice(0, 400)}`;
-      try { sh(dir, 'git', 'reset', '--quiet', '--hard', 'HEAD'); } catch { /* fail reports a dirty slot */ }
-      await quiet(() => fail(ctx, ref, { agent, why }));
-      // Set aside at once: an agent takes the effect as a migrate job, with this note.
-      const back = readJson(S.job('automigrate', id0));
-      writeJsonAtomic(S.failed('automigrate', id0), { v: 1, id: id0, type: 'automigrate', at: new Date().toISOString(), notes: back?.notes ?? [{ agent, why }] });
-      rows.push({ id: j.id, seconds: +((performance.now() - t0) / 1000).toFixed(1), result: why });
+      // next may return an interrupted job. Its slot may contain another person's unfinished edits.
+      if (changes().length) throw new Error(`Slot ${slot} has unfinished edits for ${ref}. Inspect them before resuming.`);
+      let step = 'preflight';
+      let result = 'accepted';
+      try {
+        const defects = currentDefects(j, ctx);
+        if (defects.length) throw new Error(`manual migration required: ${defects.join(', ')}`);
+        const tags = ctx.tags(j.id);
+        const file = effectFile(j.id);
+        if (!tags || tags.kind !== j.kind || tags.flags?.length || JSON.stringify(tags.objects) !== JSON.stringify(j.objects)
+            || tags.src?.[file] !== fileHash(ctx.root, file) || tags.src[file] !== fileHash(dir, file)) {
+          throw new Error('the effect or its tags changed since planning');
+        }
+        if (ctx.readJson(`registry/review/${j.id}.json`)?.verdict === 'approve') throw new Error('the effect has since been approved');
+        step = 'migrate';
+        if (steps) await steps(dir, j, (s1) => { step = s1; });
+        else {
+          sh(dir, 'node', 'tools/migrate.mjs', j.id, '--kind', j.kind, '--objects', j.objects.join(',') || '-', '--write', '--by', agent);
+          step = 'gate';
+          sh(dir, 'node', 'tools/check.mjs', j.id);
+          step = 'review request';
+          sh(dir, 'node', 'tools/review.mjs', 'request', j.id, '--author', agent);
+          step = 'commit';
+          changes();
+          sh(dir, 'git', 'add', '--', ...own);
+          sh(dir, 'git', 'commit', '--quiet', '-m', `Migrate ${j.id}: kind ${j.kind}, objects ${j.objects.join(', ') || 'none'}`, '--', ...own);
+        }
+        step = 'done';
+        const d = await quiet(() => done(ctx, ref, { agent }));
+        if (d.code !== 0) throw new Error(d.lines.filter((l) => l.startsWith('- ')).join(' ') || d.lines.join(' '));
+      } catch (e) {
+        result = `automigrate ${step} failed: ${String(e.stderr || e.stdout || e.message).trim().split('\n').filter(Boolean).slice(-3).join(' / ').slice(0, 400)}`;
+        const changed = changes();
+        if (changed.length) {
+          git('stash', 'push', '--quiet', '--include-untracked', '-m', `Interrupted ${ref}`, '--', ...changed);
+          result += ` (edits saved to git stash: Interrupted ${ref})`;
+        }
+        const back = await quiet(() => fail(ctx, ref, { agent, why: result, permanent: true }));
+        if (back.code !== 0) throw new Error(`${result}. Could not give back ${ref}: ${back.lines.join(' ')}`);
+      }
+      rows.push({ id: j.id, seconds: +((performance.now() - t0) / 1000).toFixed(1), result });
+    } finally {
+      release();
     }
     const r = rows.at(-1);
     log(`${r.id}  ${r.seconds} s  ${r.result}`);
@@ -419,12 +461,21 @@ export async function auto({ agent, slot, limit = Infinity, work, cwd = process.
 }
 
 if (import.meta.main && process.argv[2] === 'auto') {
-  const a = process.argv.slice(3);
-  const opt = (n) => { const i = a.indexOf(n); return i === -1 ? undefined : a[i + 1]; };
-  if (!opt('--agent') || opt('--slot') === undefined) { console.error('usage: node tools/migrate.mjs auto --agent <name> --slot <n> [--limit k] [--work dir]'); process.exit(2); }
+  // Never turn a mistyped limit, slot or work folder into a run against the default queue.
+  let values;
+  try {
+    ({ values } = parseArgs({ args: process.argv.slice(3), options: {
+      agent: { type: 'string' }, slot: { type: 'string' }, limit: { type: 'string' }, work: { type: 'string' },
+    } }));
+    if (!values.agent || !values.slot || values.work === '') throw new Error('invalid arguments');
+    if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) throw new Error('invalid --limit');
+  } catch (e) {
+    console.error(`${e.message}\nusage: node tools/migrate.mjs auto --agent <name> --slot <n> [--limit k] [--work dir]`);
+    process.exit(2);
+  }
   // Not awaited at the top level: the job types import this module, and a pending top-level await would make that
   // import wait on itself.
-  auto({ agent: opt('--agent'), slot: opt('--slot'), limit: opt('--limit') ? Number(opt('--limit')) : Infinity, work: opt('--work') })
+  auto({ ...values, limit: values.limit === undefined ? Infinity : Number(values.limit) })
     .then((r) => process.exit(r.failed ? 1 : 0), (e) => { console.error(String(e?.stack ?? e)); process.exit(1); });
 } else if (import.meta.main) {
   const args = process.argv.slice(2);

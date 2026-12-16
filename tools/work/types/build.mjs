@@ -1,12 +1,14 @@
 // Work queue job type `build`: a new effect for a required keyword that nothing in the library matches, made with the
-// author skill, in a slot. Planned from the coverage gaps (registry/compiled/gaps.json from tools/coverage.mjs gaps: required keywords
-// with no link at all), and from effects started earlier and left uncommitted: a worktree on `effect/<id>`
+// author skill, in a slot. Planned from required coverage gaps after judging has exhausted their candidates,
+// and from effects started earlier and left uncommitted: a worktree on `effect/<id>`
 // with uncommitted files whose effect is not on the target branch. Such a job carries `resume: <that folder>`.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, existingJobs, isEffectId, isKind, kindIds, readJsonOr, sha256 } from '../../lib/evidence.mjs';
+import { compiledDir } from '../../lib/links.mjs';
+import { buildGapsOf } from '../../coverage.mjs';
 import { readFields } from '../../migrate.mjs';
-import { LF_LINE, blobAt, recordsProblems } from './migrate.mjs';
+import { LF_LINE, blobAt, jsonAt, recordsProblems } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'x';
@@ -53,10 +55,12 @@ export default {
       if (busyR.has(u.id)) continue;
       jobs.push({ id: `build-resume-${u.id}`, priority: 10, in: { keyword: null, resume: u } });
     }
-    // Required closed-set keywords with no link at all (tools/coverage.mjs gaps); also <work>/swarm/gaps.json.
-    const lists = [readJsonOr(join(root, 'registry', 'compiled', 'gaps.json')), ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'gaps.json')) : null];
-    for (const g of lists.flatMap((l) => (Array.isArray(l) ? l : l?.gaps ?? []))) {
-      if (!g?.k || busyK.has(g.k) || g.required === false || (g.have ?? 0) > 0 || (g.best ?? 0) > 0) continue;
+    // Use the same shortlist as coverage. The full report includes gaps that still need judgements.
+    // Prefer a current full report to an old copy of the shortlist after a coordinator changes work folders.
+    const report = readJsonOr(join(compiledDir(root), 'gaps.json'));
+    const shortlist = report?.gaps ? buildGapsOf(report) : ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'gaps.json')) : null;
+    for (const g of Array.isArray(shortlist) ? shortlist : shortlist?.gaps ?? []) {
+      if (!g?.k || busyK.has(g.k) || g.required === false || g.unjudged > 0) continue;
       busyK.add(g.k);
       jobs.push({ id: `build-${slug(g.k)}-${sha256(g.k).slice(0, 6)}`, priority: Number(g.priority) || 0, in: { keyword: g.k, set: g.set ?? null, why: g.why ?? null } });
     }
@@ -74,13 +78,14 @@ export default {
         'never discard it. Finish it by the author skill, commit it on that branch, then bring its paths into your',
         `slot: in your slot run git checkout ${r.branch} -- <each path of the effect> and commit them there.`,
       ] : [
-        `Nothing in the library answers "${j.keyword}"${j.set ? ` (required set ${j.set})` : ''}${j.why ? `: ${j.why}` : ''}.`,
-        'First make sure: node tools/vfx.mjs find "<keyword>" (if it exists) and read registry/llms.txt. If an effect',
+        `"${j.keyword}" still needs a match${j.set ? ` (required set ${j.set})` : ''}. ${j.why ?? ''}`,
+        'In the target checkout run node tools/vfx.mjs find "<keyword>" and read registry/llms.txt. If an effect',
         'already fits, give the job back with fail --why "<id> fits: <one line>".',
         'Choose an id <category>.<name> in kebab case, no brand, game or character names.',
       ]),
       '',
-      'Follow .agents/skills/openvfx-author/SKILL.md and docs/AUTHORING.md exactly; they are the rules. In short:',
+      'Read .agents/skills/openvfx-author/SKILL.md and docs/AUTHORING.md. Your job already has a branch and a slot.',
+      'Skip the standalone claim and queue file steps. Leave the verdict to a separate review job.',
       LF_LINE,
       '1. node tools/new.mjs <id>, then write the effect: one file, its own shape file if it needs one.',
       '   Declare kind (one of kinds/*.json) and objects (parts that draw a prop, figure or scenery; [] if none).',
@@ -107,16 +112,27 @@ export default {
     const errors = [];
     if (!isEffectId(id)) errors.push(`bad id ${id}`);
     if (job.in.resume && job.in.resume.id !== id) errors.push(`expected ${job.in.resume.id}, the branch adds ${id}`);
+    const gate = jsonAt(root, out.head, `registry/gate/${id}.json`);
+    const shapes = out.changed.filter((c) => c.path.startsWith('shapes/'));
+    if (shapes.length > 1) errors.push('the branch may add at most one new shape file');
     for (const c of out.changed ?? []) {
       if (c.path === files[0]) continue;
-      const own = c.path.startsWith('shapes/') ? /^A/.test(c.status) : c.path.endsWith(`/${id}.json`);
+      const own = c.path.startsWith('shapes/') ? /^A/.test(c.status) && gate?.source?.[c.path] : c.path.endsWith(`/${id}.json`);
       if (!own) errors.push(`${c.path} is not this effect's own file`);
     }
     const f = readFields(blobAt(root, out.head, files[0]).toString('utf8'));
     if (f?.id !== id) errors.push(`its id is ${f?.id}, its file says ${id}`);
     if (!isKind(f?.kind, kindIds(root))) errors.push(`kind ${f?.kind} is missing or not a kind`);
     if (!Array.isArray(f?.objects)) errors.push('objects is missing ([] when it has none)');
-    errors.push(...recordsProblems(root, out.head, id));
+    errors.push(...recordsProblems(root, out.head, id, { verdicts: ['requested'] }));
     return { ok: errors.length === 0, errors, stats: { id } };
+  },
+
+  verify(job, ctx, record) {
+    // A shared shape may have changed on the target after acceptance.
+    const id = record?.stats?.id;
+    if (!id || !isEffectId(id)) return { ok: false, errors: ['no accepted effect id'] };
+    const errors = recordsProblems(rootOf(ctx), '', id, { verdicts: ['requested'] });
+    return { ok: errors.length === 0, errors };
   },
 };

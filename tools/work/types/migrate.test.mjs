@@ -1,5 +1,7 @@
 // The `migrate` job type: plan from a tags record, accept a branch that ran the migration (or did not), verify.
 import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { migrate } from '../../migrate.mjs';
 import { FILE, ID, makeRepo } from '../../fixtures/effect-repo.mjs';
@@ -18,6 +20,11 @@ test('plan, accept and verify one migration', async () => {
   const job = jobs[0];
   assert.deepEqual({ id: job.in.id, kind: job.in.kind, objects: job.in.objects, category: job.in.category }, { id: ID, kind: 'glow', objects: ['lamp'], category: null });
   assert.ok(type.brief(job).split('\n').length <= 60);
+  const dir = join(r.work, 'swarm');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'defects.json'), JSON.stringify({ notes: [{ id: ID, text: 'A later survey note' }] }));
+  assert.match(type.brief(job, r.ctx), /A later survey note/);
+  assert.deepEqual(job.in.defects, [], 'a brief does not mutate the planned input');
   assert.deepEqual(type.paths(job), [FILE, `registry/gate/${ID}.json`, `registry/review/${ID}.json`, `registry/tags/${ID}.json`]);
 
   // Not migrated yet: the fields are missing.
@@ -38,6 +45,9 @@ test('plan, accept and verify one migration', async () => {
   assert.deepEqual(ok.errors, []);
   assert.deepEqual(type.verify(job, r.ctx).errors, []);
   assert.equal((await type.plan(r.ctx)).length, 0, 'a migrated effect is not planned again');
+  r.json(`registry/review/${ID}.json`, { id: ID, author: 'someone', verdict: 'requested', source: {} });
+  r.git('add', '--', `registry/review/${ID}.json`);
+  assert.match(type.verify(job, r.ctx).errors.join(' '), /review source does not match/);
 });
 
 test('defects for one effect, including later notes', async () => {

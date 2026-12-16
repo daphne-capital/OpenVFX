@@ -19,6 +19,7 @@ test('plan, brief and accept a fix job; the next review avoids author and fixer'
   const base = r.commit('rejected');
   r.ctx.kinds = () => [{ id: 'glow', lead: ID }];
   const [job] = fix.plan(r.ctx);
+  assert.equal(fix.ready(job, r.ctx), true);
   assert.equal(job.id, `fix-${ID}`);
   assert.equal(job.priority, 1000, 'a kind\'s lead first');
   assert.deepEqual([job.in.notes, job.in.scores, job.in.reviewer, job.in.author], [reject.notes, reject.scores, 'critic-1', 'maker']);
@@ -26,6 +27,9 @@ test('plan, brief and accept a fix job; the next review avoids author and fixer'
   assert.match(brief, /lost on the light rows/);
   assert.match(brief, /Keep LF line endings/);
   assert.ok(brief.split('\n').length <= 60);
+  mkdirSync(join(r.work, 'swarm'), { recursive: true });
+  writeFileSync(join(r.work, 'swarm', 'defects.json'), JSON.stringify({ notes: [{ id: ID, text: 'Check the reflected light' }] }));
+  assert.match(fix.brief(job, r.ctx), /Check the reflected light/);
   assert.deepEqual(fix.paths(job), [FILE, `registry/gate/${ID}.json`, `registry/review/${ID}.json`, `registry/tags/${ID}.json`]);
 
   // Nothing changed: refused.
@@ -47,7 +51,12 @@ test('plan, brief and accept a fix job; the next review avoids author and fixer'
   r.records(); r.json(`registry/review/${ID}.json`, { ...JSON.parse(readFileSync(join(r.root, 'registry', 'review', `${ID}.json`), 'utf8')), author: 'fixer', at: '2026-12-16T11:00:00Z', history: [reject] });
   const head = r.commit('fixed');
   assert.deepEqual((await fix.accept(job, { base, head, changed: [] }, r.ctx)).errors, []);
+  assert.deepEqual(fix.verify(job, r.ctx, { base }).errors, []);
+  r.records();
+  r.git('add', '--', `registry/review/${ID}.json`);
+  assert.match(fix.verify(job, r.ctx, { base }).errors.join(' '), /preserve the rejection/);
   assert.equal(fix.plan(r.ctx).length, 0, 'a fixed effect is not planned again');
+  assert.equal(fix.ready(job, r.ctx), false, 'a stale fix cannot be offered again');
 
   // The re-review: a new job (an old one exists), never for the maker or the fixer.
   writeFileSync(join(r.root, FILE), setFields(text, { kind: 'glow', objects: ['lamp'] }).src);

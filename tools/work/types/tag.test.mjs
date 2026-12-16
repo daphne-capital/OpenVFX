@@ -1,16 +1,18 @@
 // The `tag` job type: plan, accept (with a planted control), collect, on a throwaway library root.
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { ROOT } from '../../lib/evidence.mjs';
-import { ID, makeRepo } from '../../fixtures/effect-repo.mjs';
+import { FILE, ID, makeRepo } from '../../fixtures/effect-repo.mjs';
 import tag from './tag.mjs';
 
 const r = makeRepo();
 after(r.done);
 // A control: a real effect copied in, with a strong judge's known answer.
 copyFileSync(join(ROOT, 'effects', 'ambient', 'chores.ts'), join(r.root, 'effects', 'ambient', 'chores.ts'));
+const controlFile = 'effects/ambient/chores.ts';
+r.json('registry/tags/ambient.chores.json', { id: 'ambient.chores', kind: 'sweep', src: { [controlFile]: r.hash(controlFile) } });
 mkdirSync(join(r.work, 'swarm', 'controls'), { recursive: true });
 writeFileSync(join(r.work, 'swarm', 'controls', 'tag.json'), JSON.stringify({ v: 1, items: { 'ambient.chores': { kind: 'sweep', kind2: null, objects: ['kettle', 'cloth'] } } }));
 const answer = (o = {}) => ({ id: ID, kind: 'glow', kind2: null, objects: ['lamp'], bare: 'y', cats: { y: ['light'], c: ['ambient'] }, note: 'pool and sparks remain', ...o });
@@ -20,7 +22,6 @@ test('plan: an effect with no record gets a job, with a control planted; a plann
   // A picture judge's report on the object list reaches that effect's card.
   writeFileSync(join(r.work, 'swarm', 'retag.json'), JSON.stringify([{ e: ID, r: 'the glass is a prop', job: 'j', at: '9' }]));
   const jobs = await tag.plan(r.ctx);
-  rmSync(join(r.work, 'swarm', 'retag.json'));
   assert.equal(jobs.length, 1);
   assert.equal(jobs[0].in.effects.find((e) => e.id === ID).REPORT, 'the glass is a prop');
   assert.equal(jobs[0].in.effects.find((e) => e.id !== ID).REPORT, undefined);
@@ -67,4 +68,49 @@ test('a one-off: other:<words> is accepted and stored as kind other with its wor
   assert.equal(file.json.kindWords, 'lamp flicker');
   assert.equal(file.json.kind2, 'glow');
   assert.deepEqual(file.json.flags.filter((f) => f.startsWith('unknown-kind')), []);
+});
+
+test('a collected job can be followed by a fresh tag pass without overwriting newer evidence', async () => {
+  const f = makeRepo();
+  try {
+    const record = (kind, job, contents) => {
+      const dir = f.ctx.paths.dir(kind, 'tag');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, `${job.id}.json`), JSON.stringify(contents));
+    };
+    f.commit('fixture');
+    const [job] = await tag.plan(f.ctx);
+    record('jobs', job, job);
+    record('done', job, {});
+    assert.deepEqual(await tag.plan(f.ctx), [], 'wait for the coordinator to collect a finished job');
+    const path = `registry/tags/${ID}.json`;
+    const src = f.hash(FILE);
+    const screen = { src, by: 'look:test', g: 'c' };
+    const grades = { neon: 'y', toon: 'c', pixel: 'y' };
+    f.json(path, { v: 1, id: ID, src: { [FILE]: src }, themes: grades, themesBy: 'look:test', screen });
+    const out = { effects: [answer({ themes: { neon: 'n' } })] };
+    const [first] = await tag.collect(job, out, f.ctx);
+    assert.deepEqual(first.json.screen, screen);
+    assert.deepEqual(first.json.themes, grades);
+    assert.equal(first.json.themesBy, 'look:test');
+    assert.equal(first.json.passes, 1);
+    f.json(path, { ...first.json, flags: ['basic-shape:lamp'] });
+    record('done', job, { collected: { at: 'now' } });
+    const [again] = await tag.plan(f.ctx);
+    assert.notEqual(again.id, job.id);
+    const [next] = await tag.collect(again, out, f.ctx);
+    assert.equal(next.json.passes, 2);
+    f.json(path, next.json);
+    assert.deepEqual(await tag.plan(f.ctx), [], 'two passes on this source');
+    mkdirSync(join(f.work, 'swarm'), { recursive: true });
+    writeFileSync(join(f.work, 'swarm', 'retag.json'), JSON.stringify([{ e: ID, at: '9999', r: 'Revisit the lamp' }]));
+    const [reported] = await tag.plan(f.ctx);
+    assert.match(reported.in.effects[0].REPORT, /Revisit/);
+    f.json(path, { ...next.json, kind: 'other', at: 'newer' });
+    assert.deepEqual(await tag.collect(reported, out, f.ctx), [], 'a later tag edit wins');
+    f.json(path, next.json);
+    f.write(FILE, f.git('show', `HEAD:${FILE}`) + '\n// changed\n');
+    assert.deepEqual(await tag.collect(reported, out, f.ctx), [], 'answers for an old source stay in queue history');
+    assert.notEqual((await tag.plan(f.ctx))[0].id, reported.id);
+  } finally { f.done(); }
 });

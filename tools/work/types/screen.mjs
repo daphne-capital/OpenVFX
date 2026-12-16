@@ -124,10 +124,16 @@ export default {
 
   collect(job, out, ctx) {
     const id = job.in.effect;
-    const tags = ctx.tags(id) ?? { v: 1, id, src: { [`effects/${id.replace('.', '/')}.ts`]: job.in.src } };
+    const file = `effects/${id.replace('.', '/')}.ts`;
+    // Keep the old submission in the queue history. Its next sheet and job will use the
+    // changed file's hash. A quick look never overwrites a critic's current theme grades.
+    if (!existsSync(join(ctx.root, file)) || fileHash(ctx.root, file) !== job.in.src) return [];
+    const tags = ctx.tags(id) ?? { v: 1, id, src: { [file]: job.in.src } };
+    if (screened(tags, job.in.src)) return [];
+    const critic = tags.src?.[file] === job.in.src && tags.themesBy?.startsWith('critic:');
     const merged = {
       ...tags,
-      themes: { ...(tags.themes ?? {}), neon: out.themes.neon, toon: out.themes.toon, pixel: out.themes.pixel },
+      ...(critic ? {} : { themes: { ...out.themes }, themesBy: out.by }),
       screen: { g: out.g, by: out.by, at: new Date().toISOString(), seen: out.seen, src: job.in.src },
     };
     return [{ path: `registry/tags/${id}.json`, json: merged }];

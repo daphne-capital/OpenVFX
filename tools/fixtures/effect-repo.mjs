@@ -17,6 +17,12 @@ export function makeRepo() {
   mkdirSync(join(root, 'effects', 'ambient'), { recursive: true });
   for (const d of ['gate', 'review', 'tags']) mkdirSync(join(root, 'registry', d), { recursive: true });
   copyFileSync(join(ROOT, 'tools', 'fixtures', FILE), join(root, FILE));
+  // The real gate records the imported shape as well as the effect. Keep the dependency
+  // in this git fixture so a change on the target can invalidate a queued review.
+  for (const file of ['shapes/basic.ts', 'core/define.ts']) {
+    mkdirSync(join(root, file, '..'), { recursive: true });
+    copyFileSync(join(ROOT, file), join(root, file));
+  }
   const git = (...a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git('init', '-q', '-b', 'main');
   git('config', 'user.name', 'test');
@@ -27,8 +33,9 @@ export function makeRepo() {
   const hash = (path) => sha256(readFileSync(join(root, path)));
   /** Gate and review records that match the files as they are now. */
   const records = (id = ID, file = FILE, verdict = 'requested') => {
-    json(`registry/gate/${id}.json`, { id, gate: GATE_VERSION, pass: true, looked: true, source: { [file]: hash(file) } });
-    json(`registry/review/${id}.json`, { id, author: 'someone', verdict, reviewer: null, scores: null, source: { [file]: hash(file) } });
+    const source = { [file]: hash(file), 'shapes/basic.ts': hash('shapes/basic.ts') };
+    json(`registry/gate/${id}.json`, { id, gate: GATE_VERSION, pass: true, looked: true, source });
+    json(`registry/review/${id}.json`, { id, author: 'someone', verdict, reviewer: null, scores: null, source });
   };
   const commit = (msg) => { git('add', '-A'); git('commit', '-q', '-m', msg); return git('rev-parse', 'HEAD'); };
   const ctx = {

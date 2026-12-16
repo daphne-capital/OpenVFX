@@ -5,7 +5,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ROOT, MATTER_LAYERS, categories, effectIds, existingJobs, isKind, kindIds, loadDef, makeRecord, partEvidence, readJsonOr, recordState,
+  ROOT, MATTER_LAYERS, categories, effectFile, effectIds, existingJobs, fileHash, isKind, kindIds, loadDef, makeRecord, partEvidence, readJsonOr,
   recordText, sha256, splitKind, tagsFile,
 } from '../../lib/evidence.mjs';
 
@@ -38,6 +38,32 @@ export async function card(id, root = ROOT) {
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 const seeded = (id, n) => sha256(`${id}:${n}`);
 
+/** A collected job has spent its turn. A changed file, second pass or new report needs a
+ * new job even if the batch has the very same ids. Keep pending and failed jobs reserved. */
+function pending(ctx, job) {
+  const dir = ctx?.paths?.dir?.('done', 'tag') ?? (ctx?.state && join(ctx.state, 'done', 'tag'));
+  return !dir || !readJsonOr(join(dir, `${job.id}.json`))?.collected;
+}
+
+function basis(root, id, report) {
+  const file = effectFile(id);
+  if (!existsSync(join(root, file))) return null;
+  const src = fileHash(root, file);
+  const prev = readJsonOr(join(root, tagsFile(id)));
+  const needed = !prev?.kind || prev.src?.[file] !== src || (prev.flags?.length && (prev.passes ?? 1) < 2) || (prev.at ?? '') < (report?.at ?? '');
+  if (!needed) return null;
+  // A concurrent picture judgement is independent and must survive a text pass.
+  const { themes, themesBy, screen, ...text } = prev?.kind ? prev : {};
+  return sha256(JSON.stringify([src, text, report?.at ?? '']));
+}
+
+function latestReports(ctx) {
+  const reports = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'retag.json')) ?? [] : [];
+  const latest = new Map();
+  for (const r of reports) if (!latest.has(r.e) || (latest.get(r.e).at ?? '') <= (r.at ?? '')) latest.set(r.e, r);
+  return latest;
+}
+
 export default {
   type: 'tag',
   tier: 'cheap',
@@ -45,30 +71,35 @@ export default {
 
   async plan(ctx) {
     const root = rootOf(ctx);
-    const busy = new Set(existingJobs(ctx, 'tag').flatMap((j) => j.in?.ids ?? []));
+    const history = existingJobs(ctx, 'tag');
+    const busy = new Set(history.filter((j) => pending(ctx, j)).flatMap((j) => j.in?.ids ?? []));
+    const previous = new Set(history.map((j) => j.id));
     const need = [];
+    const fingerprints = {};
     // Effects a picture judge reported with a wrong object list (<work>/swarm/retag.json), not re-tagged since.
-    const reports = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'retag.json')) ?? [] : [];
-    const retag = new Map(reports.map((x) => [x.e, x.at ?? '']));
-    const why = new Map(reports.filter((x) => x?.r).map((x) => [x.e, String(x.r)]));
-    for (const id of effectIds(root)) {
+    const reports = latestReports(ctx);
+    const sources = new Set(effectIds(root));
+    for (const id of sources) {
       if (busy.has(id)) continue;
-      const state = recordState(id, root);
-      if (state === 'missing' || state === 'stale') need.push(id);
-      else if (retag.has(id) && (readJsonOr(join(root, tagsFile(id)))?.at ?? '') < retag.get(id)) need.push(id);
-      else if (state === 'flagged' && (readJsonOr(join(root, tagsFile(id)))?.passes ?? 1) < 2) need.push(id);
+      const key = basis(root, id, reports.get(id));
+      if (key) { need.push(id); fingerprints[id] = key; }
     }
-    const ctl = Object.keys(controls(ctx?.work)).filter((id) => effectIds(root).includes(id));
+    const ctl = Object.keys(controls(ctx?.work)).filter((id) => sources.has(id) && !fingerprints[id]);
     const jobs = [];
     for (let i = 0; i < need.length; i += SIZE) {
       const ids = need.slice(i, i + SIZE);
-      const key = sha256(ids.join(',')).slice(0, 10);
+      const key = sha256(ids.map((id) => `${id}:${fingerprints[id]}`).join(',')).slice(0, 10);
       const planted = [...ctl].filter((c) => !ids.includes(c)).sort((a, b) => seeded(a, key).localeCompare(seeded(b, key))).slice(0, CONTROLS_PER_JOB);
       const all = [...ids, ...planted].sort((a, b) => seeded(a, key).localeCompare(seeded(b, key)));
       const effects = [];
       // A judge's report on the object list goes on that effect's card, so the tagger reads why it is back.
-      for (const id of all) effects.push({ ...(need.includes(id) && why.has(id) ? { REPORT: why.get(id) } : {}), ...(await card(id, root)) });
-      jobs.push({ id: `tag-${key}`, in: { ids: all, kinds: kindLines(root), categories: categories(root), effects } });
+      for (const id of all) effects.push({ ...(fingerprints[id] && reports.get(id)?.r ? { REPORT: String(reports.get(id).r) } : {}), ...(await card(id, root)) });
+      // Opaque fingerprints keep the controls indistinguishable to the tagger. Only a real
+      // target on its planned source and metadata can match at collection time.
+      const stamp = Object.fromEntries(all.map((id) => [id, fingerprints[id] ?? seeded(id, key)]));
+      let id = `tag-${key}`;
+      for (let n = 2; previous.has(id); n++) id = `tag-${key}-${n}`;
+      jobs.push({ id, stamp, in: { ids: all, kinds: kindLines(root), categories: categories(root), effects } });
     }
     return jobs;
   },
@@ -182,10 +213,28 @@ Then run the done command given below.
     const known = controls(ctx?.work);
     const model = String(out.model ?? 'cheap').toLowerCase().replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '') || 'cheap';
     const files = [];
+    const reports = latestReports(ctx);
     for (const a of out.effects) {
-      if (known[a.id] || !job.in.ids.includes(a.id)) continue;
+      if (!job.in.ids.includes(a.id)) continue;
+      const current = basis(root, a.id, reports.get(a.id));
+      if (!current) continue;
+      if (job.stamp) {
+        if (job.stamp[a.id] !== current) continue;
+      } else {
+        // Old jobs predate the fingerprints. Never apply a card about an earlier version.
+        if (known[a.id]) continue;
+        const { REPORT, ...original } = job.in.effects.find((e) => e.id === a.id) ?? {};
+        if (JSON.stringify(original) !== JSON.stringify(await card(a.id, root))) continue;
+      }
       const prev = readJsonOr(join(root, tagsFile(a.id)));
-      const { record } = await makeRecord(a, { root, by: `text:${model}`, prev });
+      const { record } = await makeRecord({ ...a, themes: undefined }, { root, by: `text:${model}`, prev: prev?.kind ? prev : null });
+      const file = effectFile(a.id);
+      const screened = prev?.screen?.src === record.src[file];
+      if (screened) record.screen = prev.screen;
+      if (prev?.src?.[file] === record.src[file] || screened) {
+        if (prev.themes) record.themes = prev.themes;
+        if (prev.themesBy) record.themesBy = prev.themesBy;
+      }
       files.push({ path: tagsFile(a.id), json: record, text: recordText(record) });
     }
     return files;

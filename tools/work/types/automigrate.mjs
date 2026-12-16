@@ -4,7 +4,14 @@
 // it out only to a caller that asks for --tier tool. A failed automigrate job is set aside, and `migrate` plans that
 // effect for an agent. Paths, acceptance and verification are migrate's.
 import { existingJobs } from '../../lib/evidence.mjs';
-import migrate, { candidates } from './migrate.mjs';
+import migrate, { candidates, currentDefects } from './migrate.mjs';
+
+// A survey can arrive after planning, or while the runner is working. The runner hands
+// a failed migration back to the queue for an agent to inspect.
+function needsAgent(job, ctx) {
+  const defects = currentDefects(job.in, ctx);
+  return defects.length ? { ok: false, errors: [`requires a manual migration: ${defects.join(', ')}`] } : null;
+}
 
 export default {
   type: 'automigrate',
@@ -27,6 +34,6 @@ export default {
   },
 
   paths: migrate.paths,
-  accept: migrate.accept,
-  verify: migrate.verify,
+  accept(job, out, ctx) { return needsAgent(job, ctx) ?? migrate.accept(job, out, ctx); },
+  verify(job, ctx) { return needsAgent(job, ctx) ?? migrate.verify(job, ctx); },
 };

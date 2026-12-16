@@ -5,18 +5,18 @@ import { join, relative } from 'node:path';
 export const ROOT = join(import.meta.dirname, '..', '..');
 
 /** Effect source files, as paths relative to the repository root with forward slashes, sorted. */
-export function effectFiles() {
+export function effectFiles({ root = ROOT } = {}) {
   const out = [];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (entry.name.endsWith('.ts') && entry.name !== 'index.ts' && !entry.name.endsWith('.test.ts')) {
-        out.push(relative(ROOT, full).replaceAll('\\', '/'));
+        out.push(relative(root, full).replaceAll('\\', '/'));
       }
     }
   };
-  walk(join(ROOT, 'effects'));
+  walk(join(root, 'effects'));
   return out.sort();
 }
 
@@ -74,9 +74,9 @@ export function effectIndexSource(files) {
 }
 
 /** Regenerate effects/index.ts. Returns true when the file changed. */
-export function writeEffectIndex() {
-  const text = effectIndexSource(effectFiles());
-  const path = join(ROOT, 'effects', 'index.ts');
+export function writeEffectIndex({ root = ROOT } = {}) {
+  const text = effectIndexSource(effectFiles({ root }));
+  const path = join(root, 'effects', 'index.ts');
   let before = '';
   try {
     before = readFileSync(path, 'utf8');

@@ -3,24 +3,69 @@
 // tags record through tools/tags.mjs themes, in a slot. Only those two records change.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, existingJobs, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { ROOT, effectFile, existingJobs, readJsonOr, recordState, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { GATE_VERSION } from '../../lib/records.mjs';
 import { isMigrated } from '../../migrate.mjs';
-import { blobAt } from './migrate.mjs';
+import { CRITERIA } from '../../review.mjs';
+import { jsonAt, recordsProblems, sourceCurrent } from './migrate.mjs';
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 const THEMES = ['neon', 'toon', 'pixel'];
 
 /** True when the effect's gate record is a current full pass for its files on disk. */
-export function gateCurrent(root, id) {
+export function gateCurrent(root, id, request) {
   const g = readJsonOr(join(root, 'registry', 'gate', `${id}.json`));
-  if (!g || g.gate !== GATE_VERSION || g.pass !== true || g.looked !== true) return false;
-  return Object.entries(g.source ?? {}).every(([p, h]) => existsSync(join(root, p)) && sha256(readFileSync(join(root, p))) === h);
+  if (g?.id !== id || g.gate !== GATE_VERSION || g.pass !== true || g.looked !== true || !g.source?.[effectFile(id)]) return false;
+  if (request && (request.id !== id || !isDeepStrictEqual(request.source, g.source))) return false;
+  return sourceCurrent(root, g.source);
 }
 
 /** Every name recorded as an author of the effect: the current request's and each earlier entry's (its fixers too). */
 export function authorsOf(r) {
   return [...new Set([r?.author, ...(r?.history ?? []).map((h) => h?.author)].filter((a) => typeof a === 'string' && a.trim()).map((a) => a.trim()))];
+}
+
+const sameRequest = (j, r) => r?.verdict === 'requested' && r.id === j.id && (!j.author || r.author === j.author)
+  && (j.req ? r.at === j.req : !(r.history ?? []).some((h) => h?.verdict === 'approve' || h?.verdict === 'reject'));
+const isAuthor = (name, authors) => typeof name === 'string' && authors.some((a) => a.trim().toLowerCase() === name.trim().toLowerCase());
+const withoutGrades = ({ themes, themesBy, ...other }) => other;
+
+/** Check both the submitted commit and the staged merge. A verdict answers one particular
+ * request, and the reviewer may change only the grades in the tags record. */
+function checkVerdict(job, root, rev, base, agent) {
+  const j = job.in;
+  const path = `registry/review/${j.id}.json`;
+  const r = jsonAt(root, rev, path);
+  const t = jsonAt(root, rev, tagsFile(j.id));
+  const errors = recordsProblems(root, rev, j.id, { verdicts: ['approve', 'reject'], tags: true });
+  const request = base ? jsonAt(root, base, path) : null;
+  if (base && !sameRequest(j, request)) errors.push('the review is for a different request');
+  if (base && rev === '') {
+    const current = jsonAt(root, 'HEAD', path);
+    if (!isDeepStrictEqual(current, request) && !isDeepStrictEqual(current, r)) errors.push('the request changed on the target after the review began');
+  }
+  if (['approve', 'reject'].includes(r?.verdict)) {
+    const authors = [...authorsOf(r), ...authorsOf(request), ...(j.authors ?? []), j.author].filter(Boolean);
+    if (typeof r.reviewer !== 'string' || !r.reviewer.trim() || isAuthor(r.reviewer, authors) || isAuthor(agent, authors)) {
+      errors.push('the reviewer must not be the author or a fixer of the effect');
+    }
+    if (request && (['author', 'sheet', 'source'].some((f) => !isDeepStrictEqual(request[f], r[f])) || !isDeepStrictEqual(request.history ?? [], r.history ?? []))) {
+      errors.push('the verdict changed the request author, sheet, source or history');
+    }
+    const min = r.verdict === 'approve' ? 3 : 1;
+    if (Object.keys(r.scores ?? {}).length !== CRITERIA.length || CRITERIA.some((c) => !Number.isInteger(r.scores[c]) || r.scores[c] < min || r.scores[c] > 5)) {
+      errors.push(`score every criterion from ${min} to 5 for this verdict`);
+    }
+    if (typeof r.notes !== 'string' || r.notes.trim().length < 40) errors.push('the verdict needs the reviewer’s notes');
+    if (t?.themesBy !== `critic:${r.reviewer}`) errors.push('the theme grades must be by this critic');
+  }
+  for (const th of THEMES) if (!['y', 'c', 'n'].includes(t?.themes?.[th])) errors.push(`no ${th} grade: node tools/tags.mjs themes ${j.id} ...`);
+  // The coordinator can have collected other, unrelated metadata since the branch was cut.
+  // Compare to its current HEAD for a merge, to the branch base for a submission.
+  const before = base ? jsonAt(root, rev === '' ? 'HEAD' : base, tagsFile(j.id)) : null;
+  if (before && t && !isDeepStrictEqual(withoutGrades(before), withoutGrades(t))) errors.push('only themes and themesBy may change in the tags record');
+  return { ok: errors.length === 0, errors, stats: { verdict: r?.verdict ?? null } };
 }
 
 /** Judged links per effect, from catalog/presets/*.json and keywords/links/*.json (a pair counts for both). */
@@ -49,7 +94,8 @@ export default {
     // after a fix gets a new job. A job from before `req` existed stands for the effect's first request only.
     const old = existingJobs(ctx, 'review');
     const ids = new Set(old.map((j) => j.id));
-    const busy = new Set(old.map((j) => (j.in?.req ? `${j.in.id}@${j.in.req}` : j.in?.id)));
+    const busy = new Set(old.filter((j) => j.in?.req).map((j) => `${j.in.id}@${j.in.req}`));
+    const legacy = new Map(old.filter((j) => j.in && !j.in.req).map((j) => [j.in.id, j.in]));
     // Only migrated effects (the file declares its kind): a migration edits the file and would void the verdict.
     // A kind's lead first, then effects with more judged links.
     const leads = new Set((ctx?.kinds?.() ?? []).map((k) => k?.lead).filter(Boolean));
@@ -57,10 +103,9 @@ export default {
     const jobs = [];
     for (const e of ctx?.effects?.() ?? []) {
       const r = readJsonOr(join(root, 'registry', 'review', `${e.id}.json`));
-      if (r?.verdict !== 'requested' || !gateCurrent(root, e.id)) continue;
+      if (r?.verdict !== 'requested' || !gateCurrent(root, e.id, r)) continue;
       const req = String(r.at ?? '');
-      const judgedBefore = (r.history ?? []).some((h) => h?.verdict === 'approve' || h?.verdict === 'reject');
-      if (busy.has(`${e.id}@${req}`) || (busy.has(e.id) && !judgedBefore)) continue;
+      if (busy.has(`${e.id}@${req}`) || (legacy.has(e.id) && sameRequest(legacy.get(e.id), r))) continue;
       if (!isMigrated(readFileSync(join(root, e.file), 'utf8'))) continue;
       const priority = (leads.has(e.id) ? 1000 : 0) + Math.min(999, links.get(e.id) ?? 0);
       const id = ids.has(`review-${e.id}`) ? `review-${e.id}-${sha256(req).slice(0, 8)}` : `review-${e.id}`;
@@ -68,6 +113,15 @@ export default {
       jobs.push({ id, effect: e.id, priority, avoid: authorsOf(r), in: { id: e.id, author: r.author ?? null, authors: authorsOf(r), req } });
     }
     return jobs;
+  },
+
+  ready(job, ctx, agent) {
+    const root = rootOf(ctx);
+    const id = job.in.id;
+    const r = readJsonOr(join(root, 'registry', 'review', `${id}.json`));
+    // Some existing jobs predate the avoid list. Check the live authors here as well.
+    return sameRequest(job.in, r) && !isAuthor(agent, authorsOf(r)) && gateCurrent(root, id, r)
+      && ['ok', 'flagged'].includes(recordState(id, root)) && !!readJsonOr(join(root, tagsFile(id)))?.kind;
   },
 
   brief(job) {
@@ -105,22 +159,10 @@ export default {
   },
 
   accept(job, out, ctx) {
-    const root = rootOf(ctx);
-    const id = job.in.id;
-    const errors = [];
-    const r = JSON.parse(blobAt(root, out.head, `registry/review/${id}.json`)?.toString('utf8') ?? 'null');
-    if (!r || !['approve', 'reject'].includes(r.verdict)) errors.push('no verdict recorded: node tools/review.mjs verdict ...');
-    else {
-      const authors = authorsOf(r).map((a) => a.toLowerCase());
-      if (!r.reviewer || authors.includes(r.reviewer.trim().toLowerCase())) errors.push('the reviewer must not be the author or a fixer of the effect');
-      if (!r.scores || typeof r.scores !== 'object') errors.push('the verdict has no scores');
-      for (const [p, h] of Object.entries(r.source ?? {})) {
-        const blob = blobAt(root, out.head, p);
-        if (!blob || sha256(blob) !== h) errors.push(`the verdict was made on a different ${p}`);
-      }
-    }
-    const t = JSON.parse(blobAt(root, out.head, tagsFile(id))?.toString('utf8') ?? 'null');
-    for (const th of THEMES) if (!['y', 'c', 'n'].includes(t?.themes?.[th])) errors.push(`no ${th} grade: node tools/tags.mjs themes ${id} ...`);
-    return { ok: errors.length === 0, errors, stats: { verdict: r?.verdict ?? null } };
+    return checkVerdict(job, rootOf(ctx), out.head, out.base, ctx?.agent);
+  },
+
+  verify(job, ctx, record) {
+    return checkVerdict(job, rootOf(ctx), '', record?.base, record?.agent);
   },
 };
