@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isCurrent } from './lib/links.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 export const LOCK = 'registry/pages.lock.json';
@@ -224,12 +225,19 @@ export function snippet(link) {
 /**
  * Best link per keyword ref among judged links (which replace a compiled candidate with the same k, e and h) and
  * compiled candidates. Rank by p * q; q is the effect's quality (default 0.58 when the registry has none).
+ * `current(link)` says whether a judged link's hash still matches its effect files (P4's tools/lib/links.mjs);
+ * stale judged links are left out and pushed onto `stale` when given.
  */
-export function bestLinks(judged, compiled, calibration, quality) {
+export function bestLinks(judged, compiled, calibration, quality, current = () => true, stale = null) {
   const key = (l) => `${l.k}|${JSON.stringify(l.e)}|${l.h ?? ''}`;
   const byKey = new Map();
   for (const l of compiled) byKey.set(key(l), l);
-  for (const l of judged) byKey.set(key(l), l);
+  // A judged link whose hash no longer matches its effect files is stale: it is not shown, and the compiled candidate
+  // (with its prior) stands in until the link is judged again.
+  for (const l of judged) {
+    if (current(l)) byKey.set(key(l), l);
+    else if (stale) stale.push(l);
+  }
   const best = new Map();
   for (const l of byKey.values()) {
     const ids = Array.isArray(l.e) ? l.e : [l.e];
@@ -253,8 +261,8 @@ function writeIfChanged(file, json) {
 const shown = (b, threshold) => (b && b.p >= threshold ? { e: b.link.e, o: b.link.o ?? {}, p: +b.p.toFixed(3), q: +b.q.toFixed(3), j: b.link.j ?? `compiled:${b.link.rule ?? ''}`, snippet: snippet(b.link) } : null);
 
 /** One domain's page data. */
-export function domainPage(domain, { kinds, judged, compiled, calibration, quality, threshold }) {
-  const best = bestLinks(judged, compiled, calibration, quality);
+export function domainPage(domain, { kinds, judged, compiled, calibration, quality, threshold, current, stale }) {
+  const best = bestLinks(judged, compiled, calibration, quality, current, stale);
   let ideas = 0, matched = 0;
   const families = (domain.families ?? []).map((f) => {
     const famBest = best.get(`fam:${domain.id}/${f.id}`);
@@ -287,7 +295,9 @@ export function writeCatalog({ root = ROOT, out = join(root, 'registry', 'pages'
     if (typeof r.quality === 'number') return r.quality > 0 ? r.quality : null;
     return 0.58;
   };
-  const counts = { domains: 0, ideas: 0, matched: 0, written: 0, kinds: 0 };
+  const counts = { domains: 0, ideas: 0, matched: 0, written: 0, kinds: 0, stale: 0 };
+  const stale = [];
+  const current = (l) => isCurrent(root, l);
   const domDir = join(root, 'catalog', 'domains');
   const names = only ? [`${only}.json`] : readdirSync(domDir).filter((n) => n.endsWith('.json')).sort();
   const kindFamilies = new Map();
@@ -300,7 +310,7 @@ export function writeCatalog({ root = ROOT, out = join(root, 'registry', 'pages'
       kinds,
       judged: linksOf(readJson(join(root, 'catalog', 'presets', name), [])),
       compiled: linksOf(readJson(join(root, 'registry', 'compiled', name), [])),
-      calibration, quality, threshold: thr,
+      calibration, quality, threshold: thr, current, stale,
     });
     counts.domains += 1; counts.ideas += page.ideas; counts.matched += page.matched;
     if (writeIfChanged(join(out, 'catalog', `${id}.json`), page)) counts.written += 1;
@@ -316,7 +326,7 @@ export function writeCatalog({ root = ROOT, out = join(root, 'registry', 'pages'
     const kindIds = existsSync(kindDir) ? readdirSync(kindDir).filter((n) => n.endsWith('.json') && n !== 'kinds.json').map((n) => n.slice(0, -5)) : [];
     const setLinks = linksOf(readJson(join(root, 'keywords', 'links', 'kind.json'), []));
     const setCompiled = linksOf(readJson(join(root, 'registry', 'compiled', 'sets', 'kind.json'), []));
-    const best = bestLinks(setLinks, setCompiled, calibration, quality);
+    const best = bestLinks(setLinks, setCompiled, calibration, quality, current, stale);
     for (const k of kindIds) {
       const rec = readJson(join(kindDir, `${k}.json`), {});
       const effects = index.effects.filter((e) => (e.kind ?? readJson(join(root, 'registry', 'tags', `${e.id}.json`), {})?.kind) === k)
@@ -326,6 +336,7 @@ export function writeCatalog({ root = ROOT, out = join(root, 'registry', 'pages'
       counts.kinds += 1;
     }
   }
+  counts.stale = stale.length;
   return { ...counts, threshold: thr };
 }
 
@@ -374,7 +385,7 @@ async function main(argv) {
   if (cmd === 'catalog') {
     const t0 = performance.now();
     const c = writeCatalog({ root: ROOT, out: o.out ? resolve(ROOT, o.out) : undefined, only: typeof o.domain === 'string' ? o.domain : null, threshold: o.threshold ? Number(o.threshold) : null });
-    console.log(`${c.domains} domains, ${c.ideas} ideas, ${c.matched} shown with a match (p >= ${c.threshold}), ${c.kinds} kind pages; ${c.written} files written; ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    console.log(`${c.domains} domains, ${c.ideas} ideas, ${c.matched} shown with a match (p >= ${c.threshold}), ${c.kinds} kind pages; ${c.stale} stale judged links left out; ${c.written} files written; ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     return 0;
   }
   console.error('usage: node tools/pages.mjs lock|check|catalog (see the head of tools/pages.mjs)');
