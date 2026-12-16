@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "at": "2026-12-16T03:14:07.986Z",
+ "about": "p = (upheld + 1) / (n + 2): the share of a grade the reference judge (audit) accepted. Written by tools/coverage.mjs calibrate.",
+ "judges": {
+  "text:haiku": {
+   "c": {
+    "upheld": 2,
+    "n": 80,
+    "p": 0.0366
+   },
+   "y": {
+    "upheld": 20,
+    "n": 80,
+    "p": 0.2561
+   }
+  },
+  "audit:strong": {
+   "y": {
+    "p": 0.9,
+    "n": 0,
+    "note": "reference, not measured"
+   },
+   "c": {
+    "p": 0.05,
+    "n": 0,
+    "note": "reference, not measured"
+   },
+   "n": {
+    "p": 0.01,
+    "n": 0,
+    "note": "reference, not measured"
+   }
+  }
+ },
+ "compiled": {
+  "words-only": {
+   "upheld": 74.3332,
+   "n": 498,
+   "exact": 0,
+   "p": 0.1507
+  },
+  "kind+words": {
+   "upheld": 30.9892,
+   "n": 186,
+   "exact": 0,
+   "p": 0.1702
+  }
+ },
+ "history": [
+  {
+   "at": "2026-12-16T03:14:07.986Z",
+   "judges": {
+    "text:haiku": {
+     "c": "2/80",
+     "y": "20/80"
+    },
+    "audit:strong": {
+     "y": 0.9,
+     "c": 0.05,
+     "n": 0.01
+    }
+   },
+   "compiled": {
+    "words-only": "74.3332/498",
+    "kind+words": "30.9892/186"
+   },
+   "links": 1989
+  }
+ ]
+}
