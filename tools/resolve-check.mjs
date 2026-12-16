@@ -62,7 +62,7 @@ const store = {
 
 // ---------------------------------------------------------------- keywords to try
 const index = JSON.parse(readFileSync(RECORDS, 'utf8'));
-const phrases = index.effects.flatMap((e) => (e.find?.en ?? []).map((p) => ({ q: p, from: e.id, kind: 'effect phrase' })));
+const phrases = index.effects.filter((e) => e.quality !== 0).flatMap((e) => (e.find?.en ?? []).map((p) => ({ q: p, from: e.id, kind: 'effect phrase' })));
 const tries = [];
 const linkPages = Math.ceil(manifest.links / manifest.page);
 for (let i = 0; i < N; i += 1) {
