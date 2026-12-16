@@ -1,0 +1,189 @@
+// Work queue job type `migrate`: one effect, one pass, in a slot. The agent runs tools/migrate.mjs with the job's
+// values (kind and objects into the definition, the disc centre-dot fix, a category correction when one is due),
+// fixes the defects listed for that file, looks at the result when anything drawn changed, runs the gate, requests
+// review and commits. Planned for every effect with a current tags record whose file does not declare a kind yet.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  ROOT, bareCheck, effectFile, existingJobs, isKind, kindIds, loadDefFromSource, partEvidence, readJsonOr, recordState, sha256,
+  tagsFile,
+} from '../../lib/evidence.mjs';
+import { publishedIds, readFields } from '../../migrate.mjs';
+import { GATE_VERSION } from '../../lib/records.mjs';
+
+const SHARED = new Set(['shapes/basic.ts', 'shapes/screen.ts', 'shapes/warp.ts']);
+const rootOf = (ctx) => ctx?.root ?? ROOT;
+
+/** The effect's own shape files: shapes/ imports other than the shared ones. */
+export function ownShapes(src) {
+  return [...src.matchAll(/from\s+['"]\.\.\/\.\.\/(shapes\/[\w.-]+\.ts)['"]/g)].map((m) => m[1]).filter((f) => !SHARED.has(f));
+}
+
+/** Raw bytes of a file at a revision, or null. */
+export function blobAt(root, rev, path) {
+  try { return execFileSync('git', ['-C', root, 'cat-file', 'blob', `${rev}:${path}`], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }); } catch { return null; }
+}
+
+/** Defects listed for one effect in <work>/swarm/defects.json (the quality survey's format). */
+export function defectsFor(defects, id) {
+  if (!defects) return [];
+  const out = [];
+  const has = (list) => (list ?? []).some((x) => (typeof x === 'string' ? x : x.id) === id);
+  const rows = (list) => (list ?? []).filter((x) => typeof x === 'object' && x.id === id);
+  if (has(defects.discHoleZeroExplicit) || has(defects.discHoleDefaultZero)) out.push('disc hole 0: a dot at the centre of a disc; --fix disc-hole removes it, then look at the disc');
+  for (const r of rows(defects.warpSharesPartName)) out.push(`warp shares a part name with a drawn layer: ${r.parts.join(', ')}; switching that part off must switch both, check it does`);
+  for (const r of rows(defects.seamHiddenStrict)) out.push(`part ${r.part} vanishes at the loop seam: keep it visible across the period boundary`);
+  if (has(defects.gate?.oldGateVersion)) out.push(`gate record is from an old gate version: the gate run in this job renews it`);
+  if (has(defects.fewerThan3OfFourRoles)) out.push('uses fewer than 3 of the colour roles primary, secondary, accent, core');
+  return out;
+}
+
+/** Gate and review records on a revision against the files on that revision; problems as text. */
+export function recordsProblems(root, rev, id) {
+  const errs = [];
+  const gate = JSON.parse(blobAt(root, rev, `registry/gate/${id}.json`)?.toString('utf8') ?? 'null');
+  const file = effectFile(id);
+  if (!gate) errs.push(`no gate record registry/gate/${id}.json: run node tools/check.mjs ${id}`);
+  else {
+    if (gate.gate !== GATE_VERSION) errs.push(`gate record is from gate version ${gate.gate}, the gate is ${GATE_VERSION}`);
+    if (gate.pass !== true || gate.looked !== true) errs.push('gate record is not a full pass');
+    if (!gate.source?.[file]) errs.push(`gate record does not cover ${file}`);
+    for (const [path, hash] of Object.entries(gate.source ?? {})) {
+      const blob = blobAt(root, rev, path);
+      if (!blob || sha256(blob) !== hash) errs.push(`gate record does not match ${path} as committed: run the gate again and commit its record`);
+    }
+  }
+  const review = JSON.parse(blobAt(root, rev, `registry/review/${id}.json`)?.toString('utf8') ?? 'null');
+  if (!review || !['requested', 'approve'].includes(review.verdict)) errs.push(`review not requested: node tools/review.mjs request ${id} --author <you>`);
+  else for (const [path, hash] of Object.entries(review.source ?? {})) {
+    const blob = blobAt(root, rev, path);
+    if (!blob || sha256(blob) !== hash) { errs.push(`review request does not match ${path} as committed: request it again`); break; }
+  }
+  return errs;
+}
+
+export default {
+  type: 'migrate',
+  tier: 'standard',
+  slot: true,
+
+  async plan(ctx) {
+    const root = rootOf(ctx);
+    const busy = new Set(existingJobs(ctx, 'migrate').map((j) => j.in?.id));
+    const defects = ctx?.work ? readJsonOr(join(ctx.work, 'swarm', 'defects.json')) : null;
+    let published = null;
+    try { published = publishedIds(root, []).ids; } catch { /* no lock: no category moves */ }
+    const jobs = [];
+    for (const e of ctx?.effects?.() ?? []) {
+      if (busy.has(e.id)) continue;
+      const src = readFileSync(join(root, e.file), 'utf8');
+      if (readFields(src)?.kind) continue;
+      if (recordState(e.id, root) === 'stale' || recordState(e.id, root) === 'missing') continue;
+      const t = readJsonOr(join(root, tagsFile(e.id)));
+      const to = t.cats?.y?.[0];
+      const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
+      const listed = defectsFor(defects, e.id);
+      const job = { id: `migrate-${e.id}`, effect: e.id, priority: listed.length, in: { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed } };
+      if (job.in.flags.length) {
+        const ev = await partEvidence(e.id, { root });
+        job.in.evidence = Object.fromEntries(Object.entries(ev.parts).map(([n, p]) => [n, p.line]));
+        job.in.sameShape = ev.sameShape.map((g) => `${g.by}: ${g.parts.join(', ')}`);
+      }
+      jobs.push(job);
+    }
+    return jobs;
+  },
+
+  brief(job) {
+    const j = job.in;
+    const newId = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
+    const cmd = `node tools/migrate.mjs ${j.id} --kind ${j.kind} --objects ${j.objects.join(',') || '-'}${j.category ? ` --category ${j.category}` : ''} --fix disc-hole --by <your name>`;
+    return [
+      `# Migrate one effect: ${j.id}${newId !== j.id ? ` (becomes ${newId})` : ''}`,
+      '',
+      'Work only in your slot, on the job branch. Change only the paths listed under MAY CHANGE.',
+      'The skill .agents/skills/openvfx-migrate/SKILL.md explains each step; this brief is enough to do them.',
+      '',
+      `Kind: ${j.kind}. Objects (parts that draw the thing the effect happens to): ${j.objects.join(', ') || 'none'}. Bare: ${j.bare}.`,
+      ...(j.flags.length ? [
+        `These tags are FLAGGED (${j.flags.join('; ')}). Decide the objects yourself first, from the evidence lines`,
+        'in the job input (`evidence`, `sameShape`) and the source. The rule: a part is an object only if it is a thing',
+        'that would still be there without the effect (a prop, figure, vehicle, building, scenery). The kind\'s own',
+        'matter is never an object; sprites, sim and trail parts never are; a moving part is matter unless it is a',
+        'figure, vehicle or prop; parts of one effect-specific shape go together unless their mode says otherwise.',
+        'Put your list in --objects.',
+      ] : []),
+      '',
+      '1. Dry run, then write:',
+      `   ${cmd}`,
+      `   ${cmd} --write`,
+      '   It must print "drawn output unchanged", or "DRAWN OUTPUT CHANGED" only from the disc fix. A REFUSED line',
+      '   means stop and give the job back with fail --why "<the line>".',
+      `2. Fix the defects listed for this file${j.defects.length ? ':' : ': none listed.'}`,
+      ...j.defects.map((d) => `   - ${d}`),
+      '   Change nothing else. Keep every option working (colours by role, params, variants, parts).',
+      '3. If anything drawn changed (the disc fix, a defect fix), render and look, at most 8 pictures:',
+      `   node tools/render.mjs ${newId} --matrix   (open only the .look.jpg it prints)`,
+      '   Fix what looks wrong, render again; three rounds at most.',
+      '4. Objects off must still draw unless bare is n:',
+      `   node tools/tags.mjs bare ${newId}`,
+      '   "nothing-left" with bare y or c: your object list is wrong; fix it (step 1 again).',
+      `5. Gate: node tools/check.mjs ${newId}   (must PASS; never weaken a check or edit a record by hand)`,
+      `6. node tools/review.mjs request ${newId} --author <your name>`,
+      '7. Commit only the paths under MAY CHANGE, with a plain message, then run the done command below.',
+      '   If done prints problems, fix them, commit, and run done again.',
+    ].join('\n');
+  },
+
+  paths(job) {
+    const j = job.in;
+    const ids = [j.id, ...(j.category ? [`${j.category}.${j.id.split('.')[1]}`] : [])];
+    return [...ids.flatMap((id) => [effectFile(id), `registry/gate/${id}.json`, `registry/review/${id}.json`, tagsFile(id)]), ...(j.shapes ?? [])];
+  },
+
+  async accept(job, out, ctx) {
+    const root = rootOf(ctx);
+    const j = job.in;
+    const id = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
+    const file = effectFile(id);
+    const errors = [];
+    const blob = blobAt(root, out.head, file);
+    if (!blob) return { ok: false, errors: [`${file} is not on the branch`] };
+    const src = blob.toString('utf8');
+    const f = readFields(src);
+    const kinds = kindIds(root);
+    if (!f?.kind || !isKind(f.kind, kinds)) errors.push(`kind ${f?.kind} is missing or not a kind`);
+    if (!Array.isArray(f?.objects)) errors.push('objects is missing');
+    if (j.category && !(f?.aliases ?? []).includes(j.id)) errors.push(`aliases must hold the old id ${j.id}`);
+    if (f?.id !== id) errors.push(`id is ${f?.id}, expected ${id}`);
+    if (j.category && blobAt(root, out.head, effectFile(j.id))) errors.push(`${effectFile(j.id)} is still on the branch`);
+    errors.push(...recordsProblems(root, out.head, id));
+    if (Array.isArray(f?.objects) && !errors.length) {
+      const { def } = await loadDefFromSource(src, join(root, file), { root });
+      const ev = await partEvidence(id, { root, def, src });
+      const bad = f.objects.filter((o) => !ev.parts[o]);
+      if (bad.length) errors.push(`not parts: ${bad.join(', ')}`);
+      const tags = JSON.parse(blobAt(root, out.head, tagsFile(id))?.toString('utf8') ?? 'null');
+      const bare = tags?.bare ?? j.bare;
+      if (!bad.length && f.objects.length && bare !== 'n') {
+        const r = await bareCheck(def, f.objects, { root });
+        if (r.flags.includes('nothing-left')) errors.push(`with objects off nothing is left, but bare is ${bare}: fix the objects or the tags record's bare`);
+      }
+    }
+    return { ok: errors.length === 0, errors, stats: { objects: f?.objects?.length ?? 0, moved: Boolean(j.category) } };
+  },
+
+  verify(job, ctx) {
+    const root = rootOf(ctx);
+    const j = job.in;
+    const id = j.category ? `${j.category}.${j.id.split('.')[1]}` : j.id;
+    const gate = readJsonOr(join(root, 'registry', 'gate', `${id}.json`));
+    const errors = [];
+    if (!gate) errors.push(`no gate record for ${id}`);
+    else for (const [path, hash] of Object.entries(gate.source ?? {})) {
+      if (!existsSync(join(root, path)) || sha256(readFileSync(join(root, path))) !== hash) errors.push(`gate record does not match ${path} on the target`);
+    }
+    return { ok: errors.length === 0, errors };
+  },
+};

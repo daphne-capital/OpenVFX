@@ -9,21 +9,26 @@
 //                                                          records from judged answers, rules applied by code; prints
 //                                                          the totals, writes only with --write
 //   node tools/tags.mjs show <id>                          the record and the evidence it was judged on
+//   node tools/tags.mjs themes <id> --neon y|c|n --toon y|c|n --pixel y|c|n --by critic:<name>
+//                                                          a reviewer's grades: how well the effect reads per theme
+//   node tools/tags.mjs controls --audit <tags.json> --answers <verdicts.json> [--work <dir>]
+//                                                          the tag job's planted controls, from a strong judge's check
+//                                                          of earlier tags, written to <work>/swarm/controls/tag.json
 // Options: --root <library root> (default: this checkout).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
-  ROOT, bareCheck, effectIds, loadDef, makeRecord, partEvidence, readJsonOr, recordProblems, recordState, recordText, tagsFile,
+  ROOT, MATTER_LAYERS, bareCheck, effectFile, fileHash, splitKind, workDir, effectIds, loadDef, makeRecord, partEvidence, readJsonOr, recordProblems, recordState, recordText, tagsFile,
 } from './lib/evidence.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
 const has = (n) => args.includes(n);
 const root = resolve(flag('--root', ROOT));
-const VALUED = new Set(['--root', '--objects', '--from', '--by', '--only', '--at', '--work']);
+const VALUED = new Set(['--root', '--objects', '--from', '--by', '--only', '--at', '--work', '--neon', '--toon', '--pixel', '--audit', '--answers']);
 const plain = args.slice(1).filter((a, i, all) => !a.startsWith('--') && !VALUED.has(all[i - 1]));
 const cmd = args[0];
-const usage = () => { console.error('usage: node tools/tags.mjs evidence|bare|check|seed|show ... (see the header of tools/tags.mjs)'); process.exit(2); };
+const usage = () => { console.error('usage: node tools/tags.mjs evidence|bare|check|seed|show|themes|controls ... (see the header of tools/tags.mjs)'); process.exit(2); };
 
 async function evidence() {
   if (!plain.length) usage();
@@ -118,6 +123,46 @@ async function show() {
   for (const g of ev.sameShape) console.log(`    same shape ${g.by}: ${g.parts.join(', ')}`);
 }
 
-const run = { evidence, bare, check, seed, show }[cmd];
+async function themes() {
+  const id = plain[0];
+  const by = flag('--by', '');
+  const g = { neon: flag('--neon'), toon: flag('--toon'), pixel: flag('--pixel') };
+  if (!id || !/^[a-z]+:\S+$/.test(by) || Object.values(g).some((v) => !['y', 'c', 'n'].includes(v))) usage();
+  const path = join(root, tagsFile(id));
+  const rec = readJsonOr(path);
+  if (!rec) { console.error(`${id}: no tags record`); process.exit(1); }
+  if (rec.src?.[effectFile(id)] !== fileHash(root, effectFile(id))) console.log(`${id}: note: the tags record is stale (the file changed since it was tagged)`);
+  const next = { ...rec, themes: g, themesBy: by };
+  writeFileSync(path, recordText(next));
+  console.log(`${id}: themes neon ${g.neon}, toon ${g.toon}, pixel ${g.pixel} by ${by}`);
+}
+
+async function controls() {
+  const audit = JSON.parse(readFileSync(resolve(flag('--audit', '')), 'utf8'));
+  const answers = JSON.parse(readFileSync(resolve(flag('--answers', '')), 'utf8'));
+  const work = workDir(args, root);
+  if (!work) { console.error('no work folder: --work, OPENVFX_WORK or git config openvfx.work'); process.exit(2); }
+  const byN = new Map(audit.map((r) => [r.n, r]));
+  const items = {};
+  let dropped = 0;
+  for (const a of answers) {
+    const t = byN.get(a.n);
+    if (!t || !existsSync(join(root, effectFile(t.id)))) continue;
+    const kind = splitKind(a.kind_ok ? t.kind : a.kind_fix ?? t.kind).kind;
+    let objects = a.objects_ok ? t.objects : a.objects_fix ?? t.objects;
+    // The hard rule holds for controls too: a sprite, sim or trail part is never an object.
+    const ev = await partEvidence(t.id, { root });
+    const before = objects.length;
+    objects = objects.filter((o) => ev.parts[o] && !ev.parts[o].kind.every((k) => MATTER_LAYERS.has(k)));
+    dropped += before - objects.length;
+    items[t.id] = { kind, kind2: t.kind2 ? splitKind(t.kind2).kind : null, objects };
+  }
+  const dir = join(work, 'swarm', 'controls');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'tag.json'), `${JSON.stringify({ v: 1, items }, null, 1)}\n`);
+  console.log(`${Object.keys(items).length} controls written to ${join(dir, 'tag.json')} (${dropped} matter parts dropped from answers)`);
+}
+
+const run = { evidence, bare, check, seed, show, themes, controls }[cmd];
 if (!run) usage();
 await run();

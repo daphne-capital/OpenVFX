@@ -603,19 +603,12 @@ export function recordState(id, root = ROOT) {
 
 // ---------------------------------------------------------------- the work queue's state, read only
 
-/** Every job of a type in any state under <work>/swarm/work/: [{ state, id, in }]. */
-export function existingJobs(work, type) {
-  const out = [];
-  if (!work) return out;
-  const base = join(work, 'swarm', 'work');
-  for (const state of ['jobs', 'claims', 'out', 'done', 'failed']) {
-    const dir = join(base, state, type);
-    if (!existsSync(dir)) continue;
-    for (const f of readdirSync(dir)) {
-      if (!f.endsWith('.json')) continue;
-      const j = readJsonOr(join(dir, f));
-      out.push({ state, id: j?.id ?? f.slice(0, -5), in: j?.in ?? j?.job?.in ?? j });
-    }
-  }
-  return out;
+/** Every job of a type the queue knows (its jobs folder holds a job in any state): [{ id, in }]. ctx is the queue's. */
+export function existingJobs(ctx, type) {
+  const dir = ctx?.paths?.dir?.('jobs', type) ?? (ctx?.state ? join(ctx.state, 'jobs', type) : null);
+  if (!dir || !existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
+    const j = readJsonOr(join(dir, f));
+    return { id: j?.id ?? f.slice(0, -5), in: j?.in ?? null };
+  });
 }
