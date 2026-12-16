@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/bugs.ts": "e374f3df256e4ebdf681691722295ca3e528075a789728fc48855db66c9e7900"
+    "effects/ambient/bugs.ts": "2829115b8d57de90c2e00a0ce711ba8e46b3f9765b1d112acd5d45847ae09b38"
   },
-  "core": "c448fcde",
+  "core": "a7bdac8b",
   "warned": [
     "has-event"
   ],

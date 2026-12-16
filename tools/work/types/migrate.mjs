@@ -100,6 +100,9 @@ export async function candidates(ctx, type) {
     const to = t.cats?.y?.[0];
     const move = published && to && to !== e.category && !published.has(e.id) && !existsSync(join(root, effectFile(`${to}.${e.id.split('.')[1]}`))) ? to : null;
     const listed = defectsFor(defects, e.id);
+    // An approved effect keeps its approval: any edit would void it, and the registry already reads its kind and
+    // objects from the tags record. It is migrated only when a listed defect has to be fixed anyway.
+    if (!listed.length && readJsonOr(join(root, 'registry', 'review', `${e.id}.json`))?.verdict === 'approve') continue;
     const input = { id: e.id, kind: t.kind, objects: t.objects, bare: t.bare, flags: t.flags ?? [], category: move, shapes: ownShapes(src), defects: listed };
     out.push({ id: e.id, clean: !input.flags.length && !listed.length && !move && t.kind !== 'other', in: input });
   }

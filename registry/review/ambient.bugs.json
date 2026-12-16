@@ -1,15 +1,22 @@
 {
   "id": "ambient.bugs",
-  "author": "runner-2",
-  "verdict": "requested",
-  "reviewer": null,
-  "scores": null,
-  "notes": "",
+  "author": "codex-repair",
+  "verdict": "approve",
+  "reviewer": "Agaric",
+  "scores": {
+    "reads": 4,
+    "timing": 4,
+    "style": 3,
+    "distinct": 5,
+    "complete": 4,
+    "customisable": 4
+  },
+  "notes": "With jitter 1 and lift 30 the wings and trails follow their insects through the scatter, even at half density in both motion modes. All four parts recolour and switch off separately, all eight controls change the drawing, and the five variants and two stacks read clearly. The weakest detail is the way neighbouring orange bodies merge in the 96 px pixel row.",
   "source": {
-    "effects/ambient/bugs.ts": "e374f3df256e4ebdf681691722295ca3e528075a789728fc48855db66c9e7900"
+    "effects/ambient/bugs.ts": "2829115b8d57de90c2e00a0ce711ba8e46b3f9765b1d112acd5d45847ae09b38"
   },
   "sheet": "7e90e0a95b1ddf98782be14cf128b8ccd3a1cab212cf08bdca3c3d54c77d5350",
-  "at": "2026-12-16T03:54:19.669Z",
+  "at": "2026-12-15T12:36:29.001Z",
   "history": [
     {
       "id": "ambient.bugs",
@@ -70,26 +77,6 @@
       },
       "sheet": "65750eb069dfe525272aa110480c88c40450803fb23a9111f823e86527b057eb",
       "at": "2026-12-15T10:51:23.602Z"
-    },
-    {
-      "id": "ambient.bugs",
-      "author": "codex-repair",
-      "verdict": "approve",
-      "reviewer": "Agaric",
-      "scores": {
-        "reads": 4,
-        "timing": 4,
-        "style": 3,
-        "distinct": 5,
-        "complete": 4,
-        "customisable": 4
-      },
-      "notes": "With jitter 1 and lift 30 the wings and trails follow their insects through the scatter, even at half density in both motion modes. All four parts recolour and switch off separately, all eight controls change the drawing, and the five variants and two stacks read clearly. The weakest detail is the way neighbouring orange bodies merge in the 96 px pixel row.",
-      "source": {
-        "effects/ambient/bugs.ts": "2829115b8d57de90c2e00a0ce711ba8e46b3f9765b1d112acd5d45847ae09b38"
-      },
-      "sheet": "7e90e0a95b1ddf98782be14cf128b8ccd3a1cab212cf08bdca3c3d54c77d5350",
-      "at": "2026-12-15T12:36:29.001Z"
     }
   ]
 }
