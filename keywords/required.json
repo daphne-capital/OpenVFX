@@ -1,0 +1,6 @@
+{ "v": 1, "threshold": 0.5,
+  "sets": { "cat": {"required": true, "min": 3}, "theme": {"required": true, "min": 3},
+            "cell": {"required": true, "min": 1}, "head": {"required": true, "min": 1},
+            "kind": {"required": true, "min": 1},
+            "element": {"required": false, "min": 1}, "event": {"required": false, "min": 1},
+            "genre": {"required": false, "min": 1} } }
