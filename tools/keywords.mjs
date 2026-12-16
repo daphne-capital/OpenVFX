@@ -35,7 +35,7 @@ export async function main(argv) {
     console.log(`Keyword index revision ${r.revision}: no changes (${r.ms.total} ms).`);
     return 0;
   }
-  console.log(`Keyword index revision ${r.revision}: ${c.effects} effects, ${c.links} links (${c.judged} judged, ${c.compiled} compiled, ${c.replaced} replaced, ${c.stale} stale, ${c.rejected} graded n), ${c.kinds} kinds, ${c.keys} keys in ${c.files} files.`);
+  console.log(`Keyword index revision ${r.revision}: ${c.effects} effects, ${c.links} links (${c.judged} judged, ${c.compiled} compiled, ${c.replaced} replaced, ${c.stale} stale, ${c.rejected} graded n), ${c.kinds} kinds, ${c.terms} translated terms in ${c.languages} language(s), ${c.keys} keys in ${c.files} files.`);
   console.log(`Wrote ${r.written} files, removed ${r.removed}, ${r.revisions} revision(s) kept; ${r.ms.total} ms (read ${r.ms.read}, index ${r.ms.index}, split ${r.ms.split}, write ${r.ms.write}).`);
   return 0;
 }

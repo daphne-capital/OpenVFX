@@ -83,8 +83,12 @@ same `k`, `e` and `h`; one whose `h` no longer matches a candidate for the same 
 candidate stands; a link graded `n` is left out. `p` is `registry/calibration.json`'s `judges[j][g].p` or
 `compiled[rule].p` (0.5 for `y`, 0.1 for `c`, 0.2 for a rule it does not list yet). A keyword reference's words come
 from the catalogue (`idea:`, `fam:`), `keywords/head.json` (`head:`), `kinds/` (`kind:`) or the reference itself.
-Effect ids in links resolve through the records' `aliases` and `registry/aliases.json`; `objects: false` becomes
-`off` on each of the effect's `objects` parts. Terms in `keywords/block.json` are never keys.
+Effect ids in links resolve through the records' `aliases` and `the alias table in `index.json``; `objects: false` becomes
+`off` on each of the effect's `objects` parts when its objects come from its tags record (an effect whose file
+declares them takes `objects: false` itself), and is dropped for an effect tagged `bare: n`. Effects with `quality` 0
+are not indexed. Terms in `keywords/block.json` are never keys. Each term of `keywords/i18n/<lang>.json` becomes a
+key holding what its English tokens find, so a query in that language ranks as the English one does, through the
+same files.
 
 Every result carries `p` (the chance it fits the words), `q` (the effect's `quality`, 1 when the record has none),
 `level` (`own`, `judged`, `compiled`, `kind`) and `why`. Ranking: the most query words matched, then the whole query

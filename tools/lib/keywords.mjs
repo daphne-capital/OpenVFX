@@ -21,6 +21,7 @@
 //   kinds/<kind>.json                   words and lead effect of each kind, the last resort
 //   keywords/head.json                  the most-asked terms with their other words
 //   keywords/block.json                 terms that are never indexed
+//   keywords/i18n/<lang>.json           { v, lang, terms: { term in that language: [english tokens] } }
 //   catalog/domains/<domain>.json       idea and family titles (else their ids' words)
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -76,6 +77,7 @@ function inputFiles(root) {
   all('kinds');
   one('keywords/head.json');
   one('keywords/block.json');
+  all('keywords/i18n');
   return files;
 }
 
@@ -219,12 +221,22 @@ export async function readInputs(root = ROOT) {
     const list = Array.isArray(value) ? value : [value?.names, value?.terms, value?.block].find(Array.isArray) ?? [];
     block = list.map((t) => (typeof t === 'string' ? t : t?.k ?? t?.name ?? t?.term)).filter((t) => typeof t === 'string');
   }
+  const i18n = {};
+  for (const f of jsonFiles(join(root, 'keywords', 'i18n'))) {
+    const value = readJson(join(root, 'keywords', 'i18n', f));
+    const terms = isObject(value?.terms) ? value.terms : null;
+    if (!terms) {
+      warnings.push(`keywords/i18n/${f}: no "terms" table, left out`);
+      continue;
+    }
+    i18n[String(value.lang ?? f.slice(0, -5))] = Object.fromEntries(Object.entries(terms).filter(([, v]) => Array.isArray(v) && v.every((t) => typeof t === 'string')));
+  }
   const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
     rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
-    input: { links, kinds, aliases, block, priors },
-    counts: { judged: judged.length, compiled: compiled.length, replaced: replaced.size, stale, rejected, links: links.length, kinds: kinds.length, blocked: block.length },
+    input: { links, kinds, aliases, block, priors, i18n },
+    counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged: judged.length, compiled: compiled.length, replaced: replaced.size, stale, rejected, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,
   };
 }

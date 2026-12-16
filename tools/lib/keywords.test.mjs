@@ -56,7 +56,8 @@ write('registry/compiled/abacus.json', { v: 1, links: [
 ] });
 write('registry/calibration.json', { v: 1, judges: { 'audit:strong': { y: { p: 0.9 } }, 'text:small': { y: { p: 0.26 }, c: { p: 0.04 } } }, compiled: { words: { p: 0.3 }, kind: { p: 0.15 } } });
 write('kinds/burst.json', { v: 1, id: 'burst', title: 'Burst', words: ['explosion', 'pop'], lead: 'explosion.blast' });
-write('keywords/block.json', { v: 1, names: ['secretbrand'] });
+write('keywords/block.json', { v: 1, names: ['secretbrand'], checked: [] });
+write('keywords/i18n/es.json', { v: 1, lang: 'es', terms: { lluvia: ['rain'], 'marca secreta': ['secretbrand'] } });
 
 describe('keyword index build', () => {
   test('links: judged replaces compiled, stale and graded n left out, p from calibration', async () => {
@@ -101,6 +102,7 @@ describe('keyword index build', () => {
     assert.deepEqual(pair.steps[1].options, { parts: { coin: { off: true } } }, 'objects: false as the object parts off');
     assert.equal((await find.findIndexed('ember shower', s))[0].why, 'compiled idea:abacus/ember-shower');
     assert.equal((await find.findIndexed('secretbrand', s))[0].level, 'kind', 'a blocked term finds nothing of its own');
+    assert.equal((await find.findIndexed('lluvia', s))[0].effect, 'weather.rain', 'a term of keywords/i18n finds what its English word finds');
     const [kind] = await find.findIndexed('red pop', s);
     assert.equal(kind.level, 'kind');
     assert.equal(kind.effect, 'explosion.blast');

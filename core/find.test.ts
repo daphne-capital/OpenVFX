@@ -11,10 +11,10 @@ import {
 import type { FindManifest, FindRow, IndexInput, KindRow, LinkRow } from './find.ts';
 
 const fixture = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'tools', 'fixtures', 'find.json'), 'utf8')) as {
-  rows: FindRow[]; links: LinkRow[]; kinds: KindRow[]; themes: string[]; elements: string[]; queries: string[];
+  rows: FindRow[]; links: LinkRow[]; kinds: KindRow[]; i18n: IndexInput['i18n']; themes: string[]; elements: string[]; queries: string[];
 };
-const { rows, links, kinds, themes, elements } = fixture;
-const input: IndexInput = { links, kinds };
+const { rows, links, kinds, i18n, themes, elements } = fixture;
+const input: IndexInput = { links, kinds, i18n };
 const opts = { themes, elements, input };
 const ids = (query: string, o: Parameters<typeof rank>[2] = opts): string[] => rank(rows, query, o).map((m) => m.id);
 
@@ -134,6 +134,18 @@ describe('core/find', () => {
     assert.equal(rank(rows, '', opts).length, 1);
     const [cat] = rank(rows, 'zzz', { themes, elements });
     assert.equal(cat?.level, 'kind', 'without kinds each category is one');
+  });
+
+  test('other languages rank as their English words do', () => {
+    assert.equal(ids('moneda')[0], 'pickup.coin');
+    assert.equal(rank(rows, 'bola de fuego', opts)[0]?.effect, rank(rows, 'fireball', opts)[0]?.effect);
+    const [roja] = rank(rows, 'red explosión', opts);
+    assert.equal(roja?.effect, 'explosion.blast');
+    assert.deepEqual(roja?.options, { colors: ['#ff3030'] });
+    assert.equal(ids('爆発')[0], 'explosion.blast');
+    assert.equal(ids('回復')[0], 'heal.aura');
+    assert.equal(ids('lluvia de monedas')[0], 'storms/rain-of-coins', 'several English words: what all of them find');
+    assert.equal(buildIndex(rows, { i18n, block: ['moneda'] }).postings.has('moneda'), false);
   });
 
   test('blocked terms are never indexed', () => {
