@@ -3,13 +3,20 @@
 // words of the search index (from registry/index.json: id, title and English search phrases).
 // Output: {"<term in the language>": ["english", "tokens"]}. accept checks that each key is written in the
 // language's own script (where it has one), that every value is a known index word, that most terms are answered,
-// and the planted controls (terms with known translations). collect merges into keywords/i18n/<lang>.json, which
+// and the planted controls (terms with known translations; which ones is kept under the work folder, not in the job). collect merges into keywords/i18n/<lang>.json, which
 // holds {v: 1, lang, terms: {<term in the language>: [english tokens]}}.
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const UNIT = 300;
+const hash = (s) => createHash('sha256').update(s).digest('hex');
+const controlsPath = (ctx, id) => (ctx.state ? join(ctx.state, 'controls', 'translate', `${id}.json`) : null);
+export function readControls(ctx, id) {
+  const p = controlsPath(ctx, id);
+  try { return p ? JSON.parse(readFileSync(p, 'utf8')).terms ?? [] : []; } catch { return []; }
+}
 export const TOP_TOKENS = 2000;
 
 /** Scripts a key must be written in, for languages with their own. */
@@ -81,8 +88,14 @@ export default {
         const chunk = todo.slice(i, i + UNIT);
         const id = `t-${lang}-${createHash('sha256').update(chunk.join('\n')).digest('hex').slice(0, 10)}`;
         if (known.has(id)) continue;
-        const controls = Object.keys(CONTROLS).filter((c) => !chunk.includes(c)).slice(0, 2);
-        jobs.push({ id, in: { lang, terms: [...chunk, ...controls], controls: Object.keys(CONTROLS).filter((c) => chunk.includes(c) || controls.includes(c)) } });
+        // Planted controls: terms with known translations, placed among the others. Which ones is kept under the
+        // work folder (<state>/controls/translate/<job>.json), never in the job.
+        const planted = ctx.state ? Object.keys(CONTROLS).filter((c) => !chunk.includes(c)).slice(0, 2) : [];
+        const controls = Object.keys(CONTROLS).filter((c) => chunk.includes(c) || planted.includes(c));
+        const p = controlsPath(ctx, id);
+        if (p && controls.length) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, `${JSON.stringify({ terms: controls })}\n`); }
+        const all = [...chunk, ...planted].sort((a, b) => (hash(`${id}|${a}`) < hash(`${id}|${b}`) ? -1 : 1));
+        jobs.push({ id, in: { lang, terms: all } });
       }
     }
     return jobs;
@@ -121,7 +134,7 @@ export default {
     const got = new Set(Object.values(out).flat().filter((w) => typeof w === 'string').map((w) => w.toLowerCase()));
     const covered = job.in.terms.filter((t) => words(t).every((w) => got.has(w))).length;
     if (covered < 0.9 * job.in.terms.length) errors.push(`only ${covered} of ${job.in.terms.length} terms are answered (at least 90% are needed)`);
-    for (const c of job.in.controls) {
+    for (const c of readControls(ctx, job.id)) {
       const want = CONTROLS[c]?.[job.in.lang] ?? [];
       const keys = Object.entries(out).filter(([, v]) => Array.isArray(v) && v.map((w) => String(w).toLowerCase()).includes(c)).map(([k]) => k.toLowerCase().trim());
       if (want.length && !keys.some((k) => want.includes(k))) errors.push('a control term was translated wrongly');
