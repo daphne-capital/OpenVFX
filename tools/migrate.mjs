@@ -416,8 +416,10 @@ if (import.meta.main && process.argv[2] === 'auto') {
   const a = process.argv.slice(3);
   const opt = (n) => { const i = a.indexOf(n); return i === -1 ? undefined : a[i + 1]; };
   if (!opt('--agent') || opt('--slot') === undefined) { console.error('usage: node tools/migrate.mjs auto --agent <name> --slot <n> [--limit k] [--work dir]'); process.exit(2); }
-  const r = await auto({ agent: opt('--agent'), slot: opt('--slot'), limit: opt('--limit') ? Number(opt('--limit')) : Infinity, work: opt('--work') });
-  process.exit(r.failed ? 1 : 0);
+  // Not awaited at the top level: the job types import this module, and a pending top-level await would make that
+  // import wait on itself.
+  auto({ agent: opt('--agent'), slot: opt('--slot'), limit: opt('--limit') ? Number(opt('--limit')) : Infinity, work: opt('--work') })
+    .then((r) => process.exit(r.failed ? 1 : 0), (e) => { console.error(String(e?.stack ?? e)); process.exit(1); });
 } else if (import.meta.main) {
   const args = process.argv.slice(2);
   const VALUED = new Set(['--kind', '--objects', '--category', '--fix', '--published', '--root', '--by']);
