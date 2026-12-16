@@ -5,7 +5,7 @@
 //   node tools/accept.mjs run <file> --host node|page [--vfx <dir>] [--dist <dir>]   run one snippet; exit 0 if it played and drew
 //   node tools/accept.mjs score [--work <dir>]                              pass rate per host from the accepted accept jobs
 //
-// A trial is { id, keyword, host }. The agent gets the path of registry/llms.txt and the keyword, nothing else, and
+// A trial is { id, keyword, host }. The agent gets the public guide for that host and the keyword, nothing else, and
 // writes one file. `run` executes it in a child process with a 20 s limit and no network:
 //   node   an ES module. Its imports of ./vfx/... (the installed library, as the instructions describe it) are
 //          answered from --vfx (default: this checkout); http(s) imports and fetch are refused.
@@ -20,7 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -92,6 +92,8 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 let vfx = '';
 export function initialize(data) { vfx = data.vfx; }
+// The game and these hooks share a temporary folder. TMP may put it inside the library checkout.
+const trial = new URL('.', import.meta.url).href;
 const shimmed = (u) => u.startsWith(vfx) && u.endsWith('/core/player.ts');
 // The player module is answered by a shim that watches every player made, whoever imports it (the trial itself, a
 // host, the core entry). Only the shim itself reaches the real module.
@@ -99,7 +101,7 @@ export async function resolve(spec, ctx, next) {
   if (/^(https?|data):/.test(spec)) throw new Error('a trial may not import from the network: ' + spec);
   const parent = ctx.parentURL ?? '';
   let url = null;
-  if (!parent.startsWith(vfx) && !parent.startsWith('openvfx-probe:')) {
+  if (parent.startsWith(trial) || (!parent.startsWith(vfx) && !parent.startsWith('openvfx-probe:'))) {
     const m = spec.match(/^(?:\\.\\.?\\/)*vfx\\/(.+)$/);
     if (m) url = new URL(m[1], vfx).href;
     else if (spec === 'openvfx') url = new URL('core/index.ts', vfx).href;
@@ -156,7 +158,7 @@ save();
 `;
 
 /** Run a node snippet. Returns { pass, plays, drew, errors, ms, timedOut }. */
-export function runNode(code, { vfx = ROOT, limit = LIMIT_MS } = {}) {
+export function runNode(code, { root = ROOT, vfx = root, limit = LIMIT_MS } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'openvfx-accept-'));
   const t0 = performance.now();
   try {
@@ -196,22 +198,55 @@ export const PAGE_PROBE = `<script>(() => {
       return x; } }); } });
 })();</script>`;
 
+// No game can pass a keyword trial without these inputs. Fail the setup before opening the browser so the
+// coordinator can rebuild and retry without recording a failed game.
+function pageAssets(dist, registry) {
+  const prebuilt = 'Run node tools/prebuilt.mjs.';
+  const keywords = 'Run node tools/registry.mjs --keywords.';
+  const read = (path, help) => {
+    try { return JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error(`Cannot read ${path}. ${help}`); }
+  };
+  const bundle = read(join(dist, 'manifest.json'), prebuilt);
+  if (!Array.isArray(bundle?.files)) throw new Error(`Invalid browser bundle manifest. ${prebuilt}`);
+  const files = new Map(bundle.files.map((f) => [f.path, f.sha256]));
+  const runtime = join(dist, 'openvfx.js');
+  if (!existsSync(runtime) || sha(readFileSync(runtime)) !== files.get('openvfx.js')) {
+    throw new Error(`Missing or damaged ${runtime}. ${prebuilt}`);
+  }
+  const index = read(join(registry, 'k', 'v1', 'manifest.json'), keywords);
+  if (!index?.registry || !index.effects || !index.files) throw new Error(`Missing or empty keyword index. ${keywords}`);
+  if (bundle.revision !== index.registry) throw new Error(`The keyword index and browser runtime have different registry revisions. ${keywords} ${prebuilt}`);
+  return files;
+}
+
 /** Run page snippets in one headless browser. Returns one result per code. */
-export async function runPages(codes, { dist = join(ROOT, 'dist', 'prebuilt', 'v0'), registry = join(ROOT, 'registry'), limit = LIMIT_MS } = {}) {
+export async function runPages(codes, { root = ROOT, dist = join(root, 'dist', 'prebuilt', 'v0'), registry = join(root, 'registry'), limit = LIMIT_MS } = {}) {
+  const files = pageAssets(dist, registry);
   const { openPage } = await import(pathToFileURL(join(ROOT, 'tools', 'lib', 'browser.mjs')).href);
   const { page, close } = await openPage({ width: 640, height: 360 });
   const results = [];
+  let unavailable;
   try {
     await page.route('**/*', async (route) => {
       const url = route.request().url();
       const base = url.startsWith(DIST_URL) ? [DIST_URL, dist] : url.startsWith(REGISTRY_URL) ? [REGISTRY_URL, registry] : null;
       if (base) {
-        const file = resolve(base[1], decodeURIComponent(url.slice(base[0].length).split('?')[0].split('#')[0]));
-        if (!file.startsWith(resolve(base[1])) || !existsSync(file)) return route.fulfill({ status: 404, body: 'not found' });
+        let path;
+        try { path = decodeURIComponent(url.slice(base[0].length).split('?')[0].split('#')[0]); } catch { return route.abort(); }
+        const file = resolve(base[1], path);
+        if (!file.startsWith(resolve(base[1]) + sep)) return route.abort();
+        const expected = base[0] === DIST_URL ? files.get(path) : null;
+        const shard = /^k\/v1\/(?:x\/)?[elt]\/\d+\.[a-f0-9]+\.json$/.test(path);
+        let body;
+        try { body = readFileSync(file); } catch { /* unknown URLs from the snippet receive a normal 404 */ }
+        if ((expected && (!body || sha(body) !== expected)) || (shard && !body)) {
+          unavailable = new Error(`Missing or damaged ${file}. Run node tools/${shard ? 'keywords.mjs --force' : 'prebuilt.mjs'}.`);
+          return route.abort();
+        }
+        if (!body) return route.fulfill({ status: 404, body: 'not found' });
         const type = { '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain' }[extname(file)] ?? 'application/octet-stream';
-        return route.fulfill({ status: 200, body: readFileSync(file), contentType: type, headers: { 'access-control-allow-origin': '*' } });
+        return route.fulfill({ status: 200, body, contentType: type, headers: { 'access-control-allow-origin': '*' } });
       }
-      if (url.startsWith('http://trial.invalid/')) return route.continue();
       return route.abort();
     });
     for (const code of codes) {
@@ -234,6 +269,7 @@ export async function runPages(codes, { dist = join(ROOT, 'dist', 'prebuilt', 'v
       } catch (error) {
         results.push({ pass: false, plays: 0, drew: false, errors: [...errors, String(error?.message ?? error).split('\n')[0]], ms: Math.round(performance.now() - t0) });
       } finally { page.off('pageerror', onError); }
+      if (unavailable) throw unavailable;
     }
   } finally { await close(); }
   return results;
@@ -272,7 +308,13 @@ async function main(argv) {
   }
   if (cmd === 'run' && argv[1]) {
     const host = flag('--host', argv[1].endsWith('.html') ? 'page' : 'node');
-    const r = await runTrial(readFileSync(resolve(argv[1]), 'utf8'), host, { vfx: flag('--vfx', ROOT), dist: flag('--dist', join(ROOT, 'dist', 'prebuilt', 'v0')), registry: flag('--registry', join(ROOT, 'registry')) });
+    let r;
+    try {
+      r = await runTrial(readFileSync(resolve(argv[1]), 'utf8'), host, { vfx: flag('--vfx', ROOT), dist: flag('--dist', join(ROOT, 'dist', 'prebuilt', 'v0')), registry: flag('--registry', join(ROOT, 'registry')) });
+    } catch (error) {
+      console.error(`Trial unavailable. ${error.message}`);
+      return 2;
+    }
     console.log(`${r.pass ? 'PASS' : 'FAIL'} host ${host}: ${r.plays} play(s), ${r.drew ? 'drew' : 'drew nothing'}, ${r.ms} ms${r.timedOut ? ', timed out' : ''}${r.errors.length ? `\n  ${r.errors.join('\n  ')}` : ''}`);
     return r.pass ? 0 : 1;
   }
