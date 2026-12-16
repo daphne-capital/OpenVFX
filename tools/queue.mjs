@@ -128,7 +128,7 @@ if (import.meta.filename === process.argv[1]) {
       fail(`Could not create the branch effect/${id}: someone took it first, or this is not a git checkout.\n${error instanceof Error ? error.message : String(error)}`);
     }
     console.log(`Claimed ${id}: the branch effect/${id} now exists.`);
-    console.log(`Work on it in your own worktree, so other agents' files are never in your way:\n  git worktree add ../openvfx-${id} effect/${id}`);
+    console.log(`Work on it in your slot's worktree, one reused worktree per agent, so other agents' files are never in your way:\n  node tools/slot.mjs open <slot> ${id}`);
     console.log(`Push the branch early (git push -u origin effect/${id}) so agents on other machines see the claim.`);
   } else if (command === 'verify') {
     const bad = items.map((i) => ({ id: i.id, problems: itemProblems(i, items) })).filter((r) => r.problems.length > 0);
