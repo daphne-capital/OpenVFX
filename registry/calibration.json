@@ -1,6 +1,6 @@
 {
  "v": 1,
- "at": "2026-12-16T03:14:07.986Z",
+ "at": "2026-12-16T03:38:01.341Z",
  "about": "p = (upheld + 1) / (n + 2): the share of a grade the reference judge (audit) accepted. Written by tools/coverage.mjs calibrate.",
  "judges": {
   "text:haiku": {
@@ -35,18 +35,19 @@
  },
  "compiled": {
   "words-only": {
-   "upheld": 74.3332,
-   "n": 498,
+   "upheld": 79.4676,
+   "n": 530,
    "exact": 0,
-   "p": 0.1507
+   "p": 0.1513
   },
   "kind+words": {
-   "upheld": 30.9892,
-   "n": 186,
+   "upheld": 28.5012,
+   "n": 164,
    "exact": 0,
-   "p": 0.1702
+   "p": 0.1777
   }
  },
+ "controls": {},
  "history": [
   {
    "at": "2026-12-16T03:14:07.986Z",
@@ -64,6 +65,25 @@
    "compiled": {
     "words-only": "74.3332/498",
     "kind+words": "30.9892/186"
+   },
+   "links": 1989
+  },
+  {
+   "at": "2026-12-16T03:38:01.341Z",
+   "judges": {
+    "text:haiku": {
+     "c": "2/80",
+     "y": "20/80"
+    },
+    "audit:strong": {
+     "y": 0.9,
+     "c": 0.05,
+     "n": 0.01
+    }
+   },
+   "compiled": {
+    "words-only": "79.4676/530",
+    "kind+words": "28.5012/164"
    },
    "links": 1989
   }
