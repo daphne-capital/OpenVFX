@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/pulldown-judder-stutter.ts": "99cd1ed54556d0b47e03c829d73a0c57ea099e62899abf646617a0623e1d992a"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "filmStrip",

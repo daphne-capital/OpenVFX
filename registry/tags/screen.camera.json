@@ -4,7 +4,7 @@
   "src": {
     "effects/screen/camera.ts": "87714d3ea9deab1207e703c363c6acc84c02878b994445702a25ea51620475c9"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "tunnel"

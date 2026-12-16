@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/turn-based.ts": "96fa9fe7c891b08c9da4a3aaa0a49e0eb10f9ee20e369ace8949a2361bc64f69"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [],
   "bare": "y",

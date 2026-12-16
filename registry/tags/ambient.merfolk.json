@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/merfolk.ts": "b07d65ece9904578e6091097ab16f84fe8b035aa37bf8b1811d2c38b498ac411"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "spray",
   "objects": [
     "tail"

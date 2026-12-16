@@ -4,7 +4,7 @@
   "src": {
     "effects/nature/ancient-trees.ts": "e10a1e36b74a9d041d98553e22bbafb82305d74f94c7046e4d222b1894d2f5b7"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "bark"

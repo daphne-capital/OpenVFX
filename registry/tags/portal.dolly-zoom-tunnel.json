@@ -4,7 +4,7 @@
   "src": {
     "effects/portal/dolly-zoom-tunnel.ts": "ad5b503f19e7c10a23f9fbc0fcb2c0024873a06723e94653fe27dd0997598a7e"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "transition",
   "objects": [
     "recedingArches",

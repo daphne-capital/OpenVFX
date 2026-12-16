@@ -4,7 +4,7 @@
   "src": {
     "effects/shield/reflect.ts": "9069953939cc73de59a850395d6126a726070ed9325b306feffcbac7ce82808a"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "disc"

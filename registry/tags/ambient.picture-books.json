@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/picture-books.ts": "483ebead8cb31c2d0312fca265e7eb3fd36a4e89b0607ab3208d3d55d2fbd190"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "pages",

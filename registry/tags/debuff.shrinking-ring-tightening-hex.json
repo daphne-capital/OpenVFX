@@ -4,7 +4,7 @@
   "src": {
     "effects/debuff/shrinking-ring-tightening-hex.ts": "279473709c3d03d25917adcd512a907bed649ceb0b3e52ccf22e1df43f687f63"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "signetBand",

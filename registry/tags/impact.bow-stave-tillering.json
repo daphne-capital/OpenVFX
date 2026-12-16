@@ -4,7 +4,7 @@
   "src": {
     "effects/impact/bow-stave-tillering.ts": "eb723c493322734d43d2e1944b05c0f39a5c654dbfdfcc29e8d5da806cf441b6"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "spray",
   "objects": [
     "cradle",

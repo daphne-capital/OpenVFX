@@ -4,7 +4,7 @@
   "src": {
     "effects/nature/birds-of-prey.ts": "5a0f214c84a92ff78e277d9e6e813bb0c875809f77688ebc1322913361ac48a1"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "mouse"

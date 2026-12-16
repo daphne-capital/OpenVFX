@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/overhead-bin-latch.ts": "cdcee04ee73285941a261b02a51b2d6aa4738903fd6642127d66d5326ae16b28"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "housing",

@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/flip-phone-clamshell-open.ts": "bd7d5e1aa01eeb4fc7b4561bf4bf990ecd1212a015dbfddab7e98e6cfffe82bf"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "handsetBase",

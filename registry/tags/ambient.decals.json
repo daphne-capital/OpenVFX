@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/decals.ts": "fc45df285ddc6aa5be5a96fb644229d47d9c3ef6090c74f0e9b2c1950b88c7c9"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "coin"

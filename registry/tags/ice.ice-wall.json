@@ -4,7 +4,7 @@
   "src": {
     "effects/ice/ice-wall.ts": "4d1fb3e31dfc6c3c37897ab1ff05ee54d146ec31efc43a5a5ab3c264d7ed0802"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "debris",
   "objects": [
     "base",

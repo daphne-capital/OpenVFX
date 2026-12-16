@@ -4,7 +4,7 @@
   "src": {
     "effects/beam/drain.ts": "559b5774d9e8e2f7859c4f8601e986198f6b737a857c1c73e524e0ee0603d029"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "pathpulse",
   "objects": [],
   "bare": "y",

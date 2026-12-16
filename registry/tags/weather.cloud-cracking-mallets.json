@@ -4,7 +4,7 @@
   "src": {
     "effects/weather/cloud-cracking-mallets.ts": "c958aa925875d6dc35319b409999577157ba167aa85c68f7160ec9dc8b2909a2"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "drops",
   "objects": [
     "cloud",

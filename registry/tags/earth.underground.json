@@ -4,7 +4,7 @@
   "src": {
     "effects/earth/underground.ts": "148c2f061e1bc49ff4939fd5ac7d701464845e0bbbba67176a22b73138e373cc"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "strata",

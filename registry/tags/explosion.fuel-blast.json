@@ -4,7 +4,7 @@
   "src": {
     "effects/explosion/fuel-blast.ts": "0abe2d9c4a7f8a32e0aab83ec221adcc2d27d188ce835af880047c82401f38dc"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "vapour",
   "objects": [],
   "bare": "y",

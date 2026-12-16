@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/rewind-scrub-picture-tear.ts": "6d1f38bf42cb1b7541a730375f94ec275eabc95110aa7c02cd1b720b90d73ce5"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "cassetteFrame"

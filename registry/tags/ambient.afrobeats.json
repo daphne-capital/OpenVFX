@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/afrobeats.ts": "9a547bff9765ad92d8b2e1b81c67d6ee9a4ee88c92ffaa7c268f77c62b674394"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "callers",

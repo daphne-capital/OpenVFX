@@ -4,7 +4,7 @@
   "src": {
     "effects/explosion/time-bomb.ts": "d917e399e520bb1899b9f063d5618ec0bcc174a9b195e2218f81b360e97e30c9"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rings",
   "objects": [
     "casing",

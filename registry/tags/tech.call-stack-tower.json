@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/call-stack-tower.ts": "39685df3e4ee005fe4f5cd33e6b12023293376d4d5f587e532708931d94d1c83"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "basePedestal",

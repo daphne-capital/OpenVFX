@@ -4,7 +4,7 @@
   "src": {
     "effects/light/social-feeds.ts": "bbac201ee478e20a3be3609c808c9d60c022f1a3774bf88a65196ddb66e64f1b"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "card"

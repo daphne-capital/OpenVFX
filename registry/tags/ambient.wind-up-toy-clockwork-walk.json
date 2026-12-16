@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/wind-up-toy-clockwork-walk.ts": "942fe8a321836f65a37bc2ed574e2601eedf829b2e747533bb67f6bcd84d145e"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "body",

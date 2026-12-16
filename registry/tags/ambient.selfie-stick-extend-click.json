@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/selfie-stick-extend-click.ts": "7ba36c328d9874afe0cd079f7b48badff1685c0ec1de10b8f64f48d2125eae6d"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "pole",

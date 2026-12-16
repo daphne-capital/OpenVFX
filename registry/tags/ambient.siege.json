@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/siege.ts": "a8edcf39c4beb7e870b5f4aefb2397477c073062199ae07835cfafca4f922b68"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "frame",

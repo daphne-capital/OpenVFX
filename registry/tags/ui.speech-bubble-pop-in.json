@@ -4,7 +4,7 @@
   "src": {
     "effects/ui/speech-bubble-pop-in.ts": "39e7be8e294dd5271d85b49867325719b6a3f116cfff08ee0233cade6d016885"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "bubble",

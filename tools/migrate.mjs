@@ -233,8 +233,9 @@ export async function migrate(id, opts = {}) {
   const src = readFileSync(join(root, file), 'utf8');
   const home = join(root, file);
   const tags = readJsonOr(join(root, tagsFile(id)));
-  // A one-off has no kind (`--kind -`, or null in its tags record): only its objects are written.
-  const kind = opts.kind === '-' ? null : opts.kind ?? tags?.kind ?? null;
+  // A one-off (kind 'other' in its tags record, or `--kind -`) declares no kind: only its objects are written.
+  const asked = opts.kind ?? tags?.kind ?? null;
+  const kind = asked === '-' || asked === 'other' ? null : asked;
   const objects = opts.objects ?? tags?.objects;
   if (!objects || (kind === null && opts.kind === undefined && !tags)) return refuse('no kind or objects given and no tags record to read them from');
   if (kind !== null && !isKind(kind, kindIds(engineRoot))) return refuse(`unknown kind ${kind}`);
@@ -319,8 +320,8 @@ export async function migrate(id, opts = {}) {
     const t = readJsonOr(tpath);
     if (t) {
       const hash = sha256(next);
-      const same = (t.kind ?? null) === kind && JSON.stringify(t.objects) === JSON.stringify(objects);
-      const upd = { ...t, src: { [rep.newFile]: hash }, kind, objects: [...objects] };
+      const same = (t.kind === 'other' ? null : t.kind ?? null) === kind && JSON.stringify(t.objects) === JSON.stringify(objects);
+      const upd = { ...t, src: { [rep.newFile]: hash }, kind: kind ?? 'other', objects: [...objects] };
       if (!same || t.flags?.length) {
         upd.by = `migrate:${opts.by ?? 'agent'}`;
         upd.flags = [];

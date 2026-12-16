@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/onboarding.ts": "6a55ac8022087bb72fe9776776b30d461532be33a6a6dcdc4df3fb707d2605cd"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "pointer"

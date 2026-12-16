@@ -4,7 +4,7 @@
   "src": {
     "effects/impact/blade-hit.ts": "9c1e50fbe8e1f0668b6d5df6452ecef96310c0bd24951589f2f30d457826aa71"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "spray",
   "objects": [],
   "bare": "y",

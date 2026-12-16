@@ -4,7 +4,7 @@
   "src": {
     "effects/arcane/astral-projection-drift.ts": "7914cf381456b22390a972c691340cf9394265981dd3736473d551a46bb07ded"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rings",
   "objects": [
     "mat",

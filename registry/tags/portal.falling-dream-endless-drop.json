@@ -4,7 +4,7 @@
   "src": {
     "effects/portal/falling-dream-endless-drop.ts": "39bd3644033aa1f6c0ac24d1c486af46be86e61894c43de90536cd6ed6a99cdf"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "lamprow",
   "objects": [
     "frames"

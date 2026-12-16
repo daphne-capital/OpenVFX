@@ -4,7 +4,7 @@
   "src": {
     "effects/shield/quarantine-bubble-containment.ts": "8bbcb185f7dda00529d3b34ae454a47515756a3535a3db01bac5123bd9729e28"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rim",
   "objects": [],
   "bare": "y",

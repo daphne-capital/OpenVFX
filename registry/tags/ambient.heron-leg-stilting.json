@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/heron-leg-stilting.ts": "e4d5fecd265f03c5bac3f4e73d2877d0e3a995168d1ee1f98dd919edb9a31d00"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "stilts",

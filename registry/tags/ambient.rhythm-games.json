@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/rhythm-games.ts": "a63adc7d4425e750d61297feb2ed0af532c27bce3916d8d5cea315c30271dcd4"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "rails"

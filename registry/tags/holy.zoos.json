@@ -4,7 +4,7 @@
   "src": {
     "effects/holy/zoos.ts": "895d1319eb653fda4e1384afca8e570dee3a5e44f1aca90c569d99b1d4999eff"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "buckets"

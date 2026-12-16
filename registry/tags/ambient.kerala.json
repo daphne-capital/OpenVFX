@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/kerala.ts": "11f69c80a999844e8636b7372b3e16a0bb91c8ab2d4c797633074b8e1f6e83f5"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "hull"

@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/jet-bridge-telescope.ts": "590b9ef3e744bdcc37e5266f4d0510ef4e8df2d4e2b1f9b64078009cc7b1cf6c"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "bridge",

@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/childhood.ts": "51c29069f676baf057bce980708cfceb91a2ac1b78648a247f25c9a9e42abe13"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "glow",
   "objects": [
     "rug",

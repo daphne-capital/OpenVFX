@@ -4,7 +4,7 @@
   "src": {
     "effects/buff/defense-up.ts": "1817d6055be03e56780a3d7beb989714471d9382953debc407d65dce4b1eedfe"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "plates"

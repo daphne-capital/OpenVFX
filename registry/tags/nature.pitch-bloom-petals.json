@@ -4,7 +4,7 @@
   "src": {
     "effects/nature/pitch-bloom-petals.ts": "dbdf6914b1bad11e5c18b32b1cc9d97502250817d32f4e1bb9a1ab7d8f39911d"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rings",
   "objects": [
     "sepals",

@@ -4,7 +4,7 @@
   "src": {
     "effects/portal/chord-keyed-gate.ts": "4fd13cd3a42f458c6ac61e261e69beca00e58a4e0b5cb744fd729c0e23adeb03"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rings",
   "objects": [
     "portalThreshold",

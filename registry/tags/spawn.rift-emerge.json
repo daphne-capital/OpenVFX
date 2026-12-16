@@ -4,7 +4,7 @@
   "src": {
     "effects/spawn/rift-emerge.ts": "7c60bee60a946117af889a932fa56a7c8b2464b6596ded1c37eddccfb90f0df9"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [],
   "bare": "y",

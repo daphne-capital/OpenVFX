@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/trill-colour-flicker.ts": "5a039bf6f4293401195ee5d76aaaa22365d7a5ec21baa4e8d84e9d77a0a2dea1"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "luteStrings"

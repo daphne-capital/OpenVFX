@@ -5,7 +5,7 @@
 // A tags record (registry/tags/<id>.json, one file per effect):
 //   { v: 1, id, src: { <effect file>: sha256 }, kind, kind2, objects: [part], bare: 'y'|'c'|'n',
 //     cats: { y: [category], c: [category] }, themes?: { neon, toon, pixel: 'y'|'c'|'n' }, by, at,
-//     (kind is null for a one-off, with kindWords saying what it is)
+//     (kind is 'other' for a one-off, with kindWords saying what it is)
 //     passes, note?, kindWords?, fixes?: [what code changed], flags?: [what code found doubtful] }
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -49,6 +49,11 @@ export function kindIds(root = ROOT) {
   return new Set(listKinds(existsSync(join(root, 'kinds')) ? root : ROOT));
 }
 export const isKind = (k, kinds) => typeof k === 'string' && kinds.has(k);
+/**
+ * A kind a tags record may hold: a kind id, or 'other' for a one-off (with kindWords saying what it is). An effect
+ * file never declares 'other' (the gate's kind-known check fails it): migrate writes no kind for it.
+ */
+export const isTagKind = (k, kinds) => k === 'other' || isKind(k, kinds);
 
 /** The work folder: --work, else OPENVFX_WORK, else `git config openvfx.work`; null when none is set. */
 export function workDir(args = [], root = ROOT) {
@@ -533,9 +538,8 @@ export async function makeRecord(answer, { root = ROOT, by, at = new Date().toIS
   const flags = [];
   const fixes = [];
   let { kind, words } = splitKind(answer.kind);
-  // A one-off ('other:<words>') has no kind: it keeps the words, and the gate's no-kind warning, until a kind fits.
-  if (kind === 'other') kind = null;
-  else if (!isKind(kind, kinds)) { flags.push(`unknown-kind:${answer.kind}`); words = answer.kind ?? null; kind = null; }
+  // A one-off is 'other' with its words ('other:radial blast'); an unknown kind becomes one, flagged.
+  if (!isTagKind(kind, kinds)) { flags.push(`unknown-kind:${answer.kind}`); words = answer.kind ?? null; kind = 'other'; }
   let kind2 = answer.kind2 ? splitKind(answer.kind2).kind : null;
   if (kind2 && (!isKind(kind2, kinds) || kind2 === kind)) { fixes.push(`dropped kind2 ${answer.kind2}`); kind2 = null; }
   const ruled = objectRules({ objects: answer.objects ?? [], by }, ev, { kind });
@@ -576,8 +580,8 @@ export function recordProblems(rec, { root = ROOT, parts, kinds = kindIds(root),
   const file = effectFile(rec.id ?? '');
   if (!existsSync(join(root, file))) errs.push(`no effect file ${file}`);
   else if (rec.src?.[file] !== fileHash(root, file)) errs.push(`stale: ${file} changed since it was tagged`);
-  if (rec.kind !== null && !isKind(rec.kind, kinds)) errs.push(`unknown kind ${rec.kind}`);
-  if (rec.kind === null && !rec.kindWords) errs.push('no kind and no kindWords');
+  if (!isTagKind(rec.kind, kinds)) errs.push(`unknown kind ${rec.kind}`);
+  if (rec.kind === 'other' && !rec.kindWords) errs.push('kind other needs kindWords');
   if (rec.kind2 !== null && rec.kind2 !== undefined && !isKind(rec.kind2, kinds)) errs.push(`unknown kind2 ${rec.kind2}`);
   if (!Array.isArray(rec.objects)) errs.push('objects is not a list');
   else if (parts) for (const o of rec.objects) if (!parts.includes(o)) errs.push(`object ${o} is not a part`);

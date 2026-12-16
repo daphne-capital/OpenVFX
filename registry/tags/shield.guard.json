@@ -4,7 +4,7 @@
   "src": {
     "effects/shield/guard.ts": "b394781c449476c282bef5e674b22b152e6ac005b7ecc35b692639149f175bac"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rim",
   "objects": [
     "shield"

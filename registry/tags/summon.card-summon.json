@@ -4,7 +4,7 @@
   "src": {
     "effects/summon/card-summon.ts": "36ab295e51a23580b13f1c9bf26f9a274271ad06cde11861e821cb0f58d39272"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "card"

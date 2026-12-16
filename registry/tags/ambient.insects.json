@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/insects.ts": "bc447a4918b6b4385bf68051c9bafdcc51d65aa19c98546471db6ea58ed56c26"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "vortex",
   "objects": [
     "hinge",

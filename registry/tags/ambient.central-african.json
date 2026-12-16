@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/central-african.ts": "fa5886f9fe31a24386e44216c5c8e48b9b7369981e0be4983b2a70dc8f29d914"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "cloth",

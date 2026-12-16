@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/shrink-wrap-luggage.ts": "1ec3bb0fbbfe2ba9e99e004fd91798d42027e7506e1ab73cf0ae0d636a1d51f5"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "turntable",

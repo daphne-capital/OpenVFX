@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/thruster.ts": "fc4010abc5970c166c547d4994cfc45a0367716924716d5a01578298448e38a2"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "nozzle"

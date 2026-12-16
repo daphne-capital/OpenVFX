@@ -4,7 +4,7 @@
   "src": {
     "effects/buff/telescope-swell-body.ts": "34c8a73eb66f8ccb685ba5af293bef5278a6a53bb3b505b6bc29fb028688077a"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "tubes",

@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/video-calls.ts": "b6745e9dda7542aedc8dba3533b3403600b716919c7fe9647ae12bdf89be54fc"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "stage",

@@ -4,7 +4,7 @@
   "src": {
     "effects/fire/afterburner-flame-ring.ts": "1e0d5dcee17875311f0317b3c6cd32e512cb36bbff7d3b75ae70ac50a854a7ed"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "jetNozzle"

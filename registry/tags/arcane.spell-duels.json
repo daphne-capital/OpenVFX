@@ -4,7 +4,7 @@
   "src": {
     "effects/arcane/spell-duels.ts": "95f5be52a557c8b319046239f99ed98ed8bf2002d793516345ce9875fef239ce"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "palms"

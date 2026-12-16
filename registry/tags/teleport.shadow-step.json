@@ -4,7 +4,7 @@
   "src": {
     "effects/teleport/shadow-step.ts": "5ccfca42fe582573b31bcf94a0c78b83a25b4a7d5ccf27e59843efef46765572"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "vapour",
   "objects": [],
   "bare": "y",

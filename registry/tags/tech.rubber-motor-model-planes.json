@@ -4,7 +4,7 @@
   "src": {
     "effects/tech/rubber-motor-model-planes.ts": "b269b6618fec1e20732244ee0f84e3b4eee520be6d02a72e9618487e10a6c0d8"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "orbit",
   "objects": [
     "housing",

@@ -4,7 +4,7 @@
   "src": {
     "effects/vehicle/aircraft-pushback-tug.ts": "9344310730c9c36c708e62dbcd12b3e05278f3a59ebaddbee3325293fbffb20d"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "strut",

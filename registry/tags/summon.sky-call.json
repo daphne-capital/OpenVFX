@@ -4,7 +4,7 @@
   "src": {
     "effects/summon/sky-call.ts": "53d0d66c31abc719287625e5e3309fd7c2753325d2d37939aa80e894357ec96c"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "rings",
   "objects": [],
   "bare": "y",

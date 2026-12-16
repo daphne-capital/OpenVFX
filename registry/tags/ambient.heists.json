@@ -4,7 +4,7 @@
   "src": {
     "effects/ambient/heists.ts": "af6b158df3cf875931c083b8c9814d2f1524c05b90b5cb1dbbebda5eeadbb00a"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": null,
   "objects": [
     "housing"

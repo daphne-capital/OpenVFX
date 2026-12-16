@@ -4,7 +4,7 @@
   "src": {
     "effects/teleport/glitch-jump.ts": "11cce42a5ebb2ebf5ac00e774b59223cc270335f84b85255380d6caa226d3d04"
   },
-  "kind": null,
+  "kind": "other",
   "kind2": "trail",
   "objects": [],
   "bare": "y",
