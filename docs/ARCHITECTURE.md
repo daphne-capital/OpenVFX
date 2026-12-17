@@ -235,6 +235,12 @@ or null for no picture. The player calls it after resolving motion, before drawi
 the play with the same seed, clock and simulation state, without replacing the requested style. A host that omits
 the probe needs no change.
 
+The 2D hosts cache one 64 by 40 RGBA picture (10 KiB per read) across plays. `backdropIntervalMs` limits
+refreshes to one per 200 ms of game time by default (100–250 ms). Loop checks share quarter-second boundaries.
+A cold read is synchronous. On WebGL2, a refresh writes to a pixel pack buffer and a later sample checks its
+fence without waiting. The last complete picture stays usable in between. At 1280 × 720, frames starting a
+read averaged 4.0 ms for `mountCanvas` and 10.1 ms for the WebGL2 bridge in [one test](INTEGRATIONS.md#automatic-backdrops).
+
 ## Events, bindings and the fallback
 
 `events/vocabulary.ts` lists the game events OpenVFX understands, each a `moment` or a `state`.

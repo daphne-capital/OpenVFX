@@ -420,9 +420,27 @@ the player's fixed backdrop, then the profile's fixed backdrop, then `'dark'`. O
 usual dark backdrop and does not read the scene.
 
 On the first draw after a play starts, the host measures the visible area around its position, using the effect's
-extent, unit size, scale and camera. All plays due on a frame share one 64 by 40 picture. One-shots keep that
-choice. Loops, sustained and reactive effects check again every quarter second of game time, so they can follow
-`moveTo`, `follow` or a moving camera. A small change around the brightness threshold does not switch the colours.
+extent, unit size, scale and camera. One-shots keep that choice. Loops, sustained and reactive effects check on
+shared quarter-second boundaries in game time, so they can follow `moveTo`, `follow` or a moving camera.
+A small change around the brightness threshold does not switch the colours.
+
+All plays on a host sample one cached 64 by 40 picture. Set `backdropIntervalMs` on the host options (on
+`createVfx` for the Canvas 2D bridge) to change the minimum gap between snapshots. It defaults to 200 ms of game
+time, clamped to 100–250 ms. A lower value can pick up changes sooner when new plays start, at the cost of more
+reads. This setting alone never enables measurement.
+
+Each RGBA snapshot transfers 10 KiB. The first read, a seek backwards or a gap longer than half a second can
+stall the frame while the GPU finishes drawing. WebGL2 refreshes normally use a pixel pack buffer: the host
+keeps using the previous picture until a later draw finds the fence ready. A short play can therefore keep a
+choice based on an older picture. Without fence support, and on the Canvas 2D fallback, reads are synchronous.
+
+**Frame cost.** In a 1280 × 720 headless browser test, frames starting a read averaged 4.0 ms on `mountCanvas`
+over a WebGL game canvas and 10.1 ms on the WebGL2 Canvas 2D bridge. Frames without a new read averaged 0.4 ms
+and 6.2 ms respectively. These are whole-frame times, not a fixed cost per play. They include the first synchronous
+sample; subsequent asynchronous submissions averaged 1.7 ms and 9.7 ms per frame respectively. The test ran three
+240-frame trials after warm-up, with a hit every six frames and a forced flush. A busy scene with 12 staggered
+loops and hits at that rate started 10 reads in 120 frames at 60 Hz. Nine other frames collected completed buffers.
+A read can still be expensive, especially on the bridge. Measure on your target device or use a fixed backdrop.
 
 - The Canvas 2D bridge and both OpenGames 2D hosts use the world drawn so far. Call them before drawing the HUD.
 - `mountCanvas` uses its `background` colour or picture, otherwise its `scene` provider. A warp and a measurement

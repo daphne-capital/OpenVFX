@@ -47,7 +47,12 @@ does not leak in.
 
 For levels that mix dark and bright areas, pass `backdrop: 'auto'` to either 2D host or to a single play.
 Stage2D measures the scene texture before bloom and tone mapping; StageCanvas2D measures the canvas. Both use
-the stage camera. Stage3D has no scene picture to sample and uses the [player's fallback](INTEGRATIONS.md#automatic-backdrops).
+the stage camera. Set `backdropIntervalMs` on either host to limit snapshots (default 200 ms of game time,
+range 100–250 ms). Each read transfers 10 KiB, plus a full-size scene copy on Stage2D. The first can stall;
+WebGL2 refreshes normally use a fence and keep the previous picture until the new one is ready.
+For comparison, [1280 × 720 browser hosts](INTEGRATIONS.md#automatic-backdrops) took 4.0 ms per frame starting a
+read on `mountCanvas` and 10.1 ms on the WebGL2 Canvas 2D bridge. Those timings exclude the Stage2D copy;
+measure it in your game. Stage3D has no scene picture to sample and uses the player's fallback.
 
 **Stage3D**:
 
@@ -163,7 +168,8 @@ One file, `engine/render2d/renderer2d.ts` (87 lines added, 2 removed), plus one 
   y down), the target size, the device pixel ratio, whether the target is HDR, and, if asked, `scene`.
 - `scene` is a copy of the scene target made by one blit just before the command: everything the game drew earlier
   in the frame and nothing drawn after, at the target's size and format, bottom row first like any GL render target.
-  It is made only for a warp or when an automatic backdrop measurement is due. Both share one copy.
+  It is made only for a warp or a fresh automatic snapshot. Both share one copy. A play sampling the cached
+  picture does not request a copy.
 - **GL state: reset, not saved.** After the command the stage re-binds its target, resets the viewport, turns depth,
   stencil, scissor and culling off, restores the colour mask, premultiplied blending and texture unit 0, and unbinds
   the vertex array. That is all the state its later draws rely on (each batch binds its own program, buffers and
