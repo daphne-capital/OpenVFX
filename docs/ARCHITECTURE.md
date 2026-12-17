@@ -109,12 +109,14 @@ motion, the flash limit, lights and whether the host can hand over its picture.
 ### Game profile
 
 Pass `profile` once to `createVfx` to set defaults for every play, including effects added later. Leave it out
-for the usual behaviour. For example, a top-down game with small effects can keep one important ring visible:
+for the usual behaviour. This top-down game hides the hit ring by default and brings it back for one important
+hit. Both switches use the part's name, so they work even when the effect has no role metadata.
 
 ```ts
 const fx = createVfx({
   theme: neon, effects: EFFECTS, unit: 24, yDown: true,
   profile: { view: 'top', size: 24, look: 'real', backdrop: 'light', quality: 'mid' },
+  styles: { 'impact.hit-spark': { parts: { ring: { off: true } } } },
 });
 fx.play('impact.hit-spark', { x, y, parts: { ring: { off: false } } });
 ```
