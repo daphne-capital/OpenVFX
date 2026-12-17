@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "screen.pale-pigment-drain",
+  "src": {
+    "effects/screen/pale-pigment-drain.ts": "ccaeef8a8802bab2d61b5849b0d5226eaf7311ed879eb8307b75c473ce579237"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "status"
+    ],
+    "c": [
+      "transition",
+      "debuff"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.347Z",
+  "passes": 1,
+  "note": "fullscreen colour drain wash remains",
+  "flags": [],
   "search": {
     "variants": {
       "dusk": {

@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "screen.desaturation-wave",
+  "src": {
+    "effects/screen/desaturation-wave.ts": "8d0a5e2fa10017fbe2dac5bb41346ee01c74a8b40d19468f0882e42e97763cc2"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "transition"
+    ],
+    "c": [
+      "status",
+      "debuff"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.445Z",
+  "passes": 1,
+  "note": "fullscreen desaturation wash, wake, vignette and crest remain",
+  "flags": [],
   "search": {
     "variants": {
       "coloredLight": {

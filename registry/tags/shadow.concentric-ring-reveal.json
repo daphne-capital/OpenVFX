@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "shadow.concentric-ring-reveal",
+  "src": {
+    "effects/shadow/concentric-ring-reveal.ts": "152daa3baff8b02c4b7fcad3bab1a02e51d6e182be005e834a96f7813953edd5"
+  },
+  "kind": "rings",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "portal",
+      "spawn"
+    ],
+    "c": [
+      "transition",
+      "aura"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.165Z",
+  "passes": 1,
+  "note": "iris, rings, arcs, veil, motes and light remain",
+  "flags": [],
   "search": {
     "variants": {
       "glowingSnow": {

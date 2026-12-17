@@ -5,26 +5,27 @@
     "effects/shadow/sunset-wings.ts": "97ab1177ff41ae26025c418d202eea67fa68d46bf87a675a37fdd7b4b3c3c74a"
   },
   "kind": "shadow",
-  "kind2": null,
+  "kind2": "reflect",
   "objects": [
+    "birds",
     "sun",
-    "water",
-    "birds"
+    "water"
   ],
-  "bare": "y",
+  "bare": "n",
   "cats": {
     "y": [
       "shadow",
       "nature"
     ],
     "c": [
-      "ambient"
+      "ambient",
+      "water"
     ]
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-17T04:47:19.448Z",
-  "passes": 1,
-  "note": "split: birds are the figures; cast shadow remains",
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.595Z",
+  "passes": 2,
+  "note": "only the cast shadow remains without birds, sun and water",
   "flags": [
     "split-shape:birds:shadow-sunset-wings#stretchingBird"
   ],

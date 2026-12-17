@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "liquid.sugar-syrup-trails",
+  "src": {
+    "effects/liquid/sugar-syrup-trails.ts": "80ec97b6f5eeecd5e9c3aa4719633fb22ca61669708cce75c8e4aa9f2e5976ff"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "water"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.478Z",
+  "passes": 1,
+  "note": "ripples, syrup threads, sheen, pearls and crystals remain",
+  "flags": [],
   "search": {
     "variants": {
       "sugarCrystals": {

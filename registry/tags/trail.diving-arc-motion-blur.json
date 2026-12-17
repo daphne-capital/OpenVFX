@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "trail.diving-arc-motion-blur",
+  "src": {
+    "effects/trail/diving-arc-motion-blur.ts": "7b30d65656b282b49f6c14a21b7845f5357370fc6e2f8d021ce29a812271023b"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "dash",
+      "jump"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.381Z",
+  "passes": 1,
+  "note": "motion blur, wake, rim and streak ribbons remain",
+  "flags": [],
   "search": {
     "variants": {
       "catTail": {

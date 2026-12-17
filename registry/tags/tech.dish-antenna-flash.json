@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "tech.dish-antenna-flash",
+  "src": {
+    "effects/tech/dish-antenna-flash.ts": "b20430d302edb606488a45a72fc5ae44af12e41a2e0043357b3bfb677c82af08"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [
+    "antenna"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "energy",
+      "light"
+    ],
+    "c": [
+      "aura"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.626Z",
+  "passes": 1,
+  "note": "expanding rings and feed flare remain",
+  "flags": [],
   "search": {
     "variants": {
       "whiteFlash": {

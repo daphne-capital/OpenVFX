@@ -1,6 +1,28 @@
 {
   "v": 1,
   "id": "death.cloak-ribbons-dissolve",
+  "src": {
+    "effects/death/cloak-ribbons-dissolve.ts": "6a5c9f3b09b28b42b6adbde567290ce290ec64f275391478475e9a06cd738c61"
+  },
+  "kind": "strips",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "death",
+      "shadow"
+    ],
+    "c": [
+      "teleport",
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-3-flash-preview",
+  "at": "2026-12-17T05:02:41.545Z",
+  "passes": 1,
+  "note": "hem wave, eroding veil, ribbons, shreds and motes remain",
+  "flags": [],
   "search": {
     "variants": {
       "curlingLight": {
