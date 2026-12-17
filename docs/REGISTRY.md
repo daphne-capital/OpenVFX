@@ -30,6 +30,22 @@ node tools/registry.mjs --out <dir>   # write a complete static registry for the
 
 Each compact effect entry contains `id`, `title`, `category`, `use`, `find {en, zh}`, `events`, `timing`, `duration`, `release`, `extent`, `center`, `elemental`, `needs` and `params`, with `default`, `min`, `max` and `about` for each parameter. It also has `layers` (kinds), `parts` (the names of its parts), `variants` (`name` and `about` of each), `sounds` (names), `feel`, `flash`, `warp`, `verified`, `files` (the paths it needs beyond the shared runtime) and `hash`.
 
+An optional `roles` map in both the compact and full records gives each part's purpose: `physical`, `light`,
+`cue` or `ornament`. The generated `EFFECTS` list, installed TypeScript and JavaScript, and prebuilt scripts
+carry the same map on each definition. For example, `parts: { '@cue': { off: true } }` hides its gameplay
+signals. Effect checksums and hashes cover the original files, not the maps. The installer writes the selected
+maps to `core/role-data.ts` (or `.js`) and checksums that module in the lock. Direct imports and the index
+share one frozen definition. In a source checkout, import the generated index to attach the records; prebuilt
+modules and classic scripts carry their own data.
+
+`node tools/roles.mjs seed [id ...] --write` builds `registry/roles/<id>.json` from draw calls and object tags.
+`by` records the rule for each name. The optional `undecided` list in source, compact and full records
+names provisional `physical` parts. Consumers can keep them visible or omit them from role-based edits.
+These are inferences, not measured labels. A warning or progress display can consist entirely of cues,
+so switching off `@cue` can hide the entire display. `node tools/roles.mjs check --json` lists these parts and checks each record against live
+builds and the source hash. `node tools/tags.mjs check` checks roles too. Effects without records still work;
+stale records are left out of the build.
+
 `customise` in the index names what a game can change on any effect: `options` (the members of `Styling` in `core/types.ts`), `partOptions` (the members of `PartStyle`) and `groups` (the options in the groups of the owner's rule, plus the play options `follow`, `onEnd` and `shared`). `vfx.mjs info` prints them; `info --json` adds its `example`, `variantExample`, `stackedExample`, `restyleExample` and `takeExample` lines (a take is null for an effect with no parameters) and a `comboExample`: two takes of the effect a moment apart under the name `<id>.twice`, as the `options` entry for `createVfx` and the `play` line. `endlessExamples` holds `mix` (in a style between the first two themes), `element` (in an element made from one colour; null unless the effect is elemental) and `generated` (in generated style number 7, and element 7 for an elemental effect).
 
 `hash` is the sha256 of the lines `<path> <sha256> <bytes>\n` for the effect's files, sorted by path. The fetch tool recomputes it from the full record, so a record cannot drift from the index.

@@ -1,6 +1,7 @@
 // defineEffect and defineShape check a definition once, at import, so a broken effect fails loudly in the
 // factory tools and never inside a running game.
 import type { EffectDef, ShapeDef, Timing } from './types.ts';
+import { roleData } from './role-data.ts';
 
 /** The effect categories. An effect id starts with one of these. */
 export const CATEGORIES = [
@@ -65,11 +66,25 @@ export function effectProblems(def: EffectDef): string[] {
   return problems;
 }
 
+// An index can load after an individual module. Key late assignments by definition, not id: a custom
+// effect with the same id must not inherit data from an unrelated index.
+const registered = new WeakMap<EffectDef, NonNullable<EffectDef['roles']>>();
+
+/** Attach registry metadata without replacing a frozen module export. Explicit author roles take precedence. */
+export function withRoles(def: EffectDef, roles: NonNullable<EffectDef['roles']>): EffectDef {
+  registered.set(def, Object.freeze(roles));
+  return def.roles ? def : Object.freeze({ ...def, roles }); // a definition that skipped defineEffect
+}
+
 /** Declare an effect. Parameter names are inferred, so `fx.p.<name>` is typed inside build. */
 export function defineEffect<K extends string>(def: EffectDef<K>): EffectDef {
   const plain = def as unknown as EffectDef;
   const problems = effectProblems(plain);
   if (problems.length > 0) throw new Error(`Effect "${def.id}": ${problems.join('; ')}`);
+  if (Object.isExtensible(plain) && !Object.hasOwn(plain, 'roles')) {
+    // Non-enumerable so serialising an effect or copying its own options stays unchanged.
+    Object.defineProperty(plain, 'roles', { get: () => registered.get(plain) ?? roleData[plain.id] });
+  }
   return Object.freeze(plain);
 }
 

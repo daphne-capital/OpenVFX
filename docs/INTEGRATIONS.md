@@ -125,6 +125,20 @@ not have. An unknown variant or parameter name warns once through `on.warn`, and
 not one, on the play or on a part (`color` for `colors`), with the name most likely meant. With no `on.warn` given,
 every warning goes to `console.warn`, so a mistake is never silent; `on: { warn() {} }` mutes them.
 
+You can also choose parts by what they do. `@physical` is the event itself, such as a bolt or debris;
+`@light` is the light it gives off; `@cue` is a gameplay signal, such as a warning ring or impact star;
+`@ornament` is decoration, such as runes or sparkle stars. Each takes the same options as a named part.
+
+```ts
+// Hide the impact cues except the ring. Give the ring its own colour instead.
+fx.play('impact.hit-spark', { parts: { '@cue': { off: true }, ring: { colors: '#ffffff' } } });
+```
+
+A name replaces the whole role entry for that part in the same `parts` map, in either key order. Separate
+styles still combine as above. The generated `EFFECTS` list and installed effects carry `EffectDef.roles`.
+A valid role with no matching parts does nothing, including on an untagged custom effect. An unknown role
+such as `@glow` warns once per player. Named parts still work without a role map.
+
 What a colour reaches: one colour, or a list, is laid in turn on the colour roles the effect really paints: the main
 colour (`primary`, with `good`, `bad` and `gold`), then `secondary`, `accent` and `core`, skipping any it does not
 paint, so each colour of a list lands on something drawn. A part's own list is laid on what that part paints. The
@@ -411,7 +425,7 @@ on a stage of that theme, in both renderers.
 | `reduced` | Plays the calm reduced-motion version, even when the game has not asked for reduced motion. | `false` |
 | **Ready-made, by part, by parameter** | | |
 | `variant` | One of the effect's ready-made restyles, by name, or a list of them stacked, each laid over the one before: `['toxic', 'mini']`. | None |
-| `parts` | Named parts: `{ ring: { colors: '#ffffff' }, sparks: { off: true } }`. Each part takes `off`, `colors`, `size` (0..8), `opacity` (0..1), `glow` (0..4), `density` (0..2; 0 draws none of its particles), `hue`, `saturation` and `brightness` (0..4), `delay` (seconds of the effect's time, -10..10), `speed` (0.1..10), `offset` (`[along, across]` its forward axis, in units), `rotation` (radians), `stretch` (`[along, across]`, each 0.1..10), `sprite` (a mark, or a picture of the game's own) and `blend`. | Each 1, or none |
+| `parts` | By name or role (`@physical`, `@light`, `@cue`, `@ornament`); a name wins in the same map. Named parts: `{ ring: { colors: '#ffffff' }, sparks: { off: true } }`. Each part takes `off`, `colors`, `size` (0..8), `opacity` (0..1), `glow` (0..4), `density` (0..2; 0 draws none of its particles), `hue`, `saturation` and `brightness` (0..4), `delay` (seconds of the effect's time, -10..10), `speed` (0.1..10), `offset` (`[along, across]` its forward axis, in units), `rotation` (radians), `stretch` (`[along, across]`, each 0.1..10), `sprite` (a mark, or a picture of the game's own) and `blend`. | Each 1, or none |
 | `params` | The effect's own parameters, by name. | Each its own range and default |
 | `vary` | A different take by number: every parameter moved inside its range, the same way for the same number. A number, or `{ seed, amount }`; parameters given by name still win. | None; `amount` 0..1, 0.5 |
 | **Play and cue only** | | |

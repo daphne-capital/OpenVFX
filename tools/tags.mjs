@@ -20,6 +20,7 @@ import { join, resolve } from 'node:path';
 import {
   ROOT, MATTER_LAYERS, bareCheck, effectFile, fileHash, splitKind, workDir, effectIds, loadDef, makeRecord, partEvidence, readJsonOr, recordProblems, recordState, recordText, tagsFile,
 } from './lib/evidence.mjs';
+import { drawnParts, readRoles, rolesFile } from './lib/role-record.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
@@ -62,11 +63,13 @@ async function check() {
   for (const id of ids) {
     const state = recordState(id, root);
     states[state] += 1;
-    if (state === 'missing') { bad.push({ id, problems: ['no tags record'] }); continue; }
+    if (state === 'missing' && !existsSync(join(root, rolesFile(id)))) { bad.push({ id, problems: ['no tags record'] }); continue; }
     const rec = readJsonOr(join(root, tagsFile(id)));
     const ev = await partEvidence(id, { root });
-    const problems = recordProblems(rec, { root, parts: Object.keys(ev.parts) });
-    if (rec.id !== id) problems.push(`record id ${rec.id} is not ${id}`);
+    const problems = state === 'missing' ? ['no tags record'] : recordProblems(rec, { root, parts: Object.keys(ev.parts) });
+    if (rec && rec.id !== id) problems.push(`record id ${rec.id} is not ${id}`);
+    const roles = readRoles(root, effectFile(id), { parts: drawnParts(ev) });
+    if (!roles.missing) problems.push(...[...ev.errors, ...roles.problems].map((p) => `roles: ${p}`));
     if (problems.length) bad.push({ id, problems });
   }
   if (has('--json')) console.log(JSON.stringify({ states, bad }, null, 1));

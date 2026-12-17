@@ -1,6 +1,7 @@
 // Working out what one play draws with, from what the game gave: the look of a theme and element, the effect's
 // parameters, the styles that apply with their named variants, the floor and the clip area. The player calls these
 // when an effect is played and again when it is restyled while it plays.
+import { PART_ROLES } from './context.ts';
 import { clamp01, hex } from './curve.ts';
 import type { ClipArea } from './frame.ts';
 import { profileStyle } from './profile.ts';
@@ -100,6 +101,29 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
   while (at >= 0 && list[at]?.vary === undefined) at -= 1;
   const take = at >= 0 ? varyOf(list[at]?.vary) : null;
   if (take) list.splice(at, 0, { params: varied(def, take.seed, take.amount, mergeStyles(list.slice(0, at)).params) });
+  // Expand within each style, before the ordinary part-by-part merge. An explicit name replaces the role's
+  // whole PartStyle here, independent of key order. Never change a shared style, binding or variant in place.
+  for (const [i, style] of list.entries()) {
+    const parts = style?.parts;
+    if (!parts || typeof parts !== 'object') continue;
+    const selectors = Object.keys(parts).filter((key) => key.startsWith('@'));
+    if (!selectors.length) continue;
+    const expanded: Record<string, PartStyle> = { ...parts };
+    for (const key of selectors) {
+      delete expanded[key];
+      if (!PART_ROLES.some((role) => key === `@${role}`)) {
+        warn(`OpenVFX: unknown part role "${key}". Use @${PART_ROLES.join(', @')}. Ignored.`);
+      }
+    }
+    for (const [name, role] of Object.entries(def.roles ?? {})) {
+      const key = `@${role}`;
+      if (Object.hasOwn(parts, key) && !Object.hasOwn(parts, name)) {
+        const part = parts[key];
+        if (part) expanded[name] = part;
+      }
+    }
+    list[i] = { ...style, parts: Object.keys(expanded).length ? expanded : undefined };
+  }
   // Styling.objects: false leaves out the effect's object parts, laid over everything so no part style brings one back.
   const off = objectsOff(def, list);
   if (off) list.push(off);

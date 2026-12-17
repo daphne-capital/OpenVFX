@@ -368,7 +368,7 @@ describe('in a copy of the tree', () => {
   before(async () => {
     rmSync(root, { recursive: true, force: true });
     const keep = (path) => !/\.test\.(?:ts|mjs)$/.test(path);
-    for (const part of ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs']) {
+    for (const part of ['core', 'shapes', 'themes', 'elements', 'events', 'hosts', 'render', 'effects', 'package.json', 'docs/OFFLINE.md', 'tools/lib/prebuilt.mjs', 'tools/lib/effects.mjs', 'tools/lib/role-record.mjs', 'tools/vfx.mjs', 'registry/roles']) {
       cpSync(join(ROOT, part), join(root, part), { recursive: true, filter: keep });
     }
     copy = await import(pathToFileURL(join(root, 'tools', 'lib', 'prebuilt.mjs')).href);
@@ -630,6 +630,18 @@ describe('the modules, imported in plain Node', () => {
     const effects = [];
     for (const file of src.effects) effects.push((await built$(jsOf(file))).default);
     sameAsSource(playAll({ createVfx: core.createVfx, theme: neon, effects, events: BINDINGS }), 'modules');
+  });
+
+  test('modules, classic scripts and the all-in-one bundle expose the same part roles', async () => {
+    const file = 'effects/impact/hit-spark.js';
+    const roles = JSON.parse(readFileSync(join(ROOT, 'registry/roles/impact.hit-spark.json'), 'utf8')).roles;
+    assert.deepEqual((await built$(file)).default.roles, roles);
+    for (const scripts of [['openvfx.all.js'], ['openvfx.js', `classic/${file}`]]) {
+      const context = vm.createContext({ console });
+      for (const script of scripts) vm.runInContext(text(script), context);
+      const hit = context[GLOBAL].EFFECTS.find((e) => e.id === 'impact.hit-spark');
+      assert.deepEqual({ ...hit.roles }, roles);
+    }
   });
 
   test('the effect list holds each effect\'s own module, in the order of the files', async () => {

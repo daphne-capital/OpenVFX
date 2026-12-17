@@ -363,7 +363,7 @@ export async function partEvidence(id, { root = ROOT, def, src } = {}) {
       extra.join(','),
       s1.comment ? `"${s1.comment}"` : '',
     ].filter(Boolean).join(' | ');
-    eff.parts[part] = { line, kind: kinds, draw: draws, motion, anim, roles, code, layers: def0.length, comment: s1.comment || null, srcLine: s1.line ?? null, level };
+    eff.parts[part] = { line, kind: kinds, draw: draws, flags: extra, motion, anim, roles, code, layers: def0.length, comment: s1.comment || null, srcLine: s1.line ?? null, level };
     for (const c of use) {
       const key = c.def ? `shape:${shapeNames.get(c.def) ?? c.def.name}` : c.kind === 'sprites' && typeof c.spec.sprite === 'string' ? `sprite:${c.spec.sprite}` : null;
       if (!key) continue;
