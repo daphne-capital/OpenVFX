@@ -449,8 +449,10 @@ void main() {
   // A clipped warp fades back to the unbent picture at the clip's edge: drawn over it with this as alpha.
   float keep = vfxClip();
   // Pixel themes bend whole blocks, so the warped picture keeps the theme's grid.
-  vec2 fc = uStyle.x > 1.0 ? (floor(gl_FragCoord.xy / uStyle.x) + 0.5) * uStyle.x : gl_FragCoord.xy;
-  ${target === 'three' ? 'vec2 uViewport = uContactViewport.zw; fc -= uContactViewport.xy;\n  ' : ''}vec2 st = fc / uViewport;
+  ${target === 'three' ? `vec2 uViewport = uContactViewport.zw;
+  vec2 fc = gl_FragCoord.xy - uContactViewport.xy;
+  if (uStyle.x > 1.0) fc = (floor(fc / uStyle.x) + 0.5) * uStyle.x;` : 'vec2 fc = uStyle.x > 1.0 ? (floor(gl_FragCoord.xy / uStyle.x) + 0.5) * uStyle.x : gl_FragCoord.xy;'}
+  vec2 st = fc / uViewport;
   vec2 off = warp(st * 2.0 - 1.0) * uT.w;
   float far = length(off);
   if (far < 0.0002) discard;

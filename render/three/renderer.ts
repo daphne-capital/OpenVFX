@@ -242,7 +242,8 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
       transparent: true, blending: THREE.CustomBlending, premultipliedAlpha: true,
       blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
-      depthWrite: false, depthTest: test, toneMapped: options.toneMapped === true,
+      // A warp redraws linear scene colour, so it follows the scene's output pass, not the effect palette.
+      depthWrite: false, depthTest: test, toneMapped: !!uniforms.uScene || options.toneMapped === true,
       // Without the shaders' own depth corrections, at least nudge every effect toward the camera as decals are, so a
       // layer lying on the game's floor does not flicker against it.
       polygonOffset: test && !deep, polygonOffsetFactor: -2, polygonOffsetUnits: -4,

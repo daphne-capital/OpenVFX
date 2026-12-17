@@ -42,7 +42,7 @@ the game calls every frame, and what does not work. Every host file starts with 
 | --- | --- | --- | --- | --- | --- | --- |
 | Web game, effects on their own canvas | `hosts/canvas.ts` | Canvas CSS pixels, 48 per unit | down | `host.start()` does it | Only with `scene` | No |
 | Canvas 2D game | `hosts/canvas2d.ts` | The context's current coordinates | down | `fx.update(dt)`, `bridge.draw(ctx, fx)` | Yes | [Opt in on player and bridge](#lighting-a-canvas-2d-game) |
-| three.js game | `hosts/three.ts` | World units, 1 per unit | up | `fx.update(dt)` | No | With `lights: true` |
+| three.js game | `hosts/three.ts` | World units, 1 per unit | up | `fx.update(dt)` | With `sceneColor` | With `lights: true` |
 | Any canvas game, from above | `hosts/overlay.ts` | Game world through a 2D camera, 48 per unit | down | `setCamera`, `update(dt)`, `render()` | No | No |
 | Phaser 3 or 4 | `hosts/phaser.ts` | Game world, like the sprites | down | Nothing: Phaser's loop drives it | No | No |
 | PixiJS 8 | `hosts/pixi.ts` | The world container's coordinates | down | Nothing: `app.ticker` drives it | No | No |
@@ -702,7 +702,33 @@ orthographic depth, not logarithmic or reversed depth. World layers fade over th
 front of a surface, measured along the view axis before `depthBias`; ground decals and screen layers do not fade.
 Omit the option or set `distance: 0` for the usual depth test alone.
 
-Not supported: three's `WebGPURenderer` (the shaders are WebGL2 GLSL), and warps, which always draw their fallback.
+For warps, pass `sceneColor: target.texture` with the linear scene colour before tone mapping. The host plays and
+warms the warp instead of its fallback. Without the texture it uses the fallback. With `createThreeRenderer` and
+a separate player, also set `sceneImage: true` on the player and its warm-up list.
+
+One extra pass can supply both textures. If the game already has such a pass, reuse it. Never sample a texture
+attached to the current draw target.
+
+```ts
+const depth = new THREE.DepthTexture(width, height);
+const source = new THREE.WebGLRenderTarget(width, height, { depthTexture: depth, type: THREE.HalfFloatType });
+const host = mountThree(THREE, { scene, camera, webgl: renderer, theme: neon, effects: EFFECTS,
+  sceneColor: source.texture, softParticles: { depth, distance: 0.25 } });
+// Each frame, after moving the camera:
+host.update(dt);
+host.renderer.object.visible = false;
+renderer.setRenderTarget(source);
+renderer.render(scene, camera);
+host.renderer.object.visible = true;
+renderer.setRenderTarget(null);
+renderer.render(scene, camera);
+```
+
+Resize and dispose of `source` in the game; the host borrows the textures. After context restoration, redraw the
+source before drawing effects. A warm-up interrupted by context loss reports `lost: true`; call `host.warm(renderer)`
+to warm again explicitly, or let the next draw start it.
+
+Not supported: three's `WebGPURenderer` (the shaders are WebGL2 GLSL).
 Worked examples: [examples/three-app/](../examples/three-app/) (`main.ts` in 3D, `flat.ts` a 2D game).
 
 ## An overlay above any page or engine

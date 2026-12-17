@@ -18,6 +18,7 @@ import type { ProgramUse } from '../core/glsl.ts';
 import type { EffectDef, Fx, Handle, SoundEvent, Timing } from '../core/types.ts';
 import { createGl2Renderer } from '../render/gl2/renderer.ts';
 import { ring } from '../shapes/basic.ts';
+import { ripple } from '../shapes/warp.ts';
 import { neon } from '../themes/neon.ts';
 import { mountCanvas } from './canvas.ts';
 import { createCanvas2dBridge } from './canvas2d.ts';
@@ -365,6 +366,39 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
     assert.equal(freed, false);
     for (const m of materials) assert.equal(m.uniforms.uSceneDepth?.value, null);
     depth.dispose();
+  });
+
+  test('three: warm and play just the warp or just its fallback, never both', async () => {
+    const wave = probe('screen.wave', (fx) => fx.post(ripple, {
+      name: 'bend', anchored: true, fallback: { shape: ring, spec: { size: 1, color: 'primary' } },
+    }));
+    const texture = new THREE.Texture();
+    let freed = false;
+    texture.addEventListener('dispose', () => { freed = true; });
+    for (const sceneColor of [undefined, texture]) {
+      const { webgl } = fakeWebgl();
+      const { scene, camera } = stage();
+      camera.position.z = 5;
+      const host = mountThree(THREE, { scene, camera, webgl, effects: [wave], theme: neon, sceneColor, emissiveGain: 3 });
+      const report = await host.warmed;
+      assert.equal(report.asked, 1);
+      assert.equal(report.built, 1);
+      assert.equal(host.vfx.options.sceneImage, !!sceneColor);
+      host.vfx.play(wave);
+      host.seek(0.2);
+      assert.equal(host.renderer.drawn, 1);
+      assert.equal(render(host, webgl, scene, camera), 1);
+      assert.equal(host.renderer.unprimed, 0);
+      assert.equal(meshes(host).length, 1);
+      const m = meshes(host)[0]?.material as THREE.ShaderMaterial;
+      assert.equal(m.uniforms.uScene?.value, sceneColor);
+      assert.equal(m.depthTest, !sceneColor);
+      assert.equal('VFX_EMISSIVE' in m.defines, !sceneColor);
+      host.dispose();
+      assert.equal(freed, false);
+      if (sceneColor) assert.equal(m.uniforms.uScene?.value, null);
+    }
+    texture.dispose();
   });
 
   test('the probe needs the three programs it was written to need', () => {

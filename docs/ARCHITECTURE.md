@@ -378,8 +378,11 @@ the final colour is written.
   scene })`. With `scene` (the picture already drawn) it can run warps; without it, warp items are skipped.
 - `render/three/renderer.ts`: puts the Frame into a three.js scene as ordinary meshes (`ShaderMaterial` with
   GLSL3), so effects depth-test, sort and post-process with the game's objects. The game passes its own `THREE` in;
-  the file never imports three at run time. It draws no warps, and it can drive a pool of point lights from the
-  Frame's lights. It does not work with three's `WebGPURenderer`.
+  the file never imports three at run time. It can drive a pool of point lights from the Frame's lights. Optional
+  `emissiveGain` scales the additive share in linear light. `softParticles` compares view distances against a
+  borrowed depth texture. `sceneColor` supplies a separate scene image for screen warps; the host sets `sceneImage`
+  for both playback and warm-up, so only the warp or its fallback is built. Neither texture is owned by the renderer.
+  It does not work with three's `WebGPURenderer`.
 
 - `render/canvas2d/renderer.ts` reads the same Frame with the Canvas 2D API when the Canvas 2D bridge cannot
   create a WebGL2 context or loses it later. A lost context leaves its canvas bound to WebGL2, so the bridge
