@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-camp-lights-on-snow",
   "src": {
-    "effects/light/amber-camp-lights-on-snow.ts": "cc89dad0b2a1d7b65bc64e74d23dee05221f77096e5f55c8f4e2e2802d302578"
+    "effects/light/amber-camp-lights-on-snow.ts": "b644a1b354f6d307ed52d0ad1aa0aa0b8538e213a2ff4e516111c59cf286a60d"
   },
   "kind": "lamprow",
   "kind2": "motes",
@@ -161,6 +161,17 @@
         "c": [
           "amber lights in haze",
           "misty path lamps"
+        ]
+      },
+      "underSnowDots": {
+        "e": [
+          "warm dots glow under snow",
+          "amber lights beneath snow",
+          "glowing dots under snowfall"
+        ],
+        "c": [
+          "snow covered lights",
+          "winter ground glow"
         ]
       }
     },

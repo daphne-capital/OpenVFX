@@ -449,6 +449,19 @@ export default defineEffect({
         wakeRipples: { offset: [0, 0.78] },
       },
     },
+    swingTrails: {
+      about: 'A swinging amber lantern trails two curved ribbons of gold light from its glowing panes.',
+      colors: ['#ffb446', '#643225', '#fff6bd'],
+      speed: 0.85,
+      glow: 1.2,
+      params: { hornGlow: 1.35, swayRate: 1, swayArc: 0.52, wakeSpread: 1.58, haloReach: 0.55, emberRate: 0 },
+      parts: {
+        wakeGlow: { off: true },
+        lantern: { offset: [0, -0.28] },
+        lanternAura: { offset: [0, -0.1], stretch: [1.8, 0.46], colors: ['#ffb339', '#ff7844', '#ffe8a3'] },
+        wakeRipples: { offset: [0, 1.62], stretch: [1.1, 1.68], colors: ['#ffc450', '#ff712e', '#fff8c4'] },
+      },
+    },
     hangingLamp: {
       about: 'A standalone warm wrought-iron hanging lamp gently swinging and settling in place with no barge wake below.',
       colors: ['#ffcf75', '#5e3d24', '#fff2c4'],

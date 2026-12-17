@@ -313,6 +313,17 @@ export default defineEffect({
       speed: 0.5,
       volume: 0,
     },
+    asphaltStrobe: {
+      about: 'An amber warning strobe casts a low oval of light across dark asphalt with each flash.',
+      colors: ['#ed770b', '#303138', '#ffad15', '#ffdf78'],
+      params: { flashCount: 2, flashSoftness: 0.86, cloudThickness: 0.55, cloudWidth: 4.4, bloomRadius: 1.58, flareReach: 0.78, baseGlow: 0.13, mistRate: 0 },
+      parts: {
+        cumulusDeck: { offset: [0, -0.46], stretch: [1.07, 0.36] },
+        undersideBloom: { offset: [0, -0.42], stretch: [1.08, 0.2] },
+        strobeCore: { offset: [0, 0.05], size: 0.88 },
+      },
+      volume: 0,
+    },
     greenStormGlow: {
       about: 'A broad green glow swells beneath a dark storm cloud and fades to a soft emerald rim.',
       colors: ['#39ee82', '#24374b', '#15b668', '#aeff89'],

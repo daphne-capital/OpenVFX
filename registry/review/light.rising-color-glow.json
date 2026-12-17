@@ -1,0 +1,14 @@
+{
+  "id": "light.rising-color-glow",
+  "author": "astra-build-2576",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/rising-color-glow.ts": "b5476c266076d72472bbcf894341502b4556710b61e968644d0e6292a4bf9704"
+  },
+  "sheet": "d2f3d8da99ffa572a03036ffc473fbc24a36690222de9946ca659d1863866378",
+  "at": "2026-12-17T23:28:10.399Z",
+  "history": []
+}

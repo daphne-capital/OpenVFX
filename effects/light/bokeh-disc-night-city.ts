@@ -200,6 +200,8 @@ export default defineEffect({
   id: 'light.bokeh-disc-night-city',
   title: 'Bokeh Disc Night City',
   category: 'light',
+  kind: 'glints',
+  objects: [],
   source: 'bokeh-disc-night-city/orrenvale-taillight-bokeh-smear',
   use: 'Night-city avenue taillights blur into layered out-of-focus bokeh circles that periodically stretch into smears as cars pass; play as an atmospheric backdrop or street glow until stopped.',
   find: {
@@ -291,6 +293,20 @@ export default defineEffect({
       params: { avenueWidth: 1.15, flowSpeed: 1, smearLength: 0.35, discRadius: 0.8, glints: 0 },
       parts: { lightTrails: { off: true } },
       speed: 0.75,
+    },
+    headlightSnow: {
+      about: 'Small white flakes drift through the glow of paired headlights on a winter night.',
+      colors: ['#ffe8b0', '#a3c8ee', '#dfedff', '#fffceb'],
+      speed: 0.35,
+      density: 3,
+      intensity: 1.6,
+      params: { avenueWidth: 1.4, flowSpeed: 1, smearLength: 0.25, discRadius: 1.1, rimCrisp: 0.25, glints: 32 },
+      parts: {
+        avenueBokeh: { colors: ['#0e1c35', '#091429', '#162b49'] },
+        lightTrails: { off: true },
+        bokehOrbs: { off: true },
+        rainGlints: { size: 0.72, colors: ['#ffffff', '#4978ad', '#d2ecff', '#ffffff'] },
+      },
     },
     amberCabRank: {
       about: 'Warm golden taxi-rank glow: broad amber and copper bokeh clusters with dense drifting city orbs and minimal taillight share.',

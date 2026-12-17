@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/bending-glow-line.ts": "26e0a7f8701a7150a6f40918009cefa645a8d00d1f65500aa2fa534154c3620c"
+    "effects/light/bending-glow-line.ts": "b0603c3db146278d5bc0344379c8a1c4901e9cf84ede065dcf975e921fccf4e0"
   },
   "core": "6c72e12c8",
   "warned": [],
@@ -27,6 +27,7 @@
       "thread"
     ],
     "variants": [
+      "riverCurrent",
       "tinyBrown",
       "moonbow",
       "emberWisp",
@@ -36,6 +37,7 @@
       "crackingLines"
     ],
     "variantReach": {
+      "riverCurrent": 2.123,
       "tinyBrown": 1.241,
       "moonbow": 2.1,
       "emberWisp": 2.121,

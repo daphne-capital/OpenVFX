@@ -65,6 +65,13 @@ export default defineEffect({
     bloom: { default: 1.8, min: 1.42, max: 2.5, about: 'Breadth of the outer glow around the thread.' },
   },
   variants: {
+    riverCurrent: {
+      about: 'A pale curling trail follows the bends of a blue-green river.',
+      colors: { primary: '#1d8296', secondary: '#185473', core: '#d7fcf2' },
+      speed: 0.62, glow: 0, scale: 0.9,
+      params: { length: 4.5, width: 0.22, bend: 0.69, turns: 1.08, drawTime: 0.48, drift: 0.72, bloom: 2.45 },
+      parts: { halo: { size: 1.35 }, edge: { size: 3.1 }, thread: { size: 0.55 } },
+    },
     tinyBrown: {
       about: 'A tiny brown line bends around a small detail like a quick pen stroke.',
       colors: { primary: '#a46232', secondary: '#743f20', core: '#df9c61' },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/amber-camp-lights-on-snow.ts": "cc89dad0b2a1d7b65bc64e74d23dee05221f77096e5f55c8f4e2e2802d302578",
+    "effects/light/amber-camp-lights-on-snow.ts": "b644a1b354f6d307ed52d0ad1aa0aa0b8538e213a2ff4e516111c59cf286a60d",
     "shapes/light-amber-camp-lights-on-snow.ts": "04ebcb7101f2cf917b54ff75cdb8f147bd6538fad8004d4a524ff09ec2ca0146"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "compactCamp",
       "auroraSnowGlow",
       "fogLanterns",
+      "underSnowDots",
       "icingLights"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "compactCamp": 1.386,
       "auroraSnowGlow": 2.962,
       "fogLanterns": 1.633,
+      "underSnowDots": 1.773,
       "icingLights": 2.362
     },
     "closest": {

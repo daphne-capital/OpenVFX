@@ -319,7 +319,7 @@ export default defineEffect({
   center: [0, 0],
   extentMax: 3.5,
   kind: 'lamprow',
-  objects: ['signBoard'],
+  objects: ['signBoard', 'laneRails'],
   params: {
     arrowCount: {
       default: 3,
@@ -387,6 +387,13 @@ export default defineEffect({
       colors: ['#2be876', '#114732', '#c8ff6b'],
       params: { arrowCount: 4, blinkRate: 1, chase: 0.4, dutyCycle: 0.78, dust: 0, glints: 8 },
       parts: { dust: { off: true } },
+    },
+    lobbyChase: {
+      about: 'Five green LED arrows light up in sequence to guide visitors across a lobby.',
+      colors: ['#00c558', '#003d2a', '#0b9245'],
+      glow: 0.72,
+      params: { arrowCount: 5, blinkRate: 2, chase: 1, dutyCycle: 0.31, boardWidth: 3.8, boardHeight: 1.4, glints: 0, dust: 0 },
+      parts: { signBoard: { off: true }, laneRails: { off: true }, beacons: { off: true } },
     },
     compactBarricade: {
       about: 'A compact two-arrow roadside barricade sign with taller proportions, slow blinking and hazy dusk dust.',

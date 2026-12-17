@@ -394,6 +394,20 @@ export default defineEffect({
         snowfall: { colors: ['#141e28', '#101923', '#202b37'], size: 18, stretch: [1.35, 0.8] },
       },
     },
+    underSnowDots: {
+      about: 'Four warm dots glow through the snow as pale flakes drift down.',
+      colors: ['#ff841c', '#b5dcff', '#ffdc78'],
+      speed: 0.9,
+      glow: 0.9,
+      params: { sources: 4, campSpan: 2.95, poolRadius: 0.55, postHeight: 0.78, flicker: 0.55, snowDrift: 1.25, snowRate: 42, glintRate: 0 },
+      parts: {
+        campStakes: { off: true },
+        lampCord: { off: true },
+        lampGlows: { off: true },
+        snowPools: { stretch: [0.53, 0.95] },
+        snowfall: { colors: ['#f3fcff', '#90b8e5', '#cceaff'], size: 1.25 },
+      },
+    },
     icingLights: {
       about: 'Four warm lights flicker over a scalloped ribbon of vanilla icing.',
       colors: ['#ff8b21', '#da734a', '#ffda65'],

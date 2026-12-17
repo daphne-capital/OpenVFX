@@ -1,0 +1,14 @@
+{
+  "id": "lightning.jar-discharge",
+  "author": "astra-build-2577",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/jar-discharge.ts": "655896f9b8a3da999b482e749d2b62ff742f8711d3586e29765df219c4dd6b27"
+  },
+  "sheet": "837fdda1c5ff9d352b729122d00b18a6fdb7bdb071bc922362fdf2b0ab45186b",
+  "at": "2026-12-17T23:31:41.524Z",
+  "history": []
+}

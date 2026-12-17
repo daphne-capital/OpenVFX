@@ -1,0 +1,15 @@
+{
+  "id": "shadow.bowing-gate",
+  "author": "astra-build-2585",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/bowing-gate.ts": "8f7eaaeb48ae40910d8a36463bfccf431a491a2b57187883ad7099724cae2e18",
+    "shapes/bowing-gate.ts": "b21cb2cf46cfd93e3d6d16ed0c45f038b817d49951820f1c06687de2c37908c2"
+  },
+  "sheet": "3e89235eef9c427e9e743b870373c10130517c7d674ea94416d93407c74b02c9",
+  "at": "2026-12-17T23:36:25.262Z",
+  "history": []
+}

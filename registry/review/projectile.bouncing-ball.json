@@ -1,0 +1,15 @@
+{
+  "id": "projectile.bouncing-ball",
+  "author": "astra-build-2578",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/projectile/bouncing-ball.ts": "fa3523c0df902620db5ec7b373be21fd10415956e97df3de24d15b20f8766a89",
+    "shapes/rebound-ball.ts": "ccea322dfab05c1448f683e61b54f79d0190fe57d4ff1150ffd3743600ad2191"
+  },
+  "sheet": "efd35d1ca5260d657385c10da2d0961794489a3934f73edbc7b9c43eecd53610",
+  "at": "2026-12-17T23:34:17.373Z",
+  "history": []
+}

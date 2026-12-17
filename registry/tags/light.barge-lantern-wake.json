@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.barge-lantern-wake",
   "src": {
-    "effects/light/barge-lantern-wake.ts": "ef343c0cdb90666e9328053909d8209843439e7ebc6bf9317dc9be6d79ebb8f5"
+    "effects/light/barge-lantern-wake.ts": "1343fd6a73ce7902d9bbd9035c2d70a85dd29addf5adfb715b429182f9beeee0"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -163,6 +163,17 @@
         "c": [
           "swinging oil lamp",
           "hanging iron lantern"
+        ]
+      },
+      "swingTrails": {
+        "e": [
+          "swaying lanterns leaving light curves",
+          "swinging lantern light trails",
+          "golden lantern arcs"
+        ],
+        "c": [
+          "curved light ribbons",
+          "swaying hanging lamp"
         ]
       }
     },
