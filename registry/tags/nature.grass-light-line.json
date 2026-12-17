@@ -24,5 +24,96 @@
   "at": "2026-12-17T00:33:16.862Z",
   "passes": 1,
   "note": "bright border, stripe and glint remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "glowing line on grass",
+        "bright stripe across meadow",
+        "illuminated grass border",
+        "sweeping light across turf",
+        "sparkling grass line",
+        "luminous lawn stripe",
+        "grass checkpoint line",
+        "drawing light on grass"
+      ],
+      "c": [
+        "sports field line",
+        "pitch boundary glow",
+        "pitch boundary stripe",
+        "race finish on turf",
+        "territory border grass",
+        "magical meadow boundary",
+        "shining field marker",
+        "offside line glow",
+        "lawn laser line",
+        "garden path glint"
+      ],
+      "l": [
+        "sports game boundary",
+        "outdoor race finish",
+        "territory capture line",
+        "zone edge marker",
+        "tactical field border",
+        "turf zone marker",
+        "nature checkpoint",
+        "playable area edge"
+      ]
+    },
+    "zh": {
+      "e": [
+        "草地发光标线",
+        "草坪光带",
+        "草地亮线"
+      ],
+      "c": [
+        "球场发光边界",
+        "草地终点线",
+        "草坪检查点线"
+      ],
+      "l": [
+        "体育场地边界",
+        "领地分界线",
+        "户外赛道终点"
+      ]
+    },
+    "variants": {
+      "finish": {
+        "e": [
+          "golden grass finish band",
+          "wide gold turf line"
+        ],
+        "c": [
+          "race goal stripe",
+          "bright victory field line",
+          "short lawn finish strip"
+        ]
+      },
+      "dew": {
+        "e": [
+          "silver line in tall grass",
+          "slow wet grass gleam"
+        ],
+        "c": [
+          "morning dew meadow stripe",
+          "thin silvery turf line",
+          "quiet damp grass glint"
+        ]
+      },
+      "beacon": {
+        "e": [
+          "violet grass checkpoint glint",
+          "purple beacon turf line"
+        ],
+        "c": [
+          "magic violet field marker",
+          "short glowing purple strip",
+          "mystic lawn checkpoint"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:44:54.185Z",
+    "src": "29b0e0c8ef7a32965cd9b1faded703c4fc40db0bf40bfeef4237df2e93e1b7ce"
+  }
 }

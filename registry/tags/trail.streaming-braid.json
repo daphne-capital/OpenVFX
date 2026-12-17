@@ -22,5 +22,71 @@
   "at": "2026-12-17T00:33:16.690Z",
   "passes": 1,
   "note": "three woven trail strands, knot and sparks",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "streaming braided trail",
+        "three woven light strands",
+        "intertwined ribbon wake",
+        "braided runner trail",
+        "glowing plait trail",
+        "woven strands behind character",
+        "braid of flowing light"
+      ],
+      "c": [
+        "twisting ribbon streaks",
+        "interlaced magic trail",
+        "glowing thread wake",
+        "swaying strand trail",
+        "flying companion trail",
+        "flowing colored ribbons",
+        "luminous woven tail",
+        "triple strand motion trail",
+        "braided speed effect"
+      ],
+      "l": [
+        "fantasy dash trail",
+        "magical movement effect",
+        "fast travel streak",
+        "floating character wake",
+        "colorful motion accent"
+      ]
+    },
+    "variants": {
+      "comet": {
+        "e": [
+          "gold copper cinder braid"
+        ],
+        "c": [
+          "long fiery woven wake",
+          "ember threaded travel trail",
+          "golden braided speed trail"
+        ]
+      },
+      "silk": {
+        "e": [
+          "blue lilac silk plait"
+        ],
+        "c": [
+          "wide drifting ribbon braid",
+          "soft floating woven trail",
+          "slow blue silk wake"
+        ]
+      },
+      "cord": {
+        "e": [
+          "short green clasped cord"
+        ],
+        "c": [
+          "tight green sprint braid",
+          "compact cord trail",
+          "green woven dash wake"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T00:44:54.170Z",
+    "src": "a2249a7b7016be0849310870254b8a67a946edcfd4f830a9c21ffe035f7ec4f3"
+  }
 }

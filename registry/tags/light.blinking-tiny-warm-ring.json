@@ -22,5 +22,118 @@
   "at": "2026-12-17T00:33:17.066Z",
   "passes": 1,
   "note": "warm halo, blinking ring, echo, glints and embers",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "pulsing small gold ring",
+        "flashing warm circle",
+        "small glowing halo ring",
+        "blinking golden marker",
+        "tiny light circle pulse",
+        "warm beacon ring",
+        "flashing point of interest",
+        "compact glowing loop"
+      ],
+      "c": [
+        "interactable spot ring",
+        "hotspot indicator",
+        "waypoint ping circle",
+        "item sparkle ring",
+        "target reticle pulse",
+        "button highlight ring",
+        "focus marker circle",
+        "soft golden halo",
+        "mini radar ping",
+        "tutorial pointer ring"
+      ],
+      "l": [
+        "ui marker",
+        "quest objective spot",
+        "clickable cue",
+        "hidden object hint",
+        "map pin pulse",
+        "cozy hearth glow",
+        "standby light",
+        "pickup highlight"
+      ]
+    },
+    "zh": {
+      "e": [
+        "闪烁暖光小环",
+        "金色呼吸光圈",
+        "小型发光提示环"
+      ],
+      "c": [
+        "交互点标记",
+        "热点提示圈",
+        "待机指示光环"
+      ],
+      "l": [
+        "界面高亮",
+        "任务目标点",
+        "拾取提示"
+      ]
+    },
+    "variants": {
+      "candlelit": {
+        "e": [
+          "cozy amber candle ring",
+          "slow honey glow ring"
+        ],
+        "c": [
+          "soft warm drifting motes",
+          "plush hearth marker",
+          "gentle golden pulse"
+        ]
+      },
+      "urgentPing": {
+        "e": [
+          "fast coral alert ring",
+          "urgent blinking marker"
+        ],
+        "c": [
+          "sharp gold ping ripple",
+          "rapid warning circle",
+          "bright notification ring"
+        ]
+      },
+      "pinpoint": {
+        "e": [
+          "thin minimalist indicator ring",
+          "tiny wire standby circle"
+        ],
+        "c": [
+          "clean small ui ping",
+          "subtle pinpoint marker",
+          "simple thin focus ring"
+        ]
+      },
+      "hearthJewel": {
+        "e": [
+          "rose copper jewel ring",
+          "glinting warm gem halo"
+        ],
+        "c": [
+          "luminous copper sparkle ring",
+          "ornate ember marker",
+          "rich rosy glow circle"
+        ]
+      },
+      "frostSignet": {
+        "e": [
+          "icy cyan blinking ring",
+          "cool sapphire marker circle"
+        ],
+        "c": [
+          "frost crystal switch ring",
+          "cold blue ui ping",
+          "glacial indicator halo"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:44:54.185Z",
+    "src": "ff7fcbdc748958d46c0372a0513ea9fce4172b982314991270998793d0e0ddac"
+  }
 }
