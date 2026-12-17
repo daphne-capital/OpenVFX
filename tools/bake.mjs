@@ -5,7 +5,7 @@
 //   options: --theme neon (an id in themes/index.ts)  --element fire (an id in elements/index.ts)  --backdrop dark|light
 //            --fps 30 (smooth themes; stepped themes bake at their own fps)  --cell 128  --padding 2
 //            --margin 0.08 (room around the extent)  --seed 1  --intensity 1  --params a=1,b=2  --text "+25"
-//            --out .preview/sheets  --software
+//            --out .preview/sheets  --software  --lights (include point lights in each frame)
 //            --style '{"colors":"#ff2d95","scale":1.5}'  restyle it as a game can (Styling in core/types.ts), as JSON
 //            --style-file style.json                     the same, read from a file (easier than quoting on Windows)
 //            --variant heavy                             one of the effect's own restyles ({"variant":"heavy"});
@@ -73,6 +73,7 @@ export function optionsFrom(args) {
   if (args.text !== undefined) o.text = args.text === true ? '' : String(args.text);
   if (args.out) o.out = String(args.out);
   o.software = args.software === true;
+  o.lights = args.lights === true;
   o.params = Object.fromEntries(String(args.params ?? '').split(',').filter(Boolean).map((pair) => {
     const [name, value] = pair.split('=');
     return [name, Number(value)];
@@ -463,7 +464,7 @@ export function planSheet(def, o) {
   if (speed !== 1) {
     notes.push(`speed ${speed}: every time in this sheet is game time, the effect's own time divided by ${speed}${stepped ? `; ${artName}'s ${art.fps} drawings per second of the effect come ${round(fps, 4)} times a second` : ''}`);
   }
-  const loop = cyclic ? planLoop(def, record) : null;
+  const loop = cyclic ? planLoop(def, record, o.lights) : null;
   if (cyclic && st.spin !== 0) notes.push(`style.spin ${st.spin} turns the effect ${round(Math.abs(st.spin) * def.duration / (2 * Math.PI), 3)} times a loop: the loop repeats exactly only when that is a whole number`);
   const period = def.duration / speed;
   const timeline = planFrames({ timing: def.timing, duration: period, release: (def.release ?? 0.3) / speed, loopStart: (loop?.start ?? 0) / speed, fps, stepped });
@@ -820,7 +821,8 @@ export async function bakeOne(page, given, o) {
     ...(Object.keys(plan.pictures).length > 0 ? { pictures: plan.pictures } : {}),
   };
   const samples = sampleTimes(plan.timeline.frames, plan.stepped);
-  const cells = await renderAt(page, job, samples);
+  const lights = o.lights ? [] : null;
+  const cells = await renderAt(page, job, samples, lights);
   // A multiply or screen sheet also gets the image laid over the game with that blend: the play drawn over white (the
   // factor it multiplies the picture under it by) or over black (the colour it screens onto it). Both are exact:
   // multiplying is the same whatever is under it, and screening onto black leaves exactly what screens.
@@ -832,8 +834,9 @@ export async function bakeOne(page, given, o) {
   if (touching.length > 0) throw new Error(await clippedMessage(page, plan, job, samples, touching, o));
   // A loop whose frames repeat inside it: recorded and noted (loopRepeat).
   const repeat = plan.cyclic ? loopRepeat(plan, cells) : null;
-  // Frames are merged only where every image holds the same pixels.
-  const merged = dedupeFrames(plan.timeline.frames, over ? cells.map((px, i) => joined(px, over[i])) : cells);
+  // A changing light needs its own frame even when the sprite pixels stay still.
+  const sampled = lights ? plan.timeline.frames.map((f, i) => ({ ...f, lights: lights[i] })) : plan.timeline.frames;
+  const merged = dedupeFrames(sampled, over ? cells.map((px, i) => joined(px, over[i])) : cells);
   if (over) {
     merged.over = merged.pixels.map((px) => px.slice(px.length / 2));
     merged.pixels = merged.pixels.map((px) => px.slice(0, px.length / 2));
@@ -889,6 +892,7 @@ export async function bakeOne(page, given, o) {
   const sheetFrames = frames.map((f, i) => ({
     name: names[i], page: lay.place[i].page, x: lay.place[i].x, y: lay.place[i].y, section: f.section,
     t: round(f.t * plan.speed), start: round(f.start), duration: round(f.duration), grid: f.grid, ...(f.held ? { held: f.held } : {}),
+    ...(lights ? { lights: f.lights } : {}),
   }));
   const events = eventsOf(declared, fired, sheetFrames);
   const sheet = {
@@ -1028,14 +1032,17 @@ function pivotOf(plan) {
 }
 
 /** Draw each sample (game time) in a bake-stage session for `job`. Returns premultiplied RGBA cells, top row first. */
-async function renderAt(page, job, samples) {
+async function renderAt(page, job, samples, lights = null) {
+  if (lights) job = { ...job, lights: true };
   const real = await page.evaluate((j) => window.__bake.open(j), { ...job, stepped: true });
   const smooth = samples.some((x) => x.smooth) ? await page.evaluate((j) => window.__bake.open(j), { ...job, stepped: false }) : null;
   const cells = [];
   try {
     for (const { smooth: off, raw } of samples) {
       const session = off ? smooth : real;
-      cells.push(new Uint8Array(Buffer.from(await page.evaluate(([s, t]) => window.__bake.frame(s, t), [session, raw]), 'base64')));
+      const result = await page.evaluate(([s, t, lit]) => lit ? window.__bake.frameWithLights(s, t) : window.__bake.frame(s, t), [session, raw, !!lights]);
+      if (lights) lights.push(result.lights);
+      cells.push(new Uint8Array(Buffer.from(lights ? result.pixels : result, 'base64')));
     }
   } finally {
     await page.evaluate((s) => window.__bake.close(s), real);
@@ -1212,7 +1219,10 @@ export function describeResult(r, o) {
 }
 
 if (import.meta.filename === process.argv[1]) {
-  const args = parseArgs(process.argv.slice(2));
+  // parseArgs otherwise consumes the next effect id as a flag's value.
+  const argv = process.argv.slice(2);
+  const args = parseArgs(argv.filter((a) => a !== '--lights'));
+  args.lights = argv.includes('--lights');
   let o;
   try {
     o = optionsFrom(args);
@@ -1226,7 +1236,7 @@ if (import.meta.filename === process.argv[1]) {
     process.exit(2);
   }
   if (ids.length === 0 && !o.combo) {
-    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--out dir] [--software]');
+    console.error('Usage: node tools/bake.mjs <effect id>... | --all | --combo json | --combo-file path [--name n] [--theme neon] [--element fire] [--fps 30] [--cell 128] [--seed 1] [--intensity 1] [--params a=1,b=2] [--style json | --style-file path] [--variant name[,name]] [--picture kind=file.png] [--unit n] [--lights] [--out dir] [--software]');
     process.exit(2);
   }
   for (const id of ids) {

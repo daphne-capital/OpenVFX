@@ -182,7 +182,7 @@ export interface LoopPlan {
 }
 
 /** When a cyclic effect's loop can start: after the attack, after every one-off start layer, once every stream is full. */
-export function planLoop(def: EffectDef, record: readonly LayerRecord[]): LoopPlan {
+export function planLoop(def: EffectDef, record: readonly LayerRecord[], lights = false): LoopPlan {
   const reasons: string[] = [];
   let start = def.attack ?? 0.2;
   reasons.push(`attack ${start.toFixed(3)}s`);
@@ -195,8 +195,8 @@ export function planLoop(def: EffectDef, record: readonly LayerRecord[]): LoopPl
   };
   for (const r of record) {
     if (r.when === 'stop') continue;
-    // Lights are not drawn into a sheet and screen layers are hidden, so they do not hold the loop back.
-    if (r.kind === 'light' || r.kind === 'post') continue;
+    // Only exported lights affect the loop: a one-off light belongs entirely in the intro.
+    if ((r.kind === 'light' && !lights) || r.kind === 'post') continue;
     if (r.kind === 'sim') {
       periodic = false;
       reasons.push('a simulation layer never repeats exactly');

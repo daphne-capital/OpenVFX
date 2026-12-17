@@ -5,6 +5,7 @@
 // the play would be drawn over a game's picture. A job may name a combo (VfxOptions.combos) in place of an effect:
 // the stage then plays it with vfx.play(name), stepping the player 240 times a second so its chains move on as in a
 // game, and draws every effect of it into the one canvas.
+import type { LightItem } from '../../core/frame.ts';
 import { resolveStyle } from '../../core/resolve.ts';
 import type { Combo, EffectDef, Handle, Theme } from '../../core/types.ts';
 import { EFFECTS } from '../../effects/index.ts';
@@ -53,6 +54,8 @@ export interface BakeJob {
   pictures?: Readonly<Record<string, { width: number; height: number; data: string }>> | null;
   /** Seconds at which stop() is called, for cyclic effects. */
   stopAt: number | null;
+  /** Ask the core to compute point lights alongside the sprite pixels. */
+  lights?: boolean;
   /** The player's seamless mode, which sheets of cyclic effects use. */
   seamless: boolean;
   /** Keep the theme's own stepped frame rate (true), or draw any age asked for (false: the theme with fps 0). */
@@ -70,6 +73,8 @@ interface Session {
   stopped: boolean;
   record: LayerRecord[];
   buffer: Uint8Array;
+  /** Snapshot of the lights from the last draw, in cell pixels relative to the pivot. */
+  lights?: LightItem[];
   /** Combos: play it again from the start, and how many update steps the player has taken since. */
   replay: (() => Handle) | null;
   steps: number;
@@ -127,7 +132,7 @@ function openCombo(job: BakeJob & { combo: { name: string; combo: SheetCombo } }
   const combo: Combo = stageCombo(job.combo.combo, image, units, !job.stepped);
   const host = mountCanvas(canvas, {
     theme: look, element, effects: wrapped, combos: { [job.combo.name]: combo }, seed: 7, unit: job.unit, density: 1,
-    reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop,
+    reducedMotion: false, pixelRatio: 1, flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
   const options = comboPlay(job.style, job, image, units, !job.stepped);
@@ -170,7 +175,7 @@ export function open(job: BakeJob): number {
   if (parts) clock.parts = parts;
   const host = mountCanvas(canvas, {
     theme: look, element, effects: [wrapped], seed: 7, unit: job.unit, density: 1, reducedMotion: false, pixelRatio: 1,
-    flashSafe: false, backdrop: job.backdrop,
+    flashSafe: false, backdrop: job.backdrop, lights: job.lights,
   });
   host.resize(job.size, job.size, 1);
   const handle = host.vfx.play(wrapped, { ...options, x: job.originX, y: job.originY });
@@ -233,7 +238,12 @@ export function draw(id: number, t: number): HTMLCanvasElement | OffscreenCanvas
   if (bg) gl.clearColor(bg[0], bg[1], bg[2], 1);
   else gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
-  host.renderer.draw(host.vfx.frame(undefined, job.seamless), { viewProj: ortho2d(job.size, job.size), width: job.size, height: job.size, pixelRatio: 1 });
+  const frame = host.vfx.frame(undefined, job.seamless);
+  if (job.lights) {
+    // The canvas view already scales positions and radii to pixels, with +y down. The core reuses its Frame.
+    s.lights = frame.lights.map((l) => ({ ...l, x: l.x - job.originX, y: l.y - job.originY }));
+  }
+  host.renderer.draw(frame, { viewProj: ortho2d(job.size, job.size), width: job.size, height: job.size, pixelRatio: 1 });
   // A combo's player goes back to its grid, where the next update() starts from.
   if (s.replay) host.vfx.setTime(s.steps * UPDATE_STEP);
   return host.canvas;
@@ -278,7 +288,12 @@ function gpu(): string {
   return String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
 }
 
-const api = { open, frame, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
+function frameWithLights(id: number, t: number) {
+  const pixels = frame(id, t);
+  return { pixels, lights: session(id).lights };
+}
+
+const api = { open, frame, frameWithLights, close, gpu, effects: () => EFFECTS.map((e) => e.id) };
 
 declare global {
   interface Window { __bake: typeof api }
