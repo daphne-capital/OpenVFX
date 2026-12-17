@@ -86,28 +86,49 @@ function vector(v: PlayOptions['surfaceNormal']): Vec3 | undefined {
 }
 
 // Inherit the contact's size, clock and visibility, not its variant, parameter names, colours or target.
+const inherited = [
+  'scale', 'intensity', 'delay', 'speed', 'density', 'opacity', 'reduced', 'clip', 'order', 'theme', 'backdrop', 'gravity', 'wind',
+] as const;
 function carry(s: Styling): Styling {
-  const { scale, intensity, delay, speed, density, opacity, reduced, clip, order, theme, backdrop, gravity, wind } = s;
-  return { scale, intensity, delay, speed, density, opacity, reduced, clip, order, theme, backdrop, gravity, wind };
+  const out: Record<string, unknown> = {};
+  for (const key of inherited) if (Object.hasOwn(s, key)) out[key] = s[key];
+  return out;
+}
+
+class Contact extends Group {
+  override style(changes: Styling): void {
+    if (!changes || typeof changes !== 'object') return;
+    this.members[0]?.style(changes);
+    this.members[1]?.style(carry(changes));
+  }
 }
 
 /** Start the main play first. Its ordinary options and binding stay intact; the companion never requests a surface. */
 export function playOnSurface(
-  o: PlayOptions, binding: Styling | undefined, style: Styling, yDown: boolean,
+  o: PlayOptions, under: (Styling | undefined)[], style: Styling, yDown: boolean,
   main: (options: PlayOptions) => Handle, companion: (options: PlayOptions) => Handle,
 ): Handle {
   let left = 2;
-  const end = (): void => { if (--left === 0) o.onEnd?.(); };
-  const first = main({ ...o, onEnd: end });
+  const end = (): void => { if (--left === 0 && typeof o.onEnd === 'function') o.onEnd(); };
+  // The player tracks live instances in play order. Sample once, even if the game advances a path on each call.
+  let read = typeof o.follow === 'function' ? o.follow : undefined;
+  let at: ReturnType<NonNullable<PlayOptions['follow']>>;
+  const sample = () => {
+    at = undefined;
+    try { return at = read?.call(o); }
+    catch (error) { read = undefined; throw error; }
+  };
+  const first = main({ ...o, onEnd: end, follow: read && sample });
   if (!first.alive) return first;
   // Keep the material multipliers below the play's own options so style({ scale }) preserves their ratio.
   let shared: PlayOptions = { ...style, volume: 0, shake: 0, zoom: 0, hitstop: 0 };
-  for (const s of [binding, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
+  for (const s of [...under, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
   const direction = vector(o.surfaceNormal) ?? vector(o.direction);
   const second = companion({
-    ...carry(o), shared, x: o.x, y: o.y, z: o.z, seed: o.seed, offset: o.offset, follow: o.follow, element: null,
+    ...carry(o), shared, x: o.x, y: o.y, z: o.z, seed: o.seed, offset: o.offset, element: null,
+    follow: read && (() => first.alive ? at : sample()),
     direction, rotation: Number.isFinite(o.rotation) ? o.rotation : (yDown ? -1 : 1) * Math.PI / 2, onEnd: end,
   });
   if (!second.alive) { left -= 1; return first; }
-  return new Group([first, second]);
+  return new Contact([first, second]);
 }

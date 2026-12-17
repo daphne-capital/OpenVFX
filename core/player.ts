@@ -608,7 +608,8 @@ class System {
       if (reaction) {
         const companion = this.named(reaction.effect);
         if (companion) {
-          return playOnSurface(o, extra, reaction.style, this.options.yDown === true,
+          const own = companion === def ? undefined : this.styleOf(def);
+          return playOnSurface(o, [own, extra], reaction.style, this.options.yDown === true,
             (options) => this.single(def, options, extra), (options) => this.single(companion, options));
         }
         this.warn(`OpenVFX: surface "${o.surface}" needs "${reaction.effect}". Played without it.`);

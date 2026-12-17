@@ -17,7 +17,7 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 
 /** One handle for every effect of a chain or a group: what it is told goes to those playing and to those still to come. */
 export class Group implements Handle {
-  private readonly members: Handle[];
+  protected readonly members: Handle[];
 
   constructor(members: Handle[] = []) { this.members = members; }
   /** Steps of a sequence that have not started yet. */
