@@ -2,6 +2,53 @@
   "v": 1,
   "id": "ambient.cloud-web",
   "search": {
+    "en": {
+      "e": [
+        "expanding web of mist",
+        "cloud strands weaving together",
+        "fog forming a lattice",
+        "evaporating cloud mesh",
+        "vapor net spreading outward",
+        "web of glowing cloud wisps"
+      ],
+      "c": [
+        "interlocking smoke tendrils",
+        "cellular mist pattern",
+        "cloud veins",
+        "lacy smoke patch",
+        "net of wisps",
+        "glowing mesh dissolving",
+        "hollowing out from center",
+        "billowing fog strands",
+        "branching vapor trails",
+        "purple energy lattice",
+        "irregular glowing cells"
+      ],
+      "l": [
+        "forming cloud bank",
+        "ethereal barrier",
+        "sky magic",
+        "dreamlike haze",
+        "arcane net spell",
+        "nebula texture"
+      ]
+    },
+    "zh": {
+      "e": [
+        "云雾织成网",
+        "向外扩散的雾网",
+        "逐渐消散的云丝网"
+      ],
+      "c": [
+        "网状烟雾",
+        "发光云纹",
+        "雾气缠绕"
+      ],
+      "l": [
+        "梦幻云层",
+        "魔法屏障"
+      ]
+    },
     "variants": {
       "silverWall": {
         "e": [
@@ -12,7 +59,30 @@
           "underwater net forming",
           "silver water curtain"
         ]
+      },
+      "cirrus": {
+        "e": [
+          "thin cirrus strands weaving together",
+          "slow forming cirrus lace"
+        ],
+        "c": [
+          "high wispy clouds",
+          "long sky streaks"
+        ]
+      },
+      "emberLace": {
+        "e": [
+          "amber smoke knot unfurling",
+          "small web of ember smoke"
+        ],
+        "c": [
+          "quick curling fire wisps",
+          "smoldering campfire haze"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:06:28.410Z",
+    "src": "8bd60c6912d817f758eea54253e4c7187c1432d3530225f55182aeb411345f76"
   }
 }

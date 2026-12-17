@@ -2,6 +2,53 @@
   "v": 1,
   "id": "ambient.metal-click-sparks",
   "search": {
+    "en": {
+      "e": [
+        "latch click spark burst",
+        "sparks from snapping metal",
+        "tiny metal contact flash",
+        "sparks as latch closes",
+        "brief metallic click flare",
+        "small spark fan on contact"
+      ],
+      "c": [
+        "metal on metal glint",
+        "mechanical snap flash",
+        "few sparks jumping upward",
+        "quick contact sparks",
+        "lock clicking shut",
+        "tiny friction sparks",
+        "short upward spark spray",
+        "metal catch engaging",
+        "pinpoint impact glint",
+        "sparking fastener",
+        "small ignition flicker"
+      ],
+      "l": [
+        "lockpicking feedback",
+        "equipment fastening",
+        "mechanism activation",
+        "tool contact",
+        "inventory equip cue",
+        "industrial switch"
+      ]
+    },
+    "zh": {
+      "e": [
+        "金属扣合瞬间的火花",
+        "锁扣咔哒冒火星",
+        "金属接触溅出小火花"
+      ],
+      "c": [
+        "机械卡扣闪光",
+        "向上迸溅的火星",
+        "摩擦火花"
+      ],
+      "l": [
+        "开锁反馈",
+        "装备扣紧"
+      ]
+    },
     "variants": {
       "clampSnap": {
         "e": [
@@ -31,6 +78,9 @@
           "slow falling orange sparks"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:06:28.410Z",
+    "src": "feda777a08e58308e938858c44e1ac8a97c9be52bd3a934ebc857b91ed56cd53"
   }
 }

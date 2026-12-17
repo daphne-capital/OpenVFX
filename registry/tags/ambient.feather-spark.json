@@ -2,6 +2,53 @@
   "v": 1,
   "id": "ambient.feather-spark",
   "search": {
+    "en": {
+      "e": [
+        "feather with pulsing blue glint",
+        "sparkle on feather shaft",
+        "glowing feather pickup",
+        "quill with blinking star",
+        "feather flashing at center",
+        "magic plume with blue shimmer"
+      ],
+      "c": [
+        "sparkling bird feather",
+        "luminous quill",
+        "feather collectible",
+        "shiny plume icon",
+        "stationary feather glow",
+        "four point pickup glint",
+        "blue loot twinkle",
+        "glittering quill pen",
+        "feather item highlight",
+        "single feather",
+        "pulsing cyan star"
+      ],
+      "l": [
+        "rare loot indicator",
+        "writing tool",
+        "magic inventory icon",
+        "quest item sparkle",
+        "flight powerup",
+        "spell crafting ingredient"
+      ]
+    },
+    "zh": {
+      "e": [
+        "羽毛上闪烁的蓝光",
+        "羽轴上的星芒",
+        "发光羽毛拾取物"
+      ],
+      "c": [
+        "魔法羽毛笔",
+        "羽毛闪光",
+        "蓝色拾取提示"
+      ],
+      "l": [
+        "稀有掉落",
+        "飞行道具"
+      ]
+    },
     "variants": {
       "faintPulse": {
         "e": [
@@ -11,7 +58,30 @@
         "c": [
           "slow pulsing light"
         ]
+      },
+      "phoenix": {
+        "e": [
+          "copper feather with gold flash",
+          "sparkling phoenix plume"
+        ],
+        "c": [
+          "wide golden feather",
+          "rapid rare drop sparkle"
+        ]
+      },
+      "frostQuill": {
+        "e": [
+          "silver quill with icy glint",
+          "slender frost feather pen"
+        ],
+        "c": [
+          "fine silver barbs",
+          "steady ice shimmer"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:06:28.410Z",
+    "src": "63e629e15fac23196b6003bb45a51b0f79fc1bc7571dfbe15db1b614a662e74b"
   }
 }
