@@ -1,6 +1,6 @@
 # How OpenVFX works
 
-[Overview](../README.md) Â· [Integrations](INTEGRATIONS.md) Â· [Authoring](AUTHORING.md) Â· [Registry](REGISTRY.md) Â· [Contributing](../CONTRIBUTING.md)
+[Overview](../README.md) · [Integrations](INTEGRATIONS.md) · [Authoring](AUTHORING.md) · [Registry](REGISTRY.md) · [Contributing](../CONTRIBUTING.md)
 
 For someone about to change the core. The code is the authority: `core/types.ts` documents every field of the
 contract, and this page points into it. Contributors can make compatible changes independently, including in `core/`.

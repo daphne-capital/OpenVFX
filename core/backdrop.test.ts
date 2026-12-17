@@ -10,7 +10,7 @@ import type { Timing, VfxOptions } from './types.ts';
 function player(options: Partial<VfxOptions> = {}, timing: Timing = 'once') {
   const effect = defineEffect({
     id: 'aura.probe', title: 'Probe', category: 'aura', use: 'One still mark to test backdrop selection.',
-    find: { en: ['probe', 'test', 'mark'], zh: ['æŽ¢é’ˆ', 'æµ‹è¯•'] }, events: ['hit.light'], timing,
+    find: { en: ['probe', 'test', 'mark'], zh: ['探针', '测试'] }, events: ['hit.light'], timing,
     duration: 2, release: timing === 'once' ? undefined : 0.4, extent: 2, params: {},
     build(fx) {
       fx.sprites({ name: 'dot', sprite: 'disc', color: 'primary', glow: 1, speed: 0, count: 1, life: 2, size: 1, alphaOver: 1 });
