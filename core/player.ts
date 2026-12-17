@@ -1,5 +1,5 @@
 // The player: start effects by id or by game event, advance or seek the clock, and get a frame of draw data.
-import { compose, Groups, sequence } from './compose.ts';
+import { claimSurface, compose, Groups, sequence } from './compose.ts';
 import { clamp01, ease } from './curve.ts';
 import { effectsById, MAX_FADE } from './define.ts';
 import { paintSlots } from './describe.ts';
@@ -11,6 +11,7 @@ import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
+import { playOnSurface, reactionFor } from './surface.ts';
 import { styledLook, styledTheme } from './style.ts';
 import type { Style } from './style.ts';
 import type {
@@ -587,7 +588,10 @@ class System {
     return combos && !this.effects.has(name) && Object.hasOwn(combos, name) ? combos[name] : undefined;
   }
 
-  play(effect: string | EffectDef, o: PlayOptions = {}, extra?: Styling & { hold?: number }): Handle {
+  play(effect: string | EffectDef, o: PlayOptions = {}, extra?: PlayOptions): Handle {
+    if (extra?.surface !== undefined || extra?.surfaceNormal !== undefined) {
+      o = { ...o, surface: o.surface ?? extra.surface, surfaceNormal: o.surfaceNormal ?? extra.surfaceNormal };
+    }
     const combo = typeof effect === 'string' ? this.comboOf(effect) : undefined;
     if (combo) {
       const styles = this.options.styles;
@@ -599,7 +603,26 @@ class System {
       this.warn(`OpenVFX: effect "${String(effect)}" is not in the effects given to createVfx. Add it with the fetch tool: vfx.mjs add ${String(effect)}`);
       return NO_HANDLE;
     }
-    this.counter += 1;
+    if (o.surface !== undefined) {
+      const reaction = reactionFor(def, o.surface, (m) => this.warn(m));
+      if (reaction && claimSurface(o)) {
+        const companion = this.named(reaction.effect);
+        if (def.id === reaction.effect || companion?.id === def.id) return this.single(def, o, extra);
+        if (companion) {
+          // Keep the companion next to the contact in draw and flash order, but out of the game's id/seed stream.
+          const startCompanion = (options: PlayOptions, contactId: number) =>
+            this.single(companion, options, undefined, { defaults: reaction.style, id: contactId + 0.5 });
+          return playOnSurface(o, this.styleOf(def), extra, this.options.yDown === true,
+            (options) => this.single(def, options, extra), startCompanion);
+        }
+        this.warn(`OpenVFX: surface "${o.surface}" needs "${reaction.effect}". Played without it.`);
+      }
+    }
+    return this.single(def, o, extra);
+  }
+
+  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, companion?: { defaults: Styling; id: number }): Handle {
+    if (!companion) this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event
       // binding's, over the game's style for this effect, over its style for every effect.
@@ -608,13 +631,16 @@ class System {
       const own = this.styleOf(def);
       const shared = sharedChain(o.shared);
       const warn = (message: string): void => this.warn(message);
-      const st = resolveStyle(def, [star, own, extra, ...shared, o], warn);
+      const pieces: Pieces = [star, own, extra, ...shared, o];
+      if (companion) pieces.unshift(companion.defaults);
+      const st = resolveStyle(def, pieces, warn);
       // The game's style for every effect ('*') and a style shared by a group are meant for effects that differ, so
       // their parameter names are not checked.
       checkParams(def, [own, extra, o], warn, extra);
       // Nothing that is not a finite number reaches an effect: such a seed, position, rotation, scale or offset counts
       // as not given, and a hold that is not a number (NaN) too. A hold of Infinity means "until stopped".
-      const seed = typeof o.seed === 'number' && Number.isFinite(o.seed) ? o.seed : hash(this.options.seed ?? 1, this.counter);
+      const id = companion?.id ?? this.counter;
+      const seed = typeof o.seed === 'number' && Number.isFinite(o.seed) ? o.seed : hash(this.options.seed ?? 1, id);
       const held = (h: number | undefined): number | undefined => (typeof h === 'number' && !Number.isNaN(h) ? h : undefined);
       const target = o.target && Number.isFinite(o.target[0]) && Number.isFinite(o.target[1]) ? o.target : undefined;
       const options: PlayOptions = {
@@ -623,7 +649,8 @@ class System {
         target: target ? [target[0], target[1], finite(target[2], 0)] : undefined,
         offset: finite(o.offset, 0), hold: held(o.hold) ?? held(extra?.hold),
       };
-      const inst = new Inst(this, this.counter, def, options, seed, [star, own, extra, ...shared, options], st);
+      pieces[pieces.length - 1] = options;
+      const inst = new Inst(this, id, def, options, seed, pieces, st);
       this.insts.push(inst);
       if (inst.flashClocks.length > 0) this.limiter.catchUp(inst);
       return inst;
