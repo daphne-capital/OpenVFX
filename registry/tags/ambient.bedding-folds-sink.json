@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bedding-folds-sink",
   "src": {
-    "effects/ambient/bedding-folds-sink.ts": "c644ba8ee8e7882f52a4aceb1756ed3a3ebb4d1e4c626cf469cfa87b0e357f57"
+    "effects/ambient/bedding-folds-sink.ts": "bad7450196b17cdf70531e15827539c87c55e6e0e80192f5496abc6658dfc4fd"
   },
   "kind": "deform",
   "kind2": null,
@@ -91,6 +91,20 @@
         "c": [
           "small pillow hollow",
           "soft cushion settling"
+        ]
+      },
+      "packedCloth": {
+        "e": [
+          "settling packed cloth shift",
+          "packed cloth bundle settling",
+          "compressed fabric bale shift"
+        ],
+        "c": [
+          "tight canvas folds settling",
+          "stacked cloth compression",
+          "folded fabric bundle sink",
+          "dense olive cloth creases",
+          "vacuum packed fabric shift"
         ]
       }
     },

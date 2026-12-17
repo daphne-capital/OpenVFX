@@ -78,6 +78,8 @@ export default defineEffect<Params>({
   id: 'ambient.cold-war',
   title: 'Fence-line floodlights',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['hills', 'fence', 'lamps', 'floodlights'],
   use: 'A border fence along rolling ground at dusk: floodlights on the posts switch on one by one, drawing a bright seam along the line. Play it centred on the fence and stop it to put the lights out.',
   find: {
     en: ['floodlights', 'fence line', 'border fence', 'chain link fence', 'checkpoint', 'cold war', 'watchtower lights', 'perimeter lights', 'security lights', 'dusk'],
@@ -125,6 +127,18 @@ export default defineEffect<Params>({
     searchlight: {
       about: 'Sweeping beams that lean hard to one side, with fine dust but no pools on the ground.',
       params: { lightAngle: 0.65, beamSpread: 0.3, dust: 32 },
+    },
+    tarmac: {
+      about: 'A single tall overhead lamp casting a steady cool-white beam and wide pool of light onto flat tarmac, with the fence removed.',
+      colors: ['#d4e8ff', '#3b4d66', '#f4faff'],
+      scale: 1.55,
+      stretch: [1.08, 1.22],
+      glow: 1.15,
+      params: {
+        length: 4, spacing: 3, postHeight: 2.4, lightAngle: 0.08, beamSpread: 0.48,
+        hills: 0, switchOn: 0.5, brightness: 1.5, flicker: 0.08, pool: 1.6, dust: 14,
+      },
+      parts: { hills: { off: true }, fence: { off: true }, seam: { off: true } },
     },
   },
   source: 'cold-war/fence-line-horizon',

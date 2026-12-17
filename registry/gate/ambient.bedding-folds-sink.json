@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/bedding-folds-sink.ts": "c644ba8ee8e7882f52a4aceb1756ed3a3ebb4d1e4c626cf469cfa87b0e357f57",
+    "effects/ambient/bedding-folds-sink.ts": "bad7450196b17cdf70531e15827539c87c55e6e0e80192f5496abc6658dfc4fd",
     "shapes/ambient-bedding-folds-sink.ts": "4bce97c9b3207a5e07bd2cf8e9a80fef989c3d379de2427e505dcad8dd89c7ca"
   },
   "core": "6c72e12c",
@@ -37,13 +37,15 @@
       "silkDuvet",
       "heavyQuilt",
       "crispLinen",
-      "pillowPress"
+      "pillowPress",
+      "packedCloth"
     ],
     "variantReach": {
       "silkDuvet": 1.527,
       "heavyQuilt": 1.862,
       "crispLinen": 1.523,
-      "pillowPress": 1.014
+      "pillowPress": 1.014,
+      "packedCloth": 1.263
     },
     "closest": {
       "id": "ice.snow-volleyball-sprays",

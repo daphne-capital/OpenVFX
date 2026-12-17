@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.castles",
   "src": {
-    "effects/ambient/castles.ts": "d31071ec7fa2a16fc7046c9f6f791ac9f74b5fecdc8fe6f8ee8a5dc4a6d43b53"
+    "effects/ambient/castles.ts": "c6f41f5c45587180900752f2ab28eb124d98415d205caf52d033073d1c8dd6a7"
   },
   "kind": "other",
   "kind2": null,
@@ -139,6 +139,18 @@
           "winter fortress gate",
           "frosty quiet landing",
           "snowy keep bridge"
+        ]
+      },
+      "longShadow": {
+        "e": [
+          "lowering bridge stretching shadow",
+          "drawbridge casting long shadow",
+          "dusk drawbridge lowering"
+        ],
+        "c": [
+          "bridge lowering shadow",
+          "fortress bridge at dusk",
+          "dry drawbridge lowering"
         ]
       }
     },

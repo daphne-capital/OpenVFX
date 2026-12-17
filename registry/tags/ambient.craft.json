@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.craft",
   "src": {
-    "effects/ambient/craft.ts": "114f136390dedb837b735d4ee4ed64afc208ed45a53cbfb8268c8b1dce972050"
+    "effects/ambient/craft.ts": "fd6f3e32cb5c2f595955afea15e404c391b409fe28d2d26832cc02a20014eb2b"
   },
   "kind": "trace",
   "kind2": null,
@@ -19,13 +19,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-352",
   "at": "2026-12-16T21:36:09.906Z",
   "passes": 2,
   "note": "ink line, shade, sheen, drops and paper grain remain",
-  "flags": [
-    "basic-shape:nib"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -133,6 +131,20 @@
           "clean miniature sketch line",
           "minimal grain small drawing",
           "dainty corner pen stroke"
+        ]
+      },
+      "echoes": {
+        "e": [
+          "fading pen stroke echoes",
+          "ghost ink stroke echo",
+          "fading ink line afterimages"
+        ],
+        "c": [
+          "staggered fading pen lines",
+          "echoing ink outline fade",
+          "trailing ghost pen stroke",
+          "vanishing ink stroke trails",
+          "faint layered ink echoes"
         ]
       }
     },

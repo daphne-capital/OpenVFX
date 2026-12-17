@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/contagion.ts": "7d06f4ff885feb095e246499a048a9c34d8ac7d871d568165d44df1d8e0de901",
+    "effects/ambient/contagion.ts": "b557324a8e0e01bf763665e874dc0c988ea00c16c3edce98ae8a84e44a688538",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
@@ -41,7 +41,8 @@
       "plague",
       "puffOnly",
       "driftingFog",
-      "wispyMist"
+      "wispyMist",
+      "twigPollen"
     ],
     "variantReach": {
       "toxic": 2.9,
@@ -50,7 +51,8 @@
       "plague": 5.115,
       "puffOnly": 2.9,
       "driftingFog": 3.549,
-      "wispyMist": 3.734
+      "wispyMist": 3.734,
+      "twigPollen": 2.121
     },
     "closest": {
       "id": "destruction.tamarind-pod-crack",

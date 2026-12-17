@@ -4,11 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/castles.ts": "d31071ec7fa2a16fc7046c9f6f791ac9f74b5fecdc8fe6f8ee8a5dc4a6d43b53",
+    "effects/ambient/castles.ts": "c6f41f5c45587180900752f2ab28eb124d98415d205caf52d033073d1c8dd6a7",
     "shapes/ambient-castles.ts": "2d56486ad740e5fb291c599b124b6a5f4dfdad1ee0c8526d60b9f286cd32b773"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 32,
     "particlesAtMax": 92,
@@ -41,14 +43,16 @@
       "swift",
       "rotten",
       "royal",
-      "frozen"
+      "frozen",
+      "longShadow"
     ],
     "variantReach": {
       "heavy": 5.4,
       "swift": 2.68,
       "rotten": 3.35,
       "royal": 4,
-      "frozen": 3.35
+      "frozen": 3.35,
+      "longShadow": 3.35
     },
     "closest": {
       "id": "light.reflector-board-fill",

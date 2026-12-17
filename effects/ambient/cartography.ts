@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'ambient.cartography',
   title: 'Ferry wake on a chart',
   category: 'ambient',
+  kind: 'trace',
+  objects: [],
   use: 'A ferry or boat crosses a map and leaves a dotted wake: a navigation screen, a route preview or a world map where a ship sails between two ports. Play it at the middle of the route and stop it when the trip is over.',
   find: {
     en: ['ferry route', 'dotted wake', 'map route', 'ship wake', 'sea chart', 'navigation', 'boat trail', 'dotted line', 'cartography', 'sail'],
@@ -52,6 +54,18 @@ export default defineEffect({
     shortHop: {
       about: 'A short ferry hop: a small chart with a chunky ferry and a quick wake.',
       params: { route: 1.3, ferrySize: 1.5, wakeLength: 0.9, waves: 0.6, spacing: 0.4 },
+    },
+    scooterRoute: {
+      about: 'A semi-transparent cyan scooter route preview: a fast, sleek ghost glider zipping along a translucent dotted lane with a soft pulse and no ports.',
+      colors: ['#26d8ff', '#0077b8', '#15b2e0'],
+      opacity: 0.62,
+      speed: 1.5,
+      glow: 0.75,
+      stretch: [1.15, 0.75],
+      params: { route: 2.5, swell: 0.28, waves: 0.75, spacing: 0.32, wakeLength: 3, bold: 1.05, ferrySize: 1.4, pings: 1 },
+      parts: {
+        ports: { off: true },
+      },
     },
   },
   build(fx) {

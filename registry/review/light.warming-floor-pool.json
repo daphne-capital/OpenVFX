@@ -1,0 +1,15 @@
+{
+  "id": "light.warming-floor-pool",
+  "author": "astra-build-1160",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/warming-floor-pool.ts": "ffdfe37f57c71471827d5c85ba933d46e22267eddbc606c1685871adb8d6a5da",
+    "shapes/warming-floor.ts": "d77b56e8467736c2023ceb779b9428116d15cb4ead64fd814e22781ac2b1cb2e"
+  },
+  "sheet": "fd91190301a04d54c10ab4f91ee544c213b6f5b4d0592de4dc2e4599e92527e2",
+  "at": "2026-12-17T07:43:07.639Z",
+  "history": []
+}

@@ -1,15 +1,15 @@
 {
   "id": "ambient.bedding-folds-sink",
-  "author": "build2-19",
+  "author": "build-d-285",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/bedding-folds-sink.ts": "c644ba8ee8e7882f52a4aceb1756ed3a3ebb4d1e4c626cf469cfa87b0e357f57",
+    "effects/ambient/bedding-folds-sink.ts": "bad7450196b17cdf70531e15827539c87c55e6e0e80192f5496abc6658dfc4fd",
     "shapes/ambient-bedding-folds-sink.ts": "4bce97c9b3207a5e07bd2cf8e9a80fef989c3d379de2427e505dcad8dd89c7ca"
   },
   "sheet": "ce629e6f0e502083e1b1f55eb0d82be199e2c88c2dabc06a574f903ad496d526",
-  "at": "2026-12-16T22:41:14.883Z",
+  "at": "2026-12-17T07:27:18.728Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cartography",
   "src": {
-    "effects/ambient/cartography.ts": "06bc11d7a1561793f5560d6969fa1ae3b1fc038054ab411f884119a369704381"
+    "effects/ambient/cartography.ts": "8f25754060b5a80693b4ff6a49286d41a526668285b22172fa781a5fd99a8b15"
   },
   "kind": "trace",
   "kind2": "rings",
@@ -119,6 +119,19 @@
           "small chart chunky vessel",
           "brief fast port crossing",
           "tiny commuter sea path"
+        ]
+      },
+      "scooterRoute": {
+        "e": [
+          "transparent scooter route preview",
+          "translucent hover scooter path",
+          "ghost rider commute route"
+        ],
+        "c": [
+          "holographic cyan dotted lane",
+          "semi transparent vehicle trail",
+          "faint curved route indicator",
+          "fast gliding waypoint preview"
         ]
       }
     },

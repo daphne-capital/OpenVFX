@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.frost-crystal-edge-glint",
+  "search": {
+    "variants": {
+      "shelf": {
+        "e": [
+          "frost crystals growing on shelf",
+          "ice spreading across ledge"
+        ],
+        "c": [
+          "freezing shelf edge"
+        ]
+      }
+    }
+  }
+}

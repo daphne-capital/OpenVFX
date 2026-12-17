@@ -72,6 +72,20 @@ export default defineEffect({
       params: { drain: 0.85, width: 0.8, sheen: 1.8, drips: 0, glints: 14 },
       parts: { roots: { off: true }, reflections: { off: true }, glints: { size: 1.6 } },
     },
+    wetRockSheen: {
+      about: 'Cool sea water recedes from dark coastal slate, leaving a bright glistening wet rock sheen behind.',
+      colors: ['#4a90ab', '#7a8e9c', '#cde4f2', '#f5fbff'],
+      stretch: [1.15, 0.72],
+      glow: 1.2,
+      params: { drain: 0.95, width: 0.8, sheen: 2, drips: 0, glints: 24 },
+      parts: {
+        roots: { off: true },
+        reflections: { off: true },
+        drips: { off: true },
+        mud: { brightness: 1.3 },
+        glints: { size: 1.7, brightness: 1.35, offset: [0, -0.32] },
+      },
+    },
   },
   source: 'bengal/tidal-creek-drain',
   build(fx) {

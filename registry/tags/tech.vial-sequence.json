@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.vial-sequence",
+  "search": {
+    "variants": {
+      "eggs": {
+        "e": [
+          "eggs flashing in sequence",
+          "spotted eggs lighting up"
+        ],
+        "c": [
+          "hatching egg row"
+        ]
+      }
+    }
+  }
+}

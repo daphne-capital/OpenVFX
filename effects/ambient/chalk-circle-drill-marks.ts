@@ -256,6 +256,8 @@ export default defineEffect({
   id: 'ambient.chalk-circle-drill-marks',
   title: 'Chalk Circle Drill Marks',
   category: 'ambient',
+  kind: 'trace',
+  objects: [],
   use: 'A training-yard chalk circle is freshly drawn on packed clay at dawn, lifting a pale hush of dust before settling flat. Place it on the ground where a bout or footwork drill begins.',
   find: {
     en: ['chalk circle', 'drill marks', 'training ring', 'chalk dust', 'sparring boundary', 'footwork marks', 'packed clay ring'],
@@ -341,6 +343,25 @@ export default defineEffect({
       about: 'A small, subdued solo footwork circle with four cardinal heel marks, light dust and no powder wave.',
       params: { radius: 0.8, drillMarks: 4, dustCount: 14, liftHeight: 0.55, ringWidth: 0.8 },
       parts: { powderWave: { off: true } },
+    },
+    bluePowderSpread: {
+      about: 'A vivid blue chalk powder mark that snaps down and puffs outward in a dusty spreading haze.',
+      colors: ['#2191ff', '#1266e6', '#7ad0ff'],
+      glow: 0.65,
+      params: {
+        radius: 1.32,
+        ringWidth: 1.95,
+        chalkGrain: 1,
+        dustCount: 62,
+        liftHeight: 1.35,
+        strokeTime: 0.24,
+        fadeSpeed: 0.85,
+      },
+      parts: {
+        drillMarks: { off: true },
+        powderWave: { colors: ['#2998ff', '#7ad0ff', '#1266e6'], size: 1.05 },
+        chalkDust: { size: 1.25 },
+      },
     },
   },
   build(fx) {

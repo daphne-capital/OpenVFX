@@ -88,6 +88,8 @@ export default defineEffect({
   id: 'ambient.city-builders',
   title: 'Zoning wash',
   category: 'ambient',
+  kind: 'creep',
+  objects: ['roadEdge'],
   use: 'A city or strategy game paints a district: play it on the lot being zoned, aim it at the brush, and drive its fill live with handle.set("flood", n).',
   find: {
     en: ['zoning', 'zone wash', 'district tint', 'land use', 'city builder', 'residential zone', 'paint zone', 'tile highlight', 'territory'],
@@ -127,6 +129,14 @@ export default defineEffect({
     diffuse: {
       about: 'A faint, wide, frayed wash that spills across the whole lot, for a proposed or low-density zone.',
       params: { tint: 0.25, bleed: 1.1, flood: 1.1, specks: 16, breath: 1 },
+    },
+    paintWash: {
+      about: 'A soft, feathered paint wash that spreads gently outward with no grid or borders, for brushwork, pigment bleeds or painterly overlays.',
+      colors: ['#69a8e0', '#2e5d99', '#a6c8f5', '#eef6ff'],
+      glow: 0.25,
+      speed: 0.65,
+      params: { lotSize: 2.6, flood: 0.65, bleed: 1.2, tint: 0.48, specks: 0, breath: 0.75 },
+      parts: { grid: { off: true }, roadEdge: { off: true }, brush: { off: true } },
     },
   },
   build(fx) {

@@ -263,6 +263,19 @@ export default defineEffect({
       params: { height: 1.2, width: 0.95, lean: 85, draftSpeed: 1.8, gust: 1.3, recovery: 1.3, flicker: 1.7, flickerRate: 7, halo: 1, smoke: 0.25, flecks: 16, air: 0 },
       parts: { wax: { off: true }, flecks: { size: 1.85, offset: [0.15, -0.08], colors: ['#ffe875', '#ff8c14', '#e83a00'] } },
     },
+    oilLantern: {
+      about: 'A waxless oil-lantern flame sloshing side to side with a broad, wobbling pool of warm golden light.',
+      colors: ['#ffb82e', '#d65208', '#fff0b3'],
+      glow: 1.65,
+      intensity: 1.2,
+      speed: 1.25,
+      params: { height: 1, width: 1.55, lean: 58, draftSpeed: 0.8, gust: 0.55, recovery: 2, flicker: 2, flickerRate: 1.7, halo: 2, smoke: 0, flecks: 0, air: 0 },
+      parts: {
+        wax: { off: true },
+        smoke: { off: true },
+        halo: { colors: ['#ffaa18', '#fff0b3'], brightness: 1.25, saturation: 1.2, stretch: [1.18, 0.96], offset: [0, -0.05] },
+      },
+    },
   },
   source: 'candles/door-draft-lean',
   build(fx) {

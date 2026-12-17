@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.black-droplets",
   "src": {
-    "effects/ambient/black-droplets.ts": "60c803bc20f7a52655434a4d975cf74b98f89a04dd611445c7ce941d13fb8876"
+    "effects/ambient/black-droplets.ts": "30bfb85621be93f3d349db10e4221769b08e315e558b5fee683ba203ce6c7245"
   },
   "kind": "motes",
   "kind2": "lightcast",
@@ -157,6 +157,20 @@
           "falling white motes amber light",
           "white ash sinking warm light",
           "flour dust in lamp shaft"
+        ]
+      },
+      "goldenBroth": {
+        "e": [
+          "golden droplets suspended in broth",
+          "golden droplets in broth",
+          "golden oil droplets",
+          "floating golden fat droplets"
+        ],
+        "c": [
+          "ramen broth oil beads",
+          "suspended amber liquid drops",
+          "soup fat glow droplets",
+          "hovering golden beads"
         ]
       }
     },

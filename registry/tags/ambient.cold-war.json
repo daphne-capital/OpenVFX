@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cold-war",
   "src": {
-    "effects/ambient/cold-war.ts": "5b464a97f34e518c6f638672777789abda25c67ea5d13622f778668ae6e2f0c1"
+    "effects/ambient/cold-war.ts": "37fd87ce0933a16f598c843a6e91407577d4e3633f0f6e0b892be69e53911106"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -132,6 +132,21 @@
           "tilted scanning spotlight row",
           "hazy air search beams",
           "sweeping skyward sentry lights"
+        ]
+      },
+      "tarmac": {
+        "e": [
+          "tall lamp beam over tarmac",
+          "overhead floodlight beam on tarmac",
+          "single high mast light cone",
+          "tall street lamp pool glow"
+        ],
+        "c": [
+          "moonlit pit lane floodlight",
+          "airport apron overhead spotlight",
+          "nighttime asphalt light cone",
+          "parking lot high lamp glow",
+          "racetrack pit stop lamp beam"
         ]
       }
     },

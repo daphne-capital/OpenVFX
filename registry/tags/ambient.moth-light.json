@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.moth-light",
+  "search": {
+    "variants": {
+      "meadow": {
+        "e": [
+          "flickering light over grass",
+          "lamp above meadow grass"
+        ],
+        "c": [
+          "summer night meadow"
+        ]
+      }
+    }
+  }
+}

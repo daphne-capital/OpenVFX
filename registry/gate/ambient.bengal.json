@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/bengal.ts": "e3d133a8b28a0a8cb376182c528b7bcfa9924c44a5582da431832f85ead1696c",
+    "effects/ambient/bengal.ts": "77fdaa8c98647bbb16cd961bd8baf116c88f52d64e13348dba962163a418589d",
     "shapes/ambient-creek.ts": "16fe70344e81aef26643f1c8819d5c0bd4001d112cc619c1b414f9c93baf42f3"
   },
   "core": "6c72e12c",
@@ -38,7 +38,8 @@
       "moonlit",
       "still",
       "greenBank",
-      "wetSandbar"
+      "wetSandbar",
+      "wetRockSheen"
     ],
     "variantReach": {
       "monsoon": 2.6,
@@ -47,7 +48,8 @@
       "moonlit": 2.6,
       "still": 2.6,
       "greenBank": 2.6,
-      "wetSandbar": 2.6
+      "wetSandbar": 2.6,
+      "wetRockSheen": 2.99
     },
     "closest": {
       "id": "tech.syn-ack-arc-exchange",

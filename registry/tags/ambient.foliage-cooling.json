@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.foliage-cooling",
+  "search": {
+    "variants": {
+      "sunset": {
+        "e": [
+          "sunset colors cooling on foliage",
+          "amber leaves at twilight"
+        ],
+        "c": [
+          "evening forest foliage"
+        ]
+      }
+    }
+  }
+}

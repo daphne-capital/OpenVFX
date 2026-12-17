@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.baltic",
   "src": {
-    "effects/ambient/baltic.ts": "9384b5c85ac26e2f57bc0826ac4602f84ac1e5240a885afe12bcf87be8de5812"
+    "effects/ambient/baltic.ts": "9362528f17b0237b01f18cbe1ac7b8d9da94ce5ff8bfb5716634e63f7b18a7ab"
   },
   "kind": "glints",
   "kind2": null,
@@ -165,6 +165,20 @@
           "wet rock water rinse",
           "foamy wave over shiny stones",
           "glinting wet shore rocks"
+        ]
+      },
+      "faintRedRockLine": {
+        "e": [
+          "faint red rock line",
+          "red rock line",
+          "dim red stone row",
+          "faint red stone seam"
+        ],
+        "c": [
+          "glowing red rock seam",
+          "dark red pebble line",
+          "red rocks fading in",
+          "subtle red stone ridge"
         ]
       }
     },

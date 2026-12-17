@@ -140,6 +140,8 @@ export default defineEffect({
   id: 'ambient.colombian',
   title: 'Ripening wave',
   category: 'ambient',
+  kind: 'wave',
+  objects: ['terraces', 'sun'],
   use: 'A coffee hillside in Colombia or Venezuela ripens in a wave that climbs with the sun: play it over the terraced slope of a farm, plantation or highland scene and stop it when the season turns.',
   find: {
     en: ['coffee', 'coffee farm', 'coffee cherries', 'ripening', 'terraced hillside', 'plantation', 'harvest', 'colombia', 'venezuela', 'highlands', 'sunrise over farm', 'terraces'],
@@ -185,6 +187,17 @@ export default defineEffect({
     miniature: {
       about: 'A small hillside of a few big cherries, a patch on a farm or a village scene.',
       params: { rows: 3, width: 2.2, cherrySize: 1.5, density: 0.7, glints: 12 },
+    },
+    heatherBloom: {
+      about: 'A wave of purple heather flowers blooming up a rolling green hillside, with soft lilac sparkles waking along the climbing bloom.',
+      colors: ['#a63cff', '#255229', '#f28cff', '#fff4ff'],
+      stretch: [1.12, 0.84],
+      params: { rows: 8, spread: 0.42, sunAngle: 15, shade: 0, density: 2, cherrySize: 1.02, climb: 0.7, glints: 52, sunSize: 0.4 },
+      parts: {
+        terraces: { colors: ['#3b753e', '#306334', '#26512a'] },
+        glints: { colors: ['#d88cff', '#f6c8ff', '#ffffff'] },
+        sun: { off: true },
+      },
     },
   },
   build(fx) {

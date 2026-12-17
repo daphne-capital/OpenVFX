@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "fire.flame-flare-embers",
+  "search": {
+    "variants": {
+      "fallingEmbers": {
+        "e": [
+          "falling glowing embers and dust",
+          "falling glowing embers",
+          "glowing embers and dust"
+        ],
+        "c": [
+          "falling ember dust",
+          "glowing ember shower"
+        ]
+      }
+    }
+  }
+}

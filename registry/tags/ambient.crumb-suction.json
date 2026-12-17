@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.crumb-suction",
+  "search": {
+    "variants": {
+      "floatAndFall": {
+        "e": [
+          "crumbs float and fall",
+          "falling bread crumbs"
+        ],
+        "c": [
+          "drifting cookie flakes"
+        ]
+      }
+    }
+  }
+}

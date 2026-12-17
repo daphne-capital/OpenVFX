@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.contagion",
   "src": {
-    "effects/ambient/contagion.ts": "7d06f4ff885feb095e246499a048a9c34d8ac7d871d568165d44df1d8e0de901"
+    "effects/ambient/contagion.ts": "b557324a8e0e01bf763665e874dc0c988ea00c16c3edce98ae8a84e44a688538"
   },
   "kind": "vapour",
   "kind2": null,
@@ -154,6 +154,20 @@
           "moonlit fog collar on post",
           "stretched silver mist ribbons",
           "gentle drifting lake mist"
+        ]
+      },
+      "twigPollen": {
+        "e": [
+          "pollen puff from bound twigs",
+          "dusty golden twig pollen puff",
+          "heather stalk pollen dust puff"
+        ],
+        "c": [
+          "dry twigs golden pollen cloud",
+          "broom bundle pollen dust burst",
+          "gentle rustic pollen puff",
+          "soft golden pollen chaff flecks",
+          "bound heather pollen mist"
         ]
       }
     },

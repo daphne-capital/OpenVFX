@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/burin-curl-engraving.ts": "031cebe546b56d51a217909ecdda8e2635012f1043af8ee8af37f7a57fc36838",
+    "effects/ambient/burin-curl-engraving.ts": "b6867220a4b0c78ddfe7f45de52da057a2ea19012f6b218c8bc8c9386e1feb83",
     "shapes/ambient-burin-curl-engraving.ts": "c821c64139d11c4e2a0e8b4117c5426ad63ae7996df86e06024f9de35d90873a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -40,14 +40,16 @@
       "brassWorkshop",
       "quickFlip",
       "silverPoint",
-      "copperBit"
+      "copperBit",
+      "foldingEdge"
     ],
     "variantReach": {
       "chromeSpin": 1.673,
       "brassWorkshop": 2.469,
       "quickFlip": 1.771,
       "silverPoint": 2.737,
-      "copperBit": 2.273
+      "copperBit": 2.273,
+      "foldingEdge": 2.212
     },
     "closest": {
       "id": "trail.scene-painter-flats",

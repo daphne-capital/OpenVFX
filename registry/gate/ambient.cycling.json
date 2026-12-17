@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/cycling.ts": "f38ff0161c5c4b549ad2cfa8f74b47cdc27bfa3e5d41d45d4a9b3693a51d435d",
+    "effects/ambient/cycling.ts": "d15fdbeb6abc6e574d7d08ae6012b715dd601690b7c59e181d811b343f60af95",
     "shapes/ambient-spokes.ts": "00aaa6f8f70f4ade8d56bd6378c4d8a074da50ea8cdf9e7e542d871763444bfa",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -39,14 +39,16 @@
       "neonRim",
       "racer",
       "ghost",
-      "tireBlur"
+      "tireBlur",
+      "overheadLamp"
     ],
     "variantReach": {
       "sodium": 2.98,
       "neonRim": 2.98,
       "racer": 2.59,
       "ghost": 2.98,
-      "tireBlur": 1.75
+      "tireBlur": 1.75,
+      "overheadLamp": 7.904
     },
     "closest": {
       "id": "light.caustics",

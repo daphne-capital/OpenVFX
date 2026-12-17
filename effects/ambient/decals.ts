@@ -14,6 +14,7 @@ export default defineEffect({
   id: 'ambient.decals',
   title: 'Branded mark',
   category: 'ambient',
+  objects: ['coin'],
   use: 'A hot object is pressed to a wooden surface and lifted: play it where the coin, iron or stamp lands, to leave a scorched ring along the grain and a faint copy of its face.',
   find: {
     en: ['brand', 'scorch mark', 'burn mark', 'hot coin', 'wood burn', 'stamp', 'decal', 'char ring', 'heat mark', 'branding iron'],
@@ -54,6 +55,12 @@ export default defineEffect({
     toxic: {
       about: 'Acid etching: a sickly green ring with a heavily frayed edge and slow green smoke.',
       colors: ['#7cff3a', '#2e9a0c', '#d8ff7a', '#b6ff4a'], params: { grain: 1.5, charDepth: 0.9, smoke: 2, embers: 0.3 },
+    },
+    scorch: {
+      about: 'A jagged burn mark spreading outward with rising smoke, crackling embers and a hot core, without the coin stamp.',
+      colors: ['#9e350c', '#3a1205', '#ff6b14', '#ffd670'], glow: 1.1,
+      params: { grain: 1.5, charDepth: 1, ringWidth: 1.4, smoke: 2.5, embers: 2.2, press: 0.65 },
+      parts: { coin: { off: true }, face: { off: true }, heat: { delay: 0.2, speed: 0.85, size: 0.85 }, smoke: { size: 1.6 } },
     },
   },
   build(fx) {

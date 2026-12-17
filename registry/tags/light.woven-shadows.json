@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.woven-shadows",
+  "search": {
+    "variants": {
+      "pinShadows": {
+        "e": [
+          "flickering flame casting pin shadows",
+          "pinhead shadows"
+        ],
+        "c": [
+          "candlelit pin cushion"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.beast-forms",
   "src": {
-    "effects/ambient/beast-forms.ts": "62344184fe760abdd666a7f16d3397ac0d25873232837cb25c4e38b8499fa8ee"
+    "effects/ambient/beast-forms.ts": "30819816bd88b7f38d81ad095244c1a73a6aa759d78addcacafcb3f40e80f0c0"
   },
   "kind": "rim",
   "kind2": "shadow",
@@ -118,6 +118,20 @@
           "rapid lunar warning",
           "sudden rim light burst",
           "fast monster cue"
+        ]
+      },
+      "fadingLight": {
+        "e": [
+          "fading light with stretching shadow",
+          "fading light stretching shadow",
+          "dying light lengthening shadow",
+          "light fading as shadow stretches"
+        ],
+        "c": [
+          "dimming glow and growing shadow",
+          "dusk light fading long shadow",
+          "fading aura stretching shadow",
+          "fading glow dark shadow"
         ]
       }
     },

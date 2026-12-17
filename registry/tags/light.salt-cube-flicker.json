@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.salt-cube-flicker",
+  "search": {
+    "variants": {
+      "blackout": {
+        "e": [
+          "window lights flickering out",
+          "windows going dark"
+        ],
+        "c": [
+          "rolling power outage"
+        ]
+      }
+    }
+  }
+}

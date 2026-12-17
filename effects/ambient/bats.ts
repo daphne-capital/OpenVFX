@@ -128,6 +128,8 @@ export default defineEffect({
   id: 'ambient.bats',
   title: 'Bats',
   category: 'ambient',
+  kind: 'spray',
+  objects: ['fig', 'bat'],
   use: 'A fruit bat tears into a ripe fig and juice sprays out. Play it on a fruit tree, a night orchard or a jungle snack.',
   find: {
     en: ['bat', 'fruit bat', 'fig', 'ripe fruit', 'juice spray', 'fruit tear', 'orchard night', 'feeding bat'],
@@ -152,6 +154,13 @@ export default defineEffect({
     swing: { default: 1, min: 0, max: 2, about: 'How far the fruit swings on its stalk after the tear; 0 for none.' },
   },
   variants: {
+    silverDew: {
+      about: 'A silver glint catches the wet seam of a purple fig as it opens and sheds bright droplets.',
+      colors: { primary: '#59275a', secondary: '#a88c9c', accent: '#b4cee6', core: '#f8fcff' },
+      scale: 1.35,
+      params: { juice: 16, jet: 2, fan: 2.1, tearTime: 0.75, give: 0.4, seeds: 0, swing: 0, figSize: 1.3 },
+      parts: { bat: { off: true }, seeds: { off: true }, wet: { size: 1.35 }, juice: { size: 0.48 } },
+    },
     pomegranate: {
       about: 'A ruby fruit: deep red skin and flesh, a tall narrow spray and plenty of seeds.',
       colors: { primary: '#b3202f', secondary: '#e03a4d', accent: '#ff6b7a', core: '#ffe6d0' },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chalk-circle-drill-marks",
   "src": {
-    "effects/ambient/chalk-circle-drill-marks.ts": "8fb9bd30138303c7b6c69de0bd9357e376bef9cdef0d9fd3bedcda1cc568bf75"
+    "effects/ambient/chalk-circle-drill-marks.ts": "9234e3eaae367a8242a9d25dabc3a967f00f085b486a0531b22fcd64a9b2543a"
   },
   "kind": "trace",
   "kind2": "vapour",
@@ -122,6 +122,20 @@
           "light minimal dust",
           "quiet footwork zone",
           "compact training mark"
+        ]
+      },
+      "bluePowderSpread": {
+        "e": [
+          "blue powder mark spreading",
+          "blue chalk powder spreading",
+          "blue chalk dust mark",
+          "spreading blue chalk ring",
+          "blue chalk line dust"
+        ],
+        "c": [
+          "blue powder puff",
+          "blue chalk cloud",
+          "chalk powder haze"
         ]
       }
     },

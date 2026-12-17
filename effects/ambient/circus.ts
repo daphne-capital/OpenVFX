@@ -98,6 +98,19 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    faintArc: {
+      about: 'A faint luminous arc that sweeps cleanly behind a moving bar, without flyer, apex flare or dust.',
+      colors: ['#70c4ff', '#2e80d4', '#e4f5ff'],
+      opacity: 0.72,
+      glow: 1.2,
+      params: { span: 3.6, height: 1.45, pace: 0.85, linger: 0.44, chalk: 0.32, dust: 0, sawdust: 0 },
+      parts: {
+        flyer: { off: true },
+        apex: { off: true },
+        chalk: { off: true },
+        sawdust: { off: true },
+      },
+    },
   },
   source: 'circus/chalk-parabola',
   build(fx) {

@@ -223,6 +223,8 @@ export default defineEffect<PacerParams>({
   id: 'ambient.breathing-pacer-orb',
   title: 'Breathing Pacer Orb',
   category: 'ambient',
+  kind: 'glow',
+  objects: [],
   use: 'A calm paper-like lantern orb swells smoothly outward until its edge is soft and wide, then eases back to a warm glowing core on an unhurried loop.',
   find: {
     en: ['breathing orb', 'pacer orb', 'paper lantern', 'calm pulse', 'slow glow', 'lantern swell', 'ambient orb', 'focus pacer'],
@@ -309,6 +311,28 @@ export default defineEffect<PacerParams>({
       about: 'Soft rose-petal dawn lantern breathing at a brisker cadence with bold pacing rings and a bright golden halo.',
       colors: ['#ffb3c9', '#993d66', '#ffd28a', '#fff5f8'],
       params: { cyclePeriod: 1, ringWeight: 1.55, haloSpread: 1.35, paperRibs: 6, moteCount: 24 },
+    },
+    ribcageLantern: {
+      about: 'Warm breathing lantern glow pulsing behind dark curved ribs with a soft ember halo, rising motes and no outer guide rings.',
+      colors: ['#ffa236', '#120a07', '#cf4f12', '#fff0bd'],
+      glow: 0.95,
+      speed: 0.85,
+      params: {
+        paperRibs: 10,
+        cyclePeriod: 3,
+        swellDepth: 0.72,
+        coreGlow: 1.2,
+        orbSize: 1.35,
+        haloSpread: 1.15,
+        moteCount: 10,
+      },
+      parts: {
+        pacerRing: { off: true },
+        breathArc: { off: true },
+        halo: { stretch: [0.88, 1.12] },
+        core: { size: 1.15, brightness: 0.62 },
+        orb: { rotation: Math.PI / 2, stretch: [1.18, 0.82] },
+      },
     },
   },
   build(fx) {

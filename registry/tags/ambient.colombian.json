@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.colombian",
   "src": {
-    "effects/ambient/colombian.ts": "61e36ae965454f10bafea985bd23693d1be11990bda108e0c686392925bf9820"
+    "effects/ambient/colombian.ts": "461768432ab7d0d3d575d23ceec46936c5f8102b6236d035b7fa621f340c3080"
   },
   "kind": "wave",
   "kind2": null,
@@ -119,6 +119,20 @@
           "compact village crop plot",
           "oversized fruit mini hill",
           "little garden slope prop"
+        ]
+      },
+      "heatherBloom": {
+        "e": [
+          "purple flower wave climbing hill",
+          "purple flower wave",
+          "heather bloom wave",
+          "purple flowers blooming on hill",
+          "violet wildflower wave"
+        ],
+        "c": [
+          "flowers climbing green hillside",
+          "scottish highland heather bloom",
+          "lavender meadow bloom wave"
         ]
       }
     },

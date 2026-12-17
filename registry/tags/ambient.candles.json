@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.candles",
   "src": {
-    "effects/ambient/candles.ts": "5a977667882f0c1aba63ede30894b9020f1aeece14b9d1ec919df550506d119a"
+    "effects/ambient/candles.ts": "3157a96a43ed1530aa41430a4ea6a4e13d3e8e70c194b70ff2ca6f140197fc67"
   },
   "kind": "flame",
   "kind2": null,
@@ -168,6 +168,21 @@
           "fiery flame spraying orange embers",
           "bent fire throwing cinder spray",
           "gust on wick throwing sparks"
+        ]
+      },
+      "oilLantern": {
+        "e": [
+          "sloshing lantern flame wobbling light",
+          "wobbling oil lantern flame",
+          "swaying lantern light",
+          "oil lamp flame wobble",
+          "flickering lantern glow"
+        ],
+        "c": [
+          "carriage lamp flame",
+          "hanging lantern light",
+          "warm lantern flame",
+          "tilting lamp glow"
         ]
       }
     },

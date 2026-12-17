@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.flutter-tag",
+  "search": {
+    "variants": {
+      "fadingWords": {
+        "e": [
+          "fading words on fluttering tag",
+          "disappearing print on paper label"
+        ],
+        "c": [
+          "vanishing letters"
+        ]
+      }
+    }
+  }
+}

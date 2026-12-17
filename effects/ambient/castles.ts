@@ -28,6 +28,7 @@ export default defineEffect({
   id: 'ambient.castles',
   title: 'Drawbridge settling',
   category: 'ambient',
+  objects: ['gate', 'deck', 'chains'],
   use: 'A castle opens its gate: a timber drawbridge lowers on jerking chains over a moat and lands with ripples. Play it at the water line at the foot of the gatehouse; the bridge reaches out along +x.',
   find: {
     en: ['drawbridge', 'castle gate', 'bridge lowering', 'chains', 'moat', 'fortress entrance', 'gatehouse', 'castle'],
@@ -74,6 +75,17 @@ export default defineEffect({
     frozen: {
       about: 'A frost-bound bridge lowered over a frozen moat: pale ice colours, hardly any ripples and no rust.',
       colors: ['#a9dcff', '#4f8fd8', '#eaf8ff'], params: { rippleSpread: 0.5, rust: 0, shadow: 0.3, chainSpeed: 0.8 },
+    },
+    longShadow: {
+      about: 'A dusk-lit drawbridge lowering over dry ground while a long twilight shadow stretches out ahead of it.',
+      colors: { primary: '#d48a46', secondary: '#7d3f2e', accent: '#b85a2a', core: '#ffd891' },
+      params: { span: 3.1, planks: 8, chainSpeed: 0.78, jerks: 4, rippleSpread: 0.5, tower: 3, heft: 1, bounce: 0.25, shadow: 1, rust: 0 },
+      parts: {
+        shadow: { stretch: [1.22, 0.58], offset: [0.22, 0.12] },
+        ripples: { off: true },
+        spray: { off: true },
+        dust: { opacity: 0.85 },
+      },
     },
   },
   build(fx) {

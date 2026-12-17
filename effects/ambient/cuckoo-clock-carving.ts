@@ -220,6 +220,8 @@ export default defineEffect({
   id: 'ambient.cuckoo-clock-carving',
   title: 'Cuckoo Clock Carving',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['workBench', 'lindenBlock', 'carvingKnife'],
   source: 'cuckoo-clock-carving/linden-blank-first-cut',
   use: 'A woodcarving knife bites into a pale linden block on a workbench, opening a clean luminous groove as a springy curl of wood shavings lifts off the blade and fine chips drift down to the bench.',
   find: {
@@ -243,6 +245,21 @@ export default defineEffect({
     grainDensity: { default: 8, min: 4, max: 14, about: 'Fineness of the linden woodgrain contours drawn across the block face.' },
   },
   variants: {
+    fallingLinden: {
+      about: 'A single pale linden shaving curls into a spiral as it drops.',
+      colors: ['#f2d29d', '#b6783c', '#eac185'],
+      params: { chipCount: 0, blockWidth: 1.8, curlSize: 1.5, cutDepth: 0.94, cutSpeed: 1 },
+      glow: 0,
+      shake: 0,
+      volume: 0,
+      parts: {
+        workBench: { off: true },
+        lindenBlock: { off: true },
+        carvingKnife: { off: true },
+        benchLight: { off: true },
+        woodCurl: { rotation: -1.57, offset: [-0.6, 0.4] },
+      },
+    },
     lindenWarm: {
       about: 'Warm honey linden wood on a walnut workbench with a glowing amber fresh groove and lively chip spray.',
       colors: ['#e8c589', '#6b4226', '#f59e0b'],

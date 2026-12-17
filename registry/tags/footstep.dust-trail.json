@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "footstep.dust-trail",
+  "search": {
+    "variants": {
+      "paleSeeds": {
+        "e": [
+          "pale seeds trailing footsteps",
+          "seed trail behind boots"
+        ],
+        "c": [
+          "running through a meadow"
+        ]
+      }
+    }
+  }
+}

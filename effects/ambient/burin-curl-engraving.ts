@@ -377,6 +377,21 @@ export default defineEffect({
       colors: ['#e88a68', '#662b22', '#ffd399'],
       params: { bevelAngle: 0.36, handleTurn: 1.45, edgeStar: 0.72, benchDust: 24 },
     },
+    foldingEdge: {
+      about: 'A brushed steel arm pivots upward as a bright specular gleam sweeps along its beveled metal edge and flashes at the corner.',
+      colors: ['#9eb4cc', '#364559', '#d8eeff', '#ffffff'],
+      speed: 1.18,
+      scale: 1.15,
+      params: { handleTurn: 2, turnSpeed: 1.5, burinLength: 2.9, bevelAngle: 0.45, shineStrength: 1.95, edgeStar: 0.34, benchDust: 0 },
+      parts: {
+        handle: { off: true },
+        benchDust: { off: true },
+        shank: { offset: [-0.66, -0.26] },
+        shankShine: { offset: [-0.66, -0.26] },
+        edgeGlint: { offset: [-0.66, -0.26] },
+        rollArc: { offset: [1.36, 0.44], stretch: [0.66, 0.56], speed: 1.28 },
+      },
+    },
   },
   build(fx) {
     compose(fx, false);

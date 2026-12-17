@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.grass-springback",
+  "search": {
+    "variants": {
+      "threads": {
+        "e": [
+          "flattened threads springing back up",
+          "compressed fibers lifting upright"
+        ],
+        "c": [
+          "carpet pile recovering"
+        ]
+      }
+    }
+  }
+}

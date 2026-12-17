@@ -135,6 +135,7 @@ export default defineEffect({
   id: 'ambient.cataclysm',
   title: 'Core collapse',
   category: 'ambient',
+  objects: [],
   use: 'A star dies or a world is torn open: a boss with a sun for a heart, a cutscene supernova, a last-wave super weapon. Play it at the centre of the thing that gives way.',
   find: {
     en: ['supernova', 'core collapse', 'star explosion', 'stellar death', 'cosmic blast', 'implosion', 'shockwave shell', 'cataclysm', 'big bang', 'nova'],
@@ -179,6 +180,16 @@ export default defineEffect({
       about: 'A violet void: a dark-hearted collapse with no gas cloud, a thin ragged shell and long filaments.',
       colors: ['#b56bff', '#4f1dcc', '#7dfcff', '#f2e6ff'], params: { shellWidth: 0.6, ragged: 0.5, filaments: 60, coreMass: 1.4 },
       parts: { nebula: { off: true } },
+    },
+    inwardFlare: {
+      about: 'A hollow cosmic shell caving inward and breaking apart in a blinding starlight flare with torn astral walls.',
+      colors: ['#4fd2ff', '#2a2485', '#e08aff', '#fffaf0'],
+      params: { coreMass: 1.5, flashRadius: 1.75, shellSpeed: 0.85, shellWidth: 1.35, ragged: 0.5, dust: 55, filaments: 65, nebula: 0 },
+      parts: {
+        core: { off: true },
+        nebula: { off: true },
+        flash: { colors: ['#fff0b8', '#78c8ff', '#ffe29a', '#ffffff'], speed: 0.45 },
+      },
     },
   },
   build(fx) {

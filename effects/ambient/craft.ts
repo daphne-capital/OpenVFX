@@ -14,6 +14,8 @@ export default defineEffect({
   id: 'ambient.craft',
   title: 'Nib on the bend',
   category: 'ambient',
+  kind: 'trace',
+  objects: ['nib'],
   use: 'A pen draws a pear again and again: the line swells round the heavy base and thins to a hairline up the stem. Place it where the drawing should appear; the game can press harder live with handle.set("pressure", n).',
   find: {
     en: ['pen stroke', 'ink drawing', 'calligraphy', 'nib', 'pressure sensitive line', 'sketch', 'hand drawn', 'brush stroke', 'draw line', 'doodle'],
@@ -58,6 +60,16 @@ export default defineEffect({
     tiny: {
       about: 'A little margin doodle: a small pear in a thin line with almost no drops or grain.',
       colors: ['#ff8a1f', '#b33a00', '#ffd37a'], params: { size: 0.7, tipWidth: 0.22, splatter: 1, grain: 3 },
+    },
+    echoes: {
+      about: 'Fading pen stroke echoes: a swift ink stroke trailed by staggered, progressively fainter offset echoes that dry away.',
+      colors: ['#96a8ff', '#4b59a8', '#c6d1ff'],
+      params: { size: 0.9, tipWidth: 0.28, pressure: 0.45, nibEdge: 0.35, drawTime: 0.9, wobble: 0.15, stem: 0.8, splatter: 0, grain: 0 },
+      parts: {
+        shade: { delay: 0.28, offset: [0.24, -0.08], rotation: -0.04, alpha: 0.5, glow: 0.25, colors: ['#7f8ee0'] },
+        sheen: { delay: 0.56, offset: [0.5, -0.16], rotation: -0.08, alpha: 0.32, glow: 0.15, colors: ['#8b99e0'] },
+        nib: { alpha: 0.4, size: 0.65 },
+      },
     },
   },
   source: 'craft/nib-on-the-bend',

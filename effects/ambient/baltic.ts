@@ -209,6 +209,20 @@ export default defineEffect({
         glints: { colors: { core: '#f4fbff', accent: '#b8d7e8' } },
       },
     },
+    faintRedRockLine: {
+      about: 'A faint red line of low rocky stones glows softly along a dry seam with no sea or foam.',
+      colors: { primary: '#b82e2e', secondary: '#3e1616', accent: '#9e2a2a', core: '#ef4d4d' },
+      params: { lumps: 12, lumpSize: 1.22, lineLength: 1.18, glint: 0.5, sunAngle: 60, foam: 0, spray: 0 },
+      parts: {
+        sun: { off: true },
+        sea: { off: true },
+        shallows: { off: true },
+        light: { off: true },
+        amber: { off: false, colors: { secondary: '#3a1414', accent: '#942828', core: '#d94545' }, brightness: 0.78, stretch: [1, 0.76] },
+        glints: { off: false, colors: { core: '#ff5c5c', accent: '#b83232' }, brightness: 0.62, stretch: [1, 0.76] },
+      },
+      glow: 0.24,
+    },
   },
   build(fx) {
     tide(fx, false);

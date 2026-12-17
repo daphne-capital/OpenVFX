@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/bridges.ts": "791a5c516c206c969081078297052f0dd6f40f65dcd22448130cb09ef48e087b",
+    "effects/ambient/bridges.ts": "2b8a892d9ab3f76f1c6b754a6b861a57823cb301b63bc101fdef0791c2c432c3",
     "shapes/ambient-bridge.ts": "8e5f0e288e38e5846c35e7f1d1b7799fb9ee8da21723c109becbee0a968a4a0f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -35,14 +35,16 @@
       "quiet",
       "frost",
       "harp",
-      "rush"
+      "rush",
+      "bambooPlank"
     ],
     "variantReach": {
       "heavy": 2.237,
       "quiet": 2.237,
       "frost": 2.237,
       "harp": 2.237,
-      "rush": 2.895
+      "rush": 2.895,
+      "bambooPlank": 5.015
     },
     "closest": {
       "id": "light.speaker-bass-pool-ripples",

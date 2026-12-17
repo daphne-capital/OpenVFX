@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/blocky-hill-mist.ts": "6a8d0daa61dd230d571da0e4d81f41d810ecd9f2a3f385e029ff6c46f21ccbea",
+    "effects/ambient/blocky-hill-mist.ts": "9ac708bb6c7f9de130fe9a5a06f563c913197f1ff31662828283726c0b403274",
     "shapes/ambient-blocky-hill-mist.ts": "21e2d4ac4f11e7240621500b2758681606af7d5318ca18f4057cc7637662ca53"
   },
   "core": "6c72e12c",
@@ -42,6 +42,7 @@
       "phantomShroud",
       "morningLayers",
       "cliffFog",
+      "stoneTowerFog",
       "cloudTower"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "phantomShroud": 2.344,
       "morningLayers": 3.097,
       "cliffFog": 3.07,
+      "stoneTowerFog": 3.254,
       "cloudTower": 2.796
     },
     "closest": {

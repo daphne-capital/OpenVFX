@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.dimming-orbs",
+  "search": {
+    "variants": {
+      "mistOrb": {
+        "e": [
+          "floating orb releasing mist",
+          "hovering sphere emitting fog"
+        ],
+        "c": [
+          "misty spirit light"
+        ]
+      }
+    }
+  }
+}

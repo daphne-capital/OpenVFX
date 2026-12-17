@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.gill-ripples",
+  "search": {
+    "variants": {
+      "layered": {
+        "e": [
+          "layered water ripples",
+          "overlapping pond rings"
+        ],
+        "c": [
+          "pond surface disturbance"
+        ]
+      }
+    }
+  }
+}

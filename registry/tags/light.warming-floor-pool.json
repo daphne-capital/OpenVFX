@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.warming-floor-pool",
+  "search": {
+    "variants": {
+      "fadeOut": {
+        "e": [
+          "warm floor light fading out",
+          "amber spotlight dims"
+        ],
+        "c": [
+          "stage lamp going dark"
+        ]
+      }
+    }
+  }
+}

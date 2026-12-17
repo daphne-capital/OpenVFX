@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.beast-forms',
   title: 'Moonlit werebeast omen',
   category: 'ambient',
+  kind: 'rim',
+  objects: [],
   use: 'A full moon rises over a sleeping figure: a thin silver rim runs along its outline, brightens, and the shadow beside it stretches long and pointed. Play it with the origin at the figure\'s feet, before a transformation.',
   find: {
     en: ['werewolf', 'full moon', 'transformation', 'moonlight rim', 'beast form', 'shadow stretch', 'monster omen', 'rim light', 'lycanthrope'],
@@ -56,6 +58,17 @@ export default defineEffect({
     quick: {
       about: 'A fast flash of the omen: the rim runs at once and the shadow snaps out.',
       speed: 1.6, params: { delay: 0, shine: 1.5, motes: 8 },
+    },
+    fadingLight: {
+      about: 'A warm fading light whose glow and rim die out into drifting specks as the shadow beneath stretches long.',
+      colors: ['#ffc96b', '#56497a', '#a896d4', '#fff5d6'],
+      params: { moonSize: 1.35, shadowLength: 1.55, delay: 0.14, span: 2.6, motes: 18, rimWidth: 0.9, shine: 0.85 },
+      parts: {
+        moon: { speed: 1.65, offset: [-0.3, -0.4], colors: ['#ffc96b', '#b86f2e', '#ffd98a', '#fff7e0'] },
+        rim: { speed: 1.75, colors: ['#ffc96b', '#a8642b', '#ffd98a', '#fff7e0'] },
+        motes: { speed: 1.45, colors: ['#ffe099', '#b86f2e', '#ffd27a', '#fff7e0'] },
+        shadow: { stretch: [1, 1.35], colors: ['#7d6ea8', '#5e5087', '#b8a8e0', '#e0d6fa'] },
+      },
     },
   },
   build(fx: Fx<Param>) {

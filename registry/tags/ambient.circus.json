@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.circus",
   "src": {
-    "effects/ambient/circus.ts": "df5d028d230455c29fe8d7a6ef39577d7f6507fbd9dabf63265a611c77a829b3"
+    "effects/ambient/circus.ts": "41c70d0b36176c982759189de688a9134732b1262606625f7a809dd811569f9a"
   },
   "kind": "trail",
   "kind2": null,
@@ -140,6 +140,20 @@
           "dough kneading flour arc",
           "drifting white powder arc",
           "soft chalky dust fade"
+        ]
+      },
+      "faintArc": {
+        "e": [
+          "faint light arc behind bar",
+          "faint light arc",
+          "faint luminous sweep arc"
+        ],
+        "c": [
+          "control bar sweep arc",
+          "subtle light sweep behind bar",
+          "soft glowing arc trail",
+          "clean translucent light curve",
+          "gentle luminous motion arc"
         ]
       }
     },

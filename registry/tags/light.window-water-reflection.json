@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "light.window-water-reflection",
+  "search": {
+    "variants": {
+      "castleWindows": {
+        "e": [
+          "flickering yellow castle windows",
+          "flickering castle windows",
+          "yellow castle windows"
+        ],
+        "c": [
+          "glowing gothic castle windows",
+          "candlelit tower windows",
+          "warm amber castle windows"
+        ]
+      }
+    }
+  }
+}

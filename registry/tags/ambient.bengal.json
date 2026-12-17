@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bengal",
   "src": {
-    "effects/ambient/bengal.ts": "e3d133a8b28a0a8cb376182c528b7bcfa9924c44a5582da431832f85ead1696c"
+    "effects/ambient/bengal.ts": "77fdaa8c98647bbb16cd961bd8baf116c88f52d64e13348dba962163a418589d"
   },
   "kind": "reflect",
   "kind2": "liquid",
@@ -152,6 +152,20 @@
         ],
         "c": [
           "tidal sand flats"
+        ]
+      },
+      "wetRockSheen": {
+        "e": [
+          "receding wet rock sheen",
+          "ebbing tide wet coastal rock",
+          "glistening wet stone band",
+          "wet slate tide line"
+        ],
+        "c": [
+          "receding tide rock gloss",
+          "shimmering intertidal rock ledge",
+          "wet coastal basalt glints",
+          "drying tidal rock sheen"
         ]
       }
     },

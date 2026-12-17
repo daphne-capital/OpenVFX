@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "footstep.grey-dust",
+  "search": {
+    "variants": {
+      "steel": {
+        "e": [
+          "grey dust puff on steel",
+          "metal floor footstep"
+        ],
+        "c": [
+          "steel walkway"
+        ]
+      }
+    }
+  }
+}

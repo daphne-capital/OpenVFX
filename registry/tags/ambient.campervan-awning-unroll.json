@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.campervan-awning-unroll",
   "src": {
-    "effects/ambient/campervan-awning-unroll.ts": "3657745909b43edcb9c8dd9423c43d3da2356c12a361cff17f2130301b5fd8ec"
+    "effects/ambient/campervan-awning-unroll.ts": "66901e26585566bafd4aee7586d4009fe5e37df1ccbafdf346d80f069911e373"
   },
   "kind": "other",
   "kind2": "motes",
@@ -133,6 +133,20 @@
           "top speed crank lever",
           "minimal dust quick wind",
           "brisk metallic gear spin"
+        ]
+      },
+      "spinningGearSparks": {
+        "e": [
+          "tiny sparks from spinning gears",
+          "spinning gear sparks",
+          "tiny gear sparks",
+          "ratchet gear sparks",
+          "metal gear tooth sparks"
+        ],
+        "c": [
+          "gearbox clicking sparks",
+          "clockwork cog sparks",
+          "machine gear friction sparks"
         ]
       }
     },

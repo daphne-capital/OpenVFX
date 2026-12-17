@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.mud-flutters",
+  "search": {
+    "variants": {
+      "glowingCloth": {
+        "e": [
+          "glowing insects fluttering off cloth",
+          "fireflies above checked fabric"
+        ],
+        "c": [
+          "luminous moths leaving a blanket"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bats",
   "src": {
-    "effects/ambient/bats.ts": "84c50b2ffcb62b06421116e9d0af4eeaea9eeca1318b84735ddb17d39aed094a"
+    "effects/ambient/bats.ts": "eaf7c3264afdf1ef30cba34988ba0a427500923872bb8f946f442e450314cfdf"
   },
   "kind": "spray",
   "kind2": null,
@@ -21,14 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-1137",
   "at": "2026-12-16T21:36:07.212Z",
   "passes": 2,
   "note": "juice spray, seeds and wet glint remain",
-  "flags": [
-    "moving-matter:fig",
-    "moving-matter:bat"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -124,6 +121,16 @@
         "c": [
           "brief seedless spray",
           "swift bite splash"
+        ]
+      },
+      "silverDew": {
+        "e": [
+          "silver shimmer on wet fruit",
+          "silver glint on fig"
+        ],
+        "c": [
+          "sparkling fruit juice",
+          "purple fig splitting open"
         ]
       }
     },

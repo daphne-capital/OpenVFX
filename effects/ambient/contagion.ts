@@ -69,6 +69,20 @@ export default defineEffect({
       parts: { pop: { off: true }, husk: { off: true }, specks: { off: true }, glints: { off: true }, light: { off: true }, cloud: { stretch: [2.0, 0.42], brightness: 0.85 } },
       glow: 0.2, speed: 0.75, wind: 2.8, shake: 0, volume: 0.1,
     },
+    twigPollen: {
+      about: 'A soft, dusty puff of golden pollen with tiny dry twig flecks drifting gently from bound twigs or heather.',
+      colors: ['#e6c35c', '#c89e44', '#f4e4a8'],
+      params: { force: 0.52, density: 16, cloudSize: 0.9, lift: 0.55, spread: 1.9, specks: 70, glints: 3, husk: 11 },
+      parts: {
+        pop: { off: true },
+        light: { off: true },
+        cloud: { brightness: 0.85, stretch: [1.15, 0.9] },
+        husk: { colors: ['#b88852', '#8f6336', '#d4ab78'], size: 1.35, stretch: [1.35, 0.78], brightness: 1.0 },
+        specks: { colors: ['#f5d45e', '#e5b842', '#fff0a6'], size: 1.15 },
+        glints: { colors: ['#fff0b3'], brightness: 0.65 },
+      },
+      glow: 0.15, speed: 0.9, wind: 1.2, shake: 0, volume: 0.25,
+    },
   },
   build(fx) {
     const n = fx.intensity;

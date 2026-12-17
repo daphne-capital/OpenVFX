@@ -402,6 +402,24 @@ export default defineEffect({
       },
       speed: 0.78,
     },
+    stoneTowerFog: {
+      about: 'Pale fog rises around a pair of stepped stone towers.',
+      colors: ['#78797a', '#424148', '#bcbdbf', '#f3f3ee'],
+      params: {
+        hillWidth: 2.8, hillHeight: 4, blockSteps: 3, emergeHeight: 1.22,
+        mistLevel: 0.63, mistDensity: 1.42, drift: 0.45, puffCount: 14,
+      },
+      parts: {
+        blockyHill: { stretch: [0.58, 1], offset: [-0.63, 0] },
+        farBlocks: { stretch: [0.62, 0.97], offset: [0.61, 0.07], colors: ['#514e50', '#838589', '#b9bdbf', '#eee7d8'] },
+        backMist: { colors: ['#8fa4af', '#647e93', '#9db8c8', '#e5f5ff'], size: 1.35 },
+        frontMist: { colors: ['#9db8c5', '#7490a5', '#bad5df', '#edfaff'], size: 1.45, offset: [0, 0.16] },
+        mistWisps: { colors: ['#8daab9', '#63809b', '#d6f1ff', '#effaff'] },
+        mistMotes: { size: 0.48, colors: ['#99b3bf', '#7c92a1', '#c4d6db', '#e7f5fa'] },
+      },
+      glow: 0.42,
+      speed: 0.72,
+    },
     cloudTower: {
       about: 'A stepped glass tower with gilded roof edges rises through a white cloud.',
       colors: ['#4277ab', '#1d2c59', '#ffd070', '#fffbf2'],

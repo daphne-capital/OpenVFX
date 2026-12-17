@@ -363,6 +363,27 @@ export default defineEffect({
       params: { radius: 0.9, sinkDepth: 0.8, wrinkleFreq: 4, foldWidth: 0.65, lint: 8 },
       parts: { foldLines: { off: true } },
     },
+    packedCloth: {
+      about: 'A dense olive-canvas cloth bundle shifting and settling inward with tight compressed creases, matte folds and faint escaping fabric dust.',
+      colors: ['#969f79', '#4a523b', '#dde3c8'],
+      speed: 0.78,
+      glow: 0.24,
+      stretch: [0.94, 0.82],
+      params: {
+        radius: 1.2,
+        sinkDepth: 1.42,
+        wrinkleFreq: 8,
+        sinkSpeed: 0.65,
+        shading: 1.45,
+        hollowWaves: 3,
+        lint: 6,
+        foldWidth: 0.78,
+      },
+      parts: {
+        hollow: { offset: [-0.04, 0.01] },
+        foldLines: { offset: [0.05, 0.03], rotation: -0.05, delay: 0.06 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

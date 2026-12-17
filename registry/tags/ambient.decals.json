@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.decals",
   "src": {
-    "effects/ambient/decals.ts": "fc45df285ddc6aa5be5a96fb644229d47d9c3ef6090c74f0e9b2c1950b88c7c9"
+    "effects/ambient/decals.ts": "af5c7b692f71b8812c1ff048b134f6dc39b4f7fdeb1d53ac73fca80e7470f03b"
   },
   "kind": "other",
   "kind2": null,
@@ -119,6 +119,20 @@
           "fuming acid stain",
           "poisoned frayed decal",
           "bubbling chemical scar"
+        ]
+      },
+      "scorch": {
+        "e": [
+          "jagged burn mark spreading",
+          "spreading scorch mark",
+          "jagged char ring spreading",
+          "fiery spreading burn stain"
+        ],
+        "c": [
+          "pan scorch warning",
+          "creeping burnt surface scar",
+          "frayed smoking char mark",
+          "ember scorched surface crack"
         ]
       }
     },

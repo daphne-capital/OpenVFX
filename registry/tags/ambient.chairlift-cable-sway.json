@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chairlift-cable-sway",
   "src": {
-    "effects/ambient/chairlift-cable-sway.ts": "6934a694f34346a03a24d3c614f39769a46d51bc05431a21dacecb9251193562"
+    "effects/ambient/chairlift-cable-sway.ts": "2d1efe6e60668c67f0fcb05f131c8d21294a8028a62f178ad4dadb1d328c69f0"
   },
   "kind": "cord",
   "kind2": "motes",
@@ -21,13 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-323",
   "at": "2026-12-16T21:36:07.168Z",
   "passes": 2,
   "note": "haul cable, shadows, snow flurries and glints remain",
-  "flags": [
-    "moving-matter:chairs"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -129,6 +127,20 @@
           "calm windless lift",
           "clear air no snow",
           "quiet lodge chairs"
+        ]
+      },
+      "cableShimmerPulse": {
+        "e": [
+          "swaying taut cable shimmer pulse",
+          "taut cable shimmer pulse",
+          "shimmering taut steel cable",
+          "glowing swaying wire cable"
+        ],
+        "c": [
+          "taut wire glint pulse",
+          "humming cable light shimmer",
+          "sparkling overhead steel cable",
+          "vibrating power line shimmer"
         ]
       }
     },

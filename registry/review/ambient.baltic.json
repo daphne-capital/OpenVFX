@@ -1,16 +1,16 @@
 {
   "id": "ambient.baltic",
-  "author": "build3-179",
+  "author": "build-d-273",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/baltic.ts": "9384b5c85ac26e2f57bc0826ac4602f84ac1e5240a885afe12bcf87be8de5812",
+    "effects/ambient/baltic.ts": "9362528f17b0237b01f18cbe1ac7b8d9da94ce5ff8bfb5716634e63f7b18a7ab",
     "shapes/ambient-tide.ts": "50b0811d121e79e6d2307bf7b3c5f3074cb7d7be1e12e2aec9cb66b4013f60d0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "d37a6c55b0c4e7c5c595ae2b8aaba760a8569e2f984f8748578b91a1d0a41b90",
-  "at": "2026-12-17T02:17:15.012Z",
+  "at": "2026-12-17T07:21:53.649Z",
   "history": []
 }

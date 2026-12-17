@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "liquid.foggy-handprints",
+  "search": {
+    "variants": {
+      "faintGlow": {
+        "e": [
+          "faint glowing handprint fading",
+          "ghostly palm print",
+          "vanishing spectral handprint"
+        ],
+        "c": [
+          "luminous hand mark"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.curling-dust-stream",
+  "search": {
+    "variants": {
+      "lakeCurrent": {
+        "e": [
+          "curling water streams in lake",
+          "lake surface eddy"
+        ],
+        "c": [
+          "swirling water currents"
+        ]
+      }
+    }
+  }
+}

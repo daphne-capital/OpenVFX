@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'ambient.bridges',
   title: 'Loaded suspension bridge',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['towers', 'deck', 'hangers', 'cable', 'trucks', 'water'],
   use: 'A suspension bridge carries traffic: a convoy crosses the deck, the main cable sinks into a deeper curve, the hangers stretch in turn and the towers lean in a little. Play it at the bridge and stop it when the load is gone.',
   find: {
     en: ['suspension bridge', 'bridge load', 'cable sag', 'bridge traffic', 'trucks on a bridge', 'bridge cable', 'crossing', 'stress', 'engineering', 'bridge under load'],
@@ -66,6 +68,17 @@ export default defineEffect({
     rush: {
       about: 'Rush hour: three convoys a loop with a wide bridge and an extra jolt in the hangers.',
       params: { passes: 3, trucks: 4, stretch: 1.6, width: 4.4 },
+    },
+    bambooPlank: {
+      about: 'A yellow-green bamboo plank bows under a moving weight and springs back as it passes.',
+      colors: ['#758727', '#b18c36', '#99a747', '#c8b65e'],
+      glow: 0,
+      scale: 1.65,
+      stretch: [1, 2.1],
+      params: { width: 2.2, trucks: 3, passes: 1, load: 0.8, water: 0 },
+      parts: {
+        towers: { off: true }, hangers: { off: true }, cable: { off: true }, trucks: { off: true },
+      },
     },
   },
   build(fx) {

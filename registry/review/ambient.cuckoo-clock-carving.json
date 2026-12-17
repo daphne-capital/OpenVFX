@@ -1,15 +1,15 @@
 {
   "id": "ambient.cuckoo-clock-carving",
-  "author": "neon",
+  "author": "astra-build-1170",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/cuckoo-clock-carving.ts": "d17f77725d2a8e2227ea9e10a6a6a614d677a8df511cf2568d13d3a0d8c9f0f5",
+    "effects/ambient/cuckoo-clock-carving.ts": "16703838bdab7021beeb652c2479778e85055aa2b03293ca07c8212ecfc9e38b",
     "shapes/ambient-cuckoo-clock-carving.ts": "c106e8399ab520150045ff19ace8dfe650be446ded87a06ce33c015da0895daa"
   },
   "sheet": "7dac8754d66ad6f25c72502a38153d4ae3eabbebf3a279eb6c980523d7803bf8",
-  "at": "2026-12-15T18:28:53.719Z",
+  "at": "2026-12-17T07:59:11.606Z",
   "history": []
 }

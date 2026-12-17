@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cycling",
   "src": {
-    "effects/ambient/cycling.ts": "f38ff0161c5c4b549ad2cfa8f74b47cdc27bfa3e5d41d45d4a9b3693a51d435d"
+    "effects/ambient/cycling.ts": "d15fdbeb6abc6e574d7d08ae6012b715dd601690b7c59e181d811b343f60af95"
   },
   "kind": "orbit",
   "kind2": "shadow",
@@ -135,6 +135,20 @@
           "high speed tire rotation",
           "heavy wheel spinning blur",
           "rapid spinning car tire"
+        ]
+      },
+      "overheadLamp": {
+        "e": [
+          "overhead lamp flickering twice",
+          "flickering overhead lamp",
+          "flickering ceiling light",
+          "overhead light flicker"
+        ],
+        "c": [
+          "faulty ceiling fixture",
+          "guttering overhead bulb",
+          "double flicker lamp",
+          "recessed ceiling lamp"
         ]
       }
     },

@@ -154,6 +154,20 @@ export default defineEffect({
       params: { width: 12, height: 5.8, advance: 3, rain: 3, rolls: 0.45, lean: 2, shade: 1.2, murk: 0.9, billows: 0, density: 0.82 },
       parts: { drops: { size: 0.95, brightness: 0.85 } },
     },
+    seaStorm: {
+      about: 'A dark brooding storm wall sweeping over a deep blue-teal sea with churning sea spray and wind-driven rain, for an ocean gale or maritime storm front.',
+      colors: ['#263547', '#0a121c', '#7fa6c2'],
+      wind: 10,
+      speed: 1.15,
+      glow: 0.6,
+      params: { width: 11.5, height: 5.6, advance: 2, rain: 2.2, rolls: 1.5, lean: 1.6, shade: 1.5, murk: 0.22, billows: 6, density: 0.96 },
+      parts: {
+        shade: { colors: ['#124f6e', '#061d30', '#1f6f96'], stretch: [1.08, 1.9], offset: [0, -0.15], brightness: 1.18 },
+        mist: { colors: ['#b4dfee', '#286c8a', '#e6f7fc'], size: 1.15, offset: [0, -0.05], brightness: 1.1 },
+        billows: { brightness: 0.82 },
+        drops: { size: 0.9, brightness: 0.85 },
+      },
+    },
   },
   build(fx) {
     front(fx, false);

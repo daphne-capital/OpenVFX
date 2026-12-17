@@ -441,6 +441,27 @@ export default defineEffect({
         glints: { colors: ['#fff4d1', '#ffd780', '#ffffff'], size: 0.48 },
       },
     },
+    goldenBroth: {
+      about: 'Glossy golden oil droplets and fine round amber beads suspended gently as if in warm broth, with no light shaft.',
+      colors: ['#f5be2a', '#9e5208', '#fff4b8'],
+      glow: 0.6,
+      params: {
+        count: 1.85,
+        dropletSize: 1.04,
+        drift: 0.62,
+        buoyancy: 0.55,
+        beamAngle: 0,
+        beamWidth: 0.94,
+        beamStrength: 0,
+      },
+      parts: {
+        lightField: { off: true },
+        droplets: { off: true },
+        beads: { colors: ['#f7c431', '#a15208', '#fff7cc'], size: 0.9 },
+        fineDroplets: { colors: ['#ffd659', '#c97810'], size: 1.55 },
+        glints: { colors: ['#fff3b0', '#f5be2a'], size: 0.4 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

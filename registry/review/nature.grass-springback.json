@@ -1,0 +1,15 @@
+{
+  "id": "nature.grass-springback",
+  "author": "astra-build-1147",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/grass-springback.ts": "190be85f368a783e33c30faaac57febfbef6055f0f718f01cb5e6c6ede72175c",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "69a99e4c9decddd93c85b105c729c4c9b01a254964c56bd18c6f355a9fbe7e4c",
+  "at": "2026-12-17T07:26:16.141Z",
+  "history": []
+}

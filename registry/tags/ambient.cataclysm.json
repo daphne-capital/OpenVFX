@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cataclysm",
   "src": {
-    "effects/ambient/cataclysm.ts": "ed1731d0bff85270f73ffa49dc34dfd8b74acdbc093a9bcc2e64f8b6edee29c2"
+    "effects/ambient/cataclysm.ts": "245896e21b5e1f69aec0c5ede389c67ec78b3d157bdf1a3a2813545816c5cf8f"
   },
   "kind": "other",
   "kind2": null,
@@ -136,6 +136,20 @@
           "long dark filaments",
           "gasless void shell",
           "abyssal star death"
+        ]
+      },
+      "inwardFlare": {
+        "e": [
+          "cosmic shell breaking inward flare",
+          "hollow cosmic shell collapse",
+          "inward collapsing space shell",
+          "void bubble wall collapse"
+        ],
+        "c": [
+          "starlight implosion flare burst",
+          "ragged astral shell shattering",
+          "cosmic void inward flash",
+          "collapsing cosmic ring flare"
         ]
       }
     },

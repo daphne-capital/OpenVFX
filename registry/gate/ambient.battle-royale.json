@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/battle-royale.ts": "c76b9b4a44b614e5c205d9a06e00774b72d3f0994916214f43e643283005fe46",
+    "effects/ambient/battle-royale.ts": "886b2f9754795e43fe3848e860ea2783c5be8438b2fa8af2b0387718142424f9",
     "shapes/ambient-battle-royale.ts": "69a2fb71f3b9471b71d6a3290fdce9f08809281399215d6947b9d0564a88bcdf"
   },
   "core": "6c72e12c",
@@ -36,7 +36,8 @@
       "toxic",
       "mini",
       "hush",
-      "rainWall"
+      "rainWall",
+      "seaStorm"
     ],
     "variantReach": {
       "squall": 5.3,
@@ -44,7 +45,8 @@
       "toxic": 5.825,
       "mini": 3.351,
       "hush": 5.3,
-      "rainWall": 7.855
+      "rainWall": 7.855,
+      "seaStorm": 12.852
     },
     "closest": {
       "id": "poison.cloud",

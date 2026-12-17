@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/baltic.ts": "9384b5c85ac26e2f57bc0826ac4602f84ac1e5240a885afe12bcf87be8de5812",
+    "effects/ambient/baltic.ts": "9362528f17b0237b01f18cbe1ac7b8d9da94ce5ff8bfb5716634e63f7b18a7ab",
     "shapes/ambient-tide.ts": "50b0811d121e79e6d2307bf7b3c5f3074cb7d7be1e12e2aec9cb66b4013f60d0",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -44,7 +44,8 @@
       "hoard",
       "sunset",
       "silverRockGlint",
-      "shinyRockWash"
+      "shinyRockWash",
+      "faintRedRockLine"
     ],
     "variantReach": {
       "cloudyWaterline": 2.75,
@@ -54,7 +55,8 @@
       "hoard": 4.455,
       "sunset": 2.97,
       "silverRockGlint": 2.09,
-      "shinyRockWash": 2.367
+      "shinyRockWash": 2.367,
+      "faintRedRockLine": 2.596
     },
     "closest": {
       "id": "earth.cave-stalagmite-guardian-rise",

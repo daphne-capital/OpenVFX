@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.battle-royale",
   "src": {
-    "effects/ambient/battle-royale.ts": "c76b9b4a44b614e5c205d9a06e00774b72d3f0994916214f43e643283005fe46"
+    "effects/ambient/battle-royale.ts": "886b2f9754795e43fe3848e860ea2783c5be8438b2fa8af2b0387718142424f9"
   },
   "kind": "fog",
   "kind2": "drops",
@@ -147,6 +147,21 @@
           "overcast sweeping rainstorm",
           "driving rain curtain",
           "stormy grey rain sheet"
+        ]
+      },
+      "seaStorm": {
+        "e": [
+          "dark storm wall over sea",
+          "ocean storm front wall",
+          "dark sea squall wall",
+          "storm wall over ocean"
+        ],
+        "c": [
+          "maritime gale rain curtain",
+          "dark storm clouds over water",
+          "heavy squall over dark sea",
+          "ocean tempest wall approaching",
+          "sea storm mist and rain"
         ]
       }
     },

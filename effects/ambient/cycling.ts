@@ -87,6 +87,16 @@ export default defineEffect({
       params: { radius: 1.2, spokes: 10, spokeWidth: 2, smear: 1.6, strobe: 6, twist: 3, glints: 0 },
       parts: { lamp: { off: true }, shadow: { off: true }, glints: { off: true } },
     },
+    overheadLamp: {
+      about: 'A warm overhead ceiling lamp fixture flickering twice per cycle with a soft amber halo.',
+      colors: ['#f59e0b', '#6b4212', '#fbbf24', '#fff6d6'], glow: 1.05,
+      params: { radius: 0.9, strobe: 2, lampSize: 1.9, glints: 0 },
+      parts: {
+        shadow: { off: true }, smear: { off: true }, spokes: { off: true }, glints: { off: true },
+        rim: { offset: [-0.1, 0.72], stretch: [1.3, 0.52], colors: ['#8a5c1c', '#4a2f0c'], glow: 0.25 },
+        lamp: { offset: [2.76, -1.1], stretch: [2.6, 1.3] },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.radius;

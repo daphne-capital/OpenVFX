@@ -1,0 +1,15 @@
+{
+  "id": "footstep.dust-trail",
+  "author": "astra-build-1157",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/dust-trail.ts": "44ad0efb65aa374bdccae775a34d340ca469bdc0486172463cac2e1cb375d028",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "d1401e6ef1296d8f547d917b6cd9cfb06b6df4e4a00cebb8aa455b0d899d83c1",
+  "at": "2026-12-17T07:54:27.001Z",
+  "history": []
+}

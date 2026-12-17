@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.brick-dust-breeze",
   "src": {
-    "effects/ambient/brick-dust-breeze.ts": "2c57171e9de2b243923f4fe2493ac5cbec14bb1ed90b4c7eae4517cff3474906"
+    "effects/ambient/brick-dust-breeze.ts": "e632783555071f712be3815d112b14e10e35e1e02cbadbe7a32b2b9b283ee5eb"
   },
   "kind": "motes",
   "kind2": null,
@@ -122,6 +122,21 @@
           "air vent particle currents",
           "subtle cross draft dust",
           "bare wind gusts faint motes"
+        ]
+      },
+      "bookDust": {
+        "e": [
+          "pale dust puffs off book",
+          "dust bloom on old spine",
+          "old book dust puffs",
+          "pale dusty puff cloud"
+        ],
+        "c": [
+          "dust rising from book pages",
+          "soft ivory dust bloom",
+          "ancient tome dust cloud",
+          "parchment dust puff motes",
+          "gentle pale dust wisps"
         ]
       }
     },

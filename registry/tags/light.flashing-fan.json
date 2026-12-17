@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.flashing-fan",
+  "search": {
+    "variants": {
+      "waving": {
+        "e": [
+          "handheld fan waving light streaks",
+          "waving led fan"
+        ],
+        "c": [
+          "swinging fan trails"
+        ]
+      }
+    }
+  }
+}

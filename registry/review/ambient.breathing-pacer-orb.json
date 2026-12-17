@@ -1,15 +1,15 @@
 {
   "id": "ambient.breathing-pacer-orb",
-  "author": "neon",
+  "author": "build-d-309",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/breathing-pacer-orb.ts": "a6466c9446a00834613926cdd6a2d08a6201bd52278debe07c708f55494b4c85",
+    "effects/ambient/breathing-pacer-orb.ts": "3fa45a1a9322baf8bdb64aa3c9a5257baaf1fa0de334cc9f2c2831412733915f",
     "shapes/ambient-breathing-pacer-orb.ts": "da45cae2335e3fe44b29a8fa12e613704875c3eaa1d79b83db7f1bd1c112af56"
   },
   "sheet": "95bb266b46dae77aad722436763475cb256b8a168794bb66db1816dbe13fc371",
-  "at": "2026-12-15T19:16:29.466Z",
+  "at": "2026-12-17T07:41:57.841Z",
   "history": []
 }
