@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.arm-beat-marks",
+  "search": {
+    "variants": {
+      "dirtScuffs": {
+        "e": [
+          "fading dirt marks",
+          "dusty skid scuffs"
+        ],
+        "c": [
+          "dirt streaks fading away"
+        ]
+      }
+    }
+  }
+}

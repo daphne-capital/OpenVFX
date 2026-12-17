@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.flour-cling",
+  "search": {
+    "variants": {
+      "paleSpecks": {
+        "e": [
+          "pale specks clinging to cloth",
+          "white flecks on linen"
+        ],
+        "c": [
+          "powder dusted fabric"
+        ]
+      }
+    }
+  }
+}

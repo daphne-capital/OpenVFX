@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/gold-beating-stacks.ts": "6a8b8c4e1220fd67b03dd83dc756d4a24af6790c6ce0ce74de7c018ed61e22f4",
+    "effects/ambient/gold-beating-stacks.ts": "59f04c7e6ce85b2a367f47bcccc945d78b1db56ed0e75e15c8e5153e2f39e7dc",
     "shapes/ambient-gold-beating-stacks.ts": "8b913962107e2b5dfa96c0b36beca5fea277d9748813b3256c805bb8e4f3c3d7"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "grandBundle",
       "quickInspect",
       "wrappingSheets",
+      "dampSheet",
       "creasedParchment"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "grandBundle": 3.029,
       "quickInspect": 1.349,
       "wrappingSheets": 2.183,
+      "dampSheet": 2.292,
       "creasedParchment": 2.313
     },
     "closest": {

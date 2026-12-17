@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.blinking-cube",
+  "search": {
+    "variants": {
+      "sunGlints": {
+        "e": [
+          "blinking sun glints on cube",
+          "sunlight sparkling on cube"
+        ],
+        "c": [
+          "golden block reflections"
+        ]
+      }
+    }
+  }
+}

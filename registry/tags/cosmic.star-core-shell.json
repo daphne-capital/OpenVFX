@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "cosmic.star-core-shell",
+  "search": {
+    "variants": {
+      "dimTip": {
+        "e": [
+          "dim tip pulsing in dark",
+          "faint glowing tip"
+        ],
+        "c": [
+          "pulsing ember point"
+        ]
+      }
+    }
+  }
+}

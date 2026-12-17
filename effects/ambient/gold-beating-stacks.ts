@@ -357,6 +357,17 @@ export default defineEffect({
       parts: { windowBeam: { off: true } },
       speed: 1.25,
     },
+    dampSheet: {
+      about: 'A damp blue-green sheet slowly opens in two folds as a watery highlight slides across it.',
+      colors: ['#87c4c0', '#365f69', '#e4fffb'],
+      params: { packetCount: 2, sheetSize: 0.84, fanSpread: 0.35, foldSpeed: 0.5, membraneSheen: 1.75, moteCount: 0 },
+      parts: {
+        membranes: { size: 2 },
+        pouch: { off: true }, windowBeam: { off: true }, foldArcs: { off: true }, glints: { off: true },
+      },
+      speed: 0.55,
+      glow: 0.04,
+    },
     creasedParchment: {
       about: 'Warm aged parchment sheets unfolding flat with crisp creases, matte paper tones and light dust, with no pouch or window beam.',
       colors: ['#e8d5b0', '#8c6e46', '#f7ebd2'],

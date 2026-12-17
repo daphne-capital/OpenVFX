@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.french-traditions",
   "src": {
-    "effects/ambient/french-traditions.ts": "22d092dcb770c182691a2dadf02be2b2461597a9db0df3e5a647ccb4be661b76"
+    "effects/ambient/french-traditions.ts": "cbc571d4651ee6ab2e92490820f74565f864063dc895b124d642540ff534ce97"
   },
   "kind": "other",
   "kind2": "vapour",
@@ -120,6 +120,17 @@
           "cooled loaf",
           "bread display icon",
           "static bakery loaf"
+        ]
+      },
+      "softCurd": {
+        "e": [
+          "blade scoring soft curd",
+          "curd knife",
+          "scoring fresh cheese"
+        ],
+        "c": [
+          "cheesemaking",
+          "parallel cuts in curd"
         ]
       }
     },

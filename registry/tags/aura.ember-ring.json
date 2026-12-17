@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "aura.ember-ring",
+  "search": {
+    "variants": {
+      "glowingHalo": {
+        "e": [
+          "floating ring of glowing embers",
+          "hovering ember halo"
+        ],
+        "c": [
+          "circle of burning cinders"
+        ]
+      }
+    }
+  }
+}

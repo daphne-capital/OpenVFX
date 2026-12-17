@@ -1,15 +1,15 @@
 {
   "id": "ambient.blueprint-peel",
-  "author": "build-d-930",
+  "author": "astra-build-1386",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/blueprint-peel.ts": "ddab9fdc2fe2cba9962bc7e517473ce0e8c00443eb7cb01ee1fde15e636a24d5",
+    "effects/ambient/blueprint-peel.ts": "cbf9e1a5d24e3366cbebcb724f09855917b95b9d04cb1b833edc3c4d5445d60f",
     "shapes/blueprint-peel.ts": "06d7c50ccd174a108d6f17499cacd8724759b5856a9af9aadc1e5dcc73dcf402"
   },
   "sheet": "ed664d04e7bc620567cf5dd100479ce8cdadafaf6626973974670cfbec663041",
-  "at": "2026-12-17T12:32:06.066Z",
+  "at": "2026-12-17T15:29:46.261Z",
   "history": []
 }

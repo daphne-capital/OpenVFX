@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.nightfall-candle",
+  "search": {
+    "variants": {
+      "room": {
+        "e": [
+          "room darkens candle remains",
+          "candlelit window at night"
+        ],
+        "c": [
+          "lights out except candle"
+        ]
+      }
+    }
+  }
+}

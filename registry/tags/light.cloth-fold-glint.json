@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.cloth-fold-glint",
+  "search": {
+    "variants": {
+      "drawstring": {
+        "e": [
+          "cord cinching cloth bag folds",
+          "drawstring pouch pulled tight"
+        ],
+        "c": [
+          "gathered fabric purse"
+        ]
+      }
+    }
+  }
+}

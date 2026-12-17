@@ -1,0 +1,15 @@
+{
+  "id": "water.shell-dewdrops",
+  "author": "astra-build-1384",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/shell-dewdrops.ts": "971c6167aae49a020304486c77ae353463e2e2a8e4a733b72f0e91583f59e573",
+    "shapes/shell-dewdrops.ts": "6e0dad6e5c811fa6899642f59425f32ad58c4777eefa3d669828314d8daf84ca"
+  },
+  "sheet": "fcdd34853422ce6fc6583ee11f3b606169785325e56b91ec7a3e5fb628cd4f3a",
+  "at": "2026-12-17T15:39:40.224Z",
+  "history": []
+}

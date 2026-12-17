@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.iron-sponge-steam-hiss",
   "src": {
-    "effects/smoke/iron-sponge-steam-hiss.ts": "56f640b427d99c99ec8d65b1372885a6c57242d8527a1e1d59ec5becfff46509"
+    "effects/smoke/iron-sponge-steam-hiss.ts": "200bab302e75c541ad400217ba7b222ca4e1c1f4dbd7902920b4861cfcd39195"
   },
   "kind": "vapour",
   "kind2": null,
@@ -118,6 +118,17 @@
           "compact fast sizzle",
           "brief orange tip hiss",
           "tight quick dissipation"
+        ]
+      },
+      "waterSparkHiss": {
+        "e": [
+          "hot sparks hissing on water",
+          "sparks sizzling on water",
+          "steam and orange sparks"
+        ],
+        "c": [
+          "embers hitting water",
+          "sparks over a ripple"
         ]
       }
     },

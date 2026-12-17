@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.pool-flotsam",
+  "search": {
+    "variants": {
+      "mistPools": {
+        "e": [
+          "floating water pools with mist",
+          "misty hovering ponds"
+        ],
+        "c": [
+          "fog over a spring"
+        ]
+      }
+    }
+  }
+}

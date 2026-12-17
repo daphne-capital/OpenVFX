@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.ice-twilight",
+  "search": {
+    "variants": {
+      "underwaterShadow": {
+        "e": [
+          "deepening blue underwater shadow",
+          "fading underwater light shafts"
+        ],
+        "c": [
+          "ocean depths darken"
+        ]
+      }
+    }
+  }
+}

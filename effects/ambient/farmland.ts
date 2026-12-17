@@ -243,6 +243,20 @@ export default defineEffect({
       about: 'A silver field under the moon: cool light, a strong band and no chaff.',
       colors: ['#bcd4ff', '#4a5fa8', '#ffffff'], params: { sheen: 1.7 }, parts: { seeds: { off: true } },
     },
+    moonlitLeaves: {
+      about: 'Waves of silver moonlight ripple across a low carpet of blue-green leaves.',
+      colors: ['#205b61', '#344d8a', '#489b91'],
+      glow: 0.65,
+      speed: 0.75,
+      params: { height: 0.8, earSize: 1.8, density: 1.7, depth: 4, gusts: 2, waveLength: 3.2, stiffness: 0.92, slant: -0.46, glint: 1.7, sheen: 0.48 },
+      parts: {
+        ears: { size: 1.45 },
+        stalks: { off: true },
+        seeds: { off: true },
+        sun: { off: true },
+        glints: { colors: ['#adcfff', '#738ac9', '#d2eeff', '#ffffff'] },
+      },
+    },
     sunset: {
       about: 'A red evening field: tall rich stalks and strong flashes in low orange light.',
       colors: ['#ff9a3c', '#a8321e', '#ffe08a'], params: { height: 1.5, glint: 1.7, slant: 0.6 },

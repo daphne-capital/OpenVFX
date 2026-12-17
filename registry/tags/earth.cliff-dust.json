@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.cliff-dust",
+  "search": {
+    "variants": {
+      "paleBank": {
+        "e": [
+          "pale dust bank rolling across",
+          "drifting pale dust cloud"
+        ],
+        "c": [
+          "dust sweeping across ground"
+        ]
+      }
+    }
+  }
+}

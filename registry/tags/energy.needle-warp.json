@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "energy.needle-warp",
+  "search": {
+    "variants": {
+      "lightCircles": {
+        "e": [
+          "small light circles warp air",
+          "glowing rings distort air"
+        ],
+        "c": [
+          "tiny refractive halos"
+        ]
+      }
+    }
+  }
+}

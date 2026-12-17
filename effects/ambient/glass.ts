@@ -96,6 +96,15 @@ export default defineEffect({
       colors: ['#ff8a1f', '#ffd27a', '#b83a0a', '#fff1c2'], parts: { pipe: { off: true }, furnace: { off: true } },
       params: { gatherSize: 0.7, sag: 1.2, dripSpeed: 0.6, glowLevel: 0.8, embers: 0, drips: 1, swirl: 0 }, speed: 0.8,
     },
+    dripSpark: {
+      about: 'A bead of molten glass stretches into a bright orange drip as gold sparks fly up around it.',
+      colors: ['#ff681c', '#ffbb32', '#f3410c', '#fff4be'],
+      parts: {
+        pipe: { off: true }, furnace: { off: true },
+        embers: { size: 1.2, offset: [0, 0.39], delay: 0.28, speed: 1.08 }, drips: { size: 2.1 },
+      },
+      params: { gatherSize: 0.76, sag: 1.2, dripSpeed: 1.9, glowLevel: 0.8, embers: 17, drips: 3, swirl: 0.25 }, speed: 1.35,
+    },
     coolingMatte: {
       about: 'A gather of glowing molten glass that dims and cools into a dull, matte charcoal-amber finish.',
       colors: ['#5c4c46', '#2e2a2c', '#3d3738', '#ffb338'],

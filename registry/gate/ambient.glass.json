@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/glass.ts": "76c9d31e6c9be58c47a337e7518a6d4565313d323b8398041e3415e9f9ab5f3e",
+    "effects/ambient/glass.ts": "2af139708e823d2ceb6a99f63cee00f26e20dc8a9a46d661eca0a85ce8510330",
     "shapes/ambient-glass.ts": "d0da5bab03244676ecb6e02d86a44aa6fe375af46de499b13bfb6d5bc861f8bc",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -42,6 +42,7 @@
       "huge",
       "gob",
       "moltenDrop",
+      "dripSpark",
       "coolingMatte"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "huge": 2.41,
       "gob": 2.31,
       "moltenDrop": 1.842,
+      "dripSpark": 1.936,
       "coolingMatte": 2.115
     },
     "closest": {

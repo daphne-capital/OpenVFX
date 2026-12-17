@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.wet-sand-drying-rings",
+  "search": {
+    "variants": {
+      "shimmer": {
+        "e": [
+          "glossy wet sand shimmer",
+          "sunlight glinting on damp sand"
+        ],
+        "c": [
+          "beach reflections"
+        ]
+      }
+    }
+  }
+}

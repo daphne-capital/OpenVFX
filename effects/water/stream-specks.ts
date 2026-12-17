@@ -94,6 +94,12 @@ export default defineEffect({
       params: { width: 3.2, density: 1.68, grain: 0.064, shear: 0.065 },
       parts: { glints: { off: true } },
     },
+    starryMud: {
+      about: 'Pale gold stars flash among rusty grains in a slow muddy stream.',
+      colors: ['#a85d30', '#734028', '#e7b569'], speed: 0.68,
+      params: { width: 1.35, density: 1.72, grain: 0.11, shear: 0.08, eddy: 0.09, streak: 4.2 },
+      parts: { glints: { size: 2 }, silt: { size: 1.45 }, specks: { size: 1.3 } },
+    },
     plankton: {
       about: 'Scattered luminous plankton bob through a slow night tide.',
       colors: ['#62ffc8', '#259eb5', '#b0ff79'], glow: 1.45, speed: 0.55,

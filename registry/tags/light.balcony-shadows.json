@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.balcony-shadows",
+  "search": {
+    "variants": {
+      "threeLights": {
+        "e": [
+          "three lights brighten cast shadows",
+          "three lamps cast railing shadows"
+        ],
+        "c": [
+          "lights brighten in turn"
+        ]
+      }
+    }
+  }
+}

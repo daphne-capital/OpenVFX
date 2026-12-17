@@ -162,6 +162,19 @@ export default defineEffect({
         spider: { off: true },
       },
     },
+    dewyFenceThreads: {
+      about: 'Two fine silk threads sway beneath a wooden fence rail with beads of dew glinting where they cross.',
+      colors: ['#8dc6cf', '#795239', '#c3e8e9', '#f3ffff'],
+      speed: 0.75,
+      params: { length: 2.8, drop: 0.6, coil: 0.8, spin: 0, width: 0.65, glow: 0.3, sway: 2, glint: 1.4, motes: 0, spider: 0 },
+      parts: {
+        thread: { stretch: [1.45, 1] },
+        glints: { stretch: [1.45, 1] },
+        spider: { off: true },
+        motes: { off: true },
+        rafter: { colors: ['#976a46', '#67452f', '#cfa87a', '#ffe7bf'], stretch: [1.85, 1.2], offset: [0, -0.18] },
+      },
+    },
   },
   source: 'african-folklore/thread-paid-out',
   build(fx) {

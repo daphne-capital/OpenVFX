@@ -1,6 +1,6 @@
 {
   "id": "ambient.animated-objects",
-  "author": "build-d-247",
+  "author": "astra-build-1377",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -12,6 +12,6 @@
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b94992ebc9daceda34fd948107e0fdc46899b989639c081091ec1c954f7c8ed5",
-  "at": "2026-12-17T07:10:20.468Z",
+  "at": "2026-12-17T15:22:02.990Z",
   "history": []
 }

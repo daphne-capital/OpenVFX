@@ -385,6 +385,25 @@ export default defineEffect({
         drillMarks: { size: 1.15 },
       },
     },
+    glowingWhiteChalk: {
+      about: 'Glowing white chalk strokes trace a circle and short ticks, leaving fine powder along the rim.',
+      colors: ['#ffffff', '#e3e8ee', '#ffffff'],
+      glow: 1.7,
+      params: {
+        radius: 1.55,
+        ringWidth: 0.9,
+        chalkGrain: 0.84,
+        drillMarks: 6,
+        strokeTime: 0.85,
+        dustCount: 12,
+        liftHeight: 0.45,
+        fadeSpeed: 0.85,
+      },
+      parts: {
+        powderWave: { off: true },
+        claySpecks: { off: true },
+      },
+    },
     pastelChalkLine: {
       about: 'A dusty chalk line that sweeps in and shifts across soft pastel pink, mint, lavender, and buttercup hues.',
       colors: ['#ffadd2', '#a8f0d8', '#c8b6ff'],

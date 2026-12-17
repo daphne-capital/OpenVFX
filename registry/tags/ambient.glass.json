@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.glass",
   "src": {
-    "effects/ambient/glass.ts": "76c9d31e6c9be58c47a337e7518a6d4565313d323b8398041e3415e9f9ab5f3e"
+    "effects/ambient/glass.ts": "2af139708e823d2ceb6a99f63cee00f26e20dc8a9a46d661eca0a85ce8510330"
   },
   "kind": "liquid",
   "kind2": null,
@@ -158,6 +158,17 @@
         "c": [
           "cooling glass gob",
           "dimming molten glass"
+        ]
+      },
+      "dripSpark": {
+        "e": [
+          "molten glass drip spark",
+          "hot glass dripping sparks",
+          "sparking molten glass bead"
+        ],
+        "c": [
+          "glowing orange droplet",
+          "glass mould leak"
         ]
       }
     },

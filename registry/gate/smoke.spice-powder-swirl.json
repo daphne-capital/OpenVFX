@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/spice-powder-swirl.ts": "e0c1e14e7445c908e06e64c2d251bca1b92b46a0eff97ac6825557a6ab3e5a8b"
+    "effects/smoke/spice-powder-swirl.ts": "4f7df678c1bdbf8a452683e3d2b698cc064e19368b9373181f3d00d6cdc227d1"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 250,
@@ -30,12 +30,14 @@
     "variants": [
       "turmeric",
       "paprika",
-      "cinnamon"
+      "cinnamon",
+      "greenSmoke"
     ],
     "variantReach": {
       "turmeric": 1.398,
       "paprika": 2.395,
-      "cinnamon": 1.733
+      "cinnamon": 1.733,
+      "greenSmoke": 1.547
     },
     "closest": {
       "id": "smoke.vacuum-flask-train-tea",

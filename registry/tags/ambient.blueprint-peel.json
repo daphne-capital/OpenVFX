@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.blueprint-peel",
   "src": {
-    "effects/ambient/blueprint-peel.ts": "ddab9fdc2fe2cba9962bc7e517473ce0e8c00443eb7cb01ee1fde15e636a24d5"
+    "effects/ambient/blueprint-peel.ts": "cbf9e1a5d24e3366cbebcb724f09855917b95b9d04cb1b833edc3c4d5445d60f"
   },
   "kind": "peel",
   "kind2": null,
@@ -104,6 +104,17 @@
         "c": [
           "paper craft sky wipe",
           "blue paper sheets peeling"
+        ]
+      },
+      "blueToMint": {
+        "e": [
+          "blue to mint layers",
+          "turquoise sheets peeling away",
+          "blue mint wavy layers"
+        ],
+        "c": [
+          "layered paper reveal",
+          "cool color transition"
         ]
       }
     },

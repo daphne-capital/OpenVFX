@@ -1,0 +1,15 @@
+{
+  "id": "earth.wet-sand-drying-rings",
+  "author": "astra-build-1385",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/wet-sand-drying-rings.ts": "ad52445dd2f0e7655742a133a769fec5a6e99af3e5bd3f86009159c32309d304",
+    "shapes/sand-tide.ts": "aa6095844eebcff050a6def4b3793ebf913841236f38342dca53cea47f07b153"
+  },
+  "sheet": "608be645cb6cd2aa73e14227c791aac66eac288e171beca58c496e2ceefbc067",
+  "at": "2026-12-17T15:35:15.541Z",
+  "history": []
+}

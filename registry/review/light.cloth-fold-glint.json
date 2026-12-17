@@ -1,0 +1,15 @@
+{
+  "id": "light.cloth-fold-glint",
+  "author": "astra-build-1320",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/cloth-fold-glint.ts": "40265e26ede1fff5929d6c95d1123d1f30e9d3d8eac67a43d41c955e969bb37b",
+    "shapes/cloth-fold-glint.ts": "4b4285d9e351d5b0d0f2df7138b9ea75f843527a36a9f62d7a77b9b13fa6f90a"
+  },
+  "sheet": "4e7b12b8509a1d3488d45efa0878e15339ce026a8a3144f373dac7d5ec3d7546",
+  "at": "2026-12-17T14:51:14.934Z",
+  "history": []
+}

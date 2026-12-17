@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.firelight-pool",
+  "search": {
+    "variants": {
+      "rug": {
+        "e": [
+          "flickering firelight on rug",
+          "hearth glow on carpet"
+        ],
+        "c": [
+          "fireplace light on floor"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "ambient.ticking-clock-face",
+  "search": {
+    "variants": {
+      "wallFlash": {
+        "e": [
+          "ticking wall clock flash",
+          "bright wall clock pulse"
+        ],
+        "c": [
+          "flashing brass clock"
+        ]
+      },
+      "handShadow": {
+        "e": [
+          "clock hand ticking with shadow",
+          "second hand cast shadow"
+        ],
+        "c": [
+          "shadow on clock face"
+        ]
+      },
+      "faintFlash": {
+        "e": [
+          "faint flash on ticking face",
+          "dim clock dial glimmer"
+        ],
+        "c": [
+          "soft ticking clock glow"
+        ]
+      }
+    }
+  }
+}

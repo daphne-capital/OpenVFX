@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "8dcdb808f29745c4de2921107931af3f5422ceccb3d6bddfe593d4ba010ecfb6"
+    "effects/ambient/african-folklore.ts": "e7a9669c4c75e0124df9febe2bdeb4dced5d7a2dd2ba46b43a5eb4588f9ab6a1"
   },
   "kind": "cord",
   "kind2": null,
@@ -169,6 +169,16 @@
         "c": [
           "blue lightning tether",
           "glowing braided cable"
+        ]
+      },
+      "dewyFenceThreads": {
+        "e": [
+          "swaying dewy threads on fence",
+          "dew beads on silk",
+          "cobwebs on fence rail"
+        ],
+        "c": [
+          "morning dew on swaying threads"
         ]
       }
     },

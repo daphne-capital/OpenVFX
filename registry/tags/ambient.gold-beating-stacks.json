@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.gold-beating-stacks",
   "src": {
-    "effects/ambient/gold-beating-stacks.ts": "6a8b8c4e1220fd67b03dd83dc756d4a24af6790c6ce0ce74de7c018ed61e22f4"
+    "effects/ambient/gold-beating-stacks.ts": "59f04c7e6ce85b2a367f47bcccc945d78b1db56ed0e75e15c8e5153e2f39e7dc"
   },
   "kind": "peel",
   "kind2": null,
@@ -143,6 +143,17 @@
         "c": [
           "aged paper unfolding",
           "folded parchment opening"
+        ]
+      },
+      "dampSheet": {
+        "e": [
+          "damp folded sheet opening slowly",
+          "wet sheet unfolding",
+          "moist sheet opening"
+        ],
+        "c": [
+          "watery sheen on folds",
+          "blue green folded membrane"
         ]
       }
     },

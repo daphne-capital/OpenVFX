@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.cloth-dust",
+  "search": {
+    "variants": {
+      "iceKick": {
+        "e": [
+          "ice dust cone behind feet",
+          "frost spray behind heels"
+        ],
+        "c": [
+          "icy skid trail"
+        ]
+      },
+      "swayingBand": {
+        "e": [
+          "swaying dust band behind",
+          "undulating golden dust trail"
+        ],
+        "c": [
+          "waving glitter wake"
+        ]
+      }
+    }
+  }
+}

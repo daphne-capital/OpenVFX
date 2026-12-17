@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.dimming-floor-lanes",
+  "search": {
+    "variants": {
+      "floorReflection": {
+        "e": [
+          "dimming floor light reflection",
+          "fading reflected floor glow"
+        ],
+        "c": [
+          "polished floor light"
+        ]
+      }
+    }
+  }
+}

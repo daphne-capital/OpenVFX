@@ -1,0 +1,15 @@
+{
+  "id": "light.balcony-shadows",
+  "author": "astra-build-1323",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/balcony-shadows.ts": "0db89ada4a664c620501625986a637c289684e40b11cc1d2cae8a085d23d5236",
+    "shapes/light-balcony-shadows.ts": "4b7e2c768466a78d9c6b689f2e80905557f027104f51450d8dfb1796a486beb4"
+  },
+  "sheet": "720cbfec8b599475944f735c77ec34df33c64cc799bbbfc85a85c3ff59e728d5",
+  "at": "2026-12-17T15:07:26.979Z",
+  "history": []
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.staircase-afterimages",
+  "search": {
+    "variants": {
+      "number": {
+        "e": [
+          "fading number afterimages",
+          "ghost score digits"
+        ],
+        "c": [
+          "ascending score trail"
+        ]
+      }
+    }
+  }
+}

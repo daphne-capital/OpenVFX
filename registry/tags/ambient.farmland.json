@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.farmland",
   "src": {
-    "effects/ambient/farmland.ts": "3ad88c84dd11ae991b07a13f9a1060e4f6c8adbe32e2ffb2f6c7e29ac87858a9"
+    "effects/ambient/farmland.ts": "7cb8c3b9f1613d63e678b2bf3a7cc700e366b2289e3b76b7341e40cddc92b2b1"
   },
   "kind": "strips",
   "kind2": "wave",
@@ -153,6 +153,17 @@
           "winnowing chaff",
           "drifting wheat husks",
           "straw bits in breeze"
+        ]
+      },
+      "moonlitLeaves": {
+        "e": [
+          "moonlit leaves shimmering in waves",
+          "moonlight rippling across leaves",
+          "silver glints on foliage"
+        ],
+        "c": [
+          "night meadow",
+          "wind through leaves"
         ]
       }
     },

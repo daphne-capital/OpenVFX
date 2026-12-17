@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.rust-cloth-flutter",
+  "search": {
+    "variants": {
+      "redTrail": {
+        "e": [
+          "fluttering red cloth trail",
+          "trailing scarlet fabric"
+        ],
+        "c": [
+          "torn red streamer"
+        ]
+      }
+    }
+  }
+}

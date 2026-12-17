@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "text.sharpening-count",
+  "search": {
+    "variants": {
+      "pulledTape": {
+        "e": [
+          "numbers flashing along pulled tape",
+          "measuring tape flashing digits"
+        ],
+        "c": [
+          "tape measure"
+        ]
+      }
+    }
+  }
+}
