@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glass-fracture-line.ts": "996f3c0ce2680be0c8a47ddd55ae3e2c6dcb838bebf396432623b6d7fca64b4c",
+    "effects/destruction/glass-fracture-line.ts": "a3368d9f3afd36202aa95ed0d6d7d61e27e647434d793a19013a35c592a06d3f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c",
@@ -34,12 +34,16 @@
     "variants": [
       "hairline",
       "splintered",
-      "frost"
+      "frost",
+      "blueIce",
+      "fadingLine"
     ],
     "variantReach": {
       "hairline": 1.828,
       "splintered": 1.739,
-      "frost": 1.655
+      "frost": 1.655,
+      "blueIce": 1.665,
+      "fadingLine": 1.831
     },
     "closest": {
       "id": "ambient.samurai-cinema",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.fever-heat-shimmer-hex",
   "src": {
-    "effects/debuff/fever-heat-shimmer-hex.ts": "9f8d634cca68d98390231811973abec8747ea04c55ee3b9052c600e2122d961b"
+    "effects/debuff/fever-heat-shimmer-hex.ts": "4dde00828d31d394e651adbcaf29d0b1a35d4828a44d5ec77afb8954fe4598e4"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -133,6 +133,30 @@
           "compact thermal aura",
           "slow simmering pulse",
           "light fever status"
+        ]
+      },
+      "metalHeatDistortion": {
+        "e": [
+          "metal heat shimmer distortion",
+          "brass barrel heat shimmer",
+          "hot metal distortion waves"
+        ],
+        "c": [
+          "heated metal thermal warp",
+          "warm brass shimmer ripple",
+          "gun barrel heat haze"
+        ]
+      },
+      "hotMetalShimmer": {
+        "e": [
+          "heat shimmer rising off metal",
+          "cooling metal heat shimmer",
+          "rising thermal waves off steel"
+        ],
+        "c": [
+          "hot metal convection haze",
+          "silver amber heat waves",
+          "warm engine heat shimmer"
         ]
       }
     },

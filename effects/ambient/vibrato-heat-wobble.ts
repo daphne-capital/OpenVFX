@@ -190,6 +190,8 @@ export default defineEffect({
   id: 'ambient.vibrato-heat-wobble',
   title: 'Vibrato Heat Wobble',
   category: 'ambient',
+  kind: 'shimmer',
+  objects: ['drumskin'],
   source: 'vibrato-heat-wobble/sabrah-drumskin-heat-band',
   use: 'A struck courtyard drum sends concentric shimmering heat-wobble rings and rising mirage bands across the flagstones. Place on the ground for sound magic, gong strikes, desert heat waves or sonic pulses.',
   find: {
@@ -245,6 +247,29 @@ export default defineEffect({
     reedWhisper: {
       about: 'A compact, gentle musical shiver with two soft rings and narrow mirage ribbons.',
       params: { reach: 1.0, bandCount: 2, wobbleDepth: 0.55, ribbonWidth: 0.65, dustCount: 8 },
+    },
+    coalHeat: {
+      about: 'Slow rising amber heat distortion waves and glowing embers above a pulsing bed of hot coals.',
+      colors: ['#ff5514', '#380902', '#ffcb5c'],
+      speed: 0.72,
+      glow: 1.15,
+      params: {
+        reach: 1.2,
+        bandCount: 4,
+        wobbleDepth: 1.3,
+        bandSpeed: 0.65,
+        mirageHeight: 1.5,
+        ribbonWidth: 1.25,
+        shimmerCount: 46,
+        dustCount: 0,
+      },
+      parts: {
+        shockRing: { off: true },
+        drumskin: { colors: ['#ff3d00', '#290601', '#ffba3b'], stretch: [1.25, 0.48], brightness: 1.15 },
+        heatBands: { colors: ['#ff5a0a', '#3b0b03', '#ff9d2e'], stretch: [1.25, 0.48], brightness: 0.85 },
+        mirageArcs: { colors: ['#ff9c42', '#cc4414', '#ffe8b8'], offset: [0, -0.22], brightness: 0.82 },
+        shimmerMotes: { colors: ['#ff7b14', '#ff3300', '#ffe680'], offset: [0, 0.15] },
+      },
     },
   },
   build(fx) {

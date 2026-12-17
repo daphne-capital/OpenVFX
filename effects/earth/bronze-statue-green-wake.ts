@@ -284,6 +284,8 @@ export default defineEffect({
   id: 'earth.bronze-statue-green-wake',
   title: 'Bronze Statue Green Wake',
   category: 'earth',
+  kind: 'creep',
+  objects: ['plate'],
   source: 'bronze-statue-green-wake/varnholt-seam-verdigris',
   use: 'A bronze guardian stirs to life as pale verdigris patina creeps out of its welded seams and flakes drift off: hold while awakened and stop when it stills.',
   find: {
@@ -339,6 +341,24 @@ export default defineEffect({
       colors: ['#52c48c', '#4a2f22', '#ff8236', '#fff2cc'],
       params: { spreadRate: 3, seamDepth: 1.65, moteRate: 34, flakeRate: 20 },
       speed: 1.25,
+    },
+    warmGoldPulse: {
+      about: 'Burnished gold statue pulsing with warm amber light, golden shoulder arcs and gently rising warmth motes.',
+      colors: ['#ffba38', '#b87a14', '#ffe57f', '#fff8d6'],
+      params: { spreadRate: 2, patinaTint: 0.9, seamDepth: 1.2, plateSize: 1.38, gleamArc: 1.25, flakeRate: 0, moteRate: 28, ringReach: 1.5 },
+      parts: { flakes: { off: true } },
+      glow: 1.25,
+      speed: 0.9,
+    },
+    crimsonSeamPress: {
+      about: 'Heavy compressed dark metal plate glowing along deep crimson seams with red stress arcs, falling shards and rising sparks.',
+      colors: ['#e61919', '#252328', '#ff3324', '#ffd6cc'],
+      params: { spreadRate: 2, patinaTint: 0.36, seamDepth: 1.75, plateSize: 1.48, gleamArc: 1.3, flakeRate: 28, moteRate: 30, ringReach: 0.8 },
+      parts: { patinaRing: { off: true } },
+      stretch: [1.2, 0.85],
+      intensity: 1.18,
+      glow: 1.3,
+      speed: 1.2,
     },
   },
   build(fx) {

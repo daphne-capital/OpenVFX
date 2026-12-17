@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-cycle",
   "src": {
-    "effects/earth/rock-cycle.ts": "53d6d259546ceb34b99f71e93fae5604bfa2b8d9c69401da1ee3a8ae493f4e21"
+    "effects/earth/rock-cycle.ts": "5e3e94b9d3a060ea39a2e1b0b34eb6f8b07a8f65a2aea31f10aec61b667fbc36"
   },
   "kind": "grains",
   "kind2": "rings",
@@ -133,6 +133,20 @@
           "small brook sediment",
           "low water floor ripples",
           "light pond dust settling"
+        ]
+      },
+      "saltGlint": {
+        "e": [
+          "falling salt grains glinting",
+          "glinting salt crystals falling",
+          "pinch of sparkling salt",
+          "white salt shower air"
+        ],
+        "c": [
+          "glittering mineral crystal rain",
+          "falling sugar crystal dust",
+          "bright white sparkling specks",
+          "fine salt sprinkle sparkle"
         ]
       }
     },

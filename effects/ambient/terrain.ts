@@ -20,6 +20,8 @@ export default defineEffect({
   id: 'ambient.terrain',
   title: 'Footprint in soft clay',
   category: 'ambient',
+  kind: 'deform',
+  objects: [],
   use: 'A foot presses into soft ground: a footstep in mud or clay, or a creature that leaves tracks. Play it where the heel lands, the toes pointing along +x.',
   find: {
     en: ['footprint', 'footstep', 'foot print', 'clay', 'mud', 'track', 'heel print', 'soft ground', 'terrain', 'muddy step', 'print in the dirt'],
@@ -69,6 +71,16 @@ export default defineEffect({
     mini: {
       about: 'A small quick print for a light creature: a tiny, fast, shallow mark with a few crumbs.',
       scale: 0.7, speed: 1.5, glow: 1.8, params: { heelDepth: 0.8, rimHeight: 0.8, crumbs: 10, dust: 6, splay: 1.2 },
+    },
+    sparklingPowder: {
+      about: 'A footprint in white powder: a chalk-white imprint with a billowing powder puff and bright sparkling grains.',
+      colors: { primary: '#eceff4', secondary: '#7b8594', accent: '#f5e6b3', core: '#ffffff' },
+      glow: 1.6, density: 1.3,
+      params: { heelDepth: 0.65, rimHeight: 0.65, toeDrag: 0.55, splay: 0.95, crumbs: 40, dust: 16, hold: 1.1 },
+      parts: {
+        crumbs: { brightness: 1.7, size: 0.95, speed: 0.78, colors: { primary: '#ffffff', secondary: '#b8d4f0', accent: '#ffea94', core: '#ffffff' } },
+        dust: { size: 1.3, speed: 0.85, colors: { primary: '#ffffff', secondary: '#c8d0dc', accent: '#f4f6fa', core: '#ffffff' } },
+      },
     },
   },
   build(fx) {

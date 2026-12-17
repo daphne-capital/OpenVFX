@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sung-pearl-oyster",
   "src": {
-    "effects/ambient/sung-pearl-oyster.ts": "ea5d665626b6a224d35b498a634dc82a06cfc4711d77bb98345273c802911e50"
+    "effects/ambient/sung-pearl-oyster.ts": "8bb3c6873249b330259e643342f99d7735460e4537f2ca8000cf57bd74dd2a0e"
   },
   "kind": "rings",
   "kind2": "bubbles",
@@ -120,6 +120,32 @@
           "rapid reef chant shells",
           "tight sparkling sound rings",
           "pink coral bivalves"
+        ]
+      },
+      "sandHollow": {
+        "e": [
+          "sand ripples filling hollow",
+          "filling sand hollow ripples",
+          "lagoon sand hollow refill"
+        ],
+        "c": [
+          "concentric sandbed ripples",
+          "drifting sand dust hollow",
+          "seafloor sand depression",
+          "settling silt sand rings"
+        ]
+      },
+      "washedShells": {
+        "e": [
+          "glinting shells washed on sand",
+          "shells washed on wet sand",
+          "sparkling beach shells surf"
+        ],
+        "c": [
+          "glinting seashells coastal sand",
+          "surf wash over shells",
+          "sunlit scalloped shore shells",
+          "wet sand shell glint"
         ]
       }
     },

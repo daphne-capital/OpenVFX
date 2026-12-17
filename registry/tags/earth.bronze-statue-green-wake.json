@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.bronze-statue-green-wake",
   "src": {
-    "effects/earth/bronze-statue-green-wake.ts": "2e7f4bf768ac1a4a31be42f9b802ba93945f457946bd3aedbc78560729fb6ca8"
+    "effects/earth/bronze-statue-green-wake.ts": "6d8682f42994d5d15b4d48461129decd63394dd4e2abedc9af69cb77cc8da339"
   },
   "kind": "creep",
   "kind2": null,
@@ -125,6 +125,30 @@
         "c": [
           "blazing dark metal",
           "rising forge sparks"
+        ]
+      },
+      "warmGoldPulse": {
+        "e": [
+          "gold statue pulsing warmth",
+          "pulsing warm gold statue",
+          "glowing gold guardian"
+        ],
+        "c": [
+          "warm amber statue aura",
+          "burnished gold idol pulse",
+          "radiant golden monument"
+        ]
+      },
+      "crimsonSeamPress": {
+        "e": [
+          "crushing metal red seam glow",
+          "red glowing metal seams",
+          "compressed dark metal glow"
+        ],
+        "c": [
+          "crimson welded iron cracks",
+          "heavy metal red pressure",
+          "hot steel seam sparks"
         ]
       }
     },

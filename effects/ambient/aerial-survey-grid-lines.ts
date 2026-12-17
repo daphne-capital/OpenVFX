@@ -211,6 +211,8 @@ export default defineEffect({
   id: 'ambient.aerial-survey-grid-lines',
   title: 'Aerial Survey Grid Lines',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['mapSheet'],
   use: 'A dashed line of short luminous strokes runs straight across a flat paper-coloured survey map from margin to margin, each dash lighting in turn as the survey aircraft passes over it.',
   find: {
     en: [
@@ -298,6 +300,24 @@ export default defineEffect({
       params: { mapScale: 0.82, lineWidth: 0.85, moteCount: 0, courseAngle: 0 },
       parts: { courseTrace: { off: true } },
       volume: 0.7,
+    },
+    softRadarTrack: {
+      about: 'Softly glowing seafoam-phosphor radar grid with a slow, fine dashed track and gentle monitor bloom.',
+      colors: ['#6ae6c8', '#0c2226', '#8ef7e0'],
+      params: {
+        gridDensity: 1.45,
+        lineWidth: 0.72,
+        dashLength: 0.95,
+        stripSpeed: 0.72,
+        courseAngle: -0.18,
+        mapScale: 1.08,
+        moteCount: 0,
+      },
+      parts: { shutterGlints: { off: true } },
+      glow: 1.35,
+      intensity: 0.85,
+      speed: 0.85,
+      volume: 0.65,
     },
   },
   build(fx) {

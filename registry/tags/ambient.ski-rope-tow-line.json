@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ski-rope-tow-line",
   "src": {
-    "effects/ambient/ski-rope-tow-line.ts": "91fb550d99cd2a820b20f8274cdca9556a963544ac9f4a3c0842cf76986634c0"
+    "effects/ambient/ski-rope-tow-line.ts": "62f6de44f67a68f3b836b9e281be0c4615d8339ac740272819559c9f62d0f9ad"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -136,6 +136,16 @@
         ],
         "c": [
           "golden motes"
+        ]
+      },
+      "cargoCable": {
+        "e": [
+          "steel cargo cables tightening",
+          "steel cable pulling taut",
+          "wire rope under tension"
+        ],
+        "c": [
+          "winch taking up slack"
         ]
       }
     },

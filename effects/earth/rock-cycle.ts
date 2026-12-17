@@ -101,6 +101,8 @@ export default defineEffect({
   id: 'earth.rock-cycle',
   title: 'Grain rain',
   category: 'earth',
+  kind: 'grains',
+  objects: ['bed'],
   use: 'Silt settling out of the water onto a valley floor: pale grains drift down through a cloud, ring the surface where they land and build bands of sediment. Play it where the water is; stop it to let the water clear.',
   find: {
     en: ['sediment', 'silt settling', 'grain rain', 'riverbed', 'flooded valley', 'geology', 'underwater dust', 'sedimentation', 'strata'],
@@ -146,6 +148,15 @@ export default defineEffect({
     shallow: {
       about: 'A shallow puddle with quick rings and a thin bed, for a small stream or a rain-fed pool.',
       scale: 0.7, params: { waterDepth: 1.8, ripples: 6, bedHeight: 0.5, valleyWidth: 2.6 },
+    },
+    saltGlint: {
+      about: 'Coarse crystalline salt grains falling briskly through clear air, glinting bright with no water or bed.',
+      colors: ['#7e8996', '#535c68', '#e5c068', '#f4f7fb'],
+      glow: 1.6,
+      speed: 1.15,
+      intensity: 1.4,
+      params: { cloud: 0, ripples: 0, driftSpeed: 2.1, grainSize: 1.65, density: 2.3, valleyWidth: 2.6, waterDepth: 4.5, sway: 0.15 },
+      parts: { bed: { off: true }, waterline: { off: true } },
     },
   },
   source: 'rock-cycle/grain-rain',

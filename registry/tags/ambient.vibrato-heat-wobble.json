@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.vibrato-heat-wobble",
   "src": {
-    "effects/ambient/vibrato-heat-wobble.ts": "136daea7f8ee3b9001c6a27728797aef6a0f60349be11a4109eb6b9e6ad3ea00"
+    "effects/ambient/vibrato-heat-wobble.ts": "9aa6ce03676762444d431708764ddd5c57621a4127c844769270fd95c84a9e96"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -137,6 +137,19 @@
         ],
         "l": [
           "peaceful reed melody"
+        ]
+      },
+      "coalHeat": {
+        "e": [
+          "heat distortion above coals",
+          "heat shimmer over hot coals",
+          "rising ember heat waves"
+        ],
+        "c": [
+          "glowing coal bed haze",
+          "brazier air distortion ripples",
+          "charcoal grill heat wobble",
+          "hearth firepit shimmer"
         ]
       }
     },

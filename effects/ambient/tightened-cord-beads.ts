@@ -363,6 +363,21 @@ export default defineEffect({
         tension: { speed: 0.58 },
       },
     },
+    glowingRainWire: {
+      about: 'Luminous cyan rain beads glowing along a thin wet overhead wire with fine splashing rain flecks.',
+      colors: ['#26e2ff', '#1b2c44', '#70c8ff', '#f4ffff'],
+      glow: 1.85,
+      speed: 0.9,
+      shake: 0,
+      params: { length: 4.4, beadCount: 7, beadSize: 0.148, thickness: 0.058, slack: 0.04, vibration: 0.08, appearTime: 0.84, sparks: 32 },
+      parts: {
+        cord: { colors: ['#486988', '#182436', '#72caf0', '#dbf6ff'] },
+        anchors: { size: 0.45, colors: ['#354a61', '#151f2d', '#5c90b2', '#bce4f5'] },
+        tension: { off: true },
+        popRings: { size: 0.56, brightness: 0.85, colors: ['#58d8ff', '#1c7ca8', '#b0f4ff', '#ffffff'] },
+        sparks: { size: 0.7, offset: [0, -0.16], stretch: [0.95, 1.4], brightness: 0.85, colors: ['#5cb8ff', '#255c9e', '#a8ebff', '#eefbff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

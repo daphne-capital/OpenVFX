@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.foot-stomp-ground-ripple",
   "src": {
-    "effects/earth/foot-stomp-ground-ripple.ts": "fe157fdf09f5c51641097427e79b87d9e2a4f4a0a4c8d4b04dcd450b8211bdf5"
+    "effects/earth/foot-stomp-ground-ripple.ts": "2fa23a9265b45cc7669a1d5598cf1febe3b15ddddbf62c575cbd243354cfe33c"
   },
   "kind": "rings",
   "kind2": "lamprow",
@@ -127,6 +127,17 @@
         "c": [
           "floating tempo ripple",
           "hologram beat pulse"
+        ]
+      },
+      "runeBeat": {
+        "e": [
+          "lighting runes on beat",
+          "rhythmic glowing rune circle",
+          "stone seal pulsing gold"
+        ],
+        "c": [
+          "rhythm puzzle",
+          "musical lock"
         ]
       }
     },

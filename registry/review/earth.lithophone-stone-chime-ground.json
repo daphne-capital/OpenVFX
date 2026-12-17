@@ -1,16 +1,16 @@
 {
   "id": "earth.lithophone-stone-chime-ground",
-  "author": "neon",
+  "author": "build3-264",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/lithophone-stone-chime-ground.ts": "594387ba316292ac4318cae5e43d4770323ab741c8b31b0600b90c90e8160df4",
+    "effects/earth/lithophone-stone-chime-ground.ts": "bc347cc04947f954c03a78a5f62e789b8e3b6a982781671dd08c4016816a4923",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-lithophone-stone-chime-ground.ts": "08db49b1a960d9d288b5e952128c566169584ef5a637e94843192edc3dedb18c"
   },
   "sheet": "d9cfc8f73040f06b9a2d17f0b12ae6fb73c8539d20c8440136a07e208c753f79",
-  "at": "2026-12-15T12:24:30.076Z",
+  "at": "2026-12-17T03:11:26.861Z",
   "history": []
 }

@@ -1,15 +1,15 @@
 {
   "id": "earth.dust-revealed-floor-sigil",
-  "author": "neon",
+  "author": "build3-260",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/dust-revealed-floor-sigil.ts": "2e9434caf370f1691d39fdc6b2e6103104dbee20e0101068e37113de94a42bea",
+    "effects/earth/dust-revealed-floor-sigil.ts": "f83457fa856c0e57d63f2ee194c60fd5f512f4e747c5a035917fa9c48b83df69",
     "shapes/earth-dust-revealed-floor-sigil.ts": "94f8d1fd899df9d74c6fc4c510e2ba276776bf48d3692f1f204afc899e68d8d8"
   },
   "sheet": "5a2542fa1d3aaef2c7c312c2e2a274ff941434203cf2988e71b76451f56edf89",
-  "at": "2026-12-15T13:20:55.449Z",
+  "at": "2026-12-17T03:08:12.616Z",
   "history": []
 }

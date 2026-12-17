@@ -70,6 +70,13 @@ export default defineEffect({
       about: 'A rough, deep gouge: wide cuts through a thick blade with a storm of flung sparks.',
       params: { depth: 2, scatter: 1.8, sparks: 90, bladeWidth: 1.4, wave: 0.15 }, speed: 0.85,
     },
+    firelight: {
+      about: 'A single winding line of warm firelight with drifting embers and no blade or chisel.',
+      colors: ['#ff981f', '#e03c0e', '#ffdc73', '#fff7d6'],
+      params: { strokes: 1, wave: 1, bladeWidth: 1.5, reach: 1.2, depth: 1.55, cooling: 1.6, sparks: 34, scatter: 0.85 },
+      scale: 1.2, speed: 0.8, intensity: 1.2, glow: 1.5,
+      parts: { blade: { off: true }, chisel: { off: true }, groove: { off: true } },
+    },
   },
   build(fx) {
     const K = Math.round(fx.p.strokes);

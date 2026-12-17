@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/terrain.ts": "1c018f231dd51ab2cef0c758a07c62338b6fedff8530c4b82a037f22ecc9546b",
+    "effects/ambient/terrain.ts": "a7a60111c5cfdb361f9ca951a8685690baacb43cba7148865b29c7fe87420afd",
     "shapes/ambient-clay-print.ts": "58de4aaa82bc037c7894b9516af49e28bfeb279371231588014ea9585f160022"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -35,14 +35,16 @@
       "snow",
       "dry",
       "stomp",
-      "mini"
+      "mini",
+      "sparklingPowder"
     ],
     "variantReach": {
       "wet": 1.74,
       "snow": 2.303,
       "dry": 2.329,
       "stomp": 3.578,
-      "mini": 1.398
+      "mini": 1.398,
+      "sparklingPowder": 2.393
     },
     "closest": {
       "id": "earth.fissure",

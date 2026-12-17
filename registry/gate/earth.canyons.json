@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/canyons.ts": "c14e2e38a9075ccf8fb5d8de8102c140d2740801f984753edd8cf68f81a42d83",
+    "effects/earth/canyons.ts": "c28a66f3d3fc5af880460bceca0e6c9946a71102605371b7aa563fa08779c164",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-canyons.ts": "52756830756ab0cc7a48d8512a645dcf292a0780c57b5304d2cb697abd7bc551"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -36,13 +36,17 @@
       "dawn",
       "noon",
       "slot",
-      "still"
+      "still",
+      "headlights",
+      "seaweedShade"
     ],
     "variantReach": {
       "dawn": 2.2,
       "noon": 2.2,
       "slot": 3,
-      "still": 2
+      "still": 2,
+      "headlights": 2.2,
+      "seaweedShade": 2.2
     },
     "closest": {
       "id": "energy.energy",

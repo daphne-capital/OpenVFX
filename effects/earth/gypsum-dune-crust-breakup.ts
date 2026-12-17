@@ -238,6 +238,8 @@ export default defineEffect({
   id: 'earth.gypsum-dune-crust-breakup',
   title: 'Gypsum crust breakup',
   category: 'earth',
+  kind: 'branch',
+  objects: ['crust'],
   source: 'gypsum-dune-crust-breakup/gypsum-hairline-start',
   use: 'A dry gypsum desert crust snaps with a hairline crack that branches into polygonal slabs, popping flakes and fine dust. Play it on the ground where the surface splits.',
   find: {
@@ -337,6 +339,27 @@ export default defineEffect({
       about: 'A mineral-stained desert crust splitting along luminous turquoise-emerald fracture veins.',
       colors: ['#2dd4a8', '#155e63', '#c8ff8c'],
       params: { crackCount: 7, branching: 1.4, glints: 20 },
+    },
+    shoreCrust: {
+      about: 'A white mineral lime crust with cool shoreline crevices, crisp wet edge glints and no dry dust.',
+      colors: ['#ffffff', '#3f768a', '#cdeef7'],
+      speed: 0.75,
+      glow: 0.3,
+      params: { radius: 2.15, crackCount: 5, crackWidth: 0.7, branching: 0.55, spreadSpeed: 0.55, flakes: 4, dust: 0, glints: 24 },
+      parts: { dust: { off: true }, seams: { off: true } },
+    },
+    saltFlake: {
+      about: 'A matte white salt efflorescence crust cracking sharply and shedding heavy chalky white flakes and fine salt dust.',
+      colors: ['#ffffff', '#8d969f', '#f2f6fa'],
+      speed: 0.95,
+      glow: 0.15,
+      params: { radius: 1.75, crackCount: 7, crackWidth: 0.95, branching: 1.3, spreadSpeed: 0.95, flakes: 42, dust: 18, glints: 0 },
+      parts: {
+        glints: { off: true },
+        seams: { off: true },
+        flakes: { size: 1.4, colors: '#ffffff' },
+        dust: { size: 0.85, colors: '#f4f7fa' },
+      },
     },
   },
   build(fx) {

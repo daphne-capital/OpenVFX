@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/romanian-traditions.ts": "19046993749dae1e83764fe483e90f073c84a2da1a04cb960604435860f7e9dc",
+    "effects/ambient/romanian-traditions.ts": "5606e9c488aaecf4eb617de79acd056808616ef5224e43957b00ede54056dc75",
     "shapes/ambient-ochre-wall.ts": "e7dfa7eb284697b34a0358c55b607104a420a9d158d8703e69857d3bff83692e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 12,
@@ -31,12 +31,14 @@
       "wall"
     ],
     "variants": [
+      "goldenWash",
       "blushDawn",
       "midday",
       "longEaves",
       "cottage"
     ],
     "variantReach": {
+      "goldenWash": 5.22,
       "blushDawn": 2.9,
       "midday": 2.9,
       "longEaves": 3.567,

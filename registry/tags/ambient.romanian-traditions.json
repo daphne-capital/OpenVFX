@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.romanian-traditions",
   "src": {
-    "effects/ambient/romanian-traditions.ts": "19046993749dae1e83764fe483e90f073c84a2da1a04cb960604435860f7e9dc"
+    "effects/ambient/romanian-traditions.ts": "5606e9c488aaecf4eb617de79acd056808616ef5224e43957b00ede54056dc75"
   },
   "kind": "wash",
   "kind2": null,
@@ -119,6 +119,16 @@
           "broad sunlight bands cottage",
           "cozy village house plaster",
           "dusty golden hut wall"
+        ]
+      },
+      "goldenWash": {
+        "e": [
+          "soft gold sunrise wash",
+          "golden dawn glow"
+        ],
+        "c": [
+          "sunlit floating dust",
+          "rising morning light"
         ]
       }
     },

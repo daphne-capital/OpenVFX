@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.gypsum-dune-crust-breakup",
   "src": {
-    "effects/earth/gypsum-dune-crust-breakup.ts": "20ade5b5bc2fc49a1ee04741e0d7152c6bc1fb0b8b012c405d286c93271f6090"
+    "effects/earth/gypsum-dune-crust-breakup.ts": "e10717674d584325d5ef743b6a68b45b52b736a092cd939f03985b73f49aa0ca"
   },
   "kind": "branch",
   "kind2": null,
@@ -127,6 +127,30 @@
         "c": [
           "turquoise crystal break",
           "mystic green slabs"
+        ]
+      },
+      "shoreCrust": {
+        "e": [
+          "white mineral crust along shore",
+          "white lime crust shore",
+          "coastal white mineral ledges",
+          "white shoreline mineral buildup"
+        ],
+        "c": [
+          "wet lakebed lime crust",
+          "pale mineral coast slab"
+        ]
+      },
+      "saltFlake": {
+        "e": [
+          "white salt crust flaking bridge",
+          "white salt crust flaking",
+          "peeling white salt efflorescence",
+          "chalky white salt flakes"
+        ],
+        "c": [
+          "flaking stone salt crust",
+          "crumbling masonry salt scale"
         ]
       }
     },

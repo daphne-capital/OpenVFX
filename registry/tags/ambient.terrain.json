@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.terrain",
   "src": {
-    "effects/ambient/terrain.ts": "1c018f231dd51ab2cef0c758a07c62338b6fedff8530c4b82a037f22ecc9546b"
+    "effects/ambient/terrain.ts": "a7a60111c5cfdb361f9ca951a8685690baacb43cba7148865b29c7fe87420afd"
   },
   "kind": "deform",
   "kind2": null,
@@ -140,6 +140,20 @@
         ],
         "l": [
           "woodland critter path"
+        ]
+      },
+      "sparklingPowder": {
+        "e": [
+          "sparkling footprints in white powder",
+          "glittering white powder footprint",
+          "white powder boot print",
+          "chalk dust sparkling step"
+        ],
+        "c": [
+          "flour dust footstep trail",
+          "shimmering chalk footprint",
+          "sparkling powder step puff",
+          "white dust shoe imprint"
         ]
       }
     },

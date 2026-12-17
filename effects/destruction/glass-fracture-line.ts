@@ -119,6 +119,21 @@ export default defineEffect({
     hairline: { about: 'A long fine blue split for a pane under light stress.', colors: ['#389bff', '#2347ac', '#42cedc'], params: { length: 1.78, width: 0.058, bend: 0.5, forks: 3, reach: 0.54 }, speed: 0.76 },
     splintered: { about: 'Long forks and a deep cut for a pane about to give way.', params: { width: 0.078, bend: 1.5, forks: 9, reach: 1.1 } },
     frost: { about: 'A short icy break with broad glints for a frozen surface.', element: 'ice', params: { length: 1.17, glint: 0.41, travel: 0.14 }, speed: 1.25 },
+    blueIce: {
+      about: 'Glowing blue fissures branch across the ice with flashes of pale cyan.',
+      element: 'ice', colors: ['#008bff', '#1231ac', '#61eaff', '#e8ffff'], glow: 1.6, speed: 0.84,
+      params: { forks: 9, reach: 1.2, width: 0.088, bend: 1.14, glint: 0.21, travel: 0.24 },
+      parts: { splits: { size: 1.75 }, facets: { size: 1.3 } },
+    },
+    fadingLine: {
+      about: 'A thin bright line draws across the screen and dims from left to right.',
+      colors: ['#49cbff', '#147dca', '#80e2ff', '#ffffff'], glow: 1.5, speed: 0.65, shake: 0, sound: false,
+      params: { bend: 0.4, length: 1.83, travel: 0.12, width: 0.078 },
+      parts: {
+        splits: { off: true }, facets: { off: true }, glints: { off: true },
+        bevel: { stretch: [1, 0.04] }, edge: { stretch: [1, 0.04] },
+      },
+    },
   },
   build(fx) { fracture(fx, false); },
   reduced(fx) { fracture(fx, true); },

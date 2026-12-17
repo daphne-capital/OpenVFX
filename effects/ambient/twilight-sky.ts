@@ -167,7 +167,7 @@ export default defineEffect({
   timing: 'once',
   duration: DURATION,
   extent: EXTENT,
-  kind: 'sky',
+  kind: 'wash',
   objects: [],
   params: {
     horizon: {
@@ -251,6 +251,16 @@ export default defineEffect({
       about: 'A lingering warm amber sky where violet barely crowns the zenith and a bright sun afterglow fills the lower sky.',
       colors: ['#ffbe3b', '#52227a', '#ff7b54', '#fff5cc'],
       params: { deepen: 0.32, afterglow: 1, alpenglow: 0.85, sunOffset: 0.45, stars: 8 },
+    },
+    darkeningCloudSky: {
+      about: 'A bright blue sky deepening into dark cobalt between drifting white clouds.',
+      colors: ['#6ec4ff', '#051747', '#1a5cc4', '#ffffff'],
+      intensity: 1.55,
+      params: { horizon: -1, deepen: 1, afterglow: 0, clouds: 0.92, cloudDrift: 0.35, stars: 0, softness: 1.4 },
+      parts: {
+        alpenglow: { off: true },
+        clouds: { colors: ['#ffffff', '#ffffff', '#ffffff'] },
+      },
     },
   },
   build(fx) {

@@ -112,6 +112,8 @@ export default defineEffect({
   id: 'earth.crystals',
   title: 'Geode cracking open',
   category: 'earth',
+  kind: 'peel',
+  objects: ['shell'],
   use: 'A rough stone is cracked open to show the crystals inside: play it centred on the stone when a player breaks a geode, opens a gem node or mines a crystal.',
   find: {
     en: ['geode', 'crystal', 'gem', 'mineral', 'crack open', 'cracking stone', 'rock split', 'mining', 'ore', 'loot reveal'],
@@ -152,6 +154,17 @@ export default defineEffect({
     boulder: {
       about: 'A huge rough boulder that groans open wide, throwing dust and rubble.',
       params: { size: 1.7, swing: 36, crackSpeed: 0.8, roughness: 1.8, dust: 22, dustSpread: 1.8, crystals: 12 }, shake: 2, pitch: 0.7,
+    },
+    goldDrops: {
+      about: 'Flashing gold-lit crystal drops bursting and twinkling in a warm golden glow.',
+      colors: ['#ffd700', '#e08b00', '#fff8d4'], scale: 1.3, speed: 1.15, intensity: 1.5, glow: 1.7, shake: 0,
+      params: { size: 1.5, crackSpeed: 1.8, lightDepth: 2, dust: 0, crystals: 16, sparks: 20 },
+      parts: {
+        shell: { off: true }, seam: { off: true }, dust: { off: true },
+        light: { size: 1.25, brightness: 1.6 },
+        crystals: { size: 1.5, brightness: 1.35 },
+        sparkle: { size: 1.55, brightness: 1.5 },
+      },
     },
   },
   build(fx) {

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/volcanoes.ts": "2f0c9b12ebca17e21e68db010832e220e12089b7d5b8cd28354415c5b69de224",
+    "effects/ambient/volcanoes.ts": "2800fb5e49a65ce3b6b21951c838edd12898822efb5482d8f695b1f1c548ebf3",
     "shapes/ambient-crack.ts": "90d3c8b427ae5208d3788286ca2a339c53e93ac9e0cf43ba91f69aeefd372f10",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 96,
@@ -41,13 +41,15 @@
       "mini",
       "toxic",
       "fissure",
-      "cryo"
+      "cryo",
+      "metalCrack"
     ],
     "variantReach": {
       "mini": 3.819,
       "toxic": 6.365,
       "fissure": 7.285,
-      "cryo": 6.365
+      "cryo": 6.365,
+      "metalCrack": 6.55
     },
     "closest": {
       "id": "liquid.mud",

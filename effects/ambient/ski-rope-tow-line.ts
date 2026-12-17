@@ -382,6 +382,17 @@ export default defineEffect({
     },
   },
   variants: {
+    cargoCable: {
+      about: 'A braided steel cargo cable pulls taut under load as a glint runs along the strands.',
+      colors: ['#909da8', '#30363d', '#cbd4db', '#f7fdff'],
+      speed: 0.84,
+      glow: 0.08,
+      params: {
+        span: 2.25, slope: 0.27, sagDepth: 1.15, strandCount: 6,
+        ropeThickness: 1.45, tensionSheen: 0.52, snow: 0, sparks: 0,
+      },
+      parts: { rope: { off: false }, posts: { off: true }, light: { off: true } },
+    },
     vibratingRope: {
       about: 'A stretched hemp rope quivers rapidly between two fixed ends under tension.',
       colors: ['#c08a52', '#59301c', '#eeb36c', '#fff0ce'],

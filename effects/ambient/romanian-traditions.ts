@@ -80,6 +80,8 @@ export default defineEffect({
   id: 'ambient.romanian-traditions',
   title: 'Ochre wall at dawn',
   category: 'ambient',
+  kind: 'wash',
+  objects: ['wall', 'eaves'],
   use: 'A plastered ochre wall warms band by band at sunrise and settles into its day tone under its eaves; play it as a backdrop, its base at the point you place it, and stop it to let the light leave.',
   find: {
     en: ['sunrise', 'dawn light', 'ochre wall', 'plaster wall', 'village wall', 'morning sun', 'warm wall', 'golden hour', 'folk architecture'],
@@ -105,6 +107,15 @@ export default defineEffect({
     dust: { default: 8, min: 0, max: 24, about: 'Specks of dust catching the light each second; 0 for none.' },
   },
   variants: {
+    goldenWash: {
+      about: 'In soft lighting a golden wash rises and fades, leaving motes of dust in the air.',
+      colors: ['#ffca38', '#e39c36', '#ffcf10'], glow: 1.45,
+      params: { wallWidth: 5, wallHeight: 3, sunrise: 5, dust: 14, bands: 3 },
+      parts: {
+        wall: { off: true }, eaves: { off: true }, bloom: { size: 1.8 },
+        dust: { size: 2.5, colors: ['#f6a526', '#bb6515', '#fabe3a'] },
+      },
+    },
     blushDawn: {
       about: 'A rosy first light, slow to climb, with a deep wine tone settling into the wall.',
       colors: ['#ff9a7a', '#7a2f3a', '#ffe0cf'], params: { sunrise: 5, washDepth: 0.9 }, speed: 0.9,

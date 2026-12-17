@@ -141,6 +141,8 @@ export default defineEffect({
   id: 'ambient.volcanoes',
   title: 'Vent wakes up',
   category: 'ambient',
+  kind: 'spray',
+  objects: [],
   use: 'A volcano or lava vent comes alive: play it where a crack in the ground opens and erupts in a fountain. For scenery and set pieces.',
   find: {
     en: ['volcano', 'lava', 'eruption', 'vent', 'fissure', 'lava fountain', 'magma', 'crack', 'erupt'],
@@ -183,6 +185,22 @@ export default defineEffect({
       about: 'A frozen cryovolcano: pale blue slush shoots up from the crack and hangs as cold vapour.',
       colors: { primary: '#6fd8ff', secondary: '#2e6bd6', accent: '#d4f6ff', core: '#ffffff' },
       params: { ash: 22, embers: 4, buildup: 0.8 },
+    },
+    metalCrack: {
+      about: 'A molten glowing crack in hot metal, searing white-gold along the seam with sharp forge sparks and no lava or ash.',
+      colors: { primary: '#ff7e0f', secondary: '#a82208', accent: '#ffec85', core: '#ffffff' },
+      speed: 0.9,
+      glow: 1.3,
+      params: { ventWidth: 3.4, buildup: 0.6, height: 2.6, fountain: 34, spread: 0.9, glowSpread: 0.75, ash: 0, embers: 26 },
+      parts: {
+        fountain: { off: true },
+        lava: { off: true },
+        dust: { off: true },
+        ash: { off: true },
+        heat: { size: 0.85, brightness: 0.6 },
+        crack: { size: 1.5, brightness: 1.25 },
+        spray: { size: 1.2 },
+      },
     },
   },
   build(fx) {

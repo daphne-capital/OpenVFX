@@ -100,6 +100,8 @@ export default defineEffect({
   id: 'earth.jewelry',
   title: 'Gem facet sparkle',
   category: 'earth',
+  kind: 'glints',
+  objects: ['stone'],
   use: 'A cut gem or lucky charm glinting in the light: each facet lighting in turn as the stone turns, throwing a ring of white sparks. Play it over the stone or charm, and stop it when the light leaves or the buff ends.',
   find: {
     en: ['gem sparkle', 'jewel glint', 'diamond flash', 'gem facet', 'brilliant cut', 'lucky charm', 'treasure glint', 'ring flash'],
@@ -127,6 +129,14 @@ export default defineEffect({
     mini: { about: 'A small stone with a tight, quick sparkle ring.', params: { size: 0.65, spin: 1.6, sparkle: 1.4, reach: 0.7 } },
     steady: { about: 'A steady-set stone with almost no turn, just a soft, constant glint.', params: { spin: 0.15, lightSpin: 0, wobble: 0, sparkle: 0.4 } },
     blaze: { about: 'A huge stone blazing with a wide spray of sparks and a strong central flash.', params: { size: 1.6, shine: 1.8, flash: 1.8, sparkle: 1.8, reach: 1.5 } },
+    collarFlash: {
+      about: 'Short, crisp metallic sparkle flashes with no stone, sized to glint along a collar or lapel pin.',
+      colors: ['#e8f2ff', '#7a96b8', '#fff4c8'],
+      speed: 2.1,
+      glow: 1.15,
+      params: { size: 0.68, facets: 6, spin: 1.15, lightSpin: 0.22, wobble: 0.6, sparkle: 2.2, reach: 0.85, flash: 1.15 },
+      parts: { stone: { off: true }, sparkle: { stretch: [1.35, 0.75] } },
+    },
   },
   source: 'jewelry/brilliant-ring-flash',
   build,

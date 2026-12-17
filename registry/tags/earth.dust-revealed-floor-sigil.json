@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.dust-revealed-floor-sigil",
   "src": {
-    "effects/earth/dust-revealed-floor-sigil.ts": "2e9434caf370f1691d39fdc6b2e6103104dbee20e0101068e37113de94a42bea"
+    "effects/earth/dust-revealed-floor-sigil.ts": "f83457fa856c0e57d63f2ee194c60fd5f512f4e747c5a035917fa9c48b83df69"
   },
   "kind": "creep",
   "kind2": "lightcast",
@@ -132,6 +132,20 @@
           "eerie green basement glyph",
           "slanted cold draft dust",
           "ghostly jade floor seal"
+        ]
+      },
+      "sweetPowderHaze": {
+        "e": [
+          "falling sweet powder haze",
+          "falling powdered sugar veil",
+          "drifting sugar dust haze"
+        ],
+        "c": [
+          "pastel sweet powder snow",
+          "sifted icing sugar mist",
+          "bakery sugar dust fall",
+          "soft pink vanilla haze",
+          "warm cinnamon sugar cloud"
         ]
       }
     },

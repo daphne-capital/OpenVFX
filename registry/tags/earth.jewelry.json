@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.jewelry",
   "src": {
-    "effects/earth/jewelry.ts": "ad85cbb7e852055953d7231f47a257b272270320772b74c113670537a42af6a4"
+    "effects/earth/jewelry.ts": "742e97f23ecb8cc6c6b3078fd6595af7dcc20e68748a5e175f2c62b01b751066"
   },
   "kind": "glints",
   "kind2": null,
@@ -121,6 +121,19 @@
           "intense wide jewel sparks",
           "dazzling mega gemstone",
           "blinding treasure shine"
+        ]
+      },
+      "collarFlash": {
+        "e": [
+          "short sparkle flashes on collar",
+          "collar pin sparkle flash",
+          "lapel pin glint flashes"
+        ],
+        "c": [
+          "brief metallic star glint",
+          "quick crisp twinkle flash",
+          "tiny silver collar shimmer",
+          "small sharp glint sparks"
         ]
       }
     },

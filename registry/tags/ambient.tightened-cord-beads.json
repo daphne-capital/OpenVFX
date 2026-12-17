@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "2ff1fe2db667c4728afb2f285c959d654d9f9f13ba6a249c322e14995312eda6"
+    "effects/ambient/tightened-cord-beads.ts": "1b997d1cfa7570938130aec1eb4b68263abfd02118bbc959c3370f6c949e07c4"
   },
   "kind": "cord",
   "kind2": null,
@@ -153,6 +153,18 @@
           "lit camp guy line glow",
           "golden glow on taut rope",
           "night tent rope light streak"
+        ]
+      },
+      "glowingRainWire": {
+        "e": [
+          "rain beads glowing on wire",
+          "glowing rain droplets on wire",
+          "luminous rain beads on cable"
+        ],
+        "c": [
+          "wet wire glowing rain drops",
+          "neon drizzle beads overhead wire",
+          "shimmering raindrop beads on wire"
         ]
       }
     },

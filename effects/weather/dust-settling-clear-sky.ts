@@ -376,6 +376,38 @@ export default defineEffect({
         settlingDust: { size: 0.85, offset: [0, -0.56] },
       },
     },
+    yellowGritCough: {
+      about: 'Dense mustard-yellow dust and coarse grit specks drift downward and settle into a low hazy puff.',
+      colors: ['#d9b326', '#8a6d14', '#edd87a'],
+      speed: 1.1,
+      glow: 0,
+      intensity: 1.0,
+      params: { skySpan: 1.05, hazeDensity: 1.25, goldShift: 0.45, dustRate: 42, glints: 0 },
+      parts: {
+        skyBand: { off: true },
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        light: { off: true },
+        dustVeil: { offset: [0, 0.1], stretch: [0.9, 1.2] },
+        settlingDust: { size: 1.3, offset: [0, -0.18] },
+      },
+    },
+    blueDyeSink: {
+      about: 'Deep cobalt blue dye clouds and sinking pigment specks drift down out of clear space and settle low.',
+      colors: ['#2563eb', '#172e7a', '#60a5fa'],
+      speed: 0.78,
+      glow: 0.05,
+      intensity: 0.95,
+      params: { skySpan: 1.55, hazeDensity: 1.15, goldShift: 0.25, drainRate: 1.7, dustRate: 42, glints: 0 },
+      parts: {
+        skyBand: { off: true },
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        light: { off: true },
+        dustVeil: { offset: [0, -0.08], stretch: [1.15, 0.82] },
+        settlingDust: { size: 1.35, offset: [0, -0.32] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

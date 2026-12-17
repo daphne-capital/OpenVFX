@@ -367,6 +367,8 @@ export default defineEffect({
   id: 'earth.bridge-parapet-statue-moonwalk',
   title: 'Bridge Parapet Statues Step',
   category: 'earth',
+  kind: 'rim',
+  objects: ['plinth', 'sentinel', 'lantern'],
   source: 'bridge-parapet-statue-moonwalk/ysrin-rail-warden-lamp',
   use: 'A moonlit stone sentinel awakens on a bridge parapet with a cold lantern rim-halo, frosty mist and heavy stone-grit sparks beneath its shifting feet; play at the statue feet and stop when it settles back to stone.',
   find: {
@@ -444,6 +446,26 @@ export default defineEffect({
       params: { wardenHeight: 1.4, lampGlow: 0.55, stepSway: 0.3, mistRate: 0, gritSparks: 0, frostGlints: 8 },
       parts: { mist: { off: true }, gritSparks: { off: true } },
       volume: 0.5, shake: 0,
+    },
+    warmingSparks: {
+      about: 'Cold grey carved stone warmed from below by bright amber-gold sparks, rising embers and a warm lower edge glow.',
+      colors: ['#b8c5d4', '#9aa8b8', '#7c8a99'],
+      params: {
+        rimWidth: 0.8,
+        lampGlow: 0.45,
+        plinthWidth: 1.1,
+        stepSway: 0.95,
+        mistRate: 0,
+        gritSparks: 36,
+        frostGlints: 24,
+      },
+      parts: {
+        mist: { off: true },
+        lantern: { off: true },
+        rimHalo: { colors: ['#a6b7c9', '#5a6673', '#ff8c24'], opacity: 0.72, glow: 0.75 },
+        gritSparks: { colors: ['#ff7a14', '#7d8a99', '#ffc845'], size: 0.95, density: 1.3 },
+        frostGlints: { colors: ['#ff9429', '#ff5914', '#ffe680'], size: 1.2, density: 1.35 },
+      },
     },
   },
   build(fx) {

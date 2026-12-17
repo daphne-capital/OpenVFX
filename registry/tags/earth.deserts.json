@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.deserts",
   "src": {
-    "effects/earth/deserts.ts": "61764f5e2c401cf4df93382290eeb5b5d08b0a5b5ff0d810a3e2317023cd6bfe"
+    "effects/earth/deserts.ts": "1c18e4160ebdd4d7e7c52bdc3d9abb70114aeb52b211b6085b11a2de2feab8da"
   },
   "kind": "grains",
   "kind2": null,
@@ -121,6 +121,19 @@
           "tiny desert drift",
           "subtle sand trickle",
           "miniature sand ridge"
+        ]
+      },
+      "sunStreaks": {
+        "e": [
+          "smooth desert ridge light streaks",
+          "sunlit desert ridge light streaks",
+          "gleaming desert ridge streaks"
+        ],
+        "c": [
+          "polished desert ridge sheen",
+          "golden light streaks sand ridge",
+          "sunlight streaks across smooth ridge",
+          "smooth sand ridge sun glint"
         ]
       }
     },

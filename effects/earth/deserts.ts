@@ -83,6 +83,8 @@ export default defineEffect({
   id: 'earth.deserts',
   title: 'Migrating dune',
   category: 'earth',
+  kind: 'grains',
+  objects: ['dune'],
   use: 'A desert dune on the move: wind-rippled sand climbs the long windward slope, grains hop up it and spill over the crest down the slip face. Place it at the middle of the dune\'s foot; the wind blows toward +x.',
   find: {
     en: ['desert', 'sand dune', 'dune', 'sand storm', 'sand', 'barchan', 'desert wind', 'migrating dune'],
@@ -112,6 +114,18 @@ export default defineEffect({
     white: { about: 'Gypsum white sand: a pale, cool dune with fine grains.', colors: ['#f4f1e8', '#9aa4b8', '#ffffff'], params: { grainSize: 0.7, haze: 6 } },
     storm: { about: 'A sandstorm: fast, with big wind-blown grains and thick dust.', speed: 1.3, params: { crestSpeed: 1.8, hops: 36, haze: 9, spill: 44 } },
     mini: { about: 'A small tan dune: short and low, with a thin trickle.', colors: ['#c9a05a', '#6b4a22', '#fff0b8'], params: { width: 1.7, slipHeight: 0.8, spill: 8, hops: 6 } },
+    sunStreaks: {
+      about: 'A smooth desert ridge swept by bright golden light streaks along its slope and crest.',
+      colors: ['#d69952', '#522c14', '#fff6cc'],
+      glow: 1.8,
+      params: { width: 2.8, slipHeight: 1.0, ripples: 4, crestSpeed: 0.3, hops: 0, haze: 10 },
+      parts: {
+        dune: { colors: ['#d69952', '#522c14', '#ffe094'] },
+        glint: { colors: ['#ffe699', '#ffffff'], offset: [0, -0.2], speed: 1.5, blend: 'add' },
+        haze: { colors: ['#ffdf7d', '#ffffff'], stretch: [1.85, 0.32], rotation: 0.3, offset: [-1.85, -0.52], alpha: 1, blend: 'add' },
+        cascade: { off: true },
+      },
+    },
   },
   source: 'deserts/crest-migration',
   build(fx) {

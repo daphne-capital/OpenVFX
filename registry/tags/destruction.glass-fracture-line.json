@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "996f3c0ce2680be0c8a47ddd55ae3e2c6dcb838bebf396432623b6d7fca64b4c"
+    "effects/destruction/glass-fracture-line.ts": "a3368d9f3afd36202aa95ed0d6d7d61e27e647434d793a19013a35c592a06d3f"
   },
   "kind": "branch",
   "kind2": null,
@@ -107,6 +107,26 @@
           "glinting ice split",
           "frost pane crack",
           "cold crystal break"
+        ]
+      },
+      "blueIce": {
+        "e": [
+          "glowing blue ice fractures",
+          "branching ice cracks",
+          "blue frozen fissures"
+        ],
+        "c": [
+          "frozen surface splitting"
+        ]
+      },
+      "fadingLine": {
+        "e": [
+          "thin bright line dimming",
+          "fading horizontal line",
+          "thin glowing streak"
+        ],
+        "c": [
+          "vanishing beam"
         ]
       }
     },

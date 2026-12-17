@@ -2,7 +2,7 @@
   "v": 1,
   "id": "charge.cloud-cloak-gather",
   "src": {
-    "effects/charge/cloud-cloak-gather.ts": "ad27f625c2291c22da8f03d088f399b73f443aa8428be84e232d0d0f75aaa6bd"
+    "effects/charge/cloud-cloak-gather.ts": "8d85507493e9547d3b3c4df0dbb5f4a19778d68d2bb26d006698c1b963dbc53c"
   },
   "kind": "vapour",
   "kind2": null,
@@ -132,6 +132,16 @@
           "dark night cloud cloak",
           "bright rising motes",
           "compact lunar veil"
+        ]
+      },
+      "underwaterMist": {
+        "e": [
+          "rising underwater mist clouds",
+          "underwater fog plume",
+          "rising blue green haze"
+        ],
+        "c": [
+          "suspended particles in water"
         ]
       }
     },

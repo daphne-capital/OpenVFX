@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.stag-antler-branching-growth",
   "src": {
-    "effects/ambient/stag-antler-branching-growth.ts": "37c6fecda7d506cc3ccf2b78724c69f17c29676497a91363c6f7f335a490c076"
+    "effects/ambient/stag-antler-branching-growth.ts": "c893caee5698f9c11c982cf977079a71f6d80eb2d62bac514db6220d173f967e"
   },
   "kind": "growth",
   "kind2": "branch",
@@ -127,6 +127,30 @@
         ],
         "l": [
           "astral druid halo"
+        ]
+      },
+      "goldBranchDrawing": {
+        "e": [
+          "glowing gold branch drawing",
+          "gold line branch growth",
+          "luminous golden branches"
+        ],
+        "c": [
+          "gilded lacquer branch",
+          "golden twig drawing",
+          "fine gold branching lines"
+        ]
+      },
+      "coralTips": {
+        "e": [
+          "coral tips growing brighter",
+          "glowing coral branch tips",
+          "brightening reef coral branches"
+        ],
+        "c": [
+          "luminous coral growth",
+          "reef branch accretion",
+          "bioluminescent coral tips"
         ]
       }
     },

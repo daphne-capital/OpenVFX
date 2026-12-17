@@ -1,16 +1,16 @@
 {
   "id": "weather.dust-settling-clear-sky",
-  "author": "astra-build-100",
+  "author": "build3-266",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/dust-settling-clear-sky.ts": "0e9c794f1557836d523357856f0688e96f39a5ff2ec729ca1dab45da8a833bf9",
+    "effects/weather/dust-settling-clear-sky.ts": "d6c4d1274358693d0e9526784abfb1c8d9d547c21dde62b8f6e7f0a22af80b2a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-dust-settling-clear-sky.ts": "5452d8a8ec5aea9e362dcf1922f57bfe8c275b0fe5d8cbc4766d3a0aec039326"
   },
   "sheet": "ffb5f8ecac134d0a7068fb899fc27d03465b479a6e612061010c3589f42a5e0d",
-  "at": "2026-12-17T02:11:33.106Z",
+  "at": "2026-12-17T03:12:55.776Z",
   "history": []
 }

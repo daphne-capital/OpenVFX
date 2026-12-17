@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.enchanted-items",
   "src": {
-    "effects/arcane/enchanted-items.ts": "08e352b4ec8833475562f704768cac1c653a1c9077beff06c2f8630346572105"
+    "effects/arcane/enchanted-items.ts": "b8996fd40cef20070e9d492d164d8c245c609a4915191a2b50461f89944b0691"
   },
   "kind": "trace",
   "kind2": null,
@@ -122,6 +122,19 @@
           "wide brutal chisel mark",
           "intense spark storm",
           "thick steel carving"
+        ]
+      },
+      "firelight": {
+        "e": [
+          "winding line of firelight",
+          "glowing fire trail",
+          "winding flame ribbon"
+        ],
+        "c": [
+          "snaking torchlight trail",
+          "warm ember line",
+          "sinuous firelight streak",
+          "fiery glowing curve"
         ]
       }
     },

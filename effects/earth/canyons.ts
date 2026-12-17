@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'earth.canyons',
   title: 'Canyon sun stripe',
   category: 'earth',
+  kind: 'sweep',
+  objects: ['wall', 'ledges'],
   use: 'Early light slides down a canyon wall as one warm stripe, flaring each ledge it crosses. Play it behind a character in a canyon, mesa or badlands scene, and stop it when the scene ends.',
   find: {
     en: ['canyon light', 'sun stripe', 'light on rock wall', 'sunrise canyon', 'mesa', 'badlands', 'rock strata', 'desert wall'],
@@ -52,6 +54,23 @@ export default defineEffect({
     still: {
       about: 'Smooth rock and a steady stripe with no flare or haze, for a calm background.',
       params: { flare: 0, haze: 0, roughness: 0.1 }, parts: { glow: { off: true } }, volume: 0.5,
+    },
+    headlights: {
+      about: 'A bright warm-white headlight beam sweeping across a dark rugged rock face at night, flaring rough ledges and dusty air.',
+      colors: ['#ffe6a3', '#242c3b', '#141a24', '#ffffff'],
+      params: { bandWidth: 0.52, sweepSpeed: 1.85, haze: 1.2, ledges: 6, tilt: 0.34, flare: 1.0, roughness: 0.9, wallWidth: 1.45, height: 3.0 },
+      parts: {
+        wall: { colors: ['#384457', '#242c3b', '#141a24'] },
+        stripe: { blend: 'add', colors: ['#d6ae60', '#fff4cc'] },
+      },
+      glow: 1.3, speed: 1.15,
+    },
+    seaweedShade: {
+      about: 'A broad dark kelp-green shadow gliding slowly across a wet sunlit coastal rock face, with no flare or haze.',
+      colors: ['#6b8c60', '#9ca68f', '#788773', '#23452c'],
+      params: { bandWidth: 0.58, sweepSpeed: 1, haze: 0, ledges: 5, tilt: -0.28, flare: 0, roughness: 0.95, wallWidth: 1.5, height: 2.9 },
+      parts: { stripe: { blend: 'multiply' }, ledges: { off: true }, haze: { off: true }, glow: { off: true } },
+      glow: 0, speed: 0.65, volume: 0.35,
     },
   },
   build(fx) {

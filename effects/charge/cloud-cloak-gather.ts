@@ -260,6 +260,8 @@ export default defineEffect({
   id: 'charge.cloud-cloak-gather',
   title: 'Cloud Cloak Gather',
   category: 'charge',
+  kind: 'vapour',
+  objects: [],
   source: 'cloud-cloak-gather/nimbus-thread-pull',
   use: 'Pale vapour threads lift from a robed figure shoulder and pull taut skyward, drawing surrounding mist into a woven cumulus cloak for wind-magic charge or stealth veil casts.',
   find: {
@@ -360,6 +362,24 @@ export default defineEffect({
       about: 'A compact midnight shroud: deep indigo cloud shoulders pulling short icy threads crowned with bright rising motes.',
       colors: ['#7ab8ff', '#182245', '#e8f6ff'],
       params: { pullHeight: 1.15, cloakWidth: 1.1, threadWidth: 0.095, moteCount: 30, mistCount: 0 },
+    },
+    underwaterMist: {
+      about: 'Blue-green clouds of underwater mist rise with tiny flecks of light.',
+      colors: ['#4ebcce', '#1b6490', '#adf7ef'],
+      speed: 0.58,
+      scale: 1.3,
+      gravity: 7,
+      glow: 0.35,
+      density: 1.3,
+      params: { cloakWidth: 0.75, cloudLoft: 1.8, pullSpeed: 1.2, mistCount: 38, moteCount: 32 },
+      parts: {
+        cloakMantle: { off: true },
+        skyCrown: { off: true },
+        vapourThreads: { off: true },
+        light: { off: true },
+        mistPuffs: { size: 5, opacity: 0.6 },
+        driftMotes: { size: 0.8 },
+      },
     },
   },
   build(fx) {

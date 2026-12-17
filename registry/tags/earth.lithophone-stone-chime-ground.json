@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.lithophone-stone-chime-ground",
   "src": {
-    "effects/earth/lithophone-stone-chime-ground.ts": "594387ba316292ac4318cae5e43d4770323ab741c8b31b0600b90c90e8160df4"
+    "effects/earth/lithophone-stone-chime-ground.ts": "bc347cc04947f954c03a78a5f62e789b8e3b6a982781671dd08c4016816a4923"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -119,6 +119,20 @@
           "fast fiery slab cascade",
           "steep ash dusted stairs",
           "molten rock stair pulse"
+        ]
+      },
+      "mistStairs": {
+        "e": [
+          "mist climbs stone stairs",
+          "valley fog rolls up steps",
+          "misty stone staircase",
+          "fog rising on stone steps"
+        ],
+        "c": [
+          "temple stairs in mist",
+          "weathered steps fog wisps",
+          "grey stone stair fog",
+          "slow mist ascending stairs"
         ]
       }
     },

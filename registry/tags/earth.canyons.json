@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.canyons",
   "src": {
-    "effects/earth/canyons.ts": "c14e2e38a9075ccf8fb5d8de8102c140d2740801f984753edd8cf68f81a42d83"
+    "effects/earth/canyons.ts": "c28a66f3d3fc5af880460bceca0e6c9946a71102605371b7aa563fa08779c164"
   },
   "kind": "sweep",
   "kind2": null,
@@ -116,6 +116,30 @@
         "c": [
           "quiet background wall",
           "soft flat strata"
+        ]
+      },
+      "headlights": {
+        "e": [
+          "headlights sweep across rocks",
+          "car headlights on cliff",
+          "night cliff headlight beam"
+        ],
+        "c": [
+          "hairpin lamp sweep",
+          "headlamp beam on stone",
+          "sweeping car beam rock"
+        ]
+      },
+      "seaweedShade": {
+        "e": [
+          "seaweed shade moving across rock",
+          "kelp shadow on rock",
+          "seaweed shadow across stone"
+        ],
+        "c": [
+          "kelp blade shadow graze",
+          "tidal rock dark shade",
+          "underwater frond shadow rock"
         ]
       }
     },

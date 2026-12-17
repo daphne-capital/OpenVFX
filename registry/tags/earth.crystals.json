@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.crystals",
   "src": {
-    "effects/earth/crystals.ts": "a2ca9702d81a91e2f06018e0a1f5af8a41f8056d958e40d39a09437a51e8b1ea"
+    "effects/earth/crystals.ts": "dfd70ae6a70a2085980d16e90aa635d796b1ba1d48c05eebd3a7914346ff100f"
   },
   "kind": "peel",
   "kind2": "glints",
@@ -121,6 +121,19 @@
           "heavy rubble rock open",
           "wide rough stone break",
           "huge mineral boulder"
+        ]
+      },
+      "goldDrops": {
+        "e": [
+          "flashing crystal drops gold glow",
+          "golden crystal drops flashing",
+          "gold glowing crystal sparkles"
+        ],
+        "c": [
+          "chandelier crystal light burst",
+          "shimmering gold gem shards",
+          "bright gold crystal glints",
+          "golden crystal twinkle glow"
         ]
       }
     },

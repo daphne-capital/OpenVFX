@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.twilight-sky",
   "src": {
-    "effects/ambient/twilight-sky.ts": "a4bd23735f4c775ec30441646fc8bd2ff39cd65ed4bcb174c4f4f9f96c0c2974"
+    "effects/ambient/twilight-sky.ts": "875b5bf997450c05af3633db01feb12c39df6de610315936f8c705dbadb1d8d5"
   },
   "kind": "wash",
   "kind2": "sky",
@@ -100,6 +100,19 @@
         "c": [
           "bright golden afterglow",
           "faint violet overhead"
+        ]
+      },
+      "darkeningCloudSky": {
+        "e": [
+          "sky darkening between white clouds",
+          "darkening sky between clouds",
+          "blue sky darkening behind clouds"
+        ],
+        "c": [
+          "deepening cobalt sky white clouds",
+          "polarizer sky darken cloud gaps",
+          "darkening blue sky cloud bands",
+          "white clouds over darkening sky"
         ]
       }
     },

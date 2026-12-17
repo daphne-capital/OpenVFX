@@ -1,15 +1,15 @@
 {
   "id": "ambient.stag-antler-branching-growth",
-  "author": "neon",
+  "author": "build3-236",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/stag-antler-branching-growth.ts": "37c6fecda7d506cc3ccf2b78724c69f17c29676497a91363c6f7f335a490c076",
+    "effects/ambient/stag-antler-branching-growth.ts": "c893caee5698f9c11c982cf977079a71f6d80eb2d62bac514db6220d173f967e",
     "shapes/ambient-stag-antler-branching-growth.ts": "e50d7bae4f19a731e73c0c64cd8418a92e6387fd73509050abe32556faa46c5b"
   },
   "sheet": "5625db24aae1ab29fbf42489de875630c7d46fe228a421a122aa96e2fa13964d",
-  "at": "2026-12-15T12:14:37.346Z",
+  "at": "2026-12-17T02:52:54.971Z",
   "history": []
 }

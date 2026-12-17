@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/rock-cycle.ts": "53d6d259546ceb34b99f71e93fae5604bfa2b8d9c69401da1ee3a8ae493f4e21",
+    "effects/earth/rock-cycle.ts": "5e3e94b9d3a060ea39a2e1b0b34eb6f8b07a8f65a2aea31f10aec61b667fbc36",
     "shapes/earth-silt.ts": "ff8ebc3ef10a12cdda0162e728252c2e66fa967b6575d76aee95ac2f86edf951"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 83,
@@ -36,14 +36,16 @@
       "glacial",
       "desert",
       "still",
-      "shallow"
+      "shallow",
+      "saltGlint"
     ],
     "variantReach": {
       "flood": 3.804,
       "glacial": 3.804,
       "desert": 3.804,
       "still": 3.804,
-      "shallow": 1.978
+      "shallow": 1.978,
+      "saltGlint": 3.224
     },
     "closest": {
       "id": "light.glide-slope-lights",

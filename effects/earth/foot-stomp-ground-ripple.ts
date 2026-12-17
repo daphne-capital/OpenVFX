@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'earth.foot-stomp-ground-ripple',
   title: 'Foot Stomp Ground Ripple',
   category: 'earth',
+  kind: 'rings',
+  objects: ['stoneRing'],
   use: 'A carved kettlestone ring of tempo notches lights one mark at a time to a rhythmic foot stomp, pulsing shockwaves across the ground and relighting on each downbeat.',
   find: {
     en: [
@@ -327,6 +329,12 @@ export default defineEffect({
     },
   },
   variants: {
+    runeBeat: {
+      about: 'Five turquoise marks light in sequence on a dark stone seal that flashes gold on each beat.',
+      colors: ['#26faff', '#171232', '#ffc348', '#fffce2'],
+      params: { glyphCount: 5, pulseRate: 4, lineGlow: 1.65, ringRadius: 1.65, notchWidth: 0.95, gritBounce: 0, tempoSparks: 0 },
+      parts: { stompWave: { off: true }, tempoArc: { off: true }, centerSigil: { size: 0.75 } },
+    },
     hearthDrum: {
       about: 'Warm firelit tavern kettlestone: eight wide amber-and-gold notches pulsing steadily with lively bounced grit.',
       colors: ['#ffd166', '#4a3228', '#ff6b35', '#fff6d6'],

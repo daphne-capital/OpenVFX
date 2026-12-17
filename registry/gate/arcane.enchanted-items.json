@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/enchanted-items.ts": "08e352b4ec8833475562f704768cac1c653a1c9077beff06c2f8630346572105",
+    "effects/arcane/enchanted-items.ts": "b8996fd40cef20070e9d492d164d8c245c609a4915191a2b50461f89944b0691",
     "shapes/arcane-enchanted-items.ts": "31da39888cfb0b5d41a7e29b73cbc870c12c60eb440a42c507f31625e8f60162",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -39,13 +39,15 @@
       "forge",
       "runic",
       "frost",
-      "gouge"
+      "gouge",
+      "firelight"
     ],
     "variantReach": {
       "forge": 3.656,
       "runic": 3.656,
       "frost": 3.656,
-      "gouge": 3.677
+      "gouge": 3.677,
+      "firelight": 3.057
     },
     "closest": {
       "id": "ambient.idol-pop",

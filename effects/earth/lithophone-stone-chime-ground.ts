@@ -237,6 +237,8 @@ export default defineEffect({
   id: 'earth.lithophone-stone-chime-ground',
   title: 'Lithophone Stone Chime Ground',
   category: 'earth',
+  kind: 'lamprow',
+  objects: ['stairFlags'],
   source: 'lithophone-stone-chime-ground/velmorra-stair-flag-cascade',
   use: 'Flat ringing flagstones set into a broad stair light one by one from the bottom step upward as a luminous chime thread, ripples and dust climb the steps.',
   find: {
@@ -331,6 +333,21 @@ export default defineEffect({
       colors: ['#ff5a2e', '#4d3238', '#ffd24c', '#fff4d6'],
       params: { flagCount: 7, stepGap: 1.45, climbSpeed: 1.5, dustPuffs: 30 },
       parts: { chimeThread: { off: true } },
+    },
+    mistStairs: {
+      about: 'Valley mist rolling slowly up weathered grey stone stairs with lingering fog glow, rising horizontal mist wisps and no chime thread, rings or sparks.',
+      colors: ['#c5cdd4', '#565d65', '#e4eaee', '#f5f8fa'],
+      speed: 0.72,
+      density: 1.85,
+      glow: 0.56,
+      gravity: -2.4,
+      params: { flagCount: 6, stepGap: 1.15, slabWidth: 2.1, glowFade: 1.85, climbSpeed: 0.6, glintCount: 0, dustPuffs: 34 },
+      parts: {
+        chimeRing: { off: true },
+        chimeGlints: { off: true },
+        chimeThread: { off: true },
+        ringDust: { size: 4.0, stretch: [1.35, 0.72], brightness: 0.86, colors: ['#d6dee4', '#aeb8c0', '#edf2f5'] },
+      },
     },
   },
   build(fx) {
