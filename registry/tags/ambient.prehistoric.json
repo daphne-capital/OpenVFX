@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.prehistoric",
   "src": {
-    "effects/ambient/prehistoric.ts": "db5a7243466a45d289281b96becaca7ec9615d14be839299faec5c83883a83c4"
+    "effects/ambient/prehistoric.ts": "bae4310dc9c8f9ffa9d6f5ddbddcc84e197f4a63b8a8399dd58d5bfa3401c664"
   },
   "kind": "strips",
   "kind2": null,
@@ -161,6 +161,18 @@
           "marsh reeds swaying wake",
           "standalone tall grass wake",
           "green stalks ripple wave"
+        ]
+      },
+      "windBentFronds": {
+        "e": [
+          "bending fronds in wind",
+          "fern fronds in wind",
+          "wind bent palm fronds"
+        ],
+        "c": [
+          "swaying foliage",
+          "windy ferns",
+          "gusty fronds"
         ]
       }
     },

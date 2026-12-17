@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/prehistoric.ts": "db5a7243466a45d289281b96becaca7ec9615d14be839299faec5c83883a83c4",
+    "effects/ambient/prehistoric.ts": "bae4310dc9c8f9ffa9d6f5ddbddcc84e197f4a63b8a8399dd58d5bfa3401c664",
     "shapes/ambient-prehistoric.ts": "c37fe1cf69bcc71cf9e1b866f30b32f589f58b22ff55c3bc6a5e0e6ae4b668d9"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 26,
@@ -36,7 +36,8 @@
       "toxic",
       "mini",
       "sunlitFronds",
-      "tallGrassWave"
+      "tallGrassWave",
+      "windBentFronds"
     ],
     "variantReach": {
       "jungle": 3.414,
@@ -45,7 +46,8 @@
       "toxic": 3.578,
       "mini": 1.92,
       "sunlitFronds": 3.2,
-      "tallGrassWave": 3.414
+      "tallGrassWave": 3.414,
+      "windBentFronds": 3.414
     },
     "closest": {
       "id": "holy.overtone-halo-stack",

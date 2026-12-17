@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/chairlift-cable-sway.ts": "2d1efe6e60668c67f0fcb05f131c8d21294a8028a62f178ad4dadb1d328c69f0",
+    "effects/ambient/chairlift-cable-sway.ts": "bdba85da99675e1f3f422d9ab297069d61fead0971da0fce237d8576b7a5b08f",
     "shapes/ambient-chairlift-cable-sway.ts": "b426207600647c87e67d69462119213b61ae8c65ae1d42ae0aa0ceefa44b077b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -40,14 +40,16 @@
       "galeSway",
       "duskDescent",
       "calmLodge",
-      "cableShimmerPulse"
+      "cableShimmerPulse",
+      "slackPierLine"
     ],
     "variantReach": {
       "alpineMorning": 2.991,
       "galeSway": 3.155,
       "duskDescent": 3.256,
       "calmLodge": 1.929,
-      "cableShimmerPulse": 2.648
+      "cableShimmerPulse": 2.648,
+      "slackPierLine": 2.882
     },
     "closest": {
       "id": "ambient.trades",

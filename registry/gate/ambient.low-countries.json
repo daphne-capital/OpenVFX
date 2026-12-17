@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/low-countries.ts": "45f384e3e1cf12e0c6f3f386c168fd106ff3dd1a42807df0a2c130c6714f1eee",
+    "effects/ambient/low-countries.ts": "8ec50f60109c0f4d835933b30a62a9b3865e3d75723069e79ae969c5cf38056d",
     "shapes/ambient-stripes.ts": "28d5fab2a46ad578ee4473e69143e4aa1d8e14e26f50051403683f9bde895566"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 20,
@@ -34,14 +34,16 @@
       "lavender",
       "quick",
       "wide",
-      "colorBands"
+      "colorBands",
+      "bluePetals"
     ],
     "variantReach": {
       "tulips": 2.912,
       "lavender": 2.912,
       "quick": 2.912,
       "wide": 4.032,
-      "colorBands": 3.472
+      "colorBands": 3.472,
+      "bluePetals": 2.912
     },
     "closest": {
       "id": "impact.takedown-dust-cloud",

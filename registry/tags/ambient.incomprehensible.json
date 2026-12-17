@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.incomprehensible",
   "src": {
-    "effects/ambient/incomprehensible.ts": "43bc1fff97117502af8782c2210cb4cf67e490f83fc814c262bae13e0e09dc38"
+    "effects/ambient/incomprehensible.ts": "63e65c6776bab9978387a8aaae8fcbad8aceda6b29470dc6d03f85ee4c8811d4"
   },
   "kind": "glow",
   "kind2": "vapour",
@@ -133,6 +133,17 @@
           "steaming hot tea cup",
           "turbulent boiling mist",
           "simmering cup overflow"
+        ]
+      },
+      "softRim": {
+        "e": [
+          "cup rim glowing softly",
+          "glowing cup rim",
+          "soft rim light cup"
+        ],
+        "c": [
+          "warm glowing teacup",
+          "lit porcelain cup rim"
         ]
       }
     },

@@ -1,16 +1,16 @@
 {
   "id": "ambient.philippines",
-  "author": "build-d-783",
+  "author": "build-d-982",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/philippines.ts": "754d81eb0e648183a83a2620e3df304465f0387462be9220741d6dde22cb8f9f",
+    "effects/ambient/philippines.ts": "029d0f869b8ba3be5a5ba49d0616f4896328197dcdfe9dfd8def22e8adc0b01e",
     "shapes/ambient-parol.ts": "71d68f7d8edeafc80cadb4e8719c2940827771dc8ff091829a2568e42c02128e",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "488e487457bcf20771db67b847b5c964b7db1df0f88d6d87a9f2bf675f609bcd",
-  "at": "2026-12-17T11:30:44.610Z",
+  "at": "2026-12-17T12:46:50.832Z",
   "history": []
 }

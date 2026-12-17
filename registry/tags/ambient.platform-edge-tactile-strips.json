@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.platform-edge-tactile-strips",
   "src": {
-    "effects/ambient/platform-edge-tactile-strips.ts": "8d11c6836873b4fb354579fd339ab95f0dbf3c96b9340c65872a0dfaecc3c1dc"
+    "effects/ambient/platform-edge-tactile-strips.ts": "6a725bf33e3f2ddeb6eedb68953577e977dfc83ec049ed48ac261e9c7a17016e"
   },
   "kind": "sweep",
   "kind2": "lamprow",
@@ -133,6 +133,18 @@
           "platform dust in light",
           "metro platform dust haze",
           "train light dust drift"
+        ]
+      },
+      "clearFlatGlint": {
+        "e": [
+          "clear strip glinting flat",
+          "flat clear strip glint",
+          "translucent strip glint"
+        ],
+        "c": [
+          "glass strip sheen",
+          "clear acrylic reflection",
+          "flat shiny strip"
         ]
       }
     },

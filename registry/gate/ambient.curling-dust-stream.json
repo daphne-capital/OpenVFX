@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/curling-dust-stream.ts": "1cdb84cb5f487367d93a3af26996925f49b410dfed625ec0a6a54d913b0d6e3c"
+    "effects/ambient/curling-dust-stream.ts": "0bc353ab10fc18eb45e30b92615450bccc011e2404b25ab41c3899c554263d00"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "forces-kept",
     "floor-kept"
@@ -33,12 +33,14 @@
     "variants": [
       "lakeCurrent",
       "pollen",
-      "ash"
+      "ash",
+      "sunsetDust"
     ],
     "variantReach": {
       "lakeCurrent": 2.156,
       "pollen": 2.12,
-      "ash": 2.12
+      "ash": 2.12,
+      "sunsetDust": 2.152
     },
     "closest": {
       "id": "ice.fat-tyre-snow-bike",

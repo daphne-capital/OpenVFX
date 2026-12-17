@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.monster-hunters",
   "src": {
-    "effects/ambient/monster-hunters.ts": "f580debb417a7d33c514c6a7a5dbcd54805669fd361703901bb0e397170617dd"
+    "effects/ambient/monster-hunters.ts": "795a2441753993a1c8989ba72b72b01d4ba734c929c554fd646a4455c618a6fb"
   },
   "kind": "drops",
   "kind2": "creep",
@@ -129,6 +129,17 @@
           "ultraviolet footprints fading in sand",
           "purple tracks in sand",
           "fading violet paw prints"
+        ]
+      },
+      "mossyPrints": {
+        "e": [
+          "fading hoof prints in moss",
+          "mossy prints",
+          "footprints in moss"
+        ],
+        "c": [
+          "fading forest tracks",
+          "green moss trail"
         ]
       }
     },

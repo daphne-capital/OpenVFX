@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-poly",
   "src": {
-    "effects/ambient/low-poly.ts": "b086349faec458b81ee0387a1831b8bd4b9a9d3a44927527e6651bcde8b40cad"
+    "effects/ambient/low-poly.ts": "6836bc0f5612eed3676d54713663dcb7c9a8efe320260c434536b4617598d581"
   },
   "kind": "sweep",
   "kind2": null,
@@ -138,6 +138,18 @@
           "pale badlands desert peaks",
           "sun scorched bone badlands",
           "ivory desert ridge skyline"
+        ]
+      },
+      "dirtRidgeShadows": {
+        "e": [
+          "sharpening shadows on dirt ridges",
+          "dirt ridge shadows",
+          "shadows on dirt ridges"
+        ],
+        "c": [
+          "sharp terrain shadows",
+          "darkening earth ridges",
+          "earthen ridge shadow sweep"
         ]
       }
     },

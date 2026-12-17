@@ -148,6 +148,12 @@ export default defineEffect({
       params: { spread: 1, slipTime: 0.8, hold: 1.2, tint: 0.2, lift: 0, grain: 0, vignette: 1.2, ragged: 0 },
       parts: { wash: { off: true }, origin: { off: true } },
     },
+    developingSmear: {
+      about: 'A ragged chemical smear and milky haze spreading across a grainy developing photo and fading clear.',
+      colors: ['#8c7258', '#3b2e22', '#c4b49e', '#f2eadc'],
+      params: { spread: 0.5, slipTime: 0.9, hold: 0.5, tint: 1.3, lift: 1.3, grain: 1.4, vignette: 0.5, ragged: 1 },
+      parts: { origin: { off: true } },
+    },
   },
   build(fx) {
     slip(fx, false);

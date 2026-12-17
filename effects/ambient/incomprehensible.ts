@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.incomprehensible',
   title: 'Ultraviolet teacup',
   category: 'ambient',
+  kind: 'glow',
+  objects: ['cup'],
   use: 'An everyday object turns out to be lit by a colour that should not exist: a cup, a lamp or a doorknob in a strange-world scene. Play it on the object when the player first notices the wrongness.',
   find: {
     en: ['ultraviolet teacup', 'impossible colour', 'impossible color', 'uncanny glow', 'strange object', 'eerie steam', 'unseeable colour', 'beyond the spectrum', 'glazed cup lights up'],
@@ -56,6 +58,13 @@ export default defineEffect({
     boil: {
       about: 'A cup about to boil over: thick, fast, curling steam from a barely tinted glaze.',
       params: { steamAmount: 34, steamSpeed: 1.8, steamHeight: 1.6, curl: 2, bloom: 0.5, depth: 0.3 },
+    },
+    softRim: {
+      about: 'A porcelain cup with only its rim glowing softly in warm light, without steam or sparks.',
+      colors: ['#ffdca8', '#d99a5b', '#fff0d4', '#fffcf5'],
+      parts: { steam: { off: true }, sparkles: { off: true } },
+      params: { bloom: 0.35, depth: 0.15, rimGlow: 1.5 },
+      speed: 0.8,
     },
   },
   build(fx) {

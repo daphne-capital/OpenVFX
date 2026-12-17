@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.plankton",
   "src": {
-    "effects/ambient/plankton.ts": "1646b6e37f1e1b97e2dda9603ce3424c937dad5ee4ba75085d305b8bb0beb2cc"
+    "effects/ambient/plankton.ts": "8e82c9e9130a94ad024ea49de909c6fb1743290772b45c8cb97334bf02709083"
   },
   "kind": "glow",
   "kind2": null,
@@ -165,6 +165,18 @@
           "ocean bioluminescence flash ripple",
           "luminous blue plankton pulse ring",
           "aquatic glowing ring halo"
+        ]
+      },
+      "bellRings": {
+        "e": [
+          "fading underwater bell rings",
+          "underwater bell rings",
+          "submerged bell rings"
+        ],
+        "c": [
+          "fading sea bell ripples",
+          "underwater sound rings",
+          "deep water bell pulse"
         ]
       }
     },

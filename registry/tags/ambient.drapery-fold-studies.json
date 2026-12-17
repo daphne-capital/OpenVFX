@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.drapery-fold-studies",
   "src": {
-    "effects/ambient/drapery-fold-studies.ts": "47c0c99c2fa48817c122af1376a095b4fcd5b884b3d92057a83577e260e45a7c"
+    "effects/ambient/drapery-fold-studies.ts": "6373c9e9ba7ccb7d5bec0b062a6a0742fd8bf8cc3cee44333f9ef54f943b3502"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -121,6 +121,18 @@
           "no dust motes",
           "crisp neutral folds",
           "plain rail study"
+        ]
+      },
+      "swellingPleats": {
+        "e": [
+          "swelling fabric pleats",
+          "billowing cloth pleats",
+          "swelling pleated cloth"
+        ],
+        "c": [
+          "swelling linen folds",
+          "billowing drapery pleats",
+          "full pleated fabric"
         ]
       }
     },

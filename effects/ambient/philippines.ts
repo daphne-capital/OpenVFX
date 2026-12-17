@@ -108,6 +108,22 @@ export default defineEffect({
         embers: { colors: ['#66f8ff', '#ff6ef0', '#ffe966'], size: 1.5, speed: 0.5, stretch: [2.4, 2.4], brightness: 1.4 },
       },
     },
+    spinningPaper: {
+      about: 'A four-pointed white paper star spinning rapidly, trailing bright golden light rays and glowing sparks.',
+      colors: { primary: '#f5f0e6', secondary: '#b8afa0', accent: '#ffd966', core: '#ffffff' },
+      speed: 2,
+      density: 1.8,
+      glow: 1.25,
+      gravity: 0,
+      params: { ribs: 4, paper: 0.25, reach: 4.2, size: 1.5, wedge: 0.28, warmth: 0.35, turn: 3, embers: 20, tassel: 0.5, sway: 0 },
+      parts: {
+        string: { off: true },
+        tassel: { off: true },
+        glow: { brightness: 0.6 },
+        wedges: { colors: ['#ffe580', '#fff6cc'], brightness: 1.2 },
+        embers: { colors: ['#ffffff', '#ffe066', '#ffb833'], size: 1.4, speed: 1.3, stretch: [1.6, 0.7], brightness: 1.3 },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

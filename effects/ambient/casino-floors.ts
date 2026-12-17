@@ -147,6 +147,11 @@ export default defineEffect({
       about: 'A ghostly wheel: cold silver glints on a blue and violet wheel, lamp straight above.',
       colors: ['#5b6cff', '#1a1458', '#b9c6ff', '#f0f4ff'], params: { lamp: 1.57, glint: 1.4, friction: 0.7 },
     },
+    metalRim: {
+      about: 'A spinning dark steel wheel with a bright chrome rim catching a sharp white gleam.',
+      colors: ['#58626e', '#262b33', '#c8d6e5', '#ffffff'],
+      params: { glint: 2, spinSpeed: 5.5, friction: 1, studs: 32, sparks: 0, hub: 0.16 },
+    },
   },
   build(fx) {
     buildWheel(fx, false);

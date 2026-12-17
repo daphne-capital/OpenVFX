@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.cold-war",
   "src": {
-    "effects/ambient/cold-war.ts": "37fd87ce0933a16f598c843a6e91407577d4e3633f0f6e0b892be69e53911106"
+    "effects/ambient/cold-war.ts": "d3c1c0eb5a69c38ca609fc82d36fc6b983dec05479d1f21b9b093e4767595b00"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -147,6 +147,18 @@
           "nighttime asphalt light cone",
           "parking lot high lamp glow",
           "racetrack pit stop lamp beam"
+        ]
+      },
+      "lampLine": {
+        "e": [
+          "unspooling line with small lamps",
+          "string of small lamps",
+          "line of lights turning on"
+        ],
+        "c": [
+          "unrolling light cable",
+          "sequential lamp line",
+          "glowing line with bulbs"
         ]
       }
     },

@@ -286,6 +286,8 @@ export default defineEffect({
   id: 'ambient.bunker-door-unseal',
   title: 'Bunker Door Unseal',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['gasket'],
   use: 'A sealed steel bunker hatch breaks its rubber gasket under pressure: fine mist puffs out in a widening ring, bends the air above the frame, and thins away. Play it centred on the hatch.',
   find: {
     en: ['bunker door unseal', 'gasket hiss', 'hatch unseal', 'pressure release', 'steam ring', 'airlock seal', 'vault door', 'mist ring'],
@@ -377,6 +379,19 @@ export default defineEffect({
       scale: 0.8,
       params: { hissLength: 0.56, mistDensity: 14, jetForce: 0.7, clamps: 6, condensation: 22 },
       parts: { vaporDrift: { off: true } },
+    },
+    steamRing: {
+      about: 'A soft white puff of steam forming a compact ring and rising upward before thinning away.',
+      colors: ['#edf3f8', '#b8c6d4', '#ffffff', '#ffffff'],
+      glow: 0.35,
+      shake: 0,
+      params: { ringRadius: 0.75, mistDensity: 32, hissLength: 0.95, jetForce: 0.45, vaporLift: 1.8, condensation: 0 },
+      parts: {
+        gasket: { off: true },
+        pressureWave: { off: true },
+        hissJets: { off: true },
+        condensation: { off: true },
+      },
     },
   },
   build(fx) {

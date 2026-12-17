@@ -115,6 +115,23 @@ export default defineEffect({
       intensity: 1.15,
       glow: 1.4,
     },
+    strainingRope: {
+      about: 'Thick taut rope strands straining out of a tight knot, glowing bright blue as electric blue light surges through the fibers and sheds glowing blue filaments.',
+      colors: ['#38b6ff', '#1652c8', '#7ce8ff', '#dcf8ff'],
+      params: { fiber: 0.28, knot: 0.85, reach: 1.8, spread: 0.45, wave: 0.05, pulseSpeed: 0.9, pulseLength: 0.5, fibres: 24, tipSize: 1.2 },
+      parts: {
+        lens: { off: true },
+        needle: { off: true },
+        knot: { glow: 1.2 },
+        threads: { glow: 1.3 },
+        pulse: { colors: ['#9beeff', '#2ea8ff'], glow: 1.6 },
+        tips: { colors: ['#5cd4ff', '#dcf8ff'], glow: 1.3 },
+        fibres: { size: 1.25, glow: 1.5 },
+      },
+      intensity: 1.25,
+      glow: 1.5,
+      speed: 0.9,
+    },
   },
   source: 'paradox/third-end-of-the-thread',
   build(fx) {

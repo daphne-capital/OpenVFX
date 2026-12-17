@@ -395,6 +395,28 @@ export default defineEffect({
         staticGlints: { colors: ['#ffbe3d', '#ff7b14', '#ffefab'], blend: 'add', size: 0.72 },
       },
     },
+    paperTagWarp: {
+      about: 'A matte kraft paper tag peeling upward with strong corner curl and warped edge lift.',
+      colors: ['#e6d2ad', '#856643', '#c7a474'],
+      glow: 0,
+      speed: 0.85,
+      params: {
+        liftHeight: 0.52,
+        hangTilt: 0.34,
+        puffyDome: 0.35,
+        curlTightness: 1.4,
+        peelSpeed: 0.72,
+        waxSheen: 0.2,
+        stickerScale: 1.05,
+        sparkleCount: 0,
+      },
+      parts: {
+        waxBacking: { off: true },
+        peelCrease: { off: true },
+        peelSheen: { off: true },
+        staticGlints: { off: true },
+      },
+    },
   },
   source: 'puffy-sticker-peel/waxy-backing-corner-lift',
   build(fx) {

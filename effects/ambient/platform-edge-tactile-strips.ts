@@ -327,6 +327,28 @@ export default defineEffect({
         edgePulse: { off: true },
       },
     },
+    clearFlatGlint: {
+      about: 'A translucent flat clear strip with crisp silver-white light glinting smoothly across its surface.',
+      colors: ['#e6f4ff', '#bcd6eb', '#ffffff'],
+      glow: 1.15,
+      params: {
+        stripLength: 3.0,
+        stripWidth: 0.75,
+        domeHeight: 0.35,
+        glintStrength: 1.9,
+        sweepPasses: 2,
+        flashRate: 6,
+        dustRate: 0,
+      },
+      parts: {
+        tileStrip: { opacity: 0.36, brightness: 1.25 },
+        domes: { off: true },
+        sunSweep: { colors: ['#ffffff', '#f0f8ff', '#cde6ff'], brightness: 1.4, glow: 1.3 },
+        domeFlashes: { colors: ['#ffffff', '#e6f5ff'], size: 0.75, opacity: 0.85 },
+        dustMotes: { off: true },
+        edgePulse: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paradox",
   "src": {
-    "effects/ambient/paradox.ts": "b557441854a2a3c6333afc4132af6c595208af29389d28c6f6004c6c9a93bcb2"
+    "effects/ambient/paradox.ts": "f8082640a634b791ab5fbdcd067c5298e6738326a98c585f6198d30e0e865ecc"
   },
   "kind": "pathpulse",
   "kind2": "cord",
@@ -187,6 +187,18 @@
           "needle sewing glowing gold",
           "radiant gold thread gleam",
           "magic golden stitched knot"
+        ]
+      },
+      "strainingRope": {
+        "e": [
+          "straining rope fibers glowing blue",
+          "glowing blue rope fibers",
+          "blue glowing straining rope"
+        ],
+        "c": [
+          "taut blue rope strands",
+          "electric blue knotted rope",
+          "glowing blue cord fibers"
         ]
       }
     },

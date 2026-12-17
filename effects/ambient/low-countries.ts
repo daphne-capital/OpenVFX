@@ -53,6 +53,12 @@ export default defineEffect({
       colors: { secondary: '#0077ff', primary: '#ff2e93', accent: '#ffd000', core: '#8b5cf6' },
       params: { stripes: 7, sweepSpeed: 1.0, fieldWidth: 3.1, fieldHeight: 1.8, planted: 0.85, bloom: 1, haze: 0, petals: 0, rise: 0 },
     },
+    bluePetals: {
+      about: 'Blue flower rows with bright blue petals lifting off the field.',
+      colors: { secondary: '#143d8c', primary: '#3b82f6', accent: '#60a5fa', core: '#dbeafe' },
+      params: { stripes: 8, petals: 32, haze: 2, bloom: 0.9, rise: 0.5 },
+      parts: { petals: { size: 1.8 } },
+    },
   },
   build(fx) {
     const k = Math.sqrt(fx.intensity);

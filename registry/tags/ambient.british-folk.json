@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.british-folk",
   "src": {
-    "effects/ambient/british-folk.ts": "b4cf40c55b1535b571be667815e365ab0728a6c227993528dce55c8ef5c85e7b"
+    "effects/ambient/british-folk.ts": "627b12f4f30e8b76b76872ab86d0c94ae7af927949fa0abd361077e10dc5ece9"
   },
   "kind": "orbit",
   "kind2": "spray",
@@ -122,6 +122,18 @@
           "compact spark pinwheel",
           "tiny gentle firework wheel",
           "soft flare mini spinner"
+        ]
+      },
+      "pulleySparks": {
+        "e": [
+          "spinning pulley wheel with sparks",
+          "pulley wheel sparks",
+          "spinning metal pulley"
+        ],
+        "c": [
+          "grinding wheel sparks",
+          "mechanical wheel sparks",
+          "friction sparks wheel"
         ]
       }
     },

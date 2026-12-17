@@ -42,7 +42,7 @@ export default defineEffect({
   extent: 2.2,
   extentMax: 3,
   kind: 'peel',
-  objects: [],
+  objects: ['top', 'left', 'bottom', 'right'],
   params: {
     radius: { default: 2.1, min: 1.1, max: 2.9, about: 'Half the span of the fabric frame.' },
     depth: { default: 0.34, min: 0.24, max: 0.52, about: 'How far the fabric extends inward.' },
@@ -74,6 +74,12 @@ export default defineEffect({
       colors: ['#b9f7ff', '#356994', '#519bef'],
       params: { depth: 0.25, folds: 4, fringe: 0.07, hold: 0.09, curl: 0.055 },
       speed: 1.35,
+    },
+    shiverTremor: {
+      about: 'A tight, rapidly rippling pale frame that shivers with a tremor as it fades out.',
+      colors: ['#d8ecff', '#537291', '#9bc8f0'],
+      params: { depth: 0.24, folds: 9, curl: 0.05, flutter: 2.1, fringe: 0.01, hold: 0.08 },
+      speed: 1.75,
     },
   },
   build(fx) { drape(fx, false); },

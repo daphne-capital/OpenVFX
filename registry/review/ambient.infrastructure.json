@@ -1,14 +1,14 @@
 {
   "id": "ambient.infrastructure",
-  "author": "build-d-430",
+  "author": "build-d-949",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/infrastructure.ts": "ba4b8983346eaf6a54c3526e78210d039587b14cad402538598fe941b47b6c30"
+    "effects/ambient/infrastructure.ts": "dc0bed4058a40a8a70b2e4e9ff806ed72dc14199619e7c96398fc7797343c862"
   },
   "sheet": "19738073b7d9bf59a653ecafc0446524cbb47b0b9f83e3ef7df498c2a9058009",
-  "at": "2026-12-17T08:26:17.537Z",
+  "at": "2026-12-17T12:37:53.456Z",
   "history": []
 }

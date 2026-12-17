@@ -140,6 +140,17 @@ export default defineEffect<Params>({
       },
       parts: { hills: { off: true }, fence: { off: true }, seam: { off: true } },
     },
+    lampLine: {
+      about: 'A glowing line unspooling across the frame with small warm lamps lighting up one by one along it.',
+      colors: ['#e88a1a', '#7a3508', '#ffbd4a'],
+      scale: 1.2,
+      glow: 1,
+      params: {
+        length: 13, spacing: 1.25, postHeight: 1.1, hills: 0.3, switchOn: 2.2,
+        brightness: 1.45, flicker: 0.15, pool: 0.95, dust: 0,
+      },
+      parts: { hills: { off: true }, fence: { off: true }, beams: { off: true } },
+    },
   },
   source: 'cold-war/fence-line-horizon',
   build(fx) {

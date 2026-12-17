@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.performance",
   "src": {
-    "effects/ambient/performance.ts": "b151af0fd44e423075d09d3404c0753f98e48a1f1dd8c6aa2aa6157a06937980"
+    "effects/ambient/performance.ts": "bd76605c8f8deb0c8a974d6c3386ab922bb267d1cc478865da96eebc60acc8b0"
   },
   "kind": "spray",
   "kind2": "motes",
@@ -164,6 +164,17 @@
           "falling parchment strip cascade",
           "weathered cardboard shreds dropping",
           "dry paper debris shower"
+        ]
+      },
+      "mothPaper": {
+        "e": [
+          "loose paper fluttering like moth",
+          "fluttering loose paper",
+          "moth-like paper flutter"
+        ],
+        "c": [
+          "loose parchment paper",
+          "paper fluttering in air"
         ]
       }
     },

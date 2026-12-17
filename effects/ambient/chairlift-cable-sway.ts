@@ -396,6 +396,23 @@ export default defineEffect({
         cableGlints: { offset: [0, -0.94], size: 1.75 },
       },
     },
+    slackPierLine: {
+      about: 'Slack hemp mooring line hanging in a gentle catenary and swaying softly between pier pilings.',
+      colors: ['#b88c52', '#5a3d20', '#d9b578', '#f5e6c8'],
+      speed: 0.75,
+      scale: 1.25,
+      intensity: 1.25,
+      glow: 0.35,
+      params: { cableSlope: 0, haulSpeed: 0, swingRate: 1, snowFlurries: 0, cableGlints: 0 },
+      parts: {
+        chairs: { off: true },
+        chairShadows: { off: true },
+        snowSlope: { off: true },
+        snowFlurries: { off: true },
+        cableGlints: { off: true },
+        haulCable: { offset: [0, -0.92], colors: ['#b88c52', '#5a3d20', '#d9b578'], size: 2.0 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.casino-floors",
   "src": {
-    "effects/ambient/casino-floors.ts": "5058a663853c35ec39a3ab77030963d245570567d7af404cb7c9c6e4bedd9727"
+    "effects/ambient/casino-floors.ts": "74ab1cedf823c653ea72ab77656b6a157d56ccb8b9b1cbf14c9a386901d8670c"
   },
   "kind": "orbit",
   "kind2": null,
@@ -122,6 +122,17 @@
           "spectral violet casino wheel",
           "haunted parlor spinner",
           "eerie silver glints"
+        ]
+      },
+      "metalRim": {
+        "e": [
+          "spinning metal wheel rim gleam",
+          "metal wheel rim glint",
+          "chrome wheel rim shine"
+        ],
+        "c": [
+          "spinning steel wheel",
+          "metallic wheel gleam"
         ]
       }
     },

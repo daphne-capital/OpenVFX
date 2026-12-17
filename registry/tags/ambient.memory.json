@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.memory",
   "src": {
-    "effects/ambient/memory.ts": "9e63a8fb7eaf95a698e23102d4d6ac76651903212d763db5b2cd584a1b5ea3ca"
+    "effects/ambient/memory.ts": "c3afd6d5a537628aafa152e6f158dbcad617153cacbb4ceb2c27c3946d169067"
   },
   "kind": "wash",
   "kind2": null,
@@ -139,6 +139,17 @@
           "warm amber corner glow",
           "gilded screen edge border",
           "soft gold frame vignette"
+        ]
+      },
+      "developingSmear": {
+        "e": [
+          "smear fading on developing photo",
+          "developing photo chemical smear",
+          "fading stain on photo"
+        ],
+        "c": [
+          "darkroom developer wash",
+          "photo print haze clearing"
         ]
       }
     },

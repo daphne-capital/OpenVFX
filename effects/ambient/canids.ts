@@ -28,6 +28,8 @@ export default defineEffect({
   id: 'ambient.canids',
   title: 'Lone howl',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['ridge', 'wolf'],
   use: 'A wolf on a snowy ridge raises its muzzle to the moon and a pale ring of sound spreads over the valley, curling the falling snow. Play it where the wolf stands.',
   find: {
     en: ['wolf howl', 'howling wolf', 'lone howl', 'moonlit wolf', 'sound ring', 'winter night', 'snow valley', 'wolf call', 'wild dog'],
@@ -69,6 +71,12 @@ export default defineEffect({
     clear: {
       about: 'A still, clear night: no falling snow and no flurries, just the wolf, the moon and the rings.',
       params: { snow: 0, flurry: 0 }, parts: { snow: { off: true } },
+    },
+    silhouette: {
+      about: 'A stark dark wolf silhouette standing on a bright snowy ridge beneath a pale moon.',
+      colors: ['#d8e8f8', '#0c1018', '#8aa6c4', '#f4f9ff'],
+      params: { wolfSize: 1.2, moonSize: 1.3, snow: 10, flurry: 0 },
+      parts: { howl: { off: true } },
     },
   },
   build(fx) {

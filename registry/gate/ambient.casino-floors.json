@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/casino-floors.ts": "5058a663853c35ec39a3ab77030963d245570567d7af404cb7c9c6e4bedd9727",
+    "effects/ambient/casino-floors.ts": "74ab1cedf823c653ea72ab77656b6a157d56ccb8b9b1cbf14c9a386901d8670c",
     "shapes/ambient-casino-floors.ts": "7ed85afed0c03814ea931421ee1b0d880e5fcf4265a5aa4d72156a97378e1b1f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 7,
@@ -36,13 +36,15 @@
       "royal",
       "jackpot",
       "carnival",
-      "moonlit"
+      "moonlit",
+      "metalRim"
     ],
     "variantReach": {
       "royal": 2.232,
       "jackpot": 2.641,
       "carnival": 1.307,
-      "moonlit": 2.232
+      "moonlit": 2.232,
+      "metalRim": 1.923
     },
     "closest": {
       "id": "tech.transformer-coil-hum",

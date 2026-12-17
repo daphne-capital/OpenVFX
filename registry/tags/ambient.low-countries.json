@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.low-countries",
   "src": {
-    "effects/ambient/low-countries.ts": "45f384e3e1cf12e0c6f3f386c168fd106ff3dd1a42807df0a2c130c6714f1eee"
+    "effects/ambient/low-countries.ts": "8ec50f60109c0f4d835933b30a62a9b3865e3d75723069e79ae969c5cf38056d"
   },
   "kind": "sweep",
   "kind2": null,
@@ -133,6 +133,18 @@
         "c": [
           "drifting rainbow bands",
           "color bands wipe"
+        ]
+      },
+      "bluePetals": {
+        "e": [
+          "blue petals lifting off field",
+          "blue flower field petals",
+          "blue petals drifting up"
+        ],
+        "c": [
+          "blue blossom field",
+          "bluebell field petals",
+          "sky blue petals rising"
         ]
       }
     },

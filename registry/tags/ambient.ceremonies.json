@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ceremonies",
   "src": {
-    "effects/ambient/ceremonies.ts": "225598e6c1626f91665d9d741de3fbebab7fb523f789334e7849458562c38f62"
+    "effects/ambient/ceremonies.ts": "805dbadf00c0f4c05a2aeefa33b5de8d7b6115aee317e51cd915236ff3b0f36a"
   },
   "kind": "spray",
   "kind2": null,
@@ -122,6 +122,17 @@
           "modest floral scatter",
           "matte no glints",
           "delicate short throw"
+        ]
+      },
+      "yellowFlowers": {
+        "e": [
+          "yellow flowers scattered along street",
+          "yellow flower petals on road",
+          "scattered yellow blossoms"
+        ],
+        "c": [
+          "marigold petals street parade",
+          "golden petals scattered ground"
         ]
       }
     },

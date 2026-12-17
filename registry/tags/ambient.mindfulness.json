@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mindfulness",
   "src": {
-    "effects/ambient/mindfulness.ts": "8680e120f042cafc7f1b35f3a2da234084092d7cb942cefcae0827734351a59b"
+    "effects/ambient/mindfulness.ts": "0815a2bdc275bce341fe262d6d91fd6252df1a04421b3ff3c855a9b30535278c"
   },
   "kind": "cord",
   "kind2": null,
@@ -132,6 +132,17 @@
           "woven rope net counter",
           "hemp net tally line",
           "nautical knot counter"
+        ]
+      },
+      "slidingBeads": {
+        "e": [
+          "sliding beads lighting up",
+          "glowing sliding beads",
+          "beads lighting up"
+        ],
+        "c": [
+          "lit beads on string",
+          "abacus beads glowing"
         ]
       }
     },

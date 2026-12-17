@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/life.ts": "08f34016f200239bb209d8961dd8929004bad26dffe491b727a3d91becb05926",
+    "effects/ambient/life.ts": "ba012b6457b21eff6eb659a49eb8cf70275ff8c3c2aebf0d4ee3ee61cb1d13c7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "disc-hole-zero"
   ],
@@ -44,14 +44,16 @@
       "mini",
       "autumn",
       "toxic",
-      "glowing"
+      "glowing",
+      "branchingRoot"
     ],
     "variantReach": {
       "giant": 3.484,
       "mini": 1.7,
       "autumn": 2.195,
       "toxic": 2.166,
-      "glowing": 2.174
+      "glowing": 2.174,
+      "branchingRoot": 2.486
     },
     "closest": {
       "id": "smoke.column",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.chairlift-cable-sway",
   "src": {
-    "effects/ambient/chairlift-cable-sway.ts": "2d1efe6e60668c67f0fcb05f131c8d21294a8028a62f178ad4dadb1d328c69f0"
+    "effects/ambient/chairlift-cable-sway.ts": "bdba85da99675e1f3f422d9ab297069d61fead0971da0fce237d8576b7a5b08f"
   },
   "kind": "cord",
   "kind2": "motes",
@@ -141,6 +141,17 @@
           "humming cable light shimmer",
           "sparkling overhead steel cable",
           "vibrating power line shimmer"
+        ]
+      },
+      "slackPierLine": {
+        "e": [
+          "slack pier line swaying gently",
+          "swaying pier mooring line",
+          "slack dock rope swaying"
+        ],
+        "c": [
+          "harbor rope hanging gently",
+          "loose hemp line catenary"
         ]
       }
     },

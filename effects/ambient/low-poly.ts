@@ -61,6 +61,10 @@ export default defineEffect({
       about: 'Jagged sun-bleached desert bone ridges in chalky ivory and dusty sand shadows under a harsh desert sun.',
       colors: ['#f7f0e1', '#8d7356', '#dfd0b8', '#fff4d2'], params: { facets: 11, ridgeHeight: 0.88, duty: 0.82, shade: 0.85, farRange: 0.65, sun: 1.2, sunAngle: 0.25, glints: 2 }, speed: 0.85,
     },
+    dirtRidgeShadows: {
+      about: 'Sharpening dark shadows sweeping across earthy dirt ridges in high-contrast brown and ochre tones.',
+      colors: ['#c8925a', '#2b1a10', '#8c5832', '#e8cfa8'], params: { facets: 10, ridgeHeight: 0.58, duty: 0.42, shade: 0.95, farRange: 0.5, sun: 0, sunAngle: 0.9, glints: 0 }, parts: { glints: { off: true } }, speed: 0.9,
+    },
   },
   build(fx) {
     const P = fx.p;

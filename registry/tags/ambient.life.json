@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.life",
   "src": {
-    "effects/ambient/life.ts": "08f34016f200239bb209d8961dd8929004bad26dffe491b727a3d91becb05926"
+    "effects/ambient/life.ts": "ba012b6457b21eff6eb659a49eb8cf70275ff8c3c2aebf0d4ee3ee61cb1d13c7"
   },
   "kind": "growth",
   "kind2": null,
@@ -136,6 +136,17 @@
           "bioluminescent plant sprout",
           "glowing magic seed grows",
           "enchanted seedling light"
+        ]
+      },
+      "branchingRoot": {
+        "e": [
+          "root growing two branches",
+          "branching root",
+          "root sprouting side branches"
+        ],
+        "c": [
+          "underground root growth",
+          "root system"
         ]
       }
     },

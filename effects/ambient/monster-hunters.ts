@@ -80,6 +80,12 @@ export default defineEffect({
       about: 'A long mudflat trail in brown: ten small prints, with no rain drawn, only the splashes.',
       colors: ['#b08a5a', '#5d4126', '#f4e2c0', '#d9b27a'], params: { prints: 10, printSize: 0.8, rowLength: 3.6, splash: 20 }, parts: { rain: { off: true } },
     },
+    mossyPrints: {
+      about: 'A staggered trail of mossy green prints that soften and fade into the forest floor.',
+      colors: ['#78b84c', '#3d6e2e', '#b6e07a', '#dff5b3'], glow: 0.35,
+      params: { prints: 6, printSize: 1.15, rowLength: 3.4, stride: 0.22, depth: 1.0, edgeSoften: 1.35, fillRate: 1.5, splash: 0 },
+      parts: { rain: { off: true }, mist: { off: true }, light: { off: true } },
+    },
   },
   build(fx) {
     const n = Math.max(3, Math.round(fx.p.prints));

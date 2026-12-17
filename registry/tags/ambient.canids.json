@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.canids",
   "src": {
-    "effects/ambient/canids.ts": "488cc49416612f7fd6b30cb9e261c4ca74e94be1af8dcb9e4403eeaf3d04e5d2"
+    "effects/ambient/canids.ts": "6284b555dedd77a47f05ed5179d90006f8c05f3348a70332b779c7b0db2ecb29"
   },
   "kind": "rings",
   "kind2": "motes",
@@ -129,6 +129,17 @@
           "still calm winter wolf",
           "clean moon and rings",
           "quiet frostless night howl"
+        ]
+      },
+      "silhouette": {
+        "e": [
+          "dark silhouettes on snowy ridge",
+          "dark silhouette on snowy ridge",
+          "wolf silhouette on snow"
+        ],
+        "c": [
+          "moonlit snow ridge silhouette",
+          "black wolf on snow"
         ]
       }
     },

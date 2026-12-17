@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.orchards",
   "src": {
-    "effects/ambient/orchards.ts": "7b2645314b27367dfe066fd481b3f21b1f534c2f943e657d31f66cabd37ff5f7"
+    "effects/ambient/orchards.ts": "5534f1dfd49c17a816e6955263682728196b4dc2356ac7a449d7cb76f35c9fa5"
   },
   "kind": "motes",
   "kind2": null,
@@ -146,6 +146,17 @@
           "warm amber sunset petals",
           "fading golden hour blossom",
           "glowing sunset flower petals"
+        ]
+      },
+      "snowSlide": {
+        "e": [
+          "snow sliding off branches",
+          "snow falling off branch",
+          "snow shedding from branch"
+        ],
+        "c": [
+          "winter branch snow",
+          "snowy tree branch"
         ]
       }
     },

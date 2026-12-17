@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.fading-cloth-border",
   "src": {
-    "effects/ambient/fading-cloth-border.ts": "7ecbfb7397f99e544f7a8b6141a2c8bbf30bd948cad5049a128d761bdbc231f1"
+    "effects/ambient/fading-cloth-border.ts": "d02b353555910e094ceea77d3dd499094e989cc2941324036b02e0e54c85894c"
   },
   "kind": "peel",
   "kind2": null,
@@ -36,6 +36,18 @@
         ],
         "c": [
           "street performance ending"
+        ]
+      },
+      "shiverTremor": {
+        "e": [
+          "shivering frame tremor fading out",
+          "shivering border fading out",
+          "trembling frame fade"
+        ],
+        "c": [
+          "quivering edge border",
+          "cold shiver frame",
+          "vibrating border fade out"
         ]
       }
     }

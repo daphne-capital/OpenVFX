@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/mindfulness.ts": "8680e120f042cafc7f1b35f3a2da234084092d7cb942cefcae0827734351a59b",
+    "effects/ambient/mindfulness.ts": "0815a2bdc275bce341fe262d6d91fd6252df1a04421b3ff3c855a9b30535278c",
     "shapes/ambient-mindfulness.ts": "6b50a359565e72716db32527dae6cca23150af89a073a1c3bfbf37eb7b2cc06d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 9,
@@ -37,14 +37,16 @@
       "moonlit",
       "quick",
       "jade",
-      "hangingNet"
+      "hangingNet",
+      "slidingBeads"
     ],
     "variantReach": {
       "mala": 3,
       "moonlit": 3,
       "quick": 3,
       "jade": 4,
-      "hangingNet": 3.8
+      "hangingNet": 3.8,
+      "slidingBeads": 3.6
     },
     "closest": {
       "id": "water.lane-rope-wave-dampers",

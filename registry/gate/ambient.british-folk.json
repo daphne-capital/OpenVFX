@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/british-folk.ts": "b4cf40c55b1535b571be667815e365ab0728a6c227993528dce55c8ef5c85e7b",
+    "effects/ambient/british-folk.ts": "627b12f4f30e8b76b76872ab86d0c94ae7af927949fa0abd361077e10dc5ece9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 24,
@@ -37,13 +37,15 @@
       "bonfire",
       "silver",
       "emerald",
-      "mini"
+      "mini",
+      "pulleySparks"
     ],
     "variantReach": {
       "bonfire": 2.081,
       "silver": 1.998,
       "emerald": 2.415,
-      "mini": 1.046
+      "mini": 1.046,
+      "pulleySparks": 2.264
     },
     "closest": {
       "id": "light.star-projector-night-light",

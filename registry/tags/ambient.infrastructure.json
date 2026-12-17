@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.infrastructure",
   "src": {
-    "effects/ambient/infrastructure.ts": "ba4b8983346eaf6a54c3526e78210d039587b14cad402538598fe941b47b6c30"
+    "effects/ambient/infrastructure.ts": "dc0bed4058a40a8a70b2e4e9ff806ed72dc14199619e7c96398fc7797343c862"
   },
   "kind": "liquid",
   "kind2": null,
@@ -133,6 +133,17 @@
         "c": [
           "silty flood surge",
           "wide floodgates all open"
+        ]
+      },
+      "roofCurtain": {
+        "e": [
+          "water curtain falling roof",
+          "roof water curtain",
+          "rain curtain from roof"
+        ],
+        "c": [
+          "waterfall from eaves",
+          "water sheet pouring down"
         ]
       }
     },

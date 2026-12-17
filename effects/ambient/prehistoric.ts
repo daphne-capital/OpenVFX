@@ -146,6 +146,13 @@ export default defineEffect({
       parts: { giant: { off: true }, dust: { off: true } },
       params: { spacing: 0.45, stride: 2.5, spring: 0.65, bow: 1.55, height: 1.7, leaf: 0.1, spores: 4 },
     },
+    windBentFronds: {
+      about: 'Lush green palm and fern fronds bending deeply in a strong sweeping wind, with no creature.',
+      colors: { primary: '#2a9d48', secondary: '#175c2a', accent: '#8fe665', core: '#e6ffd6' },
+      speed: 1.25,
+      parts: { giant: { off: true }, dust: { off: true } },
+      params: { spacing: 0.55, stride: 2.6, spring: 0.75, bow: 1.55, height: 1.65, leaf: 0.28, spores: 6 },
+    },
   },
   build(fx) {
     wake(fx, false);

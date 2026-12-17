@@ -158,6 +158,12 @@ export default defineEffect({
       params: { amount: 42, tumble: 3.4, curl: 0.98, fall: 3.4, paper: 1.1, strips: 0, spread: 2.1 },
       parts: { updraft: { off: true }, glints: { off: true }, light: { off: true } },
     },
+    mothPaper: {
+      about: 'Loose parchment papers lifting and fluttering rapidly through the air like moths.',
+      colors: ['#d4b483', '#8c683e', '#e8d3b0', '#5c4123'], glow: 0, speed: 0.85,
+      params: { amount: 8, tumble: 4.8, curl: 1, updraft: 1.6, strips: 4, fall: 1.0, paper: 1.45, spread: 1.8 },
+      parts: { updraft: { off: true }, glints: { off: true }, light: { off: true }, strip: { size: 1.3 }, confetti: { size: 0.85 } },
+    },
   },
   build(fx) {
     confetti(fx, false);

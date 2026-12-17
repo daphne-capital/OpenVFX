@@ -167,6 +167,18 @@ export default defineEffect({
         light: { colors: ['#ffd700'], brightness: 2.2, size: 1.4 },
       },
     },
+    snowSlide: {
+      about: 'Heavy snow clumps and flakes sliding off a dark winter branch onto a snowy floor.',
+      colors: ['#ffffff', '#e4f2fc', '#c2ddf2', '#f4faff'],
+      speed: 1.35,
+      glow: 1.1,
+      params: { blossom: 1.7, density: 26, drift: 0.35, flutter: 0, sway: 0.15, tumble: 0.5, petalSize: 1.5, settle: 1.2 },
+      parts: {
+        branch: { colors: ['#6e5240'], size: 1.2 },
+        petals: { brightness: 1.3 },
+        grass: { colors: ['#d8ecf8'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

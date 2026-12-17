@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.ceremonies',
   title: 'Petal toss',
   category: 'ambient',
+  kind: 'spray',
+  objects: [],
   use: 'A flower girl, a bride or a guest throws a handful of petals at a wedding or a parade. Play it at the thrower\'s hands, pointing along +x, the way the petals fly.',
   find: {
     en: ['petal toss', 'flower petals', 'wedding', 'flower girl', 'rose petals', 'throw petals', 'ceremony', 'confetti petals', 'bouquet'],
@@ -51,6 +53,13 @@ export default defineEffect({
     quiet: {
       about: 'A shy little toss: a few petals dropped just ahead, with no bright glints.',
       params: { amount: 14, height: 0.6, reach: 0.7, spread: 0.6, petalSize: 1.4, glints: 0 }, scale: 0.9,
+    },
+    yellowFlowers: {
+      about: 'Bright yellow flower petals scattered low and wide along a street, settling across the ground.',
+      colors: ['#f5c518', '#ffe14d', '#d99b00', '#fff7b2'],
+      params: { amount: 52, height: 0.5, reach: 1.4, spread: 1.4, petalSize: 1.3, flutter: 1.4, glints: 0 },
+      parts: { swoosh: { off: true }, glints: { off: true } },
+      glow: 0.3,
     },
   },
   build(fx) {

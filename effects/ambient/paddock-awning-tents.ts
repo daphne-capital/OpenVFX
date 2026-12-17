@@ -214,6 +214,8 @@ export default defineEffect({
   id: 'ambient.paddock-awning-tents',
   title: 'Paddock Awning Tents',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['canopy', 'bunting'],
   use: 'A breeze rolls across a striped motorsport paddock awning tent, bending its stripes and bunting before settling flat again; place it over a pit bay, stall or camp shelter.',
   find: {
     en: ['paddock awning', 'striped tent', 'canopy ripple', 'wind awning', 'bunting', 'race paddock', 'market canopy', 'tent wind'],
@@ -260,6 +262,13 @@ export default defineEffect({
       about: 'A calm compact paddock shelter: gentle emerald awning with subtle breeze, no bunting and no drifting dust.',
       colors: ['#40c057', '#2b8a3e', '#96f2d7', '#ebfbee'],
       params: { tentWidth: 1.0, stripes: 5, windSpeed: 1, rippleDepth: 0.45, dust: 0, glints: 6 },
+      parts: { bunting: { off: true } },
+    },
+    strawRoofRipple: {
+      about: 'Wind rippling across a golden thatched straw roof with fine ribbed reeds, drifting chaff dust and sunlit glints.',
+      colors: ['#c89b3c', '#8f6822', '#ebd084', '#fff3cc'],
+      glow: 0.65,
+      params: { tentWidth: 1.6, stripes: 13, stripeContrast: 0.3, windSpeed: 3, rippleDepth: 1.35, rippleLength: 0.75, dust: 18, glints: 10 },
       parts: { bunting: { off: true } },
     },
   },

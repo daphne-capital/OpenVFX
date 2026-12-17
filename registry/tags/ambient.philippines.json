@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.philippines",
   "src": {
-    "effects/ambient/philippines.ts": "754d81eb0e648183a83a2620e3df304465f0387462be9220741d6dde22cb8f9f"
+    "effects/ambient/philippines.ts": "029d0f869b8ba3be5a5ba49d0616f4896328197dcdfe9dfd8def22e8adc0b01e"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -164,6 +164,17 @@
           "faceted glass prism glow",
           "rainbow light points spinning slowly",
           "turning crystal star rays"
+        ]
+      },
+      "spinningPaper": {
+        "e": [
+          "spinning paper trailing light",
+          "spinning paper star",
+          "paper pinwheel light"
+        ],
+        "c": [
+          "origami star light",
+          "whirling paper glow"
         ]
       }
     },

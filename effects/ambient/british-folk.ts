@@ -252,6 +252,16 @@ export default defineEffect({
       scale: 0.62,
       params: { arms: 2, radius: 0.6, sparks: 14, flare: 0.65, smoke: 2 },
     },
+    pulleySparks: {
+      about: 'Spinning iron pulley wheel throwing bright friction sparks off its rim with light industrial smoke.',
+      colors: ['#f59a23', '#6b7785', '#ffd24c', '#fff7d6'],
+      params: { arms: 4, spin: 3, streak: 0.45, sparks: 56, throw: 3.0, smoke: 3, flare: 0.45, radius: 0.92 },
+      parts: {
+        streaks: { off: true },
+        flare: { size: 0.65 },
+        hub: { colors: ['#9aa6b5', '#586473', '#c8d2de', '#eef2f7'] },
+      },
+    },
   },
   build(fx) {
     wheel(fx, false);

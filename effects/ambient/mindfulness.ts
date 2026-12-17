@@ -201,6 +201,11 @@ export default defineEffect({
       params: { sag: 1, twist: 1.6, cordWidth: 1.6, gap: 0.9, reach: 3.8, knotSize: 1.25, pace: 3, warmth: 1.25, motes: 0 },
       parts: { cord: { off: true }, strands: { glow: 0.3 }, thumb: { colors: '#e3a844' } },
     },
+    slidingBeads: {
+      about: 'Large luminous beads sliding along a thin straight string, each bead lighting up brightly as it passes the centre.',
+      colors: ['#f59e3d', '#5c3c24', '#fff6d6'], glow: 1.4,
+      params: { knotSize: 1.7, gap: 0.85, pace: 4, sag: 0.1, reach: 3.6, warmth: 2, twist: 0, cordWidth: 0.65, motes: 4 },
+    },
   },
   build(fx) {
     build(fx, false);

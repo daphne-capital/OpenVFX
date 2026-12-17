@@ -68,6 +68,12 @@ export default defineEffect({
       about: 'Meltwater through ice-blue gates: a cold, pale sheet with no foam.',
       colors: ['#7fd8ff', '#2e8fd6', '#d8f6ff', '#ffffff'], params: { gates: 4, drop: 3.5, spray: 24 }, parts: { foam: { off: true } },
     },
+    roofCurtain: {
+      about: 'A wide curtain of clear rainwater pouring straight down from a roof edge with fine mist at the bottom.',
+      colors: ['#8cd3f5', '#4a9ad4', '#dcf4ff', '#ffffff'],
+      params: { gates: 6, stagger: 0, drop: 3.2, flow: 1, gateWidth: 0.9, spray: 14, sprayHeight: 0.6, foam: 4, streaks: 18 },
+      parts: { piers: { off: true }, gates: { off: true } },
+    },
   },
   source: 'infrastructure/gate-opens-wide',
   build(fx) {

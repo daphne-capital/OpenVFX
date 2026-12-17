@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/fading-cloth-border.ts": "7ecbfb7397f99e544f7a8b6141a2c8bbf30bd948cad5049a128d761bdbc231f1",
+    "effects/ambient/fading-cloth-border.ts": "d02b353555910e094ceea77d3dd499094e989cc2941324036b02e0e54c85894c",
     "shapes/fading-cloth-border.ts": "28a013d594737706672bc13dedf3e0fd86cec9160f327a07d094c1e2d4e1f145"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -31,12 +31,14 @@
     "variants": [
       "streetCurl",
       "brocade",
-      "gauze"
+      "gauze",
+      "shiverTremor"
     ],
     "variantReach": {
       "streetCurl": 3.48,
       "brocade": 2.1,
-      "gauze": 2.1
+      "gauze": 2.1,
+      "shiverTremor": 2.1
     },
     "closest": {
       "id": "screen.whiteout-flash",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.curling-dust-stream",
   "src": {
-    "effects/ambient/curling-dust-stream.ts": "1cdb84cb5f487367d93a3af26996925f49b410dfed625ec0a6a54d913b0d6e3c"
+    "effects/ambient/curling-dust-stream.ts": "0bc353ab10fc18eb45e30b92615450bccc011e2404b25ab41c3899c554263d00"
   },
   "kind": "vortex",
   "kind2": "motes",
@@ -31,6 +31,17 @@
         ],
         "c": [
           "swirling water currents"
+        ]
+      },
+      "sunsetDust": {
+        "e": [
+          "sunset stream splashing into dust",
+          "sunset dust stream",
+          "warm glowing dust eddy"
+        ],
+        "c": [
+          "orange gold dust swirl",
+          "dusk light dust flow"
         ]
       }
     }

@@ -1,14 +1,14 @@
 {
   "id": "ambient.curling-dust-stream",
-  "author": "astra-build-1146",
+  "author": "build-d-942",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/curling-dust-stream.ts": "1cdb84cb5f487367d93a3af26996925f49b410dfed625ec0a6a54d913b0d6e3c"
+    "effects/ambient/curling-dust-stream.ts": "0bc353ab10fc18eb45e30b92615450bccc011e2404b25ab41c3899c554263d00"
   },
   "sheet": "0b338fce958f49b8b81371c39076283b47e9d8f03d3749c19b8e64443aedd893",
-  "at": "2026-12-17T07:44:56.408Z",
+  "at": "2026-12-17T12:37:25.778Z",
   "history": []
 }

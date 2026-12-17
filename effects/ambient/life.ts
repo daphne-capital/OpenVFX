@@ -72,6 +72,20 @@ export default defineEffect({
       about: 'A magic seed sprouting in bright glowing cyan-green light, with a soft halo around the stem and leaves.',
       colors: ['#6dffd0', '#3dff9a', '#fffbb0'], glow: 2, intensity: 1.3, params: { huskDelay: 0.35, leafSize: 1.2 },
     },
+    branchingRoot: {
+      about: 'An earthy root growing downward from a split seed beneath the soil line and branching into two side roots.',
+      colors: ['#b5824a', '#6e4c2e', '#deb47c'],
+      scale: 1.15,
+      glow: 1.4,
+      params: { soilDepth: 0.4, rootLength: 1.45, thickness: 1.8 },
+      parts: {
+        stem: { off: true },
+        husk: { off: true },
+        leaves: { off: true },
+        crumbs: { off: true },
+        dew: { off: true },
+      },
+    },
   },
   build(fx) {
     const n = fx.intensity;
