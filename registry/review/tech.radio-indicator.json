@@ -1,0 +1,15 @@
+{
+  "id": "tech.radio-indicator",
+  "author": "build3-34",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/radio-indicator.ts": "d2b60ce11d5f8b8cd63699f46a6b340388a567caa4f428768dfe09a27cb74488",
+    "shapes/radio-indicator.ts": "e6cb2c372b12f9f110d01e241e42236a8e9322d42af21743894f9b82268ff34d"
+  },
+  "sheet": "6d200d76b3473f1a7c7528b21fb9ae3e8a69ac1fe786d03ecd0c9ce768e90908",
+  "at": "2026-12-17T00:29:40.404Z",
+  "history": []
+}

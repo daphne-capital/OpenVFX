@@ -1,0 +1,57 @@
+{
+  "id": "shadow.curtain-wall-shadows",
+  "gate": 6,
+  "pass": true,
+  "looked": true,
+  "source": {
+    "effects/shadow/curtain-wall-shadows.ts": "ab0161d1d5a64b800264a914d6e5374d8a25c6f3a5efa0d22192795aee67a941",
+    "shapes/shadow-curtain-wall.ts": "2cadaf51ab0fb92e0fa06058558d9e2116979526c627c61fb2d83a4f1dade5f5"
+  },
+  "core": "6c72e12c",
+  "warned": [],
+  "numbers": {
+    "particles": 16,
+    "particlesAtMax": 46,
+    "ribbonVertices": 1392,
+    "drawCalls": 4,
+    "reachMax": 2.496,
+    "layers": 22,
+    "kinds": [
+      "shape",
+      "light",
+      "ribbon",
+      "sprites"
+    ],
+    "sounds": [
+      "whoosh",
+      "rain",
+      "sweep"
+    ],
+    "parts": [
+      "curtainShadows",
+      "foldRims",
+      "hemShadow",
+      "wallDust",
+      "windowSpill"
+    ],
+    "variants": [
+      "moonlit",
+      "streetlight",
+      "nightmare",
+      "hospital",
+      "sepia"
+    ],
+    "variantReach": {
+      "moonlit": 1.798,
+      "streetlight": 2.184,
+      "nightmare": 1.781,
+      "hospital": 1.989,
+      "sepia": 2.091
+    },
+    "closest": {
+      "id": "liquid.lava-pool",
+      "similarity": 0.824
+    }
+  },
+  "signature": "v2:AAAAAAAAAAAAHV5pbWVHAAA4rLfGr2QAAEWqx8SvZgAAXK3Cvq1rAABxrbO0q2gAAElRTlFRPAAAAAAAAAAAAAAAAAAAAAAAACNga3BoTAAAQK3CzLh0AABTtc7Lvn0AAH26ysq8fAAAmbO8wLdwAAhZYFRZYkkAAAAAAAAAAAAAAAAAAAAAAAAaW2ZrY0MAADSmscGpXAAAQqS+wqJYAABbo7y9oVsAAG+nrrGlYAAARE1NTk85AAAAAAAAAAAAAAAAAAAAAAAAJmJscGpPAABDssfMwH8AAFi5083EjwAAesDPzMKOAAiZt8PDvHsACFtiVlllTQAAAAAAAAAAAAAAAAAAAAAAABhYZWphQQAAMaKtv6RbAABBn7y6oFcAAGGftbidUwAAcqGpraNcAABDS01NTjcAAAAAAAAAAAAAAAAAAAAAAAAmY21wbVAAAESyxs3DgQAAV7jSzMSRAABzwc/Mw5EACJK5w8K6fgAIVmFWWGJMAAAAAAAAAAAAAAAAAAAAAAAAGlhmamFBAAAyoa+/o10AAEOkvcCjWgAAbaW2u6NVAAB9o6mvpV0AAEdPTE1POgAAAAAAAAAAAAAAAAAAAAAAAA4sLi8uIgAAHnV8b4BEAAAoeXtufUoAADZ+c213SwAARndnZ3M+AAAjKCYnKB4AAAAAAAAAAAAAAAAAAAAAAAAHDQwLDAwAAAsWFSEuGAAADRcaL0AdAAAPGxsvPyAAABYjHiYxGwAADRENFBEMAAAAAAAAAAAAAAAAAAAAAAAABw0MDA0MAAALFxogMhcAAA4YGCs8IgAAFhwYKj0iAAMUGhgfLxkAABQZDBUZEgAAAAAAAAAAAAAAAAAAAAAAAAYMCwoLCwAAChgUFhoQAAALGxUzMBUAABIgFzU4GAAAExkYKSUVAAALDQ0PDAoAAAAAAAAAAAAAAAAAAAAAAAAGCwkJEAsAAAoUExYnFwAADBkWFDMbAAAXIxcTNBwAABsWDxMmFQAADgwIDw4LAAAAAAAAAAAAAAAAAAAAAAAAAwkHBggHAAAHFxMQEwwAAAgbGxoXDAAAFyQbJiAPAAAbHhYaGRAAAAcHCAoKAwAAAAAAAAAAAAAAAAAAAAAAAAQKCwcLCwAAChUbFBQQAAAMHBsSGw8AABYpHhEXDwADGyUTDxMPAAARFgkKFRAAAAAAAAAAAAAAAAAAAAAAAAAECwoJCgkAAAgWFxIQDgAACxkdKR4MAAAZJiAtHgwAACIpGR8cFgAAEA8MEBIIAAAAAAAAAAAAAAAAAAAAAAAACBcZGhkTAAARNDcyOSIAABY1NzQ4JwAAHTg0MjUnAAAmNjAwNSAAABMXFBUVEQAAAAAAAAAAAA=="
+}

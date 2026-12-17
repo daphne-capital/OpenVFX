@@ -1,0 +1,15 @@
+{
+  "id": "liquid.amber-cloth-soak",
+  "author": "build3-30",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/amber-cloth-soak.ts": "3ea0cdcc512d848b873ebcc8ad9b561baed11c20c61562891947a801b9e04417",
+    "shapes/liquid-amber-cloth-soak.ts": "0ffa83dbfefde22176226ef90021000f787c21c822e1cd44b3c382cb62d4c838"
+  },
+  "sheet": "9863f6e7db4962be6a82642610435b3d53b691f6e6e07d559036c0a4973e0f34",
+  "at": "2026-12-17T00:27:01.302Z",
+  "history": []
+}

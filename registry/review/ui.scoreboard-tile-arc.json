@@ -1,0 +1,16 @@
+{
+  "id": "ui.scoreboard-tile-arc",
+  "author": "astra-build-30",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/scoreboard-tile-arc.ts": "f0afba6c45388f8cb1b6c02f64be93334ed502dde16810bd0827ec7f4405ad3a",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/scoreboard-tile.ts": "d94998c20294566a397e52f40d285b85a54e082d6babd630a5497607d3d7d3e6"
+  },
+  "sheet": "aa3e74eb37fd4bd2562ff13ff0d7abca47dd99699095d4145b328e9fcb39db4b",
+  "at": "2026-12-17T00:24:41.935Z",
+  "history": []
+}

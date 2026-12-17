@@ -1,0 +1,15 @@
+{
+  "id": "light.window-flash",
+  "author": "build3-28",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/window-flash.ts": "d0e252c71bb16ae40eeb33b665335b6a116ceee6c2b5d47f245a7ab6849308c6",
+    "shapes/window-flash.ts": "f59f7699efddfe9a27b5d2fedf636e2f1ab0743db65586f42898a1922cc00f20"
+  },
+  "sheet": "4dcc79daf21dd4c647cc834a5c88aeefb5fd2b46b7ddf607bc9bc9c5e1d7b747",
+  "at": "2026-12-17T00:20:28.653Z",
+  "history": []
+}
