@@ -110,7 +110,7 @@ class Contact extends Group {
 /** Start the main play first. Its ordinary options and binding stay intact; the companion never requests a surface. */
 export function playOnSurface(
   o: PlayOptions, own: Styling | undefined, extra: Styling | undefined, yDown: boolean,
-  main: (options: PlayOptions) => Handle, companion: (options: PlayOptions) => Handle,
+  main: (options: PlayOptions) => Handle, startCompanion: (options: PlayOptions, contactId: number) => Handle,
 ): Handle {
   let left = 2;
   const end = (): void => { if (--left === 0 && typeof o.onEnd === 'function') o.onEnd(); };
@@ -129,11 +129,11 @@ export function playOnSurface(
   if (own) shared = { ...carry(own), colors: undefined, shared };
   for (const s of [extra, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
   const direction = vector(o.surfaceNormal) ?? vector(o.direction);
-  const second = companion({
+  const second = startCompanion({
     ...carry(o), shared, x: o.x, y: o.y, z: o.z, seed: o.seed, offset: o.offset, element: null,
     follow: read && (() => first.alive ? at : sample()),
     direction, rotation: Number.isFinite(o.rotation) ? o.rotation : (yDown ? -1 : 1) * Math.PI / 2, onEnd: end,
-  });
+  }, first.id);
   if (!second.alive) { left -= 1; return first; }
   return new Contact([first, second]);
 }

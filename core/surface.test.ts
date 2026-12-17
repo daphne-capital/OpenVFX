@@ -127,6 +127,21 @@ test('no surface leaves the hit frames and subsequent seeds alone; non-contacts 
   }
 });
 
+test('a companion does not change later play ids or unseeded frames', () => {
+  for (const seed of [undefined, 7]) {
+    const fx = player({ seed: 17 }); const plain = player({ seed: 17 });
+    const contact = fx.play(hit, { surface: 'stone', seed });
+    const single = plain.play(hit, { seed });
+    assert.equal(contact.id, single.id);
+    assert.equal(fx.active, 2);
+    const next = fx.play(hit); const reference = plain.play(hit);
+    assert.equal(next.id, reference.id);
+    contact.kill(); single.kill();
+    fx.update(0.12); plain.update(0.12);
+    assert.deepEqual(fx.frame(), plain.frame());
+  }
+});
+
 test('playing the material effect itself never adds a second copy', () => {
   for (const surface of surfaces) {
     const [def] = expected[surface];
