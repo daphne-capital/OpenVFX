@@ -293,6 +293,7 @@ export default defineEffect({
   id: 'impact.speed-lines-impact-burst',
   title: 'Speed Lines Impact Burst',
   category: 'impact',
+  objects: ['paddedShield', 'boStaff'],
   source: 'speed-lines-impact-burst/bo-staff-tip-radial-rays',
   use: 'A bo staff tip stops dead against a padded shield and snaps out a stepped fan of thin radial speed rays that rapidly thin away; play for blocked strikes, counters, or crisp comic hits.',
   find: {
@@ -392,6 +393,16 @@ export default defineEffect({
       params: { rayCount: 14, rayThickness: 1.15, sparkCount: 0, dustCount: 0 },
       parts: { hitSparks: { off: true }, padMotes: { off: true } },
       volume: 0.75,
+    },
+    whiteFlashArc: {
+      about: 'A white contact flash fades to a curved white line with a charcoal shadow.',
+      colors: ['#3b4351', '#222a37', '#ffffff'],
+      scale: 1.55,
+      params: { rayLength: 0.95, rayThickness: 1.25, padRecoil: 1.8, fadeSpeed: 0.9, sparkCount: 0, dustCount: 0 },
+      parts: { paddedShield: { off: true }, boStaff: { off: true }, radialRays: { off: true } },
+      glow: 1.15,
+      shake: 0,
+      zoom: 0,
     },
     slowImpact: {
       about: 'Dramatic slow-motion violet-and-cyan staff collision holding the stepped ray fan wide before thinning.',

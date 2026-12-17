@@ -349,6 +349,17 @@ export default defineEffect({
         cascadeRings: { delay: 0.1, speed: 0.85 },
       },
     },
+    rimLightNodes: {
+      about: 'Eight points of light tremble along a blue bell rim as the chime fades.',
+      colors: ['#467fe0', '#173673', '#64faff', '#fffce7'],
+      params: { tapSize: 1.7, rimHarmonics: 8, riseMotes: 0 },
+      parts: {
+        bellRim: { speed: 0.62, size: 1.32 },
+        strikeGlint: { off: true },
+        cascadeRings: { off: true },
+        rimSparks: { off: true },
+      },
+    },
     grandFinisher: {
       about: 'Full combo climax: four wide crimson-gold impact rings, an eight-ray star flash and a dense cascade of sparks.',
       colors: ['#ff3b5c', '#9e1142', '#ffd23f', '#ffffff'],

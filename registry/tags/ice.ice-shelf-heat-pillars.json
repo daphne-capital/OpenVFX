@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "ccf136da1a079dec7ea418c9e7db853f03d99e23ad4271274e9263227ffacbd1"
+    "effects/ice/ice-shelf-heat-pillars.ts": "607aafc8b2db70b51b3066fa0b8dbf2cf7c2b34cb5de81f77bb0711475cd993e"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -207,6 +207,17 @@
         "c": [
           "pulsing red underlight",
           "thin surface lit from below"
+        ]
+      },
+      "meltSteam": {
+        "e": [
+          "steam rising off melting ice",
+          "steaming ice slab",
+          "vapor rising from ice"
+        ],
+        "c": [
+          "mist above thawing ice",
+          "cold fog over ice"
         ]
       }
     },

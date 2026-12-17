@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.slap-bracelet-snap",
   "src": {
-    "effects/impact/slap-bracelet-snap.ts": "d17bde091e64c2db31a53dd1a843b6ed24e8430ad5c3515b489fddd88ad25916"
+    "effects/impact/slap-bracelet-snap.ts": "5bd6d46cda49bbe6928ff0929f98f0c45babb66df82306a4dd3455d59a300cb7"
   },
   "kind": "cord",
   "kind2": "glints",
@@ -131,6 +131,17 @@
           "wide four turn lock",
           "heavy restraint clamp",
           "slamming iron coil"
+        ]
+      },
+      "rollCinch": {
+        "e": [
+          "metal bands cinching roll",
+          "steel straps tightening around roll",
+          "paper roll banding"
+        ],
+        "c": [
+          "cinch a paper roll",
+          "steel packing bands"
         ]
       }
     },

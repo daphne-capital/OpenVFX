@@ -203,6 +203,16 @@ export default defineEffect({
       parts: { ring: { off: true }, flash: { off: true } },
       shake: 0.4, hitstop: 0.4, volume: 0.7,
     },
+    fishScaleGlint: {
+      about: 'A sharp white glint flashes across a fish’s flank and pinches down to a point.',
+      colors: ['#ffffff', '#b6e8fa', '#f5fdff'],
+      params: { starLength: 1.9, starRatio: 0.25, starWidth: 0.5, flash: 0 },
+      parts: {
+        lines: { off: true }, ring: { off: true }, sparks: { off: true },
+        flash: { off: true }, motes: { off: true }, light: { off: true },
+      },
+      speed: 1.4, glow: 0.3, shake: 0, hitstop: 0, zoom: 0, volume: 0,
+    },
   },
   build(fx) {
     make(fx, false);

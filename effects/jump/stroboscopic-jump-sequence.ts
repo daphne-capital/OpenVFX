@@ -227,6 +227,8 @@ export default defineEffect({
   id: 'jump.stroboscopic-jump-sequence',
   title: 'Stroboscopic Jump Sequence',
   category: 'jump',
+  kind: 'echo',
+  objects: [],
   use: 'Accentuate a long jump, double jump or acrobatic leap: place at the takeoff spot for a rising parabolic chain of frozen afterimage copies.',
   find: {
     en: ['stroboscopic jump', 'afterimage', 'jump sequence', 'motion trail', 'chronophotography', 'leap echoes', 'dash jump'],
@@ -324,6 +326,13 @@ export default defineEffect({
       about: 'An aggressive acrobatic vault: bold oversized crimson-gold afterimages with a broad ribbon trail and heavy spark spray.',
       colors: ['#ff3355', '#7a0d2a', '#ffd04a'],
       params: { copySize: 1.2, trailWidth: 0.4, sparks: 28, arcHeight: 1.75 },
+    },
+    arcingLightTrail: {
+      about: 'A cyan light trail sweeps up from a few launch sparks and tapers over the crest of a jump.',
+      colors: ['#47efff', '#3157f5', '#00bfea'],
+      glow: 1.4,
+      params: { copies: 6, copyGap: 0.74, arcHeight: 1.95, trailWidth: 0.31, sandPuffs: 0, ticks: 0, sparks: 4 },
+      parts: { copies: { off: true }, takeoff: { off: true } },
     },
   },
   source: 'stroboscopic-jump-sequence/sandpit-takeoff-copy-chain',

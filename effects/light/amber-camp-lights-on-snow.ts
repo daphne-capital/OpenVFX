@@ -381,6 +381,19 @@ export default defineEffect({
         snowGlints: { colors: ['#c8ffee', '#1de88a', '#26b8d9'], size: 1.35 },
       },
     },
+    icingLights: {
+      about: 'Four warm lights flicker over a scalloped ribbon of vanilla icing.',
+      colors: ['#ff8b21', '#da734a', '#ffda65'],
+      speed: 1.65,
+      glow: 0.55,
+      params: { sources: 4, campSpan: 2.4, poolRadius: 0.94, postHeight: 0.78, flicker: 1, snowDrift: 0.8, snowRate: 0, glintRate: 5 },
+      parts: {
+        campStakes: { off: true },
+        lampCord: { off: true },
+        snowPools: { colors: ['#ffdbad', '#d48b7c', '#fff9ef'], stretch: [0.98, 1.58] },
+        lampGlows: { size: 1.12 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

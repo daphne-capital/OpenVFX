@@ -179,6 +179,8 @@ export default defineEffect({
   id: 'impact.slap-bracelet-snap',
   title: 'Slap bracelet snap',
   category: 'impact',
+  kind: 'cord',
+  objects: ['snapCollar', 'metalCoil'],
   use: 'A flexible spring-steel slap bracelet whips into a bright curling loop and tightens turn over turn with a sliding metallic glint until it lies snug.',
   find: {
     en: ['slap bracelet', 'snap band', 'wrist coil', 'metal coil', 'spring steel', 'cuff snap', 'curl loop', 'bracelet snap', 'coil wrap'],
@@ -222,6 +224,16 @@ export default defineEffect({
       speed: 1.35,
       params: { coilRadius: 0.72, coilTurns: 1.4, snapReach: 0.5 },
       parts: { glintStars: { off: true } },
+    },
+    rollCinch: {
+      about: 'Steel bands wind tight around the hollow end of a kraft paper roll.',
+      colors: ['#8498a8', '#3a4855', '#dceaf2'],
+      speed: 0.72, glow: 0.18, shake: 0,
+      params: { coilRadius: 1.4, coilTurns: 2.9, bandWidth: 0.72, windSpeed: 1.12, bandGlint: 1.05, sparks: 0, glints: 0 },
+      parts: {
+        snapCollar: { colors: ['#bc884d', '#b97f45', '#f1ca89'], size: 1.04 },
+        snapStrap: { off: true }, snapRing: { off: true }, light: { off: true },
+      },
     },
     heavyCuff: {
       about: 'An oversized thick steel cuff slamming shut through nearly four wide turns with extra camera shake.',

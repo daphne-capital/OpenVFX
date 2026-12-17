@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.polar-cap-dark-spot-spread",
   "src": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "33b9ea842f40a8cca74177372044b23224fd4b7707f244d97e9b34102e2bf9ff"
+    "effects/ice/polar-cap-dark-spot-spread.ts": "e3ef9fdca8e2bf4076b7bfd7f8b7af95df7ef82ee4d32467a87620f42678e670"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -145,6 +145,17 @@
         "c": [
           "wet rim",
           "glinting ice crystals"
+        ]
+      },
+      "scrapedIce": {
+        "e": [
+          "dark wet patches scraped ice",
+          "wet spots on scraped ice",
+          "scratched ice meltwater patches"
+        ],
+        "c": [
+          "ice shavings",
+          "dark slushy marks"
         ]
       }
     },

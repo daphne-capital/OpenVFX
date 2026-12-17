@@ -489,7 +489,7 @@ export default defineEffect({
   extentMax: 3.45,
   elemental: true,
   kind: 'jolt',
-  objects: ['pendulumBob', 'pendulumArm'],
+  objects: ['pendulumArm', 'pendulumBob'],
   params: {
     armLength: {
       default: 1.65,
@@ -574,6 +574,22 @@ export default defineEffect({
       params: { smearWidth: 1.7, accelCurve: 3.2, bobSize: 0.92, sparks: 24, recoil: 0.48 },
       gravity: 0.35,
       parts: { pendulumArm: { hue: 40 } },
+    },
+    firelightSwing: {
+      about: 'A bronze pendulum catches a warm flare of firelight at the bottom of its swing.',
+      colors: ['#cf4816', '#503037', '#ffb74d'],
+      speed: 0.58,
+      params: { armLength: 1.95, startAngle: 0.94, accelCurve: 1.9, swingTime: 0.46, bobSize: 1.14, recoil: 0.56 },
+      parts: {
+        swingArc: { off: true },
+        impactFlash: { off: true },
+        shockRings: { off: true },
+        sparks: { off: true },
+        debris: { off: true },
+      },
+      shake: 0,
+      zoom: 0,
+      hitstop: 0,
     },
   },
   build(fx) {

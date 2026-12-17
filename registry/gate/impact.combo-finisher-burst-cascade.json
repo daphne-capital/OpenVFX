@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/combo-finisher-burst-cascade.ts": "c0e0b5c2cbdb5da0c16681072507e1c4eb161ae91c5e7a9566dedb926c8eac96",
+    "effects/impact/combo-finisher-burst-cascade.ts": "8fff35b5f8a32383a378b3ca3510fbc82cb61b86217a526190590c673e7e4b08",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/impact-combo-finisher-burst-cascade.ts": "408f3bcc8c9b4d8deab7877df60118cba0872264d1ffe20c95e3073321019494",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -38,6 +38,7 @@
     "variants": [
       "brassChime",
       "brassPulse",
+      "rimLightNodes",
       "grandFinisher",
       "firstTap",
       "arcaneBell"
@@ -45,6 +46,7 @@
     "variantReach": {
       "brassChime": 2.11,
       "brassPulse": 2.67,
+      "rimLightNodes": 2.304,
       "grandFinisher": 2.802,
       "firstTap": 1.442,
       "arcaneBell": 2.11

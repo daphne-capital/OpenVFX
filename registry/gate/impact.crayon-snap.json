@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/crayon-snap.ts": "1ea17c8fa53cd6c42dcd771e1ced798b356d138ae6cc855953d63ce32013352d",
+    "effects/impact/crayon-snap.ts": "69a3e57ee55e4763d202a4f16a6e679be71555a9e3109cffc253ea23543e259f",
     "shapes/crayon-snap.ts": "bb40f7d0ffd32a173560e0ed8e5c1d0acf98295cd48365d02feadd6709a76888"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 49,
@@ -31,11 +31,13 @@
     ],
     "variants": [
       "chalk",
+      "chalkOnWood",
       "stub",
       "pastel"
     ],
     "variantReach": {
       "chalk": 1.376,
+      "chalkOnWood": 1.844,
       "stub": 1.339,
       "pastel": 2.085
     },

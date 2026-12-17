@@ -1,0 +1,15 @@
+{
+  "id": "nature.banking-flock",
+  "author": "astra-build-2461",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/banking-flock.ts": "897a410b2c4dc03ee0ca91de342f410682f8ca18b9ad3bee8a00e91fd4603fa2",
+    "shapes/banking-bird.ts": "ba7a053dcfaab82bb4b16e9333b077d26d567fe98d09bd637ae82064f990e161"
+  },
+  "sheet": "f0cf58c492c00a068c9e3c0ad033d474416a06bb69bc4048b7b73c589ee03da5",
+  "at": "2026-12-17T22:32:37.073Z",
+  "history": []
+}
