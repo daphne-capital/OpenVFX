@@ -154,13 +154,21 @@ test('texture snapshots release the scene and preserve stage GL state through re
         await new Promise(requestAnimationFrame);
         latest = measure();
       }
+      const asyncCounts = [sync, queued, fetched];
+      gl.fenceSync = undefined;
+      data.fill(255);
+      upload();
+      clock.time = 0.4;
+      const fallback = measure();
       reader.dispose();
       check();
-      return { changed, sync, queued, fetched, first, previous, latest, error: gl.getError() };
+      return { changed, asyncCounts, sync, queued, fetched, first, previous, latest, fallback, error: gl.getError() };
     });
     assert.deepEqual(result.changed, []);
     assert.equal(result.error, 0);
-    assert.deepEqual([result.sync, result.queued, result.fetched], [1, 1, 1]);
+    assert.deepEqual(result.asyncCounts, [1, 1, 1]);
+    assert.deepEqual([result.sync, result.queued, result.fetched], [2, 1, 1]);
+    assert.equal(result.fallback, 1);
     assert.deepEqual([result.first, result.previous], [1, 1]);
     assert.ok(Math.abs(result.latest - 0.25) < 0.01);
     assert.deepEqual(problems, []);

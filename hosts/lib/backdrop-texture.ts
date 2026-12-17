@@ -83,8 +83,9 @@ export function textureProbe(gl: WebGL2RenderingContext) {
       if (gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return unavailable;
       if (scissor) gl.disable(gl.SCISSOR_TEST);
       // Each 2:1 linear blit averages a 2x2 box. Cap the pyramid at 512x320 even for a 4K source.
-      let scale = 1;
-      while (scale < 8 && width >= 2 * scale * WIDTH && height >= 2 * scale * HEIGHT) scale *= 2;
+      // Canvas sources already arrive as an RGBA8 thumbnail. Read it directly, without another blit.
+      let scale = scene === thumbnail ? 0 : 1;
+      while (scale && scale < 8 && width >= 2 * scale * WIDTH && height >= 2 * scale * HEIGHT) scale *= 2;
       for (; scale >= 1; scale /= 2) {
         const dst = level(scale);
         if (!dst) return unavailable;
@@ -102,14 +103,11 @@ export function textureProbe(gl: WebGL2RenderingContext) {
       const probe: BackdropProbe = view ? inView(pixelsAt, view, true) : (x, y, rx, ry) => pixelsAt(x, 1 - y, rx, ry);
       if (defer && !syncOnly && typeof gl.fenceSync === 'function'
         && typeof gl.clientWaitSync === 'function' && typeof gl.getBufferSubData === 'function') {
-        if (!pbo) {
-          pbo = gl.createBuffer();
-          if (pbo) {
-            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-            gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes.byteLength, gl.STREAM_READ);
-          }
-        } else gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+        const allocate = !pbo;
+        pbo ??= gl.createBuffer();
         if (pbo) {
+          gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+          if (allocate) gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes.byteLength, gl.STREAM_READ);
           gl.readPixels(0, 0, WIDTH, HEIGHT, gl.RGBA, gl.UNSIGNED_BYTE, 0);
           const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           if (fence) {
