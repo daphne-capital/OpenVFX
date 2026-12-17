@@ -455,22 +455,37 @@ function recolour(v: Variant, a: string, b: string, cell = 128, frames = 16): { 
   return { share: all > 0 ? Number((changed / all).toFixed(4)) : 1, seen: Number((all / (255 * cell * cell * times.length)).toFixed(5)) };
 }
 
-/** Median milliseconds to draw the frame at time `t`, GPU work included, at one density. */
+/**
+ * Milliseconds the frame at time `t` costs to draw, GPU work included, at one density. Two things keep a busy machine
+ * (other browsers and agents sharing the CPU and GPU) from making an effect look slower than it is: the fastest tenth
+ * of the runs is taken, not the median, and the wait for the GPU with nothing drawn, taken beside each draw, is
+ * subtracted, because on a loaded machine most of a sample is that wait and not the effect.
+ */
 function timing(v: Variant, t: number, cell = 512, runs = 40): { ms: number; calls: number; marks: number } {
   const s = session(v, cell);
   const { stopAt } = span(s.def);
   s.seek(t, stopAt);
   const gl = s.host.gl;
   const samples: number[] = [];
+  const idle: number[] = [];
   const one = new Uint8Array(4);
+  // One draw first, uncounted: programs and buffers are made on it.
+  s.host.render();
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);
   for (let i = 0; i < runs; i += 1) {
-    const t0 = performance.now();
+    let t0 = performance.now();
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);
+    idle.push(performance.now() - t0);
+    t0 = performance.now();
     s.host.render();
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);
     samples.push(performance.now() - t0);
   }
   samples.sort((a, b) => a - b);
-  const result = { ms: Number((samples[Math.floor(samples.length / 2)] ?? 0).toFixed(3)), calls: s.host.renderer.calls, marks: s.host.vfx.frame().markCount };
+  idle.sort((a, b) => a - b);
+  const fast = (list: number[]): number => list[Math.floor(list.length / 10)] ?? 0;
+  const result = { ms: Number(Math.max(0, fast(samples) - fast(idle)).toFixed(3)), calls: s.host.renderer.calls, marks: s.host.vfx.frame().markCount };
   s.close();
   return result;
 }
