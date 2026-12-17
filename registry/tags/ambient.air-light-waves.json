@@ -25,6 +25,59 @@
   "note": "air lens, reflections and light crests remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "air light waves",
+        "light breeze ripples",
+        "flowing light strands",
+        "rippling breeze lines",
+        "wavy wind streams",
+        "shimmering air currents",
+        "glowing breeze ribbons"
+      ],
+      "c": [
+        "gentle wind currents",
+        "soft air flow",
+        "drifting light threads",
+        "breeze gust lines",
+        "wind stream ribbons",
+        "sunlit air shimmer",
+        "ambient wind waves",
+        "flowing energy strands",
+        "wavy light trails",
+        "air current lines",
+        "soft draft ripples",
+        "undulating light waves"
+      ],
+      "l": [
+        "peaceful meadow breeze",
+        "ambient air atmosphere",
+        "calm outdoor wind",
+        "dreamy floating light",
+        "magic breeze aura",
+        "serene nature loop",
+        "window draft shimmer",
+        "ethereal wind motion",
+        "atmospheric light drift"
+      ]
+    },
+    "zh": {
+      "e": [
+        "微风波动光",
+        "空气光波",
+        "微风涟漪光线"
+      ],
+      "c": [
+        "流动光丝",
+        "柔和风流",
+        "闪烁气流",
+        "波浪光带"
+      ],
+      "l": [
+        "宁静微风氛围",
+        "阳光空气微动"
+      ]
+    },
     "variants": {
       "doorway": {
         "e": [
@@ -34,7 +87,32 @@
         "c": [
           "breeze from an entrance"
         ]
+      },
+      "daybreak": {
+        "e": [
+          "daybreak light strands",
+          "morning honey light breeze"
+        ],
+        "c": [
+          "dawn light ribbons",
+          "golden morning air waves",
+          "sunrise breeze threads"
+        ]
+      },
+      "crosswind": {
+        "e": [
+          "crosswind gust folds",
+          "tight violet air waves"
+        ],
+        "c": [
+          "quick wind gust ripples",
+          "fast crosswind currents",
+          "purple wind ribbons"
+        ]
       }
-    }
+    },
+    "by": "look:gemini-4-neon-low",
+    "at": "2026-12-17T12:50:46.755Z",
+    "src": "d204585b7f26fdf4a6913e8e0f107134e7f0595f64c63ae23eafcb87248b223a"
   }
 }
