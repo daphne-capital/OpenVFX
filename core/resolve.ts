@@ -158,7 +158,7 @@ export function varied(def: EffectDef, seed: number, amount: number, base?: Read
 /** Every option a play can carry, and every option of one part. The type checker keeps both lists whole. */
 const PLAY_KEYS: Record<keyof PlayOptions, true> = {
   x: true, y: true, z: true, rotation: true, direction: true, seed: true, text: true, target: true, element: true, offset: true,
-  hold: true, onSignal: true, onEnd: true, follow: true, shared: true,
+  hold: true, onSignal: true, onEnd: true, follow: true, shared: true, surface: true, surfaceNormal: true,
   colors: true, hue: true, saturation: true, brightness: true, backdrop: true, variant: true, vary: true, theme: true, edge: true,
   outline: true, pixel: true, fps: true, chunk: true, solid: true, font: true, scale: true, stretch: true, delay: true,
   intensity: true, speed: true, opacity: true, glow: true, density: true, particleSize: true, gravity: true, wind: true, spin: true,

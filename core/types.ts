@@ -734,7 +734,14 @@ export interface Styling {
   params?: Record<string, number>;
 }
 
+/** The material at a point of contact. */
+export type Surface = 'metal' | 'stone' | 'dirt' | 'sand' | 'water' | 'wood' | 'flesh' | 'ice' | 'grass' | 'snow';
+
 export interface PlayOptions extends Styling {
+  /** On an impact, play the installed companion for this material at the same point. */
+  surface?: Surface;
+  /** Outward vector in game coordinates for the surface spray. Defaults to direction, then rotation, then view up. */
+  surfaceNormal?: readonly [number, number, number?];
   x?: number;
   y?: number;
   z?: number;
@@ -846,7 +853,7 @@ export interface HostCallbacks {
   warn?(message: string): void;
 }
 
-export interface Binding extends Styling {
+export interface Binding extends Styling, Pick<PlayOptions, 'surface' | 'surfaceNormal'> {
   effect: string;
   /**
    * For effects that run until stopped: stop after this many seconds, so a one-off event cannot leave one running.

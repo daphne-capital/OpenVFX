@@ -11,6 +11,7 @@ import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
+import { playOnSurface, reactionFor } from './surface.ts';
 import { styledLook, styledTheme } from './style.ts';
 import type { Style } from './style.ts';
 import type {
@@ -587,7 +588,10 @@ class System {
     return combos && !this.effects.has(name) && Object.hasOwn(combos, name) ? combos[name] : undefined;
   }
 
-  play(effect: string | EffectDef, o: PlayOptions = {}, extra?: Styling & { hold?: number }): Handle {
+  play(effect: string | EffectDef, o: PlayOptions = {}, extra?: PlayOptions): Handle {
+    if (extra?.surface !== undefined || extra?.surfaceNormal !== undefined) {
+      o = { ...o, surface: o.surface ?? extra.surface, surfaceNormal: o.surfaceNormal ?? extra.surfaceNormal };
+    }
     const combo = typeof effect === 'string' ? this.comboOf(effect) : undefined;
     if (combo) {
       const styles = this.options.styles;
@@ -599,6 +603,21 @@ class System {
       this.warn(`OpenVFX: effect "${String(effect)}" is not in the effects given to createVfx. Add it with the fetch tool: vfx.mjs add ${String(effect)}`);
       return NO_HANDLE;
     }
+    if (o.surface !== undefined) {
+      const reaction = reactionFor(def, o.surface);
+      if (reaction) {
+        const companion = this.named(reaction.effect);
+        if (companion) {
+          return playOnSurface(o, extra, reaction.style, this.options.yDown === true,
+            (options) => this.single(def, options, extra), (options) => this.single(companion, options));
+        }
+        this.warn(`OpenVFX: surface "${o.surface}" needs "${reaction.effect}". Played without it.`);
+      }
+    }
+    return this.single(def, o, extra);
+  }
+
+  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions): Handle {
     this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event

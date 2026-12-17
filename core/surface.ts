@@ -1,0 +1,113 @@
+// A surface adds one installed effect. Keep ids here, not imports: a game can ship just the materials it uses.
+import { Group } from './compose.ts';
+import { sharedChain } from './resolve.ts';
+import type { EffectDef, Handle, PlayOptions, Styling, Surface, Vec3 } from './types.ts';
+
+interface Reaction {
+  effect: string;
+  style: Styling;
+}
+
+// Turn the authored spray into local +x before the player projects its direction into the current camera.
+// This leaves a splash's ground rings on the ground, even as the droplets follow the normal.
+const off = { off: true };
+const up = { rotation: -Math.PI / 2 };
+const chips = { scorch: off, flash: off, light: off };
+const heel = { rotation: 0.56 - Math.PI };
+
+export const SURFACES: Readonly<Record<Surface, Reaction>> = {
+  metal: {
+    effect: 'impact.bullet-ricochet',
+    style: {
+      scale: 0.72, intensity: 1, colors: ['#ffd25d', '#ff9138', '#fff8d4'],
+      params: { bounceAngle: 0, fanWidth: 1.15, sparks: 13, dots: 0, dust: 0 },
+      parts: { tracer: off, flash: off, light: off },
+    },
+  },
+  stone: { effect: 'impact.surface-hit', style: { variant: 'concrete', scale: 0.65, intensity: 0.7, parts: chips } },
+  dirt: { effect: 'impact.surface-hit', style: { variant: 'dirt', scale: 0.7, intensity: 0.85, parts: chips } },
+  sand: {
+    effect: 'footstep.dust',
+    style: { variant: 'sand', scale: 1.45, intensity: 1.15, parts: { scuff: off, puff: { rotation: -2.82 }, specks: heel, wisps: heel } },
+  },
+  water: {
+    effect: 'footstep.splash',
+    style: {
+      scale: 1.15, intensity: 1, colors: ['#44bcfc', '#186eb1', '#e6fcff'], params: { droplets: 10 },
+      parts: { crown: up, droplets: up, spray: up, light: up },
+    },
+  },
+  wood: { effect: 'impact.surface-hit', style: { variant: 'wood', scale: 0.78, intensity: 0.85, parts: chips } },
+  flesh: {
+    effect: 'footstep.splash',
+    style: {
+      scale: 0.7, intensity: 0.75, colors: ['#cf5260', '#812e40', '#f49c8b'], glow: 0,
+      params: { droplets: 7, height: 0.75 },
+      parts: { droplets: up, crown: off, ripple: off, innerRipple: off, spray: off, light: off },
+    },
+  },
+  ice: {
+    effect: 'ice.hockey-stop-ice-spray',
+    style: {
+      scale: 0.75, intensity: 0.95, colors: ['#88eaff', '#3d99d9', '#ffffff'], params: { sprayCount: 34, frostGlitter: 0 },
+      parts: {
+        tracks: off, skidWave: off, sheet: off, light: off, snowCloud: { opacity: 0.18, rotation: -0.46 },
+        shards: { sprite: 'triangle', size: 1.9, rotation: -0.52 },
+      },
+    },
+  },
+  grass: {
+    effect: 'nature.leaf-dust-puff',
+    style: {
+      scale: 0.85, intensity: 1, colors: ['#8ebd3e', '#438132', '#d4ed75'], params: { crumbCount: 18, leafSize: 0.6 },
+      parts: { leaf: off, dustPuff: off, dustRing: off, crumbs: { ...up, sprite: 'petal', size: 1.7 }, motes: up },
+    },
+  },
+  snow: {
+    effect: 'footstep.dust',
+    style: { variant: 'snow', scale: 1.45, intensity: 1.15, parts: { scuff: off, puff: { rotation: -2.42 }, wisps: heel } },
+  },
+};
+
+// Match the definition, not the id or the name a game happens to give its binding. A hit marker, damage
+// number or camera flash may also answer a hit event but has no point of contact in the world.
+const contact = /^(?:(?:hit|impact|footstep|land|bullet|explode)(?:\.|$)|shield\.hit$|barrel\.explode$)/;
+export function reactionFor(def: EffectDef, surface: Surface): Reaction | undefined {
+  if (typeof surface !== 'string' || !Object.hasOwn(SURFACES, surface)) return;
+  if (['screen', 'ui', 'text', 'transition'].includes(def.category)) return;
+  if (['impact', 'explosion', 'footstep'].includes(def.category)
+    || def.events.some((name) => name !== 'hit.miss' && contact.test(name))) return SURFACES[surface];
+}
+
+function vector(v: PlayOptions['surfaceNormal']): Vec3 | undefined {
+  if (!v) return;
+  const z = v[2] ?? 0;
+  if (Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(z) && (v[0] || v[1] || z)) return [v[0], v[1], z];
+}
+
+// Inherit the contact's size, clock and visibility, not its variant, parameter names, colours or target.
+function carry(s: Styling): Styling {
+  const { scale, intensity, delay, speed, density, opacity, reduced, clip, order, theme, backdrop, gravity, wind } = s;
+  return { scale, intensity, delay, speed, density, opacity, reduced, clip, order, theme, backdrop, gravity, wind };
+}
+
+/** Start the main play first. Its ordinary options and binding stay intact; the companion never requests a surface. */
+export function playOnSurface(
+  o: PlayOptions, binding: Styling | undefined, style: Styling, yDown: boolean,
+  main: (options: PlayOptions) => Handle, companion: (options: PlayOptions) => Handle,
+): Handle {
+  let left = 2;
+  const end = (): void => { if (--left === 0) o.onEnd?.(); };
+  const first = main({ ...o, onEnd: end });
+  if (!first.alive) return first;
+  // Keep the material multipliers below the play's own options so style({ scale }) preserves their ratio.
+  let shared: PlayOptions = { ...style, volume: 0, shake: 0, zoom: 0, hitstop: 0 };
+  for (const s of [binding, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
+  const direction = vector(o.surfaceNormal) ?? vector(o.direction);
+  const second = companion({
+    ...carry(o), shared, x: o.x, y: o.y, z: o.z, seed: o.seed, offset: o.offset, follow: o.follow, element: null,
+    direction, rotation: Number.isFinite(o.rotation) ? o.rotation : (yDown ? -1 : 1) * Math.PI / 2, onEnd: end,
+  });
+  if (!second.alive) { left -= 1; return first; }
+  return new Group([first, second]);
+}

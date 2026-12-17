@@ -11,13 +11,15 @@ export interface Plays {
 }
 
 /** What a step takes from the shared options unless it gives its own: where it is, what it follows, what it draws from. */
-const PLACING = ['x', 'y', 'z', 'rotation', 'direction', 'target', 'element', 'seed', 'text', 'follow'] as const;
+const PLACING = ['x', 'y', 'z', 'rotation', 'direction', 'target', 'element', 'seed', 'text', 'follow', 'surface', 'surfaceNormal'] as const;
 const DEAD: Handle = { id: 0, alive: false, stop() {}, kill() {}, moveTo() {}, aim() {}, set() {}, style() {} };
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 /** One handle for every effect of a chain or a group: what it is told goes to those playing and to those still to come. */
-class Group implements Handle {
-  private readonly members: Handle[] = [];
+export class Group implements Handle {
+  private readonly members: Handle[];
+
+  constructor(members: Handle[] = []) { this.members = members; }
   /** Steps of a sequence that have not started yet. */
   waiting = 0;
   /** stop() or kill() was called: nothing more starts. */
