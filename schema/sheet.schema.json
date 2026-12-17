@@ -214,6 +214,7 @@
         "required": ["type", "time"],
         "properties": {
           "type": { "enum": ["sound", "sound-stop", "feel", "signal"] },
+          "standard": { "const": true, "description": "An opt-in timing cue, separate from the effect's own signals." },
           "time": { "type": "number", "minimum": 0 },
           "frame": { "type": "integer", "minimum": 0 },
           "section": { "enum": ["once", "intro", "loop", "outro"] },
@@ -264,6 +265,7 @@
         "scale": { "type": "number", "exclusiveMinimum": 0 },
         "stretch": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
         "intensity": { "type": "number", "exclusiveMinimum": 0 },
+        "level": { "type": "number" },
         "speed": { "type": "number", "exclusiveMinimum": 0 },
         "opacity": { "type": "number", "minimum": 0 },
         "glow": { "type": "number", "minimum": 0 },
