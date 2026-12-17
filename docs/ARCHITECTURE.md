@@ -106,6 +106,47 @@ motion, the flash limit, lights and whether the host can hand over its picture.
 - `onEnd` in the play options is called once when the play finishes by itself, or after `stop()` once its release
   is over; not when it is killed, cleared or ended because its code failed.
 
+### Performance budgets
+
+Give `createVfx` a `budget` to share limits across all the effects on that player. Leave out any field to leave
+that resource alone. With no budget, the game controls density as before. These example limits are not defaults.
+
+```ts
+const fx = createVfx({
+  theme: neon, effects: EFFECTS,
+  budget: { particles: 4000, effects: 100, frameMs: 19, brightness: 80 },
+});
+const hit = fx.play('explosion.blast');
+if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
+// In the game loop, after fx.update(dt): fx.budgetLevel is the current automatic multiplier.
+```
+
+- **`particles`** caps the marks in one `frame()`, including pictures, shapes replaced with marks and `fx.sim`
+  output. It doesn't count ordinary shapes, text or ribbon vertices. The player divides slots before running sprite
+  loops, so it skips particle work rather than just hiding the result. It keeps one mark per emitter when possible,
+  then gives one-shots priority over ambient, looping, sustained and reactive plays. Within each group it splits
+  the remaining slots in proportion to requested counts, in play and layer order, independent of camera depth.
+  Emitters can use fewer slots than reserved: a particle may not yet be born or may already have faded. A custom
+  simulation has no declared count, so it gets a share of the slots and its pen stops submitting marks at that
+  limit. Its private state, `io.density` and fixed steps are left intact; this is not a cap on custom code or memory.
+- **`effects`** caps live plays, including delayed plays and releases. Each combo child needs its own slot.
+  Thinning particles never ends a play. If no slot is free, `play` and `cue` return the usual inactive handle
+  (`id: 0`, `alive: false`), not `null`. `kill()` frees a slot immediately. `stop()` lets the release finish.
+- **`frameMs`** sets a target for the interval passed to `update(dt)` in seconds, not the cost of a GPU draw.
+  Use elapsed frame time, not fixed physics steps, to adapt to slow devices. `core/budget.ts` averages those
+  intervals with a weight of 1/8 for each new sample, capped at twice the target. Six consecutive averages above
+  105% of target lower `fx.budgetLevel` by 0.25; 45 below 90% raise it by 0.25. Between those thresholds it holds.
+  The level runs from 1 down to 0.25. It scales new and running particle layers after game, play and part density,
+  without rewriting those settings. It stays at 1 without `frameMs`. Seeking or drawing twice doesn't change it.
+- **`brightness`** limits a frame-wide estimate of stacked light. Add each visible scene light's intensity (with
+  `lights: true`) and `alpha × additive share` for each mark, shape and ribbon segment. Above the limit, the player
+  multiplies light intensities and the alpha of items with an additive share by `limit / total`. Plain items stay
+  unchanged. This measures submitted light, not the colour, area or overlap of pixels. It does not replace `flashSafe`.
+
+Counts round down. Zero allows no marks, live plays or additive light respectively. Negative and non-finite limits
+are ignored, as is a zero `frameMs`. Run `node tools/budget-bench.mjs` to compare CPU time and mark counts for
+10, 50 and 200 dense loops. The loose limits are a control: they do the bookkeeping without reducing the workload.
+
 ### Where styling sits
 
 Every play has a style: the options every effect takes (`Styling` in `core/types.ts`), merged by `mergeStyles` in
