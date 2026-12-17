@@ -13,17 +13,18 @@
   "cats": {
     "y": [
       "nature",
-      "earth",
-      "smoke"
+      "smoke",
+      "earth"
     ],
     "c": [
+      "wind",
       "impact"
     ]
   },
   "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T04:16:13.016Z",
-  "passes": 1,
-  "note": "dust ring, puff, crumbs and motes remain",
+  "at": "2026-12-17T04:31:23.188Z",
+  "passes": 2,
+  "note": "ground dust ring, twin dust puffs, crumbs and motes remain",
   "flags": [
     "moving-matter:leaf"
   ],

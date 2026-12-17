@@ -5,7 +5,7 @@
     "effects/nature/bird-kick-debris.ts": "b140061b24910094bd8d8891b2e567f89d394e754b0cb166e6030c07e6f81d85"
   },
   "kind": "spray",
-  "kind2": "debris",
+  "kind2": "vapour",
   "objects": [
     "bird"
   ],
@@ -17,13 +17,14 @@
       "impact"
     ],
     "c": [
-      "footstep"
+      "footstep",
+      "smoke"
     ]
   },
   "by": "text:gemini-2.5-flash",
-  "at": "2026-12-17T04:16:12.916Z",
-  "passes": 1,
-  "note": "scratch, dust, kick arc, debris and sand remain",
+  "at": "2026-12-17T04:31:23.014Z",
+  "passes": 2,
+  "note": "sand scratch, kick arc, debris, sand spray and dust remain",
   "flags": [
     "moving-matter:bird"
   ],
