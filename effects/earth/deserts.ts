@@ -138,6 +138,16 @@ export default defineEffect({
         cascade: { off: true },
       },
     },
+    rollingSand: {
+      about: 'Wind rolls close bands of golden sand up a low ridge, lifting fine grains along the way.',
+      colors: ['#a75b1b', '#46210d', '#fff6ca'],
+      glow: 0.1,
+      params: { width: 3.1, slipHeight: 1, ripples: 11, crestSpeed: 1.35, grainSize: 0.7, hops: 15, haze: 0 },
+      parts: {
+        dune: { offset: [0.8, 0] }, grains: { offset: [0.8, 0] },
+        glint: { off: true }, cascade: { off: true }, light: { off: true },
+      },
+    },
     tidalRipples: {
       about: 'A gentle current shifts sand ridges across a shallow seabed and lifts fine silt over the crest.',
       colors: ['#c9ba88', '#006888', '#9efffa'],

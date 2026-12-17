@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.copper-edged-stones",
   "src": {
-    "effects/earth/copper-edged-stones.ts": "207028e7667bae0ba03e44e1e4ed90e35f8dbc1aa3ba27da684ebc92d7f246ac"
+    "effects/earth/copper-edged-stones.ts": "d238ea7aecfb87984b11cc9f0564de8c0c8c7d11a1e5f54ba96c728f6ced9654"
   },
   "kind": "rim",
   "kind2": null,
@@ -117,6 +117,17 @@
         "c": [
           "faceted glowing rim",
           "moving gold highlight"
+        ]
+      },
+      "dampMoss": {
+        "e": [
+          "damp green stone dimming",
+          "wet mossy rock sheen",
+          "green stone fading glint"
+        ],
+        "c": [
+          "shaded mossy masonry",
+          "damp cavern rock"
         ]
       }
     },

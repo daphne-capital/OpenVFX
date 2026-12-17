@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glowing-stone-collapse.ts": "b65717046070e274e0a2a854bde2d09b09365e7caf1c58da1c095049b1c18f78",
+    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570",
     "shapes/glowing-stone-collapse.ts": "1e66af7821a974b253d65bed644c52d8f11bfa3bdde2aefa246f222d412be9ab"
   },
   "core": "6c72e12c8",
@@ -37,6 +37,7 @@
       "frost",
       "heavySnow",
       "rainbowBloom",
+      "stoneBridge",
       "metalSwarm"
     ],
     "variantReach": {
@@ -45,6 +46,7 @@
       "frost": 1.26,
       "heavySnow": 2.164,
       "rainbowBloom": 1.45,
+      "stoneBridge": 1.944,
       "metalSwarm": 2.287
     },
     "closest": {

@@ -439,6 +439,23 @@ export default defineEffect({
         dustVeil: { offset: [-0.3, 0.14], stretch: [1.45, 0.95] },
       },
     },
+    crumblyFoam: {
+      about: 'Pale foam sheds soft clumps that break away and bounce lightly among smaller crumbs.',
+      colors: ['#e4f7f6', '#91bfca', '#c3e7ed', '#ffffff'],
+      glow: 0,
+      speed: 0.76,
+      scale: 1.35,
+      density: 1.5,
+      params: { grainCount: 13, grainSize: 1.75, shoulderWidth: 1.16, slideAngle: 0.33, bounceHeight: 0.55, dustAmount: 26 },
+      parts: {
+        constructShoulder: { off: true },
+        duneBase: { off: true },
+        slideStreams: { off: true },
+        shoulderGlow: { off: true },
+        shedGrains: { offset: [-0.39, 0.08], size: 1.25, stretch: [1.4, 1.15] },
+        dustVeil: { offset: [-0.35, 0.22], size: 1.95, rotation: 1.24 },
+      },
+    },
     thinSandSheet: {
       about: 'A thin curtain of fine golden sand pours straight down with loose grains along its edges.',
       colors: ['#d9aa65', '#af7940', '#e6bd80', '#ffe3ac'],

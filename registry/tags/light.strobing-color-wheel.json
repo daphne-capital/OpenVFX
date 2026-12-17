@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.strobing-color-wheel",
+  "search": {
+    "variants": {
+      "lightHalo": {
+        "e": [
+          "spinning color wheel light halo",
+          "rotating rainbow light ring"
+        ],
+        "c": [
+          "multicolor halo"
+        ]
+      }
+    }
+  }
+}

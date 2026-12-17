@@ -1,0 +1,14 @@
+{
+  "id": "ambient.static-hair",
+  "author": "astra-build-2016",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/static-hair.ts": "7d2987ea462ec8a2f5ddb1baaa530717b4ef4ea123688c7abb869c1352bf1b63"
+  },
+  "sheet": "b42accaba5561bc4302fd5fd53fd950519dcf8ce5c7b144799b8c29fc8681fb7",
+  "at": "2026-12-17T20:16:18.285Z",
+  "history": []
+}

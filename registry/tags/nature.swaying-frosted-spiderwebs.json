@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.swaying-frosted-spiderwebs",
+  "search": {
+    "variants": {
+      "glowingDew": {
+        "e": [
+          "glowing spiderweb droplets swaying",
+          "luminous dew on cobweb"
+        ],
+        "c": [
+          "shimmering beaded spider silk"
+        ]
+      }
+    }
+  }
+}

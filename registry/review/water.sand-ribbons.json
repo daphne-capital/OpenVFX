@@ -1,0 +1,15 @@
+{
+  "id": "water.sand-ribbons",
+  "author": "astra-build-2006",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/sand-ribbons.ts": "304d515dc97ab5b511398fc4041480e836811d65a5f77f251b682841d6415c85",
+    "shapes/silt-spiral.ts": "5c0489c18364d793385a64edf36dee188015729ef41a32907f36d5f8f38442cd"
+  },
+  "sheet": "40769fb14a451800019b8446a06542f5544f32090955d2aea7c1c13bd9774c47",
+  "at": "2026-12-17T20:13:29.507Z",
+  "history": []
+}

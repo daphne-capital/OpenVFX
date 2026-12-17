@@ -320,6 +320,23 @@ export default defineEffect({
       colors: ['#c9a468', '#5e4626', '#fae7b4'],
       params: { maxRadius: 1.25, count: 4, thickness: 0.85, settleTime: 0.68, craterDepth: 1.15, grainCount: 16, dustCount: 8 },
     },
+    fogRipples: {
+      about: 'Concentric rings of pale fog spread slowly across the ground and dissolve into wisps.',
+      colors: ['#b2c7d3', '#798fa3', '#e0edf1'],
+      speed: 0.58,
+      glow: 0.45,
+      shake: 0,
+      density: 1.55,
+      params: { maxRadius: 1.8, thickness: 1.4, settleTime: 1.26, wobble: 0.4, grainCount: 0, dustCount: 28 },
+      parts: {
+        sandBed: { off: true },
+        centerDip: { off: true },
+        sprayArcs: { off: true },
+        crestRing: { size: 1.22 },
+        sandDust: { size: 4.6 },
+        light: { off: true },
+      },
+    },
     dimplePulse: {
       about: 'Concentric rings of cyan light pulse outward from a dimple with an indigo rim.',
       colors: ['#42cfff', '#241961', '#a4fffc'],

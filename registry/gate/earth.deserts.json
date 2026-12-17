@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/deserts.ts": "ffc4c87d46014bbbac3859f03908de0aff1ee625f63d125b74be6bcf5e746d40",
+    "effects/earth/deserts.ts": "1bafd0915ee0f2c3159d58ceca1f648f9c88242ccadaae585db7b27b44115e3c",
     "shapes/earth-deserts.ts": "da6a6e69077724af9fb08d8c9b7d93e9f280936ba50dd163b1404498390750fa"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "mini",
       "grainStorm",
       "sunStreaks",
+      "rollingSand",
       "tidalRipples"
     ],
     "variantReach": {
@@ -49,6 +50,7 @@
       "mini": 2.173,
       "grainStorm": 2.999,
       "sunStreaks": 3.508,
+      "rollingSand": 4.365,
       "tidalRipples": 3.427
     },
     "closest": {

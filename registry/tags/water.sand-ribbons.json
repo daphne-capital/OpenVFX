@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.sand-ribbons",
+  "search": {
+    "variants": {
+      "slowingRibbon": {
+        "e": [
+          "spinning ribbon slowing down",
+          "decelerating silk spiral"
+        ],
+        "c": [
+          "ribbon spin winding down"
+        ]
+      }
+    }
+  }
+}

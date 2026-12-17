@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.joint-stretch",
+  "search": {
+    "variants": {
+      "pipeClose": {
+        "e": [
+          "pipe joint closing shadow",
+          "pipe coupling seals shut"
+        ],
+        "c": [
+          "joining pipe ends"
+        ]
+      },
+      "liftedJar": {
+        "e": [
+          "stretching shadow under lifted jar",
+          "jar lift cast shadow"
+        ],
+        "c": [
+          "lifting a glass jar"
+        ]
+      }
+    }
+  }
+}

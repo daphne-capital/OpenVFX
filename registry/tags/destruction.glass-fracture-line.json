@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "a34431e6e41214230f6dc4346412a82f023ea8e92fa77f4a14ac8db23c5f9a38"
+    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46"
   },
   "kind": "branch",
   "kind2": null,
@@ -186,6 +186,17 @@
         "c": [
           "charge meter crack warning",
           "cracked vial warning"
+        ]
+      },
+      "narrowingSeam": {
+        "e": [
+          "bright seam narrowing to hairline",
+          "gold seam thins out",
+          "glow shrinks to fine line"
+        ],
+        "c": [
+          "amber hairline",
+          "receding golden rim"
         ]
       }
     },

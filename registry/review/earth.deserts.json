@@ -1,15 +1,15 @@
 {
   "id": "earth.deserts",
-  "author": "astra-build-1988",
+  "author": "astra-build-2034",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/deserts.ts": "ffc4c87d46014bbbac3859f03908de0aff1ee625f63d125b74be6bcf5e746d40",
+    "effects/earth/deserts.ts": "1bafd0915ee0f2c3159d58ceca1f648f9c88242ccadaae585db7b27b44115e3c",
     "shapes/earth-deserts.ts": "da6a6e69077724af9fb08d8c9b7d93e9f280936ba50dd163b1404498390750fa"
   },
   "sheet": "481ab17b8d86df965c8b6c53700b2702c6f8e2ce3c350a34447eecb0b3622f4a",
-  "at": "2026-12-17T20:01:38.207Z",
+  "at": "2026-12-17T20:15:51.409Z",
   "history": []
 }

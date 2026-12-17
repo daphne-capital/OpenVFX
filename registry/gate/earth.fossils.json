@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/fossils.ts": "332c2bc77c4445baa7952bb292b2371c6d609eb2c0200bdfd4e7c89361a74326",
+    "effects/earth/fossils.ts": "f1c04f3f343ee0f63c7ad35e1003abdba4d360530b610dc94446c55d7b293f96",
     "shapes/earth-fossil.ts": "c6116205707f7b87630e9f0f09cdae091d724b85bd646ed6d353d211c9889d09"
   },
   "core": "6c72e12c8",
@@ -37,6 +37,7 @@
       "scrub",
       "crumbSweep",
       "copperPatina",
+      "blushDusting",
       "tiny"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "scrub": 5.161,
       "crumbSweep": 4.64,
       "copperPatina": 4.822,
+      "blushDusting": 4.168,
       "tiny": 1.826
     },
     "closest": {

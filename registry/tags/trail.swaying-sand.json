@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.swaying-sand",
+  "search": {
+    "variants": {
+      "faint": {
+        "e": [
+          "faint glowing sand trail",
+          "dim luminous sand track"
+        ],
+        "c": [
+          "fading desert footprints"
+        ]
+      }
+    }
+  }
+}

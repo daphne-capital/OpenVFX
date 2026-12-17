@@ -1,0 +1,15 @@
+{
+  "id": "light.spinning-ring",
+  "author": "astra-build-1998",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/spinning-ring.ts": "dfcc1657e79d8732eb6b4647a889f0678ae0e5d15b9849107da16d49f842a99a",
+    "shapes/spinning-filament.ts": "165d590f308af20d7c3aae88d38fdc99dd0904437f0e3f18d160a3a66c9bbea3"
+  },
+  "sheet": "a32dcd732e2f091b3adc8030426b6937b966af6af73e041b8bcec6ed59c644c1",
+  "at": "2026-12-17T20:11:01.701Z",
+  "history": []
+}

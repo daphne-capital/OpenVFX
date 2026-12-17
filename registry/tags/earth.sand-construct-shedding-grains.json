@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-construct-shedding-grains",
   "src": {
-    "effects/earth/sand-construct-shedding-grains.ts": "d6d020673cd4cffd30ec3e3fa6d75cb86910f410ced66f72a89921bb00f40f8f"
+    "effects/earth/sand-construct-shedding-grains.ts": "3ba9789120ccc855b94eec9331a1da360d40c08ff25d3fb244f5c5ff17b41e7d"
   },
   "kind": "grains",
   "kind2": null,
@@ -169,6 +169,17 @@
         "c": [
           "sand waterfall",
           "hourglass sand stream"
+        ]
+      },
+      "crumblyFoam": {
+        "e": [
+          "crumbly foam shedding clumps",
+          "falling foam chunks",
+          "foam crumbs breaking off"
+        ],
+        "c": [
+          "soft white clumps",
+          "crumbling foam edge"
         ]
       }
     },

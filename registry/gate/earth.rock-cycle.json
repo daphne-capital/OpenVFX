@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/rock-cycle.ts": "587fa8999b2742f266a8519b4a2541e4c05df233bc5f480d630ff294c0c91a00",
+    "effects/earth/rock-cycle.ts": "86688ad9f97f3a71b7b7d14ac9f09d47451a98c4c8997df585b5622dc16c2dc7",
     "shapes/earth-silt.ts": "ff8ebc3ef10a12cdda0162e728252c2e66fa967b6575d76aee95ac2f86edf951"
   },
   "core": "6c72e12c8",
@@ -38,7 +38,8 @@
       "still",
       "shallow",
       "dustVeil",
-      "saltGlint"
+      "saltGlint",
+      "metalDust"
     ],
     "variantReach": {
       "flood": 3.804,
@@ -47,7 +48,8 @@
       "still": 3.804,
       "shallow": 1.978,
       "dustVeil": 3.578,
-      "saltGlint": 3.224
+      "saltGlint": 3.224,
+      "metalDust": 3.7
     },
     "closest": {
       "id": "ambient.forest-mist-columns",

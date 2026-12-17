@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.woven-mat-shadows",
+  "search": {
+    "variants": {
+      "splitOpen": {
+        "e": [
+          "woven mat splitting open",
+          "reed mat tearing apart"
+        ],
+        "c": [
+          "rug ripping down the middle"
+        ]
+      }
+    }
+  }
+}

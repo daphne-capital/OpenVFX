@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.lithophone-stone-chime-ground",
   "src": {
-    "effects/earth/lithophone-stone-chime-ground.ts": "bc347cc04947f954c03a78a5f62e789b8e3b6a982781671dd08c4016816a4923"
+    "effects/earth/lithophone-stone-chime-ground.ts": "d0021e7c8b70b6b3008a25ac7e488f5565107598a15ee11744f02ba91c768399"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -134,6 +134,17 @@
           "weathered steps fog wisps",
           "grey stone stair fog",
           "slow mist ascending stairs"
+        ]
+      },
+      "silverFootpath": {
+        "e": [
+          "silver glowing stone footpath",
+          "glowing stepping stones",
+          "silver flagstone path"
+        ],
+        "c": [
+          "stones light in sequence",
+          "moonlit paving stones"
         ]
       }
     },

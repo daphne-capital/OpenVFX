@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.dusk-spoon",
+  "search": {
+    "variants": {
+      "fadingLight": {
+        "e": [
+          "fading light with stretching shadow",
+          "lengthening shadow as light dims"
+        ],
+        "c": [
+          "last light of day"
+        ]
+      }
+    }
+  }
+}

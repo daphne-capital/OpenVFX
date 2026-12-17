@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.deserts",
   "src": {
-    "effects/earth/deserts.ts": "ffc4c87d46014bbbac3859f03908de0aff1ee625f63d125b74be6bcf5e746d40"
+    "effects/earth/deserts.ts": "1bafd0915ee0f2c3159d58ceca1f648f9c88242ccadaae585db7b27b44115e3c"
   },
   "kind": "grains",
   "kind2": null,
@@ -153,6 +153,17 @@
         "c": [
           "current sweeping sand",
           "drifting silt"
+        ]
+      },
+      "rollingSand": {
+        "e": [
+          "windblown sand ripples rolling",
+          "wind ripples in sand",
+          "rolling sand ridges"
+        ],
+        "c": [
+          "sand blowing uphill",
+          "rippling desert slope"
         ]
       }
     },

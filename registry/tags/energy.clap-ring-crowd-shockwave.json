@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.clap-ring-crowd-shockwave",
   "src": {
-    "effects/energy/clap-ring-crowd-shockwave.ts": "ffa9f57d6336604aa1e0fcd3c8eb3f3dafe10e031e46cb271b5e03f76fabf9e1"
+    "effects/energy/clap-ring-crowd-shockwave.ts": "4e36b0d1352a814c467350b212091831a43e8fbdf1bf3be1fee19edd8ffd5969"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -127,6 +127,17 @@
           "quick fading bench glow",
           "crisp minimal spark snap",
           "brisk short range clap"
+        ]
+      },
+      "benchLightWave": {
+        "e": [
+          "light wave across benches",
+          "faint bench light wave",
+          "soft glow across bleachers"
+        ],
+        "c": [
+          "ambient amphitheatre lighting",
+          "seating rows light up"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "id": "light.dark-grain-glints",
+  "author": "astra-build-2045",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/dark-grain-glints.ts": "220b627b69e78cbf236aeb7a7a287d2b344ac12279b97f5016b7443acb8aae95",
+    "shapes/grain-sun.ts": "7c8a23e1f9e484e0915a277dfe3515b32094652a76a479073fc70c3657ca6f1f"
+  },
+  "sheet": "0848cfcd993ab64886801bd481acb625c36ff52aa1c4fcabb38102b979ae1b9f",
+  "at": "2026-12-17T20:25:59.700Z",
+  "history": []
+}

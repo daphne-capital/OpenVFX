@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "b65717046070e274e0a2a854bde2d09b09365e7caf1c58da1c095049b1c18f78"
+    "effects/destruction/glowing-stone-collapse.ts": "f64b5b36e0137ddd450e9c736ae231fdab8dd95c78446236a0b3608e81a71570"
   },
   "kind": "debris",
   "kind2": null,
@@ -116,6 +116,17 @@
         "c": [
           "roof snow breaking on impact",
           "falling clumps of snow"
+        ]
+      },
+      "stoneBridge": {
+        "e": [
+          "glowing stone bridge falling apart",
+          "collapsing stone bridge",
+          "crumbling bridge deck"
+        ],
+        "c": [
+          "glowing cracks across stone span",
+          "falling masonry"
         ]
       }
     },

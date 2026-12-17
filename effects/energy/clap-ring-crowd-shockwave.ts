@@ -200,6 +200,8 @@ export default defineEffect({
   id: 'energy.clap-ring-crowd-shockwave',
   title: 'Clap Ring Crowd Shockwave',
   category: 'energy',
+  kind: 'rings',
+  objects: [],
   source: 'clap-ring-crowd-shockwave/vesh-palm-strike-first-clap',
   use: 'A palm-strike clap ignites a crisp white flash and expanding shockwave ring that washes warm afterimage light across curved amphitheatre benches and kicks up sparks and confetti. Place at the strike point.',
   find: {
@@ -295,6 +297,28 @@ export default defineEffect({
       about: 'Sapphire-and-silver acoustic shockwave ringing out across five terraced tiers with triple harmonic crests.',
       colors: ['#4fd2ff', '#283354', '#b5f3ff'],
       params: { echoRings: 3, tierCount: 5, clapForce: 1.4, glowTint: 1.5 },
+    },
+    benchLightWave: {
+      about: 'A faint wave of cool light moves across the curved rows of benches and fades.',
+      colors: ['#d2f2f7', '#26354b', '#9ce5ed'],
+      speed: 0.55,
+      glow: 0.4,
+      sounds: { hit: { off: true }, sparkle: { off: true }, whoosh: { off: true } },
+      params: {
+        clapForce: 0.45,
+        glowTint: 0.75,
+        tierCount: 4,
+        ringReach: 2.6,
+        afterglowHold: 0.9,
+        sparkCount: 0,
+        confetti: 0,
+      },
+      parts: {
+        clapRing: { off: true },
+        palmFlash: { off: true },
+        echoArc: { off: true },
+        clapLight: { off: true },
+      },
     },
     stageSnap: {
       about: 'Fast tight front-row palm crack with rapid bench afterimage decay and crisp minimal sparks.',

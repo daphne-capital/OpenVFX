@@ -25,6 +25,7 @@ export default defineEffect({
   id: 'earth.underground',
   title: 'Core sample',
   category: 'earth',
+  objects: ['strata', 'spoil', 'core', 'bit'],
   use: 'A mine, a survey or a dig reveals what lies under the ground: play it on a mining, geology or digging action, centred over the spot where the drill goes in.',
   find: {
     en: ['core sample', 'drill', 'drilling', 'bore', 'borehole', 'strata', 'rock layers', 'geology', 'mining', 'survey', 'excavation', 'dig site'],
@@ -63,6 +64,12 @@ export default defineEffect({
     crystal: {
       about: 'A crystal vein: cold blue bands with no grain, a fast fine bit and no heaps of rubble.',
       colors: ['#37d7ff', '#2a62ff', '#d6fbff'], params: { layers: 6, grain: 0, flutes: 7, speed: 1.8 }, parts: { spoil: { off: true } },
+    },
+    wetSlate: {
+      about: 'Two gleams sweep down a wet core of layered slate.',
+      colors: ['#485858', '#293640', '#6a9499'], scale: 1.25,
+      params: { layers: 8, diameter: 1.6, depth: 1, speed: 2, grain: 0.52, chips: 0, dust: 0 },
+      parts: { strata: { off: true }, spoil: { off: true }, bit: { off: true }, light: { off: true } },
     },
     mini: {
       about: 'A small hand sample: a thin core of three bands, a short drill and only a little rubble.',

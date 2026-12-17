@@ -1,15 +1,15 @@
 {
   "id": "earth.clay",
-  "author": "astra-build-1946",
+  "author": "astra-build-2032",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/clay.ts": "21423439167ae4327566a247be928e997a1c145d19b885f14556e423eed596eb",
+    "effects/earth/clay.ts": "b03be4ca8294e7fb64756a73d8c45553fee7f71708d9873279cd534e6f6f60ef",
     "shapes/earth-clay.ts": "0cb07c2df280fcd9332c9ed99249ed0e8299fdc6b5d533a05bc540e8ee6caa90"
   },
   "sheet": "eaeb6c1c0c4d42afbe618830faca3f348adc54741de6921b6ac5aa0ad30b613c",
-  "at": "2026-12-17T19:44:13.099Z",
+  "at": "2026-12-17T20:15:17.477Z",
   "history": []
 }

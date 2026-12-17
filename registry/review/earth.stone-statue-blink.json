@@ -1,0 +1,15 @@
+{
+  "id": "earth.stone-statue-blink",
+  "author": "astra-build-2019",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/stone-statue-blink.ts": "3fba4b52788fbc05c57cdf8b3a83aa87822a196445af34d66fbc3c4b6e5ccb08",
+    "shapes/stone-effigy.ts": "13ae00b29e61b548427057c646925d7bdbff4a62cb8c1156dfb869c03c852c0c"
+  },
+  "sheet": "b1879dc0c3069d0e2f1d1926f66a3e1f1410b12f46e8159a1bc63ba7c584e450",
+  "at": "2026-12-17T20:20:26.405Z",
+  "history": []
+}

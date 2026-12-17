@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.stretching-arc",
+  "search": {
+    "variants": {
+      "slowRock": {
+        "e": [
+          "rock shadow sweeping slow arc",
+          "slow boulder shadow"
+        ],
+        "c": [
+          "time lapse over rocks"
+        ]
+      }
+    }
+  }
+}

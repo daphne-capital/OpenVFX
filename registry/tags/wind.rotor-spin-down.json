@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "wind.rotor-spin-down",
+  "search": {
+    "variants": {
+      "dustCups": {
+        "e": [
+          "spinning cups slowing settling dust",
+          "dusty anemometer winding down"
+        ],
+        "c": [
+          "wind cups coasting"
+        ]
+      },
+      "vanes": {
+        "e": [
+          "spinning vanes slowing to stop",
+          "vent fan braking"
+        ],
+        "c": [
+          "fan motor power down"
+        ]
+      },
+      "nightTrail": {
+        "e": [
+          "spinning blade trail at night",
+          "glowing propeller tip arcs"
+        ],
+        "c": [
+          "luminous rotor trails"
+        ]
+      }
+    }
+  }
+}

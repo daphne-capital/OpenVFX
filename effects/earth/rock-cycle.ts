@@ -166,6 +166,15 @@ export default defineEffect({
       params: { cloud: 0, ripples: 0, driftSpeed: 2.1, grainSize: 1.65, density: 2.3, valleyWidth: 2.6, waterDepth: 4.5, sway: 0.15 },
       parts: { bed: { off: true }, waterline: { off: true } },
     },
+    metalDust: {
+      about: 'A column of fine steel-gray dust falls straight down with scattered silver glints.',
+      colors: ['#617080', '#38434e', '#f4f8fe', '#a6b5c6'],
+      glow: 0.2,
+      density: 2.8,
+      intensity: 1.45,
+      params: { valleyWidth: 2, waterDepth: 5, grainSize: 0.77, driftSpeed: 2.2, density: 2.5, sway: 0, ripples: 0, cloud: 0.8 },
+      parts: { bed: { off: true }, waterline: { off: true }, cloud: { size: 0.25 } },
+    },
   },
   source: 'rock-cycle/grain-rain',
   build(fx) {

@@ -67,6 +67,18 @@ export default defineEffect({
         grit: { size: 3, glow: 1, blend: 'add', colors: ['#583aff', '#00bfff'] },
       },
     },
+    stoneBridge: {
+      about: 'Glowing seams split a flat stone bridge deck and its blocks tumble down.',
+      colors: ['#ff822b', '#4d4954', '#ffce64', '#fff6cc'],
+      gravity: 1.65, speed: 0.85, glow: 0.72,
+      params: { gauge: 1, radius: 1.8, seam: 0.027, delay: 0.56, chunks: 18, heft: 0.15, kick: 0.92, sparks: 12 },
+      parts: {
+        stone: { stretch: [1.08, 0.74], colors: ['#a79a88', '#494556', '#eed8aa'] },
+        cracks: { stretch: [1.08, 0.74] },
+        rubble: { sprite: 'shard', colors: ['#b4a694', '#827563', '#494556'] },
+        grit: { colors: ['#a69b8d', '#695f56'] },
+      },
+    },
     metalSwarm: {
       about: 'A steel bar cracks with glowing seams and breaks into a rising luminous swarm.',
       colors: ['#ffbf2e', '#556373', '#ffe373', '#fffbe6'],

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/pillar-figures-shoulder-load.ts": "69ebb6926caff26adffc34b7d4a9bc02e064f60a247c26811246d488ebf41788",
+    "effects/earth/pillar-figures-shoulder-load.ts": "80ae2991fcc473d1c8f61ca2521f0ad6ebdf5f1957b6c52af00812a70a52c08a",
     "shapes/earth-pillar-figures-shoulder-load.ts": "1f5618e4a46bc1c9e3364abd0009cf51c58692bf96a0f64da684c9e61c47e886"
   },
   "core": "6c72e12c8",
@@ -34,6 +34,7 @@
       "strain"
     ],
     "variants": [
+      "underStone",
       "sunlitCarving",
       "vaskholmLamp",
       "frostCrack",
@@ -42,6 +43,7 @@
       "quietWatch"
     ],
     "variantReach": {
+      "underStone": 2.48,
       "sunlitCarving": 2.479,
       "vaskholmLamp": 1.928,
       "frostCrack": 1.928,

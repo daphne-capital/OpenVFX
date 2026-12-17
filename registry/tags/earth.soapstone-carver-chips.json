@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.soapstone-carver-chips",
   "src": {
-    "effects/earth/soapstone-carver-chips.ts": "38945a714930d471d93a02c8a96aa2ca3185b0c46a6405d428c92f68938782d5"
+    "effects/earth/soapstone-carver-chips.ts": "808c7d161d778260701102b158fefd836ed1dc9b11175df1af61144e4ce546d3"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -127,6 +127,17 @@
         "c": [
           "cobalt powder cloud",
           "blue dust on grey stone"
+        ]
+      },
+      "settlingPowder": {
+        "e": [
+          "pale powder cloud settling",
+          "white dust settling",
+          "drifting talc powder"
+        ],
+        "c": [
+          "fine chalk dust puff",
+          "flour cloud"
         ]
       }
     },

@@ -313,6 +313,19 @@ export default defineEffect({
         dustCloud: { size: 0.68, colors: ['#b78a5e', '#ddba88'] },
       },
     },
+    dustyTireTracks: {
+      about: 'Dusty tire marks fade from the ground as a little sand drifts away.',
+      colors: ['#c59f72', '#422f23', '#e7c79a', '#f7e2bc'],
+      speed: 0.52,
+      glow: 0,
+      shake: 0,
+      params: { rutSize: 1.8, sprayArc: 0.25, settleSpeed: 0.68, throwReach: 2.6, dustCount: 16, gritSparks: 0 },
+      parts: {
+        roostWave: { off: true }, skidTrails: { off: true }, stones: { off: true }, light: { off: true },
+        rutBed: { size: 1.3 },
+        dustCloud: { size: 0.69, colors: ['#ceb28e', '#b39775'] },
+      },
+    },
     duskChalk: {
       about: 'A dry pale limestone trap at dusk: slow wide lavender-amber dust veil lingering high with no ground rut decal.',
       colors: ['#e0b8ff', '#5e3d7a', '#ffbe6b', '#fff8eb'],

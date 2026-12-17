@@ -1,15 +1,15 @@
 {
   "id": "earth.gravel-trap-runoff",
-  "author": "astra-build-1926",
+  "author": "astra-build-2041",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/gravel-trap-runoff.ts": "7afe9d9694fdab4146563e9f1378201e55f612af8b8a1128460236cf0aef7d3d",
+    "effects/earth/gravel-trap-runoff.ts": "9da8c8ae38564a3687f2cdd6ba4182618352841d8e7eb2afdcd94dd66bb39edc",
     "shapes/earth-gravel-trap-runoff.ts": "298b2965ba7e11e267332f7ce41c50b658b4503ba8ba327c61b1c920e1590e79"
   },
   "sheet": "a5a0433c89e55acbb365148891078025191597ac6e7aed77dcd9c799d83b7e16",
-  "at": "2026-12-17T19:35:12.594Z",
+  "at": "2026-12-17T20:17:08.212Z",
   "history": []
 }

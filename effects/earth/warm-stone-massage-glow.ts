@@ -342,6 +342,8 @@ export default defineEffect({
   id: 'earth.warm-stone-massage-glow',
   title: 'Warm Stone Massage Glow',
   category: 'earth',
+  kind: 'creep',
+  objects: ['cobbles'],
   use: 'Smooth river basalt cobbles soak up mid-afternoon sun until a warm amber sheen spreads from centre to edge; place at a resting hearth, healing stone or sunlit riverbank.',
   find: {
     en: ['warm stone', 'basalt cobble', 'sunlit stone', 'river stones', 'massage stone', 'amber glow', 'stone warmth', 'hearth'],
@@ -429,6 +431,19 @@ export default defineEffect({
       speed: 0.8,
       params: { cobbleCount: 4, sunAngle: 1.2, glowDepth: 1.15, sheenStrength: 1.65, moteRate: 16 },
       parts: { heatWisps: { off: true } },
+    },
+    hearthFirelight: {
+      about: 'A low pool of amber firelight softens to ember red as small sparks drift up from the hearth.',
+      colors: ['#ff802c', '#ce4719', '#fa5817', '#ff7826'],
+      speed: 0.7,
+      glow: 1.45,
+      params: { sunAngle: 1.57, glowDepth: 1.55, stoneScale: 1.12, shimmerLift: 0.4, moteRate: 10 },
+      parts: {
+        cobbles: { off: true },
+        warmthRings: { off: true },
+        sheenSparks: { off: true },
+        sunMotes: { colors: ['#ffbf59', '#ff6321'] },
+      },
     },
     duskCooling: {
       about: 'Two quiet twilight stones holding a gentle rose-plum afterglow with sparse motes and no surface sparkles.',

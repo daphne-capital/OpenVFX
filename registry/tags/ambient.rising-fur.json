@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ambient.rising-fur",
+  "search": {
+    "variants": {
+      "paleDust": {
+        "e": [
+          "fine pale dust drifting off",
+          "pale powder floating away",
+          "fine dust lifting"
+        ],
+        "c": [
+          "airborne dust",
+          "drifting powder"
+        ]
+      }
+    }
+  }
+}

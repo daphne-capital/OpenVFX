@@ -168,6 +168,16 @@ export default defineEffect({
       params: { length: 1.24, width: 0.062, bend: 0.86, forks: 4, reach: 0.59, travel: 0.18, glint: 0.18 },
       parts: { edge: { size: 1.25 }, facets: { size: 0.85 }, splits: { size: 1.25 } },
     },
+    narrowingSeam: {
+      about: 'A bright gold seam narrows to an amber hairline as its glowing rim recedes.',
+      colors: ['#ffce52', '#ce5317', '#fff6c5', '#f99120'], glow: 1.35, speed: 0.7, shake: 0, sound: false,
+      params: { bend: 0.4, length: 1.84, travel: 0.12, width: 0.09 },
+      parts: {
+        splits: { off: true }, facets: { off: true }, glints: { off: true },
+        bevel: { stretch: [1, 0.05], speed: 1.7, size: 1.55 },
+        edge: { stretch: [1, 0.05], size: 0.8 },
+      },
+    },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
       element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,

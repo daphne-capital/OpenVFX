@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.swaying-warm-light-pools",
+  "search": {
+    "variants": {
+      "warmBands": {
+        "e": [
+          "swaying warm light bands",
+          "swinging amber light strips"
+        ],
+        "c": [
+          "slatted canopy lighting"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.stalled-crowd-wave",
+  "search": {
+    "variants": {
+      "lanternWave": {
+        "e": [
+          "crowd lanterns light in wave",
+          "audience lantern ripple"
+        ],
+        "c": [
+          "festival lights across the stands"
+        ]
+      }
+    }
+  }
+}

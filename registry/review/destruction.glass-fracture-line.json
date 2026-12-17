@@ -1,15 +1,15 @@
 {
   "id": "destruction.glass-fracture-line",
-  "author": "astra-build-1944",
+  "author": "astra-build-2039",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/glass-fracture-line.ts": "a34431e6e41214230f6dc4346412a82f023ea8e92fa77f4a14ac8db23c5f9a38",
+    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "6d6d09674e393018c5b6aed89330e54073a5d9a756079bdd9f5396d2f0e06c63",
-  "at": "2026-12-17T19:44:05.730Z",
+  "at": "2026-12-17T20:16:05.160Z",
   "history": []
 }

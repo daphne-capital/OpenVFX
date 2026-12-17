@@ -472,6 +472,25 @@ export default defineEffect({
         rimLight: { off: true },
       },
     },
+    dampMoss: {
+      about: 'A wet sheen on a moss-green stone slowly dims as the light recedes along its edges.',
+      colors: ['#244836', '#75be80', '#193825', '#cefff3'],
+      speed: 0.65,
+      glow: 0.12,
+      params: {
+        stoneCount: 1,
+        stoneScale: 1.32,
+        chamberDim: 0.9,
+        rimWidth: 0.055,
+        rimHeat: 0.62,
+        facetSharpness: 0.78,
+      },
+      parts: {
+        chamberShade: { colors: ['#16261c', '#0b1c15', '#233e28'] },
+        edgeArcs: { off: true },
+        rimSparks: { off: true },
+      },
+    },
     forgeBrand: {
       about: 'Two heavy dark basalt slabs with a broad hammered-copper bevel and bright forge sparks, free of outer shade.',
       colors: ['#e07b39', '#382a2e', '#ffb65c', '#fff0d4'],

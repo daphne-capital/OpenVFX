@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-ripples",
   "src": {
-    "effects/earth/sand-ripples.ts": "a275b8082e652cd58e6d1acc3745b95bad29718b1188199d95b9986e57a25757"
+    "effects/earth/sand-ripples.ts": "f70bb78db67439ac7acac1ea781d30663f0cea3837aecd74d0218fbe7c85faa2"
   },
   "kind": "rings",
   "kind2": "grains",
@@ -132,6 +132,17 @@
         "c": [
           "concentric light waves",
           "radiating neon ripples"
+        ]
+      },
+      "fogRipples": {
+        "e": [
+          "fog ripples in rings",
+          "concentric mist ripples",
+          "expanding fog rings"
+        ],
+        "c": [
+          "ground mist spreading outward",
+          "circular wave of vapor"
         ]
       }
     },

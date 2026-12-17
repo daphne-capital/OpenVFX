@@ -273,6 +273,13 @@ export default defineEffect({
     shiver: { default: 1, min: 0.15, max: 2, about: 'Subtle stone weight-shift heave and breath motion under the overhead balcony load.' },
   },
   variants: {
+    underStone: {
+      about: 'Two faint blue glints pulse beneath the heavy stone brow of a carved pillar.',
+      colors: ['#626c77', '#252b38', '#7499ad', '#9dc7dc'],
+      speed: 0.68,
+      glow: 0.16,
+      params: { glintRate: 2, eyeSize: 0.72, lampWarmth: 0.34, pillarHeight: 1.85, loadStrain: 0.24, strainArcs: 0, grit: 0, shiver: 0.15 },
+    },
     sunlitCarving: {
       about: 'A slow glint of sunlight crosses the carved eyes and brow of a pale limestone figure.',
       colors: ['#bcb6a9', '#475261', '#f7e3b0', '#fffdf5'],

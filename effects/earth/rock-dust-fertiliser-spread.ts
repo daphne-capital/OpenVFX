@@ -340,6 +340,22 @@ export default defineEffect({
       params: { armSpeed: 3, fanWidth: 0.85, fanReach: 1.45, dustRate: 0, grainRate: 32, glintRate: 22 },
       parts: { flourCloud: { off: true } },
     },
+    sweepingFlour: {
+      about: 'A cloud of ivory flour sweeps from side to side as fine dust hangs in the air.',
+      colors: ['#f6eddc', '#b9ab99', '#fffdf6', '#ffffff'],
+      speed: 0.86,
+      glow: 0,
+      params: { fanWidth: 1.85, fanReach: 1.3, flourDensity: 1.65, dustRate: 18, grainRate: 50, glintRate: 0, dropWeight: 0.95 },
+      parts: {
+        fieldBed: { off: true },
+        spreaderArm: { off: true },
+        sweepTrails: { off: true },
+        light: { off: true },
+        flourFan: { size: 1.8 },
+        flourCloud: { size: 0.88 },
+        olivineGrains: { size: 0.42 },
+      },
+    },
     whitePowderPuffs: {
       about: 'Soft puffs of white powder drift apart as fine grains settle beneath them.',
       colors: ['#f7f6f3', '#a1a6af', '#ffffff', '#ffffff'],

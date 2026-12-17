@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.fossils",
   "src": {
-    "effects/earth/fossils.ts": "332c2bc77c4445baa7952bb292b2371c6d609eb2c0200bdfd4e7c89361a74326"
+    "effects/earth/fossils.ts": "f1c04f3f343ee0f63c7ad35e1003abdba4d360530b610dc94446c55d7b293f96"
   },
   "kind": "grains",
   "kind2": "vapour",
@@ -153,6 +153,17 @@
         "c": [
           "clean tarnished copper",
           "brush lifting chalk dust"
+        ]
+      },
+      "blushDusting": {
+        "e": [
+          "powder dusting softening blush",
+          "makeup brush blending blush",
+          "pink face powder puff"
+        ],
+        "c": [
+          "soft rosy powder cloud",
+          "dusting cheeks with powder"
         ]
       }
     },

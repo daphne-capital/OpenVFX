@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "shadow.looping-stairs",
+  "search": {
+    "variants": {
+      "patternedHallway": {
+        "e": [
+          "looping patterned hallway stairs",
+          "endless carpeted stairway",
+          "repeating diamond runner"
+        ],
+        "c": [
+          "infinite corridor",
+          "arched stairwell"
+        ]
+      }
+    }
+  }
+}

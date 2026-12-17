@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.stone-statue-blink",
+  "search": {
+    "variants": {
+      "sunsetShade": {
+        "e": [
+          "stone statue lengthening sunset shade",
+          "statue shadow grows at dusk"
+        ],
+        "c": [
+          "long evening shadow"
+        ]
+      }
+    }
+  }
+}

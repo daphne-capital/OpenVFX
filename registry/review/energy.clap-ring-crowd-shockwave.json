@@ -1,15 +1,15 @@
 {
   "id": "energy.clap-ring-crowd-shockwave",
-  "author": "neon",
+  "author": "astra-build-2026",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/energy/clap-ring-crowd-shockwave.ts": "ffa9f57d6336604aa1e0fcd3c8eb3f3dafe10e031e46cb271b5e03f76fabf9e1",
+    "effects/energy/clap-ring-crowd-shockwave.ts": "4e36b0d1352a814c467350b212091831a43e8fbdf1bf3be1fee19edd8ffd5969",
     "shapes/energy-clap-ring-crowd-shockwave.ts": "1d0c7946affa29da4f29472533896aa8782138b0ecdd5f81c96e3908be5fb203"
   },
   "sheet": "0134b9aab12877a31cf0591e56d9722a4b64be1f6ea4f5522d5565c19e48e542",
-  "at": "2026-12-15T12:32:46.462Z",
+  "at": "2026-12-17T20:11:45.150Z",
   "history": []
 }

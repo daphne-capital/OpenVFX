@@ -345,6 +345,21 @@ export default defineEffect({
         light: { off: true },
       },
     },
+    settlingPowder: {
+      about: 'A pale ivory cloud of fine powder drifts to the right and settles as it thins.',
+      colors: ['#eee6d5', '#bcb6ab', '#e1d6c1', '#fffdf4'],
+      speed: 0.62,
+      glow: 0,
+      scale: 1.4,
+      params: { wallScale: 1.4, dustSpread: 0.48, windPull: 1.9, powderPuffs: 42, chipCount: 0 },
+      parts: {
+        quarryWall: { off: true },
+        ferns: { off: true },
+        dustSheet: { off: true },
+        light: { off: true },
+        talcCloud: { size: 2.35 },
+      },
+    },
     benchOffcut: {
       about: 'A compact quiet studio soapstone trim: smaller stone block, gentle narrow drift and zero flying chips.',
       speed: 1.15,

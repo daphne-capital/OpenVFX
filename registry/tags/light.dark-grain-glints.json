@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.dark-grain-glints",
+  "search": {
+    "variants": {
+      "wetLeaves": {
+        "e": [
+          "wet leaves glinting in sunlight",
+          "sunlit dew on leaves",
+          "sparkling wet foliage"
+        ],
+        "c": [
+          "morning dew",
+          "rain soaked leaves"
+        ]
+      }
+    }
+  }
+}

@@ -225,6 +225,15 @@ export default defineEffect({
         brush: { colors: ['#e9d4a6', '#cb8a50', '#98aba6', '#fff1ce'] },
       },
     },
+    blushDusting: {
+      about: 'A makeup brush sweeps pale powder through a soft cloud of rosy blush.',
+      colors: ['#f38fa5', '#aa4865', '#ffb39f', '#ffead9'], speed: 0.8, scale: 1.55, glow: 0,
+      params: { boneLength: 1.85, boneThickness: 0.14, reach: 0.56, density: 1.85, drift: 0, lift: 0.94, grainSize: 1.5, settle: 0.58 },
+      parts: {
+        bone: { off: true }, matrix: { off: true }, drifts: { off: true },
+        brush: { colors: ['#ffc4b3', '#cb7290', '#f3ba88', '#fff0df'] },
+      },
+    },
     tiny: {
       about: 'A small find, like a tooth or a shell: a short bone, a small brush stroke and fine grains.',
       scale: 0.6, params: { boneLength: 1.8, grainSize: 0.7, boneThickness: 0.12, density: 0.8 },

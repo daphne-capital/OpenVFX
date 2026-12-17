@@ -1,0 +1,14 @@
+{
+  "id": "trail.prism-fork",
+  "author": "astra-build-2008",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/prism-fork.ts": "3a90cb135d1dd5dd4cddd53ffadd8ff6cf4609115bdd7c718dbbbefd6c8f7059"
+  },
+  "sheet": "f057ac8cc91e1dea435d63394b38eae0890b6b540c0dfad16971e1b9d95150da",
+  "at": "2026-12-17T20:12:59.904Z",
+  "history": []
+}

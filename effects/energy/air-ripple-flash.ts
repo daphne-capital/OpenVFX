@@ -298,6 +298,18 @@ export default defineEffect({
       speed: 0.78,
       pitch: 0.74,
     },
+    brassWave: {
+      about: 'A single brass ring expands through the air, bending the scene along its polished edge.',
+      colors: ['#bf9034', '#634017', '#fff2ae'],
+      params: { radius: 3.8, ripples: 1, thickness: 1.05, streaks: 0, motes: 0 },
+      parts: { flash: { off: true }, echoRing: { off: true } },
+      speed: 0.76,
+      glow: 0.25,
+      pitch: 0.82,
+      shake: 0,
+      hitstop: 0,
+      zoom: 0,
+    },
     pondTap: {
       about: 'Gentle concentric chromatic ripples expanding softly without a starburst flash, for tapping a pond or water surface.',
       colors: ['#2fd8e8', '#8e6bff', '#ffd95e'],

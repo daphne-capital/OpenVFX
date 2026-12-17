@@ -194,6 +194,19 @@ export default defineEffect({
       params: { curve: 0, scrapeLength: 2.2, scrapeWidth: 0.09, sparkLength: 1.85, spread: 0.15, sparkSpeed: 13 },
       parts: { motes: { off: true } },
     },
+    concreteCrawl: {
+      about: 'Short amber sparks creep along a straight concrete lip and leave fine gray grit behind.',
+      colors: ['#ffad36', '#d34912', '#fff3bf'],
+      speed: 0.22,
+      glow: 0.65,
+      params: { curve: 0, scrapeLength: 1.85, scrapeWidth: 0.14, sparks: 15, sparkLength: 0.52, sparkSpeed: 4.8, spread: 0.18 },
+      parts: {
+        ring: { off: true }, glint: { off: true }, light: { off: true },
+        sparks: { stretch: [1, 0.65] },
+        scrape: { colors: ['#88857f', '#545355', '#c6c3ba'] },
+        motes: { colors: ['#a19c93', '#76726d', '#ded8c9'] },
+      },
+    },
     heavy: {
       about: 'A heavy near miss from a huge shell: a thick curved arc, large blink ring and wide shower of slow sparks.',
       colors: ['#ff6a2b', '#9e1c0a', '#ffe380'],

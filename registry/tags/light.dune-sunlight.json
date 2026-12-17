@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.dune-sunlight",
+  "search": {
+    "variants": {
+      "sunlight": {
+        "e": [
+          "sunlight",
+          "sunbeams",
+          "warm sun rays"
+        ],
+        "c": [
+          "daylight streaming through clouds"
+        ]
+      }
+    }
+  }
+}

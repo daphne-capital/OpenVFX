@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay",
   "src": {
-    "effects/earth/clay.ts": "21423439167ae4327566a247be928e997a1c145d19b885f14556e423eed596eb"
+    "effects/earth/clay.ts": "b03be4ca8294e7fb64756a73d8c45553fee7f71708d9873279cd534e6f6f60ef"
   },
   "kind": "deform",
   "kind2": null,
@@ -147,6 +147,17 @@
         "c": [
           "dust puff on impact",
           "pressed clay seal"
+        ]
+      },
+      "paleMudMark": {
+        "e": [
+          "pale mud mark on rock",
+          "light mud handprint",
+          "clay print on stone"
+        ],
+        "c": [
+          "muddy palm on a boulder",
+          "fading silt handprint"
         ]
       }
     },

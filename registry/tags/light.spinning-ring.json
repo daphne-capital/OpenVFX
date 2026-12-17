@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.spinning-ring",
+  "search": {
+    "variants": {
+      "sheddingSparks": {
+        "e": [
+          "spinning light ring shedding sparks",
+          "spark throwing halo"
+        ],
+        "c": [
+          "rotating hoop spraying sparks"
+        ]
+      }
+    }
+  }
+}

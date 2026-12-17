@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/lithophone-stone-chime-ground.ts": "bc347cc04947f954c03a78a5f62e789b8e3b6a982781671dd08c4016816a4923",
+    "effects/earth/lithophone-stone-chime-ground.ts": "d0021e7c8b70b6b3008a25ac7e488f5565107598a15ee11744f02ba91c768399",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-lithophone-stone-chime-ground.ts": "08db49b1a960d9d288b5e952128c566169584ef5a637e94843192edc3dedb18c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -40,6 +40,7 @@
       "jadeCarillon",
       "frostSteps",
       "basaltEcho",
+      "silverFootpath",
       "mistStairs"
     ],
     "variantReach": {
@@ -47,6 +48,7 @@
       "jadeCarillon": 2.215,
       "frostSteps": 2.838,
       "basaltEcho": 2.377,
+      "silverFootpath": 2.845,
       "mistStairs": 2.836
     },
     "closest": {

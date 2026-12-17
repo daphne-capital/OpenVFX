@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.elastic-bands",
+  "search": {
+    "variants": {
+      "translucent": {
+        "e": [
+          "translucent band glows when stretched",
+          "elastic strip under tension"
+        ],
+        "c": [
+          "stretch a glowing rubber band"
+        ]
+      }
+    }
+  }
+}

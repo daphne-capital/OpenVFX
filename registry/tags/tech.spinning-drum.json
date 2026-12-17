@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "tech.spinning-drum",
+  "search": {
+    "variants": {
+      "ticketDrum": {
+        "e": [
+          "spinning ticket drum",
+          "raffle drum",
+          "tumbling raffle tickets"
+        ],
+        "c": [
+          "lottery draw",
+          "raffle tumbler"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.static-hair",
+  "search": {
+    "variants": {
+      "staticSnow": {
+        "e": [
+          "static snow lifting hair",
+          "snowy static flyaway hair"
+        ],
+        "c": [
+          "charged hair in snow",
+          "icy static bristles"
+        ]
+      }
+    }
+  }
+}

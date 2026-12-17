@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.sweeping-stage-grid",
+  "search": {
+    "variants": {
+      "gridShadows": {
+        "e": [
+          "sweeping grid shadows over stage",
+          "moving stage lattice shadows"
+        ],
+        "c": [
+          "spotlight grille shadow"
+        ]
+      }
+    }
+  }
+}

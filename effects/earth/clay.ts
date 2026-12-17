@@ -132,6 +132,12 @@ export default defineEffect({
       params: { depth: 1.5, rebound: 0.8, ridges: 1, spread: 0.35, size: 1.15, crumbs: 2, dust: 16, lip: 1.7 },
       parts: { dust: { colors: ['#c67740', '#e99c5a', '#ffc784', '#ffe9ca'], size: 3, speed: 0.55 } },
     },
+    paleMudMark: {
+      about: 'A thin handprint of pale mud fades on the rock without disturbing the surface.',
+      colors: ['#d9c39c', '#eddab7', '#e7d4b0', '#f8ecd3'], glow: 0, shake: 0, speed: 0.65,
+      params: { depth: 1.15, rebound: 0.75, ridges: 0, size: 1.5, crumbs: 18, dust: 0, lip: 1.7 },
+      parts: { crumbs: { size: 1.8, speed: 0.5 } },
+    },
     flourHandprint: {
       about: 'A pale flour handprint slowly fades as a puff of powder drifts away from the palm.',
       colors: ['#fffbed', '#e2d7c1', '#fffef8', '#ffffff'], glow: 0, shake: 0, speed: 0.8, density: 2,

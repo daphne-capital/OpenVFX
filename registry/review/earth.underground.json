@@ -1,15 +1,15 @@
 {
   "id": "earth.underground",
-  "author": "sonnet-42",
+  "author": "astra-build-2011",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/underground.ts": "148c2f061e1bc49ff4939fd5ac7d701464845e0bbbba67176a22b73138e373cc",
+    "effects/earth/underground.ts": "ea1e24eef61fc69fd23767f81643338a5296a8ba7ace8428894886817c94a190",
     "shapes/earth-underground.ts": "e726a9421af020d5bb5a9ba2492578675f6d3c5504caa31b2d6bf65506948097"
   },
   "sheet": "29485bdd43cdcd1aaf8ccce1057f6ebd2467d9c0ffeba416375b80e0d1831ca9",
-  "at": "2026-12-15T14:30:15.137Z",
+  "at": "2026-12-17T20:07:37.664Z",
   "history": []
 }

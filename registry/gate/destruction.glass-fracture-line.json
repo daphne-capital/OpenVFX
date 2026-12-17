@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/destruction/glass-fracture-line.ts": "a34431e6e41214230f6dc4346412a82f023ea8e92fa77f4a14ac8db23c5f9a38",
+    "effects/destruction/glass-fracture-line.ts": "1bdbb18d7004e86a8066e48a5f2fdd13480cd1124782323e75885e32d640cc46",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -41,6 +41,7 @@
       "powderHairline",
       "paleRoute",
       "gaugeWarning",
+      "narrowingSeam",
       "iceRefraction"
     ],
     "variantReach": {
@@ -53,6 +54,7 @@
       "powderHairline": 1.878,
       "paleRoute": 1.938,
       "gaugeWarning": 1.31,
+      "narrowingSeam": 1.842,
       "iceRefraction": 1.785
     },
     "closest": {
