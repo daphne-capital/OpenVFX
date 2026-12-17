@@ -63,3 +63,21 @@ test('roles work through variants, the public player and live style changes; no 
   old.setTime(0.1);
   assert.equal(old.frame().markCount, 6);
 });
+
+test('unknown role keys warn once per player, even without a map; unused valid roles are silent', () => {
+  const empty = { ...probe, roles: undefined };
+  const one = { ...probe, roles: { halo: 'light' as const } };
+  const unused = { parts: { '@cue': { off: true } } };
+  for (const def of [empty, one]) {
+    assert.equal(resolveStyle(def, [unused], assert.fail).parts, null);
+    const messages: string[] = [];
+    const vfx = createVfx({ theme: neon, effects: [def], unit: 1, on: { warn: (m) => messages.push(m) } });
+    const parts = Object.freeze({ ...unused.parts, '@nope': { off: true }, rock: { size: 2 } });
+    for (let i = 0; i < 2; i++) vfx.play(def.id, { parts }).style({ parts });
+    assert.equal(messages.length, 1);
+    assert.match(messages[0]!, /unknown part role "@nope"/);
+    const result = resolveStyle(def, [{ parts }], () => {}).parts;
+    assert.deepEqual(Object.keys(result ?? {}), ['rock']);
+    assert.equal(result?.rock?.size, 2);
+  }
+});

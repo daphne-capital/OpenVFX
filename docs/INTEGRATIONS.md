@@ -81,7 +81,8 @@ fx.play('impact.hit-spark', { parts: { '@cue': { off: true }, ring: { colors: '#
 
 A name replaces the whole role entry for that part in the same `parts` map, in either key order. Separate
 styles still combine as above. The generated `EFFECTS` list and installed effects carry `EffectDef.roles`.
-A part without a role, including one in an untagged custom effect, still takes its name but ignores role keys.
+A valid role with no matching parts does nothing, including on an untagged custom effect. An unknown role
+such as `@glow` warns once per player. Named parts still work without a role map.
 
 What a colour reaches: one colour, or a list, is laid in turn on the colour roles the effect really paints: the main
 colour (`primary`, with `good`, `bad` and `gold`), then `secondary`, `accent` and `core`, skipping any it does not
