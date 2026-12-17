@@ -24,5 +24,128 @@
   "at": "2026-12-17T00:18:30.315Z",
   "passes": 1,
   "note": "rolling mist banks, wisps, and dew motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "drifting soil fog",
+        "tilled earth mist",
+        "low fog over mud",
+        "rolling mist over soil",
+        "ground fog over dirt",
+        "parting mist over earth",
+        "furrow ground mist"
+      ],
+      "c": [
+        "low lying ground fog",
+        "drifting fog bands",
+        "marsh ground mist",
+        "damp field haze",
+        "creeping earth vapor",
+        "bog fog wisps",
+        "layered ground haze",
+        "morning field mist",
+        "swamp surface fog",
+        "billowing low mist"
+      ],
+      "l": [
+        "eerie graveyard fog",
+        "farm ambient weather",
+        "spooky moor atmosphere",
+        "wetlands backdrop",
+        "gloomy outdoor scene",
+        "overcast earth ambience",
+        "forest floor vapor",
+        "chilly dawn weather",
+        "haunted field mood"
+      ]
+    },
+    "zh": {
+      "e": [
+        "土壤薄雾",
+        "泥土表面雾气",
+        "低空地面薄雾"
+      ],
+      "c": [
+        "荒原雾气",
+        "潮湿泥地雾",
+        "贴地飘动雾带"
+      ],
+      "l": [
+        "阴森湿地氛围",
+        "清晨田野迷雾",
+        "沼泽环境雾"
+      ]
+    },
+    "variants": {
+      "slateLoam": {
+        "e": [
+          "slate mist over loam",
+          "cool loam ground fog"
+        ],
+        "c": [
+          "dark earth parting mist",
+          "steady blue grey vapor"
+        ],
+        "l": [
+          "overcast garden haze"
+        ]
+      },
+      "peatBog": {
+        "e": [
+          "pale green peat fog",
+          "thick marsh bog mist"
+        ],
+        "c": [
+          "heavy wetland billows",
+          "wet peat vapor cloud"
+        ],
+        "l": [
+          "toxic swamp ground haze"
+        ]
+      },
+      "dawnClay": {
+        "e": [
+          "amber haze over clay",
+          "sunrise red earth mist"
+        ],
+        "c": [
+          "warm dawn ground wisps",
+          "thin golden clay fog"
+        ],
+        "l": [
+          "desert morning ambience"
+        ]
+      },
+      "frostFurrow": {
+        "e": [
+          "icy mist over furrows",
+          "frozen soil frost vapor"
+        ],
+        "c": [
+          "crisp winter ground tendrils",
+          "fast cold dirt mist"
+        ],
+        "l": [
+          "chilly winter farm fog"
+        ]
+      },
+      "nightMoor": {
+        "e": [
+          "violet moorland night mist",
+          "purple slate ground fog"
+        ],
+        "c": [
+          "tall moody night billows",
+          "twilight heather soil fog"
+        ],
+        "l": [
+          "dark fantasy night haze"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:33:32.847Z",
+    "src": "9bcf3660e60d423373c40e88eed8fff9b160090eb3503c17eb501efd9bb26365"
+  }
 }

@@ -22,5 +22,115 @@
   "at": "2026-12-17T00:18:30.283Z",
   "passes": 1,
   "note": "no objects; smoke, wisps, backlight, and silhouette",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "smoky humanoid apparition",
+        "glowing rim ghost figure",
+        "swirling smoke shadow person",
+        "vapor forming dark figure",
+        "backlit wraith silhouette",
+        "rising smoke phantom",
+        "dissolving smoke specter"
+      ],
+      "c": [
+        "ghostly figure materializing",
+        "dark cloaked aura",
+        "fading spirit outline",
+        "shadow clone spawn",
+        "misty human shape",
+        "smoke shade vanishing",
+        "spectral entity form",
+        "hazy demon silhouette",
+        "vapor ghost summon",
+        "ethereal body smoke"
+      ],
+      "l": [
+        "boss spawn reveal",
+        "stealth vanish decoy",
+        "necromancy summon effect",
+        "character respawn mist",
+        "haunted encounter cue",
+        "dark illusion spell",
+        "soul leaving body",
+        "shadow step afterimage",
+        "mystery npc entrance"
+      ]
+    },
+    "zh": {
+      "e": [
+        "烟雾凝聚人形剪影",
+        "逆光烟雾幽灵轮廓",
+        "盘旋烟雾幻影"
+      ],
+      "c": [
+        "黑影消散成烟",
+        "发光轮廓鬼影",
+        "雾气人形显现"
+      ],
+      "l": [
+        "角色召唤出场",
+        "暗影分身特效",
+        "幽灵现身氛围"
+      ]
+    },
+    "variants": {
+      "emberWraith": {
+        "e": [
+          "blazing orange ember wraith",
+          "furnace flame rim apparition"
+        ],
+        "c": [
+          "fiery ash ghost figure",
+          "burning spark shadow entity"
+        ],
+        "l": [
+          "infernal spirit spawn"
+        ]
+      },
+      "spectral": {
+        "e": [
+          "cyan violet spectral silhouette",
+          "cold misty drifting phantom"
+        ],
+        "c": [
+          "icy blue ghost wisps",
+          "ethereal violet vapor figure"
+        ],
+        "l": [
+          "haunted crypt apparition"
+        ]
+      },
+      "shadow": {
+        "e": [
+          "crimson rimmed shadow figure",
+          "dark red heavy smoke shade"
+        ],
+        "c": [
+          "dim backlit blood red wraith",
+          "dense low crimson vapor"
+        ],
+        "l": [
+          "sinister vampire spawn"
+        ]
+      },
+      "pillar": {
+        "e": [
+          "tall golden smoke pillar",
+          "narrow surging gold apparition"
+        ],
+        "c": [
+          "emberless rising light figure",
+          "slender radiant mist column"
+        ],
+        "l": [
+          "divine spirit manifestation"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:33:32.847Z",
+    "src": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289"
+  }
 }

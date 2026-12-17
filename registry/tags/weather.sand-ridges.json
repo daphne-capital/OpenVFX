@@ -22,5 +22,76 @@
   "at": "2026-12-17T00:18:30.356Z",
   "passes": 1,
   "note": "no objects; sand ridges, streamers, and blowing grains",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "sand blowing off dunes",
+        "sand streaming over ridges",
+        "wind over sand dunes",
+        "sand plumes over dunes",
+        "three desert dune crests",
+        "sand blowing across dunes",
+        "dune crest sand spray"
+      ],
+      "c": [
+        "desert dunes",
+        "sand dune ridges",
+        "wind swept sand hills",
+        "sand grains in wind",
+        "desert wind gusts",
+        "sand streaming right",
+        "desert ridge shadows",
+        "sand ripples in wind",
+        "blowing desert dust",
+        "dune landscape animation",
+        "sandy desert weather"
+      ],
+      "l": [
+        "desert crossing",
+        "arid landscape",
+        "desert level ambience",
+        "sandy wasteland",
+        "hot dry wind",
+        "windy desert scene",
+        "dune field",
+        "desert environment loop"
+      ]
+    },
+    "variants": {
+      "breeze": {
+        "e": [
+          "gentle sand over low dunes"
+        ],
+        "c": [
+          "thin sand veil",
+          "light desert breeze",
+          "soft dune drift"
+        ]
+      },
+      "gale": {
+        "e": [
+          "long sand plumes off crests"
+        ],
+        "c": [
+          "strong dune gust",
+          "gale over sand ridges",
+          "wind torn sand plumes"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "sunset dune shadows"
+        ],
+        "c": [
+          "evening desert ridges",
+          "long dune face shadows",
+          "low sun on dunes"
+        ]
+      }
+    },
+    "by": "look:gpt-6.1-terra",
+    "at": "2026-12-17T00:33:32.841Z",
+    "src": "d91e3e8ea5a1145396ed46360524299286ed32a82e13fd8d5ba8f09a62b310fb"
+  }
 }

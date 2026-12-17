@@ -26,5 +26,115 @@
   "note": "dust trails, billowing puffs, motes and light remain",
   "flags": [
     "moving-matter:birds"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "flock trailing dust",
+        "birds with sand streaks",
+        "dusty bird flight path",
+        "winged flock dust cloud",
+        "soaring birds sand wake",
+        "migrating birds dust streams",
+        "gliding birds powder trail"
+      ],
+      "c": [
+        "sky flock flyby",
+        "avian wind streaks",
+        "birds kicking up dust",
+        "curved flight vapor trails",
+        "scattered flock swoop",
+        "desert birds gliding",
+        "fading air stream arcs",
+        "wingbeat dust puffs",
+        "golden dust ribbon",
+        "passing bird swarm"
+      ],
+      "l": [
+        "scenic horizon transition",
+        "desert wind ambience",
+        "open world sky life",
+        "nature dash wake",
+        "canyon backdrop motion",
+        "journey cutscene birds",
+        "sunny sky atmosphere",
+        "wind spell flock",
+        "travel montage visual"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飞鸟扬尘尾迹",
+        "鸟群飞过尘土拖尾",
+        "翱翔鸟群消散尘痕"
+      ],
+      "c": [
+        "鸟群掠过天空",
+        "飞鸟风尘轨迹",
+        "沙漠飞鸟尾流"
+      ],
+      "l": [
+        "风景过场鸟群",
+        "荒漠风沙氛围",
+        "自然冲刺尾迹"
+      ]
+    },
+    "variants": {
+      "swallows": {
+        "e": [
+          "blue gold darting swallows",
+          "slim crisp swallow trails"
+        ],
+        "c": [
+          "high swooping fast birds",
+          "agile summer flock streaks"
+        ],
+        "l": [
+          "bright sky breeze"
+        ]
+      },
+      "desertSand": {
+        "e": [
+          "ochre canyon desert birds",
+          "thick golden sand clouds"
+        ],
+        "c": [
+          "low gliding dune flock",
+          "lingering dusty sandstone wake"
+        ],
+        "l": [
+          "arid wasteland flyby"
+        ]
+      },
+      "phoenixFlock": {
+        "e": [
+          "glowing red phoenix flock",
+          "fiery birds spark trails"
+        ],
+        "c": [
+          "ember ash bird streaks",
+          "flaming soaring avian swarm"
+        ],
+        "l": [
+          "fire elemental summon"
+        ]
+      },
+      "duskCrows": {
+        "e": [
+          "twilight crows ash motes",
+          "dark winged dusk flock"
+        ],
+        "c": [
+          "moody black birds pale dust",
+          "sparse soot crow trails"
+        ],
+        "l": [
+          "gloomy evening omen"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:33:32.847Z",
+    "src": "c97fc39a3249103c753ed5b078ba5cd2cd2f1771107802328cd053aca5797123"
+  }
 }

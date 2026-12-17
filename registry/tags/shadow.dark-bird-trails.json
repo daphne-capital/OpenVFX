@@ -26,5 +26,115 @@
   "note": "dark air trails, vortex lines, wisps and feathers remain",
   "flags": [
     "moving-matter:birds"
-  ]
+  ],
+  "search": {
+    "en": {
+      "e": [
+        "black birds smoky wake",
+        "crows trailing dark mist",
+        "shadowy flock ink ribbons",
+        "ravens leaving shadow streaks",
+        "dark avian smoke arcs",
+        "ominous birds black trails",
+        "umbral flock flight trails"
+      ],
+      "c": [
+        "dark magic crow swarm",
+        "phantom raven flyby",
+        "smoky wingbeat ribbons",
+        "shadow dash birds",
+        "black feathers trailing",
+        "cursed flock passage",
+        "eerie dark swoop",
+        "inky shadow streamers",
+        "gothic crow ambush",
+        "void birds gliding"
+      ],
+      "l": [
+        "necromancer spell summon",
+        "stealth teleport burst",
+        "dark fantasy omen",
+        "vampire cloak dash",
+        "boss entrance crows",
+        "spooky forest scare",
+        "shadow assassin dodge",
+        "horror cutscene flock",
+        "curse debuff visual"
+      ]
+    },
+    "zh": {
+      "e": [
+        "暗影飞鸟黑烟尾迹",
+        "乌鸦群暗黑气流拖尾",
+        "黑鸟墨迹飞行轨迹"
+      ],
+      "c": [
+        "暗影乌鸦群",
+        "黑羽烟雾掠过",
+        "诡异鸟群俯冲"
+      ],
+      "l": [
+        "暗黑召唤技能",
+        "潜行瞬移残影",
+        "哥特风格过场"
+      ]
+    },
+    "variants": {
+      "ravenStorm": {
+        "e": [
+          "midnight raven storm wakes",
+          "broad turbulent ink birds"
+        ],
+        "c": [
+          "dense dark raven swarm",
+          "heavy black smoke flight"
+        ],
+        "l": [
+          "ominous tempest omen"
+        ]
+      },
+      "emberSwallows": {
+        "e": [
+          "glowing ember swallows arc",
+          "swift luminous slipstream birds"
+        ],
+        "c": [
+          "three fast fiery darting birds",
+          "narrow glowing flight ribbons"
+        ],
+        "l": [
+          "flame dash trail"
+        ]
+      },
+      "inkSwifts": {
+        "e": [
+          "minimalist dark bird pair",
+          "clean ink ribbon swifts"
+        ],
+        "c": [
+          "quiet twin shadow birds",
+          "featherless sleek ink trails"
+        ],
+        "l": [
+          "ink wash flight"
+        ]
+      },
+      "phantomFlock": {
+        "e": [
+          "spectral phantom bird flock",
+          "pale edged vapour bird trails"
+        ],
+        "c": [
+          "slow ghostly giant birds",
+          "eerie misty wing ribbons"
+        ],
+        "l": [
+          "haunted spirit migration"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:33:32.847Z",
+    "src": "51c1c822b516ae431d5b5633a9809ffd83cb876bbbf88723cafbf9514e78fab6"
+  }
 }
