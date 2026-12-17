@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import trap from '../effects/arcane/rune-trap.ts';
 import health from '../effects/screen/low-health.ts';
+import recall from '../effects/teleport/recall.ts';
+import lean from '../effects/ui/bicycle-lean-angle.ts';
+import picker from '../effects/ui/colour-picker-gradient-drag.ts';
 import { neon } from '../themes/index.ts';
 import { createVfx } from './player.ts';
 import { mergeStyles } from './style.ts';
@@ -14,7 +18,7 @@ test('level multiplies intensity once, before clamping; the nearest finite level
   assert.deepEqual(mergeStyles([{ level: NaN }]), mergeStyles([]));
 });
 
-test('reactive inputs and simulated particles share the level unless set by name', () => {
+test('level changes both intensities without replacing reactive or simulated input defaults', () => {
   let read: number[] = [];
   const probe: EffectDef = { ...health, build(fx) {
     fx.sim({
@@ -28,11 +32,11 @@ test('reactive inputs and simulated particles share the level unless set by name
   const h = vfx.play(probe, { level: 0.5 });
   vfx.update(0.25);
   vfx.frame();
-  assert.deepEqual(read, [0.625, 0.625, 0.5, 0.5, 0.5]);
+  assert.deepEqual(read, [0.625, 0.625, -1, -2, -3]);
   h.set('health', 0.8);
   h.style({ level: 0 });
   vfx.frame();
-  assert.deepEqual(read, [0.25, 0.25, 0.8, 0.8, 0]);
+  assert.deepEqual(read, [0.25, 0.25, 0.8, 0.8, -3]);
   h.style({ level: undefined });
   vfx.frame();
   assert.deepEqual(read, [1, 1, 0.8, 0.8, -3]);
@@ -43,13 +47,40 @@ test('reactive inputs and simulated particles share the level unless set by name
   assert.deepEqual(read, [0.625, 0.625, -1, -2, -3]);
 });
 
-test('a real low-health effect responds to level without knowing its input name', () => {
+test('low-health strength responds to level independently of the health input', () => {
   const vfx = createVfx({ theme: neon, effects: [health] });
   const h = vfx.play(health, { level: 1 });
   vfx.update(0.4);
-  assert.equal(vfx.frame().items.length, 0);
+  const strength = () => {
+    const item = vfx.frame().items[0];
+    assert.ok(item?.kind === 'shape');
+    return item.t[3];
+  };
+  const full = strength();
   h.style({ level: 0.1 });
-  assert.ok(vfx.frame().items.length > 0);
+  assert.ok(strength() > 0 && strength() < full);
   h.set('health', 1);
   assert.equal(vfx.frame().items.length, 0);
+  h.style({ level: 1 });
+  assert.equal(vfx.frame().items.length, 0);
+  h.set('health', 0.1);
+  assert.ok(vfx.frame().items.length > 0);
 });
+
+for (const [def, inputs] of [[trap, ['triggered']], [recall, ['progress']], [lean, ['lean']], [picker, ['x', 'y']]] as const) {
+  test(def.id + ': level preserves automatic behaviour and explicit controls', () => {
+    function run(level?: number, forced = false) {
+      const vfx = createVfx({ theme: neon, effects: [def] });
+      const h = vfx.play(def, { seed: 1, ...(level === undefined ? {} : { level }) });
+      if (forced) for (const name of inputs) h.set(name, 1);
+      return (time: number) => { vfx.setTime(time); return vfx.frame(); };
+    }
+    const plain = run(); const full = run(1);
+    const forced = run(undefined, true); const both = run(1, true);
+    for (const time of [0.3, 0.8, 1.5, 2.5]) {
+      assert.deepEqual(full(time), plain(time), 'level 1 must be neutral');
+      assert.deepEqual(both(time), forced(time), 'named inputs still win');
+    }
+    assert.notDeepEqual(plain(0.8), forced(0.8), 'the controls affect the frame');
+  });
+}

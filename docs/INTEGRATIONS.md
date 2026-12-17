@@ -228,10 +228,9 @@ is clamped to 0..1. It multiplies the combined `intensity` by `0.25 + 0.75 * lev
 clamp. With intensity 1, levels 0, 0.5 and 1 give 0.25, 0.625 and 1. Zero is weak, not invisible; use `opacity: 0`
 to hide a play. As with intensity, changing level rebuilds layers and restarts simulations at the current age.
 
-For a reactive effect the same 0..1 value also replaces the fallback of **each** unset `fx.input` and
-`io.input`, including `health`, `progress` or `thrust`. A named `handle.set(name, value)` always wins for that
-input. Use it for independent controls or a different range: `charge.levels` uses discrete steps 0..3, so use
-`handle.set('level', 3)` for its top step. Without `level`, intensity and input defaults work as before.
+`level` only controls intensity. A reactive input can be a trigger, a signed position or a request to keep
+animating automatically. Even a default of 0 can mean “not triggered”. Use `handle.set(name, value)` for those
+controls, for example `handle.set('progress', 0.5)` to take over the progress of `teleport.recall`.
 
 ### Restyle while it plays
 
@@ -371,6 +370,7 @@ on a stage of that theme, in both renderers.
 | `clip` | Draws it only inside `box: [x, y, width, height]` or `circle: [x, y, radius]`, in the game's coordinates, or only outside with `invert: true`. `soft` fades the edge over that many units; `mask` is a picture whose alpha shows over `box`. `null` takes away one given further out. | None; `soft` 0 |
 | **Strength and time** | | |
 | `intensity` | How strong: more particles, a larger burst, louder. | 0.25..3; 1 |
+| `level` | Normalized strength; multiplies intensity by `0.25 + 0.75 * level`. | 0..1; 1 |
 | `speed` | How fast it plays: 2 twice as fast, 0.5 slow motion. | 0.1..10; 1 |
 | `delay` | Seconds between the call and the start. | 0..60; 0 |
 | `opacity` | Opacity of the whole effect. | 0..1; 1 |

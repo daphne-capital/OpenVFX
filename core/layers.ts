@@ -760,7 +760,6 @@ export class Builder implements Fx {
   private readonly density: number;
   private readonly reduced: boolean;
   private readonly inputs: Map<string, number>;
-  private readonly level?: number;
   private readonly aim: { target: [number, number] | null };
   private readonly parts: Readonly<Record<string, PartMods>> | null;
   /** Opacity of full-screen flashes (Styling.flash); at 0 they are left out. */
@@ -771,7 +770,7 @@ export class Builder implements Fx {
   private readonly pictured = new Set<string>();
 
   constructor(o: {
-    def: EffectDef; look: Look; params: Record<string, number>; intensity: number; level?: number; text: string; seed: number;
+    def: EffectDef; look: Look; params: Record<string, number>; intensity: number; text: string; seed: number;
     density: number; reduced: boolean; inputs: Map<string, number>; aim: { target: [number, number] | null };
     /** The game's changes to named parts (Styling.parts), merged. */
     parts?: Readonly<Record<string, PartMods>> | null;
@@ -787,7 +786,6 @@ export class Builder implements Fx {
     this.density = o.density * (o.reduced ? 0.5 : 1);
     this.reduced = o.reduced;
     this.inputs = o.inputs;
-    this.level = o.def.timing === 'reactive' ? o.level : undefined;
     this.aim = o.aim;
     this.parts = o.parts ?? null;
     this.flash = o.flash ?? 1;
@@ -814,7 +812,7 @@ export class Builder implements Fx {
   }
 
   get target(): Vec2 | null { return this.aim.target; }
-  input(name: string, fallback: number): number { return this.inputs.get(name) ?? this.level ?? fallback; }
+  input(name: string, fallback: number): number { return this.inputs.get(name) ?? fallback; }
   recoloured(part?: string, own = false): boolean {
     return (!own && this.look.recoloured === true) || (part !== undefined && wholeRecolour(this.parts?.[part]?.colors));
   }
@@ -878,7 +876,7 @@ export class Builder implements Fx {
     this.uses.push({ kind: 'sim', name: spec.name, at: spec.at ?? 0, when: 'start' });
     this.paints = null;
     const part = this.part(spec.name);
-    this.layers.push(part ? dressed(simLayer(spec, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods), this.level), part.look) : OFF);
+    this.layers.push(part ? dressed(simLayer(spec, part.look, this.layers.length, this.density * part.mods.density, this.grains(part.mods)), part.look) : OFF);
   }
 
   feel(spec: FeelSpec): void {

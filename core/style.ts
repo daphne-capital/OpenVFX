@@ -32,7 +32,6 @@ export interface PartMods {
 export interface Style {
   scale: number;
   intensity: number;
-  level?: number;
   speed: number;
   opacity: number;
   glow: number;
@@ -259,7 +258,6 @@ export function mergeStyles(list: readonly (Styling | undefined)[]): Style {
   }
   if (level !== undefined) intensity *= 0.25 + 0.75 * level;
   return {
-    ...(level === undefined ? {} : { level }),
     // A scale of 0 or less would turn the effect inside out or to nothing: it counts as not given, as before.
     scale: scale > 0 ? scale : 1,
     intensity: hold(intensity, 0.25, 3), speed: hold(speed, 0.1, 10), opacity: hold(opacity, 0, 1),
