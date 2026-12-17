@@ -127,6 +127,19 @@ test('no surface leaves the hit frames and subsequent seeds alone; non-contacts 
   }
 });
 
+test('playing the material effect itself never adds a second copy', () => {
+  for (const surface of surfaces) {
+    const [def] = expected[surface];
+    for (const effect of [def.id, { ...def }]) {
+      const fx = player(); const plain = player();
+      fx.play(effect, { surface }); plain.play(effect);
+      assert.equal(fx.active, 1, surface);
+      fx.update(0.1); plain.update(0.1);
+      assert.deepEqual(fx.frame(), plain.frame(), surface);
+    }
+  }
+});
+
 test('contact categories and events work by definition, even when the game gives the cue a different name', () => {
   for (const category of ['impact', 'footstep', 'explosion']) {
     const fx = player();
