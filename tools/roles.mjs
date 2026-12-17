@@ -2,7 +2,7 @@
 // node tools/roles.mjs seed [id ...] [--write] [--json]   infer assignments; dry run unless --write
 // node tools/roles.mjs check [id ...] [--json]            check records against live builds; missing is optional
 // Both accept --root <library>. --json includes every undecided effect/part, with its draw evidence.
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { PART_ROLES } from '../core/context.ts';
 import { ROOT, MATTER_LAYERS, effectFile, effectIds, fileHash, loadDef, partEvidence, readJsonOr, recordText, tagsFile } from './lib/evidence.mjs';
@@ -27,24 +27,28 @@ export function decideRole(id, name, p, object) {
   if (p.kind.length === 1 && p.kind[0] === 'light') return ['light', 'light-layer'];
   if (p.kind.includes('text')) return ['cue', 'text-layer'];
   if (/\b(telegraphs?|warnings?|indicators?|outlines?|reticles?|crosshairs?|targeting|markers?|aim|alerts?|countdown|hud|cues?|health bar|progress|chevrons?)\b/.test(mark)) return ['cue', 'signal'];
+  if (p.draw.length === 1 && p.draw[0] === 'spark' && /\bsparks?$/.test(n)) return ['physical', 'material'];
   if (/\b(runes?|runic|glyphs?|sigils?|icons?|sparkles?|twinkles?|glitter|ornaments?|filigree|flourish|doodles?|emotes?)\b/.test(n) ||
       /\b(glyphs?|sigils?|icons?|sparkles?|runes?)$/.test(drawing)) return ['ornament', 'symbol'];
   if (hit.test(category) && (burst || /\b(stars?|starburst|hit flash|impact flash)\b/.test(n))) return ['cue', 'impact-burst'];
   if (object) return ['physical', 'object'];
+  if (/\borbit rings?\b/.test(drawing)) return ['ornament', 'orbit-lines'];
+  if (/^(liquid|water)$/.test(category) && /\bpools?\b/.test(n)) return ['physical', 'material'];
+  if (burst && /\bglints?\b/.test(n)) return ['ornament', 'sparkle-burst'];
   if (ring && (/\b(ground|floor|target|shock|impact|hit|warning|landing|launch|pulse|charge|snap|cast|lock|unlock|click|ping) rings?\b/.test(n) ||
       ((hit.test(category) || feedback.test(category) || p.flags?.includes('ground')) && !material.test(n) && !/^(water|liquid|weather)$/.test(category)))) return ['cue', 'signal-ring'];
   if (category !== 'cosmic' && !/\b(sky|night|constellation|starfield)\b/.test(words(id)) &&
       (p.draw.includes('star') || /\b(stars?|starburst)\b/.test(n))) return ['ornament', 'star-mark'];
   if (p.draw.includes('flare') && (/\b(glints?|sparkles?)\b/.test(n) || category === 'ui')) return ['ornament', 'sparkle-sprite'];
   if (/\b(glows?|lights?|flashes|flash|halos?|sheen|glints?|gleams?|glare|flares?|bloom|shine)$/.test(n)) return ['light', 'emission'];
-  if (category === 'light' && /\b(pool[s]?|spill|wash|cone|beacons?|hotspot|shafts?|strobe|ghosts?|bounce|sun|rims?)\b/.test(n)) return ['light', 'projected-light'];
+  if (category === 'light' && /\b(pools?|spill|wash|cone|beacons?|hotspot|shafts?|strobe|ghosts?|bounce|sun|rims?)\b/.test(n)) return ['light', 'projected-light'];
   if (category === 'ui' && /\b(ticks?|brackets?|pointers?|pulse|arrows?|cursor|meter|digits?)\b/.test(n)) return ['cue', 'readout'];
   if (material.test(n)) return ['physical', 'material'];
   if (p.kind.includes('light')) return ['light', 'lit-layer'];
   if (emission.test(n) || (emission.test(drawing) && !p.kind.includes('sprites') && !p.draw.includes('basic#glow'))) return ['light', 'emission'];
   if (burst && feedback.test(category)) return ['cue', 'feedback-burst'];
-  if (p.draw.includes('basic#glow')) return ['light', 'glow-shape'];
   if (p.kind.some((k) => MATTER_LAYERS.has(k))) return ['physical', 'particles'];
+  if (p.draw.includes('basic#glow')) return ['light', 'glow-shape'];
   if (/^(ui|status|text)$/.test(category) || /\b(damage|low health|danger|speed lines)\b/.test(drawing)) return ['cue', 'readout'];
   if (material.test(drawing) && !p.draw.includes('ribbon')) return ['physical', 'material'];
   if (p.kind.includes('ribbon') && p.motion?.startsWith('moves')) return ['physical', 'moving-ribbon'];
@@ -94,8 +98,11 @@ async function main(args) {
       const record = assignRoles(id, ev, def.objects ?? tagged, hash);
       const problems = roleProblems(record, id, file, hash, parts);
       if (write && !problems.length) {
-        mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, recordText(record));
+        const text = recordText(record);
+        if (!existsSync(path) || readFileSync(path, 'utf8') !== text) {
+          mkdirSync(dirname(path), { recursive: true });
+          writeFileSync(path, text);
+        }
       }
       result = { ...record, problems };
     } else result = readRoles(root, file, { parts, hash });
@@ -113,7 +120,7 @@ async function main(args) {
   if (args.includes('--json')) console.log(JSON.stringify(totals, null, 2));
   else {
     for (const problem of totals.bad) console.error(problem);
-    console.log(`${ids.length} effects: ${totals.records} records ${cmd === 'check' ? 'checked' : write ? 'written' : '(dry run)'}, ${totals.missing} missing, ${totals.bad.length} with problems`);
+    console.log(`${ids.length} effects: ${totals.records} records ${cmd === 'check' ? 'checked' : write ? 'up to date' : '(dry run)'}, ${totals.missing} missing, ${totals.bad.length} with problems`);
     console.log(`${totals.parts} parts: ${totals.decided} decided, ${totals.undecided.length} undecided (provisional physical; --json lists them)`);
     console.log(`roles ${JSON.stringify(totals.roles)}\nrules ${JSON.stringify(totals.by)}`);
   }

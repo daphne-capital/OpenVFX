@@ -33,6 +33,14 @@ test('rules use what the layer draws and distinguish a light from an illuminated
   assert.equal(decideRole('light.test', 'pool', shape('lamp#pool'))[0], 'light');
 });
 
+test('mixed layers keep the event; decorative lines and four-point sparkles are not impact cues', () => {
+  assert.equal(decideRole('liquid.test', 'pool', { kind: ['shape', 'light'], draw: ['stream#pool', 'light'] })[0], 'physical');
+  assert.equal(decideRole('summon.test', 'column', { kind: ['shape', 'sprites'], draw: ['basic#glow', 'mote'] })[0], 'physical');
+  assert.equal(decideRole('energy.test', 'runeSparks', { kind: ['sprites'], draw: ['spark'] })[0], 'physical');
+  assert.equal(decideRole('aura.test', 'rings', shape('orbit#orbitRings'))[0], 'ornament');
+  assert.equal(decideRole('ice.test', 'glint', shape('basic#burst'))[0], 'ornament');
+});
+
 test('the checker rejects unknown and missing names, bad roles, missing reasons, stale hashes and wrong ids', () => {
   const rec = { v: 1, id, src: { [file]: hash }, roles: { lamp: 'bright', gone: 'physical' }, by: { gone: 'object', left: 'material' } };
   const problems = roleProblems(rec, id, file, hash, ['lamp', 'dust']);
