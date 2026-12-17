@@ -254,46 +254,6 @@ rest stay; `params` merge by name, and `parts` part by part and option by option
 - `delay`, `seed` and `onEnd` cannot be changed. A looping sound already playing keeps its loudness. A seek does not
   replay earlier changes. A restyle the effect cannot be built with warns and the play goes on as it was.
 
-### Impacts on different surfaces
-
-Give `play`, `cue` or an event binding a `surface` to add a material reaction at the point of contact.
-The play's options override the binding. Leave `surface` out of both for the original effect alone.
-
-```ts
-// A shot travels right and hits a wall. The wood chips fly back to the left.
-fx.cue('bullet.impact', { x, y, direction: [1, 0, 0], surface: 'wood', surfaceNormal: [-1, 0] });
-fx.play('jump.land', { x, y, surface: 'water' });
-```
-
-`surfaceNormal` points **out of** the material. Give `[x, y]` or `[x, y, z]` in game coordinates, not a target
-point. On a canvas with y down, `[0, -1]` points up. In 3D the player projects the vector into the current view.
-Without a normal, the spray follows `direction`, then `rotation`, then screen up. The main effect keeps its own aim.
-
-The rule uses the effect definition, not the name of the cue. Categories `impact`, `footstep` and `explosion`
-qualify. So do effects listing `hit`, `impact`, `footstep`, `land`, `bullet` or `explode` in `events`, including
-dotted names such as `land.heavy` but not `hit.miss`. `shield.hit` and `barrel.explode` also count. Categories
-`screen`, `ui`, `text` and `transition` never qualify, even if they answer a hit event.
-
-Install the companion alongside the main effect, just as for a combo. If it is missing the player warns once and
-still plays the main effect. Unknown surface names also warn once per name and leave the main effect unchanged.
-The companion adds no extra sound or camera shake.
-
-| `surface` | Companion to install | What it adds |
-| --- | --- | --- |
-| `metal` | `impact.bullet-ricochet` | Hot sparks without the tracer |
-| `stone`, `dirt`, `wood` | `impact.surface-hit` | Grey dust and chips, earthy clods, or tan splinters and sawdust |
-| `sand`, `snow` | `footstep.dust` | A low fan of golden sand or soft white powder |
-| `water`, `flesh` | `footstep.splash` | Blue droplets and ripples, or a fan of red droplets without rings |
-| `ice` | `ice.hockey-stop-ice-spray` | Blue shards without skate tracks |
-| `grass` | `nature.leaf-dust-puff` | Green clippings without the whole leaf |
-
-Material colours are defaults. Set `styles['*'].colors` for all effects or, for example,
-`styles['impact.bullet-ricochet'].colors` just for the sparks. The play's `colors` and `handle.style({ colors })`
-recolour both the impact and its reaction.
-
-One handle moves, scales, stops and kills both plays. As with a group, `stop()` releases loops and lets one-shots
-finish. Use `kill()` to remove everything immediately. `onEnd` runs once after both finish naturally.
-
 ### Chains and groups
 
 `fx.sequence(steps, shared)` plays effects one after another, as one: a charge, then the blast, then the sparks. A
@@ -454,6 +414,46 @@ on a stage of that theme, in both renderers.
 | `follow` | Called as the clock advances: returns where the thing it stays on is now, `[x, y]` or `[x, y, z]` in the game's coordinates, and the effect moves there; `null` leaves it where it is. | None |
 | `onEnd` | Called once when the play has finished by itself, or after `stop()` once its release is over. | None |
 | `shared` | A style this play shares with others, laid under its own options and over the game's styles and the event's binding. `fx.sequence` and `fx.compose` set it for their steps. | None |
+
+## Impacts on different surfaces
+
+Give `play`, `cue` or an event binding a `surface` to add a material reaction at the point of contact.
+The play's options override the binding. Leave `surface` out of both for the original effect alone.
+
+```ts
+// A shot travels right and hits a wall. The wood chips fly back to the left.
+fx.cue('bullet.impact', { x, y, direction: [1, 0, 0], surface: 'wood', surfaceNormal: [-1, 0] });
+fx.play('jump.land', { x, y, surface: 'water' });
+```
+
+`surfaceNormal` points **out of** the material. Give `[x, y]` or `[x, y, z]` in game coordinates, not a target
+point. On a canvas with y down, `[0, -1]` points up. In 3D the player projects the vector into the current view.
+Without a normal, the spray follows `direction`, then `rotation`, then screen up. The main effect keeps its own aim.
+
+The rule uses the effect definition, not the name of the cue. Categories `impact`, `footstep` and `explosion`
+qualify. So do effects listing `hit`, `impact`, `footstep`, `land`, `bullet` or `explode` in `events`, including
+dotted names such as `land.heavy` but not `hit.miss`. `shield.hit` and `barrel.explode` also count. Categories
+`screen`, `ui`, `text` and `transition` never qualify, even if they answer a hit event.
+
+Install the companion alongside the main effect, just as for a combo. If it is missing the player warns once and
+still plays the main effect. Unknown surface names also warn once per name and leave the main effect unchanged.
+The companion adds no extra sound or camera shake.
+
+| `surface` | Companion to install | What it adds |
+| --- | --- | --- |
+| `metal` | `impact.bullet-ricochet` | Hot sparks without the tracer |
+| `stone`, `dirt`, `wood` | `impact.surface-hit` | Grey dust and chips, earthy clods, or tan splinters and sawdust |
+| `sand`, `snow` | `footstep.dust` | A low fan of golden sand or soft white powder |
+| `water`, `flesh` | `footstep.splash` | Blue droplets and ripples, or a fan of red droplets without rings |
+| `ice` | `ice.hockey-stop-ice-spray` | Blue shards without skate tracks |
+| `grass` | `nature.leaf-dust-puff` | Green clippings without the whole leaf |
+
+Material colours are defaults. Set `styles['*'].colors` for all effects or, for example,
+`styles['impact.bullet-ricochet'].colors` just for the sparks. The play's `colors` and `handle.style({ colors })`
+recolour both the impact and its reaction.
+
+One handle moves, scales, stops and kills both plays. As with a group, `stop()` releases loops and lets one-shots
+finish. Use `kill()` to remove everything immediately. `onEnd` runs once after both finish naturally.
 
 ## Endless styles and elements
 
