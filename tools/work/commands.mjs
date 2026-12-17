@@ -798,6 +798,23 @@ function dropStale(ctx, S) {
   }
 }
 
+/** A job set aside as failed has no next taker, so the branch fail kept for one goes. Only when no slot has it checked
+ * out and the target already holds every commit on it: a branch with commits of its own is kept for a person to read. */
+function dropFailed(ctx, S, types) {
+  const failed = new Set();
+  for (const [name, mod] of types) if (mod.slot) for (const id of idsIn(S.dir('failed', name))) failed.add(`refs/heads/work/${name}/${id}`);
+  if (!failed.size) return;
+  let dropped = 0;
+  const refs = git(ctx.root, 'for-each-ref', '--format=%(refname)%00%(objectname)%00%(worktreepath)', 'refs/heads/work/');
+  for (const line of refs.split('\n').filter(Boolean)) {
+    const [ref, tip, checkedOut] = line.split('\0');
+    if (!failed.has(ref) || checkedOut) continue;
+    if (tryGit(ctx.root, 'merge-base', '--is-ancestor', tip, ctx.target) === null) continue;
+    if (tryGit(ctx.root, 'update-ref', '--no-deref', '-d', ref, tip) !== null) dropped++;
+  }
+  if (dropped) console.log(`dropped ${dropped} branch(es) of jobs set aside as failed`);
+}
+
 export async function land(ctx, { limit } = {}, lock) {
   const S = needState(ctx);
   if (limit !== undefined && (!Number.isSafeInteger(Number(limit)) || Number(limit) < 1)) throw new UsageError('--limit must be a positive integer.');
@@ -824,6 +841,7 @@ export async function land(ctx, { limit } = {}, lock) {
     }
     for (const record of leftBranches) dropBranch(ctx, S, record, record.landed);
     dropStale(ctx, S);
+    dropFailed(ctx, S, types);
     pending.sort((a, b) => (a.record.at < b.record.at ? -1 : 1));
     const todo = pending.slice(0, limit ? Number(limit) : Infinity);
     let landed = 0;

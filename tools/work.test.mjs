@@ -480,6 +480,32 @@ describe('slot jobs', () => {
     assert.equal(readFileSync(join(s.repo, 'node_modules', 'keep.txt'), 'utf8'), 'shared');
   });
 
+  test('land drops the branch of a job set aside as failed, unless it has commits of its own', () => {
+    const s = sandbox({ slotItems: ['a', 'b'] });
+    s.run('plan', '--types', 'demo-slot');
+    // Three give-backs set a job aside. s-a: nothing committed. s-b: its first taker committed half the work.
+    const setAside = (id, slot, first) => {
+      for (let n = 1; n <= 3; n++) {
+        const got = s.run('next', '--agent', `${id}-${n}`, '--slot', slot, '--job', `demo-slot/${id}`);
+        assert.equal(got.code, 0, got.out);
+        if (n === 1 && first) first();
+        const r = s.run('fail', `demo-slot/${id}`, '--agent', `${id}-${n}`, '--why', 'cannot');
+        if (n === 3) assert.match(r.out, /set aside as failed/);
+      }
+    };
+    setAside('s-a', '1');
+    setAside('s-b', '2', () => {
+      const slot2 = join(s.work, 'slots', 'slot-2');
+      writeFileSync(join(slot2, 'demo', 'files', 'b.txt'), 'half done\n');
+      git(slot2, 'commit', '-qam', 'half done');
+    });
+    assert.notEqual(git(s.repo, 'branch', '--list', 'work/demo-slot/s-a'), '');
+    const r = s.run('land');
+    assert.match(r.out, /dropped 1 branch\(es\) of jobs set aside as failed/);
+    assert.equal(git(s.repo, 'branch', '--list', 'work/demo-slot/s-a'), '');
+    assert.notEqual(git(s.repo, 'branch', '--list', 'work/demo-slot/s-b'), '', 'its own commit is kept');
+  });
+
   test('a conflict cannot move or delete unrelated branches or discard later commits in a slot', () => {
     const s = sandbox({ slotItems: ['a', 'b'] });
     s.run('plan', '--types', 'demo-slot');
