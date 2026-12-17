@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ambient.brick-dust-breeze",
+  "src": {
+    "effects/ambient/brick-dust-breeze.ts": "ea9551251e4fe928a0ef639bc0783acbc7a0e1266a9361dde8bf6c8542d4a26a"
+  },
+  "kind": "motes",
+  "kind2": null,
+  "objects": [
+    "bricks"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "wind",
+      "ambient"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.089Z",
+  "passes": 1,
+  "note": "gust ribbon, grit and powder remain",
+  "flags": []
+}

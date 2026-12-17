@@ -16,13 +16,13 @@
       "fire"
     ],
     "c": [
-      "light"
+      "explosion"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T00:44:37.484Z",
-  "passes": 1,
-  "note": "strike flare, sparks and flecks remain",
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.063Z",
+  "passes": 2,
+  "note": "contact flare, sparks and flecks remain",
   "flags": [
     "moving-matter:anvil"
   ]

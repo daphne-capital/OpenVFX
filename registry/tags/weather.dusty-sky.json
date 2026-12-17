@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "weather.dusty-sky",
+  "src": {
+    "effects/weather/dusty-sky.ts": "2c1a949cc17d07f3b2484c828f378553729649f8683d1b0d8ce1e91a85fcf97f"
+  },
+  "kind": "fog",
+  "kind2": "sky",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "weather",
+      "ambient"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.168Z",
+  "passes": 1,
+  "note": "full sky vault, dust veil, sun glow and motes remain",
+  "flags": []
+}

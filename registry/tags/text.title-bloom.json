@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "text.title-bloom",
+  "src": {
+    "effects/text/title-bloom.ts": "f10a7e13e0b3a11c595e90c76b9730b4964be2dab8e4a2ed24ca0e2236e711c9"
+  },
+  "kind": "glyph",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "text",
+      "ui",
+      "celebration"
+    ],
+    "c": [
+      "light",
+      "reward"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.267Z",
+  "passes": 1,
+  "note": "title text, bloom, rays, flourish and sparkles remain",
+  "flags": []
+}

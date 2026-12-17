@@ -8,9 +8,10 @@
   "kind2": null,
   "objects": [
     "stems",
+    "fruit",
     "leaves"
   ],
-  "bare": "y",
+  "bare": "n",
   "cats": {
     "y": [
       "nature",
@@ -20,12 +21,13 @@
       "reward"
     ]
   },
-  "by": "text:text-gemini-2.5-flash",
-  "at": "2026-12-17T00:44:37.420Z",
-  "passes": 1,
-  "note": "ripening amber fruit beads remain",
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:19.883Z",
+  "passes": 2,
+  "note": "nothing remains without stems, fruit and leaves",
   "flags": [
     "moving-matter:stems",
+    "moving-matter:fruit",
     "moving-matter:leaves"
   ]
 }

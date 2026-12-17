@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.outlined-leap",
+  "src": {
+    "effects/shadow/outlined-leap.ts": "b3eed37e6020b4c7d9d05516dbe9d6949cb695fbe3fb265cb8e2edb466c51377"
+  },
+  "kind": "echo",
+  "kind2": "trail",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "jump",
+      "dash"
+    ],
+    "c": [
+      "trail"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.036Z",
+  "passes": 1,
+  "note": "full leaping shadow, echoes, arc and sparks remain",
+  "flags": []
+}

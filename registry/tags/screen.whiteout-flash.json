@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "screen.whiteout-flash",
+  "src": {
+    "effects/screen/whiteout-flash.ts": "a74cfda775b526c884afcd4219c255b51a044882bc557081ec13132c7bb21a91"
+  },
+  "kind": "wash",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "screen",
+      "light"
+    ],
+    "c": [
+      "impact",
+      "transition"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.190Z",
+  "passes": 1,
+  "note": "full bleach, flash wash, glare and afterimage remain",
+  "flags": []
+}

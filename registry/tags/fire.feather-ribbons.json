@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fire.feather-ribbons",
+  "src": {
+    "effects/fire/feather-ribbons.ts": "83d4477788859efb1008c4611b0c67b097523a6ed72abbb033e6e1b5b4c1b5fb"
+  },
+  "kind": "strips",
+  "kind2": "flame",
+  "objects": [
+    "feathers"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "trail"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.146Z",
+  "passes": 1,
+  "note": "curling fire ribbons and embers remain",
+  "flags": []
+}

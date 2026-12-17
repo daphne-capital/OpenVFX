@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "tech.blueprint-exploded-parts",
+  "src": {
+    "effects/tech/blueprint-exploded-parts.ts": "82b204de03e4295661996fe3b1fac8d4772cb629beb980ab5672ee582980b53c"
+  },
+  "kind": "hud",
+  "kind2": null,
+  "objects": [
+    "coreHousing",
+    "outerParts"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "ui"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T00:59:20.119Z",
+  "passes": 1,
+  "note": "blueprint frame, projection lines, callouts and sparks remain",
+  "flags": []
+}
