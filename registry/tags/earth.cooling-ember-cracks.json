@@ -25,6 +25,34 @@
   "note": "no object; cooling stone crust, glowing seams and embers",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cooling glowing rock cracks",
+        "ember fissures fading",
+        "hot cracked ground cooling",
+        "molten seams dimming",
+        "cooling scorched stone",
+        "glowing stone cracks fade"
+      ],
+      "c": [
+        "cracked lava ground",
+        "cooling magma patch",
+        "smoldering ground fissures",
+        "glowing rock seams",
+        "volcanic crust cracks",
+        "hot stone surface",
+        "fading molten veins",
+        "ember ground decal",
+        "fiery impact aftermath"
+      ],
+      "l": [
+        "volcanic terrain",
+        "fire spell residue",
+        "scorched earth",
+        "lava floor",
+        "ground impact mark"
+      ]
+    },
     "variants": {
       "ripple": {
         "e": [
@@ -34,7 +62,28 @@
         "c": [
           "enchanted stone floor"
         ]
+      },
+      "magma": {
+        "e": [
+          "molten rivers through lava crust"
+        ],
+        "c": [
+          "broad magma fissures",
+          "fresh volcanic surface"
+        ]
+      },
+      "ash": {
+        "e": [
+          "ruby cracks fade under ash"
+        ],
+        "c": [
+          "spent ash glowing veins",
+          "fine dying ember seams"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:36:20.046Z",
+    "src": "e42665d2c52bf22bddccdb480501a2ed0bd2e2dabb54f3c9cbf4a44df61ecda0"
   }
 }

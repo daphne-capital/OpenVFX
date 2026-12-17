@@ -28,6 +28,34 @@
   "note": "concentric expanding light circles remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "concentric light rings on stage",
+        "circles expanding across stage floor",
+        "stage floor rings radiating",
+        "performer stage light ripples",
+        "raised stage glowing circles",
+        "spreading concert stage rings"
+      ],
+      "c": [
+        "illuminated circular stage",
+        "floor lighting ripples",
+        "glowing performance platform",
+        "concentric concert lights",
+        "stage floor light waves",
+        "rings around performer feet",
+        "theater floor glow",
+        "circular platform lighting",
+        "musical stage effect"
+      ],
+      "l": [
+        "performance reveal",
+        "concert visual",
+        "dance stage",
+        "showtime cue",
+        "music game stage"
+      ]
+    },
     "variants": {
       "steel": {
         "e": [
@@ -37,7 +65,28 @@
         "c": [
           "brushed metal lighting"
         ]
+      },
+      "encore": {
+        "e": [
+          "gold pink concert rings"
+        ],
+        "c": [
+          "four narrow stage circles",
+          "wide encore lighting"
+        ]
+      },
+      "overhead": {
+        "e": [
+          "overhead broad floor circles"
+        ],
+        "c": [
+          "top down stage light rings",
+          "two wide floor rings"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:36:20.046Z",
+    "src": "32a432343b60e345a4010bf4836f7de3041331346e0ef514685c05bdc5fc9527"
   }
 }

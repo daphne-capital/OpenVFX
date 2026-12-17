@@ -25,6 +25,34 @@
   "note": "no object; pulsing disc, rings and light beads",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "expanding ring of blinking lights",
+        "pulsing bulbs forming circle",
+        "growing circle of flashing dots",
+        "expanding ring of glowing beads",
+        "blinking lights radiate outward",
+        "circle of pulsing bulbs"
+      ],
+      "c": [
+        "circular light dots",
+        "glowing bead ring",
+        "expanding dotted halo",
+        "blinking orb circle",
+        "light ring reveal",
+        "flashing points around hoop",
+        "radiating circle of lights",
+        "pulsing circular marker",
+        "glowing dots on ring"
+      ],
+      "l": [
+        "objective reveal",
+        "magic target marker",
+        "arcade circle",
+        "reward highlight",
+        "ui attention ring"
+      ]
+    },
     "variants": {
       "darkPush": {
         "e": [
@@ -34,7 +62,28 @@
         "c": [
           "violet shockwave"
         ]
+      },
+      "marquee": {
+        "e": [
+          "clockwise amber marquee hoop"
+        ],
+        "c": [
+          "chasing golden bulbs",
+          "dense theater light ring"
+        ]
+      },
+      "slowStars": {
+        "e": [
+          "six slow blue ring lights"
+        ],
+        "c": [
+          "large cool pulsing bulbs",
+          "broad blue star circle"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:36:20.046Z",
+    "src": "22eabbd8a4caefed84f3dc9896563587525c8a840740e171d29d3a85178ffbae"
   }
 }
