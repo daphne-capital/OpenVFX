@@ -3,11 +3,12 @@
 // when an effect is played and again when it is restyled while it plays.
 import { clamp01, hex } from './curve.ts';
 import type { ClipArea } from './frame.ts';
+import { profileStyle } from './profile.ts';
 import { isPicture, mergeStyles, variantAt, variantNames } from './style.ts';
 import type { Style } from './style.ts';
 import { hash01 } from './rng.ts';
 import { ROLES } from './types.ts';
-import type { EffectDef, Element, Look, PartStyle, PlayOptions, Rgb, Role, Styling, Theme, Vec3, View } from './types.ts';
+import type { EffectDef, Element, Look, PartStyle, PlayOptions, Rgb, Role, Styling, Theme, Vec3, VfxOptions, View } from './types.ts';
 
 export function resolveLook(theme: Theme, element: Element | null, backdrop: 'dark' | 'light' = 'dark'): Look {
   const rgb = {} as Record<Role, Rgb>;
@@ -78,7 +79,7 @@ export function resolveIntensity(own?: number, bound?: number): number {
  * ready-made restyles (several may be named: each is laid over the one before). They go just under the style that
  * names them, so whatever that style and the nearer ones say is laid over the variants.
  */
-export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefined)[], warn: (message: string) => void): Style {
+export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefined)[], warn: (message: string) => void, game?: VfxOptions): Style {
   const list = [...styles];
   const from = variantAt(list);
   if (from >= 0) {
@@ -102,6 +103,14 @@ export function resolveStyle(def: EffectDef, styles: readonly (Styling | undefin
   // Styling.objects: false leaves out the effect's object parts, laid over everything so no part style brings one back.
   const off = objectsOff(def, list);
   if (off) list.push(off);
+  if (game && (game.profile || game.gravity !== undefined)) {
+    const defaults = profileStyle(game, def, list);
+    if (defaults) {
+      const style = mergeStyles([defaults, ...list]);
+      if (defaults.parts) style.profileHidden = defaults.parts;
+      return style;
+    }
+  }
   return mergeStyles(list);
 }
 

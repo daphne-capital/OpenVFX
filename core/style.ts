@@ -79,6 +79,8 @@ export interface Style {
   floor: { y: number; bounce: number; friction: number } | null;
   clip: Clip | null;
   parts: Readonly<Record<string, PartMods>> | null;
+  /** Part switches supplied only by the profile, eligible for the empty-build fallback. */
+  profileHidden?: Styling['parts'];
   params: Readonly<Record<string, number>> | undefined;
 }
 

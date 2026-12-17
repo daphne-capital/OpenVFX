@@ -127,6 +127,8 @@ export class Place {
 }
 
 export class Frame {
+  /** Optional scene light from the game's profile, '#rrggbb', for renderers that model ambient lighting. */
+  declare ambient?: string;
   marks = new Float32Array(MARK_FLOATS * 1024);
   markCount = 0;
   /** Final ceiling even if a callback replaces an emitter after the frame was budgeted. */

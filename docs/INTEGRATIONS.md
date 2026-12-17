@@ -108,6 +108,10 @@ a chain) in `core/options.ts`. Give them in three places:
 - for one game event: in its binding in `events`;
 - for the whole game: in `styles`, by effect id or `'*'` for every effect.
 
+For game-wide defaults, give `createVfx` a [game profile](ARCHITECTURE.md#game-profile). For example,
+`profile: { view: 'top', size: 'small', quality: 'mid' }` spreads rising particles across the map and reduces
+particle counts without hiding gameplay cues. Explicit options win.
+
 `events` and `styles` go in the options of `createVfx`, or of the host, which takes the same options. Where several
 apply, they combine in this order, the nearest last: `'*'`, the effect's style, the event's binding, the `shared`
 style of a chain or group, the play. Numbers that multiply are multiplied, then held to their range, and `hue` adds.

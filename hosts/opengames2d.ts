@@ -231,7 +231,9 @@ export function createOpenGamesBridge(
   /** Effects the game added to a player (vfx.add): a player made again for reduced motion gets them too. */
   const added: EffectDef[] = [];
   const build = (): Vfx => {
-    const made = make({ unit: 48, ...rest, density: clamp01(level), reducedMotion: reduced, on: callbacks });
+    // An omitted engine setting must not mask the profile's size and quality budget.
+    const budget = rest.profile && density === undefined ? undefined : clamp01(level);
+    const made = make({ unit: 48, ...rest, density: budget, reducedMotion: reduced, on: callbacks });
     const add = made.add;
     if (add) {
       if (added.length > 0) add(added);
@@ -362,8 +364,8 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
   const pan = (x: number, y: number): number =>
     lastViewProj[15] === 0 ? 0 : Math.max(-1, Math.min(1, (lastViewProj[0] ?? 0) * x + (lastViewProj[4] ?? 0) * y + (lastViewProj[12] ?? 0))) * 0.7;
   const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
-    (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: true }, options.warm))), pan);
-  const warmed = renderer.warm(warmList({ ...options, sceneImage: true }, options.warm));
+    (added) => renderer.warm(warmList({ ...o, effects: added, sceneImage: true }, options.warm))), pan);
+  const warmed = renderer.warm(warmList(bridge.vfx.options, options.warm));
   return {
     get vfx() { return bridge.vfx; },
     play: bridge.play,

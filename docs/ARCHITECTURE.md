@@ -158,6 +158,57 @@ Counts round down. Zero allows no marks, live plays or additive light respective
 are ignored, as is a zero `frameMs`. Run `node tools/budget-bench.mjs` to compare CPU time and mark counts for
 10, 50 and 200 dense loops. The loose limits are a control: they do the bookkeeping without reducing the workload.
 
+### Game profile
+
+Pass `profile` once to `createVfx` to set defaults for every play, including effects added later. Leave it out
+for the usual behaviour. This top-down game hides the hit ring by default and brings it back for one important
+hit. Both switches use the part's name, so they work even when the effect has no role metadata.
+
+```ts
+const fx = createVfx({
+  theme: neon, effects: EFFECTS, unit: 24, yDown: true,
+  profile: { view: 'top', size: 24, look: 'real', backdrop: 'light', quality: 'mid' },
+  styles: { 'impact.hit-spark': { parts: { ring: { off: true } } } },
+});
+fx.play('impact.hit-spark', { x, y, parts: { ring: { off: false } } });
+```
+
+All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps them to player and style defaults.
+An invalid field value warns once through `on.warn` (otherwise `console.warn`) and falls back as if omitted.
+The other fields still apply. Numeric sizes must be positive and finite.
+
+- `view: 'side'` keeps the usual motion and ground projection. `'top'` sets `gravity: 0` (also `io.gravity` in
+  simulations) and `groundSquash: 1`. Sprite launches closer to vertical than horizontal spread in all directions
+  instead of flying up or down the screen. Lift spreads only these launches and particles with no direction.
+  The same seed keeps the same bearings. Ground-space directions and forward shots keep their aim. Custom
+  simulations and paths still control their own positions; the player cannot infer a launch direction from a
+  hand-drawn path.
+- `view: 'iso'` halves the vertical span of 2D ground layers (`groundSquash: 0.5`) without flattening upright
+  layers. `'3d'` leaves projection to the host: `fx.frame(view)` takes the camera's `right`, `up` and `normal`
+  and the ground's `groundX`, `groundY` and `groundN`. It does not create a camera or change gravity.
+- `look: 'game'` leaves the art alone. `'real'` sets `saturation: 0.85` and hides parts marked `ornament` in
+  the effect's `roles`. A definition without roles keeps its original colours and parts.
+- Gameplay cues such as warnings, telegraphs and damage indicators stay on by default at every size and look.
+  Set `profile.hideCues: true` to hide parts marked `cue`. If the profile would leave no drawable layer, the
+  player keeps the remaining cues, or ornaments if there are no cues. Explicit part switches still win.
+- `size` describes pixels per effect unit, not a change to `unit` or `scale`. Below 12 is `'tiny'`, 12 to under
+  32 is `'small'`, 32 to under 80 is `'normal'`, 80 to under 160 is `'large'`, and 160 or more is `'huge'`.
+  Tiny hides ornaments and uses half the particles. Small uses three quarters and keeps every part. Other
+  sizes leave detail alone. `quality` multiplies that budget: `'low'` by 0.5, `'mid'` by 0.75, `'high'` by 1.
+  The example uses 0.75 × 0.75 = 0.5625 of the normal particle density.
+- `backdrop: 'dark'` or `'light'` selects the player's backdrop. `'auto'` leaves the default (`'dark'`) in place
+  until a host measures the scene. `ambient` is a scene colour in `'#rrggbb'` form. Hosts can read it from
+  `fx.options.profile?.ambient` and renderers from `fx.frame().ambient`. It does not recolour the palette.
+
+Explicit player options (`gravity`, `groundSquash`, `density`, `backdrop`) replace the corresponding defaults.
+`VfxOptions.gravity` is an optional game-wide particle gravity multiplier. It lets a top-down game keep its
+camera and still give debris weight, for example `{ profile: { view: 'top' }, gravity: 0.5 }`. Omit it for
+zero gravity in top view or the usual multiplier of 1 without a profile or in other views. Unlike a multiplier
+in `styles['*']`, this default drops out when a style or play supplies its own gravity.
+`styles['*']`, named styles, event bindings and individual plays can override the profile's gravity, saturation
+and part switches. For example, `gravity: 1` restores normal fall and `off: false` restores a hidden part.
+A style's `density` still scales the player's budget, as usual.
+
 ### Where styling sits
 
 Every play has a style: the options every effect takes (`Styling` in `core/types.ts`), merged by `mergeStyles` in

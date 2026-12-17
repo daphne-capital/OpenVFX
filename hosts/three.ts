@@ -153,11 +153,11 @@ export function mountThree(THREE: ThreeLib, options: ThreeHostOptions): ThreeHos
   const {
     scene, camera, size, ground, renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, webgl, warmTarget, warm, ...vfxOptions
   } = options;
-  const squash = options.groundSquash ?? 1;
   const renderer = createThreeRenderer(THREE, { renderOrder, depthTest, depthBias, maxLights, lightScale, toneMapped, lights: options.lights === true });
   // Effects added later (vfx.add) are warmed as they are added, with the renderer handed over at mount if any.
   const vfx = warmAdded(createVfx({ unit: 1, ...vfxOptions, yDown: false, sceneImage: false }),
     (added) => renderer.warm(warmList({ ...vfxOptions, effects: added, sceneImage: false }, warm), webgl ? { webgl, camera, target: warmTarget } : undefined));
+  const squash = vfx.options.groundSquash ?? 1;
   scene.add(renderer.object);
   const view: ViewBuffer = { right: [1, 0, 0], up: [0, 1, 0], normal: [0, 0, 1], groundX: [1, 0, 0], groundY: [0, 0, -1], groundN: [0, 1, 0] };
   const programs = (how: boolean | WarmOptions | undefined): ReturnType<typeof warmList> => warmList({ ...vfxOptions, sceneImage: false }, how);

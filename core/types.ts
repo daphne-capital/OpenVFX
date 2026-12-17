@@ -870,6 +870,9 @@ export interface StandardEvent extends SignalEvent { time: number; age: number }
 export interface VfxOptions {
   /** Opt in to start, peak, impact, end and normalized authored cues. Leaves on.signal and onSignal unchanged. */
   onStandard?(event: StandardEvent): void;
+  /** Game-wide defaults for the camera, look, detail, backdrop and ambient light. Explicit settings win. */
+  profile?: Profile;
+
   theme: Theme;
   element?: Element | null;
   effects: readonly EffectDef[];
@@ -898,8 +901,8 @@ export interface VfxOptions {
   yDown?: boolean;
   /** 2D only: vertical squash of ground-space layers. 1 is top-down, 0.45 suits a side or three-quarter view. */
   groundSquash?: number;
-  /** The game's defaults. An explicit backdrop takes precedence over the profile's. */
-  profile?: Profile;
+  /** Default particle gravity multiplier, as Styling.gravity. Default 0 for a top view, 1 otherwise. */
+  gravity?: number;
   /** 'light' draws glow as colour. 'auto' measures the scene under each play on supported hosts. Default 'dark'. */
   backdrop?: Profile['backdrop'];
   /** Minimum game-time gap between automatic scene snapshots, in milliseconds. Default 200, held to 100..250. */

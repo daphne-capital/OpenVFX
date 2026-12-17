@@ -13,6 +13,7 @@ import { Frame, Place } from './frame.ts';
 import type { Art, ClipArea } from './frame.ts';
 import type { FlashClock, Layer, Run, Timed } from './layers.ts';
 import { Builder } from './layers.ts';
+import { profileFallback, profileOptions, warnProfile } from './profile.ts';
 import { checkParams, clipArea, dot, finite, floorIn, isElement, keepsSims, needsBuild, notElement, resolveLook, resolveParams, resolveStyle, restyled, sharedChain, view2d } from './resolve.ts';
 import { hash } from './rng.ts';
 import { playOnSurface, reactionFor } from './surface.ts';
@@ -182,10 +183,14 @@ class Inst implements Run, Handle {
     const b = new Builder({
       def, look, params: resolveParams(def, st.params), intensity: st.intensity, text: this.text, seed: this.seed,
       density: this.grain * st.density, reduced, inputs: this.inputs, aim: this.aimState, parts: st.parts, flash: st.flash,
-      particleSize: st.particleSize,
+      particleSize: st.particleSize, top: sys.options.profile?.view === 'top',
     });
     if (reduced && def.reduced) def.reduced(b);
     else def.build(b);
+    if (st.profileHidden) {
+      const fallback = profileFallback(def, st, b.uses, this.grain * st.density, reduced);
+      if (fallback) return this.assemble(fallback);
+    }
     return {
       // A build that read intensity may have baked it into sizes or counts. Otherwise only live reads need updating.
       liveStrength: b.strength.read ? null : b.strength,
@@ -213,7 +218,7 @@ class Inst implements Run, Handle {
     if (keys.every((k) => k !== 'parts' && k !== 'params' && Object.is(own[k], changes[k]))) return;
     const warn = (message: string): void => sys.warn(message);
     const next = restyled(own, changes);
-    const st = resolveStyle(this.def, [...this.pieces.slice(0, last), next], warn);
+    const st = resolveStyle(this.def, [...this.pieces.slice(0, last), next], warn, sys.options);
     checkParams(this.def, [changes], warn);
     let built: Built | null = null;
     const resize = 'level' in changes && !this.liveStrength && st.intensity !== this.intensity;
@@ -524,12 +529,14 @@ class System {
   private standard: StandardBatch | null = null;
   private readonly order: Inst[] = [];
 
-  constructor(options: VfxOptions) {
+  constructor(options: VfxOptions, givenProfile?: VfxOptions['profile']) {
     this.options = options;
     if (options.budget) {
       this.budget = new Budget(options.budget);
       this.frameData.markLimit = this.budget.particles;
     }
+    if (givenProfile !== undefined) warnProfile(givenProfile, options.profile, message => this.warn(message));
+    if (options.profile?.ambient) this.frameData.ambient = options.profile.ambient;
     for (const def of options.effects) {
       this.effects.set(def.id, def);
       for (const event of def.events) if (!this.answers.has(event)) this.answers.set(event, def);
@@ -681,7 +688,7 @@ class System {
       const warn = (message: string): void => this.warn(message);
       const pieces: Pieces = [star, own, extra, ...shared, o];
       if (companion) pieces.unshift(companion.defaults);
-      const st = resolveStyle(def, pieces, warn);
+      const st = resolveStyle(def, pieces, warn, this.options);
       // The game's style for every effect ('*') and a style shared by a group are meant for effects that differ, so
       // their parameter names are not checked.
       checkParams(def, [own, extra, o], warn, extra);
@@ -1010,7 +1017,8 @@ export function createVfx(options: VfxOptions): VfxPlayer & Required<Pick<Vfx, '
   // JavaScript callers do not get the TypeScript check on the two required options.
   if (options?.theme?.roles == null) throw new TypeError('OpenVFX createVfx needs a theme object. With script tags use theme: OpenVFX.neon.');
   if (options.effects == null) throw new TypeError('OpenVFX createVfx needs an effects list. With script tags use effects: OpenVFX.EFFECTS.');
-  const sys = new System(options);
+  const game = profileOptions(options);
+  const sys = new System(game, options.profile);
   const plays = { play: (effect: string | EffectDef, o?: PlayOptions) => sys.play(effect, o), cue: (event: string, o?: PlayOptions) => sys.cue(event, o) };
   return {
     play: (effect, o) => sys.play(effect, o),
