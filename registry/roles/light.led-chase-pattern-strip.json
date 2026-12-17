@@ -17,5 +17,8 @@
     "lamps": "undecided",
     "hopper": "lit-layer",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "lamps"
+  ]
 }

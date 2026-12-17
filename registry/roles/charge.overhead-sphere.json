@@ -21,5 +21,9 @@
     "rim": "undecided",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "sphere",
+    "rim"
+  ]
 }

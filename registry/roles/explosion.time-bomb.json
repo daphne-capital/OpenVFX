@@ -20,7 +20,7 @@
     "beacon": "object",
     "fuse": "object",
     "blast": "impact-burst",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "debris": "material",
     "light": "light-layer"
   }

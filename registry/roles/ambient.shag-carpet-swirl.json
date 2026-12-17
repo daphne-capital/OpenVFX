@@ -19,5 +19,8 @@
     "sheen": "emission",
     "tufts": "particles",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "dent"
+  ]
 }

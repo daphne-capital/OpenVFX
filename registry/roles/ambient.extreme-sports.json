@@ -7,14 +7,14 @@
   "roles": {
     "star": "physical",
     "smoke": "physical",
-    "lock": "physical",
+    "lock": "cue",
     "glow": "light",
     "light": "light"
   },
   "by": {
     "star": "object",
     "smoke": "material",
-    "lock": "particles",
+    "lock": "response-ring",
     "glow": "emission",
     "light": "light-layer"
   }

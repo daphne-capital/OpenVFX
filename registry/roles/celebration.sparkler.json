@@ -19,5 +19,8 @@
     "core": "undecided",
     "embers": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "core"
+  ]
 }

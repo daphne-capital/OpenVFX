@@ -7,16 +7,16 @@
   "roles": {
     "spoke": "physical",
     "keyCap": "physical",
-    "pressFlare": "cue",
-    "holdRing": "cue",
+    "pressFlare": "light",
+    "holdRing": "light",
     "sparks": "ornament",
     "motes": "physical"
   },
   "by": {
     "spoke": "object",
     "keyCap": "object",
-    "pressFlare": "signal-ring",
-    "holdRing": "signal-ring",
+    "pressFlare": "optical-ring",
+    "holdRing": "optical-ring",
     "sparks": "sparkle-sprite",
     "motes": "material"
   }

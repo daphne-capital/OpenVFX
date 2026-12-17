@@ -17,5 +17,8 @@
     "dust": "material",
     "lit": "particles",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "coat"
+  ]
 }

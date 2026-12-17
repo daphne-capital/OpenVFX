@@ -15,5 +15,8 @@
     "chromosomes": "undecided",
     "granules": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "chromosomes"
+  ]
 }

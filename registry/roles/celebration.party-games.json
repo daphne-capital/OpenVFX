@@ -23,5 +23,8 @@
     "ring": "undecided",
     "confetti": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

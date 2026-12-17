@@ -11,5 +11,9 @@
   "by": {
     "wash": "undecided",
     "cover": "undecided"
-  }
+  },
+  "undecided": [
+    "wash",
+    "cover"
+  ]
 }

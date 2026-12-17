@@ -13,11 +13,14 @@
     "light": "light"
   },
   "by": {
-    "glint": "emission",
+    "glint": "reflection",
     "facet": "undecided",
     "shards": "material",
     "twinkles": "symbol",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "facet"
+  ]
 }

@@ -15,5 +15,9 @@
     "static": "undecided",
     "focus": "object",
     "sweep": "undecided"
-  }
+  },
+  "undecided": [
+    "static",
+    "sweep"
+  ]
 }

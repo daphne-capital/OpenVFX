@@ -13,5 +13,8 @@
     "dust": "material",
     "lanterns": "object",
     "eyes": "undecided"
-  }
+  },
+  "undecided": [
+    "eyes"
+  ]
 }

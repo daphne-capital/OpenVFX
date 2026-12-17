@@ -15,7 +15,7 @@
   "by": {
     "sigil": "symbol",
     "glow": "emission",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "dust": "material",
     "flecks": "material",
     "light": "light-layer"

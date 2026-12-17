@@ -17,5 +17,8 @@
     "flash": "emission",
     "sparks": "material",
     "smoke": "material"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

@@ -14,7 +14,7 @@
   "by": {
     "linenBolt": "object",
     "ellRod": "object",
-    "notchGlint": "emission",
+    "notchGlint": "reflection",
     "glintSparks": "sparkle-sprite",
     "linenLint": "particles"
   }

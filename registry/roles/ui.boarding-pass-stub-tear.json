@@ -19,7 +19,7 @@
     "ripTip": "feedback-burst",
     "fibres": "particles",
     "crumbs": "particles",
-    "tearPulse": "signal-ring",
+    "tearPulse": "response-ring",
     "light": "light-layer"
   }
 }

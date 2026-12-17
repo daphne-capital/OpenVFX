@@ -14,7 +14,7 @@
   },
   "by": {
     "walnutBase": "object",
-    "jointRings": "undecided",
+    "jointRings": "structure",
     "dowelFrame": "object",
     "barSheen": "emission",
     "sawdustPuffs": "material",

@@ -7,7 +7,7 @@
   "roles": {
     "cord": "physical",
     "snap": "light",
-    "twangRing": "physical",
+    "twangRing": "cue",
     "recoil": "physical",
     "echo": "physical",
     "sparks": "physical",
@@ -17,7 +17,7 @@
   "by": {
     "cord": "moving-ribbon",
     "snap": "glow-shape",
-    "twangRing": "undecided",
+    "twangRing": "response-ring",
     "recoil": "moving-ribbon",
     "echo": "moving-ribbon",
     "sparks": "material",

@@ -6,7 +6,7 @@
   },
   "roles": {
     "halo": "light",
-    "pulse": "physical",
+    "pulse": "cue",
     "rod": "physical",
     "bulb": "physical",
     "specks": "physical",
@@ -14,7 +14,7 @@
   },
   "by": {
     "halo": "emission",
-    "pulse": "undecided",
+    "pulse": "response-ring",
     "rod": "object",
     "bulb": "object",
     "specks": "material",

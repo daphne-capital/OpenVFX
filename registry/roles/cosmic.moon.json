@@ -14,7 +14,7 @@
   "by": {
     "haze": "material",
     "halo": "emission",
-    "moon": "undecided",
+    "moon": "structure",
     "ground": "glow-shape",
     "stars": "particles"
   }

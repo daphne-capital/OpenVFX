@@ -16,7 +16,7 @@
     "wash": "projected-light",
     "board": "object",
     "flare": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

@@ -13,7 +13,7 @@
     "beamDust": "physical"
   },
   "by": {
-    "curtainSeam": "scene-shape",
+    "curtainSeam": "structure",
     "ringApron": "object",
     "spotPool": "scene-shape",
     "walkoutTrail": "material",

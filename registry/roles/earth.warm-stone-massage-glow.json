@@ -6,7 +6,7 @@
   },
   "roles": {
     "sunPool": "physical",
-    "warmthRings": "physical",
+    "warmthRings": "light",
     "cobbles": "physical",
     "heatWisps": "physical",
     "sunMotes": "physical",
@@ -14,8 +14,8 @@
     "light": "light"
   },
   "by": {
-    "sunPool": "scene-shape",
-    "warmthRings": "material",
+    "sunPool": "structure",
+    "warmthRings": "optical-ring",
     "cobbles": "object",
     "heatWisps": "material",
     "sunMotes": "material",

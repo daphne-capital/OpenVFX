@@ -17,5 +17,8 @@
     "meltwater": "undecided",
     "ice": "object",
     "calving": "particles"
-  }
+  },
+  "undecided": [
+    "meltwater"
+  ]
 }

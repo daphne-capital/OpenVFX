@@ -16,7 +16,7 @@
   "by": {
     "warning": "signal",
     "shimmer": "emission",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "column": "particles",
     "embers": "material",
     "smoke": "material",

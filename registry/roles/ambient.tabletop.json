@@ -19,7 +19,7 @@
     "die": "object",
     "streak": "material",
     "dust": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -9,7 +9,7 @@
     "billet": "physical",
     "wedge": "cue",
     "crack": "physical",
-    "grainGlint": "ornament",
+    "grainGlint": "light",
     "splinters": "physical",
     "woodDust": "physical"
   },
@@ -18,7 +18,7 @@
     "billet": "object",
     "wedge": "impact-burst",
     "crack": "material",
-    "grainGlint": "sparkle-sprite",
+    "grainGlint": "reflection",
     "splinters": "material",
     "woodDust": "material"
   }

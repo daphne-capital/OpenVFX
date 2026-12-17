@@ -5,17 +5,17 @@
     "effects/light/halation-red-glow.ts": "22bd7153685ecbb82d591852f82692dbc285249142651e7d5e477be6d78de1da"
   },
   "roles": {
-    "halation": "physical",
+    "halation": "light",
     "bulb": "physical",
     "mist": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
-    "halation": "undecided",
+    "halation": "emission",
     "bulb": "object",
     "mist": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

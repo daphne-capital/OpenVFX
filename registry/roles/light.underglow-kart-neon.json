@@ -21,5 +21,8 @@
     "ignitionArc": "material",
     "rainSpray": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "neonTube"
+  ]
 }

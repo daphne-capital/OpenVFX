@@ -8,12 +8,12 @@
     "card": "physical",
     "wave": "physical",
     "petals": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "card": "object",
     "wave": "material",
     "petals": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

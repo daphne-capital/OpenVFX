@@ -12,7 +12,7 @@
     "dustMotes": "physical"
   },
   "by": {
-    "skyVault": "undecided",
+    "skyVault": "structure",
     "dustVeil": "material",
     "sunGlow": "emission",
     "dustStrata": "material",

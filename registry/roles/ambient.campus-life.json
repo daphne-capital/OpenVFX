@@ -9,13 +9,13 @@
     "slide": "physical",
     "lens": "light",
     "dust": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "beam": "emission",
     "slide": "object",
     "lens": "glow-shape",
     "dust": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

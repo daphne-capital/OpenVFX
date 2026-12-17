@@ -15,5 +15,10 @@
     "vignette": "undecided",
     "front": "undecided",
     "mist": "material"
-  }
+  },
+  "undecided": [
+    "wash",
+    "vignette",
+    "front"
+  ]
 }

@@ -6,18 +6,21 @@
   },
   "roles": {
     "halo": "light",
-    "ledBars": "physical",
+    "ledBars": "light",
     "segments": "physical",
-    "tripRing": "physical",
+    "tripRing": "cue",
     "sparks": "physical",
     "light": "light"
   },
   "by": {
     "halo": "emission",
-    "ledBars": "undecided",
+    "ledBars": "emission",
     "segments": "undecided",
-    "tripRing": "undecided",
+    "tripRing": "response-ring",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "segments"
+  ]
 }

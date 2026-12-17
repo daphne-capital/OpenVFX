@@ -21,5 +21,8 @@
     "lamps": "object",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "band"
+  ]
 }

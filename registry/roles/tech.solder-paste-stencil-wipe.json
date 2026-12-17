@@ -9,7 +9,7 @@
     "squeegeeBlade": "physical",
     "smearTrail": "physical",
     "pasteSpecks": "physical",
-    "foilGlints": "ornament",
+    "foilGlints": "light",
     "benchLight": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "squeegeeBlade": "object",
     "smearTrail": "material",
     "pasteSpecks": "material",
-    "foilGlints": "sparkle-sprite",
+    "foilGlints": "reflection",
     "benchLight": "light-layer"
   }
 }

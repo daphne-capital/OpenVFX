@@ -21,5 +21,8 @@
     "glaze": "undecided",
     "bubbles": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "glaze"
+  ]
 }

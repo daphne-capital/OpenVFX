@@ -15,5 +15,10 @@
     "tide": "undecided",
     "hearth": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "wash",
+    "tide",
+    "hearth"
+  ]
 }

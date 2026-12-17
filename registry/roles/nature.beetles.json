@@ -17,7 +17,7 @@
     "slit": "scene-shape",
     "covers": "scene-shape",
     "rims": "lit-layer",
-    "glints": "emission",
+    "glints": "reflection",
     "grit": "material"
   }
 }

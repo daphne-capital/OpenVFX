@@ -6,18 +6,18 @@
   },
   "roles": {
     "lightShafts": "light",
-    "floorPool": "cue",
+    "floorPool": "light",
     "windowPanes": "light",
     "rimSheen": "light",
     "motes": "physical",
-    "catchlights": "physical"
+    "catchlights": "light"
   },
   "by": {
     "lightShafts": "projected-light",
-    "floorPool": "signal-ring",
+    "floorPool": "optical-ring",
     "windowPanes": "lit-layer",
     "rimSheen": "emission",
     "motes": "material",
-    "catchlights": "particles"
+    "catchlights": "emission"
   }
 }

@@ -13,5 +13,10 @@
     "blocks": "undecided",
     "flips": "undecided",
     "grid": "undecided"
-  }
+  },
+  "undecided": [
+    "blocks",
+    "flips",
+    "grid"
+  ]
 }

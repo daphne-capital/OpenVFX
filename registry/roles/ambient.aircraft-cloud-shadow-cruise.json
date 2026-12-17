@@ -10,7 +10,7 @@
     "contrails": "physical",
     "airframe": "physical",
     "cloudMist": "physical",
-    "wingGlints": "ornament",
+    "wingGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "contrails": "undecided",
     "airframe": "object",
     "cloudMist": "material",
-    "wingGlints": "sparkle-sprite",
+    "wingGlints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "contrails"
+  ]
 }

@@ -19,7 +19,10 @@
     "haze": "material",
     "dust": "material",
     "camels": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "camels"
+  ]
 }

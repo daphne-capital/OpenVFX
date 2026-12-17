@@ -14,12 +14,15 @@
     "light": "light"
   },
   "by": {
-    "baseGlow": "emission",
+    "baseGlow": "optical-ring",
     "nodeRings": "undecided",
     "column": "material",
     "vessel": "object",
     "motes": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "nodeRings"
+  ]
 }

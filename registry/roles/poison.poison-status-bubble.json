@@ -13,7 +13,7 @@
     "light": "light"
   },
   "by": {
-    "haloRing": "emission",
+    "haloRing": "optical-ring",
     "bubbles": "material",
     "miniBubbles": "material",
     "mintSpecks": "material",

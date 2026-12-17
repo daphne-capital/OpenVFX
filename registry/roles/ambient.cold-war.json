@@ -21,5 +21,8 @@
     "seam": "undecided",
     "dust": "material",
     "floodlights": "light-layer"
-  }
+  },
+  "undecided": [
+    "seam"
+  ]
 }

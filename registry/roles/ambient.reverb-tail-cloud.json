@@ -7,7 +7,7 @@
   "roles": {
     "tailCloud": "physical",
     "vaultRibs": "physical",
-    "bellPulse": "light",
+    "bellPulse": "cue",
     "echoArcs": "physical",
     "naveHaze": "physical",
     "vaultMotes": "physical"
@@ -15,7 +15,7 @@
   "by": {
     "tailCloud": "material",
     "vaultRibs": "object",
-    "bellPulse": "lit-layer",
+    "bellPulse": "response-ring",
     "echoArcs": "material",
     "naveHaze": "material",
     "vaultMotes": "material"

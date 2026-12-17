@@ -9,7 +9,7 @@
     "sky": "light",
     "beam": "light",
     "glare": "light",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "sky": "glow-shape",
     "beam": "emission",
     "glare": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

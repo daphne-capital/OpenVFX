@@ -13,8 +13,8 @@
   },
   "by": {
     "ring": "signal-ring",
-    "pulse": "signal-ring",
-    "curtain": "undecided",
+    "pulse": "response-ring",
+    "curtain": "structure",
     "glyphs": "symbol",
     "motes": "material"
   }

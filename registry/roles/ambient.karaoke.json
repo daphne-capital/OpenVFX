@@ -7,15 +7,18 @@
   "roles": {
     "lyrics": "physical",
     "brush": "light",
-    "cursor": "physical",
+    "cursor": "cue",
     "sparks": "physical",
     "light": "light"
   },
   "by": {
     "lyrics": "undecided",
     "brush": "glow-shape",
-    "cursor": "undecided",
+    "cursor": "readout",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lyrics"
+  ]
 }

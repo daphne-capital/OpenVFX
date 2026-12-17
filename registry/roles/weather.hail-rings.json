@@ -14,8 +14,11 @@
   "by": {
     "mist": "material",
     "rings": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "stones": "material",
     "droplets": "material"
-  }
+  },
+  "undecided": [
+    "rings"
+  ]
 }

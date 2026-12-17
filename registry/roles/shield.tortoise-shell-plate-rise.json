@@ -10,7 +10,7 @@
     "seamSockets": "physical",
     "scutes": "physical",
     "grit": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "seamSockets": "undecided",
     "scutes": "object",
     "grit": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seamSockets"
+  ]
 }

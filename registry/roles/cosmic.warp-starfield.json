@@ -17,5 +17,9 @@
     "farStars": "particles",
     "nearStars": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tunnel",
+    "centre"
+  ]
 }

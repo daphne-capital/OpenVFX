@@ -19,7 +19,7 @@
     "crack": "material",
     "crackRing": "material",
     "sparks": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

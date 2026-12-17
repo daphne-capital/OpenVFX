@@ -8,18 +8,21 @@
     "cabinet": "physical",
     "routeTrace": "physical",
     "levers": "physical",
-    "clackRings": "physical",
+    "clackRings": "cue",
     "sparks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "cabinet": "object",
     "routeTrace": "undecided",
     "levers": "object",
-    "clackRings": "undecided",
+    "clackRings": "response-ring",
     "sparks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "routeTrace"
+  ]
 }

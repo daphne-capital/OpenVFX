@@ -5,14 +5,14 @@
     "effects/light/thread-wrap-post.ts": "5245cf092c2b28f3689518a2035bc36a18d93dd63cce2bc14a50844f7110641a"
   },
   "roles": {
-    "halo": "cue",
+    "halo": "light",
     "thread": "physical",
     "post": "physical",
     "fuzz": "physical",
     "sparks": "physical"
   },
   "by": {
-    "halo": "signal-ring",
+    "halo": "optical-ring",
     "thread": "material",
     "post": "object",
     "fuzz": "particles",

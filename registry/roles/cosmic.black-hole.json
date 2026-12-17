@@ -8,7 +8,7 @@
     "lensing": "physical",
     "accretion": "physical",
     "horizon": "physical",
-    "pop": "physical",
+    "pop": "cue",
     "dust": "physical",
     "stars": "physical",
     "light": "light"
@@ -16,10 +16,13 @@
   "by": {
     "lensing": "distortion",
     "accretion": "undecided",
-    "horizon": "undecided",
-    "pop": "particles",
+    "horizon": "structure",
+    "pop": "response-ring",
     "dust": "material",
     "stars": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "accretion"
+  ]
 }

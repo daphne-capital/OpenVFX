@@ -16,7 +16,7 @@
     "lampWash": "projected-light",
     "shadows": "material",
     "rack": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "lamp": "object",
     "dust": "material"
   }

@@ -14,6 +14,9 @@
     "shards": "material",
     "edges": "undecided",
     "cracks": "material",
-    "glint": "emission"
-  }
+    "glint": "reflection"
+  },
+  "undecided": [
+    "edges"
+  ]
 }

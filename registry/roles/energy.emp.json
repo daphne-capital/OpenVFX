@@ -19,5 +19,10 @@
     "interference": "undecided",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "groundPulse",
+    "airPulse",
+    "interference"
+  ]
 }

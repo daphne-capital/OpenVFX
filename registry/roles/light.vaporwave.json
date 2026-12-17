@@ -17,7 +17,13 @@
     "columns": "undecided",
     "nodes": "undecided",
     "seam": "undecided",
-    "horizon": "undecided",
+    "horizon": "structure",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "rows",
+    "columns",
+    "nodes",
+    "seam"
+  ]
 }

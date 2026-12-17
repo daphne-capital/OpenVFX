@@ -13,5 +13,8 @@
     "edgeTint": "undecided",
     "fineStreaks": "material",
     "streaks": "material"
-  }
+  },
+  "undecided": [
+    "edgeTint"
+  ]
 }

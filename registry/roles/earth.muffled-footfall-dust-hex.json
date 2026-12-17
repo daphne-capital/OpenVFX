@@ -9,7 +9,7 @@
     "hushHalo": "light",
     "heelDust": "physical",
     "stoneAsh": "physical",
-    "hexGlints": "ornament",
+    "hexGlints": "light",
     "hushLight": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "hushHalo": "emission",
     "heelDust": "material",
     "stoneAsh": "material",
-    "hexGlints": "sparkle-sprite",
+    "hexGlints": "reflection",
     "hushLight": "light-layer"
   }
 }

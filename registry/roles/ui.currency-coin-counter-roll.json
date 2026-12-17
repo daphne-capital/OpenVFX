@@ -10,7 +10,7 @@
     "reels": "physical",
     "coinBadge": "physical",
     "sparks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "lockRing": "object",
@@ -18,6 +18,6 @@
     "reels": "object",
     "coinBadge": "object",
     "sparks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

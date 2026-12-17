@@ -9,7 +9,7 @@
     "noteSparks": "physical",
     "cometTail": "physical",
     "cometHead": "light",
-    "starGlints": "ornament",
+    "starGlints": "light",
     "cometLight": "light"
   },
   "by": {
@@ -17,7 +17,10 @@
     "noteSparks": "material",
     "cometTail": "material",
     "cometHead": "glow-shape",
-    "starGlints": "sparkle-sprite",
+    "starGlints": "reflection",
     "cometLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "pluckNode"
+  ]
 }

@@ -9,7 +9,7 @@
     "caster": "physical",
     "brakeLever": "physical",
     "lockRing": "cue",
-    "rimGlint": "ornament",
+    "rimGlint": "light",
     "gritSparks": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "caster": "object",
     "brakeLever": "object",
     "lockRing": "signal-ring",
-    "rimGlint": "sparkle-sprite",
+    "rimGlint": "reflection",
     "gritSparks": "material",
     "light": "light-layer"
   }

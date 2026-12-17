@@ -19,5 +19,8 @@
     "motes": "material",
     "crosses": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "circle"
+  ]
 }

@@ -19,5 +19,8 @@
     "smoke": "material",
     "bloom": "emission",
     "wisps": "material"
-  }
+  },
+  "undecided": [
+    "skid"
+  ]
 }

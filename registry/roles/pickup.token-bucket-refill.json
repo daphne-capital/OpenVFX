@@ -10,7 +10,7 @@
     "crown": "light",
     "ripple": "physical",
     "splashDrops": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "bucketBase": "object",
@@ -18,6 +18,6 @@
     "crown": "lit-layer",
     "ripple": "material",
     "splashDrops": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

@@ -21,5 +21,8 @@
     "dustCloud": "material",
     "clayCrumbs": "particles",
     "snapLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "snapBurst"
+  ]
 }

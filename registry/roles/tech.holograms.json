@@ -19,5 +19,8 @@
     "flecks": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "portrait"
+  ]
 }

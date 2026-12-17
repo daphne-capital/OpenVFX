@@ -17,7 +17,7 @@
     "dust": "material",
     "eject": "particles",
     "casings": "particles",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

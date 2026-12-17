@@ -11,7 +11,7 @@
     "dialMarks": "physical",
     "lampSheen": "light",
     "dustMotes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "warmHalo": "emission",
@@ -20,6 +20,6 @@
     "dialMarks": "object",
     "lampSheen": "emission",
     "dustMotes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

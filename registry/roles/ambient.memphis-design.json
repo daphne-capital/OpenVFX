@@ -17,5 +17,8 @@
     "confetti": "material",
     "echo": "moving-ribbon",
     "squiggle": "moving-ribbon"
-  }
+  },
+  "undecided": [
+    "field"
+  ]
 }

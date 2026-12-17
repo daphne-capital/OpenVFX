@@ -14,7 +14,7 @@
   },
   "by": {
     "cabinet": "object",
-    "lamp": "glow-shape",
+    "lamp": "emission",
     "trays": "object",
     "drawers": "object",
     "labels": "object",

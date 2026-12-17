@@ -17,5 +17,8 @@
     "bar": "undecided",
     "shine": "emission",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "bar"
+  ]
 }

@@ -12,10 +12,13 @@
     "stars": "physical"
   },
   "by": {
-    "sky": "undecided",
+    "sky": "structure",
     "afterglow": "emission",
     "alpenglow": "undecided",
     "clouds": "material",
     "stars": "particles"
-  }
+  },
+  "undecided": [
+    "alpenglow"
+  ]
 }

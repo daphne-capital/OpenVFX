@@ -17,5 +17,8 @@
     "slipstream": "moving-ribbon",
     "gritSparks": "material",
     "matDust": "material"
-  }
+  },
+  "undecided": [
+    "pivotMark"
+  ]
 }

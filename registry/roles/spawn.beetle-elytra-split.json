@@ -17,7 +17,7 @@
     "seamGlow": "emission",
     "shell": "object",
     "wings": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "clickRing": "signal-ring",
     "sparks": "material",
     "motes": "material"

@@ -7,7 +7,7 @@
   "roles": {
     "cartRail": "physical",
     "tinCups": "physical",
-    "clinkRings": "physical",
+    "clinkRings": "cue",
     "stickArc": "physical",
     "brassSparks": "physical",
     "dawnMist": "physical"
@@ -15,7 +15,7 @@
   "by": {
     "cartRail": "object",
     "tinCups": "object",
-    "clinkRings": "undecided",
+    "clinkRings": "response-ring",
     "stickArc": "material",
     "brassSparks": "material",
     "dawnMist": "material"

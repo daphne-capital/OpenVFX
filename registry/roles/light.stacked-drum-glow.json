@@ -13,5 +13,9 @@
     "drums": "object",
     "hoops": "undecided",
     "strike": "undecided"
-  }
+  },
+  "undecided": [
+    "hoops",
+    "strike"
+  ]
 }

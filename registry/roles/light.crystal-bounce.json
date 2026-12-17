@@ -8,7 +8,7 @@
     "trail": "physical",
     "rings": "cue",
     "shards": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "crystal": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "trail": "material",
     "rings": "signal-ring",
     "shards": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "crystal": "material",
     "light": "light-layer"
   }

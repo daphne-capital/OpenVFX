@@ -17,7 +17,7 @@
   "by": {
     "bench": "object",
     "vent": "object",
-    "curtain": "undecided",
+    "curtain": "structure",
     "flecks": "material",
     "dust": "material",
     "thread": "material",

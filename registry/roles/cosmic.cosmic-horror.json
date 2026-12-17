@@ -19,5 +19,8 @@
     "stairs": "object",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "echo"
+  ]
 }

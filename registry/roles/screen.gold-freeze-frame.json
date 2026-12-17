@@ -13,5 +13,9 @@
     "tint": "undecided",
     "rays": "emission",
     "frame": "undecided"
-  }
+  },
+  "undecided": [
+    "tint",
+    "frame"
+  ]
 }

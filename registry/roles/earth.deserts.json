@@ -14,7 +14,7 @@
   },
   "by": {
     "dune": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "grains": "material",
     "cascade": "particles",
     "haze": "material",

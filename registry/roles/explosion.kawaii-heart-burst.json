@@ -15,9 +15,12 @@
   "by": {
     "cushion": "object",
     "heart": "object",
-    "popRing": "signal-ring",
+    "popRing": "response-ring",
     "miniHearts": "undecided",
     "puffs": "material",
     "sparkles": "symbol"
-  }
+  },
+  "undecided": [
+    "miniHearts"
+  ]
 }

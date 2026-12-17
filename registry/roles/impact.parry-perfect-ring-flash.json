@@ -10,17 +10,17 @@
     "clashStar": "cue",
     "deflectArcs": "physical",
     "sparks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "flash": "light",
     "light": "light"
   },
   "by": {
     "gongRing": "signal-ring",
-    "echoRing": "signal-ring",
+    "echoRing": "response-ring",
     "clashStar": "impact-burst",
     "deflectArcs": "material",
     "sparks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "flash": "emission",
     "light": "light-layer"
   }

@@ -6,15 +6,15 @@
   },
   "roles": {
     "glassBeacons": "physical",
-    "outboundPing": "physical",
-    "returnEcho": "physical",
+    "outboundPing": "cue",
+    "returnEcho": "cue",
     "signalBridge": "physical",
     "valleySparks": "physical"
   },
   "by": {
     "glassBeacons": "object",
-    "outboundPing": "material",
-    "returnEcho": "material",
+    "outboundPing": "response-ring",
+    "returnEcho": "response-ring",
     "signalBridge": "moving-ribbon",
     "valleySparks": "material"
   }

@@ -6,16 +6,16 @@
   },
   "roles": {
     "earthPrint": "light",
-    "pressureRings": "cue",
+    "pressureRings": "light",
     "weightArcs": "physical",
-    "dampGlints": "ornament",
+    "dampGlints": "light",
     "earthDust": "physical"
   },
   "by": {
     "earthPrint": "lit-layer",
-    "pressureRings": "signal-ring",
+    "pressureRings": "optical-ring",
     "weightArcs": "material",
-    "dampGlints": "sparkle-sprite",
+    "dampGlints": "reflection",
     "earthDust": "material"
   }
 }

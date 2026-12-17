@@ -23,5 +23,8 @@
     "dustMotes": "material",
     "lintFibres": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "hemLamp"
+  ]
 }

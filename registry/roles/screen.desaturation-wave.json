@@ -15,5 +15,10 @@
     "wake": "material",
     "vignette": "undecided",
     "crest": "undecided"
-  }
+  },
+  "undecided": [
+    "wash",
+    "vignette",
+    "crest"
+  ]
 }

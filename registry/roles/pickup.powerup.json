@@ -17,5 +17,8 @@
     "stars": "star-mark",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

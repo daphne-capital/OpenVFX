@@ -16,7 +16,7 @@
     "sweepBeam": "emission",
     "dome": "object",
     "convoyArc": "material",
-    "rainGlints": "emission",
+    "rainGlints": "reflection",
     "tarmacSparks": "material",
     "light": "light-layer"
   }

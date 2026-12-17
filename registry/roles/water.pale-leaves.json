@@ -11,7 +11,7 @@
   },
   "by": {
     "leaves": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "bubbles": "material"
   }
 }

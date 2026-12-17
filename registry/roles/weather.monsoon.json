@@ -7,14 +7,14 @@
   "roles": {
     "ground": "physical",
     "wet": "physical",
-    "impact": "physical",
+    "impact": "cue",
     "splash": "physical",
     "dust": "physical"
   },
   "by": {
     "ground": "object",
     "wet": "scene-shape",
-    "impact": "undecided",
+    "impact": "response-ring",
     "splash": "material",
     "dust": "material"
   }

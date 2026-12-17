@@ -7,13 +7,13 @@
   "roles": {
     "card": "physical",
     "frame": "physical",
-    "lettering": "physical",
+    "lettering": "cue",
     "scratches": "physical"
   },
   "by": {
     "card": "object",
     "frame": "object",
-    "lettering": "undecided",
-    "scratches": "undecided"
+    "lettering": "readout",
+    "scratches": "structure"
   }
 }

@@ -8,12 +8,16 @@
     "echo": "physical",
     "halo": "light",
     "rule": "physical",
-    "caret": "physical"
+    "caret": "cue"
   },
   "by": {
     "echo": "undecided",
     "halo": "emission",
     "rule": "undecided",
-    "caret": "undecided"
-  }
+    "caret": "readout"
+  },
+  "undecided": [
+    "echo",
+    "rule"
+  ]
 }

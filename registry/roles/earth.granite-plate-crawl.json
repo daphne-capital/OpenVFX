@@ -16,7 +16,7 @@
     "underBed": "object",
     "plates": "scene-shape",
     "seams": "scene-shape",
-    "glints": "emission",
+    "glints": "reflection",
     "grit": "material",
     "light": "light-layer"
   }

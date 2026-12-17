@@ -12,7 +12,7 @@
     "floorRoll": "physical"
   },
   "by": {
-    "pop": "signal-ring",
+    "pop": "response-ring",
     "cloud": "material",
     "gush": "particles",
     "puffs": "material",

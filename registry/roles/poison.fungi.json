@@ -5,7 +5,7 @@
     "effects/poison/fungi.ts": "91caa1b11876a7832545bb506648f87e2033d299fc942934845a586b5b497905"
   },
   "roles": {
-    "shock": "physical",
+    "shock": "cue",
     "haze": "physical",
     "plume": "physical",
     "roll": "physical",
@@ -14,7 +14,7 @@
     "light": "light"
   },
   "by": {
-    "shock": "undecided",
+    "shock": "response-ring",
     "haze": "material",
     "plume": "material",
     "roll": "particles",

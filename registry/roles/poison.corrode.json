@@ -21,5 +21,9 @@
     "drips": "material",
     "sizzle": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "patch",
+    "edge"
+  ]
 }

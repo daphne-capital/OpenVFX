@@ -9,13 +9,13 @@
     "lensGlass": "physical",
     "lensRim": "physical",
     "focusRing": "cue",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "streetScene": "object",
     "lensGlass": "object",
     "lensRim": "object",
     "focusRing": "signal",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

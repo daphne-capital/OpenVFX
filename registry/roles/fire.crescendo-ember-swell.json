@@ -6,7 +6,7 @@
   },
   "roles": {
     "hornBell": "physical",
-    "soundWaves": "physical",
+    "soundWaves": "cue",
     "swellRing": "physical",
     "emberCurl": "physical",
     "embers": "physical",
@@ -14,10 +14,13 @@
   },
   "by": {
     "hornBell": "object",
-    "soundWaves": "material",
+    "soundWaves": "response-ring",
     "swellRing": "undecided",
     "emberCurl": "material",
     "embers": "material",
     "peakSparks": "material"
-  }
+  },
+  "undecided": [
+    "swellRing"
+  ]
 }

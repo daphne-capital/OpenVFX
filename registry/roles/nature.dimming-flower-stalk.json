@@ -15,7 +15,7 @@
   "by": {
     "stalk": "object",
     "leaves": "object",
-    "halo": "emission",
+    "halo": "optical-ring",
     "blossom": "object",
     "petals": "material",
     "spores": "material"

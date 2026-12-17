@@ -10,7 +10,7 @@
     "shadow": "physical",
     "sweepArc": "physical",
     "needle": "cue",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "backlight": "signal-ring",
@@ -18,6 +18,6 @@
     "shadow": "material",
     "sweepArc": "material",
     "needle": "readout",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

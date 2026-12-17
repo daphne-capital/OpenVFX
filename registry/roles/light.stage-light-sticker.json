@@ -9,13 +9,13 @@
     "sticker": "physical",
     "rays": "light",
     "halos": "light",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "beam": "lit-layer",
     "sticker": "object",
     "rays": "emission",
     "halos": "emission",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

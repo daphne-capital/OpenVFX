@@ -14,7 +14,7 @@
   },
   "by": {
     "dust": "material",
-    "impact": "signal-ring",
+    "impact": "response-ring",
     "cracks": "material",
     "chunks": "particles",
     "pebbles": "material",

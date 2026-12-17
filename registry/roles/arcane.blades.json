@@ -8,14 +8,14 @@
     "blade": "physical",
     "trail": "physical",
     "flare": "light",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "blade": "object",
     "trail": "material",
     "flare": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

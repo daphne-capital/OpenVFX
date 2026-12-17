@@ -17,5 +17,9 @@
     "sea": "undecided",
     "wash": "undecided",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "sea",
+    "wash"
+  ]
 }

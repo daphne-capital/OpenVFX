@@ -15,5 +15,9 @@
     "veil": "undecided",
     "focus": "undecided",
     "streaks": "material"
-  }
+  },
+  "undecided": [
+    "veil",
+    "focus"
+  ]
 }

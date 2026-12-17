@@ -15,11 +15,14 @@
   },
   "by": {
     "pool": "object",
-    "moon": "scene-shape",
+    "moon": "structure",
     "rings": "undecided",
     "reeds": "object",
     "splash": "material",
     "glitter": "symbol",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rings"
+  ]
 }

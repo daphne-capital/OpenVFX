@@ -21,5 +21,8 @@
     "sparks": "material",
     "gap": "undecided",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "gap"
+  ]
 }

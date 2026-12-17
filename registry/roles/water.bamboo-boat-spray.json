@@ -10,7 +10,7 @@
     "sprayArcs": "physical",
     "droplets": "physical",
     "riverMist": "physical",
-    "sprayGlints": "ornament"
+    "sprayGlints": "light"
   },
   "by": {
     "waterCrest": "material",
@@ -18,6 +18,6 @@
     "sprayArcs": "material",
     "droplets": "material",
     "riverMist": "material",
-    "sprayGlints": "sparkle-sprite"
+    "sprayGlints": "reflection"
   }
 }

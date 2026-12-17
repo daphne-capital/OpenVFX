@@ -9,13 +9,13 @@
     "facets": "physical",
     "bevel": "physical",
     "edge": "physical",
-    "glints": "cue"
+    "glints": "ornament"
   },
   "by": {
     "splits": "moving-ribbon",
     "facets": "moving-ribbon",
     "bevel": "moving-ribbon",
     "edge": "moving-ribbon",
-    "glints": "impact-burst"
+    "glints": "sparkle-burst"
   }
 }

@@ -19,5 +19,9 @@
     "light": "emission",
     "sparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "nodes",
+    "packets"
+  ]
 }

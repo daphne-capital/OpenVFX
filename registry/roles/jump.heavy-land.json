@@ -13,9 +13,12 @@
   },
   "by": {
     "dent": "undecided",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "dust": "material",
     "pebbles": "material",
     "grit": "material"
-  }
+  },
+  "undecided": [
+    "dent"
+  ]
 }

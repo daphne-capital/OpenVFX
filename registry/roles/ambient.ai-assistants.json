@@ -15,5 +15,8 @@
     "halo": "emission",
     "dots": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

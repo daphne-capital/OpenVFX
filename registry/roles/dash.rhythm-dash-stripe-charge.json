@@ -19,5 +19,8 @@
     "beatSparks": "material",
     "speedLines": "particles",
     "beatLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "chargeCore"
+  ]
 }

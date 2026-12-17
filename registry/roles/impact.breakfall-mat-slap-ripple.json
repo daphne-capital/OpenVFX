@@ -19,5 +19,8 @@
     "slapArcs": "material",
     "matDust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "impactDip"
+  ]
 }

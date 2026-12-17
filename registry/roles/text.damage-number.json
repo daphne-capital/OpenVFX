@@ -8,15 +8,15 @@
     "impact": "cue",
     "arc": "physical",
     "droplets": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "number": "cue",
     "light": "light"
   },
   "by": {
-    "impact": "signal-ring",
+    "impact": "response-ring",
     "arc": "material",
     "droplets": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "number": "text-layer",
     "light": "light-layer"
   }

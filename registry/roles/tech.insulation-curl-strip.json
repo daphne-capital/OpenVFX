@@ -10,7 +10,7 @@
     "curl": "physical",
     "biteRing": "physical",
     "shavings": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "curl": "moving-ribbon",
     "biteRing": "undecided",
     "shavings": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "biteRing"
+  ]
 }

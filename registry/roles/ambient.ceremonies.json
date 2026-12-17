@@ -17,7 +17,7 @@
     "petals": "material",
     "blush": "particles",
     "gold": "particles",
-    "glints": "emission",
+    "glints": "reflection",
     "resting": "particles"
   }
 }

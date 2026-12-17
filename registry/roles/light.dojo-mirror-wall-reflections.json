@@ -21,5 +21,8 @@
     "paperLamps": "object",
     "dustMotes": "material",
     "wallLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "reflectedLamps"
+  ]
 }

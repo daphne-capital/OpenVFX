@@ -10,14 +10,14 @@
     "rim": "physical",
     "crown": "physical",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "haze": "material",
-    "sun": "scene-shape",
+    "sun": "structure",
     "rim": "scene-shape",
     "crown": "object",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

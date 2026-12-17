@@ -7,11 +7,11 @@
   "roles": {
     "fabric": "physical",
     "label": "physical",
-    "lettering": "physical"
+    "lettering": "cue"
   },
   "by": {
     "fabric": "object",
     "label": "material",
-    "lettering": "undecided"
+    "lettering": "readout"
   }
 }

@@ -15,5 +15,10 @@
     "shadow": "material",
     "rim": "undecided",
     "curl": "undecided"
-  }
+  },
+  "undecided": [
+    "hole",
+    "rim",
+    "curl"
+  ]
 }

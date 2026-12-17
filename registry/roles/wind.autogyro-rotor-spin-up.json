@@ -9,7 +9,7 @@
     "rotorDisc": "physical",
     "bladeSmear": "physical",
     "tipArcs": "physical",
-    "tipGlints": "ornament",
+    "tipGlints": "light",
     "downwashDust": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "rotorDisc": "scene-shape",
     "bladeSmear": "material",
     "tipArcs": "material",
-    "tipGlints": "sparkle-sprite",
+    "tipGlints": "reflection",
     "downwashDust": "material"
   }
 }

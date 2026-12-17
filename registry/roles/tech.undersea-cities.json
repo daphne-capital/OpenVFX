@@ -13,7 +13,7 @@
   },
   "by": {
     "fog": "material",
-    "windows": "undecided",
+    "windows": "structure",
     "dome": "object",
     "droplets": "material",
     "rivulets": "moving-ribbon"

@@ -7,7 +7,7 @@
   "roles": {
     "swivelArcs": "physical",
     "treadTrails": "physical",
-    "ratchetTicks": "physical",
+    "ratchetTicks": "cue",
     "casters": "physical",
     "pavementDust": "physical",
     "gritSparks": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "swivelArcs": "material",
     "treadTrails": "material",
-    "ratchetTicks": "undecided",
+    "ratchetTicks": "response-ring",
     "casters": "object",
     "pavementDust": "material",
     "gritSparks": "material",

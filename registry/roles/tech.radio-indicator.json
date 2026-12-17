@@ -17,7 +17,7 @@
     "halo": "signal",
     "bulb": "signal",
     "waves": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "motes": "material"
   }
 }

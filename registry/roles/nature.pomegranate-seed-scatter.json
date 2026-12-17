@@ -10,7 +10,7 @@
     "crackSeam": "physical",
     "rindChips": "physical",
     "seeds": "physical",
-    "juiceGlints": "ornament",
+    "juiceGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "crackSeam": "material",
     "rindChips": "material",
     "seeds": "particles",
-    "juiceGlints": "sparkle-sprite",
+    "juiceGlints": "reflection",
     "light": "light-layer"
   }
 }

@@ -17,5 +17,9 @@
     "lines": "undecided",
     "droplets": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "disc",
+    "lines"
+  ]
 }

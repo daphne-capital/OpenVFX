@@ -16,7 +16,7 @@
     "traySheet": "object",
     "milkFilm": "scene-shape",
     "drainRipples": "material",
-    "glassGlint": "emission",
+    "glassGlint": "reflection",
     "bubbles": "material",
     "light": "light-layer"
   }

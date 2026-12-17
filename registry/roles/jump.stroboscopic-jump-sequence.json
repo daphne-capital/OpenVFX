@@ -21,5 +21,9 @@
     "strobeTicks": "particles",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "takeoff",
+    "copies"
+  ]
 }

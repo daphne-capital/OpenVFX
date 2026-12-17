@@ -13,5 +13,8 @@
     "foundation": "object",
     "powerGrid": "undecided",
     "towers": "object"
-  }
+  },
+  "undecided": [
+    "powerGrid"
+  ]
 }

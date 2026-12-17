@@ -10,7 +10,7 @@
     "frost": "physical",
     "frame": "physical",
     "spill": "light",
-    "glints": "ornament",
+    "glints": "light",
     "rime": "physical",
     "drips": "physical"
   },
@@ -20,7 +20,7 @@
     "frost": "material",
     "frame": "object",
     "spill": "lit-layer",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "rime": "particles",
     "drips": "material"
   }

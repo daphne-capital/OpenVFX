@@ -9,7 +9,7 @@
     "belt": "physical",
     "bells": "physical",
     "clinks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "tufts": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "belt": "object",
     "bells": "object",
     "clinks": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "tufts": "particles"
   }
 }

@@ -10,7 +10,7 @@
     "ripple": "physical",
     "trail": "physical",
     "pair": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "ripple": "material",
     "trail": "material",
     "pair": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

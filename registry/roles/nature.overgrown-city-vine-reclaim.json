@@ -15,7 +15,7 @@
   },
   "by": {
     "towerFrame": "object",
-    "ivyCanopy": "scene-shape",
+    "ivyCanopy": "structure",
     "vineRunner": "moving-ribbon",
     "leafFlashes": "emission",
     "rustFlakes": "material",

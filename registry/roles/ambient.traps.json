@@ -21,5 +21,9 @@
     "dust": "material",
     "flecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "gap",
+    "rim"
+  ]
 }

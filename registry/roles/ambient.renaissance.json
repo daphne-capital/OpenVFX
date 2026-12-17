@@ -16,6 +16,10 @@
     "patch": "undecided",
     "sheen": "emission",
     "seam": "undecided",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "patch",
+    "seam"
+  ]
 }

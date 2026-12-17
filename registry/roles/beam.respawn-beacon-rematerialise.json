@@ -8,7 +8,7 @@
     "basePad": "physical",
     "column": "physical",
     "forkRibbons": "physical",
-    "crownRings": "physical",
+    "crownRings": "cue",
     "crownFlare": "light",
     "motes": "physical",
     "light": "light"
@@ -17,7 +17,7 @@
     "basePad": "object",
     "column": "scene-shape",
     "forkRibbons": "material",
-    "crownRings": "undecided",
+    "crownRings": "signal-ring",
     "crownFlare": "emission",
     "motes": "material",
     "light": "light-layer"

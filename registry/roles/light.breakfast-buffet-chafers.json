@@ -5,14 +5,14 @@
     "effects/light/breakfast-buffet-chafers.ts": "c4bf0f242f854ee70d737cc2aa8d43bbfe27e785b06d958572f13108b932aced"
   },
   "roles": {
-    "tableGlow": "cue",
+    "tableGlow": "light",
     "chaferTray": "physical",
     "heatLamps": "physical",
     "rimShine": "light",
     "steamWisps": "physical"
   },
   "by": {
-    "tableGlow": "signal-ring",
+    "tableGlow": "optical-ring",
     "chaferTray": "object",
     "heatLamps": "object",
     "rimShine": "emission",

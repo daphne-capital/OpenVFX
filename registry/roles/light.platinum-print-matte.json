@@ -19,5 +19,8 @@
     "sheenRibbons": "material",
     "grainSparkles": "symbol",
     "lintDust": "material"
-  }
+  },
+  "undecided": [
+    "plateMark"
+  ]
 }

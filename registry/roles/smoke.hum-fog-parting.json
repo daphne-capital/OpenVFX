@@ -5,7 +5,7 @@
     "effects/smoke/hum-fog-parting.ts": "1d172e7481e5127ebd7e50f772a306f87889b2ab154ebf798c9deaba6f49a471"
   },
   "roles": {
-    "humWaves": "physical",
+    "humWaves": "cue",
     "fogBanks": "physical",
     "stoneRidge": "physical",
     "windRibbons": "physical",
@@ -13,7 +13,7 @@
     "dewMotes": "physical"
   },
   "by": {
-    "humWaves": "material",
+    "humWaves": "response-ring",
     "fogBanks": "material",
     "stoneRidge": "object",
     "windRibbons": "material",

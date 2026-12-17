@@ -14,7 +14,7 @@
     "light": "light"
   },
   "by": {
-    "heatGlow": "emission",
+    "heatGlow": "optical-ring",
     "glueStick": "object",
     "meltBead": "material",
     "glueThreads": "material",

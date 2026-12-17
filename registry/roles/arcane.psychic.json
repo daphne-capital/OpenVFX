@@ -17,7 +17,7 @@
     "ghost": "moving-ribbon",
     "force": "signal-ring",
     "spoon": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "motes": "material"
   }
 }

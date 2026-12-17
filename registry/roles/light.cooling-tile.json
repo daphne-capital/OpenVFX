@@ -15,5 +15,8 @@
     "tile": "object",
     "heat": "undecided",
     "flakes": "material"
-  }
+  },
+  "undecided": [
+    "heat"
+  ]
 }

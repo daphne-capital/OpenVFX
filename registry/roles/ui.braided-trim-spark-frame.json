@@ -13,7 +13,7 @@
   "by": {
     "braid": "readout",
     "clasps": "readout",
-    "glints": "emission",
+    "glints": "reflection",
     "sparks": "material"
   }
 }

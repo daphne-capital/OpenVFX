@@ -13,7 +13,7 @@
     "flecks": "physical"
   },
   "by": {
-    "lamp": "glow-shape",
+    "lamp": "emission",
     "line": "moving-ribbon",
     "gloss": "emission",
     "tail": "material",

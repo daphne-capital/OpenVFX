@@ -9,7 +9,7 @@
     "wakes": "physical",
     "sparks": "physical",
     "scatter": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "embers": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "wakes": "material",
     "sparks": "material",
     "scatter": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "embers": "material"
   }
 }

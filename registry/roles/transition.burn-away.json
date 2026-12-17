@@ -17,5 +17,8 @@
     "embers": "material",
     "ash": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "char"
+  ]
 }

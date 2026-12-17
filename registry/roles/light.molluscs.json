@@ -9,13 +9,17 @@
     "tablets": "physical",
     "film": "physical",
     "light": "light",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "underglow": "glow-shape",
     "tablets": "undecided",
     "film": "undecided",
     "light": "emission",
-    "glints": "sparkle-sprite"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "tablets",
+    "film"
+  ]
 }

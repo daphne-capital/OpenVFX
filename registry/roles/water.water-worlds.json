@@ -17,5 +17,8 @@
     "storm": "particles",
     "swell": "undecided",
     "wake": "material"
-  }
+  },
+  "undecided": [
+    "swell"
+  ]
 }

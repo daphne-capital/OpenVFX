@@ -16,7 +16,7 @@
     "cardShadow": "material",
     "bugTicket": "object",
     "pushPin": "object",
-    "pinImpact": "signal-ring",
+    "pinImpact": "response-ring",
     "dropStreaks": "material",
     "corkCrumbs": "particles"
   }

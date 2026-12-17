@@ -13,11 +13,14 @@
     "light": "light"
   },
   "by": {
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "glow": "emission",
     "circle": "undecided",
     "glyph": "symbol",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "circle"
+  ]
 }

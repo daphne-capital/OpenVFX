@@ -7,15 +7,18 @@
   "roles": {
     "humField": "physical",
     "tailCoil": "physical",
-    "stingerGlow": "cue",
+    "stingerGlow": "light",
     "chargeMotes": "physical",
     "spikes": "physical"
   },
   "by": {
     "humField": "undecided",
     "tailCoil": "object",
-    "stingerGlow": "signal-ring",
+    "stingerGlow": "optical-ring",
     "chargeMotes": "material",
     "spikes": "particles"
-  }
+  },
+  "undecided": [
+    "humField"
+  ]
 }

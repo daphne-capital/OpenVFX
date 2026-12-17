@@ -9,13 +9,13 @@
     "anchor": "physical",
     "breeze": "physical",
     "spider": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "thread": "material",
     "anchor": "particles",
     "breeze": "particles",
     "spider": "object",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

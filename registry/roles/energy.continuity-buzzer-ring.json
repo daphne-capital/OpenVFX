@@ -17,7 +17,7 @@
     "pcbPad": "object",
     "probes": "object",
     "tipFlash": "emission",
-    "haloRing": "emission",
+    "haloRing": "optical-ring",
     "sparks": "material",
     "specks": "material",
     "light": "light-layer"

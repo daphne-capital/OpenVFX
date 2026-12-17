@@ -8,12 +8,12 @@
     "rope": "physical",
     "wake": "physical",
     "pulse": "light",
-    "arrival": "physical"
+    "arrival": "cue"
   },
   "by": {
     "rope": "object",
     "wake": "material",
     "pulse": "glow-shape",
-    "arrival": "undecided"
+    "arrival": "response-ring"
   }
 }

@@ -10,7 +10,7 @@
     "pencil": "physical",
     "crystal": "physical",
     "sugarGrains": "physical",
-    "facetGlints": "ornament",
+    "facetGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "pencil": "object",
     "crystal": "material",
     "sugarGrains": "material",
-    "facetGlints": "sparkle-sprite",
+    "facetGlints": "reflection",
     "light": "light-layer"
   }
 }

@@ -11,9 +11,13 @@
     "wisps": "physical"
   },
   "by": {
-    "canopy": "undecided",
+    "canopy": "structure",
     "corners": "undecided",
     "blinkRim": "undecided",
     "wisps": "material"
-  }
+  },
+  "undecided": [
+    "corners",
+    "blinkRim"
+  ]
 }

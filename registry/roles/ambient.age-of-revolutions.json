@@ -15,7 +15,7 @@
   },
   "by": {
     "bed": "object",
-    "ink": "undecided",
+    "ink": "structure",
     "roller": "object",
     "flecks": "material",
     "page": "object",

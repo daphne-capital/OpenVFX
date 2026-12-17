@@ -23,5 +23,9 @@
     "ring": "signal-ring",
     "pop": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pinch",
+    "rocket"
+  ]
 }

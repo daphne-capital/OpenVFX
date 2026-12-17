@@ -15,5 +15,8 @@
     "edge": "undecided",
     "light": "emission",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "edge"
+  ]
 }

@@ -6,15 +6,15 @@
   },
   "roles": {
     "marbleBlock": "physical",
-    "knockPulse": "light",
+    "knockPulse": "cue",
     "chiselGlints": "light",
     "stoneChips": "physical",
     "marbleDust": "physical"
   },
   "by": {
     "marbleBlock": "object",
-    "knockPulse": "lit-layer",
-    "chiselGlints": "emission",
+    "knockPulse": "response-ring",
+    "chiselGlints": "reflection",
     "stoneChips": "material",
     "marbleDust": "material"
   }

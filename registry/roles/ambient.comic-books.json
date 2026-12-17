@@ -13,9 +13,9 @@
     "specks": "physical"
   },
   "by": {
-    "sky": "undecided",
+    "sky": "structure",
     "rays": "emission",
-    "sun": "undecided",
+    "sun": "structure",
     "hills": "object",
     "frame": "object",
     "specks": "material"

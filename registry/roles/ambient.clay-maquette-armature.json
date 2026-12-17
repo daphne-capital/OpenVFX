@@ -16,7 +16,7 @@
     "board": "object",
     "armature": "object",
     "twistArcs": "material",
-    "jointGlints": "emission",
+    "jointGlints": "reflection",
     "filings": "particles",
     "benchDust": "material"
   }

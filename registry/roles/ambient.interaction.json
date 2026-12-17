@@ -19,5 +19,10 @@
     "rightCorners": "undecided",
     "pulse": "undecided",
     "landing": "particles"
-  }
+  },
+  "undecided": [
+    "leftCorners",
+    "rightCorners",
+    "pulse"
+  ]
 }

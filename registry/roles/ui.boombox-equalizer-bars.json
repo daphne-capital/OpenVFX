@@ -6,7 +6,7 @@
   },
   "roles": {
     "meterBezel": "physical",
-    "ledBars": "cue",
+    "ledBars": "light",
     "peakCaps": "cue",
     "bassArcs": "physical",
     "beatSparks": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "meterBezel": "object",
-    "ledBars": "readout",
+    "ledBars": "emission",
     "peakCaps": "readout",
     "bassArcs": "material",
     "beatSparks": "material",

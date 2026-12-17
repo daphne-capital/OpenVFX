@@ -9,15 +9,15 @@
     "ringMain": "cue",
     "ringEcho": "cue",
     "sole": "physical",
-    "heelPips": "physical",
+    "heelPips": "cue",
     "glowMotes": "physical"
   },
   "by": {
     "tileFloor": "object",
     "ringMain": "signal-ring",
-    "ringEcho": "signal-ring",
+    "ringEcho": "response-ring",
     "sole": "object",
-    "heelPips": "particles",
+    "heelPips": "readout",
     "glowMotes": "material"
   }
 }

@@ -9,13 +9,13 @@
     "arc": "physical",
     "powder": "physical",
     "crystals": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "sun": "lit-layer",
     "arc": "material",
     "powder": "particles",
     "crystals": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

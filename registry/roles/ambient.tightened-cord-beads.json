@@ -9,7 +9,7 @@
     "tension": "light",
     "anchors": "physical",
     "beads": "physical",
-    "popRings": "physical",
+    "popRings": "cue",
     "sparks": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "tension": "lit-layer",
     "anchors": "object",
     "beads": "object",
-    "popRings": "undecided",
+    "popRings": "response-ring",
     "sparks": "material"
   }
 }

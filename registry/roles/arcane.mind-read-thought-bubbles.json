@@ -16,7 +16,7 @@
   "by": {
     "aura": "emission",
     "bubbles": "material",
-    "popRings": "signal-ring",
+    "popRings": "response-ring",
     "shimmer": "emission",
     "puffs": "material",
     "wisps": "material",

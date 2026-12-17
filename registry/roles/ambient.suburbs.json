@@ -15,5 +15,8 @@
     "mist": "material",
     "head": "object",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "bow"
+  ]
 }

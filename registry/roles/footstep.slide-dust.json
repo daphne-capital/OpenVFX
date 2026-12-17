@@ -17,5 +17,8 @@
     "streaks": "material",
     "grit": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "skid"
+  ]
 }

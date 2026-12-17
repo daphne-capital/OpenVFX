@@ -17,5 +17,8 @@
     "string": "undecided",
     "lanterns": "object",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "string"
+  ]
 }

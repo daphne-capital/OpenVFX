@@ -16,7 +16,7 @@
     "hearth": "signal-ring",
     "limbGlow": "emission",
     "flowRibbons": "material",
-    "kneePulse": "signal-ring",
+    "kneePulse": "response-ring",
     "embers": "material",
     "cinders": "particles"
   }

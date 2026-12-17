@@ -10,7 +10,7 @@
     "glareSweep": "light",
     "albedoRays": "light",
     "gravelDust": "physical",
-    "snapGlints": "ornament"
+    "snapGlints": "light"
   },
   "by": {
     "sheet": "object",
@@ -18,6 +18,6 @@
     "glareSweep": "lit-layer",
     "albedoRays": "emission",
     "gravelDust": "material",
-    "snapGlints": "sparkle-sprite"
+    "snapGlints": "reflection"
   }
 }

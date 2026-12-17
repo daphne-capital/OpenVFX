@@ -15,7 +15,7 @@
   "by": {
     "buckle": "object",
     "swingArc": "material",
-    "snapGlint": "emission",
+    "snapGlint": "reflection",
     "frostChips": "material",
     "snowDust": "material",
     "light": "light-layer"

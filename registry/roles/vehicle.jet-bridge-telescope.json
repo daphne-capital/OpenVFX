@@ -21,5 +21,8 @@
     "clampSparks": "material",
     "apronDust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "dockRing"
+  ]
 }

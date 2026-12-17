@@ -17,9 +17,12 @@
     "edge": "moving-ribbon",
     "stroke": "moving-ribbon",
     "wet": "moving-ribbon",
-    "glint": "emission",
+    "glint": "reflection",
     "brush": "undecided",
     "flecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "brush"
+  ]
 }

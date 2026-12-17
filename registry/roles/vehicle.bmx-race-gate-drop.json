@@ -14,7 +14,7 @@
   },
   "by": {
     "gateFrame": "object",
-    "hingeShock": "signal-ring",
+    "hingeShock": "response-ring",
     "launchFlash": "emission",
     "grit": "material",
     "sparks": "material",

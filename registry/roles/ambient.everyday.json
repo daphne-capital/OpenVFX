@@ -19,5 +19,8 @@
     "chair": "object",
     "spill": "glow-shape",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "wedge"
+  ]
 }

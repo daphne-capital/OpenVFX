@@ -9,7 +9,7 @@
     "nozzle": "physical",
     "droplets": "physical",
     "mist": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "nozzle": "object",
     "droplets": "material",
     "mist": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

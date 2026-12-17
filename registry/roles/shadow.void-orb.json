@@ -19,5 +19,8 @@
     "flash": "emission",
     "burstRing": "lit-layer",
     "shards": "material"
-  }
+  },
+  "undecided": [
+    "orb"
+  ]
 }

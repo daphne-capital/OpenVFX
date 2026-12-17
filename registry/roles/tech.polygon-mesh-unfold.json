@@ -6,7 +6,7 @@
   },
   "roles": {
     "tableGrid": "physical",
-    "settlePulse": "physical",
+    "settlePulse": "cue",
     "cuboidNet": "physical",
     "hingeArcs": "physical",
     "seamSparks": "physical",
@@ -14,10 +14,13 @@
   },
   "by": {
     "tableGrid": "undecided",
-    "settlePulse": "undecided",
+    "settlePulse": "response-ring",
     "cuboidNet": "object",
     "hingeArcs": "material",
     "seamSparks": "material",
     "meshMotes": "material"
-  }
+  },
+  "undecided": [
+    "tableGrid"
+  ]
 }

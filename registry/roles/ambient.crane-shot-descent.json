@@ -9,7 +9,7 @@
     "jibArm": "physical",
     "tipTrail": "physical",
     "cameraBeam": "light",
-    "pivotGlint": "ornament",
+    "pivotGlint": "light",
     "dustMotes": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "jibArm": "object",
     "tipTrail": "material",
     "cameraBeam": "emission",
-    "pivotGlint": "sparkle-sprite",
+    "pivotGlint": "reflection",
     "dustMotes": "material",
     "light": "light-layer"
   }

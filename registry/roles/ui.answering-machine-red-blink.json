@@ -8,7 +8,7 @@
     "machinePanel": "physical",
     "ledDigits": "ornament",
     "pulseRing": "cue",
-    "signalWave": "physical",
+    "signalWave": "cue",
     "ledMotes": "physical",
     "alertSparks": "cue"
   },
@@ -16,7 +16,7 @@
     "machinePanel": "object",
     "ledDigits": "sparkle-sprite",
     "pulseRing": "signal-ring",
-    "signalWave": "material",
+    "signalWave": "response-ring",
     "ledMotes": "material",
     "alertSparks": "signal"
   }

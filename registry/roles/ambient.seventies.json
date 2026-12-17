@@ -15,7 +15,7 @@
     "panel": "object",
     "sheen": "emission",
     "halo": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

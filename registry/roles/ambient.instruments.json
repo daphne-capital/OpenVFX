@@ -9,13 +9,16 @@
     "blur": "physical",
     "finger": "physical",
     "pegs": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "string": "moving-ribbon",
     "blur": "undecided",
     "finger": "object",
     "pegs": "object",
-    "glints": "sparkle-sprite"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "blur"
+  ]
 }

@@ -7,7 +7,7 @@
   "roles": {
     "wave": "physical",
     "spray": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "mist": "physical",
     "ripples": "physical",
     "windowLight": "light"
@@ -15,7 +15,7 @@
   "by": {
     "wave": "material",
     "spray": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "mist": "material",
     "ripples": "material",
     "windowLight": "emission"

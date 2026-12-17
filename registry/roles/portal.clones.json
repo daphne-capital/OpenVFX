@@ -13,7 +13,7 @@
   "by": {
     "dancer": "object",
     "ghosts": "object",
-    "lamp": "lit-layer",
+    "lamp": "emission",
     "dust": "material"
   }
 }

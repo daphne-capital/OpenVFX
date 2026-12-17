@@ -9,7 +9,7 @@
     "stitching": "physical",
     "buckle": "physical",
     "saddle": "physical",
-    "click": "light",
+    "click": "cue",
     "sheen": "light",
     "dust": "physical"
   },
@@ -18,7 +18,7 @@
     "stitching": "scene-shape",
     "buckle": "object",
     "saddle": "object",
-    "click": "lit-layer",
+    "click": "response-ring",
     "sheen": "emission",
     "dust": "material"
   }

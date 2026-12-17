@@ -17,5 +17,9 @@
     "base": "signal-ring",
     "range": "signal-ring",
     "tower": "object"
-  }
+  },
+  "undecided": [
+    "grid",
+    "cell"
+  ]
 }

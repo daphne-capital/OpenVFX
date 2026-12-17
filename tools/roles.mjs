@@ -30,11 +30,21 @@ export function decideRole(id, name, p, object) {
   if (p.draw.length === 1 && p.draw[0] === 'spark' && /\bsparks?$/.test(n)) return ['physical', 'material'];
   if (/\b(runes?|runic|glyphs?|sigils?|icons?|sparkles?|twinkles?|glitter|ornaments?|filigree|flourish|doodles?|emotes?)\b/.test(n) ||
       /\b(glyphs?|sigils?|icons?|sparkles?|runes?)$/.test(drawing)) return ['ornament', 'symbol'];
+  // Glints are reflections even when drawn with a flare sprite. Only explicit star/burst marks are decoration.
+  if (/\bglints?$/.test(n) && !object) {
+    return burst || p.draw.includes('star') ? ['ornament', 'sparkle-burst'] : ['light', 'reflection'];
+  }
   if (hit.test(category) && (burst || /\b(stars?|starburst|hit flash|impact flash)\b/.test(n))) return ['cue', 'impact-burst'];
   if (object) return ['physical', 'object'];
   if (/\borbit rings?\b/.test(drawing)) return ['ornament', 'orbit-lines'];
   if (/^(liquid|water)$/.test(category) && /\bpools?\b/.test(n)) return ['physical', 'material'];
-  if (burst && /\bglints?\b/.test(n)) return ['ornament', 'sparkle-burst'];
+  // Ring geometry also draws hardware, planets and optical halos. A sound or response ring, in contrast,
+  // communicates an action even when the artist draws the wave with a custom shape rather than basic#ring.
+  if (/\b(joint|bearing|metal|planetary|orbital|saturn) rings?\b/.test(n) ||
+      (ring && /\b(ringed moon|planetary|black holes)\b/.test(words(id)))) return ['physical', 'structure'];
+  if (/\b(call|syllable|echo|chant|clap|clink|clack|tone|note|hum|resonance|twang|rattle|sound|sonar|voice|audio|pacer|signal|response|tap|thud|pop|kick|chill|trip|exit|arrival|contact|settle) (rings?|pulses?|waves?)$/.test(n)) return ['cue', 'response-ring'];
+  if (ring && /\b(lens|corona|bleed|halation|ghost|halo|glow|diffusion|flare)\b/.test(`${n} ${words(id)}`)) return ['light', 'optical-ring'];
+  if (ring && /\b(shock|shockwave|echo|ping|pulse|pulses|clicks?|snap|tap|pop|impact|contact|arrival|release|target|signal|lock|twang|clash|ticks?)$/.test(n)) return ['cue', 'response-ring'];
   if (ring && (/\b(ground|floor|target|shock|impact|hit|warning|landing|launch|pulse|charge|snap|cast|lock|unlock|click|ping) rings?\b/.test(n) ||
       ((hit.test(category) || feedback.test(category) || p.flags?.includes('ground')) && !material.test(n) && !/^(water|liquid|weather)$/.test(category)))) return ['cue', 'signal-ring'];
   if (category !== 'cosmic' && !/\b(sky|night|constellation|starfield)\b/.test(words(id)) &&
@@ -42,6 +52,8 @@ export function decideRole(id, name, p, object) {
   if (p.draw.includes('flare') && (/\b(glints?|sparkles?)\b/.test(n) || category === 'ui')) return ['ornament', 'sparkle-sprite'];
   if (/\b(glows?|lights?|flashes|flash|halos?|sheen|glints?|gleams?|glare|flares?|bloom|shine)$/.test(n)) return ['light', 'emission'];
   if (category === 'light' && /\b(pools?|spill|wash|cone|beacons?|hotspot|shafts?|strobe|ghosts?|bounce|sun|rims?)\b/.test(n)) return ['light', 'projected-light'];
+  if (/\b(catchlights?|halation|backlit|neon pool|light spill|glow wash|light cone|lamp glow|led bars?|taillights?)\b/.test(mark)) return ['light', 'emission'];
+  if (/\b(callouts?|lettering|readouts?|digits?|cursor|caret|text|dial ticks?|scan ticks?|pointers?|progress bars?|blips?|pips?|meters?|brackets?)\b/.test(n)) return ['cue', 'readout'];
   if (category === 'ui' && /\b(ticks?|brackets?|pointers?|pulse|arrows?|cursor|meter|digits?)\b/.test(n)) return ['cue', 'readout'];
   if (material.test(n)) return ['physical', 'material'];
   if (p.kind.includes('light')) return ['light', 'lit-layer'];
@@ -52,6 +64,9 @@ export function decideRole(id, name, p, object) {
   if (/^(ui|status|text)$/.test(category) || /\b(damage|low health|danger|speed lines)\b/.test(drawing)) return ['cue', 'readout'];
   if (material.test(drawing) && !p.draw.includes('ribbon')) return ['physical', 'material'];
   if (p.kind.includes('ribbon') && p.motion?.startsWith('moves')) return ['physical', 'moving-ribbon'];
+  if (/\b(cables?|hinges?|vents?|nozzles?|hulls?|windows?|lamp bulbs?|eyelids?|slipstream|strands?|jets?|blots?|ink|scuffs?|scratches?|curtains?|cloud banks?|sky|horizon|sun|moon|canopy|lenses|pistons?|gears?)\b/.test(n)) return ['physical', 'structure'];
+  if (ring && !/^(water|liquid|weather|cosmic)$/.test(category) &&
+      /\b(reactive|onboarding|accessibility|feedback|scan|beacon|respawn|victory|graze|retry|jump pad|pulse|ping|echo|hearing|shockwave|hit|impact|signal)\b/.test(words(id))) return ['cue', 'signal-ring'];
   if (p.flags?.includes('warp')) return ['physical', 'distortion'];
   if (/^(water|liquid|weather|nature|smoke|fire|earth|ice|wind|lightning|projectile|beam|slash|trail|vehicle|destruction)$/.test(category)
       && !ring && !burst && p.kind.includes('shape')) return ['physical', 'scene-shape'];
@@ -62,7 +77,8 @@ export function decideRole(id, name, p, object) {
 export function assignRoles(id, ev, objects, hash) {
   const roles = Object.create(null), by = Object.create(null);
   for (const name of drawnParts(ev)) [roles[name], by[name]] = decideRole(id, name, ev.parts[name], objects.includes(name));
-  return { v: 1, id, src: { [effectFile(id)]: hash }, roles, by };
+  const undecided = Object.keys(by).filter((name) => by[name] === 'undecided');
+  return { v: 1, id, src: { [effectFile(id)]: hash }, roles, by, ...(undecided.length ? { undecided } : {}) };
 }
 
 async function main(args) {

@@ -9,7 +9,7 @@
     "window": "physical",
     "paneFlash": "light",
     "sheen": "light",
-    "catchlight": "physical",
+    "catchlight": "light",
     "motes": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "window": "object",
     "paneFlash": "emission",
     "sheen": "emission",
-    "catchlight": "undecided",
+    "catchlight": "emission",
     "motes": "material",
     "light": "light-layer"
   }

@@ -8,14 +8,14 @@
     "trails": "physical",
     "leftHand": "physical",
     "rightHand": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "sparks": "physical"
   },
   "by": {
     "trails": "material",
     "leftHand": "object",
     "rightHand": "object",
-    "pulse": "undecided",
+    "pulse": "response-ring",
     "sparks": "material"
   }
 }

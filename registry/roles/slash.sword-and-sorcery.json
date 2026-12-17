@@ -15,7 +15,7 @@
     "dots": "scene-shape",
     "blocks": "scene-shape",
     "keyline": "moving-ribbon",
-    "glint": "emission",
+    "glint": "reflection",
     "light": "light-layer"
   }
 }

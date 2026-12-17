@@ -19,5 +19,8 @@
     "pulse": "glow-shape",
     "chevrons": "signal",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "spikes"
+  ]
 }

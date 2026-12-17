@@ -16,10 +16,14 @@
   "by": {
     "anchor": "undecided",
     "liftField": "undecided",
-    "haloRings": "emission",
+    "haloRings": "optical-ring",
     "strands": "moving-ribbon",
     "motes": "material",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "anchor",
+    "liftField"
+  ]
 }

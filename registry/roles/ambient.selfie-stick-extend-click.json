@@ -8,7 +8,7 @@
     "pole": "physical",
     "motionLines": "physical",
     "lockRings": "cue",
-    "jointGlints": "ornament",
+    "jointGlints": "light",
     "sparks": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "pole": "object",
     "motionLines": "moving-ribbon",
     "lockRings": "signal-ring",
-    "jointGlints": "sparkle-sprite",
+    "jointGlints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

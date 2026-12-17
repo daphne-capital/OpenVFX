@@ -15,7 +15,7 @@
   "by": {
     "sunriseWedge": "lit-layer",
     "trackRail": "object",
-    "railGlint": "emission",
+    "railGlint": "reflection",
     "doorPanel": "object",
     "gritPuffs": "material",
     "trackSparks": "material"

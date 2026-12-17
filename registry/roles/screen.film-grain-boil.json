@@ -7,7 +7,7 @@
   "roles": {
     "emulsionPlate": "physical",
     "lightSweep": "light",
-    "exposurePulse": "light",
+    "exposurePulse": "cue",
     "hatchStrokes": "physical",
     "silverCrystals": "physical",
     "emulsionMotes": "physical"
@@ -15,9 +15,12 @@
   "by": {
     "emulsionPlate": "undecided",
     "lightSweep": "emission",
-    "exposurePulse": "lit-layer",
+    "exposurePulse": "response-ring",
     "hatchStrokes": "particles",
     "silverCrystals": "material",
     "emulsionMotes": "material"
-  }
+  },
+  "undecided": [
+    "emulsionPlate"
+  ]
 }

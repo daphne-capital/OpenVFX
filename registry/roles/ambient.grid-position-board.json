@@ -18,6 +18,6 @@
     "chalkPress": "lit-layer",
     "chalkHaze": "material",
     "powderFlakes": "material",
-    "chalkGlints": "emission"
+    "chalkGlints": "reflection"
   }
 }

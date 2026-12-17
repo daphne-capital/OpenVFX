@@ -19,5 +19,10 @@
     "sheen": "emission",
     "headline": "text-layer",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "bar",
+    "tab",
+    "rule"
+  ]
 }

@@ -7,7 +7,7 @@
   "roles": {
     "lanternAura": "light",
     "lantern": "physical",
-    "callRing": "physical",
+    "callRing": "cue",
     "noteRibbon": "physical",
     "sparkCrown": "physical",
     "cinderFlecks": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "lanternAura": "emission",
     "lantern": "object",
-    "callRing": "undecided",
+    "callRing": "response-ring",
     "noteRibbon": "material",
     "sparkCrown": "material",
     "cinderFlecks": "material",

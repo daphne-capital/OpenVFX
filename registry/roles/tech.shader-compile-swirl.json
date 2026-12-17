@@ -19,5 +19,8 @@
     "lockSparks": "material",
     "compileMotes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tileMatrix"
+  ]
 }

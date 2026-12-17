@@ -20,6 +20,6 @@
     "boulder": "scene-shape",
     "gravel": "particles",
     "chunks": "particles",
-    "shockwave": "signal-ring"
+    "shockwave": "response-ring"
   }
 }

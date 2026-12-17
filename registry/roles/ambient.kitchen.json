@@ -17,7 +17,7 @@
   "by": {
     "rim": "object",
     "oil": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "haze": "material",
     "drop": "material",
     "ripples": "material",

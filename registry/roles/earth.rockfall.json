@@ -15,7 +15,7 @@
   "by": {
     "trickle": "particles",
     "dust": "material",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "boulders": "scene-shape",
     "chips": "material",
     "light": "light-layer"

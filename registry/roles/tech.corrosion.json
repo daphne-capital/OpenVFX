@@ -19,5 +19,8 @@
     "sizzle": "particles",
     "fumes": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pits"
+  ]
 }

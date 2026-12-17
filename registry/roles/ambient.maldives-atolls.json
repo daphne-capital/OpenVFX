@@ -10,7 +10,7 @@
     "swells": "physical",
     "breakers": "physical",
     "spray": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "reef": "object",
@@ -18,6 +18,11 @@
     "swells": "undecided",
     "breakers": "undecided",
     "spray": "material",
-    "glints": "sparkle-sprite"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "lagoon",
+    "swells",
+    "breakers"
+  ]
 }

@@ -21,5 +21,8 @@
     "ripples": "material",
     "figure": "object",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "pool"
+  ]
 }

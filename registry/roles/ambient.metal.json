@@ -16,7 +16,7 @@
   "by": {
     "glow": "emission",
     "smoke": "material",
-    "jets": "undecided",
+    "jets": "structure",
     "flare": "emission",
     "sparks": "material",
     "embers": "material",

@@ -32,6 +32,10 @@ test('rules use what the layer draws and distinguish a light from an illuminated
   });
   assert.equal(rec.by.torch, 'object');
   assert.equal(rec.by.mystery, 'undecided');
+  assert.deepEqual(rec.undecided, ['mystery']);
+  assert.deepEqual(roleProblems({ ...rec, undecided: undefined }, id, file, hash), []);
+  assert.match(roleProblems({ ...rec, undecided: [] }, id, file, hash)[0], /undecided/);
+  assert.match(roleProblems({ ...rec, roles: { ...rec.roles, mystery: 'cue' } }, id, file, hash)[0], /provisional/);
   assert.deepEqual(roleProblems(rec, id, file, hash, drawnParts(ev)), []);
   assert.equal(decideRole('water.test', 'ripples', shape('basic#ring', ['ground']))[0], 'physical');
   assert.equal(decideRole('ambient.test', 'strings', shape('instrument#strings'), true)[0], 'physical');
@@ -44,6 +48,20 @@ test('mixed layers keep the event; decorative lines and four-point sparkles are 
   assert.equal(decideRole('energy.test', 'runeSparks', { kind: ['sprites'], draw: ['spark'] })[0], 'physical');
   assert.equal(decideRole('aura.test', 'rings', shape('orbit#orbitRings'))[0], 'ornament');
   assert.equal(decideRole('ice.test', 'glint', shape('basic#burst'))[0], 'ornament');
+});
+
+test('reflections and sound rings are consistent across drawings without relabelling hardware or water', () => {
+  for (const name of ['rimGlint', 'glint', 'glints']) {
+    assert.equal(decideRole('tech.test', name, { kind: ['sprites'], draw: ['flare'] })[0], 'light');
+    assert.equal(decideRole('ambient.test', name, shape('scene#edge'))[0], 'light');
+    assert.equal(decideRole('ice.test', name, shape('basic#burst'))[0], 'ornament');
+  }
+  for (const name of ['callRing', 'syllableRings', 'clinkRing', 'toneRings', 'humRings']) {
+    assert.equal(decideRole('ambient.test', name, shape('echo#echoReel'))[0], 'cue');
+  }
+  assert.equal(decideRole('ambient.test', 'jointRings', shape('basic#ring'))[0], 'physical');
+  assert.equal(decideRole('light.lens-flare', 'rings', shape('basic#ring'))[0], 'light');
+  assert.equal(decideRole('water.test', 'rippleRing', shape('basic#ring'))[0], 'physical');
 });
 
 test('the checker rejects unknown and missing names, bad roles, missing reasons, stale hashes and wrong ids', () => {

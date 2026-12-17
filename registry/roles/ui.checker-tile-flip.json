@@ -7,14 +7,14 @@
   "roles": {
     "tiles": "cue",
     "inlays": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "sparks": "physical",
     "light": "light"
   },
   "by": {
     "tiles": "readout",
     "inlays": "readout",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

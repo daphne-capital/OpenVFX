@@ -16,7 +16,7 @@
   "by": {
     "flash": "emission",
     "ring": "signal-ring",
-    "echoRing": "signal-ring",
+    "echoRing": "response-ring",
     "bolts": "material",
     "sparks": "material",
     "smoke": "material",

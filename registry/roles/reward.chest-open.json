@@ -19,5 +19,8 @@
     "motes": "material",
     "sparkles": "symbol",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seam"
+  ]
 }

@@ -5,7 +5,7 @@
     "effects/beam/loot-drop-rarity-beam.ts": "b98fc37e44d23e322bfa54c21de807218b06601a5671b6078004ba7c52ac4ffb"
   },
   "roles": {
-    "baseHalo": "cue",
+    "baseHalo": "light",
     "beam": "light",
     "ribbons": "physical",
     "glint": "light",
@@ -14,10 +14,10 @@
     "light": "light"
   },
   "by": {
-    "baseHalo": "signal-ring",
+    "baseHalo": "optical-ring",
     "beam": "emission",
     "ribbons": "material",
-    "glint": "emission",
+    "glint": "reflection",
     "motes": "material",
     "sparks": "material",
     "light": "light-layer"

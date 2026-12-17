@@ -17,5 +17,8 @@
     "springWell": "signal-ring",
     "confluenceGlow": "emission",
     "dataMotes": "material"
-  }
+  },
+  "undecided": [
+    "flowBand"
+  ]
 }

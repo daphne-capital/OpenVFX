@@ -14,7 +14,7 @@
   "by": {
     "frame": "object",
     "rails": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "specks": "material",
     "light": "light-layer"
   }

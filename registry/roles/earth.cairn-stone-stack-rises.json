@@ -18,7 +18,7 @@
     "tideWash": "scene-shape",
     "pebbles": "object",
     "foamArc": "material",
-    "rimGlints": "emission",
+    "rimGlints": "reflection",
     "grit": "material",
     "spray": "material",
     "sheenDust": "material",

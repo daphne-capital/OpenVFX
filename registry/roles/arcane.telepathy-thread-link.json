@@ -16,7 +16,7 @@
   "by": {
     "filament": "material",
     "anchors": "glow-shape",
-    "braidStrands": "undecided",
+    "braidStrands": "structure",
     "pulseBeads": "material",
     "whisperRipples": "material",
     "thoughtMotes": "material",

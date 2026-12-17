@@ -15,7 +15,7 @@
     "scoreboards": "object",
     "trail": "material",
     "tile": "glow-shape",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "sparks": "material"
   }
 }

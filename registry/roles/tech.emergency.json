@@ -15,9 +15,9 @@
   "by": {
     "wash": "glow-shape",
     "beams": "emission",
-    "lenses": "undecided",
+    "lenses": "structure",
     "bar": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -19,7 +19,7 @@
     "trail": "material",
     "rings": "signal-ring",
     "label": "text-layer",
-    "arrival": "signal-ring",
+    "arrival": "response-ring",
     "light": "light-layer"
   }
 }

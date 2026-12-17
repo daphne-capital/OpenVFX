@@ -21,5 +21,8 @@
     "iceShards": "material",
     "snowCrown": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "spiralBands"
+  ]
 }

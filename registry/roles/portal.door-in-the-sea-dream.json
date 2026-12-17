@@ -15,7 +15,7 @@
   },
   "by": {
     "water": "material",
-    "sky": "undecided",
+    "sky": "structure",
     "frame": "object",
     "foam": "material",
     "ripples": "material",

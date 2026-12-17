@@ -9,7 +9,7 @@
     "sandSheet": "physical",
     "sandGrains": "physical",
     "dustPlumes": "physical",
-    "sunGlints": "ornament",
+    "sunGlints": "light",
     "sunLight": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "sandSheet": "material",
     "sandGrains": "material",
     "dustPlumes": "material",
-    "sunGlints": "sparkle-sprite",
+    "sunGlints": "reflection",
     "sunLight": "light-layer"
   }
 }

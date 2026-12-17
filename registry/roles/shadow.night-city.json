@@ -18,6 +18,9 @@
     "lines": "moving-ribbon",
     "lamps": "undecided",
     "signal": "object",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "lamps"
+  ]
 }

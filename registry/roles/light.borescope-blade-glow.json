@@ -10,7 +10,7 @@
     "probeHalo": "light",
     "fibreProbe": "physical",
     "dustGlitter": "ornament",
-    "edgeGlints": "ornament"
+    "edgeGlints": "light"
   },
   "by": {
     "turbineCasing": "object",
@@ -18,6 +18,6 @@
     "probeHalo": "emission",
     "fibreProbe": "object",
     "dustGlitter": "symbol",
-    "edgeGlints": "sparkle-sprite"
+    "edgeGlints": "reflection"
   }
 }

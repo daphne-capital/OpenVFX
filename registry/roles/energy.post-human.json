@@ -19,5 +19,10 @@
     "layers": "undecided",
     "rings": "undecided",
     "firing": "particles"
-  }
+  },
+  "undecided": [
+    "lattice",
+    "layers",
+    "rings"
+  ]
 }

@@ -10,7 +10,7 @@
     "edgeSeep": "physical",
     "frameHousing": "physical",
     "roomMotes": "physical",
-    "edgeGlints": "ornament"
+    "edgeGlints": "light"
   },
   "by": {
     "haloSpill": "projected-light",
@@ -18,6 +18,6 @@
     "edgeSeep": "moving-ribbon",
     "frameHousing": "object",
     "roomMotes": "material",
-    "edgeGlints": "sparkle-sprite"
+    "edgeGlints": "reflection"
   }
 }

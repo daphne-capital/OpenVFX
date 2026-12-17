@@ -8,14 +8,18 @@
     "backdrop": "physical",
     "halo": "light",
     "inner": "physical",
-    "ring": "physical",
+    "ring": "cue",
     "sparkles": "ornament"
   },
   "by": {
     "backdrop": "undecided",
     "halo": "emission",
     "inner": "undecided",
-    "ring": "undecided",
+    "ring": "signal-ring",
     "sparkles": "symbol"
-  }
+  },
+  "undecided": [
+    "backdrop",
+    "inner"
+  ]
 }

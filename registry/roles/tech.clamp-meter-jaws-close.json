@@ -19,5 +19,8 @@
     "fluxRing": "undecided",
     "sparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "fluxRing"
+  ]
 }

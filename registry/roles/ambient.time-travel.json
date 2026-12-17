@@ -19,7 +19,7 @@
     "glare": "emission",
     "ring": "signal-ring",
     "dust": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

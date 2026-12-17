@@ -17,7 +17,7 @@
     "leverShadow": "material",
     "springCoil": "object",
     "keyLevers": "object",
-    "stopGlint": "emission",
+    "stopGlint": "reflection",
     "keySparks": "material"
   }
 }

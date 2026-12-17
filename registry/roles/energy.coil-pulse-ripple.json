@@ -19,5 +19,8 @@
     "arcs": "material",
     "sparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "coil"
+  ]
 }

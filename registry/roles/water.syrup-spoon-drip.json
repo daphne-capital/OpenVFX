@@ -9,7 +9,7 @@
     "syrupBead": "physical",
     "syrupThread": "physical",
     "fallingDrop": "physical",
-    "dropGlint": "ornament",
+    "dropGlint": "light",
     "dripSpray": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "syrupBead": "material",
     "syrupThread": "material",
     "fallingDrop": "material",
-    "dropGlint": "sparkle-sprite",
+    "dropGlint": "reflection",
     "dripSpray": "material"
   }
 }

@@ -21,5 +21,9 @@
     "prints": "undecided",
     "ripple": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "foot",
+    "prints"
+  ]
 }

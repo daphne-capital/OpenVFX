@@ -14,10 +14,10 @@
     "light": "light"
   },
   "by": {
-    "skyBand": "scene-shape",
-    "sunShafts": "scene-shape",
+    "skyBand": "structure",
+    "sunShafts": "structure",
     "dustVeil": "material",
-    "sunDisc": "undecided",
+    "sunDisc": "structure",
     "settlingDust": "material",
     "glintMotes": "material",
     "light": "light-layer"

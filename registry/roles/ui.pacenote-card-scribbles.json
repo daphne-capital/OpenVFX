@@ -10,7 +10,7 @@
     "arrowEnd": "cue",
     "penNib": "physical",
     "inkSpecks": "physical",
-    "marginGlints": "ornament",
+    "marginGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "arrowEnd": "readout",
     "penNib": "object",
     "inkSpecks": "material",
-    "marginGlints": "sparkle-sprite",
+    "marginGlints": "reflection",
     "light": "light-layer"
   }
 }

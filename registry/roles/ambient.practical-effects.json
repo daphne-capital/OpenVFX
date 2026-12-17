@@ -14,7 +14,7 @@
   "by": {
     "water": "object",
     "pier": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "boats": "object",
     "haze": "material"
   }

@@ -14,7 +14,7 @@
   "by": {
     "hallLamp": "object",
     "oakStaff": "object",
-    "varnishGlint": "emission",
+    "varnishGlint": "reflection",
     "spinTrails": "material",
     "hallDust": "material"
   }

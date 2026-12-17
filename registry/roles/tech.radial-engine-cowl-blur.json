@@ -9,7 +9,7 @@
     "cowl": "physical",
     "spinner": "physical",
     "sheenArc": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "exhaust": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "cowl": "object",
     "spinner": "object",
     "sheenArc": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "exhaust": "particles"
   }
 }

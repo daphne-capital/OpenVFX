@@ -15,5 +15,8 @@
     "patch": "undecided",
     "dust": "material",
     "sun": "light-layer"
-  }
+  },
+  "undecided": [
+    "patch"
+  ]
 }

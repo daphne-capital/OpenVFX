@@ -14,7 +14,7 @@
   },
   "by": {
     "halo": "emission",
-    "outerRing": "emission",
+    "outerRing": "optical-ring",
     "underGlow": "emission",
     "twinkles": "symbol",
     "motes": "material",

@@ -9,7 +9,7 @@
     "iris": "physical",
     "subRays": "light",
     "spikes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical"
   },
   "by": {
@@ -17,7 +17,11 @@
     "iris": "undecided",
     "subRays": "emission",
     "spikes": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "iris",
+    "spikes"
+  ]
 }

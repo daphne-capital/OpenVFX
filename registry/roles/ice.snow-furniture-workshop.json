@@ -10,7 +10,7 @@
     "sawBlade": "physical",
     "cutFlash": "light",
     "crystalFan": "physical",
-    "frostGlints": "ornament",
+    "frostGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "sawBlade": "object",
     "cutFlash": "emission",
     "crystalFan": "material",
-    "frostGlints": "sparkle-sprite",
+    "frostGlints": "reflection",
     "light": "light-layer"
   }
 }

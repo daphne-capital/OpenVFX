@@ -17,5 +17,8 @@
     "routes": "moving-ribbon",
     "marks": "undecided",
     "wisps": "material"
-  }
+  },
+  "undecided": [
+    "marks"
+  ]
 }

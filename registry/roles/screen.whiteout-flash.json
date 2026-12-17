@@ -17,5 +17,11 @@
     "glare": "emission",
     "afterimage": "undecided",
     "rim": "undecided"
-  }
+  },
+  "undecided": [
+    "bleach",
+    "wash",
+    "afterimage",
+    "rim"
+  ]
 }

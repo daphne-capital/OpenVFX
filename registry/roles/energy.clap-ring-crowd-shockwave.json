@@ -6,7 +6,7 @@
   },
   "roles": {
     "benchAfterglow": "light",
-    "clapRing": "physical",
+    "clapRing": "cue",
     "palmFlash": "light",
     "echoArc": "physical",
     "clapSparks": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "benchAfterglow": "emission",
-    "clapRing": "undecided",
+    "clapRing": "response-ring",
     "palmFlash": "emission",
     "echoArc": "material",
     "clapSparks": "material",

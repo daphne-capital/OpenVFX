@@ -17,5 +17,9 @@
     "drops": "material",
     "billows": "particles",
     "mist": "material"
-  }
+  },
+  "undecided": [
+    "shade",
+    "wall"
+  ]
 }

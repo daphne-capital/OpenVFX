@@ -17,5 +17,8 @@
     "arcs": "material",
     "sparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "rings"
+  ]
 }

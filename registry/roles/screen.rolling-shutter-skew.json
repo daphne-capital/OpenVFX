@@ -21,5 +21,8 @@
     "tipRibbons": "material",
     "propWash": "particles",
     "tipSparks": "material"
-  }
+  },
+  "undecided": [
+    "rotorDisc"
+  ]
 }

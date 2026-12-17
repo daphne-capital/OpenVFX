@@ -19,5 +19,8 @@
     "flares": "emission",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seal"
+  ]
 }

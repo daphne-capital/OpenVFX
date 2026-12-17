@@ -23,7 +23,7 @@
     "flash": "emission",
     "sparks": "material",
     "plates": "object",
-    "flare": "emission",
+    "flare": "optical-ring",
     "light": "light-layer"
   }
 }

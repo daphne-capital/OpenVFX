@@ -15,5 +15,9 @@
     "shadow": "material",
     "curl": "undecided",
     "edge": "undecided"
-  }
+  },
+  "undecided": [
+    "curl",
+    "edge"
+  ]
 }

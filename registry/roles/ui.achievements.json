@@ -15,7 +15,7 @@
     "halo": "emission",
     "banner": "object",
     "badge": "object",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "sparks": "material"
   }
 }

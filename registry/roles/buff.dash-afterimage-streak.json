@@ -19,5 +19,8 @@
     "dust": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "ghosts"
+  ]
 }

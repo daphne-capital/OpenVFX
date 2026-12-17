@@ -17,5 +17,8 @@
     "breathRings": "signal-ring",
     "centerMark": "undecided",
     "breathMotes": "material"
-  }
+  },
+  "undecided": [
+    "centerMark"
+  ]
 }

@@ -17,5 +17,8 @@
     "gazeGuides": "moving-ribbon",
     "depthSpecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "dotCarpet"
+  ]
 }

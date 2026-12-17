@@ -6,7 +6,7 @@
   },
   "roles": {
     "grid": "physical",
-    "flare": "cue",
+    "flare": "light",
     "columns": "physical",
     "seams": "physical",
     "sparks": "physical",
@@ -15,11 +15,14 @@
   },
   "by": {
     "grid": "object",
-    "flare": "signal-ring",
+    "flare": "optical-ring",
     "columns": "object",
     "seams": "undecided",
     "sparks": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seams"
+  ]
 }

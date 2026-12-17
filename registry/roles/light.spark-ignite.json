@@ -6,7 +6,7 @@
   },
   "roles": {
     "glowPool": "light",
-    "coronaRing": "physical",
+    "coronaRing": "light",
     "sparkArc": "physical",
     "sparkStar": "ornament",
     "sparks": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "glowPool": "projected-light",
-    "coronaRing": "undecided",
+    "coronaRing": "optical-ring",
     "sparkArc": "material",
     "sparkStar": "star-mark",
     "sparks": "material",

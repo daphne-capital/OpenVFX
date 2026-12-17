@@ -21,5 +21,9 @@
     "flecks": "material",
     "glow": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "brush",
+    "dots"
+  ]
 }

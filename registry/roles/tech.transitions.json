@@ -15,5 +15,11 @@
     "dial": "undecided",
     "hand": "undecided",
     "hub": "undecided"
-  }
+  },
+  "undecided": [
+    "cover",
+    "dial",
+    "hand",
+    "hub"
+  ]
 }

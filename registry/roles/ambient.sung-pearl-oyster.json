@@ -17,7 +17,7 @@
     "sandBed": "object",
     "oysterChoir": "object",
     "sungNote": "moving-ribbon",
-    "humRings": "signal-ring",
+    "humRings": "response-ring",
     "sandSilt": "material",
     "pearlBubbles": "material",
     "choirLight": "light-layer"

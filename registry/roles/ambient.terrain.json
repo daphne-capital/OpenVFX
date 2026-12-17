@@ -17,5 +17,10 @@
     "toeRidges": "undecided",
     "dust": "material",
     "crumbs": "particles"
-  }
+  },
+  "undecided": [
+    "print",
+    "rim",
+    "toeRidges"
+  ]
 }

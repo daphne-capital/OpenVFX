@@ -16,6 +16,9 @@
     "dots": "undecided",
     "fingers": "object",
     "dust": "material",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "dots"
+  ]
 }

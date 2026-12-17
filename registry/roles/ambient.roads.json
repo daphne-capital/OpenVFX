@@ -7,7 +7,7 @@
   "roles": {
     "haze": "physical",
     "lanes": "physical",
-    "taillights": "physical",
+    "taillights": "light",
     "headlights": "physical",
     "swerve": "physical",
     "glow": "light"
@@ -15,7 +15,7 @@
   "by": {
     "haze": "material",
     "lanes": "moving-ribbon",
-    "taillights": "moving-ribbon",
+    "taillights": "emission",
     "headlights": "moving-ribbon",
     "swerve": "moving-ribbon",
     "glow": "light-layer"

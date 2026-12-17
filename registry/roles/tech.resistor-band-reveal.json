@@ -11,7 +11,7 @@
     "bands": "physical",
     "scanArcs": "physical",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "lampPool": "signal-ring",
@@ -20,6 +20,6 @@
     "bands": "object",
     "scanArcs": "material",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

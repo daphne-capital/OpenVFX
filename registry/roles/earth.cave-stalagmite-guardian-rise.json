@@ -6,7 +6,7 @@
   },
   "roles": {
     "caveFloor": "physical",
-    "humRings": "physical",
+    "humRings": "cue",
     "columns": "physical",
     "corePulse": "physical",
     "dust": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "caveFloor": "object",
-    "humRings": "undecided",
+    "humRings": "response-ring",
     "columns": "object",
     "corePulse": "scene-shape",
     "dust": "material",

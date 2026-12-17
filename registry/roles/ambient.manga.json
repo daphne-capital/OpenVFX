@@ -12,8 +12,12 @@
   },
   "by": {
     "sky": "object",
-    "sun": "undecided",
+    "sun": "structure",
     "band": "undecided",
     "edge": "undecided"
-  }
+  },
+  "undecided": [
+    "band",
+    "edge"
+  ]
 }

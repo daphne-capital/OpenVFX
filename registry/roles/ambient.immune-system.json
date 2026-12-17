@@ -19,5 +19,8 @@
     "alert": "signal",
     "germs": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "invader"
+  ]
 }

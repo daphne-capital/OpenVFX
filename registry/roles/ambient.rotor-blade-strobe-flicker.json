@@ -10,7 +10,7 @@
     "barleyField": "physical",
     "sunRibbons": "physical",
     "chaffMotes": "physical",
-    "stalkGlints": "ornament"
+    "stalkGlints": "light"
   },
   "by": {
     "eveningSun": "lit-layer",
@@ -18,6 +18,6 @@
     "barleyField": "object",
     "sunRibbons": "material",
     "chaffMotes": "material",
-    "stalkGlints": "sparkle-sprite"
+    "stalkGlints": "reflection"
   }
 }

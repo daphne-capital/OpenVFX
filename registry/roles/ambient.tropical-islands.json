@@ -8,12 +8,12 @@
     "pool": "light",
     "fineNet": "light",
     "net": "light",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "pool": "emission",
     "fineNet": "emission",
     "net": "emission",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

@@ -19,5 +19,8 @@
     "highlights": "emission",
     "confetti": "material",
     "sparkles": "symbol"
-  }
+  },
+  "undecided": [
+    "streamers"
+  ]
 }

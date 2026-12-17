@@ -10,7 +10,7 @@
     "droplets": "physical",
     "floorPool": "cue",
     "star": "physical",
-    "glint": "ornament",
+    "glint": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "droplets": "material",
     "floorPool": "signal-ring",
     "star": "object",
-    "glint": "sparkle-sprite",
+    "glint": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "crown"
+  ]
 }

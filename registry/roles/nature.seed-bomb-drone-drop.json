@@ -7,7 +7,7 @@
   "roles": {
     "lanes": "physical",
     "drones": "physical",
-    "hatchPulse": "physical",
+    "hatchPulse": "cue",
     "pellets": "physical",
     "dust": "physical",
     "sprouts": "physical"
@@ -15,7 +15,7 @@
   "by": {
     "lanes": "moving-ribbon",
     "drones": "object",
-    "hatchPulse": "undecided",
+    "hatchPulse": "response-ring",
     "pellets": "particles",
     "dust": "material",
     "sprouts": "particles"

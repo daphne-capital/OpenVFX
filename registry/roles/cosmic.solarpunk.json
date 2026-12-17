@@ -17,5 +17,8 @@
     "fronds": "undecided",
     "pollen": "material",
     "sun": "light-layer"
-  }
+  },
+  "undecided": [
+    "fronds"
+  ]
 }

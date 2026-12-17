@@ -17,5 +17,9 @@
     "wave": "material",
     "flares": "emission",
     "heart": "undecided"
-  }
+  },
+  "undecided": [
+    "vessels",
+    "heart"
+  ]
 }

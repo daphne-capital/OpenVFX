@@ -8,7 +8,7 @@
     "trail": "physical",
     "smear": "physical",
     "blade": "physical",
-    "glint": "cue",
+    "glint": "ornament",
     "impact": "cue",
     "sparks": "physical",
     "light": "light"
@@ -17,8 +17,8 @@
     "trail": "material",
     "smear": "scene-shape",
     "blade": "object",
-    "glint": "impact-burst",
-    "impact": "signal-ring",
+    "glint": "sparkle-burst",
+    "impact": "response-ring",
     "sparks": "material",
     "light": "light-layer"
   }

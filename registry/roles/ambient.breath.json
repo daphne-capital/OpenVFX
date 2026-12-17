@@ -14,7 +14,7 @@
   },
   "by": {
     "tube": "moving-ribbon",
-    "lamp": "lit-layer",
+    "lamp": "emission",
     "cloud": "material",
     "rim": "particles",
     "wisps": "material",

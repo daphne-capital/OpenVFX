@@ -8,14 +8,14 @@
     "beams": "light",
     "dust": "physical",
     "crystals": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "cloth": "physical"
   },
   "by": {
     "beams": "emission",
     "dust": "material",
     "crystals": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "cloth": "object"
   }
 }

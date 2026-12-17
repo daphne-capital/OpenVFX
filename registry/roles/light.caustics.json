@@ -8,14 +8,14 @@
     "pool": "physical",
     "web": "light",
     "shimmer": "light",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "pool": "object",
     "web": "emission",
     "shimmer": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

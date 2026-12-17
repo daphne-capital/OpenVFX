@@ -21,5 +21,8 @@
     "star": "object",
     "embers": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "wedges"
+  ]
 }

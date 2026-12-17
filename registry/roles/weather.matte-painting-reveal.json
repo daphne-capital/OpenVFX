@@ -17,7 +17,7 @@
     "cloudBank": "material",
     "ridgeSeam": "moving-ribbon",
     "cloudWisps": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

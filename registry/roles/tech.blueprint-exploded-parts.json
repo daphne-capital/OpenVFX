@@ -9,7 +9,7 @@
     "explodedLines": "physical",
     "coreHousing": "light",
     "outerParts": "physical",
-    "calloutLines": "physical",
+    "calloutLines": "cue",
     "calloutMarkers": "cue",
     "draftSparks": "physical"
   },
@@ -18,8 +18,13 @@
     "explodedLines": "undecided",
     "coreHousing": "lit-layer",
     "outerParts": "undecided",
-    "calloutLines": "moving-ribbon",
+    "calloutLines": "readout",
     "calloutMarkers": "signal",
     "draftSparks": "material"
-  }
+  },
+  "undecided": [
+    "blueprintFrame",
+    "explodedLines",
+    "outerParts"
+  ]
 }

@@ -8,12 +8,12 @@
     "gleam": "light",
     "leaves": "physical",
     "fruit": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "gleam": "emission",
     "leaves": "material",
     "fruit": "object",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

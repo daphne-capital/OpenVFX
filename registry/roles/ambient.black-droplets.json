@@ -9,7 +9,7 @@
     "fineDroplets": "physical",
     "droplets": "physical",
     "beads": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "fineDroplets": "material",
     "droplets": "material",
     "beads": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

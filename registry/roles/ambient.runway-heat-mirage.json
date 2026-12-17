@@ -8,14 +8,17 @@
     "tarmacStrip": "physical",
     "miragePool": "physical",
     "shimmerWaves": "physical",
-    "horizonGlints": "ornament",
+    "horizonGlints": "light",
     "heatWisps": "physical"
   },
   "by": {
     "tarmacStrip": "object",
     "miragePool": "undecided",
     "shimmerWaves": "material",
-    "horizonGlints": "sparkle-sprite",
+    "horizonGlints": "reflection",
     "heatWisps": "material"
-  }
+  },
+  "undecided": [
+    "miragePool"
+  ]
 }

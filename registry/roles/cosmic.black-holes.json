@@ -8,14 +8,14 @@
     "stars": "physical",
     "lens": "physical",
     "ring": "physical",
-    "halo": "light",
+    "halo": "physical",
     "glints": "light"
   },
   "by": {
     "stars": "particles",
     "lens": "object",
-    "ring": "undecided",
-    "halo": "emission",
-    "glints": "emission"
+    "ring": "structure",
+    "halo": "structure",
+    "glints": "reflection"
   }
 }

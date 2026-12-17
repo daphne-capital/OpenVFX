@@ -8,8 +8,8 @@
     "circuit": "physical",
     "fingers": "physical",
     "hand": "physical",
-    "pulse": "physical",
-    "click": "physical",
+    "pulse": "cue",
+    "click": "cue",
     "sparks": "physical",
     "light": "light"
   },
@@ -17,9 +17,12 @@
     "circuit": "undecided",
     "fingers": "object",
     "hand": "object",
-    "pulse": "undecided",
-    "click": "undecided",
+    "pulse": "response-ring",
+    "click": "response-ring",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "circuit"
+  ]
 }

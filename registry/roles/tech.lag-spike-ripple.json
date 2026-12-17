@@ -15,5 +15,8 @@
     "shearBands": "undecided",
     "waveRipples": "material",
     "packetSparks": "material"
-  }
+  },
+  "undecided": [
+    "shearBands"
+  ]
 }

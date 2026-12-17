@@ -17,5 +17,11 @@
     "vignette": "undecided",
     "grain": "material",
     "origin": "undecided"
-  }
+  },
+  "undecided": [
+    "wash",
+    "veil",
+    "vignette",
+    "origin"
+  ]
 }

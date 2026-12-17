@@ -17,5 +17,8 @@
     "strobeCore": "projected-light",
     "cloudMist": "material",
     "strobeLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "cumulusDeck"
+  ]
 }

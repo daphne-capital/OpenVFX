@@ -17,5 +17,9 @@
     "doorway": "object",
     "warmth": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "wedge",
+    "warmth"
+  ]
 }

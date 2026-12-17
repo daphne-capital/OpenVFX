@@ -15,7 +15,7 @@
   },
   "by": {
     "lampFrame": "object",
-    "lampBulbs": "undecided",
+    "lampBulbs": "structure",
     "snowBloom": "emission",
     "visorRays": "emission",
     "snowFlakes": "material",

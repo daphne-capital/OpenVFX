@@ -8,7 +8,7 @@
     "beam": "light",
     "specks": "physical",
     "halo": "light",
-    "glints": "ornament",
+    "glints": "light",
     "ball": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "beam": "emission",
     "specks": "material",
     "halo": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "ball": "object",
     "light": "light-layer"
   }

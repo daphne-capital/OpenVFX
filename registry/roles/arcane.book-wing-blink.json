@@ -19,5 +19,9 @@
     "wingEcho": "undecided",
     "blinkRing": "signal-ring",
     "feathers": "material"
-  }
+  },
+  "undecided": [
+    "wings",
+    "wingEcho"
+  ]
 }

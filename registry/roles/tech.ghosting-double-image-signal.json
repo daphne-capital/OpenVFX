@@ -19,5 +19,8 @@
     "signalArcs": "material",
     "staticSnow": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tipFuzz"
+  ]
 }

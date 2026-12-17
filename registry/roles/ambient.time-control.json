@@ -11,7 +11,7 @@
     "jug": "physical",
     "streaks": "physical",
     "drops": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -21,7 +21,7 @@
     "jug": "object",
     "streaks": "material",
     "drops": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

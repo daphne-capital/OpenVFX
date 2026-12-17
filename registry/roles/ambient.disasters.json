@@ -17,5 +17,8 @@
     "dust": "material",
     "pebbles": "material",
     "crack": "material"
-  }
+  },
+  "undecided": [
+    "ridges"
+  ]
 }

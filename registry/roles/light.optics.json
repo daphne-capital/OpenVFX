@@ -7,14 +7,14 @@
   "roles": {
     "desk": "physical",
     "shadow": "physical",
-    "contact": "physical",
+    "contact": "cue",
     "card": "physical",
     "dust": "physical"
   },
   "by": {
     "desk": "object",
     "shadow": "material",
-    "contact": "undecided",
+    "contact": "response-ring",
     "card": "object",
     "dust": "material"
   }

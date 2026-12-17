@@ -17,5 +17,9 @@
     "cord": "moving-ribbon",
     "knots": "undecided",
     "chips": "material"
-  }
+  },
+  "undecided": [
+    "seam",
+    "knots"
+  ]
 }

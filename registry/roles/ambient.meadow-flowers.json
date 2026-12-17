@@ -15,5 +15,8 @@
     "petals": "object",
     "shine": "emission",
     "hearts": "undecided"
-  }
+  },
+  "undecided": [
+    "hearts"
+  ]
 }

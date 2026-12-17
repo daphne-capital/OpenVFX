@@ -23,5 +23,8 @@
     "sparks": "material",
     "label": "text-layer",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pillars"
+  ]
 }

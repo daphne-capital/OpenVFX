@@ -11,17 +11,17 @@
     "window": "physical",
     "mouse": "physical",
     "rim": "physical",
-    "lock": "physical",
+    "lock": "cue",
     "light": "light"
   },
   "by": {
     "haze": "material",
     "scan": "moving-ribbon",
     "target": "object",
-    "window": "scene-shape",
+    "window": "structure",
     "mouse": "object",
     "rim": "scene-shape",
-    "lock": "undecided",
+    "lock": "response-ring",
     "light": "light-layer"
   }
 }

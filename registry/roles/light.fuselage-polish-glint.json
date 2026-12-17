@@ -16,7 +16,7 @@
     "fuselagePanel": "object",
     "sheenPasses": "emission",
     "buffCloth": "object",
-    "rivetGlints": "emission",
+    "rivetGlints": "reflection",
     "polishFlecks": "material",
     "hangarLint": "particles"
   }

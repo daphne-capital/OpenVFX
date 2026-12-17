@@ -19,5 +19,8 @@
     "bean": "object",
     "bubbles": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rootlets"
+  ]
 }

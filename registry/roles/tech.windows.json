@@ -8,7 +8,7 @@
     "pane": "physical",
     "mist": "physical",
     "trails": "physical",
-    "lens": "physical",
+    "lens": "light",
     "beads": "physical",
     "swallow": "physical"
   },
@@ -16,7 +16,7 @@
     "pane": "object",
     "mist": "material",
     "trails": "material",
-    "lens": "undecided",
+    "lens": "optical-ring",
     "beads": "material",
     "swallow": "particles"
   }

@@ -8,14 +8,14 @@
     "polyps": "physical",
     "milk": "light",
     "bundles": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "moonlight": "light"
   },
   "by": {
     "polyps": "object",
     "milk": "glow-shape",
     "bundles": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "moonlight": "lit-layer"
   }
 }

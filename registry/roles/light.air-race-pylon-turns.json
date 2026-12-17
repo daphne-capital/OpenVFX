@@ -15,7 +15,7 @@
   "by": {
     "basePad": "object",
     "pylon": "object",
-    "haloRings": "emission",
+    "haloRings": "optical-ring",
     "turnArc": "material",
     "beacon": "projected-light",
     "slipstream": "particles"

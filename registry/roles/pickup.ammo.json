@@ -8,7 +8,7 @@
     "flash": "light",
     "ring": "cue",
     "casings": "physical",
-    "brackets": "physical",
+    "brackets": "cue",
     "cartridges": "physical",
     "sparks": "physical",
     "light": "light"
@@ -17,7 +17,7 @@
     "flash": "emission",
     "ring": "signal-ring",
     "casings": "particles",
-    "brackets": "moving-ribbon",
+    "brackets": "readout",
     "cartridges": "object",
     "sparks": "material",
     "light": "light-layer"

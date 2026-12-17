@@ -18,7 +18,7 @@
     "droplet": "material",
     "bubbles": "material",
     "bigBubble": "material",
-    "popRings": "signal-ring",
+    "popRings": "response-ring",
     "burst": "signal-ring",
     "light": "light-layer"
   }

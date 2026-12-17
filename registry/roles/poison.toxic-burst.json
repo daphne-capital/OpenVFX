@@ -14,7 +14,7 @@
   },
   "by": {
     "gas": "particles",
-    "pop": "signal-ring",
+    "pop": "response-ring",
     "droplets": "material",
     "bubbles": "material",
     "motes": "material",

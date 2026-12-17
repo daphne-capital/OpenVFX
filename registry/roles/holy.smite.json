@@ -15,7 +15,7 @@
     "light": "light"
   },
   "by": {
-    "glint": "emission",
+    "glint": "reflection",
     "ring": "signal-ring",
     "rays": "emission",
     "blade": "object",

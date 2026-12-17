@@ -9,7 +9,7 @@
     "bunting": "physical",
     "gustRibbons": "physical",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "bunting": "object",
     "gustRibbons": "material",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

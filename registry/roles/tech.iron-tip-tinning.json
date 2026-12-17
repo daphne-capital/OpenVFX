@@ -9,7 +9,7 @@
     "sheen": "light",
     "flakes": "physical",
     "specks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "sheen": "emission",
     "flakes": "material",
     "specks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

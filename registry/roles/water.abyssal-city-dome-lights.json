@@ -10,7 +10,7 @@
     "rimHalo": "light",
     "pulseRing": "cue",
     "bubbles": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "rimHalo": "emission",
     "pulseRing": "signal-ring",
     "bubbles": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

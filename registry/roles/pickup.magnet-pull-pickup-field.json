@@ -19,5 +19,8 @@
     "filings": "particles",
     "snapSparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "magnetCore"
+  ]
 }

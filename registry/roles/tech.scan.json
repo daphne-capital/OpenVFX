@@ -19,5 +19,9 @@
     "motes": "material",
     "ping": "undecided",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "grid",
+    "ping"
+  ]
 }

@@ -17,5 +17,9 @@
     "shadow": "material",
     "rim": "undecided",
     "stars": "star-mark"
-  }
+  },
+  "undecided": [
+    "dusk",
+    "rim"
+  ]
 }

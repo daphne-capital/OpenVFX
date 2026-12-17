@@ -9,13 +9,13 @@
     "ripple": "physical",
     "dust": "physical",
     "die": "physical",
-    "pips": "physical"
+    "pips": "cue"
   },
   "by": {
     "shadow": "material",
     "ripple": "material",
     "dust": "material",
     "die": "particles",
-    "pips": "particles"
+    "pips": "readout"
   }
 }

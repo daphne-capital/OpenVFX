@@ -17,5 +17,8 @@
     "eyes": "undecided",
     "halo": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "eyes"
+  ]
 }

@@ -10,7 +10,7 @@
     "pool": "physical",
     "beam": "light",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,11 @@
     "pool": "undecided",
     "beam": "emission",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shade",
+    "pool"
+  ]
 }

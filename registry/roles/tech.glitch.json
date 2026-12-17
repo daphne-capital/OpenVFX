@@ -17,5 +17,8 @@
     "blocks": "particles",
     "streaks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "ghosts"
+  ]
 }

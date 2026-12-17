@@ -17,5 +17,9 @@
     "sheen": "emission",
     "lamps": "undecided",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "strip",
+    "lamps"
+  ]
 }

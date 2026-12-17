@@ -15,7 +15,7 @@
     "tallyStick": "object",
     "tallyKnife": "object",
     "woodCurl": "material",
-    "notchGlint": "emission",
+    "notchGlint": "reflection",
     "woodChips": "material"
   }
 }

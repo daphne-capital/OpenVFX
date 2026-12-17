@@ -18,6 +18,6 @@
     "sunSweep": "lit-layer",
     "domeFlashes": "emission",
     "dustMotes": "material",
-    "edgePulse": "signal-ring"
+    "edgePulse": "response-ring"
   }
 }

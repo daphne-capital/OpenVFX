@@ -14,10 +14,13 @@
   },
   "by": {
     "anchor": "undecided",
-    "leadStrand": "undecided",
-    "echoStrand": "undecided",
+    "leadStrand": "structure",
+    "echoStrand": "structure",
     "beads": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "anchor"
+  ]
 }

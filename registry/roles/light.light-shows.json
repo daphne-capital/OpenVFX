@@ -15,7 +15,7 @@
     "beams": "emission",
     "rig": "glow-shape",
     "haze": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -19,5 +19,8 @@
     "beam": "emission",
     "grains": "material",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "hole"
+  ]
 }

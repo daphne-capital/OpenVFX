@@ -10,7 +10,7 @@
     "chips": "physical",
     "strike": "physical",
     "dust": "physical",
-    "glint": "ornament",
+    "glint": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "chips": "material",
     "strike": "particles",
     "dust": "material",
-    "glint": "sparkle-sprite",
+    "glint": "reflection",
     "light": "light-layer"
   }
 }

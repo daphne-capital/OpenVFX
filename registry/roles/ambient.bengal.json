@@ -10,7 +10,7 @@
     "reflections": "physical",
     "roots": "physical",
     "drips": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "mud": "object",
@@ -18,6 +18,6 @@
     "reflections": "material",
     "roots": "object",
     "drips": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

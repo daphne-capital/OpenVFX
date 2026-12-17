@@ -9,7 +9,7 @@
     "latticeGrid": "physical",
     "latticeNodes": "physical",
     "scanBar": "light",
-    "scanTicks": "physical",
+    "scanTicks": "cue",
     "scanMotes": "physical"
   },
   "by": {
@@ -17,7 +17,11 @@
     "latticeGrid": "undecided",
     "latticeNodes": "undecided",
     "scanBar": "lit-layer",
-    "scanTicks": "undecided",
+    "scanTicks": "readout",
     "scanMotes": "material"
-  }
+  },
+  "undecided": [
+    "latticeGrid",
+    "latticeNodes"
+  ]
 }

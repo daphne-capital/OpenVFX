@@ -7,7 +7,7 @@
   "roles": {
     "graticule": "physical",
     "barBank": "physical",
-    "sweepCursor": "physical",
+    "sweepCursor": "cue",
     "peakSparks": "physical",
     "peakDust": "physical",
     "light": "light"
@@ -15,9 +15,13 @@
   "by": {
     "graticule": "undecided",
     "barBank": "undecided",
-    "sweepCursor": "moving-ribbon",
+    "sweepCursor": "readout",
     "peakSparks": "material",
     "peakDust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "graticule",
+    "barBank"
+  ]
 }

@@ -17,5 +17,8 @@
     "echo": "undecided",
     "sparks": "material",
     "arrow": "lit-layer"
-  }
+  },
+  "undecided": [
+    "echo"
+  ]
 }

@@ -10,16 +10,16 @@
     "brassRing": "cue",
     "echoRing": "cue",
     "carpetDust": "physical",
-    "brassGlints": "ornament",
+    "brassGlints": "light",
     "light": "light"
   },
   "by": {
     "carpetSeam": "object",
     "wheelContact": "object",
     "brassRing": "signal-ring",
-    "echoRing": "signal-ring",
+    "echoRing": "response-ring",
     "carpetDust": "material",
-    "brassGlints": "sparkle-sprite",
+    "brassGlints": "reflection",
     "light": "light-layer"
   }
 }

@@ -16,8 +16,11 @@
     "syrupPool": "undecided",
     "clockRing": "signal-ring",
     "treacleRing": "signal-ring",
-    "strands": "undecided",
+    "strands": "structure",
     "drips": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "syrupPool"
+  ]
 }

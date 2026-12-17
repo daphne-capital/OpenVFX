@@ -10,7 +10,7 @@
     "campStakes": "physical",
     "lampGlows": "light",
     "snowfall": "physical",
-    "snowGlints": "ornament"
+    "snowGlints": "light"
   },
   "by": {
     "snowPools": "projected-light",
@@ -18,6 +18,6 @@
     "campStakes": "object",
     "lampGlows": "emission",
     "snowfall": "particles",
-    "snowGlints": "sparkle-sprite"
+    "snowGlints": "reflection"
   }
 }

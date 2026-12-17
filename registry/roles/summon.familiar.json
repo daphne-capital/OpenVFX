@@ -15,9 +15,12 @@
   "by": {
     "tail": "material",
     "halo": "emission",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "orb": "undecided",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "orb"
+  ]
 }

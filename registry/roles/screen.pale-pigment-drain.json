@@ -13,5 +13,10 @@
     "pigment": "undecided",
     "wash": "undecided",
     "waterline": "undecided"
-  }
+  },
+  "undecided": [
+    "pigment",
+    "wash",
+    "waterline"
+  ]
 }

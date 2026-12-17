@@ -14,8 +14,11 @@
   "by": {
     "beam": "emission",
     "spot": "undecided",
-    "lamp": "glow-shape",
+    "lamp": "emission",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "spot"
+  ]
 }

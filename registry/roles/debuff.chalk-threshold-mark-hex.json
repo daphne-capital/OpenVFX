@@ -7,7 +7,7 @@
   "roles": {
     "doorstep": "physical",
     "chalkMark": "physical",
-    "hexHalo": "cue",
+    "hexHalo": "light",
     "chalkTip": "physical",
     "chalkDust": "physical",
     "chalkGrit": "physical",
@@ -16,10 +16,13 @@
   "by": {
     "doorstep": "object",
     "chalkMark": "undecided",
-    "hexHalo": "signal-ring",
+    "hexHalo": "optical-ring",
     "chalkTip": "material",
     "chalkDust": "material",
     "chalkGrit": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "chalkMark"
+  ]
 }

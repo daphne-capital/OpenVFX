@@ -19,5 +19,8 @@
     "seam": "undecided",
     "door": "object",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "seam"
+  ]
 }

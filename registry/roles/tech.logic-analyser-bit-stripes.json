@@ -7,17 +7,20 @@
   "roles": {
     "frame": "physical",
     "lanes": "physical",
-    "cursor": "physical",
-    "edgeGlints": "ornament",
+    "cursor": "cue",
+    "edgeGlints": "light",
     "dropSparks": "physical",
     "light": "light"
   },
   "by": {
     "frame": "object",
     "lanes": "undecided",
-    "cursor": "undecided",
-    "edgeGlints": "sparkle-sprite",
+    "cursor": "readout",
+    "edgeGlints": "reflection",
     "dropSparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lanes"
+  ]
 }

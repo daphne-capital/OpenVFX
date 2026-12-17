@@ -19,5 +19,9 @@
     "motes": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "collar",
+    "echo"
+  ]
 }

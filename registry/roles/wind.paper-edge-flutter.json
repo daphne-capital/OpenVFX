@@ -17,5 +17,8 @@
     "edgeFlutter": "undecided",
     "breeze": "moving-ribbon",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "edgeFlutter"
+  ]
 }

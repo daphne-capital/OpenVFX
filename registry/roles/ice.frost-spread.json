@@ -9,7 +9,7 @@
     "veins": "physical",
     "crystals": "physical",
     "mist": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "veins": "material",
     "crystals": "material",
     "mist": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

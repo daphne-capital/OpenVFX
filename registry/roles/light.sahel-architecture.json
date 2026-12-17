@@ -15,7 +15,7 @@
     "wall": "object",
     "shadows": "material",
     "beams": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "dust": "material"
   }
 }

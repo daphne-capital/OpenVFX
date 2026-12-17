@@ -15,7 +15,7 @@
   "by": {
     "board": "object",
     "rings": "signal-ring",
-    "scuffs": "undecided",
+    "scuffs": "structure",
     "dust": "material",
     "pieces": "object",
     "grit": "material"

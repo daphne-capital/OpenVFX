@@ -10,7 +10,7 @@
     "arc": "physical",
     "glint": "ornament",
     "sparks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "arc": "material",
     "glint": "sparkle-burst",
     "sparks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

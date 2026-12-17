@@ -12,6 +12,6 @@
   "by": {
     "ice": "object",
     "fissures": "material",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

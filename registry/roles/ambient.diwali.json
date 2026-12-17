@@ -12,7 +12,7 @@
     "rim": "physical",
     "tool": "physical",
     "crumbs": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "clay": "object",
@@ -22,6 +22,6 @@
     "rim": "moving-ribbon",
     "tool": "object",
     "crumbs": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

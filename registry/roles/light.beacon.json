@@ -21,5 +21,8 @@
     "lamp": "undecided",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lamp"
+  ]
 }

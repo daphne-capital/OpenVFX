@@ -15,5 +15,8 @@
     "brush": "object",
     "grit": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "marks"
+  ]
 }

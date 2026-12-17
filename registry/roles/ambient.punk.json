@@ -15,5 +15,8 @@
     "scraps": "undecided",
     "letters": "text-layer",
     "confetti": "material"
-  }
+  },
+  "undecided": [
+    "scraps"
+  ]
 }

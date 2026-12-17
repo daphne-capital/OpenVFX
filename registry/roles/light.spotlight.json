@@ -17,5 +17,8 @@
     "pool": "projected-light",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "stage"
+  ]
 }

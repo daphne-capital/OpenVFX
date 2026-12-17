@@ -16,7 +16,7 @@
   "by": {
     "heelPrint": "object",
     "primaryRing": "signal-ring",
-    "echoRing": "signal-ring",
+    "echoRing": "response-ring",
     "matSheen": "emission",
     "chalkDust": "material",
     "contactSparks": "material",

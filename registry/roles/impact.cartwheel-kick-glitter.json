@@ -10,7 +10,7 @@
     "spinArc": "physical",
     "glitterFan": "ornament",
     "glitterScatter": "ornament",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,11 @@
     "spinArc": "material",
     "glitterFan": "symbol",
     "glitterScatter": "symbol",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "matPush",
+    "heelFan"
+  ]
 }

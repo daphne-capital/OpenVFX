@@ -17,7 +17,7 @@
     "carShadow": "material",
     "kerbBlocks": "object",
     "floodGlare": "emission",
-    "lipGlint": "emission",
+    "lipGlint": "reflection",
     "kerbDust": "material",
     "paintChips": "material",
     "floodLight": "light-layer"

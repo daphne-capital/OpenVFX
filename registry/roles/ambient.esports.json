@@ -13,5 +13,10 @@
     "pulse": "undecided",
     "rim": "undecided",
     "corners": "undecided"
-  }
+  },
+  "undecided": [
+    "pulse",
+    "rim",
+    "corners"
+  ]
 }

@@ -15,7 +15,7 @@
   "by": {
     "sunlight": "emission",
     "chimneys": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "threads": "material",
     "plumes": "material",
     "ribbon": "material"

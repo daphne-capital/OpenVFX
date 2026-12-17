@@ -18,7 +18,7 @@
     "rack": "object",
     "punches": "object",
     "glintSweep": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "dust": "material",
     "lampLight": "light-layer"
   }

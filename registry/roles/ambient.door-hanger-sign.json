@@ -8,7 +8,7 @@
     "shadow": "physical",
     "hangerCard": "physical",
     "brassKnob": "physical",
-    "tapRing": "physical",
+    "tapRing": "cue",
     "dust": "physical",
     "glints": "light",
     "light": "light"
@@ -17,9 +17,9 @@
     "shadow": "material",
     "hangerCard": "object",
     "brassKnob": "object",
-    "tapRing": "undecided",
+    "tapRing": "response-ring",
     "dust": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

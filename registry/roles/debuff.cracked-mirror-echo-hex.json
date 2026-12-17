@@ -16,7 +16,7 @@
   },
   "by": {
     "echoGhost": "object",
-    "echoRings": "signal-ring",
+    "echoRings": "response-ring",
     "handMirror": "object",
     "hoverShards": "material",
     "prismRibbons": "material",

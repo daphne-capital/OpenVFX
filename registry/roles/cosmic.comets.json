@@ -10,7 +10,7 @@
     "coma": "light",
     "dust": "physical",
     "grains": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "nucleus": "light",
     "light": "light"
   },
@@ -20,8 +20,11 @@
     "coma": "glow-shape",
     "dust": "material",
     "grains": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "nucleus": "glow-shape",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "fan"
+  ]
 }

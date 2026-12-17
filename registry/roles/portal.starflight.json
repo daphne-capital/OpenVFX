@@ -21,5 +21,8 @@
     "splash": "material",
     "light": "light-layer",
     "afterglow": "emission"
-  }
+  },
+  "undecided": [
+    "shocks"
+  ]
 }

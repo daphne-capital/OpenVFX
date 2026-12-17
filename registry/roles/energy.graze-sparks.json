@@ -6,7 +6,7 @@
   },
   "roles": {
     "scrape": "physical",
-    "ring": "physical",
+    "ring": "cue",
     "glint": "ornament",
     "sparks": "physical",
     "motes": "physical",
@@ -14,7 +14,7 @@
   },
   "by": {
     "scrape": "moving-ribbon",
-    "ring": "undecided",
+    "ring": "signal-ring",
     "glint": "sparkle-burst",
     "sparks": "material",
     "motes": "material",

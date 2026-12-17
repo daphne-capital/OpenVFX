@@ -17,5 +17,9 @@
     "nest": "glow-shape",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "road",
+    "foragers"
+  ]
 }

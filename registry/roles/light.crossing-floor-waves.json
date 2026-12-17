@@ -18,6 +18,10 @@
     "trough": "undecided",
     "filament": "material",
     "crest": "undecided",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "trough",
+    "crest"
+  ]
 }

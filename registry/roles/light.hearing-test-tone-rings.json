@@ -8,7 +8,7 @@
     "hallFloor": "physical",
     "glassStairs": "physical",
     "toneRibbon": "physical",
-    "toneRings": "physical",
+    "toneRings": "cue",
     "topCrest": "light",
     "chimeMotes": "physical"
   },
@@ -16,7 +16,7 @@
     "hallFloor": "object",
     "glassStairs": "object",
     "toneRibbon": "material",
-    "toneRings": "undecided",
+    "toneRings": "response-ring",
     "topCrest": "lit-layer",
     "chimeMotes": "material"
   }

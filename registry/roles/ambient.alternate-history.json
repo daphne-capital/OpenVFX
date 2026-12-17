@@ -19,5 +19,8 @@
     "notch": "undecided",
     "ink": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "notch"
+  ]
 }

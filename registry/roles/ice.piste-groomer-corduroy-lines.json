@@ -10,7 +10,7 @@
     "combDrag": "physical",
     "crestRibbons": "physical",
     "snowPlume": "physical",
-    "frostGlints": "ornament"
+    "frostGlints": "light"
   },
   "by": {
     "corduroySlope": "object",
@@ -18,6 +18,6 @@
     "combDrag": "object",
     "crestRibbons": "material",
     "snowPlume": "material",
-    "frostGlints": "sparkle-sprite"
+    "frostGlints": "reflection"
   }
 }

@@ -19,5 +19,9 @@
     "crackle": "particles",
     "smoke": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "void",
+    "edge"
+  ]
 }

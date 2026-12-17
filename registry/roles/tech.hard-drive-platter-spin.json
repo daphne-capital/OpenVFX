@@ -7,7 +7,7 @@
   "roles": {
     "platter": "physical",
     "rimSheen": "light",
-    "kickRing": "physical",
+    "kickRing": "cue",
     "readArm": "physical",
     "sparks": "physical",
     "dust": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "platter": "object",
     "rimSheen": "emission",
-    "kickRing": "undecided",
+    "kickRing": "response-ring",
     "readArm": "object",
     "sparks": "material",
     "dust": "material",

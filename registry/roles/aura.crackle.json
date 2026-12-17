@@ -21,5 +21,8 @@
     "motes": "material",
     "light": "light-layer",
     "stopArc": "material"
-  }
+  },
+  "undecided": [
+    "rim"
+  ]
 }

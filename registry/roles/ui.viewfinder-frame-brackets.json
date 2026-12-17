@@ -10,7 +10,7 @@
     "crosshair": "cue",
     "rulerTicks": "cue",
     "lockRing": "cue",
-    "focusGlints": "ornament",
+    "focusGlints": "light",
     "sparks": "physical",
     "light": "light"
   },
@@ -20,7 +20,7 @@
     "crosshair": "signal",
     "rulerTicks": "readout",
     "lockRing": "signal-ring",
-    "focusGlints": "sparkle-sprite",
+    "focusGlints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

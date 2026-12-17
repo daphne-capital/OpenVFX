@@ -19,5 +19,8 @@
     "centerBeam": "emission",
     "lampBars": "undecided",
     "nightMotes": "material"
-  }
+  },
+  "undecided": [
+    "lampBars"
+  ]
 }

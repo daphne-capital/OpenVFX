@@ -19,7 +19,10 @@
     "veins": "moving-ribbon",
     "chill": "undecided",
     "specks": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "chill"
+  ]
 }

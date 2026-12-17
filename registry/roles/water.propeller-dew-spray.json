@@ -10,7 +10,7 @@
     "dewCrown": "physical",
     "sprayArcs": "physical",
     "droplets": "physical",
-    "dawnGlint": "ornament"
+    "dawnGlint": "light"
   },
   "by": {
     "blades": "object",
@@ -18,6 +18,6 @@
     "dewCrown": "scene-shape",
     "sprayArcs": "material",
     "droplets": "material",
-    "dawnGlint": "sparkle-sprite"
+    "dawnGlint": "reflection"
   }
 }

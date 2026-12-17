@@ -12,7 +12,7 @@
     "light": "light"
   },
   "by": {
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "collar": "readout",
     "sign": "object",
     "sparks": "material",

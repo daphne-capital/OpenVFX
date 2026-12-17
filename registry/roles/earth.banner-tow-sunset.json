@@ -16,7 +16,7 @@
     "grassStrip": "object",
     "towRope": "material",
     "lightAircraft": "object",
-    "snapGlint": "emission",
+    "snapGlint": "reflection",
     "groundDust": "material",
     "sunsetLight": "light-layer"
   }

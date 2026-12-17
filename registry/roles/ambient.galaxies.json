@@ -17,5 +17,10 @@
     "crest": "undecided",
     "core": "undecided",
     "stars": "star-mark"
-  }
+  },
+  "undecided": [
+    "lanes",
+    "crest",
+    "core"
+  ]
 }

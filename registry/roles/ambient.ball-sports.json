@@ -16,7 +16,7 @@
   "by": {
     "kick": "particles",
     "ribbon": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "ball": "glow-shape",
     "apex": "glow-shape",
     "light": "light-layer",

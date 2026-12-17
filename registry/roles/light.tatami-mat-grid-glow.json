@@ -19,5 +19,8 @@
     "lantern": "object",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seamGrid"
+  ]
 }

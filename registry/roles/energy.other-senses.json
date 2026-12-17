@@ -7,7 +7,7 @@
   "roles": {
     "call": "light",
     "ring": "physical",
-    "echo": "physical",
+    "echo": "cue",
     "ledges": "physical",
     "glints": "light",
     "drips": "physical"
@@ -15,9 +15,12 @@
   "by": {
     "call": "glow-shape",
     "ring": "undecided",
-    "echo": "undecided",
+    "echo": "response-ring",
     "ledges": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "drips": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

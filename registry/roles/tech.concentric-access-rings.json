@@ -19,5 +19,9 @@
     "arcs": "material",
     "bits": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tiers",
+    "nodes"
+  ]
 }

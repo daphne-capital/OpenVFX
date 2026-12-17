@@ -8,7 +8,7 @@
     "skierPack": "physical",
     "startGate": "physical",
     "shoveWave": "physical",
-    "poleClash": "physical",
+    "poleClash": "cue",
     "powderPuffs": "physical",
     "iceSpray": "physical",
     "gateLight": "light"
@@ -17,7 +17,7 @@
     "skierPack": "object",
     "startGate": "object",
     "shoveWave": "material",
-    "poleClash": "undecided",
+    "poleClash": "response-ring",
     "powderPuffs": "material",
     "iceSpray": "material",
     "gateLight": "light-layer"

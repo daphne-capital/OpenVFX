@@ -12,8 +12,11 @@
   },
   "by": {
     "mask": "undecided",
-    "glint": "emission",
+    "glint": "reflection",
     "bezel": "object",
     "reticle": "signal"
-  }
+  },
+  "undecided": [
+    "mask"
+  ]
 }

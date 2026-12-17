@@ -13,5 +13,8 @@
     "pillar": "object",
     "halo": "emission",
     "numbers": "undecided"
-  }
+  },
+  "undecided": [
+    "numbers"
+  ]
 }

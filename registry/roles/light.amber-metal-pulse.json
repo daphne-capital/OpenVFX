@@ -9,7 +9,7 @@
     "pulseRing": "cue",
     "specularSheen": "light",
     "pulseCore": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,10 @@
     "pulseRing": "signal-ring",
     "specularSheen": "emission",
     "pulseCore": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pulseCore"
+  ]
 }

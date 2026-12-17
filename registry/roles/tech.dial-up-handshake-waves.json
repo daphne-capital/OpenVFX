@@ -8,14 +8,17 @@
     "modemBox": "physical",
     "toneLadder": "physical",
     "carrierWave": "physical",
-    "syncLock": "light",
+    "syncLock": "cue",
     "lineSparks": "physical"
   },
   "by": {
     "modemBox": "object",
     "toneLadder": "undecided",
     "carrierWave": "material",
-    "syncLock": "lit-layer",
+    "syncLock": "response-ring",
     "lineSparks": "material"
-  }
+  },
+  "undecided": [
+    "toneLadder"
+  ]
 }

@@ -19,7 +19,7 @@
     "shavings": "moving-ribbon",
     "gust": "material",
     "chips": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

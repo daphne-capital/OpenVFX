@@ -9,13 +9,13 @@
     "oilStreak": "physical",
     "sheenArc": "physical",
     "oilVapor": "physical",
-    "sunGlints": "ornament"
+    "sunGlints": "light"
   },
   "by": {
     "toolbox": "object",
     "oilStreak": "material",
     "sheenArc": "material",
     "oilVapor": "material",
-    "sunGlints": "sparkle-sprite"
+    "sunGlints": "reflection"
   }
 }

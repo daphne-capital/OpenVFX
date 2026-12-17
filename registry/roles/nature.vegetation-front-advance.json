@@ -18,8 +18,11 @@
     "knifeSeam": "undecided",
     "tendrilCreep": "material",
     "sproutRow": "scene-shape",
-    "dewGlints": "emission",
+    "dewGlints": "reflection",
     "pollenSpore": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "knifeSeam"
+  ]
 }

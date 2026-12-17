@@ -10,7 +10,7 @@
     "awl": "physical",
     "dustPuffs": "physical",
     "crumbs": "physical",
-    "prickGlints": "ornament"
+    "prickGlints": "light"
   },
   "by": {
     "strap": "object",
@@ -18,6 +18,6 @@
     "awl": "object",
     "dustPuffs": "material",
     "crumbs": "particles",
-    "prickGlints": "sparkle-sprite"
+    "prickGlints": "reflection"
   }
 }

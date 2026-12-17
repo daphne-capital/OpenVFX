@@ -8,7 +8,7 @@
     "cracks": "physical",
     "front": "cue",
     "chips": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "mist": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "cracks": "material",
     "front": "signal-ring",
     "chips": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "mist": "material",
     "light": "light-layer"
   }

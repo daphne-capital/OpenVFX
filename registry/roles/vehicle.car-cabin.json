@@ -8,7 +8,7 @@
     "dials": "physical",
     "ticks": "physical",
     "needles": "physical",
-    "ping": "physical",
+    "ping": "cue",
     "sparks": "physical",
     "backlight": "light"
   },
@@ -16,7 +16,7 @@
     "dials": "object",
     "ticks": "scene-shape",
     "needles": "scene-shape",
-    "ping": "undecided",
+    "ping": "response-ring",
     "sparks": "material",
     "backlight": "lit-layer"
   }

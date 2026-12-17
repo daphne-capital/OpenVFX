@@ -17,5 +17,10 @@
     "dust": "material",
     "bullets": "undecided",
     "glow": "light-layer"
-  }
+  },
+  "undecided": [
+    "slide",
+    "title",
+    "bullets"
+  ]
 }

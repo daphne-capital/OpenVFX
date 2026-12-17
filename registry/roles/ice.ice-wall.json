@@ -17,7 +17,7 @@
   "by": {
     "base": "object",
     "blocks": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "mist": "material",
     "shards": "material",
     "light": "light-layer",

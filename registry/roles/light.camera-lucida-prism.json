@@ -11,7 +11,7 @@
     "glassWedge": "physical",
     "rimFringe": "light",
     "dustMotes": "physical",
-    "rimGlints": "ornament"
+    "rimGlints": "light"
   },
   "by": {
     "paperPool": "projected-light",
@@ -20,6 +20,6 @@
     "glassWedge": "object",
     "rimFringe": "projected-light",
     "dustMotes": "material",
-    "rimGlints": "sparkle-sprite"
+    "rimGlints": "reflection"
   }
 }

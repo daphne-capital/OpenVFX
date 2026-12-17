@@ -15,5 +15,8 @@
     "outline": "signal",
     "beads": "material",
     "mist": "material"
-  }
+  },
+  "undecided": [
+    "fingertip"
+  ]
 }

@@ -21,5 +21,8 @@
     "flueSmoke": "material",
     "sootEmbers": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "sealRing"
+  ]
 }

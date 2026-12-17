@@ -13,5 +13,8 @@
     "shadow": "material",
     "panes": "undecided",
     "lightning": "material"
-  }
+  },
+  "undecided": [
+    "panes"
+  ]
 }

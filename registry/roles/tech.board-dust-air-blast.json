@@ -8,16 +8,19 @@
     "nozzle": "physical",
     "cone": "physical",
     "streams": "physical",
-    "shock": "physical",
+    "shock": "cue",
     "dust": "physical",
-    "glint": "ornament"
+    "glint": "light"
   },
   "by": {
-    "nozzle": "undecided",
+    "nozzle": "structure",
     "cone": "undecided",
     "streams": "material",
-    "shock": "undecided",
+    "shock": "response-ring",
     "dust": "material",
-    "glint": "sparkle-sprite"
-  }
+    "glint": "reflection"
+  },
+  "undecided": [
+    "cone"
+  ]
 }

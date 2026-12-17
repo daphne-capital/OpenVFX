@@ -17,5 +17,9 @@
     "source": "glow-shape",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "cells",
+    "lattice"
+  ]
 }

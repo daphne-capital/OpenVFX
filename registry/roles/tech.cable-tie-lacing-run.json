@@ -9,7 +9,7 @@
     "threadTrail": "physical",
     "tieHead": "physical",
     "tipGlint": "light",
-    "exitRing": "physical",
+    "exitRing": "cue",
     "ratchetSparks": "physical",
     "light": "light"
   },
@@ -17,8 +17,8 @@
     "strap": "object",
     "threadTrail": "material",
     "tieHead": "object",
-    "tipGlint": "emission",
-    "exitRing": "undecided",
+    "tipGlint": "reflection",
+    "exitRing": "response-ring",
     "ratchetSparks": "material",
     "light": "light-layer"
   }

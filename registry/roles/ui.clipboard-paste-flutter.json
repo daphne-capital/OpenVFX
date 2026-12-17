@@ -10,7 +10,7 @@
     "pressRing": "cue",
     "corners": "cue",
     "slips": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "card": "object",
@@ -18,6 +18,6 @@
     "pressRing": "signal-ring",
     "corners": "readout",
     "slips": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

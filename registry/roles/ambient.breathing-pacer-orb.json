@@ -8,7 +8,7 @@
     "halo": "light",
     "orb": "physical",
     "core": "light",
-    "pacerRing": "physical",
+    "pacerRing": "cue",
     "breathArc": "physical",
     "motes": "physical"
   },
@@ -16,7 +16,7 @@
     "halo": "emission",
     "orb": "material",
     "core": "lit-layer",
-    "pacerRing": "undecided",
+    "pacerRing": "response-ring",
     "breathArc": "material",
     "motes": "material"
   }

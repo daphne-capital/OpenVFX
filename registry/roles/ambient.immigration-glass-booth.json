@@ -10,7 +10,7 @@
     "lampGhost": "physical",
     "glareSweep": "light",
     "dustMotes": "physical",
-    "bevelGlints": "ornament",
+    "bevelGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "lampGhost": "material",
     "glareSweep": "emission",
     "dustMotes": "material",
-    "bevelGlints": "sparkle-sprite",
+    "bevelGlints": "reflection",
     "light": "light-layer"
   }
 }

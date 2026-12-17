@@ -19,5 +19,9 @@
     "glow": "emission",
     "light": "light-layer",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "letters",
+    "wedge"
+  ]
 }

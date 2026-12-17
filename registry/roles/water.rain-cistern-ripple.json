@@ -19,5 +19,8 @@
     "lipSplash": "material",
     "runnels": "moving-ribbon",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "tileRing"
+  ]
 }

@@ -9,13 +9,13 @@
     "rimEcho": "light",
     "causticBands": "light",
     "bentReflection": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "metalSurface": "object",
     "rimEcho": "projected-light",
     "causticBands": "emission",
     "bentReflection": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

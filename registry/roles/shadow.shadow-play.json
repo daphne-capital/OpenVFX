@@ -7,7 +7,7 @@
   "roles": {
     "doorway": "physical",
     "shadow": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical",
     "flecks": "physical",
     "light": "light"
@@ -15,7 +15,7 @@
   "by": {
     "doorway": "object",
     "shadow": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material",
     "flecks": "material",
     "light": "light-layer"

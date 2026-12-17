@@ -39,8 +39,10 @@ share one frozen definition. In a source checkout, import the generated index to
 modules and classic scripts carry their own data.
 
 `node tools/roles.mjs seed [id ...] --write` builds `registry/roles/<id>.json` from draw calls and object tags.
-`by` records the rule for each name. An `undecided` part gets a provisional `physical` role so hiding decoration
-keeps it visible. `node tools/roles.mjs check --json` lists these parts and checks each record against live
+`by` records the rule for each name. The optional `undecided` list in source, compact and full records
+names provisional `physical` parts. Consumers can keep them visible or omit them from role-based edits.
+These are inferences, not measured labels. A warning or progress display can consist entirely of cues,
+so switching off `@cue` can hide the entire display. `node tools/roles.mjs check --json` lists these parts and checks each record against live
 builds and the source hash. `node tools/tags.mjs check` checks roles too. Effects without records still work;
 stale records are left out of the build.
 

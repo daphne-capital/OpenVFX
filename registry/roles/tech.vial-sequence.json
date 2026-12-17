@@ -6,12 +6,12 @@
   },
   "roles": {
     "samples": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "glints": "light"
   },
   "by": {
     "samples": "object",
-    "pulse": "undecided",
-    "glints": "emission"
+    "pulse": "response-ring",
+    "glints": "reflection"
   }
 }

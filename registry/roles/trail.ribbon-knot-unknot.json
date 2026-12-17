@@ -19,5 +19,9 @@
     "selvedgeRing": "undecided",
     "silkSparks": "material",
     "gossamerMotes": "material"
-  }
+  },
+  "undecided": [
+    "silkBand",
+    "selvedgeRing"
+  ]
 }

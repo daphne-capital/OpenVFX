@@ -11,7 +11,7 @@
     "nib": "light",
     "beads": "physical",
     "wisps": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -21,7 +21,7 @@
     "nib": "glow-shape",
     "beads": "material",
     "wisps": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

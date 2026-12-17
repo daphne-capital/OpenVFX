@@ -9,7 +9,7 @@
     "wakeStreams": "physical",
     "skyWisps": "physical",
     "feathers": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "birds": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "wakeStreams": "material",
     "skyWisps": "material",
     "feathers": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "birds": "object"
   }
 }

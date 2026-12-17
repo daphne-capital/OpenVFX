@@ -15,7 +15,7 @@
   },
   "by": {
     "ratchet": "object",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "coils": "object",
     "recoil": "moving-ribbon",
     "sparks": "material",

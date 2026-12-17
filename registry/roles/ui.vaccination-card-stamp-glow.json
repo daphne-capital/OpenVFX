@@ -10,14 +10,14 @@
     "stampSeal": "physical",
     "rakingWave": "physical",
     "edgeGlint": "light",
-    "fiberGlints": "ornament"
+    "fiberGlints": "light"
   },
   "by": {
     "cardStock": "object",
     "boxGrid": "object",
     "stampSeal": "object",
     "rakingWave": "material",
-    "edgeGlint": "emission",
-    "fiberGlints": "sparkle-sprite"
+    "edgeGlint": "reflection",
+    "fiberGlints": "reflection"
   }
 }

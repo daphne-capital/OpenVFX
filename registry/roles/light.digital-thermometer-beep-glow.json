@@ -19,5 +19,8 @@
     "beepGlow": "emission",
     "beepArcs": "material",
     "glowMotes": "material"
-  }
+  },
+  "undecided": [
+    "segments"
+  ]
 }

@@ -17,5 +17,8 @@
     "spots": "undecided",
     "housing": "object",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "spots"
+  ]
 }

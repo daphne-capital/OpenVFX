@@ -21,5 +21,8 @@
     "traceTip": "undecided",
     "edgeMotes": "material",
     "settleDust": "material"
-  }
+  },
+  "undecided": [
+    "traceTip"
+  ]
 }

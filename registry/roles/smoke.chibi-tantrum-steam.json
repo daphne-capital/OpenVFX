@@ -21,5 +21,8 @@
     "plume": "material",
     "tickMark": "scene-shape",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "earFlush"
+  ]
 }

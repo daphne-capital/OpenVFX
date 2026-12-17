@@ -13,7 +13,7 @@
   },
   "by": {
     "strideEcho": "scene-shape",
-    "tapRing": "signal-ring",
+    "tapRing": "response-ring",
     "footRipples": "material",
     "tripodBase": "object",
     "floorDust": "material"

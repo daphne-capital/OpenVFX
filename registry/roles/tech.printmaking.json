@@ -7,7 +7,7 @@
   "roles": {
     "slug": "physical",
     "bite": "physical",
-    "shock": "physical",
+    "shock": "cue",
     "halo": "light",
     "droplets": "physical",
     "fibres": "physical",
@@ -17,11 +17,14 @@
   "by": {
     "slug": "object",
     "bite": "undecided",
-    "shock": "undecided",
+    "shock": "response-ring",
     "halo": "emission",
     "droplets": "material",
     "fibres": "particles",
     "sheen": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "bite"
+  ]
 }

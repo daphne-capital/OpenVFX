@@ -13,11 +13,14 @@
     "dust": "physical"
   },
   "by": {
-    "horizon": "undecided",
+    "horizon": "structure",
     "ghost": "undecided",
     "panel": "object",
     "glass": "object",
     "glare": "emission",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "ghost"
+  ]
 }

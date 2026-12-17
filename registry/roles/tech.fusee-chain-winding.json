@@ -17,7 +17,7 @@
     "arborShaft": "object",
     "fuseeCone": "object",
     "chainLead": "moving-ribbon",
-    "rimGlint": "emission",
+    "rimGlint": "reflection",
     "brassSparks": "material"
   }
 }

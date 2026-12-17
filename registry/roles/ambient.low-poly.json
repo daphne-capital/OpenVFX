@@ -8,12 +8,12 @@
     "farRange": "physical",
     "nearRange": "physical",
     "sun": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "farRange": "object",
     "nearRange": "object",
-    "sun": "undecided",
-    "glints": "sparkle-sprite"
+    "sun": "structure",
+    "glints": "reflection"
   }
 }

@@ -16,7 +16,7 @@
     "moss": "object",
     "glowPools": "emission",
     "fireflies": "particles",
-    "glints": "emission",
+    "glints": "reflection",
     "spores": "material",
     "light": "light-layer"
   }

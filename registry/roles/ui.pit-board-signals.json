@@ -10,7 +10,7 @@
     "boards": "physical",
     "snapRing": "cue",
     "chalkDust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "boards": "object",
     "snapRing": "signal-ring",
     "chalkDust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

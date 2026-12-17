@@ -19,5 +19,9 @@
     "lines": "moving-ribbon",
     "flash": "impact-burst",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "elbow",
+    "cone"
+  ]
 }

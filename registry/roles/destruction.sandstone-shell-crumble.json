@@ -13,7 +13,7 @@
   },
   "by": {
     "shell": "object",
-    "seamGlint": "emission",
+    "seamGlint": "reflection",
     "stoneChips": "material",
     "dustPuffs": "material",
     "quartzSparks": "material"

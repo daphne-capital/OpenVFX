@@ -9,13 +9,13 @@
     "coins": "physical",
     "clink": "physical",
     "rollers": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "case": "object",
     "coins": "particles",
     "clink": "particles",
     "rollers": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

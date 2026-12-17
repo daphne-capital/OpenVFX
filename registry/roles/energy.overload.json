@@ -10,7 +10,7 @@
     "arcs": "physical",
     "sparks": "physical",
     "flash": "light",
-    "shockwave": "physical",
+    "shockwave": "cue",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "arcs": "material",
     "sparks": "material",
     "flash": "emission",
-    "shockwave": "undecided",
+    "shockwave": "response-ring",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "core"
+  ]
 }

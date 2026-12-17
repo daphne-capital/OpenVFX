@@ -19,7 +19,7 @@
     "dustWave": "material",
     "dustPlumes": "material",
     "gritSpray": "material",
-    "sandGlints": "emission",
+    "sandGlints": "reflection",
     "light": "light-layer"
   }
 }

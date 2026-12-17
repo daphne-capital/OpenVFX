@@ -17,7 +17,7 @@
     "noteGlow": "emission",
     "riggingWires": "material",
     "turnbuckles": "object",
-    "slipstream": "undecided",
+    "slipstream": "structure",
     "airMotes": "material"
   }
 }

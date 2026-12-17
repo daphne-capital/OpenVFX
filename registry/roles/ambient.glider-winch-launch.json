@@ -15,7 +15,7 @@
     "grassStrip": "object",
     "launchCable": "object",
     "winchDrum": "object",
-    "flangeGlint": "emission",
+    "flangeGlint": "reflection",
     "fieldDust": "material"
   }
 }

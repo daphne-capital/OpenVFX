@@ -19,5 +19,8 @@
     "wall": "material",
     "dust": "material",
     "shade": "undecided"
-  }
+  },
+  "undecided": [
+    "shade"
+  ]
 }

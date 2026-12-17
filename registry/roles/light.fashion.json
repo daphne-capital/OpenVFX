@@ -9,7 +9,7 @@
     "beam": "light",
     "pool": "cue",
     "gown": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "glitter": "ornament"
   },
   "by": {
@@ -17,7 +17,7 @@
     "beam": "emission",
     "pool": "signal-ring",
     "gown": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "glitter": "symbol"
   }
 }

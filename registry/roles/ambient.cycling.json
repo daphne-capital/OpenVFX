@@ -17,7 +17,11 @@
     "smear": "undecided",
     "spokes": "undecided",
     "rim": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "lamp": "object"
-  }
+  },
+  "undecided": [
+    "smear",
+    "spokes"
+  ]
 }

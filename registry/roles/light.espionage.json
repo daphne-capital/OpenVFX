@@ -20,6 +20,9 @@
     "glow": "emission",
     "light": "light-layer",
     "warmth": "particles",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "writing"
+  ]
 }

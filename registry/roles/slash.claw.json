@@ -15,7 +15,7 @@
     "tears": "moving-ribbon",
     "inner": "moving-ribbon",
     "flecks": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

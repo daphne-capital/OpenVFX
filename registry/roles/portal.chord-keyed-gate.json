@@ -21,5 +21,8 @@
     "stoneGrit": "material",
     "chordNotes": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "chordRing"
+  ]
 }

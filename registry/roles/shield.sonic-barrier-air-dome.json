@@ -21,5 +21,9 @@
     "dust": "material",
     "chimes": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "groundRim",
+    "dome"
+  ]
 }

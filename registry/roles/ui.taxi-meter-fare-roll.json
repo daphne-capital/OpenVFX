@@ -17,7 +17,7 @@
     "clickPulse": "readout",
     "drums": "object",
     "bezel": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "sparks": "material",
     "motes": "material",
     "light": "light-layer"

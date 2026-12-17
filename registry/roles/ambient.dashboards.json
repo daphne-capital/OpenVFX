@@ -15,5 +15,10 @@
     "baseline": "undecided",
     "columns": "undecided",
     "peak": "particles"
-  }
+  },
+  "undecided": [
+    "grid",
+    "baseline",
+    "columns"
+  ]
 }

@@ -21,5 +21,8 @@
     "anchor": "glow-shape",
     "fibres": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pulse"
+  ]
 }

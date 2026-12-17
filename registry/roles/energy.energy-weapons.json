@@ -18,6 +18,6 @@
     "emitter": "object",
     "spot": "lit-layer",
     "dust": "material",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

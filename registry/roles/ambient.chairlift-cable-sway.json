@@ -10,7 +10,7 @@
     "haulCable": "light",
     "chairs": "physical",
     "snowFlurries": "physical",
-    "cableGlints": "ornament"
+    "cableGlints": "light"
   },
   "by": {
     "snowSlope": "object",
@@ -18,6 +18,6 @@
     "haulCable": "lit-layer",
     "chairs": "object",
     "snowFlurries": "material",
-    "cableGlints": "sparkle-sprite"
+    "cableGlints": "reflection"
   }
 }

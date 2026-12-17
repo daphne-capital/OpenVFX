@@ -13,5 +13,8 @@
     "holes": "undecided",
     "flares": "impact-burst",
     "chips": "material"
-  }
+  },
+  "undecided": [
+    "holes"
+  ]
 }

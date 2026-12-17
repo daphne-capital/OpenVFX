@@ -15,7 +15,7 @@
   "by": {
     "citrusFruit": "object",
     "peelRibbon": "material",
-    "cutGlint": "emission",
+    "cutGlint": "reflection",
     "paringBlade": "object",
     "zestMist": "material",
     "citrusLight": "light-layer"

@@ -16,7 +16,7 @@
     "mat": "object",
     "chain": "object",
     "sticks": "object",
-    "stitchGlint": "emission",
+    "stitchGlint": "reflection",
     "gripWave": "material",
     "foamDust": "material"
   }

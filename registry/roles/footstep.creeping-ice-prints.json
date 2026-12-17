@@ -9,7 +9,7 @@
     "frostRime": "physical",
     "prints": "physical",
     "snowPuff": "physical",
-    "iceGlints": "ornament",
+    "iceGlints": "light",
     "coldMist": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "frostRime": "material",
     "prints": "material",
     "snowPuff": "material",
-    "iceGlints": "sparkle-sprite",
+    "iceGlints": "reflection",
     "coldMist": "material",
     "light": "light-layer"
   }

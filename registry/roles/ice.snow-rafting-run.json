@@ -8,7 +8,7 @@
     "ramp": "physical",
     "wake": "physical",
     "raft": "physical",
-    "gateSnap": "physical",
+    "gateSnap": "cue",
     "spray": "physical",
     "shards": "physical",
     "light": "light"
@@ -17,7 +17,7 @@
     "ramp": "object",
     "wake": "material",
     "raft": "object",
-    "gateSnap": "undecided",
+    "gateSnap": "response-ring",
     "spray": "material",
     "shards": "material",
     "light": "light-layer"

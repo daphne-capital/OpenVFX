@@ -7,7 +7,7 @@
   "roles": {
     "lightPlank": "light",
     "anchorStones": "physical",
-    "humRings": "physical",
+    "humRings": "cue",
     "humChord": "physical",
     "gorgeMotes": "physical",
     "runeSparks": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "lightPlank": "emission",
     "anchorStones": "object",
-    "humRings": "undecided",
+    "humRings": "response-ring",
     "humChord": "moving-ribbon",
     "gorgeMotes": "material",
     "runeSparks": "material",

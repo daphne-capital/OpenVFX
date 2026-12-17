@@ -9,7 +9,7 @@
     "board": "physical",
     "heatWave": "physical",
     "fluxVapour": "physical",
-    "meltGlints": "ornament",
+    "meltGlints": "light",
     "sparks": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "board": "object",
     "heatWave": "material",
     "fluxVapour": "material",
-    "meltGlints": "sparkle-sprite",
+    "meltGlints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

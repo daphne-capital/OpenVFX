@@ -15,7 +15,7 @@
     "pattern": "object",
     "chalkLine": "moving-ribbon",
     "chalkTip": "lit-layer",
-    "liftGlint": "emission",
+    "liftGlint": "reflection",
     "chalkDust": "material"
   }
 }

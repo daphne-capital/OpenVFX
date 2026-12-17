@@ -17,5 +17,8 @@
     "rim": "undecided",
     "grains": "material",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "rim"
+  ]
 }

@@ -9,13 +9,13 @@
     "body": "physical",
     "lid": "physical",
     "keypad": "physical",
-    "click": "physical"
+    "click": "cue"
   },
   "by": {
     "glow": "emission",
     "body": "object",
     "lid": "object",
     "keypad": "object",
-    "click": "particles"
+    "click": "response-ring"
   }
 }

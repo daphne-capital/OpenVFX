@@ -17,5 +17,8 @@
     "strings": "undecided",
     "knotSparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "strings"
+  ]
 }

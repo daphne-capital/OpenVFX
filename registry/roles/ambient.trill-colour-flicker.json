@@ -21,5 +21,8 @@
     "hallMotes": "material",
     "stringSparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "throatSwell"
+  ]
 }

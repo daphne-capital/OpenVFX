@@ -12,6 +12,9 @@
   "by": {
     "tint": "undecided",
     "afterglow": "emission",
-    "glint": "emission"
-  }
+    "glint": "reflection"
+  },
+  "undecided": [
+    "tint"
+  ]
 }

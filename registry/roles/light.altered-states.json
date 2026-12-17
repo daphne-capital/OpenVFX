@@ -9,15 +9,15 @@
     "walls": "physical",
     "lamp": "physical",
     "motes": "physical",
-    "pulse": "physical",
-    "glints": "ornament"
+    "pulse": "cue",
+    "glints": "light"
   },
   "by": {
     "blades": "object",
     "walls": "object",
     "lamp": "object",
     "motes": "material",
-    "pulse": "undecided",
-    "glints": "sparkle-sprite"
+    "pulse": "response-ring",
+    "glints": "reflection"
   }
 }

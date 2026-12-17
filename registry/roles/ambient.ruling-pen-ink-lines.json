@@ -20,7 +20,7 @@
     "thumbscrew": "object",
     "turnArc": "material",
     "gapGleam": "emission",
-    "tipGlint": "emission",
+    "tipGlint": "reflection",
     "benchDust": "material",
     "lampLight": "light-layer"
   }

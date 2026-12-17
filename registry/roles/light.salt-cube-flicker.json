@@ -12,6 +12,6 @@
   "by": {
     "faces": "object",
     "ember": "material",
-    "glint": "emission"
+    "glint": "reflection"
   }
 }

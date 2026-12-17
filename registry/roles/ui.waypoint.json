@@ -18,7 +18,7 @@
     "beam": "emission",
     "marker": "signal",
     "label": "text-layer",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "motes": "material",
     "light": "light-layer"
   }

@@ -10,14 +10,14 @@
     "sheen": "light",
     "pullSwish": "physical",
     "lint": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
-    "settleRing": "signal-ring",
+    "settleRing": "response-ring",
     "towel": "object",
     "sheen": "emission",
     "pullSwish": "moving-ribbon",
     "lint": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

@@ -19,5 +19,8 @@
     "streaks": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "slices"
+  ]
 }

@@ -9,7 +9,7 @@
     "dialTicks": "cue",
     "sweepArc": "physical",
     "gaugeNeedle": "physical",
-    "settleGlint": "cue",
+    "settleGlint": "light",
     "chalkDust": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "dialTicks": "readout",
     "sweepArc": "material",
     "gaugeNeedle": "object",
-    "settleGlint": "signal-ring",
+    "settleGlint": "reflection",
     "chalkDust": "material"
   }
 }

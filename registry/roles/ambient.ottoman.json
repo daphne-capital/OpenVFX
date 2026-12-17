@@ -16,6 +16,6 @@
     "sheen": "emission",
     "tulip": "object",
     "lamp": "light-layer",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

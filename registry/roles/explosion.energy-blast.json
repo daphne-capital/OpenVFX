@@ -19,5 +19,8 @@
     "arcs": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shell"
+  ]
 }

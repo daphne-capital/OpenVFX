@@ -15,5 +15,8 @@
     "lamp": "object",
     "globe": "undecided",
     "moths": "material"
-  }
+  },
+  "undecided": [
+    "globe"
+  ]
 }

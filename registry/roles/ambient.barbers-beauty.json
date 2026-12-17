@@ -17,5 +17,8 @@
     "clipper": "object",
     "clippings": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "bands"
+  ]
 }

@@ -13,9 +13,9 @@
     "lamplight": "light"
   },
   "by": {
-    "tatamiScuff": "scene-shape",
+    "tatamiScuff": "structure",
     "heelArc": "material",
-    "heelGlint": "emission",
+    "heelGlint": "reflection",
     "chalkDust": "material",
     "lamplightMotes": "material",
     "lamplight": "light-layer"

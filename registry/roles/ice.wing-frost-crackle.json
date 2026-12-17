@@ -17,5 +17,8 @@
     "frostPlates": "material",
     "needles": "particles",
     "frostMist": "material"
-  }
+  },
+  "undecided": [
+    "rimeSeam"
+  ]
 }

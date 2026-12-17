@@ -9,7 +9,7 @@
     "airfieldStrip": "physical",
     "planes": "physical",
     "rimRays": "light",
-    "cowlingGlints": "ornament",
+    "cowlingGlints": "light",
     "airfieldMotes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "airfieldStrip": "object",
     "planes": "object",
     "rimRays": "projected-light",
-    "cowlingGlints": "sparkle-sprite",
+    "cowlingGlints": "reflection",
     "airfieldMotes": "material"
   }
 }

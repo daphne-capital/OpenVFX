@@ -17,5 +17,8 @@
     "sunWave": "projected-light",
     "tipTrails": "material",
     "sunSparks": "projected-light"
-  }
+  },
+  "undecided": [
+    "solarCells"
+  ]
 }

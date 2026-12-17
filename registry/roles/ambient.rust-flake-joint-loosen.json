@@ -16,6 +16,6 @@
     "cuirass": "object",
     "rustScales": "particles",
     "oxideDust": "material",
-    "bareGlints": "emission"
+    "bareGlints": "reflection"
   }
 }

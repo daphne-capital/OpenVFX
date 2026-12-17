@@ -10,7 +10,7 @@
     "wake": "physical",
     "stone": "physical",
     "specks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "bar": "object",
@@ -18,6 +18,6 @@
     "wake": "material",
     "stone": "object",
     "specks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

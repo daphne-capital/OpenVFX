@@ -7,11 +7,11 @@
   "roles": {
     "panel": "physical",
     "flare": "light",
-    "digits": "physical"
+    "digits": "cue"
   },
   "by": {
     "panel": "object",
     "flare": "emission",
-    "digits": "particles"
+    "digits": "readout"
   }
 }

@@ -17,5 +17,9 @@
     "nodes": "undecided",
     "petals": "material",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "seams",
+    "nodes"
+  ]
 }

@@ -11,7 +11,7 @@
     "lantern": "physical",
     "mist": "physical",
     "gritSparks": "physical",
-    "frostGlints": "ornament"
+    "frostGlints": "light"
   },
   "by": {
     "plinth": "object",
@@ -20,6 +20,6 @@
     "lantern": "object",
     "mist": "material",
     "gritSparks": "material",
-    "frostGlints": "sparkle-sprite"
+    "frostGlints": "reflection"
   }
 }

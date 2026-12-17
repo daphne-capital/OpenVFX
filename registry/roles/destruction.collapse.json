@@ -19,7 +19,7 @@
     "spurts": "particles",
     "debris": "material",
     "grit": "material",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "baseCloud": "material",
     "plume": "material",
     "light": "light-layer"

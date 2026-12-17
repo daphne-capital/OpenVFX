@@ -17,5 +17,8 @@
     "eyes": "particles",
     "vignette": "undecided",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "vignette"
+  ]
 }

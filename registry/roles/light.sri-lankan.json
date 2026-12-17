@@ -7,7 +7,7 @@
   "roles": {
     "shoot": "physical",
     "glint": "ornament",
-    "snap": "physical",
+    "snap": "cue",
     "basket": "cue",
     "dew": "physical",
     "light": "light"
@@ -15,7 +15,7 @@
   "by": {
     "shoot": "object",
     "glint": "sparkle-burst",
-    "snap": "undecided",
+    "snap": "response-ring",
     "basket": "signal-ring",
     "dew": "particles",
     "light": "light-layer"

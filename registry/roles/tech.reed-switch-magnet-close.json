@@ -21,5 +21,9 @@
     "leadCurrent": "undecided",
     "gasMotes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "fieldRings",
+    "leadCurrent"
+  ]
 }

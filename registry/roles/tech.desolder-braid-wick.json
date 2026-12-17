@@ -10,7 +10,7 @@
     "meniscus": "physical",
     "heatRing": "physical",
     "fluxSmoke": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,11 @@
     "meniscus": "undecided",
     "heatRing": "undecided",
     "fluxSmoke": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "meniscus",
+    "heatRing"
+  ]
 }

@@ -19,5 +19,8 @@
     "skeinBall": "lit-layer",
     "dewBeads": "material",
     "yarnSparks": "material"
-  }
+  },
+  "undecided": [
+    "crestRing"
+  ]
 }

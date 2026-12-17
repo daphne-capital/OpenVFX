@@ -21,5 +21,8 @@
     "tyreSmoke": "material",
     "rubberFlecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "warmthRing"
+  ]
 }

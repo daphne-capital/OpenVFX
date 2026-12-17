@@ -9,15 +9,15 @@
     "ripples": "physical",
     "reflection": "physical",
     "windows": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "halo": "emission",
     "ripples": "material",
     "reflection": "material",
-    "windows": "undecided",
-    "glints": "sparkle-sprite",
+    "windows": "structure",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

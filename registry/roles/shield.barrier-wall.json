@@ -10,7 +10,7 @@
     "scan": "physical",
     "sparks": "physical",
     "motes": "physical",
-    "edgeGlints": "ornament",
+    "edgeGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,12 @@
     "scan": "undecided",
     "sparks": "material",
     "motes": "material",
-    "edgeGlints": "sparkle-sprite",
+    "edgeGlints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seam",
+    "panel",
+    "scan"
+  ]
 }

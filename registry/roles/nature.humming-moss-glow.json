@@ -6,18 +6,18 @@
   },
   "roles": {
     "hummocks": "physical",
-    "humWave": "physical",
-    "rings": "cue",
+    "humWave": "cue",
+    "rings": "light",
     "spores": "physical",
     "glints": "light",
     "light": "light"
   },
   "by": {
     "hummocks": "object",
-    "humWave": "material",
-    "rings": "signal-ring",
+    "humWave": "response-ring",
+    "rings": "optical-ring",
     "spores": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

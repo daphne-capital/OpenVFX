@@ -11,7 +11,7 @@
     "glyphs": "ornament"
   },
   "by": {
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "rings": "signal-ring",
     "streams": "material",
     "glyphs": "symbol"

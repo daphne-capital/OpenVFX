@@ -12,6 +12,6 @@
   "by": {
     "frost": "material",
     "sheen": "emission",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

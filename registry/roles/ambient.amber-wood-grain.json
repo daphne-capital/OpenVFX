@@ -13,5 +13,8 @@
     "surface": "object",
     "warmth": "undecided",
     "threads": "material"
-  }
+  },
+  "undecided": [
+    "warmth"
+  ]
 }

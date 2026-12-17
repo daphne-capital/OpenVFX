@@ -13,9 +13,12 @@
   },
   "by": {
     "ball": "object",
-    "strand": "undecided",
+    "strand": "structure",
     "stitches": "undecided",
     "needle": "object",
     "fuzz": "particles"
-  }
+  },
+  "undecided": [
+    "stitches"
+  ]
 }

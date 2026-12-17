@@ -10,7 +10,7 @@
     "letterRows": "cue",
     "lampSweep": "light",
     "deskMotes": "physical",
-    "focusGlints": "ornament"
+    "focusGlints": "light"
   },
   "by": {
     "woodenTable": "object",
@@ -18,6 +18,6 @@
     "letterRows": "readout",
     "lampSweep": "lit-layer",
     "deskMotes": "material",
-    "focusGlints": "sparkle-sprite"
+    "focusGlints": "reflection"
   }
 }

@@ -19,5 +19,8 @@
     "pennant": "object",
     "gust": "material",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "battens"
+  ]
 }

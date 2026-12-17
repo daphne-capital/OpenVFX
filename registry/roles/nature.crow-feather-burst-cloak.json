@@ -18,6 +18,6 @@
     "windRibbons": "material",
     "burstFeathers": "material",
     "driftFeathers": "material",
-    "sheenGlints": "emission"
+    "sheenGlints": "reflection"
   }
 }

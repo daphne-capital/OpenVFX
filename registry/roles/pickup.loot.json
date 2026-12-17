@@ -8,14 +8,14 @@
     "spill": "light",
     "chest": "physical",
     "clicks": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical"
   },
   "by": {
     "spill": "lit-layer",
     "chest": "object",
-    "clicks": "signal-ring",
-    "glints": "sparkle-sprite",
+    "clicks": "response-ring",
+    "glints": "reflection",
     "dust": "material"
   }
 }

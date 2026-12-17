@@ -10,8 +10,12 @@
     "sleepVeil": "physical"
   },
   "by": {
-    "eyelids": "undecided",
+    "eyelids": "structure",
     "crescentRim": "undecided",
     "sleepVeil": "undecided"
-  }
+  },
+  "undecided": [
+    "crescentRim",
+    "sleepVeil"
+  ]
 }

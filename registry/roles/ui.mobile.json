@@ -18,6 +18,6 @@
     "rows": "readout",
     "pins": "readout",
     "finger": "object",
-    "snap": "signal-ring"
+    "snap": "response-ring"
   }
 }

@@ -17,5 +17,9 @@
     "dots": "undecided",
     "light": "emission",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "misprint",
+    "dots"
+  ]
 }

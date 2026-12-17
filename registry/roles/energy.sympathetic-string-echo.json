@@ -6,7 +6,7 @@
   },
   "roles": {
     "soundboard": "physical",
-    "resonanceRings": "physical",
+    "resonanceRings": "cue",
     "echoStrings": "physical",
     "soundboardDust": "physical",
     "bridgeSparks": "physical",
@@ -14,7 +14,7 @@
   },
   "by": {
     "soundboard": "object",
-    "resonanceRings": "undecided",
+    "resonanceRings": "response-ring",
     "echoStrings": "object",
     "soundboardDust": "material",
     "bridgeSparks": "material",

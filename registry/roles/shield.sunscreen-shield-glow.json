@@ -10,7 +10,7 @@
     "swirlTrails": "physical",
     "shieldRim": "physical",
     "droplets": "physical",
-    "sunGlints": "ornament"
+    "sunGlints": "light"
   },
   "by": {
     "sheenField": "lit-layer",
@@ -18,6 +18,10 @@
     "swirlTrails": "material",
     "shieldRim": "undecided",
     "droplets": "material",
-    "sunGlints": "sparkle-sprite"
-  }
+    "sunGlints": "reflection"
+  },
+  "undecided": [
+    "dollop",
+    "shieldRim"
+  ]
 }

@@ -6,7 +6,7 @@
   },
   "roles": {
     "waterRipple": "physical",
-    "humWaves": "physical",
+    "humWaves": "cue",
     "rope": "physical",
     "dampers": "physical",
     "posts": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "waterRipple": "material",
-    "humWaves": "material",
+    "humWaves": "response-ring",
     "rope": "material",
     "dampers": "object",
     "posts": "object",

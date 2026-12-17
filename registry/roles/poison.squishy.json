@@ -21,5 +21,8 @@
     "ring": "undecided",
     "tap": "particles",
     "drops": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

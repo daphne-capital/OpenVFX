@@ -21,5 +21,8 @@
     "dust": "material",
     "grit": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "latch"
+  ]
 }

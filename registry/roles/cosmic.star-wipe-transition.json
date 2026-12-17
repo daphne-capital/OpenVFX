@@ -19,5 +19,9 @@
     "tipArcs": "material",
     "starSparks": "material",
     "starDust": "material"
-  }
+  },
+  "undecided": [
+    "starWipe",
+    "echoStar"
+  ]
 }

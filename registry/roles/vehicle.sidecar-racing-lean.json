@@ -14,7 +14,7 @@
   "by": {
     "shadow": "material",
     "pod": "object",
-    "slipstream": "undecided",
+    "slipstream": "structure",
     "spray": "material",
     "sparks": "material"
   }

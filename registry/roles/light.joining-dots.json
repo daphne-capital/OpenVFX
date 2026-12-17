@@ -13,5 +13,8 @@
     "radiance": "emission",
     "line": "moving-ribbon",
     "dots": "undecided"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

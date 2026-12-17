@@ -15,7 +15,7 @@
     "trail": "material",
     "flames": "material",
     "flare": "emission",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "sparks": "material"
   }
 }

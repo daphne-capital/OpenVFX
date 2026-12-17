@@ -7,7 +7,7 @@
   "roles": {
     "lamplight": "light",
     "boxLid": "physical",
-    "tapRings": "physical",
+    "tapRings": "cue",
     "bloomCloud": "physical",
     "powderPuffs": "physical",
     "furPuff": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "lamplight": "lit-layer",
     "boxLid": "object",
-    "tapRings": "undecided",
+    "tapRings": "response-ring",
     "bloomCloud": "material",
     "powderPuffs": "material",
     "furPuff": "object",

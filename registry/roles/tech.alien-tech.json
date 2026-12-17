@@ -13,7 +13,7 @@
   "by": {
     "halo": "emission",
     "obelisk": "object",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "motes": "material"
   }
 }

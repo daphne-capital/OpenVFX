@@ -18,6 +18,6 @@
     "hull": "object",
     "skySheen": "emission",
     "spray": "material",
-    "sunGlints": "emission"
+    "sunGlints": "reflection"
   }
 }

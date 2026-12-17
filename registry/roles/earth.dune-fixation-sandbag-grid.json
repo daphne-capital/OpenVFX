@@ -11,7 +11,7 @@
     "meshRoll": "physical",
     "sandPuffs": "physical",
     "sandGrains": "physical",
-    "pinGlints": "ornament"
+    "pinGlints": "light"
   },
   "by": {
     "checkerMesh": "object",
@@ -20,6 +20,6 @@
     "meshRoll": "object",
     "sandPuffs": "material",
     "sandGrains": "material",
-    "pinGlints": "sparkle-sprite"
+    "pinGlints": "reflection"
   }
 }

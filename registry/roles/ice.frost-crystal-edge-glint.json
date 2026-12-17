@@ -14,6 +14,6 @@
     "shelf": "object",
     "rime": "moving-ribbon",
     "crystals": "material",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

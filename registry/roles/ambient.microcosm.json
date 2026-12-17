@@ -9,7 +9,7 @@
     "nucleus": "physical",
     "furrow": "physical",
     "granules": "physical",
-    "snap": "physical",
+    "snap": "cue",
     "droplets": "physical",
     "light": "light"
   },
@@ -18,8 +18,11 @@
     "nucleus": "object",
     "furrow": "undecided",
     "granules": "particles",
-    "snap": "particles",
+    "snap": "response-ring",
     "droplets": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "furrow"
+  ]
 }

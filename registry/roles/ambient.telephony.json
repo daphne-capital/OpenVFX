@@ -17,5 +17,9 @@
     "cords": "undecided",
     "plugs": "object",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "lamps",
+    "cords"
+  ]
 }

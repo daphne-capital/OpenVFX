@@ -6,7 +6,7 @@
   },
   "roles": {
     "flash": "light",
-    "shock": "physical",
+    "shock": "cue",
     "fireball": "physical",
     "shards": "physical",
     "snaps": "physical",
@@ -14,7 +14,7 @@
   },
   "by": {
     "flash": "emission",
-    "shock": "undecided",
+    "shock": "response-ring",
     "fireball": "material",
     "shards": "material",
     "snaps": "particles",

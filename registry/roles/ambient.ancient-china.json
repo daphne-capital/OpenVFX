@@ -19,5 +19,8 @@
     "halo": "emission",
     "lantern": "object",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "pool"
+  ]
 }

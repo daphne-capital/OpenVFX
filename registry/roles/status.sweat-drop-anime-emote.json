@@ -10,7 +10,7 @@
     "emoteTicks": "ornament",
     "splashRing": "physical",
     "splashDrops": "physical",
-    "glossGlints": "ornament",
+    "glossGlints": "light",
     "softLight": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "emoteTicks": "symbol",
     "splashRing": "material",
     "splashDrops": "material",
-    "glossGlints": "sparkle-sprite",
+    "glossGlints": "reflection",
     "softLight": "light-layer"
   }
 }

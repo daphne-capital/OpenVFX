@@ -10,7 +10,7 @@
     "flash": "light",
     "streak": "physical",
     "sparks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "flash": "emission",
     "streak": "material",
     "sparks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

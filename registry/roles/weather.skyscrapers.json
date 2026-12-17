@@ -16,8 +16,8 @@
   "by": {
     "facade": "object",
     "frame": "object",
-    "glints": "emission",
-    "sun": "undecided",
+    "glints": "reflection",
+    "sun": "structure",
     "glow": "emission",
     "flecks": "material",
     "light": "light-layer"

@@ -9,7 +9,7 @@
     "arcSweep": "physical",
     "stackCards": "physical",
     "frontCard": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "arcSweep": "material",
     "stackCards": "object",
     "frontCard": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

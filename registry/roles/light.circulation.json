@@ -17,5 +17,8 @@
     "rings": "undecided",
     "cells": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rings"
+  ]
 }

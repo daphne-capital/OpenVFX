@@ -19,5 +19,8 @@
     "flash": "emission",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tiles"
+  ]
 }

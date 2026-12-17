@@ -6,7 +6,7 @@
   },
   "roles": {
     "torches": "physical",
-    "chantPulses": "physical",
+    "chantPulses": "cue",
     "chantRibbon": "physical",
     "sparks": "physical",
     "smoke": "physical",
@@ -14,7 +14,7 @@
   },
   "by": {
     "torches": "object",
-    "chantPulses": "scene-shape",
+    "chantPulses": "response-ring",
     "chantRibbon": "material",
     "sparks": "material",
     "smoke": "material",

@@ -7,14 +7,14 @@
   "roles": {
     "halo": "light",
     "ribbon": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "notes": "physical",
     "light": "light"
   },
   "by": {
     "halo": "emission",
     "ribbon": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "notes": "particles",
     "light": "light-layer"
   }

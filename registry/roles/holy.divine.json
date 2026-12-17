@@ -14,10 +14,13 @@
   },
   "by": {
     "glow": "emission",
-    "halo": "emission",
+    "halo": "optical-ring",
     "line": "undecided",
     "motes": "material",
     "sparkles": "symbol",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "line"
+  ]
 }

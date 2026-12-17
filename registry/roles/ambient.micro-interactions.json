@@ -6,16 +6,20 @@
   },
   "roles": {
     "ripple": "physical",
-    "echo": "physical",
+    "echo": "cue",
     "wash": "physical",
     "touch": "physical",
     "motes": "physical"
   },
   "by": {
     "ripple": "material",
-    "echo": "undecided",
+    "echo": "response-ring",
     "wash": "undecided",
     "touch": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "wash",
+    "touch"
+  ]
 }

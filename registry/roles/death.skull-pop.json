@@ -19,5 +19,8 @@
     "stars": "impact-burst",
     "skull": "undecided",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "skull"
+  ]
 }

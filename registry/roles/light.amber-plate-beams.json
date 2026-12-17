@@ -16,7 +16,7 @@
     "pools": "projected-light",
     "plates": "object",
     "beams": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

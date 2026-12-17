@@ -16,7 +16,7 @@
     "cushion": "object",
     "circlet": "object",
     "flashes": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "puffs": "material",
     "light": "light-layer"
   }

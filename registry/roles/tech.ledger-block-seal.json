@@ -19,5 +19,8 @@
     "edgeClimbers": "moving-ribbon",
     "sealSparks": "material",
     "archiveMotes": "material"
-  }
+  },
+  "undecided": [
+    "sealRing"
+  ]
 }

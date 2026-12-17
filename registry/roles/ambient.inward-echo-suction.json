@@ -5,14 +5,14 @@
     "effects/ambient/inward-echo-suction.ts": "a49dd15457b6c1b534f8a26be1db8e75a35cbca7e317426f8f641f73f21bbfd5"
   },
   "roles": {
-    "syllableRings": "physical",
+    "syllableRings": "cue",
     "echoRibbons": "physical",
     "focalPinch": "light",
     "echoMotes": "physical",
     "silenceSparks": "physical"
   },
   "by": {
-    "syllableRings": "undecided",
+    "syllableRings": "response-ring",
     "echoRibbons": "material",
     "focalPinch": "lit-layer",
     "echoMotes": "material",

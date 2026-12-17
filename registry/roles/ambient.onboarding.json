@@ -6,16 +6,19 @@
   },
   "roles": {
     "veil": "physical",
-    "ring": "physical",
+    "ring": "cue",
     "pointer": "physical",
     "ripple": "physical",
     "sparks": "physical"
   },
   "by": {
     "veil": "undecided",
-    "ring": "undecided",
+    "ring": "signal-ring",
     "pointer": "object",
     "ripple": "material",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "veil"
+  ]
 }

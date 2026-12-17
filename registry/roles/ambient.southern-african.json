@@ -19,5 +19,10 @@
     "frame": "undecided",
     "dust": "material",
     "brush": "particles"
-  }
+  },
+  "undecided": [
+    "chalk",
+    "lines",
+    "frame"
+  ]
 }

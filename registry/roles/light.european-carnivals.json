@@ -19,5 +19,8 @@
     "shimmer": "emission",
     "tips": "lit-layer",
     "glitter": "symbol"
-  }
+  },
+  "undecided": [
+    "quills"
+  ]
 }

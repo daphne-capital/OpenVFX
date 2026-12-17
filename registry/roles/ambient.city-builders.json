@@ -17,5 +17,9 @@
     "roadEdge": "object",
     "bleed": "particles",
     "brush": "glow-shape"
-  }
+  },
+  "undecided": [
+    "wash",
+    "grid"
+  ]
 }

@@ -5,7 +5,7 @@
     "effects/nature/regen-buff-leaf-spiral.ts": "0262ddb4fd00c08a4c433f697e0da19c09fa77c7159fe41bea1936da5eedb838"
   },
   "roles": {
-    "pulse": "light",
+    "pulse": "cue",
     "ribbons": "physical",
     "sprout": "physical",
     "leaves": "physical",
@@ -13,7 +13,7 @@
     "light": "light"
   },
   "by": {
-    "pulse": "glow-shape",
+    "pulse": "response-ring",
     "ribbons": "material",
     "sprout": "object",
     "leaves": "material",

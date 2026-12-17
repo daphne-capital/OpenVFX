@@ -15,5 +15,8 @@
     "wash": "undecided",
     "palm": "object",
     "lit": "particles"
-  }
+  },
+  "undecided": [
+    "wash"
+  ]
 }

@@ -16,7 +16,7 @@
     "wisp": "material",
     "head": "glow-shape",
     "thread": "material",
-    "flare": "emission",
+    "flare": "optical-ring",
     "sparks": "material",
     "mist": "material"
   }

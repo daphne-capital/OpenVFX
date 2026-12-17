@@ -20,6 +20,6 @@
     "pestle": "object",
     "fragments": "material",
     "spatter": "particles",
-    "impact": "signal-ring"
+    "impact": "response-ring"
   }
 }

@@ -6,13 +6,13 @@
   },
   "roles": {
     "defocus": "physical",
-    "ghostRings": "physical",
+    "ghostRings": "light",
     "focusGlow": "light",
     "bokeh": "physical"
   },
   "by": {
     "defocus": "distortion",
-    "ghostRings": "undecided",
+    "ghostRings": "optical-ring",
     "focusGlow": "emission",
     "bokeh": "particles"
   }

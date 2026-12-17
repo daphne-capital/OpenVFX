@@ -14,7 +14,7 @@
   "by": {
     "walls": "object",
     "wedges": "scene-shape",
-    "lamp": "lit-layer",
+    "lamp": "emission",
     "carer": "glow-shape",
     "dust": "material"
   }

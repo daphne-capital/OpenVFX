@@ -10,7 +10,7 @@
     "sheenSweep": "light",
     "spindleArcs": "physical",
     "heatWisp": "physical",
-    "rimGlints": "ornament"
+    "rimGlints": "light"
   },
   "by": {
     "pitchLap": "object",
@@ -18,6 +18,6 @@
     "sheenSweep": "emission",
     "spindleArcs": "material",
     "heatWisp": "material",
-    "rimGlints": "sparkle-sprite"
+    "rimGlints": "reflection"
   }
 }

@@ -8,14 +8,14 @@
     "counterFrost": "physical",
     "gelPack": "physical",
     "seamSheen": "light",
-    "frostGlints": "ornament",
+    "frostGlints": "light",
     "chillDrops": "physical"
   },
   "by": {
     "counterFrost": "material",
     "gelPack": "object",
     "seamSheen": "emission",
-    "frostGlints": "sparkle-sprite",
+    "frostGlints": "reflection",
     "chillDrops": "material"
   }
 }

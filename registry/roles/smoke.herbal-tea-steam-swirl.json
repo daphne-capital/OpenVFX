@@ -9,7 +9,7 @@
     "mug": "physical",
     "steamRibbons": "physical",
     "steamWisps": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "airMotes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "mug": "object",
     "steamRibbons": "material",
     "steamWisps": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "airMotes": "material"
   }
 }

@@ -21,5 +21,8 @@
     "splashes": "particles",
     "mist": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

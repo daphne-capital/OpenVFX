@@ -15,5 +15,8 @@
     "lattice": "undecided",
     "swarm": "particles",
     "builders": "particles"
-  }
+  },
+  "undecided": [
+    "lattice"
+  ]
 }

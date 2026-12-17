@@ -25,5 +25,8 @@
     "spray": "material",
     "lamps": "object",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pool"
+  ]
 }

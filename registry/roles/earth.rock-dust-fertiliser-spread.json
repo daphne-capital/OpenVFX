@@ -21,7 +21,7 @@
     "spreaderArm": "object",
     "flourCloud": "material",
     "olivineGrains": "material",
-    "mineralGlints": "emission",
+    "mineralGlints": "reflection",
     "light": "light-layer"
   }
 }

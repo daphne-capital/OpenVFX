@@ -18,7 +18,7 @@
     "core": "glow-shape",
     "beams": "emission",
     "pops": "impact-burst",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "bloom": "impact-burst",
     "flash": "emission",
     "embers": "material",

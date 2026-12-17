@@ -9,7 +9,7 @@
     "reedWand": "physical",
     "breathFlow": "physical",
     "humBubble": "physical",
-    "humRings": "light",
+    "humRings": "cue",
     "soapDrops": "physical",
     "miniBubbles": "physical"
   },
@@ -18,7 +18,7 @@
     "reedWand": "object",
     "breathFlow": "moving-ribbon",
     "humBubble": "material",
-    "humRings": "lit-layer",
+    "humRings": "response-ring",
     "soapDrops": "material",
     "miniBubbles": "material"
   }

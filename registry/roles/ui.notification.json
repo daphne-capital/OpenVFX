@@ -8,14 +8,14 @@
     "glow": "light",
     "rings": "cue",
     "dot": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "label": "cue"
   },
   "by": {
     "glow": "emission",
     "rings": "signal-ring",
     "dot": "readout",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "label": "text-layer"
   }
 }

@@ -15,7 +15,7 @@
   "by": {
     "bubble": "material",
     "trailBubbles": "material",
-    "popRing": "signal-ring",
+    "popRing": "response-ring",
     "droplets": "material",
     "mist": "material",
     "light": "light-layer"

@@ -13,5 +13,8 @@
     "strokes": "moving-ribbon",
     "sink": "undecided",
     "grain": "material"
-  }
+  },
+  "undecided": [
+    "sink"
+  ]
 }

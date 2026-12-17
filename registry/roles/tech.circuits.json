@@ -17,5 +17,9 @@
     "beads": "material",
     "pool": "undecided",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "trace",
+    "pool"
+  ]
 }

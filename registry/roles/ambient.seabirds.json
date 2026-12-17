@@ -18,7 +18,7 @@
     "chute": "moving-ribbon",
     "sheen": "emission",
     "spray": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "drift": "particles",
     "light": "light-layer"
   }

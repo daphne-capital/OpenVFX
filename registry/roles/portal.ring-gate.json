@@ -9,7 +9,7 @@
     "frame": "physical",
     "bulge": "physical",
     "droplets": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,11 @@
     "frame": "object",
     "bulge": "undecided",
     "droplets": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "surface",
+    "bulge"
+  ]
 }

@@ -7,14 +7,14 @@
   "roles": {
     "bloom": "light",
     "stars": "ornament",
-    "glints": "ornament",
+    "glints": "light",
     "shimmer": "light",
     "motes": "physical"
   },
   "by": {
     "bloom": "emission",
     "stars": "star-mark",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "shimmer": "emission",
     "motes": "material"
   }

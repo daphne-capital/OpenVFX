@@ -9,13 +9,13 @@
     "ink": "physical",
     "nib": "physical",
     "spatter": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "paper": "object",
     "ink": "material",
     "nib": "object",
     "spatter": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

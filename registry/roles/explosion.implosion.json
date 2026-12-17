@@ -21,5 +21,8 @@
     "pop": "impact-burst",
     "sparks": "material",
     "smoke": "material"
-  }
+  },
+  "undecided": [
+    "core"
+  ]
 }

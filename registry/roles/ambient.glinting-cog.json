@@ -15,7 +15,7 @@
     "edge": "object",
     "wheel": "object",
     "bearing": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "fleck": "material"
   }
 }

@@ -17,7 +17,7 @@
     "ring": "signal-ring",
     "halo": "emission",
     "streak": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "badge": "particles"
   }
 }

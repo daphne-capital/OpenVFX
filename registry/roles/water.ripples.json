@@ -15,7 +15,7 @@
     "echoes": "material",
     "rings": "material",
     "highlights": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

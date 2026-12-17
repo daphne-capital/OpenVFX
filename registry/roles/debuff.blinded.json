@@ -15,7 +15,10 @@
     "band": "undecided",
     "wisps": "material",
     "motes": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "band"
+  ]
 }

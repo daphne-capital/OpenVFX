@@ -17,7 +17,7 @@
     "slotPlate": "object",
     "chimeRings": "material",
     "coin": "object",
-    "rimGlint": "emission",
+    "rimGlint": "reflection",
     "sparks": "material",
     "dust": "material",
     "light": "light-layer"

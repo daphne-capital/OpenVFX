@@ -19,5 +19,10 @@
     "light": "light-layer",
     "column": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "well",
+    "rim",
+    "column"
+  ]
 }

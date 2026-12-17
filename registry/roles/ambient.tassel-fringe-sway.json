@@ -9,15 +9,15 @@
     "tasselKnots": "physical",
     "girthStrap": "physical",
     "desertDust": "physical",
-    "sunGlints": "ornament",
+    "sunGlints": "light",
     "light": "light"
   },
   "by": {
-    "tasselStrands": "undecided",
+    "tasselStrands": "structure",
     "tasselKnots": "material",
     "girthStrap": "object",
     "desertDust": "material",
-    "sunGlints": "sparkle-sprite",
+    "sunGlints": "reflection",
     "light": "light-layer"
   }
 }

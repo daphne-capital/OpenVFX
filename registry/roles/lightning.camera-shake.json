@@ -8,7 +8,7 @@
     "electricGlow": "light",
     "cameraFrame": "physical",
     "tremorLines": "physical",
-    "shock": "physical",
+    "shock": "cue",
     "bolts": "physical",
     "sparks": "physical"
   },
@@ -16,7 +16,7 @@
     "electricGlow": "emission",
     "cameraFrame": "distortion",
     "tremorLines": "scene-shape",
-    "shock": "undecided",
+    "shock": "response-ring",
     "bolts": "material",
     "sparks": "material"
   }

@@ -13,5 +13,8 @@
     "strip": "object",
     "ribs": "object",
     "pressure": "undecided"
-  }
+  },
+  "undecided": [
+    "pressure"
+  ]
 }

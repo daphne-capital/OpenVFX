@@ -17,7 +17,7 @@
     "bench": "object",
     "tail": "material",
     "roll": "object",
-    "spindleGlow": "emission",
+    "spindleGlow": "optical-ring",
     "lint": "particles"
   }
 }

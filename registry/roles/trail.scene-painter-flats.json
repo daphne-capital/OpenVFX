@@ -10,7 +10,7 @@
     "sizingBrush": "physical",
     "gessoDrops": "physical",
     "chalkMist": "physical",
-    "lampGlints": "ornament"
+    "lampGlints": "light"
   },
   "by": {
     "linenFlat": "object",
@@ -18,6 +18,6 @@
     "sizingBrush": "object",
     "gessoDrops": "material",
     "chalkMist": "material",
-    "lampGlints": "sparkle-sprite"
+    "lampGlints": "reflection"
   }
 }

@@ -9,7 +9,7 @@
     "border": "physical",
     "figure": "physical",
     "aura": "light",
-    "glints": "ornament",
+    "glints": "light",
     "lamp": "light"
   },
   "by": {
@@ -17,7 +17,10 @@
     "border": "object",
     "figure": "object",
     "aura": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "lamp": "light-layer"
-  }
+  },
+  "undecided": [
+    "ground"
+  ]
 }

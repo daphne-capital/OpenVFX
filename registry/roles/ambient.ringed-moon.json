@@ -11,8 +11,8 @@
     "moon": "physical"
   },
   "by": {
-    "outerRing": "undecided",
-    "innerRing": "undecided",
+    "outerRing": "structure",
+    "innerRing": "structure",
     "stones": "material",
     "moon": "object"
   }

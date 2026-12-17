@@ -8,14 +8,17 @@
     "glow": "light",
     "glass": "physical",
     "ghost": "physical",
-    "digits": "physical",
+    "digits": "cue",
     "motes": "physical"
   },
   "by": {
     "glow": "emission",
     "glass": "object",
     "ghost": "undecided",
-    "digits": "undecided",
+    "digits": "readout",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "ghost"
+  ]
 }

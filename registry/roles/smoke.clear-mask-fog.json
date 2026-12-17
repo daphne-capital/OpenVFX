@@ -9,13 +9,13 @@
     "breathFog": "physical",
     "exhaleWisps": "physical",
     "droplets": "physical",
-    "glint": "ornament"
+    "glint": "light"
   },
   "by": {
     "mask": "object",
     "breathFog": "material",
     "exhaleWisps": "material",
     "droplets": "material",
-    "glint": "sparkle-sprite"
+    "glint": "reflection"
   }
 }

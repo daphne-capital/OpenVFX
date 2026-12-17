@@ -7,13 +7,13 @@
   "roles": {
     "farDust": "physical",
     "motes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "farDust": "material",
     "motes": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -19,5 +19,9 @@
     "bulb": "object",
     "flash": "emission",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "blackout",
+    "breath"
+  ]
 }

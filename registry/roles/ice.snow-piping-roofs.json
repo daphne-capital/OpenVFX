@@ -9,7 +9,7 @@
     "snowThread": "physical",
     "nozzle": "physical",
     "snowDust": "physical",
-    "frostGlints": "ornament",
+    "frostGlints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "snowThread": "material",
     "nozzle": "object",
     "snowDust": "material",
-    "frostGlints": "sparkle-sprite",
+    "frostGlints": "reflection",
     "light": "light-layer"
   }
 }

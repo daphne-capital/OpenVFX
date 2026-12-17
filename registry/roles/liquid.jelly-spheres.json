@@ -8,14 +8,14 @@
     "aura": "light",
     "spheres": "physical",
     "satellites": "physical",
-    "pulses": "physical",
+    "pulses": "cue",
     "droplets": "physical"
   },
   "by": {
     "aura": "lit-layer",
     "spheres": "scene-shape",
     "satellites": "scene-shape",
-    "pulses": "undecided",
+    "pulses": "response-ring",
     "droplets": "material"
   }
 }

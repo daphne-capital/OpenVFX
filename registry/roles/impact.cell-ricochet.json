@@ -17,5 +17,9 @@
     "droplets": "material",
     "cytoplasm": "undecided",
     "membrane": "undecided"
-  }
+  },
+  "undecided": [
+    "cytoplasm",
+    "membrane"
+  ]
 }

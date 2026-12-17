@@ -16,7 +16,7 @@
     "blade": "object",
     "case": "object",
     "spool": "object",
-    "rimGlint": "emission",
+    "rimGlint": "reflection",
     "sparks": "material",
     "dust": "material"
   }

@@ -21,5 +21,8 @@
     "dust": "material",
     "slam": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "doorway"
+  ]
 }

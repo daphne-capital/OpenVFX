@@ -7,17 +7,20 @@
   "roles": {
     "lensAperture": "physical",
     "clickRing": "cue",
-    "wedgeMeter": "physical",
-    "bracketFrames": "physical",
+    "wedgeMeter": "cue",
+    "bracketFrames": "cue",
     "glints": "light",
     "light": "light"
   },
   "by": {
     "lensAperture": "undecided",
     "clickRing": "signal-ring",
-    "wedgeMeter": "undecided",
-    "bracketFrames": "moving-ribbon",
-    "glints": "emission",
+    "wedgeMeter": "readout",
+    "bracketFrames": "readout",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lensAperture"
+  ]
 }

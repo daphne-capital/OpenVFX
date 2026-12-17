@@ -13,5 +13,8 @@
     "planking": "object",
     "penumbra": "undecided",
     "shadow": "material"
-  }
+  },
+  "undecided": [
+    "penumbra"
+  ]
 }

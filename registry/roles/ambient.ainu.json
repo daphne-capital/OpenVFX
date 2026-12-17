@@ -13,7 +13,7 @@
     "motes": "physical"
   },
   "by": {
-    "halo": "emission",
+    "halo": "optical-ring",
     "ripple": "material",
     "breath": "glow-shape",
     "tongue": "object",

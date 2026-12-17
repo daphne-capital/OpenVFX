@@ -11,9 +11,9 @@
     "flare": "light"
   },
   "by": {
-    "hull": "undecided",
+    "hull": "structure",
     "marks": "particles",
     "sparks": "material",
-    "flare": "emission"
+    "flare": "optical-ring"
   }
 }

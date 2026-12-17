@@ -19,5 +19,8 @@
     "sparks": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rings"
+  ]
 }

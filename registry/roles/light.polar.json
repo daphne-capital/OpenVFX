@@ -9,7 +9,7 @@
     "light": "light",
     "lips": "physical",
     "frost": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "chips": "physical"
   },
   "by": {
@@ -17,7 +17,11 @@
     "light": "emission",
     "lips": "undecided",
     "frost": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "chips": "material"
-  }
+  },
+  "undecided": [
+    "seam",
+    "lips"
+  ]
 }

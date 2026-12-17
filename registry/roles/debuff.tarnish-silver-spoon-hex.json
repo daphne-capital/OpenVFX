@@ -9,7 +9,7 @@
     "hexSeal": "physical",
     "silverSpoon": "physical",
     "tarnishAura": "cue",
-    "sheenGlints": "ornament",
+    "sheenGlints": "light",
     "tarnishFlakes": "physical"
   },
   "by": {
@@ -17,7 +17,10 @@
     "hexSeal": "undecided",
     "silverSpoon": "object",
     "tarnishAura": "signal-ring",
-    "sheenGlints": "sparkle-sprite",
+    "sheenGlints": "reflection",
     "tarnishFlakes": "material"
-  }
+  },
+  "undecided": [
+    "hexSeal"
+  ]
 }

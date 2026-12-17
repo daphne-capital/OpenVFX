@@ -8,12 +8,12 @@
     "tower": "physical",
     "sun": "light",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "tower": "object",
     "sun": "glow-shape",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

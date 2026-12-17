@@ -21,5 +21,8 @@
     "plume": "material",
     "wisps": "material",
     "droplets": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

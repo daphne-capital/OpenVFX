@@ -18,7 +18,7 @@
     "grooveShadow": "material",
     "hairline": "moving-ribbon",
     "skateBlade": "object",
-    "rinkGlint": "emission",
+    "rinkGlint": "reflection",
     "iceSpray": "material",
     "light": "light-layer"
   }

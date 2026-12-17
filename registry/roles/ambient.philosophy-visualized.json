@@ -8,12 +8,15 @@
     "hull": "physical",
     "ghosts": "physical",
     "dust": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "hull": "object",
     "ghosts": "undecided",
     "dust": "material",
-    "glints": "sparkle-sprite"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "ghosts"
+  ]
 }

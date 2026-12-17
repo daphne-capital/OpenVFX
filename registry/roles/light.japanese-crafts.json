@@ -19,7 +19,7 @@
     "bowl": "object",
     "powder": "particles",
     "sparkles": "symbol",
-    "glint": "emission",
+    "glint": "reflection",
     "light": "light-layer"
   }
 }

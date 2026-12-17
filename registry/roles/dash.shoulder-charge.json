@@ -21,5 +21,8 @@
     "debris": "material",
     "light": "light-layer",
     "impact": "impact-burst"
-  }
+  },
+  "undecided": [
+    "cone"
+  ]
 }

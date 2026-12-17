@@ -9,7 +9,7 @@
     "slick": "physical",
     "ripples": "physical",
     "drips": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "slick": "scene-shape",
     "ripples": "material",
     "drips": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -9,7 +9,7 @@
     "stripe": "physical",
     "spinArcs": "physical",
     "droplets": "physical",
-    "glossGlints": "ornament",
+    "glossGlints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "stripe": "scene-shape",
     "spinArcs": "material",
     "droplets": "material",
-    "glossGlints": "sparkle-sprite",
+    "glossGlints": "reflection",
     "light": "light-layer"
   }
 }

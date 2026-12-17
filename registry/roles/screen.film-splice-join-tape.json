@@ -10,7 +10,7 @@
     "blade": "physical",
     "curl": "physical",
     "shavings": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "blade": "object",
     "curl": "moving-ribbon",
     "shavings": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -13,5 +13,8 @@
     "body": "object",
     "halo": "emission",
     "seed": "undecided"
-  }
+  },
+  "undecided": [
+    "seed"
+  ]
 }

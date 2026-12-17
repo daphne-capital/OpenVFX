@@ -9,7 +9,7 @@
     "sheen": "light",
     "body": "physical",
     "halo": "light",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "sheen": "emission",
     "body": "object",
     "halo": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

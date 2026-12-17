@@ -8,7 +8,7 @@
     "glass": "physical",
     "shine": "light",
     "frame": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light",
     "motes": "physical",
     "shards": "physical"
@@ -17,7 +17,7 @@
     "glass": "object",
     "shine": "emission",
     "frame": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer",
     "motes": "material",
     "shards": "material"

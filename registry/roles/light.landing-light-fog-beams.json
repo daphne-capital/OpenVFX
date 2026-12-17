@@ -6,14 +6,14 @@
   },
   "roles": {
     "runwayWash": "light",
-    "fogBeams": "physical",
+    "fogBeams": "light",
     "nosePod": "physical",
     "lampFlares": "light",
     "mistMotes": "physical"
   },
   "by": {
     "runwayWash": "projected-light",
-    "fogBeams": "material",
+    "fogBeams": "emission",
     "nosePod": "object",
     "lampFlares": "emission",
     "mistMotes": "material"

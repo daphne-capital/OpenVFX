@@ -17,5 +17,9 @@
     "streak": "material",
     "sparks": "material",
     "bell": "undecided"
-  }
+  },
+  "undecided": [
+    "type",
+    "bell"
+  ]
 }

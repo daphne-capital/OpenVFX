@@ -12,7 +12,7 @@
   },
   "by": {
     "air": "lit-layer",
-    "glint": "emission",
+    "glint": "reflection",
     "ripple": "material",
     "shimmer": "emission"
   }

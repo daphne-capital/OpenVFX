@@ -10,7 +10,7 @@
     "dolls": "physical",
     "creaseLine": "physical",
     "scraps": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "dolls": "object",
     "creaseLine": "moving-ribbon",
     "scraps": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

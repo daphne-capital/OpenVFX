@@ -19,5 +19,8 @@
     "dots": "undecided",
     "dust": "material",
     "confetti": "material"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

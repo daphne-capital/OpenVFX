@@ -8,7 +8,7 @@
     "hitch": "physical",
     "drawbar": "physical",
     "pin": "physical",
-    "shock": "light",
+    "shock": "cue",
     "sparks": "physical",
     "grit": "physical"
   },
@@ -16,7 +16,7 @@
     "hitch": "object",
     "drawbar": "object",
     "pin": "object",
-    "shock": "lit-layer",
+    "shock": "response-ring",
     "sparks": "material",
     "grit": "material"
   }

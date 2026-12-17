@@ -15,7 +15,7 @@
     "skyFlash": "emission",
     "bolt": "material",
     "clouds": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

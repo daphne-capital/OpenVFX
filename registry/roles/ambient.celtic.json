@@ -19,5 +19,9 @@
     "seal": "undecided",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "quill",
+    "seal"
+  ]
 }

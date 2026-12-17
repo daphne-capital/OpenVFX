@@ -12,8 +12,11 @@
   },
   "by": {
     "clay": "object",
-    "vents": "undecided",
+    "vents": "structure",
     "shafts": "undecided",
     "puffs": "material"
-  }
+  },
+  "undecided": [
+    "shafts"
+  ]
 }

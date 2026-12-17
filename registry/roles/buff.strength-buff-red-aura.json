@@ -15,7 +15,7 @@
   "by": {
     "hearthAura": "lit-layer",
     "flexRing": "signal-ring",
-    "powerPulse": "signal-ring",
+    "powerPulse": "response-ring",
     "chevrons": "signal",
     "sinewArcs": "material",
     "embers": "material"

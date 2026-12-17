@@ -17,7 +17,7 @@
     "bands": "lit-layer",
     "farDrops": "material",
     "drops": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "dunes": "object"
   }
 }

@@ -13,5 +13,8 @@
     "halo": "emission",
     "orbs": "undecided",
     "mist": "material"
-  }
+  },
+  "undecided": [
+    "orbs"
+  ]
 }

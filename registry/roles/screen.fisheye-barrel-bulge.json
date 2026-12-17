@@ -15,5 +15,9 @@
     "grid": "undecided",
     "rim": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "grid",
+    "rim"
+  ]
 }

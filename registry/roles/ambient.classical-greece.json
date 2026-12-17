@@ -19,5 +19,9 @@
     "lamp": "object",
     "beam": "emission",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "rosettes",
+    "meander"
+  ]
 }

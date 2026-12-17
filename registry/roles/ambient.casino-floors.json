@@ -11,7 +11,7 @@
     "sparks": "physical"
   },
   "by": {
-    "glints": "emission",
+    "glints": "reflection",
     "wheel": "object",
     "flare": "emission",
     "sparks": "material"

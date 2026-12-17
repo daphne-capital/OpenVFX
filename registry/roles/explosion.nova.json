@@ -19,5 +19,8 @@
     "shards": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "band"
+  ]
 }

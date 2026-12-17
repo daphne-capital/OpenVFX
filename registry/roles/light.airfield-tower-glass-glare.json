@@ -10,7 +10,7 @@
     "sunStreak": "light",
     "flareCrest": "light",
     "sunMotes": "light",
-    "paneGlints": "ornament"
+    "paneGlints": "light"
   },
   "by": {
     "ridgeGlow": "emission",
@@ -18,6 +18,6 @@
     "sunStreak": "projected-light",
     "flareCrest": "lit-layer",
     "sunMotes": "projected-light",
-    "paneGlints": "sparkle-sprite"
+    "paneGlints": "reflection"
   }
 }

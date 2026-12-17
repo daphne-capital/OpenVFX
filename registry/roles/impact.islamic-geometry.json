@@ -19,5 +19,10 @@
     "face": "undecided",
     "shine": "signal-ring",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "tile",
+    "strapwork",
+    "face"
+  ]
 }

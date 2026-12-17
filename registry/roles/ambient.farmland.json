@@ -16,7 +16,7 @@
     "stalks": "particles",
     "sheen": "emission",
     "ears": "particles",
-    "glints": "emission",
+    "glints": "reflection",
     "seeds": "particles",
     "sun": "light-layer"
   }

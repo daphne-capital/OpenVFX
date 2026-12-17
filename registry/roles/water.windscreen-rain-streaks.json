@@ -9,13 +9,13 @@
     "beadTrails": "physical",
     "mergeStreaks": "physical",
     "rainDrops": "physical",
-    "beadGlints": "ornament"
+    "beadGlints": "light"
   },
   "by": {
     "canopyFrame": "object",
     "beadTrails": "material",
     "mergeStreaks": "material",
     "rainDrops": "material",
-    "beadGlints": "sparkle-sprite"
+    "beadGlints": "reflection"
   }
 }

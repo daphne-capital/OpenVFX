@@ -15,7 +15,7 @@
   },
   "by": {
     "lampPool": "projected-light",
-    "sustainHalo": "emission",
+    "sustainHalo": "optical-ring",
     "lyreStrings": "object",
     "pedalHinge": "object",
     "warmMotes": "material",

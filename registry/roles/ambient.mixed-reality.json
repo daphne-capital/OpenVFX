@@ -19,5 +19,8 @@
     "cup": "object",
     "tea": "undecided",
     "steam": "material"
-  }
+  },
+  "undecided": [
+    "tea"
+  ]
 }

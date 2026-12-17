@@ -15,9 +15,12 @@
   "by": {
     "shade": "undecided",
     "beam": "emission",
-    "lamp": "glow-shape",
+    "lamp": "emission",
     "pool": "glow-shape",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shade"
+  ]
 }

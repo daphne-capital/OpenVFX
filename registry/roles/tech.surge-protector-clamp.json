@@ -21,5 +21,9 @@
     "idleDust": "material",
     "clampSpecks": "material",
     "stripLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "wallHum",
+    "clampTrace"
+  ]
 }

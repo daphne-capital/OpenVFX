@@ -19,5 +19,9 @@
     "eye": "object",
     "wave": "material",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "band",
+    "spots"
+  ]
 }

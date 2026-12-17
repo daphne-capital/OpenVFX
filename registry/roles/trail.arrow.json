@@ -14,12 +14,15 @@
     "light": "light"
   },
   "by": {
-    "slipstream": "undecided",
+    "slipstream": "structure",
     "vortex": "undecided",
     "chevrons": "signal",
     "headCut": "signal",
     "airDashes": "particles",
     "flecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "vortex"
+  ]
 }

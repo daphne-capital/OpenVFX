@@ -8,15 +8,15 @@
     "curtain": "physical",
     "glowCore": "light",
     "ribbons": "physical",
-    "noteRing": "physical",
+    "noteRing": "cue",
     "drops": "physical",
     "shimmer": "light"
   },
   "by": {
-    "curtain": "undecided",
+    "curtain": "structure",
     "glowCore": "lit-layer",
     "ribbons": "material",
-    "noteRing": "undecided",
+    "noteRing": "response-ring",
     "drops": "material",
     "shimmer": "emission"
   }

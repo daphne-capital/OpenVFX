@@ -15,8 +15,8 @@
   "by": {
     "blurDisc": "object",
     "hub": "object",
-    "sunRim": "undecided",
-    "slipstream": "undecided",
+    "sunRim": "structure",
+    "slipstream": "structure",
     "washMotes": "material",
     "sunLight": "emission"
   }

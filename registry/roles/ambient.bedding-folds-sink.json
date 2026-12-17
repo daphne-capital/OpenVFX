@@ -17,5 +17,9 @@
     "hollow": "undecided",
     "foldLines": "moving-ribbon",
     "lint": "particles"
-  }
+  },
+  "undecided": [
+    "creases",
+    "hollow"
+  ]
 }

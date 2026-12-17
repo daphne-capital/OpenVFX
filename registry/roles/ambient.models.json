@@ -13,7 +13,7 @@
   "by": {
     "track": "object",
     "beam": "emission",
-    "lamp": "glow-shape",
+    "lamp": "emission",
     "light": "light-layer"
   }
 }

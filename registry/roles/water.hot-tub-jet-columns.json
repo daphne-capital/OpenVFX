@@ -16,7 +16,7 @@
     "tubDeck": "object",
     "pumpLamp": "object",
     "nozzleRipples": "material",
-    "jetColumns": "scene-shape",
+    "jetColumns": "structure",
     "sprayDrops": "material",
     "bubbles": "material"
   }

@@ -8,7 +8,7 @@
     "voiceDoubles": "physical",
     "voiceTrails": "physical",
     "leadChanter": "physical",
-    "chantRing": "physical",
+    "chantRing": "cue",
     "ashMotes": "physical",
     "chantMist": "physical",
     "light": "light"
@@ -17,7 +17,7 @@
     "voiceDoubles": "object",
     "voiceTrails": "material",
     "leadChanter": "object",
-    "chantRing": "undecided",
+    "chantRing": "response-ring",
     "ashMotes": "material",
     "chantMist": "material",
     "light": "light-layer"

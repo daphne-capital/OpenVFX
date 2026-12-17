@@ -6,15 +6,15 @@
   },
   "roles": {
     "scuffs": "physical",
-    "kickWave": "physical",
+    "kickWave": "cue",
     "wallDust": "physical",
     "grit": "physical",
     "kickSpecks": "physical",
     "light": "light"
   },
   "by": {
-    "scuffs": "undecided",
-    "kickWave": "material",
+    "scuffs": "structure",
+    "kickWave": "response-ring",
     "wallDust": "material",
     "grit": "material",
     "kickSpecks": "material",

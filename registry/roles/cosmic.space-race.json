@@ -8,14 +8,17 @@
     "light": "light",
     "board": "physical",
     "plates": "physical",
-    "digits": "physical",
+    "digits": "cue",
     "clacks": "physical"
   },
   "by": {
     "light": "emission",
     "board": "object",
     "plates": "undecided",
-    "digits": "undecided",
+    "digits": "readout",
     "clacks": "particles"
-  }
+  },
+  "undecided": [
+    "plates"
+  ]
 }

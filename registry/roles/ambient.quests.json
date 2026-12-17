@@ -6,14 +6,14 @@
   },
   "roles": {
     "halo": "light",
-    "ping": "physical",
+    "ping": "cue",
     "mark": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "halo": "emission",
-    "ping": "undecided",
+    "ping": "response-ring",
     "mark": "object",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

@@ -14,6 +14,9 @@
     "shimmer": "emission",
     "bar": "object",
     "hotEdge": "undecided",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "hotEdge"
+  ]
 }

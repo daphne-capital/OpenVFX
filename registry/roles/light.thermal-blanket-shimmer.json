@@ -9,7 +9,7 @@
     "crowdRail": "physical",
     "creaseFlash": "light",
     "shoulderRim": "light",
-    "glints": "ornament",
+    "glints": "light",
     "shimmerMotes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "crowdRail": "object",
     "creaseFlash": "emission",
     "shoulderRim": "projected-light",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "shimmerMotes": "material"
   }
 }

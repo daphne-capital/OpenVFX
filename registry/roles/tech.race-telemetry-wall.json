@@ -8,7 +8,7 @@
     "monitorWall": "physical",
     "powerSweep": "physical",
     "speedTrace": "physical",
-    "bootPulse": "light",
+    "bootPulse": "cue",
     "staticSparks": "physical",
     "ventMotes": "physical"
   },
@@ -16,7 +16,7 @@
     "monitorWall": "object",
     "powerSweep": "moving-ribbon",
     "speedTrace": "moving-ribbon",
-    "bootPulse": "lit-layer",
+    "bootPulse": "response-ring",
     "staticSparks": "material",
     "ventMotes": "material"
   }

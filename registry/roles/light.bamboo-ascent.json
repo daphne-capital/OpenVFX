@@ -19,7 +19,7 @@
     "fog": "material",
     "aura": "emission",
     "trail": "material",
-    "halo": "emission",
+    "halo": "optical-ring",
     "light": "emission"
   }
 }

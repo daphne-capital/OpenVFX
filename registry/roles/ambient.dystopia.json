@@ -17,5 +17,9 @@
     "pillars": "object",
     "dome": "object",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "range",
+    "wedge"
+  ]
 }

@@ -9,7 +9,7 @@
     "blades": "physical",
     "housing": "physical",
     "lockRing": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "blades": "object",
     "housing": "object",
     "lockRing": "signal-ring",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

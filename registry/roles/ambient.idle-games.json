@@ -11,7 +11,7 @@
     "flash": "light",
     "crown": "physical",
     "mist": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "coin": "object",
@@ -20,6 +20,6 @@
     "flash": "emission",
     "crown": "particles",
     "mist": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

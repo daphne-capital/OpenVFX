@@ -7,7 +7,7 @@
   "roles": {
     "pad": "physical",
     "column": "physical",
-    "rings": "physical",
+    "rings": "cue",
     "streaks": "physical",
     "motes": "physical",
     "light": "light"
@@ -15,9 +15,12 @@
   "by": {
     "pad": "object",
     "column": "undecided",
-    "rings": "undecided",
+    "rings": "signal-ring",
     "streaks": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

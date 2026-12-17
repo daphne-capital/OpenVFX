@@ -12,6 +12,9 @@
   "by": {
     "floor": "object",
     "band": "undecided",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "band"
+  ]
 }

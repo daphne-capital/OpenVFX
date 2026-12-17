@@ -19,5 +19,9 @@
     "hazeWisps": "material",
     "dustMotes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "gapVeil",
+    "skirtingPool"
+  ]
 }

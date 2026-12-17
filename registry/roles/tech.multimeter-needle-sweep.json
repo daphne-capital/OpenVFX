@@ -17,5 +17,8 @@
     "needle": "object",
     "peak": "undecided",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "peak"
+  ]
 }

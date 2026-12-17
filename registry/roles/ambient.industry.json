@@ -17,5 +17,8 @@
     "sparks": "material",
     "embers": "material",
     "glare": "emission"
-  }
+  },
+  "undecided": [
+    "sheet"
+  ]
 }

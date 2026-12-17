@@ -16,8 +16,12 @@
     "halo": "emission",
     "base": "undecided",
     "tendril": "material",
-    "glint": "emission",
+    "glint": "reflection",
     "bud": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "base",
+    "bud"
+  ]
 }

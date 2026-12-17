@@ -62,6 +62,8 @@ describe('generated files', () => {
       assert.equal(file.sha256, sha256(readFileSync(join(ROOT, file.path))), `${entry.id}: no source rewriting`);
       assert.equal(contentHash(record.files), entry.hash);
       assert.deepEqual(entry.roles, record.roles, `${entry.id}: the part map is also in the compact index`);
+      assert.deepEqual(entry.undecided, record.undecided);
+      for (const name of entry.undecided ?? []) assert.equal(entry.roles[name], 'physical');
       assert.equal(typeof entry.verified, 'boolean');
     }
   });

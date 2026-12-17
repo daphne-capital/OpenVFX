@@ -15,5 +15,8 @@
     "cone": "object",
     "rim": "object",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "air"
+  ]
 }

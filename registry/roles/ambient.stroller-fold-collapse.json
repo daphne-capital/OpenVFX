@@ -18,7 +18,7 @@
     "puffs": "material",
     "frame": "object",
     "arcs": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

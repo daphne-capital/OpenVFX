@@ -8,12 +8,12 @@
     "silt": "physical",
     "specks": "physical",
     "streaks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "silt": "particles",
     "specks": "material",
     "streaks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

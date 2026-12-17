@@ -10,7 +10,7 @@
     "smoke": "physical",
     "tip": "light",
     "sparks": "physical",
-    "pop": "light",
+    "pop": "cue",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "smoke": "material",
     "tip": "glow-shape",
     "sparks": "material",
-    "pop": "glow-shape",
+    "pop": "response-ring",
     "light": "light-layer"
   }
 }

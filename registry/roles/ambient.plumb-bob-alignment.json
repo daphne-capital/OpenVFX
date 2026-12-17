@@ -10,7 +10,7 @@
     "cord": "physical",
     "bob": "physical",
     "glint": "light",
-    "tap": "physical",
+    "tap": "cue",
     "dust": "physical"
   },
   "by": {
@@ -18,8 +18,8 @@
     "swingArc": "material",
     "cord": "object",
     "bob": "object",
-    "glint": "emission",
-    "tap": "particles",
+    "glint": "reflection",
+    "tap": "response-ring",
     "dust": "material"
   }
 }

@@ -15,5 +15,11 @@
     "wedges": "undecided",
     "needles": "undecided",
     "focusRing": "undecided"
-  }
+  },
+  "undecided": [
+    "border",
+    "wedges",
+    "needles",
+    "focusRing"
+  ]
 }

@@ -7,13 +7,16 @@
   "roles": {
     "scope": "physical",
     "sweep": "physical",
-    "blips": "physical",
-    "ping": "physical"
+    "blips": "cue",
+    "ping": "cue"
   },
   "by": {
     "scope": "object",
     "sweep": "undecided",
-    "blips": "undecided",
-    "ping": "undecided"
-  }
+    "blips": "readout",
+    "ping": "response-ring"
+  },
+  "undecided": [
+    "sweep"
+  ]
 }

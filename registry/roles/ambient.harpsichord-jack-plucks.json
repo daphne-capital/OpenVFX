@@ -11,7 +11,7 @@
     "tipOutline": "cue",
     "hopperRail": "physical",
     "clothFibres": "physical",
-    "pluckGlints": "ornament"
+    "pluckGlints": "light"
   },
   "by": {
     "stringLine": "undecided",
@@ -20,6 +20,9 @@
     "tipOutline": "signal",
     "hopperRail": "object",
     "clothFibres": "material",
-    "pluckGlints": "sparkle-sprite"
-  }
+    "pluckGlints": "reflection"
+  },
+  "undecided": [
+    "stringLine"
+  ]
 }

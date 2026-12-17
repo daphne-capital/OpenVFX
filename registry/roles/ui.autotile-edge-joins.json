@@ -10,7 +10,7 @@
     "stitchSeam": "light",
     "stitchNeedle": "cue",
     "weldSparks": "physical",
-    "snapGlints": "ornament"
+    "snapGlints": "light"
   },
   "by": {
     "tileBodies": "object",
@@ -18,6 +18,6 @@
     "stitchSeam": "lit-layer",
     "stitchNeedle": "readout",
     "weldSparks": "material",
-    "snapGlints": "sparkle-sprite"
+    "snapGlints": "reflection"
   }
 }

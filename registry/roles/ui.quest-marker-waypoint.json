@@ -9,15 +9,15 @@
     "tag": "physical",
     "pulse": "cue",
     "motes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "shadow": "material",
     "tag": "object",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "motes": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

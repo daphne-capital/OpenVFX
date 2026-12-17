@@ -13,5 +13,10 @@
     "panels": "undecided",
     "trim": "undecided",
     "seam": "undecided"
-  }
+  },
+  "undecided": [
+    "panels",
+    "trim",
+    "seam"
+  ]
 }

@@ -12,6 +12,6 @@
   "by": {
     "leaf": "object",
     "dew": "scene-shape",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

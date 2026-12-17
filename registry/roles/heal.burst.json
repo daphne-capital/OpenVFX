@@ -19,5 +19,8 @@
     "crosses": "particles",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

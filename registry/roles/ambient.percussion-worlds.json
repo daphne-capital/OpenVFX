@@ -17,7 +17,10 @@
     "stick": "object",
     "tip": "lit-layer",
     "crescent": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "crescent"
+  ]
 }

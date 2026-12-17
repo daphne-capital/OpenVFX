@@ -19,5 +19,9 @@
     "shoots": "undecided",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "turf",
+    "shoots"
+  ]
 }

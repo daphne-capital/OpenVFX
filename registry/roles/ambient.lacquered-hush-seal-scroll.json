@@ -19,5 +19,8 @@
     "hushRing": "lit-layer",
     "waxDrops": "material",
     "heatVapor": "material"
-  }
+  },
+  "undecided": [
+    "lacquerPool"
+  ]
 }

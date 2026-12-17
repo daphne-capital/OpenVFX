@@ -17,7 +17,7 @@
     "balloon": "object",
     "word": "text-layer",
     "sparks": "material",
-    "pop": "signal-ring",
+    "pop": "response-ring",
     "light": "light-layer"
   }
 }

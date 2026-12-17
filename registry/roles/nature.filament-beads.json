@@ -13,7 +13,7 @@
   "by": {
     "filament": "object",
     "beads": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "spores": "material"
   }
 }

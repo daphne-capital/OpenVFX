@@ -17,5 +17,8 @@
     "ffChevrons": "signal",
     "tearRibbons": "material",
     "staticFlecks": "material"
-  }
+  },
+  "undecided": [
+    "smearStrip"
+  ]
 }

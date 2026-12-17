@@ -21,5 +21,8 @@
     "chalkDust": "material",
     "claySpecks": "material",
     "dawnLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "drillMarks"
+  ]
 }

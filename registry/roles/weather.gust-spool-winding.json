@@ -17,7 +17,7 @@
     "spool": "object",
     "motes": "material",
     "light": "light-layer",
-    "strands": "undecided",
+    "strands": "structure",
     "sheenRings": "emission"
   }
 }

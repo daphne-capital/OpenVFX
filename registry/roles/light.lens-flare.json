@@ -6,7 +6,7 @@
   },
   "roles": {
     "ghosts": "light",
-    "rings": "physical",
+    "rings": "light",
     "halo": "light",
     "streak": "physical",
     "star": "ornament",
@@ -14,7 +14,7 @@
   },
   "by": {
     "ghosts": "projected-light",
-    "rings": "undecided",
+    "rings": "optical-ring",
     "halo": "emission",
     "streak": "material",
     "star": "star-mark",

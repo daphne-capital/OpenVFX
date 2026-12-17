@@ -9,13 +9,13 @@
     "bloom": "light",
     "ribbons": "physical",
     "sparks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "hands": "object",
     "bloom": "emission",
     "ribbons": "material",
     "sparks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

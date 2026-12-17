@@ -10,7 +10,7 @@
     "leadSpark": "physical",
     "pinPings": "physical",
     "sparks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "embers": "physical"
   },
   "by": {
@@ -19,7 +19,10 @@
     "leadSpark": "material",
     "pinPings": "undecided",
     "sparks": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "embers": "material"
-  }
+  },
+  "undecided": [
+    "pinPings"
+  ]
 }

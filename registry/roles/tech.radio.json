@@ -19,5 +19,9 @@
     "needle": "undecided",
     "static": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lamps",
+    "needle"
+  ]
 }

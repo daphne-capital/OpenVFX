@@ -14,7 +14,7 @@
   "by": {
     "sheen": "emission",
     "ripple": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "echoes": "emission",
     "motes": "material"
   }

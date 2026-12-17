@@ -19,5 +19,9 @@
     "seam": "undecided",
     "vents": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "crust",
+    "seam"
+  ]
 }

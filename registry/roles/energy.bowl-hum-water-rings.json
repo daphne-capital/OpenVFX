@@ -8,7 +8,7 @@
     "waterRings": "physical",
     "bowlRim": "physical",
     "strikeFlash": "cue",
-    "humWaves": "physical",
+    "humWaves": "cue",
     "droplets": "physical",
     "goldSpecks": "physical",
     "light": "light"
@@ -17,7 +17,7 @@
     "waterRings": "material",
     "bowlRim": "object",
     "strikeFlash": "signal-ring",
-    "humWaves": "material",
+    "humWaves": "response-ring",
     "droplets": "material",
     "goldSpecks": "material",
     "light": "light-layer"

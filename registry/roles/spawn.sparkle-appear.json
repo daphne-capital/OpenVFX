@@ -14,7 +14,7 @@
   },
   "by": {
     "stars": "star-mark",
-    "glint": "emission",
+    "glint": "reflection",
     "ring": "signal-ring",
     "sparkles": "symbol",
     "motes": "material",

@@ -6,7 +6,7 @@
   },
   "roles": {
     "sparkles": "ornament",
-    "glints": "ornament",
+    "glints": "light",
     "mark": "physical",
     "rings": "cue",
     "flash": "light",
@@ -14,10 +14,13 @@
   },
   "by": {
     "sparkles": "symbol",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "mark": "undecided",
     "rings": "signal-ring",
     "flash": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "mark"
+  ]
 }

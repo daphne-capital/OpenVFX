@@ -21,5 +21,8 @@
     "shimmers": "particles",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "cone"
+  ]
 }

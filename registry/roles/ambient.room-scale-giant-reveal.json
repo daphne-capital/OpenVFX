@@ -13,10 +13,10 @@
     "rafterDust": "physical"
   },
   "by": {
-    "skyBreak": "undecided",
+    "skyBreak": "structure",
     "recedeTracks": "object",
     "rafters": "object",
-    "giantHalo": "emission",
+    "giantHalo": "optical-ring",
     "thatchDebris": "material",
     "rafterDust": "material"
   }

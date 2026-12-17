@@ -17,5 +17,8 @@
     "runoffSheet": "undecided",
     "bankReeds": "object",
     "rainDrops": "material"
-  }
+  },
+  "undecided": [
+    "runoffSheet"
+  ]
 }

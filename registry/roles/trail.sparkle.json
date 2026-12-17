@@ -15,7 +15,7 @@
   "by": {
     "wake": "material",
     "motes": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "stars": "star-mark",
     "head": "particles",
     "light": "light-layer"

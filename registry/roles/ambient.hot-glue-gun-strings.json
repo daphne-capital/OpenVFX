@@ -9,7 +9,7 @@
     "nozzle": "physical",
     "thread": "physical",
     "wisps": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "droplets": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "nozzle": "object",
     "thread": "material",
     "wisps": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "droplets": "material",
     "light": "light-layer"
   }

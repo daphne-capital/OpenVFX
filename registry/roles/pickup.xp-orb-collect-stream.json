@@ -16,7 +16,7 @@
     "splitBloom": "signal-ring",
     "streamArcs": "material",
     "orbs": "particles",
-    "collectPop": "signal-ring",
+    "collectPop": "response-ring",
     "sparkles": "symbol",
     "light": "light-layer"
   }

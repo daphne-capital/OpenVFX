@@ -15,7 +15,7 @@
     "water": "material",
     "roots": "object",
     "drips": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

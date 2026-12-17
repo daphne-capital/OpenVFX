@@ -17,5 +17,8 @@
     "lanterns": "object",
     "frameEdge": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "frameEdge"
+  ]
 }

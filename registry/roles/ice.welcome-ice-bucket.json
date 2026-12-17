@@ -9,15 +9,15 @@
     "iceMound": "physical",
     "bucket": "physical",
     "cubes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "coldMist": "physical"
   },
   "by": {
-    "chillRing": "signal-ring",
+    "chillRing": "response-ring",
     "iceMound": "material",
     "bucket": "object",
     "cubes": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "coldMist": "material"
   }
 }

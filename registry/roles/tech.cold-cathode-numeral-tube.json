@@ -18,7 +18,7 @@
     "traces": "object",
     "bulb": "object",
     "cathode": "object",
-    "halo": "emission",
+    "halo": "optical-ring",
     "ions": "particles",
     "light": "light-layer"
   }

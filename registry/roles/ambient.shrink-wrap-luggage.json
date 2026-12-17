@@ -9,7 +9,7 @@
     "suitcase": "physical",
     "filmRibbon": "physical",
     "filmSpool": "physical",
-    "sheenGlints": "ornament",
+    "sheenGlints": "light",
     "boothLight": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "suitcase": "object",
     "filmRibbon": "material",
     "filmSpool": "object",
-    "sheenGlints": "sparkle-sprite",
+    "sheenGlints": "reflection",
     "boothLight": "light-layer"
   }
 }

@@ -21,5 +21,8 @@
     "petals": "material",
     "breezeMotes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "breezeRing"
+  ]
 }

@@ -16,6 +16,6 @@
     "slideStreak": "material",
     "saltBars": "object",
     "dustPuffs": "material",
-    "sunGlint": "emission"
+    "sunGlint": "reflection"
   }
 }

@@ -17,5 +17,8 @@
     "trails": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "vignette"
+  ]
 }

@@ -11,7 +11,7 @@
     "petal": "physical",
     "seam": "physical",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -21,7 +21,7 @@
     "petal": "object",
     "seam": "material",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

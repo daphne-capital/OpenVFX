@@ -14,7 +14,7 @@
     "light": "light"
   },
   "by": {
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "drums": "readout",
     "housing": "object",
     "ratchet": "object",

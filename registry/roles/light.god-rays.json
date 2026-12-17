@@ -8,14 +8,14 @@
     "canopyGlow": "light",
     "rays": "light",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "canopyGlow": "emission",
     "rays": "emission",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

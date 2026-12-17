@@ -13,9 +13,13 @@
   },
   "by": {
     "band": "undecided",
-    "glint": "emission",
+    "glint": "reflection",
     "ghosts": "undecided",
     "streaks": "material",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "band",
+    "ghosts"
+  ]
 }

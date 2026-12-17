@@ -9,7 +9,7 @@
     "core": "physical",
     "wisps": "physical",
     "motes": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "core": "material",
     "wisps": "material",
     "motes": "material",
-    "pulse": "particles",
+    "pulse": "response-ring",
     "light": "light-layer"
   }
 }

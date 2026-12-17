@@ -13,7 +13,7 @@
   "by": {
     "tint": "material",
     "crystals": "material",
-    "glint": "emission",
+    "glint": "reflection",
     "drips": "material"
   }
 }

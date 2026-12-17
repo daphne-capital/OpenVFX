@@ -8,14 +8,17 @@
     "plate": "physical",
     "bloom": "light",
     "bulbs": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "plate": "object",
     "bloom": "emission",
     "bulbs": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "bulbs"
+  ]
 }

@@ -10,7 +10,7 @@
     "pole": "physical",
     "puff": "physical",
     "crystals": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "pole": "object",
     "puff": "material",
     "crystals": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -12,7 +12,7 @@
   },
   "by": {
     "button": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "reflection": "material",
     "sparks": "material"
   }

@@ -16,7 +16,7 @@
     "frost": "material",
     "spikes": "material",
     "mist": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "shards": "material",
     "light": "light-layer"
   }

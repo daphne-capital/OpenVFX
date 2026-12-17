@@ -8,7 +8,7 @@
     "glow": "light",
     "frame": "physical",
     "chevrons": "cue",
-    "digits": "physical",
+    "digits": "cue",
     "sparks": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "glow": "emission",
     "frame": "object",
     "chevrons": "signal",
-    "digits": "undecided",
+    "digits": "readout",
     "sparks": "material",
     "light": "light-layer"
   }

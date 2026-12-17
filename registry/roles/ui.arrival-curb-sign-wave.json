@@ -9,7 +9,7 @@
     "pingRing": "cue",
     "waveArcs": "physical",
     "placard": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "pingRing": "signal-ring",
     "waveArcs": "material",
     "placard": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material",
     "light": "light-layer"
   }

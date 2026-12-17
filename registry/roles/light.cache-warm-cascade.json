@@ -10,7 +10,7 @@
     "cascadeWave": "physical",
     "warmMotes": "physical",
     "waxSparks": "physical",
-    "horizonGlints": "ornament"
+    "horizonGlints": "light"
   },
   "by": {
     "tieredWall": "object",
@@ -18,6 +18,6 @@
     "cascadeWave": "material",
     "warmMotes": "material",
     "waxSparks": "material",
-    "horizonGlints": "sparkle-sprite"
+    "horizonGlints": "reflection"
   }
 }

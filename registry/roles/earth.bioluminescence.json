@@ -15,5 +15,8 @@
     "wash": "undecided",
     "bow": "object",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "wash"
+  ]
 }

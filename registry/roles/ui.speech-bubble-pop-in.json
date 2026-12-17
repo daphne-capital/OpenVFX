@@ -14,7 +14,7 @@
   "by": {
     "bubble": "object",
     "dots": "object",
-    "popRing": "signal-ring",
+    "popRing": "response-ring",
     "puffs": "material",
     "sparkles": "symbol"
   }

@@ -6,16 +6,16 @@
   },
   "roles": {
     "aura": "light",
-    "brackets": "physical",
+    "brackets": "cue",
     "pulse": "cue",
     "glints": "light",
     "motes": "physical"
   },
   "by": {
     "aura": "lit-layer",
-    "brackets": "undecided",
-    "pulse": "signal-ring",
-    "glints": "emission",
+    "brackets": "readout",
+    "pulse": "response-ring",
+    "glints": "reflection",
     "motes": "material"
   }
 }

@@ -7,17 +7,17 @@
   "roles": {
     "board": "physical",
     "fruit": "physical",
-    "thudRing": "physical",
+    "thudRing": "cue",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "board": "object",
     "fruit": "object",
-    "thudRing": "undecided",
+    "thudRing": "response-ring",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -19,5 +19,8 @@
     "flash": "signal-ring",
     "shimmer": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

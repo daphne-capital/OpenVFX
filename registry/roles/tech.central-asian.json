@@ -23,5 +23,8 @@
     "rim": "undecided",
     "dust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rim"
+  ]
 }

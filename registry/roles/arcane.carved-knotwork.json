@@ -19,5 +19,10 @@
     "knotwork": "undecided",
     "pulse": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "pits",
+    "knotwork",
+    "pulse"
+  ]
 }

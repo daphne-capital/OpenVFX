@@ -15,5 +15,9 @@
     "column": "undecided",
     "rings": "signal-ring",
     "droplets": "material"
-  }
+  },
+  "undecided": [
+    "film",
+    "column"
+  ]
 }

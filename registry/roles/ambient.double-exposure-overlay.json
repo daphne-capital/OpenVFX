@@ -13,7 +13,7 @@
     "dustMotes": "physical"
   },
   "by": {
-    "backlitHalo": "emission",
+    "backlitHalo": "optical-ring",
     "mistDrift": "material",
     "profile": "object",
     "filmFrame": "object",

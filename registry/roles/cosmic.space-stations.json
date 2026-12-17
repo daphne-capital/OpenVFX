@@ -19,5 +19,8 @@
     "latches": "object",
     "seal": "lit-layer",
     "frost": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

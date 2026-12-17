@@ -21,5 +21,9 @@
     "farLight": "emission",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shaft",
+    "rim"
+  ]
 }

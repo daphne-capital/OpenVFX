@@ -13,5 +13,9 @@
     "slats": "undecided",
     "sheen": "emission",
     "edges": "undecided"
-  }
+  },
+  "undecided": [
+    "slats",
+    "edges"
+  ]
 }

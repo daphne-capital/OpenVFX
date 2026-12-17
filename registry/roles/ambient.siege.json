@@ -21,7 +21,7 @@
     "weight": "object",
     "stone": "object",
     "dust": "material",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "splinters": "material"
   }
 }

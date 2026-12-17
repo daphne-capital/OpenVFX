@@ -21,5 +21,8 @@
     "rivetBeads": "material",
     "crownSparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "crownBurst"
+  ]
 }

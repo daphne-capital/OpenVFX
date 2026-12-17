@@ -17,5 +17,8 @@
     "frame": "object",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "spill"
+  ]
 }

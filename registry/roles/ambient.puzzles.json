@@ -18,6 +18,9 @@
     "gems": "object",
     "ring": "undecided",
     "sparks": "material",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "ring"
+  ]
 }

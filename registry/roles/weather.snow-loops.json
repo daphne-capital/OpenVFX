@@ -8,12 +8,12 @@
     "loopAura": "light",
     "loops": "physical",
     "flakes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "loopAura": "lit-layer",
     "loops": "moving-ribbon",
     "flakes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

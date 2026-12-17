@@ -15,7 +15,10 @@
     "shroud": "material",
     "wisps": "material",
     "eyes": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "eyes"
+  ]
 }

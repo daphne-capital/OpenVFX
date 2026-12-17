@@ -8,7 +8,7 @@
     "table": "physical",
     "coil": "physical",
     "crest": "light",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "table": "object",
     "coil": "object",
     "crest": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material",
     "light": "light-layer"
   }

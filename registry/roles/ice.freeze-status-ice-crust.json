@@ -8,8 +8,8 @@
     "crust": "physical",
     "rosette": "physical",
     "seed": "physical",
-    "chillRing": "physical",
-    "glints": "ornament",
+    "chillRing": "cue",
+    "glints": "light",
     "frostDust": "physical",
     "light": "light"
   },
@@ -17,8 +17,8 @@
     "crust": "scene-shape",
     "rosette": "scene-shape",
     "seed": "material",
-    "chillRing": "undecided",
-    "glints": "sparkle-sprite",
+    "chillRing": "response-ring",
+    "glints": "reflection",
     "frostDust": "material",
     "light": "light-layer"
   }

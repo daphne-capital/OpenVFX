@@ -17,5 +17,8 @@
     "hand": "object",
     "edge": "undecided",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "edge"
+  ]
 }

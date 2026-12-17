@@ -11,7 +11,11 @@
   },
   "by": {
     "splatter": "undecided",
-    "blots": "undecided",
+    "blots": "structure",
     "bleed": "undecided"
-  }
+  },
+  "undecided": [
+    "splatter",
+    "bleed"
+  ]
 }

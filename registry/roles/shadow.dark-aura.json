@@ -19,5 +19,9 @@
     "wisps": "material",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pool",
+    "pulse"
+  ]
 }

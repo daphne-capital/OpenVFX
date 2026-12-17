@@ -16,7 +16,7 @@
     "frame": "object",
     "trace": "readout",
     "pulse": "readout",
-    "glints": "emission",
+    "glints": "reflection",
     "sparks": "material",
     "light": "light-layer"
   }

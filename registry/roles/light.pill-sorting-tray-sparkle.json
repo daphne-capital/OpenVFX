@@ -8,7 +8,7 @@
     "tray": "physical",
     "compartment": "physical",
     "bloom": "light",
-    "glints": "ornament",
+    "glints": "light",
     "sparkles": "ornament",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "tray": "object",
     "compartment": "object",
     "bloom": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "sparkles": "symbol",
     "light": "light-layer"
   }

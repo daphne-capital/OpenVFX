@@ -5,7 +5,7 @@
     "effects/ui/new-high-score-flare.ts": "c3c109873bc907949c8d17865abb58931fc5ea40231356a711a745521b82b8d3"
   },
   "roles": {
-    "ring": "cue",
+    "ring": "light",
     "frame": "physical",
     "digits": "cue",
     "sweep": "cue",
@@ -13,7 +13,7 @@
     "motes": "physical"
   },
   "by": {
-    "ring": "signal-ring",
+    "ring": "optical-ring",
     "frame": "object",
     "digits": "readout",
     "sweep": "readout",

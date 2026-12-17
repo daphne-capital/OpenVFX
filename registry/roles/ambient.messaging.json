@@ -8,14 +8,17 @@
     "glow": "light",
     "bubble": "physical",
     "dots": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "motes": "physical"
   },
   "by": {
     "glow": "emission",
     "bubble": "object",
     "dots": "undecided",
-    "pulse": "undecided",
+    "pulse": "response-ring",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

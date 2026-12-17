@@ -9,7 +9,7 @@
     "mistArc": "physical",
     "wristFocus": "physical",
     "petals": "physical",
-    "dewGlints": "ornament",
+    "dewGlints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "mistArc": "material",
     "wristFocus": "scene-shape",
     "petals": "material",
-    "dewGlints": "sparkle-sprite",
+    "dewGlints": "reflection",
     "light": "light-layer"
   }
 }

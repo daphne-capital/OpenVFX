@@ -6,20 +6,20 @@
   },
   "roles": {
     "well": "physical",
-    "rimGlow": "cue",
+    "rimGlow": "light",
     "frostCrust": "physical",
     "iceShards": "physical",
     "bubbles": "physical",
-    "rimeGlints": "ornament",
+    "rimeGlints": "light",
     "light": "light"
   },
   "by": {
     "well": "object",
-    "rimGlow": "signal-ring",
+    "rimGlow": "optical-ring",
     "frostCrust": "material",
     "iceShards": "material",
     "bubbles": "material",
-    "rimeGlints": "sparkle-sprite",
+    "rimeGlints": "reflection",
     "light": "light-layer"
   }
 }

@@ -13,7 +13,7 @@
   },
   "by": {
     "thread": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "spider": "object",
     "rafter": "object",
     "motes": "material"

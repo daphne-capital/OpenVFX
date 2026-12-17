@@ -17,7 +17,7 @@
   "by": {
     "warning": "signal",
     "crater": "material",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "smoke": "material",
     "tail": "material",
     "meteor": "glow-shape",

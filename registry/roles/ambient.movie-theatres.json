@@ -13,7 +13,7 @@
     "splashes": "physical"
   },
   "by": {
-    "streetGlints": "emission",
+    "streetGlints": "reflection",
     "lightCone": "emission",
     "rain": "material",
     "marquee": "object",

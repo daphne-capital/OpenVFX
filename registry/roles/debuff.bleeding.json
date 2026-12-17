@@ -17,5 +17,8 @@
     "drips": "material",
     "spurts": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pulse"
+  ]
 }

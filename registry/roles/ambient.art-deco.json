@@ -9,7 +9,7 @@
     "cloth": "physical",
     "beam": "light",
     "rays": "light",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "cloth": "object",
     "beam": "emission",
     "rays": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

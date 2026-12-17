@@ -6,7 +6,7 @@
   },
   "roles": {
     "carrierHatch": "physical",
-    "signalRings": "physical",
+    "signalRings": "cue",
     "tailStreaks": "physical",
     "lureDrones": "physical",
     "ventPuffs": "physical",
@@ -16,7 +16,7 @@
   },
   "by": {
     "carrierHatch": "object",
-    "signalRings": "undecided",
+    "signalRings": "response-ring",
     "tailStreaks": "material",
     "lureDrones": "object",
     "ventPuffs": "material",

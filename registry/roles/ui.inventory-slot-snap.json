@@ -9,7 +9,7 @@
     "snapPulse": "cue",
     "liftTrail": "physical",
     "keyGhost": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "snapPulse": "readout",
     "liftTrail": "material",
     "keyGhost": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material",
     "light": "light-layer"
   }

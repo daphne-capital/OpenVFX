@@ -17,5 +17,8 @@
     "clicks": "particles",
     "cube": "object",
     "room": "object"
-  }
+  },
+  "undecided": [
+    "grid"
+  ]
 }

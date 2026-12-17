@@ -17,5 +17,8 @@
     "beam": "emission",
     "grain": "material",
     "ribs": "undecided"
-  }
+  },
+  "undecided": [
+    "ribs"
+  ]
 }

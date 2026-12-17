@@ -17,9 +17,12 @@
     "stasisSeal": "undecided",
     "hexArcs": "material",
     "watch": "object",
-    "freezePulse": "signal-ring",
-    "glints": "emission",
+    "freezePulse": "response-ring",
+    "glints": "reflection",
     "shards": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "stasisSeal"
+  ]
 }

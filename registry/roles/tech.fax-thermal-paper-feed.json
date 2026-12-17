@@ -19,5 +19,8 @@
     "scanLine": "undecided",
     "fluff": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "scanLine"
+  ]
 }

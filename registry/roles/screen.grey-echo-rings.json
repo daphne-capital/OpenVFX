@@ -7,11 +7,14 @@
   "roles": {
     "veil": "physical",
     "wake": "physical",
-    "rings": "physical"
+    "rings": "cue"
   },
   "by": {
     "veil": "undecided",
     "wake": "material",
-    "rings": "undecided"
-  }
+    "rings": "signal-ring"
+  },
+  "undecided": [
+    "veil"
+  ]
 }

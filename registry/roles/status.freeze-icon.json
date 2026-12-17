@@ -15,7 +15,7 @@
   },
   "by": {
     "flake": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "ring": "signal-ring",
     "haloGlow": "emission",
     "motes": "material",

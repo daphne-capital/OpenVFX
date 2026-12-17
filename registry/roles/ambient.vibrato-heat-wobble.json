@@ -21,5 +21,8 @@
     "shimmerMotes": "material",
     "dustEddies": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "heatBands"
+  ]
 }

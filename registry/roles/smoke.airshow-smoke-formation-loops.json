@@ -9,13 +9,13 @@
     "cornerLinks": "physical",
     "aircraft": "physical",
     "puffs": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "streams": "material",
     "cornerLinks": "moving-ribbon",
     "aircraft": "object",
     "puffs": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

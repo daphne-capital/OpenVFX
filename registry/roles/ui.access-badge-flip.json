@@ -16,7 +16,7 @@
     "deskShadow": "material",
     "lanyard": "object",
     "badgeCard": "object",
-    "edgeGlint": "emission",
+    "edgeGlint": "reflection",
     "clackSparks": "material",
     "light": "light-layer"
   }

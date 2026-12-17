@@ -7,6 +7,8 @@ import { PART_ROLES } from '../../core/context.ts';
 export const rolesFile = (id) => `registry/roles/${id}.json`;
 const map = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
+const provisional = (by) => Object.keys(by).filter((name) => by[name] === 'undecided');
+
 /** Gate records can outlive a removed part. Only names the live builds actually called are evidence here. */
 export const drawnParts = (ev) => Object.keys(ev.parts).filter((name) => ev.parts[name].kind.length);
 
@@ -24,6 +26,10 @@ export function roleProblems(record, id, file, hash, parts) {
     if (typeof record.by[name] !== 'string' || !record.by[name].trim()) errors.push(`${name}: missing rule`);
   }
   for (const name of Object.keys(record.by)) if (!Object.hasOwn(record.roles, name)) errors.push(`${name}: rule without a role`);
+  const pending = provisional(record.by);
+  if (record.undecided !== undefined && (!Array.isArray(record.undecided) || record.undecided.length !== pending.length ||
+      pending.some((name) => !record.undecided.includes(name)))) errors.push('undecided must list exactly the provisional parts');
+  for (const name of pending) if (record.roles[name] !== 'physical') errors.push(`${name}: undecided must be provisional physical`);
   if (names) for (const name of names) if (!Object.hasOwn(record.roles, name)) errors.push(`${name}: missing role`);
   return errors;
 }
@@ -37,5 +43,5 @@ export function readRoles(root, file, { parts, hash } = {}) {
   try { record = JSON.parse(readFileSync(path, 'utf8')); } catch { return { problems: ['cannot read JSON'] }; }
   hash ??= createHash('sha256').update(readFileSync(join(root, file))).digest('hex');
   const problems = roleProblems(record, id, file, hash, parts);
-  return problems.length ? { problems } : { roles: record.roles, by: record.by, problems };
+  return problems.length ? { problems } : { roles: record.roles, by: record.by, undecided: provisional(record.by), problems };
 }

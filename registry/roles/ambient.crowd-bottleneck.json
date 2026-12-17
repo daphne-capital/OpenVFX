@@ -13,5 +13,8 @@
     "rails": "object",
     "arrows": "object",
     "walkers": "undecided"
-  }
+  },
+  "undecided": [
+    "walkers"
+  ]
 }

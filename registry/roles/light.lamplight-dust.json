@@ -9,7 +9,7 @@
     "beam": "light",
     "cloud": "physical",
     "motes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "lampGlow": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "beam": "lit-layer",
     "cloud": "material",
     "motes": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "lampGlow": "emission"
   }
 }

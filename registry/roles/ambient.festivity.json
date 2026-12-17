@@ -21,5 +21,8 @@
     "glitter": "symbol",
     "smoke": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shell"
+  ]
 }

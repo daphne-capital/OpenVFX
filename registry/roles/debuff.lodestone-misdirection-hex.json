@@ -14,12 +14,12 @@
     "light": "light"
   },
   "by": {
-    "hexPulse": "signal-ring",
+    "hexPulse": "response-ring",
     "compassDial": "object",
     "bearingThread": "material",
     "needle": "object",
     "filings": "particles",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

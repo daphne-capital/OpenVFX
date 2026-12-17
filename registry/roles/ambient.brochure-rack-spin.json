@@ -7,7 +7,7 @@
   "roles": {
     "carouselRack": "physical",
     "spinArc": "physical",
-    "bearingGlint": "cue",
+    "bearingGlint": "light",
     "lobbyMotes": "physical",
     "rattleSlips": "physical",
     "draftWisps": "physical"
@@ -15,7 +15,7 @@
   "by": {
     "carouselRack": "object",
     "spinArc": "material",
-    "bearingGlint": "signal-ring",
+    "bearingGlint": "reflection",
     "lobbyMotes": "material",
     "rattleSlips": "particles",
     "draftWisps": "material"

@@ -19,5 +19,8 @@
     "glyphs": "symbol",
     "shudder": "particles",
     "ash": "material"
-  }
+  },
+  "undecided": [
+    "pool"
+  ]
 }

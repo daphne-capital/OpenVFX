@@ -7,7 +7,7 @@
   "roles": {
     "net": "physical",
     "rush": "physical",
-    "shock": "physical",
+    "shock": "cue",
     "ball": "physical",
     "streak": "physical",
     "dust": "physical"
@@ -15,7 +15,7 @@
   "by": {
     "net": "object",
     "rush": "particles",
-    "shock": "undecided",
+    "shock": "response-ring",
     "ball": "object",
     "streak": "material",
     "dust": "material"

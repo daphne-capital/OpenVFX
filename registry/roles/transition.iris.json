@@ -11,5 +11,9 @@
   "by": {
     "cover": "undecided",
     "rim": "undecided"
-  }
+  },
+  "undecided": [
+    "cover",
+    "rim"
+  ]
 }

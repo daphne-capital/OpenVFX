@@ -13,5 +13,10 @@
     "pool": "undecided",
     "creep": "undecided",
     "dim": "undecided"
-  }
+  },
+  "undecided": [
+    "pool",
+    "creep",
+    "dim"
+  ]
 }

@@ -19,5 +19,8 @@
     "sun": "glow-shape",
     "pollen": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "stem"
+  ]
 }

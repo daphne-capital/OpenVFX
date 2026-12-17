@@ -7,13 +7,17 @@
   "roles": {
     "centre": "physical",
     "rim": "light",
-    "echo": "physical",
+    "echo": "cue",
     "lamps": "physical"
   },
   "by": {
     "centre": "undecided",
     "rim": "projected-light",
-    "echo": "undecided",
+    "echo": "response-ring",
     "lamps": "undecided"
-  }
+  },
+  "undecided": [
+    "centre",
+    "lamps"
+  ]
 }

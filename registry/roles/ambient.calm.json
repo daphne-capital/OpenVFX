@@ -17,5 +17,11 @@
     "dot": "undecided",
     "ticks": "undecided",
     "glow": "emission"
-  }
+  },
+  "undecided": [
+    "fill",
+    "ring",
+    "dot",
+    "ticks"
+  ]
 }

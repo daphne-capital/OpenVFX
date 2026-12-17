@@ -17,7 +17,7 @@
     "heatSheen": "emission",
     "steelRoller": "object",
     "coolingSteam": "material",
-    "rimGlints": "emission",
+    "rimGlints": "reflection",
     "light": "light-layer"
   }
 }

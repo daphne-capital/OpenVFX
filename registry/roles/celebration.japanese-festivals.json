@@ -18,6 +18,6 @@
     "bearers": "object",
     "shrine": "object",
     "lanterns": "object",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

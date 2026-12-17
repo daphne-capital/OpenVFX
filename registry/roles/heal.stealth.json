@@ -19,5 +19,8 @@
     "wave": "material",
     "cast": "undecided",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "cast"
+  ]
 }

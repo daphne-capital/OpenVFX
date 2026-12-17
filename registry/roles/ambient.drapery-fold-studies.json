@@ -19,5 +19,8 @@
     "rakingBeam": "lit-layer",
     "lamp": "object",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "ridgeLines"
+  ]
 }

@@ -18,8 +18,11 @@
     "unspoolRope": "material",
     "lightThread": "material",
     "jointNodes": "undecided",
-    "scaleGlints": "emission",
+    "scaleGlints": "reflection",
     "shedDust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "jointNodes"
+  ]
 }

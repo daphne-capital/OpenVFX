@@ -21,5 +21,9 @@
     "nozzle": "object",
     "flecks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "trace",
+    "lamp"
+  ]
 }

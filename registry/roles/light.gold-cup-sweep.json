@@ -13,7 +13,10 @@
   "by": {
     "cup": "object",
     "sheen": "emission",
-    "glints": "emission",
+    "glints": "reflection",
     "static": "undecided"
-  }
+  },
+  "undecided": [
+    "static"
+  ]
 }

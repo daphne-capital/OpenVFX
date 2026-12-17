@@ -15,5 +15,9 @@
     "hum": "undecided",
     "orbit": "undecided",
     "steam": "material"
-  }
+  },
+  "undecided": [
+    "hum",
+    "orbit"
+  ]
 }

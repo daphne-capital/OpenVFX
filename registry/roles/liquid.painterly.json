@@ -12,7 +12,7 @@
   },
   "by": {
     "paint": "scene-shape",
-    "glints": "emission",
+    "glints": "reflection",
     "lamp": "object",
     "flecks": "material"
   }

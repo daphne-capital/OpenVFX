@@ -7,14 +7,14 @@
   "roles": {
     "mound": "physical",
     "tamper": "physical",
-    "shockwave": "light",
+    "shockwave": "cue",
     "dustPuffs": "physical",
     "clayClods": "physical"
   },
   "by": {
     "mound": "object",
     "tamper": "object",
-    "shockwave": "lit-layer",
+    "shockwave": "response-ring",
     "dustPuffs": "material",
     "clayClods": "particles"
   }

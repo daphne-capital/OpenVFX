@@ -16,6 +16,6 @@
     "contacts": "object",
     "wake": "material",
     "pulse": "glow-shape",
-    "glint": "emission"
+    "glint": "reflection"
   }
 }

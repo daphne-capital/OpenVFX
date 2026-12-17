@@ -16,6 +16,6 @@
     "zs": "readout",
     "sparkles": "symbol",
     "light": "light-layer",
-    "pop": "signal-ring"
+    "pop": "response-ring"
   }
 }

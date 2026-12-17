@@ -17,5 +17,9 @@
     "wing": "object",
     "vortex": "undecided",
     "puffs": "material"
-  }
+  },
+  "undecided": [
+    "sweep",
+    "vortex"
+  ]
 }

@@ -15,5 +15,9 @@
     "filmGate": "object",
     "shutterBlades": "object",
     "edgeRim": "undecided"
-  }
+  },
+  "undecided": [
+    "negativeField",
+    "edgeRim"
+  ]
 }

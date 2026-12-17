@@ -9,13 +9,18 @@
     "triangle": "physical",
     "square": "physical",
     "line": "physical",
-    "snap": "physical"
+    "snap": "cue"
   },
   "by": {
     "circle": "undecided",
     "triangle": "undecided",
     "square": "undecided",
     "line": "moving-ribbon",
-    "snap": "particles"
-  }
+    "snap": "response-ring"
+  },
+  "undecided": [
+    "circle",
+    "triangle",
+    "square"
+  ]
 }

@@ -18,7 +18,7 @@
     "pad": "object",
     "lead": "object",
     "flash": "emission",
-    "glowRing": "emission",
+    "glowRing": "optical-ring",
     "stutterArc": "material",
     "sparks": "material",
     "glitchBits": "particles",

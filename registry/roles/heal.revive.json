@@ -21,5 +21,8 @@
     "bloom": "emission",
     "waveRing": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "shaft"
+  ]
 }

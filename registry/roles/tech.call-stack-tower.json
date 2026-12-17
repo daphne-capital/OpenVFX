@@ -17,5 +17,8 @@
     "activeRim": "undecided",
     "spineBeams": "emission",
     "stackSparks": "material"
-  }
+  },
+  "undecided": [
+    "activeRim"
+  ]
 }

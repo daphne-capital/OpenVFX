@@ -8,14 +8,14 @@
     "windowSky": "light",
     "shade": "physical",
     "rails": "physical",
-    "notchClicks": "physical",
+    "notchClicks": "cue",
     "motes": "physical"
   },
   "by": {
     "windowSky": "lit-layer",
     "shade": "object",
     "rails": "object",
-    "notchClicks": "undecided",
+    "notchClicks": "response-ring",
     "motes": "material"
   }
 }

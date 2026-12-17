@@ -7,17 +7,17 @@
   "roles": {
     "wash": "light",
     "iris": "physical",
-    "catchlight": "physical",
+    "catchlight": "light",
     "sheen": "light",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "wash": "projected-light",
     "iris": "object",
-    "catchlight": "undecided",
+    "catchlight": "emission",
     "sheen": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

@@ -9,7 +9,7 @@
     "poles": "physical",
     "riders": "physical",
     "roof": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "glints": "light",
     "light": "light",
     "notes": "physical"
@@ -19,8 +19,8 @@
     "poles": "object",
     "riders": "object",
     "roof": "object",
-    "pulse": "undecided",
-    "glints": "emission",
+    "pulse": "response-ring",
+    "glints": "reflection",
     "light": "light-layer",
     "notes": "particles"
   }

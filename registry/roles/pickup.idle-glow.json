@@ -5,7 +5,7 @@
     "effects/pickup/idle-glow.ts": "de4a91247bed2452de30b76bf619e0c6fc8465fa6a8f49840b6db5ac1c24160d"
   },
   "roles": {
-    "ring": "cue",
+    "ring": "light",
     "column": "physical",
     "twinkles": "ornament",
     "motes": "physical",
@@ -13,11 +13,14 @@
     "light": "light"
   },
   "by": {
-    "ring": "signal-ring",
+    "ring": "optical-ring",
     "column": "undecided",
     "twinkles": "symbol",
     "motes": "material",
-    "glint": "emission",
+    "glint": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "column"
+  ]
 }

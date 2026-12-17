@@ -8,7 +8,7 @@
     "halo": "light",
     "case": "physical",
     "glass": "physical",
-    "text": "physical",
+    "text": "cue",
     "snow": "physical",
     "lamp": "light"
   },
@@ -16,7 +16,7 @@
     "halo": "emission",
     "case": "object",
     "glass": "object",
-    "text": "undecided",
+    "text": "readout",
     "snow": "material",
     "lamp": "light-layer"
   }

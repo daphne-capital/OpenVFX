@@ -12,10 +12,10 @@
     "glints": "light"
   },
   "by": {
-    "sky": "scene-shape",
+    "sky": "structure",
     "sun": "lit-layer",
     "sea": "object",
     "haze": "material",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

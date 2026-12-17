@@ -17,5 +17,8 @@
     "moon": "object",
     "twilight": "undecided",
     "crater": "material"
-  }
+  },
+  "undecided": [
+    "twilight"
+  ]
 }

@@ -7,15 +7,18 @@
   "roles": {
     "shout": "physical",
     "wave": "physical",
-    "echo": "physical",
+    "echo": "cue",
     "dust": "physical",
     "glints": "light"
   },
   "by": {
     "shout": "undecided",
     "wave": "material",
-    "echo": "undecided",
+    "echo": "response-ring",
     "dust": "material",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "shout"
+  ]
 }

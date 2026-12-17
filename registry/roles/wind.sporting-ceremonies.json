@@ -18,8 +18,11 @@
     "runners": "object",
     "flame": "material",
     "smoke": "material",
-    "flare": "emission",
+    "flare": "optical-ring",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "route"
+  ]
 }

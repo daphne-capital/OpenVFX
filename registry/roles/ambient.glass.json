@@ -19,5 +19,8 @@
     "glass": "undecided",
     "embers": "material",
     "drips": "material"
-  }
+  },
+  "undecided": [
+    "glass"
+  ]
 }

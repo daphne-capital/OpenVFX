@@ -405,7 +405,7 @@ export async function collect() {
   const effects = [];
   for (const file of effectFiles()) {
     const original = (await load(file)).default;
-    const { roles } = readRoles(ROOT, file);
+    const { roles, undecided } = readRoles(ROOT, file);
     const def = roles ? withRoles(original, roles) : original;
     if (!def || typeof def.id !== 'string') throw new Error(`${file} has no default export from defineEffect`);
     const summary = describeEffect(def, theme);
@@ -426,7 +426,7 @@ export async function collect() {
       params: Object.fromEntries(Object.entries(def.params).map(([n, p]) => [n, { default: p.default, min: p.min, max: p.max, about: p.about }])),
       source: def.source ?? null,
       layers: summary.kinds, layerCount: summary.layers.length, parts, unnamedLayers,
-      ...(roles ? { roles } : {}),
+      ...(roles ? { roles } : {}), ...(undecided?.length ? { undecided } : {}),
       variants: Object.entries(def.variants ?? {}).map(([name, v]) => ({ name, about: String(v?.about ?? ''), style: variantStyle(v) })),
       sounds: summary.sounds, feel: summary.feel, signals: summary.signals,
       flashes: summary.flashes, warps: summary.warps, warpsWithFallback: summary.warpsWithFallback, moves: summary.moves,
@@ -460,7 +460,7 @@ function compact(record) {
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
     kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality,
-    ...(record.roles ? { roles: record.roles } : {}),
+    ...(record.roles ? { roles: record.roles } : {}), ...(record.undecided ? { undecided: record.undecided } : {}),
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };
 }

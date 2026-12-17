@@ -8,7 +8,7 @@
     "pad": "physical",
     "swirl": "light",
     "charm": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "droplets": "physical",
     "motes": "physical"
   },
@@ -16,7 +16,7 @@
     "pad": "object",
     "swirl": "glow-shape",
     "charm": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "droplets": "material",
     "motes": "material"
   }

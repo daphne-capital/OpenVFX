@@ -10,7 +10,7 @@
     "collar": "physical",
     "plume": "physical",
     "curls": "physical",
-    "windowGlint": "ornament",
+    "windowGlint": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "collar": "material",
     "plume": "material",
     "curls": "moving-ribbon",
-    "windowGlint": "sparkle-sprite",
+    "windowGlint": "reflection",
     "light": "light-layer"
   }
 }

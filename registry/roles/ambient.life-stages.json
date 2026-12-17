@@ -17,5 +17,9 @@
     "years": "undecided",
     "glow": "emission",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "notches",
+    "years"
+  ]
 }

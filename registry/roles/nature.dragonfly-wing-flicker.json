@@ -17,7 +17,7 @@
     "forewings": "object",
     "hindwings": "object",
     "silkTrails": "material",
-    "gauzeGlints": "emission",
+    "gauzeGlints": "reflection",
     "marshMotes": "material"
   }
 }

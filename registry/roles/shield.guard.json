@@ -17,5 +17,8 @@
     "sheen": "emission",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rim"
+  ]
 }

@@ -17,5 +17,8 @@
     "flush": "glow-shape",
     "embers": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "mouth"
+  ]
 }

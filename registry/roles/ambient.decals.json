@@ -19,5 +19,9 @@
     "face": "undecided",
     "smoke": "material",
     "embers": "material"
-  }
+  },
+  "undecided": [
+    "char",
+    "face"
+  ]
 }

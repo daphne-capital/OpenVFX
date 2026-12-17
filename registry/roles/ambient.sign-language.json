@@ -17,5 +17,9 @@
     "space": "undecided",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "hands",
+    "space"
+  ]
 }

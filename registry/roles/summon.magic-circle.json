@@ -23,5 +23,9 @@
     "flash": "emission",
     "motes": "material",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "circle",
+    "pillar"
+  ]
 }

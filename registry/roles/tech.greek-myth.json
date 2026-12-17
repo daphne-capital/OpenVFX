@@ -17,5 +17,8 @@
     "seam": "undecided",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seam"
+  ]
 }

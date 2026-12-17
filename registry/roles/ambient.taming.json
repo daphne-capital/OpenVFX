@@ -10,7 +10,7 @@
     "flecks": "physical",
     "glow": "light",
     "flash": "light",
-    "shock": "physical",
+    "shock": "cue",
     "sparks": "physical",
     "stars": "ornament"
   },
@@ -20,7 +20,7 @@
     "flecks": "material",
     "glow": "emission",
     "flash": "emission",
-    "shock": "undecided",
+    "shock": "response-ring",
     "sparks": "material",
     "stars": "star-mark"
   }

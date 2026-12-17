@@ -5,7 +5,7 @@
     "effects/vehicle/hill-start-rollback.ts": "bc80a75e5012fbba0ddc817666c95b803c6a8ef240eea68235d06bd8fe321fd7"
   },
   "roles": {
-    "bitePulse": "physical",
+    "bitePulse": "cue",
     "pedalHousing": "physical",
     "biteBand": "light",
     "clutchPedal": "physical",
@@ -13,7 +13,7 @@
     "gritSparks": "physical"
   },
   "by": {
-    "bitePulse": "undecided",
+    "bitePulse": "response-ring",
     "pedalHousing": "object",
     "biteBand": "lit-layer",
     "clutchPedal": "object",

@@ -10,7 +10,7 @@
     "spray": "physical",
     "scales": "physical",
     "prints": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "spray": "material",
     "scales": "particles",
     "prints": "signal-ring",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

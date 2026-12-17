@@ -17,7 +17,7 @@
     "lampHush": "lit-layer",
     "wakeRibbons": "material",
     "puck": "object",
-    "echoRings": "signal-ring",
+    "echoRings": "response-ring",
     "iceDust": "material"
   }
 }

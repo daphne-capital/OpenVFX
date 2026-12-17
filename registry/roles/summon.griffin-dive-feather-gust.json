@@ -21,5 +21,8 @@
     "downdraft": "signal-ring",
     "dustGust": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "stoopCrest"
+  ]
 }

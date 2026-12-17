@@ -17,7 +17,7 @@
     "plaque": "object",
     "badge": "object",
     "unlockRing": "signal-ring",
-    "glint": "emission",
+    "glint": "reflection",
     "ticks": "readout",
     "sparkles": "symbol",
     "light": "light-layer"

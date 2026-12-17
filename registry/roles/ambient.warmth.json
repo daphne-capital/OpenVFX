@@ -15,7 +15,7 @@
   "by": {
     "blush": "glow-shape",
     "heat": "glow-shape",
-    "halo": "emission",
+    "halo": "optical-ring",
     "sheen": "emission",
     "motes": "material",
     "light": "light-layer"

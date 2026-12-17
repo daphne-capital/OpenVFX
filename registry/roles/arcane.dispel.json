@@ -19,5 +19,8 @@
     "fragments": "material",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "seal"
+  ]
 }

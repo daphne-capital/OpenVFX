@@ -10,7 +10,7 @@
     "gloss": "light",
     "band": "physical",
     "ripple": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "gloss": "emission",
     "band": "undecided",
     "ripple": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "band"
+  ]
 }

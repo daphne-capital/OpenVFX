@@ -8,15 +8,15 @@
     "strand": "physical",
     "wirePulse": "physical",
     "glassGlint": "light",
-    "popRing": "physical",
+    "popRing": "cue",
     "sparks": "physical",
     "smoke": "physical"
   },
   "by": {
     "strand": "object",
     "wirePulse": "material",
-    "glassGlint": "emission",
-    "popRing": "undecided",
+    "glassGlint": "reflection",
+    "popRing": "response-ring",
     "sparks": "material",
     "smoke": "material"
   }

@@ -10,7 +10,7 @@
     "dustStreams": "physical",
     "dustGrains": "physical",
     "frostMist": "physical",
-    "sheenGlints": "ornament",
+    "sheenGlints": "light",
     "capLight": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "dustStreams": "material",
     "dustGrains": "material",
     "frostMist": "material",
-    "sheenGlints": "sparkle-sprite",
+    "sheenGlints": "reflection",
     "capLight": "light-layer"
   }
 }

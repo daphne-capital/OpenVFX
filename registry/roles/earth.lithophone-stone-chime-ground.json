@@ -16,7 +16,7 @@
     "stairFlags": "object",
     "chimeThread": "material",
     "chimeRing": "material",
-    "chimeGlints": "emission",
+    "chimeGlints": "reflection",
     "ringDust": "material",
     "light": "light-layer"
   }

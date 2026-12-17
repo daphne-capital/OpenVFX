@@ -15,7 +15,7 @@
     "lamp": "object",
     "cover": "object",
     "leaves": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "breeze": "particles"
   }
 }

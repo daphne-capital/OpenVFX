@@ -8,12 +8,12 @@
     "blade": "physical",
     "edge": "physical",
     "sparks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "blade": "material",
     "edge": "moving-ribbon",
     "sparks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

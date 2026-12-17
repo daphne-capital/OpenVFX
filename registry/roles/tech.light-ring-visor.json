@@ -17,7 +17,10 @@
     "visor": "object",
     "scanSweep": "undecided",
     "hudArcs": "signal",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "scanSweep"
+  ]
 }

@@ -17,5 +17,8 @@
     "sparks": "material",
     "output": "lit-layer",
     "shower": "particles"
-  }
+  },
+  "undecided": [
+    "nodes"
+  ]
 }

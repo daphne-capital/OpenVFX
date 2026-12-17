@@ -8,18 +8,18 @@
     "fields": "physical",
     "hinge": "physical",
     "vignette": "physical",
-    "pulse": "physical",
+    "pulse": "cue",
     "focus": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "fields": "scene-shape",
     "hinge": "object",
     "vignette": "scene-shape",
-    "pulse": "undecided",
+    "pulse": "response-ring",
     "focus": "scene-shape",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

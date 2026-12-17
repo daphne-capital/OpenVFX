@@ -8,15 +8,15 @@
     "pylons": "physical",
     "cable": "physical",
     "cabins": "physical",
-    "twang": "physical",
+    "twang": "cue",
     "flecks": "physical",
     "light": "light"
   },
   "by": {
     "pylons": "object",
-    "cable": "undecided",
+    "cable": "structure",
     "cabins": "object",
-    "twang": "undecided",
+    "twang": "response-ring",
     "flecks": "material",
     "light": "light-layer"
   }

@@ -9,13 +9,13 @@
     "ridge": "physical",
     "grains": "physical",
     "dust": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "bed": "scene-shape",
     "ridge": "moving-ribbon",
     "grains": "material",
     "dust": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

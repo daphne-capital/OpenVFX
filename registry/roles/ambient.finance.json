@@ -15,7 +15,7 @@
     "lamp": "object",
     "shadow": "material",
     "coin": "object",
-    "glint": "emission",
+    "glint": "reflection",
     "sparkles": "symbol"
   }
 }

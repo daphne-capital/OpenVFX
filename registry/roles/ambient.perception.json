@@ -10,7 +10,7 @@
     "chin": "physical",
     "cheeks": "physical",
     "squeeze": "physical",
-    "release": "physical",
+    "release": "cue",
     "giggle": "physical"
   },
   "by": {
@@ -19,7 +19,7 @@
     "chin": "object",
     "cheeks": "object",
     "squeeze": "particles",
-    "release": "undecided",
+    "release": "response-ring",
     "giggle": "particles"
   }
 }

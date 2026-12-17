@@ -9,7 +9,7 @@
     "pulseRing": "cue",
     "wheel": "physical",
     "ticks": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical"
   },
   "by": {
@@ -17,7 +17,10 @@
     "pulseRing": "signal-ring",
     "wheel": "object",
     "ticks": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "ticks"
+  ]
 }

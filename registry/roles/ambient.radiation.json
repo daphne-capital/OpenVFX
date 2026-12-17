@@ -17,5 +17,9 @@
     "fleck": "material",
     "ring": "undecided",
     "specks": "material"
-  }
+  },
+  "undecided": [
+    "cone",
+    "ring"
+  ]
 }

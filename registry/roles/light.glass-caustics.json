@@ -9,7 +9,7 @@
     "causticCore": "light",
     "prismRim": "light",
     "lightArcs": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "glassLight": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "causticCore": "emission",
     "prismRim": "projected-light",
     "lightArcs": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "glassLight": "light-layer"
   }
 }

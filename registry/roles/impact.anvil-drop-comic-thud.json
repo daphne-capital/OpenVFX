@@ -18,7 +18,7 @@
     "shadow": "material",
     "rope": "object",
     "speedLines": "moving-ribbon",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "starburst": "impact-burst",
     "dust": "material",
     "anvil": "object",

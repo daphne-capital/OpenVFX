@@ -17,5 +17,9 @@
     "crests": "undecided",
     "streamers": "moving-ribbon",
     "sand": "material"
-  }
+  },
+  "undecided": [
+    "slopes",
+    "crests"
+  ]
 }

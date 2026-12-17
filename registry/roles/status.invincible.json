@@ -9,7 +9,7 @@
     "outline": "cue",
     "shimmer": "light",
     "stars": "ornament",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "outline": "signal",
     "shimmer": "emission",
     "stars": "star-mark",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

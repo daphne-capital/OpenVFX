@@ -9,15 +9,15 @@
     "tubing": "physical",
     "bell": "physical",
     "faceRipples": "physical",
-    "echoWave": "physical",
-    "glints": "ornament"
+    "echoWave": "cue",
+    "glints": "light"
   },
   "by": {
     "mat": "object",
     "tubing": "object",
     "bell": "object",
     "faceRipples": "material",
-    "echoWave": "material",
-    "glints": "sparkle-sprite"
+    "echoWave": "response-ring",
+    "glints": "reflection"
   }
 }

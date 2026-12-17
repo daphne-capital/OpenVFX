@@ -9,16 +9,16 @@
     "flash": "cue",
     "shock": "cue",
     "shards": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical",
     "light": "light"
   },
   "by": {
     "cracks": "material",
     "flash": "impact-burst",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "shards": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material",
     "light": "light-layer"
   }

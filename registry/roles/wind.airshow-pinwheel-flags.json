@@ -9,7 +9,7 @@
     "pennants": "physical",
     "pinwheels": "physical",
     "breeze": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "pennants": "object",
     "pinwheels": "object",
     "breeze": "moving-ribbon",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material"
   }
 }

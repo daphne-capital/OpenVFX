@@ -7,13 +7,16 @@
   "roles": {
     "body": "physical",
     "dots": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "flash": "light"
   },
   "by": {
     "body": "object",
     "dots": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "flash": "emission"
-  }
+  },
+  "undecided": [
+    "dots"
+  ]
 }

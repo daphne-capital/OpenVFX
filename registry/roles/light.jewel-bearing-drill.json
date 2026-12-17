@@ -16,8 +16,11 @@
     "loupeHaze": "material",
     "rubyBearing": "object",
     "focusRing": "undecided",
-    "boreGlint": "emission",
+    "boreGlint": "reflection",
     "benchDust": "material",
     "brassFlecks": "material"
-  }
+  },
+  "undecided": [
+    "focusRing"
+  ]
 }

@@ -16,7 +16,7 @@
     "grassStrip": "object",
     "slopeBeams": "lit-layer",
     "lampHousings": "object",
-    "lampLenses": "undecided",
+    "lampLenses": "structure",
     "glideGuide": "moving-ribbon",
     "motes": "material"
   }

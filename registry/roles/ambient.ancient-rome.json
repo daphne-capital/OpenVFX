@@ -8,14 +8,14 @@
     "arches": "physical",
     "water": "physical",
     "sun": "light",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical"
   },
   "by": {
     "arches": "object",
     "water": "material",
     "sun": "glow-shape",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material"
   }
 }

@@ -11,7 +11,7 @@
     "taps": "physical",
     "bubbles": "physical",
     "droplets": "physical",
-    "pop": "physical"
+    "pop": "cue"
   },
   "by": {
     "halo": "emission",
@@ -20,6 +20,9 @@
     "taps": "particles",
     "bubbles": "material",
     "droplets": "material",
-    "pop": "undecided"
-  }
+    "pop": "response-ring"
+  },
+  "undecided": [
+    "sphere"
+  ]
 }

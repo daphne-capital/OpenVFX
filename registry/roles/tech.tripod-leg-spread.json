@@ -9,7 +9,7 @@
     "arcs": "physical",
     "tripod": "physical",
     "lockRing": "cue",
-    "glints": "ornament",
+    "glints": "light",
     "footDust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "arcs": "material",
     "tripod": "object",
     "lockRing": "signal-ring",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "footDust": "material",
     "light": "light-layer"
   }

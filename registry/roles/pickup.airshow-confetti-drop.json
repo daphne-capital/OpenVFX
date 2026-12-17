@@ -9,13 +9,13 @@
     "releaseSheet": "physical",
     "aircraft": "physical",
     "confettiStrips": "physical",
-    "hatchGlint": "ornament"
+    "hatchGlint": "light"
   },
   "by": {
     "skyTrail": "material",
     "releaseSheet": "moving-ribbon",
     "aircraft": "object",
     "confettiStrips": "material",
-    "hatchGlint": "sparkle-sprite"
+    "hatchGlint": "reflection"
   }
 }

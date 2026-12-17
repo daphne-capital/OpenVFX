@@ -8,7 +8,7 @@
     "spine": "physical",
     "wave": "physical",
     "shadow": "physical",
-    "shock": "physical",
+    "shock": "cue",
     "dust": "physical",
     "sparks": "physical",
     "streaks": "physical"
@@ -17,7 +17,7 @@
     "spine": "object",
     "wave": "material",
     "shadow": "material",
-    "shock": "undecided",
+    "shock": "response-ring",
     "dust": "material",
     "sparks": "material",
     "streaks": "material"

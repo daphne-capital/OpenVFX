@@ -23,5 +23,10 @@
     "column": "undecided",
     "flash": "emission",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "circle",
+    "crown",
+    "column"
+  ]
 }

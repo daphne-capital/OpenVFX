@@ -5,14 +5,14 @@
     "effects/ambient/audio-reactive.ts": "8fc161047ed95aac09795e6a0160bed9c3327c1e58dd403ad2178ee9c88eb086"
   },
   "roles": {
-    "rings": "physical",
-    "echo": "physical",
+    "rings": "cue",
+    "echo": "cue",
     "core": "light",
     "sparks": "physical"
   },
   "by": {
-    "rings": "undecided",
-    "echo": "undecided",
+    "rings": "signal-ring",
+    "echo": "response-ring",
     "core": "glow-shape",
     "sparks": "material"
   }

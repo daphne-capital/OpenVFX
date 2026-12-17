@@ -16,10 +16,10 @@
   "by": {
     "pane": "object",
     "star": "impact-burst",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "cracks": "material",
     "chips": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

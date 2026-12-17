@@ -8,14 +8,17 @@
     "glow": "light",
     "prompt": "physical",
     "text": "ornament",
-    "cursor": "physical",
+    "cursor": "cue",
     "sparks": "physical"
   },
   "by": {
     "glow": "emission",
     "prompt": "undecided",
     "text": "symbol",
-    "cursor": "undecided",
+    "cursor": "readout",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "prompt"
+  ]
 }

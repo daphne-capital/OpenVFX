@@ -8,7 +8,7 @@
     "band": "physical",
     "stone": "physical",
     "sweepGlow": "light",
-    "glints": "ornament",
+    "glints": "light",
     "motes": "physical",
     "light": "light"
   },
@@ -16,7 +16,7 @@
     "band": "object",
     "stone": "object",
     "sweepGlow": "emission",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "motes": "material",
     "light": "light-layer"
   }

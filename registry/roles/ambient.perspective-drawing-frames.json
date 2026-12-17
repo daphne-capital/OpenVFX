@@ -10,7 +10,7 @@
     "woodenFrame": "physical",
     "draftRibbons": "physical",
     "studioDust": "physical",
-    "threadGlints": "ornament",
+    "threadGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,10 @@
     "woodenFrame": "object",
     "draftRibbons": "material",
     "studioDust": "material",
-    "threadGlints": "sparkle-sprite",
+    "threadGlints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lampSweep"
+  ]
 }

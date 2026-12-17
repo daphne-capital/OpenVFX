@@ -13,5 +13,8 @@
     "prints": "undecided",
     "dust": "material",
     "grains": "material"
-  }
+  },
+  "undecided": [
+    "prints"
+  ]
 }

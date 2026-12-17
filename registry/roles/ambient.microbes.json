@@ -19,5 +19,11 @@
     "nucleus": "undecided",
     "spores": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "colony",
+    "spokes",
+    "ring",
+    "nucleus"
+  ]
 }

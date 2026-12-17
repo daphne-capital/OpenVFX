@@ -10,7 +10,7 @@
     "dustCurl": "physical",
     "dustPuffs": "physical",
     "dustFlecks": "physical",
-    "pinGlints": "ornament"
+    "pinGlints": "light"
   },
   "by": {
     "cartridgeShell": "object",
@@ -18,6 +18,6 @@
     "dustCurl": "material",
     "dustPuffs": "material",
     "dustFlecks": "material",
-    "pinGlints": "sparkle-sprite"
+    "pinGlints": "reflection"
   }
 }

@@ -15,5 +15,8 @@
     "flags": "undecided",
     "scraps": "particles",
     "gust": "material"
-  }
+  },
+  "undecided": [
+    "flags"
+  ]
 }

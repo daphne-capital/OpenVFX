@@ -9,7 +9,7 @@
     "mirrorEchoes": "physical",
     "perfumeRow": "physical",
     "shelfSheen": "light",
-    "stopperGlints": "ornament",
+    "stopperGlints": "light",
     "scentMist": "physical"
   },
   "by": {
@@ -17,7 +17,10 @@
     "mirrorEchoes": "undecided",
     "perfumeRow": "object",
     "shelfSheen": "emission",
-    "stopperGlints": "sparkle-sprite",
+    "stopperGlints": "reflection",
     "scentMist": "material"
-  }
+  },
+  "undecided": [
+    "mirrorEchoes"
+  ]
 }

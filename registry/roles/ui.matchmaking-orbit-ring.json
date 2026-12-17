@@ -14,7 +14,7 @@
   "by": {
     "orbitTrack": "material",
     "gatehouse": "object",
-    "archPulse": "signal-ring",
+    "archPulse": "response-ring",
     "orbitDots": "readout",
     "queueMotes": "material"
   }

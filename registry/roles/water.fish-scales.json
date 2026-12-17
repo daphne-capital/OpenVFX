@@ -11,7 +11,7 @@
   },
   "by": {
     "scales": "scene-shape",
-    "glints": "emission",
+    "glints": "reflection",
     "bubbles": "material"
   }
 }

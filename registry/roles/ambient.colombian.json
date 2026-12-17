@@ -8,14 +8,17 @@
     "terraces": "physical",
     "cherries": "physical",
     "sun": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "cloud": "physical"
   },
   "by": {
     "terraces": "object",
     "cherries": "undecided",
     "sun": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "cloud": "material"
-  }
+  },
+  "undecided": [
+    "cherries"
+  ]
 }

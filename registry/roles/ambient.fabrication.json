@@ -19,5 +19,8 @@
     "fan": "object",
     "steam": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "tower"
+  ]
 }

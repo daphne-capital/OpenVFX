@@ -19,5 +19,8 @@
     "motes": "material",
     "crown": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pillar"
+  ]
 }

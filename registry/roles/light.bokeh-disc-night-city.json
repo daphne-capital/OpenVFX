@@ -6,7 +6,7 @@
   },
   "roles": {
     "avenueBokeh": "light",
-    "taillightSmears": "physical",
+    "taillightSmears": "light",
     "lightTrails": "physical",
     "bokehOrbs": "physical",
     "rainGlints": "light",
@@ -14,10 +14,10 @@
   },
   "by": {
     "avenueBokeh": "glow-shape",
-    "taillightSmears": "undecided",
+    "taillightSmears": "emission",
     "lightTrails": "material",
     "bokehOrbs": "particles",
-    "rainGlints": "emission",
+    "rainGlints": "reflection",
     "light": "light-layer"
   }
 }

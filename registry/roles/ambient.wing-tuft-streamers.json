@@ -17,5 +17,8 @@
     "yarnTufts": "undecided",
     "airflowLines": "moving-ribbon",
     "airSpecks": "material"
-  }
+  },
+  "undecided": [
+    "yarnTufts"
+  ]
 }

@@ -9,7 +9,7 @@
     "smearTrack": "physical",
     "bead": "physical",
     "mist": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "drips": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "smearTrack": "material",
     "bead": "material",
     "mist": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "drips": "material",
     "light": "light-layer"
   }

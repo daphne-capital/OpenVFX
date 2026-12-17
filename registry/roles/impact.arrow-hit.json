@@ -19,5 +19,8 @@
     "quiver": "undecided",
     "splinters": "material",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "quiver"
+  ]
 }

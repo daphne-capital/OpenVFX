@@ -12,6 +12,6 @@
   "by": {
     "grass": "object",
     "dew": "material",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

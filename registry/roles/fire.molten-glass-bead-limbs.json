@@ -17,5 +17,8 @@
     "beadCloud": "material",
     "beadStreams": "material",
     "heatCinders": "particles"
-  }
+  },
+  "undecided": [
+    "intakeRings"
+  ]
 }

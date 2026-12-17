@@ -9,7 +9,7 @@
     "tazza": "physical",
     "rimTrail": "light",
     "sunBand": "light",
-    "glints": "ornament",
+    "glints": "light",
     "dustMotes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "tazza": "object",
     "rimTrail": "projected-light",
     "sunBand": "projected-light",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dustMotes": "material"
   }
 }

@@ -7,15 +7,15 @@
   "roles": {
     "halo": "light",
     "rays": "light",
-    "bleedRing": "physical",
+    "bleedRing": "light",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "halo": "emission",
     "rays": "emission",
-    "bleedRing": "undecided",
+    "bleedRing": "optical-ring",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

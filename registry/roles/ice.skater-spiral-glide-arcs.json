@@ -21,5 +21,8 @@
     "iceSpray": "material",
     "frostWake": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pushBurst"
+  ]
 }

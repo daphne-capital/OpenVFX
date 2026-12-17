@@ -17,5 +17,8 @@
     "starDots": "undecided",
     "projector": "object",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "starDots"
+  ]
 }

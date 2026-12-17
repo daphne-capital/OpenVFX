@@ -14,7 +14,7 @@
     "light": "light"
   },
   "by": {
-    "humRings": "signal-ring",
+    "humRings": "response-ring",
     "can": "object",
     "ventCrown": "object",
     "wobbleArcs": "material",

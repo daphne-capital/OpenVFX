@@ -7,7 +7,7 @@
   "roles": {
     "frost": "physical",
     "crystals": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "shards": "physical",
     "powder": "physical",
     "light": "light"
@@ -15,7 +15,7 @@
   "by": {
     "frost": "material",
     "crystals": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "shards": "material",
     "powder": "particles",
     "light": "light-layer"

@@ -8,12 +8,12 @@
     "plates": "physical",
     "shock": "cue",
     "sparks": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "plates": "object",
-    "shock": "signal-ring",
+    "shock": "response-ring",
     "sparks": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

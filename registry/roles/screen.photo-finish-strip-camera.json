@@ -19,5 +19,9 @@
     "carriageTicks": "lit-layer",
     "scanStreaks": "material",
     "lensDust": "material"
-  }
+  },
+  "undecided": [
+    "exposedColumns",
+    "hairwire"
+  ]
 }

@@ -9,7 +9,7 @@
     "seatRing": "light",
     "post": "physical",
     "tool": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "flecks": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "seatRing": "glow-shape",
     "post": "object",
     "tool": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "flecks": "material",
     "light": "light-layer"
   }

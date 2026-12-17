@@ -9,15 +9,15 @@
     "signetBand": "physical",
     "seamRibbons": "physical",
     "lockPulse": "cue",
-    "seamGlints": "ornament",
+    "seamGlints": "light",
     "etchFilings": "physical"
   },
   "by": {
     "hexBrackets": "symbol",
     "signetBand": "object",
     "seamRibbons": "material",
-    "lockPulse": "signal-ring",
-    "seamGlints": "sparkle-sprite",
+    "lockPulse": "response-ring",
+    "seamGlints": "reflection",
     "etchFilings": "particles"
   }
 }

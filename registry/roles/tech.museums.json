@@ -13,7 +13,7 @@
   },
   "by": {
     "case": "object",
-    "glints": "emission",
+    "glints": "reflection",
     "sheen": "emission",
     "skylight": "lit-layer",
     "twinkles": "symbol"

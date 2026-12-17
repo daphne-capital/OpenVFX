@@ -9,15 +9,15 @@
     "ridge": "physical",
     "tracks": "physical",
     "spindrift": "physical",
-    "snowGlints": "ornament",
+    "snowGlints": "light",
     "light": "light"
   },
   "by": {
-    "sunCrest": "scene-shape",
+    "sunCrest": "structure",
     "ridge": "object",
     "tracks": "material",
     "spindrift": "particles",
-    "snowGlints": "sparkle-sprite",
+    "snowGlints": "reflection",
     "light": "light-layer"
   }
 }

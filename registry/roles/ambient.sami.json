@@ -9,7 +9,7 @@
     "cracks": "physical",
     "holes": "physical",
     "powder": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "drift": "physical"
   },
   "by": {
@@ -17,7 +17,10 @@
     "cracks": "material",
     "holes": "undecided",
     "powder": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "drift": "particles"
-  }
+  },
+  "undecided": [
+    "holes"
+  ]
 }

@@ -19,5 +19,8 @@
     "buds": "undecided",
     "tips": "glow-shape",
     "shed": "particles"
-  }
+  },
+  "undecided": [
+    "buds"
+  ]
 }

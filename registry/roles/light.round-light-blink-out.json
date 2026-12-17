@@ -15,7 +15,11 @@
     "halo": "emission",
     "collapseRing": "undecided",
     "orb": "undecided",
-    "glint": "emission",
+    "glint": "reflection",
     "specks": "material"
-  }
+  },
+  "undecided": [
+    "collapseRing",
+    "orb"
+  ]
 }

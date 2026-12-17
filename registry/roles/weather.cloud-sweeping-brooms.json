@@ -14,7 +14,7 @@
     "light": "light"
   },
   "by": {
-    "skyClear": "scene-shape",
+    "skyClear": "structure",
     "cloudBank": "material",
     "sweepArcs": "material",
     "brooms": "object",

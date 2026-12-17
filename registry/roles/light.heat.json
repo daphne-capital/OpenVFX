@@ -21,5 +21,8 @@
     "flame": "material",
     "embers": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "crescent"
+  ]
 }

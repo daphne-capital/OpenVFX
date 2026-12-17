@@ -9,7 +9,7 @@
     "crest": "physical",
     "spindrift": "physical",
     "crystals": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "crest": "moving-ribbon",
     "spindrift": "particles",
     "crystals": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

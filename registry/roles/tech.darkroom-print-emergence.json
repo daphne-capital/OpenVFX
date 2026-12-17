@@ -8,16 +8,16 @@
     "cone": "light",
     "bench": "physical",
     "lamp": "physical",
-    "humWaves": "physical",
+    "humWaves": "cue",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "cone": "lit-layer",
     "bench": "object",
     "lamp": "object",
-    "humWaves": "material",
+    "humWaves": "response-ring",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

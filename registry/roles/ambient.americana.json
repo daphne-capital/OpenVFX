@@ -7,14 +7,14 @@
   "roles": {
     "tubes": "physical",
     "reflection": "physical",
-    "pool": "physical",
+    "pool": "light",
     "sparks": "physical",
     "light": "light"
   },
   "by": {
     "tubes": "object",
     "reflection": "material",
-    "pool": "undecided",
+    "pool": "emission",
     "sparks": "material",
     "light": "light-layer"
   }

@@ -9,7 +9,7 @@
     "rays": "light",
     "blades": "physical",
     "barrel": "physical",
-    "click": "physical",
+    "click": "cue",
     "sparks": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "rays": "emission",
     "blades": "object",
     "barrel": "object",
-    "click": "undecided",
+    "click": "response-ring",
     "sparks": "material"
   }
 }

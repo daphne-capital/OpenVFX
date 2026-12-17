@@ -15,9 +15,12 @@
   "by": {
     "flash": "emission",
     "cross": "undecided",
-    "glint": "emission",
+    "glint": "reflection",
     "ring": "signal-ring",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "cross"
+  ]
 }

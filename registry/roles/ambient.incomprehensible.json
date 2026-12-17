@@ -19,5 +19,8 @@
     "rim": "undecided",
     "steam": "material",
     "sparkles": "symbol"
-  }
+  },
+  "undecided": [
+    "rim"
+  ]
 }

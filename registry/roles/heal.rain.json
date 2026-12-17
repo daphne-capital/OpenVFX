@@ -21,5 +21,8 @@
     "sparkles": "symbol",
     "blooms": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pool"
+  ]
 }

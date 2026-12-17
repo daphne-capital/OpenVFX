@@ -15,9 +15,12 @@
   "by": {
     "water": "material",
     "ring": "undecided",
-    "halo": "emission",
+    "halo": "optical-ring",
     "threads": "material",
     "drop": "material",
     "splash": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

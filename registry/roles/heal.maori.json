@@ -19,5 +19,8 @@
     "motes": "material",
     "light": "light-layer",
     "lanterns": "particles"
-  }
+  },
+  "undecided": [
+    "stamps"
+  ]
 }

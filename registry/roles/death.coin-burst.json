@@ -10,7 +10,7 @@
     "puff": "physical",
     "coins": "physical",
     "gems": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "puff": "material",
     "coins": "particles",
     "gems": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

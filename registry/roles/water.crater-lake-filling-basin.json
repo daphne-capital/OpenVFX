@@ -10,7 +10,7 @@
     "meniscus": "physical",
     "ripples": "physical",
     "beads": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "basin": "object",
@@ -18,6 +18,6 @@
     "meniscus": "moving-ribbon",
     "ripples": "material",
     "beads": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

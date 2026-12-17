@@ -15,5 +15,8 @@
     "echo": "moving-ribbon",
     "wave": "material",
     "pulse": "undecided"
-  }
+  },
+  "undecided": [
+    "pulse"
+  ]
 }

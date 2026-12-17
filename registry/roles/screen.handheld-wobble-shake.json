@@ -6,15 +6,15 @@
   },
   "roles": {
     "vignette": "physical",
-    "brackets": "physical",
+    "brackets": "cue",
     "horizon": "physical",
     "reticle": "cue",
     "dust": "physical"
   },
   "by": {
     "vignette": "distortion",
-    "brackets": "undecided",
-    "horizon": "undecided",
+    "brackets": "readout",
+    "horizon": "structure",
     "reticle": "signal",
     "dust": "material"
   }

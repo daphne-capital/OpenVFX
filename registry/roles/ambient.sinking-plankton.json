@@ -7,13 +7,13 @@
   "roles": {
     "haze": "physical",
     "cells": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "flash": "light"
   },
   "by": {
     "haze": "material",
     "cells": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "flash": "emission"
   }
 }

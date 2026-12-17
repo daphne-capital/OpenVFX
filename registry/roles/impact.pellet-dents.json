@@ -12,6 +12,9 @@
   "by": {
     "dents": "undecided",
     "flecks": "material",
-    "glints": "emission"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "dents"
+  ]
 }

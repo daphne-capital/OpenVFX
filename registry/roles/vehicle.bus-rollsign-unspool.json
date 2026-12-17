@@ -9,7 +9,7 @@
     "cloth": "physical",
     "hem": "physical",
     "drum": "physical",
-    "rattleRing": "physical",
+    "rattleRing": "cue",
     "lint": "physical",
     "sparks": "physical",
     "light": "light"
@@ -19,7 +19,7 @@
     "cloth": "object",
     "hem": "object",
     "drum": "object",
-    "rattleRing": "undecided",
+    "rattleRing": "response-ring",
     "lint": "particles",
     "sparks": "material",
     "light": "light-layer"

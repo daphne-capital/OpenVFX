@@ -7,17 +7,17 @@
   "roles": {
     "gumWad": "physical",
     "sheenHalo": "light",
-    "chewPulses": "physical",
+    "chewPulses": "cue",
     "gumStrands": "physical",
     "sugarSpecks": "physical",
-    "glossGlints": "ornament"
+    "glossGlints": "light"
   },
   "by": {
     "gumWad": "object",
     "sheenHalo": "emission",
-    "chewPulses": "undecided",
+    "chewPulses": "response-ring",
     "gumStrands": "moving-ribbon",
     "sugarSpecks": "material",
-    "glossGlints": "sparkle-sprite"
+    "glossGlints": "reflection"
   }
 }

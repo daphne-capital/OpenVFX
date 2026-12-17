@@ -10,7 +10,7 @@
     "light": "light",
     "rays": "light",
     "spark": "physical",
-    "pop": "physical"
+    "pop": "cue"
   },
   "by": {
     "hush": "undecided",
@@ -18,6 +18,10 @@
     "light": "emission",
     "rays": "emission",
     "spark": "material",
-    "pop": "undecided"
-  }
+    "pop": "response-ring"
+  },
+  "undecided": [
+    "hush",
+    "ring"
+  ]
 }

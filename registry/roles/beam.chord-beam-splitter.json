@@ -9,7 +9,7 @@
     "chordFan": "physical",
     "refractRing": "light",
     "prism": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "grindingDust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "chordFan": "moving-ribbon",
     "refractRing": "glow-shape",
     "prism": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "grindingDust": "material",
     "light": "light-layer"
   }

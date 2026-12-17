@@ -10,7 +10,7 @@
     "sheen": "light",
     "batten": "physical",
     "motes": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "sheen": "emission",
     "batten": "object",
     "motes": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

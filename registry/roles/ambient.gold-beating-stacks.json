@@ -9,7 +9,7 @@
     "pouch": "physical",
     "membranes": "physical",
     "foldArcs": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dustMotes": "physical"
   },
   "by": {
@@ -17,7 +17,7 @@
     "pouch": "object",
     "membranes": "object",
     "foldArcs": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dustMotes": "material"
   }
 }

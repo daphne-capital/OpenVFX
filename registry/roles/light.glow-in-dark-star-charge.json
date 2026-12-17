@@ -6,7 +6,7 @@
   },
   "roles": {
     "starSheet": "physical",
-    "chargeRing": "cue",
+    "chargeRing": "light",
     "stars": "physical",
     "lampBeam": "light",
     "photons": "physical",
@@ -15,7 +15,7 @@
   },
   "by": {
     "starSheet": "object",
-    "chargeRing": "signal-ring",
+    "chargeRing": "optical-ring",
     "stars": "object",
     "lampBeam": "emission",
     "photons": "particles",

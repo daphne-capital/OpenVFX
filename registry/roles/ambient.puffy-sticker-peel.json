@@ -9,13 +9,13 @@
     "puffySticker": "physical",
     "peelCrease": "physical",
     "peelSheen": "light",
-    "staticGlints": "ornament"
+    "staticGlints": "light"
   },
   "by": {
     "waxBacking": "object",
     "puffySticker": "object",
     "peelCrease": "moving-ribbon",
     "peelSheen": "emission",
-    "staticGlints": "sparkle-sprite"
+    "staticGlints": "reflection"
   }
 }

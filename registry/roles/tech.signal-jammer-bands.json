@@ -15,5 +15,8 @@
     "rollBand": "undecided",
     "carrierTrace": "moving-ribbon",
     "staticSnow": "material"
-  }
+  },
+  "undecided": [
+    "rollBand"
+  ]
 }

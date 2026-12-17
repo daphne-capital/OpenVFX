@@ -15,7 +15,7 @@
     "carapace": "object",
     "twilightRim": "lit-layer",
     "edgeArc": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "duskMotes": "material"
   }
 }

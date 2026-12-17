@@ -8,12 +8,12 @@
     "streaks": "physical",
     "hairlines": "cue",
     "flecks": "physical",
-    "snap": "physical"
+    "snap": "cue"
   },
   "by": {
     "streaks": "material",
     "hairlines": "readout",
     "flecks": "material",
-    "snap": "undecided"
+    "snap": "response-ring"
   }
 }

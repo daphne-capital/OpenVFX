@@ -17,5 +17,8 @@
     "seamPulse": "moving-ribbon",
     "boundaryProbes": "emission",
     "quarantineMotes": "material"
-  }
+  },
+  "undecided": [
+    "cyberGrid"
+  ]
 }

@@ -19,5 +19,8 @@
     "rays": "emission",
     "motes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "panes"
+  ]
 }

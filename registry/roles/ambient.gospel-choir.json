@@ -17,5 +17,8 @@
     "hems": "undecided",
     "heads": "object",
     "voices": "star-mark"
-  }
+  },
+  "undecided": [
+    "hems"
+  ]
 }

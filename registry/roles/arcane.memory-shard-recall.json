@@ -9,7 +9,7 @@
     "threads": "physical",
     "mirrorCore": "physical",
     "shards": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "dust": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "threads": "material",
     "mirrorCore": "object",
     "shards": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "dust": "material",
     "light": "light-layer"
   }

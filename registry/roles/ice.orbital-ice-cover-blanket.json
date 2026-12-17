@@ -10,7 +10,7 @@
     "hemRibbons": "physical",
     "drum": "physical",
     "frostSpray": "physical",
-    "edgeGlints": "ornament",
+    "edgeGlints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "hemRibbons": "material",
     "drum": "object",
     "frostSpray": "material",
-    "edgeGlints": "sparkle-sprite",
+    "edgeGlints": "reflection",
     "light": "light-layer"
   }
 }

@@ -8,7 +8,7 @@
     "glow": "light",
     "mark": "physical",
     "ring": "physical",
-    "echo": "physical",
+    "echo": "cue",
     "vapor": "physical",
     "light": "light"
   },
@@ -16,8 +16,12 @@
     "glow": "emission",
     "mark": "undecided",
     "ring": "undecided",
-    "echo": "undecided",
+    "echo": "response-ring",
     "vapor": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "mark",
+    "ring"
+  ]
 }

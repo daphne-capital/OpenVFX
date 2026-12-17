@@ -21,5 +21,9 @@
     "apexStar": "star-mark",
     "overtoneMotes": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "resonanceColumn",
+    "browCrown"
+  ]
 }

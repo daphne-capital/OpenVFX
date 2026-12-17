@@ -19,7 +19,7 @@
     "cueBall": "signal",
     "streak": "material",
     "flash": "emission",
-    "shockwave": "signal-ring",
+    "shockwave": "response-ring",
     "sparks": "material",
     "chalk": "particles",
     "light": "light-layer"

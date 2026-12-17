@@ -11,7 +11,7 @@
     "knob": "physical",
     "bloom": "light",
     "wisps": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -21,7 +21,11 @@
     "knob": "object",
     "bloom": "emission",
     "wisps": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "rim",
+    "cells"
+  ]
 }

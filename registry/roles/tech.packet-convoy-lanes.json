@@ -17,5 +17,8 @@
     "portBeacons": "object",
     "slipSparks": "material",
     "sinkMotes": "material"
-  }
+  },
+  "undecided": [
+    "parcels"
+  ]
 }

@@ -9,13 +9,13 @@
     "wake": "physical",
     "feathers": "physical",
     "down": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "farFeathers": "material",
     "wake": "material",
     "feathers": "material",
     "down": "particles",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

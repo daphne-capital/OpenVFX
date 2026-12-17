@@ -19,5 +19,8 @@
     "hull": "object",
     "streaks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "lamps"
+  ]
 }

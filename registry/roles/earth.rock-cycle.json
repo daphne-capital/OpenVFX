@@ -17,5 +17,8 @@
     "bed": "object",
     "ripples": "material",
     "silt": "particles"
-  }
+  },
+  "undecided": [
+    "waterline"
+  ]
 }

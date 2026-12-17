@@ -17,5 +17,9 @@
     "rings": "moving-ribbon",
     "pen": "undecided",
     "electrons": "undecided"
-  }
+  },
+  "undecided": [
+    "pen",
+    "electrons"
+  ]
 }

@@ -15,7 +15,7 @@
     "shimmer": "emission",
     "mirage": "scene-shape",
     "ripples": "material",
-    "glints": "emission",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

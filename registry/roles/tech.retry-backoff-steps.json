@@ -7,15 +7,15 @@
   "roles": {
     "steps": "physical",
     "knock": "light",
-    "ring": "physical",
-    "pips": "physical",
+    "ring": "cue",
+    "pips": "cue",
     "dust": "physical"
   },
   "by": {
     "steps": "object",
     "knock": "lit-layer",
-    "ring": "undecided",
-    "pips": "undecided",
+    "ring": "signal-ring",
+    "pips": "readout",
     "dust": "material"
   }
 }

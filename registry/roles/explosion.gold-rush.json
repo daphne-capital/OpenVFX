@@ -8,7 +8,7 @@
     "surge": "cue",
     "silt": "physical",
     "bar": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "pebbles": "physical",
     "spray": "physical"
   },
@@ -16,8 +16,11 @@
     "surge": "signal-ring",
     "silt": "undecided",
     "bar": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "pebbles": "material",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "silt"
+  ]
 }

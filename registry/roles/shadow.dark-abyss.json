@@ -19,5 +19,10 @@
     "mist": "material",
     "debris": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "chasm",
+    "depths",
+    "rim"
+  ]
 }

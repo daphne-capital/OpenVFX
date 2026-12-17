@@ -16,6 +16,6 @@
     "heap": "lit-layer",
     "sack": "object",
     "shells": "particles",
-    "glints": "emission"
+    "glints": "reflection"
   }
 }

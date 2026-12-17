@@ -19,5 +19,8 @@
     "vines": "moving-ribbon",
     "leaves": "material",
     "dust": "material"
-  }
+  },
+  "undecided": [
+    "coins"
+  ]
 }

@@ -5,7 +5,7 @@
     "effects/celebration/party-popper.ts": "816825fc8ed94b661364b3b8f2ca6c3236828cdc2fd3f8206751431c40597cf0"
   },
   "roles": {
-    "pop": "light",
+    "pop": "cue",
     "smoke": "physical",
     "streamers": "physical",
     "confetti": "physical",
@@ -13,7 +13,7 @@
     "light": "light"
   },
   "by": {
-    "pop": "glow-shape",
+    "pop": "response-ring",
     "smoke": "material",
     "streamers": "moving-ribbon",
     "confetti": "material",

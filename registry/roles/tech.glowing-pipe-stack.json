@@ -13,5 +13,8 @@
     "glass": "object",
     "flow": "undecided",
     "couplings": "object"
-  }
+  },
+  "undecided": [
+    "flow"
+  ]
 }

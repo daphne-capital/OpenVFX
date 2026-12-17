@@ -8,7 +8,7 @@
     "bogPool": "physical",
     "mossCushion": "physical",
     "drizzleDrops": "physical",
-    "dewGlints": "ornament",
+    "dewGlints": "light",
     "bogMist": "physical",
     "mossLight": "light"
   },
@@ -16,7 +16,7 @@
     "bogPool": "object",
     "mossCushion": "object",
     "drizzleDrops": "material",
-    "dewGlints": "sparkle-sprite",
+    "dewGlints": "reflection",
     "bogMist": "material",
     "mossLight": "light-layer"
   }

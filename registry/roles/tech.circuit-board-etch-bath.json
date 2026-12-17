@@ -15,7 +15,7 @@
   "by": {
     "etchTray": "object",
     "sloshSheen": "emission",
-    "copperGlint": "emission",
+    "copperGlint": "reflection",
     "etchBubbles": "material",
     "copperFlecks": "material",
     "bathFumes": "particles"

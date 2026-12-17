@@ -15,7 +15,7 @@
   "by": {
     "handset": "object",
     "whip": "object",
-    "jointRings": "undecided",
+    "jointRings": "structure",
     "sparks": "material",
     "squelchWaves": "material",
     "staticMotes": "material"

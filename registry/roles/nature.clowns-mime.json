@@ -13,7 +13,10 @@
   "by": {
     "mask": "object",
     "seam": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "spotlight": "emission"
-  }
+  },
+  "undecided": [
+    "seam"
+  ]
 }

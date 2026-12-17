@@ -23,5 +23,8 @@
     "iceChunks": "material",
     "impactSteam": "material",
     "impactLight": "light-layer"
-  }
+  },
+  "undecided": [
+    "seaRing"
+  ]
 }

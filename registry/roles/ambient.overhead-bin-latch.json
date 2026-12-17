@@ -10,7 +10,7 @@
     "lid": "physical",
     "arc": "physical",
     "sigh": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "lid": "object",
     "arc": "material",
     "sigh": "particles",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

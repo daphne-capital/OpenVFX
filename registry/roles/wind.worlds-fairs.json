@@ -8,14 +8,14 @@
     "sunlight": "light",
     "shadows": "physical",
     "dust": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
     "sunlight": "emission",
     "shadows": "material",
     "dust": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

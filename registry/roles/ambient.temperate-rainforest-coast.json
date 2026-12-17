@@ -17,5 +17,8 @@
     "shafts": "undecided",
     "crown": "object",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "shafts"
+  ]
 }

@@ -15,7 +15,7 @@
     "ring": "signal-ring",
     "head": "glow-shape",
     "pool": "lit-layer",
-    "pulse": "signal-ring",
+    "pulse": "response-ring",
     "motes": "material"
   }
 }

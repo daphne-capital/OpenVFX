@@ -19,5 +19,8 @@
     "glitter": "symbol",
     "star": "star-mark",
     "flecks": "material"
-  }
+  },
+  "undecided": [
+    "ghosts"
+  ]
 }

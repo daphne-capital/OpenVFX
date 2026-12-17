@@ -25,5 +25,8 @@
     "chips": "material",
     "pulse": "undecided",
     "light": "emission"
-  }
+  },
+  "undecided": [
+    "pulse"
+  ]
 }

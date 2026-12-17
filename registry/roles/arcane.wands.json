@@ -19,5 +19,8 @@
     "halo": "emission",
     "flash": "signal-ring",
     "sparks": "material"
-  }
+  },
+  "undecided": [
+    "knot"
+  ]
 }

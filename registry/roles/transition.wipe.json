@@ -13,5 +13,10 @@
     "cover": "undecided",
     "band": "undecided",
     "edge": "undecided"
-  }
+  },
+  "undecided": [
+    "cover",
+    "band",
+    "edge"
+  ]
 }

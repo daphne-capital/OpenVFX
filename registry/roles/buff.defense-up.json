@@ -6,16 +6,19 @@
   },
   "roles": {
     "plates": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "sparks": "physical",
     "light": "light",
     "shine": "light"
   },
   "by": {
     "plates": "undecided",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "sparks": "material",
     "light": "light-layer",
     "shine": "emission"
-  }
+  },
+  "undecided": [
+    "plates"
+  ]
 }

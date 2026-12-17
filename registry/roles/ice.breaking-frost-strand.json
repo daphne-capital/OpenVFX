@@ -10,7 +10,7 @@
     "snapBurst": "light",
     "shards": "physical",
     "frostMist": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "frostSheath": "material",
@@ -18,6 +18,6 @@
     "snapBurst": "lit-layer",
     "shards": "material",
     "frostMist": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }

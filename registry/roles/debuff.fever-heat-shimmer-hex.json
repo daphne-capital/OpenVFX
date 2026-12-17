@@ -10,7 +10,7 @@
     "feverCrown": "physical",
     "embers": "physical",
     "ashFlakes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "shimmerVeil": "lit-layer",
@@ -18,6 +18,9 @@
     "feverCrown": "undecided",
     "embers": "material",
     "ashFlakes": "material",
-    "glints": "sparkle-sprite"
-  }
+    "glints": "reflection"
+  },
+  "undecided": [
+    "feverCrown"
+  ]
 }

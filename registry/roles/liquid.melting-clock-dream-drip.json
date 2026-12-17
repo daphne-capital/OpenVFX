@@ -10,7 +10,7 @@
     "clockFace": "physical",
     "clockHands": "physical",
     "drips": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "clockFace": "object",
     "clockHands": "object",
     "drips": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

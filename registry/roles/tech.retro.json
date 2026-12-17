@@ -6,16 +6,19 @@
   },
   "roles": {
     "flash": "light",
-    "shockwave": "physical",
+    "shockwave": "cue",
     "cells": "physical",
     "chunks": "physical",
     "light": "light"
   },
   "by": {
     "flash": "emission",
-    "shockwave": "undecided",
+    "shockwave": "response-ring",
     "cells": "undecided",
     "chunks": "particles",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "cells"
+  ]
 }

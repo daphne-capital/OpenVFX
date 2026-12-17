@@ -8,14 +8,14 @@
     "lines": "light",
     "pin": "light",
     "chevron": "cue",
-    "halo": "cue",
+    "halo": "light",
     "motes": "physical"
   },
   "by": {
     "lines": "lit-layer",
     "pin": "lit-layer",
     "chevron": "signal",
-    "halo": "signal-ring",
+    "halo": "optical-ring",
     "motes": "material"
   }
 }

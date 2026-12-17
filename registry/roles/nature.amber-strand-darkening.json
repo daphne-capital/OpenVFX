@@ -15,7 +15,7 @@
     "soil": "object",
     "strand": "lit-layer",
     "creep": "scene-shape",
-    "glints": "emission",
+    "glints": "reflection",
     "spores": "material"
   }
 }

@@ -10,7 +10,7 @@
     "thymeSeed": "physical",
     "paleRoot": "physical",
     "crumbSpecks": "physical",
-    "edgeGlints": "ornament"
+    "edgeGlints": "light"
   },
   "by": {
     "sunBeam": "lit-layer",
@@ -18,6 +18,6 @@
     "thymeSeed": "object",
     "paleRoot": "material",
     "crumbSpecks": "material",
-    "edgeGlints": "sparkle-sprite"
+    "edgeGlints": "reflection"
   }
 }

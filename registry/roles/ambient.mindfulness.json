@@ -17,5 +17,8 @@
     "knots": "undecided",
     "thumb": "glow-shape",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "knots"
+  ]
 }

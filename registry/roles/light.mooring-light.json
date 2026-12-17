@@ -19,5 +19,8 @@
     "halo": "emission",
     "lamp": "undecided",
     "spray": "material"
-  }
+  },
+  "undecided": [
+    "lamp"
+  ]
 }

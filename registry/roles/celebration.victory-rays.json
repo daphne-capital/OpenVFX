@@ -7,7 +7,7 @@
   "roles": {
     "rays": "light",
     "glow": "light",
-    "ring": "physical",
+    "ring": "cue",
     "star": "ornament",
     "sparkles": "ornament",
     "motes": "physical",
@@ -16,7 +16,7 @@
   "by": {
     "rays": "emission",
     "glow": "emission",
-    "ring": "undecided",
+    "ring": "signal-ring",
     "star": "star-mark",
     "sparkles": "symbol",
     "motes": "material",

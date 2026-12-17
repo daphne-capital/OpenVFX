@@ -9,7 +9,7 @@
     "bloom": "light",
     "lens": "physical",
     "haze": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -17,7 +17,7 @@
     "bloom": "emission",
     "lens": "object",
     "haze": "material",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

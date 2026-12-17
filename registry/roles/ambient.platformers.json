@@ -10,7 +10,7 @@
     "dust": "physical",
     "streaks": "physical",
     "body": "physical",
-    "glints": "ornament",
+    "glints": "light",
     "light": "light"
   },
   "by": {
@@ -19,7 +19,7 @@
     "dust": "material",
     "streaks": "material",
     "body": "object",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "light": "light-layer"
   }
 }

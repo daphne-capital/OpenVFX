@@ -17,7 +17,7 @@
     "seam": "glow-shape",
     "clicks": "particles",
     "vents": "particles",
-    "lock": "signal-ring",
+    "lock": "response-ring",
     "light": "light-layer"
   }
 }

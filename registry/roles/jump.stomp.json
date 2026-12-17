@@ -19,5 +19,8 @@
     "stars": "impact-burst",
     "sparks": "material",
     "light": "light-layer"
-  }
+  },
+  "undecided": [
+    "pop"
+  ]
 }

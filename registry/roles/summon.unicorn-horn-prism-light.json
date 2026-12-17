@@ -19,5 +19,8 @@
     "tipStar": "signal-ring",
     "prismSparks": "material",
     "motes": "material"
-  }
+  },
+  "undecided": [
+    "prismFan"
+  ]
 }

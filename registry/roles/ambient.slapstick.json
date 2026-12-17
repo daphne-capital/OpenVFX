@@ -9,7 +9,7 @@
     "streak": "physical",
     "shoe": "physical",
     "flourish": "ornament",
-    "glints": "ornament",
+    "glints": "light",
     "puffs": "physical",
     "light": "light"
   },
@@ -18,7 +18,7 @@
     "streak": "material",
     "shoe": "object",
     "flourish": "symbol",
-    "glints": "sparkle-sprite",
+    "glints": "reflection",
     "puffs": "material",
     "light": "light-layer"
   }

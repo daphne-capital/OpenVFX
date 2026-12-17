@@ -6,16 +6,19 @@
   },
   "roles": {
     "halo": "light",
-    "echo": "physical",
+    "echo": "cue",
     "ring": "physical",
     "glints": "light",
     "embers": "physical"
   },
   "by": {
     "halo": "emission",
-    "echo": "undecided",
+    "echo": "response-ring",
     "ring": "undecided",
-    "glints": "emission",
+    "glints": "reflection",
     "embers": "material"
-  }
+  },
+  "undecided": [
+    "ring"
+  ]
 }

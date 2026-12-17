@@ -9,13 +9,13 @@
     "shell": "physical",
     "sun": "light",
     "motes": "physical",
-    "glints": "ornament"
+    "glints": "light"
   },
   "by": {
     "post": "object",
     "shell": "object",
     "sun": "lit-layer",
     "motes": "material",
-    "glints": "sparkle-sprite"
+    "glints": "reflection"
   }
 }
