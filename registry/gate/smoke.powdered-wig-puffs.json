@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/powdered-wig-puffs.ts": "0bd10004d3174e1e6f3886356158fdaa06c50b9e8ae220c63223c69cb4bd2fe0",
+    "effects/smoke/powdered-wig-puffs.ts": "5b877238c89801e66f7dc264c63aa4b3f36b207623da856e6d7608ed1ac674c9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/smoke-powdered-wig-puffs.ts": "d19e04dd97829fcce59cce1c7e948394875385e1add71428dc81a3d78f8ba154",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 36,
@@ -42,14 +42,20 @@
       "rouge",
       "sneeze",
       "dainty",
-      "velvetPlum"
+      "velvetPlum",
+      "printerToner",
+      "goldenPalms",
+      "handChalk"
     ],
     "variantReach": {
       "boudoir": 1.728,
       "rouge": 1.362,
       "sneeze": 2.697,
       "dainty": 0.888,
-      "velvetPlum": 1.535
+      "velvetPlum": 1.535,
+      "printerToner": 1.352,
+      "goldenPalms": 1.847,
+      "handChalk": 2.026
     },
     "closest": {
       "id": "spawn.respawn",

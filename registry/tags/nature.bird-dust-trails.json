@@ -2,7 +2,7 @@
   "v": 1,
   "id": "nature.bird-dust-trails",
   "src": {
-    "effects/nature/bird-dust-trails.ts": "c97fc39a3249103c753ed5b078ba5cd2cd2f1771107802328cd053aca5797123"
+    "effects/nature/bird-dust-trails.ts": "3614d49d73144985cc158f6bdcf0637dc96a420143316ec52ee128f0370266c0"
   },
   "kind": "trail",
   "kind2": "flock",
@@ -20,13 +20,11 @@
       "dash"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-146",
   "at": "2026-12-17T00:33:17.125Z",
   "passes": 2,
   "note": "dust trails, billowing puffs, motes and light remain",
-  "flags": [
-    "moving-matter:birds"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -130,6 +128,42 @@
         ],
         "l": [
           "gloomy evening omen"
+        ]
+      },
+      "sunlitSandTrail": {
+        "e": [
+          "sand trail fading in sunlight",
+          "sunlit fading sand trail",
+          "golden sand dust trail"
+        ],
+        "c": [
+          "desert sand wake in sunlight",
+          "fading desert track dust",
+          "warm sunlit sand streak"
+        ]
+      },
+      "starlightSandTrail": {
+        "e": [
+          "fading starlight trail on sand",
+          "starlight sand afterglow trail",
+          "glowing star dust sand trail"
+        ],
+        "c": [
+          "celestial shimmer over desert sand",
+          "luminous pale trail on sand",
+          "sparkling night sand wake"
+        ]
+      },
+      "greenSandTrail": {
+        "e": [
+          "fading green trail on sand",
+          "green sand dust trail",
+          "emerald trail over sand"
+        ],
+        "c": [
+          "green streak kicking up sand",
+          "moss green fading sand track",
+          "standalone green dust wake"
         ]
       }
     },

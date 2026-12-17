@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.optics",
   "src": {
-    "effects/light/optics.ts": "68652641859103850cdd6903e381df7e03cc89d4ae8cf1c319f6d3db2e162c5e"
+    "effects/light/optics.ts": "8bf7dd48dc6521722bf4c02bd5871cbacbb4ea580be8d6177fda100de213a1a5"
   },
   "kind": "shadow",
   "kind2": null,
@@ -20,13 +20,11 @@
       "impact"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:astra-build-91",
   "at": "2026-12-16T21:36:52.115Z",
   "passes": 2,
   "note": "contact shadow, touch ring and dust remain",
-  "flags": [
-    "basic-shape:desk"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,24 @@
           "dramatic reveal card drop",
           "unhurried floating tilt",
           "lingering shadow settle"
+        ]
+      },
+      "longShadow": {
+        "e": [
+          "soft long shadow stretching",
+          "long shadow drawing back"
+        ],
+        "c": [
+          "low angle cast shadow"
+        ]
+      },
+      "shelfFade": {
+        "e": [
+          "soft shadow fading on shelf",
+          "shelf shadow"
+        ],
+        "c": [
+          "lifting object shadow"
         ]
       }
     },

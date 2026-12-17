@@ -246,6 +246,8 @@ export default defineEffect({
   id: 'arcane.snake-coil-unspool',
   title: 'Snake Coil Unspool',
   category: 'arcane',
+  kind: 'cord',
+  objects: ['coilCore'],
   source: 'snake-coil-unspool/shiftling-shoulder-loosen',
   use: 'A shapeshifter\'s coiled shoulder loosens and unspools into a serpentine ribbon of light across the floor with articulated scale-hinge glints and lifting dust; play for shapeshift transitions, arcane dodges, or serpent-coil casts.',
   find: {
@@ -315,6 +317,26 @@ export default defineEffect({
       about: 'Tight emerald-gold shoulder unspool with a large coiled core, short reach and crisp articulated joints.',
       colors: ['#47e888', '#155940', '#d8ff7a'],
       params: { coilSize: 0.90, ropeReach: 1.55, jointCount: 3, dustMotes: 0 },
+    },
+    ropeWhip: {
+      about: 'A tan rope whips out of a tight coil in a fast succession of bends.',
+      colors: ['#a76934', '#693b22', '#c39154', '#dcb77d'],
+      speed: 1.35, glow: 0,
+      params: {
+        unspoolSpeed: 1.26, ropeWidth: 0.18, jointCount: 4, ropeReach: 3.1,
+        coilSize: 0.64, waveAmp: 0.48, scaleSparks: 0, dustMotes: 0,
+      },
+      parts: { jointNodes: { off: true }, light: { off: true } },
+    },
+    gardenHose: {
+      about: 'A green hose slowly uncoils across the ground in a shallow S bend.',
+      colors: ['#1a7849', '#123e37', '#5f9c56', '#7db169'],
+      speed: 0.77, glow: 0,
+      params: {
+        unspoolSpeed: 0.7, ropeWidth: 0.26, jointCount: 2, ropeReach: 2.95,
+        coilSize: 0.68, waveAmp: 0.24, scaleSparks: 0, dustMotes: 0,
+      },
+      parts: { jointNodes: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

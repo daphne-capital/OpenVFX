@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wasteland",
   "src": {
-    "effects/ambient/wasteland.ts": "98254d4bb72f063b96897d7e7512fb6d1ff85dafdd0086219ab5237f338f20c6"
+    "effects/ambient/wasteland.ts": "1bf55189bd7d5425999fde79ee71756a5a067a11debfdb45cdeca937c6a7ad36"
   },
   "kind": "fog",
   "kind2": "motes",
@@ -21,13 +21,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-126",
   "at": "2026-12-16T21:36:35.770Z",
   "passes": 2,
   "note": "dust veil, haze, stinging grit",
-  "flags": [
-    "basic-shape:window"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -125,6 +123,48 @@
           "bright open tower window",
           "storm subsiding ambience",
           "calm after sandstorm"
+        ]
+      },
+      "snowPowder": {
+        "e": [
+          "swept snow powder blowing away",
+          "drifting snow powder cloud",
+          "blowing white snow wisps",
+          "wind swept snow flakes"
+        ],
+        "c": [
+          "clearing snow powder breeze",
+          "shaved ice snow drift",
+          "cold wind snow flurry",
+          "powdery snow gust"
+        ]
+      },
+      "goldDust": {
+        "e": [
+          "gold dust cloud in wind",
+          "golden dust cloud blowing",
+          "yellow gold dust haze",
+          "windblown gold dust plume"
+        ],
+        "c": [
+          "shimmering gold dust motes",
+          "warm amber dust cloud",
+          "sunlit golden dust drift",
+          "blowing gold pollen haze"
+        ]
+      },
+      "sinkingGrit": {
+        "e": [
+          "tan grit veil sinking",
+          "falling sand curtain veil",
+          "sinking tan sand haze",
+          "drifting down grit veil"
+        ],
+        "c": [
+          "settling tan dust curtain",
+          "falling beige sand veil",
+          "sinking silt cloud",
+          "downward sandy grit drift"
         ]
       }
     },

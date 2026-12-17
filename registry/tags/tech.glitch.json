@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.glitch",
   "src": {
-    "effects/tech/glitch.ts": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798"
+    "effects/tech/glitch.ts": "c7d957c66efd3cbbc8c4fdfb53534780a501cbb2be354f42cc328a4da4aec503"
   },
   "kind": "other",
   "kind2": "echo",
@@ -125,6 +125,20 @@
         "c": [
           "dense black white tear",
           "grayscale static crash"
+        ]
+      },
+      "diagonalStatic": {
+        "e": [
+          "diagonal static burst and shake",
+          "diagonal static burst",
+          "slanted tv static snow",
+          "tilted static tear burst"
+        ],
+        "c": [
+          "diagonal screen static shake",
+          "angled noise burst glitch",
+          "camera snow static burst",
+          "diagonal signal disruption jolt"
         ]
       }
     },

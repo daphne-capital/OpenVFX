@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/blinking-tiny-warm-ring.ts": "ff7fcbdc748958d46c0372a0513ea9fce4172b982314991270998793d0e0ddac",
+    "effects/light/blinking-tiny-warm-ring.ts": "68a43005c509be73fc98a4192898388118e260c858687860abfc072bbe2c6b0d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/blinking-tiny-warm-ring.ts": "0a8a863462d0e1657ed56215e9de8fffa949dfe24dcb29d59aee74e8577cf08b",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -35,6 +35,8 @@
       "ring"
     ],
     "variants": [
+      "cellFade",
+      "whitePops",
       "candlelit",
       "urgentPing",
       "pinpoint",
@@ -42,6 +44,8 @@
       "frostSignet"
     ],
     "variantReach": {
+      "cellFade": 0.435,
+      "whitePops": 0.568,
       "candlelit": 0.745,
       "urgentPing": 0.886,
       "pinpoint": 0.497,

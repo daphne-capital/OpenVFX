@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.air-ripple-flash",
   "src": {
-    "effects/energy/air-ripple-flash.ts": "3a9a036c839c893269b9240519ee0aa94481be8e7547ad809b0c4b3aab2f520b"
+    "effects/energy/air-ripple-flash.ts": "e40ffe820bf65f98364b38450d6edf41877005c20caf020a45009743e77466bb"
   },
   "kind": "rings",
   "kind2": null,
@@ -133,6 +133,19 @@
           "purple chromatic wave",
           "slow arcane pulse",
           "dark energy rings"
+        ]
+      },
+      "pondTap": {
+        "e": [
+          "pond tap color wave",
+          "colorful pond ripple",
+          "water tap hue wave"
+        ],
+        "c": [
+          "concentric color water rings",
+          "gentle rainbow water ripple",
+          "impressionist ring hue ripple",
+          "touch pond shimmer rings"
         ]
       }
     },

@@ -99,6 +99,8 @@ export default defineEffect({
   id: 'arcane.bardic',
   title: 'Hummed phrase',
   category: 'arcane',
+  kind: 'trail',
+  objects: [],
   use: 'A bard hums or sings a phrase and it draws itself as a glowing ribbon across the stage, tying a loop for each note. Play it on the singer and let it run while they sing.',
   find: {
     en: ['song', 'melody', 'hum', 'bard', 'music ribbon', 'sound wave', 'singing', 'notes', 'musical magic', 'chant'],
@@ -138,6 +140,34 @@ export default defineEffect({
     wind: {
       about: 'A plain breeze: a long, thin ribbon that only waves, with no loops.',
       colors: ['#7dffc8', '#1fbf86', '#e6fff4'], params: { curl: 0.5, width: 0.2, length: 7, notes: 5, sway: 0.8 },
+    },
+    spineWave: {
+      about: 'A vertical looping light wave in warm gold and pearl that glides smoothly upward as if along a back.',
+      colors: ['#ffe082', '#ff9b54', '#fff7d6', '#ffffff'],
+      speed: 0.85,
+      glow: 1.7,
+      params: { notes: 4, curl: 1.75, width: 0.28, length: 5.5, sweep: 0.9, linger: 0.5, sway: 0.45, glints: 0 },
+      parts: {
+        halo: { rotation: 1.5708 },
+        ribbon: { rotation: 1.5708 },
+      },
+    },
+    twinTrails: {
+      about: 'Two bright glowing trails in amber gold and electric cyan that weave and loop together across the air.',
+      colors: ['#ff9c3b', '#ff5e2b', '#ffe699', '#ffffff'],
+      edge: 0.2,
+      glow: 1.8,
+      params: { notes: 4, curl: 1.8, width: 0.22, length: 5.6, sweep: 0.72, linger: 0.32, sway: 0.4, glints: 3 },
+      parts: {
+        halo: {
+          colors: ['#2ee8ff', '#1cd4ff', '#c8fbff'],
+          size: 0.62,
+          glow: 1.8,
+          delay: 0.14,
+          offset: [0.15, -0.22],
+          stretch: [1, 1.18],
+        },
+      },
     },
   },
   build(fx) {

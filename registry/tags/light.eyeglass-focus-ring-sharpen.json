@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.eyeglass-focus-ring-sharpen",
   "src": {
-    "effects/light/eyeglass-focus-ring-sharpen.ts": "0e1246dafc6cb509f7cda615a3559d7028929ea89e12d7578a13e081658486f8"
+    "effects/light/eyeglass-focus-ring-sharpen.ts": "c971801f05bda18105e37d3cb9032dcb0c8a3da2d314dd753228f82dec45a776"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -135,6 +135,32 @@
           "subtle modern glasses focus",
           "crisp unadorned lens sheen",
           "simple optical sharpen"
+        ]
+      },
+      "glassRimShimmer": {
+        "e": [
+          "shimmering ring around glass rim",
+          "glowing crystal glass rim ring",
+          "sparkling ring on clear glass"
+        ],
+        "c": [
+          "glass cup rim shimmer",
+          "luminous circle around glass edge",
+          "clear glass aperture glint",
+          "chime shimmer on glass rim"
+        ]
+      },
+      "iceRefractionLens": {
+        "e": [
+          "ice refraction magnifying view",
+          "frosted ice lens magnifying view",
+          "clear ice sheet magnifying lens"
+        ],
+        "c": [
+          "glacial cyan optical lens focus",
+          "icy crystal refraction zoom",
+          "frozen glass view sharpening",
+          "under ice clear lens glint"
         ]
       }
     },

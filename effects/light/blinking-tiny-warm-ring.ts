@@ -313,7 +313,7 @@ export default defineEffect({
   extent: 0.85,
   extentMax: 1.7,
   elemental: false,
-  kind: 'glow',
+  kind: 'rings',
   objects: [],
   params: {
     radius: {
@@ -366,6 +366,30 @@ export default defineEffect({
     },
   },
   variants: {
+    cellFade: {
+      about: 'A tiny green cell light fades between slow pulses.',
+      colors: ['#51ff9d', '#00745a', '#14cc86', '#effff8'],
+      params: { radius: 0.21, thickness: 0.36, blinkRate: 1, duty: 0.24, restGlow: 0.06, glints: 0, embers: 0 },
+      parts: { echo: { off: true }, ring: { size: 0.45 } },
+      glow: 1.4,
+      volume: 0,
+    },
+    whitePops: {
+      about: 'Tiny white rings pop in quick succession with an expanding outer ripple.',
+      colors: ['#ffffff', '#cad6e4', '#ffffff', '#ffffff'],
+      params: {
+        radius: 0.22,
+        thickness: 0.2,
+        blinkRate: 4,
+        duty: 0.24,
+        restGlow: 0.06,
+        echoReach: 2.15,
+        glints: 0,
+        embers: 0,
+      },
+      parts: { halo: { off: true } },
+      glow: 0.45,
+    },
     candlelit: {
       about: 'Slow, cozy one-beat honey-amber ring with a plush band, soft rest glow and abundant rising motes.',
       colors: ['#ffbe42', '#b84a14', '#ffe58a', '#fff6d6'],

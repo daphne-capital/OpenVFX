@@ -1,15 +1,15 @@
 {
   "id": "light.landing-light-fog-beams",
-  "author": "neon",
+  "author": "build3-137",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/landing-light-fog-beams.ts": "ea2992adc9d8ca360d6bbdec4cc87b4d3aa4bdef3337347706a7a8eed58be706",
+    "effects/light/landing-light-fog-beams.ts": "90997bf644052924788fb2bcdd6dc6545aec30b41ef19a8b9c6e389756b279e8",
     "shapes/light-landing-light-fog-beams.ts": "a0bd7217abcbfbc2ed8f0c6bddebf338c4df41bd05b64cfd42f7f05484431f6a"
   },
   "sheet": "11cdc3a6fbf9434e8ef07f1bd07d1899d1962566f7d41ec77ac483710831c928",
-  "at": "2026-12-15T19:46:47.197Z",
+  "at": "2026-12-17T01:54:52.061Z",
   "history": []
 }

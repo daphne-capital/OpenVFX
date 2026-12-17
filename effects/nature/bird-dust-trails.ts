@@ -286,7 +286,7 @@ export default defineEffect({
   id: 'nature.bird-dust-trails',
   title: 'Birds leaving dust trails',
   category: 'nature',
-  kind: 'flock',
+  kind: 'trail',
   objects: ['birds'],
   use: 'A flock of soaring birds glides across the sky leaving curved fading dust trails, billowing wake puffs and settling grains: play it for scenic flybys, desert winds or dash wakes, or set objects: false for standalone fading dust trails.',
   find: {
@@ -342,6 +342,43 @@ export default defineEffect({
       colors: ['#564a82', '#1c182c', '#cbbcf5'],
       speed: 0.9,
       params: { count: 6, birdSize: 1.26, flapRate: 2.4, arcHeight: 0.34, trailLength: 0.32, trailWidth: 0.18, dustDensity: 0.45 },
+    },
+    sunlitSandTrail: {
+      about: 'A standalone warm golden sand trail drifting and fading in bright sunlight with billowing dust puffs and glinting grains.',
+      colors: ['#f0c46c', '#b67d38', '#fff7d4'],
+      speed: 0.8,
+      glow: 1.25,
+      parts: {
+        birds: { off: true },
+        dustMotes: { blend: 'add', size: 1.25 },
+        light: { brightness: 1.35 },
+      },
+      params: { count: 2, birdSize: 0.68, flapRate: 1.6, flightSpan: 2.35, arcHeight: 0.14, trailLength: 0.62, trailWidth: 0.36, dustDensity: 1.45 },
+    },
+    starlightSandTrail: {
+      about: 'A standalone fading starlight trail shimmering over warm sand dust with bright additive celestial motes and soft afterglow.',
+      colors: ['#cfe6ff', '#c99752', '#fff8d6'],
+      speed: 0.9,
+      glow: 1.45,
+      parts: {
+        birds: { off: true },
+        dustTrails: { blend: 'add', colors: ['#dff0ff', '#9ec4ff', '#fff9d6'] },
+        dustPuffs: { colors: ['#e0b36e', '#94632f', '#f5ddb0'] },
+        dustMotes: { blend: 'add', size: 1.5, colors: ['#e8f4ff', '#94c4ff', '#ffffff'] },
+      },
+      params: { count: 2, birdSize: 0.68, flapRate: 1.8, flightSpan: 2.45, arcHeight: 0.22, trailLength: 0.6, trailWidth: 0.26, dustDensity: 1.65 },
+    },
+    greenSandTrail: {
+      about: 'A standalone fading emerald-green trail sweeping across warm sandy dust puffs with glowing green settling grains.',
+      colors: ['#22dd55', '#156e35', '#c4ff9e'],
+      speed: 0.95,
+      glow: 1.15,
+      parts: {
+        birds: { off: true },
+        dustPuffs: { colors: ['#dfb673', '#966b38', '#f2ddb2'] },
+        dustMotes: { blend: 'add', size: 1.2 },
+      },
+      params: { count: 2, birdSize: 0.68, flapRate: 1.7, flightSpan: 2.25, arcHeight: 0.16, trailLength: 0.56, trailWidth: 0.3, dustDensity: 1.25 },
     },
   },
   build(fx) {

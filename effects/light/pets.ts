@@ -122,6 +122,8 @@ export default defineEffect({
   id: 'light.pets',
   title: 'Wet dog shake',
   category: 'light',
+  kind: 'spray',
+  objects: [],
   use: 'A pet shakes water off its coat: a dog climbing out of a pond or a bath. Play it on the animal when it comes out of water.',
   find: {
     en: ['wet dog shake', 'shake off water', 'water droplets', 'dog shaking', 'pet bath', 'dripping fur', 'splash spray', 'pond dock'],
@@ -162,6 +164,26 @@ export default defineEffect({
     drizzle: {
       about: 'A lazy slow shake that floats a wide fan of drops far across, lit by a bright window.',
       params: { shakes: 3, beat: 0.2, reach: 1.4, fall: 0.4, light: 1.6, spray: 22 },
+    },
+    wetHair: {
+      about: 'Wet hair whipped side to side, spraying wide fans of sparkling water droplets and fine surf mist.',
+      colors: ['#48c8ff', '#8ae6ff', '#d8f8ff', '#ffffff'],
+      speed: 1.15,
+      params: {
+        shakes: 3, beat: 0.13, spray: 26, reach: 1.3, arc: 2.8, fall: 0.75,
+        dropSize: 0.95, mist: 12, splashes: 0, light: 0.8, size: 0.65,
+      },
+      parts: { wave: { off: true } },
+    },
+    tinyBird: {
+      about: 'A tiny bird ruffling wet feathers, scattering a small quick burst of fine sunlit water drops.',
+      colors: ['#2ea8e8', '#68d4ff', '#ffd966', '#ffffff'],
+      scale: 0.9,
+      speed: 1.2,
+      params: {
+        shakes: 6, beat: 0.07, spray: 24, reach: 0.88, arc: 6.28, fall: 0.9,
+        dropSize: 0.88, mist: 10, splashes: 3, light: 1.1, size: 0.52,
+      },
     },
   },
   build(fx) {

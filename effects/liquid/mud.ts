@@ -86,6 +86,8 @@ export default defineEffect({
   id: 'liquid.mud',
   title: 'Mud clod splash',
   category: 'liquid',
+  kind: 'liquid',
+  objects: [],
   use: 'A clod of mud or thick liquid drops onto a puddle: it lifts a thin crown that breaks into beads, and rings run out across the surface. Play it at the puddle.',
   find: {
     en: ['mud splash', 'clod', 'puddle', 'crown splash', 'thick liquid drop', 'swamp', 'splat', 'mud drop'],
@@ -129,6 +131,17 @@ export default defineEffect({
     clean: {
       about: 'Only the crown and the clod: no beads, flecks or rings, for a quiet splash.',
       parts: { beads: { off: true }, flecks: { off: true }, ripples: { off: true } },
+    },
+    rainDrying: {
+      about: 'A muddy raindrop splashes into gritty brown spatter, drying rings and a shrinking mud puddle.',
+      colors: ['#946b42', '#5c3e24', '#c9a271', '#e8d1ae'],
+      glow: 0,
+      params: { dropHeight: 2.6, clodSize: 0.3, crownWidth: 0.85, crownHeight: 0.62, points: 12, spray: 38, beadSize: 0.9, ripples: 2, rippleReach: 1.45 },
+      parts: {
+        clod: { stretch: [0.42, 1.85] },
+        flecks: { size: 1.5 },
+        ripples: { colors: ['#b89162', '#7a5836', '#d6b68a', '#edd8b9'] },
+      },
     },
   },
   source: 'mud/clod-crown',

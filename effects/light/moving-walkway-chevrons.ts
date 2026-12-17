@@ -284,6 +284,8 @@ export default defineEffect({
   id: 'light.moving-walkway-chevrons',
   title: 'Moving Walkway Chevrons',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['walkwayTrack', 'edgeRails'],
   use: 'A row of chevron floor lamps chases steadily forward along a moving walkway or speed pad; point along +x and stop when off.',
   find: {
     en: [
@@ -378,6 +380,30 @@ export default defineEffect({
     compactThreshold: {
       about: 'A short three-chevron entry threshold strip suited to doorways or narrow platforms with no concourse motes.',
       params: { stripLength: 1.65, stripWidth: 0.82, lampCount: 3, streaks: 6, motes: 0 },
+    },
+    conveyorUnderglow: {
+      about: 'A dark metallic moving conveyor belt with bright cyan flickering underglow pulsing along both edges and no walkway chevrons.',
+      colors: ['#2ef5ff', '#111824', '#8ef8ff'],
+      speed: 1.15,
+      params: { chaseSpeed: 3, chevronWidth: 1.75, stripLength: 3.45, stripWidth: 0.88, lampCount: 9, streaks: 0, motes: 8 },
+      parts: {
+        chevronLamps: { off: true },
+        chaseBeam: { off: true },
+        walkwayTrack: { colors: ['#3d4f66', '#111824', '#5c728c'], glow: 0.1 },
+        edgeRails: { colors: ['#2ef5ff', '#0070ff', '#d8ffff'], stretch: [1.06, 1.45], speed: 2.8, glow: 1.8 },
+      },
+    },
+    movingPlatform: {
+      about: 'A sturdy metallic moving platform deck with rolling tread plates, glowing gold-and-blue edge rails and no walkway chevrons.',
+      colors: ['#7aa6d6', '#263850', '#ffd266'],
+      speed: 0.65,
+      params: { chaseSpeed: 1, chevronWidth: 1.15, stripLength: 1.95, stripWidth: 1.72, lampCount: 4, streaks: 0, motes: 12 },
+      parts: {
+        chevronLamps: { off: true },
+        chaseBeam: { off: true },
+        walkwayTrack: { colors: ['#9ec0e6', '#2e4462', '#ffd66b'], glow: 0.32 },
+        edgeRails: { colors: ['#ffd66b', '#4a9eff', '#fff6d0'], stretch: [1.0, 1.06], glow: 1.0 },
+      },
     },
   },
   source: 'moving-walkway-chevrons/walkway-chevron-lamp-chase',

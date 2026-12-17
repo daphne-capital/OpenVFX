@@ -1,15 +1,15 @@
 {
   "id": "tech.glitch",
-  "author": "neon",
+  "author": "build3-154",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/glitch.ts": "5c94f1b356ee2789a721713ab08ce01012fe4618cceec1ec4e2b9f7be5f34798",
+    "effects/tech/glitch.ts": "c7d957c66efd3cbbc8c4fdfb53534780a501cbb2be354f42cc328a4da4aec503",
     "shapes/glitch.ts": "52abb8d45393ea53f1f0b233efbbb3a96661003570176f3cf5516fdaec1d5f0f"
   },
-  "sheet": "37f08746b4ce3ab36e1a3c510d7da0bc78035cca7def07fdb5e12828d8cb67ca",
-  "at": "2026-12-14T22:27:49.390Z",
+  "sheet": "d75736cb3d8dcf8bbef7558c6f074759f08ab3179684da6a63ebd84e67fc0fa2",
+  "at": "2026-12-17T02:02:44.863Z",
   "history": []
 }

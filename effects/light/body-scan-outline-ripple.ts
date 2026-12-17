@@ -332,6 +332,8 @@ export default defineEffect({
   id: 'light.body-scan-outline-ripple',
   title: 'Body Scan Outline Ripple',
   category: 'light',
+  kind: 'trace',
+  objects: ['glassBody'],
   source: 'body-scan-outline-ripple/glass-figure-outline-trace',
   use: 'A thin silver line starts at the crown of an abstract standing glass figure, traces smoothly around its silhouette and softens into a steady outline with a gentle ripple.',
   find: {
@@ -357,6 +359,13 @@ export default defineEffect({
     dustCount: { default: 10, min: 0, max: 24, about: 'Quiet settling glass glints falling gently around the base; 0 for none.' },
   },
   variants: {
+    submergedTrace: {
+      about: 'A thin turquoise outline traces a submerged figure, then fades into a blue ripple as flecks rise.',
+      colors: ['#39e7df', '#063960', '#128fcd'],
+      speed: 0.74,
+      params: { strokeWidth: 0.96, traceSpeed: 1.18, lineGlow: 0.78, rippleReach: 1.45, moteCount: 22, dustCount: 0 },
+      parts: { floorGlow: { off: true }, glassBody: { off: true }, traceTip: { size: 0.55 } },
+    },
     silverGlass: {
       about: 'Cool frosted silver-ice line tracing a calm slate-blue standing glass silhouette.',
       colors: ['#d8e6f5', '#4b6587', '#7ac7ff'],

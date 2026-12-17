@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pets.ts": "bcfa2a366107e7d652ccfcf200f5284305446d9f6417879c4b2e844ba3f8081a",
+    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 91,
@@ -38,13 +38,17 @@
       "soapy",
       "muddy",
       "shiver",
-      "drizzle"
+      "drizzle",
+      "wetHair",
+      "tinyBird"
     ],
     "variantReach": {
       "soapy": 6.273,
       "muddy": 6.853,
       "shiver": 6.585,
-      "drizzle": 6.138
+      "drizzle": 6.138,
+      "wetHair": 7.118,
+      "tinyBird": 4.955
     },
     "closest": {
       "id": "light.glint",

@@ -4,9 +4,9 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/bardic.ts": "66a151fa882a4773ff71ab4e56e7e3390ff4484d5edb2ac4e929584922da1918"
+    "effects/arcane/bardic.ts": "92e72f90a1849a3f4f947f44a3ed8e986e0d10f6478f7e26208ab93272e4ab80"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -34,13 +34,17 @@
       "lullaby",
       "jig",
       "dirge",
-      "wind"
+      "wind",
+      "spineWave",
+      "twinTrails"
     ],
     "variantReach": {
       "lullaby": 2.549,
       "jig": 3.208,
       "dirge": 2,
-      "wind": 3.528
+      "wind": 3.528,
+      "spineWave": 2.758,
+      "twinTrails": 2.95
     },
     "closest": {
       "id": "ambient.powwow",

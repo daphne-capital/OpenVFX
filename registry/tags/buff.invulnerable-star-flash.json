@@ -2,7 +2,7 @@
   "v": 1,
   "id": "buff.invulnerable-star-flash",
   "src": {
-    "effects/buff/invulnerable-star-flash.ts": "df8c4797a1759dde1a5a6459a53aea0006621c1a5a07947e9040f0e764258b18"
+    "effects/buff/invulnerable-star-flash.ts": "1e26f015c08879a5e66a3cd4ff7444463ea9c9f6f99134d49fc0fb8c0825cbcd"
   },
   "kind": "glow",
   "kind2": "glints",
@@ -126,6 +126,25 @@
           "sacred green gold aura",
           "majestic holy protection",
           "temple blessing glow"
+        ]
+      },
+      "rainbowRim": {
+        "e": [
+          "tiny rainbow rim flashes",
+          "multicolored rim sparkles"
+        ],
+        "c": [
+          "small prismatic pickup halo"
+        ]
+      },
+      "searchPing": {
+        "e": [
+          "fading glow search ring flash",
+          "cyan search pulse"
+        ],
+        "c": [
+          "expanding radar ping",
+          "blue scan marker"
         ]
       }
     },

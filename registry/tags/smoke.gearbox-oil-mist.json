@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.gearbox-oil-mist",
   "src": {
-    "effects/smoke/gearbox-oil-mist.ts": "46733e6ba7591af2a33be0e95922bcb2a3635a73de169d4fa73b9dfb2161d51a"
+    "effects/smoke/gearbox-oil-mist.ts": "43cdf9729fc9d79da0391dea87c006c4e1f03f04ac6c44d4d374403be5e790e4"
   },
   "kind": "vapour",
   "kind2": null,
@@ -117,6 +117,17 @@
           "ribbonless workshop vent",
           "crisp glinting nozzle",
           "subtle tidy steam line"
+        ]
+      },
+      "paleDustHaze": {
+        "e": [
+          "rising pale dust haze",
+          "fine chalk dust drifting upward",
+          "floating dust motes"
+        ],
+        "c": [
+          "dusty air",
+          "plaster dust"
         ]
       }
     },

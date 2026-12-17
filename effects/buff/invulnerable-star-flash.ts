@@ -252,6 +252,8 @@ export default defineEffect({
   id: 'buff.invulnerable-star-flash',
   title: 'Invulnerable Star Flash',
   category: 'buff',
+  kind: 'glow',
+  objects: [],
   source: 'invulnerable-star-flash/aegis-halo-lantern',
   use: 'A character or lantern holds temporary invulnerability: play it centred on them and stop it when the protection expires.',
   find: {
@@ -285,6 +287,26 @@ export default defineEffect({
     sway: { default: 0.14, min: 0.02, max: 0.34, about: 'How far the halo widens and settles with each breath, as a share of its radius.' },
   },
   variants: {
+    rainbowRim: {
+      about: 'Tiny rainbow flashes race around a narrow rim to mark a small pickup.',
+      colors: ['#ff267a', '#00d8ff', '#ffe527', '#86ff42'],
+      scale: 0.55,
+      intensity: 1.6,
+      speed: 1.5,
+      params: { ringRadius: 1, starFacets: 7, spin: 2, sparkles: 18, motes: 0, sway: 0.04 },
+      parts: { shimmer: { off: true }, prism: { off: true }, stars: { size: 1.15, colors: ['#ff38ce', '#51ff80', '#16efff', '#ffda28'] } },
+    },
+    searchPing: {
+      about: 'A glowing cyan search ring flashes outward from a blue marker and fades between scans.',
+      colors: ['#2459dc', '#009dcc', '#12daa9', '#eeffff'],
+      glow: 1.5,
+      params: { ringRadius: 1.25, pulsePeriod: 2, spin: 0, starFacets: 4, haloOpacity: 1, sway: 0.24, sparkles: 0, motes: 0 },
+      parts: {
+        halo: { size: 0.55, colors: ['#215cee', '#1353bf', '#27bffa'] },
+        prism: { off: true },
+        shimmer: { brightness: 1.35 },
+      },
+    },
     starPower: {
       about: 'Classic prismatic star invulnerability: vivid magenta-cyan-gold bands, dense twinkling flares and brisk spin.',
       colors: ['#ff4fd8', '#38e8ff', '#ffe44d', '#ffffff'],

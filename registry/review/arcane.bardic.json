@@ -1,14 +1,14 @@
 {
   "id": "arcane.bardic",
-  "author": "sonnet-17",
+  "author": "build3-129",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/arcane/bardic.ts": "66a151fa882a4773ff71ab4e56e7e3390ff4484d5edb2ac4e929584922da1918"
+    "effects/arcane/bardic.ts": "92e72f90a1849a3f4f947f44a3ed8e986e0d10f6478f7e26208ab93272e4ab80"
   },
   "sheet": "c578c3d216923649dadc71ae69cb3d16bf676b64082a209ebc7983efd7c5a162",
-  "at": "2026-12-15T22:17:43.455Z",
+  "at": "2026-12-17T01:49:19.851Z",
   "history": []
 }

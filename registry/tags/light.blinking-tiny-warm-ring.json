@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-tiny-warm-ring",
   "src": {
-    "effects/light/blinking-tiny-warm-ring.ts": "ff7fcbdc748958d46c0372a0513ea9fce4172b982314991270998793d0e0ddac"
+    "effects/light/blinking-tiny-warm-ring.ts": "68a43005c509be73fc98a4192898388118e260c858687860abfc072bbe2c6b0d"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -129,6 +129,24 @@
           "frost crystal switch ring",
           "cold blue ui ping",
           "glacial indicator halo"
+        ]
+      },
+      "cellFade": {
+        "e": [
+          "tiny cell light fades",
+          "fading green indicator"
+        ],
+        "c": [
+          "slow status light pulse"
+        ]
+      },
+      "whitePops": {
+        "e": [
+          "tiny white rings popping",
+          "white ripple pops"
+        ],
+        "c": [
+          "quick concentric ring pulses"
         ]
       }
     },

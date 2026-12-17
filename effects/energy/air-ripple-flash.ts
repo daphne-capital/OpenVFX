@@ -298,6 +298,23 @@ export default defineEffect({
       speed: 0.78,
       pitch: 0.74,
     },
+    pondTap: {
+      about: 'Gentle concentric chromatic ripples expanding softly without a starburst flash, for tapping a pond or water surface.',
+      colors: ['#2fd8e8', '#8e6bff', '#ffd95e'],
+      params: { radius: 3.8, ripples: 4, thickness: 0.58, streaks: 0, motes: 0 },
+      parts: {
+        flash: { off: true },
+        streaks: { off: true },
+        shimmer: { off: true },
+        echoRing: { colors: ['#ff6eb8', '#ffd95e', '#4ce6ff'], delay: 0.03, alpha: 0.82 },
+      },
+      speed: 0.6,
+      glow: 0.65,
+      pitch: 0.92,
+      shake: 0,
+      hitstop: 0,
+      zoom: 0,
+    },
   },
   build(fx) {
     make(fx, false);

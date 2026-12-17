@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.kiai-sound-wave-ring",
   "src": {
-    "effects/smoke/kiai-sound-wave-ring.ts": "46aa48ab5ede1b09d7d9cb02f0b55f620e37591b3be412a739569d16bba48897"
+    "effects/smoke/kiai-sound-wave-ring.ts": "a9fced927f3ca16f458c7e6bc647e7e440727f684aafae052f4078fdf6bb64ab"
   },
   "kind": "vapour",
   "kind2": "rings",
@@ -130,6 +130,32 @@
           "neat gathering vapour",
           "calm wooden hall haze",
           "minimal loose mist"
+        ]
+      },
+      "warmAirWaves": {
+        "e": [
+          "widening warm air waves",
+          "warm expanding air ripples",
+          "golden air wave rings"
+        ],
+        "c": [
+          "warm concentric sound ripples",
+          "gentle warm shockwave rings",
+          "pulsing golden air ring",
+          "soft warm pressure waves"
+        ]
+      },
+      "amberEveningMist": {
+        "e": [
+          "thickening amber evening mist",
+          "warm amber dusk haze",
+          "glowing amber mist bank"
+        ],
+        "c": [
+          "thick golden evening fog",
+          "sunset amber vapour cloud",
+          "warm dusk haze band",
+          "amber twilight fog bank"
         ]
       }
     },

@@ -158,6 +158,7 @@ export default defineEffect({
   id: 'tech.glitch',
   title: 'Glitch',
   category: 'tech',
+  objects: [],
   use: 'A digital fault tears a hacked console, unstable machine or corrupted enemy with sideways strip jumps, chromatic ghosts and noise blocks.',
   find: {
     en: ['glitch', 'digital fault', 'cyber glitch', 'chromatic split', 'screen tear', 'hack', 'corrupt', 'static', 'error'],
@@ -208,6 +209,18 @@ export default defineEffect({
       colors: ['#d8e6f2', '#4a5568', '#ffffff'],
       params: { blocks: 38, blockSize: 1.35, bars: 12, bursts: 2 },
       parts: { ghosts: { off: true } },
+    },
+    diagonalStatic: {
+      about: 'A tilted diagonal burst of dense monochrome static snow and slanted tear streaks with heavy camera shake.',
+      colors: ['#e8f0f8', '#5c6b7c', '#ffffff'],
+      shake: 2.4,
+      params: { area: 1.55, strength: 1.65, bursts: 3, strips: 14, blocks: 42, blockSize: 1.45, bars: 14 },
+      parts: {
+        ghosts: { off: true },
+        slices: { rotation: -0.62, opacity: 0.65 },
+        blocks: { rotation: -0.62, density: 2, stretch: [1.15, 0.78] },
+        streaks: { rotation: -0.62, density: 1.6, size: 1.15 },
+      },
     },
   },
   build(fx) {

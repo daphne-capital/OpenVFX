@@ -1,15 +1,15 @@
 {
   "id": "smoke.kiai-sound-wave-ring",
-  "author": "neon",
+  "author": "build3-152",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/kiai-sound-wave-ring.ts": "46aa48ab5ede1b09d7d9cb02f0b55f620e37591b3be412a739569d16bba48897",
+    "effects/smoke/kiai-sound-wave-ring.ts": "a9fced927f3ca16f458c7e6bc647e7e440727f684aafae052f4078fdf6bb64ab",
     "shapes/smoke-kiai-sound-wave-ring.ts": "77e6446b64e0338728e051967d9496fdfb792dffe34e30e8831a498e2502f92f"
   },
   "sheet": "dd049d255d5924d0f5cf545a208850e24750008db1f70250985d65d67a146065",
-  "at": "2026-12-15T20:52:32.344Z",
+  "at": "2026-12-17T02:03:06.529Z",
   "history": []
 }

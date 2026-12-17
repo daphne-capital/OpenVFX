@@ -297,6 +297,8 @@ export default defineEffect({
   id: 'light.hallmark-stamping-bench',
   title: 'Hallmark Stamping Bench',
   category: 'light',
+  kind: 'sweep',
+  objects: ['rack', 'punches'],
   use: 'A silversmith bench lamp sweeps across a wooden rack of upright steel letter punches so their raised tips glint left to right.',
   find: {
     en: ['hallmark stamping bench', 'punch rack', 'steel punches', 'raised letters', 'lamp sweep', 'glint row', 'silversmith'],
@@ -344,6 +346,20 @@ export default defineEffect({
       colors: ['#ff7a33', '#7a2c16', '#ffd266', '#fff6dc'],
       params: { punchCount: 7, punchHeight: 1.5, letterHeight: 1.35, glintSize: 1.5, dustCount: 24 },
       parts: { lampBeam: { brightness: 1.2 } },
+    },
+    warmBenchLamp: {
+      about: 'Warm amber overhead lamplight rocking gently across an empty wooden bench with a broad golden beam.',
+      colors: ['#ff8c24', '#6e3a1a', '#ffb838', '#ffebb0'],
+      params: { punchCount: 6, rackGap: 0.62, glintSweep: 0.55, punchHeight: 0.88, beamWidth: 1.58, dustCount: 0 },
+      parts: {
+        punches: { off: true },
+        glints: { off: true },
+        glintSweep: { off: true },
+        dust: { off: true },
+        lampBeam: { saturation: 1.25, brightness: 1.05 },
+      },
+      speed: 0.78,
+      glow: 1.15,
     },
   },
   build(fx) {

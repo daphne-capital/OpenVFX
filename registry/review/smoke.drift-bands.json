@@ -1,15 +1,15 @@
 {
   "id": "smoke.drift-bands",
-  "author": "build2-40",
+  "author": "build3-150",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/drift-bands.ts": "f85a8e7f658916427aba4795fd881b83e2155195b6bc5c2e2b85bcd0df426c82",
+    "effects/smoke/drift-bands.ts": "33892134489e957cf71a5167bb4a0f48632606b501d61d0889407e75f3298f3d",
     "shapes/smoke-drift-bands.ts": "14d7d56d9b09fdff6515067c344424806a1b8375aa3e647588c52d332ce9a458"
   },
   "sheet": "9cace8d961fb496a6700b75c2f9b05e32144a3ddfd37141479deaf69eefab478",
-  "at": "2026-12-16T23:12:37.616Z",
+  "at": "2026-12-17T02:00:46.688Z",
   "history": []
 }

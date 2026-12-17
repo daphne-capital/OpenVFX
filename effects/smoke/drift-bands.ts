@@ -327,6 +327,20 @@ export default defineEffect({
       colors: ['#a8c8dc', '#4b687d', '#e4f2fa'],
       params: { bands: 2, thickness: 0.7, density: 0.55, drift: 0, wave: 0.4, wisps: 0 },
     },
+    snowFog: {
+      about: 'Thick frosty white-blue fog bank drifting steadily across snowy slopes with dense rolling strata and blowing mist.',
+      colors: ['#edf6fc', '#a8c3d9', '#ffffff'],
+      glow: 0.75,
+      params: { bands: 4, thickness: 1.75, density: 1.85, drift: 2, wave: 0.75, span: 8.6, height: 3.9, wisps: 14 },
+    },
+    powderHaze: {
+      about: 'Soft floating chalk-white powder haze billowing gently in place with dense drifting dust puffs.',
+      colors: ['#f8f8f6', '#d2d4d8', '#ffffff'],
+      speed: 0.55,
+      glow: 0.85,
+      parts: { streamers: { off: true } },
+      params: { bands: 5, thickness: 1.55, density: 0.52, drift: 0, wave: 0.9, span: 6.4, height: 3.4, wisps: 24 },
+    },
   },
   build(fx) {
     make(fx, false);

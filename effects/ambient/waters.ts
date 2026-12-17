@@ -45,6 +45,8 @@ export default defineEffect({
   id: 'ambient.waters',
   title: 'Dripping tap',
   category: 'ambient',
+  kind: 'drops',
+  objects: ['spout'],
   use: 'A tap, pipe or ceiling is dripping: play it at the lip the water hangs from and let it run; each drop swells, stretches, snaps and falls with a tiny bead behind it.',
   find: {
     en: ['dripping tap', 'drip', 'dripping water', 'water drop', 'leaking pipe', 'faucet', 'leak', 'water droplet', 'cave drip', 'last drop'],
@@ -90,6 +92,24 @@ export default defineEffect({
     mini: {
       about: 'A tiny drip with no splash, for small props and tight spaces.',
       params: { size: 0.22, height: 1.4, ripple: 0.6, splash: 0 }, parts: { splash: { off: true } },
+    },
+    frost: {
+      about: 'A slow freezing icy drop clinging to a frosted tap with a long glacial neck and minimal ripple.',
+      colors: ['#c8f2ff', '#82c4e6', '#ffffff'], glow: 1.2, speed: 0.62,
+      params: { size: 0.54, feed: 1, neck: 1.6, bead: 0.2, height: 1.5, ripple: 0.35, splash: 0, shine: 1.8 },
+      parts: { splash: { off: true } },
+    },
+    iceRings: {
+      about: 'Crisp meltwater drops falling onto ice and spreading wide pale frosty rings, with no spout.',
+      colors: ['#7ae0ff', '#2e7ba8', '#eefaff'], glow: 1.35, speed: 0.88,
+      params: { size: 0.25, feed: 2.5, neck: 0.6, bead: 0.22, height: 1.85, ripple: 1.85, splash: 4, shine: 1.5 },
+      parts: { spout: { off: true }, ripples: { colors: ['#ffffff', '#8be4ff'] } },
+    },
+    cave: {
+      about: 'A slow dark-teal stalactite drop falling from above into wide quiet ripples in a dark cave.',
+      colors: ['#266f8f', '#0d2233', '#6bc0db'], glow: 0.55, speed: 0.85,
+      params: { size: 0.34, feed: 1.25, neck: 1.1, height: 2.25, ripple: 1.5, splash: 2, shine: 0.65 },
+      parts: { spout: { off: true }, splash: { opacity: 0.5 } },
     },
   },
   build(fx) {

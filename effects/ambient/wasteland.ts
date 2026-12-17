@@ -33,6 +33,8 @@ export default defineEffect({
   id: 'ambient.wasteland',
   title: 'Wastelands and Survival',
   category: 'ambient',
+  kind: 'fog',
+  objects: ['tower', 'window'],
   use: 'A dust storm rolls over a ruined tower in the scene: play it at the tower\'s foot while the storm lasts, and drive `veil` and `glow` live with handle.set to thicken the storm or light the windows.',
   find: {
     en: ['sand storm', 'dust storm', 'sand veil', 'wasteland', 'ruined tower', 'ruins', 'dust', 'survival', 'storm front', 'post apocalyptic', 'haze'],
@@ -75,6 +77,43 @@ export default defineEffect({
     clearing: {
       about: 'The storm is breaking up: a few thin clouds, a wide gap and a big bright window.',
       params: { veil: 0.4, gap: 1.8, coin: 1.5, grit: 0.3, gust: 1.2 },
+    },
+    snowPowder: {
+      about: 'Fine white snow powder and pale drifting puffs swept sideways by a brisk wind.',
+      colors: ['#f5faff', '#c4dffa', '#ffffff'],
+      params: { veil: 1.35, gust: 3.8, grit: 3, cloud: 1.1, gap: 0.5, width: 1.6, height: 3.2 },
+      parts: {
+        tower: { off: true },
+        window: { off: true },
+        haze: { off: true },
+        veil: { stretch: [1.35, 0.72] },
+        grit: { sprite: 'disc', size: 1.7 },
+      },
+    },
+    goldDust: {
+      about: 'A billowing cloud of warm gold dust and shimmering motes carried sideways on the wind.',
+      colors: ['#ffd038', '#b87d14', '#fff2a6'],
+      glow: 1.15,
+      params: { veil: 1.65, gust: 2.4, grit: 2.2, cloud: 1.35, gap: 0.5, width: 2.0, height: 3.4 },
+      parts: {
+        tower: { off: true },
+        window: { off: true },
+        haze: { off: true },
+        veil: { stretch: [1.2, 0.9] },
+        grit: { sprite: 'mote', size: 1.6, brightness: 1.15 },
+      },
+    },
+    sinkingGrit: {
+      about: 'A tan veil of fine sand and sinking grit drifting steadily downward like a curtain.',
+      colors: ['#d4b483', '#8f6f47', '#f0dec0'],
+      params: { veil: 1.35, gust: 1.1, grit: 2.8, cloud: 0.95, gap: 0.5, width: 1.6, height: 4.2 },
+      parts: {
+        tower: { off: true },
+        window: { off: true },
+        haze: { off: true },
+        veil: { rotation: -1.5708, offset: [-2.2, 2.3], opacity: 0.8 },
+        grit: { rotation: -1.5708, offset: [-2.2, 2.3], sprite: 'mote', size: 1.5 },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "footstep.glowing-prints",
   "src": {
-    "effects/footstep/glowing-prints.ts": "d3e5dd44dd4c71d6b2aa860d932fb7e97cd55384f199ebe507d9b711bd160b94"
+    "effects/footstep/glowing-prints.ts": "d6c0f7f457b9c8dc6c31cc200d54c5d2937830d30e1e3a7fb1fd18c721967455"
   },
   "kind": "glow",
   "kind2": "motes",
@@ -126,6 +126,19 @@
           "twinkling star footstep",
           "quick fading sprite track",
           "delicate pixie footprint"
+        ]
+      },
+      "sparkScatter": {
+        "e": [
+          "footstep sparks scattering on floor",
+          "sparkling footstep floor impact",
+          "golden sparks from footstep"
+        ],
+        "c": [
+          "scattering floor sparks step",
+          "bright golden spark footprint",
+          "ember stamp floor sparks",
+          "fiery footstep spark burst"
         ]
       }
     },

@@ -142,6 +142,8 @@ export default defineEffect({
   id: 'light.optics',
   title: 'Contact shadow',
   category: 'light',
+  kind: 'shadow',
+  objects: ['desk', 'card'],
   use: 'A card or lid hovers over a desk and lands one corner first, its shadow sharpening to a hairline there. Play it on the surface; set height, tilt and source live to show the gap.',
   find: {
     en: ['contact shadow', 'hover shadow', 'drop shadow', 'soft shadow', 'card hover', 'postcard', 'penumbra', 'shadow sharpen', 'floating card', 'light and shadow'],
@@ -186,6 +188,18 @@ export default defineEffect({
     slow: {
       about: 'A slow, heavy settle with a deep wobble in the air, for a dramatic reveal.',
       speed: 0.5, params: { bob: 2, touch: 1, tilt: 22 },
+    },
+    longShadow: {
+      about: 'A long shadow stretches left across a pale surface and draws back with a soft trailing edge.',
+      colors: ['#968aa6', '#302944', '#b9b1ca'], speed: 0.7, scale: 0.54, stretch: [1, 0.72],
+      params: { slant: -0.7, source: 0.9, height: 1.65, tilt: 34, cardSize: 1.2, shadow: 0.86, touch: 0.84, bob: 0.1 },
+      parts: { card: { off: true }, desk: { stretch: [1.65, 1.4] }, contact: { off: true }, dust: { off: true } },
+    },
+    shelfFade: {
+      about: 'A soft shadow gathers beneath a shelf item and fades as the item lifts away.',
+      colors: ['#b68764', '#422c27', '#edcfac'], speed: 0.78, stretch: [1, 0.56],
+      params: { slant: 0, source: 1.2, height: 1.8, tilt: 6, cardSize: 0.8, shadow: 0.52, touch: 0.68, bob: 0 },
+      parts: { card: { off: true }, desk: { stretch: [1.3, 1] }, contact: { off: true }, dust: { off: true } },
     },
   },
   build(fx) {

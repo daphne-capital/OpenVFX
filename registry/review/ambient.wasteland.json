@@ -1,17 +1,17 @@
 {
   "id": "ambient.wasteland",
-  "author": "sonnet-10",
+  "author": "build3-126",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/wasteland.ts": "98254d4bb72f063b96897d7e7512fb6d1ff85dafdd0086219ab5237f338f20c6",
+    "effects/ambient/wasteland.ts": "1bf55189bd7d5425999fde79ee71756a5a067a11debfdb45cdeca937c6a7ad36",
     "shapes/ambient-wasteland.ts": "f8ddc7451c90518ceaa4b3d0bad033b7b19d54951e65d74df719c444c5bc8d14",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "c4f9e60f69e1c2ff86360e42806bd54abc024e71a930dbea2ec0a86fe9625aeb",
-  "at": "2026-12-15T21:53:07.881Z",
+  "at": "2026-12-17T01:46:40.878Z",
   "history": []
 }

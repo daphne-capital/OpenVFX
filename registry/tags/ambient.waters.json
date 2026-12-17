@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.waters",
   "src": {
-    "effects/ambient/waters.ts": "efe13b12a15539841e4af22f8aff9cee759bf5c35be0d5b12f35ade49cc767e2"
+    "effects/ambient/waters.ts": "df83cc8cbb8a84f17e51c9c6df931fe1fc0eaea39e8de5b2edb3b0af9ff141c8"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -19,13 +19,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-127",
   "at": "2026-12-16T21:36:36.016Z",
   "passes": 2,
   "note": "hanging drop, falling bead, ripples, splash",
-  "flags": [
-    "moving-matter:spout"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -132,6 +130,42 @@
         "c": [
           "subtle prop drip",
           "delicate tiny bead"
+        ]
+      },
+      "frost": {
+        "e": [
+          "freezing water drop on tap",
+          "icy dripping faucet",
+          "cold frost tap drip"
+        ],
+        "c": [
+          "frozen pipe slow drop",
+          "winter sink frost bead",
+          "chilly icicle faucet drop"
+        ]
+      },
+      "iceRings": {
+        "e": [
+          "dripping water rings on ice",
+          "meltwater ripple on ice",
+          "icy water drop rings"
+        ],
+        "c": [
+          "crushed ice drip rings",
+          "thawing frost pool ripples",
+          "cold surface water rings"
+        ]
+      },
+      "cave": {
+        "e": [
+          "water drop ripple dark cave",
+          "dark cave water drip",
+          "stalactite drip pool ring"
+        ],
+        "c": [
+          "cavern ceiling water drop",
+          "underground river drip ripple",
+          "dark grotto water rings"
         ]
       }
     },

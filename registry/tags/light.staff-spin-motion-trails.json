@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.staff-spin-motion-trails",
   "src": {
-    "effects/light/staff-spin-motion-trails.ts": "7bbfd4f822b141ca5a843ec5caa03ea72b94836f926d33c37117948a051b21a6"
+    "effects/light/staff-spin-motion-trails.ts": "2bcdacec07f9e3b498fedbbc6f831120810c001f03781793c2d849d463ee7ec5"
   },
   "kind": "sweep",
   "kind2": "trail",
@@ -118,6 +118,42 @@
           "steady resting pole",
           "soft green gleam",
           "clean dustless shine"
+        ]
+      },
+      "strapSheen": {
+        "e": [
+          "bright sheen sliding along strap",
+          "sliding strap sheen",
+          "sling tension glint"
+        ],
+        "c": [
+          "taut strap specular gleam",
+          "industrial lift strap shine",
+          "metallic belt highlight slide"
+        ]
+      },
+      "cableTrail": {
+        "e": [
+          "light trail along cable",
+          "glowing tether light trail",
+          "cable signal light pulse"
+        ],
+        "c": [
+          "electric wire energy streak",
+          "cyan tether glow ribbon",
+          "data line light flow"
+        ]
+      },
+      "softStaffTrail": {
+        "e": [
+          "soft pulsing staff trail",
+          "calm glowing wooden staff",
+          "gentle staff light ribbon"
+        ],
+        "c": [
+          "warm herder staff glow",
+          "slow pulsing pole aura",
+          "peaceful floating staff motes"
         ]
       }
     },

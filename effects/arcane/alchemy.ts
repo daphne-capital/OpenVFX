@@ -124,6 +124,8 @@ export default defineEffect({
   id: 'arcane.alchemy',
   title: 'Alchemy',
   category: 'arcane',
+  kind: 'glow',
+  objects: ['bar'],
   use: 'A metal bar or blade is being heated, forged or transmuted: play it on the item, with the hot end on the left, and stop it when the work is done.',
   find: {
     en: ['alchemy', 'tempering', 'temper colors', 'heated metal', 'forge', 'blacksmith', 'heat bands', 'transmutation', 'hot steel', 'crafting'],
@@ -171,6 +173,12 @@ export default defineEffect({
     ingot: {
       about: 'A short thick ingot with a few broad bands and a heavy glow.',
       params: { length: 2, thickness: 0.5, bands: 3, heat: 1, bloom: 1.5, haze: 10 },
+    },
+    fretboard: {
+      about: 'A long glowing guitar fretboard bar with warm golden fret stripes and a sliding sheen.',
+      colors: ['#ffb338', '#4d200d', '#ffe89e', '#fff8dc'],
+      params: { length: 6.6, thickness: 0.34, bands: 10, heat: 0, reach: 1.3, bloom: 0.6, sparks: 0, haze: 0 },
+      parts: { heat: { off: true } },
     },
   },
   source: 'alchemy/temper-colors-climb',

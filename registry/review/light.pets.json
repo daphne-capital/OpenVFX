@@ -1,16 +1,16 @@
 {
   "id": "light.pets",
-  "author": "sonnet-68",
+  "author": "build3-141",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/pets.ts": "bcfa2a366107e7d652ccfcf200f5284305446d9f6417879c4b2e844ba3f8081a",
+    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "16e2145a3cd440d3424c91c429bf4be0a52b1fe9a096ad64f98125b564d27eeb",
-  "at": "2026-12-15T22:18:37.707Z",
+  "at": "2026-12-17T01:56:45.213Z",
   "history": []
 }

@@ -228,6 +228,8 @@ export default defineEffect({
   id: 'ambient.tassel-fringe-sway',
   title: 'Tassel Fringe Sway',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['girthStrap'],
   use: 'A woven saddle girth band lifts with each slow caravan stride and sends a row of hanging wool tassels bobbing and settling in rhythm; place it on a mount, awning, or market banner.',
   find: {
     en: ['tassel fringe', 'camel girth', 'wool tassels', 'caravan sway', 'saddle fringe', 'hanging tassels', 'fabric bob', 'market fringe'],
@@ -318,6 +320,32 @@ export default defineEffect({
       about: 'Compact four-tassel resting girth swaying softly at dusk with no dust motes and no sunlit glints.',
       params: { stepRate: 1, strandCount: 4, fringeWidth: 1.5, bobHeight: 0.1, swayAmp: 0.1, dustMotes: 0, sunGlints: 0 },
       volume: 0.45,
+    },
+    clothPads: {
+      about: 'Four broad linen cloth pads hanging from a slim wooden drying bar and swinging gently without beads, dust or glints.',
+      colors: ['#e5dccb', '#9e886f', '#f4eee2'],
+      speed: 0.85,
+      stretch: [1.18, 0.88],
+      params: { stepRate: 2, strandCount: 4, bobHeight: 0.08, fringeWidth: 2.55, tasselLength: 0.78, swayAmp: 0.44, dustMotes: 0, sunGlints: 0 },
+      parts: {
+        tasselKnots: { off: true },
+        girthStrap: { colors: ['#7c5c3e', '#4b3421', '#9c7b58'], stretch: [1.04, 0.55], offset: [0, 0.14] },
+        tasselStrands: { size: 1.55 },
+      },
+      volume: 0.4,
+    },
+    fabricStraps: {
+      about: 'Four long, slim woven cloth straps swinging freely in a wide pendulum motion with no saddle band or beads.',
+      colors: ['#d6b384', '#7e5c37', '#f0dec2'],
+      speed: 1.1,
+      stretch: [0.8, 1.38],
+      params: { stepRate: 3, strandCount: 4, bobHeight: 0.12, fringeWidth: 1.95, tasselLength: 1.45, swayAmp: 0.58, dustMotes: 0, sunGlints: 0 },
+      parts: {
+        girthStrap: { off: true },
+        tasselKnots: { off: true },
+        tasselStrands: { size: 0.92 },
+      },
+      volume: 0.5,
     },
   },
   build(fx) {

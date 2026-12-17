@@ -1,15 +1,15 @@
 {
   "id": "nature.bird-dust-trails",
-  "author": "build3-15",
+  "author": "build3-146",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/nature/bird-dust-trails.ts": "c97fc39a3249103c753ed5b078ba5cd2cd2f1771107802328cd053aca5797123",
+    "effects/nature/bird-dust-trails.ts": "3614d49d73144985cc158f6bdcf0637dc96a420143316ec52ee128f0370266c0",
     "shapes/bird-dust-trails.ts": "89a88e10e7060eb9dd79f3c51ebde565985037b818d3762dab8a4eb8b57a7a54"
   },
   "sheet": "ca09c59a8b828b5ebba326e5548e691bae4357f0fa2401af67e45d28ec252243",
-  "at": "2026-12-17T00:04:01.648Z",
+  "at": "2026-12-17T01:57:23.982Z",
   "history": []
 }

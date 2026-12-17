@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.cephalopods",
   "src": {
-    "effects/holy/cephalopods.ts": "59e66b504eaa20441e2246545883c8292cbc0c736199b201e7cab800f26d09c2"
+    "effects/holy/cephalopods.ts": "5bbd5db35b2fbd3a153cd40808980fe47531c9c0bdeaeaec9a5ff50b0066bd5d"
   },
   "kind": "wave",
   "kind2": null,
@@ -127,6 +127,26 @@
           "subtle miniature sea wave",
           "fleckless mini creature glow",
           "fast little body band"
+        ]
+      },
+      "fishGloss": {
+        "e": [
+          "moving gloss band on fish",
+          "silver sheen on fish scales",
+          "fish shimmer"
+        ],
+        "c": [
+          "wet scales catching light"
+        ]
+      },
+      "pigmentDabs": {
+        "e": [
+          "dark pigment dabbed on skin",
+          "ink dabs",
+          "dark spots on skin"
+        ],
+        "c": [
+          "skin pigment blooming"
         ]
       }
     },

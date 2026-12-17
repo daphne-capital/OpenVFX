@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'holy.cephalopods',
   title: 'Mantle ripple',
   category: 'holy',
+  kind: 'wave',
+  objects: ['mantle', 'eye'],
   use: 'A squid or cuttlefish changes colour: a dark band runs from the eye down the mantle, each skin cell opening like a flower. Play it on the creature, head to the left.',
   find: {
     en: ['squid', 'cuttlefish', 'octopus', 'cephalopod', 'chromatophore', 'skin ripple', 'colour change', 'camouflage', 'pigment wave', 'mantle'],
@@ -61,6 +63,24 @@ export default defineEffect({
     mini: {
       about: 'A small quick ripple with no flecks, for a background creature.',
       params: { length: 1, girth: 0.45, spots: 4, flecks: 0, eyeSize: 0.7, ripple: 1.5 },
+    },
+    fishGloss: {
+      about: 'A narrow silver highlight sweeps from head to tail over blue fish scales.',
+      colors: ['#efffff', '#1767a1', '#77d1e9', '#ffffff'],
+      params: { length: 1.7, girth: 0.64, band: 0.17, ripple: 1.2, spots: 10, depth: 0.55, glint: 1.3, flecks: 0, eyeSize: 0.6 },
+      parts: {
+        eye: { offset: [0.81, 0.05], size: 0.7 }, wave: { off: true },
+        band: { colors: ['#efffff', '#efffff'] }, spots: { opacity: 0.55 },
+      },
+    },
+    pigmentDabs: {
+      about: 'Dark ink blooms in separate dabs across a patch of warm skin.',
+      colors: ['#1b0e14', '#bd714e', '#ffc092', '#2c1017'],
+      params: { length: 1.45, girth: 1.06, band: 0.5, ripple: 0.83, spots: 5, petals: 9, depth: 1.1, glint: 0, flecks: 0 },
+      parts: {
+        eye: { off: true }, wave: { off: true }, band: { off: true },
+        spots: { colors: ['#130a10', '#190c16', '#15070d', '#120508'] },
+      },
     },
   },
   build(fx) {

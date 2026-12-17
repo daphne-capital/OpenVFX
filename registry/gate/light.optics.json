@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/optics.ts": "68652641859103850cdd6903e381df7e03cc89d4ae8cf1c319f6d3db2e162c5e",
+    "effects/light/optics.ts": "8bf7dd48dc6521722bf4c02bd5871cbacbb4ea580be8d6177fda100de213a1a5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-optics.ts": "161eb5f0b0c8b830c90b4381df3ec8264e4b6d2b7a1aa0c76ed48e931ba51d22",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -37,14 +37,18 @@
       "overcast",
       "spotlight",
       "mini",
-      "slow"
+      "slow",
+      "longShadow",
+      "shelfFade"
     ],
     "variantReach": {
       "sunset": 3.499,
       "overcast": 3.013,
       "spotlight": 2.077,
       "mini": 1.77,
-      "slow": 3.253
+      "slow": 3.253,
+      "longShadow": 2.632,
+      "shelfFade": 2.912
     },
     "closest": {
       "id": "ui.camping",

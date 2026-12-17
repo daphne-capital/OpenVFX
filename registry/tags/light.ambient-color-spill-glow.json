@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.ambient-color-spill-glow",
   "src": {
-    "effects/light/ambient-color-spill-glow.ts": "d3d478fa9337e6dc06b692f52db098850a4678a1cb203751f64fb236e5fd4dd6"
+    "effects/light/ambient-color-spill-glow.ts": "5f7ed8ebb7bfaf14b1f3c0dc50815c779440879773bad6963bb93b8f05bdf353"
   },
   "kind": "glow",
   "kind2": null,
@@ -108,6 +108,19 @@
           "calm night window spill",
           "cool silver blue floor pool",
           "tranquil moonbeam wash"
+        ]
+      },
+      "chestLight": {
+        "e": [
+          "soft breathing chest light",
+          "gentle breathing suit light",
+          "sleeping crew chest glow"
+        ],
+        "c": [
+          "soft pulsing torso glow",
+          "calm breathing core light",
+          "gentle bioluminescent chest glow",
+          "slow pulsing badge light"
         ]
       }
     },

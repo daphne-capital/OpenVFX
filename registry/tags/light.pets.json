@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pets",
   "src": {
-    "effects/light/pets.ts": "bcfa2a366107e7d652ccfcf200f5284305446d9f6417879c4b2e844ba3f8081a"
+    "effects/light/pets.ts": "ca3f191ca581813f560973cea897a3702524c51e8d50d0aab7228febf958fe47"
   },
   "kind": "spray",
   "kind2": null,
@@ -119,6 +119,30 @@
           "drifting backlit water drops",
           "gentle slow motion shake",
           "bright window mist arc"
+        ]
+      },
+      "wetHair": {
+        "e": [
+          "wet hair spraying water droplets",
+          "shaking wet hair spray",
+          "hair whip water droplets"
+        ],
+        "c": [
+          "wet hair surf fling",
+          "head shake water fan",
+          "sparkling hair mist spray"
+        ]
+      },
+      "tinyBird": {
+        "e": [
+          "tiny bird shaking water drops",
+          "small bird feather water shake",
+          "sparrow shaking off water"
+        ],
+        "c": [
+          "bird bath droplet flutter",
+          "little bird water spray",
+          "sunlit birdbath water drops"
         ]
       }
     },

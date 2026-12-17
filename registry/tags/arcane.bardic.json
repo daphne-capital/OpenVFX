@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.bardic",
   "src": {
-    "effects/arcane/bardic.ts": "66a151fa882a4773ff71ab4e56e7e3390ff4484d5edb2ac4e929584922da1918"
+    "effects/arcane/bardic.ts": "92e72f90a1849a3f4f947f44a3ed8e986e0d10f6478f7e26208ab93272e4ab80"
   },
   "kind": "trail",
   "kind2": null,
@@ -115,6 +115,32 @@
           "thin flowing air trail",
           "gentle gust line",
           "smooth drifting wind wave"
+        ]
+      },
+      "spineWave": {
+        "e": [
+          "looping light wave along back",
+          "vertical glowing spine light wave",
+          "golden looping ribbon upward"
+        ],
+        "c": [
+          "mindfulness spine energy wave",
+          "warm vertical light loop ribbon",
+          "meditation chakra light stream",
+          "ascending glowing curl trail"
+        ]
+      },
+      "twinTrails": {
+        "e": [
+          "two glowing trails looping together",
+          "twin glowing looping trails",
+          "gold cyan intertwined light trails"
+        ],
+        "c": [
+          "double glowing ribbon loops",
+          "two ribbons weaving together",
+          "paired glowing festival light arcs",
+          "dual energy streams looping"
         ]
       }
     },

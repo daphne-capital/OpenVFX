@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lantern-choir-harmony",
   "src": {
-    "effects/light/lantern-choir-harmony.ts": "b4171e1e26847c95635ad7cba5b6f3c452f5df184ead0a0692241bde1e65b09d"
+    "effects/light/lantern-choir-harmony.ts": "924d4287b404824494eeb5a1714226faf8fc75ead4f35dc983529fe2930a1bc9"
   },
   "kind": "glow",
   "kind2": "rings",
@@ -117,6 +117,30 @@
         "c": [
           "calm steady lantern pair",
           "silent warm glow"
+        ]
+      },
+      "curtainLampPulse": {
+        "e": [
+          "swaying curtain lamp pulse",
+          "swaying hanging lamp glow",
+          "draught swaying window lamp"
+        ],
+        "c": [
+          "warm breathing lamp light",
+          "single swaying cord lamp",
+          "gentle amber curtain light"
+        ]
+      },
+      "ropeMarkers": {
+        "e": [
+          "brightening rope markers",
+          "glowing rope tow markers",
+          "colour coded rope beacons"
+        ],
+        "c": [
+          "taut rope light markers",
+          "pulsing guide line lights",
+          "orange cyan rope lights"
         ]
       }
     },

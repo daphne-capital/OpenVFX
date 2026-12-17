@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.mud",
   "src": {
-    "effects/liquid/mud.ts": "68dd68801223ee5b5fc15d2e9dacbe0d0a03df7ab894862fa0d2592c0063afd4"
+    "effects/liquid/mud.ts": "774b0c8f531add5e080f91b00d7d4d86c8b8205b82c221d9c52b852d068e6bfe"
   },
   "kind": "liquid",
   "kind2": "rings",
@@ -132,6 +132,20 @@
           "simple puddle crown only",
           "subtle muted liquid plop",
           "uncluttered splash silhouette"
+        ]
+      },
+      "rainDrying": {
+        "e": [
+          "muddy raindrop splashes drying",
+          "gritty rain mud spatter",
+          "drying mud raindrop splash"
+        ],
+        "c": [
+          "raindrop hitting mud puddle",
+          "muddy rain splash shrinking",
+          "earthy rain spatter rings",
+          "wet mud splash drying",
+          "rainy dirt puddle spatter"
         ]
       }
     },

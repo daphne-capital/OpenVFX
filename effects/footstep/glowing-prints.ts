@@ -131,6 +131,8 @@ export default defineEffect({
   id: 'footstep.glowing-prints',
   title: 'Glowing footprints',
   category: 'footstep',
+  kind: 'glow',
+  objects: [],
   use: 'A magical or ghostly footprint lights up on the floor with each step, cools slowly and releases rising motes. Play it under each foot with the walk rotation.',
   find: {
     en: ['glowing footprints', 'magic footsteps', 'ghost footprints', 'spectral steps', 'rune footprint', 'luminous tracks', 'footprint trail'],
@@ -184,6 +186,21 @@ export default defineEffect({
       colors: ['#ff88d1', '#b5349e', '#fff29c'],
       shapes: { mote: 'star', spark: 'star' },
       params: { size: 0.55, fadeTime: 1.0, motes: 16, rise: 1.1 },
+    },
+    sparkScatter: {
+      about: 'A sharp footstep impact that scatters a wide shower of bright golden sparks across the floor.',
+      colors: ['#ffb830', '#d9480f', '#fff7cc'],
+      intensity: 1.6,
+      speed: 1.15,
+      shapes: { mote: 'spark' },
+      params: { size: 0.78, toes: 4, rune: 0, ripple: 0.95, motes: 16, rise: 0.45, fadeTime: 1.75, glow: 0.75 },
+      parts: {
+        sparks: { density: 4.5, size: 1.05, stretch: [1.65, 1.05], speed: 0.21 },
+        motes: { size: 0.85, stretch: [1.55, 0.75], speed: 0.9 },
+        print: { alpha: 0.7 },
+        ripple: { alpha: 0.55 },
+        flash: { alpha: 0.55 },
+      },
     },
   },
   build(fx) {

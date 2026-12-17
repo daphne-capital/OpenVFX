@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tassel-fringe-sway",
   "src": {
-    "effects/ambient/tassel-fringe-sway.ts": "2dc905bc14c223d4db30c357e89d8240cc0bc77ae7bd50d682422b14f4e52b9e"
+    "effects/ambient/tassel-fringe-sway.ts": "c2911dcd0390de780f93a89cf258160d58ef5428c720ad7f2afc59ddf1eabb45"
   },
   "kind": "strips",
   "kind2": null,
@@ -128,6 +128,32 @@
           "soft twilight fringe sway",
           "dustless quiet cloth hem",
           "calm resting saddle band"
+        ]
+      },
+      "clothPads": {
+        "e": [
+          "hanging cloth pads swinging",
+          "drying rack cloth pads",
+          "swinging linen drying pads"
+        ],
+        "c": [
+          "hanging linen cloths",
+          "drying cloth row sway",
+          "poultice drying rack sway",
+          "swaying hanging cloth towels"
+        ]
+      },
+      "fabricStraps": {
+        "e": [
+          "swinging fabric straps motion",
+          "long swinging cloth straps",
+          "dangling woven fabric straps"
+        ],
+        "c": [
+          "pendulum fabric ribbon sway",
+          "hanging canvas tie straps",
+          "swaying loose cloth bands",
+          "long fluttering textile straps"
         ]
       }
     },

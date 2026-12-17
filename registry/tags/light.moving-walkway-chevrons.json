@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.moving-walkway-chevrons",
   "src": {
-    "effects/light/moving-walkway-chevrons.ts": "ada09f6920fcad733acf84d3d8e0a888c5f286acc8d23d92d7db3c54179ff070"
+    "effects/light/moving-walkway-chevrons.ts": "cfca7f395f8f1abb078b52da7b075137c7354c915e951b67ea74dc6aae6ebc25"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -118,6 +118,32 @@
           "compact entry threshold",
           "small platform booster",
           "narrow floor arrows"
+        ]
+      },
+      "conveyorUnderglow": {
+        "e": [
+          "flickering underglow on moving conveyor",
+          "glowing moving conveyor belt",
+          "conveyor edge underglow lights"
+        ],
+        "c": [
+          "pulsing underglow belt strip",
+          "flickering neon conveyor track",
+          "dark conveyor cyan underglow",
+          "factory belt edge glow"
+        ]
+      },
+      "movingPlatform": {
+        "e": [
+          "moving platform",
+          "moving platform deck",
+          "sliding metal platform pad"
+        ],
+        "c": [
+          "glowing trim platform floor",
+          "sci fi moving platform",
+          "hovering tech platform deck",
+          "platformer sliding deck pad"
         ]
       }
     },

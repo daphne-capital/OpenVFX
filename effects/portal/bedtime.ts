@@ -110,6 +110,8 @@ export default defineEffect({
   id: 'portal.bedtime',
   title: 'Hallway light under the door',
   category: 'portal',
+  kind: 'glow',
+  objects: ['door'],
   use: 'A bedroom door at bedtime: play it at the middle of the door\'s foot and stop it when the child is asleep; the hall lights go off one by one, the amber strip thins to a pale thread and stretches along the floor toward the bed.',
   find: {
     en: ['hallway light', 'light under door', 'door gap', 'bedtime', 'night light', 'lights out', 'bedroom door', 'glow strip', 'goodnight'],
@@ -135,6 +137,26 @@ export default defineEffect({
     dust: { default: 6, min: 0, max: 16, about: 'Specks of dust drifting in the light each second; 0 for none.' },
   },
   variants: {
+    paleMotes: {
+      about: 'Pale flecks curl in a thin band of moonlight under the door.',
+      colors: { secondary: '#374866', gold: '#afc7e6', core: '#ffffff', accent: '#edf8ff' },
+      params: { dust: 16, door: 1, length: 3.4, dim: 5, sheen: 0.35, lights: 2, strip: 0.7 },
+      parts: {
+        lamps: { off: true },
+        dust: { offset: [-1.96, -0.48], size: 2.35, colors: ['#ddefff', '#ffffff', '#fffbe6'] },
+      },
+    },
+    icyHall: {
+      about: 'Six bright lamps flood the hall with blue-white light that reflects on the floor.',
+      colors: { secondary: '#226adc', gold: '#9ddaff', core: '#ffffff', accent: '#5dbdff' },
+      params: { lights: 6, dim: 8, door: 1.1, strip: 2, dust: 0, length: 4.5 },
+      glow: 1.6,
+      parts: {
+        lamps: { size: 1.15 },
+        strip: { stretch: [1.15, 2], offset: [0.25, 0], brightness: 1.15 },
+        sheen: { stretch: [1.15, 1.15], offset: [0.25, 0.08] },
+      },
+    },
     nightlight: {
       about: 'A soft blue night light: a slower dimming, a long thread and plenty of dust.',
       colors: ['#7fb2ff', '#3a4fc4', '#d8e6ff'], params: { dim: 6, length: 5, dust: 12 },

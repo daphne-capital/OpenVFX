@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.landing-light-fog-beams",
   "src": {
-    "effects/light/landing-light-fog-beams.ts": "ea2992adc9d8ca360d6bbdec4cc87b4d3aa4bdef3337347706a7a8eed58be706"
+    "effects/light/landing-light-fog-beams.ts": "90997bf644052924788fb2bcdd6dc6545aec30b41ef19a8b9c6e389756b279e8"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -115,6 +115,30 @@
         "c": [
           "long runway beams",
           "broad twin cones"
+        ]
+      },
+      "lampHazeFibres": {
+        "e": [
+          "floating fibres in lamp haze",
+          "dust motes in lamp haze",
+          "floating dust in warm lamp"
+        ],
+        "c": [
+          "overhead warehouse lamp cone",
+          "lit lint particles drifting",
+          "warm dusty spotlight beam"
+        ]
+      },
+      "lighthouseSweep": {
+        "e": [
+          "rotating lighthouse beam in haze",
+          "sweeping lighthouse beacon beam",
+          "rotating coastal fog beacon"
+        ],
+        "c": [
+          "spinning harbour searchlight beam",
+          "lighthouse lantern fog sweep",
+          "revolving sea beacon glow"
         ]
       }
     },

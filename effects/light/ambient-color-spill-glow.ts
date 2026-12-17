@@ -79,6 +79,13 @@ export default defineEffect({
       colors: ['#75bfff', '#5359b7', '#79f3da', '#defaff'],
       params: { depth: 0.94, breath: 0.03, falloff: 1.4, focus: 0.61 },
     },
+    chestLight: {
+      about: 'A small centered light softly breathing on a chest.',
+      colors: ['#7ae8c8', '#338a7e', '#b2f5df', '#f0fffb'],
+      intensity: 0.82,
+      params: { radius: 1.3, depth: 0.96, breath: 0.19, falloff: 2.1, focus: 0.52 },
+      parts: { reflection: { off: true }, bounce: { off: true } },
+    },
   },
   build(fx) { spill(fx, false); },
   reduced(fx) { spill(fx, true); },
