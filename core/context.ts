@@ -41,7 +41,7 @@ export const PART_ROLES: readonly PartRole[] = ['physical', 'light', 'cue', 'orn
 /** A grade, as the tags records grade themes: y it works as it is, c it works with options, n it does not. */
 export type Fit = 'y' | 'c' | 'n';
 
-/** How well one effect works in each context, measured on renders (registry/tags/<id>.json, field "fit"). */
+/** How well one effect works in each context, measured on renders: registry/fit/<id>.json. */
 export interface ContextFit {
   view?: Partial<Record<ViewKind, Fit>>;
   look?: Partial<Record<LookKind, Fit>>;
