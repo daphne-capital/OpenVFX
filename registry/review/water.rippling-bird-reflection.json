@@ -1,0 +1,15 @@
+{
+  "id": "water.rippling-bird-reflection",
+  "author": "astra-build-1761",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rippling-bird-reflection.ts": "fd022f9ab5b6d400308d3cd9443084226a364c8d3337dcb49e3f68ce9ba9b3ca",
+    "shapes/rippling-bird-reflection.ts": "ff4466b4947ddd349d8559077f557e279d0c7d5f7ef6bdd864b21d4d6ca2c7fb"
+  },
+  "sheet": "1f44021aea6098ca0f5331a1ffc735ed67c8d78bbd83afdefa71debd0d3bb384",
+  "at": "2026-12-17T18:28:20.790Z",
+  "history": []
+}

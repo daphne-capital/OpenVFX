@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/cosmic/comets.ts": "a0479898d2a9fa0ba90aeeb17dc4b0c9188948b94ba5bc8374807e97ef2eee99",
+    "effects/cosmic/comets.ts": "271f7791378f4c61787ad1f7b81ddc085d69872d9d52fa44ca0e1f9780e0dbee",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "drift",
       "swarm",
       "bare",
+      "starThread",
       "iceFlyby"
     ],
     "variantReach": {
@@ -50,6 +51,7 @@
       "drift": 2.4,
       "swarm": 4.798,
       "bare": 2.62,
+      "starThread": 1.92,
       "iceFlyby": 3.366
     },
     "closest": {

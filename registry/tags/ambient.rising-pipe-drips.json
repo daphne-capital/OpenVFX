@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.rising-pipe-drips",
+  "search": {
+    "variants": {
+      "metalBubbles": {
+        "e": [
+          "bubbles rising from metal",
+          "submerged pipe air leak",
+          "air bubbling from steel"
+        ],
+        "c": [
+          "underwater pipeline"
+        ]
+      }
+    }
+  }
+}

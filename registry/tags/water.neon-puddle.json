@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.neon-puddle",
+  "search": {
+    "variants": {
+      "upsideDown": {
+        "e": [
+          "upside down text in puddle",
+          "inverted lettering on water"
+        ],
+        "c": [
+          "still puddle sign reflection"
+        ]
+      }
+    }
+  }
+}

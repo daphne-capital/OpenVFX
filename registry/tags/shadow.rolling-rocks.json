@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.rolling-rocks",
+  "search": {
+    "variants": {
+      "sliding": {
+        "e": [
+          "long rock shadows sliding",
+          "moving boulder shadows"
+        ],
+        "c": [
+          "shadows gliding across ground"
+        ]
+      }
+    }
+  }
+}

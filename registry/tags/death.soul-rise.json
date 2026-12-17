@@ -2,7 +2,7 @@
   "v": 1,
   "id": "death.soul-rise",
   "src": {
-    "effects/death/soul-rise.ts": "cb482ddfc05cb30a3b8aa2a6664bc71cf110e8414901d6fcb71c25ff1790d4d0"
+    "effects/death/soul-rise.ts": "0ad5ac2db346b19c66faef2893ef49c02299d8f15a8c522cf8db055a02fb689b"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -139,6 +139,17 @@
         "c": [
           "thin curl of steam",
           "mist lifting off laundry"
+        ]
+      },
+      "threadFlame": {
+        "e": [
+          "pale flame rising up thread",
+          "flame climbing a thread",
+          "pale fire on filament"
+        ],
+        "c": [
+          "golden wisp trailing thread",
+          "rising candle flame"
         ]
       }
     },

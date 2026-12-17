@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.banner-tow-sunset",
   "src": {
-    "effects/earth/banner-tow-sunset.ts": "715e0d1b2122b10cbdf933c14648ddafe9f2af3d079c802ce9d6896ebf000d61"
+    "effects/earth/banner-tow-sunset.ts": "19bf285bed8881384975d1621c2575c023fd5ced776526ff9fc0b966b1aa6fb1"
   },
   "kind": "cord",
   "kind2": "vapour",
@@ -21,13 +21,11 @@
       "wind"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-1817",
   "at": "2026-12-16T21:36:08.436Z",
   "passes": 2,
   "note": "tow rope, snap glint and ground dust remain",
-  "flags": [
-    "moving-matter:lightAircraft"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -125,6 +123,17 @@
           "compact clean plane cue",
           "no ground dust takeoff",
           "sharp rope pull"
+        ]
+      },
+      "sandWhip": {
+        "e": [
+          "snapped rope whipping across sand",
+          "rope snap on sand",
+          "rope whipping up sand"
+        ],
+        "c": [
+          "sand spray",
+          "line pulled taut"
         ]
       }
     },

@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/debuff/stitch-popping-quilt-hex.ts": "bf407cd6e087c52c2d3aab89d8c69b7b966dafb521d63c647f6c5435a984a53d",
+    "effects/debuff/stitch-popping-quilt-hex.ts": "f8facc047f492975e90d607b80e02d31c0114560795730af540abe34aea44bf6",
     "shapes/debuff-stitch-popping-quilt-hex.ts": "e7f7dc541c0b72c4f57c2646d11f7380e67181a8812a0f7b003e1d14be0613c9"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 27,
@@ -42,6 +42,7 @@
       "frostLace",
       "bareRungs",
       "indigoSpeckStitch",
+      "twitchingBatting",
       "glowingClothStitch"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "frostLace": 2.129,
       "bareRungs": 1.688,
       "indigoSpeckStitch": 1.865,
+      "twitchingBatting": 1.677,
       "glowingClothStitch": 1.81
     },
     "closest": {

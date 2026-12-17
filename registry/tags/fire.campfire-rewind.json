@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "fire.campfire-rewind",
+  "search": {
+    "variants": {
+      "match": {
+        "e": [
+          "reverse burning match flame shrinking",
+          "unburn a matchstick",
+          "match flame rewinds"
+        ],
+        "c": [
+          "shrinking match flame"
+        ]
+      }
+    }
+  }
+}

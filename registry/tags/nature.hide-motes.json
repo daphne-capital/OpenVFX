@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.hide-motes",
+  "search": {
+    "variants": {
+      "sunbeam": {
+        "e": [
+          "motes glowing in beam",
+          "dust in a sunbeam"
+        ],
+        "c": [
+          "illuminated floating dust"
+        ]
+      }
+    }
+  }
+}

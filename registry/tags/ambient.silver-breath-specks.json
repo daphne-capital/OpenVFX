@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.silver-breath-specks",
+  "search": {
+    "variants": {
+      "fallingTrail": {
+        "e": [
+          "falling silver specks trail",
+          "descending silver dust"
+        ],
+        "c": [
+          "glitter drifting down"
+        ]
+      }
+    }
+  }
+}

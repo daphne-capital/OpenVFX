@@ -42,6 +42,18 @@ export default defineEffect({
       about: 'A small frozen stone fractures quickly into a spray of fine splinters.',
       colors: ['#59dbff', '#394da0', '#bbfff8'], params: { radius: 1.04, chunks: 32, delay: 0.3, heft: 0.11, seam: 0.023 },
     },
+    rainbowBloom: {
+      about: 'Rainbow light spreads through a dark rock and spills outward in glowing motes.',
+      colors: ['#6723ff', '#36334c', '#19aaff', '#49ffed'],
+      speed: 0.78, gravity: 0, glow: 1.1,
+      params: { radius: 1.23, seam: 0.048, delay: 0.55, chunks: 28, heft: 0.17, kick: 2.35, sparks: 38 },
+      parts: {
+        stone: { colors: ['#8279a1', '#342f49', '#cbc0dd'] },
+        rubble: { sprite: 'mote', size: 1.16, glow: 1, blend: 'add', colors: ['#ff3615', '#ff168b', '#ffbf00'] },
+        sparks: { sprite: 'mote', size: 2.05, glow: 1, colors: ['#13faff', '#12ff37', '#e0ff16'] },
+        grit: { size: 3, glow: 1, blend: 'add', colors: ['#583aff', '#00bfff'] },
+      },
+    },
     metalSwarm: {
       about: 'A steel bar cracks with glowing seams and breaks into a rising luminous swarm.',
       colors: ['#ffbf2e', '#556373', '#ffe373', '#fffbe6'],

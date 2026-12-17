@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "smoke.rising-rings",
+  "search": {
+    "variants": {
+      "spinningDark": {
+        "e": [
+          "spinning dark smoke rings",
+          "rotating charcoal smoke hoops",
+          "swirling black smoke rings"
+        ],
+        "c": [
+          "sooty vortex rings"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.mirror-letter",
+  "search": {
+    "variants": {
+      "shiftingShadows": {
+        "e": [
+          "shifting ghost letter shadows",
+          "wandering letter afterimages"
+        ],
+        "c": [
+          "drifting violet glyph shadows"
+        ]
+      }
+    }
+  }
+}

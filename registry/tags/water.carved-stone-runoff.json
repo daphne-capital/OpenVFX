@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.carved-stone-runoff",
+  "search": {
+    "variants": {
+      "darkStreaks": {
+        "e": [
+          "wet dark streaks stone",
+          "damp trails on limestone"
+        ],
+        "c": [
+          "rain stained masonry"
+        ]
+      }
+    }
+  }
+}

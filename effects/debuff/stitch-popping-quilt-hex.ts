@@ -309,6 +309,21 @@ export default defineEffect({
         lintPuffs: { colors: ['#3e4fe6', '#202ca8', '#7082ff'], size: 0.72, speed: 0.85 },
       },
     },
+    twitchingBatting: {
+      about: 'Creamy puffs of quilt batting twitch and lift out of a parting patchwork seam.',
+      colors: ['#ba6562', '#345264', '#e2ac7d'],
+      speed: 1.25,
+      density: 1.4,
+      glow: 0,
+      params: { stitchCount: 7, popInterval: 0.16, seamGap: 0.65, threadThickness: 1.3, snapSparks: 0, lintPuffs: 32 },
+      parts: {
+        quiltHem: { blend: 'normal' },
+        popLadder: { off: true },
+        snapFlares: { off: true },
+        light: { off: true },
+        lintPuffs: { colors: ['#fffdf4', '#fff1d9', '#eed9c1'], blend: 'normal', size: 3, delay: 0.05 },
+      },
+    },
     glowingClothStitch: {
       about: 'Warm golden glowing stitches lighting up one by one along a woven canvas cloth patch.',
       colors: ['#ffea80', '#5e4f3e', '#fff6c4'],

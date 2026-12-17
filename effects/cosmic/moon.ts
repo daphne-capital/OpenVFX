@@ -153,6 +153,13 @@ export default defineEffect({
         halo: { colors: { accent: '#659bc6', core: '#95bfdf' } },
       },
     },
+    greyMoon: {
+      about: 'A faint grey moon disc brightens to pale silver as it rises.',
+      colors: { primary: '#323232', secondary: '#242424', accent: '#858585', core: '#bcbcbc' },
+      params: { discSize: 1.6, riseHeight: 5.2, warmth: 1, trees: 0, stars: 0 },
+      glow: 0.15,
+      parts: { ground: { off: true }, haze: { off: true }, halo: { off: true } },
+    },
     small: {
       about: 'A small distant moon over a wide stand of tall pines.',
       params: { discSize: 1, trees: 1.8, pine: 0.4, riseHeight: 3 }, scale: 0.9,

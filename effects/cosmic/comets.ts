@@ -65,6 +65,16 @@ export default defineEffect({
       about: 'The bare nucleus and its gas tail, with no dust fan.',
       params: { tail: 2.2, nucleus: 1.2 }, parts: { grains: { off: true }, dust: { off: true }, glints: { off: true } },
     },
+    starThread: {
+      about: 'Twinkling stars follow a glowing blue thread between two points of light.',
+      colors: ['#537cff', '#2954e8', '#488bff', '#b4f7ff'], speed: 0.45, glow: 1.1,
+      params: { fanCurve: 0, sunward: 0, width: 0.4, reach: 0.7, grain: 1.8, nucleus: 1.15, tail: 2.8, glints: 9 },
+      parts: {
+        fan: { off: true }, dust: { off: true }, grains: { off: true }, light: { off: true },
+        nucleus: { offset: [-2.65, 0], size: 0.85 }, coma: { offset: [-0.1, 0], size: 0.5 },
+        glints: { offset: [-0.8, 0], colors: ['#ffeab8', '#ffc478', '#ffd585', '#fffcdb'] },
+      },
+    },
     iceFlyby: {
       about: 'Blue-white ice grains sweep left past a steady probe beacon, flashing as they catch the light.',
       colors: ['#95dcff', '#4799e4', '#b5efff', '#f5feff'], speed: 1.55, glow: 0.5, intensity: 1.5,

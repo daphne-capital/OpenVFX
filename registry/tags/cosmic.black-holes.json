@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.black-holes",
   "src": {
-    "effects/cosmic/black-holes.ts": "e06acc893a7f65dbbf647674b4b13de47875be47dfc8cce18d242c9824525f9c"
+    "effects/cosmic/black-holes.ts": "e63329415217af77f989c3321a91f5d196ea40190edbb9577309e5be5f1ca979"
   },
   "kind": "rings",
   "kind2": "shimmer",
@@ -129,6 +129,16 @@
         "c": [
           "target lock confirmation",
           "alignment indicator"
+        ]
+      },
+      "vapourLens": {
+        "e": [
+          "thinning vapour ring bending light",
+          "misty ring of bent light",
+          "fading vapor halo"
+        ],
+        "c": [
+          "light arcs dissolving into wisps"
         ]
       }
     },

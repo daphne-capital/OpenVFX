@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "c6491b02ba0235591515ed5d4d55d23262ca97d19ed9a2b90434953f81de095c"
+    "effects/destruction/glass-fracture-line.ts": "e8a1dbae37b497c2ecb96edcbbc38a55f87cb8712ae5f358c2368ce0f30d1cf1"
   },
   "kind": "branch",
   "kind2": null,
@@ -153,6 +153,17 @@
           "clear ice caustic net",
           "shimmering frozen light lines",
           "glowing ice light refraction"
+        ]
+      },
+      "powderHairline": {
+        "e": [
+          "hairline crack spreading in powder",
+          "fine split in powder",
+          "crack creeping through flour"
+        ],
+        "c": [
+          "powder surface cracking",
+          "chalky hairline fissure"
         ]
       }
     },

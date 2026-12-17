@@ -508,6 +508,13 @@ export default defineEffect({
       params: { paneSize: 1.3, shardSize: 1.75, shards: 14, push: 6.5, tumble: 0.65, glitter: 0 },
       parts: { glitter: { off: true } }, pitch: 0.7, shake: 1.6,
     },
+    fallingWax: {
+      about: 'Thick honey-colored wax shards tumble down and break into smaller flakes on the floor.',
+      colors: ['#f3c36b', '#d48b40', '#ffdf9c', '#dda654'],
+      params: { paneSize: 1.25, paneAspect: 0.9, shards: 18, shardSize: 1.3, push: 1, gravity: 16, tumble: 0.48, glitter: 3 },
+      parts: { impact: { off: true }, cracks: { off: true }, spray: { off: true }, light: { off: true } },
+      glow: 0, shake: 0, hitstop: 0, volume: 0,
+    },
     quiet: {
       about: 'A small background pane breaking gently: few shards, soft drop and no impact star or camera shake.',
       params: { paneSize: 0.75, shards: 12, push: 2.0, glitter: 2 },

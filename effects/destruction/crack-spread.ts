@@ -422,6 +422,15 @@ export default defineEffect({
       params: { damage: 0.62, size: 1.85, branches: 8, width: 0.85, jagged: 0.85, forks: 1.7, rings: 0, chips: 1 },
       volume: 0.65,
     },
+    skyRift: {
+      about: 'Dark fissures fork slowly across a bright sky without a flash or falling debris.',
+      colors: ['#30294e', '#262041', '#211d37', '#0b0916'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.46,
+      params: { damage: 1, size: 3.2, branches: 5, width: 1.05, jagged: 1.85, forks: 1.65, rings: 0, chips: 0 },
+      parts: { glow: { off: true }, impact: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

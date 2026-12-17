@@ -422,6 +422,21 @@ export default defineEffect({
         sparks: { colors: ['#ff8b2e', '#ff5518', '#ffcb55'], size: 1.05, delay: 0.24, speed: 2.5 },
       },
     },
+    cableShimmer: {
+      about: 'A thin cyan thread of light quivers along a taut blue steel cable as it draws tight.',
+      colors: ['#597fa1', '#41587b', '#59f7ff'],
+      glow: 1.15,
+      speed: 0.55,
+      shake: 0,
+      volume: 0,
+      params: { lineWidth: 0.15, tension: 1.5, wobble: 0.35, ringSize: 0, sparks: 0 },
+      parts: {
+        hook: { off: true },
+        streaks: { off: true },
+        light: { off: true },
+        tension: { size: 0.92 },
+      },
+    },
     stealth: {
       about: 'A quiet tactical micro-wire: fast, slender emerald tether with a crisp glint, no contact ring and minimal sparks.',
       colors: ['#16cc74', '#108256', '#3ee08e'],

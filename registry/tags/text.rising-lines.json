@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "text.rising-lines",
+  "search": {
+    "variants": {
+      "blinkingGrid": {
+        "e": [
+          "blinking text line on grid",
+          "flashing grid prompt"
+        ],
+        "c": [
+          "blinking terminal message"
+        ]
+      },
+      "paleGrid": {
+        "e": [
+          "pale grid lines with text",
+          "pale graph paper captions"
+        ],
+        "c": [
+          "grid status readout"
+        ]
+      },
+      "whiteSweep": {
+        "e": [
+          "white text lines sweeping screen",
+          "white captions sweeping across"
+        ],
+        "c": [
+          "horizontal caption wipe"
+        ]
+      }
+    }
+  }
+}

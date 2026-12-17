@@ -1,16 +1,16 @@
 {
   "id": "destruction.glass-shatter",
-  "author": "fix-10",
+  "author": "astra-build-1819",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/destruction/glass-shatter.ts": "aca3fe121f288773f3530c08d3f461168e809c0adb5a5e2cb5b4b012d706c2a0",
+    "effects/destruction/glass-shatter.ts": "e4446c321b0e64ffb8a3e66821127f6261fd3f2af4f8222b6eff8e4eea459258",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/glass.ts": "1d2b127d98f8a8e31387431530b7a351beee09329783f81a1c5b220d97e8b02e"
   },
   "sheet": "b25aca626798e05aac5d28d73eeed45e190aa2df7c805b9325dce5f4cb0face0",
-  "at": "2026-12-16T14:29:44.064Z",
+  "at": "2026-12-17T18:42:00.042Z",
   "history": []
 }

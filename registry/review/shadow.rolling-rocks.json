@@ -1,0 +1,15 @@
+{
+  "id": "shadow.rolling-rocks",
+  "author": "astra-build-1807",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/rolling-rocks.ts": "429c68fe415179fec1aefedb3809cbe61d16b37162779aa5ecf926109857ffbc",
+    "shapes/shadow-rolling-rocks.ts": "69f2caf58d3834aa7a13591921324dc6df369316cccff9bff66e170c81550808"
+  },
+  "sheet": "d34cd64ab5818f90e0cd1c1ae73a76f9f706f7b640aaa118d1a2081f836dcac3",
+  "at": "2026-12-17T18:44:14.588Z",
+  "history": []
+}

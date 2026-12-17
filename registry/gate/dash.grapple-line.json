@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/dash/grapple-line.ts": "7af887466408ead44ec578d0c12374d29e5e13fb7d56f8f693cf0145041b04cb",
+    "effects/dash/grapple-line.ts": "3a4aa787c974e9c8af4851c9c71edf99d9881c9b891c351b8b65dfcb7f227521",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/grapple-hook.ts": "7d0020f76fd06be4fed123ae0d8d889743cd9a61c817a7317b65656787a8eb6e"
   },
@@ -44,6 +44,7 @@
       "web",
       "heavy",
       "anchorRelease",
+      "cableShimmer",
       "stealth"
     ],
     "variantReach": {
@@ -52,6 +53,7 @@
       "web": 3,
       "heavy": 5.45,
       "anchorRelease": 2.029,
+      "cableShimmer": 2.013,
       "stealth": 2.658
     },
     "closest": {

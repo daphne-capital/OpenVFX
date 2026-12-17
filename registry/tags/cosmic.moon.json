@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.moon",
   "src": {
-    "effects/cosmic/moon.ts": "5d1911adbd9d1c967e487293e11b5178891138e0e982c185ddc19602625584ef"
+    "effects/cosmic/moon.ts": "80789d6ea0a971d3d89020283751da8169b28039abfa93f96051ed348f6fc220"
   },
   "kind": "sky",
   "kind2": null,
@@ -130,6 +130,17 @@
         "c": [
           "moon disappearing at dawn",
           "moonlight fading into blue"
+        ]
+      },
+      "greyMoon": {
+        "e": [
+          "faint grey moon disc brightening",
+          "dim gray moon brightens",
+          "silver moonrise"
+        ],
+        "c": [
+          "pale lunar disc",
+          "moon rising without stars"
         ]
       }
     },

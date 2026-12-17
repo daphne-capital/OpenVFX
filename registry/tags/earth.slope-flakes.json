@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.slope-flakes",
+  "search": {
+    "variants": {
+      "greenWater": {
+        "e": [
+          "green flakes peeling into water",
+          "green chips falling into water"
+        ],
+        "c": [
+          "flaking riverbank"
+        ]
+      }
+    }
+  }
+}

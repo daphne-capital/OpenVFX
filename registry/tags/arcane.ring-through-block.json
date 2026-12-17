@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.ring-through-block",
+  "search": {
+    "variants": {
+      "passingRings": {
+        "e": [
+          "passing rings through each other",
+          "two interlocking magic hoops"
+        ],
+        "c": [
+          "linking rings trick"
+        ]
+      }
+    }
+  }
+}

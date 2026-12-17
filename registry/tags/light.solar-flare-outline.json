@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.solar-flare-outline",
+  "search": {
+    "variants": {
+      "afterShadow": {
+        "e": [
+          "solar corona flare after shadow",
+          "eclipse rim eruption"
+        ],
+        "c": [
+          "golden corona after eclipse"
+        ]
+      }
+    }
+  }
+}

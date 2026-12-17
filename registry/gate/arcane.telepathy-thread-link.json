@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/telepathy-thread-link.ts": "022df89f855a8f92e7ea33794b67c6c7d71eca9d70b643aa51547c50320d9026",
+    "effects/arcane/telepathy-thread-link.ts": "bddf59cee8d404b6e2c4e43e5e35eb6b8a94e6bcfa02225abce40b601866f78d",
     "shapes/arcane-telepathy-thread-link.ts": "83ec99105334123ee660badb5853760c0eca8061e30fc09e4a5ae3a4632bb542",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -45,7 +45,8 @@
       "hush",
       "canopyLines",
       "silverStars",
-      "nodePulse"
+      "nodePulse",
+      "coolingWire"
     ],
     "variantReach": {
       "whisper": 2.705,
@@ -55,7 +56,8 @@
       "hush": 2.87,
       "canopyLines": 2.777,
       "silverStars": 2.689,
-      "nodePulse": 3.593
+      "nodePulse": 3.593,
+      "coolingWire": 3.007
     },
     "closest": {
       "id": "beam.laser",

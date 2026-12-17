@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.puddle-bars",
+  "search": {
+    "variants": {
+      "breakingRing": {
+        "e": [
+          "rippling puddle light ring breaking",
+          "broken circular light reflection"
+        ],
+        "c": [
+          "rain distorting reflected light"
+        ]
+      }
+    }
+  }
+}

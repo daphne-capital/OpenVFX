@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.lamplit-vapor",
+  "search": {
+    "variants": {
+      "dissolvingCircles": {
+        "e": [
+          "rising vapor circles dissolve",
+          "dissolving steam rings"
+        ],
+        "c": [
+          "fading smoke rings"
+        ]
+      }
+    }
+  }
+}

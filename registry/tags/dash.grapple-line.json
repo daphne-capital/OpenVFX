@@ -2,7 +2,7 @@
   "v": 1,
   "id": "dash.grapple-line",
   "src": {
-    "effects/dash/grapple-line.ts": "7af887466408ead44ec578d0c12374d29e5e13fb7d56f8f693cf0145041b04cb"
+    "effects/dash/grapple-line.ts": "3a4aa787c974e9c8af4851c9c71edf99d9881c9b891c351b8b65dfcb7f227521"
   },
   "kind": "cord",
   "kind2": null,
@@ -144,6 +144,17 @@
         "c": [
           "steel hook recoils",
           "tether disconnect sparks"
+        ]
+      },
+      "cableShimmer": {
+        "e": [
+          "quivering light along cable",
+          "vibrating line of light",
+          "glowing filament on wire"
+        ],
+        "c": [
+          "shimmering tension cable",
+          "trembling cyan tether"
         ]
       }
     },

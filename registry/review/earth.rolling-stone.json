@@ -1,0 +1,15 @@
+{
+  "id": "earth.rolling-stone",
+  "author": "astra-build-1810",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/rolling-stone.ts": "e3558ff57761a11717e45797e8decba30954107c0400e162405d22495b2dc115",
+    "shapes/rolling-stone.ts": "7f378bfe4c5e350351101b870e3dc96ee7dec73ed946a47ca4251b02773b6ca7"
+  },
+  "sheet": "b8aafb6f98d119543c91d71712071a287e54acbe50bf536dcaf132e6643144de",
+  "at": "2026-12-17T18:47:12.356Z",
+  "history": []
+}

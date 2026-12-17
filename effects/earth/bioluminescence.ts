@@ -104,6 +104,8 @@ export default defineEffect({
   id: 'earth.bioluminescence',
   title: 'Bow wake glow',
   category: 'earth',
+  kind: 'trail',
+  objects: ['bow'],
   use: 'A boat or swimmer pushes through dark water and sets off a cold ribbon of living light. Play it at the bow, pointing along +x, move it with the boat and set the live number "speed" (0 to 1) with handle.set.',
   find: {
     en: ['bioluminescence', 'glowing wake', 'boat wake', 'bow wave', 'plankton glow', 'glowing water', 'night sea', 'light trail on water', 'swimming glow'],
@@ -145,6 +147,11 @@ export default defineEffect({
     liner: {
       about: 'A big ship: a wide, thick wake with a blazing bow and a long fan of lit water.',
       params: { wakeLength: 4.4, ribbonWidth: 0.42, bowGlow: 1.8, spread: 0.65, ripple: 1.2, sparkDensity: 55 }, volume: 1.3,
+    },
+    afterglow: {
+      about: 'A soft blue wake trails behind the bow, with a few pale flecks that linger as the light fades.',
+      colors: ['#83c8de', '#1a2950', '#5284ac'], speed: 0.58, intensity: 0.65,
+      params: { speed: 0.6, wakeLength: 4.4, spread: 0.15, sparkDensity: 18, fadeTime: 2, ribbonWidth: 0.49, bowGlow: 0.65, ripple: 0.18 },
     },
     still: {
       about: 'A calm, drifting glow with a smooth wake and no flashes, for a quiet night scene.',

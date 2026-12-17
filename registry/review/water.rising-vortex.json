@@ -1,0 +1,15 @@
+{
+  "id": "water.rising-vortex",
+  "author": "astra-build-1804",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rising-vortex.ts": "a19d96a5d7cf55043010f7da0d2b137c7d24015d15cb2d4ce3860c605d6cde9f",
+    "shapes/lifted-tide.ts": "a0766a6ae62a2a88d0074bc585d2a128dd1fffcd89a113a3f3ebc43d9263bbd4"
+  },
+  "sheet": "cae0c8214a41d7aaaa279dc749bc988e838ea54aacf2ac474a10e3384ed2461d",
+  "at": "2026-12-17T18:42:00.441Z",
+  "history": []
+}

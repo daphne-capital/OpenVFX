@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.leaf-fog-reveal",
+  "search": {
+    "variants": {
+      "greySilhouette": {
+        "e": [
+          "thinning grey fog revealing silhouette",
+          "silhouette emerging through gray mist"
+        ],
+        "c": [
+          "dark foliage in silver fog"
+        ]
+      }
+    }
+  }
+}

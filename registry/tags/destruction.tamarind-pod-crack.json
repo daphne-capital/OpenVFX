@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.tamarind-pod-crack",
   "src": {
-    "effects/destruction/tamarind-pod-crack.ts": "6231eeed6756175bfe34a285554ce4f562f7e8b901ff2be8921f3210b35ff0e8"
+    "effects/destruction/tamarind-pod-crack.ts": "dbec7286687167a8ced70148807c85099db179e77967c3d28edf6f9c355b5c1b"
   },
   "kind": "branch",
   "kind2": "debris",
@@ -142,6 +142,17 @@
           "slow silk pod split",
           "silk cocoon opening",
           "white silk pod parting"
+        ]
+      },
+      "goldNutCrack": {
+        "e": [
+          "nut crack gold burst",
+          "peanut shell splits open",
+          "nutshell sprays golden flakes"
+        ],
+        "c": [
+          "golden reward burst",
+          "cracking a nut"
         ]
       }
     },

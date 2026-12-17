@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.rolling-stone",
+  "search": {
+    "variants": {
+      "pebbles": {
+        "e": [
+          "pebbles rolling out dust puff",
+          "small rocks bouncing in dust"
+        ],
+        "c": [
+          "scattering gravel"
+        ]
+      }
+    }
+  }
+}

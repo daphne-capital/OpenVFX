@@ -143,6 +143,15 @@ export default defineEffect({
         glints: { size: 0.95 },
       },
     },
+    powderHairline: {
+      about: 'A fine dark crack creeps through pale powder with short splits along its chalky rim.',
+      colors: ['#b9b1a4', '#f6f3e9', '#91897e', '#292624'], glow: 0, speed: 0.62, shake: 0, sound: false,
+      params: { length: 1.86, width: 0.077, bend: 0.92, forks: 7, reach: 0.49, travel: 0.38 },
+      parts: {
+        glints: { off: true }, facets: { colors: ['#e3ded2', '#c5bbae', '#faf8f0'] },
+        splits: { colors: ['#756e66', '#e0dacf', '#9f978d', '#504a43'] },
+      },
+    },
     iceRefraction: {
       about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
       element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,

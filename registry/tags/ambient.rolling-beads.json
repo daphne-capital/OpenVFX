@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.rolling-beads",
+  "search": {
+    "variants": {
+      "glassLine": {
+        "e": [
+          "glass beads settling in line",
+          "glass marbles aligning"
+        ],
+        "c": [
+          "blue beads in a row"
+        ]
+      }
+    }
+  }
+}

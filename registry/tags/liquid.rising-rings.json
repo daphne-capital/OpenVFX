@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.rising-rings",
+  "search": {
+    "variants": {
+      "rippleFill": {
+        "e": [
+          "liquid level rising with ripples",
+          "rising rippling waterline"
+        ],
+        "c": [
+          "water tank filling up"
+        ]
+      },
+      "goldenJar": {
+        "e": [
+          "golden liquid rising in jar",
+          "jar filling with liquid gold"
+        ],
+        "c": [
+          "golden potion filling glass"
+        ]
+      }
+    }
+  }
+}

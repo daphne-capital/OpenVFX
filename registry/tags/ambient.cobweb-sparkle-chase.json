@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.cobweb-sparkle-chase",
+  "search": {
+    "variants": {
+      "glowingCircles": {
+        "e": [
+          "sparkles chasing glowing circles",
+          "stars orbiting luminous rings"
+        ],
+        "c": [
+          "circular sparkle trails"
+        ]
+      }
+    }
+  }
+}

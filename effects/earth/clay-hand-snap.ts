@@ -265,6 +265,24 @@ export default defineEffect({
       speed: 0.82,
       glow: 1.7,
     },
+    incenseAshSnap: {
+      about: 'Incense ash snaps loose at a dim ember and falls in pale crumbs with a trace of powder.',
+      colors: ['#b2aaa1', '#68635f', '#e4dfd5', '#fff1cf'],
+      speed: 0.88,
+      scale: 1.65,
+      glow: 0.42,
+      shake: 0,
+      params: { handSize: 0.65, snapForce: 0.55, dustRingSize: 0.35, dustRingCount: 18, dustFall: 4.8, dustPuffs: 6, crumbs: 15, puffSize: 0.77 },
+      parts: {
+        clayHand: { off: true },
+        shockRing: { off: true },
+        snapLight: { off: true },
+        snapBurst: { size: 0.62, colors: ['#a94a2e', '#e16a36', '#ff873e', '#ffd391'] },
+        dustRing: { stretch: [0.21, 0.88] },
+        dustCloud: { stretch: [0.4, 0.8], size: 0.52 },
+        clayCrumbs: { stretch: [0.74, 1], size: 1.85 },
+      },
+    },
   },
   build(fx) {
     buildSnap(fx, false);

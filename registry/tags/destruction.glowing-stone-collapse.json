@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
   "src": {
-    "effects/destruction/glowing-stone-collapse.ts": "12a88b74f5b44a16ad5ddbd4536ed7d5264a548db55139dc95b3faefb046b8ba"
+    "effects/destruction/glowing-stone-collapse.ts": "d5f4f2b5257b770a9283466493cfe6ff2c2c163c2bff7e480320a09117128459"
   },
   "kind": "debris",
   "kind2": null,
@@ -94,6 +94,17 @@
           "steel dissolving into luminous sparks",
           "glowing nanite swarm from metal",
           "metal dissolving into light swarm"
+        ]
+      },
+      "rainbowBloom": {
+        "e": [
+          "rainbow glow spreading from rock",
+          "rainbow light from stone",
+          "rock releasing rainbow sparks"
+        ],
+        "c": [
+          "multicolored glowing cracks",
+          "prismatic boulder burst"
         ]
       }
     },

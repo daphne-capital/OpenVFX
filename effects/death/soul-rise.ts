@@ -218,6 +218,15 @@ export default defineEffect({
       params: { rise: 2.3, sway: 0.29, swayCycles: 1.65, wispSize: 1.4, tail: 2, flicker: 1.9, motes: 0 },
       parts: { floorRing: { off: true }, light: { off: true }, halo: { size: 1.6 }, tail: { size: 2 } },
     },
+    threadFlame: {
+      about: 'A pale, flickering flame climbs straight up a fine luminous thread.',
+      colors: ['#ffc979', '#a35b30', '#ffebb9', '#fffbe4'],
+      blend: 'normal',
+      speed: 0.82,
+      glow: 0.52,
+      params: { rise: 3.1, sway: 0, wispSize: 1.22, tail: 2, flicker: 1.8, motes: 0 },
+      parts: { floorRing: { off: true }, light: { off: true } },
+    },
     ascend: {
       about: 'A serene, tall ascension rising straight up in pale gold and sky light with a wide ring and trailing motes.',
       colors: ['#fff2a6', '#74c7ff', '#ffffff'],

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.rising-vortex",
+  "search": {
+    "variants": {
+      "risingPulse": {
+        "e": [
+          "glowing pulse rising up vortex",
+          "light climbing a waterspout"
+        ],
+        "c": [
+          "charging water tornado"
+        ]
+      }
+    }
+  }
+}

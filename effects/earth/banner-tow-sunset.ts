@@ -269,6 +269,8 @@ export default defineEffect({
   id: 'earth.banner-tow-sunset',
   title: 'Banner Tow at Sunset',
   category: 'earth',
+  kind: 'cord',
+  objects: ['grassStrip', 'lightAircraft'],
   use: 'A loose tow rope on a sunset grass strip whips straight behind a revving light aircraft, kicking a cloud of dust off the turf.',
   find: {
     en: ['banner tow', 'tow rope snap', 'sunset airfield', 'light aircraft', 'grass strip dust', 'rope slack', 'takeoff dust'],
@@ -316,6 +318,21 @@ export default defineEffect({
       parts: { groundDust: { off: true } },
       speed: 1.3,
       volume: 0.7,
+    },
+    sandWhip: {
+      about: 'A loose rope whips across pale sand, kicking up a spray of grains as it snaps straight.',
+      colors: ['#dfa55e', '#c68c48', '#ffda91', '#fff2ca'],
+      params: { ropeLength: 3.1, ropeSlack: 1.85, planeScale: 0.68, taxiRoll: 1, ropeWidth: 1.8, snapForce: 1.55, dustCount: 30, sunsetGlow: 0.35 },
+      parts: {
+        lightAircraft: { off: true },
+        sunsetLight: { off: true },
+        grassStrip: { size: 0.87 },
+        towRope: { colors: ['#ac3e1c', '#d84b1e', '#f16a31', '#ff9851'], size: 1.3 },
+        groundDust: { size: 0.85 },
+        snapGlint: { size: 0.55 },
+      },
+      glow: 0.24,
+      speed: 1.18,
     },
   },
   build(fx) {

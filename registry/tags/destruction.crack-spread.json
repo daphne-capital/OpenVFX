@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.crack-spread",
   "src": {
-    "effects/destruction/crack-spread.ts": "25ad232350dd335c4c722d3a59b74564d51be3903c6bb2d1aa68139b47704b52"
+    "effects/destruction/crack-spread.ts": "ab6c588b1a0a0bc78a4be69f0e2b88dc3e74f48ecbc98e9461d807bedb7126da"
   },
   "kind": "branch",
   "kind2": null,
@@ -118,6 +118,17 @@
         "c": [
           "minimal ringless impact mark",
           "first chip fracture star"
+        ]
+      },
+      "skyRift": {
+        "e": [
+          "dark cracks spreading across sky",
+          "black fissures in the sky",
+          "sky splitting apart"
+        ],
+        "c": [
+          "sky rift",
+          "branching dark fractures"
         ]
       }
     },

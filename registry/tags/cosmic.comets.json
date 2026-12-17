@@ -2,7 +2,7 @@
   "v": 1,
   "id": "cosmic.comets",
   "src": {
-    "effects/cosmic/comets.ts": "a0479898d2a9fa0ba90aeeb17dc4b0c9188948b94ba5bc8374807e97ef2eee99"
+    "effects/cosmic/comets.ts": "271f7791378f4c61787ad1f7b81ddc085d69872d9d52fa44ca0e1f9780e0dbee"
   },
   "kind": "trail",
   "kind2": "motes",
@@ -142,6 +142,16 @@
         "c": [
           "icy debris stream",
           "glittering ice dust"
+        ]
+      },
+      "starThread": {
+        "e": [
+          "glowing trail connecting stars",
+          "twinkling stars on blue thread"
+        ],
+        "c": [
+          "stars linked by light",
+          "glowing constellation line"
         ]
       }
     },

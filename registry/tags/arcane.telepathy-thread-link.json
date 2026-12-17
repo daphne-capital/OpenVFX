@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.telepathy-thread-link",
   "src": {
-    "effects/arcane/telepathy-thread-link.ts": "022df89f855a8f92e7ea33794b67c6c7d71eca9d70b643aa51547c50320d9026"
+    "effects/arcane/telepathy-thread-link.ts": "bddf59cee8d404b6e2c4e43e5e35eb6b8a94e6bcfa02225abce40b601866f78d"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -159,6 +159,17 @@
         "c": [
           "shimmering constellation link",
           "starlight tether"
+        ]
+      },
+      "coolingWire": {
+        "e": [
+          "cooling metallic thread pulsing faintly",
+          "faintly pulsing steel wire",
+          "cooling silver filament"
+        ],
+        "c": [
+          "fading heat on metal thread",
+          "amber glints on steel wire"
         ]
       }
     },

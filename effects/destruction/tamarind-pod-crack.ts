@@ -328,6 +328,16 @@ export default defineEffect({
       colors: ['#ea580c', '#7f1d1d', '#fde047'],
       params: { podSize: 1.45, podCurl: 0.68, crackForce: 1.45, shardCount: 34, dustCount: 24 },
     },
+    goldNutCrack: {
+      about: 'A brown nut shell snaps in two and scatters bright gold flakes in a sudden flash.',
+      colors: ['#ba6c27', '#613012', '#ffcf29'],
+      params: { podCurl: 0.1, podSize: 0.95, splitDelay: 0.18, crackForce: 1.35, shockReach: 1.4, shardCount: 25, dustCount: 16 },
+      parts: {
+        pulp: { off: true },
+        shards: { colors: ['#ed9204', '#ffcc23', '#fff097'], size: 1.45 },
+        dust: { colors: ['#f6ae06', '#d88605', '#ffcf21'] },
+      },
+    },
     silkPod: {
       about: 'A luminous ivory silk pod splitting open slowly, stretching delicate pearlescent threads between its parting halves with soft floating floss.',
       colors: ['#ede8e1', '#9c94a6', '#ffffff'],

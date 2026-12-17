@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.clay-accounting-tokens",
   "src": {
-    "effects/earth/clay-accounting-tokens.ts": "9e7c60f3906d91e42b3007d00bfb6ddea8fb3cefc9c55582534855beeadffb95"
+    "effects/earth/clay-accounting-tokens.ts": "043e91715d1d2a07270d13f0080fccafc370343b76f8cca173ab34865d3b31e2"
   },
   "kind": "debris",
   "kind2": "rings",
@@ -21,16 +21,14 @@
       "reward"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-1834",
   "at": "2026-12-16T21:36:08.278Z",
   "passes": 2,
   "note": "rim dust, click rings and motes remain",
   "fixes": [
     "bare y -> c: little-left"
   ],
-  "flags": [
-    "moving-matter:tokens"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -135,6 +133,17 @@
         "c": [
           "neat emerald trade chips",
           "warm lit jade stack"
+        ]
+      },
+      "coinDropFlash": {
+        "e": [
+          "coin dropping with rim flash",
+          "gold coin drop",
+          "coins landing with bright rims"
+        ],
+        "c": [
+          "stacking gold coins",
+          "coin impact ring"
         ]
       }
     },
