@@ -39,6 +39,7 @@ import type { EffectDef } from '../core/types.ts';
 import { createCanvas2dRenderer } from '../render/canvas2d/renderer.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import { SceneProbe, inView, through } from './lib/backdrop-probe.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import type { WarmReport } from '../render/gl2/renderer.ts';
 
 export interface Canvas2dBridgeOptions {
@@ -90,7 +91,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   const renderer = createGl2Renderer(gl);
   let disposed = false;
   const scene = createSceneTexture(gl);
-  const backdrop = new SceneProbe();
+  const backdrop = textureProbe(gl);
   // A WebGL canvas cannot switch context types. After loss, keep drawing the same player's frames on a fresh canvas.
   let fallback: Canvas2dBridge | undefined;
   const backup = () => {
@@ -175,6 +176,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       disposed = true;
       fallback?.dispose();
       scene.dispose();
+      backdrop.dispose();
       renderer.dispose();
       if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
     },

@@ -52,14 +52,16 @@ export function inView(probe: BackdropProbe, view: Float32Array, bottomUp = fals
   }, 2 / sx, 2 / sy);
 }
 
-type Clock = Pick<Vfx, 'time' | 'options'>;
+export type Clock = Pick<Vfx, 'time' | 'options'>;
 
 /** Cache the picture, not a play's location or colour. A seek backwards invalidates the snapshot. */
 export class Snapshot {
   private at?: number;
-  private probe = unavailable;
+  current = unavailable;
 
-  get current(): BackdropProbe { return this.probe; }
+  cold({ time }: Clock): boolean {
+    return this.at === undefined || time < this.at || time - this.at > 0.5 || this.current === unavailable;
+  }
 
   due({ time, options }: Clock): boolean {
     const ms = options.backdropIntervalMs ?? 200;
@@ -70,9 +72,9 @@ export class Snapshot {
   sample(clock: Clock, read: () => BackdropProbe): BackdropProbe {
     if (this.due(clock)) {
       this.at = clock.time;
-      this.probe = read();
+      this.current = read();
     }
-    return this.probe;
+    return this.current;
   }
 }
 
@@ -84,6 +86,28 @@ export class SceneProbe {
   }
 
   private ctx?: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
+
+  reset() { this.ctx = null; }
+
+  shrink(source: CanvasImageSource, cpu = false) {
+    try {
+      if (!this.ctx) {
+        const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(WIDTH, HEIGHT) : document.createElement('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+        this.ctx = canvas.getContext('2d', { willReadFrequently: cpu });
+      }
+      const ctx = this.ctx;
+      if (!ctx) return null;
+      ctx.imageSmoothingQuality = 'medium';
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+      ctx.drawImage(source, 0, 0, WIDTH, HEIGHT);
+      return ctx;
+    } catch {
+      this.reset();
+      return null;
+    }
+  }
 
   read(source: TexImageSource | null): BackdropProbe {
     if (!source) return unavailable;
@@ -119,17 +143,8 @@ export class SceneProbe {
         }
         return pixelsProbe(small, WIDTH, HEIGHT, true);
       }
-      if (!this.ctx) {
-        const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(WIDTH, HEIGHT) : document.createElement('canvas');
-        canvas.width = WIDTH;
-        canvas.height = HEIGHT;
-        this.ctx = canvas.getContext('2d', { willReadFrequently: true });
-      }
-      const ctx = this.ctx;
+      const ctx = this.shrink(source as CanvasImageSource, true);
       if (!ctx) return unavailable;
-      ctx.imageSmoothingQuality = 'medium';
-      ctx.clearRect(0, 0, WIDTH, HEIGHT);
-      ctx.drawImage(source as CanvasImageSource, 0, 0, WIDTH, HEIGHT);
       return pixelsProbe(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, WIDTH, HEIGHT);
     } catch {
       // For example a cross-origin picture. Do not keep a tainted canvas for the next, readable frame.

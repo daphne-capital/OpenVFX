@@ -20,7 +20,8 @@
 // on the board while the camera moves. `fx.sequence`, `fx.compose` and `fx.preload` are the shared bridge's.
 import { warmList } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
-import { SceneProbe, inView } from './lib/backdrop-probe.ts';
+import { inView } from './lib/backdrop-probe.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
@@ -56,7 +57,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
   const renderer = createGl2Renderer(gl);
   let disposed = false;
   const scene = createSceneTexture(gl);
-  const backdrop = new SceneProbe();
+  const backdrop = textureProbe(gl);
   const viewProj = new Float32Array(16);
   const pan = (x: number, y: number): number => Math.max(-1, Math.min(1, (2 * stage.worldToScreen(x, y).x) / Math.max(1, stage.width) - 1)) * 0.7;
   const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
@@ -129,6 +130,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
       if (disposed) return;
       disposed = true;
       bridge.dispose();
+      backdrop.dispose();
       renderer.dispose();
       scene.dispose();
       // This hidden canvas belongs to the host. Release its slot before a replacement is mounted.

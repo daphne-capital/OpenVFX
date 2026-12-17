@@ -35,7 +35,8 @@ import type { WarmOptions } from '../core/describe.ts';
 import type { ClipArea, Frame, Styled } from '../core/frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from '../core/glsl.ts';
 import { createVfx } from '../core/player.ts';
-import { SceneProbe, through } from './lib/backdrop-probe.ts';
+import { through } from './lib/backdrop-probe.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
 import type { VfxOptions } from '../core/types.ts';
@@ -327,7 +328,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
   // A camera is kept and turned into a matrix at draw time, after sync(), so a resize in the same frame is honoured.
   let camera: Camera2d | null = null;
   const viewProj = new Float32Array(16);
-  const backdrop = new SceneProbe();
+  const backdrop = textureProbe(gl);
   const box: OverlayBox = { left: 0, top: 0, width: 0, height: 0, bufferWidth: 0, bufferHeight: 0, pixelRatio: 1, screenWidth: 1, screenHeight: 1 };
   // Layout position plus a correction measured from the two boxes, for when the overlay's containing block is not the
   // game canvas's offset parent (a transformed ancestor, for example).
@@ -440,6 +441,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       if (clock.disposed) return;
       clock.dispose();
       vfx.clear();
+      backdrop.dispose();
       renderer.dispose();
       if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       canvas.remove();

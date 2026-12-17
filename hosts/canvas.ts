@@ -34,7 +34,8 @@ import type { Color, VfxOptions } from '../core/types.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
 import { frameClock } from './lib/clock.ts';
-import { SceneProbe, inView, luma } from './lib/backdrop-probe.ts';
+import { inView, luma } from './lib/backdrop-probe.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 
 export interface CanvasHost {
@@ -99,7 +100,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   if (!gl) throw new Error('OpenVFX needs WebGL2, which this browser or device does not provide.');
   const renderer = createGl2Renderer(gl);
   const scene = createSceneTexture(gl);
-  const backdrop = new SceneProbe();
+  const backdrop = textureProbe(gl);
   // Effects added later (vfx.add) are warmed as they are added.
   const vfx = warmAdded(createVfx({ unit: 48, ...options, yDown: true, sceneImage: options.scene !== undefined }),
     (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: options.scene !== undefined }, options.warm)));
@@ -157,7 +158,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
       // Never ask a scene provider twice for a measurement and a warp on the same frame, even if it returns null.
       let sampled: TexImageSource | null | undefined;
       const probe = !vfx.needsBackdrop ? null : fillColor ? () => luma(...fillColor)
-        : inView(backdrop.sample(vfx, () => picture ?? (sampled = options.scene === back ? null : options.scene?.() ?? null)), viewProj);
+        : inView(backdrop.sample(vfx, () => picture ?? (sampled = options.scene === back ? null : options.scene?.() ?? null), filled), viewProj);
       const frame = probe ? vfx.frame(undefined, false, { probe }) : vfx.frame();
       const warp = options.scene !== undefined && hasWarp(frame);
       // The background's picture is the scene's too when both come from one function: it is not uploaded twice.
@@ -175,6 +176,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
       scene.dispose();
       backTexture?.dispose();
       if (readBuffer) gl.deleteFramebuffer(readBuffer);
+      backdrop.dispose();
       renderer.dispose();
     },
   };
