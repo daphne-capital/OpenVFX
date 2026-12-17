@@ -80,7 +80,12 @@ WebGL2 draw to check both a play in progress and the next play.
 Limits: in the pixel theme, the bridge's own camera path makes the art pixels grow with the camera zoom (it reads
 the pixel ratio from the whole transform), while the overlays keep them one screen pixel; the camera-two-ways rows
 show it (`bridgeOk` false, pixel theme only). Copying the WebGL picture into the 2D canvas every frame costs a
-readback. Lights are not shown.
+readback.
+
+To show [effect lights](INTEGRATIONS.md#lighting-a-canvas-2d-game), pass `lights: true` to both `createVfx` and
+`createCanvas2dBridge`. Add `sceneImage: true` to the player to brighten the game under those lights. Without a
+scene, only the halo around bright effects is drawn. Both paths accept `createCanvas2dBridge({ lights: { bloom: 0.65,
+relight: 1 } })`. Set either amount to zero to turn that part off.
 
 ## three.js, 3D and 2D
 
