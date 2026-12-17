@@ -7,6 +7,8 @@ need the included Built-in Render Pipeline shader. It has not been compiled or r
 2. Copy `OpenVfxSheet.cs`, `portal.swirl.neon.json` and its `*.straight*.png` pages into `Assets`. The files are
    in `.preview/sheets/` after baking. Import the PNGs as **Default** textures, at their original dimensions
    (Non-Power of 2: None, Max Size large enough), with alpha from input, no compression and no mipmaps.
+   Enable **Alpha Is Transparency** for straight pages, not premultiplied pages. For pixel and toon sheets,
+   choose **Point (no filter)** for nearest-neighbour sampling.
 3. Add `OpenVfxSheet` to a GameObject. Assign the sheet JSON to **Sheet Json** and the PNGs to **Atlas Pages**
    in `images.straight.pages` order. Keep the original filenames. No Sprite Editor slicing or TexturePacker JSON
    is needed: the sheet contains the same rectangles. Each effect unit is one Unity unit at scale 1.
