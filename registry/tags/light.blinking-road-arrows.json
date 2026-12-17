@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "light.blinking-road-arrows",
+  "src": {
+    "effects/light/blinking-road-arrows.ts": "d6dfe70d8adff362baedbfe0f242818578a6e1f24875a5313ac470f006d34d90"
+  },
+  "kind": "lamprow",
+  "kind2": null,
+  "objects": [
+    "signBoard",
+    "laneRails"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ui"
+    ],
+    "c": [
+      "vehicle",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.833Z",
+  "passes": 1,
+  "note": "blinking arrows, corner beacons, glints and dust remain",
+  "flags": []
+}

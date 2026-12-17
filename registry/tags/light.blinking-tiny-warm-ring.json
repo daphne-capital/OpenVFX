@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "light.blinking-tiny-warm-ring",
+  "src": {
+    "effects/light/blinking-tiny-warm-ring.ts": "ff7fcbdc748958d46c0372a0513ea9fce4172b982314991270998793d0e0ddac"
+  },
+  "kind": "rings",
+  "kind2": "glow",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "ui"
+    ],
+    "c": [
+      "pickup",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:17.066Z",
+  "passes": 1,
+  "note": "warm halo, blinking ring, echo, glints and embers",
+  "flags": []
+}

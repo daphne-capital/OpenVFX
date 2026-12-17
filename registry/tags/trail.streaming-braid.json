@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "trail.streaming-braid",
+  "src": {
+    "effects/trail/streaming-braid.ts": "a2249a7b7016be0849310870254b8a67a946edcfd4f830a9c21ffe035f7ec4f3"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "dash"
+    ],
+    "c": [
+      "wind",
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.690Z",
+  "passes": 1,
+  "note": "three woven trail strands, knot and sparks",
+  "flags": []
+}

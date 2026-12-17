@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.grass-light-line",
+  "src": {
+    "effects/nature/grass-light-line.ts": "29b0e0c8ef7a32965cd9b1faded703c4fc40db0bf40bfeef4237df2e93e1b7ce"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [
+    "grass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "light"
+    ],
+    "c": [
+      "ambient",
+      "trail"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.862Z",
+  "passes": 1,
+  "note": "bright border, stripe and glint remain",
+  "flags": []
+}

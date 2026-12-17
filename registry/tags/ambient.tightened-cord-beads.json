@@ -14,16 +14,17 @@
   "cats": {
     "y": [
       "ambient",
-      "arcane"
+      "pickup"
     ],
     "c": [
-      "energy"
+      "arcane",
+      "ui"
     ]
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-17T00:18:30.397Z",
-  "passes": 1,
-  "note": "tightening cord, tension pulse, pop rings, and sparks remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.516Z",
+  "passes": 2,
+  "note": "tightening cord, tension pulse, rings and sparks remain",
   "flags": [
     "moving-matter:anchors"
   ]

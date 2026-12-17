@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.breaking-frost-strand",
+  "src": {
+    "effects/ice/breaking-frost-strand.ts": "3e78df3c4241908c3dcc92239ee4eacaf89ba94eeab1016e5729e753406ef3fd"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "destruction"
+    ],
+    "c": [
+      "arcane",
+      "impact"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.887Z",
+  "passes": 1,
+  "note": "frost sheath, strands, snap burst, shards and mist",
+  "flags": []
+}

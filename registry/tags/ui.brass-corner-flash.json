@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ui.brass-corner-flash",
+  "src": {
+    "effects/ui/brass-corner-flash.ts": "cc06bdab2448892d98cb9f0e99f0ec060d929a303126d6ed86d7d95fb65a5ddd"
+  },
+  "kind": "hud",
+  "kind2": "glints",
+  "objects": [
+    "brackets"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ui",
+      "light"
+    ],
+    "c": [
+      "reward",
+      "pickup"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.759Z",
+  "passes": 1,
+  "note": "halos, rim gleam, flash starbursts and sparks remain",
+  "flags": []
+}

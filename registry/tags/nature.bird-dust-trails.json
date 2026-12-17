@@ -5,7 +5,7 @@
     "effects/nature/bird-dust-trails.ts": "c97fc39a3249103c753ed5b078ba5cd2cd2f1771107802328cd053aca5797123"
   },
   "kind": "trail",
-  "kind2": null,
+  "kind2": "flock",
   "objects": [
     "birds"
   ],
@@ -16,14 +16,14 @@
       "trail"
     ],
     "c": [
-      "dash",
-      "wind"
+      "wind",
+      "dash"
     ]
   },
-  "by": "text:gemini-3-flash",
-  "at": "2026-12-17T00:18:30.571Z",
-  "passes": 1,
-  "note": "dust trails, puffs, motes, and light remain",
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:17.125Z",
+  "passes": 2,
+  "note": "dust trails, billowing puffs, motes and light remain",
   "flags": [
     "moving-matter:birds"
   ]

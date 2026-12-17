@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "lightning.arc-rings",
+  "src": {
+    "effects/lightning/arc-rings.ts": "9e6115f68cc4dcbe5368bd51acdb98ff6900051bd1d99d66efa66014cc854aa1"
+  },
+  "kind": "rings",
+  "kind2": "branch",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "energy",
+      "impact"
+    ],
+    "c": [
+      "arcane",
+      "explosion"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.951Z",
+  "passes": 1,
+  "note": "ignition core, expanding rings, arcs and sparks",
+  "flags": []
+}

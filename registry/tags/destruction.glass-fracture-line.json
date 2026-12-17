@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "destruction.glass-fracture-line",
+  "src": {
+    "effects/destruction/glass-fracture-line.ts": "996f3c0ce2680be0c8a47ddd55ae3e2c6dcb838bebf396432623b6d7fca64b4c"
+  },
+  "kind": "branch",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "impact"
+    ],
+    "c": [
+      "ice",
+      "light"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:17.033Z",
+  "passes": 1,
+  "note": "fracture splits, facets, bevel, edge and glints",
+  "flags": []
+}

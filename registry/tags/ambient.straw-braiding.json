@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.straw-braiding",
+  "src": {
+    "effects/ambient/straw-braiding.ts": "e6113213a08fbabd95be0288d3ab7477b7c2dab512f91d63c0a7b196b58ad629"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "straw"
+  ],
+  "bare": "c",
+  "cats": {
+    "y": [
+      "ambient",
+      "nature"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gemini-2.5-flash",
+  "at": "2026-12-17T00:33:16.729Z",
+  "passes": 1,
+  "note": "only bindings and chaff remain without straw",
+  "fixes": [
+    "bare n -> c: little-left"
+  ],
+  "flags": []
+}
