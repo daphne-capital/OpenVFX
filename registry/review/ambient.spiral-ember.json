@@ -1,0 +1,16 @@
+{
+  "id": "ambient.spiral-ember",
+  "author": "astra-build-1904",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/spiral-ember.ts": "efb0cb84a32594eca9cfe3c7080a469438e48c5892cc984d195fcaa0f2cddb26",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/ember-chip.ts": "56d02461281210d0f00d4f71555cc1fe97ddac58667c7e441c59b10aa439cd95"
+  },
+  "sheet": "c9d44e12518ba07fd4735f6fd022106925b05d0f8e313d4a246b2a071854ccb6",
+  "at": "2026-12-17T19:31:42.570Z",
+  "history": []
+}

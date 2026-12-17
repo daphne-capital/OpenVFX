@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.jewelry",
   "src": {
-    "effects/earth/jewelry.ts": "742e97f23ecb8cc6c6b3078fd6595af7dcc20e68748a5e175f2c62b01b751066"
+    "effects/earth/jewelry.ts": "4bd4dc780ef04a989725db52c6f361b30d550d35f5c999e056a2012fd89cdc06"
   },
   "kind": "glints",
   "kind2": null,
@@ -134,6 +134,17 @@
           "quick crisp twinkle flash",
           "tiny silver collar shimmer",
           "small sharp glint sparks"
+        ]
+      },
+      "fadingRing": {
+        "e": [
+          "ring of fading sparkles",
+          "fading sparkle circle",
+          "golden sparkle ring"
+        ],
+        "c": [
+          "hollow halo of glitter",
+          "sparks fading around a circle"
         ]
       }
     },

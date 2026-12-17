@@ -1,15 +1,15 @@
 {
   "id": "earth.gypsum-dune-crust-breakup",
-  "author": "build-d-181",
+  "author": "astra-build-1911",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/gypsum-dune-crust-breakup.ts": "73755178fff4fda5ecd9f8b87a82adbd275ecf9248349942f368629ed2e29ac3",
+    "effects/earth/gypsum-dune-crust-breakup.ts": "23f80840bca791312c59c22a6c559b9bebb2fdf13587ab6fe068638fc89666fb",
     "shapes/earth-gypsum-dune-crust-breakup.ts": "5e7f292b275c03939180ff4e56a73055d3c6696aea2b8e1e40b4e5b430a9dbdd"
   },
   "sheet": "430e3a0e7846d08ac5e52ca56c8f9b99aec19bbc71119fa0a243fbd3fef28aa7",
-  "at": "2026-12-17T06:33:24.185Z",
+  "at": "2026-12-17T19:28:26.075Z",
   "history": []
 }

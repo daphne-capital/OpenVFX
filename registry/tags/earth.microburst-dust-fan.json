@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.microburst-dust-fan",
   "src": {
-    "effects/earth/microburst-dust-fan.ts": "11bf1a1c4df5c36f25effb67f42020638ade777788aed4ea74303770ab7d44cc"
+    "effects/earth/microburst-dust-fan.ts": "14b43ee998456d36ee39b46dbd33f383cc0bc38383fe4e36a681a0ac9b1d98cf"
   },
   "kind": "wave",
   "kind2": "rings",
@@ -132,6 +132,17 @@
           "pure bent grass ring",
           "clear air field wave",
           "no dust lawn gust"
+        ]
+      },
+      "hornBlast": {
+        "e": [
+          "vehicle horn dust shockwave",
+          "car horn dust ring",
+          "air horn pressure wave"
+        ],
+        "c": [
+          "road dust blast",
+          "sonic dust pulse"
         ]
       }
     },

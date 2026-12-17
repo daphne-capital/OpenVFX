@@ -166,6 +166,8 @@ export default defineEffect({
   id: 'earth.fossils',
   title: 'Brushed fossil',
   category: 'earth',
+  kind: 'grains',
+  objects: ['matrix', 'bone', 'brush'],
   use: 'A dig site or museum bench: a stiff brush sweeps a fossil rib, lifts a cloud of fine powder that drifts sideways and settles on the rock in soft drifts. Play it on the find; stop it when the brushing is done.',
   find: {
     en: ['fossil', 'paleontology', 'archaeology dig', 'brushing dust', 'excavation', 'bone brush', 'dust cloud', 'museum prep'],
@@ -206,6 +208,12 @@ export default defineEffect({
     scrub: {
       about: 'A fast hard scrub: quick strokes and a big billowing cloud thrown high.',
       params: { strokes: 3, density: 2.2, lift: 1.7, drift: 1.2, settle: 0.6 },
+    },
+    crumbSweep: {
+      about: 'A pale brush gently sweeps golden crumbs aside in low arcs.',
+      colors: ['#f5ce88', '#cd7942', '#bf722c', '#e9a343'], speed: 0.85, scale: 1.25, glow: 0,
+      params: { boneThickness: 0.1, reach: 0.85, density: 0.52, drift: 0.45, lift: 0.7, grainSize: 1.5, settle: 1.9 },
+      parts: { bone: { off: true }, matrix: { off: true }, drifts: { off: true } },
     },
     tiny: {
       about: 'A small find, like a tooth or a shell: a short bone, a small brush stroke and fine grains.',

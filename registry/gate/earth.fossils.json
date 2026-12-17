@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/fossils.ts": "23738e9186f434f8c753d06b6ed8876955fc9660268fff8accb8fe03f1c41e4d",
+    "effects/earth/fossils.ts": "682eaffd661b7ad9a3d81224338269695ebe80a2fd261bf13c9560a55ce1ff50",
     "shapes/earth-fossil.ts": "c6116205707f7b87630e9f0f09cdae091d724b85bd646ed6d353d211c9889d09"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 60,
@@ -35,6 +35,7 @@
       "amber",
       "careful",
       "scrub",
+      "crumbSweep",
       "tiny"
     ],
     "variantReach": {
@@ -42,6 +43,7 @@
       "amber": 5.107,
       "careful": 3.913,
       "scrub": 5.161,
+      "crumbSweep": 4.64,
       "tiny": 1.826
     },
     "closest": {

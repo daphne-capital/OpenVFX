@@ -204,6 +204,8 @@ export default defineEffect({
   id: 'earth.microburst-dust-fan',
   title: 'Microburst Dust Fan',
   category: 'earth',
+  kind: 'wave',
+  objects: ['grassField'],
   use: 'A cold ring of air spreads outward from one point on an open field, pressing tall grass flat in a sweeping wave while dust fans outward and the stems slowly rise behind it.',
   find: {
     en: [
@@ -296,6 +298,20 @@ export default defineEffect({
       params: { fieldRadius: 1.25, ringWidth: 0.65, billow: 0.15, dustPuffs: 6, ringSpeed: 0.7 },
       volume: 0.6,
       shake: 0,
+    },
+    hornBlast: {
+      about: 'A vehicle horn blast sends a sharp circular pressure wave through loose road dust.',
+      colors: ['#d5a367', '#875536', '#f4d4a2', '#fff6d9'],
+      speed: 1.2,
+      glow: 0.25,
+      density: 1.6,
+      params: { ringSpeed: 1.65, ringWidth: 0.65, billow: 0.16, fieldRadius: 2, dustPuffs: 28 },
+      parts: {
+        grassField: { off: true },
+        downrushCore: { off: true },
+        dustFan: { off: true },
+        chaffDust: { size: 1.22, colors: ['#be966c', '#996543', '#a97f56', '#d0ad81'] },
+      },
     },
     pureGrassWave: {
       about: 'A clean meadow wind-wave pressing the tall grass flat without lifted dust puffs or radial dust spokes.',

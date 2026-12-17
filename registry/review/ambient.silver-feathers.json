@@ -1,0 +1,15 @@
+{
+  "id": "ambient.silver-feathers",
+  "author": "astra-build-1901",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/silver-feathers.ts": "b40871d6d7a1e1adff7447d326ff4ad6b72d16cb96025b4fb2a202e99a9d00e8",
+    "shapes/silver-feathers.ts": "d94a7e607de6778cd087912f9809776765449894a5ea69e5b71ded792a23aec2"
+  },
+  "sheet": "e315ba92c11caa310afb47081f93b55008ca0a78707857c5c648e75d2e2c75a2",
+  "at": "2026-12-17T19:31:37.338Z",
+  "history": []
+}

@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.door-ring",
+  "search": {
+    "variants": {
+      "glowingRing": {
+        "e": [
+          "glowing ring",
+          "expanding luminous circle"
+        ],
+        "c": [
+          "blue circular pulse",
+          "halo of light"
+        ]
+      }
+    }
+  }
+}

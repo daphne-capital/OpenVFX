@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.granite-plate-crawl",
   "src": {
-    "effects/earth/granite-plate-crawl.ts": "5aa322f971c6beda8ec8456b0fca1b02fe2861870b0276b2f41399651c3a09e5"
+    "effects/earth/granite-plate-crawl.ts": "aebf18d89ce74bd17ec9e52eeb7bab954f9d809dc1b873241fcde4d1e54d47c4"
   },
   "kind": "debris",
   "kind2": null,
@@ -127,6 +127,17 @@
         "c": [
           "sparkless gem armor",
           "prism stone barrier"
+        ]
+      },
+      "slabLightSequence": {
+        "e": [
+          "stone slabs lighting in sequence",
+          "granite slabs light up",
+          "sequential stone tile glow"
+        ],
+        "c": [
+          "lamp lit slab row",
+          "glowing stone path"
         ]
       }
     },

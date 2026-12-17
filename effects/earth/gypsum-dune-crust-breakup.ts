@@ -361,6 +361,18 @@ export default defineEffect({
         dust: { size: 0.85, colors: '#f4f7fa' },
       },
     },
+    litSaltFault: {
+      about: 'A golden crack forks through white salt crust, lighting the edges of the split plates.',
+      colors: ['#dde2e9', '#53637b', '#ffad27'],
+      glow: 0.5,
+      params: { radius: 2.2, crackCount: 5, crackWidth: 0.75, branching: 1.25, spreadSpeed: 0.65, flakes: 0, dust: 0, glints: 0 },
+      parts: {
+        glints: { off: true },
+        crust: { colors: ['#dde2e9', '#53637b', '#fcf9f1'] },
+        cracks: { colors: ['#ff810e', '#fff2a0', '#a13a06'] },
+        seams: { colors: ['#ffac0c', '#fffad0'], size: 1.5 },
+      },
+    },
     soilFurrow: {
       about: 'An elongated cracking soil furrow scar splitting open across dark brown earth with popping dirt clods and dry dust.',
       colors: ['#a66b3e', '#3a2212', '#d9a466'],

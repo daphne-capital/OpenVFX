@@ -317,6 +317,8 @@ export default defineEffect({
   id: 'earth.granite-plate-crawl',
   title: 'Granite Plate Crawl',
   category: 'earth',
+  kind: 'debris',
+  objects: ['underBed'],
   source: 'granite-plate-crawl/granite-plate-first-slide',
   use: 'Play along a character forearm, shield arm or stone construct when interlocking granite armour plates push out, slide into place and lock with a warm edge glint.',
   find: {
@@ -411,6 +413,22 @@ export default defineEffect({
       about: 'Fast ochre sandstone: three slim angled plates snapping tight with crisp desert glints and heavy falling sand.',
       colors: ['#e2a96b', '#8d5524', '#ffe599'],
       params: { plateCount: 3, slideSpeed: 1.7, plateSize: 0.85, archTilt: -0.32, grit: 40 },
+    },
+    slabLightSequence: {
+      about: 'Four granite slabs catch warm light one by one from left to right as their seams glow gold.',
+      colors: ['#626777', '#1e2330', '#ffbb55'],
+      speed: 0.72,
+      params: {
+        plateCount: 4,
+        slideSpeed: 1.16,
+        edgeGlint: 2,
+        plateSize: 0.98,
+        spanLength: 3.6,
+        archTilt: 0,
+        bevelDepth: 0.65,
+        grit: 0,
+      },
+      parts: { glints: { off: true }, underBed: { off: true }, seams: { size: 0.78 } },
     },
     quartzShield: {
       about: 'Crystalline pale quartz: two oversized mirror-beveled plates locking cleanly with intense cyan seams and no grit.',
