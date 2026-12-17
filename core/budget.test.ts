@@ -150,6 +150,26 @@ test('an in-progress build reserves one slot even when it calls play again, and 
   assert.ok(v.play(hit).alive);
 });
 
+test('a particle slot pays for a visible mark, not an expired burst or a clipped flake', (t) => {
+  for (const particles of [Infinity, 1500, 300]) {
+    const v = createVfx({ theme: neon, effects: [blizzard], unit: 30, yDown: true, seed: 2, budget: { particles } });
+    for (let i = 0; i < 6; i++) v.play(blizzard, { x: 40 + i * 80, y: 150, seed: 42 + i, offset: 3 + i * 0.5, params: { density: 2.2 } });
+    for (let i = 0; i < 90; i++) v.update(1 / 60);
+    const n = v.frame().markCount;
+    t.diagnostic(`cap ${particles}: ${n} marks`);
+    assert.ok(n <= particles);
+    assert.ok(n >= (particles === Infinity ? 2000 : 0.95 * particles));
+    assert.equal(v.frame().markCount, n);
+  }
+  const v = player({ particles: 10 });
+  v.play(probe((fx) => {
+    fx.sprites({ ...grains, count: 500, emit: 0.1, life: 0.2 });
+    fx.sprites({ ...grains, count: 40, each(p) { if (p.i % 2) p.alpha = 0; } });
+  }));
+  v.update(0.5);
+  assert.equal(v.frame().markCount, 10);
+});
+
 test('a layer waiting for its start or stop does not take slots away from a visible burst', () => {
   const v = player({ particles: 10 });
   const h = v.play(probe((fx) => {

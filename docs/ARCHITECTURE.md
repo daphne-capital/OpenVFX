@@ -122,11 +122,12 @@ if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
 ```
 
 - **`particles`** caps the marks in one `frame()`, including pictures, shapes replaced with marks and `fx.sim`
-  output. It doesn't count ordinary shapes, text or ribbon vertices. The player divides slots before running sprite
-  loops, so it skips particle work rather than just hiding the result. It keeps one mark per emitter when possible,
-  then gives one-shots priority over ambient, looping, sustained and reactive plays. Within each group it splits
-  the remaining slots in proportion to requested counts, in play and layer order, independent of camera depth.
-  Emitters can use fewer slots than reserved: a particle may not yet be born or may already have faded. A custom
+  output. It doesn't count ordinary shapes, text or ribbon vertices. When demand exceeds the cap, the player
+  estimates live births from each emitter's schedule and maximum lifetime. It keeps one mark per active emitter
+  when possible, then gives one-shots priority over ambient, looping, sustained and reactive plays. Within each
+  group it divides slots proportionally in play and layer order, independent of camera depth. A seeded shuffle
+  selects sprites without changing their birth times or indices. A clipped or faded mark doesn't spend a slot:
+  the layer tries more candidates, up to its quality level. It can still run out before filling its share. A custom
   simulation has no declared count, so it gets a share of the slots and its pen stops submitting marks at that
   limit. Its private state, `io.density` and fixed steps are left intact; this is not a cap on custom code or memory.
 - **`effects`** caps live plays, including delayed plays and releases. Each combo child needs its own slot.

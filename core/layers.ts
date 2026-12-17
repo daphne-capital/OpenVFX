@@ -216,7 +216,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
   const shape = picMark ? picMark.shape : (SPRITE_SHAPES.get(shapeName) ?? 0);
   const isGlow = !pic && shapeName === 'glow';
   const paint = compilePaint(spec.color, look);
-  const { particles, period, emit, window } = spriteSchedule(spec, density, clock, m.delay);
+  const { particles, period, emit, window } = spriteSchedule(spec, density, clock, m);
   const turns = clock.loop ? turnsOf(def, period, m.rate) : 1;
   const jitter = look.jitter;
   const from = spec.from ?? { shape: 'point' as const };
@@ -266,7 +266,8 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
       const texBefore = frame.tex;
       if (pic) frame.tex = pic;
       const finite = period !== Infinity;
-      for (let rank = 0; rank < particles.limit; rank++) {
+      const until = frame.markCount + particles.limit;
+      for (let rank = 0; rank < particles.candidates && frame.markCount < until; rank++) {
         const i = particles.index(rank, run.seed, index);
         const bi = emit > 0 ? (emit * (i + hash01(run.seed, index, i, 7919))) / n : 0;
         let k = 0;

@@ -10,7 +10,9 @@ import type { EffectDef, Handle, SpritesSpec, VfxOptions } from './types.ts';
 export class ParticleSlots {
   readonly count: number;
   limit: number;
+  candidates: number;
   level = 1;
+  schedule?: { period: number; emit: number; window: number; life: number; rate: number };
 
   readonly at: number;
   readonly onStop: boolean;
@@ -18,8 +20,33 @@ export class ParticleSlots {
   constructor(count: number, at = 0, onStop = false) {
     this.at = at;
     this.onStop = onStop;
-    this.count = this.limit = count;
+    this.count = this.candidates = this.limit = count;
   }
+
+  /** Estimate active birth cells, not the whole burst. Life is bounded by one period, so at most two
+   * emission windows overlap. Do not evaluate user curves or callbacks a second time to predict clipping. */
+  demand(play: Play): number {
+    if (!this.schedule) return this.candidates;
+    const { period, emit, window, life, rate } = this.schedule;
+    const start = this.at + (this.onStop ? play.stopAge : 0);
+    const time = (play.age - start) * rate;
+    const end = Math.min(time, window, this.onStop ? Infinity : (play.stopAge - start) * rate);
+    const begin = time - life;
+    if (end <= begin) return 0;
+    const last = period === Infinity ? 0 : Math.floor(time / period) * period;
+    let cells = 0;
+    for (let cycle = 0; cycle < 2; cycle++) {
+      const at = cycle === 0 ? last : last - period;
+      if (at < 0 && !play.seamless || at + emit <= begin || at === -Infinity) break;
+      if (at > end) continue;
+      if (emit <= 0) return this.candidates;
+      const lo = Math.max(0, Math.floor((begin - at) * this.count / emit));
+      const hi = Math.min(this.count, 1 + Math.floor((end - at) * this.count / emit));
+      cells += Math.max(0, hi - lo);
+    }
+    return Math.min(this.candidates, cells);
+  }
+
   private order?: number[];
   private swaps?: Map<number, number>;
 
@@ -40,14 +67,15 @@ export class ParticleSlots {
 }
 
 /** The full emission schedule is independent of the number of slots available this frame. */
-export function spriteSchedule(spec: SpritesSpec, density: number, clock: { at: number; stop: boolean; loop: boolean; dur: number }, delay: number) {
+export function spriteSchedule(spec: SpritesSpec, density: number, clock: { at: number; stop: boolean; loop: boolean; dur: number }, mods: { delay: number; rate: number }) {
   const byRate = spec.rate !== undefined;
   const period = byRate ? maxOf(spec.life) : clock.loop ? clock.dur : Infinity;
   const wanted = byRate ? (spec.rate ?? 0) * period : (spec.count ?? 1);
   const count = wanted > 0 && density > 0 ? Math.max(1, Math.round(wanted * density)) : 0;
-  const particles = new ParticleSlots(count, clock.at + delay, clock.stop);
+  const particles = new ParticleSlots(count, clock.at + mods.delay, clock.stop);
   const emit = byRate ? period : Math.min(spec.emit ?? 0, period);
   const window = !clock.loop && byRate ? clock.dur : Infinity;
+  particles.schedule = { period, emit, window, life: Math.min(period, maxOf(spec.life)), rate: mods.rate };
   return { particles, period, emit, window };
 }
 
@@ -56,6 +84,7 @@ interface Play {
   readonly age: number;
   readonly stopAge: number;
   readonly cyclic: boolean;
+  readonly seamless: boolean;
   readonly def: EffectDef;
   kill(): void;
   readonly layers: readonly { particles?: ParticleSlots }[];
@@ -150,17 +179,24 @@ export class Budget {
     let known = 0;
     let sims = 0;
     for (const play of plays) {
-      const group = play.cyclic || play.def.category === 'ambient' ? background : hits;
       for (const layer of play.layers) {
         const p = layer.particles;
         if (!p || !p.count) continue;
-        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) {
-          p.limit = 0;
-          continue;
-        }
         p.level = level;
-        p.limit = Math.max(1, Math.round(p.count * level));
-        if (capacity === Infinity) continue;
+        p.candidates = p.limit = Math.max(1, Math.round(p.count * level));
+        if (play.age + 1e-9 < p.at + (p.onStop ? play.stopAge : 0)) p.limit = 0;
+        known += p.limit;
+      }
+    }
+    if (known <= capacity) return;
+    known = 0;
+    for (const play of plays) {
+      const group = play.cyclic || play.def.category === 'ambient' ? background : hits;
+      for (const layer of play.layers) {
+        const p = layer.particles;
+        if (!p?.limit) continue;
+        p.limit = p.demand(play);
+        if (!p.limit) continue;
         if (p.count === Infinity) sims++;
         else known += p.limit;
         group.push(p);
