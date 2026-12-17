@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.bouncing-parade-float",
+  "src": {
+    "effects/shadow/bouncing-parade-float.ts": "d62190927780fbb902f2a5288b76cb8f75847d5124bc3d2810c9ba75c6d55f3b"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "float"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "vehicle",
+      "celebration"
+    ],
+    "c": [
+      "jump"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.617Z",
+  "passes": 1,
+  "note": "ground shadow, cast shadow, impact ring and confetti remain",
+  "flags": []
+}

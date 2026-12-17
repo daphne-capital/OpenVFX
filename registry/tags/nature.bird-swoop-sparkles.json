@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.bird-swoop-sparkles",
+  "src": {
+    "effects/nature/bird-swoop-sparkles.ts": "803e5bab77e69475cce835bda6cf0c99bbd9f76f7f6ba275a1c2b9040ee918a7"
+  },
+  "kind": "trail",
+  "kind2": "glints",
+  "objects": [
+    "bird"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "trail",
+      "nature",
+      "reward"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.401Z",
+  "passes": 1,
+  "note": "ribbon wake, star glimmers and dust remain",
+  "flags": [
+    "moving-matter:bird"
+  ]
+}

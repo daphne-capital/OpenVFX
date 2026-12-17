@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "liquid.glass-wave",
+  "src": {
+    "effects/liquid/glass-wave.ts": "3f71ac5c4dacbe4bd13b708e00b254f0406fd23ac685a4049c9ea3840ac922a6"
+  },
+  "kind": "liquid",
+  "kind2": null,
+  "objects": [
+    "glass"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "liquid",
+      "water"
+    ],
+    "c": [
+      "ui"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.247Z",
+  "passes": 1,
+  "note": "sloshing wave, foam crest, bubbles and caustics remain",
+  "flags": []
+}

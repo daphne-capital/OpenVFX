@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.wet-metal-glare",
+  "src": {
+    "effects/light/wet-metal-glare.ts": "3ba5a317153301b4267040ae91c8885d67e1a20cd37b0919442e3a81f61ae29b"
+  },
+  "kind": "sweep",
+  "kind2": null,
+  "objects": [
+    "metal"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "pickup"
+    ],
+    "c": [
+      "water"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.450Z",
+  "passes": 1,
+  "note": "split: metal is surface; sheen, droplets and flare remain",
+  "flags": []
+}

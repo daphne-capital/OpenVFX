@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "lightning.thunder-basket",
+  "src": {
+    "effects/lightning/thunder-basket.ts": "bbc225abba1d39aeca6cd998453050d82b60fcc178c17de79017cfe0e1308ddd"
+  },
+  "kind": "jolt",
+  "kind2": "branch",
+  "objects": [
+    "basket"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "lightning",
+      "weather",
+      "impact"
+    ],
+    "c": [
+      "smoke"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.878Z",
+  "passes": 1,
+  "note": "thunder fork, air rumble waves and dust remain",
+  "flags": []
+}

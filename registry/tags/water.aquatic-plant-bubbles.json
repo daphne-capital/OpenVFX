@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "water.aquatic-plant-bubbles",
+  "src": {
+    "effects/water/aquatic-plant-bubbles.ts": "45cb2e2f1adb9eabedef44e1443ae4ca9e731e5b6b6b225a1ff52e5bb555ae28"
+  },
+  "kind": "bubbles",
+  "kind2": null,
+  "objects": [
+    "seabed",
+    "plant"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.642Z",
+  "passes": 1,
+  "note": "oxygen pearls, rising bubbles, fizz and caustics remain",
+  "flags": [
+    "moving-matter:plant"
+  ]
+}

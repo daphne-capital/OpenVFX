@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "water.boiling-spoon-splash",
+  "src": {
+    "effects/water/boiling-spoon-splash.ts": "39c053374b8b4f2fcee0699c18bde8c4be2763325f8412105ef889f5c91c3cb6"
+  },
+  "kind": "spray",
+  "kind2": "bubbles",
+  "objects": [
+    "spoon"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "water",
+      "liquid"
+    ],
+    "c": [
+      "smoke",
+      "impact"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.713Z",
+  "passes": 1,
+  "note": "splash crown, arc ribbons, droplets, bubbles and steam remain",
+  "flags": [
+    "moving-matter:spoon"
+  ]
+}

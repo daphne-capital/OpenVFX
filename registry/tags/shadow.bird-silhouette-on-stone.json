@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "shadow.bird-silhouette-on-stone",
+  "src": {
+    "effects/shadow/bird-silhouette-on-stone.ts": "182a263e542ec7d3d5c494afd9d4e2d05f8bc35f7406fd56587fc343c69bb985"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "ambient",
+      "nature"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.519Z",
+  "passes": 1,
+  "note": "cast bird shadow, sun shafts and dust motes remain",
+  "flags": []
+}

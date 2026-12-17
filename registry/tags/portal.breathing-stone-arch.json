@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "portal.breathing-stone-arch",
+  "src": {
+    "effects/portal/breathing-stone-arch.ts": "01ac4bd9bbd1633bdce4d6103feb598961c624992b360c1c2d048ccb8335d7ff"
+  },
+  "kind": "shimmer",
+  "kind2": null,
+  "objects": [
+    "archway"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "portal",
+      "arcane"
+    ],
+    "c": [
+      "earth",
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.478Z",
+  "passes": 1,
+  "note": "arch warp, seam glow, breath waves and motes remain",
+  "flags": []
+}

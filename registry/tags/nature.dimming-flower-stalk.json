@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.dimming-flower-stalk",
+  "src": {
+    "effects/nature/dimming-flower-stalk.ts": "91dbb85f0e846b72f8a9d6ec6e7651f6fc1697bdbb1ef37b51a7d0e134d33b7b"
+  },
+  "kind": "glow",
+  "kind2": "motes",
+  "objects": [
+    "stalk",
+    "leaves",
+    "blossom"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "death",
+      "debuff"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash",
+  "at": "2026-12-17T01:13:27.771Z",
+  "passes": 1,
+  "note": "dimming halo, shedding petals and fading spores remain",
+  "flags": []
+}
