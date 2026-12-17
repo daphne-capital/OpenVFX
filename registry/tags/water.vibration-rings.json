@@ -24,6 +24,36 @@
   "note": "concentric water troughs, crests and reflections remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "water ripples from footsteps",
+        "vibration waves on water",
+        "trembling water surface rings",
+        "ripples from ground tremor",
+        "footstep vibration water rings",
+        "expanding tremor ripples"
+      ],
+      "c": [
+        "still water ripple train",
+        "waves spreading across puddle",
+        "circular surface disturbance",
+        "multiple spreading water circles",
+        "shaking pond rings",
+        "rippling water after impact",
+        "repeated water surface waves",
+        "puddle vibration effect",
+        "water rings spreading outward",
+        "fine concentric surface waves"
+      ],
+      "l": [
+        "approaching heavy footsteps",
+        "water surface animation",
+        "ground shaking scene",
+        "pond disturbance",
+        "ominous tremor",
+        "shallow water effect"
+      ]
+    },
     "variants": {
       "oily": {
         "e": [
@@ -33,7 +63,28 @@
         "c": [
           "rainbow puddle ripples"
         ]
+      },
+      "tremor": {
+        "e": [
+          "rapid footstep warning waves"
+        ],
+        "c": [
+          "fine shaking water pulses",
+          "quick successive tremor rings"
+        ]
+      },
+      "puddle": {
+        "e": [
+          "two uneven puddle rings"
+        ],
+        "c": [
+          "small shallow puddle waves",
+          "paired irregular water circles"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T12:02:17.972Z",
+    "src": "31495602f7b56952ba0d0b315bdae7f7bb68ef70282c609afa274282d6722c5f"
   }
 }

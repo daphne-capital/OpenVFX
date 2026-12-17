@@ -25,6 +25,36 @@
   "note": "expanding dust rings, puffs, grit and star remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "sand landing rings",
+        "dust rings on landing",
+        "spreading circles of sand",
+        "two dusty ground rings",
+        "sand impact circles",
+        "footfall dust circles"
+      ],
+      "c": [
+        "desert impact dust",
+        "sand shock rings",
+        "ground impact dust",
+        "rolling dust rings",
+        "sandy stomp effect",
+        "dust spreading outward",
+        "gritty circular burst",
+        "landing on sand",
+        "earthy radial burst",
+        "dusty ground ripple"
+      ],
+      "l": [
+        "desert jump landing",
+        "sandy terrain impact",
+        "ground slam",
+        "dusty footsteps",
+        "desert platformer",
+        "earth magic impact"
+      ]
+    },
     "variants": {
       "starLight": {
         "e": [
@@ -34,7 +64,28 @@
         "c": [
           "star reward pulse"
         ]
+      },
+      "dune": {
+        "e": [
+          "heavy ochre sand landing"
+        ],
+        "c": [
+          "broad sand banks",
+          "dense grit spray"
+        ]
+      },
+      "quickStep": {
+        "e": [
+          "red earth footstep rings"
+        ],
+        "c": [
+          "fast dusty footfall",
+          "compact red dust circles"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T12:02:17.972Z",
+    "src": "a48c5e022b07fc25c95d289d6ac1f94063ad1f4d2d962421c97b676b9ae089de"
   }
 }

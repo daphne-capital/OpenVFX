@@ -27,6 +27,36 @@
   "note": "glowing seam, drifting mist, puffs, flakes and glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "mist from frozen crack",
+        "icy fracture with fog",
+        "frosty ground fissure",
+        "cold vapor from split ice",
+        "cracked ice with mist",
+        "frozen floor splitting"
+      ],
+      "c": [
+        "ice shelf fracture",
+        "frost flakes and vapor",
+        "jagged icy crevice",
+        "frozen rock crack",
+        "chilly ground rupture",
+        "ice shards and fog",
+        "frost spreading along crack",
+        "glacial fissure opening",
+        "cracked frozen surface",
+        "cold ground mist"
+      ],
+      "l": [
+        "arctic environment",
+        "winter terrain",
+        "frozen cave floor",
+        "ice magic ground",
+        "cold atmospheric hazard",
+        "glacier level"
+      ]
+    },
     "variants": {
       "rockFlakes": {
         "e": [
@@ -45,7 +75,28 @@
         "c": [
           "glowing dye beneath frost"
         ]
+      },
+      "glacierDrift": {
+        "e": [
+          "billowing glacier fissure mist"
+        ],
+        "c": [
+          "long icy crevice fog",
+          "slow arctic vapor"
+        ]
+      },
+      "toxicSeep": {
+        "e": [
+          "green vapor from fracture"
+        ],
+        "c": [
+          "acidic fissure fumes",
+          "sputtering toxic shards"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T12:02:17.972Z",
+    "src": "3617c2f3f4cda23f6ba4d03eb2d66bb2547502c4238bb602c77f2131e5b70598"
   }
 }

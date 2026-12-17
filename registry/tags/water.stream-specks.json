@@ -22,5 +22,69 @@
   "at": "2026-12-17T06:36:19.500Z",
   "passes": 1,
   "note": "drifting silt, specks, streaks and glints remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "specks flowing in stream",
+        "suspended grains in water",
+        "stream current particle drift",
+        "floating silt in stream",
+        "waterborne flecks flowing",
+        "grains moving downstream"
+      ],
+      "c": [
+        "river current particles",
+        "sediment in flowing water",
+        "drifting water flecks",
+        "streambed silt motion",
+        "tiny particles in current",
+        "flowing river speckles",
+        "particles along riverbank",
+        "water current debris",
+        "suspended river sediment",
+        "stream particles loop"
+      ],
+      "l": [
+        "river environment",
+        "flowing water detail",
+        "underwater particles",
+        "creek ambience",
+        "water level atmosphere",
+        "natural current"
+      ]
+    },
+    "variants": {
+      "rapids": {
+        "e": [
+          "white turquoise rapids flecks"
+        ],
+        "c": [
+          "fast narrow water rush",
+          "bright fast current particles"
+        ]
+      },
+      "sediment": {
+        "e": [
+          "ochre grains in muddy channel"
+        ],
+        "c": [
+          "broad muddy sediment flow",
+          "fine brown river grains"
+        ]
+      },
+      "plankton": {
+        "e": [
+          "glowing plankton night tide"
+        ],
+        "c": [
+          "luminous drifting sea specks",
+          "slow nocturnal water motes"
+        ]
+      }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T12:02:17.972Z",
+    "src": "55480fd0ce0b8f408b73c9a95ffab5768643f4a01ed4acb8cd068646b0f0ceaa"
+  }
 }
