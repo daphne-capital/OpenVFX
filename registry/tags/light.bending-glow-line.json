@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.bending-glow-line",
+  "src": {
+    "effects/light/bending-glow-line.ts": "abc9f9fb5c2b161707dc152845706f2259a93f71fd60906a8ac448a9b6dbb3d2"
+  },
+  "kind": "trace",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "trail"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.125Z",
+  "passes": 1,
+  "note": "halo, edge and thread ribbons remain",
+  "flags": [],
   "search": {
     "variants": {
       "tinyBrown": {

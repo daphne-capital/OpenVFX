@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "shadow.solar-panels",
+  "src": {
+    "effects/shadow/solar-panels.ts": "18a24ebd95f2b8636be8bfed8c90a0bd88579a8c0443cc5b9de9aa17bbe184d3"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "rack",
+    "cells"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "tech"
+    ],
+    "c": [
+      "debuff"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.364Z",
+  "passes": 1,
+  "note": "split: rack and cells are the solar panel; shadow remains",
+  "flags": [],
   "search": {
     "variants": {
       "circularSweep": {

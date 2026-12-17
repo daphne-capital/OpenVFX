@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.sinking-cloud",
+  "src": {
+    "effects/ambient/sinking-cloud.ts": "8af36cc3b57f6e67741a8828ecedc69aa77b032366092c8d6c48da58b39cab58"
+  },
+  "kind": "vapour",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "ambient"
+    ],
+    "c": [
+      "weather"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.385Z",
+  "passes": 1,
+  "note": "veil, clouds, wisps, motes and grains remain",
+  "flags": [],
   "search": {
     "variants": {
       "sinkingSand": {

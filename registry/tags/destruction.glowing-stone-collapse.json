@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "destruction.glowing-stone-collapse",
+  "src": {
+    "effects/destruction/glowing-stone-collapse.ts": "32cf6b3f0b47d31201bdb3e5acf13c98e3a137756212e828d9b891aba20345fc"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [
+    "stone"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "destruction",
+      "earth"
+    ],
+    "c": [
+      "explosion"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.420Z",
+  "passes": 1,
+  "note": "split: stone is the boulder; cracks, rubble, sparks and grit remain",
+  "flags": [],
   "search": {
     "variants": {
       "gauge": {

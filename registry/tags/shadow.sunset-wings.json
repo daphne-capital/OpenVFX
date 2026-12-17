@@ -1,6 +1,33 @@
 {
   "v": 1,
   "id": "shadow.sunset-wings",
+  "src": {
+    "effects/shadow/sunset-wings.ts": "97ab1177ff41ae26025c418d202eea67fa68d46bf87a675a37fdd7b4b3c3c74a"
+  },
+  "kind": "shadow",
+  "kind2": null,
+  "objects": [
+    "sun",
+    "water",
+    "birds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.448Z",
+  "passes": 1,
+  "note": "split: birds are the figures; cast shadow remains",
+  "flags": [
+    "split-shape:birds:shadow-sunset-wings#stretchingBird"
+  ],
   "search": {
     "variants": {
       "roostingPair": {

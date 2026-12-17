@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ice.deep-blue-shimmer",
+  "src": {
+    "effects/ice/deep-blue-shimmer.ts": "98217ab77bacfb2f8bdd13ea5404d20c352ce7addbe6a9bed839899d3c492eca"
+  },
+  "kind": "sweep",
+  "kind2": "glints",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice",
+      "light"
+    ],
+    "c": [
+      "arcane"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.341Z",
+  "passes": 1,
+  "note": "frost film, sheen and ice glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "shadow": {

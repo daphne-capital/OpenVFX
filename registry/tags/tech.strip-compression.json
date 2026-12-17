@@ -1,6 +1,30 @@
 {
   "v": 1,
   "id": "tech.strip-compression",
+  "src": {
+    "effects/tech/strip-compression.ts": "cb6ff2445de0305551028c28b8af2aeb6b7c1173e974d64b755e39de8432dccf"
+  },
+  "kind": "deform",
+  "kind2": null,
+  "objects": [
+    "strip",
+    "ribs"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "tech",
+      "energy"
+    ],
+    "c": [
+      "impact"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T04:47:19.472Z",
+  "passes": 1,
+  "note": "split: strip and ribs are the prop; pressure wave remains",
+  "flags": [],
   "search": {
     "variants": {
       "metalPress": {
