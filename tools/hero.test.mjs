@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import { base, change, effect, file, fixture } from './fixtures/hero.mjs';
+import { run } from './hero.mjs';
+import { choosePairs, forecast, rate } from './lib/hero-rating.mjs';
+import { fail, next } from './work/commands.mjs';
+import { readJson, writeJsonAtomic } from './work/state.mjs';
+
+test('giving up retires a failed entry without blocking the surviving pair', async t => {
+  const { ctx, submit, cmd, ids, cup } = await fixture(t, 3);
+  await submit(0);
+  await submit(1);
+  const job = `hero/${ids[2]}`;
+  assert.equal(await next(ctx, { agent: 'last', job }), 0);
+  assert.equal(await fail(ctx, job, { agent: 'last', why: 'Cannot finish' }), 0);
+  await cmd('pairs');
+  assert.deepEqual(cup().rounds[0].batches[0].key[0].sort(), ids.slice(0, 2));
+});
+
+test('ratings tolerate cycles, reduce uncertainty and forecast under stated assumptions', () => {
+  const ids = ['a', 'b', 'c'];
+  const votes = ids.map((winner, i) => ({ winner, loser: ids[(i + 1) % 3], confidence: 0.8 }));
+  const result = rate(ids, votes);
+  assert.equal(result.settled, false);
+  assert.ok(result.rows.every(r => Math.abs(r.score) < 1e-8 && r.sd < 1));
+  assert.equal(choosePairs([...ids, 'd', 'e', 'f'], votes)[0].every(id => !ids.includes(id)), true);
+  const two = ids.slice(0, 2);
+  const n = forecast(two, []);
+  assert.ok(n > 1 && n < 200);
+  const wins = Array(n).fill(votes[0]);
+  assert.equal(rate(two, wins.slice(1)).settled, false);
+  assert.equal(rate(two, wins).settled, true);
+  assert.equal(forecast(two, wins), 0);
+  assert.deepEqual(choosePairs(two, wins), []);
+});
+
+test('coordinator validates requests and ranks accepted answers according to the blind key', async t => {
+  const { ctx, cmd, batch, vote, printed } = await fixture(t);
+  await assert.rejects(cmd('open', { candidates: 2 }), /once/);
+  await assert.rejects(run(ctx, ['open', 'fire.other'], { candidates: 2 }), /Unknown effect/);
+  await assert.rejects(run(ctx, ['open', effect], { candidates: 0 }), /candidates/);
+  await assert.rejects(run(ctx, ['status', '../elsewhere']), /effect id/);
+  await assert.rejects(cmd('pairs'), /Finish/);
+  const b = await batch();
+  assert.equal(await vote(b), 0);
+  await run(ctx, ['status']);
+  await cmd('rank');
+  assert.match(printed(), /2\/2 passed.*1 duels/);
+  const ranking = printed().split('games, sheet\n').at(-1);
+  assert.ok(ranking.startsWith(b.key[0][0]));
+  assert.match(ranking, /Unsettled.*more duels/);
+});
+
+test('promotion is an exact dry run, uses the accepted bytes only with yes, and refuses drift', async t => {
+  const { ctx, submit, ids, printed } = await fixture(t);
+  const target = join(ctx.root, file);
+  const promote = (yes, id = ids[0]) => run(ctx, ['promote', effect, id], { yes });
+  await assert.rejects(promote(true), /not passed/);
+  await assert.rejects(promote(true, '../wrong'), /Not a candidate/);
+  await submit(0);
+  writeJsonAtomic(ctx.paths.out('hero', ids[0]), { source: 'swapped' });
+  const path = ctx.paths.done('hero', ids[0]);
+  const record = readJson(path);
+  writeJsonAtomic(path, { ...record, stats: { ...record.stats, gate: -1 } });
+  await assert.rejects(promote(true), /gate has changed/);
+  writeJsonAtomic(path, record);
+  await promote(false);
+  assert.match(printed(), /voids any existing approval/);
+  assert.ok(printed().includes('+' + change(0).trim()));
+  assert.equal(readFileSync(target, 'utf8'), base);
+  writeFileSync(target, 'concurrent change');
+  await assert.rejects(promote(true), /Target changed/);
+  assert.equal(readFileSync(target, 'utf8'), 'concurrent change');
+  writeFileSync(target, base);
+  await promote(true);
+  assert.equal(readFileSync(target, 'utf8'), change(0));
+});

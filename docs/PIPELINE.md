@@ -84,6 +84,8 @@ preserves these filters and the exclusion of authors and fixers from their own r
 | `lead` | 1 kind | strong | yes | the kind's lead effect widened to the kind's shared parameters and modes |
 | `variant` | 1 effect, up to 6 requests | standard | yes | new named variants of an existing effect for benchmark gaps a judge called close to it, built only from options, each with search words (`node tools/words.mjs variant`); nothing else in the file changes; gate passed, review requested |
 | `build` | 1 effect | standard | yes | a new effect for a build gap: a benchmark request nothing fits (up to 4 alike requests share one build, the others as its variants), or a required keyword with no match |
+| `hero` | 1 candidate for an existing effect, opt-in only | strong | no | gate-checked source and comparison sheet in the work folder |
+| `duel` | up to 3 blind comparisons, opt-in only | strong | no | picks, confidence and reasons in the work folder |
 | `review` | 1 effect | strong | yes | a critic verdict through `tools/review.mjs`; theme grades into the tags record |
 | `assign` | 200 families | cheap | no | `catalog/kinds/<domain>.json` |
 | `judge` | 40 links, cards | cheap | no | graded links (`text:<model>`) |
@@ -113,6 +115,36 @@ check runs.
 
 Bulk judging jobs carry planted items with known answers. A batch that misses the required controls is rejected.
 `status` shows each agent's reject rate. Once a data job is accepted, leave its output unchanged until collection.
+
+## Hero effects
+
+This lane is **parked**. Default planning and `next` skip both types, even at tier `strong`. Start it only on
+request. Use one work folder throughout (`--work <dir>` on every command or `OPENVFX_WORK`).
+
+1. In the target checkout run `node tools/hero.mjs open impact.hit-spark --candidates 8`. Choose 2–12 authors,
+   normally 6–12. Give each a different name and `node tools/work.mjs next --types hero --tier strong --agent <name>`.
+   Follow the brief and [quality standard](QUALITY.md). Edit the draft, not the effect. `preview` renders it and
+   prepares the JSON output. `done` gates that exact source and renders a fresh sheet. Fix a rejection and preview
+   again. For `hero` only, an explicit `fail` sets that candidate aside immediately. Wait for every entry to pass
+   or be set aside. `node tools/hero.mjs status [id]` counts passing, waiting and failed jobs.
+2. Run `node tools/hero.mjs pairs impact.hit-spark`. Give a fresh judge `next --types duel --tier strong --agent <name>`.
+   Each batch uses random sides, identical themes, framing, seed and times from the original, and excludes both
+   authors of every pair. The judge picks a side, gives confidence from 0 to 1 and explains one visible difference.
+   Repeat `pairs` after the batch finishes. It favours uncertain, close comparisons among contenders and spreads
+   the work across the field.
+3. `node tools/hero.mjs rank impact.hit-spark` shows the latest round. A Bradley–Terry fit with a unit normal prior
+   weights each vote by `(1 + confidence) / 2`. The lead is called settled when it exceeds 1.645 estimated standard
+   errors against every rival (approximate one-sided 95% per comparison, not a joint guarantee). The extra-duel
+   estimate assumes more wins against the least certain rival at confidence 0.8. Split votes can take much longer.
+4. Optionally `open impact.hit-spark --round 2 --candidates 3` after comparing everyone. Each new author gets
+   the winner's sheet and reasons, and a finalist to develop from the top two or three. Repeat judging from zero.
+5. The owner chooses from either round. `node tools/hero.mjs promote impact.hit-spark <candidate>` prints the diff.
+   Repeat with `--yes` to replace only the source. That voids any approval. Run the gate and request a new review.
+
+Both jobs are data only. Drafts, draw settings and pictures live under `<work>/hero/`; the queue's accepted
+`done/hero/` and `done/duel/` snapshots keep source and ballots so retries cannot double-count votes. `collect`
+and `land` never publish them. A temporary tool tree runs the existing gate and renderer with the usual imports
+and id without writing into the library. This lets candidates coexist without sharing a slot or changing the index.
 
 ## Context fit
 

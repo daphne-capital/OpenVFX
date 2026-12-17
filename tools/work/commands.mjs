@@ -80,8 +80,8 @@ export async function plan(ctx, { types: only, limit, strict = false } = {}, loc
     const max = limit ? Number(limit) : Infinity;
     let total = 0;
     for (const [name, mod] of types) {
-      // Example types make jobs only when asked for by name.
-      if (mod.example && !names?.includes(name)) continue;
+      // Examples and parked lanes make jobs only when asked for by name.
+      if ((mod.example || mod.parked) && !names?.includes(name)) continue;
       let wanted = [];
       try {
         wanted = (await mod.plan(ctx)) ?? [];
@@ -135,7 +135,7 @@ function writeIndex(S, type, mod) {
     jobs.push(entry);
   }
   jobs.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  writeJsonAtomic(S.index(type), { v: 1, type, tier: mod.tier, slot: !!mod.slot, example: !!mod.example, at: now(), jobs });
+  writeJsonAtomic(S.index(type), { v: 1, type, tier: mod.tier, slot: !!mod.slot, example: !!mod.example, ...(mod.parked ? { parked: true } : {}), at: now(), jobs });
 }
 
 // ---------------------------------------------------------------------------------------------------------------- next
@@ -189,7 +189,8 @@ export async function next(ctx, { agent, slot, tier, types: only, job: wanted, n
   if (tiers && (!tiers.length || tiers.some((t) => !['cheap', 'standard', 'strong', 'tool'].includes(t)))) throw new UsageError('--tier is cheap, standard, strong or tool.');
   if (names && (!names.length || names.some((n) => !TYPE.test(n)))) throw new UsageError('--types needs job types separated by commas.');
   const requested = wanted === undefined ? null : parseRef(ctx, wanted);
-  const matches = (type, level) => (!names || names.includes(type)) && (tiers ? tiers.includes(level) : level !== 'tool');
+  const matches = (type, level, parked) => (!names || names.includes(type)) && (tiers ? tiers.includes(level) : level !== 'tool')
+    && (!parked || names?.includes(type) || requested?.type === type);
 
   // Lock only the agent and its slot during selection. Unrelated workers can open slots in parallel.
   const release = takeLock(join(S.locks, 'agents', `${agent.toLowerCase()}.lock`), Infinity);
@@ -226,7 +227,7 @@ async function choose(ctx, { agent, slot, requested, matches, noRegistry }) {
           return refused(`${type}/${id} is held by ${held.agent}${held.slot ? ` in slot ${held.slot}` : ''}. Its lease is still active.`);
         }
         const mod = await loadType(type);
-        if ((requested && (requested.type !== type || requested.id !== id)) || !matches(type, mod.tier)) {
+        if ((requested && (requested.type !== type || requested.id !== id)) || !matches(type, mod.tier, mod.parked)) {
           return refused(`${type}/${id} is still assigned and does not match this request. Finish it first.`);
         }
         const job = readJson(S.job(type, id));
@@ -259,7 +260,7 @@ async function choose(ctx, { agent, slot, requested, matches, noRegistry }) {
   } else {
     for (const file of idsIn(S.dir('jobs')).filter((n) => n.endsWith('.index')).map((n) => n.slice(0, -6))) {
       const index = readJson(S.index(file));
-      if (!index || !Array.isArray(index.jobs) || !matches(index.type, index.tier)) continue;
+      if (!index || !Array.isArray(index.jobs) || !matches(index.type, index.tier, index.parked)) continue;
       if (index.slot && slot === undefined) continue;
       const taken = new Set([...idsIn(S.dir('claims', index.type)), ...idsIn(S.dir('done', index.type)), ...idsIn(S.dir('failed', index.type))]);
       for (const [id, priority, avoid] of index.jobs) {
@@ -274,7 +275,7 @@ async function choose(ctx, { agent, slot, requested, matches, noRegistry }) {
     if (existsSync(S.claim(type, id))) continue;
     if (!modules.has(type)) modules.set(type, await loadType(type));
     const mod = modules.get(type);
-    if (!matches(type, mod.tier)) {
+    if (!matches(type, mod.tier, mod.parked)) {
       if (requested) return refused(`${type}/${id} does not match the requested types or tiers (tier ${mod.tier}).`);
       continue;
     }
@@ -352,7 +353,8 @@ async function show(ctx, type, id, claim, heading) {
   const lines = [`JOB ${ref}`];
   if (heading) lines.push(heading);
   lines.push(`TYPE ${type} (${mod.tier}${mod.slot ? ', slot' : ''})`);
-  lines.push(`INPUT ${S.job(type, id)} (field "in")`);
+  // A blind brief includes all of its inputs. The job file can reveal authors via avoid and notes.
+  if (!mod.blind) lines.push(`INPUT ${S.job(type, id)} (field "in")`);
   if (mod.slot) {
     lines.push(`SLOT ${claim.slot}: work in ${claim.dir ?? '(see tools/slot.mjs status)'} on branch ${claim.branch}; commit your work there`);
     lines.push(`MAY CHANGE ${pathsOf(mod, job, ctx).join(', ') || '(nothing: the type names no paths)'}`);
@@ -360,7 +362,7 @@ async function show(ctx, type, id, claim, heading) {
     mkdirSync(dirname(S.out(type, id)), { recursive: true }); // the agent writes one file there: the folder must exist
     lines.push(`OUTPUT ${S.out(type, id)}`);
   }
-  for (const note of job.notes ?? []) lines.push(`NOTE from ${note.agent} (${note.at.slice(0, 16)}): ${note.why}`);
+  if (!mod.blind) for (const note of job.notes ?? []) lines.push(`NOTE from ${note.agent} (${note.at.slice(0, 16)}): ${note.why}`);
   lines.push('---');
   let brief;
   try { brief = String(await mod.brief(job, ctx)); } catch (error) { brief = `(The brief for ${type} failed: ${String(error?.message ?? error).split('\n')[0]}. Give the job back with fail.)`; }
