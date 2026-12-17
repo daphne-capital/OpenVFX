@@ -2,6 +2,49 @@
   "v": 1,
   "id": "smoke.pulsing-mist-ring",
   "search": {
+    "en": {
+      "e": [
+        "pulsating smoke circle",
+        "mist halo breathing in place",
+        "fog ring swelling and shrinking",
+        "pulsing smoky portal rim",
+        "looping mist wreath",
+        "breathing ring of smoke",
+        "misty target ring pulse"
+      ],
+      "c": [
+        "glowing fog outline",
+        "wisps around a circle",
+        "hazy portal edge",
+        "smoky circular aura",
+        "hollow magic ring",
+        "ring with billowing edges",
+        "pulsing target outline",
+        "ghostly circular border",
+        "expanding and contracting halo",
+        "mist curling around portal"
+      ],
+      "l": [
+        "dormant gateway",
+        "marked enemy",
+        "area indicator",
+        "eerie magic",
+        "summoning portal",
+        "enchanted boundary",
+        "spectral aura"
+      ]
+    },
+    "zh": {
+      "e": [
+        "呼吸雾环",
+        "脉动烟圈",
+        "传送门雾气光环"
+      ],
+      "c": [
+        "雾气边框",
+        "目标光圈"
+      ]
+    },
     "variants": {
       "paleSeam": {
         "e": [
@@ -11,7 +54,30 @@
         "c": [
           "thin glowing circle"
         ]
+      },
+      "marsh": {
+        "e": [
+          "green swamp fog ring"
+        ],
+        "c": [
+          "slow billowing green halo",
+          "haunted pond mist",
+          "thick marsh gas wreath"
+        ]
+      },
+      "ember": {
+        "e": [
+          "fast pulsing copper ring"
+        ],
+        "c": [
+          "hot vent halo",
+          "tight ember circle",
+          "rapid orange rim pulse"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.467Z",
+    "src": "9c9570dc5d1ea93613e9a90ea808ace6f97f65e730f9d5faae362c6093bb1df8"
   }
 }

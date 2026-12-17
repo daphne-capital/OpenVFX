@@ -22,6 +22,49 @@
   "note": "veil, folds, wisps and grains are all chalk dust",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "chalk dust drifting down",
+        "chalkboard wipe cloud",
+        "powder trailing an eraser",
+        "chalk grains falling away",
+        "chalky haze after wiping",
+        "chalk dust off fingers",
+        "chalk dust drifting sideways"
+      ],
+      "c": [
+        "eraser crumbs falling",
+        "powdery streak dissolving",
+        "fine dust sifting down",
+        "soft powder cloud",
+        "chalk dust motes",
+        "dust from a handhold",
+        "loose chalk scattering",
+        "dusty swipe trail",
+        "pastel dust falling",
+        "powder hanging in air"
+      ],
+      "l": [
+        "bouldering grip",
+        "classroom blackboard",
+        "gymnastics chalk",
+        "dusty ledge",
+        "drawing with chalk",
+        "schoolroom cleanup",
+        "climbing wall"
+      ]
+    },
+    "zh": {
+      "e": [
+        "粉笔灰飘落",
+        "擦黑板扬尘",
+        "攀岩镁粉飘散"
+      ],
+      "c": [
+        "粉末下落",
+        "细灰飘散"
+      ]
+    },
     "variants": {
       "vapor": {
         "e": [
@@ -31,7 +74,30 @@
         "c": [
           "wisps of mist"
         ]
+      },
+      "handprint": {
+        "e": [
+          "chalk spill from handhold"
+        ],
+        "c": [
+          "grip chalk dropping",
+          "small climber dust cloud",
+          "chalk slipping off palms"
+        ]
+      },
+      "pastel": {
+        "e": [
+          "pink and lavender chalk dust"
+        ],
+        "c": [
+          "leftward powder drift",
+          "rose pastel smudge",
+          "wide dusty brushstroke"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.467Z",
+    "src": "66d438dbb673213ac493bfd36dc667c2b883db789bf204e637725fc4104fe0cb"
   }
 }

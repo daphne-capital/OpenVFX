@@ -2,6 +2,50 @@
   "v": 1,
   "id": "light.northern-lights",
   "search": {
+    "en": {
+      "e": [
+        "aurora",
+        "dancing polar lights",
+        "green aurora curtains",
+        "arctic light ribbons",
+        "southern lights",
+        "undulating auroral rays",
+        "aurora sky loop",
+        "shimmering boreal lights"
+      ],
+      "c": [
+        "curtains of sky light",
+        "glowing polar horizon",
+        "vertical rays in waves",
+        "green night sky glow",
+        "magnetic sky display",
+        "floating veils of light",
+        "multicolor sky bands",
+        "slow drifting sky glow",
+        "wavy light curtain",
+        "dancing sky beams"
+      ],
+      "l": [
+        "arctic night",
+        "winter sky backdrop",
+        "frozen tundra",
+        "magical horizon",
+        "quiet stargazing",
+        "polar expedition"
+      ]
+    },
+    "zh": {
+      "e": [
+        "北极光",
+        "南极光",
+        "绿色极光帘幕",
+        "流动的极光"
+      ],
+      "c": [
+        "极地夜空",
+        "夜空光带"
+      ]
+    },
     "variants": {
       "northernLights": {
         "e": [
@@ -13,7 +57,30 @@
           "polar sky glow",
           "winter sky light curtains"
         ]
+      },
+      "pinkStorm": {
+        "e": [
+          "fast pink aurora storm",
+          "rose and indigo polar lights"
+        ],
+        "c": [
+          "sharp magnetic sky waves",
+          "racing magenta curtains"
+        ]
+      },
+      "dusk": {
+        "e": [
+          "low blue twilight aurora",
+          "still blue horizon veil"
+        ],
+        "c": [
+          "faint dusk sky glow",
+          "distant blue light band"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:26:47.476Z",
+    "src": "e1cb80602ff76694cf55d9490059079953d9e15b13265985d737417261ead195"
   }
 }
