@@ -33,7 +33,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
-import { roleSource } from './role-record.mjs';
+import { readRoles } from './role-record.mjs';
 
 export const FORMAT = 1;
 /** The global a classic script defines. */
@@ -106,8 +106,18 @@ function sourcePlugin() {
   return {
     name: 'openvfx-source',
     setup(b) {
-      b.onLoad({ filter: /[\\/]effects[\\/][^\\/]+[\\/][^\\/]+\.ts$/, namespace: 'file' }, (args) => ({
-        contents: roleSource(ROOT, posix(relative(ROOT, args.path))).bytes, loader: 'ts', resolveDir: dirname(args.path),
+      // A virtual entry wraps the module's export, not its source. The same entry serves standalone
+      // ESM imports, the all-in-one runtime, and classic scripts linked to the page's core.
+      b.onResolve({ filter: /^(?:\.\/)?effects\/.+\.ts$/ }, (args) => {
+        if (args.namespace === 'role-entry') return;
+        const path = args.path.replace(/^\.\//, '');
+        const { roles } = readRoles(ROOT, path);
+        if (roles) return { path, namespace: 'role-entry', pluginData: roles };
+      });
+      b.onLoad({ filter: /.*/, namespace: 'role-entry' }, ({ path, pluginData }) => ({
+        contents: `import def from './${path}'; export * from './${path}';\n` +
+          `import { withRoles } from './core/define.ts'; export default withRoles(def, ${JSON.stringify(pluginData)});`,
+        loader: 'js', resolveDir: ROOT,
       }));
       b.onResolve({ filter: /(?:^|[\\/])index\.ts$/ }, (args) => {
         if (args.kind === 'entry-point' || resolve(args.resolveDir || ROOT, args.path) !== index) return undefined;
@@ -181,7 +191,7 @@ async function buildEffectList(src, version) {
  * these from the runtime already in the page, so it carries no copy of the core.
  */
 async function linkedCore(src, version, inputs) {
-  const wanted = new Set(['core/index.ts']);
+  const wanted = new Set(['core/index.ts', 'core/define.ts']); // role entries link withRoles directly
   for (const [path, input] of Object.entries(inputs)) {
     if (!path.startsWith('effects/') && !path.startsWith('shapes/')) continue;
     for (const i of input.imports) if (i.path.startsWith('core/')) wanted.add(i.path);
@@ -294,7 +304,7 @@ function classicPlugin(version, linked) {
         };
       });
       b.onResolve({ filter: /\.ts$/ }, (args) => {
-        if (args.namespace !== 'file' && args.namespace !== 'classic-effect') return undefined;
+        if (!['file', 'classic-effect', 'role-entry'].includes(args.namespace)) return undefined;
         const path = posix(relative(ROOT, resolve(args.resolveDir, args.path)));
         if (path.startsWith('core/')) return { path, namespace: 'classic-core' };
         if (path.startsWith('shapes/') || path.startsWith('effects/')) return undefined;

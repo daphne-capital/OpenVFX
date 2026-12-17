@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PART_ROLES } from '../../core/context.ts';
-import { withPartRoles } from '../vfx.mjs';
 
 export const rolesFile = (id) => `registry/roles/${id}.json`;
 const map = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -27,13 +26,6 @@ export function roleProblems(record, id, file, hash, parts) {
   for (const name of Object.keys(record.by)) if (!Object.hasOwn(record.roles, name)) errors.push(`${name}: rule without a role`);
   if (names) for (const name of names) if (!Object.hasOwn(record.roles, name)) errors.push(`${name}: missing role`);
   return errors;
-}
-
-/** Build the same definition for the registry, the plain mirror and both sorts of prebuilt bundle. */
-export function roleSource(root, file) {
-  const raw = readFileSync(join(root, file));
-  const { roles } = readRoles(root, file, { hash: createHash('sha256').update(raw).digest('hex') });
-  return { bytes: withPartRoles(raw, roles), roles };
 }
 
 /** Missing is allowed. Callers checking records distinguish it from unreadable or stale; neither is published. */

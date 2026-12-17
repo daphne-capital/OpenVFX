@@ -58,6 +58,8 @@ describe('generated files', () => {
       assert.ok(entry.files.includes(`effects/${entry.id.replace('.', '/')}.ts`), `${entry.id} lists its own file`);
       assert.deepEqual(record.files.map((f) => f.path), entry.files);
       for (const f of record.files) assert.deepEqual(f, fileInfo(f.path));
+      const file = record.files.find((f) => f.path === `effects/${entry.id.replace('.', '/')}.ts`);
+      assert.equal(file.sha256, sha256(readFileSync(join(ROOT, file.path))), `${entry.id}: no source rewriting`);
       assert.equal(contentHash(record.files), entry.hash);
       assert.deepEqual(entry.roles, record.roles, `${entry.id}: the part map is also in the compact index`);
       assert.equal(typeof entry.verified, 'boolean');

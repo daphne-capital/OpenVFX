@@ -217,19 +217,6 @@ function dirSource(dir) {
   return { label: root, record: 'local folder', checkout, metaRoot, meta: (rel) => read(inside(metaRoot, rel), MAX_JSON), file: (path) => read(inside(fileRoot, path), MAX_FILE) };
 }
 
-/** Published definitions include their part map before defineEffect freezes them. A checkout keeps the raw
- * file, so local installs reproduce the same bytes, subject to exactly the same checksum as a download. */
-export function withPartRoles(bytes, roles) {
-  if (!roles) return bytes;
-  const source = bytes.toString('utf8');
-  const opening = /^[ \t]*export\s+default\s+defineEffect(?:<[^>]*>)?\s*\(\s*\{/m.exec(source);
-  if (!opening) throw new Error('Cannot add part roles: expected export default defineEffect({...})');
-  const at = opening.index + opening[0].length;
-  const field = `\n  roles: ${JSON.stringify(roles)},`;
-  if (source.startsWith(field, at)) return bytes; // a checkout copied from the published files
-  return Buffer.from(source.slice(0, at) + field + source.slice(at));
-}
-
 /** What to do about a registry whose checksums do not match. */
 function staleHint(src) {
   if (src.mirrorOf?.checkout) return `This checkout's plain JavaScript files are stale: run node tools/plain.mjs in ${src.mirrorOf.checkout}, then run this command again.`;
@@ -295,11 +282,6 @@ async function loadRecord(src, entry) {
 async function openRegistry(from, js = false) {
   const src = openSource(from);
   const index = await loadIndex(src);
-  if (src.checkout && index.language !== PLAIN) {
-    const maps = new Map(index.effects.filter((e) => e.roles).map((e) => [fileOfEffect(e.id), e.roles]));
-    const read = src.file;
-    src.file = (path) => withPartRoles(read(path), maps.get(path));
-  }
   if (!js || index.language === PLAIN) return { src, index };
   const none = 'Use a registry that publishes them, or install the TypeScript files instead: no --js, in a folder that holds no JavaScript install.';
   const again = `run node tools/plain.mjs in ${src.checkout}, then run this command again.`;
@@ -1327,7 +1309,18 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   }
 
   const effects = { ...(lock?.effects ?? {}) };
-  for (const r of records) effects[r.id] = { hash: r.hash, title: String(r.title ?? ''), files: r.files.map((f) => f.path) };
+  for (const r of records) {
+    effects[r.id] = { hash: r.hash, title: String(r.title ?? ''), files: r.files.map((f) => f.path), ...(r.roles ? { roles: r.roles } : {}) };
+  }
+  // Keep direct imports and the index on the same definitions. Generate only this install's data, including
+  // earlier adds at their locked versions. Older registries without the data module still install as before.
+  const rolePath = `core/role-data.${isJs ? 'js' : 'ts'}`;
+  const maps = Object.fromEntries(Object.keys(effects).sort().filter((id) => effects[id].roles).map((id) => [id, effects[id].roles]));
+  if (plan.has(rolePath) && Object.keys(maps).length) {
+    const type = isJs ? '' : ": Readonly<Record<string, import('./types.ts').EffectDef['roles']>>";
+    const data = Buffer.from(`export const roleData${type} = ${JSON.stringify(maps)};\n`);
+    plan.set(rolePath, { path: rolePath, source: plan.get(rolePath), data, sha256: sha256(data), bytes: data.length });
+  }
   const indexText = effectIndexSource(Object.keys(effects).map((id) => fileOfEffect(id, isJs)).sort(), isJs);
   const indexHash = sha256(indexText);
 
@@ -1352,7 +1345,7 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   };
   for (const f of plan.values()) {
     decide(f.path, f.sha256, () => toFetch.push(f));
-    lockFiles[f.path] = { sha256: f.sha256, bytes: f.bytes };
+    lockFiles[f.path] = { sha256: f.sha256, bytes: f.bytes, ...(f.data ? { generated: true } : {}) };
   }
   let writeIndex = false;
   decide(indexPath, indexHash, () => {
@@ -1368,10 +1361,11 @@ async function install({ ids, to, from, hosts, themes, events, elements, force, 
   const data = new Map();
   for (const f of toFetch) {
     const bytes = await src.file(f.path);
-    if (bytes.length !== f.bytes || sha256(bytes) !== f.sha256) {
+    const source = f.source ?? f;
+    if (bytes.length !== source.bytes || sha256(bytes) !== source.sha256) {
       throw new Fail(`Checksum mismatch for ${f.path} from ${src.label}: nothing was written. ${staleHint(src)}`);
     }
-    data.set(f.path, bytes);
+    data.set(f.path, f.data ?? bytes);
   }
   mkdirSync(vfxDir, { recursive: true });
   for (const [rel, bytes] of data) writeAtomic(vfxDir, rel, bytes);

@@ -62,7 +62,7 @@ export function warmSelection(args, list = effectFiles) {
   return { whole, ids, only: whole ? undefined : picked, total: files.length };
 }
 
-// Checkout imports are raw frozen definitions. Published modules already have roles and keep their identity.
+// Attach record data to the imported definitions, never to the effect files.
 export function effectIndexSource(files, { root } = {}) {
   const names = files.map((_, i) => `e${i}`);
   const entries = files.map((file, i) => {
@@ -75,7 +75,7 @@ export function effectIndexSource(files, { root } = {}) {
     ...files.map((file, i) => `import ${names[i]} from './${file.replace(/^effects\//, '')}';`),
     '',
     ...(entries.some((s, i) => s !== names[i]) ? [
-      "const withRoles = (def: EffectDef, roles: NonNullable<EffectDef['roles']>): EffectDef => Object.freeze({ ...def, roles });",
+      "import { withRoles } from '../core/define.ts';",
     ] : []),
     `export const EFFECTS: readonly EffectDef[] = [${entries.join(', ')}];`,
     '',

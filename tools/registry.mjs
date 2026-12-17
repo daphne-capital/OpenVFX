@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { ROOT, writeEffectIndex } from './lib/effects.mjs';
 import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
 import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
-import { buildRegistry, publishedBytes } from './lib/registry.mjs';
+import { buildRegistry } from './lib/registry.mjs';
 
 /** Files only this generator writes into registry/. Anything else there (signatures.json, gate/) belongs to the gate. */
 const OWNED_DIR = 'registry/effects';
@@ -122,7 +122,7 @@ export async function publish(out, { js = false } = {}) {
     count += 1;
   }
   for (const source of built.sources) {
-    writeAtomic(join(target, 'files', source), publishedBytes(source));
+    writeAtomic(join(target, 'files', source), readFileSync(join(ROOT, source)));
     count += 1;
   }
   writeAtomic(join(target, 'vfx.mjs'), readFileSync(join(ROOT, 'tools', 'vfx.mjs')));

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ROOT, effectFile, fileHash, partEvidence } from './lib/evidence.mjs';
 import { drawnParts, readRoles, roleProblems, rolesFile } from './lib/role-record.mjs';
 import { assignRoles, decideRole } from './roles.mjs';
-import { withPartRoles } from './vfx.mjs';
+import { withRoles } from '../core/define.ts';
 import { effectIndexSource } from './lib/effects.mjs';
 
 const id = 'impact.test';
@@ -52,9 +54,7 @@ test('the checker rejects unknown and missing names, bad roles, missing reasons,
 });
 
 test('absence is optional, malformed and stale records are not published', (t) => {
-  const base = join(ROOT, '.work', 'part-roles');
-  mkdirSync(base, { recursive: true });
-  const root = mkdtempSync(join(base, 'check-'));
+  const root = mkdtempSync(join(tmpdir(), 'role-check-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'registry/roles'), { recursive: true });
   mkdirSync(join(root, 'effects/impact'), { recursive: true });
@@ -70,13 +70,32 @@ test('absence is optional, malformed and stale records are not published', (t) =
   assert.match(readRoles(root, file).problems[0], /stale/);
 });
 
-test('typed exports carry the map once, while effects with no record keep their original bytes', () => {
-  const original = Buffer.from('export default defineEffect<Inputs>({ id: \'impact.test\' });');
-  const roles = { badge: 'ornament' };
-  const annotated = withPartRoles(original, roles);
-  assert.ok(annotated.toString().includes(`roles: ${JSON.stringify(roles)},`));
-  assert.equal(withPartRoles(annotated, roles), annotated);
-  assert.equal(withPartRoles(original, undefined), original);
+test('an index attaches typed exports once without parsing or changing their bytes or identity', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'role-index-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const dir of ['registry/roles', 'effects/impact', 'core']) mkdirSync(join(root, dir), { recursive: true });
+  const url = (p) => pathToFileURL(join(root, p)).href;
+  const source = (p) => pathToFileURL(join(ROOT, p)).href;
+  writeFileSync(join(root, 'core/define.ts'), `export { withRoles } from '${source('core/define.ts')}';`);
+  const original = Buffer.from(`import { defineEffect } from '${source('core/define.ts')}';
+    import probe from '${source('effects/impact/hit-spark.ts')}';
+    type Inputs = string;
+    const typed = defineEffect<Inputs>({ ...probe, id: 'impact.test' }); export { typed as default };`);
+  writeFileSync(join(root, file), original);
+  const def = (await import(url(file))).default;
+  assert.equal(def.roles, undefined);
+  assert.equal(effectIndexSource([file], { root }), effectIndexSource([file]));
+  assert.deepEqual(readFileSync(join(root, file)), original);
+  const record = assignRoles(id, { parts: { badge: shape('magic#rune') } }, [], fileHash(root, file));
+  writeFileSync(join(root, rolesFile(id)), JSON.stringify(record));
+  const index = effectIndexSource([file], { root });
+  assert.equal(index.match(/withRoles\(e0,/g).length, 1);
+  writeFileSync(join(root, 'effects/index.ts'), index);
+  assert.equal((await import(url('effects/index.ts'))).EFFECTS[0], def);
+  assert.deepEqual(def.roles, { badge: 'ornament' });
+  assert.equal(withRoles(def, def.roles), def);
+  assert.ok(Object.isFrozen(def));
+  assert.deepEqual(readFileSync(join(root, file)), original);
   assert.match(effectIndexSource(['effects/impact/hit-spark.ts'], { root: ROOT }), /withRoles\(e0, .*"burst":"cue"/);
 });
 

@@ -13,7 +13,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
-import { checkPath, withPartRoles } from '../vfx.mjs';
+import { checkPath } from '../vfx.mjs';
 import { ROOT } from './effects.mjs';
 import { FORMAT, contentHash, sha256 } from './registry.mjs';
 
@@ -226,11 +226,6 @@ export function readRegistry(registryDir) {
     } catch (error) {
       if (error?.code !== 'ENOENT') throw error;
       throw new Error(`${file.path} is named by the registry in ${dir} and is missing: the registry is stale. ${stale}`);
-    }
-    // Published files already carry the map. An ordinary checkout keeps effect sources untouched.
-    if (fileRoot !== join(dir, 'files') && file.path.startsWith('effects/')) {
-      const id = file.path.slice('effects/'.length, -3).replace('/', '.');
-      bytes = withPartRoles(bytes, records.get(id)?.roles);
     }
     if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
       throw new Error(`${file.path} is not the file the registry in ${dir} lists (its checksum differs): the registry is stale. ${stale}`);

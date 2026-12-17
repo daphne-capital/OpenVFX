@@ -33,7 +33,10 @@ Each compact effect entry contains `id`, `title`, `category`, `use`, `find {en, 
 An optional `roles` map in both the compact and full records gives each part's purpose: `physical`, `light`,
 `cue` or `ornament`. The generated `EFFECTS` list, installed TypeScript and JavaScript, and prebuilt scripts
 carry the same map on each definition. For example, `parts: { '@cue': { off: true } }` hides its gameplay
-signals. The file checksums cover the installed bytes, including the map; the original effect file stays unchanged.
+signals. Effect checksums and hashes cover the original files, not the maps. The installer writes the selected
+maps to `core/role-data.ts` (or `.js`) and checksums that module in the lock. Direct imports and the index
+share one frozen definition. In a source checkout, import the generated index to attach the records; prebuilt
+modules and classic scripts carry their own data.
 
 `node tools/roles.mjs seed [id ...] --write` builds `registry/roles/<id>.json` from draw calls and object tags.
 `by` records the rule for each name. An `undecided` part gets a provisional `physical` role so hiding decoration
