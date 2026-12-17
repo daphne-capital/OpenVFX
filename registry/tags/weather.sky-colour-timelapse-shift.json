@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sky-colour-timelapse-shift",
   "src": {
-    "effects/weather/sky-colour-timelapse-shift.ts": "b5b684872f11a47d37561ddc227f2dfb5c347def25405b6ee32671fa0cc85df6"
+    "effects/weather/sky-colour-timelapse-shift.ts": "4ee6b1b401b058803c2b34e5a197aaf24a0e4c3573fea3789c8da4321914734f"
   },
   "kind": "wash",
   "kind2": "vapour",
@@ -116,6 +116,32 @@
           "quiet evening seeding towers",
           "dustless twilight sky shift",
           "minimalist distant vents"
+        ]
+      },
+      "emeraldRisingBand": {
+        "e": [
+          "emerald color band rising",
+          "rising emerald color band",
+          "emerald aurora ribbon"
+        ],
+        "c": [
+          "emerald thermal band",
+          "rising green glow band",
+          "glowing emerald horizon wave",
+          "green aurora band rising"
+        ]
+      },
+      "apricotSkyBand": {
+        "e": [
+          "pale sky band pulsing apricot",
+          "apricot pulsing sky band",
+          "pale apricot horizon ribbon"
+        ],
+        "c": [
+          "warm apricot sky glow",
+          "flat light horizon band",
+          "pale dawn sky pulse",
+          "soft apricot horizon glow"
         ]
       }
     },

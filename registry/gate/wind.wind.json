@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/wind.ts": "8a558cf7706465d4c9b367976fa2b0eecfde7593fd195868675e108d794024b5",
+    "effects/wind/wind.ts": "6b5d55efa58929ef164ce46df7169ea3cc95e813743eb055a08aa88167560732",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c",
@@ -44,7 +44,8 @@
       "ghost",
       "greyFlakes",
       "dustTrail",
-      "petalGust"
+      "petalGust",
+      "petalWhirlwind"
     ],
     "variantReach": {
       "autumn": 2.296,
@@ -54,7 +55,8 @@
       "ghost": 2.357,
       "greyFlakes": 2.584,
       "dustTrail": 2.584,
-      "petalGust": 2.808
+      "petalGust": 2.808,
+      "petalWhirlwind": 3.307
     },
     "closest": {
       "id": "spawn.sparkle-appear",

@@ -1,15 +1,15 @@
 {
   "id": "ambient.almond-sack-spill",
-  "author": "neon",
+  "author": "build-d-231",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/almond-sack-spill.ts": "0c5ecd245dadff7754d233d4ca7f205d517f65bc39a7349d0d051d4f7558c7ce",
+    "effects/ambient/almond-sack-spill.ts": "6da4630b1ad34e738c2ce9bda25b3497840d8c0ada397560826946c8b06d755f",
     "shapes/ambient-almond-sack-spill.ts": "ae7f669f742350042dc65c324047a961393bc132b617c683291ad8942c874992"
   },
   "sheet": "32262babda8e40e3350752ca1e1bff8e427433c8c01731a911d76ecd9a1070b2",
-  "at": "2026-12-15T17:35:10.955Z",
+  "at": "2026-12-17T07:03:45.320Z",
   "history": []
 }

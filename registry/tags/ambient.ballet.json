@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ballet",
   "src": {
-    "effects/ambient/ballet.ts": "ef0e732a6c51b25c19df175823b6e9ee20142b9598821e05f6f5579fa3a37740"
+    "effects/ambient/ballet.ts": "6722d8d968e96c0ee59dfcfac6878e633736a9f78560e689463ba3d82a711b75"
   },
   "kind": "orbit",
   "kind2": "rings",
@@ -116,6 +116,21 @@
         "c": [
           "ember spark twirl",
           "burning fingertip arcs"
+        ]
+      },
+      "warmToBlue": {
+        "e": [
+          "warm to blue arm ribbon",
+          "orange to blue ribbon trail",
+          "warm cool arm light ribbon",
+          "amber to blue spin ribbon"
+        ],
+        "c": [
+          "cool down stretch ribbon",
+          "warm to cool energy band",
+          "orange blue dancer arm arc",
+          "temperature shift light ribbon",
+          "glowing cooldown arm sweep"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sky-islands",
   "src": {
-    "effects/weather/sky-islands.ts": "c18c47c3aa2c1aa8075f13dccbc52fd01aa8f500de0390adae0fc0ce46e6fcca"
+    "effects/weather/sky-islands.ts": "cce6726f76263abcfabb1c562eaf4f8c835ce15d1671833adb630712ccbe0426"
   },
   "kind": "liquid",
   "kind2": "fog",
@@ -116,6 +116,32 @@
           "chilled blue ice stream",
           "sparse frozen cliff drip",
           "winter frost cascade"
+        ]
+      },
+      "frozenSpray": {
+        "e": [
+          "water spray frozen in midair",
+          "frozen water spray suspended midair",
+          "midair frozen icy water droplets"
+        ],
+        "c": [
+          "frozen sea spout mist",
+          "suspended frost spray cloud",
+          "still ice crystals in air",
+          "halted splash frozen in air"
+        ]
+      },
+      "mistSpill": {
+        "e": [
+          "mist pouring over edge",
+          "fog spilling over ledge",
+          "mist cascading off cliff edge"
+        ],
+        "c": [
+          "fog pouring over rail",
+          "cloud bank spilling over drop",
+          "slow mist waterfall over edge",
+          "drifting fog waterfall off ledge"
         ]
       }
     },

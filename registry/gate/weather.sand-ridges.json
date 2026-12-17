@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/sand-ridges.ts": "d91e3e8ea5a1145396ed46360524299286ed32a82e13fd8d5ba8f09a62b310fb"
+    "effects/weather/sand-ridges.ts": "a2744ed955afb4c363eb17e8580eaf51a701d4310c76e9cb616fd300d3a453e9"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -32,12 +32,14 @@
     "variants": [
       "breeze",
       "gale",
-      "sunset"
+      "sunset",
+      "snowdrift"
     ],
     "variantReach": {
       "breeze": 3,
       "gale": 4.288,
-      "sunset": 3.633
+      "sunset": 3.633,
+      "snowdrift": 4.221
     },
     "closest": {
       "id": "arcane.fortune-sphere-answer-window",

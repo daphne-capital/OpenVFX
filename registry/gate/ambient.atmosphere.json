@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/atmosphere.ts": "09fb1eddd80c8e3e92c0b89e5f0cb073f6ad84c0f7fa9ddb938bd8afb476caa6",
+    "effects/ambient/atmosphere.ts": "47178d72ce3d52e1495649b1964eff139a47792280b691e1d35f2fcf80fa924e",
     "shapes/ambient-earthshadow.ts": "06416e35b41f404d40e306277e1b9b63bcb5751d89216d35e632a39db8360a35"
   },
   "core": "6c72e12c",
@@ -37,7 +37,8 @@
       "towering",
       "glasslake",
       "nightHaze",
-      "horizonStars"
+      "horizonStars",
+      "lowSunset"
     ],
     "variantReach": {
       "polar": 4.491,
@@ -46,7 +47,8 @@
       "towering": 4.33,
       "glasslake": 4.33,
       "nightHaze": 4.493,
-      "horizonStars": 4.493
+      "horizonStars": 4.493,
+      "lowSunset": 0
     },
     "closest": {
       "id": "ambient.geologic-time",

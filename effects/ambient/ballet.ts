@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'ambient.ballet',
   title: 'Ballet ring of light',
   category: 'ambient',
+  kind: 'orbit',
+  objects: [],
   use: 'A dancer, or any character, spins on the spot: arcs of light follow each arm round and the rings stack into a column over the head before they fade. Play it on the character, at their feet.',
   find: {
     en: ['ballet', 'pirouette', 'spin', 'ring of light', 'light trails', 'dancer', 'twirl', 'arm trails', 'halo column', 'level up rings'],
@@ -50,6 +52,13 @@ export default defineEffect({
     ember: {
       about: 'A fire dance: orange rings with long arcs and a shower of sparks thrown from the fingertips.',
       colors: ['#ff7a1a', '#a02600', '#ffd24a', '#fff2c8'], params: { flick: 40, tail: 1, width: 0.22, sparkle: 4 },
+    },
+    warmToBlue: {
+      about: 'Sweeping arm ribbons that start warm amber-orange and cool into vivid blue as they trail and fade.',
+      colors: [{ at: 0, color: '#ff9624' }, { at: 0.35, color: '#ff7e38' }, { at: 0.7, color: '#33adff' }, { at: 1, color: '#0d74ff' }],
+      glow: 1.15,
+      params: { turns: 3, reach: 1.28, spacing: 0.3, width: 0.3, tail: 0.95, tilt: 0.35, fade: 1.7, sparkle: 8, flick: 0 },
+      parts: { sparks: { off: true }, pivot: { off: true }, column: { colors: '#2b9aff' } },
     },
   },
   build(fx) {

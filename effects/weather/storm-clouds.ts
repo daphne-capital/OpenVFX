@@ -331,6 +331,18 @@ export default defineEffect({
       colors: ['#ff9c38', '#4f2c75', '#ffe169'],
       params: { darkness: 0.58, underlight: 1.9, flicker: 0.45, sag: 0.85 },
     },
+    localRainCloud: {
+      about: 'A small, solitary rain cloud hovering steadily in one spot and pouring a narrow vertical shower of rain beneath it.',
+      colors: ['#9ec3e6', '#566b85', '#e2f2ff'],
+      params: { coverage: 0.56, darkness: 0.5, flicker: 0, sag: 0.9, drift: 0, wisps: 0, underlight: 1.05, virga: 18 },
+      density: 5, speed: 1.25, intensity: 1.45,
+      parts: {
+        clouds: { stretch: [1.02, 0.84], offset: [0, 0.35], brightness: 1.25 },
+        tendrils: { off: true },
+        virga: { colors: ['#d8f0ff', '#7fb8e8', '#f2faff'], size: 0.92, stretch: [0.72, 2.25], offset: [0, -1.85], brightness: 1.35 },
+        light: { size: 0.6, brightness: 0.75, offset: [0, 0.25] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

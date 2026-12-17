@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.arachnids",
   "src": {
-    "effects/ambient/arachnids.ts": "59609fcf39ab4410dad19b1f347f743663e8743f3758bfd219d84d14b1a85bd1"
+    "effects/ambient/arachnids.ts": "35758c4da91b2000e911452aa516bb6f6e8c361ff46b6db3e98f7751ac58b412"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,13 +20,11 @@
       "wind"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-257",
   "at": "2026-12-16T22:23:45.953Z",
   "passes": 2,
   "note": "silk thread, anchor knots, breeze and glints remain",
-  "flags": [
-    "moving-matter:spider"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -125,6 +123,21 @@
           "cute miniature spider",
           "delicate small silk",
           "subtle baby spider"
+        ]
+      },
+      "saggingStrand": {
+        "e": [
+          "stretching pale strand sagging middle",
+          "sagging pale strand",
+          "stretched dough rope",
+          "pulled noodle strand",
+          "slack pale cord"
+        ],
+        "c": [
+          "stretching dough strand",
+          "hanging pale thread",
+          "pulled taffy strand",
+          "drooping silk cord"
         ]
       }
     },

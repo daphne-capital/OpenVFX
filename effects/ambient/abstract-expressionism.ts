@@ -103,6 +103,13 @@ export default defineEffect({
       about: 'A short drip from a small brush for a corner of the canvas.',
       params: { fallHeight: 2, spread: 2.5, columns: 3, splats: 3, beadSize: 0.8 },
     },
+    foamBeads: {
+      about: 'Plump white beads drip from a strip of foam and scatter into tiny flecks.',
+      colors: ['#f4fcff', '#d7ecf2', '#ffffff', '#fcffff'],
+      glow: 0.12,
+      params: { columns: 8, dripRate: 2, lineWeight: 1.2, beadSize: 2, fallHeight: 2, spread: 2.65, brushLoad: 2, splats: 22 },
+      parts: { brush: { size: 1.45 }, sheen: { off: true } },
+    },
     rockInk: {
       about: 'Tall, slow dark bistre-ink drips running down a rock or cliff face, with no brush bar or glow.',
       colors: ['#14100e', '#2b221d', '#52433a', '#7a675b'],

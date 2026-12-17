@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sunbreak-cloth-pull",
   "src": {
-    "effects/weather/sunbreak-cloth-pull.ts": "1df43f1c1f2228c2c85197497f03b34ca00af05ef1a708f3a74d6df3a20158fb"
+    "effects/weather/sunbreak-cloth-pull.ts": "45aea46636a8c5fa0080894d4caccaf58aaec7e6b4fe66d2735968581c305ff0"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -123,6 +123,20 @@
           "mote free sunbeam slit",
           "simple cloud hem tear",
           "bare sky opening beams"
+        ]
+      },
+      "clearingSmoke": {
+        "e": [
+          "sunbeams widening through clearing smoke",
+          "sunlight breaking through thinning smoke",
+          "dawn light through thin smoke"
+        ],
+        "c": [
+          "hazy sun shafts clearing smoke",
+          "widening rays through charcoal smoke",
+          "smoke parting revealing sunbeams",
+          "morning beams through ash haze",
+          "warm sunrays through dispersing smoke"
         ]
       }
     },

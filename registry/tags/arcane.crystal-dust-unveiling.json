@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.crystal-dust-unveiling",
+  "search": {
+    "variants": {
+      "dustInBeams": {
+        "e": [
+          "dust falling in beams",
+          "sunlit dust motes"
+        ],
+        "c": [
+          "dust in sunlight"
+        ]
+      }
+    }
+  }
+}

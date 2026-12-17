@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.painted-pillar-numbers",
+  "search": {
+    "variants": {
+      "fadingNumbers": {
+        "e": [
+          "faintly glowing numbers fading out",
+          "dim digits fading away"
+        ],
+        "c": [
+          "vanishing number stencil"
+        ]
+      }
+    }
+  }
+}

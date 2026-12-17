@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-rome",
   "src": {
-    "effects/ambient/ancient-rome.ts": "a2fee896b1ff9ec9a21478d8cab443bb9ea7038004a4dc0706fb624bc1726b68"
+    "effects/ambient/ancient-rome.ts": "b1f3b3bd94515fea0c48ca4e6ba6dff4b5ab47acd3a14b4351e0dc736f35a95c"
   },
   "kind": "shadow",
   "kind2": null,
@@ -181,6 +181,18 @@
           "kelp shade sweeping water",
           "drifting green shadows water",
           "emerald shadows moving water"
+        ]
+      },
+      "concreteShadow": {
+        "e": [
+          "moving afternoon concrete shadow",
+          "sliding shadow on concrete",
+          "afternoon concrete shadow sweep"
+        ],
+        "c": [
+          "slanted concrete ledge shadow",
+          "sunlit concrete moving shade",
+          "skatepark concrete shadow stripes"
         ]
       }
     },

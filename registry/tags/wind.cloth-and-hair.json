@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.cloth-and-hair",
   "src": {
-    "effects/wind/cloth-and-hair.ts": "4fd847217f7ac9cfee97b6e60770fa1c969b44ec6d9bae82e2283053126fb909"
+    "effects/wind/cloth-and-hair.ts": "c0e4aa6f3d121ba96020d9f383a310654caae276510d5fbd21633c5631d4c741"
   },
   "kind": "strips",
   "kind2": null,
@@ -20,13 +20,11 @@
       "weather"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:build-d-205",
   "at": "2026-12-16T21:36:50.045Z",
   "passes": 2,
   "note": "billowing sheet, wind streaks, fluff and sheen remain",
-  "flags": [
-    "basic-shape:pegs"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -123,6 +121,22 @@
           "violet dusk laundry",
           "calm night breeze fabric",
           "gentle sunset clothesline"
+        ]
+      },
+      "plasmaSheet": {
+        "e": [
+          "folding plasma sheet with lines",
+          "folding plasma sheet",
+          "plasma sheet with field lines",
+          "rippling plasma curtain"
+        ],
+        "c": [
+          "glowing energy sheet",
+          "heliosheath lamina fold",
+          "magnetic plasma wave",
+          "luminous energy ribbon",
+          "ionized plasma veil",
+          "aurora plasma folds"
         ]
       }
     },

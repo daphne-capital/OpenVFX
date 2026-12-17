@@ -1,0 +1,14 @@
+{
+  "id": "ambient.falling-shavings",
+  "author": "astra-build-1139",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/falling-shavings.ts": "71ce7a9656a84a258d346c2e2f30f86a5fb42264f50b455eced0791ea9a57ed6"
+  },
+  "sheet": "7864cc7e82a0f0353892fbfef644a40249db5f7b4a4cde5b1b527e65bcb03c52",
+  "at": "2026-12-17T07:13:10.281Z",
+  "history": []
+}

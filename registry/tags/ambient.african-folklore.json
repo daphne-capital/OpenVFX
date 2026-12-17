@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.african-folklore",
   "src": {
-    "effects/ambient/african-folklore.ts": "e5c4f715e377fc2cd2e42130da0a46c2e001f99b8c2d786343a119eea6c7a4c6"
+    "effects/ambient/african-folklore.ts": "d0c2bae8ad003af50f9e1ee3329f689afea5960a83deb379ea3a407f1b1a75a3"
   },
   "kind": "cord",
   "kind2": null,
@@ -119,6 +119,20 @@
           "phantom floating web line",
           "eerie dust drifting filament",
           "haunted invisible spider cord"
+        ]
+      },
+      "crimsonCobweb": {
+        "e": [
+          "red sparkles chasing cobweb threads",
+          "red cobweb sparkles",
+          "crimson sparkles on spider web",
+          "red glints on cobweb strands"
+        ],
+        "c": [
+          "glowing red spider silk",
+          "red dew glints cobweb",
+          "red shimmer spider thread",
+          "chasing red sparks silk strand"
         ]
       }
     },

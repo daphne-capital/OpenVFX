@@ -1,17 +1,17 @@
 {
   "id": "ambient.animated-objects",
-  "author": "sonnet-223",
+  "author": "build-d-247",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/animated-objects.ts": "7ae37f271b72b5b23ee7a75e7e19520e44f8ef61ced41894506c306867f63075",
+    "effects/ambient/animated-objects.ts": "64d9bc9e88104426cf9bbd7e525e56ee465acb00bd362595fc4263040ba746ec",
     "shapes/ambient-teapot.ts": "88bc84adbce95b223dccadf63bef5407554fb1a5133f7bd9d3062e4abed52837",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "b94992ebc9daceda34fd948107e0fdc46899b989639c081091ec1c954f7c8ed5",
-  "at": "2026-12-15T21:18:49.314Z",
+  "at": "2026-12-17T07:10:20.468Z",
   "history": []
 }

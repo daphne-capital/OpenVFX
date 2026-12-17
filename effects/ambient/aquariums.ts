@@ -128,6 +128,19 @@ export default defineEffect({
         motes: { colors: ['#ffffff', '#c8faff', '#6aeaff'], size: 2.8, brightness: 1.3 },
       },
     },
+    prismLattice: {
+      about: 'A swaying rainbow prism lattice on the floor with counter-drifting spectral light facets and glinting crystal motes.',
+      colors: ['#ff3355', '#00d4ff', '#ffd629'],
+      speed: 0.75,
+      glow: 1.2,
+      params: { width: 2.1, depth: 1.35, cell: 0.72, speed: 1, chop: 0, waves: 2, bright: 1.15, line: 0.95, fine: 1.4, motes: 14 },
+      parts: {
+        glow: { colors: ['#9d4dff', '#4df0ff'], brightness: 0.7 },
+        net: { colors: ['#ff2e55', '#ffd426', '#c84dff'] },
+        ripples: { colors: ['#00e5ff', '#38ff7a'], brightness: 1.7, offset: [0.06, -0.03] },
+        motes: { colors: ['#ff477e', '#ffea47', '#00f0ff'], size: 1.6, brightness: 1.3 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

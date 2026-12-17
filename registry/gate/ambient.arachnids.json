@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/arachnids.ts": "59609fcf39ab4410dad19b1f347f743663e8743f3758bfd219d84d14b1a85bd1",
+    "effects/ambient/arachnids.ts": "35758c4da91b2000e911452aa516bb6f6e8c361ff46b6db3e98f7751ac58b412",
     "shapes/ambient-arachnids.ts": "557fe00873207811458a60d841a7e1c55cdf8e56fa256fd02524596078b1fb76",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 23,
@@ -39,13 +39,15 @@
       "garden",
       "frost",
       "gale",
-      "mini"
+      "mini",
+      "saggingStrand"
     ],
     "variantReach": {
       "garden": 3.151,
       "frost": 2.516,
       "gale": 2.772,
-      "mini": 2.627
+      "mini": 2.627,
+      "saggingStrand": 2.395
     },
     "closest": {
       "id": "tech.conductive-ink-trace-draw",

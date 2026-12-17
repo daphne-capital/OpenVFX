@@ -192,6 +192,8 @@ export default defineEffect({
   id: 'ambient.anatomy',
   title: 'The Body Inside and Out',
   category: 'ambient',
+  kind: 'pathpulse',
+  objects: [],
   use: 'A living body shown from within: a heart that beats and a branching tracery of vessels it sends light down. Play it centred on the organ or limb; stop it when the scene ends.',
   find: {
     en: ['heartbeat', 'pulse', 'blood vessels', 'veins', 'arteries', 'anatomy', 'circulation', 'capillaries', 'life signs', 'x-ray body'],
@@ -233,6 +235,12 @@ export default defineEffect({
     mini: {
       about: 'A small, tight tracery for a slot or a badge.',
       scale: 0.7, params: { depth: 2, thickness: 1.9, wave: 0.8 },
+    },
+    leafVeins: {
+      about: 'Branching emerald leaf veins with a soft glowing pulse flowing along the ribs.',
+      colors: ['#24e058', '#156e32', '#7cff8a'], glow: 1.3,
+      params: { depth: 3, spread: 1.1, curl: 0.3, thickness: 1.15, wave: 2.2, fade: 2.6 },
+      parts: { heart: { off: true }, flares: { off: true } },
     },
   },
   source: 'anatomy/pulse-down-a-thread',

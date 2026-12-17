@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.falling-shavings",
+  "search": {
+    "variants": {
+      "metal": {
+        "e": [
+          "falling metal shavings glint",
+          "glinting steel lathe turnings"
+        ],
+        "c": [
+          "sparkling metal swarf"
+        ]
+      }
+    }
+  }
+}

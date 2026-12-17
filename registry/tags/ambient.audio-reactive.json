@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.audio-reactive",
   "src": {
-    "effects/ambient/audio-reactive.ts": "7495520669415f471393e00d67b0d32702984430d0810d7f3d1770e45bbd87d6"
+    "effects/ambient/audio-reactive.ts": "8fc161047ed95aac09795e6a0160bed9c3327c1e58dd403ad2178ee9c88eb086"
   },
   "kind": "rings",
   "kind2": null,
@@ -119,6 +119,20 @@
           "soft raindrop water rings",
           "coreless quiet ripple waves",
           "gentle unlit surface rings"
+        ]
+      },
+      "chalkTarget": {
+        "e": [
+          "pulsing concentric chalk target rings",
+          "pulsing white chalk bullseye rings",
+          "matte chalk target ring pulse"
+        ],
+        "c": [
+          "painted chalk ground target circle",
+          "concentric white chalk field rings",
+          "dusty chalk archery target pulse",
+          "chalkboard concentric target ripple",
+          "expanding white chalk landing zone"
         ]
       }
     },

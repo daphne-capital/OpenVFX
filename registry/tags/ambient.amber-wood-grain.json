@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.amber-wood-grain",
+  "search": {
+    "variants": {
+      "paper": {
+        "e": [
+          "fading amber paper warmth",
+          "amber glow on paper"
+        ],
+        "c": [
+          "light fading on parchment"
+        ]
+      }
+    }
+  }
+}

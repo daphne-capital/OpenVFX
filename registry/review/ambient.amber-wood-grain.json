@@ -1,0 +1,15 @@
+{
+  "id": "ambient.amber-wood-grain",
+  "author": "astra-build-1125",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/amber-wood-grain.ts": "dc23aabcb619bc29f4ccd74f1a360a3c9943f83defd2ab89216c881acaa5076c",
+    "shapes/amber-fibres.ts": "454368dbc73d75da1357e1d6bc836b588ee07595a9313c3dccf3dfb03c7a9c07"
+  },
+  "sheet": "fc4bb4cde1420439b531d60ff894108072da0f8a26ad77b58c011cc498df6a8a",
+  "at": "2026-12-17T06:49:39.445Z",
+  "history": []
+}

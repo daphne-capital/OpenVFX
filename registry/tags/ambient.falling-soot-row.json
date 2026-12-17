@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.falling-soot-row",
+  "search": {
+    "variants": {
+      "paintShells": {
+        "e": [
+          "falling shells puffing paint",
+          "falling capsules trailing paint"
+        ],
+        "c": [
+          "paint shell shower"
+        ]
+      }
+    }
+  }
+}

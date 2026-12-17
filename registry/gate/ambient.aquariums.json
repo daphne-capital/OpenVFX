@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/aquariums.ts": "3607193c9806f687fd61b79acca1b5644c90b97380374eb4ed197b314d691972",
+    "effects/ambient/aquariums.ts": "173a35348d82a70b897df97303c30aab727f1b5d7d94ead1a17dbc3eaf71fc73",
     "shapes/ambient-caustics.ts": "dd7c54fe0c11d14e0bcb7c86d0f463ae428084a4ca1d11f7ab60977fdfe4f5c9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -38,7 +38,8 @@
       "storm",
       "still",
       "silkNet",
-      "bubbleNet"
+      "bubbleNet",
+      "prismLattice"
     ],
     "variantReach": {
       "pool": 2.2,
@@ -47,7 +48,8 @@
       "storm": 2.2,
       "still": 2.2,
       "silkNet": 2.2,
-      "bubbleNet": 2.2
+      "bubbleNet": 2.2,
+      "prismLattice": 2.16
     },
     "closest": {
       "id": "tech.circuit-board-etch-bath",

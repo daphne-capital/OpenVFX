@@ -39,6 +39,8 @@ export default defineEffect({
   id: 'weather.strategy',
   title: 'Fog of war',
   category: 'weather',
+  kind: 'fog',
+  objects: ['scout'],
   use: 'A map or battlefield with unexplored ground: play it where a scout or unit explores to lift the dark in a moving circle that leaves dim, remembered ground behind it. Stop it when the area is revealed.',
   find: {
     en: ['fog of war', 'scout', 'reveal', 'unexplored', 'map reveal', 'vision', 'exploration', 'shroud', 'strategy map'],
@@ -78,6 +80,12 @@ export default defineEffect({
     keen: {
       about: 'A small, sharp-edged beam that walks a long way, for scouts, snipers and search lights.',
       params: { radius: 0.65, softness: 0.1, reach: 1.5, memory: 0.8, sprinkle: 6 },
+    },
+    frostTrail: {
+      about: 'A glowing cyan frost ring glides across a pale icy sheet, clearing a crisp trail of cold motes behind it.',
+      colors: ['#4ae0ff', '#9fd6f2', '#ebfbff'],
+      params: { radius: 0.72, softness: 0.12, memory: 1, darkness: 0.75, reach: 1.45, heading: 12, patch: 1.1, sprinkle: 7 },
+      parts: { land: { off: true }, scout: { off: true } },
     },
   },
   build(fx) {

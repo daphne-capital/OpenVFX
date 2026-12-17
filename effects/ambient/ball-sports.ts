@@ -10,6 +10,8 @@ export default defineEffect({
   id: 'ambient.ball-sports',
   title: 'Kick ribbon arc',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A boot strikes a ball and a glowing ribbon unrolls behind it along its flight, brightest at the apex, then fades away in segments as the ball drops. Play it at the kicker\'s foot; aim it at the landing spot, or let it fly its own reach.',
   find: {
     en: ['kick', 'ball flight', 'football', 'soccer', 'ball trail', 'ribbon trail', 'ball arc', 'lob', 'free kick', 'punt', 'stadium'],
@@ -50,6 +52,20 @@ export default defineEffect({
     frost: {
       about: 'An icy, finely cut ribbon of many short segments, with no turf thrown up.',
       colors: ['#1fb6e8', '#1f4fd8', '#bff3ff'], params: { pieces: 8, width: 0.3, glints: 40, fade: 0.5 }, parts: { landing: { off: true } },
+    },
+    glitterWheel: {
+      about: 'A spinning spoked wheel trailing a wide, glittering ribbon arc with no kick or turf.',
+      colors: ['#ffd859', '#ff5cc8', '#78f4ff', '#fffdf2'],
+      glow: 1.35,
+      intensity: 1.5,
+      density: 2.8,
+      params: { height: 2.8, reach: 9.5, flight: 1.25, width: 0.78, fade: 0.95, pieces: 5, ball: 0.6, glints: 60 },
+      parts: {
+        kick: { off: true },
+        landing: { off: true },
+        ball: { size: 1.2, colors: ['#ffcf40', '#5a2600', '#fff2a6', '#fff7d9'] },
+        glints: { size: 3.6, colors: ['#fff39e', '#ff8ae2', '#8cf7ff', '#ffffff'] },
+      },
     },
   },
   build(fx) {

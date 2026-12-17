@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/alien-worlds.ts": "78d73e5b1bdbec6f9a07b04c261058a5e28fc7dcdfcc62cc0c331445a6f69ee0",
+    "effects/ambient/alien-worlds.ts": "7ba8756d39f297534e41e9506be779eab7cd4b3b6264ad98f695f94c683f181c",
     "shapes/ambient-shaft.ts": "0b616a29fe73ee33a3fda073a389414cf225c2debebf99ba1bb2353ab05efd06",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -40,7 +40,8 @@
       "gale",
       "mist",
       "morningHaze",
-      "coldMist"
+      "coldMist",
+      "neonDrizzle"
     ],
     "variantReach": {
       "diamond": 6.225,
@@ -48,7 +49,8 @@
       "gale": 6.225,
       "mist": 6.225,
       "morningHaze": 11.537,
-      "coldMist": 7.475
+      "coldMist": 7.475,
+      "neonDrizzle": 6.85
     },
     "closest": {
       "id": "light.caustics",

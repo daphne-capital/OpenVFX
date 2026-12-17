@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.abstract-expressionism",
   "src": {
-    "effects/ambient/abstract-expressionism.ts": "728242f6ce5ac11640583e0942952471cf2f68de4c4a881a511a6d34d8d54abd"
+    "effects/ambient/abstract-expressionism.ts": "601d59de1f3c8e3ba67c8b8d0fc6a4b352f3337e43dd8b8baf76ef2b16d6f19e"
   },
   "kind": "drops",
   "kind2": null,
@@ -133,6 +133,16 @@
           "dark cavern wall drips",
           "vertical black ink runnels",
           "heavy dark ink trickles"
+        ]
+      },
+      "foamBeads": {
+        "e": [
+          "dripping white foam beads",
+          "white foam drips"
+        ],
+        "c": [
+          "falling suds",
+          "foamy droplets"
         ]
       }
     },

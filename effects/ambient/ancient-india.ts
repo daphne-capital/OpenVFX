@@ -128,6 +128,11 @@ export default defineEffect({
       colors: ['#ffcf4a', '#b8651a', '#e0502a', '#fff3c4'],
       params: { length: 4.6, breadth: 2.6, steps: 5, stepWidth: 0.5, depth: 1.3, glints: 1.5 },
     },
+    muddySteps: {
+      about: 'Silty rainwater pooling and rising across chunky mud-brown steps with wet sheen and trickling splashes.',
+      colors: ['#4d99b5', '#2b2720', '#8a5a36', '#bad6e0'],
+      params: { length: 2.8, breadth: 2.1, steps: 4, stepWidth: 0.5, brickSize: 0.48, seamWidth: 1.3, depth: 0.75, shimmer: 1.05, glints: 0.9, drops: 24, fillTime: 1.9, fullness: 1 },
+    },
   },
   build(fx) {
     make(fx, false);

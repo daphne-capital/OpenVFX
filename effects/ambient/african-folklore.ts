@@ -70,6 +70,8 @@ export default defineEffect({
   id: 'ambient.african-folklore',
   title: 'Spider thread',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['spider', 'rafter'],
   use: 'A spider lowers a single silver thread from a rafter: a storytelling beat, a trickster\'s entrance, a magical clue or an object to climb. Play it where the thread should hang from, and stop it to reel the thread back in.',
   find: {
     en: ['spider thread', 'silk strand', 'spider lowering', 'anansi', 'trickster spider', 'folktale', 'hanging thread', 'silver thread', 'web strand'],
@@ -112,6 +114,19 @@ export default defineEffect({
     ghost: {
       about: 'A ghost thread: no spider, no rafter, just a faint cold line swaying in a drift of dust.',
       colors: ['#9ad9d0', '#2e5a55', '#d8fff8', '#ffffff'], params: { motes: 30, sway: 1.6, spider: 0 }, parts: { rafter: { off: true } },
+    },
+    crimsonCobweb: {
+      about: 'Delicate silver cobweb threads swaying without spider or rafter, traced by bright red sparkles chasing along the silk.',
+      colors: ['#9aa4b6', '#4a5262', '#ff3434', '#e81c1c'],
+      speed: 1.25,
+      params: { drop: 0.6, length: 3.9, coil: 1.5, spin: 3, width: 0.85, glow: 1.0, sway: 1.5, glint: 2.2, motes: 30, spider: 0 },
+      parts: {
+        rafter: { off: true },
+        spider: { off: true },
+        thread: { colors: ['#949eb0', '#485060', '#c4ccd8', '#dce2ec'] },
+        glints: { colors: ['#e81c1c', '#8c0000', '#ff5252', '#f02424'] },
+        motes: { colors: ['#e61c1c', '#980000', '#ff5252', '#ff2e2e'] },
+      },
     },
   },
   source: 'african-folklore/thread-paid-out',

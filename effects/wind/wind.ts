@@ -95,6 +95,18 @@ export default defineEffect({
       params: { leaves: 6, leafSize: 0.72, wisps: 4, flutter: 1.7, spiralWidth: 1.2, liftHeight: 3.4, spinRate: 1.6, skitter: 1.6, dust: 0, dropAngle: 35 },
       parts: { dust: { off: true } },
     },
+    petalWhirlwind: {
+      about: 'Pink flower petals swept up inside a tight, dusty brown dirt whirlwind.',
+      colors: ['#b58654', '#6b4726', '#d6b080', '#ebd5b3'],
+      params: { spinRate: 2.5, liftHeight: 3.3, spiralWidth: 0.68, leaves: 6, leafSize: 0.82, skitter: 1.15, wisps: 4, dust: 24, dropAngle: 20, flutter: 1.6 },
+      speed: 1.1, glow: 0.25,
+      parts: {
+        leaf: { colors: ['#f78ab8', '#ad3c6e', '#ffd4e8', '#fff4f9'] },
+        dust: { size: 2.4 },
+        wisps: { size: 1.85 },
+        updraft: { size: 1.25 },
+      },
+    },
   },
   build(fx) {
     const size = fx.p.leafSize;

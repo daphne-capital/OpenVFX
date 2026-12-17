@@ -4,12 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/wind/cloth-and-hair.ts": "4fd847217f7ac9cfee97b6e60770fa1c969b44ec6d9bae82e2283053126fb909",
+    "effects/wind/cloth-and-hair.ts": "c0e4aa6f3d121ba96020d9f383a310654caae276510d5fbd21633c5631d4c741",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/wind-cloth-sheet.ts": "4331ad318b37f4a8475bbfb24abd5b8fc5e9593de5db18a8775bad2bc079b396"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "disc-hole-zero"
+  ],
   "numbers": {
     "particles": 9,
     "particlesAtMax": 13,
@@ -38,13 +40,15 @@
       "storm",
       "heavyLinen",
       "banner",
-      "dusk"
+      "dusk",
+      "plasmaSheet"
     ],
     "variantReach": {
       "storm": 2.411,
       "heavyLinen": 1.902,
       "banner": 2.396,
-      "dusk": 1.877
+      "dusk": 1.877,
+      "plasmaSheet": 2.802
     },
     "closest": {
       "id": "ice.ice-to-steam-pressure-pit",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.aquariums",
   "src": {
-    "effects/ambient/aquariums.ts": "3607193c9806f687fd61b79acca1b5644c90b97380374eb4ed197b314d691972"
+    "effects/ambient/aquariums.ts": "173a35348d82a70b897df97303c30aab727f1b5d7d94ead1a17dbc3eaf71fc73"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -154,6 +154,21 @@
           "rising bubbles caustic net",
           "submerged sparkling bubble web",
           "glowing sea bubbles lattice"
+        ]
+      },
+      "prismLattice": {
+        "e": [
+          "swinging prism rainbow floor lattice",
+          "rainbow prism floor lattice",
+          "prism rainbow light lattice",
+          "swaying rainbow floor caustics",
+          "suncatcher prism floor light"
+        ],
+        "c": [
+          "rainbow floor light grid",
+          "prismatic crystal light web",
+          "stained glass floor light",
+          "iridescent floor light mesh"
         ]
       }
     },

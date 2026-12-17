@@ -245,6 +245,8 @@ export default defineEffect({
   id: 'ambient.almond-sack-spill',
   title: 'Almond sack spill',
   category: 'ambient',
+  kind: 'grains',
+  objects: ['juteSack'],
   use: 'A stitched seam on a woven jute sack splits open and pours a curving stream of pale almonds onto courtyard flagstones, thickening and then slowing to a trickle. Play for market spills, broken grain sacks, crate mishaps or harvest pickups.',
   find: {
     en: ['almond spill', 'jute sack', 'grain pour', 'torn seam', 'burlap bag', 'market spill', 'nuts bouncing', 'flagstone spill'],
@@ -286,6 +288,18 @@ export default defineEffect({
       about: 'A vibrant saffron-crimson market spill cascading far across the stones in a dense, dusty shower.',
       colors: ['#ff6b4a', '#7c2d3e', '#ffd452'],
       params: { spillReach: 1.45, pourRate: 1.75, nutCount: 52, dustPuffs: 26, sackSize: 1.22 },
+    },
+    stepGrains: {
+      about: 'Pale oat-colored grains hopping off an upper stone step, bouncing down onto the lower landing and gathering in a soft dusty drift.',
+      colors: ['#f0e2c2', '#787269', '#dac69a'],
+      params: { nutCount: 56, heapHeight: 0.45, spillReach: 1.25, pourRate: 1.35, sackSize: 0.65, dustPuffs: 10 },
+      parts: {
+        juteSack: { off: true },
+        pourStream: { off: true },
+        nutHeap: { offset: [0, 0.44], stretch: [1, 1.56] },
+        almonds: { colors: ['#fff9eb', '#f0e2c2', '#d8c498'], offset: [0, -0.14], stretch: [1, 0.72], size: 1.05 },
+        sackDust: { offset: [0, -0.06], stretch: [1, 0.76] },
+      },
     },
   },
   build(fx) {

@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.audio-reactive',
   title: 'Kick drum ripple',
   category: 'ambient',
+  kind: 'rings',
+  objects: [],
   use: 'A beat or music hit: every kick sends a pale ring out from the centre of a dark screen, and the rings stack into a slowly widening target. Set the live number "level" to follow loudness.',
   find: {
     en: ['kick drum', 'ripple', 'beat', 'music visualizer', 'audio reactive', 'bass pulse', 'sound rings', 'rhythm', 'concentric rings', 'sonar'],
@@ -60,6 +62,19 @@ export default defineEffect({
       about: 'Calm water rings: thin echoed ripples that dim with age and have no centre light or sparks.',
       colors: ['#8fd8ff', '#2d7fd1', '#eaf8ff'],
       params: { width: 0.07, punch: 0.3, echo: 1, fade: 0.9, snap: 1.5, sparks: 0 }, parts: { core: { off: true } },
+    },
+    chalkTarget: {
+      about: 'Pulsing matte off-white chalk target rings: crisp evenly spaced bullseye bands with dusty chalk specks and low glow.',
+      colors: ['#faf9f5', '#dedcd5', '#ffffff'],
+      glow: 0.4,
+      speed: 0.85,
+      shake: 0,
+      params: { ringCount: 4, reach: 3.6, snap: 1.2, width: 0.09, punch: 1.3, echo: 0, fade: 0.08, sparks: 12, coreSize: 0.32 },
+      parts: {
+        echo: { off: true },
+        rings: { brightness: 1.4 },
+        core: { brightness: 0.85 },
+      },
     },
   },
   source: 'audio-reactive/kick-drum-ripple',

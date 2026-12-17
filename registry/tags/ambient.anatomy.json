@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.anatomy",
   "src": {
-    "effects/ambient/anatomy.ts": "6970ad07d9b6a904527cf5688409e58e9f609d9bc2d63285c79bc1d1f66659b6"
+    "effects/ambient/anatomy.ts": "8535d579b54b60e7a363cb4d4bbed1c0c5a75e40affb51db61e3585ab0526278"
   },
   "kind": "pathpulse",
   "kind2": "branch",
@@ -131,6 +131,20 @@
           "small pulse emblem",
           "miniature vascular slot",
           "hud heart indicator"
+        ]
+      },
+      "leafVeins": {
+        "e": [
+          "pulsing green leaf veins",
+          "glowing leaf venation",
+          "bioluminescent plant veins"
+        ],
+        "c": [
+          "glowing ivy veins",
+          "living leaf pulse",
+          "emerald foliage ribs",
+          "botanical vein glow",
+          "nature sap flow"
         ]
       }
     },

@@ -156,6 +156,17 @@ export default defineEffect({
         glints: { offset: [0, -0.45], scale: 1.4, alpha: 0.8 },
       },
     },
+    concreteShadow: {
+      about: 'Long slanted afternoon shadows sweeping steadily across a warm sunlit concrete surface.',
+      colors: ['#a8a49c', '#3a4250', '#d6cec0', '#cfc7b9'],
+      speed: 1.25,
+      params: { arches: 3, length: 4.8, height: 0.9, channelWidth: 1.1, pier: 0.14, sunAngle: 20, drift: 1, shadow: 0.6, glints: 0, dust: 0 },
+      parts: {
+        arches: { off: true },
+        sun: { off: true },
+        water: { offset: [0, -1], stretch: [1, 2.4] },
+      },
+    },
   },
   source: 'ancient-rome/arcade-shadows',
   build(fx) {

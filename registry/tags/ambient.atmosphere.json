@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.atmosphere",
   "src": {
-    "effects/ambient/atmosphere.ts": "09fb1eddd80c8e3e92c0b89e5f0cb073f6ad84c0f7fa9ddb938bd8afb476caa6"
+    "effects/ambient/atmosphere.ts": "47178d72ce3d52e1495649b1964eff139a47792280b691e1d35f2fcf80fa924e"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -152,6 +152,20 @@
           "crimson fading horizon stars",
           "low stars atmospheric reddening",
           "fading amber red night stars"
+        ]
+      },
+      "lowSunset": {
+        "e": [
+          "warm sunset band sinking low",
+          "copper sky dusk gradient",
+          "low warm sunset horizon band",
+          "amber copper sunset horizon glow"
+        ],
+        "c": [
+          "sinking golden orange dusk glow",
+          "warm sunset without shadow band",
+          "starless copper evening sky wash",
+          "fading amber sunset strip"
         ]
       }
     },

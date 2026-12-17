@@ -1,16 +1,16 @@
 {
   "id": "ambient.ancient-rome",
-  "author": "build-d-161",
+  "author": "build-d-243",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ancient-rome.ts": "a2fee896b1ff9ec9a21478d8cab443bb9ea7038004a4dc0706fb624bc1726b68",
+    "effects/ambient/ancient-rome.ts": "b1f3b3bd94515fea0c48ca4e6ba6dff4b5ab47acd3a14b4351e0dc736f35a95c",
     "shapes/ambient-arcade.ts": "93b44a409debecd278ca7bd465dcc87df48269eb0d1451eec68960a53a808cd1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "893eb660880159a64e3ed36c8e94228d9d271fa3ace2164033692bb6f9974e93",
-  "at": "2026-12-17T06:16:49.253Z",
+  "at": "2026-12-17T07:09:25.184Z",
   "history": []
 }

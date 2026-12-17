@@ -1,0 +1,15 @@
+{
+  "id": "ambient.oak-barrel-ring",
+  "author": "astra-build-1128",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/oak-barrel-ring.ts": "c8398c1a59c9a56813d022f9d099baae405d0200375d8ab17fce68c152cd5832",
+    "shapes/oak-barrel-ring.ts": "335c7cc7968340b308642a0dcda1b2a569119a1b0e57191b77c5b91468fcbb36"
+  },
+  "sheet": "4aaf00c3c576f9f7ca7a472e3eba4c55650512c2b0e3a3473cdc914137a2ef64",
+  "at": "2026-12-17T06:52:04.492Z",
+  "history": []
+}

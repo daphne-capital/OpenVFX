@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/appalachian.ts": "3a064f4d24e1048f80930b1cbe6f8edf518c279bd0fee4499457adf344afa0c4",
+    "effects/ambient/appalachian.ts": "47453d8a047bc1722622b0be846d17f4c5388df48327b6e82af58fc2ef3e62e0",
     "shapes/ambient-appalachian.ts": "46084b43bfaa0eb18f42a731ddd6d6e277f4f1b11611aab58b9eed834618af6c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -37,7 +37,8 @@
       "clear",
       "fogbound",
       "driftingPass",
-      "mini"
+      "mini",
+      "darkCoastline"
     ],
     "variantReach": {
       "blueRidge": 4,
@@ -45,7 +46,8 @@
       "clear": 4,
       "fogbound": 4,
       "driftingPass": 4,
-      "mini": 2.5
+      "mini": 2.5,
+      "darkCoastline": 5
     },
     "closest": {
       "id": "ambient.gospel-choir",

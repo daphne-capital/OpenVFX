@@ -101,6 +101,8 @@ export default defineEffect({
   id: 'wind.cloth-and-hair',
   title: 'Sheet on the line',
   category: 'wind',
+  kind: 'strips',
+  objects: ['line', 'pegs'],
   use: 'A bedsheet pegged on a washing line catches a gust, bellies out with the light sliding across its folds, then sags again: a windy yard, a village scene or a sign of weather. Play it at the line and stop it when the wind drops.',
   find: {
     en: ['bedsheet', 'washing line', 'cloth in the wind', 'gust', 'flapping sheet', 'laundry', 'billowing cloth', 'banner in the wind'],
@@ -140,6 +142,18 @@ export default defineEffect({
     dusk: {
       about: 'A violet evening breeze: soft, slow and almost no wind streaks.',
       colors: ['#b79cff', '#4a2d9c', '#ffd1f0', '#fff0fa'], params: { gustSpeed: 0.6, belly: 0.6, streaks: 1, fluff: 5 }, glow: 1.4,
+    },
+    plasmaSheet: {
+      about: 'A glowing cyan-and-magenta folding plasma sheet with luminous field lines sweeping across its ripples.',
+      colors: ['#1cc8ff', '#1b0859', '#ff4ce2', '#e8ffff'],
+      params: { width: 1.75, drop: 1.75, hemWeight: 0.3, folds: 8, gustSpeed: 1.35, belly: 1, streaks: 16, fluff: 3 },
+      glow: 2.2,
+      parts: {
+        line: { off: true },
+        pegs: { off: true },
+        gust: { size: 1.15, stretch: [1.5, 0.5], speed: 0.75, offset: [0.75, 0], colors: ['#9ef8ff', '#ff70ee', '#ffffff'] },
+        fluff: { size: 0.85, colors: ['#c8ffff', '#ff80f0'] },
+      },
     },
   },
   build(fx) {

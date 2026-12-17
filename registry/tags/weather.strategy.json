@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.strategy",
   "src": {
-    "effects/weather/strategy.ts": "b4e9e7e4902c84c0cb0e9cd1617f939302f792e033c5dba067a03aac83686146"
+    "effects/weather/strategy.ts": "3c64db84805430e31ed5bd8079515f00983c1bcf1ef89091bc02cbe7431224fd"
   },
   "kind": "fog",
   "kind2": null,
@@ -19,13 +19,11 @@
       "light"
     ]
   },
-  "by": "text:claude-haiku-5-5",
+  "by": "migrate:build-d-204",
   "at": "2026-12-16T04:13:46.896Z",
   "passes": 2,
   "note": "veil and revealed ground remain; no scout token",
-  "flags": [
-    "basic-shape:scout"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -119,6 +117,21 @@
           "long range sniper sight",
           "focused recon beam circle",
           "precision spotlight map clear"
+        ]
+      },
+      "frostTrail": {
+        "e": [
+          "clearing frost ring trail",
+          "frost ring trail",
+          "ice clearing ring trail",
+          "sliding frost ring",
+          "frost clearing path"
+        ],
+        "c": [
+          "ice ring sweep",
+          "frost skin slide",
+          "icy trail ring",
+          "melting frost track"
         ]
       }
     },

@@ -138,6 +138,18 @@ export default defineEffect({
         glints: { offset: [0, 0.18] },
       },
     },
+    steelPit: {
+      about: 'Warm morning sunlight sweeping diagonally down the dark steel wall of a deep pit with bright metallic glints.',
+      colors: ['#b2beca', '#15202b', '#ffc244', '#fff7e0'],
+      glow: 1.05,
+      params: { courses: 15, sunAngle: 32, grain: 0.1, formwork: 0.75, width: 1.22, slide: 4.4, motes: 12, glints: 12 },
+      parts: {
+        tower: { stretch: [1.52, 0.84], offset: [0, 0.12] },
+        sun: { off: true },
+        motes: { size: 1.25, offset: [0, 0.12] },
+        glints: { size: 1.45, offset: [0, 0.12] },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

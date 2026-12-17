@@ -135,6 +135,8 @@ export default defineEffect({
   id: 'ambient.andean',
   title: 'Warp fan tightening',
   category: 'ambient',
+  kind: 'cord',
+  objects: [],
   use: 'A weaver leans back and the fan of warp threads comes taut in a bright arc, shivers, settles and slackens, over and over. Place it at the fixed end of the warp and point it the way the fan opens (+x); stop it when the weaving stops.',
   find: {
     en: ['weaving', 'loom', 'warp threads', 'backstrap loom', 'thread tension', 'taut strings', 'string quiver', 'andean textile', 'craft ambience', 'fibre fan'],
@@ -181,6 +183,13 @@ export default defineEffect({
     altiplano: {
       about: 'A cold highland dusk: blue-white threads, a bold arc and a slow, deep lean.',
       colors: ['#8fd3ff', '#3f6fd9', '#e6f6ff'], params: { arcWidth: 1.6, strap: 1.5, quiver: 4 }, speed: 0.75,
+    },
+    greyStrings: {
+      about: 'Thin grey strings pulled from slack into a tight, quivering bundle with a faint silver glint of tension.',
+      colors: ['#8c8c8c', '#585858', '#a8a8a8', '#dcdcdc'],
+      glow: 0.25,
+      params: { threads: 12, thickness: 0.65, fan: 0.95, reach: 2.8, slack: 1.3, shiver: 1.15, quiver: 9, pulse: 0.9, arcWidth: 0.5, fibres: 0 },
+      parts: { strap: { off: true }, arc: { off: true }, anchor: { off: true }, fibres: { off: true } },
     },
   },
   source: 'andean/warp-fan-tightening',

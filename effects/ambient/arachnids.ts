@@ -65,6 +65,12 @@ export default defineEffect({
       about: 'A small pink spider on a short, fine thread, with no breeze specks.',
       colors: ['#e0467c', '#6b2fa0', '#ffd1e0'], params: { span: 2.2, thickness: 0.08, spiderSize: 1.2 }, parts: { breeze: { off: true } },
     },
+    saggingStrand: {
+      about: 'A pale strand stretching across a wide gap and sagging softly in the middle, with no spider or sparks.',
+      colors: ['#efe2c6', '#b89b6e', '#fdf6e6'], scale: 1.3, glow: 0.25,
+      params: { span: 3.6, rise: 0, drift: 0.4, tension: 0, thickness: 0.18, spin: 0.18, specks: 0, glints: 0 },
+      parts: { spider: { off: true }, anchor: { off: true }, breeze: { off: true }, glints: { off: true }, thread: { stretch: [1, 1.4] } },
+    },
   },
   source: 'arachnids/spinning-thread',
   build(fx) {

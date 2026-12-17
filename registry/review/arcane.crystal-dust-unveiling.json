@@ -1,0 +1,15 @@
+{
+  "id": "arcane.crystal-dust-unveiling",
+  "author": "astra-build-1133",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/crystal-dust-unveiling.ts": "175880ec3464a92abc9131ff682a50906569993259c9d794deb6ff2cba23975a",
+    "shapes/arcane-crystal-dust-unveiling.ts": "f39ed36392852b06d28a3410359480150273828e60d0b71cd238777415dd8710"
+  },
+  "sheet": "9ac871906202f5fc57780d4f9bb45e4050356d4b6bc1db9d81d0575cf9d60130",
+  "at": "2026-12-17T07:01:55.858Z",
+  "history": []
+}

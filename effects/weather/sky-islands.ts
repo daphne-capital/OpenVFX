@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'weather.sky-islands',
   title: 'Ledge waterfall',
   category: 'weather',
+  kind: 'liquid',
+  objects: ['ledge'],
   use: 'A river spills over the edge of a floating island or cliff into the clouds: play it with the origin half way down the fall and stop it when the water runs dry.',
   find: {
     en: ['waterfall', 'ledge spill', 'sky island', 'floating island', 'water over a cliff', 'river falling into clouds', 'cascade', 'mist fall', 'spray'],
@@ -52,6 +54,24 @@ export default defineEffect({
     frozen: {
       about: 'A half-frozen fall: icy blue water crawling slowly, with sparse drops and no spray.',
       colors: ['#7fd6ff', '#2f6fbf', '#e6f6ff', '#ffffff'], params: { flow: 1, spray: 0, drops: 0.5, width: 1.6 }, speed: 0.8,
+    },
+    frozenSpray: {
+      about: 'Icy water spray and crystalline droplets suspended nearly motionless in midair with no ledge or sheet.',
+      colors: ['#8ce2ff', '#2b78c6', '#dff7ff', '#ffffff'],
+      params: { width: 2.5, height: 3.6, flow: 1, spray: 3, drops: 3, mist: 1.5, cloud: 1.2 },
+      parts: { ledge: { off: true }, sheet: { off: true }, spray: { size: 2.2 }, drops: { size: 2.4 } },
+      density: 2, intensity: 1.4, gravity: 0, speed: 0.4, glow: 1.5,
+    },
+    mistSpill: {
+      about: 'Soft pale mist pouring slowly over a dark ledge into a wide pooling fog bank with no water sheet or droplets.',
+      colors: ['#b8cddc', '#849eb2', '#d8e6f0', '#eef5fa'],
+      params: { width: 1.6, height: 3, flow: 1, spray: 3, drops: 0, mist: 2, cloud: 1.9, ledge: 2.8 },
+      parts: {
+        ledge: { colors: ['#566472', '#3a4654', '#728292', '#8c9cac'], size: 1.25 },
+        sheet: { off: true },
+        spray: { size: 2.8, offset: [0.2, 0.28], stretch: [1, 1.25] },
+      },
+      density: 1.8, intensity: 1.3, speed: 0.65, glow: 0.35,
     },
   },
   build(fx) {

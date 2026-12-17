@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.alien-worlds",
   "src": {
-    "effects/ambient/alien-worlds.ts": "78d73e5b1bdbec6f9a07b04c261058a5e28fc7dcdfcc62cc0c331445a6f69ee0"
+    "effects/ambient/alien-worlds.ts": "7ba8756d39f297534e41e9506be779eab7cd4b3b6264ad98f695f94c683f181c"
   },
   "kind": "drops",
   "kind2": "fog",
@@ -144,6 +144,20 @@
           "pale frosty water shimmer",
           "arctic ocean haze",
           "winter river fog"
+        ]
+      },
+      "neonDrizzle": {
+        "e": [
+          "neon glints on light drizzle",
+          "neon drizzle",
+          "neon rain glints",
+          "neon speckles light rain"
+        ],
+        "c": [
+          "cyberpunk light drizzle",
+          "night drizzle neon sparkles",
+          "neon city rain",
+          "glowing neon light rain"
         ]
       }
     },

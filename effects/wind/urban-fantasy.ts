@@ -96,6 +96,8 @@ export default defineEffect({
   id: 'wind.urban-fantasy',
   title: 'Lamp stalls wake',
   category: 'wind',
+  kind: 'lamprow',
+  objects: ['stalls', 'lamps'],
   use: 'A gust of wind wakes a night market under a bridge: shutters rattle up and lamps flare in turn. Play it at the middle of the row of stalls, on the street.',
   find: {
     en: ['night market', 'lamp stalls', 'shutters rattle', 'gust of wind', 'street lamps', 'market wakes', 'bazaar', 'puddle reflection', 'urban fantasy'],
@@ -141,6 +143,22 @@ export default defineEffect({
     midnight: {
       about: 'A cold midnight market: blue lamps in a deep puddle, no litter and a tall quiet street.',
       colors: ['#6aa8ff', '#2b3fbf', '#a6e6ff', '#eef6ff'], params: { puddle: 2.4, height: 2.8, debris: 0, gust: 8 },
+    },
+    ceramicTiles: {
+      about: 'A neat row of glazed ceramic square tiles lighting up one after another with a clean porcelain sheen.',
+      colors: ['#3ea8be', '#225e6e', '#9ee6f2', '#f4fdff'],
+      glow: 0.7,
+      shake: 0,
+      params: { stalls: 6, spacing: 2.0, height: 1.83, sweep: 0.78, wake: 0.55, linger: 0.3, flare: 0.6, rattle: 0, gust: 0, debris: 0, rain: 0 },
+      parts: { reflections: { off: true }, stalls: { off: true }, lamps: { offset: [0, -0.45] } },
+    },
+    buttonRow: {
+      about: 'A compact row of illuminated panel buttons flashing on sequentially across a control strip.',
+      colors: ['#e6681a', '#8c3108', '#ffc44d', '#fff8d6'],
+      glow: 1.2,
+      shake: 0,
+      params: { stalls: 6, spacing: 2.0, height: 1.75, sweep: 0.8, wake: 0.48, linger: 0.28, flare: 1.1, rattle: 0, gust: 0, debris: 0, rain: 0 },
+      parts: { reflections: { off: true }, stalls: { off: true }, lamps: { stretch: [1, 0.52], offset: [0, -0.2] } },
     },
   },
   build(fx) {

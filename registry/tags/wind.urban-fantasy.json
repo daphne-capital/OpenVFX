@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.urban-fantasy",
   "src": {
-    "effects/wind/urban-fantasy.ts": "ff44922ea71608f4774e122aaa0db6e1960bf1cd4cf693de47ca3f7f7d54b7f6"
+    "effects/wind/urban-fantasy.ts": "0eae0c2403853118c8ad0f0e414d0190353b763235e47bfb82523e41ea0650db"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -123,6 +123,30 @@
         ],
         "l": [
           "eerie after hours alley"
+        ]
+      },
+      "ceramicTiles": {
+        "e": [
+          "ceramic squares lighting up sequentially",
+          "ceramic tiles lighting in sequence",
+          "glazed square tiles illuminating"
+        ],
+        "c": [
+          "pool wall tile inspection",
+          "porcelain squares lighting sequentially",
+          "aqua ceramic tile row glow"
+        ]
+      },
+      "buttonRow": {
+        "e": [
+          "sequentially flashing row of buttons",
+          "panel buttons flashing in sequence",
+          "flashing ui button strip"
+        ],
+        "c": [
+          "console indicator buttons lighting up",
+          "control panel buttons sequential flash",
+          "amber backlit button row sequence"
         ]
       }
     },

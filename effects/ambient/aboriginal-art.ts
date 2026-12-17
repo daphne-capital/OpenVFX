@@ -119,6 +119,8 @@ export default defineEffect({
   id: 'ambient.aboriginal-art',
   title: 'Settling dots',
   category: 'ambient',
+  kind: 'motes',
+  objects: [],
   use: 'Points of warm light drift across a dark ground and settle one by one into an even field of dots, each giving off a brief ring. Play it for a pattern forming, a map or a menu filling in, or a calm unlock.',
   find: {
     en: ['dots settling', 'dot painting', 'dot field', 'ochre dots', 'dot pattern', 'points of light', 'dots forming a grid', 'dots arrive', 'ripple dots', 'pattern fills'],
@@ -156,6 +158,12 @@ export default defineEffect({
     night: {
       about: 'Cool blue points that gather slowly, as stars settle into a sky chart.',
       colors: ['#4aa3ff', '#1b3a8a', '#cfe8ff'], params: { drift: 1, scatter: 2.3, settle: 1.7 }, speed: 0.85,
+    },
+    glowGrid: {
+      about: 'A crisp, steady glowing grid of bright cyan dots that snap quickly into place without rings or haze.',
+      colors: ['#00e5ff', '#009dff', '#7cf3ff'], glow: 2.4,
+      params: { columns: 8, spacing: 0.48, dotSize: 0.1, settle: 0.6, scatter: 1, drift: 0, twinkle: 0 },
+      parts: { ground: { off: true }, rings: { off: true } },
     },
   },
   build(fx) {

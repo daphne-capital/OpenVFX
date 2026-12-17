@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-india",
   "src": {
-    "effects/ambient/ancient-india.ts": "dc25b6a89db2c95a00e115c979d94f3a21e718065c7cb882ef8be943c4b92c54"
+    "effects/ambient/ancient-india.ts": "b452f0e2839739ae15b6500459cf36fab7e1b77e26dededef6e9079dd92732c7"
   },
   "kind": "liquid",
   "kind2": null,
@@ -134,6 +134,19 @@
           "wide ceremonial pool",
           "holy shrine basin",
           "ornate sanctuary pool"
+        ]
+      },
+      "muddySteps": {
+        "e": [
+          "water filling muddy steps",
+          "muddy steps filling with water",
+          "rainwater flooding muddy stairs"
+        ],
+        "c": [
+          "silty water on mud steps",
+          "flooded earthen steps basin",
+          "murky water pooling on stairs",
+          "wet muddy stairs puddle"
         ]
       }
     },

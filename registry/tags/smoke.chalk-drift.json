@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.chalk-drift",
+  "search": {
+    "variants": {
+      "vapor": {
+        "e": [
+          "drifting vapor cloud",
+          "floating vapour puff"
+        ],
+        "c": [
+          "wisps of mist"
+        ]
+      }
+    }
+  }
+}

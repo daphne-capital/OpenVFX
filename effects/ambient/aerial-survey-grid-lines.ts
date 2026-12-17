@@ -319,6 +319,25 @@ export default defineEffect({
       speed: 0.85,
       volume: 0.65,
     },
+    glowingPathOverlay: {
+      about: 'Luminous amber-gold dashed path lines and glowing trace sweeping across a transparent overlay with no map card.',
+      colors: ['#f28500', '#c43a00', '#ffc226'],
+      params: {
+        dashLength: 1.45,
+        lineWidth: 1.25,
+        stripSpeed: 0.85,
+        mapScale: 1.38,
+        courseAngle: 0.14,
+        moteCount: 12,
+      },
+      parts: {
+        mapSheet: { off: true },
+        surveyReticle: { off: true },
+      },
+      glow: 1.35,
+      intensity: 1.2,
+      volume: 0.55,
+    },
   },
   build(fx) {
     buildAerialSurvey(fx, false);

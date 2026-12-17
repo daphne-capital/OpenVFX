@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'ambient.acid-rain-rust-bloom',
   title: 'Acid Rain Rust Bloom',
   category: 'ambient',
+  kind: 'creep',
+  objects: [],
   source: 'acid-rain-rust-bloom/greywick-hull-drop-hiss',
   use: 'Acid rain taps onto a dented steel hull plate, spreading a sizzling rust bloom and curling pale vapour off the metal. Place it on a hull, deck or scrap surface and stop it when the squall passes.',
   find: {
@@ -332,6 +334,45 @@ export default defineEffect({
       about: 'A tight, fast-hissing corrosion leak suited to a single damaged hull seam or pipe.',
       speed: 1.3, glow: 1.25,
       params: { bloomRadius: 0.75, dropRate: 18, splashSize: 1.3, vapourRise: 0.7 },
+    },
+    sunsetRustMist: {
+      about: 'Warm rose-gold sunset mist drifting upward and oxidising into a spreading burnt-rust bloom and flakes, with rain turned off.',
+      colors: ['#b8461e', '#5e1f0e', '#f58c78', '#ffdcb0'],
+      speed: 0.6,
+      glow: 0.65,
+      params: {
+        dropRate: 8,
+        splashSize: 2,
+        vapourRate: 40,
+        vapourRise: 1.35,
+        bloomRadius: 1.75,
+        flakes: 14,
+        hissPulse: 0.3,
+      },
+      parts: {
+        rain: { off: true },
+        hiss: { off: true },
+        ripples: { off: true },
+        vapour: {
+          size: 1.7,
+          stretch: [1.55, 0.92],
+          blend: 'normal',
+          colors: [
+            { at: 0, color: '#ffe0b3' },
+            { at: 0.3, color: '#f2827a' },
+            { at: 0.65, color: '#b54520' },
+            { at: 1, color: '#6b2210' },
+          ],
+        },
+        haze: {
+          size: 1.4,
+          stretch: [1.75, 1.2],
+          colors: ['#ff9478', '#ffe6ba'],
+        },
+        bloom: {
+          colors: ['#a83e18', '#541a0b', '#c7592c'],
+        },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.amazigh",
   "src": {
-    "effects/ambient/amazigh.ts": "4786a8ce576899cbc092b844e362eb99178f7d9d6f2050f7e5823fe81524844e"
+    "effects/ambient/amazigh.ts": "361e0d70d6b33394a4a008769d01cec6b7ab0cca6d754d614677403ca6c88d7a"
   },
   "kind": "sweep",
   "kind2": null,
@@ -207,6 +207,20 @@
           "shadow receding down stone steps",
           "warm sunbeam on stepped stone",
           "golden light creeping down steps"
+        ]
+      },
+      "steelPit": {
+        "e": [
+          "sunlight sweeping down steel pit",
+          "morning light down steel pit",
+          "sunlight down steel pit wall",
+          "sun sweeping steel cofferdam"
+        ],
+        "c": [
+          "sunlight on steel wall",
+          "morning light cofferdam wall",
+          "raking light steel pit",
+          "sunbeam down metal shaft"
         ]
       }
     },

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.shimmer-ripple",
+  "search": {
+    "variants": {
+      "grass": {
+        "e": [
+          "shimmering light ripples on grass",
+          "sunlit grass light ripples",
+          "shimmering meadow ripples"
+        ],
+        "c": [
+          "sunlight on grass",
+          "meadow shimmer"
+        ]
+      }
+    }
+  }
+}

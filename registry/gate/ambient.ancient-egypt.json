@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ancient-egypt.ts": "76ea7c5ea7e4850923ebf764c5b44f346624ecbf737fae6dfbbf9b90c2468ecd",
+    "effects/ambient/ancient-egypt.ts": "b679fbd0c6c8c3eb05472afb3c24a4d04f020c737046fc548a8c3cd387773a75",
     "shapes/ambient-ancient-egypt.ts": "54978c1955e2c9593a380bbb0315222f2f4b838066221e82f3b604ac32a423d4"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 25,
@@ -37,14 +37,16 @@
       "surge",
       "lush",
       "drought",
-      "creek"
+      "creek",
+      "canyonSurge"
     ],
     "variantReach": {
       "clear": 3.4,
       "surge": 3.4,
       "lush": 3.4,
       "drought": 3.4,
-      "creek": 1.82
+      "creek": 1.82,
+      "canyonSurge": 3.816
     },
     "closest": {
       "id": "ui.health-bar-drain-lag",

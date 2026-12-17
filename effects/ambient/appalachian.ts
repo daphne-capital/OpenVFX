@@ -148,6 +148,18 @@ export default defineEffect({
       about: 'A small framed vista, a few ridges wide, for a menu backdrop or a window.',
       params: { width: 5, height: 3, ridgeCount: 3, wisps: 0.5 }, volume: 0.6,
     },
+    darkCoastline: {
+      about: 'Layered dark coastal headlands receding into night sea mist, with a dark foreground bluff and no sun.',
+      colors: ['#091018', '#17283b', '#334e68', '#63829e'],
+      glow: 0.12,
+      params: {
+        ridgeCount: 4, hazeDensity: 0.5, fadeDistance: 1.35, relief: 1.05, rugged: 0.65,
+        width: 10, height: 3.6, valley: 0.75, drift: 1, wisps: 0, sun: 0,
+      },
+      parts: {
+        slope: { brightness: 0.72 },
+      },
+    },
   },
   source: 'appalachian/ridge-blue-layers',
   build(fx) {

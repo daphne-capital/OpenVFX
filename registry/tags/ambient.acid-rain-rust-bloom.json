@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.acid-rain-rust-bloom",
   "src": {
-    "effects/ambient/acid-rain-rust-bloom.ts": "34b64ee8d9642d4937619ad87d547117e92ad0e46e111af319cf5ea9efa203d5"
+    "effects/ambient/acid-rain-rust-bloom.ts": "70016e3809471d4260176086b33de36cff86aaf5cbceed6bba4a5b5f68b6bd1f"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -129,6 +129,20 @@
           "focused hull burn spot",
           "rapid narrow acid hiss",
           "compact corrosive pinhole"
+        ]
+      },
+      "sunsetRustMist": {
+        "e": [
+          "sunset mist turning rust",
+          "sunset rust mist",
+          "rusting sunset mist",
+          "sunset mist oxidising rust",
+          "dusk mist turning rust"
+        ],
+        "c": [
+          "warm rose gold rust vapour",
+          "sunset haze rust bloom",
+          "twilight corrosion mist"
         ]
       }
     },

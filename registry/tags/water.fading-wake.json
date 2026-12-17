@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.fading-wake",
+  "search": {
+    "variants": {
+      "slowRings": {
+        "e": [
+          "wide slow water rings",
+          "slow pond ripples"
+        ],
+        "c": [
+          "concentric ripple circles"
+        ]
+      }
+    }
+  }
+}

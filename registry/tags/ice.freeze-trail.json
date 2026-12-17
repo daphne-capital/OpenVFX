@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.freeze-trail",
+  "search": {
+    "variants": {
+      "iceCubes": {
+        "e": [
+          "water freezing into cubes",
+          "stream becomes ice cubes"
+        ],
+        "c": [
+          "ice cube formation"
+        ]
+      }
+    }
+  }
+}

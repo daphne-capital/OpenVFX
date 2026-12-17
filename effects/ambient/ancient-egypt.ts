@@ -165,6 +165,23 @@ export default defineEffect({
       about: 'A narrow creek flood: a small plain, a slow advance and a quiet edge.',
       scale: 0.7, params: { span: 2.6, advance: 0.7, lap: 0.4, flecks: 6, glints: 5 },
     },
+    canyonSurge: {
+      about: 'A muddy canyon flash flood: turbulent red-clay water surging through a narrow gorge with silt spray and foam, and no green fields.',
+      colors: ['#9e4e24', '#d69760', '#421c0d', '#faead6'],
+      speed: 1.05,
+      intensity: 1.15,
+      stretch: [1.06, 0.76],
+      glow: 0.4,
+      shake: 0.45,
+      params: { advance: 1.15, reach: 1, span: 3.6, silt: 0.85, depth: 1.6, lap: 2, flecks: 26, glints: 20 },
+      parts: {
+        growth: { off: true },
+        sprouts: { off: true },
+        flecks: { size: 1.15, colors: ['#e39c62', '#fff0dc'] },
+        silt: { size: 0.85, colors: ['#c2723c', '#7a3516'] },
+        glints: { size: 1.15, colors: ['#fff2e0', '#d9965b'] },
+      },
+    },
   },
   build(fx) {
     flood(fx, false);

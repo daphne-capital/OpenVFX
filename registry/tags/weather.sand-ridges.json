@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.sand-ridges",
   "src": {
-    "effects/weather/sand-ridges.ts": "d91e3e8ea5a1145396ed46360524299286ed32a82e13fd8d5ba8f09a62b310fb"
+    "effects/weather/sand-ridges.ts": "a2744ed955afb4c363eb17e8580eaf51a701d4310c76e9cb616fd300d3a453e9"
   },
   "kind": "grains",
   "kind2": null,
@@ -87,6 +87,20 @@
           "evening desert ridges",
           "long dune face shadows",
           "low sun on dunes"
+        ]
+      },
+      "snowdrift": {
+        "e": [
+          "wind blowing snow off ridges",
+          "snow blowing off ridge crests",
+          "drifting snow over snowdrifts"
+        ],
+        "c": [
+          "blowing snow plumes",
+          "windswept snow ridges",
+          "spindrift off snow crests",
+          "icy snow ridge wind",
+          "snow drift gusts"
         ]
       }
     },

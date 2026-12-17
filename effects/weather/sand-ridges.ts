@@ -85,7 +85,7 @@ export default defineEffect({
   extent: 4,
   extentMax: 5,
   kind: 'grains',
-  objects: ['shadows', 'slopes', 'crests'],
+  objects: [],
   params: {
     height: { default: 1, min: 0.5, max: 1.45, about: 'How high the crests rise above the dunes.' },
     shade: { default: 1, min: 0.55, max: 1.45, about: 'Depth of the shadow below each crest.' },
@@ -99,6 +99,7 @@ export default defineEffect({
     breeze: { about: 'A thin veil of sand slides over low dunes in a breeze.', params: { height: 0.58, grains: 17, drift: 0.6, length: 0.65, curl: 0.55 } },
     gale: { about: 'A strong gust tears long plumes from the crests.', params: { grains: 68, drift: 1.25, curl: 1.4, length: 1.55, grainSize: 0.06 } },
     sunset: { about: 'Low evening light throws long shadows below steep dune faces.', hue: -28, params: { shade: 1.42, height: 1.4, curl: 0.65 } },
+    snowdrift: { about: 'Cold wind blows powdery snow and white spindrift plumes off frosty ridges.', colors: ['#eef6ff', '#8ea8c7', '#ffffff'], params: { height: 0.85, shade: 0.9, drift: 1.24, grains: 66, grainSize: 0.08, length: 1.5, curl: 0.85 } },
   },
   build(fx) { dunes(fx, false); },
   reduced(fx) { dunes(fx, true); },

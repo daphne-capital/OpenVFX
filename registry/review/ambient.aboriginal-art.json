@@ -1,15 +1,15 @@
 {
   "id": "ambient.aboriginal-art",
-  "author": "sonnet-214",
+  "author": "build-d-224",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/aboriginal-art.ts": "8140328fa2b2419f291313196a00073e59436bd00600ac93dfb4b95538a7a46e",
+    "effects/ambient/aboriginal-art.ts": "51764727e104a3f0aec0a92bd51f691265b94c56d4fac9fe27aad22c98cf13d4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "c028362c5ae334ab3e51bd09e5c6307c7109975c9130ff03e43bf0c03323642a",
-  "at": "2026-12-15T20:52:16.428Z",
+  "at": "2026-12-17T07:00:21.045Z",
   "history": []
 }

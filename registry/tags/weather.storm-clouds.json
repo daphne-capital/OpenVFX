@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.storm-clouds",
   "src": {
-    "effects/weather/storm-clouds.ts": "43d8b6e1741a252ef4196acc64a3fd5893db4136b46ef0aabbe5e804871113ac"
+    "effects/weather/storm-clouds.ts": "cf5184f64836de4cee61160cac70183a8537a9876fe94084e6613041d6f00129"
   },
   "kind": "fog",
   "kind2": null,
@@ -136,6 +136,20 @@
         "c": [
           "thunderstorm",
           "torrential rain"
+        ]
+      },
+      "localRainCloud": {
+        "e": [
+          "localized rain cloud over lawn",
+          "localized rain cloud",
+          "small hovering rain cloud",
+          "solitary rain cloud shower"
+        ],
+        "c": [
+          "personal rain cloud",
+          "single cloud rain shower",
+          "steady local rain shower",
+          "isolated rain cloud overhead"
         ]
       }
     },

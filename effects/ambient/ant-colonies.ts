@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.ant-colonies',
   title: 'Scent road',
   category: 'ambient',
+  kind: 'pathpulse',
+  objects: [],
   use: 'A winding scent trail across the ground that one ant lays and returning foragers brighten into a busy glowing highway. Play it along the ground and feed it a live traffic number.',
   find: {
     en: ['scent road', 'ant trail', 'ant colony', 'pheromone', 'termites', 'foragers', 'glowing path', 'busy highway', 'trail of light', 'ants'],
@@ -57,6 +59,14 @@ export default defineEffect({
     winding: {
       about: 'A long winding road: a far longer, curving lane with a slow mist of specks.',
       params: { length: 3.2, meander: 1.6, wake: 0.15, motes: 22 }, scale: 0.8,
+    },
+    glowworm: {
+      about: 'A lone glowworm tracing a curving bioluminescent path that fades behind it.',
+      colors: ['#3ef2b0', '#0c5268', '#a6ff6b', '#ecfff7'],
+      glow: 1.4,
+      speed: 0.85,
+      params: { foragers: 1, scent: 0.4, lane: 1.3, length: 2.5, meander: 1.5, pace: 1, wake: 0.55, motes: 16 },
+      parts: { nest: { off: true } },
     },
   },
   build(fx) {

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.finger-motion-blur",
+  "search": {
+    "variants": {
+      "motionBlur": {
+        "e": [
+          "motion blur",
+          "directional motion smear"
+        ],
+        "c": [
+          "speed streaks"
+        ]
+      }
+    }
+  }
+}

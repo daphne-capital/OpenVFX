@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.basin-ripples",
+  "search": {
+    "variants": {
+      "coolWater": {
+        "e": [
+          "cool water ripple fading",
+          "gentle blue ripples"
+        ],
+        "c": [
+          "pool surface settling"
+        ]
+      }
+    }
+  }
+}

@@ -638,6 +638,28 @@ export default defineEffect({
       speed: 0.72,
       params: { count: 22, windSpeed: 0.55, leafSize: 1.25, pileSize: 1.5, eddyHeight: 0.9, dust: 0.6 },
     },
+    scraps: {
+      about: 'Pale paper and muted tan litter scraps skittering low across a dusty pavement into a weathered stone corner.',
+      colors: ['#d6cebe', '#6e6860', '#aba08e'],
+      glow: 0.3,
+      params: { count: 38, windSpeed: 1.12, leafSize: 0.72, pileSize: 0.88, eddyHeight: 0.72, gustWidth: 0.55, span: 3.0, dust: 1.1 },
+      parts: {
+        corner: { colors: ['#8e9299', '#62666e', '#b5b9c0'] },
+        gusts: { colors: ['#a6a095', '#78736a', '#cfc9bc'], brightness: 0.65 },
+      },
+    },
+    glintEddy: {
+      about: 'Small metallic mica flakes tumbling and flashing bright glints as they circle in a swirling wind eddy.',
+      colors: ['#96b0ca', '#495b70', '#f5e6ba', '#ffffff'],
+      glow: 1.55,
+      speed: 1.12,
+      params: { count: 52, windSpeed: 1.05, leafSize: 0.56, pileSize: 0, eddyHeight: 1.45, gustWidth: 0.9, span: 2.0, dust: 1.05 },
+      parts: {
+        corner: { off: true },
+        leafPile: { off: true },
+        gusts: { colors: ['#6683a1', '#3b5069', '#bad4ed'], brightness: 0.6 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

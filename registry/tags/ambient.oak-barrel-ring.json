@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.oak-barrel-ring",
+  "search": {
+    "variants": {
+      "water": {
+        "e": [
+          "faint light ring on water",
+          "pale reflected water ripple"
+        ],
+        "c": [
+          "pond surface glimmer"
+        ]
+      }
+    }
+  }
+}

@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'ambient.amazonian',
   title: 'Canoe on the river',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['canoe'],
   use: 'A dugout canoe glides over dark river water at first light, its paddle dipping at a steady beat in fans of ripples that the mist swallows; play it on the water and stop it when the scene changes.',
   find: {
     en: ['canoe', 'paddle', 'river', 'amazon', 'jungle river', 'dugout', 'ripples', 'mist', 'first light', 'boat wake'],
@@ -62,6 +64,21 @@ export default defineEffect({
     race: {
       about: 'A hard paddle: three quick strokes, wide fans, a long wake and a spray of droplets.',
       params: { paddle: 3, wake: 5, fan: 1.2, splash: 12, ripple: 1.3, rock: 1.8 },
+    },
+    clearingMist: {
+      about: 'Pale mist drifting and lifting over gentle river ripples before clearing away, with no boat.',
+      colors: ['#7ec8d9', '#3f6e8a', '#b6dbe6', '#e6f4f8'],
+      speed: 0.85,
+      gravity: 1.5,
+      wind: -0.5,
+      params: { mist: 1.6, paddle: 2, ripple: 1.5, fan: 1.4, rings: 3, splash: 0, canoe: 1.4 },
+      parts: {
+        canoe: { off: true },
+        wake: { off: true },
+        splash: { off: true },
+        ripples: { opacity: 0.65, glow: 0.5, stretch: [1.55, 0.55], offset: [-1.7, -0.15], colors: ['#4f9bb5', '#2a5f78', '#89c4d6', '#c6e7f2'] },
+        mist: { size: 1.2, stretch: [1.4, 0.85], density: 1.5, opacity: 0.9, offset: [0, -0.3], colors: ['#c8e2eb', '#7aa2b5', '#dceef5', '#f2f9fc'] },
+      },
     },
   },
   build(fx) {

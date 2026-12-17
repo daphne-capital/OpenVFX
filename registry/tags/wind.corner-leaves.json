@@ -2,7 +2,7 @@
   "v": 1,
   "id": "wind.corner-leaves",
   "src": {
-    "effects/wind/corner-leaves.ts": "746b8fe71bc8b78bd26ce09a5d4c4f8d0cc0fc97f818382b34483de0b99801ef"
+    "effects/wind/corner-leaves.ts": "645dd27666b5d707d9ae554ed541a8a070682d81e420aef6c2007db534869165"
   },
   "kind": "motes",
   "kind2": null,
@@ -108,6 +108,30 @@
           "violet amber leaf swirl",
           "shadowed alley foliage",
           "slow evening leaves"
+        ]
+      },
+      "scraps": {
+        "e": [
+          "scraps blowing into low corners",
+          "paper scraps in street corner"
+        ],
+        "c": [
+          "litter blowing into corner",
+          "windblown paper scraps drift",
+          "dusty alley litter swirl",
+          "parchment scraps against wall"
+        ]
+      },
+      "glintEddy": {
+        "e": [
+          "glinting flakes circling in eddy",
+          "metallic flakes swirling in eddy"
+        ],
+        "c": [
+          "mica flakes fluttering in wind",
+          "glinting debris in wind eddy",
+          "shimmering flakes caught in swirl",
+          "sparkling flecks in air eddy"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.fish-scales",
+  "search": {
+    "variants": {
+      "silverFlutter": {
+        "e": [
+          "fluttering silver fish scales",
+          "loose shimmering silver scales"
+        ],
+        "c": [
+          "underwater silver flakes"
+        ]
+      }
+    }
+  }
+}

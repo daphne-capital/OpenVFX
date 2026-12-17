@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ball-sports",
   "src": {
-    "effects/ambient/ball-sports.ts": "af1ce3be792b57f70b471b4f5479efff6f26c45c86fb66ad6c9cdb9484cd44e4"
+    "effects/ambient/ball-sports.ts": "a334897127096cdcc51eb2047b6f6e825d0350851135bbe1d7024696ad78278a"
   },
   "kind": "trail",
   "kind2": null,
@@ -118,6 +118,20 @@
         "c": [
           "chilly crisp ball arc",
           "frosty kick streak"
+        ]
+      },
+      "glitterWheel": {
+        "e": [
+          "glittering ribbon arc behind wheel",
+          "sparkling wheel ribbon trail",
+          "glitter ribbon behind spinning wheel",
+          "pinwheel glittering ribbon arc"
+        ],
+        "c": [
+          "shimmering ribbon arc trail",
+          "sparkly chariot wheel streak",
+          "glowing spoked wheel trail",
+          "iridescent glitter arc"
         ]
       }
     },

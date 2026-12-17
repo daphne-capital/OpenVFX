@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-egypt",
   "src": {
-    "effects/ambient/ancient-egypt.ts": "76ea7c5ea7e4850923ebf764c5b44f346624ecbf737fae6dfbbf9b90c2468ecd"
+    "effects/ambient/ancient-egypt.ts": "b679fbd0c6c8c3eb05472afb3c24a4d04f020c737046fc548a8c3cd387773a75"
   },
   "kind": "liquid",
   "kind2": "growth",
@@ -133,6 +133,20 @@
           "quiet brook spreading",
           "slow gentle rivulet",
           "tiny meadow trickle"
+        ]
+      },
+      "canyonSurge": {
+        "e": [
+          "muddy canyon water surge",
+          "canyon flash flood",
+          "muddy gorge torrent"
+        ],
+        "c": [
+          "red clay floodwater",
+          "desert ravine flash flood",
+          "rushing mud surge",
+          "slot canyon flood wave",
+          "brown silt water rush"
         ]
       }
     },

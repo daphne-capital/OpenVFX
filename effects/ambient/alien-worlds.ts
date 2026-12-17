@@ -102,6 +102,20 @@ export default defineEffect({
       },
       glow: 1.25, speed: 0.45,
     },
+    neonDrizzle: {
+      about: 'Light night drizzle catching vivid cyan, magenta, and violet neon glints through a soft neon haze as drops speckle the ground.',
+      colors: ['#00bfff', '#ff14b8', '#8a2eff', '#e8fcff'],
+      params: { density: 1.1, slant: 0.16, haze: 0.75, bands: 0, area: 10, height: 6, length: 0.95, glints: 3, reach: 1.05 },
+      parts: {
+        bands: { off: true },
+        dunes: { off: true },
+        haze: { colors: ['#1e56c8', '#991ec8'], alpha: 0.75 },
+        farDrops: { colors: ['#3570d4'], alpha: 0.75 },
+        drops: { colors: ['#00c8ff', '#ff14b8', '#8c2eff', '#eefcff'], size: 1.15, glow: 1.7 },
+        glints: { colors: ['#ff14b8', '#00c4ff', '#9c38ff'], size: 2.15, density: 1.8, glow: 2.1 },
+      },
+      glow: 1.5,
+    },
   },
   build(fx) {
     const p = fx.p;

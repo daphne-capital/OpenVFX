@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.aboriginal-art",
   "src": {
-    "effects/ambient/aboriginal-art.ts": "8140328fa2b2419f291313196a00073e59436bd00600ac93dfb4b95538a7a46e"
+    "effects/ambient/aboriginal-art.ts": "51764727e104a3f0aec0a92bd51f691265b94c56d4fac9fe27aad22c98cf13d4"
   },
   "kind": "motes",
   "kind2": null,
@@ -136,6 +136,20 @@
           "cool celestial dot field",
           "slow starlight lattice",
           "astronomy point map"
+        ]
+      },
+      "glowGrid": {
+        "e": [
+          "glowing grid of crisp dots",
+          "glowing dot grid",
+          "crisp glowing dots",
+          "cyan dot matrix"
+        ],
+        "c": [
+          "luminous dot array",
+          "neon dot grid",
+          "bright grid of dots",
+          "steady glowing dot pattern"
         ]
       }
     },

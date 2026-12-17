@@ -1,15 +1,15 @@
 {
   "id": "ambient.ancient-india",
-  "author": "build-3",
+  "author": "build-d-244",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/ancient-india.ts": "dc25b6a89db2c95a00e115c979d94f3a21e718065c7cb882ef8be943c4b92c54",
+    "effects/ambient/ancient-india.ts": "b452f0e2839739ae15b6500459cf36fab7e1b77e26dededef6e9079dd92732c7",
     "shapes/ambient-ancient-india.ts": "9084e89424648167639ff435d6c8ec6b2285f5480db0686f27690a3184a932a1"
   },
   "sheet": "109edc11a683a40201a9327da196f7c14dffa5d9d9f02865d1b10d0ae1f4ae87",
-  "at": "2026-12-16T13:16:02.833Z",
+  "at": "2026-12-17T07:10:59.336Z",
   "history": []
 }

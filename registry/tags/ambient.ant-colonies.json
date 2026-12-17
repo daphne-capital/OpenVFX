@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ant-colonies",
   "src": {
-    "effects/ambient/ant-colonies.ts": "99939fdb9e23706ca44933445fedc04c1e1323ad003a9e929db07d9b02165523"
+    "effects/ambient/ant-colonies.ts": "240c5671785b6336bd1ae72f13f8dc98d2c9fa61121987093ea12addfc5f5210"
   },
   "kind": "pathpulse",
   "kind2": null,
@@ -120,6 +120,20 @@
           "extended winding ant path",
           "slow drifting scent specks",
           "twisting colony route"
+        ]
+      },
+      "glowworm": {
+        "e": [
+          "glowing worm path fades",
+          "glowworm curving trail",
+          "fading glowworm path",
+          "bioluminescent worm trail",
+          "glowing worm trail"
+        ],
+        "c": [
+          "fading light trail",
+          "curving bioluminescent path",
+          "luminous cave worm"
         ]
       }
     },

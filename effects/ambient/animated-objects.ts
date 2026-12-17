@@ -24,6 +24,8 @@ export default defineEffect({
   id: 'ambient.animated-objects',
   title: 'Dancing teapot',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['teapot', 'lid'],
   use: 'An everyday object has come alive: a teapot taps the table twice, lifts its lid and hops in a tight circle. Play it on the tabletop where the object sits and stop it when the object goes still.',
   find: {
     en: ['dancing teapot', 'living object', 'animated object', 'hopping teapot', 'enchanted teapot', 'walking furniture', 'steam', 'haunted kitchen', 'bouncing'],
@@ -65,6 +67,17 @@ export default defineEffect({
     tiny: {
       about: 'A little cup-sized pot, quick and light, for a shelf of living crockery.',
       params: { size: 0.7, circle: 0.4, hops: 4, steam: 3 }, speed: 1.4,
+    },
+    walking: {
+      about: 'A dark iron pot that walks in a low bobbing gait without steam, casting a wide shifting shadow across the floor.',
+      colors: ['#7c614c', '#362922', '#c89a64', '#edd8ba'],
+      params: { hop: 0.4, hops: 4, circle: 0.9, size: 0.95, squash: 0.55, lid: 0.35, steam: 0 },
+      speed: 0.9,
+      glow: 0,
+      parts: {
+        taps: { off: true },
+        shadow: { size: 1.25, stretch: [1.45, 0.65], offset: [0.24, -0.05], alpha: 1.55 },
+      },
     },
   },
   build(fx) {

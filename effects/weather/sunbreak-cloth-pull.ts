@@ -255,6 +255,8 @@ export default defineEffect({
   id: 'weather.sunbreak-cloth-pull',
   title: 'Sunbreak Cloth Pull',
   category: 'weather',
+  kind: 'fog',
+  objects: [],
   use: 'Part a sagging overcast cloud sheet like torn woven cloth so golden sunbreak rays spill down onto the hills below when skies clear or a blessing breaks through.',
   find: {
     en: ['sunbreak', 'cloud tear', 'cloth veil', 'god rays', 'sun shafts', 'sky clearing', 'weather break', 'golden light'],
@@ -344,6 +346,20 @@ export default defineEffect({
       colors: ['#ffd052', '#4a5060', '#70e0ff'],
       params: { tearLength: 1.4, goldWidth: 1.25, frayCount: 0, moteCount: 0 },
       parts: { valleyPool: { off: true }, frayShreds: { off: true }, sunMotes: { off: true } },
+    },
+    clearingSmoke: {
+      about: 'Warm hazy sunbeams widening slowly through a parting bank of charcoal smoke and drifting ash motes.',
+      colors: ['#f7bf65', '#5a5552', '#ffdc9e'],
+      speed: 0.78,
+      glow: 0.82,
+      params: { tearLength: 1.25, ripSpeed: 0.62, goldWidth: 1.0, veilWidth: 1.9, shaftReach: 2.1, rayCount: 6, frayCount: 28, moteCount: 24 },
+      parts: {
+        cloudVeil: { brightness: 0.55, saturation: 0.35, stretch: [1.16, 0.9] },
+        sunShafts: { stretch: [1.34, 1.18], brightness: 1.18, saturation: 1.15 },
+        valleyPool: { off: true },
+        ripThreads: { off: true },
+        frayShreds: { size: 1.35, saturation: 0.3, brightness: 0.72 },
+      },
     },
   },
   build(fx) {

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.wall-scratches",
+  "search": {
+    "variants": {
+      "wood": {
+        "e": [
+          "glowing scratch marks on wood",
+          "glowing wooden door scratches"
+        ],
+        "c": [
+          "claw marks on timber"
+        ]
+      }
+    }
+  }
+}

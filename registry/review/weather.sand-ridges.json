@@ -1,14 +1,14 @@
 {
   "id": "weather.sand-ridges",
-  "author": "astra-build-1",
+  "author": "build-d-200",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/sand-ridges.ts": "d91e3e8ea5a1145396ed46360524299286ed32a82e13fd8d5ba8f09a62b310fb"
+    "effects/weather/sand-ridges.ts": "a2744ed955afb4c363eb17e8580eaf51a701d4310c76e9cb616fd300d3a453e9"
   },
   "sheet": "ffea6f2c25de1f03f3d853f59986d5a4226f2d88407724a27720ccf697aafa1d",
-  "at": "2026-12-16T23:31:50.712Z",
+  "at": "2026-12-17T06:46:16.456Z",
   "history": []
 }

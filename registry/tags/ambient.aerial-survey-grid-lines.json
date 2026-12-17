@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.aerial-survey-grid-lines",
   "src": {
-    "effects/ambient/aerial-survey-grid-lines.ts": "81b39374d421f9195ff71a3391fab30d96674568d0be059e56febc33b52a898d"
+    "effects/ambient/aerial-survey-grid-lines.ts": "5debe3f2f720d74d16f32d48e0aa1d4ca107e36ddbbb0601e990aa29bbd4a4d3"
   },
   "kind": "lamprow",
   "kind2": "hud",
@@ -134,6 +134,20 @@
           "calm luminous radar sweep line",
           "soft green teal monitor grid",
           "gentle glowing dashed radar path"
+        ]
+      },
+      "glowingPathOverlay": {
+        "e": [
+          "glowing path lines overlay",
+          "glowing dashed path overlay",
+          "luminous amber path lines"
+        ],
+        "c": [
+          "golden trail line overlay",
+          "lit dashed route overlay",
+          "transparent glowing trail path",
+          "animated map path overlay",
+          "glowing waypoint dashed line"
         ]
       }
     },

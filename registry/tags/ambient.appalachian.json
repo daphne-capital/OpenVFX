@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.appalachian",
   "src": {
-    "effects/ambient/appalachian.ts": "3a064f4d24e1048f80930b1cbe6f8edf518c279bd0fee4499457adf344afa0c4"
+    "effects/ambient/appalachian.ts": "47453d8a047bc1722622b0be846d17f4c5388df48327b6e82af58fc2ef3e62e0"
   },
   "kind": "fog",
   "kind2": null,
@@ -145,6 +145,20 @@
         "c": [
           "foggy mountain pass",
           "mist between hills"
+        ]
+      },
+      "darkCoastline": {
+        "e": [
+          "layered dark coastline silhouettes",
+          "dark coastal headland silhouettes",
+          "receding night headland layers",
+          "dark night coastline horizon"
+        ],
+        "c": [
+          "dark cliff silhouettes",
+          "moonlit coastal sea mist",
+          "receding coastal bluffs",
+          "night bay headland silhouette"
         ]
       }
     },

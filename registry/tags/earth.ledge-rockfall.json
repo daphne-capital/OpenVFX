@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.ledge-rockfall",
+  "search": {
+    "variants": {
+      "swaying": {
+        "e": [
+          "swaying stones falling dust",
+          "rockfall trailing fine dust"
+        ],
+        "c": [
+          "swinging rocks on cliffs"
+        ]
+      }
+    }
+  }
+}

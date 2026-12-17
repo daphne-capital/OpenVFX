@@ -143,6 +143,19 @@ export default defineEffect({
         },
       },
     },
+    lowSunset: {
+      about: 'A warm golden-copper sunset glow that sinks into a low amber band along the horizon and fades into dusk, with no shadow band or stars.',
+      colors: ['#d95b1e', '#3b1218', '#ff9436', '#ffb84d'],
+      intensity: 1.2,
+      glow: 1.2,
+      params: { horizon: -0.8, rise: 0.2, arch: 0.04, rim: 0.4, blush: 0.8, haze: 0.95, dusk: 1, stars: 0, soft: 3 },
+      parts: {
+        shadow: { off: true },
+        rim: { off: true },
+        dusk: { speed: 1.6, colors: ['#3b1218', '#ff9436'] },
+        haze: { colors: ['#c94514', '#ffb84d'] },
+      },
+    },
   },
   source: 'atmosphere/shadow-of-the-earth',
   build(fx) {

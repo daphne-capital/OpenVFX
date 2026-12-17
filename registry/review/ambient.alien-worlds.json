@@ -1,16 +1,16 @@
 {
   "id": "ambient.alien-worlds",
-  "author": "build3-174",
+  "author": "build-d-227",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/alien-worlds.ts": "78d73e5b1bdbec6f9a07b04c261058a5e28fc7dcdfcc62cc0c331445a6f69ee0",
+    "effects/ambient/alien-worlds.ts": "7ba8756d39f297534e41e9506be779eab7cd4b3b6264ad98f695f94c683f181c",
     "shapes/ambient-shaft.ts": "0b616a29fe73ee33a3fda073a389414cf225c2debebf99ba1bb2353ab05efd06",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "4d967f399a7bcb230de4ce49fc51a9da3c9990964601bc43f0ff54ff173d3c8e",
-  "at": "2026-12-17T02:13:17.275Z",
+  "at": "2026-12-17T07:01:01.229Z",
   "history": []
 }
