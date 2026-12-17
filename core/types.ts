@@ -1,6 +1,7 @@
 // The OpenVFX effect contract. Every effect file, theme, renderer and host is written against these types.
 // Rule of the whole library: what is drawn is a pure function of (effect, options, seed, age).
 import type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Vary } from './options.ts';
+import type { PartRole } from './context.ts';
 // The richer options (a game's own pictures and audio, colour stops, blend, floor, clip, chain steps) live in options.ts.
 export type { Blend, Clip, ColorStop, Combo, Floor, Picture, SoundAsset, SoundSwap, Step, Vary } from './options.ts';
 
@@ -496,6 +497,12 @@ export interface EffectDef<K extends string = string> {
   extentMax?: number;
   /** Centre of that square when it is not the origin: [2, 0] for a shot that travels along +x. Default [0, 0]. */
   center?: Vec2;
+  /**
+   * What each named part is for (core/context.ts PartRole), by part name. Filled from the tags records when the
+   * registry is built, never written in an effect file; a part not listed has no role. Read by options that keep or
+   * drop parts by what they are for.
+   */
+  roles?: Readonly<Record<string, PartRole>>;
   /** Takes on the element (fire, ice, water, shadow and the rest of elements/index.ts) of the game or the play call. */
   elemental?: boolean;
   /** What it uses from the host beyond drawing. */
