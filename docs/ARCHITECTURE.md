@@ -125,9 +125,10 @@ All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps
 
 - `view: 'side'` keeps the usual motion and ground projection. `'top'` sets `gravity: 0` (also `io.gravity` in
   simulations) and `groundSquash: 1`. Sprite launches closer to vertical than horizontal spread in all directions
-  instead of flying up or down the screen. Lift pushes out from the source. The same seed keeps the same bearings.
-  Ground-space directions and forward shots keep their aim. Custom simulations and paths still control their own
-  positions; the player cannot infer a launch direction from a hand-drawn path.
+  instead of flying up or down the screen. Lift spreads only these launches and particles with no direction.
+  The same seed keeps the same bearings. Ground-space directions and forward shots keep their aim. Custom
+  simulations and paths still control their own positions; the player cannot infer a launch direction from a
+  hand-drawn path.
 - `view: 'iso'` halves the vertical span of 2D ground layers (`groundSquash: 0.5`) without flattening upright
   layers. `'3d'` leaves projection to the host: `fx.frame(view)` takes the camera's `right`, `up` and `normal`
   and the ground's `groundX`, `groundY` and `groundN`. It does not create a camera or change gravity.

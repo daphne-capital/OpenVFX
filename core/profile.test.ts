@@ -209,6 +209,20 @@ test('top spreads rising smoke and upward flecks across both axes, deterministic
   }
 });
 
+test('top does not turn lift into sideways drift on aimed fire shots', () => {
+  for (const [dir, space] of [[0, undefined], [0.4, undefined], [Math.PI / 2, 'ground']] as const) {
+    const shot: EffectDef = { ...hit, build(fx) {
+      fx.sprites({ name: 'bolt', sprite: 'spark', count: 16, life: 1, dir, space, spread: 0, speed: 3, color: 'primary', size: 0.1 });
+    } };
+    const game = { profile: top, element: fire };
+    const { frame } = draw(shot, game, { jitter: 0 }, 0.2);
+    assert.equal(frame.markCount, 16);
+    assert.deepEqual(marks(frame), marks(draw(shot, game, { jitter: 0, lift: 0 }, 0.2).frame));
+    assert.ok(axis(frame, 0).every(x => Math.abs(x - 0.6 * Math.cos(dir)) < 1e-6));
+    assert.ok(axis(frame, 1).every(y => Math.abs(y - 0.6 * Math.sin(dir)) < 1e-6));
+  }
+});
+
 test('top turns even lift alone into radial acceleration, keeps wind, and respects ground bearings', () => {
   const puff: EffectDef = { ...hit, build(fx) {
     fx.sprites({ name: 'puff', sprite: 'puff', count: 32, life: 1, color: 'primary', size: 0.1 });

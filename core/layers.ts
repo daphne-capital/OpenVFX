@@ -323,7 +323,7 @@ function spritesLayer(spec: SpritesSpec, def: EffectDef, look: Look, index: numb
         const theta = vertical ? cone * TAU : spec.dir === undefined ? outward + cone * (spec.spread ?? 0) : spec.dir + cone * (spec.spread ?? 0.5);
         let gx = ax;
         let gy = ay;
-        if (top && look.lift !== 0) {
+        if (top && look.lift !== 0 && (vertical || spec.dir === undefined)) {
           // Buoyancy spreads even a stationary puff. Keep wind and any explicit gravity in their own axes.
           const bearing = vertical ? theta : outward;
           gx += Math.cos(bearing) * look.lift;
