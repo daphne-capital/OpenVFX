@@ -2,6 +2,48 @@
   "v": 1,
   "id": "impact.crate-ripple",
   "search": {
+    "en": {
+      "e": [
+        "crates wobble one by one",
+        "tremor through crate row",
+        "boxes shake left to right",
+        "wave of rocking crates",
+        "staggered wooden box jolts",
+        "shock travels through boxes"
+      ],
+      "c": [
+        "shuddering cargo crates",
+        "five crates bouncing",
+        "boxes tilting in turn",
+        "rattling freight boxes",
+        "row of vibrating crates",
+        "crate chain reaction",
+        "wooden box wobble",
+        "cargo jolts then settles",
+        "impact shaking nearby boxes",
+        "packing boxes rocking",
+        "staggered prop shake"
+      ],
+      "l": [
+        "warehouse earthquake",
+        "loading dock impact",
+        "heavy landing feedback",
+        "ship hold turbulence",
+        "ground pound reaction",
+        "platformer obstacles"
+      ]
+    },
+    "zh": {
+      "e": [
+        "一排木箱依次晃动",
+        "箱子从左到右震动",
+        "木箱连锁摇晃"
+      ],
+      "c": [
+        "货箱震颤",
+        "冲击波震动箱子"
+      ]
+    },
     "variants": {
       "pile": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "cargo pile tremor"
         ]
+      },
+      "aftershock": {
+        "e": [
+          "three freight cases rocking apart",
+          "slow heavy crate aftershock"
+        ],
+        "c": [
+          "spaced cargo boxes",
+          "delayed freight wobble"
+        ]
+      },
+      "clatter": {
+        "e": [
+          "rapid small crate rattle",
+          "long line of clattering boxes"
+        ],
+        "c": [
+          "pale packing cases",
+          "quick box vibration wave"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.496Z",
+    "src": "3561a520a79ff506ce15c6ba8158ee35acc0fce32d7d006b09f42ac3e0cf4ecb"
   }
 }

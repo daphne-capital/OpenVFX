@@ -2,6 +2,48 @@
   "v": 1,
   "id": "ambient.glass-wipe",
   "search": {
+    "en": {
+      "e": [
+        "defog window with rag",
+        "cloth clearing foggy glass",
+        "wipe steam off mirror",
+        "two pass window cleaning",
+        "rag wiping misted pane",
+        "rub condensation off glass"
+      ],
+      "c": [
+        "window wipe reveal",
+        "cleaning rag sweep",
+        "mirror defogging",
+        "polish a glass pane",
+        "fogged window clearing",
+        "wipe dirty glass",
+        "steamy glass reveal",
+        "back and forth wiping",
+        "towel drying a window",
+        "clear view through glass",
+        "curved cleaning strokes"
+      ],
+      "l": [
+        "cleaning minigame",
+        "hidden clue reveal",
+        "housekeeping simulator",
+        "window washing",
+        "clear the view",
+        "misty bathroom"
+      ]
+    },
+    "zh": {
+      "e": [
+        "抹布擦掉玻璃水雾",
+        "擦去镜面雾气",
+        "来回擦窗户"
+      ],
+      "c": [
+        "玻璃除雾",
+        "擦窗显影"
+      ]
+    },
     "variants": {
       "dustyWindow": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "wipe powder off glass"
         ]
+      },
+      "bathroomMirror": {
+        "e": [
+          "slow bathroom mirror wipe",
+          "beaded steam on mirror"
+        ],
+        "c": [
+          "small wet mirror",
+          "narrow towel swipe"
+        ]
+      },
+      "windshield": {
+        "e": [
+          "wide windshield clearing arcs",
+          "quick windscreen defog"
+        ],
+        "c": [
+          "frameless glass wipe",
+          "driver view clearing"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.496Z",
+    "src": "07a29bb12be8e538dd58ba545d7d5bb3f09d24649201f2eb1f3b01699fc2fed8"
   }
 }

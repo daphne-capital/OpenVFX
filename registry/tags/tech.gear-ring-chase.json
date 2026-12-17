@@ -2,6 +2,48 @@
   "v": 1,
   "id": "tech.gear-ring-chase",
   "search": {
+    "en": {
+      "e": [
+        "chasing lights around cogwheel",
+        "pulsing halos on gear rim",
+        "spinning gear with running lights",
+        "lights circling a sprocket",
+        "gear with sequential ring flashes",
+        "rotating cog light chase"
+      ],
+      "c": [
+        "illuminated spoked gear",
+        "flashing wheel rim",
+        "gear loading spinner",
+        "circular marquee lights",
+        "rotating machine indicator",
+        "glowing toothed wheel",
+        "neon cog loop",
+        "pulses around a wheel",
+        "alternating rim lights",
+        "clockwork activity indicator",
+        "turning gear animation"
+      ],
+      "l": [
+        "factory in operation",
+        "mechanical countdown",
+        "industrial interface",
+        "machine busy",
+        "arcade prize wheel",
+        "steampunk puzzle"
+      ]
+    },
+    "zh": {
+      "e": [
+        "旋转齿轮跑马灯",
+        "齿轮边缘光圈追逐"
+      ],
+      "c": [
+        "发光齿轮",
+        "轮缘灯闪烁",
+        "机械加载图标"
+      ]
+    },
     "variants": {
       "slowPulse": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "pulsing wait indicator"
         ]
+      },
+      "foundry": {
+        "e": [
+          "gear with six amber lights"
+        ],
+        "c": [
+          "broad toothed drive wheel",
+          "industrial gear warning lamps",
+          "hot machinery indicator"
+        ]
+      },
+      "watch": {
+        "e": [
+          "single glint circling watch gear"
+        ],
+        "c": [
+          "fine spoked watch wheel",
+          "delicate clockwork shine",
+          "tiny moving gear highlight"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.519Z",
+    "src": "a8b7461c39b6280dd0eb3c4434e6c00085836bc44a4d193b20f8f7b0f6bdd4ed"
   }
 }

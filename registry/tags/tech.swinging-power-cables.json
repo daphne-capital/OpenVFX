@@ -2,6 +2,48 @@
   "v": 1,
   "id": "tech.swinging-power-cables",
   "search": {
+    "en": {
+      "e": [
+        "live cables swaying overhead",
+        "three swinging electric wires",
+        "glowing leads hanging from ceiling",
+        "dangling cables with current pulses",
+        "swinging exposed power lines",
+        "loose cords swaying in unison"
+      ],
+      "c": [
+        "suspended electrical hazard",
+        "severed ceiling wires",
+        "electric pendulum trap",
+        "neon cable bundle",
+        "broken wires hanging down",
+        "current running down wires",
+        "swaying power lines",
+        "sparks from wire ends",
+        "loose plugs swinging",
+        "overhead wire loop",
+        "hanging electrified cords"
+      ],
+      "l": [
+        "damaged spaceship interior",
+        "factory ceiling",
+        "power outage",
+        "electrical obstacle",
+        "ruined laboratory",
+        "maintenance tunnel"
+      ]
+    },
+    "zh": {
+      "e": [
+        "悬挂电缆左右摆动",
+        "带电线缆摇晃发光"
+      ],
+      "c": [
+        "天花板断线",
+        "电流脉冲",
+        "垂落的电线"
+      ]
+    },
     "variants": {
       "splash": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "dangling cable hits water"
         ]
+      },
+      "overload": {
+        "e": [
+          "heavy orange cables swinging wildly"
+        ],
+        "c": [
+          "overloaded wire bundle",
+          "strong current surges",
+          "thick swaying power leads"
+        ]
+      },
+      "standby": {
+        "e": [
+          "two gently swaying violet cords"
+        ],
+        "c": [
+          "thin backup power wires",
+          "quiet purple cable pair",
+          "standby current glow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T22:59:32.519Z",
+    "src": "7e8a3f8b9409b7d4385f705090e941320e61143f13ab6ecc7210009d0ec785ff"
   }
 }
