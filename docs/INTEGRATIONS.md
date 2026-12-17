@@ -695,6 +695,13 @@ half light then emits `0.5 + 0.5 × 4` times its usual linear colour. Opacity, m
 lights stay the same. Apply your bloom before the final tone map. Pass `webgl: renderer, warmTarget: target` to
 warm the programs for that target rather than the canvas.
 
+For soft particles, pass `softParticles: { depth: target.depthTexture, distance: 0.25 }` with a `THREE.DepthTexture`
+attached to a separate target. Draw the scene without effects into it every frame, using the same camera and filling
+the texture with the view. The host reads the drawing camera's `near` and `far`. Use standard perspective or
+orthographic depth, not logarithmic or reversed depth. World layers fade over the last `distance` world units in
+front of a surface, measured along the view axis before `depthBias`; ground decals and screen layers do not fade.
+Omit the option or set `distance: 0` for the usual depth test alone.
+
 Not supported: three's `WebGPURenderer` (the shaders are WebGL2 GLSL), and warps, which always draw their fallback.
 Worked examples: [examples/three-app/](../examples/three-app/) (`main.ts` in 3D, `flat.ts` a 2D game).
 

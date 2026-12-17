@@ -335,6 +335,38 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
     }
   });
 
+  test('three: soft particles use the drawing camera and viewport, not the bias or the ground', async () => {
+    const effect = probe('aura.contact', (fx) => {
+      dot(fx);
+      fx.shape(ring, { name: 'floor', size: 1, color: 'primary', space: 'ground' });
+    });
+    const { webgl } = fakeWebgl();
+    const { scene, camera } = stage();
+    camera.position.z = 5;
+    const depth = new THREE.DepthTexture(640, 360);
+    let freed = false;
+    depth.addEventListener('dispose', () => { freed = true; });
+    const host = mountThree(THREE, { scene, camera, webgl, theme: neon, effects: [effect],
+      size: () => ({ width: 640, height: 360 }), softParticles: { depth, distance: 0.4 } });
+    assert.equal((await host.warmed).built, 2);
+    host.vfx.play(effect);
+    host.seek(0.1);
+    const lens = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.2, 80);
+    assert.equal(render(host, webgl, scene, lens), 2);
+    const materials = meshes(host).map((m) => m.material as THREE.ShaderMaterial);
+    for (const mesh of meshes(host)) {
+      const m = mesh.material as THREE.ShaderMaterial;
+      assert.equal(m.uniforms.uSceneDepth?.value, depth);
+      assert.deepEqual(m.uniforms.uContactViewport?.value.toArray(), [0, 0, 640, 360]);
+      const fade = mesh.geometry instanceof THREE.InstancedBufferGeometry ? 0.4 : 0;
+      assert.deepEqual(m.uniforms.uSoft?.value.toArray(), [0.2, 80, fade]);
+    }
+    host.dispose();
+    assert.equal(freed, false);
+    for (const m of materials) assert.equal(m.uniforms.uSceneDepth?.value, null);
+    depth.dispose();
+  });
+
   test('the probe needs the three programs it was written to need', () => {
     assert.equal(asked, 3);
   });

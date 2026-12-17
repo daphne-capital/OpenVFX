@@ -215,7 +215,8 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   const depthBias = depthTest ? Math.max(0, options.depthBias ?? 1) : 0;
   /** The shaders write their own depth. Off with depthBias 0, which leaves three's own depth untouched. */
   const deep = depthBias > 0;
-  const soft = options.softParticles && options.softParticles.distance > 0 ? options.softParticles : null;
+  const distance = options.softParticles?.distance ?? 0;
+  const soft = Number.isFinite(distance) && distance > 0 ? options.softParticles : undefined;
   const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
   const sceneColor = options.sceneColor;
   // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
@@ -360,7 +361,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
     blended(m, x, warp ? undefined : item.blend);
     if (soft && m.uniforms.uSoft) {
       const flat = item.kind !== 'ribbon' && (item.lying || (item.kind === 'shape' && item.screen));
-      m.uniforms.uSoft.value.z = flat ? 0 : soft.distance;
+      m.uniforms.uSoft.value.z = flat ? 0 : distance;
     }
     const clip = item.clip;
     const mask = clip?.mask ? pictureTexture(clip.mask) : null;
