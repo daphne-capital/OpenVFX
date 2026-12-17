@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "efe370e12882b998a9fb620e3ea4462c754b9021058327e3305617407e261f2c"
+    "effects/ice/ice-shelf-heat-pillars.ts": "21bca452459cbfee9e526adb9afbf5aedc7d435591e830e1674abc220a3ab2d9"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -141,6 +141,32 @@
           "crystalline ice soft glow mist",
           "radiant melting frost flecks",
           "frozen slab melting into light"
+        ]
+      },
+      "bubbleColumn": {
+        "e": [
+          "glowing bubbles rising in column",
+          "rising glowing bubble column",
+          "luminous bubbles ascending column"
+        ],
+        "c": [
+          "bioluminescent rising underwater bubbles",
+          "vertical stream of glowing bubbles",
+          "glowing aqua bubbles floating upward",
+          "pearl string bubbles rising"
+        ]
+      },
+      "rustySilt": {
+        "e": [
+          "rusty silt plume under ice",
+          "amber sediment plume beneath ice",
+          "murky rust silt under ice"
+        ],
+        "c": [
+          "under ice river sediment cloud",
+          "ochre mud plume below ice",
+          "brown silt billowing under shelf",
+          "turbid rusty water beneath ice"
         ]
       }
     },

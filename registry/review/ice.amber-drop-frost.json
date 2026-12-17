@@ -1,15 +1,15 @@
 {
   "id": "ice.amber-drop-frost",
-  "author": "build3-275",
+  "author": "build3-306",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/amber-drop-frost.ts": "07ef6b555ae07159100ff9dbebdf0f45acd2875744228e6769954a2698a0683f",
+    "effects/ice/amber-drop-frost.ts": "b69bc61e4a8dbdb94e8d818b3cb754ec2a45f1c16300de44a107d4f2e5070aeb",
     "shapes/amber-drop-frost.ts": "9d587373a88188930b35422c416b81c355a6a071a2080634a5c4afee9435ef18"
   },
   "sheet": "32f72470437743d913f7a07397b500b714199658f29dd41313f440d152554ea0",
-  "at": "2026-12-17T03:18:37.362Z",
+  "at": "2026-12-17T03:39:23.199Z",
   "history": []
 }

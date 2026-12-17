@@ -1,15 +1,15 @@
 {
   "id": "light.amber-rim-light-over-water",
-  "author": "build3-284",
+  "author": "build3-305",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/amber-rim-light-over-water.ts": "7f1bf9ed2947e12568c97db0f217138702ce9c356574c3b9afe7ecbba715f975",
+    "effects/light/amber-rim-light-over-water.ts": "c4e4e553edb741a49c92e2ac361650a1c9a5058b41b9592fd04677739ba51d6f",
     "shapes/light-amber-rim-light-over-water.ts": "53e0998d53baa6878a38959ef40f2f5a0ff3c70273e36f7800f15b39253e8061"
   },
   "sheet": "036d3cc3a5006fb8d68f042d3acf13c4a18e4524e60bc36b807b01b867b7dde6",
-  "at": "2026-12-17T03:26:12.471Z",
+  "at": "2026-12-17T03:39:11.566Z",
   "history": []
 }

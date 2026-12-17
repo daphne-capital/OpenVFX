@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-rim-light-over-water",
   "src": {
-    "effects/light/amber-rim-light-over-water.ts": "7f1bf9ed2947e12568c97db0f217138702ce9c356574c3b9afe7ecbba715f975"
+    "effects/light/amber-rim-light-over-water.ts": "c4e4e553edb741a49c92e2ac361650a1c9a5058b41b9592fd04677739ba51d6f"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -154,6 +154,19 @@
           "glowing curved planet horizon",
           "cyan space horizon arc",
           "bright atmospheric limb edge"
+        ]
+      },
+      "sunsetRidgeGlint": {
+        "e": [
+          "sunset ridge glint",
+          "sundown ridge edge flare",
+          "backlit sunset mountain ridge"
+        ],
+        "c": [
+          "golden ridge rim light",
+          "dusk trail horizon glint",
+          "sunset crest sparkles",
+          "warm sunset rays behind ridge"
         ]
       }
     },

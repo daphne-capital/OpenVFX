@@ -312,6 +312,8 @@ export default defineEffect({
   id: 'light.level-streaming-rings',
   title: 'Level streaming rings',
   category: 'light',
+  kind: 'rings',
+  objects: ['roofs', 'lantern'],
   source: 'level-streaming-rings/lantern-ring-first-glow',
   use: 'A lifted paper lantern spreads a warm streaming circle across dark ground, waking miniature village roofs one at a time while the outer rim stays notched and alive; place centred on the traveller and drive radius or warmth live.',
   find: {
@@ -397,6 +399,13 @@ export default defineEffect({
       params: { ringRadius: 1.5, revealSpeed: 0.5, glowWarmth: 0.65, motes: 0 },
       parts: { motes: { off: true } },
       volume: 0.6,
+    },
+    shadowReveal: {
+      about: 'A dark indigo wave expands through concentric rings to reveal the edge of a shadowed area.',
+      colors: ['#393065', '#181429', '#8077bc'],
+      params: { ringRadius: 2.25, revealSpeed: 0.5, glowWarmth: 0.6, motes: 0 },
+      glow: 0.12,
+      parts: { roofs: { off: true }, lantern: { off: true }, arcs: { off: true } },
     },
     wideHorizon: {
       about: 'A broad high-reach streaming ring waking oversized rooftops across a wide expanse of terrain.',

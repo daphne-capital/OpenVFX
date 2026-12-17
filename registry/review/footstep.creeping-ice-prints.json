@@ -1,0 +1,15 @@
+{
+  "id": "footstep.creeping-ice-prints",
+  "author": "build3-304",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/creeping-ice-prints.ts": "82701539c6f472d8f55e47ef7b8f2691a5c957c7d15b33bf1982bfb068cea8ec",
+    "shapes/creeping-ice-prints.ts": "3c660f6be7771492d41a82854630054d48619ec0bd1c73a26e100a3b610792a3"
+  },
+  "sheet": "578b48975b23cdc6503d38757930da142442e829295f62ef95ea275c5e9cc252",
+  "at": "2026-12-17T03:46:28.875Z",
+  "history": []
+}

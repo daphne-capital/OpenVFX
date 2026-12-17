@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/soft-focus-diffusion-glow.ts": "2b390474576cb9f30388dfbdbdbb86fd30359de71adccf6c979af5ee284c0a8e",
+    "effects/light/soft-focus-diffusion-glow.ts": "16f0043022e55a3fdd6f05fb17c90dcfd00c911a79848b33f542d5faa694a8a9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-soft-focus-diffusion-glow.ts": "2851fb6a02f813b75e5013003833140c278582b5f17aef413d9630f1662ef519",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -43,7 +43,8 @@
       "amberRose",
       "spreadingMist",
       "lensCircles",
-      "linenBulge"
+      "linenBulge",
+      "warmCrystal"
     ],
     "variantReach": {
       "candlelight": 1.745,
@@ -53,7 +54,8 @@
       "amberRose": 2.119,
       "spreadingMist": 2.5,
       "lensCircles": 2.048,
-      "linenBulge": 1.926
+      "linenBulge": 1.926,
+      "warmCrystal": 1.845
     },
     "closest": {
       "id": "light.backlit-amber-sap-glow",

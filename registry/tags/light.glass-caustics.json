@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.glass-caustics",
   "src": {
-    "effects/light/glass-caustics.ts": "9ff63d37645502f0c42d8fa5517924f2395d13e6495006f910e405dfcafbb140"
+    "effects/light/glass-caustics.ts": "443e0971e084eeefc1665ce63f1372c0e5f85b9e79e139cd54c88921fc62d727"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -123,6 +123,18 @@
           "matte glass internal shimmer",
           "steady frosted sphere light",
           "muted compact lens refraction"
+        ]
+      },
+      "crystalFlares": {
+        "e": [
+          "bright specks flaring in crystal",
+          "flaring light specks in crystal",
+          "twinkling bright flares inside crystal"
+        ],
+        "c": [
+          "crystal inclusion glints",
+          "sparkling quartz crystal flares",
+          "shimmering specks in clear crystal"
         ]
       }
     },

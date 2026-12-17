@@ -42,6 +42,16 @@ export default defineEffect({
         chips: { off: true },
       },
     },
+    waterFreeze: {
+      about: 'A clear water droplet freezes solid white from the base with fine rime veins.',
+      colors: ['#f4f8ff', '#d4e2f0', '#ffffff'],
+      glow: 0.15,
+      params: { radius: 1.08, breadth: 0.94, freezeTime: 0.56, spacing: 0.25, vein: 0.028, count: 14, scatter: 0.9 },
+      parts: {
+        drop: { colors: { primary: '#54b4e8', secondary: '#c8f0ff', core: '#ffffff' } },
+        frost: { colors: { primary: '#ffffff', secondary: '#cfdceb', accent: '#ffffff' } },
+      },
+    },
   },
   build(fx) {
     const { radius, breadth, freezeTime, spacing, vein, count, scatter } = fx.p;

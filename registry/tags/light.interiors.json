@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.interiors",
   "src": {
-    "effects/light/interiors.ts": "dae846ff5e67f214e5419b47904df57d3dc14daf52862119abb592488f65e454"
+    "effects/light/interiors.ts": "55be59279bdec16b148fdd11e56c03a5b6b7159e5a58e872f650c4f1c89cf1e2"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -119,6 +119,19 @@
           "clean dust free sun patch",
           "quiet fixed room light",
           "minimal steady window glow"
+        ]
+      },
+      "morningCreep": {
+        "e": [
+          "morning light creeping over nest",
+          "creeping golden morning sunlight",
+          "warm barless morning sun patch"
+        ],
+        "c": [
+          "slow sunrise light over ground",
+          "soft morning glow with motes",
+          "golden dawn light across nest",
+          "gentle warm daylight pool"
         ]
       }
     },

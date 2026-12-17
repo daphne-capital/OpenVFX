@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "a4cede18e7bfb9865483177f0fde750d1ed6ccb0811bc1aa1e57f8eb42717e50"
+    "effects/light/pwm-dimming-shimmer.ts": "ea0f57e426c294d83aac2fc607b4088300e44adbc212bb6264692541b7db8842"
   },
   "kind": "glow",
   "kind2": null,
@@ -132,6 +132,32 @@
           "hushed warm amber aura",
           "gentle settling warm motes",
           "lamp free warm glow"
+        ]
+      },
+      "warmGasBands": {
+        "e": [
+          "gas bands pulsing warm light",
+          "pulsing warm gas bands",
+          "warm glowing gas belts"
+        ],
+        "c": [
+          "rolling amber storm bands",
+          "horizontal warm light bands",
+          "breathing ochre gas clouds",
+          "soft glowing planetary belts"
+        ]
+      },
+      "slowDimmingWave": {
+        "e": [
+          "slow dimming light wave",
+          "gentle dimming light pulse",
+          "slow expanding twilight wave"
+        ],
+        "c": [
+          "quiet rest bay pulse",
+          "soft fading ring glow",
+          "calm moonlit light ripple",
+          "lamp free dimming wave"
         ]
       }
     },

@@ -95,6 +95,8 @@ export default defineEffect({
   id: 'light.polar',
   title: 'Crevasse seam',
   category: 'light',
+  kind: 'rim',
+  objects: [],
   source: 'polar/crevasse-seam',
   use: 'A glacier or ice sheet splits: play it centred on the spot where a dark seam opens, with cold blue light gathering in it, and stop it when the ice closes.',
   find: {
@@ -136,6 +138,32 @@ export default defineEffect({
     magma: {
       about: 'A glowing orange rift in cooling crust, with a heaving, wide gap and sparks of heat.',
       colors: ['#ff7a1f', '#7a1500', '#ffe9a8'], params: { gap: 1.1, glow: 1.8, pulse: 1.5, chips: 22 }, pitch: 0.8,
+    },
+    faceSplit: {
+      about: 'A vertical glowing crimson seam that parts and pulses down the centre, for a face or mask splitting open.',
+      colors: ['#ff244c', '#1f030d', '#ffe0b8'],
+      params: { length: 4.2, gap: 0.42, tilt: 0, jag: 0.35, drift: 1.8, glow: 2, pulse: 1.5, glints: 8, frost: 0, chips: 0 },
+      parts: {
+        seam: { rotation: 1.5708 },
+        light: { rotation: 1.5708, glow: 1.2 },
+        lips: { rotation: 1.5708 },
+        glints: { rotation: 1.5708, size: 0.85 },
+        frost: { off: true },
+        chips: { off: true },
+      },
+    },
+    seamReflection: {
+      about: 'A crisp glass light reflection split and offset along a straight dark seam with sharp specular glints.',
+      colors: ['#cceeff', '#07101c', '#ffffff'],
+      params: { length: 5, gap: 0.32, tilt: 18, jag: 0, drift: 0, glow: 1.15, pulse: 1.4, glints: 12, frost: 0, chips: 0 },
+      parts: {
+        light: { offset: [0.55, 0.2], stretch: [0.72, 0.65], opacity: 0.85 },
+        lips: { size: 1.2, glow: 1.15 },
+        glints: { size: 1.15 },
+        frost: { off: true },
+        chips: { off: true },
+      },
+      volume: 0.35,
     },
   },
   build(fx) {

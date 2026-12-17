@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/amber-drop-frost.ts": "07ef6b555ae07159100ff9dbebdf0f45acd2875744228e6769954a2698a0683f",
+    "effects/ice/amber-drop-frost.ts": "b69bc61e4a8dbdb94e8d818b3cb754ec2a45f1c16300de44a107d4f2e5070aeb",
     "shapes/amber-drop-frost.ts": "9d587373a88188930b35422c416b81c355a6a071a2080634a5c4afee9435ef18"
   },
   "core": "6c72e12c",
@@ -33,13 +33,15 @@
       "needle",
       "syrup",
       "sleet",
-      "tar"
+      "tar",
+      "waterFreeze"
     ],
     "variantReach": {
       "needle": 1.401,
       "syrup": 1.416,
       "sleet": 1.412,
-      "tar": 1.398
+      "tar": 1.398,
+      "waterFreeze": 1.206
     },
     "closest": {
       "id": "weather.storm-glass-flasks",

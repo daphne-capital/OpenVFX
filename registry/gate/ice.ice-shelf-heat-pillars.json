@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "efe370e12882b998a9fb620e3ea4462c754b9021058327e3305617407e261f2c",
+    "effects/ice/ice-shelf-heat-pillars.ts": "21bca452459cbfee9e526adb9afbf5aedc7d435591e830e1674abc220a3ab2d9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-ice-shelf-heat-pillars.ts": "c5ec3ca1613c0408a3a919a0e01e1f505a6d8b746f0ae6aee85ed476557f7f6e"
   },
@@ -42,7 +42,9 @@
       "magma",
       "compact",
       "still",
-      "meltGlow"
+      "meltGlow",
+      "bubbleColumn",
+      "rustySilt"
     ],
     "variantReach": {
       "abyssal": 2.385,
@@ -50,7 +52,9 @@
       "magma": 2.385,
       "compact": 1.378,
       "still": 2.968,
-      "meltGlow": 2.226
+      "meltGlow": 2.226,
+      "bubbleColumn": 1.732,
+      "rustySilt": 2.385
     },
     "closest": {
       "id": "smoke.drift-bands",

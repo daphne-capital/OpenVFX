@@ -1,0 +1,15 @@
+{
+  "id": "fire.spark-scatter-flight",
+  "author": "build3-286",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/fire/spark-scatter-flight.ts": "1eaf8947c7df9967acee028b63607e9bacf36a64d29e0abb28522f3c0cf777bf",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
+  },
+  "sheet": "6331818d9936d4a14cc375b417918da8e58f9a672c8dd2ac6cf7456fe041fddd",
+  "at": "2026-12-17T03:33:39.301Z",
+  "history": []
+}

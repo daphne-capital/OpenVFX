@@ -371,6 +371,29 @@ export default defineEffect({
       parts: { glints: { off: true } },
       volume: 0.5,
     },
+    crystalFlares: {
+      about: 'Bright specks flaring and twinkling densely inside a clear pale crystal with quiet faceted refraction.',
+      colors: ['#e0f5ff', '#7cc4fa', '#fff3b0'],
+      glow: 1.45,
+      density: 1.75,
+      speed: 1.15,
+      params: {
+        radius: 1.6,
+        arcSpan: 0.65,
+        arcWidth: 0.5,
+        causticBands: 5,
+        dispersion: 1.3,
+        sweepSpeed: 1,
+        glassThickness: 1.55,
+        glints: 22,
+      },
+      parts: {
+        causticCore: { opacity: 0.3 },
+        prismRim: { opacity: 0.72 },
+        lightArcs: { off: true },
+        glints: { size: 1.65, brightness: 1.55 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

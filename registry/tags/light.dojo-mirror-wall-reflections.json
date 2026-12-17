@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dojo-mirror-wall-reflections",
   "src": {
-    "effects/light/dojo-mirror-wall-reflections.ts": "695aefc37831976dec1b855964adfc727b56f447e5c719e7010cd6acb2707bc7"
+    "effects/light/dojo-mirror-wall-reflections.ts": "7c48333cdc1d6b126730fcc9514455f9a8680fe44d13ba5da33767a2b88682ad"
   },
   "kind": "reflect",
   "kind2": null,
@@ -137,6 +137,34 @@
           "cold hazy window reflections",
           "fogged mirror glow band",
           "chilly misty room lamps"
+        ]
+      },
+      "rainyLampGlow": {
+        "e": [
+          "raindrops blurring paper lamp glow",
+          "rain blurred lantern window",
+          "wet glass paper lamp halo",
+          "rainy night lantern glow"
+        ],
+        "c": [
+          "falling rain warm lamp light",
+          "misty wet window lantern",
+          "amber lamp haze in rain",
+          "raindrops over warm window"
+        ]
+      },
+      "dimGlassReflection": {
+        "e": [
+          "drifting dim reflection in glass",
+          "faint glass reflection drift",
+          "dim hazy mirror sheen",
+          "ghostly pale window reflection"
+        ],
+        "c": [
+          "subtle dark glass shimmer",
+          "muted floating pane reflection",
+          "slow misted mirror gleam",
+          "soft shadow reflection glass"
         ]
       }
     },

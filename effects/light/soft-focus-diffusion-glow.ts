@@ -397,6 +397,14 @@ export default defineEffect({
       params: { bleedRadius: 1.6, bloomWarmth: 0.95, weaveAmount: 2, breathDepth: 1.85, motes: 0, glints: 0 },
       parts: { rays: { off: true }, motes: { off: true }, glints: { off: true } },
     },
+    warmCrystal: {
+      about: 'A soft warm amber-peach crystal glow with subtle six-point facet shimmer and gentle inner glints.',
+      colors: ['#ffaa55', '#e8683a', '#fff1c7'],
+      speed: 0.6,
+      glow: 1.2,
+      params: { bleedRadius: 1.55, bloomWarmth: 1.85, weaveAmount: 0.15, rayCount: 6, rayLength: 0.4, breathDepth: 0.5, motes: 0, glints: 14 },
+      parts: { rays: { opacity: 0.22, size: 0.68 }, bleedRing: { off: true }, motes: { off: true }, glints: { size: 0.82 } },
+    },
   },
   build(fx) {
     make(fx, false);

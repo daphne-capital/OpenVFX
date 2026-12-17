@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.level-streaming-rings",
   "src": {
-    "effects/light/level-streaming-rings.ts": "94dacf5c4ba89ca8a0f9869f925a855e17cbe0f6ad52f653df23787131b28f78"
+    "effects/light/level-streaming-rings.ts": "230a178e8e71fbfb8c9a6ea71efd5005b4900721953acf00a818eb92e011feb0"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -101,12 +101,16 @@
       "festivalRing": {
         "e": [
           "red gold festival ring",
-          "sparking lantern pulse"
+          "sparking lantern pulse",
+          "warm lantern pulsing inside cluster",
+          "festival lantern among rooftops",
+          "pulsing paper lantern"
         ],
         "c": [
           "swift festival reveal",
           "dense ember aura",
-          "celebration light ring"
+          "celebration light ring",
+          "golden village circle"
         ]
       },
       "quietHearth": {
@@ -129,6 +133,16 @@
           "far reaching light",
           "large world scan",
           "expansive map radius"
+        ]
+      },
+      "shadowReveal": {
+        "e": [
+          "concentric dark ring reveal",
+          "expanding shadow ring",
+          "dark indigo ripple"
+        ],
+        "c": [
+          "circular area reveal"
         ]
       }
     },

@@ -9,6 +9,8 @@ export default defineEffect({
   id: 'light.interiors',
   title: 'Window light',
   category: 'light',
+  kind: 'lightcast',
+  objects: [],
   use: 'A sunlit room: play it in front of an interior wall and floor and it slides a square of window sun from the sill across the boards and up the far wall; stop it when the light moves on.',
   find: {
     en: ['window light', 'sunlight patch', 'sunbeam on floor', 'morning sun', 'interior light', 'window sunlight', 'light through window', 'dust in sunlight', 'room light'],
@@ -48,6 +50,14 @@ export default defineEffect({
     still: {
       about: 'A short, small patch that barely moves, with no dust.',
       params: { walkSpeed: 0.6, size: 0.7, dust: 0 }, parts: { dust: { off: true } },
+    },
+    morningCreep: {
+      about: 'Warm golden morning sunlight without window bars, slowly creeping low across a nest or ground surface with drifting motes.',
+      colors: ['#ffcf66', '#ff9b3d', '#ffe799', '#fff9db'],
+      speed: 0.5,
+      glow: 1.4,
+      stretch: [1.25, 0.48],
+      params: { sillHeight: 0.35, walkSpeed: 0.7, edgeSoftness: 1, size: 1.15, bars: 0, lean: 0.85, dimming: 1, dust: 16 },
     },
   },
   build(fx) {

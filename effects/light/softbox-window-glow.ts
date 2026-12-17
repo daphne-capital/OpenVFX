@@ -365,6 +365,8 @@ export default defineEffect({
   id: 'light.softbox-window-glow',
   title: 'Softbox Window Glow',
   category: 'light',
+  kind: 'lightcast',
+  objects: [],
   use: 'Morning daylight or a studio softbox casts a slanted multi-pane window grid with soft volumetric shafts, drifting sunlit dust motes and warm catchlights; hold over a character or room and stop when the light closes.',
   find: {
     en: [
@@ -468,6 +470,18 @@ export default defineEffect({
       about: 'A city shopfront glow through studio glass: vivid magenta-cyan sash panes with lively shimmering motes and catchlights.',
       colors: ['#ff47b6', '#4a26c9', '#3cf0ff', '#ffffff'],
       params: { barCount: 3, shadowSoftness: 0.42, lightWarmth: 0.85, driftAmount: 1.8, moteRate: 24, glintRate: 14 },
+    },
+    paleWindowRim: {
+      about: 'A pale pearly light rim edging a quiet four-pane sash window with subdued misty glass and a soft luminous border.',
+      colors: ['#e6eef7', '#68798c', '#f5f9ff', '#ffffff'],
+      glow: 1.25,
+      params: { barCount: 1, shadowSoftness: 0.34, lightWarmth: 0.52, beamSlant: 0.08, driftAmount: 0.35, moteRate: 4, glintRate: 3 },
+      parts: {
+        windowPanes: { colors: ['#6c7d91', '#f2f7fc'], brightness: 0.72 },
+        rimSheen: { colors: ['#ffffff', '#eef6ff'], size: 1.7, brightness: 1.75 },
+        lightShafts: { colors: ['#aebfcf', '#e8f1fa'], brightness: 0.45 },
+        floorPool: { off: true },
+      },
     },
   },
   build(fx) {

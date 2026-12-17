@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.soft-focus-diffusion-glow",
   "src": {
-    "effects/light/soft-focus-diffusion-glow.ts": "2b390474576cb9f30388dfbdbdbb86fd30359de71adccf6c979af5ee284c0a8e"
+    "effects/light/soft-focus-diffusion-glow.ts": "16f0043022e55a3fdd6f05fb17c90dcfd00c911a79848b33f542d5faa694a8a9"
   },
   "kind": "glow",
   "kind2": null,
@@ -158,6 +158,20 @@
           "curtain weave halo",
           "flax fabric glowing rim",
           "swelling linen haze"
+        ]
+      },
+      "warmCrystal": {
+        "e": [
+          "soft warm glow from crystal",
+          "warm crystal glow",
+          "soft amber crystal light",
+          "salt lamp warm glow"
+        ],
+        "c": [
+          "warm glowing crystal aura",
+          "peach amber crystal radiance",
+          "cozy warm gem light",
+          "gentle crystal halo pulse"
         ]
       }
     },

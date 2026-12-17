@@ -305,6 +305,8 @@ export default defineEffect({
   id: 'light.siphonophore-chain-glow',
   title: 'Siphonophore Chain Glow',
   category: 'light',
+  kind: 'pathpulse',
+  objects: ['stemChain', 'floatCrown'],
   source: 'siphonophore-chain-glow/siphosome-stem-fuse-run',
   use: 'A pale bioluminescent glow ignites at the top float of a hanging deep-sea siphosome chain and burns downward like a fuse, lighting each linked zooid segment in turn and leaving a dimming afterglow.',
   find: {
@@ -377,6 +379,17 @@ export default defineEffect({
     },
   },
   variants: {
+    cablePulse: {
+      about: 'A pale silver pulse travels down a taut cable and leaves a short streak of light.',
+      colors: ['#a2d6ef', '#29476d', '#eefaff'],
+      params: { stemLength: 2.3, glowWidth: 1.05, segmentGap: 0.5, trailLength: 0.3, sway: 0.1, plankton: 0, sparks: 0 },
+      parts: {
+        floatCrown: { off: true },
+        stemChain: { stretch: [0.52, 1] },
+        stemTrail: { stretch: [0.6, 1] },
+        fuseHead: { size: 0.9 },
+      },
+    },
     abyssalBlue: {
       about: 'Deep-trench bioluminescence: an electric cyan-indigo pulse racing swiftly down a tightly packed glowing chain.',
       colors: ['#47f0ff', '#1b47b8', '#a8ffef'],

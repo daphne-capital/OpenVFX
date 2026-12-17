@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.polar",
   "src": {
-    "effects/light/polar.ts": "58c76cc4ceb44356db995100ec3b01f567a93df56e744603a89aa0d4e4df2acf"
+    "effects/light/polar.ts": "8335ece3f875574392017fdf38c75354db005a49a2a1a81b12dcee3788525922"
   },
   "kind": "rim",
   "kind2": null,
@@ -119,6 +119,30 @@
           "fiery volcanic ground crack",
           "wide molten spark seam",
           "burning earth split"
+        ]
+      },
+      "faceSplit": {
+        "e": [
+          "glowing seam splitting face",
+          "vertical glowing face split",
+          "crimson vertical seam opening"
+        ],
+        "c": [
+          "splitting mask glow seam",
+          "monster face crack light",
+          "pulsing vertical light rift"
+        ]
+      },
+      "seamReflection": {
+        "e": [
+          "light reflection split at seam",
+          "split glass reflection streak",
+          "specular reflection seam break"
+        ],
+        "c": [
+          "diagonal glass gleam split",
+          "broken light reflection line",
+          "crisp white seam glint"
         ]
       }
     },

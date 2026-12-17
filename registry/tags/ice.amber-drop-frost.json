@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.amber-drop-frost",
   "src": {
-    "effects/ice/amber-drop-frost.ts": "07ef6b555ae07159100ff9dbebdf0f45acd2875744228e6769954a2698a0683f"
+    "effects/ice/amber-drop-frost.ts": "b69bc61e4a8dbdb94e8d818b3cb754ec2a45f1c16300de44a107d4f2e5070aeb"
   },
   "kind": "creep",
   "kind2": null,
@@ -122,6 +122,20 @@
           "pitch droplet turning dull",
           "wet black bead setting matte",
           "oil drop dulling matte"
+        ]
+      },
+      "waterFreeze": {
+        "e": [
+          "water drops freezing white",
+          "water droplet turning white ice",
+          "clear drop freezing white frost"
+        ],
+        "c": [
+          "dew drop freezing white",
+          "dew stiffening white rime",
+          "frozen white water droplet",
+          "white frost creeping water drop",
+          "water bead turning snowy white"
         ]
       }
     },

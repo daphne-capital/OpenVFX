@@ -336,6 +336,25 @@ export default defineEffect({
       params: { breathPeriod: 2, depthRange: 0.84, warmTint: 1.85, bulbSize: 0.95, haloReach: 1.75, shimmerBands: 1, dustCount: 9, glints: 0 },
       parts: { lamp: { off: true }, rays: { off: true } },
     },
+    warmGasBands: {
+      about: 'Horizontal warm ochre and rust gas bands rolling and pulsing softly with golden light across a wide lamp-free glow.',
+      colors: ['#ffaa3b', '#8c2d0e', '#ffd980', '#fff4d1'],
+      speed: 0.85,
+      stretch: [1.52, 0.92],
+      intensity: 1.2,
+      glow: 1.25,
+      params: { breathPeriod: 2, depthRange: 0.72, warmTint: 1.95, bulbSize: 0.85, haloReach: 2.15, shimmerBands: 6, dustCount: 0, glints: 0 },
+      parts: { lamp: { off: true }, rays: { off: true }, pulseRing: { off: true } },
+    },
+    slowDimmingWave: {
+      about: 'A slow, hushed twilight light wave expanding and dimming gently outward without a lamp or stray sparks.',
+      colors: ['#6ec6ff', '#1c4078', '#b8e4ff', '#f2faff'],
+      speed: 0.55,
+      stretch: [1.2, 0.92],
+      glow: 1.25,
+      params: { breathPeriod: 2, depthRange: 0.82, warmTint: 0.6, bulbSize: 0.85, haloReach: 1.65, shimmerBands: 3, dustCount: 0, glints: 0 },
+      parts: { lamp: { off: true }, rays: { off: true }, pulseRing: { brightness: 1.35 } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -385,6 +385,21 @@ export default defineEffect({
       },
       pitch: 0.78,
     },
+    sunsetRidgeGlint: {
+      about: 'Backlit dusk mountain ridge silhouetted against warm sundown rays with a sharp amber-gold glint and sparkling edge flares along its crest.',
+      colors: ['#ff7a1f', '#24111c', '#fff3b8'],
+      glow: 1.15,
+      speed: 0.9,
+      params: { span: 3.3, rimThickness: 0.72, crestArch: 1.15, shimmer: 1.4, raySpread: 1.1, glintRate: 18, mistRate: 0 },
+      parts: {
+        rimHalo: { offset: [0, 0.1], brightness: 0.78 },
+        waterReflection: { off: true },
+        rippleBands: { off: true },
+        mistMotes: { off: true },
+        waterGlints: { offset: [0, 0.7], stretch: [0.8, 0.65], size: 1.4 },
+      },
+      pitch: 0.94,
+    },
   },
   build(fx) {
     make(fx, false);
