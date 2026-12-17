@@ -7,6 +7,7 @@ import { dirname, join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
 import { readKinds } from './kinds.mjs';
+import { readRoles, roleSource } from './role-record.mjs';
 import { prebuiltBase } from './prebuilt.mjs';
 import { qualityOf, readTags } from './records.mjs';
 import { stripComments } from './scan.mjs';
@@ -113,11 +114,16 @@ function aboutOf(file) {
   return first.startsWith('//') ? first.replace(/^\/\/\s*/, '').trim() : '';
 }
 
+// Hash the exact bytes installed in a game. Gate and review hashes still describe the unmodified source.
+export function publishedBytes(path) {
+  return path.startsWith('effects/') ? roleSource(ROOT, path).bytes : readFileSync(join(ROOT, path));
+}
+
 const fileInfoCache = new Map();
 export function fileInfo(path) {
   let info = fileInfoCache.get(path);
   if (!info) {
-    const bytes = readFileSync(join(ROOT, path));
+    const bytes = publishedBytes(path);
     info = { path, sha256: sha256(bytes), bytes: bytes.length };
     fileInfoCache.set(path, info);
   }
@@ -403,7 +409,9 @@ export async function collect() {
   const kindIds = new Set(kinds.keys());
   const effects = [];
   for (const file of effectFiles()) {
-    const def = (await load(file)).default;
+    const original = (await load(file)).default;
+    const { roles } = readRoles(ROOT, file);
+    const def = roles ? Object.freeze({ ...original, roles }) : original;
     if (!def || typeof def.id !== 'string') throw new Error(`${file} has no default export from defineEffect`);
     const summary = describeEffect(def, theme);
     // Without its own `reduced`, an effect's reduced build is the normal one minus flashes and warps: no new names.
@@ -423,6 +431,7 @@ export async function collect() {
       params: Object.fromEntries(Object.entries(def.params).map(([n, p]) => [n, { default: p.default, min: p.min, max: p.max, about: p.about }])),
       source: def.source ?? null,
       layers: summary.kinds, layerCount: summary.layers.length, parts, unnamedLayers,
+      ...(roles ? { roles } : {}),
       variants: Object.entries(def.variants ?? {}).map(([name, v]) => ({ name, about: String(v?.about ?? ''), style: variantStyle(v) })),
       sounds: summary.sounds, feel: summary.feel, signals: summary.signals,
       flashes: summary.flashes, warps: summary.warps, warpsWithFallback: summary.warpsWithFallback, moves: summary.moves,
@@ -456,6 +465,7 @@ function compact(record) {
     layers: record.layers, parts: record.parts.map((p) => p.name), variants: record.variants.map((v) => ({ name: v.name, about: v.about })), sounds: [...new Set(record.sounds.map((s) => s.name))],
     feel: record.feel.length > 0, flash: record.flashes > 0, warp: record.warps > 0,
     kind: record.kind, objects: record.objects, aliases: record.aliases, quality: record.quality,
+    ...(record.roles ? { roles: record.roles } : {}),
     verified: record.verified, files: record.files.map((f) => f.path), hash: record.hash,
   };
 }
@@ -510,10 +520,11 @@ export function warningsOf(data) {
  * the library with no build step: only a registry published with its plain JavaScript files (--out <dir> --js) says so.
  */
 export async function buildRegistry({ js = false } = {}) {
+  fileInfoCache.clear();
   const data = await collect();
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   const outputs = new Map();
-  outputs.set('effects/index.ts', effectIndexSource(effectFiles()));
+  outputs.set('effects/index.ts', effectIndexSource(effectFiles(), { root: ROOT }));
 
   const runtime = {};
   for (const [name, set] of Object.entries(data.sets)) {

@@ -59,6 +59,7 @@ describe('generated files', () => {
       assert.deepEqual(record.files.map((f) => f.path), entry.files);
       for (const f of record.files) assert.deepEqual(f, fileInfo(f.path));
       assert.equal(contentHash(record.files), entry.hash);
+      assert.deepEqual(entry.roles, record.roles, `${entry.id}: the part map is also in the compact index`);
       assert.equal(typeof entry.verified, 'boolean');
     }
   });

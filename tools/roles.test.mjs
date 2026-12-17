@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { ROOT, effectFile, fileHash, partEvidence } from './lib/evidence.mjs';
 import { drawnParts, readRoles, roleProblems, rolesFile } from './lib/role-record.mjs';
 import { assignRoles, decideRole } from './roles.mjs';
+import { withPartRoles } from './vfx.mjs';
+import { effectIndexSource } from './lib/effects.mjs';
 
 const id = 'impact.test';
 const file = effectFile(id);
@@ -66,6 +68,16 @@ test('absence is optional, malformed and stale records are not published', (t) =
   writeFileSync(join(root, file), 'two');
   assert.equal(readRoles(root, file).roles, undefined);
   assert.match(readRoles(root, file).problems[0], /stale/);
+});
+
+test('typed exports carry the map once, while effects with no record keep their original bytes', () => {
+  const original = Buffer.from('export default defineEffect<Inputs>({ id: \'impact.test\' });');
+  const roles = { badge: 'ornament' };
+  const annotated = withPartRoles(original, roles);
+  assert.ok(annotated.toString().includes(`roles: ${JSON.stringify(roles)},`));
+  assert.equal(withPartRoles(annotated, roles), annotated);
+  assert.equal(withPartRoles(original, undefined), original);
+  assert.match(effectIndexSource(['effects/impact/hit-spark.ts'], { root: ROOT }), /withRoles\(e0, .*"burst":"cue"/);
 });
 
 test('live evidence includes variant-only layers and ground flags', async () => {

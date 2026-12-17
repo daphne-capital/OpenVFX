@@ -12,7 +12,7 @@ export async function bundle(entry, { minify = false, format = 'iife', globalNam
         setup(b) {
           b.onResolve({ filter: /effects\/index\.ts$/ }, () => ({ path: join(ROOT, 'effects', 'index.ts'), namespace: 'subset' }));
           b.onLoad({ filter: /.*/, namespace: 'subset' }, () => ({
-            contents: effectIndexSource(selectedEffectFiles(only)),
+            contents: effectIndexSource(selectedEffectFiles(only), { root: ROOT }),
             resolveDir: join(ROOT, 'effects'),
             loader: 'ts',
           }));

@@ -33,6 +33,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { ROOT, effectFiles, effectIndexSource } from './effects.mjs';
+import { roleSource } from './role-record.mjs';
 
 export const FORMAT = 1;
 /** The global a classic script defines. */
@@ -105,6 +106,9 @@ function sourcePlugin() {
   return {
     name: 'openvfx-source',
     setup(b) {
+      b.onLoad({ filter: /[\\/]effects[\\/][^\\/]+[\\/][^\\/]+\.ts$/, namespace: 'file' }, (args) => ({
+        contents: roleSource(ROOT, posix(relative(ROOT, args.path))).bytes, loader: 'ts', resolveDir: dirname(args.path),
+      }));
       b.onResolve({ filter: /(?:^|[\\/])index\.ts$/ }, (args) => {
         if (args.kind === 'entry-point' || resolve(args.resolveDir || ROOT, args.path) !== index) return undefined;
         return { errors: [{ text: `${posix(relative(ROOT, args.importer))} imports effects/index.ts. A published file takes its effects as an argument.` }] };
