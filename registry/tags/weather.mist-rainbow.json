@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.mist-rainbow",
+  "search": {
+    "variants": {
+      "mistPulse": {
+        "e": [
+          "faint pale mist pulse",
+          "soft fog puff",
+          "pale mist billow"
+        ],
+        "c": [
+          "faint fog pulse"
+        ]
+      }
+    }
+  }
+}

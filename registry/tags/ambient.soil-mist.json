@@ -203,12 +203,15 @@
           "grey mist rolling over water",
           "grey fog over lake water",
           "rolling mist over water",
-          "lake fog bank"
+          "lake fog bank",
+          "silver mist over dark water",
+          "silvery lake mist"
         ],
         "c": [
           "grey mist over lake shore",
           "fog rolling over water",
-          "low mist over dark water"
+          "low mist over dark water",
+          "silver fog on water"
         ]
       },
       "shiveringGreyFog": {

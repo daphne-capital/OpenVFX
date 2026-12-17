@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.ember-sink",
+  "search": {
+    "variants": {
+      "fallingPlates": {
+        "e": [
+          "metal plates falling with sparks",
+          "steel sheets crashing together"
+        ],
+        "c": [
+          "dropping stack of metal plates"
+        ]
+      }
+    }
+  }
+}

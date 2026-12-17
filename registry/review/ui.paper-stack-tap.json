@@ -1,0 +1,15 @@
+{
+  "id": "ui.paper-stack-tap",
+  "author": "astra-build-1631",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/paper-stack-tap.ts": "b20cab3a672edcdf63f6fe2b38be5319d52e7914c4932c3245eaaed7200bd035",
+    "shapes/paper-stack-tap.ts": "c48aca512f5459add6a3cce09ed66c388abceb4ffe030369b79536bb53e7862f"
+  },
+  "sheet": "5dd5d8ee9f6be7ef1e4f69e518a0a0d5d83231aba7d11d0215a87728858ab9c0",
+  "at": "2026-12-17T17:34:17.183Z",
+  "history": []
+}

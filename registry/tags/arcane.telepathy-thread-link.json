@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.telepathy-thread-link",
   "src": {
-    "effects/arcane/telepathy-thread-link.ts": "ced2b5246fc8112452ddf8eaa0cba7a59be4ef0810c0ce1b329c9c4979a17926"
+    "effects/arcane/telepathy-thread-link.ts": "35d2564b49442db9a8955ea75dab3aae34790fd35930becee8151c1ac04370a8"
   },
   "kind": "cord",
   "kind2": "pathpulse",
@@ -137,6 +137,17 @@
           "glowing light strands between branches",
           "luminous nature connection lines",
           "firefly light threads in woods"
+        ]
+      },
+      "nodePulse": {
+        "e": [
+          "pulsing light lines connecting nodes",
+          "glowing lines between nodes",
+          "pulsing node connection"
+        ],
+        "c": [
+          "signals travelling between two nodes",
+          "blue network link"
         ]
       }
     },

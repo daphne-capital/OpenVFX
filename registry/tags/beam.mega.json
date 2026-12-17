@@ -2,7 +2,7 @@
   "v": 1,
   "id": "beam.mega",
   "src": {
-    "effects/beam/mega.ts": "f01a69e114a0dca779ce85af4bc3f1f12004cb73b93c7a0695ac7b4ab31736ad"
+    "effects/beam/mega.ts": "ce009c3ee307446a7836d893ff3bccab4d3a08e497ecc56fe673d53747e19802"
   },
   "kind": "other",
   "kind2": null,
@@ -127,6 +127,17 @@
           "brief mega laser shot",
           "fast windup energy burst",
           "rapid light cannon"
+        ]
+      },
+      "solarWake": {
+        "e": [
+          "solar plasma shockwave trail",
+          "golden plasma shock rings",
+          "solar beam ember trail"
+        ],
+        "c": [
+          "sun flare wake",
+          "fiery energy ripple"
         ]
       }
     },

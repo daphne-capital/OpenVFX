@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.skin-glint",
+  "search": {
+    "variants": {
+      "twinSkip": {
+        "e": [
+          "two tiny glints skipping skin",
+          "twin cheek highlights"
+        ],
+        "c": [
+          "paired glints sweep across skin"
+        ]
+      }
+    }
+  }
+}

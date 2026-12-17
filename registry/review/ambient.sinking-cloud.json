@@ -1,14 +1,14 @@
 {
   "id": "ambient.sinking-cloud",
-  "author": "astra-build-1550",
+  "author": "astra-build-1625",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/sinking-cloud.ts": "037bf2c8d7ebd9df4e27248dfd1a08d43dbab9f6d0bfed2be0df14f2b3815275"
+    "effects/ambient/sinking-cloud.ts": "026163840b409c616d0c2c21f53173f984beaa060d8f19e250d565bd8e39a46a"
   },
   "sheet": "5c110ecb975200f051ac6704a1759ca5143a456214c5cf649b6f13ced09ea879",
-  "at": "2026-12-17T17:01:41.891Z",
+  "at": "2026-12-17T17:25:13.313Z",
   "history": []
 }

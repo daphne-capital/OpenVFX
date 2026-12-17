@@ -1,16 +1,16 @@
 {
   "id": "aura.pulse-ring",
-  "author": "build-d-759",
+  "author": "astra-build-1649",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/aura/pulse-ring.ts": "afc7d1006d257651fede2c987996fbbe94d86a1cc047a8a4b17d31e19e56beeb",
+    "effects/aura/pulse-ring.ts": "fc4282c1052853489362b4d1e58ae0e497ff15652c917fc74704cca2aef9394a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/pulse-ring.ts": "7b8b620dc80d3089b47ed5c0eda1f8ea3ea93ef81e3e6e9494af81553a12dd9c"
   },
   "sheet": "84eb3dfc16ccff0502c46995110ed84683beb5a01199c7b9b9b4e413aa7fed98",
-  "at": "2026-12-17T11:15:24.890Z",
+  "at": "2026-12-17T17:33:34.721Z",
   "history": []
 }

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.metal-fog",
+  "search": {
+    "variants": {
+      "metalSpecks": {
+        "e": [
+          "tiny metal specks lifting off",
+          "floating steel filings"
+        ],
+        "c": [
+          "rising silver dust"
+        ]
+      }
+    }
+  }
+}

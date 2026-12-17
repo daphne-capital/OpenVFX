@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/crystal-dust-unveiling.ts": "175880ec3464a92abc9131ff682a50906569993259c9d794deb6ff2cba23975a",
+    "effects/arcane/crystal-dust-unveiling.ts": "01ec623a49838080435ede418c354e9a14537a5493f3ae888fcba6f10b8c8444",
     "shapes/arcane-crystal-dust-unveiling.ts": "f39ed36392852b06d28a3410359480150273828e60d0b71cd238777415dd8710"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 138,
@@ -32,11 +32,13 @@
       "glints"
     ],
     "variants": [
+      "flashGrowth",
       "dustInBeams",
       "rubySilk",
       "frost"
     ],
     "variantReach": {
+      "flashGrowth": 1.019,
       "dustInBeams": 1.673,
       "rubySilk": 1.901,
       "frost": 1.279

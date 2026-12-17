@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "destruction.clock-hand-bounce",
+  "search": {
+    "variants": {
+      "snowClock": {
+        "e": [
+          "white specks falling on clock",
+          "snow on clock face"
+        ],
+        "c": [
+          "snowy winter countdown"
+        ]
+      }
+    }
+  }
+}

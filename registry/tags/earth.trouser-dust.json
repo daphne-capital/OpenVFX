@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.trouser-dust",
+  "search": {
+    "variants": {
+      "claws": {
+        "e": [
+          "pale dust falling from claws",
+          "talons shedding fine powder"
+        ],
+        "c": [
+          "dusty paw after digging"
+        ]
+      }
+    }
+  }
+}

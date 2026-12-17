@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.turndown-mint-fold",
   "src": {
-    "effects/ambient/turndown-mint-fold.ts": "dfdbadedde28633e2febdb0a1ffc3a43620ba61d148f0f8c89f546dd561f6be9"
+    "effects/ambient/turndown-mint-fold.ts": "4bc44bac53c2405a35eadaf1de4055ea1bfa3b63d82273beb69bf10cb3c0ffed"
   },
   "kind": "rings",
   "kind2": null,
@@ -174,6 +174,17 @@
         ],
         "c": [
           "torch lights the ground"
+        ]
+      },
+      "chalkBreeze": {
+        "e": [
+          "soft breeze lifting floor chalk",
+          "chalk dust rising",
+          "wind lifting chalk powder"
+        ],
+        "c": [
+          "fading chalk line",
+          "fine white dust"
         ]
       }
     },

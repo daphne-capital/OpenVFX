@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wicking-grain",
   "src": {
-    "effects/ambient/wicking-grain.ts": "431840b48bf10001143ab19e4aec661feae948bd579e59097792b600a9ba4032"
+    "effects/ambient/wicking-grain.ts": "c8a30453f72b2ddc74106c47cd74f9feea2f99d4d93748ea00003f44f23e31aa"
   },
   "kind": "creep",
   "kind2": null,
@@ -96,6 +96,16 @@
         "c": [
           "sticky sap droplets",
           "low resin buildup"
+        ]
+      },
+      "dampLine": {
+        "e": [
+          "damp white line creeping up",
+          "rising white water streak",
+          "moisture creeping upward"
+        ],
+        "c": [
+          "single wet trail"
         ]
       }
     },

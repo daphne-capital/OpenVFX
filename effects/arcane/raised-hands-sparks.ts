@@ -286,6 +286,17 @@ export default defineEffect({
     handRaise: { default: 1, min: 0.35, max: 1.6, about: 'How high the hands lift and how wide the fingers fan open during the bloom.' },
   },
   variants: {
+    muzzleBloom: {
+      about: 'Place this flash at a barrel tip for a glowing five-petal coral flower that scatters golden pollen.',
+      colors: ['#ff4271', '#ffbd3a', '#ff955e', '#fff7a2'],
+      speed: 1.85,
+      params: { bloomSize: 1.22, handRaise: 0.58, handSpread: 0.45, petals: 5, sparkCount: 20, sparkReach: 1.22, glintCount: 16 },
+      parts: {
+        hands: { off: true },
+        ribbons: { off: true },
+        sparks: { size: 0.53, colors: ['#ffbd36', '#ff9238', '#ffdd52', '#fff7ae'] },
+      },
+    },
     festival: {
       about: 'A lavish gold, magenta and amber firework blossom with wide curling ribbons and a dense arcing shower of sparks.',
       colors: ['#ff9e2c', '#d92672', '#ffe066', '#fffbe6'],

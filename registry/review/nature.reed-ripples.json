@@ -1,0 +1,14 @@
+{
+  "id": "nature.reed-ripples",
+  "author": "astra-build-1621",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/reed-ripples.ts": "048f8239c9aae1a1cf05b4ec60c7e2427a4c722cf2f0f2f6f2e733f56fe10a15"
+  },
+  "sheet": "dd76a9957b677eed69903d351c4b879104fc0931435cbd13013e9315c8ac4ee4",
+  "at": "2026-12-17T17:39:00.013Z",
+  "history": []
+}

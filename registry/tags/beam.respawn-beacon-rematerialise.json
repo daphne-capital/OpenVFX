@@ -2,7 +2,7 @@
   "v": 1,
   "id": "beam.respawn-beacon-rematerialise",
   "src": {
-    "effects/beam/respawn-beacon-rematerialise.ts": "82bc50626a9d4b36eb18a0c9d9dc9607b4709368911d8b39093b36d31401f02c"
+    "effects/beam/respawn-beacon-rematerialise.ts": "433fa987b7eadc49395e4cdd24799e6e1a91533f920de6bab3b66384ce41f75b"
   },
   "kind": "other",
   "kind2": "rings",
@@ -132,6 +132,17 @@
           "narrow ghostly spawn line",
           "minimal eerie ping",
           "spectral waystation column"
+        ]
+      },
+      "flexingGasBase": {
+        "e": [
+          "flexing gas beam base",
+          "waving green gas jet",
+          "pulsing gas vent"
+        ],
+        "c": [
+          "toxic vapor column",
+          "green beam emitter"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.shifting-shadows",
+  "search": {
+    "variants": {
+      "afternoon": {
+        "e": [
+          "long shifting afternoon shadow",
+          "slow ground shadow"
+        ],
+        "c": [
+          "late afternoon palm shade"
+        ]
+      }
+    }
+  }
+}

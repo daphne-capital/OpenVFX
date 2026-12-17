@@ -1,0 +1,15 @@
+{
+  "id": "ambient.sun-rings",
+  "author": "astra-build-1639",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/sun-rings.ts": "22c37bb27605b50c815e0be394b6cfa2b14927be8de3e9978fe34020d944aae0",
+    "shapes/sun-rings.ts": "bd99329865ef3c5cfea93a0fd3308463967fb2a9148e17a5952b9538f401b3ce"
+  },
+  "sheet": "ce9cfaf6a0170d5eccc2a3df2ce88386d31d0d7b43fd4f3d55c9489420635c91",
+  "at": "2026-12-17T17:33:28.020Z",
+  "history": []
+}

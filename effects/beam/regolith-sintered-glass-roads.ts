@@ -26,6 +26,8 @@ export default defineEffect({
   id: 'beam.regolith-sintered-glass-roads',
   title: 'Regolith Sintered Glass Roads',
   category: 'beam',
+  kind: 'trace',
+  objects: ['emitter'],
   source: 'regolith-sintered-glass-roads/caedra-laser-track-zigzag',
   use: 'Sustained colony sintering laser sweeping back and forth across a dusty regolith plain to fuse a glowing zigzag glass roadbed; place centred on the active work lane.',
   find: {
@@ -108,6 +110,28 @@ export default defineEffect({
       about: 'Slow narrow calibration sweep with a slender beam and no molten spatter or vapour plume.',
       scale: 0.85,
       params: { trackWidth: 0.7, scanSpeed: 1, glowCore: 0.55, spatter: 0, vapour: 0 },
+    },
+    fritMelt: {
+      about: 'Turquoise, pink and gold grains melt into a glossy ribbon of glass.',
+      colors: ['#20e3cf', '#ad388c', '#ffbc35'],
+      params: {
+        trackWidth: 0.86,
+        roadLength: 1.12,
+        scanSpeed: 1,
+        passCount: 4,
+        glowCore: 0.72,
+        spatter: 40,
+        vapour: 16,
+      },
+      scale: 1.25,
+      density: 2,
+      glow: 0.65,
+      parts: {
+        emitter: { off: true },
+        beam: { off: true },
+        vapour: { size: 1.6, colors: ['#ffb21a', '#ff4084', '#ffd524'] },
+        spatter: { size: 1.35, offset: [0, 0.05], colors: ['#04dcff', '#ff2279', '#ffd331'] },
+      },
     },
     overdriveGantry: {
       about: 'Maximum-output colony highway layer sweeping wide at peak speed with fierce molten spatter.',

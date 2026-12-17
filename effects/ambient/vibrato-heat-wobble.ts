@@ -294,6 +294,27 @@ export default defineEffect({
         mirageArcs: { offset: [0, -0.18], stretch: [0.66, 0.82], saturation: 0.2, brightness: 0.85 },
       },
     },
+    roofHeat: {
+      about: 'Three wavering bands of sunlit air rise from the roofline and fade as they climb.',
+      colors: ['#cd793a', '#aa562e', '#f4b34e'],
+      speed: 0.64,
+      glow: 0.35,
+      params: {
+        reach: 2.2,
+        bandSpeed: 0.72,
+        wobbleDepth: 1.15,
+        mirageHeight: 1.6,
+        ribbonWidth: 1.1,
+        shimmerCount: 0,
+        dustCount: 0,
+      },
+      parts: {
+        heatBands: { off: true },
+        drumskin: { off: true },
+        shockRing: { off: true },
+        light: { off: true },
+      },
+    },
     darkHeatRipples: {
       about: 'Dark espresso-brown and smoldering amber heat ripples undulating horizontally across a roasting bean.',
       colors: ['#6b2d12', '#210b05', '#cf6e2b'],

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "ambient.lunar-halo",
+  "search": {
+    "variants": {
+      "lunarShadow": {
+        "e": [
+          "lunar shadow glowing ring",
+          "eclipse silver rim",
+          "dark moon halo"
+        ],
+        "c": [
+          "eclipse",
+          "lunar corona"
+        ]
+      }
+    }
+  }
+}

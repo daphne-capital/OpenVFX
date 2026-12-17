@@ -331,6 +331,8 @@ export default defineEffect({
   id: 'beam.chord-beam-splitter',
   title: 'Chord Beam Splitter',
   category: 'beam',
+  kind: 'lightcast',
+  objects: ['prism'],
   use: 'A bright incident beam strikes a spinning faceted thrumstone prism and splits into a resonant triad fan of coloured chord beams while quartz grinding dust catches the light. Place it at the crystal prism, facing along +x.',
   find: {
     en: [
@@ -415,6 +417,21 @@ export default defineEffect({
       about: 'An unpolished rough thrumstone blank on the lathe: wide diffuse beams, heavy falling quartz dust and an eight-facet cut.',
       colors: ['#e2e8f0', '#64748b', '#fde68a'],
       params: { facetCount: 8, polishDepth: 0.4, prismSize: 0.88, dustRate: 34, fanSpread: 1.7 },
+    },
+    crystalSnowfall: {
+      about: 'Ice-white flecks drift over a six-sided crystal as it fans out rose, gold and blue rays.',
+      colors: ['#ff3765', '#357dff', '#ffdc42'],
+      speed: 0.62,
+      density: 1.65,
+      params: { facetCount: 6, glintSpeed: 1, polishDepth: 1.4, prismSize: 1, dustRate: 36, fanSpread: 1.6, beamLength: 1.95 },
+      parts: {
+        incident: { off: true },
+        refractRing: { off: true },
+        prism: { colors: ['#c7f8ff', '#658bfa'], size: 0.66 },
+        chordFan: { size: 1.6 },
+        grindingDust: { colors: ['#effaff', '#88dcff'], size: 0.86, offset: [0.35, 0.28], stretch: [1.5, 1.45] },
+        glints: { colors: ['#f8ffff', '#97ebff'], size: 1.4 },
+      },
     },
     laserTriad: {
       about: 'Razor-focused optical splitter: fast four-cycle glare through a triangular prism with wide-angled laser beams and no dust.',

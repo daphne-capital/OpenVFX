@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sinking-cloud.ts": "037bf2c8d7ebd9df4e27248dfd1a08d43dbab9f6d0bfed2be0df14f2b3815275"
+    "effects/ambient/sinking-cloud.ts": "026163840b409c616d0c2c21f53173f984beaa060d8f19e250d565bd8e39a46a"
   },
   "core": "6c72e12c8",
   "warned": [],
@@ -36,6 +36,7 @@
       "dreamMist",
       "woodDust",
       "fogCurtain",
+      "swayingMist",
       "gildedFlecks",
       "sandStreaks"
     ],
@@ -46,6 +47,7 @@
       "dreamMist": 2.552,
       "woodDust": 2.553,
       "fogCurtain": 3.049,
+      "swayingMist": 3.633,
       "gildedFlecks": 2.648,
       "sandStreaks": 3.489
     },

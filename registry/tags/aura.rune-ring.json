@@ -2,7 +2,7 @@
   "v": 1,
   "id": "aura.rune-ring",
   "src": {
-    "effects/aura/rune-ring.ts": "b530a367561136b8758a53926c220edf03574e77755c61669daaeeb06bbddf85"
+    "effects/aura/rune-ring.ts": "a3b0d9f2c65ce6db015c4c25e4fcbc1d9b356dbe8b024cf4da5d0fcfae148bc4"
   },
   "kind": "glyph",
   "kind2": "rings",
@@ -129,6 +129,17 @@
           "tight summon unit seal",
           "eight bold foot runes",
           "tiny fast magic circle"
+        ]
+      },
+      "pastelGlitter": {
+        "e": [
+          "slowly turning pastel glitter circle",
+          "pastel glitter ring",
+          "slow rotating sparkle circle"
+        ],
+        "c": [
+          "pink lilac and mint sparkles",
+          "twinkling fairy dust halo"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.petal-flash",
+  "search": {
+    "variants": {
+      "sequential": {
+        "e": [
+          "flower petals flashing sequentially",
+          "petals light up in order"
+        ],
+        "c": [
+          "light circles a flower"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.overhead-tube-stutter",
+  "search": {
+    "variants": {
+      "whiteHallway": {
+        "e": [
+          "stuttering white hallway tube",
+          "flickering white corridor fluorescent"
+        ],
+        "c": [
+          "faulty corridor lighting"
+        ]
+      }
+    }
+  }
+}

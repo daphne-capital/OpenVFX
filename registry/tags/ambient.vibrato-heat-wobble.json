@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.vibrato-heat-wobble",
   "src": {
-    "effects/ambient/vibrato-heat-wobble.ts": "50c4ee9bdc897764e44501868327b8e66df95b81b0c65e0b2b76897f494f0f4a"
+    "effects/ambient/vibrato-heat-wobble.ts": "5b8de16565dbe1771825195b0b3b0d2f52d989c5abc8671dafd8d07f914f4ea0"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -176,6 +176,17 @@
         "c": [
           "panting in heat",
           "short puff of breath"
+        ]
+      },
+      "roofHeat": {
+        "e": [
+          "rising heat waves above roof",
+          "rooftop heat haze",
+          "shimmer above hot tiles"
+        ],
+        "c": [
+          "hot air rising",
+          "sunbaked roofline"
         ]
       }
     },

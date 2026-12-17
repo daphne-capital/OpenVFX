@@ -342,6 +342,19 @@ export default defineEffect({
         motes: { off: true },
       },
     },
+    swayingMist: {
+      about: 'A narrow column of silvery mist sways from side to side as soft billows drift down.',
+      colors: ['#acbfcb', '#71889a', '#c5d6db', '#d9e5ea'],
+      glow: 0.08,
+      speed: 0.75,
+      params: { density: 2, area: 2.4, height: 7.4, sink: 0.86, sway: 2.2, cloudSize: 1.5, grains: 0 },
+      parts: {
+        veil: { offset: [0, -0.45], stretch: [0.72, 1.03], size: 1.58 },
+        clouds: { stretch: [0.84, 0.94], size: 1.23 },
+        wisps: { off: true },
+        motes: { off: true },
+      },
+    },
     gildedFlecks: {
       about: 'Bright flecks of gold leaf drift down among tiny glints of amber dust.',
       colors: ['#f19d16', '#a8580d', '#ffda58', '#fff3b0'],

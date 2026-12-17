@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/aura/pulse-ring.ts": "afc7d1006d257651fede2c987996fbbe94d86a1cc047a8a4b17d31e19e56beeb",
+    "effects/aura/pulse-ring.ts": "fc4282c1052853489362b4d1e58ae0e497ff15652c917fc74704cca2aef9394a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/pulse-ring.ts": "7b8b620dc80d3089b47ed5c0eda1f8ea3ea93ef81e3e6e9494af81553a12dd9c"
   },
@@ -40,6 +40,7 @@
       "beacon",
       "curse",
       "compact",
+      "alertZone",
       "pinkSpill"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "beacon": 3.11,
       "curse": 2.073,
       "compact": 1.166,
+      "alertZone": 2.138,
       "pinkSpill": 2.313
     },
     "closest": {

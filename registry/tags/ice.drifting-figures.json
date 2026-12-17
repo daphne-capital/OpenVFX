@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ice.drifting-figures",
+  "search": {
+    "variants": {
+      "paleCloud": {
+        "e": [
+          "soft pale light cloud drifting",
+          "drifting luminous mist"
+        ],
+        "c": [
+          "floating bank of fog"
+        ]
+      }
+    }
+  }
+}

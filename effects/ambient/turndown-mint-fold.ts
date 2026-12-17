@@ -339,6 +339,20 @@ export default defineEffect({
       params: { ringSpread: 1.9, ringGlow: 2, dustCount: 0, ringWidth: 1.85, echoDelay: 0.08, shimmerLobes: 3, glintCount: 0 },
       parts: { carpetSeam: { off: true }, wheelContact: { off: true }, carpetDust: { off: true }, brassGlints: { off: true } },
     },
+    chalkBreeze: {
+      about: 'A soft breeze lifts fine white chalk dust from a fading line on the floor.',
+      colors: ['#d6d5cf', '#757e89', '#fffaf0'],
+      speed: 0.68,
+      scale: 1.3,
+      glow: 0,
+      density: 2.5,
+      params: { ringSpread: 0.85, ringWidth: 0.75, seamLength: 0.82, ringGlow: 0.3, dustCount: 46, glintCount: 0 },
+      parts: {
+        wheelContact: { off: true }, brassRing: { stretch: [1, 0.2] }, echoRing: { off: true },
+        brassGlints: { off: true }, light: { off: true },
+        carpetDust: { size: 0.85, offset: [0, 0.22], stretch: [1.35, 0.72] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

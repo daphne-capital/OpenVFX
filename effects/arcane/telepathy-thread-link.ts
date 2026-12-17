@@ -541,6 +541,12 @@ export default defineEffect({
       params: { span: 4.1, arch: -0.22, filamentWidth: 0.1, braids: 1.25, pulseRate: 3, glowBloom: 1.35, ripples: 0, motes: 24 },
       parts: { anchors: { off: true }, pulseBeads: { size: 0.78 } },
     },
+    nodePulse: {
+      about: 'Thin blue light lines pulse between two glowing nodes as bright signals pass in opposite directions.',
+      colors: ['#42eaff', '#246bff', '#96ffda'],
+      params: { span: 3.9, arch: 0, filamentWidth: 0.13, braids: 0.6, pulseRate: 3, glowBloom: 1, ripples: 0, motes: 0 },
+      parts: { anchors: { size: 1.18 }, pulseBeads: { size: 0.95 } },
+    },
   },
   build(fx) {
     make(fx, false);

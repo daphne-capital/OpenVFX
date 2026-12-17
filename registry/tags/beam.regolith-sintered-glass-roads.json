@@ -2,7 +2,7 @@
   "v": 1,
   "id": "beam.regolith-sintered-glass-roads",
   "src": {
-    "effects/beam/regolith-sintered-glass-roads.ts": "40f2e96d80803c36b1ff29cab9e1fb61e16452405620e610c1bca93240991ead"
+    "effects/beam/regolith-sintered-glass-roads.ts": "1bf412aa0608537d7b8137057d2c59a89f5b3208d9b7cee2ddd0c6f2ec911762"
   },
   "kind": "trace",
   "kind2": null,
@@ -128,6 +128,17 @@
           "wide fierce spatter sweep",
           "max power road builder",
           "rapid heavy fusion beam"
+        ]
+      },
+      "fritMelt": {
+        "e": [
+          "colored grains melting into glass",
+          "melting colored glass frit",
+          "multicolored sand fusing into glass"
+        ],
+        "c": [
+          "glass kiln",
+          "molten glass ribbon"
         ]
       }
     },

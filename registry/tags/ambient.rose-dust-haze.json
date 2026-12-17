@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.rose-dust-haze",
+  "search": {
+    "variants": {
+      "overWater": {
+        "e": [
+          "pale dust haze over water",
+          "dust drifting above lake reflections"
+        ],
+        "c": [
+          "mist over still water"
+        ]
+      },
+      "roseDawn": {
+        "e": [
+          "pale rose morning dust haze",
+          "pink dawn dust"
+        ],
+        "c": [
+          "sunrise haze"
+        ]
+      }
+    }
+  }
+}

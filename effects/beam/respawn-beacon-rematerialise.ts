@@ -205,6 +205,7 @@ export default defineEffect({
   id: 'beam.respawn-beacon-rematerialise',
   title: 'Respawn Beacon Rematerialise',
   category: 'beam',
+  objects: ['basePad'],
   use: 'Play at the base of a respawn beacon or checkpoint pad: twin ribbons of light climb the post and flare outward like a struck tuning fork as a tall steady column rematerialises the player.',
   find: {
     en: ['respawn beacon', 'rematerialise', 'revive beam', 'tuning fork beacon', 'checkpoint pillar', 'spawn column', 'waystation beacon', 'light pillar'],
@@ -274,6 +275,18 @@ export default defineEffect({
       colors: ['#3ef0a5', '#0c785c', '#c8ffea'],
       params: { forkVibration: 0, ringSpread: 1.9, columnWidth: 0.62 },
       parts: { crownFlare: { off: true } },
+    },
+    flexingGasBase: {
+      about: 'A short yellow-green gas beam flexes above a glowing vent as flecks drift upward.',
+      colors: ['#91d942', '#237458', '#daff72'],
+      speed: 0.8,
+      opacity: 0.8,
+      params: { glowHeight: 2.25, columnWidth: 0.72, ringSpread: 1.12, forkSpread: 0.65, forkVibration: 2.2, motes: 38 },
+      parts: {
+        crownFlare: { off: true }, crownRings: { off: true },
+        forkRibbons: { colors: ['#56b840', '#298669'] },
+        motes: { size: 4.5, colors: ['#498726', '#186447'] },
+      },
     },
     ghostSignal: {
       about: 'A thin, eerie violet waystation ping with a narrow column, tall prongs and no rising motes.',

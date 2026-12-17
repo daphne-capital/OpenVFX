@@ -1,0 +1,15 @@
+{
+  "id": "impact.ember-sink",
+  "author": "astra-build-1601",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/ember-sink.ts": "ee80b65cd899286a9f0bea43472c8b97900634d00980d3a894a44b5055d5e476",
+    "shapes/ember-sink.ts": "1db165928ed393e98bef6c8b703bb99c57d39f89180abc2dfdd3c3a4dbe8b826"
+  },
+  "sheet": "c8f3397c1778f5d3ba4e2f0a7f4a2ec6a1b6d27f3014e26a9ffe9bc3227e5f1c",
+  "at": "2026-12-17T17:23:22.651Z",
+  "history": []
+}

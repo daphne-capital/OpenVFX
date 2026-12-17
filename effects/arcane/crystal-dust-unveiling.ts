@@ -84,7 +84,7 @@ export default defineEffect({
   duration: 2.25,
   extent: 1.67,
   extentMax: 2.2,
-  kind: 'glints',
+  kind: 'motes',
   objects: ['cloth'],
   params: {
     width: { default: 1.36, min: 0.85, max: 1.83, about: 'Span of the cloth and the dust behind it.' },
@@ -96,6 +96,16 @@ export default defineEffect({
     fall: { default: 2.04, min: 0.72, max: 2.95, about: 'Downward acceleration of the dust.' },
   },
   variants: {
+    flashGrowth: {
+      about: 'Turquoise crystals spring up in a cloud of fine gold dust.',
+      colors: ['#008ab6', '#2457bd', '#25e2bc', '#87f8ff'],
+      params: { width: 1.12, dropTime: 0.56, count: 48, grainSize: 0.09, fall: 0.72 },
+      parts: {
+        cloth: { off: true }, beams: { off: true }, glints: { off: true },
+        dust: { colors: ['#e89825', '#ffbe47', '#ffce63', '#fff095'], size: 0.69 }, crystals: { size: 2.6 },
+      },
+      speed: 2.35, glow: 0.14,
+    },
     dustInBeams: {
       about: 'Fine golden dust falls through three shafts of sunlight in a quiet room.',
       colors: ['#ffce74', '#c07336', '#ffedab', '#fffae9'],

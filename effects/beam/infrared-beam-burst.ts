@@ -181,6 +181,7 @@ export default defineEffect({
   id: 'beam.infrared-beam-burst',
   title: 'Infrared Remote Beam Burst',
   category: 'beam',
+  objects: ['emitterLens'],
   source: 'infrared-beam-burst/infrared-lens-violet-wake',
   use: 'A handheld remote or optical emitter wakes with a violet glass shimmer and fires a spreading cone of coded infrared pulses along +x; place at the emitter lens.',
   find: {
@@ -230,6 +231,14 @@ export default defineEffect({
     },
   },
   variants: {
+    mirrorSignal: {
+      about: 'A silver glint on the mirror face sends a tight fan of golden signal rays outward.',
+      colors: ['#ffd376', '#819db7', '#f6fcff', '#fffef5'],
+      speed: 1.75,
+      glow: 1.55,
+      params: { wakeGlow: 1.55, lensTint: 0.95, shimmerSpeed: 2, beamLength: 2.65, coneSpread: 0.26, coneDust: 0, causticSparks: 5 },
+      parts: { pulseWave: { off: true }, emitterLens: { size: 0.72 }, wakeRing: { size: 0.58 }, beamRays: { size: 1.8 } },
+    },
     cameraIr: {
       about: 'Camera-seen infrared violet: glowing lavender-indigo dome, five wide coded pink-white wavefronts and lit room dust.',
       colors: ['#c06bff', '#4a1fb8', '#ff80e5', '#fff0ff'],

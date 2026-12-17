@@ -264,6 +264,8 @@ export default defineEffect({
   id: 'ambient.wing-tuft-streamers',
   title: 'Wing Tuft Streamers',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['wingSkin', 'tapeGrid'],
   source: 'wing-tuft-streamers/yarn-tuft-grid-taping',
   use: 'A neat grid of dark yarn tufts taped across a test wing upper skin lifts from slack and streams backward along the chord as airflow builds.',
   find: {
@@ -338,6 +340,25 @@ export default defineEffect({
       colors: ['#a3c9d9', '#3d5870', '#8cf0c8', '#ffffff'],
       speed: 0.78,
       params: { tuftSpacing: 0.58, tuftLength: 0.58, gustStrength: 0.25, airSpeed: 0.65, streamWidth: 0.65, tracerRate: 8 },
+    },
+    foilFlutter: {
+      about: 'Silver foil ribbons flutter in gusts of air, flashing from steel blue to bright white.',
+      colors: ['#42577a', '#9fbad4', '#ffffff', '#839fbe'],
+      glow: 0.06,
+      speed: 0.92,
+      params: {
+        gustStrength: 1.8,
+        wingSpan: 2.75,
+        streamWidth: 1.75,
+        tuftSpacing: 0.64,
+        tuftLength: 1.05,
+        tracerRate: 0,
+      },
+      parts: {
+        wingSkin: { off: true },
+        tapeGrid: { off: true },
+        airflowLines: { size: 2.3 },
+      },
     },
     tapedOnly: {
       about: 'A clean bare-wing tuft inspection with no tracer streaks or airflow ribbons, showing only the taped yarn grid.',

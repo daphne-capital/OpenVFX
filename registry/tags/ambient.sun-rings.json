@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.sun-rings",
+  "search": {
+    "variants": {
+      "frozen": {
+        "e": [
+          "faint frozen ring around sun",
+          "icy solar halo"
+        ],
+        "c": [
+          "winter sun"
+        ]
+      }
+    }
+  }
+}

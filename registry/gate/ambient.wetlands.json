@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/wetlands.ts": "e3c77725fe4e4ce26368e6d16d606f7c9fc6bb8ab38de92913bb1348a1d41ce2",
+    "effects/ambient/wetlands.ts": "75303eed25e686642abe92aada4e6bdbb2e5d468b344177bf0345903571f3216",
     "shapes/ambient-wetlands.ts": "4c3f2fc25781f7ebd2845afec9f7cd6526076e68d9e6f3589306f3c720eea79b"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [
     "has-event"
   ],
@@ -40,7 +40,8 @@
       "still",
       "mini",
       "abyss",
-      "bubbleCloud"
+      "bubbleCloud",
+      "muddySilt"
     ],
     "variantReach": {
       "methane": 2.395,
@@ -48,7 +49,8 @@
       "still": 2.78,
       "mini": 2.039,
       "abyss": 3.609,
-      "bubbleCloud": 3.377
+      "bubbleCloud": 3.377,
+      "muddySilt": 2.391
     },
     "closest": {
       "id": "wind.tornado",

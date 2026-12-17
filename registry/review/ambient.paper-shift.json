@@ -1,0 +1,15 @@
+{
+  "id": "ambient.paper-shift",
+  "author": "astra-build-1630",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/paper-shift.ts": "e18263a95a81ba0ade2532c6543d46aa3690074ef28c6d3a541f6572f54afdf2",
+    "shapes/paper-shift.ts": "c6a1a23d680fab79f2da6ead9ab4397b2c0c124113b43186ab27a40e9a7aa7de"
+  },
+  "sheet": "e2978f0794267184ae3d1aaf11d02473e9ce0c3eea547fc36ce4a309a450d153",
+  "at": "2026-12-17T17:30:53.089Z",
+  "history": []
+}

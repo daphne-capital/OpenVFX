@@ -399,6 +399,14 @@ export default defineEffect({
       params: { radius: 0.9, period: 0.85, disc: 0.7, ticks: 4, sparks: 6 },
       volume: 0.7,
     },
+    alertZone: {
+      about: 'A broad red warning band spreads across a shaded danger zone toward a marked perimeter.',
+      colors: ['#ff3920', '#ed1325', '#ff680c', '#ff7828'],
+      glow: 0.15,
+      blend: 'normal',
+      params: { radius: 1.65, period: 2, width: 2, waves: 3, disc: 2, ticks: 8, flash: 0, sparks: 0 },
+      parts: { light: { off: true } },
+    },
     pinkSpill: {
       about: 'Spilled pink drink ripples: concentric strawberry-pink rings expanding across the floor with splashing droplets and no aura rim.',
       colors: ['#ff4fa8', '#d41778', '#ff85c4', '#ff70ba'],

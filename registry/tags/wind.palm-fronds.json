@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.palm-fronds",
+  "search": {
+    "variants": {
+      "windWave": {
+        "e": [
+          "wind wave through palm leaves",
+          "gust rippling across palm fronds"
+        ],
+        "c": [
+          "tropical canopy wind ripple"
+        ]
+      }
+    }
+  }
+}
