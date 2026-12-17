@@ -262,6 +262,15 @@ export default defineEffect({
         clouds: { colors: ['#ffffff', '#ffffff', '#ffffff'] },
       },
     },
+    greyToGold: {
+      about: 'An overcast grey sky warming smoothly into luminous dawn gold with soft drifting cloud wisps.',
+      colors: ['#7c848f', '#ffd238', '#f2bd52', '#fff3bd'],
+      intensity: 1.4,
+      params: { horizon: -1, deepen: 1, alpenglow: 0.45, afterglow: 0, clouds: 0.4, cloudDrift: 0.4, stars: 0, softness: 0.78 },
+      parts: {
+        clouds: { colors: ['#e5dec9', '#99a2ad', '#ffe170'] },
+      },
+    },
   },
   build(fx) {
     buildSky(fx, false);

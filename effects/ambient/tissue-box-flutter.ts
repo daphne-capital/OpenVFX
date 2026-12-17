@@ -385,6 +385,18 @@ export default defineEffect({
         paperWhisper: { offset: [0, -0.22] },
       },
     },
+    whitePaperRibbon: {
+      about: 'A slender white paper ribbon fluttering in a breeze with soft curling air trails and no box.',
+      colors: ['#f2f2f4', '#c8c8ce', '#ffffff', '#ffffff'],
+      params: { boxWidth: 1.0, sheetHeight: 1.32, sheetFlutter: 1.8, flapAngle: 1.65, hingeSoftness: 0.55, shadowDepth: 0.22, whisperReach: 1.65, lintCount: 0 },
+      parts: {
+        boxBody: { off: true },
+        lidFlap: { off: true },
+        hingeCrease: { off: true },
+        topSheet: { offset: [-0.46, 0.06], rotation: -1.42, stretch: [0.72, 2.6] },
+        paperWhisper: { offset: [-0.22, -0.2], stretch: [1.3, 1.05], colors: ['#e6e6ea', '#fafafa', '#d4d4dc'], brightness: 0.88 },
+      },
+    },
   },
   build(fx) {
     tissueBoxFlutter(fx, false);

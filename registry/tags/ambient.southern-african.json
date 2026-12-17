@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.southern-african",
   "src": {
-    "effects/ambient/southern-african.ts": "1e55454d4d0f2c86d7fdbafe7ed7c8c9c0f64fa4030ef08194fe723f16e3deed"
+    "effects/ambient/southern-african.ts": "923012c58a56d3842a6ab6c224f8e95117c5ff7acea66f924e6f8b3a8381107e"
   },
   "kind": "trace",
   "kind2": null,
@@ -150,6 +150,20 @@
           "soft white chalk grid",
           "vanishing chalk sketch marks",
           "dusty chalk outline fading"
+        ]
+      },
+      "chalkOnDirt": {
+        "e": [
+          "pale grid lines on dirt",
+          "chalk grid on dirt",
+          "chalk lines on clay",
+          "white grid on brown earth",
+          "pale chalk lines on soil"
+        ],
+        "c": [
+          "earth layout grid",
+          "chalk grid on ground",
+          "dirt plot chalk guidelines"
         ]
       }
     },

@@ -226,6 +226,8 @@ export default defineEffect({
   id: 'ambient.selfie-stick-extend-click',
   title: 'Selfie Stick Extend Click',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['pole'],
   source: 'selfie-stick-extend-click/selfie-stick-segment-snap-out',
   use: 'A folded telescoping selfie stick snaps outward along +x segment by segment, each locking collar catching a bright sun glint and crisp ratchet click.',
   find: {
@@ -304,6 +306,13 @@ export default defineEffect({
       colors: ['#ffd166', '#4a3b5c', '#5ce1e6'],
       params: { reach: 3.1, segmentCount: 5, snapSpeed: 0.6, shaftWidth: 1.6, clampSize: 1.5, sparks: 26 },
       speed: 0.8, pitch: 0.8, shake: 1.5,
+    },
+    rhythmicClicks: {
+      about: 'Six sequential steel lock rings, sharp glints and metallic sparks firing along a line in crisp rhythmic clicks without the pole.',
+      colors: ['#f0b24a', '#4b5563', '#9fc2e6'],
+      params: { reach: 2.65, segmentCount: 6, snapSpeed: 0.45, lockGlint: 1.65, shaftWidth: 1.15, streakWidth: 0, sparks: 28 },
+      parts: { pole: { off: true }, sparks: { size: 1.2 } },
+      speed: 0.9, pitch: 1.2,
     },
   },
   build(fx) {

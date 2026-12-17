@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.summer-holidays",
   "src": {
-    "effects/ambient/summer-holidays.ts": "a373b1031e348eaa9d474eb47f97c3f02e4677904b3756c21a65a2ddd034e020"
+    "effects/ambient/summer-holidays.ts": "9b236c5ac561b702c82359879eda3d7600467b451fd1dc1437758aca6b3bbcd9"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -133,6 +133,19 @@
         "c": [
           "distant city lights",
           "horizon heat haze"
+        ]
+      },
+      "syrupShimmer": {
+        "e": [
+          "wavering heat shimmer on syrup",
+          "hot syrup surface shimmer",
+          "amber syrup heat haze"
+        ],
+        "c": [
+          "warm caramel liquid shimmer",
+          "simmering honey heat ripples",
+          "glossy hot syrup waves",
+          "rising cooking pot heat shimmer"
         ]
       }
     },

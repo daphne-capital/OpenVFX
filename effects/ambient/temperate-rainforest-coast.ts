@@ -125,6 +125,13 @@ export default defineEffect({
       params: { shaftCount: 4, shaftWidth: 1, slant: -0.55, reach: 1, hazeDepth: 1.6, sunSweep: 0.2, motes: 22 },
       parts: { trunk: { off: true }, crown: { off: true } },
     },
+    riverFog: {
+      about: 'Warm morning sunbeams cut through a thick, drifting bank of cool blue-silver river fog.',
+      colors: ['#ffea99', '#9ec4d4', '#548296', '#fffbe6'],
+      glow: 1.1,
+      params: { shaftCount: 3, shaftWidth: 1.0, slant: 0.22, reach: 1, hazeDepth: 1.65, sunSweep: 0.3, drift: 1, motes: 12 },
+      parts: { trunk: { off: true }, crown: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

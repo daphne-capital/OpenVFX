@@ -167,6 +167,8 @@ export default defineEffect({
   id: 'ambient.wetlands',
   title: 'Wetlands bubbles',
   category: 'ambient',
+  kind: 'bubbles',
+  objects: [],
   source: 'wetlands/rising-bubble-column',
   use: 'A swamp, marsh or still pond has gas seeping up from the mud: play it centred on the spot, side on, and stop it when the pond goes quiet.',
   find: {
@@ -216,6 +218,18 @@ export default defineEffect({
       about: 'A very deep dark pool where big bubbles take their time, with the mud and spray left out.',
       colors: ['#6a3dff', '#2a1a8a', '#b9a6ff'], params: { depth: 4.6, rise: 1.8, size: 1.5, bubbles: 3 },
       parts: { silt: { off: true }, spray: { off: true } }, pitch: 0.8,
+    },
+    bubbleCloud: {
+      about: 'A puffy cloud of bright soapy bubbles and soft foam billowing over the water surface.',
+      colors: ['#ccefff', '#2b95d9', '#ffffff'],
+      intensity: 1.5, density: 1.4, glow: 1.05,
+      params: { bubbles: 8, size: 1.55, depth: 1.6, rise: 1.0, wobble: 0.9, spread: 1.2, ripples: 1.5, rings: 3, spray: 4, silt: 24, seep: 18, width: 4.5, shimmer: 1.8 },
+      parts: {
+        silt: { colors: ['#f0fbff', '#b8ebff', '#ffffff'], offset: [0, 1.48], size: 2.55, stretch: [1.25, 0.9], brightness: 1.55 },
+        bubbles: { offset: [0, 0.18], brightness: 1.15 },
+        seep: { offset: [0, 1.05], size: 1.3 },
+      },
+      volume: 0.7, pitch: 1.25,
     },
   },
   build(fx) {

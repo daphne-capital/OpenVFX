@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "lightning.camera-shake",
+  "search": {
+    "variants": {
+      "electricGlow": {
+        "e": [
+          "lightning glow camera shake",
+          "glowing lightning camera shake",
+          "electric glow camera shake"
+        ],
+        "c": [
+          "bright lightning screen shake",
+          "lightning corona jolt"
+        ]
+      }
+    }
+  }
+}

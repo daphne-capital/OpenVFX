@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'ambient.weird-west',
   title: 'Dust holster',
   category: 'ambient',
+  kind: 'motes',
+  objects: ['hand'],
   use: 'A ghost gunslinger draws: its hand crumbles into dust that hardens into a revolver grip. Play it at the holster, with the hand coming in from the right.',
   find: {
     en: ['dust holster', 'ghost draw', 'revenant draw', 'gunslinger draw', 'weird west', 'quick draw', 'ghost hand', 'dust hand', 'revolver grip', 'undead gunfighter'],
@@ -62,6 +64,19 @@ export default defineEffect({
       about: 'A bone-white skeleton hand, large and slow, with no kicked-up dust.',
       colors: ['#f2ead3', '#c9bfa0', '#8a7f63', '#fffdf2'], params: { handSize: 1.4, reach: 1.4, harden: 1 }, speed: 0.85,
       parts: { spill: { off: true } },
+    },
+    paleSand: {
+      about: 'A hand crumbling into a cascade of pale sand grains with no revolver grip.',
+      colors: ['#f2e2c2', '#d9c094', '#b5986a', '#fcf4e3'], glow: 0.15, speed: 0.85, density: 1.4,
+      params: { reach: 0.55, handSize: 1.45, grip: 0.85, dust: 60, spill: 24 },
+      parts: {
+        column: { off: true },
+        flash: { off: true },
+        glow: { off: true },
+        hand: { speed: 0.74, colors: ['#f5e6c8', '#dfc89d', '#b89c70', '#e6d2aa'] },
+        dust: { size: 1.2 },
+        spill: { size: 1.15 },
+      },
     },
   },
   build(fx) {

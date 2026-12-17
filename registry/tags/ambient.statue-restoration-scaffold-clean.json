@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.statue-restoration-scaffold-clean",
   "src": {
-    "effects/ambient/statue-restoration-scaffold-clean.ts": "1e5211c8b9f0935218a5eb853d24d8e329e83b64ab1fb0ce6532d6d431e16084"
+    "effects/ambient/statue-restoration-scaffold-clean.ts": "027f1a8dd0d41aab126aa8590626d596d7ea4bf77eba2163ecb6332e34cbdc1d"
   },
   "kind": "strips",
   "kind2": null,
@@ -128,6 +128,20 @@
         ],
         "l": [
           "raw woodwork structure"
+        ]
+      },
+      "coastalDryingFrame": {
+        "e": [
+          "coastal wind swaying drying frames",
+          "swaying coastal drying frame",
+          "windy wooden drying rack",
+          "coastal drying rack in wind"
+        ],
+        "c": [
+          "harbour cloth drying frame",
+          "seaside linen swaying wind",
+          "driftwood drying rack breeze",
+          "sea breeze cloth rack"
         ]
       }
     },

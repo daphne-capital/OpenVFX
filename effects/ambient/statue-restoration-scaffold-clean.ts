@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'ambient.statue-restoration-scaffold-clean',
   title: 'Statue Restoration Scaffold Clean',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['scaffold', 'tarp'],
   source: 'statue-restoration-scaffold-clean/orvane-scaffold-tarp-ripple',
   use: 'A loose restoration tarp hangs across a swaying timber scaffold with X-bracing, bellying outward and snapping back in harbour gusts while paint flakes and mist drift past.',
   find: {
@@ -326,6 +328,19 @@ export default defineEffect({
       speed: 1.25,
       params: { gustStrength: 1.45, poleSway: 1.35, dustFlakes: 22 },
       parts: { tarp: { off: true } },
+    },
+    coastalDryingFrame: {
+      about: 'A weathered driftwood drying frame swaying in steady coastal wind, with sun-bleached linen billowing between hemp lashings and sea-spray gusts sweeping past.',
+      colors: ['#d4ccb4', '#6d5843', '#9e825a', '#f5f8f5'],
+      speed: 1.12,
+      stretch: [1.18, 0.88],
+      params: { tarpSlack: 1.24, gustStrength: 1.48, poleSway: 1.72, scaffoldSize: 1.1, mistDensity: 12, lampGlow: 0.2 },
+      parts: {
+        paintFlakes: { off: true },
+        light: { off: true },
+        windRibbons: { colors: ['#5cc8d4', '#b8f0f5'] },
+        cleanMist: { colors: ['#9ee3eb', '#e8f9fb'] },
+      },
     },
   },
   build(fx) {

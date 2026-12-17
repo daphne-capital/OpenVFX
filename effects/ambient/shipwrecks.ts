@@ -193,6 +193,16 @@ export default defineEffect({
       params: { hullSize: 0.6, sinkSpeed: 1.8, silt: 36, climb: 1.05, bubbles: 7 },
       parts: { hull: { off: true }, bed: { off: true }, glow: { alpha: 0.45 }, silt: { size: 1.3, blend: 'normal' } },
     },
+    sandRise: {
+      about: 'A rising underwater sand cloud billowing straight up from the seabed with bubbles and no wreck.',
+      colors: ['#2b8cb0', '#d2ab68', '#f5e2b2', '#e8fbff'], density: 1.6, intensity: 1.4, gravity: 3.5,
+      params: { hullSize: 0.75, sinkSpeed: 1.5, silt: 44, climb: 2, bubbles: 22 },
+      parts: {
+        hull: { off: true }, bed: { off: true },
+        glow: { colors: ['#2ca4cc', '#125a7a'], alpha: 0.95 },
+        silt: { size: 1.2, blend: 'normal' },
+      },
+    },
   },
   build(fx) {
     settle(fx, false);

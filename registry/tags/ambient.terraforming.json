@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.terraforming",
   "src": {
-    "effects/ambient/terraforming.ts": "272a186bc8c824f69192bb647324b14f0f57823c391180e569902ee9ab1f3f8e"
+    "effects/ambient/terraforming.ts": "f776a94dd6d5e22845a6da5cb5bcb4dd59e4231c74118b38be172669c9b883e2"
   },
   "kind": "vapour",
   "kind2": null,
@@ -131,6 +131,19 @@
         ],
         "l": [
           "mega factory horizon"
+        ]
+      },
+      "roseGoldRim": {
+        "e": [
+          "rose gold vapor rim",
+          "rose gold steam rim",
+          "sunset steam cloud edge",
+          "rose gold mist ridge"
+        ],
+        "c": [
+          "warm pink gold vapor",
+          "sunset vapor horizon",
+          "peach gold mist edge"
         ]
       }
     },

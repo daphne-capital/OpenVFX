@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.terrain",
   "src": {
-    "effects/ambient/terrain.ts": "a7a60111c5cfdb361f9ca951a8685690baacb43cba7148865b29c7fe87420afd"
+    "effects/ambient/terrain.ts": "1c5ec452823932071918feb4651afb49034462f04644cb90fe82d0be1e5fd734"
   },
   "kind": "deform",
   "kind2": null,
@@ -154,6 +154,21 @@
           "shimmering chalk footprint",
           "sparkling powder step puff",
           "white dust shoe imprint"
+        ]
+      },
+      "glowingWetSand": {
+        "e": [
+          "glowing footprints on wet sand",
+          "glowing wet sand footprint",
+          "bioluminescent beach footprint",
+          "luminous wet sand footstep",
+          "glowing sand tracks"
+        ],
+        "c": [
+          "glowing step in mud",
+          "bioluminescent tide trail",
+          "magic footprint on shore",
+          "cyan glowing footstep"
         ]
       }
     },

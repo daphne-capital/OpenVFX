@@ -4,12 +4,15 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/trades.ts": "787a00e8fb0d03f2354f1c4e62a792a82715cbb1193c36b7deeaf3f1f1b6ffe0",
+    "effects/ambient/trades.ts": "eba0b2f7b222aee58afc0984cf17d7d215c13fd53e76abb6c5a4c4fbfbaca1b6",
     "shapes/ambient-trades.ts": "41982644a77516c8ae34ac29bd09670b86fab214d4b44a6552495213c4507833",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "disc-hole-zero",
+    "forces-kept"
+  ],
   "numbers": {
     "particles": 81,
     "particlesAtMax": 244,
@@ -39,13 +42,15 @@
       "tig",
       "grinder",
       "slag",
-      "bare"
+      "bare",
+      "thermalAfterimage"
     ],
     "variantReach": {
       "tig": 3.75,
       "grinder": 3.841,
       "slag": 3.75,
-      "bare": 3.46
+      "bare": 3.46,
+      "thermalAfterimage": 2.632
     },
     "closest": {
       "id": "ambient.chairlift-cable-sway",

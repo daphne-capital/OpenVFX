@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.puddle-lightning",
+  "search": {
+    "variants": {
+      "openWater": {
+        "e": [
+          "lightning reflection ripples on water",
+          "lake lightning reflections"
+        ],
+        "c": [
+          "storm over open water"
+        ]
+      }
+    }
+  }
+}

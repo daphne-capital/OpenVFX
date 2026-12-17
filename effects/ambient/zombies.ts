@@ -159,6 +159,8 @@ export default defineEffect({
   id: 'ambient.zombies',
   title: 'Slow tide crowd',
   category: 'ambient',
+  kind: 'flock',
+  objects: ['porch'],
   use: 'A crowd of shambling figures drifts down a street toward a lamp, each lurching a half step after the one in front. Place it on the street; the lamp stands at its right-hand end.',
   find: {
     en: ['zombie', 'zombies', 'horde', 'crowd', 'shamble', 'undead', 'walking dead', 'apocalypse', 'mob', 'porch light'],
@@ -188,6 +190,18 @@ export default defineEffect({
     stragglers: { about: 'A few stragglers dragging along slowly and unevenly.', params: { crowd: 7, drift: 0.4, lurchRate: 0.6, lurch: 1, lanes: 2 } },
     toxic: { about: 'A sickly green crowd walking through thick green mist.', colors: ['#8dff3a', '#1f5f1f', '#e6ff9a'], params: { mist: 14, lamp: 0.8 } },
     sleepwalk: { about: 'A smooth, silent glide: no lurch and no sway, a calm tide toward a pale lamp.', colors: ['#9ec5ff', '#2c3f8c', '#eaf2ff'], params: { lurch: 0, sway: 0, drift: 0.6 } },
+    afternoonShadows: {
+      about: 'Elongated dark crowd silhouettes shifting slowly across a warm golden afternoon light patch.',
+      colors: ['#f5b85b', '#2b2024', '#ffe2a6'],
+      glow: 0.45,
+      params: { crowd: 22, drift: 0.52, lurchRate: 0.65, lurch: 0.22, lanes: 4, reach: 2.8, figure: 1.85, lamp: 2, mist: 0, sway: 0.18 },
+      parts: {
+        porch: { off: true },
+        pool: { colors: ['#f5982e', '#c96214', '#ffbe4f'], offset: [-1.7, 1.35], stretch: [2.1, 2.8], brightness: 1.05 },
+        crowd: { colors: ['#2a1f26', '#181117', '#3b2b30'], stretch: [1.12, 1.32], blend: 'normal', brightness: 0.35 },
+        rim: { colors: ['#ffad3b', '#d17118', '#ffd275'], stretch: [1.12, 1.32], brightness: 0.55 },
+      },
+    },
   },
   source: 'zombies/slow-tide-crowd',
   build(fx) {

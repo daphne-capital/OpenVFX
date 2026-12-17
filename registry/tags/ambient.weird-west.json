@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.weird-west",
   "src": {
-    "effects/ambient/weird-west.ts": "3b024ef5ff22087901737f6d54cae276e74a886990a153478508bfb66e178647"
+    "effects/ambient/weird-west.ts": "0c30b8f0785e6ef7d682355a4e661b3156cb97ff7c57a34c06a15f24a6749598"
   },
   "kind": "motes",
   "kind2": "vapour",
@@ -19,13 +19,11 @@
       "summon"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-727",
   "at": "2026-12-16T21:36:36.176Z",
   "passes": 2,
   "note": "dust column, falling dust, spill, flash",
-  "flags": [
-    "moving-matter:hand"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -129,6 +127,20 @@
         "c": [
           "pale bony fingers",
           "dustless necromancer draw"
+        ]
+      },
+      "paleSand": {
+        "e": [
+          "hand dissolving into pale sand",
+          "hand crumbling into pale sand",
+          "pale sand hand dissolve",
+          "hand turning into sand"
+        ],
+        "c": [
+          "sand pouring from hand",
+          "crumbling desert sand hand",
+          "falling pale sand grains",
+          "fingers dissolving into sand"
         ]
       }
     },

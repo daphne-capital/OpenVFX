@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'ambient.sunrise-training-silhouette',
   title: 'Sunrise Training Silhouette',
   category: 'ambient',
+  kind: 'motes',
+  objects: ['practitioner'],
   source: 'sunrise-training-silhouette/dew-bead-spine-roll',
   use: 'A silhouetted martial-arts practitioner folds forward slowly on a dewy lawn at dawn, lifting tiny dew sparks along the curved spine that drift off and settle on the grass behind.',
   find: {
@@ -333,6 +335,23 @@ export default defineEffect({
       volume: 0.55,
       params: { foldDepth: 0.55, dewCount: 7, glintSize: 0.75, sunSize: 1.15 },
       parts: { spineRibbon: { off: true } },
+    },
+    greenDewHover: {
+      about: 'Luminous green dew sparks and emerald motes hovering gently across midair on their own.',
+      colors: ['#18c948', '#0c6e32', '#64e854', '#b8ffc4'],
+      speed: 0.65,
+      gravity: 0.12,
+      glow: 1.15,
+      scale: 1.5,
+      density: 1.7,
+      params: { dewCount: 32, rollSpeed: 0.85, glintSize: 1.45 },
+      parts: {
+        dawnSun: { off: true },
+        practitioner: { off: true },
+        spineRibbon: { off: true },
+        dewLift: { offset: [-0.12, 0.44], size: 1.35 },
+        dewSettle: { offset: [0.16, -0.14], speed: 0.65, size: 0.92 },
+      },
     },
   },
   build(fx) {

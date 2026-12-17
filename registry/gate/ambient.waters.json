@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/waters.ts": "3a912145202d5086a01755404af437229c0c8c36b52178700b705f936d28a4a5",
+    "effects/ambient/waters.ts": "c97c843557e8fd93d46753323888e821e59205186a03c5d84609423c6001fe06",
     "shapes/ambient-waters.ts": "c7c8e20fa385ff5a86ec600afa9776342c9996efd040cf5181bc75f092ee8be5",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
@@ -46,7 +46,8 @@
       "frost",
       "iceRings",
       "cave",
-      "shiningRings"
+      "shiningRings",
+      "leafBead"
     ],
     "variantReach": {
       "leaky": 1.724,
@@ -57,7 +58,8 @@
       "frost": 1.954,
       "iceRings": 1.575,
       "cave": 1.8,
-      "shiningRings": 1.475
+      "shiningRings": 1.475,
+      "leafBead": 1.45
     },
     "closest": {
       "id": "ambient.african-folklore",

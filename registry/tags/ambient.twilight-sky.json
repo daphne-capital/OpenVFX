@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.twilight-sky",
   "src": {
-    "effects/ambient/twilight-sky.ts": "875b5bf997450c05af3633db01feb12c39df6de610315936f8c705dbadb1d8d5"
+    "effects/ambient/twilight-sky.ts": "d5e4768e777304aa10012bc3334447e2c6d39b579d04e354e6d4d3ae74b1cd08"
   },
   "kind": "wash",
   "kind2": "sky",
@@ -113,6 +113,20 @@
           "polarizer sky darken cloud gaps",
           "darkening blue sky cloud bands",
           "white clouds over darkening sky"
+        ]
+      },
+      "greyToGold": {
+        "e": [
+          "grey sky warming to gold",
+          "gray sky warming to gold",
+          "overcast sky turning gold",
+          "grey to gold dawn sky"
+        ],
+        "c": [
+          "dawn colour wash",
+          "cloudy sky brightening gold",
+          "morning sky warming gold",
+          "golden sunrise wash"
         ]
       }
     },

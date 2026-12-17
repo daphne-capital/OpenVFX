@@ -78,6 +78,8 @@ export default defineEffect({
   id: 'ambient.small-hours',
   title: 'Door light wedge',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['tiles', 'doorway'],
   use: 'A door cracks open in a dark room and a wedge of light slides across the floor, reaches something at its far end, then the door swings shut. Play it at the doorway, pointing along +x.',
   find: {
     en: ['door light', 'light wedge', 'door ajar', 'light under door', 'night kitchen', 'midnight', 'door opening', 'light across floor', 'sleeper', 'creeping light'],
@@ -117,6 +119,19 @@ export default defineEffect({
     crack: {
       about: 'A thin sliver of light with no floor tiles or dust, for a door barely open.',
       params: { doorGap: 0.1, fanOut: 0.15, motes: 0 }, parts: { tiles: { off: true } },
+    },
+    hallwaySlice: {
+      about: 'A narrow, cold pale-blue slice of hallway light with no tiles or warm pool that recedes as the door shuts.',
+      colors: ['#5e7d9e', '#9cbcd8', '#cfe3f4', '#eef6fc'],
+      intensity: 0.8,
+      glow: 0.65,
+      params: { doorGap: 0.11, fanOut: 0.15, floorReach: 3.7, openTime: 0.5, motes: 0 },
+      parts: {
+        tiles: { off: true },
+        warmth: { off: true },
+        wedge: { stretch: [1, 0.55] },
+        doorway: { stretch: [1, 0.55] },
+      },
     },
   },
   build(fx) {

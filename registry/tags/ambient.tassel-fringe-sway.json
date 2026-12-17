@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tassel-fringe-sway",
   "src": {
-    "effects/ambient/tassel-fringe-sway.ts": "c2911dcd0390de780f93a89cf258160d58ef5428c720ad7f2afc59ddf1eabb45"
+    "effects/ambient/tassel-fringe-sway.ts": "d9f693e302a349b9fb7ec8896b50584cbeefaf3e3a1ac6ba17ed46c1e53774de"
   },
   "kind": "strips",
   "kind2": null,
@@ -154,6 +154,20 @@
           "hanging canvas tie straps",
           "swaying loose cloth bands",
           "long fluttering textile straps"
+        ]
+      },
+      "arenaBanner": {
+        "e": [
+          "bobbing arena banner",
+          "stadium banner bob",
+          "draped arena banner",
+          "bobbing stadium banner"
+        ],
+        "c": [
+          "colosseum banner",
+          "announcer banner bob",
+          "fringed tournament banner",
+          "arena swag banner"
         ]
       }
     },

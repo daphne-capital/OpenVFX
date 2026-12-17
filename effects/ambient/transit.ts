@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.transit',
   title: 'Platform tile glow',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['wall'],
   use: 'A train pulls into a station, a lit carriage slides past or a lamp row switches on along a tiled wall: play it over the wall, centred on it, and the tiles light one after another, then dull away.',
   find: {
     en: ['train light', 'platform', 'tiled wall', 'subway', 'metro', 'station', 'tile glaze', 'carriage lamps', 'tunnel light', 'commute'],
@@ -61,6 +63,12 @@ export default defineEffect({
     mini: {
       about: 'A small patch of wall, for a corner of the screen.',
       params: { width: 2.6, height: 1.6, tiles: 6, rows: 3, lamps: 3 },
+    },
+    fluorescent: {
+      about: 'Cool flickering fluorescent strip lamps reflecting sharply across glossy ceramic tiles.',
+      colors: ['#dffef5', '#4a646b', '#a4f2e6', '#ffffff'],
+      params: { width: 4, tiles: 11, rows: 6, lamps: 4, glaze: 2, flicker: 3, linger: 1.7, gap: 0.09, dust: 0 },
+      glow: 1.25,
     },
   },
   build(fx) {

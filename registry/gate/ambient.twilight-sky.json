@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/twilight-sky.ts": "875b5bf997450c05af3633db01feb12c39df6de610315936f8c705dbadb1d8d5",
+    "effects/ambient/twilight-sky.ts": "d5e4768e777304aa10012bc3334447e2c6d39b579d04e354e6d4d3ae74b1cd08",
     "shapes/ambient-twilight-sky.ts": "a8d29b6c8df85e20ad1e1efc4cbef237c6a0e82569fceee97a838d439a5fb21f"
   },
   "core": "6c72e12c",
@@ -36,7 +36,8 @@
       "bloodSunset",
       "nordicTwilight",
       "goldenHour",
-      "darkeningCloudSky"
+      "darkeningCloudSky",
+      "greyToGold"
     ],
     "variantReach": {
       "amberViolet": 4.391,
@@ -44,7 +45,8 @@
       "bloodSunset": 0,
       "nordicTwilight": 4.391,
       "goldenHour": 4.234,
-      "darkeningCloudSky": 0
+      "darkeningCloudSky": 0,
+      "greyToGold": 0
     },
     "closest": {
       "id": "weather.dusty-sky",

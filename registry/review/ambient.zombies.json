@@ -1,15 +1,15 @@
 {
   "id": "ambient.zombies",
-  "author": "sonnet-144",
+  "author": "build-d-740",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/zombies.ts": "d09e5c4cc8373b14f72ce20d6e88bca8c8094f8a87fc7a8b8cf346a9cc08ad2e",
+    "effects/ambient/zombies.ts": "a1fa7be6897d96efe08a709f20dd3cbd151b3a3af2594fe8f78e88f2f12bf2b6",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "359ee5aab8e515559eb3ddc51c26dc39d782191eea80840198bbe367ad51b3c4",
-  "at": "2026-12-15T18:35:24.095Z",
+  "at": "2026-12-17T11:07:33.658Z",
   "history": []
 }

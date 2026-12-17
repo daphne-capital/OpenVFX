@@ -4,12 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/transit.ts": "fc96cccca4272b6f480ae6cb1d57d3e56551014a6370b161360477f700c2b6ae",
+    "effects/ambient/transit.ts": "0dd7877209efe71118ad7bd373f97c330e15f25173891a1ed75cedf7e9864853",
     "shapes/ambient-tiles.ts": "82ee7400302585707215661a73bf390e0736652b8b0bc98fb2fcccd529e432b3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [
+    "disc-hole-zero",
     "has-event"
   ],
   "numbers": {
@@ -40,14 +41,16 @@
       "arrival",
       "gleam",
       "night",
-      "mini"
+      "mini",
+      "fluorescent"
     ],
     "variantReach": {
       "tunnel": 3.723,
       "arrival": 3.723,
       "gleam": 3.723,
       "night": 3.723,
-      "mini": 2.766
+      "mini": 2.766,
+      "fluorescent": 4.255
     },
     "closest": {
       "id": "ambient.room-scale-giant-reveal",

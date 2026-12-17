@@ -68,6 +68,8 @@ export default defineEffect({
   id: 'ambient.small-mammals',
   title: 'Squirrel acorn cache',
   category: 'ambient',
+  kind: 'spray',
+  objects: ['acorn'],
   use: 'A squirrel or other small animal bites into a nut and stashes crumbs: a ring of dust rises and pale dots arc from its paws and sink into bark or ground one by one. Place it at the nut or the animal\'s paws; the bark is a little below.',
   find: {
     en: ['squirrel', 'acorn', 'nut cache', 'hoard', 'stash', 'bury', 'food store', 'rodent', 'chipmunk', 'forest critter', 'small mammal'],
@@ -111,6 +113,20 @@ export default defineEffect({
     plain: {
       about: 'Only the dots and the pits they leave: no nut, no dust and no flecks.',
       parts: { acorn: { off: true }, dust: { off: true }, dustRing: { off: true }, chips: { off: true } },
+    },
+    sunlitSeeds: {
+      about: 'A bright handful of golden seeds and chaff tossed in a wide sunlit arc with warm glowing dust.',
+      intensity: 1.3,
+      glow: 1.4,
+      colors: ['#f2b729', '#c47218', '#ffe885'],
+      params: { cacheCount: 14, burialDepth: 0.1, spraySpread: 2.2, arc: 1.55, cachePace: 0.85, dotSize: 0.85, dust: 1.5, chips: 14 },
+      parts: {
+        acorn: { off: true },
+        dustRing: { off: true },
+        dust: { delay: 0.2, speed: 0.85 },
+        chips: { delay: 0.25, speed: 0.75 },
+        pits: { colors: ['#f2b729', '#d48b24', '#ffe885'], size: 0.75 },
+      },
     },
   },
   source: 'small-mammals/acorn-ledger',

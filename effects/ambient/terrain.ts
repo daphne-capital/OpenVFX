@@ -82,6 +82,19 @@ export default defineEffect({
         dust: { size: 1.3, speed: 0.85, colors: { primary: '#ffffff', secondary: '#c8d0dc', accent: '#f4f6fa', core: '#ffffff' } },
       },
     },
+    glowingWetSand: {
+      about: 'A glowing footprint in wet sand: a luminous cyan-aqua imprint rimmed by damp golden-brown sand and glowing spray.',
+      colors: { primary: '#9c723e', secondary: '#00c4ff', accent: '#48f4ff', core: '#9efcff' },
+      glow: 2.8,
+      params: { heelDepth: 0.95, rimHeight: 1.25, toeDrag: 0.95, splay: 0.7, ridgeWidth: 1.15, crumbs: 20, hold: 1.2 },
+      parts: {
+        print: { brightness: 1.2, saturation: 1.35, colors: { secondary: '#00c4ff', accent: '#56f8ff' } },
+        rim: { brightness: 1.1, colors: { primary: '#9a703c', core: '#40f0ff' } },
+        toeRidges: { brightness: 1.15, colors: { accent: '#a87e46', core: '#44f2ff' } },
+        crumbs: { brightness: 1.3, saturation: 1.25, size: 0.88, speed: 0.85, colors: { primary: '#00dcff', secondary: '#a27842', accent: '#6cf8ff' } },
+        dust: { off: true },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.length;

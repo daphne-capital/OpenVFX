@@ -124,6 +124,8 @@ export default defineEffect({
   id: 'ambient.spice-trade',
   title: 'Lateen swing',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['ship', 'reflection'],
   use: 'A dhow on open water as the monsoon wind swings round: its long triangular sail swings over to the other side and the hull turns onto a new heading.',
   find: {
     en: ['dhow', 'lateen sail', 'sailing ship', 'monsoon', 'sail swing', 'boat turns', 'ship wake', 'trade ship', 'spice trade'],
@@ -164,6 +166,21 @@ export default defineEffect({
     mini: {
       about: 'A small coastal boat with a short hull and a low sail, for a distant sea lane.',
       params: { hullLength: 0.7, sailHeight: 0.6, foam: 5, glitter: 4 }, scale: 0.8,
+    },
+    sailShadow: {
+      about: 'Only the dark, rippled shadow of the sailboat gliding across sunlit water with its wake and surface glints.',
+      colors: ['#324b6e', '#263c59', '#6ba6cc', '#eef8ff'],
+      glow: 0.12,
+      speed: 0.85,
+      params: { reflection: 1, slide: 1, sailSwing: 0.9, turn: 0.35, sailHeight: 1.35, hullLength: 1.15, flutter: 0.5, wakeLength: 0.85, foam: 0, glitter: 18 },
+      parts: {
+        ship: { off: true },
+        gust: { off: true },
+        foam: { off: true },
+        reflection: { offset: [0, 0.55], stretch: [1.15, 0.92], colors: ['#334d70', '#273c59', '#3d5a82'] },
+        wake: { offset: [0, 0.55], colors: ['#6ba6cc', '#4b7fa3', '#a8d6f0'] },
+        glitter: { offset: [0, 0.55], colors: ['#ffeeb5', '#9bd4f2', '#ffffff'] },
+      },
     },
   },
   build(fx) {

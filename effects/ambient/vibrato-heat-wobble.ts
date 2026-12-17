@@ -271,6 +271,29 @@ export default defineEffect({
         shimmerMotes: { colors: ['#ff7b14', '#ff3300', '#ffe680'], offset: [0, 0.15] },
       },
     },
+    darkHeatRipples: {
+      about: 'Dark espresso-brown and smoldering amber heat ripples undulating horizontally across a roasting bean.',
+      colors: ['#6b2d12', '#210b05', '#cf6e2b'],
+      speed: 0.8,
+      glow: 0.48,
+      params: {
+        reach: 1.48,
+        bandCount: 6,
+        wobbleDepth: 1.8,
+        bandSpeed: 0.75,
+        mirageHeight: 0.55,
+        ribbonWidth: 1.85,
+        shimmerCount: 24,
+        dustCount: 0,
+      },
+      parts: {
+        shockRing: { off: true },
+        drumskin: { off: true },
+        heatBands: { colors: ['#6b2d12', '#210b05', '#cf6e2b'], offset: [0, 0.36], stretch: [1.28, 0.96], brightness: 0.95 },
+        mirageArcs: { colors: ['#59220d', '#1f0a04', '#d97832'], offset: [0, -0.52], stretch: [1.32, 1.08], brightness: 0.92 },
+        shimmerMotes: { colors: ['#7d3616', '#2b0f06', '#de843c'], offset: [0, -0.05], brightness: 0.85 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

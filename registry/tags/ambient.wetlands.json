@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wetlands",
   "src": {
-    "effects/ambient/wetlands.ts": "af36936c3b6dedf6be4aebbcea688b4a187b376ca07b3ce3772a01a15d5a3493"
+    "effects/ambient/wetlands.ts": "e3c77725fe4e4ce26368e6d16d606f7c9fc6bb8ab38de92913bb1348a1d41ce2"
   },
   "kind": "bubbles",
   "kind2": "rings",
@@ -126,6 +126,20 @@
         "c": [
           "clean dark water column",
           "huge rising ocean bubbles"
+        ]
+      },
+      "bubbleCloud": {
+        "e": [
+          "puffy bubble cloud on water",
+          "soap bubble cloud on water",
+          "foam bubble cloud on water",
+          "puffy soap foam on water"
+        ],
+        "c": [
+          "soapy suds cloud",
+          "bubbly foam plume",
+          "water foam bubbles",
+          "washing soap suds"
         ]
       }
     },

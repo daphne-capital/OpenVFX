@@ -258,6 +258,7 @@ export default defineEffect({
   id: 'ambient.trill-colour-flicker',
   title: 'Trill Colour Flicker',
   category: 'ambient',
+  objects: ['luteStrings'],
   source: 'trill-colour-flicker/hollow-lute-trill-throat',
   use: 'A bard vocal swell and a plucked hollow lute rosette trade two shimmering tints across a braided acoustic bridge while a note is held; stop to soften cleanly into the hall.',
   find: {
@@ -355,6 +356,15 @@ export default defineEffect({
       colors: ['#ff4538', '#22d4ff', '#ffe252', '#fff7de'],
       params: { trillRate: 4.0, luteScale: 1.38, stringSparks: 24, waveAmp: 0.48 },
       speed: 1.15,
+    },
+    braidedBeamGlow: {
+      about: 'Intertwined cyan-and-gold energy beams weaving across a bright intersection glow with soft rising sparks.',
+      colors: ['#38d9ff', '#ffb338', '#fff5c8', '#ffffff'],
+      glow: 1.9,
+      intensity: 1.4,
+      scale: 1.08,
+      params: { tintGap: 2.4, shimmerWidth: 0.56, waveAmp: 0.7, trillRate: 3.0, hallMotes: 14, stringSparks: 0 },
+      parts: { throatSwell: { off: true }, luteStrings: { off: true }, trillArcs: { off: true } },
     },
   },
   build(fx) {

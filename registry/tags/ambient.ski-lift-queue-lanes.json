@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ski-lift-queue-lanes",
   "src": {
-    "effects/ambient/ski-lift-queue-lanes.ts": "2922e5957a571205854b2a0c26322b9a6e4ff5220f20cd1f227780259ab68295"
+    "effects/ambient/ski-lift-queue-lanes.ts": "5be8e7c35e0b4e8c2b680b9fa1df40e6774ac0bb7129f6841e95e2f7346142b4"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,13 +20,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-642",
   "at": "2026-12-16T21:36:23.569Z",
   "passes": 2,
   "note": "queue rope, snap wave, snow spray",
-  "flags": [
-    "moving-matter:stanchions"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -116,6 +114,20 @@
         "c": [
           "clean snowless lobby divider",
           "fine quiet queue cord"
+        ]
+      },
+      "pinkBridge": {
+        "e": [
+          "stretching pink bridge unspooling",
+          "pink bridge unspooling",
+          "stretching pink rope bridge",
+          "pink ribbon bridge stretching"
+        ],
+        "c": [
+          "unspooling pink bridge",
+          "pink tongue rope bridge",
+          "pink coiled bridge extending",
+          "magenta bridge snapping taut"
         ]
       }
     },

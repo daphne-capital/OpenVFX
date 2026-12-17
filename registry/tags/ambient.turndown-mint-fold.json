@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.turndown-mint-fold",
   "src": {
-    "effects/ambient/turndown-mint-fold.ts": "6860fa6156963b4ebbdf583b44d8e5d031e833a1140c442d710185be32262e40"
+    "effects/ambient/turndown-mint-fold.ts": "c2e20228cbcee7a9a571ebd5a9c1465436135f799ff9848b050c25250cb0cfdc"
   },
   "kind": "rings",
   "kind2": null,
@@ -150,6 +150,20 @@
           "expanding icy snow rings",
           "soft winter ground ripple",
           "drifting snow dust ring"
+        ]
+      },
+      "softLightCircle": {
+        "e": [
+          "expanding soft light circle",
+          "soft light circle",
+          "expanding light circle",
+          "soft glowing ring",
+          "expanding light halo"
+        ],
+        "c": [
+          "soft luminous ripple",
+          "warm light pulse ring",
+          "gentle radial light"
         ]
       }
     },

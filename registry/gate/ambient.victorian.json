@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/victorian.ts": "09aacc97ccd9d2cc148bd8b2216e268b8e78bcc301c1377c6d21791d12f8fa08",
+    "effects/ambient/victorian.ts": "2ab9b9e49fee79ddb9d18993717a4b1d40043ff1856deea30b2dff0cbd1cd67e",
     "shapes/ambient-victorian.ts": "8b4ed6da4d6f559d97c88cded743546bc8eb22da7ee041e697499e4f1a72b227"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -39,14 +39,16 @@
       "festival",
       "foggy",
       "moonlit",
-      "hasty"
+      "hasty",
+      "frozen"
     ],
     "variantReach": {
       "gaslit": 5.65,
       "festival": 6.59,
       "foggy": 6.69,
       "moonlit": 4.87,
-      "hasty": 6.25
+      "hasty": 6.25,
+      "frozen": 5.855
     },
     "closest": {
       "id": "ui.mood-weather-dial",

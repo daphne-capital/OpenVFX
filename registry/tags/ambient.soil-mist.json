@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "9fb6abf5ad77a8b31d1c9b3db4cb13ccb32b215f2a9bf8184de2d51ae33630e1"
+    "effects/ambient/soil-mist.ts": "f1cfbfaeda6c5f55bec0e54bace1a81c47d5b71e1f396eba2bbab47945cb0078"
   },
   "kind": "fog",
   "kind2": null,
@@ -220,6 +220,20 @@
           "dense grey fog haze",
           "churning grey mist noise",
           "grey fog grain shimmer"
+        ]
+      },
+      "rollingFrostFog": {
+        "e": [
+          "heavy frost fog rolling down",
+          "heavy frost fog",
+          "rolling frost fog",
+          "ice fog rolling down"
+        ],
+        "c": [
+          "heavy ice fog bank",
+          "dense freezing fog rolling",
+          "cold frost mist cascade",
+          "polar ice fog drift"
         ]
       }
     },

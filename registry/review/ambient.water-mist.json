@@ -1,0 +1,15 @@
+{
+  "id": "ambient.water-mist",
+  "author": "astra-build-1248",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/water-mist.ts": "b6394e29462962347c37fc396de403dfe062a4189120b00d2dbd9e52f4629b40",
+    "shapes/ambient-water-mist.ts": "da36fc9bdf7202866c9547c8cb9acf7a10347919aab7f1c1e058a8bc97ede73f"
+  },
+  "sheet": "030bf1297ff895f28fc590125e607396fe4108740e798224054ffc97b0b02612",
+  "at": "2026-12-17T11:03:25.524Z",
+  "history": []
+}

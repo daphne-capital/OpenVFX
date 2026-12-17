@@ -1,15 +1,15 @@
 {
   "id": "ambient.street-spectrum",
-  "author": "astra-build-35",
+  "author": "build-d-667",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/street-spectrum.ts": "82afe29b530bff7efc70a67caadb42754bafa175300e2e406497f319a17dc748",
+    "effects/ambient/street-spectrum.ts": "998e83c92de3769d15d0aa79396b1184ccc6457af773f25b45c6049d916512df",
     "shapes/street-spectrum.ts": "23a1899fc651367fce1f3990253a35d72999a880feec72cb5b424565a58b5dd9"
   },
   "sheet": "cfe9f56af923ea865c192640807d213c1cf51414f59cf412ba7654242487157e",
-  "at": "2026-12-17T00:17:45.175Z",
+  "at": "2026-12-17T10:36:35.753Z",
   "history": []
 }

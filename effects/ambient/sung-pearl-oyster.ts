@@ -454,6 +454,29 @@ export default defineEffect({
         sandSilt: { offset: [0, -0.04], colors: ['#ffffff', '#fff0b8', '#d6b787'], size: 1.15 },
       },
     },
+    sandSoundWave: {
+      about: 'A luminous sound wave and concentric acoustic rings spreading flat across rippled dune sand, lifting fine sand grains.',
+      colors: ['#c99f62', '#684624', '#4ce0ff', '#ffffff'],
+      speed: 0.78,
+      glow: 0.58,
+      params: {
+        bedWidth: 2.75,
+        rippleSpacing: 1.1,
+        humPitch: 1.8,
+        gapeDepth: 1.45,
+        humWaves: 3,
+        siltAmount: 24,
+        bubbleRate: 0,
+      },
+      parts: {
+        oysterChoir: { off: true },
+        pearlBubbles: { off: true },
+        sandBed: { offset: [0, 0.18], stretch: [1.08, 1.28], colors: ['#c49a5d', '#634221', '#dfc087'] },
+        sungNote: { offset: [0, -0.68], stretch: [0.96, 1.05], size: 1.1 },
+        humRings: { offset: [0, -0.22], stretch: [1.45, 0.5] },
+        sandSilt: { offset: [0, 0.16], size: 0.78, colors: ['#f5dea8', '#cfa66a', '#875f33'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

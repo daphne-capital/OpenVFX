@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "6550602652f8d4cb9565fe133a0cf3162bccc13997c63f2fc2a5ee887060b41d"
+    "effects/ambient/tightened-cord-beads.ts": "4e67563a78e303b79c8ba8484e000ac15573541548e5118db84d3b97f9b30623"
   },
   "kind": "cord",
   "kind2": null,
@@ -191,6 +191,19 @@
           "fine thread snapping taut",
           "cocoon thread snapping tight",
           "brass eyelet thread snap"
+        ]
+      },
+      "glowingLine": {
+        "e": [
+          "glowing line pulling tight",
+          "glowing tether pulling taut",
+          "taut glowing line",
+          "luminous energy line tightening"
+        ],
+        "c": [
+          "glowing string snapping tight",
+          "cyan laser tether tightening",
+          "bright tension line"
         ]
       }
     },

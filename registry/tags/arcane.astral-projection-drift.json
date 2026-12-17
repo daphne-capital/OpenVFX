@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.astral-projection-drift",
   "src": {
-    "effects/arcane/astral-projection-drift.ts": "7914cf381456b22390a972c691340cf9394265981dd3736473d551a46bb07ded"
+    "effects/arcane/astral-projection-drift.ts": "3802e0ddde6a23ac35d3a601c0ace1b2ae9ebffd676d7a18c1d8e8902a60c1af"
   },
   "kind": "other",
   "kind2": "rings",
@@ -121,6 +121,20 @@
           "pink ghost projection",
           "fine spirit thread hover",
           "large luminous phantom"
+        ]
+      },
+      "fadingDrift": {
+        "e": [
+          "fading silhouette drifts cooler",
+          "fading cool ghost silhouette",
+          "drifting blue phantom figure"
+        ],
+        "c": [
+          "lone spectral silhouette fade",
+          "cool blue spirit drift",
+          "icy translucent figure fading",
+          "chilly shadow drift away",
+          "dim blue ghostly outline"
         ]
       }
     },

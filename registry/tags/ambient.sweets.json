@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sweets",
   "src": {
-    "effects/ambient/sweets.ts": "fbd75b13a83c6fb88778bd6ff412b689166313f35ffd5a37a69ab112ca555cb1"
+    "effects/ambient/sweets.ts": "c22ce4a27803259b5d7c455dfa1ae94a41abe8da24bca85f663a36ab28078b3f"
   },
   "kind": "jolt",
   "kind2": null,
@@ -19,13 +19,11 @@
       "reward"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-680",
   "at": "2026-12-16T21:36:35.680Z",
   "passes": 2,
   "note": "taffy strand, sheen, glints, sugar crumbs",
-  "flags": [
-    "basic-shape:hands"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -122,6 +120,20 @@
           "short quick pink pull",
           "pink sugar scatter",
           "small gloves berry candy"
+        ]
+      },
+      "moltenGlass": {
+        "e": [
+          "molten glass stretches thin",
+          "glowing molten glass stretch",
+          "molten glass thread draw",
+          "hot glass filament pull"
+        ],
+        "c": [
+          "glassblowing molten glass ribbon",
+          "incandescent glass tubing draw",
+          "white hot glass strand",
+          "viscous orange glass stretch"
         ]
       }
     },

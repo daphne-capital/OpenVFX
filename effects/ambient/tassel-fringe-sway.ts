@@ -347,6 +347,18 @@ export default defineEffect({
       },
       volume: 0.5,
     },
+    arenaBanner: {
+      about: 'A broad crimson-and-gold stadium banner with woven diamond trim and short golden fringe bobbing smoothly in rhythm.',
+      colors: ['#d92b2b', '#6e1118', '#ffd24c', '#fff7d6'],
+      speed: 1.05,
+      params: { stepRate: 2, strandCount: 9, bobHeight: 0.26, fringeWidth: 2.9, tasselLength: 0.52, swayAmp: 0.12, dustMotes: 0, sunGlints: 12 },
+      parts: {
+        tasselKnots: { off: true },
+        girthStrap: { stretch: [1.05, 1.75], offset: [0, -0.62] },
+        tasselStrands: { colors: ['#ffd24c', '#b87414'], size: 0.55, offset: [0, -0.1] },
+      },
+      volume: 0.65,
+    },
   },
   build(fx) {
     make(fx, false);

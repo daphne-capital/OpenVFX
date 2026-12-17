@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sick-days",
   "src": {
-    "effects/ambient/sick-days.ts": "46a31e0daa3e90dfd575ceb0006177e9e1095003d4618a43384a72480a7e622f"
+    "effects/ambient/sick-days.ts": "cac9d424cd0f34cc95288430e0bf966bd574c6b7b173d54f5e6be1e0ad6b040b"
   },
   "kind": "rings",
   "kind2": "echo",
@@ -132,6 +132,20 @@
           "subtle background halos",
           "clean single rings",
           "simple ambient lamps"
+        ]
+      },
+      "kilnBlur": {
+        "e": [
+          "wobbling amber blur around kiln",
+          "kiln heat shimmer blur",
+          "amber heat haze ring"
+        ],
+        "c": [
+          "kiln glaze blur edge",
+          "warm furnace heat wobble",
+          "molten amber aura glow",
+          "shimmering amber halo",
+          "soft glowing kiln heat"
         ]
       }
     },

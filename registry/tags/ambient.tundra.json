@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tundra",
   "src": {
-    "effects/ambient/tundra.ts": "56878ec86c0d561311f74c154b4c5ed88e3c6ab929a7f071b189db8ee5064b5b"
+    "effects/ambient/tundra.ts": "715904f1aea02edf97520f84d1951e3f0c6f823dd06f777999f25003f90ac996"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -129,6 +129,20 @@
         ],
         "c": [
           "frozen pond fracturing"
+        ]
+      },
+      "iceThaw": {
+        "e": [
+          "expanding ice thaw circle",
+          "frost melt ring",
+          "melting ice circle",
+          "expanding frost thaw ring"
+        ],
+        "c": [
+          "warm thaw ground patch",
+          "morning frost melt circle",
+          "ice melting puddle spread",
+          "sunlit ice defrost ring"
         ]
       }
     },

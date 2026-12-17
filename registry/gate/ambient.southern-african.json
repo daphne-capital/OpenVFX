@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/southern-african.ts": "1e55454d4d0f2c86d7fdbafe7ed7c8c9c0f64fa4030ef08194fe723f16e3deed",
+    "effects/ambient/southern-african.ts": "923012c58a56d3842a6ab6c224f8e95117c5ff7acea66f924e6f8b3a8381107e",
     "shapes/ambient-wall.ts": "37aa1b993e9ba7cbf0d0f4954a5ce101b6da95b7f31345a5732f9bf9372a67f6"
   },
   "core": "6c72e12c",
@@ -38,7 +38,8 @@
       "ochre",
       "loose",
       "bare",
-      "faintChalk"
+      "faintChalk",
+      "chalkOnDirt"
     ],
     "variantReach": {
       "bold": 1.802,
@@ -46,7 +47,8 @@
       "ochre": 1.803,
       "loose": 1.802,
       "bare": 1.568,
-      "faintChalk": 1.2
+      "faintChalk": 1.2,
+      "chalkOnDirt": 1.946
     },
     "closest": {
       "id": "ambient.pop-art",

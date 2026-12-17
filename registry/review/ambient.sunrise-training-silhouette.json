@@ -1,15 +1,15 @@
 {
   "id": "ambient.sunrise-training-silhouette",
-  "author": "neon",
+  "author": "build-d-673",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/sunrise-training-silhouette.ts": "acfab3bbd283531fad1ec80896f9836ecb5803e98e914bafc3d29447e75ea058",
+    "effects/ambient/sunrise-training-silhouette.ts": "ef775305790021798b9f54044f2910dff7d965072837358248c3452eadffbbd9",
     "shapes/ambient-sunrise-training-silhouette.ts": "fc7d848a7fc12567b8cecbf07e3848da8dfd64f391fe0cc8dce7eb875bdaecc3"
   },
   "sheet": "a914fe611a7d7050e37f5a529b8622cea6701ced5c8c61bce884987a63ae6fa9",
-  "at": "2026-12-15T20:47:30.172Z",
+  "at": "2026-12-17T10:39:09.611Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.small-mammals",
   "src": {
-    "effects/ambient/small-mammals.ts": "3cd12358d891b6c71eed58514e0c056d40bd65c988b3455b226bbd08c5cfe485"
+    "effects/ambient/small-mammals.ts": "2308a1482668a6379ec509e7cd2d3d87f79821f8532159b7a6b810d3890cb3ab"
   },
   "kind": "spray",
   "kind2": null,
@@ -19,13 +19,11 @@
       "earth"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-651",
   "at": "2026-12-16T21:36:23.376Z",
   "passes": 2,
   "note": "dust ring, chips, arcing dots",
-  "flags": [
-    "basic-shape:acorn"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -133,6 +131,20 @@
         "c": [
           "clean sinking pellets",
           "no dust bury"
+        ]
+      },
+      "sunlitSeeds": {
+        "e": [
+          "scattering seeds arc sun",
+          "sunlit seed toss",
+          "golden seeds scattering",
+          "millet seed arc"
+        ],
+        "c": [
+          "hand tossed birdseed",
+          "sunbeam grain scatter",
+          "golden chaff spray",
+          "sowing seeds sunlight"
         ]
       }
     },

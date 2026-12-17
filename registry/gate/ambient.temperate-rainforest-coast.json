@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/temperate-rainforest-coast.ts": "747c49a160815acc246365d79aee49dd98f2d9b62c3b0117a27e1e3d66f822f9",
+    "effects/ambient/temperate-rainforest-coast.ts": "4725e49a37e8a04da7190256f7413f574a7641b1faeeda141b4a7fee810d79a1",
     "shapes/ambient-cedar.ts": "d84fe9462885a953776dfb62fb886475f9698baadaddc2eb71045126f192b44e"
   },
   "core": "6c72e12c",
@@ -36,7 +36,8 @@
       "clearing",
       "stormLight",
       "orangeMist",
-      "timberYard"
+      "timberYard",
+      "riverFog"
     ],
     "variantReach": {
       "dawn": 5,
@@ -44,7 +45,8 @@
       "clearing": 5,
       "stormLight": 5,
       "orangeMist": 5,
-      "timberYard": 5
+      "timberYard": 5,
+      "riverFog": 5
     },
     "closest": {
       "id": "ambient.soil-mist",

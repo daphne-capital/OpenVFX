@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "shadow.snow-cast",
+  "search": {
+    "variants": {
+      "mist": {
+        "e": [
+          "long soft shadows in mist",
+          "foggy forest shadows"
+        ],
+        "c": [
+          "misty woodland"
+        ]
+      },
+      "warehouse": {
+        "e": [
+          "long dark warehouse shadows",
+          "column shadows on concrete"
+        ],
+        "c": [
+          "industrial floor lighting"
+        ]
+      }
+    }
+  }
+}

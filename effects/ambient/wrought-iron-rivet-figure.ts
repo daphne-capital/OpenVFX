@@ -378,6 +378,8 @@ export default defineEffect({
   title: 'Wrought Iron Rivet Figure',
   source: 'wrought-iron-rivet-figure/cordwain-spine-rivet-ladder',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['ironSpine', 'rivets'],
   use:
     'A forged wrought-iron spine frame pops its rivets one after another from base to crown with shrinking intervals, ' +
     'flicking bright beads of light before the top rivet bursts and the ironwork settles quiet.',
@@ -454,6 +456,30 @@ export default defineEffect({
       about: 'Just the wrought-iron spine bar, climbing rivet flashes and crown ring with flying beads and sparks switched off.',
       params: { beadSparks: 0, flashBrightness: 1.15 },
       volume: 0.65, shake: 0,
+    },
+    steelFlash: {
+      about: 'A slim steel bar lit by a bright sweeping light flash and crisp specular glint with rivets and sparks switched off.',
+      colors: ['#384659', '#4f6b8c', '#8ed4ff', '#ffffff'],
+      speed: 1.5,
+      glow: 1.15,
+      intensity: 1.3,
+      stretch: [0.64, 1],
+      params: {
+        frameWidth: 0.44,
+        spineHeight: 2.35,
+        popInterval: 0.92,
+        gapShrink: 1.0,
+        flashBrightness: 1.85,
+        beadSparks: 0,
+        crownRing: 0.62,
+      },
+      parts: {
+        rivets: { off: true },
+        crownBurst: { size: 0.9, stretch: [1.56, 1] },
+      },
+      volume: 0.5,
+      shake: 0,
+      pitch: 1.35,
     },
   },
   build(fx) {

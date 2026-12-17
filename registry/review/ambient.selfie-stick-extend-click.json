@@ -1,17 +1,17 @@
 {
   "id": "ambient.selfie-stick-extend-click",
-  "author": "neon",
+  "author": "build-d-627",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/selfie-stick-extend-click.ts": "7ba36c328d9874afe0cd079f7b48badff1685c0ec1de10b8f64f48d2125eae6d",
+    "effects/ambient/selfie-stick-extend-click.ts": "9a8056d773f81a50e6ed3a5ad463e95c701ca6728aed035aa7a5e48ef108dd0a",
     "shapes/ambient-selfie-stick-extend-click.ts": "5febb05893db1da88b8fab582825bba6c4c520076067aa688ff7fc3bf40ba217",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "2911ed8f0e7257fa17ea1ad45d5d0d60939a0409cc1c930aed0a431c8c8be049",
-  "at": "2026-12-15T06:20:37.997Z",
+  "at": "2026-12-17T10:19:14.602Z",
   "history": []
 }

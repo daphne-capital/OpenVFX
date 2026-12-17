@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.wrought-iron-rivet-figure",
   "src": {
-    "effects/ambient/wrought-iron-rivet-figure.ts": "e25bdb4d65d080d2207c652a9a036ae82ad7bfb79bc6fc7da27261d0b8077083"
+    "effects/ambient/wrought-iron-rivet-figure.ts": "53da43bed7b33aaf2ba682433bb19af9ae75b7548404a721c9dbf708ee3aa736"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -131,6 +131,19 @@
           "minimal metal frame",
           "no spark bolt sequence",
           "pure ring flash bar"
+        ]
+      },
+      "steelFlash": {
+        "e": [
+          "metal bar light flash",
+          "steel bar glint",
+          "metal bar gleam",
+          "light flash along metal bar"
+        ],
+        "c": [
+          "iron bar shine",
+          "chrome bar reflection",
+          "safety bar glint"
         ]
       }
     },

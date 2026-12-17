@@ -1,15 +1,15 @@
 {
   "id": "ambient.terraforming",
-  "author": "sonnet-215",
+  "author": "build-d-690",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/terraforming.ts": "272a186bc8c824f69192bb647324b14f0f57823c391180e569902ee9ab1f3f8e",
+    "effects/ambient/terraforming.ts": "f776a94dd6d5e22845a6da5cb5bcb4dd59e4231c74118b38be172669c9b883e2",
     "shapes/ambient-terraforming.ts": "c235e94d61765af28650045a163852c02dc731f25097bed9858c0301cde5ec42"
   },
   "sheet": "32d347cdc2743da44471bce8c2aff64e9aa21157cf037c21bdbf9b3a1251143d",
-  "at": "2026-12-15T21:09:24.563Z",
+  "at": "2026-12-17T10:44:50.307Z",
   "history": []
 }

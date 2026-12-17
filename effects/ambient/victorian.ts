@@ -23,6 +23,8 @@ export default defineEffect({
   id: 'ambient.victorian',
   title: 'Lamplighter\'s rounds',
   category: 'ambient',
+  kind: 'lamprow',
+  objects: ['posts', 'lamplighter'],
   use: 'Dusk falls on a gaslit street: a lamplighter walks along it and each lamp flares in turn, its halo widening until they merge into one golden corridor. Play it at the middle of the street, on the ground; it runs along x.',
   find: {
     en: ['lamplighter', 'street lamps', 'gas lamps', 'dusk', 'victorian street', 'lamps lighting', 'lantern', 'streetlight halo', 'evening'],
@@ -67,6 +69,13 @@ export default defineEffect({
     hasty: {
       about: 'A lamplighter in a hurry: he runs the street and the lamps catch in a rush.',
       params: { round: 1.2, flareSpeed: 2, sparks: 14, spacing: 2.2 },
+    },
+    frozen: {
+      about: 'Frozen ice-blue lamps flaring sharply in steady rhythm, shedding bright frost halos and icy sparks with no lamplighter.',
+      colors: ['#5ce6ff', '#9cd4f2', '#e0fcff', '#ffffff'],
+      params: { lamps: 5, spacing: 1.55, haloRadius: 1.35, flareSpeed: 2, round: 2, height: 2.8, corridor: 0.75, sparks: 16 },
+      glow: 1.35,
+      parts: { lamplighter: { off: true } },
     },
   },
   build(fx) {

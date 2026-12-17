@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.trades",
   "src": {
-    "effects/ambient/trades.ts": "787a00e8fb0d03f2354f1c4e62a792a82715cbb1193c36b7deeaf3f1f1b6ffe0"
+    "effects/ambient/trades.ts": "eba0b2f7b222aee58afc0984cf17d7d215c13fd53e76abb6c5a4c4fbfbaca1b6"
   },
   "kind": "spray",
   "kind2": "trace",
@@ -20,13 +20,11 @@
       "trail"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build-d-705",
   "at": "2026-12-16T21:36:35.810Z",
   "passes": 2,
   "note": "weld seam, hot bead, arc, spatter",
-  "flags": [
-    "moving-matter:blanket"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -125,6 +123,20 @@
           "no bench spark stream",
           "transparent welding flash",
           "floating weld spatter"
+        ]
+      },
+      "thermalAfterimage": {
+        "e": [
+          "weld thermal afterimage",
+          "infrared weld heat print",
+          "cooling weld heat signature"
+        ],
+        "c": [
+          "glowing residual weld seam",
+          "thermal camera weld glow",
+          "hot metal seam afterglow",
+          "robot weld heat trace",
+          "false color thermal weld"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.small-hours",
   "src": {
-    "effects/ambient/small-hours.ts": "b82b56309f03fa8ad659fbf6070db7c689dcd34f2cf3732fe57acfa2fce77b4e"
+    "effects/ambient/small-hours.ts": "a511751f6a56cc95e8fa1a67cb9fa8961c2b917663aa10be1f68e2e6cc0d8c25"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -120,6 +120,20 @@
         "c": [
           "minimal light beam",
           "clean sliver glow"
+        ]
+      },
+      "hallwaySlice": {
+        "e": [
+          "cold hallway light slice receding",
+          "cold hallway light slice",
+          "narrow cold door light",
+          "receding doorway light slice"
+        ],
+        "c": [
+          "pale blue corridor light",
+          "closing hallway door light",
+          "thin fluorescent light shaft",
+          "fading cold light beam"
         ]
       }
     },

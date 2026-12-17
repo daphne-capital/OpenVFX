@@ -145,6 +145,16 @@ export default defineEffect({
       parts: { frame: { off: true } },
       opacity: 0.48, speed: 1.1, volume: 0.25,
     },
+    chalkOnDirt: {
+      about: 'Pale chalk grid lines laid out across gritty brown dirt, shedding light dust when brushed away.',
+      colors: ['#966b43', '#f4efe2', '#eae3d4'],
+      params: { weight: 0.036, pitch: 0.44, width: 2.6, wobble: 0.22, chalk: 0.9, frame: 1, plaster: 1, dust: 5, brush: 16, growTime: 1.8 },
+      parts: {
+        wall: { colors: ['#966b43', '#69472a', '#b88b5e'] },
+        frame: { off: true },
+      },
+      volume: 0.5,
+    },
   },
   build(fx) {
     make(fx, false);

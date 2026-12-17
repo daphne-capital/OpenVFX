@@ -160,6 +160,8 @@ export default defineEffect({
   id: 'ambient.trades',
   title: 'Weld spatter on the blanket',
   category: 'ambient',
+  kind: 'spray',
+  objects: ['plate', 'blanket'],
   use: 'A welder lays a bead along a steel plate: a hot bead runs along it and flicks a fan of sparks that land on the canvas blanket below, roll and go dark. Place it at the middle of the workbench.',
   find: {
     en: ['welding', 'weld', 'spatter', 'sparks', 'welder', 'workshop', 'forge', 'metalwork', 'blacksmith', 'molten metal', 'craft', 'arc'],
@@ -197,6 +199,48 @@ export default defineEffect({
     bare: {
       about: 'Only the sparks and the bead: no plate, no seam and no blanket, to lay over a game\'s own bench.',
       parts: { plate: { off: true }, seam: { off: true }, blanket: { off: true } },
+    },
+    thermalAfterimage: {
+      about: 'A glowing infrared heat-print along a weld seam that sweeps hot across the steel plate and lingers as a cooling thermal gradient.',
+      colors: ['#ff5a0a', '#24186b', '#d41252'],
+      glow: 1.65,
+      scale: 1.25,
+      params: { current: 0.85, beadSize: 1.35, runTime: 1.9, plate: 3.3 },
+      parts: {
+        blanket: { off: true },
+        spatter: { off: true },
+        specks: { off: true },
+        arc: { off: true },
+        plate: {
+          size: 1.35,
+          offset: [0, -0.05],
+          colors: [
+            { at: 0, color: '#1b1459' },
+            { at: 0.55, color: '#391573' },
+            { at: 1, color: '#63126b' },
+          ],
+        },
+        seam: {
+          size: 2.8,
+          offset: [0, -0.02],
+          brightness: 1.18,
+          colors: [
+            { at: 0, color: '#450a69' },
+            { at: 0.35, color: '#bd1150' },
+            { at: 0.7, color: '#ff590a' },
+            { at: 1, color: '#ffe866' },
+          ],
+        },
+        bead: {
+          size: 0.95,
+          offset: [0, -0.05],
+          colors: [
+            { at: 0, color: '#8f0d4d' },
+            { at: 0.5, color: '#ff520a' },
+            { at: 1, color: '#fff3a8' },
+          ],
+        },
+      },
     },
   },
   build(fx) {

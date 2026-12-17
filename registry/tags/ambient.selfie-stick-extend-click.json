@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.selfie-stick-extend-click",
   "src": {
-    "effects/ambient/selfie-stick-extend-click.ts": "7ba36c328d9874afe0cd079f7b48badff1685c0ec1de10b8f64f48d2125eae6d"
+    "effects/ambient/selfie-stick-extend-click.ts": "9a8056d773f81a50e6ed3a5ad463e95c701ca6728aed035aa7a5e48ef108dd0a"
   },
   "kind": "jolt",
   "kind2": "glints",
@@ -134,6 +134,20 @@
           "slow heavy locking rings",
           "industrial telescoping boom",
           "wide golden spark shaft"
+        ]
+      },
+      "rhythmicClicks": {
+        "e": [
+          "rhythmic metal clicks",
+          "sequential metal latch clicks",
+          "metallic click cadence"
+        ],
+        "c": [
+          "ratchet click sequence",
+          "mechanical click rhythm",
+          "steel lock click rings",
+          "truss latch click run",
+          "metal snap click sparks"
         ]
       }
     },

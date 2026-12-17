@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.shonen-battle",
   "src": {
-    "effects/ambient/shonen-battle.ts": "1f2b751aa41016eba0af75485bf948ef9b9e8f5f8732b10aafb24e559257d29d"
+    "effects/ambient/shonen-battle.ts": "ba77a2d68ed890f4ff0b15872cad49b6773f20c5085942e3db77a994dc7f5c2d"
   },
   "kind": "orbit",
   "kind2": "glow",
@@ -110,6 +110,20 @@
         "c": [
           "subtle dusty spark ring",
           "quiet low power simmer"
+        ]
+      },
+      "dyeSwirl": {
+        "e": [
+          "swirling dye gathering back",
+          "swirling dye",
+          "dye gathering inward",
+          "ink swirling back"
+        ],
+        "c": [
+          "colored dye vortex",
+          "marbled dye swirl",
+          "watercolor ribbons gathering",
+          "pigment swirl pooling"
         ]
       }
     },

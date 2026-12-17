@@ -120,6 +120,17 @@ export default defineEffect({
       params: { size: 2.1, hazeDepth: 1.7, sheen: 1.2, motes: 14 },
       parts: { van: { off: true }, motes: { speed: 0.55, stretch: [1.5, 0.62], offset: [0, -0.28], size: 2.6 } },
     },
+    syrupShimmer: {
+      about: 'Slow golden heat shimmer wavering over hot amber syrup with rising thermal haze and warm surface glints.',
+      colors: { primary: '#a8480a', secondary: '#5e2104', accent: '#d46210', core: '#ffcc66' },
+      speed: 0.6, glow: 1.75,
+      params: { size: 1.65, hazeDepth: 2, sheen: 2, motes: 11 },
+      parts: {
+        van: { off: true },
+        sheen: { offset: [0, 0.15], stretch: [0.95, 0.58], size: 1.3 },
+        motes: { offset: [0, 0.18], speed: 0.9, size: 2.2, stretch: [2.0, 0.6], alpha: 0.75 },
+      },
+    },
   },
   build(fx) {
     mirage(fx, false);

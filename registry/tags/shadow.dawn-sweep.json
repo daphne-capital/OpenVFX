@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.dawn-sweep",
+  "search": {
+    "variants": {
+      "meadow": {
+        "e": [
+          "slope shadow sweeping meadow",
+          "long hillside shadow crossing grass"
+        ],
+        "c": [
+          "sunrise over green pasture"
+        ]
+      }
+    }
+  }
+}

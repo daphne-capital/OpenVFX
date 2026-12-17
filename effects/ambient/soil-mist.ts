@@ -399,6 +399,20 @@ export default defineEffect({
       },
       params: { area: 8.2, height: 4.2, density: 1.05, driftSpeed: 3, parting: 0.34, billow: 2.1, soilDepth: 0.55, wisps: 22 },
     },
+    rollingFrostFog: {
+      about: 'Heavy icy blue-white frost fog rolling downward in dense billowing banks and sinking vapor plumes.',
+      colors: ['#74c4f5', '#2f6ea8', '#bceaff', '#f0fbff'],
+      speed: 0.95,
+      glow: 1.0,
+      parts: {
+        soilBed: { off: true },
+        backMist: { offset: [-0.40, -0.45], rotation: -0.36, stretch: [1.05, 1.30], alpha: 0.96 },
+        lowMist: { offset: [0.38, -0.05], rotation: -0.22, stretch: [1.12, 1.32], alpha: 0.94, speed: 1.15 },
+        mistWisps: { offset: [0.05, -0.05], rotation: -0.34, size: 1.65, alpha: 0.95 },
+        dewMotes: { offset: [-0.08, 0.75], rotation: 2.70, size: 1.65, alpha: 0.58 },
+      },
+      params: { area: 7.8, height: 4.5, density: 1.8, driftSpeed: 2, parting: 0.28, billow: 1.2, soilDepth: 0.55, wisps: 22 },
+    },
   },
   build(fx) {
     make(fx, false);

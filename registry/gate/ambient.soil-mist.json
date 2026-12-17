@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/soil-mist.ts": "9fb6abf5ad77a8b31d1c9b3db4cb13ccb32b215f2a9bf8184de2d51ae33630e1",
+    "effects/ambient/soil-mist.ts": "f1cfbfaeda6c5f55bec0e54bace1a81c47d5b71e1f396eba2bbab47945cb0078",
     "shapes/ambient-soil-mist.ts": "2d30af9cd91cb788be14addae848d88b534c1c2a79989ba2509bc2126a7c6ea6"
   },
   "core": "6c72e12c",
@@ -42,7 +42,8 @@
       "blueCobbles",
       "desertMistDome",
       "waterRollingMist",
-      "shiveringGreyFog"
+      "shiveringGreyFog",
+      "rollingFrostFog"
     ],
     "variantReach": {
       "moonlitSoil": 3.589,
@@ -55,7 +56,8 @@
       "blueCobbles": 4.383,
       "desertMistDome": 4.136,
       "waterRollingMist": 4.439,
-      "shiveringGreyFog": 4.179
+      "shiveringGreyFog": 4.179,
+      "rollingFrostFog": 5.616
     },
     "closest": {
       "id": "ambient.gospel-choir",

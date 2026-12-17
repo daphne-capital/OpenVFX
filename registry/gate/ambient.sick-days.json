@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sick-days.ts": "46a31e0daa3e90dfd575ceb0006177e9e1095003d4618a43384a72480a7e622f",
+    "effects/ambient/sick-days.ts": "cac9d424cd0f34cc95288430e0bf966bd574c6b7b173d54f5e6be1e0ad6b040b",
     "shapes/ambient-sick-days.ts": "2e55fe15b8908bbf268fc1ecca501eb5d9490a76a6aa21d4e8fffd6c7fdbc03e"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 13,
@@ -35,14 +35,16 @@
       "clearing",
       "ward",
       "migraine",
-      "sketch"
+      "sketch",
+      "kilnBlur"
     ],
     "variantReach": {
       "fever": 5.507,
       "clearing": 2.921,
       "ward": 3.127,
       "migraine": 4.09,
-      "sketch": 3.631
+      "sketch": 3.631,
+      "kilnBlur": 3.134
     },
     "closest": {
       "id": "tech.packet-convoy-lanes",

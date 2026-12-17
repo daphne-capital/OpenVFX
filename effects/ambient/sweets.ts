@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.sweets',
   title: 'Golden taffy pull',
   category: 'ambient',
+  kind: 'jolt',
+  objects: ['hands'],
   use: 'A candy-shop or kitchen scene: two gloved hands stretch warm taffy until it thins to a glassy strand and fold it back. Place it at the middle of the pull and leave it running as scenery.',
   find: {
     en: ['taffy', 'candy pull', 'caramel', 'sweets', 'toffee', 'candy shop', 'sticky sugar', 'pulled candy', 'confectionery', 'dessert'],
@@ -52,6 +54,12 @@ export default defineEffect({
       about: 'Bubblegum-pink taffy: small gloves, a short quick tug and a scatter of pink sugar.',
       colors: ['#ff5fa8', '#d6246e', '#ffd3e8'], speed: 1.3, params: { gloves: 0.7, pullLength: 3, hold: 0.05, crumbs: 18 },
       parts: { sheen: { off: true } },
+    },
+    moltenGlass: {
+      about: 'Incandescent molten glass drawn slowly from a glowing orange gather into a thin white-hot filament.',
+      colors: ['#ff6a14', '#b81a00', '#ff9e3d', '#fff0a6'], speed: 0.7, glow: 1.5,
+      params: { folds: 1, pullLength: 5, thickness: 0.72, thread: 0.08, sag: 0.35, hold: 0.28, sheen: 1.8, crumbs: 0, gloves: 0.6 },
+      parts: { hands: { colors: ['#4a1c10', '#e03c00', '#ffd866'] }, glints: { off: true } },
     },
   },
   source: 'sweets/golden-taffy-pull',

@@ -1,15 +1,15 @@
 {
   "id": "ambient.seasons",
-  "author": "sonnet-20",
+  "author": "build-d-637",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/seasons.ts": "b03eb0b4367166acd978f4676a2b5f77490f0920d3eee7376676dd08e6e74708",
+    "effects/ambient/seasons.ts": "e07444546a1eeef07bc1c7cbce7b03bc8de8659fc9d01db9e6da9facdcd012a9",
     "shapes/ambient-icefloe.ts": "bc05fe75964580034c8ee9a16f35c93bcc7009bb5a222405956112ca5bc1020e"
   },
   "sheet": "e0a201190c594e24e354d1dc432e18c5a4b6a4656a326bf0d50c45946307a62e",
-  "at": "2026-12-15T14:48:50.081Z",
+  "at": "2026-12-17T10:24:22.009Z",
   "history": []
 }

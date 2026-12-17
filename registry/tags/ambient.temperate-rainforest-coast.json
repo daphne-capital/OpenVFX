@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.temperate-rainforest-coast",
   "src": {
-    "effects/ambient/temperate-rainforest-coast.ts": "747c49a160815acc246365d79aee49dd98f2d9b62c3b0117a27e1e3d66f822f9"
+    "effects/ambient/temperate-rainforest-coast.ts": "4725e49a37e8a04da7190256f7413f574a7641b1faeeda141b4a7fee810d79a1"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -148,6 +148,20 @@
         ],
         "c": [
           "lumber yard light shafts"
+        ]
+      },
+      "riverFog": {
+        "e": [
+          "sunbeam cutting through river fog",
+          "sunbeam through river fog",
+          "sunlight piercing river mist",
+          "morning sun on river fog"
+        ],
+        "c": [
+          "river mist light shaft",
+          "sun rays over foggy river",
+          "golden beam through water mist",
+          "morning fog sunbeam"
         ]
       }
     },

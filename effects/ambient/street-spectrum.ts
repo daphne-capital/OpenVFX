@@ -78,6 +78,13 @@ export default defineEffect({
       colors: ['#ff38a4', '#48239e', '#9a70ff'], params: { width: 2.25, curl: 0.59, perspective: 0.54 },
       parts: { markings: { off: true } },
     },
+    sunGlare: {
+      about: 'Blinding pale gold glare sweeps broadly across a sunlit street.',
+      colors: ['#fff5bd', '#f0bf5e', '#ffffff'],
+      glow: 1.8,
+      params: { width: 4.0, length: 3.15, perspective: 0.42, waves: 2, spread: 0.88, curl: 0.08, speed: 1 },
+      parts: { ripples: { blend: 'add' }, crests: { blend: 'add' }, markings: { off: true } },
+    },
   },
   build: fx => street(fx, false),
   reduced: fx => street(fx, true),

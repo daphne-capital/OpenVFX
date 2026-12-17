@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.waters",
   "src": {
-    "effects/ambient/waters.ts": "3a912145202d5086a01755404af437229c0c8c36b52178700b705f936d28a4a5"
+    "effects/ambient/waters.ts": "c97c843557e8fd93d46753323888e821e59205186a03c5d84609423c6001fe06"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -180,6 +180,22 @@
           "sunlit water drop ripples",
           "sparkling faucet drip rings",
           "luminous dripping water circles"
+        ]
+      },
+      "leafBead": {
+        "e": [
+          "water bead dripping off leaf",
+          "leaf tip rain bead",
+          "raindrop dripping off leaf",
+          "dewdrop falling from leaf",
+          "leaf tip water droplet"
+        ],
+        "c": [
+          "monsoon leaf rain drip",
+          "foliage dew bead ripple",
+          "plant tip water drop",
+          "fresh rain bead drop",
+          "morning dew dripping leaf"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.water-mist",
+  "search": {
+    "variants": {
+      "rooftops": {
+        "e": [
+          "low fog lifting off rooftops",
+          "mist rising above roofs"
+        ],
+        "c": [
+          "fog over sleeping town"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sung-pearl-oyster",
   "src": {
-    "effects/ambient/sung-pearl-oyster.ts": "8bb3c6873249b330259e643342f99d7735460e4537f2ca8000cf57bd74dd2a0e"
+    "effects/ambient/sung-pearl-oyster.ts": "31e5c5f7df5c17683ff619082c9c8140849086b212256eb952409f288f20f16d"
   },
   "kind": "rings",
   "kind2": "bubbles",
@@ -146,6 +146,20 @@
           "surf wash over shells",
           "sunlit scalloped shore shells",
           "wet sand shell glint"
+        ]
+      },
+      "sandSoundWave": {
+        "e": [
+          "sound wave spreading over sand",
+          "sound wave over sand",
+          "sound ripples across sand",
+          "acoustic wave over sand"
+        ],
+        "c": [
+          "sound rings on dune sand",
+          "vibrating sand ripples",
+          "resonant wave on desert sand",
+          "sonic ripples on beach sand"
         ]
       }
     },

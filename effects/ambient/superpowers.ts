@@ -64,6 +64,8 @@ export default defineEffect({
   id: 'ambient.superpowers',
   title: 'Speed lane',
   category: 'ambient',
+  kind: 'trail',
+  objects: [],
   use: 'A character is running or racing at full speed. Play it on them for as long as the sprint lasts and stop it when they slow: a smear of colour tapers away behind them, with wind streaks, dust and faint afterimages of the stride.',
   find: {
     en: ['speed trail', 'sprint', 'run', 'super speed', 'speed lines', 'afterimage', 'motion blur', 'smear', 'dash trail', 'wake', 'speedster'],
@@ -107,6 +109,11 @@ export default defineEffect({
     rainbow: {
       about: 'A wide five-lane ribbon of colour, rippling in the wind, for a joyful sprint.',
       colors: ['#ff4d6d', '#ffb02e', '#3bd16f', '#3da5ff', '#a45cff'], params: { lanes: 5, wakeWidth: 2.1, wave: 1, ghosts: 0, dust: 0 },
+    },
+    waveBlur: {
+      about: 'A cool cyan-and-foam backward wave motion blur: five rippling wake bands and fast streaks trailing behind with no afterimages or dust.',
+      colors: ['#1eb8e6', '#0e5a8a', '#63d8f2', '#e6fbff'], speed: 1.35, glow: 1.25,
+      params: { trailLength: 5.3, wakeWidth: 1.85, fadeRate: 0.7, lanes: 5, streaks: 28, ghosts: 0, dust: 0, wave: 1 },
     },
   },
   build(fx) {

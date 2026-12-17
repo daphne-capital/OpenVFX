@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.meadow-flowers",
+  "search": {
+    "variants": {
+      "lightBubble": {
+        "e": [
+          "soft pulsing light bubble",
+          "breathing glow orb"
+        ],
+        "c": [
+          "floating blue light"
+        ]
+      }
+    }
+  }
+}

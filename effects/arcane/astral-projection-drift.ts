@@ -351,6 +351,7 @@ export default defineEffect({
   id: 'arcane.astral-projection-drift',
   title: 'Astral Projection Drift',
   category: 'arcane',
+  objects: ['mat', 'silhouette'],
   source: 'astral-projection-drift/veldrin-mat-float-lift',
   use: 'A character projects a luminous astral silhouette upward on a thin silver cord from a glowing practice mat, hovers with soft psychic ripples, and settles back cleanly. Play it at their feet.',
   find: {
@@ -456,6 +457,14 @@ export default defineEffect({
       colors: ['#ff5ca8', '#7d1e6a', '#ffd1eb'],
       params: { bodyScale: 0.85, liftHeight: 1.7, glowWarmth: 0.95, cordWidth: 0.05 },
       parts: { mat: { off: true } },
+    },
+    fadingDrift: {
+      about: 'A lone cool ice-blue silhouette with no mat, cord or ripples, drifting sideways on a dim frost glow before fading away.',
+      colors: { primary: '#5ea8e6', secondary: '#1e3a6e', accent: '#7ec3f5', core: '#9ad4fa' },
+      speed: 0.78,
+      glow: 0.38,
+      params: { liftHeight: 1.35, glowWarmth: 0.2, bodyScale: 0.92, driftSway: 0.55, motes: 0 },
+      parts: { mat: { off: true }, cord: { off: true }, ripples: { off: true }, sparks: { off: true } },
     },
   },
   build(fx) {

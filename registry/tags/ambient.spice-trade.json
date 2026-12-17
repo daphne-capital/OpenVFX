@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.spice-trade",
   "src": {
-    "effects/ambient/spice-trade.ts": "ae52aa4cf8c8bbf01e2e45bc852b20f49d492dd95a79e3e0c97b5733f486b724"
+    "effects/ambient/spice-trade.ts": "18eabcbb6901ad7d23a68e43cac094c1944ce2a27f8126ffdd85a3bb4ca58f08"
   },
   "kind": "jolt",
   "kind2": null,
@@ -131,6 +131,20 @@
         ],
         "l": [
           "overworld sea icon"
+        ]
+      },
+      "sailShadow": {
+        "e": [
+          "sailboat shadow crossing water",
+          "sail shadow on water",
+          "boat shadow gliding water",
+          "rippled sailboat shadow"
+        ],
+        "c": [
+          "passing sail silhouette water",
+          "reed boat sail shadow",
+          "dark boat reflection wake",
+          "water surface sail shade"
         ]
       }
     },

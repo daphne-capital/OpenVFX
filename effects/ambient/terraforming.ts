@@ -76,6 +76,8 @@ export default defineEffect({
   id: 'ambient.terraforming',
   title: 'Ridge pump towers',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['rim', 'towers', 'fans'],
   use: 'A terraforming site on a crater rim: tall fan towers exhale pale plumes that merge into a cloud bank. Play it at the middle of the rim, at the foot of the towers.',
   find: {
     en: ['terraforming', 'pump towers', 'atmosphere processor', 'steam towers', 'cooling towers', 'plumes', 'cloud bank', 'crater rim', 'industrial'],
@@ -116,6 +118,19 @@ export default defineEffect({
     array: {
       about: 'A long array of six towers, all fans spinning, venting into one huge bank.',
       params: { fans: 6, spacing: 1.3, bank: 11, fanSpin: 8, plumeSize: 0.8 },
+    },
+    roseGoldRim: {
+      about: 'A glowing rose-gold rim breathing soft pink-gold vapor plumes and drifting sunset mist with towers and fans off.',
+      colors: ['#eba08e', '#a84c5c', '#ffd199', '#ffecd0'],
+      glow: 0.85,
+      params: { fans: 6, spacing: 1.2, towerHeight: 1.2, plumeDensity: 7, plumeSize: 1.5, plumeRise: 0.8, windTilt: 0.35, bank: 12 },
+      parts: {
+        towers: { off: true },
+        fans: { off: true },
+        rim: { colors: ['#ee9c8c', '#ad4c5e', '#ffd49e', '#ffecd2'], saturation: 1.25, brightness: 1.15 },
+        plumes: { offset: [0, -1.1], stretch: [1.35, 0.9], opacity: 0.6 },
+        bank: { offset: [0, -1.75], size: 1.2, stretch: [1.15, 0.8], opacity: 0.9, colors: ['#f2a896', '#b85a68', '#ffd8a8', '#fff0db'] },
+      },
     },
   },
   build(fx) {

@@ -410,6 +410,21 @@ export default defineEffect({
         sparks: { size: 0.6, colors: ['#f2c249', '#9e6814', '#ffe88c', '#fff9d6'] },
       },
     },
+    glowingLine: {
+      about: 'Luminous cyan energy line pulling sharply from deep slack into a taut glowing beam.',
+      colors: ['#7ef5ff', '#0096ff', '#c8fcff', '#ffffff'],
+      glow: 2.2,
+      intensity: 1.2,
+      speed: 0.9,
+      shake: 0.25,
+      params: { length: 4.5, thickness: 0.125, slack: 1.15, vibration: 0.24, sparks: 0 },
+      parts: {
+        beads: { off: true },
+        popRings: { off: true },
+        anchors: { off: true },
+        tension: { brightness: 1.25 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

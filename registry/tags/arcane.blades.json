@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.blades",
   "src": {
-    "effects/arcane/blades.ts": "df611d83e844467f6237a06a431bbe25c5a3f9a34a40085f50539b3819bbdc22"
+    "effects/arcane/blades.ts": "1677be42eb657d6dab1bbe9b3820c5b2480eff4e6e1489847c3917de6240cefa"
   },
   "kind": "sweep",
   "kind2": null,
@@ -130,6 +130,20 @@
           "fast snapping blade swipe",
           "clean no-trail strike",
           "compact light attack"
+        ]
+      },
+      "icySheen": {
+        "e": [
+          "icy sheen spreading on steel",
+          "frost sheen gliding on blade",
+          "cold blue sheen on sword"
+        ],
+        "c": [
+          "ice coating steel blade",
+          "frost blessing on sword",
+          "glacial glint across steel",
+          "chilled steel frost shine",
+          "icy gleam along blade"
         ]
       }
     },

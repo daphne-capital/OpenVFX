@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.vibrato-heat-wobble",
   "src": {
-    "effects/ambient/vibrato-heat-wobble.ts": "9aa6ce03676762444d431708764ddd5c57621a4127c844769270fd95c84a9e96"
+    "effects/ambient/vibrato-heat-wobble.ts": "2b73b9bb4cdaf426bef159254e101c37123b00bccb8cd22f64b08d68a800457c"
   },
   "kind": "shimmer",
   "kind2": "rings",
@@ -150,6 +150,20 @@
           "brazier air distortion ripples",
           "charcoal grill heat wobble",
           "hearth firepit shimmer"
+        ]
+      },
+      "darkHeatRipples": {
+        "e": [
+          "dark heat ripples across bean",
+          "dark roast heat ripples",
+          "espresso heat shimmer waves",
+          "dark heat wave across surface"
+        ],
+        "c": [
+          "roasting coffee bean heat haze",
+          "smoldering brown heat distortion",
+          "dark undulating thermal ripples",
+          "charred amber shimmer across beam"
         ]
       }
     },

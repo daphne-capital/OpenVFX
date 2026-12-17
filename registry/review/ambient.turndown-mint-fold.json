@@ -1,17 +1,17 @@
 {
   "id": "ambient.turndown-mint-fold",
-  "author": "build3-125",
+  "author": "build-d-715",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/turndown-mint-fold.ts": "6860fa6156963b4ebbdf583b44d8e5d031e833a1140c442d710185be32262e40",
+    "effects/ambient/turndown-mint-fold.ts": "c2e20228cbcee7a9a571ebd5a9c1465436135f799ff9848b050c25250cb0cfdc",
     "shapes/ambient-turndown-mint-fold.ts": "2973c5779ccc223d0600820c0694a585fbe0c39ec32a791ddd04143961f8aadf",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "e4be1269192598a2dfa43c1a46e0ca0feeddc2703773a670e8e1fdd782b359e9",
-  "at": "2026-12-17T01:43:27.502Z",
+  "at": "2026-12-17T10:56:22.739Z",
   "history": []
 }

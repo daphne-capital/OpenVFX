@@ -20,6 +20,8 @@ export default defineEffect({
   id: 'arcane.blades',
   title: 'Steel sheen sweep',
   category: 'arcane',
+  kind: 'sweep',
+  objects: ['blade'],
   source: 'blades/steel-sheen-sweep',
   use: 'A swordsman turns a polished blade through a high cut. Play it on the attacker, facing the way they face: the blade swings from above and behind down in front, a band of light sliding along the steel.',
   find: {
@@ -62,6 +64,13 @@ export default defineEffect({
     swiftCut: {
       about: 'A quick low cut: a short sweep tilted down with no light left in the air.',
       params: { sweep: 1.8, pitch: -0.4, slide: 2 }, parts: { trail: { off: true } },
+    },
+    icySheen: {
+      about: 'An icy sheen spreading along polished steel: a slow broad band of frost light gliding from guard to tip with cold glints.',
+      speed: 0.65,
+      colors: ['#8e9aa8', '#3cb8ff', '#c8f2ff', '#7ce8ff'],
+      params: { reach: 2.3, thickness: 1.45, sweep: 1.6, pitch: -0.4, sheenWidth: 0.45, slide: 0.7, glints: 10 },
+      parts: { trail: { off: true } },
     },
   },
   build(fx) {

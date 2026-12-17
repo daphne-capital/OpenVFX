@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.superpowers",
   "src": {
-    "effects/ambient/superpowers.ts": "d51a4b9a1c554aaa78512ae5dc0ca84d4eb4e10585029273c20653f38f1f9909"
+    "effects/ambient/superpowers.ts": "7140f35ed8f7fa82faa6366af6b3847b32094232084d2e8522248a7126204fd8"
   },
   "kind": "trail",
   "kind2": "echo",
@@ -117,6 +117,20 @@
           "colorful joyful dash",
           "prismatic speed banner",
           "vibrant fluttering wake"
+        ]
+      },
+      "waveBlur": {
+        "e": [
+          "backward wave motion blur",
+          "reverse wave smear",
+          "rippling motion blur trail",
+          "backward water wave blur"
+        ],
+        "c": [
+          "cyan wave speed smear",
+          "ocean wake motion blur",
+          "backwash wave trail",
+          "wavy blue blur wake"
         ]
       }
     },

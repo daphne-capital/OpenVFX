@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.victorian",
   "src": {
-    "effects/ambient/victorian.ts": "09aacc97ccd9d2cc148bd8b2216e268b8e78bcc301c1377c6d21791d12f8fa08"
+    "effects/ambient/victorian.ts": "2ab9b9e49fee79ddb9d18993717a4b1d40043ff1856deea30b2dff0cbd1cd67e"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -138,6 +138,18 @@
         ],
         "l": [
           "urgent evening cutscene"
+        ]
+      },
+      "frozen": {
+        "e": [
+          "frozen lamps flaring in rhythm",
+          "ice lamps lighting in sequence",
+          "frost streetlamps flaring"
+        ],
+        "c": [
+          "frozen lanterns pulsing",
+          "icy street lamps lighting up",
+          "rhythmic frost beacons"
         ]
       }
     },

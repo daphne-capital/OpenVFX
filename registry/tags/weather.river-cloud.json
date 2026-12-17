@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.river-cloud",
+  "search": {
+    "variants": {
+      "city": {
+        "e": [
+          "lit cloud drifting over city",
+          "glowing cloud above skyline"
+        ],
+        "c": [
+          "illuminated cloud over waterfront"
+        ]
+      }
+    }
+  }
+}

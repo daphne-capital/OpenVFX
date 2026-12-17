@@ -184,6 +184,17 @@ export default defineEffect({
       params: { swell: 0.2, wobble: 0.08, blurRate: 1 },
       parts: { ghosts: { off: true }, air: { off: true } },
     },
+    kilnBlur: {
+      about: 'A soft, thick wobbling amber blur ring with no centre bulb or cool air, for heat shimmer around a kiln.',
+      colors: ['#ffae00', '#e07000', '#ffcf55'],
+      scale: 1.3,
+      glow: 1.9,
+      params: {
+        lamps: 1, stagger: 0, lampSize: 0.32, haloSize: 0.55, haloWidth: 0.4,
+        swell: 0.2, wobble: 0.11, lobes: 5, blurRate: 3, ghost: 0.12, haze: 1, air: 0,
+      },
+      parts: { halos: { brightness: 0.65 }, lamps: { off: true }, air: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

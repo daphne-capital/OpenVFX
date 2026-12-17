@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tassel-fringe-sway.ts": "c2911dcd0390de780f93a89cf258160d58ef5428c720ad7f2afc59ddf1eabb45",
+    "effects/ambient/tassel-fringe-sway.ts": "d9f693e302a349b9fb7ec8896b50584cbeefaf3e3a1ac6ba17ed46c1e53774de",
     "shapes/ambient-tassel-fringe-sway.ts": "686af5707ca74026fc2fda1c6ad33c67f9f984da8d6f9b95876a0a7535528668"
   },
   "core": "6c72e12c",
@@ -41,7 +41,8 @@
       "ceremonialGold",
       "quietCamp",
       "clothPads",
-      "fabricStraps"
+      "fabricStraps",
+      "arenaBanner"
     ],
     "variantReach": {
       "saffronCaravan": 1.734,
@@ -50,7 +51,8 @@
       "ceremonialGold": 2.04,
       "quietCamp": 1.536,
       "clothPads": 2.128,
-      "fabricStraps": 1.347
+      "fabricStraps": 1.347,
+      "arenaBanner": 2.761
     },
     "closest": {
       "id": "ui.arrival-curb-sign-wave",

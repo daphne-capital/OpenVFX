@@ -324,6 +324,14 @@ export default defineEffect({
       params: { ringSpread: 2, ringGlow: 0.62, dustCount: 30, ringWidth: 1.4, echoDelay: 0.28, shimmerLobes: 4, glintCount: 8 },
       parts: { carpetSeam: { off: true }, wheelContact: { off: true } },
     },
+    softLightCircle: {
+      about: 'A clean expanding soft light circle that blooms smoothly outward with a gentle luminous halo and fades away.',
+      colors: ['#ffe29c', '#dfb86b', '#fff9e8'],
+      speed: 0.85,
+      glow: 1.55,
+      params: { ringSpread: 1.9, ringGlow: 2, dustCount: 0, ringWidth: 1.85, echoDelay: 0.08, shimmerLobes: 3, glintCount: 0 },
+      parts: { carpetSeam: { off: true }, wheelContact: { off: true }, carpetDust: { off: true }, brassGlints: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

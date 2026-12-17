@@ -1,15 +1,15 @@
 {
   "id": "ambient.tassel-fringe-sway",
-  "author": "build3-123",
+  "author": "build-d-693",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/tassel-fringe-sway.ts": "c2911dcd0390de780f93a89cf258160d58ef5428c720ad7f2afc59ddf1eabb45",
+    "effects/ambient/tassel-fringe-sway.ts": "d9f693e302a349b9fb7ec8896b50584cbeefaf3e3a1ac6ba17ed46c1e53774de",
     "shapes/ambient-tassel-fringe-sway.ts": "686af5707ca74026fc2fda1c6ad33c67f9f984da8d6f9b95876a0a7535528668"
   },
   "sheet": "85f4f50dd1777104c970600fda09e2f7733909c37fa234dbfff371d29e3fa6d1",
-  "at": "2026-12-17T01:45:20.516Z",
+  "at": "2026-12-17T10:47:27.992Z",
   "history": []
 }

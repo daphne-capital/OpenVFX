@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'ambient.shonen-battle',
   title: 'Ember belt gathering',
   category: 'ambient',
+  kind: 'orbit',
+  objects: [],
   use: 'A fighter is gathering power: loose embers spiral in from the ground, circle the waist and lock into a glowing belt. Play it at their feet and stop it when the power is released.',
   find: {
     en: ['power up', 'charging', 'gather energy', 'ember ring', 'energy belt', 'aura', 'ki charge', 'anime power', 'battle aura', 'embers gathering', 'orbiting sparks'],
@@ -64,6 +66,21 @@ export default defineEffect({
       about: 'A slow low smoulder: few dim embers, a faint belt and a drift of dust.',
       colors: ['#ff9a3c', '#8a3b12', '#ffd9a0'],
       params: { rings: 1, sparks: 3, heat: 0.4, tail: 0.18, spin: 1, flares: 1, dust: 36 },
+    },
+    dyeSwirl: {
+      about: 'Slow swirling ribbons of coloured dye pulling inward from wide rings into a soft central pool.',
+      colors: ['#2b6cb0', '#168aad', '#a83279', '#6b46c1'],
+      blend: 'normal',
+      glow: 0,
+      speed: 0.65,
+      params: { radius: 2.6, rings: 4, sparks: 4, turns: 1.85, waist: 0.4, belt: 0.38, heat: 0.85, tail: 0.55, dust: 0 },
+      parts: {
+        embers: { size: 1.85, stretch: [1, 1.65] },
+        glow: { size: 1.25, stretch: [1.8, 0.75], offset: [0, -0.15] },
+        belt: { off: true },
+        flares: { off: true },
+        burst: { off: true },
+      },
     },
   },
   build(fx) {

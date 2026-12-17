@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.street-spectrum",
   "src": {
-    "effects/ambient/street-spectrum.ts": "82afe29b530bff7efc70a67caadb42754bafa175300e2e406497f319a17dc748"
+    "effects/ambient/street-spectrum.ts": "998e83c92de3769d15d0aa79396b1184ccc6457af773f25b45c6049d916512df"
   },
   "kind": "sweep",
   "kind2": null,
@@ -111,6 +111,20 @@
           "curved magenta carpet",
           "narrow neon walkway",
           "violet light ribbon"
+        ]
+      },
+      "sunGlare": {
+        "e": [
+          "bright glare wash across street",
+          "sun glare across street",
+          "noon glare down street",
+          "blinding sunlight wash on road"
+        ],
+        "c": [
+          "sunlit road glare",
+          "golden glare across street",
+          "bright heat glare down street",
+          "blinding noon street wash"
         ]
       }
     },

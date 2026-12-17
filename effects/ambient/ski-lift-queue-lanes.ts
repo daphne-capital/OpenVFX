@@ -390,6 +390,8 @@ export default defineEffect({
   id: 'ambient.ski-lift-queue-lanes',
   title: 'Ski Lift Queue Lanes',
   category: 'ambient',
+  kind: 'cord',
+  objects: ['snowLane', 'stanchions'],
   use: 'A brass ski-lift stanchion pulls across the snow, unspooling its coiled queue rope until it snaps taut with a crisp shiver.',
   find: {
     en: ['ski lift', 'queue lane', 'stanchion', 'rope unspool', 'rope snap', 'brass post', 'alpine queue', 'snow lane'],
@@ -462,6 +464,28 @@ export default defineEffect({
       scale: 0.86,
       params: { ropeLength: 1.45, snapForce: 0.55, ropeWidth: 0.085, snowSpray: 0, hookSparks: 0 },
       parts: { snowLane: { off: true } },
+    },
+    pinkBridge: {
+      about: 'Stretching pink bridge unspooling from a tight coil across a wide gap and snapping taut with glowing anchor rings.',
+      colors: ['#ff3b9a', '#ff66c4', '#ff8ed4', '#ffe8f6'],
+      stretch: [1.12, 0.95],
+      speed: 0.9,
+      intensity: 1.1,
+      params: {
+        ropeLength: 3.05,
+        ropeWidth: 0.22,
+        postHeight: 0.78,
+        coilTightness: 1.45,
+        swoopSag: 0.52,
+        snapForce: 0.6,
+        snowSpray: 0,
+        hookSparks: 14,
+      },
+      parts: {
+        snowLane: { off: true },
+        stanchions: { off: true },
+        queueRope: { colors: ['#ff2e93', '#ff85d0'] },
+      },
     },
   },
   build(fx) {

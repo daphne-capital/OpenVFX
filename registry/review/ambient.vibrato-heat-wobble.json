@@ -1,17 +1,17 @@
 {
   "id": "ambient.vibrato-heat-wobble",
-  "author": "build3-245",
+  "author": "build-d-716",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/vibrato-heat-wobble.ts": "9aa6ce03676762444d431708764ddd5c57621a4127c844769270fd95c84a9e96",
+    "effects/ambient/vibrato-heat-wobble.ts": "2b73b9bb4cdaf426bef159254e101c37123b00bccb8cd22f64b08d68a800457c",
     "shapes/ambient-vibrato-heat-wobble.ts": "0e898f581b89f65b59db8e7a8e283b288e35dd3ddc99ce2f24aa739f8e6b3690",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "e71f9d05dd4ce9f17209ee7a5fbc2130d5d819a35f28320876e4563d33fd4d79",
-  "at": "2026-12-17T02:59:25.147Z",
+  "at": "2026-12-17T10:56:17.225Z",
   "history": []
 }

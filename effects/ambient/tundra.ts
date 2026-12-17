@@ -62,6 +62,18 @@ export default defineEffect({
       params: { radius: 1.8, crackSpacing: 1.4, crackSpeed: 0.93, crackWidth: 0.8, rimeGlow: 0.65, soilTone: 0.1, glints: 38, chill: 0 },
       parts: { front: { off: true }, chips: { off: true }, glints: { size: 2.5 } },
     },
+    iceThaw: {
+      about: 'A warm sunlit thaw ring expands across pale ice, melting it into glistening water with rising vapor.',
+      colors: ['#8ee4ff', '#275f73', '#ffd88a', '#fff6dc'],
+      params: { radius: 2.4, crackSpacing: 1.4, crackSpeed: 0.6, soilTone: 0, rimeGlow: 0.4, crackWidth: 0.5, glints: 28, chill: 14 },
+      parts: {
+        chips: { off: true },
+        cracks: { colors: ['#9ce8ff', '#275d70', '#86d9f0', '#dff8ff'] },
+        front: { colors: ['#ffe29e', '#7ad8f5', '#ffc45c', '#fff6dc'], size: 1.03 },
+        glints: { size: 1.8, speed: 1.25 },
+        mist: { size: 1.45, speed: 1.8 },
+      },
+    },
   },
   build(fx) {
     const n = fx.intensity;

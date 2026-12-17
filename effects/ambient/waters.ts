@@ -120,6 +120,16 @@ export default defineEffect({
         splash: { colors: ['#7ef4ff', '#1eb8ff', '#ffffff'], brightness: 1.5 },
       },
     },
+    leafBead: {
+      about: 'A small, glistening rain bead swelling cleanly with no spout and dripping off a leaf tip into a soft ripple.',
+      colors: ['#6becc8', '#228c68', '#e8fff8'], glow: 1.15, speed: 0.94,
+      params: { size: 0.24, feed: 1.45, neck: 1.05, bead: 0.3, height: 1.65, ripple: 0.85, splash: 3, shine: 1.05 },
+      parts: {
+        spout: { off: true },
+        ripples: { colors: ['#d8fff4', '#4cd9b2'], opacity: 0.9 },
+        splash: { colors: ['#ecfff9', '#6becc8'], opacity: 0.85 },
+      },
+    },
   },
   build(fx) {
     const R = fx.p.size;

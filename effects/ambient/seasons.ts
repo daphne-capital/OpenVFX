@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.seasons',
   title: 'Ice plate drift',
   category: 'ambient',
+  kind: 'debris',
+  objects: [],
   use: 'A frozen river or lake breaks up in spring: a crack runs over the ice, meltwater wells up and the sheet splits into plates that tilt and drift off with the current. Place it at the middle of the ice; the plates float toward +x.',
   find: {
     en: ['ice breakup', 'river ice', 'ice plates', 'thaw', 'ice floes', 'cracking ice', 'spring melt', 'ice sheet', 'frozen lake breaks'],
@@ -54,6 +56,18 @@ export default defineEffect({
     amber: {
       about: 'A crust over molten rock: orange glowing water under cracking dark plates, with no drops.',
       colors: ['#5a3a30', '#ff7a1a', '#ffd04a', '#ffe9a0'], params: { frost: 0.2, meltwater: 1.6, roughness: 0.8 }, parts: { droplets: { off: true } },
+    },
+    sunset: {
+      about: 'Cracked glassy ice reflecting sunset light: cool pale-blue slabs glazed with orange-gold reflections, blazing amber cracks, and twilight-rose water.',
+      colors: ['#b2cef2', '#7a3052', '#ffe07d', '#ff6d2e'],
+      glow: 1.4,
+      speed: 0.8,
+      params: { frost: 0.78, pieces: 6, sheetSize: 2.3, crackTime: 0.5, meltwater: 0.45, drift: 0.9, tilt: 0.55, roughness: 0.85, droplets: 0, shards: 16 },
+      parts: {
+        droplets: { off: true },
+        water: { colors: ['#ffe184', '#7a3052', '#ffe89e', '#ff7b2e'] },
+        cracks: { colors: ['#ff8c38', '#ff5733', '#fff2b8', '#ffbe4f'] },
+      },
     },
   },
   build(fx) {

@@ -1,0 +1,14 @@
+{
+  "id": "earth.dust-streamer",
+  "author": "astra-build-1240",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/dust-streamer.ts": "3bbcb50a3aa5d9726822f271233c0caf9f9dc6c75c9f2d51fa14eeda0c7ea86c"
+  },
+  "sheet": "adb5b66a6d45c2375e4e3923261ee0480bed37525bbe1161891ecd524386ab6c",
+  "at": "2026-12-17T10:54:41.156Z",
+  "history": []
+}

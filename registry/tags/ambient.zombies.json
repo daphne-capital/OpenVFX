@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.zombies",
   "src": {
-    "effects/ambient/zombies.ts": "d09e5c4cc8373b14f72ce20d6e88bca8c8094f8a87fc7a8b8cf346a9cc08ad2e"
+    "effects/ambient/zombies.ts": "a1fa7be6897d96efe08a709f20dd3cbd151b3a3af2594fe8f78e88f2f12bf2b6"
   },
   "kind": "flock",
   "kind2": null,
@@ -122,6 +122,19 @@
           "smooth swayingless figures",
           "pale eerie night lamp",
           "hypnotized drifting people"
+        ]
+      },
+      "afternoonShadows": {
+        "e": [
+          "shifting afternoon crowd shadows",
+          "warm sunlit crowd silhouettes",
+          "golden hour pedestrian shadows"
+        ],
+        "c": [
+          "slow moving queue shadows",
+          "afternoon walkway dark silhouettes",
+          "late sun commuter shadows",
+          "drifting concourse shadow crowd"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.shipwrecks",
   "src": {
-    "effects/ambient/shipwrecks.ts": "df31f9ce4eac0c2d37b783f3263fa1fd295e4d3acdbff377c1a7d715162b3d52"
+    "effects/ambient/shipwrecks.ts": "4acf5869b2075e8f7edf7cab140f019694b76e355613627347cab7b5480db530"
   },
   "kind": "debris",
   "kind2": "grains",
@@ -170,6 +170,18 @@
           "small ocean floor silt",
           "gentle seabed mud cloud",
           "light underwater sand puff"
+        ]
+      },
+      "sandRise": {
+        "e": [
+          "rising underwater sand cloud",
+          "rising seabed sand bloom",
+          "underwater sand plume rising"
+        ],
+        "c": [
+          "seabed sediment cloud rising",
+          "upward underwater dust cloud",
+          "underwater sand cloud bubbles"
         ]
       }
     },
