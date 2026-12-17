@@ -84,6 +84,8 @@ export default defineEffect({
   id: 'shield.shields',
   title: 'Hex barrier',
   category: 'shield',
+  kind: 'wave',
+  objects: [],
   use: 'An energy barrier made of hexagon cells: a force-field wall, a gate or a forcefield panel that stays up while it protects. Place it where the barrier stands; stop it when the barrier drops.',
   find: {
     en: ['hex shield', 'hexagon barrier', 'force field', 'honeycomb', 'energy wall', 'barrier', 'forcefield panel', 'hex lattice', 'shield wave'],
@@ -124,6 +126,12 @@ export default defineEffect({
       about: 'A restless green field: three quick waves with a strong glow and plenty of motes.',
       colors: ['#5cff9a', '#1fb86a', '#d8ffe6'],
       params: { waves: 3, pulse: 2.6, glow: 1.8, motes: 24, band: 0.3 },
+    },
+    hexSelection: {
+      about: 'A compact cluster of cyan hexes pulses around a selected tile.',
+      colors: ['#28deff', '#1689be', '#51ffd5'],
+      params: { cell: 0.94, radius: 1.3, height: 1.3, width: 0.04, grid: 0.7, glow: 0.85, band: 0.59, pulse: 0.9, waves: 2, motes: 0 },
+      parts: { source: { off: true }, light: { off: true } },
     },
     dormant: {
       about: 'A barrier at rest: a faint cold grid with a narrow wave and no motes.',

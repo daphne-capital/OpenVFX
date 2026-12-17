@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.drifting-shade",
+  "search": {
+    "variants": {
+      "sunlight": {
+        "e": [
+          "soft sunlight patch drifting",
+          "moving pool of sunlight"
+        ],
+        "c": [
+          "sunlit clearing"
+        ]
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'holy.himalayan',
   title: 'Prayer flags',
   category: 'holy',
+  kind: 'strips',
+  objects: ['string'],
   use: 'A string of prayer flags on a ridge, a shrine or a camp: gusts run along it and the flags snap out one after another. Play it over the place; it runs until stopped, and the game can set "gust" live to blow harder.',
   find: {
     en: ['prayer flags', 'himalayan', 'monastery flags', 'wind', 'gust', 'flags on a string', 'bunting', 'shrine', 'mountain pass', 'tibetan flags'],
@@ -39,6 +41,16 @@ export default defineEffect({
     scraps: { default: 1, min: 0, max: 3, about: 'How many threads and scraps of cloth the gust tears loose; 0 for none.' },
   },
   variants: {
+    passGust: {
+      about: 'Blue-white gusts sweep streaks of loose snow across a mountain pass.',
+      colors: ['#78c6ed', '#428cb9', '#a6dff6', '#eefaff'], intensity: 2, density: 2,
+      params: { flagCount: 10, flagSpacing: 0.65, gustSpeed: 6, scraps: 2, fray: 0.8, sag: 0 },
+      parts: {
+        string: { off: true }, flags: { off: true },
+        gust: { size: 6, stretch: [1.1, 1], rotation: 0.1 },
+        scraps: { size: 3.5, stretch: [1.15, 1.8], rotation: 0.1, offset: [0, 0.55] },
+      },
+    },
     storm: {
       about: 'A gale over the pass: fast gusts that throw every flag flat, deep ripples and many torn scraps.',
       params: { gustSpeed: 16, swing: 1.38, breeze: 0.45, ripple: 1.6, fray: 0.8, scraps: 2.6 },

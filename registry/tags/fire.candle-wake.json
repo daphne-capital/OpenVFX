@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "fire.candle-wake",
+  "search": {
+    "variants": {
+      "inward": {
+        "e": [
+          "candle flames bending inward",
+          "two flames leaning together"
+        ],
+        "c": [
+          "paired ritual candles"
+        ]
+      }
+    }
+  }
+}

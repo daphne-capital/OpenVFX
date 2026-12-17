@@ -1,15 +1,15 @@
 {
   "id": "earth.cloth-off-stone",
-  "author": "build-d-61",
+  "author": "astra-build-1308",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/earth/cloth-off-stone.ts": "da5c040227cad0415b38a7890e6fc82a5b2bc59bfcf2b90a1f35ba6298c5b7c5",
+    "effects/earth/cloth-off-stone.ts": "c9e63b00c25fe99578bab381f1fa5184cb582e031f8518b295e09ec2441afe89",
     "shapes/earth-cloth-off-stone.ts": "f76a885abc7e120d37970a1f3fd9a4c4f8c499474b03ed3134a716be9e8a5ae6"
   },
   "sheet": "a9e88ad27bb5b709140ff33e7d600f938ba1a877421eea99914f9e8bbfc6295d",
-  "at": "2026-12-17T04:59:51.913Z",
+  "at": "2026-12-17T13:55:22.801Z",
   "history": []
 }

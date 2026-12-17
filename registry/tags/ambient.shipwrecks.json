@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.shipwrecks",
   "src": {
-    "effects/ambient/shipwrecks.ts": "4acf5869b2075e8f7edf7cab140f019694b76e355613627347cab7b5480db530"
+    "effects/ambient/shipwrecks.ts": "5436bbc2eb774b2be7630f22e9937b685015194e992bda8e55e354cba3ba6bf3"
   },
   "kind": "debris",
   "kind2": "grains",
@@ -182,6 +182,28 @@
           "seabed sediment cloud rising",
           "upward underwater dust cloud",
           "underwater sand cloud bubbles"
+        ]
+      },
+      "moteCurrent": {
+        "e": [
+          "swirling underwater specks flow",
+          "underwater motes drifting sideways",
+          "teal specks in current"
+        ],
+        "c": [
+          "suspended plankton",
+          "ocean current"
+        ]
+      },
+      "sandFan": {
+        "e": [
+          "underwater sand puffs fan",
+          "seabed silt fanning out",
+          "sand plumes with bubbles"
+        ],
+        "c": [
+          "disturbed seabed",
+          "bottom feeding"
         ]
       }
     },

@@ -379,6 +379,21 @@ export default defineEffect({
     },
   },
   variants: {
+    hangingStrands: {
+      about: 'Two strands of pale gold light bend and weave downward as they sway.',
+      colors: ['#ffcb67', '#ff8a45', '#fff6bd'],
+      speed: 0.55,
+      params: { stemLength: 2.5, runSpeed: 0.86, glowWidth: 0.8, segmentGap: 0.55, trailLength: 0.75, sway: 1.15, plankton: 0, sparks: 0 },
+      parts: { floatCrown: { off: true }, fuseHead: { off: true }, stemChain: { colors: ['#45280b', '#361e12', '#562e16'] } },
+    },
+    lanternString: {
+      about: 'Amber lanterns on a swaying string light up one after another from top to bottom.',
+      colors: ['#ff9b29', '#eb4521', '#fff498'],
+      speed: 0.42,
+      glow: 0.7,
+      params: { stemLength: 2.25, runSpeed: 0.77, glowWidth: 1.15, segmentGap: 1.55, trailLength: 0.75, sway: 1.2, plankton: 0, sparks: 0 },
+      parts: { floatCrown: { off: true }, fuseHead: { off: true }, stemTrail: { off: true } },
+    },
     cablePulse: {
       about: 'A pale silver pulse travels down a taut cable and leaves a short streak of light.',
       colors: ['#a2d6ef', '#29476d', '#eefaff'],

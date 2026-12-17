@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "trail.skyship-wake",
+  "search": {
+    "variants": {
+      "dustArc": {
+        "e": [
+          "curving dust arc in sky",
+          "airborne dust arch"
+        ],
+        "c": [
+          "sweeping sandy contrail"
+        ]
+      }
+    }
+  }
+}

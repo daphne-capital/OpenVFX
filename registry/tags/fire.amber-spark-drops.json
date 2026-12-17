@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "fire.amber-spark-drops",
+  "search": {
+    "variants": {
+      "narrowingFountain": {
+        "e": [
+          "spark fountain narrowing to drops",
+          "tapering molten spark fountain"
+        ],
+        "c": [
+          "sparks dwindle into droplets"
+        ]
+      }
+    }
+  }
+}

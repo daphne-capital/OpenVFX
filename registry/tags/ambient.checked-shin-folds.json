@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.checked-shin-folds",
+  "search": {
+    "variants": {
+      "flatten": {
+        "e": [
+          "cloth bunching up then flattening",
+          "fabric folds smooth out"
+        ],
+        "c": [
+          "wrinkled cloth"
+        ]
+      }
+    }
+  }
+}

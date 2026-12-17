@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.card-slide",
+  "search": {
+    "variants": {
+      "woodenTable": {
+        "e": [
+          "cards sliding across wooden table",
+          "deal cards on wood"
+        ],
+        "c": [
+          "three aces on wooden boards"
+        ]
+      }
+    }
+  }
+}

@@ -97,6 +97,13 @@ export default defineEffect({
       glow: 1.15,
       parts: { lamps: { off: true }, echo: { colors: '#ff7b00' } },
     },
+    overlappingHalos: {
+      about: 'Violet and cyan dots pulse in a widening circle as their soft halos overlap.',
+      colors: ['#8a55ff', '#4630bd', '#18d5ff', '#e9faff'],
+      params: { radius: 1.55, count: 12, bulb: 0.38, pulses: 3, twist: 0, width: 0.03 },
+      speed: 0.8, glow: 1.25,
+      parts: { centre: { off: true }, rim: { colors: '#483a9b' }, echo: { off: true }, lamps: { size: 1.82 } },
+    },
     globeLights: {
       about: 'Ten luminous warm globe bulbs pulse sequentially along a faint brass ring.',
       colors: ['#ffbf47', '#d47a1e', '#ffe082', '#fffdf2'],

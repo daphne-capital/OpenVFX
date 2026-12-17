@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/streetlamp-mist.ts": "79049c51ad41084fb1a87ec2df96d3bfff219755fda460bb3eef5c63e693e4e6",
+    "effects/ambient/streetlamp-mist.ts": "cdee9b58ddbb2f9061819b669231d10e92b392dbdd97aa9cb38a69ddf636fb69",
     "shapes/streetlamp-mist.ts": "f0ba1a075014d29b292bb4286967ac40c72a22684130907a92d7154181b0fe54"
   },
   "core": "6c72e12c8",
@@ -29,11 +29,15 @@
     ],
     "variants": [
       "treeTrunk",
+      "ankleMist",
+      "facadeMist",
       "gaslight",
       "frost"
     ],
     "variantReach": {
       "treeTrunk": 2.4,
+      "ankleMist": 1.016,
+      "facadeMist": 2.92,
       "gaslight": 2.66,
       "frost": 2.1
     },

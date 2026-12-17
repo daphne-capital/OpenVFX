@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.dog-hair",
+  "search": {
+    "variants": {
+      "darkClouds": {
+        "e": [
+          "dark cloud streaks drifting",
+          "low drifting storm clouds"
+        ],
+        "c": [
+          "overcast sky"
+        ]
+      }
+    }
+  }
+}

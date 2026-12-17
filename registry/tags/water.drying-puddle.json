@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.drying-puddle",
+  "search": {
+    "variants": {
+      "singleRing": {
+        "e": [
+          "shrinking puddle leaving pale ring",
+          "single dried water stain"
+        ],
+        "c": [
+          "evaporating puddle"
+        ]
+      }
+    }
+  }
+}

@@ -410,6 +410,21 @@ export default defineEffect({
         sparks: { size: 0.6, colors: ['#f2c249', '#9e6814', '#ffe88c', '#fff9d6'] },
       },
     },
+    foamRidge: {
+      about: 'A ridge of sea foam snaps into a row of pale beads in a burst of spray.',
+      colors: ['#b1f5ed', '#51babc', '#5cd5dc', '#f8ffff'],
+      glow: 0.22,
+      shake: 0.15,
+      speed: 1.15,
+      params: { length: 4.1, beadCount: 9, beadSize: 0.174, thickness: 0.18, slack: 0.32, vibration: 0.35, appearTime: 0.25, sparks: 34 },
+      parts: {
+        anchors: { off: true },
+        cord: { speed: 3.2, stretch: [0.87, 1.12], colors: ['#ffffff', '#70dcd3', '#4fb6c1', '#ffffff'] },
+        tension: { stretch: [0.87, 1.1], colors: ['#cef8f5', '#50bac8', '#8fe5de', '#ffffff'] },
+        popRings: { size: 0.86, colors: ['#96eeef', '#5dcad3', '#e3fffc', '#ffffff'] },
+        sparks: { speed: 1.45, size: 1.12, stretch: [1, 0.85] },
+      },
+    },
     glowingLine: {
       about: 'Luminous cyan energy line pulling sharply from deep slack into a taut glowing beam.',
       colors: ['#7ef5ff', '#0096ff', '#c8fcff', '#ffffff'],

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "heal.wax-seal-mend",
+  "search": {
+    "variants": {
+      "glint": {
+        "e": [
+          "light glinting on wax stamp",
+          "wax seal glint"
+        ],
+        "c": [
+          "shiny letter seal"
+        ]
+      }
+    }
+  }
+}

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/tightened-cord-beads.ts": "4e67563a78e303b79c8ba8484e000ac15573541548e5118db84d3b97f9b30623",
+    "effects/ambient/tightened-cord-beads.ts": "ffa230e128a96e69764c6ba565ced9f18a314f3efef48e7a8ad8f9519616da86",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/tightened-cord-beads.ts": "e19c56368eb8821142899d8d01a959fc7d8426ec44f17ad2b6944a113f9c3a55"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 18,
@@ -46,6 +46,7 @@
       "glowingRainWire",
       "postRopePull",
       "brassThreadSnap",
+      "foamRidge",
       "glowingLine"
     ],
     "variantReach": {
@@ -58,6 +59,7 @@
       "glowingRainWire": 2.646,
       "postRopePull": 1.935,
       "brassThreadSnap": 2.397,
+      "foamRidge": 2.543,
       "glowingLine": 2.256
     },
     "closest": {

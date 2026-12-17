@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.patch-bloom",
+  "search": {
+    "variants": {
+      "skyFade": {
+        "e": [
+          "bright sky patches fading out",
+          "sky light fading behind clouds"
+        ],
+        "c": [
+          "sunlit clouds dimming"
+        ]
+      }
+    }
+  }
+}

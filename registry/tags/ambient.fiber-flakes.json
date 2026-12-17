@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.fiber-flakes",
+  "search": {
+    "variants": {
+      "snowDrift": {
+        "e": [
+          "dry fibers drift onto snow",
+          "straw flakes on snow"
+        ],
+        "c": [
+          "chaff settling on snow"
+        ]
+      }
+    }
+  }
+}

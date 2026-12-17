@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'light.sunrise-egg-cracking',
   title: 'Sunrise Egg Cracking',
   category: 'light',
+  kind: 'lightcast',
+  objects: ['skyShell'],
   use: 'A giant sky-egg shell splits along a hairline horizon fracture, spilling golden dawn rays, broken shell shards and warm morning haze.',
   find: {
     en: [
@@ -326,6 +328,24 @@ export default defineEffect({
     hairlineWhisper: {
       about: 'A quiet slender first-light hairline thread across a compact egg shell with soft rays and no falling shards.',
       params: { eggSize: 1.15, crackLength: 0.72, lightLeak: 0.5, shellSplit: 0.45, shards: 0, motes: 10 },
+    },
+    hairlinePulse: {
+      about: 'A single pulse of warm light leaks through a hairline seam and fades at both ends.',
+      colors: [
+        { at: 0, color: '#df6326' },
+        { at: 0.4, color: '#fff2a8' },
+        { at: 0.6, color: '#fffce0' },
+        { at: 1, color: '#ff933b' },
+      ],
+      speed: 1.8,
+      glow: 1.8,
+      scale: 1.35,
+      params: { crackSpeed: 1.8, crackLength: 1.15, eggSize: 1.85, lightLeak: 0.75, shards: 0, motes: 0 },
+      parts: {
+        skyShell: { off: true },
+        dawnRays: { off: true },
+        horizonGlow: { colors: ['#ff6724', '#ffbd55', '#eb5614'], stretch: [1.2, 0.58], speed: 1.18, blend: 'normal' },
+      },
     },
   },
   source: 'sunrise-egg-cracking/hairline-horizon-crack-thread',

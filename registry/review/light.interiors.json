@@ -1,15 +1,15 @@
 {
   "id": "light.interiors",
-  "author": "build-d-89",
+  "author": "astra-build-1332",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/interiors.ts": "93a504f0c65666f5143fc1a149279f15b0dfc10985fb9444bd39d20adb669038",
+    "effects/light/interiors.ts": "0f828cb560d9a709c0cf6f526b64b4973278e1b9394543da9858d555648f3fbe",
     "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
   },
   "sheet": "35c1fb8e1dad4a7e43b2776e9663e9e163d88d7dbc2c6390d31d73cb6726b77c",
-  "at": "2026-12-17T05:20:12.182Z",
+  "at": "2026-12-17T14:04:06.566Z",
   "history": []
 }

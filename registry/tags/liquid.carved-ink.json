@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.carved-ink",
+  "search": {
+    "variants": {
+      "fadingRed": {
+        "e": [
+          "fading red ink mark",
+          "vanishing vermilion ink stain"
+        ],
+        "c": [
+          "red ink scratch"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "earth.mud-sinkhole",
+  "search": {
+    "variants": {
+      "dropletSpray": {
+        "e": [
+          "bubbling mud hole droplet spray",
+          "spattering mud bubbles",
+          "mud pit splashes"
+        ],
+        "c": [
+          "mud geyser",
+          "swamp droplets"
+        ]
+      }
+    }
+  }
+}

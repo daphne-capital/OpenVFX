@@ -109,6 +109,39 @@ export default defineEffect({
       },
       glow: 1.3, speed: 2.3,
     },
+    wovenSunset: {
+      about: 'A honey stripe shifts across level bands of rust and ochre like sunlight on a striped rug.',
+      colors: ['#e49144', '#a13d26', '#e5a348', '#ffcf82'],
+      params: { wallWidth: 1.55, height: 2.7, ledges: 8, roughness: 0, tilt: 0, bandWidth: 0.32, sweepSpeed: 1, haze: 0, flare: 0 },
+      parts: {
+        wall: { colors: ['#a23b24', '#e5a348', '#732732'] },
+        stripe: { colors: ['#c4562d', '#f6b659'] },
+        ledges: { off: true },
+        glow: { off: true },
+      },
+      glow: 0, speed: 0.7,
+    },
+    rockLightSpots: {
+      about: 'Golden pinpoints of light drift over a dark, craggy rock face.',
+      colors: ['#edac54', '#453d39', '#796554', '#fffad7'],
+      params: { roughness: 1, ledges: 6, wallWidth: 0.95, height: 2.8, haze: 0.65, flare: 0, sweepSpeed: 1 },
+      parts: {
+        wall: { colors: ['#211b1b', '#473c35', '#73604e'] },
+        stripe: { off: true }, ledges: { off: true }, glow: { off: true },
+        haze: { size: 2, blend: 'add' },
+      },
+      speed: 0.85, glow: 1.15, density: 1.6,
+    },
+    crimsonBreath: {
+      about: 'A deep crimson stripe swells and fades as it slides slowly down broken slate.',
+      colors: ['#7a0018', '#30212c', '#543342', '#bb0928'],
+      params: { bandWidth: 0.55, sweepSpeed: 1, tilt: -0.16, roughness: 0.9, ledges: 5, flare: 0.3, haze: 0 },
+      parts: {
+        wall: { colors: ['#281e29', '#48313b', '#71505a'] },
+        ledges: { colors: ['#8c0926', '#ff3651'] },
+      },
+      glow: 0.75, speed: 0.55,
+    },
   },
   build(fx) {
     const N = Math.round(fx.p.ledges);

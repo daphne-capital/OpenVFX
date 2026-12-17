@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.drifting-sea-lamps",
+  "search": {
+    "variants": {
+      "underUmbrella": {
+        "e": [
+          "dimmed lamp under umbrella",
+          "sheltered oil lantern"
+        ],
+        "c": [
+          "low light beneath parasol"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.cloth-off-stone",
   "src": {
-    "effects/earth/cloth-off-stone.ts": "da5c040227cad0415b38a7890e6fc82a5b2bc59bfcf2b90a1f35ba6298c5b7c5"
+    "effects/earth/cloth-off-stone.ts": "c9e63b00c25fe99578bab381f1fa5184cb582e031f8518b295e09ec2441afe89"
   },
   "kind": "peel",
   "kind2": "grains",
@@ -188,6 +188,26 @@
           "claw tip chalk powder falling",
           "pale powdery dust sifting down",
           "white chalk flecks from claws"
+        ]
+      },
+      "wornLinenEdge": {
+        "e": [
+          "worn pale fabric edge",
+          "frayed linen hem"
+        ],
+        "c": [
+          "cloth shedding lint",
+          "loose threads on fabric"
+        ]
+      },
+      "fadingStoneLines": {
+        "e": [
+          "fading pale lines stone",
+          "pale streaks on slate"
+        ],
+        "c": [
+          "lines fading on rock",
+          "chalk trails on stone"
         ]
       }
     },

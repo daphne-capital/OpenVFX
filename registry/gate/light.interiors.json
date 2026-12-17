@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/interiors.ts": "93a504f0c65666f5143fc1a149279f15b0dfc10985fb9444bd39d20adb669038",
+    "effects/light/interiors.ts": "0f828cb560d9a709c0cf6f526b64b4973278e1b9394543da9858d555648f3fbe",
     "shapes/light-interiors.ts": "8990f8aafdb1563c47dd25efd94f483a5e71a48abc837b04a6b9de2e63ed3c2c"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 28,
@@ -37,6 +37,7 @@
       "still",
       "morningCreep",
       "gateSunbeam",
+      "warmSlide",
       "floorShadow"
     ],
     "variantReach": {
@@ -46,6 +47,7 @@
       "still": 2.559,
       "morningCreep": 4.566,
       "gateSunbeam": 4.814,
+      "warmSlide": 4.42,
       "floorShadow": 5.212
     },
     "closest": {

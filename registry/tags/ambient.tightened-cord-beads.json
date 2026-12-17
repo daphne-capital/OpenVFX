@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.tightened-cord-beads",
   "src": {
-    "effects/ambient/tightened-cord-beads.ts": "4e67563a78e303b79c8ba8484e000ac15573541548e5118db84d3b97f9b30623"
+    "effects/ambient/tightened-cord-beads.ts": "ffa230e128a96e69764c6ba565ced9f18a314f3efef48e7a8ad8f9519616da86"
   },
   "kind": "cord",
   "kind2": null,
@@ -204,6 +204,17 @@
           "glowing string snapping tight",
           "cyan laser tether tightening",
           "bright tension line"
+        ]
+      },
+      "foamRidge": {
+        "e": [
+          "foam ridge snapping into beads",
+          "sea foam forming droplets",
+          "froth breaking into bubbles"
+        ],
+        "c": [
+          "breaking wave crest",
+          "sea spray"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.sunrise-egg-cracking",
   "src": {
-    "effects/light/sunrise-egg-cracking.ts": "cd162ac5e63e3cdb73d684fbc7eaa262a39d11e182c4bb2ff470cecb0e5b3d3f"
+    "effects/light/sunrise-egg-cracking.ts": "523dea0d2d6064c7832f91b7241526496ad3629937ae867ba20681b03121638d"
   },
   "kind": "lightcast",
   "kind2": "trace",
@@ -115,6 +115,17 @@
           "compact quiet shell fissure",
           "soft shardless dawn rays",
           "delicate narrow light thread"
+        ]
+      },
+      "hairlinePulse": {
+        "e": [
+          "pulsing hairline light leak",
+          "thin glowing fissure",
+          "pulse through a crack"
+        ],
+        "c": [
+          "warm light through a seam",
+          "brief amber glint"
         ]
       }
     },

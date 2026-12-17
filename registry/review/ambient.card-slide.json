@@ -1,0 +1,15 @@
+{
+  "id": "ambient.card-slide",
+  "author": "astra-build-1315",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/card-slide.ts": "7105a653f7f5e346705c4ecf5570423131793c5f59d8216f3509e639c636dbc9",
+    "shapes/card-slide.ts": "8f4df6453945ad83bedc593a1275e54ca8e372e88346bc402e42dbeb0b16356f"
+  },
+  "sheet": "5c2ca54f7832a5f25b2e3ef03779b35bee02fdd5288ba63d8eb8eb7496da224e",
+  "at": "2026-12-17T14:03:29.740Z",
+  "history": []
+}

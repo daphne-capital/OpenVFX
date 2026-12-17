@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.rod-pulse",
+  "search": {
+    "variants": {
+      "spider": {
+        "e": [
+          "faint pulsing ring around spider",
+          "spider selection halo",
+          "pulsing spider outline"
+        ],
+        "c": [
+          "arachnid target marker"
+        ]
+      }
+    }
+  }
+}

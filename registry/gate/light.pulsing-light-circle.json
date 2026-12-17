@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pulsing-light-circle.ts": "c55ea5ee1eeb9186687fffe9db786e2c6e1793f1b5934b12d7dbd016033485d8",
+    "effects/light/pulsing-light-circle.ts": "4015123ab94632f047a6d5c38a43e8b8152c64be8af0c651a94de5816d52e6cd",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 0,
@@ -33,6 +33,7 @@
       "marquee",
       "slowStars",
       "orangeLabel",
+      "overlappingHalos",
       "globeLights"
     ],
     "variantReach": {
@@ -40,6 +41,7 @@
       "marquee": 3.28,
       "slowStars": 3.28,
       "orangeLabel": 2.64,
+      "overlappingHalos": 2.48,
       "globeLights": 3.76
     },
     "closest": {

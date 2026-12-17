@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "shadow.market-cart",
+  "search": {
+    "variants": {
+      "canalLights": {
+        "e": [
+          "glowing carts crossing canal",
+          "luminous wagons on bridge"
+        ],
+        "c": [
+          "cart lights reflected in water"
+        ]
+      }
+    }
+  }
+}

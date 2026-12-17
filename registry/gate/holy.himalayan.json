@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/holy/himalayan.ts": "826b2339509e7e358b08944eea0d9d605725c898afd17e31b5b2bb0c696d8e03",
+    "effects/holy/himalayan.ts": "0724ad50a9b1393d620a7a20920d84ae3d2ca099a94fbb6f3acbb85524283a62",
     "shapes/holy-flags.ts": "0f2573cf39d85699bc2f4196b905ee7b3f2482a78c531a6bfd854095f20ef045"
   },
-  "core": "dd695054",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -30,6 +30,7 @@
       "string"
     ],
     "variants": [
+      "passGust",
       "storm",
       "still",
       "weathered",
@@ -37,6 +38,7 @@
       "dawn"
     ],
     "variantReach": {
+      "passGust": 5.068,
       "storm": 4.074,
       "still": 4.082,
       "weathered": 4.087,

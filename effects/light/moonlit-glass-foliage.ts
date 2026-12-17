@@ -62,7 +62,7 @@ export default defineEffect({
   extent: 1.55,
   extentMax: 2.6,
   kind: 'rim',
-  objects: ['glass'],
+  objects: ['moon', 'glass'],
   params: {
     count: { default: 2, min: 1, max: 3, about: 'Leaf pairs flanking the central blade.' },
     spread: { default: 1.46, min: 0.85, max: 1.78, about: 'Angle of the outer leaves from vertical in radians.' },
@@ -76,6 +76,12 @@ export default defineEffect({
     rimLight: {
       about: 'A bare arc of rim light for backlighting a round object.',
       parts: { glass: { off: true }, rim: { off: true } }, params: { rim: 0.11, radius: 1.6 },
+    },
+    fadingGlassRim: {
+      about: 'A narrow glint fades from ice white to blue along the oval lip of a glass.',
+      parts: { glass: { off: true }, rim: { off: true } },
+      colors: { primary: '#8fe8ff', secondary: '#537ec2', core: '#f5ffff' },
+      params: { rim: 0.078, radius: 1.52 }, stretch: [1, 0.46], glow: 0.95, speed: 0.7,
     },
     jade: {
       about: 'A tight cluster of upright jade spears catches green light.',

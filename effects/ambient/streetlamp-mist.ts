@@ -58,6 +58,23 @@ export default defineEffect({
       colors: ['#91bfc2', '#416072', '#bcdbcd', '#e6ffff'],
       parts: { post: { colors: ['#534139', '#987057', '#c59d75'] } },
     },
+    ankleMist: {
+      about: 'Thick grey mist swirls in low coils around a character’s feet.',
+      colors: ['#b6c9d5', '#61778b', '#d0e4ea', '#f0f8fa'],
+      params: { height: 1.13, radius: 2.54, density: 1.46, pitch: 0.53, billow: 1.18, drift: 1.24 },
+      scale: 0.4, stretch: [1, 0.53], speed: 1.16,
+      parts: { post: { off: true } },
+    },
+    facadeMist: {
+      about: 'Broad ribbons of coloured haze drift across a lit facade.',
+      params: { height: 1.67, radius: 2.92, density: 1.17, pitch: 0.84, billow: 0.68 },
+      speed: 0.68, glow: 1.5,
+      parts: {
+        post: { off: true },
+        farMist: { colors: ['#593cff', '#15ccff', '#42ffc7'] },
+        nearMist: { colors: ['#ff358b', '#ffcf45', '#ff7435'] },
+      },
+    },
     gaslight: {
       about: 'Thin amber veils gather low around an old gas lamp.',
       colors: ['#efbc7a', '#765275', '#fba551', '#fff6d2'],

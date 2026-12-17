@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.streetlamp-mist",
   "src": {
-    "effects/ambient/streetlamp-mist.ts": "79049c51ad41084fb1a87ec2df96d3bfff219755fda460bb3eef5c63e693e4e6"
+    "effects/ambient/streetlamp-mist.ts": "cdee9b58ddbb2f9061819b669231d10e92b392dbdd97aa9cb38a69ddf636fb69"
   },
   "kind": "fog",
   "kind2": null,
@@ -29,10 +29,31 @@
       "treeTrunk": {
         "e": [
           "mist cloud curling around trunk",
-          "fog swirling around tree trunk"
+          "fog swirling around tree trunk",
+          "mist streams wrapping around trees",
+          "fog curling around tree trunks"
         ],
         "c": [
-          "woodland mist"
+          "woodland mist",
+          "misty woodland"
+        ]
+      },
+      "ankleMist": {
+        "e": [
+          "thick mist swirling around ankles",
+          "fog circling feet"
+        ],
+        "c": [
+          "ankle deep ground fog"
+        ]
+      },
+      "facadeMist": {
+        "e": [
+          "rainbow mist around lit buildings",
+          "multicoloured fog around facades"
+        ],
+        "c": [
+          "neon street haze"
         ]
       }
     }

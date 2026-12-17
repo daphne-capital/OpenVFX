@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "liquid.drying-shadow-sheen",
+  "search": {
+    "variants": {
+      "glossyDryOff": {
+        "e": [
+          "wet glossy sheen drying off",
+          "evaporating clear water film"
+        ],
+        "c": [
+          "surface losing its shine"
+        ]
+      },
+      "wetShell": {
+        "e": [
+          "wet shell plates gaining sheen",
+          "water glistening on shell plates"
+        ],
+        "c": [
+          "glossy wet scales"
+        ]
+      }
+    }
+  }
+}

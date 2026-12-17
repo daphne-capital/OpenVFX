@@ -1,0 +1,14 @@
+{
+  "id": "earth.cord-dust",
+  "author": "astra-build-1342",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/cord-dust.ts": "a3947af7d8e0b08a332a28d2520507c8ce51d3fb7a097f88390843ba0ed99cd0"
+  },
+  "sheet": "52f0384b3cca8078a7ea8d39285953ae08a22a85eb2b9609c944e6f105a83e02",
+  "at": "2026-12-17T14:08:52.496Z",
+  "history": []
+}

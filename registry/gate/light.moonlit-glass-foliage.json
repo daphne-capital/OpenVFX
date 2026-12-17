@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/moonlit-glass-foliage.ts": "b6e89b2255bcd8d25dba05e693cb228278a27782900b20dc0c1b3db713242edb",
+    "effects/light/moonlit-glass-foliage.ts": "4deb780ee5fdc684f106a0e1917d64c061dd3053705b4cf364113f8076753261",
     "shapes/moonlit-glass.ts": "0297b1a0c98420752b4d513cea48090d35653d0e6476fd461cd9b0a69c317dd2"
   },
   "core": "6c72e12c8",
@@ -29,11 +29,13 @@
     ],
     "variants": [
       "rimLight",
+      "fadingGlassRim",
       "jade",
       "roseQuartz"
     ],
     "variantReach": {
       "rimLight": 1.84,
+      "fadingGlassRim": 1.52,
       "jade": 1.965,
       "roseQuartz": 1.29
     },
