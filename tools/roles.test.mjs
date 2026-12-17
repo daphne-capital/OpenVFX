@@ -9,6 +9,7 @@ import { drawnParts, readRoles, roleProblems, rolesFile } from './lib/role-recor
 import { assignRoles, decideRole } from './roles.mjs';
 import { withRoles } from '../core/define.ts';
 import { effectIndexSource } from './lib/effects.mjs';
+import { bundle } from './lib/bundle.mjs';
 
 const id = 'impact.test';
 const file = effectFile(id);
@@ -102,4 +103,12 @@ test('an index attaches typed exports once without parsing or changing their byt
 test('live evidence includes variant-only layers and ground flags', async () => {
   assert.ok(drawnParts(await partEvidence('weather.sea-reflections')).includes('rain'));
   assert.ok((await partEvidence('ui.selection')).parts.floorRing.flags.includes('ground'));
+});
+
+test('an effect index bundled as the entry ships only the requested modules and their roles', async () => {
+  const file = effectFile('impact.hit-spark');
+  const js = await bundle('effects/index.ts', { only: [file], format: 'esm' });
+  const { EFFECTS } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+  assert.deepEqual(EFFECTS.map((def) => def.id), ['impact.hit-spark']);
+  assert.deepEqual(EFFECTS[0].roles, readRoles(ROOT, file).roles);
 });
