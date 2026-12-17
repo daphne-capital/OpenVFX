@@ -23,6 +23,35 @@
   "note": "no objects; light cone, dust and motes remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "dust motes in light cone",
+        "glowing dust beneath lamp",
+        "hanging dust under lantern",
+        "particles drifting through lamplight",
+        "illuminated dust cloud under lamp",
+        "dust swirling in downward beam"
+      ],
+      "c": [
+        "motes in spotlight",
+        "dusty cone of light",
+        "floating particles in lantern glow",
+        "settling dust in light",
+        "hazy overhead light shaft",
+        "glowing dust plume",
+        "drifting illuminated specks",
+        "flickering dusty beam"
+      ],
+      "l": [
+        "abandoned room atmosphere",
+        "old attic ambience",
+        "dusty interior",
+        "warm lantern scene",
+        "mysterious light shaft",
+        "forgotten cellar",
+        "quiet room ambience"
+      ]
+    },
     "variants": {
       "fallingDust": {
         "e": [
@@ -45,7 +74,28 @@
           "flickering lantern dust",
           "drifting motes in lamplight"
         ]
+      },
+      "moonlitBeam": {
+        "e": [
+          "silver blue dusty light shaft"
+        ],
+        "c": [
+          "cool narrow haze beam",
+          "pale slow glinting dust"
+        ]
+      },
+      "atticCloud": {
+        "e": [
+          "thick golden attic dust cloud"
+        ],
+        "c": [
+          "wide low dusty lamp glow",
+          "swirling disturbed golden dust"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:18:54.191Z",
+    "src": "1b1455d8bcf1bba4b66e1c36da69f70efc174e7ea788cf784a075d221fee7745"
   }
 }

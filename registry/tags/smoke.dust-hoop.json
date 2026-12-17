@@ -29,6 +29,35 @@
     "moving-matter:hoop"
   ],
   "search": {
+    "en": {
+      "e": [
+        "powder cloud passes through hoop",
+        "dust shooting through ring",
+        "puff traveling through checkpoint",
+        "dust burst crossing hoop",
+        "ring with passing dust",
+        "dust trail through circular gate"
+      ],
+      "c": [
+        "particle puff through loop",
+        "dash checkpoint particles",
+        "powder scattering beyond ring",
+        "dusty hoop crossing",
+        "speed ring dust trail",
+        "cloud passing circular marker",
+        "racing gate dust",
+        "dash puff and ring"
+      ],
+      "l": [
+        "race checkpoint",
+        "speed course",
+        "movement effect",
+        "running challenge",
+        "arcade obstacle",
+        "racing feedback",
+        "dash trail"
+      ]
+    },
     "variants": {
       "row": {
         "e": [
@@ -47,7 +76,19 @@
         "c": [
           "light footfall"
         ]
+      },
+      "blizzard": {
+        "e": [
+          "icy checkpoint ring snow flurry"
+        ],
+        "c": [
+          "ski gate snow spray",
+          "wide frozen hoop"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:18:54.191Z",
+    "src": "e87a9a171a8bcca357da69a1d76e6ba4d27ec619d176b9ea8ac6651f02329bee"
   }
 }

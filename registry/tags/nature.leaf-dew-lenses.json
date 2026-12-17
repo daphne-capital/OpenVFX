@@ -25,6 +25,35 @@
   "note": "dew lenses and star glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "dew beads on leaf",
+        "magnified leaf veins through drops",
+        "water droplets swelling on leaf",
+        "leaf with glistening water beads",
+        "dew lenses on foliage",
+        "sparkling drops on a leaf"
+      ],
+      "c": [
+        "wet leaf closeup",
+        "sunlit water on leaf",
+        "leaf droplet sparkle",
+        "fresh leaf with droplets",
+        "plant water beads",
+        "shining foliage detail",
+        "dew on herb",
+        "leaf veins under water"
+      ],
+      "l": [
+        "herb pickup",
+        "fresh sprout effect",
+        "garden morning",
+        "nature item reveal",
+        "plant growth magic",
+        "forest freshness",
+        "botanical icon"
+      ]
+    },
     "variants": {
       "morningGlints": {
         "e": [
@@ -34,7 +63,28 @@
         "c": [
           "sunlit water droplets"
         ]
+      },
+      "macro": {
+        "e": [
+          "two large beads bending veins"
+        ],
+        "c": [
+          "horizontal leaf closeup",
+          "large slow water lenses"
+        ]
+      },
+      "frost": {
+        "e": [
+          "silver leaf with blue glints"
+        ],
+        "c": [
+          "upright cold leaf",
+          "icy points on foliage"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:18:54.191Z",
+    "src": "74093bd01bf63e22d5f932c53da6f750cd085190d47ee20733037e7fcf0c35e7"
   }
 }

@@ -27,6 +27,35 @@
   "note": "nothing left; the peeling sheets are the effect",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "peeling architectural plans",
+        "layered blueprints unrolling",
+        "floorplan sheets peel",
+        "curling building schematics",
+        "stacked plans roll away",
+        "architectural drawings disappearing"
+      ],
+      "c": [
+        "rolling paper layers",
+        "construction plans reveal",
+        "paper sheets curling",
+        "building plan animation",
+        "drafting sheets vanish",
+        "blueprint stack animation",
+        "schematic paper peel",
+        "architectural plan transition"
+      ],
+      "l": [
+        "construction complete",
+        "building site reveal",
+        "architecture interface",
+        "engineering menu",
+        "design confirmation",
+        "structure unlock",
+        "planning screen"
+      ]
+    },
     "variants": {
       "redSediment": {
         "e": [
@@ -36,7 +65,28 @@
         "c": [
           "layered rock reveal"
         ]
+      },
+      "cyanotype": {
+        "e": [
+          "blue archive plans turning"
+        ],
+        "c": [
+          "pale ruled blueprints",
+          "slow archival schematic"
+        ]
+      },
+      "quickStudy": {
+        "e": [
+          "quick small plans rolling"
+        ],
+        "c": [
+          "rapid blueprint confirmation",
+          "compact drafting transition"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:18:54.191Z",
+    "src": "7e1640f6fa5fa80583685f77dde98190a3ab320e7f02bee97956952fbd8163ee"
   }
 }

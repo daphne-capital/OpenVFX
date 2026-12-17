@@ -23,7 +23,54 @@
   "note": "no objects; heat haze, wisps and embers remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cinders in shimmering air",
+        "rising glowing fire flecks",
+        "heat waves with embers",
+        "sparks drifting above coals",
+        "furnace cinders and shimmer",
+        "rising embers heat distortion"
+      ],
+      "c": [
+        "glowing ash drifting upward",
+        "fireplace spark drift",
+        "furnace vent particles",
+        "hot air ripples",
+        "smoldering coal sparks",
+        "fire updraft particles",
+        "wavering heated air",
+        "rising fire flecks"
+      ],
+      "l": [
+        "forge atmosphere",
+        "campfire ambience",
+        "burning hearth",
+        "hot industrial scene",
+        "smoldering remains",
+        "volcanic atmosphere",
+        "warm magical ambience"
+      ]
+    },
     "variants": {
+      "forge": {
+        "e": [
+          "fast golden furnace spray"
+        ],
+        "c": [
+          "narrow forge sparks",
+          "golden vent particles"
+        ]
+      },
+      "dyingCoals": {
+        "e": [
+          "slow red dying cinders"
+        ],
+        "c": [
+          "sparse large coal flecks",
+          "fading hearth embers"
+        ]
+      },
       "darkWedge": {
         "e": [
           "dark wedge over rising haze",
@@ -33,6 +80,9 @@
           "ominous desert mirage"
         ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T06:18:54.191Z",
+    "src": "f38963a873ec64e261b6f1af865cf17cdd62763527ad42c5fe9edb86ca0b5355"
   }
 }
