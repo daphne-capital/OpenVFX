@@ -8,7 +8,11 @@
 // A request goes to a variant job once. Its build job (tools/work/types/build.mjs) waits while the variant job is
 // pending: open, claimed, or done and not yet measured by a benchmark run made after it landed. After that the
 // request is a build gap again only if the graders still find nothing usable.
-import { existsSync, readFileSync } from 'node:fs';
+//
+// Variant jobs outrank builds in `next`, and every round plans more of them, so at most MAX_AT_ONCE are held at a
+// time: the other slot workers take builds. A job given back once is set aside (maxFails): the reason is nearly always
+// that the requests need a new shape or motion, which the next taker cannot change, and its requests go to builds.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, effectFile, existingJobs, readJsonOr, sha256, tagsFile } from '../../lib/evidence.mjs';
 import { closeGaps, latestRun, loadGrades, report } from '../../lib/bench.mjs';
@@ -21,6 +25,8 @@ import { LF_LINE, blobAt, describeTest, jsonAt, recordsProblems } from './migrat
 export const PER_JOB = 6;
 /** defineEffect refuses more variants than this. */
 export const MAX_VARIANTS = 12;
+/** Variant jobs held at once, across both swarms' slots; the other slots take builds. */
+export const MAX_AT_ONCE = 8;
 
 const rootOf = (ctx) => ctx?.root ?? ROOT;
 
@@ -145,6 +151,8 @@ export default {
   type: 'variant',
   tier: 'standard',
   slot: true,
+  // Set aside after one give-back: see the note at the top.
+  maxFails: 1,
 
   plan(ctx) {
     const known = new Set(existingJobs(ctx, 'variant').map((j) => j.id));
@@ -162,6 +170,13 @@ export default {
   },
 
   ready(job, ctx) {
+    // At most MAX_AT_ONCE held, not counting this one (a slot taking over its own job). Checked first and read once
+    // per process, so a full lane costs `next` nothing on its way down to the builds.
+    const held = once(ctx, 'variantClaims', () => {
+      const dir = ctx?.paths?.dir?.('claims', 'variant') ?? (ctx?.state ? join(ctx.state, 'claims', 'variant') : null);
+      return dir && existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.json')) : [];
+    });
+    if (held.filter((n) => n !== `${job.id}.json`).length >= MAX_AT_ONCE) return false;
     const root = rootOf(ctx);
     const file = join(root, effectFile(job.in.id));
     if (!existsSync(file)) return false;

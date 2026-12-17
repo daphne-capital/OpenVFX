@@ -479,13 +479,16 @@ export async function fail(ctx, ref, { agent, why, permanent } = {}) {
   const release = jobLock(ctx.paths, type, id);
   if (!release) return busy(type, id);
   try {
-    return giveBack(ctx, type, id, agent, why, permanent === true);
+    // A type may set its jobs aside after fewer give-backs (maxFails), when the next taker would hit the same wall.
+    const mod = await loadType(type).catch(() => null);
+    const limit = Number.isInteger(mod?.maxFails) && mod.maxFails > 0 ? mod.maxFails : MAX_FAILS;
+    return giveBack(ctx, type, id, agent, why, permanent === true, limit);
   } finally {
     release();
   }
 }
 
-function giveBack(ctx, type, id, agent, why, permanent) {
+function giveBack(ctx, type, id, agent, why, permanent, limit = MAX_FAILS) {
   const S = ctx.paths;
   const held = heldBy(ctx, type, id, agent);
   if (held.error) { console.log(held.error); return 1; }
@@ -504,12 +507,12 @@ function giveBack(ctx, type, id, agent, why, permanent) {
   writeJsonAtomic(S.job(type, id), { ...job, notes });
   // A note that land wrote when it reopened the job is not a give-back.
   const given = notes.filter((n) => !n.system).length;
-  const failed = permanent || given >= MAX_FAILS;
+  const failed = permanent || given >= limit;
   if (failed) writeJsonAtomic(S.failed(type, id), { v: 1, id, type, at: now(), notes });
   removeFile(S.claim(type, id));
   S.event({ ev: 'fail', type, id, agent });
   if (permanent) console.log(`${type}/${id} is set aside as failed.`);
-  else console.log(failed ? `${type}/${id} was given back ${given} times; it is set aside as failed.` : `${type}/${id} is open again with your note.`);
+  else console.log(failed ? `${type}/${id} was given back ${given === 1 ? 'once' : `${given} times`}; it is set aside as failed.` : `${type}/${id} is open again with your note.`);
   return 0;
 }
 

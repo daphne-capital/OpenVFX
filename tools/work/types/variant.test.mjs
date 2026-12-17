@@ -1,13 +1,15 @@
 // The `variant` job type: close build gaps become variant jobs for that effect; accept wants new variants with search
 // words and nothing else changed in the file; build waits while a variant job holds a request. Also tools/words.mjs.
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { FILE, ID, makeRepo } from '../../fixtures/effect-repo.mjs';
 import { addVariantWords } from '../../words.mjs';
 import build, { groupRequests } from './build.mjs';
-import variant, { holds, variantHeld } from './variant.mjs';
+import variant, { MAX_AT_ONCE, holds, variantHeld } from './variant.mjs';
+import { fail } from '../commands.mjs';
+import { makeState } from '../state.mjs';
 
 const VARIANTS = `  variants: {
     dim: { about: 'A dim lamp for quiet rooms.', intensity: 0.5 },
@@ -136,4 +138,33 @@ test('build waits while a variant job holds a request, and alike requests share 
 test('groupRequests keeps unlike requests apart', () => {
   const groups = groupRequests(['thin mist rising off bark', 'blue bird diving', 'thin mist rising ground', 'blue powder cloud'].map((q) => ({ q })));
   assert.deepEqual(groups.map((g) => g.map((x) => x.q)), [['thin mist rising off bark', 'thin mist rising ground'], ['blue bird diving'], ['blue powder cloud']]);
+});
+
+test('at most MAX_AT_ONCE variant jobs are held at once, and one give-back sets a job aside', async () => {
+  const { r } = setup();
+  try {
+    const [vjob] = variant.plan({ ...r.ctx });
+    save(r, 'variant', vjob);
+    assert.equal(variant.ready(vjob, { ...r.ctx }), true);
+    const claims = r.ctx.paths.dir('claims', 'variant');
+    mkdirSync(claims, { recursive: true });
+    const claim = (id, agent = 'other') => writeFileSync(join(claims, `${id}.json`), JSON.stringify({ v: 1, id, type: 'variant', agent, at: new Date().toISOString(), beat: new Date().toISOString() }));
+    for (let i = 0; i < MAX_AT_ONCE - 1; i++) claim(`variant-x.y${i}-0000000${i}`);
+    assert.equal(variant.ready(vjob, { ...r.ctx }), true, 'one place left');
+    claim(`variant-x.full-00000009`);
+    assert.equal(variant.ready(vjob, { ...r.ctx }), false, 'full: the slot takes a build instead');
+    // A slot taking over its own job is not refused by the limit.
+    rmSync(join(claims, 'variant-x.full-00000009.json'));
+    claim(vjob.id, 'a1');
+    assert.equal(variant.ready(vjob, { ...r.ctx }), true);
+
+    assert.equal(variant.maxFails, 1);
+    const S = makeState(r.ctx.state);
+    mkdirSync(S.dir('jobs', 'variant'), { recursive: true });
+    writeFileSync(S.job('variant', vjob.id), JSON.stringify({ v: 1, ...vjob, type: 'variant' }));
+    const code = await fail({ ...r.ctx, paths: S }, `variant/${vjob.id}`, { agent: 'a1', why: 'both requests need a new shape' });
+    assert.equal(code, 0);
+    assert.ok(existsSync(join(r.ctx.paths.dir('failed', 'variant'), `${vjob.id}.json`)), 'set aside after one give-back');
+    assert.equal(holds({ ...r.ctx }, 'variant', vjob.id), false, 'its requests go back to builds');
+  } finally { r.done(); }
 });
