@@ -307,6 +307,19 @@ describe('data jobs', () => {
     assert.equal(git(s.repo, 'status', '--porcelain'), '');
   });
 
+  test('collect uses the accepted copy, whatever happens to the out file later', () => {
+    const s = sandbox({ items: ['alpha'] });
+    s.run('plan', '--types', 'demo');
+    const ref = jobOf(s.run('next', '--agent', 'a').out);
+    const out = join(s.state, 'out', `${ref}.json`);
+    writeFileSync(out, '{"upper":"ALPHA"}');
+    assert.equal(s.run('done', ref, '--agent', 'a').code, 0);
+    writeFileSync(out, '{"upper":"wrong","extra":1}');
+    const collected = s.run('collect');
+    assert.equal(collected.code, 0, collected.out);
+    assert.equal(JSON.parse(readFileSync(join(s.repo, 'demo', 'out', 'd-alpha.json'), 'utf8')).upper, 'ALPHA');
+  });
+
   test('collect checks the accepted content and revalidates older records without a hash', () => {
     const s = sandbox({ items: ['alpha'] });
     s.run('plan', '--types', 'demo');
@@ -317,6 +330,10 @@ describe('data jobs', () => {
     assert.equal(s.run('done', ref, '--agent', 'a').code, 0);
     const record = JSON.parse(readFileSync(done, 'utf8'));
     assert.match(record.outputHash, /^[0-9a-f]{64}$/);
+    assert.deepEqual(record.output, { upper: 'ALPHA' });
+    // A record without its own copy checks the out file against the hash it recorded.
+    delete record.output;
+    writeFileSync(done, JSON.stringify(record));
     // Even content which would pass accept is not the same output that the queue recorded.
     writeFileSync(out, '{"upper":"ALPHA","extra":1}');
     const edited = s.run('collect');

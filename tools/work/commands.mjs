@@ -462,7 +462,8 @@ async function accept(ctx, type, id, agent) {
   }
   const record = { v: 1, id, type, agent, at: now(), ...(stats ? { stats } : {}) };
   if (mod.slot) Object.assign(record, { slot: held.claim.slot, branch: out.branch, base: out.base, head: out.head, paths: out.changed.map((c) => c.path) });
-  else record.outputHash = hash;
+  // Keep the accepted output itself: collect uses this copy, so a later rewrite of the out file cannot block a round.
+  else Object.assign(record, { outputHash: hash, output: out });
   writeJsonAtomic(S.done(type, id), record);
   removeFile(S.claim(type, id));
   S.event({ ev: 'accept', type, id, agent });
@@ -700,7 +701,7 @@ export async function collect(ctx, { types: only } = {}, lock) {
       for (const record of records) {
         try {
           const job = readJson(S.job(name, record.id));
-          const out = readJson(S.out(name, record.id));
+          const out = record.output !== undefined ? record.output : readJson(S.out(name, record.id));
           if (!job || out === null) throw new Error('missing job or accepted output');
           if (record.outputHash === undefined) {
             // Jobs accepted before the queue began recording hashes still need a valid output.
