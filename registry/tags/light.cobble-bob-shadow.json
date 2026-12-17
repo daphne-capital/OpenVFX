@@ -23,5 +23,109 @@
   "at": "2026-12-16T23:51:53.370Z",
   "passes": 1,
   "note": "bobbing lamplight pool, rays, cast shadows and motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "swaying lantern cobblestone glow",
+        "sweeping shadows over cobblestones",
+        "bobbing lamp light stones",
+        "radial cast shadows cobble",
+        "raking light uneven pavement",
+        "shifting shadow bars stonework",
+        "lantern pool swaying shadows"
+      ],
+      "c": [
+        "medieval street lighting",
+        "alleyway lantern light",
+        "flickering ground lamplight",
+        "torchlight on stone floor",
+        "sweeping floor shadows",
+        "night patrol lamp pool",
+        "hanging lamp sway",
+        "illuminated brick pavement",
+        "moving light spot floor",
+        "dungeon floor torch",
+        "dynamic shadow spokes",
+        "warm stone road light"
+      ],
+      "l": [
+        "stealth game lighting",
+        "old gaslamp street",
+        "dark alley ambience",
+        "medieval town",
+        "guard patrol",
+        "noir atmosphere",
+        "fantasy tavern exterior",
+        "nighttime exploration",
+        "ground light overlay"
+      ]
+    },
+    "zh": {
+      "e": [
+        "摇晃提灯鹅卵石影",
+        "石板路晃动光影",
+        "摆动路灯地面投影"
+      ],
+      "c": [
+        "中世纪街灯光影",
+        "火把石砖阴影",
+        "夜巡提灯光圈"
+      ],
+      "l": [
+        "潜行关卡",
+        "暗巷氛围",
+        "夜景光照"
+      ]
+    },
+    "variants": {
+      "amberWatch": {
+        "e": [
+          "amber watchman alley lantern",
+          "low swinging guard lamp shadows"
+        ],
+        "c": [
+          "warm dark cobble patrol",
+          "dramatic long street shadows",
+          "golden night watch light"
+        ]
+      },
+      "gaslightMist": {
+        "e": [
+          "teal gaslight damp flagstones",
+          "misty cyan plaza streetlamp"
+        ],
+        "c": [
+          "foggy cobble lamp motes",
+          "cool nocturnal square light",
+          "high swaying misty lamppost"
+        ]
+      },
+      "torchAlley": {
+        "e": [
+          "crimson gold bobbing torch",
+          "fast flickering alley flame"
+        ],
+        "c": [
+          "fiery rapid shadow sweep",
+          "running torchlight on stones",
+          "vivid orange patrol torch"
+        ]
+      },
+      "overlayOnly": {
+        "e": [
+          "violet silver light overlay",
+          "floor projection sweeping shadows"
+        ],
+        "c": [
+          "bare bobbing lamp projection",
+          "transparent shadow light cast",
+          "purple moonlit floor overlay"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:07:19.731Z",
+    "src": "7cafb072049a45896729622fb0f9f95ef99c8ab39d81a4ccd94c6221f0d1d051"
+  }
 }

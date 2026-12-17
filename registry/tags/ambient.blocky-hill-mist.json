@@ -25,5 +25,120 @@
   "at": "2026-12-16T23:51:53.966Z",
   "passes": 1,
   "note": "billowing valley mist curtains, wisps and motes remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "voxel mountain rising from fog",
+        "blocky mound in clouds",
+        "stepped cube terrain mist",
+        "pixel hill cloud reveal",
+        "cubic mound emerging mist",
+        "voxel peak billowing fog",
+        "blocky cliff valley mist"
+      ],
+      "c": [
+        "mountain emerging from clouds",
+        "voxel terrain spawn",
+        "stepped plateau fog",
+        "rising blocky island",
+        "hilltop above mist",
+        "cloud base mountain",
+        "terraced rock mound",
+        "foggy valley peak",
+        "cube world hill",
+        "vapor around hilltop",
+        "landmark terrain pop up",
+        "drifting valley fog"
+      ],
+      "l": [
+        "biome entrance",
+        "overworld map landmark",
+        "sandbox world reveal",
+        "title screen backdrop",
+        "chunk loading terrain",
+        "fantasy highland",
+        "horizon fog",
+        "scenic vista",
+        "floating cloud base"
+      ]
+    },
+    "zh": {
+      "e": [
+        "方块山丘雾气",
+        "体素山峰破雾",
+        "阶梯方块山地"
+      ],
+      "c": [
+        "迷雾山坡升起",
+        "云雾山头浮现",
+        "像素地形显现"
+      ],
+      "l": [
+        "地标登场",
+        "群系入口",
+        "低多边形山谷"
+      ]
+    },
+    "variants": {
+      "meadowVoxel": {
+        "e": [
+          "green voxel meadow hill",
+          "grassy cube hill morning mist"
+        ],
+        "c": [
+          "lush blocky pasture fog",
+          "morning dew valley mound",
+          "verdant stepped hillside"
+        ]
+      },
+      "alpinePeak": {
+        "e": [
+          "snowy voxel crag fog",
+          "tall icy blocky peak"
+        ],
+        "c": [
+          "snow capped mountain mist",
+          "frozen stepped summit",
+          "dense alpine cloud peak"
+        ]
+      },
+      "basaltMonolith": {
+        "e": [
+          "dark basalt stack haze",
+          "volcanic blocky monolith"
+        ],
+        "c": [
+          "amber lava haze pillar",
+          "tiered obsidian rock",
+          "smoky volcanic crag"
+        ]
+      },
+      "sunriseMesa": {
+        "e": [
+          "terracotta mesa dawn fog",
+          "stepped canyon plateau sunrise"
+        ],
+        "c": [
+          "golden morning desert butte",
+          "wide red rock terrace",
+          "warm sunrise haze hill"
+        ]
+      },
+      "phantomShroud": {
+        "e": [
+          "teal knoll thick fog",
+          "ghostly mound heavy vapor"
+        ],
+        "c": [
+          "shrouded spectral hill",
+          "dense swirling mist peak",
+          "eerie foggy hillock"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:07:19.731Z",
+    "src": "8ff4aa26a0122cd9a0e252743664c25c6dd65a0a67a480e368c3baea6fdfed92"
+  }
 }

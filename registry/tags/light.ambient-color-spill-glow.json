@@ -21,5 +21,98 @@
   "at": "2026-12-16T23:51:53.492Z",
   "passes": 1,
   "note": "shifting pools of reflected glow remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "shifting color spill glow",
+        "soft ambient light pool",
+        "breathing colored halo",
+        "reflected glow backdrop",
+        "overlapping color light bleed",
+        "gentle ambient backlight",
+        "sustained glowing color pool"
+      ],
+      "c": [
+        "ambient glow",
+        "soft neon spill",
+        "colored floor reflection",
+        "wall bounce lighting",
+        "diffused aura glow",
+        "radiant backdrop tint",
+        "slow pulsing light patch",
+        "atmospheric glow spot",
+        "luminous surface wash",
+        "subtle color bloom",
+        "ambient stage wash",
+        "soft halo under object"
+      ],
+      "l": [
+        "environmental lighting",
+        "mood lighting",
+        "ui card highlight",
+        "cyberpunk atmosphere",
+        "cozy interior",
+        "night scene",
+        "background ambience",
+        "soft bloom",
+        "idle glow"
+      ]
+    },
+    "zh": {
+      "e": [
+        "环境溢色光晕",
+        "柔和反射光斑",
+        "呼吸色彩背光"
+      ],
+      "c": [
+        "漫反射彩光",
+        "渐变光池",
+        "背景氛围光"
+      ],
+      "l": [
+        "场景打光",
+        "环境氛围",
+        "霓虹反光"
+      ]
+    },
+    "variants": {
+      "underglow": {
+        "e": [
+          "neon sign underglow strip",
+          "low horizontal light spill"
+        ],
+        "c": [
+          "under cabinet glow bar",
+          "arcade marquee floor bleed",
+          "slim luminous underside wash"
+        ]
+      },
+      "hearth": {
+        "e": [
+          "warm amber hearth pool",
+          "flickering copper firelight glow"
+        ],
+        "c": [
+          "cozy fireplace bounce light",
+          "compact orange embers wash",
+          "restless warm candle spill"
+        ]
+      },
+      "moonlight": {
+        "e": [
+          "pale blue moonlight patch",
+          "still wide lunar glow"
+        ],
+        "c": [
+          "calm night window spill",
+          "cool silver blue floor pool",
+          "tranquil moonbeam wash"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:07:19.731Z",
+    "src": "d3d478fa9337e6dc06b692f52db098850a4678a1cb203751f64fb236e5fd4dd6"
+  }
 }

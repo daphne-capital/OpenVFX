@@ -22,5 +22,120 @@
   "at": "2026-12-16T23:51:53.626Z",
   "passes": 1,
   "note": "bouncing coins, sparks, impact flashes and embers remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "coins bouncing with sparks",
+        "gold coins sparking floor",
+        "spilling coins sparks",
+        "metallic coin bounce",
+        "coin impact sparks",
+        "scattered coins hot sparks",
+        "coins hitting ground sparks",
+        "gold coin fountain sparks"
+      ],
+      "c": [
+        "coin shower",
+        "gold loot drop",
+        "treasure burst",
+        "coin explosion",
+        "jackpot coins",
+        "gold spill",
+        "loot fountain",
+        "chest reward burst",
+        "dropping gold pieces",
+        "clattering coins",
+        "reward popup",
+        "money drop",
+        "victory loot"
+      ],
+      "l": [
+        "boss kill reward",
+        "slot machine win",
+        "dungeon treasure",
+        "arcade score bonus",
+        "blacksmith reward",
+        "shop purchase",
+        "rpg gold drop",
+        "achievement payout"
+      ]
+    },
+    "zh": {
+      "e": [
+        "弹跳金币溅火花",
+        "金币落地迸火星",
+        "金属硬币弹射火花"
+      ],
+      "c": [
+        "金币喷泉",
+        "宝箱爆金币",
+        "战利品掉落"
+      ],
+      "l": [
+        "大奖派发",
+        "打怪掉钱"
+      ]
+    },
+    "variants": {
+      "anvilForge": {
+        "e": [
+          "molten forge coin sparks",
+          "heavy anvil gold rebound"
+        ],
+        "c": [
+          "orange white spark storm",
+          "rising coin cinders",
+          "blacksmith gold burst"
+        ]
+      },
+      "silverRicochet": {
+        "e": [
+          "silver coins bouncing fast",
+          "tight silver coin scatter"
+        ],
+        "c": [
+          "cool bright coin sparks",
+          "snappy silver drop",
+          "metallic silver loot"
+        ]
+      },
+      "copperSpill": {
+        "e": [
+          "small bronze coin spill",
+          "gentle copper coin bounce"
+        ],
+        "c": [
+          "modest coin drop",
+          "low arc copper loot",
+          "light pocket change spill"
+        ]
+      },
+      "jackpotBlaze": {
+        "e": [
+          "massive fiery coin jackpot",
+          "huge treasury coin eruption"
+        ],
+        "c": [
+          "giant gold shower",
+          "wide hot coin storm",
+          "mega payout burst"
+        ]
+      },
+      "arcaneMints": {
+        "e": [
+          "enchanted violet cyan coins",
+          "slow motion magic tokens"
+        ],
+        "c": [
+          "floating arcane coins",
+          "mystic glowing tokens",
+          "magical loot bounce"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T00:07:19.511Z",
+    "src": "26add2a34d21b7c0d0aee0b894d2e045793e5e989b4ee86ee31375e06704e56c"
+  }
 }
