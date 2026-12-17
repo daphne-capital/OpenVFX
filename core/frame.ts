@@ -67,7 +67,7 @@ export interface TextItem extends Standing, Styled {
   rgba: [number, number, number, number];
 }
 export type DrawItem = MarksItem | RibbonItem | ShapeItem | TextItem;
-export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number }
+export interface LightItem { x: number; y: number; z: number; r: number; g: number; b: number; intensity: number; radius: number; reduced?: boolean }
 
 /** Where an effect layer sits in the host: origin, scale, the plane positions map onto and the plane marks face. */
 export class Place {

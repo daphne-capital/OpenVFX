@@ -727,6 +727,7 @@ function lightLayer(spec: LightSpec, def: EffectDef, look: Look, m: Mods): Layer
       run.frame.lights.push({
         x: pl.ox + pl.s * (pl.bxx * x + pl.byx * y), y: pl.oy + pl.s * (pl.bxy * x + pl.byy * y),
         z: pl.oz + pl.s * (pl.bxz * x + pl.byz * y), r: rgb[0], g: rgb[1], b: rgb[2], intensity, radius: spec.radius * pl.s,
+        ...(run.reduced ? { reduced: true } : {}),
       });
     },
   };

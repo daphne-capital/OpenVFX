@@ -39,6 +39,10 @@ import type { EffectDef } from '../core/types.ts';
 import { createCanvas2dRenderer } from '../render/canvas2d/renderer.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { WarmReport } from '../render/gl2/renderer.ts';
+import { createLightMap } from '../render/canvas2d/light-map.ts';
+import type { LightAmounts } from '../render/canvas2d/light-map.ts';
+import { createCanvasLightPass, localLayers } from '../render/canvas2d/light-pass.ts';
+import { createGlLightPass } from '../render/gl2/light-pass.ts';
 
 export interface Canvas2dBridgeOptions {
   /**
@@ -47,6 +51,9 @@ export interface Canvas2dBridgeOptions {
    * for those blends, for a game that asks for a blend only as it plays an effect. false builds each at its first draw.
    */
   warm?: boolean | WarmOptions;
+  /** Show the player's lights. Off unless set here and lights: true on the player. true uses the default amounts.
+   * With sceneImage: true the lights brighten the game too. Without it only the bright parts of effects bloom. */
+  lights?: boolean | LightAmounts;
 }
 
 export interface Canvas2dBridge {
@@ -54,7 +61,7 @@ export interface Canvas2dBridge {
    * Draw the player's current frame into a 2D context, in the coordinates the context is drawing in now (its current
    * transform), over the whole canvas. Nothing about the context is left changed.
    * On WebGL2 frames that hold a warp, what the canvas shows at this moment is the picture that gets bent, so call this
-   * after the world is drawn and before the HUD. Those frames copy the canvas once; other frames do not.
+   * after the world is drawn and before the HUD. Warps and relighting share a single upload of the picture.
    *
    * `pixelRatio` is the canvas's drawing-buffer pixels per CSS pixel, which sizes the pixel theme's blocks. Without
    * it the bridge reads it from the canvas (its width over its CSS width; 1 for a canvas that is not on the page).
@@ -84,15 +91,18 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
     // Some browsers block context creation by throwing instead of returning null.
     gl = null;
   }
-  if (!gl) return fallbackBridge(canvas);
-  if (gl.isContextLost()) return fallbackBridge(document.createElement('canvas'));
+  const field = createLightMap(options.lights);
+  if (!gl) return fallbackBridge(canvas, field);
+  if (gl.isContextLost()) return fallbackBridge(document.createElement('canvas'), field);
   const renderer = createGl2Renderer(gl);
   let disposed = false;
   const scene = createSceneTexture(gl);
+  let pass: ReturnType<typeof createGlLightPass> | undefined;
+  let extra = 0;
   // A WebGL canvas cannot switch context types. After loss, keep drawing the same player's frames on a fresh canvas.
   let fallback: Canvas2dBridge | undefined;
   const backup = () => {
-    if (!fallback && gl.isContextLost()) fallback = fallbackBridge(document.createElement('canvas'));
+    if (!fallback && gl.isContextLost()) fallback = fallbackBridge(document.createElement('canvas'), field);
     return fallback;
   };
   const own = new Float32Array(16);
@@ -154,22 +164,30 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       if (canvas.height < h) canvas.height = h;
       const frame = vfx.frame();
       // The game's own canvas is the scene. It is the size of the target, so screen positions line up one to one.
-      const picture = hasWarp(frame) && ctx.canvas.width === w && ctx.canvas.height === h ? scene.upload(ctx.canvas) : null;
+      const same = ctx.canvas.width === w && ctx.canvas.height === h;
+      const view = width === undefined || height === undefined ? undefined : { a: w / width, b: 0, c: 0, d: h / height, e: 0, f: 0 };
+      const map = field?.(frame.lights, vfx.options, view ?? ctx.getTransform(), w, h, same);
+      if (map && pass === undefined) pass = createGlLightPass(gl);
+      const warp = hasWarp(frame);
+      const picture = (warp || (pass && map?.relight)) && same ? scene.upload(ctx.canvas) : null;
       gl.viewport(0, 0, w, h);
       gl.enable(gl.SCISSOR_TEST);
       gl.scissor(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.disable(gl.SCISSOR_TEST);
-      renderer.draw(frame, { viewProj, width: w, height: h, pixelRatio: ratio, scene: picture });
-      if (renderer.calls === 0) return;
+      const draw = { viewProj, width: w, height: h, pixelRatio: ratio, scene: picture };
+      extra = map && pass ? pass.draw(renderer, frame, draw, map, warp) : 0;
+      renderer.draw(frame, draw);
+      if (!renderer.calls && !extra) return;
       copy(ctx, canvas, w, h);
     },
-    get calls() { return fallback?.calls ?? renderer.calls; },
+    get calls() { return fallback?.calls ?? (renderer.calls + extra); },
     dispose() {
       if (disposed) return;
       disposed = true;
       fallback?.dispose();
+      pass?.dispose();
       scene.dispose();
       renderer.dispose();
       if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -177,7 +195,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   };
 }
 
-/** Both paths composite once, preserving the game's current path, clip, transform and opacity. */
+/** Copy the effects, preserving the game's current path, clip, transform and opacity. */
 function copy(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, canvas: HTMLCanvasElement, w: number, h: number): void {
   ctx.save();
   try {
@@ -188,8 +206,9 @@ function copy(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
   }
 }
 
-function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
+function fallbackBridge(canvas: HTMLCanvasElement, field: ReturnType<typeof createLightMap>): Canvas2dBridge {
   const renderer = createCanvas2dRenderer(canvas);
+  let pass: ReturnType<typeof createCanvasLightPass> | undefined;
   let disposed = false;
   const ready = Promise.resolve<WarmReport>({ asked: 0, built: 0, failed: [], parallel: false, ms: 0 });
   let calls = 0;
@@ -199,20 +218,39 @@ function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
       if (disposed) return;
       const frame = vfx.frame();
       calls = 0;
-      if (!frame.items.length) return;
+      if (!frame.items.length && !(field && frame.lights.length)) return;
       const fixed = width !== undefined && height !== undefined;
       const w = Math.max(1, fixed ? Math.round(width * pixelRatio) : ctx.canvas.width);
       const h = Math.max(1, fixed ? Math.round(height * pixelRatio) : ctx.canvas.height);
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
       const view = fixed ? new DOMMatrix().scale(w / width, h / height) : ctx.getTransform();
-      calls = renderer.draw(frame, view);
-      if (calls) copy(ctx, canvas, w, h);
+      const map = field?.(frame.lights, vfx.options, view, w, h, ctx.canvas.width === w && ctx.canvas.height === h);
+      if (map) pass ??= createCanvasLightPass();
+      if (map?.relight && pass) {
+        pass.relight(ctx, map);
+        calls++;
+      }
+      const drawn = renderer.draw(frame, view);
+      calls += drawn;
+      if (drawn) copy(ctx, canvas, w, h);
+      if (drawn && map?.bloom && pass) {
+        const local = localLayers(frame);
+        if (!local.items.length) return;
+        if (local !== frame) {
+          canvas.width = map.width;
+          canvas.height = map.height;
+          calls += renderer.draw(local, new DOMMatrix().scale(map.width / w, map.height / h).multiply(view));
+        }
+        pass.bloom(ctx, map, canvas, w, h, canvas.width, canvas.height);
+        calls++;
+      }
     },
     get calls() { return calls; },
     dispose() {
       if (disposed) return;
       disposed = true;
+      pass?.dispose();
       renderer.dispose();
       calls = 0;
     },
