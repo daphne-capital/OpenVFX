@@ -763,6 +763,7 @@ function fitFactor(m: Match, fit: FitTable, profile: SearchProfile): number {
   for (const { effect, options } of m.steps) {
     const f = fit[effect];
     if (!f) continue;
+    // Absent axes are neutral. Relative grades already account for the dark baseline; only check it if asked.
     const grades = [view && f.view?.[view], look && f.look?.[look],
       (backdrop === 'dark' || backdrop === 'light') && f.backdrop?.[backdrop],
       (size === 'tiny' || size === 'huge') && f.size?.[size],

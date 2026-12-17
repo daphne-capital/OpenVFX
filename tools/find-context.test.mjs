@@ -119,6 +119,41 @@ test('a grade alone changes revision; the optional file is repaired, pinned and 
   assert.equal(read(`fit/${second.revision}.json`)['glow.a'].view.top, 'y');
 });
 
+test('screen-only axes are absent and neutral; relative grades do not inherit the dark backdrop grade', async (t) => {
+  const { root, write, cli, read } = fixture(t);
+  // Grade rows from measured records, pinned to the test sources rather than the live effect files.
+  const measured = [
+    { id: 'teleport.shadow-step', quality: 1, fit: {
+      backdrop: { dark: 'c', light: 'y' }, view: { side: 'y', top: 'y' }, size: { tiny: 'c', huge: 'y' }, speed: { slow: 'y', fast: 'y' },
+    } },
+    { id: 'screen.gold-freeze-frame', quality: 0.99, fit: { backdrop: { dark: 'y', light: 'y' } } },
+    { id: 'ambient.loading-states', quality: 0.98, fit: {
+      backdrop: { dark: 'y', light: 'y' }, view: { side: 'y', top: 'y' }, size: { tiny: 'y', huge: 'y' }, speed: { slow: 'y', fast: 'y' },
+    } },
+  ];
+  const effects = measured.map(({ id, quality, fit }) => {
+    const file = effectFile(id);
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), id);
+    write(`fit/${id}.json`, { v: 1, id, src: { [file]: fileHash(root, file) }, by: 'measure', fit });
+    return { id, title: 'Glow', quality, fit: searchFit(root, id) };
+  });
+  write('index.json', { name: 'openvfx', format: 1, themes: [], effects });
+  const ids = measured.map((r) => r.id);
+  const order = async (...args) => (await cli(...args)).matches.map((m) => m.effect);
+  const check = async () => {
+    assert.deepEqual(await order(), ids);
+    assert.deepEqual(await order('--view', 'top', '--size', 'huge'), ids);
+    assert.deepEqual(await order('--backdrop', 'dark'), [ids[1], ids[2], ids[0]]);
+    assert.deepEqual(await order('--size', 'tiny'), [ids[1], ids[2], ids[0]]);
+  };
+  await check();
+  const { revision, warnings } = await buildKeywords({ root });
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(read(`fit/${revision}.json`), Object.fromEntries(measured.map(({ id, fit }) => [id, fit])));
+  await check();
+});
+
 test('bad fit JSON warns once, drops cached context grades and keeps independent theme grades', async (t) => {
   const { root, read, cli } = fixture(t);
   writeFileSync(join(root, 'registry/fit/glow.a.json'), '{');

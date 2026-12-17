@@ -54,6 +54,9 @@ Search uses the worst applicable grade across the requested fields and both effe
 `p * q` by **0.1** for `n` (does not fit), **0.9** for `c` (needs adjustments), or **1** for `y` or no grade.
 These are ordering weights, not measured probabilities. They apply once, before the result limit, never filter out
 a match, and leave `p` (fit to the words) and `q` (quality) unchanged. Ties keep the original order.
+A missing axis neither helps nor hurts. For example, screen-only effects omit view, size and speed. Measured
+view, size and speed grades are relative to the effect's own dark baseline; search does not apply the dark
+backdrop grade unless you request it. Speed is recorded but is not a profile field.
 
 The registry combines `registry/fit/<id>.json` and the `themes` grades in `registry/tags/<id>.json` in each
 graded row's optional `fit` field. A profiled search reads one extra [index file](REGISTRY.md#the-keyword-index),

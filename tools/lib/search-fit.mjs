@@ -38,7 +38,7 @@ export function searchFit(root, id, tags, fallback, { warnings } = {}) {
   const fit = {};
   for (const [axis, names] of Object.entries(dimensions)) {
     const source = axis === 'themes' ? tags?.themes : context?.[axis];
-    if (!source) continue;
+    if (!source) continue; // Not applicable (e.g. screen-only size): never fill in a default grade.
     const keys = names.filter((name) => ['y', 'c', 'n'].includes(source[name]));
     if (keys.length) fit[axis] = Object.fromEntries(keys.map((name) => [name, source[name]]));
   }
