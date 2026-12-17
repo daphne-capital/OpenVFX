@@ -292,8 +292,8 @@ export default defineEffect({
   id: 'light.amber-camp-lights-on-snow',
   title: 'Amber Camp Lights on Snow',
   category: 'light',
-  kind: 'glow',
-  objects: ['campStakes', 'lampCord'],
+  kind: 'lamprow',
+  objects: ['lampCord', 'campStakes'],
   use: 'A cluster of camp lantern stakes lights up along a drifted snowbank, casting breathing warm light pools across the snow while flakes drift through the glow. Stop it when the camp goes dark.',
   find: {
     en: ['amber camp lights on snow', 'camp lights', 'snow camp', 'winter camp lanterns', 'lanterns on snow', 'warm snow pools', 'expedition camp', 'snowy bivouac', 'campground glow'],
@@ -365,6 +365,21 @@ export default defineEffect({
       speed: 1.25,
       colors: ['#ffc845', '#6b2c1a', '#fff0a8'],
       params: { sources: 3, campSpan: 1.6, postHeight: 0.82, snowRate: 12 },
+    },
+    auroraSnowGlow: {
+      about: 'Slow emerald-cyan aurora glow washing across drifted snowbanks with gentle snowfall and frost glints.',
+      speed: 0.65,
+      glow: 1.15,
+      colors: ['#1de87b', '#0d4a5c', '#b8ffe6'],
+      params: { sources: 3, campSpan: 1.65, poolRadius: 1.35, postHeight: 1.25, flicker: 0.36, snowDrift: 1.55, snowRate: 26, glintRate: 20 },
+      parts: {
+        campStakes: { off: true },
+        lampCord: { off: true },
+        lampGlows: { off: true },
+        snowPools: { colors: ['#18d974', '#0e4c5e', '#98ffdc'], stretch: [1.15, 1.25] },
+        snowfall: { colors: ['#d8fff2', '#26de84', '#0e4c5e'], size: 1.15 },
+        snowGlints: { colors: ['#c8ffee', '#1de88a', '#26b8d9'], size: 1.35 },
+      },
     },
   },
   build(fx) {

@@ -325,6 +325,14 @@ export default defineEffect({
       params: { cupRadius: 1.45, stirSpeed: 0.85, swirlBands: 3, streakFade: 1.45, tintDepth: 0.85, gloss: 2.0, bubbles: 0 },
       parts: { cup: { off: true }, stick: { off: true } },
     },
+    rustPuttyMix: {
+      about: 'Deep iron-oxide rust streaks slowly folded by a mixing stick into thick matte stone-grey putty without a cup or shine.',
+      colors: ['#999286', '#756c61', '#8f3314', '#b8b0a2'],
+      speed: 0.65,
+      glow: 0,
+      params: { cupRadius: 1.45, stirSpeed: 0.68, swirlBands: 2, streakFade: 0.72, tintDepth: 0.85, gloss: 0.3, stickLength: 0.88, bubbles: 0 },
+      parts: { cup: { off: true }, glaze: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/canyons.ts": "c28a66f3d3fc5af880460bceca0e6c9946a71102605371b7aa563fa08779c164",
+    "effects/earth/canyons.ts": "0040267f4097f722f58a451f4791c9f318e1a36d9ffa323a3366ec8142be42ad",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/earth-canyons.ts": "52756830756ab0cc7a48d8512a645dcf292a0780c57b5304d2cb697abd7bc551"
   },
@@ -38,7 +38,10 @@
       "slot",
       "still",
       "headlights",
-      "seaweedShade"
+      "seaweedShade",
+      "scanRibbon",
+      "darkEarthBand",
+      "racingStripes"
     ],
     "variantReach": {
       "dawn": 2.2,
@@ -46,7 +49,10 @@
       "slot": 3,
       "still": 2,
       "headlights": 2.2,
-      "seaweedShade": 2.2
+      "seaweedShade": 2.2,
+      "scanRibbon": 2,
+      "darkEarthBand": 2.34,
+      "racingStripes": 2.27
     },
     "closest": {
       "id": "energy.energy",

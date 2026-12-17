@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.spinning-splinters",
   "src": {
-    "effects/ice/spinning-splinters.ts": "2bb811fa56a312f399f76a6ffa7494d722b65b6b840d5201ed3c827dc4357175"
+    "effects/ice/spinning-splinters.ts": "f658f2cbfa4ad88a0a3d1f019866007b83142c053b468e42112c44562652c52b"
   },
   "kind": "orbit",
   "kind2": "debris",
@@ -128,6 +128,30 @@
           "tiny cryo shield",
           "clean mini crystal ring",
           "subtle frost charm"
+        ]
+      },
+      "rainbowParry": {
+        "e": [
+          "frozen parry rainbow splinters",
+          "prismatic ice parry shards",
+          "rainbow frost crystal deflection"
+        ],
+        "c": [
+          "colorful ice block burst",
+          "chromatic ice shard shield",
+          "rainbow crystal parry ring"
+        ]
+      },
+      "frostFlash": {
+        "e": [
+          "bright flash throwing frost shards",
+          "blinding flash scattering ice shards",
+          "white frost burst throwing splinters"
+        ],
+        "c": [
+          "icy flash shard scatter",
+          "bright crystal shatter flash",
+          "glaring frost shard explosion"
         ]
       }
     },

@@ -453,6 +453,30 @@ export default defineEffect({
         specks: { size: 0.68 },
       },
     },
+    goldCrumbs: {
+      about: 'Scattered golden crumbs glimmering and blinking out across a small patch.',
+      colors: ['#ffd700', '#c97208', '#ffe45e', '#fff099'],
+      speed: 0.95,
+      glow: 0.52,
+      density: 1.25,
+      params: {
+        radius: 1.15,
+        haloSpread: 1.15,
+        blinkDip: 0.85,
+        outAt: 0.42,
+        glintSize: 0.35,
+        breakup: 1,
+        speckCount: 36,
+        speckSpread: 0.54,
+      },
+      parts: {
+        orb: { off: true },
+        halo: { off: true },
+        glint: { off: true },
+        collapseRing: { off: true },
+        specks: { size: 1.18 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

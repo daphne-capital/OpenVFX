@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'weather.matte-painting-reveal',
   title: 'Matte Painting Reveal',
   category: 'weather',
+  kind: 'fog',
+  objects: ['glassPlate'],
   source: 'matte-painting-reveal/glass-plate-cloud-bank-seam',
   use: 'A painted cloud bank on a beveled glass plate thins and lifts over a rolling hillside, illuminating a bright ridge-line seam before receding. Play it for scenic reveals, vista transitions or memory glimpses.',
   find: {
@@ -346,6 +348,17 @@ export default defineEffect({
       colors: ['#8ee8d8', '#4a3d8a', '#e88cff', '#ffffff'],
       speed: 0.8,
       params: { plateWidth: 2.1, seamSoftness: 1.65, revealSweep: 1.65, seamGlow: 1.2, cloudWisps: 18, glints: 24 },
+    },
+    fadingSeam: {
+      about: 'A flat glowing amber seam line tracing across without landscape or clouds, then fading smoothly out.',
+      colors: ['#e04810', '#381208', '#ff6a1a', '#ffd866'],
+      glow: 0.8,
+      params: { plateWidth: 2.3, ridgeHeight: 0.4, seamGlow: 1.5, seamSoftness: 0.35, cloudWisps: 0, glints: 0 },
+      parts: {
+        glassPlate: { off: true },
+        cloudBank: { off: true },
+        ridgeSeam: { stretch: [1.15, 0.34] },
+      },
     },
   },
   build(fx) {

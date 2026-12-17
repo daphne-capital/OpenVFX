@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.heat-haze",
   "src": {
-    "effects/weather/heat-haze.ts": "e4f2d43339b5a3aa2241ad0dfa848a80bd4a6f1a9e10df53dca046bb79900922"
+    "effects/weather/heat-haze.ts": "e73f2aff4cab61981abac6812aea29eae908495aae4da45e27bee2b735cb0bf6"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -175,6 +175,30 @@
           "warm buckle heat wave",
           "light mechanical fixture air ripple",
           "gentle steel warmth shimmer"
+        ]
+      },
+      "metalStrain": {
+        "e": [
+          "metal sheet heat strain ripple",
+          "thermal strain ripple on metal",
+          "metal plate heat stress waves"
+        ],
+        "c": [
+          "temperature cycle metal strain shimmer",
+          "heated sheet metal distortion waves",
+          "taut steel heat expansion ripple"
+        ]
+      },
+      "latticeShimmer": {
+        "e": [
+          "shimmering air through metal lattice",
+          "wire mesh tray heat ripple",
+          "heat shimmer through metal grate"
+        ],
+        "c": [
+          "smoky warm air rising mesh",
+          "smoking rack rising heat shimmer",
+          "warm air wavering through grill"
         ]
       }
     },

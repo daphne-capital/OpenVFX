@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/city-street-lamps.ts": "2121986b3f1a96b079b44a93c6dd93427d766639d577f56a6a222d088cee3bc0",
+    "effects/light/city-street-lamps.ts": "1dc0ff3df515a9c6f671ee4081f101f6af752774c9bd7789ca1a2366db2a049c",
     "shapes/light-city-street-lamps.ts": "8b04c4a070f6af9795dec5a3b3b00ad24f54b9c056b7926f30a2670d26a7a637"
   },
   "core": "6c72e12c",
@@ -39,14 +39,16 @@
       "sodiumDusk",
       "coolFog",
       "alleyPair",
-      "neonRain"
+      "neonRain",
+      "factoryBay"
     ],
     "variantReach": {
       "twoPulsing": 2.279,
       "sodiumDusk": 4.435,
       "coolFog": 3.395,
       "alleyPair": 1.623,
-      "neonRain": 3.714
+      "neonRain": 3.714,
+      "factoryBay": 3.527
     },
     "closest": {
       "id": "ambient.gospel-choir",

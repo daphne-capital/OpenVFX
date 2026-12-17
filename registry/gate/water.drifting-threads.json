@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/drifting-threads.ts": "faba2342f9fcdf44e2cae6b703a1b4ed274bd8b5b1d77f2705e02e57d5c093ff"
+    "effects/water/drifting-threads.ts": "00cee3a5ac2a953265eca6fcb47a058cb93e12f8a996c26b214e37bc8edce1e5"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -30,12 +30,16 @@
     "variants": [
       "lightTrail",
       "vortex",
-      "silk"
+      "silk",
+      "silkUpdraft",
+      "silverSilk"
     ],
     "variantReach": {
       "lightTrail": 3.538,
       "vortex": 2.421,
-      "silk": 2.63
+      "silk": 2.63,
+      "silkUpdraft": 3.366,
+      "silverSilk": 2.741
     },
     "closest": {
       "id": "light.wheelchair-spoke-glint",

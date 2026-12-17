@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.potting-resin-pour",
   "src": {
-    "effects/liquid/potting-resin-pour.ts": "2f0c4b5b0af6d23609db09fe57387775483fc7491a10ba240a3ce73281c18c26"
+    "effects/liquid/potting-resin-pour.ts": "96a884aa23d96a43170ff08676ba967677269275049e4dbe86d4ad0f05b58d35"
   },
   "kind": "liquid",
   "kind2": "vortex",
@@ -159,6 +159,19 @@
           "molten scarlet glaze hardening",
           "red enamel pool glossy finish",
           "ruby liquid coating cooling down"
+        ]
+      },
+      "rustPuttyMix": {
+        "e": [
+          "rust streaks mixing putty",
+          "rust pigment folding into putty",
+          "reddish oxide streaks in putty"
+        ],
+        "c": [
+          "iron oxide mortar pigment mix",
+          "matte grey putty swirl blend",
+          "clay putty pigment stirring",
+          "terracotta streaks mixing paste"
         ]
       }
     },

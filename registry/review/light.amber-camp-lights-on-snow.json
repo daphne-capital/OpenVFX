@@ -1,15 +1,15 @@
 {
   "id": "light.amber-camp-lights-on-snow",
-  "author": "build2-10",
+  "author": "build-d-167",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/amber-camp-lights-on-snow.ts": "0d38d8316860f7869d9a6583e1e803d82a4ac5f599bb9e47e6931cd234eb5af3",
+    "effects/light/amber-camp-lights-on-snow.ts": "4e398762427dc2fbdd10eb92b87350770e063e63dddb73af4a6a0a351d434b3e",
     "shapes/light-amber-camp-lights-on-snow.ts": "04ebcb7101f2cf917b54ff75cdb8f147bd6538fad8004d4a524ff09ec2ca0146"
   },
   "sheet": "e1fba5fcb9fafdb6b5633bb03c041becdb0de349cf9cb8feef35f38c238d8aa4",
-  "at": "2026-12-16T22:28:55.498Z",
+  "at": "2026-12-17T06:25:41.128Z",
   "history": []
 }

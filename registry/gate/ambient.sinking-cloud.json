@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/sinking-cloud.ts": "8af36cc3b57f6e67741a8828ecedc69aa77b032366092c8d6c48da58b39cab58"
+    "effects/ambient/sinking-cloud.ts": "629291f23d356687d4cb27759a543a96c33fd2120ff437eed216be84d2caaa1e"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -33,13 +33,17 @@
       "sinkingSand",
       "abyssalSnow",
       "toxicFallout",
-      "dreamMist"
+      "dreamMist",
+      "woodDust",
+      "sandStreaks"
     ],
     "variantReach": {
       "sinkingSand": 2.554,
       "abyssalSnow": 2.551,
       "toxicFallout": 2.552,
-      "dreamMist": 2.552
+      "dreamMist": 2.552,
+      "woodDust": 2.553,
+      "sandStreaks": 3.489
     },
     "closest": {
       "id": "ambient.aquariums",

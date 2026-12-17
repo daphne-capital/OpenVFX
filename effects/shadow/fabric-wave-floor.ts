@@ -367,7 +367,7 @@ export default defineEffect({
   title: 'Black Fabric Floor Wave',
   category: 'shadow',
   kind: 'deform',
-  objects: [],
+  objects: ['clothSheet'],
   use: 'A draped black fabric sheet ripples across the floor in travelling velvet waves with satin crest highlights, fluttering hems and drifting silk motes; place on the ground and stop it when the wave settles.',
   find: {
     en: [
@@ -467,6 +467,31 @@ export default defineEffect({
       about: 'High-contrast dark slate ink-cloth churning with rapid tight ripples and bold silver-blue crests.',
       colors: ['#637082', '#1d222b', '#d4e2f2'],
       params: { waveSpeed: 4, waveCount: 5.0, waveHeight: 1.65, sheen: 1.35 },
+    },
+    darkFurSheen: {
+      about: 'Deep sable-black velvety fur surface with a soft silver-taupe sheen rippling smoothly across low gentle waves.',
+      colors: ['#4f453e', '#14110f', '#ada39a'],
+      speed: 0.8,
+      glow: 0.2,
+      params: { width: 3.0, depth: 2.3, waveCount: 2.2, waveHeight: 0.38, waveSpeed: 1, sheen: 0.72, threads: 0 },
+      parts: {
+        floorShadow: { off: true },
+        waveCrests: { off: true },
+        hemRipple: { off: true },
+        fabricThreads: { off: true },
+      },
+    },
+    wobblingMetalSheet: {
+      about: 'Flexing brushed-steel metal sheet wobbling rapidly with crisp chrome highlights and an undulating cast shadow.',
+      colors: ['#969ea8', '#252a30', '#eef4fa'],
+      speed: 1.25,
+      glow: 0.45,
+      params: { width: 4.1, depth: 2.75, waveCount: 1.8, waveHeight: 1.55, waveSpeed: 4, sheen: 1.85, threads: 0 },
+      parts: {
+        fabricThreads: { off: true },
+        floorShadow: { offset: [0.18, -0.22], size: 1.12 },
+        hemRipple: { colors: ['#bec6cf', '#3d444d', '#f2f7fc'], size: 0.85 },
+      },
     },
   },
   build(fx) {

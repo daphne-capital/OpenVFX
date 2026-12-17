@@ -1,15 +1,15 @@
 {
   "id": "light.cloth-ripples",
-  "author": "astra-build-1083",
+  "author": "build-d-183",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/cloth-ripples.ts": "a325a7ef48d25128b807b6b1556bfd1dce47a084ed0ed3750f006c22cdb457ed",
+    "effects/light/cloth-ripples.ts": "83175502794fa86dbe0ef5d852581259fd45f10cffed6e96a8207286f99432d9",
     "shapes/cloth-ripples.ts": "640793481654de66d9c0a877af540a5efbd5b231035fddf8a7d8984955224e73"
   },
   "sheet": "2b18b311566caad0cb022d9ca0b38fd72ccb3a8fcebb403afd45b76f34d46061",
-  "at": "2026-12-17T05:49:19.959Z",
+  "at": "2026-12-17T06:33:51.898Z",
   "history": []
 }

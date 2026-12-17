@@ -305,6 +305,20 @@ export default defineEffect({
       glow: 0.45,
       params: { width: 2.7, height: 2.4, strength: 0.65, waves: 4, curl: 1.05, thickness: 0.95, mirage: 0, glints: 0 },
     },
+    metalStrain: {
+      about: 'Taut thermal strain ripples across a heated metal sheet: wide, low cool-steel and pale-straw waves with a faint metallic sheen and no glints.',
+      colors: ['#8fb0cc', '#486078', '#d9ae62'],
+      speed: 0.72,
+      glow: 0.5,
+      params: { width: 5.2, height: 1.65, strength: 1.25, waves: 7, curl: 1.65, thickness: 0.95, mirage: 0.75, glints: 0 },
+    },
+    latticeShimmer: {
+      about: 'Fine warm air shimmering upward through a metal lattice or mesh tray: closely spaced smoky-amber and iron-grey waves with rising specks and no floor mirage.',
+      colors: ['#d67e38', '#4f606e', '#f0c06e'],
+      speed: 0.9,
+      glow: 0.6,
+      params: { width: 4.4, height: 2.3, strength: 1.05, waves: 8, curl: 1.45, thickness: 0.92, mirage: 0, glints: 14 },
+    },
   },
   build(fx) {
     make(fx, false);

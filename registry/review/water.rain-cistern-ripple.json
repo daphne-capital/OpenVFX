@@ -1,17 +1,17 @@
 {
   "id": "water.rain-cistern-ripple",
-  "author": "build-d-142",
+  "author": "build-d-196",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/rain-cistern-ripple.ts": "966365e7e9a724b592f710c84853a8d295b7a4a8a7e0593b9800f5561e3c6136",
+    "effects/water/rain-cistern-ripple.ts": "364077877695fa382c593db52b2aa667934181efec83992d877f56f560cfd0c3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-rain-cistern-ripple.ts": "db67b8fb292ad089321d0b6958020b6695b41d1cdd88394ef0a3f3770e8054cb"
   },
   "sheet": "dd87b97832464eb4ef6db636fe8b3a41d2f1f9f559799ae3ccb3dfb86206ea14",
-  "at": "2026-12-17T06:02:55.751Z",
+  "at": "2026-12-17T06:43:44.617Z",
   "history": []
 }

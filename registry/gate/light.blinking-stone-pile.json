@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/blinking-stone-pile.ts": "49fdd671d41f2fcd90ed84d027f412cd409b3f94b9fbdd775301fd261eed1e51",
+    "effects/light/blinking-stone-pile.ts": "416f457db944905439f90c184668693fc2b4b9068ce597c2f12e7435b4928b8f",
     "shapes/light-blinking-stone-pile.ts": "e7e42a3a398d21ef118cae07e519bd16152b1354d015bfef03b76c074498c1e4"
   },
   "core": "6c72e12c",
@@ -37,13 +37,17 @@
       "cairnBeacon",
       "crystalCluster",
       "hazardRubble",
-      "fairyMound"
+      "fairyMound",
+      "sunlitSteppingStones",
+      "snowyStoneGlow"
     ],
     "variantReach": {
       "cairnBeacon": 1.811,
       "crystalCluster": 2.119,
       "hazardRubble": 1.554,
-      "fairyMound": 1.811
+      "fairyMound": 1.811,
+      "sunlitSteppingStones": 2.479,
+      "snowyStoneGlow": 1.812
     },
     "closest": {
       "id": "holy.overtone-halo-stack",

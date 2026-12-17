@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.watchful-lanterns",
+  "search": {
+    "variants": {
+      "eyesInDust": {
+        "e": [
+          "blue glowing eyes and dust",
+          "floating blue eyes in dust"
+        ],
+        "c": [
+          "haunted room"
+        ]
+      }
+    }
+  }
+}

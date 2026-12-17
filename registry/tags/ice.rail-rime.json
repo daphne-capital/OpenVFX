@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.rail-rime",
   "src": {
-    "effects/ice/rail-rime.ts": "6f9d258a996ec71511632dcadde7c094be42d8209893c34467528e8e941b8949"
+    "effects/ice/rail-rime.ts": "9ca292338f24e075675488d4dab496c123939ef809ccf7fb3c80d1e8f694b597"
   },
   "kind": "creep",
   "kind2": null,
@@ -79,6 +79,19 @@
         "c": [
           "frost overlay for fence",
           "widely spaced ice strips"
+        ]
+      },
+      "glowingCrystals": {
+        "e": [
+          "glowing crystals on fence rail",
+          "luminous crystals on wooden fence",
+          "glowing frost crystals on railing",
+          "neon crystals growing along rail"
+        ],
+        "c": [
+          "magic crystal fence",
+          "shimmering ice crystals on timber",
+          "glowing purple cyan crystals rail"
         ]
       }
     },

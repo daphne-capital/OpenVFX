@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-stone-pile",
   "src": {
-    "effects/light/blinking-stone-pile.ts": "49fdd671d41f2fcd90ed84d027f412cd409b3f94b9fbdd775301fd261eed1e51"
+    "effects/light/blinking-stone-pile.ts": "416f457db944905439f90c184668693fc2b4b9068ce597c2f12e7435b4928b8f"
   },
   "kind": "lamprow",
   "kind2": "glow",
@@ -122,6 +122,32 @@
           "enchanted forest rock lights",
           "gentle green fairy stones",
           "pulsing sylvan shrine mound"
+        ]
+      },
+      "sunlitSteppingStones": {
+        "e": [
+          "stepping stones flashing in sun",
+          "sunlit stepping stones glinting",
+          "wet stone path sun glint"
+        ],
+        "c": [
+          "flat stones sparkling in sunlight",
+          "bright sun flares on rocks",
+          "sunbeam flashing off garden stones",
+          "shimmering wet stepping stones"
+        ]
+      },
+      "snowyStoneGlow": {
+        "e": [
+          "snowy stone glowing softly",
+          "snowcap waystone quiet glow",
+          "frosty stone mound soft glow"
+        ],
+        "c": [
+          "icy stone cairn gentle light",
+          "winter stone landmark glowing",
+          "snowy rocks pulsing icy blue",
+          "calm frosted stone checkpoint glow"
         ]
       }
     },

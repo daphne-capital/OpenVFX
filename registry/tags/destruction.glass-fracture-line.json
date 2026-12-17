@@ -2,7 +2,7 @@
   "v": 1,
   "id": "destruction.glass-fracture-line",
   "src": {
-    "effects/destruction/glass-fracture-line.ts": "a3368d9f3afd36202aa95ed0d6d7d61e27e647434d793a19013a35c592a06d3f"
+    "effects/destruction/glass-fracture-line.ts": "c6491b02ba0235591515ed5d4d55d23262ca97d19ed9a2b90434953f81de095c"
   },
   "kind": "branch",
   "kind2": null,
@@ -127,6 +127,32 @@
         ],
         "c": [
           "vanishing beam"
+        ]
+      },
+      "refractionLine": {
+        "e": [
+          "bright refraction line on surface",
+          "bright refraction line",
+          "shimmering surface refraction seam",
+          "glowing optical refraction line"
+        ],
+        "c": [
+          "translucent surface light seam",
+          "glinting glass light line",
+          "bright water refraction streak"
+        ]
+      },
+      "iceRefraction": {
+        "e": [
+          "shifting bright ice refraction lines",
+          "bright ice refraction lines",
+          "shifting ice light lines",
+          "icy caustic refraction streaks"
+        ],
+        "c": [
+          "clear ice caustic net",
+          "shimmering frozen light lines",
+          "glowing ice light refraction"
         ]
       }
     },

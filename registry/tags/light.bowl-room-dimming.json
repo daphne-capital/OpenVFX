@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.bowl-room-dimming",
+  "search": {
+    "variants": {
+      "roomWave": {
+        "e": [
+          "room lights dimming in wave",
+          "lamps fading in sequence"
+        ],
+        "c": [
+          "hall lights going out"
+        ]
+      }
+    }
+  }
+}

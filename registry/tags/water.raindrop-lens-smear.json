@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.raindrop-lens-smear",
   "src": {
-    "effects/water/raindrop-lens-smear.ts": "e2a98a97e48795578d6e9591db74e57d3d4024b7b257326eccc9bbc130bec9b1"
+    "effects/water/raindrop-lens-smear.ts": "cd2cae6c18e1f2c315adf64ec6ff6b374128b84d0db854e27671b0a60dfba7fa"
   },
   "kind": "drops",
   "kind2": null,
@@ -154,6 +154,45 @@
           "rainbow dispersion glass drips",
           "colorful prismatic rain streaks",
           "spectrum water streaks wet glass"
+        ]
+      },
+      "silverSnailTrack": {
+        "e": [
+          "glistening silver snail track",
+          "silver snail slime trail",
+          "shimmering silver slug track"
+        ],
+        "c": [
+          "glistening mucus trail silver",
+          "opalescent snail creep streak",
+          "shiny silver slime smear",
+          "garden slug silver track"
+        ]
+      },
+      "neonAdDrops": {
+        "e": [
+          "neon ad drops sliding down",
+          "neon sign rain drops sliding",
+          "cyberpunk neon billboard rain drips"
+        ],
+        "c": [
+          "glowing magenta cyan sliding drops",
+          "neon display wet rain streaks",
+          "raindrops on glowing neon ad",
+          "holographic ad panel sliding beads"
+        ]
+      },
+      "wetStoneBeads": {
+        "e": [
+          "water beads sliding down stone",
+          "wet stone water beads trickle",
+          "water droplets rolling down stone"
+        ],
+        "c": [
+          "damp stone wall water beads",
+          "wishing well wet stone drips",
+          "cool water beads dark stone",
+          "stone dripline wet water sheen"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.wet-timber-glow",
+  "search": {
+    "variants": {
+      "rollingHull": {
+        "e": [
+          "blue glow rolling along hull",
+          "blue light across ship hull"
+        ],
+        "c": [
+          "wet wooden boat shimmer"
+        ]
+      }
+    }
+  }
+}

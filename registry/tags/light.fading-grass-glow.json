@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.fading-grass-glow",
+  "search": {
+    "variants": {
+      "blueHour": {
+        "e": [
+          "warm light fading to blue",
+          "amber glow turns blue"
+        ],
+        "c": [
+          "meadow at dusk"
+        ]
+      }
+    }
+  }
+}

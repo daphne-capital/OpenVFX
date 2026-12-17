@@ -425,6 +425,19 @@ export default defineEffect({
         inkLight: { off: true },
       },
     },
+    dryingInkSheen: {
+      about: 'Fresh dark blue-black ink pooling with a bright glossy sheen on crisp paper, then gradually drying to a flat matte mark.',
+      colors: ['#182644', '#09101f', '#2b416e', '#ffffff'],
+      params: { bleedRadius: 0.78, bleedSpeed: 1.75, feather: 0.15, veins: 0, soakHalo: 0.26, wetPool: 1.6, paperSize: 1.76, spatter: 0 },
+      parts: {
+        paper: { colors: ['#f5f1e8', '#cfc8b8', '#e6e0d2'] },
+        soakRim: { size: 0.90, stretch: [1.14, 0.92], colors: ['#c8c3b8', '#b0aba0', '#dcd7cc'] },
+        inkBlot: { stretch: [1.14, 0.92] },
+        wetCore: { size: 1.95, speed: 0.52, stretch: [1.14, 0.92], brightness: 2.2, colors: ['#142038', '#080d18', '#ffffff'] },
+        veins: { off: true },
+        spatter: { off: true },
+      },
+    },
   },
   build(fx) {
     buildInkBleed(fx, false);

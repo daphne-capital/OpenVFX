@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink-bleed",
   "src": {
-    "effects/liquid/ink-bleed.ts": "b692159354d6977f72256fb833067368fd5e9fea69f5b2c705c67d14fc1e0dd3"
+    "effects/liquid/ink-bleed.ts": "ff9469ab16f91946591a5377527a4f033c8e2c03822e24c7823c21d100fbb3bd"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -171,6 +171,19 @@
           "wet glue dab spreading",
           "school glue drying clear",
           "paste drying on craft paper"
+        ]
+      },
+      "dryingInkSheen": {
+        "e": [
+          "drying ink sheen on paper",
+          "wet ink sheen drying",
+          "glossy ink drying on paper"
+        ],
+        "c": [
+          "wet stamp ink sheen",
+          "fresh ink gloss drying matte",
+          "shiny ink pool drying",
+          "wet dark ink gleam paper"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.void-magic",
   "src": {
-    "effects/shadow/void-magic.ts": "05747ebba3a7b75c3bddd465459be25d8032321b6a309c0ff9920c2df469d8e8"
+    "effects/shadow/void-magic.ts": "240d5d65372a9cdbc5d00a00ef1525a6a38b2f909bbcf3b7f20908d83824834b"
   },
   "kind": "shadow",
   "kind2": null,
@@ -126,6 +126,20 @@
           "static wall shadow",
           "clean black silhouette",
           "minimal hand shadow"
+        ]
+      },
+      "counting": {
+        "e": [
+          "counting hand shadow on canvas",
+          "counting hand shadow",
+          "hand shadow on tent canvas"
+        ],
+        "c": [
+          "lantern hand shadow",
+          "trader hand shadow",
+          "tallying fingers shadow",
+          "warm canvas hand silhouette",
+          "tent wall hand shadow"
         ]
       }
     },

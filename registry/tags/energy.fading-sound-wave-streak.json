@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "energy.fading-sound-wave-streak",
+  "search": {
+    "variants": {
+      "water": {
+        "e": [
+          "fading sound trails water",
+          "water ripple echo"
+        ],
+        "c": [
+          "sound trails on water"
+        ]
+      }
+    }
+  }
+}

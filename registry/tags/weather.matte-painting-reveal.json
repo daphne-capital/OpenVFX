@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.matte-painting-reveal",
   "src": {
-    "effects/weather/matte-painting-reveal.ts": "3f102e4ec4a95062b7d2f83e912c29c93ca2c1beff32c026d62f03ae19579134"
+    "effects/weather/matte-painting-reveal.ts": "d2a2e509869dc8cfeb3a17e0325872acf10afa1f229de1374e033010f32343e2"
   },
   "kind": "fog",
   "kind2": "rim",
@@ -118,6 +118,19 @@
           "wide pastel horizon frame",
           "airy glinting fantasy sky",
           "soft surreal ridge reveal"
+        ]
+      },
+      "fadingSeam": {
+        "e": [
+          "glowing seam lines fading flat",
+          "glowing seam fading flat",
+          "fading ember seam line",
+          "flat glowing seam line"
+        ],
+        "c": [
+          "glowing stitch line fading",
+          "amber seam glow fade",
+          "horizontal glowing seam trace"
         ]
       }
     },

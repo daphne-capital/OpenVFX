@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.stacked-drum-glow",
+  "search": {
+    "variants": {
+      "handprint": {
+        "e": [
+          "glowing handprint fading on drum",
+          "drumhead palm print"
+        ],
+        "c": [
+          "glowing palm impression"
+        ]
+      }
+    }
+  }
+}

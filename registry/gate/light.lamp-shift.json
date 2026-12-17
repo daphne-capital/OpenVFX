@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/lamp-shift.ts": "007ad9ad70b5b165f79141c126cfcdd41316ff01237f622bbad8ad47cc094bac",
+    "effects/light/lamp-shift.ts": "cd68127e4798f46d35cefde544f100915df4d7be9a29c83421b84f9392be9776",
     "shapes/lamp-shift.ts": "d46d497b82f29a972ed9902fc504e6314ef656da1db165039dfa3ae645650ce9"
   },
   "core": "6c72e12c",
@@ -30,12 +30,14 @@
     "variants": [
       "whiteToAmber",
       "probe",
-      "alarm"
+      "alarm",
+      "blackoutRed"
     ],
     "variantReach": {
       "whiteToAmber": 1.7,
       "probe": 1.36,
-      "alarm": 1.7
+      "alarm": 1.7,
+      "blackoutRed": 1.96
     },
     "closest": {
       "id": "ice.freeze-status-ice-crust",

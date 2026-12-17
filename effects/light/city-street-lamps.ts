@@ -447,6 +447,25 @@ export default defineEffect({
         motes: 20,
       },
     },
+    factoryBay: {
+      about: 'Four overhead factory bay lights dimming deeply down into a warm hushed glow over floor pools and drifting industrial dust.',
+      colors: ['#ffe7a8', '#6b4d2b', '#ff9d42'],
+      speed: 0.65,
+      parts: {
+        poles: { off: true },
+      },
+      params: {
+        lampCount: 4,
+        spacing: 1.5,
+        height: 2.65,
+        coneSpread: 1.2,
+        dimDepth: 0.95,
+        warmth: 0.85,
+        pulseRate: 1,
+        phaseLag: 0.06,
+        motes: 14,
+      },
+    },
   },
   build(fx) {
     make(fx, false);

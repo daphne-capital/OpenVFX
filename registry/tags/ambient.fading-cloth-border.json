@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.fading-cloth-border",
+  "search": {
+    "variants": {
+      "streetCurl": {
+        "e": [
+          "curling cloth fading on street",
+          "ground fabric curling away"
+        ],
+        "c": [
+          "street performance ending"
+        ]
+      }
+    }
+  }
+}

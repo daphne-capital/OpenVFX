@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.crossing-flicker",
   "src": {
-    "effects/trail/crossing-flicker.ts": "12b9739b78d3d5311f9387b14612dd532a1002412da5d1ad6f79a5319813efc5"
+    "effects/trail/crossing-flicker.ts": "95c9816566f4965d9506b26fcf747325eb86e6f16a1e3b4ec80444689ca1ecae"
   },
   "kind": "trail",
   "kind2": null,
@@ -89,6 +89,30 @@
         "c": [
           "compact blazing loops",
           "four fast solar ribbons"
+        ]
+      },
+      "doorwayCross": {
+        "e": [
+          "two bright trails crossing doorway",
+          "two bright crossing light trails",
+          "bright twin trails crossing threshold"
+        ],
+        "c": [
+          "gold cyan crossing trails",
+          "two bright streaks swap places",
+          "pair luminous crossing paths"
+        ]
+      },
+      "plasmaBoundary": {
+        "e": [
+          "flickering plasma ribbon boundary",
+          "flickering plasma energy barrier ribbon",
+          "glowing plasma sheet flicker fringe"
+        ],
+        "c": [
+          "horizontal flickering plasma line",
+          "cyan magenta plasma ribbon edge",
+          "unstable plasma energy fringe"
         ]
       }
     },

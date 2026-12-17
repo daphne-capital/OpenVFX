@@ -428,6 +428,38 @@ export default defineEffect({
       volume: 0.7,
       shake: 0.5,
     },
+    rainbowParry: {
+      about: 'A frozen parry ring flashing crisp ice-white while throwing spinning rainbow crystal splinters and prismatic shards.',
+      colors: ['#ff2e93', '#00e5ff', '#ffe600', '#ffffff'],
+      speed: 1.25,
+      intensity: 1.15,
+      glow: 1.3,
+      params: { count: 9, radius: 1.2, splinterSize: 0.54, spin: 3, tumble: 4, tilt: 0.82, arcWidth: 0.16, chips: 32 },
+      parts: {
+        flash: { colors: ['#ffffff', '#38bdf8', '#e0f7ff', '#ffffff'], size: 1.45, glow: 1.65, brightness: 1.3, speed: 0.7 },
+        ring: { colors: ['#7dd3fc', '#0ea5e9', '#e0f7ff', '#ffffff'], size: 1.12, glow: 1.65, brightness: 1.35 },
+        arcs: { colors: ['#38bdf8', '#a855f7', '#4ade80', '#ffffff'], glow: 1.35 },
+        chips: { colors: ['#4ade80', '#f97316', '#f43f5e', '#ffffff'], size: 1.55, glow: 1.5, brightness: 1.2 },
+        frost: { colors: ['#a855f7', '#38bdf8', '#fde047', '#ffffff'], size: 1.45, glow: 1.5 },
+      },
+    },
+    frostFlash: {
+      about: 'A bright icy-white starburst flash throwing dense tumbling frost shards and sparkling flares outward.',
+      colors: ['#e0f7ff', '#0ea5e9', '#ffffff', '#ffffff'],
+      speed: 1.15,
+      intensity: 1.25,
+      glow: 1.75,
+      brightness: 1.25,
+      params: { count: 9, radius: 1.18, splinterSize: 0.56, spin: 3, tumble: 5, tilt: 0.9, arcWidth: 0, chips: 36 },
+      parts: {
+        arcs: { off: true },
+        ring: { off: true },
+        flash: { colors: ['#ffffff', '#e0f7ff', '#ffffff', '#ffffff'], size: 1.45, glow: 2, brightness: 1.6, speed: 0.65 },
+        chips: { colors: ['#ffffff', '#bae6fd', '#38bdf8', '#ffffff'], size: 1.55, glow: 1.6, brightness: 1.3 },
+        frost: { colors: ['#ffffff', '#e0f7ff', '#ffffff', '#ffffff'], size: 2.2, glow: 2, brightness: 1.6 },
+        light: { colors: ['#ffffff', '#e0f7ff', '#ffffff', '#ffffff'], size: 1.4, glow: 2, brightness: 1.5 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-camp-lights-on-snow",
   "src": {
-    "effects/light/amber-camp-lights-on-snow.ts": "0d38d8316860f7869d9a6583e1e803d82a4ac5f599bb9e47e6931cd234eb5af3"
+    "effects/light/amber-camp-lights-on-snow.ts": "4e398762427dc2fbdd10eb92b87350770e063e63dddb73af4a6a0a351d434b3e"
   },
   "kind": "lamprow",
   "kind2": "motes",
@@ -125,6 +125,20 @@
           "mini snow camp",
           "map marker campsite",
           "tiny lantern cluster"
+        ]
+      },
+      "auroraSnowGlow": {
+        "e": [
+          "aurora green glow on snow",
+          "green aurora on snow",
+          "green glow on snow",
+          "aurora reflection on snow",
+          "northern lights on snow"
+        ],
+        "c": [
+          "emerald snowbank glow",
+          "polar green snow light",
+          "arctic glow on drifted snow"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.stepping-stone-route",
+  "search": {
+    "variants": {
+      "pearlOutline": {
+        "e": [
+          "bright outline fading as balls",
+          "glowing outline dissolves into beads"
+        ],
+        "c": [
+          "orb trail"
+        ]
+      }
+    }
+  }
+}

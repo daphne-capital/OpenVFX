@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "0f3b7e6d6450218280a600a7c7139f6e4fab5d211c0bc26400ef888291ced759",
+    "effects/water/eye-drop-droplet-sparkle.ts": "165926f9a09a72cad247dc330799f2fef078176282ffbd34c1458ac18b314ce4",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-eye-drop-droplet-sparkle.ts": "3b87fb5d122256849d9eb9608b628d6f71897e02dcb24f7d0a2da760ad71cae0"
@@ -45,7 +45,9 @@
       "tinySplash",
       "icicleDrip",
       "mossDrip",
-      "leafDrop"
+      "leafDrop",
+      "rainbowGlow",
+      "sunlitIcicle"
     ],
     "variantReach": {
       "dew": 1.649,
@@ -55,7 +57,9 @@
       "tinySplash": 1.845,
       "icicleDrip": 1.587,
       "mossDrip": 1.303,
-      "leafDrop": 2.017
+      "leafDrop": 2.017,
+      "rainbowGlow": 1.811,
+      "sunlitIcicle": 1.682
     },
     "closest": {
       "id": "status.sweat-drop-anime-emote",

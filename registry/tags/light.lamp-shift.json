@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.lamp-shift",
   "src": {
-    "effects/light/lamp-shift.ts": "007ad9ad70b5b165f79141c126cfcdd41316ff01237f622bbad8ad47cc094bac"
+    "effects/light/lamp-shift.ts": "cd68127e4798f46d35cefde544f100915df4d7be9a29c83421b84f9392be9776"
   },
   "kind": "glow",
   "kind2": null,
@@ -82,6 +82,20 @@
         ],
         "c": [
           "alarm indicator"
+        ]
+      },
+      "blackoutRed": {
+        "e": [
+          "lights dropping to red lamp",
+          "white light drops to red",
+          "lamp shifts white to red",
+          "white lamp turns red"
+        ],
+        "c": [
+          "red emergency backup lamp",
+          "power cut red light",
+          "blackout red indicator lamp",
+          "emergency red lighting shift"
         ]
       }
     },

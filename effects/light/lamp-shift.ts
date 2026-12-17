@@ -18,7 +18,7 @@ export default defineEffect({
   extent: 1.55,
   extentMax: 2.4,
   kind: 'glow',
-  objects: ['mount'],
+  objects: ['mount', 'glass'],
   params: {
     radius: { default: 0.85, min: 0.62, max: 1.06, about: 'Size of the lamp and its mounting.' },
     stem: { default: 0.36, min: 0.18, max: 1.16, about: 'Length of the stem below the socket.' },
@@ -42,6 +42,12 @@ export default defineEffect({
       about: 'A squat warning light snaps from green to red.',
       colors: { primary: '#36ff99', secondary: '#1bad63', accent: '#36ff99', gold: '#ff3022' },
       params: { shift: 0.34, stem: 0.19, blendTime: 0.12, rays: 15 },
+    },
+    blackoutRed: {
+      about: 'Warm white lighting drops into a dim red emergency lamp.',
+      colors: { primary: '#fff6de', secondary: '#8f887d', accent: '#fff6de', gold: '#e82626' },
+      glow: 0.72,
+      params: { radius: 0.98, stem: 0.52, shift: 0.44, blendTime: 0.26, rays: 7, reach: 1.44 },
     },
   },
   build(fx) {

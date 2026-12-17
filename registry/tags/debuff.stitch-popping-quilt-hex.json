@@ -2,7 +2,7 @@
   "v": 1,
   "id": "debuff.stitch-popping-quilt-hex",
   "src": {
-    "effects/debuff/stitch-popping-quilt-hex.ts": "0708871ff70d77b821e81a166a070d5315184bc7ffb33d3db35165be32c21406"
+    "effects/debuff/stitch-popping-quilt-hex.ts": "bf407cd6e087c52c2d3aab89d8c69b7b966dafb521d63c647f6c5435a984a53d"
   },
   "kind": "cord",
   "kind2": "spray",
@@ -130,6 +130,32 @@
         "c": [
           "invisible seam thread pop",
           "standalone yarn rungs"
+        ]
+      },
+      "indigoSpeckStitch": {
+        "e": [
+          "indigo specks leaving white stitches",
+          "indigo specks and white stitches",
+          "blue speck white thread stitch",
+          "white stitches from indigo dust"
+        ],
+        "c": [
+          "indigo rain white embroidery",
+          "floating white stitches indigo motes",
+          "kasuri stitch speck shower"
+        ]
+      },
+      "glowingClothStitch": {
+        "e": [
+          "glowing stitches appearing on cloth",
+          "luminous stitches forming on fabric",
+          "golden glowing seam stitches",
+          "lit stitches appearing on canvas"
+        ],
+        "c": [
+          "magic glowing thread on cloth",
+          "radiant cloth patch stitches",
+          "bright stitched seam glow"
         ]
       }
     },

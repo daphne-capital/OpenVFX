@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.stall-breath",
+  "search": {
+    "variants": {
+      "coldLight": {
+        "e": [
+          "pulsing cold light in dark",
+          "icy blue glow pulses"
+        ],
+        "c": [
+          "blue glow in darkness"
+        ]
+      }
+    }
+  }
+}

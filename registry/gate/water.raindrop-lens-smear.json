@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/raindrop-lens-smear.ts": "e2a98a97e48795578d6e9591db74e57d3d4024b7b257326eccc9bbc130bec9b1",
+    "effects/water/raindrop-lens-smear.ts": "cd2cae6c18e1f2c315adf64ec6ff6b374128b84d0db854e27671b0a60dfba7fa",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/water-raindrop-lens-smear.ts": "f96d5ade8cf2342134fe6f8b0e127f49f7a3a2477622538aeb7f1b47d9e8e90a"
   },
@@ -44,7 +44,10 @@
       "neonBokeh",
       "streetlightStreaks",
       "rainbowDew",
-      "rainbowStreaks"
+      "rainbowStreaks",
+      "silverSnailTrack",
+      "neonAdDrops",
+      "wetStoneBeads"
     ],
     "variantReach": {
       "streetlightAmber": 2.308,
@@ -53,7 +56,10 @@
       "neonBokeh": 2.558,
       "streetlightStreaks": 2.435,
       "rainbowDew": 2.458,
-      "rainbowStreaks": 2.107
+      "rainbowStreaks": 2.107,
+      "silverSnailTrack": 1.376,
+      "neonAdDrops": 2.009,
+      "wetStoneBeads": 1.572
     },
     "closest": {
       "id": "status.sweat-drop-anime-emote",

@@ -1,17 +1,17 @@
 {
   "id": "light.pwm-dimming-shimmer",
-  "author": "build-d-111",
+  "author": "build-d-172",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/pwm-dimming-shimmer.ts": "0c8d9c8142a90b79e47ae5023da929362da32fc05889fac67b2d88fa633256be",
+    "effects/light/pwm-dimming-shimmer.ts": "4b1acb9b13ba42003c437c62e58f6c880a780e66ea3671b1cde0255f05d2eaca",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/light-pwm-dimming-shimmer.ts": "16e01a0c5b3d6ae1fa0e79d5707156d0f1224b9164e4c96d1af5cb42bbce23fb",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "bd8ca5793efc27b08d278785360a01b8aedbcede5bcef070bdbc9cc34ee0d87b",
-  "at": "2026-12-17T05:35:22.276Z",
+  "at": "2026-12-17T06:26:21.744Z",
   "history": []
 }

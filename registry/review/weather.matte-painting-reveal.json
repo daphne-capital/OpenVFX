@@ -1,15 +1,15 @@
 {
   "id": "weather.matte-painting-reveal",
-  "author": "neon",
+  "author": "build-d-198",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/matte-painting-reveal.ts": "3f102e4ec4a95062b7d2f83e912c29c93ca2c1beff32c026d62f03ae19579134",
+    "effects/weather/matte-painting-reveal.ts": "d2a2e509869dc8cfeb3a17e0325872acf10afa1f229de1374e033010f32343e2",
     "shapes/weather-matte-painting-reveal.ts": "6de6ee0a4fcb91260af3ab4a24e701cca1b5e2394ed6ab4f2660f03b992114c7"
   },
   "sheet": "80b2361d89156637f02a91ec2205446ec27d50b56658207c095f1e79ef72e4b0",
-  "at": "2026-12-14T23:39:08.189Z",
+  "at": "2026-12-17T06:44:30.668Z",
   "history": []
 }

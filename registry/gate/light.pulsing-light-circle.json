@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/pulsing-light-circle.ts": "22eabbd8a4caefed84f3dc9896563587525c8a840740e171d29d3a85178ffbae",
+    "effects/light/pulsing-light-circle.ts": "c55ea5ee1eeb9186687fffe9db786e2c6e1793f1b5934b12d7dbd016033485d8",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c",
@@ -31,12 +31,16 @@
     "variants": [
       "darkPush",
       "marquee",
-      "slowStars"
+      "slowStars",
+      "orangeLabel",
+      "globeLights"
     ],
     "variantReach": {
       "darkPush": 3.28,
       "marquee": 3.28,
-      "slowStars": 3.28
+      "slowStars": 3.28,
+      "orangeLabel": 2.64,
+      "globeLights": 3.76
     },
     "closest": {
       "id": "earth.sand-ripples",

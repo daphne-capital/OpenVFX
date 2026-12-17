@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.sinking-cloud",
   "src": {
-    "effects/ambient/sinking-cloud.ts": "8af36cc3b57f6e67741a8828ecedc69aa77b032366092c8d6c48da58b39cab58"
+    "effects/ambient/sinking-cloud.ts": "629291f23d356687d4cb27759a543a96c33fd2120ff437eed216be84d2caaa1e"
   },
   "kind": "vapour",
   "kind2": "motes",
@@ -89,6 +89,30 @@
         "c": [
           "slow pastel cloud puffs",
           "grain free dreamy haze"
+        ]
+      },
+      "woodDust": {
+        "e": [
+          "fine wood dust settling down",
+          "settling sawdust specks",
+          "fine sawdust drifting down"
+        ],
+        "c": [
+          "workshop wood dust particles",
+          "falling wood sanding dust",
+          "warm sawdust air motes"
+        ]
+      },
+      "sandStreaks": {
+        "e": [
+          "sand streaks falling from cloud",
+          "falling sand curtain from cloud",
+          "grit streaks falling under cloud"
+        ],
+        "c": [
+          "desert cloud sand streaks",
+          "hanging grit curtain from cloud",
+          "vertical sand falling from cloud"
         ]
       }
     },

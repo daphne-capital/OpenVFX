@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.city-street-lamps",
   "src": {
-    "effects/light/city-street-lamps.ts": "2121986b3f1a96b079b44a93c6dd93427d766639d577f56a6a222d088cee3bc0"
+    "effects/light/city-street-lamps.ts": "1dc0ff3df515a9c6f671ee4081f101f6af752774c9bd7789ca1a2366db2a049c"
   },
   "kind": "lamprow",
   "kind2": "lightcast",
@@ -105,6 +105,20 @@
         "c": [
           "neon streetlight wave",
           "teal lamps pulse sequentially"
+        ]
+      },
+      "factoryBay": {
+        "e": [
+          "factory bay lights dimming down",
+          "factory bay lights dimming",
+          "overhead factory lights dimming",
+          "industrial bay lights dimming down"
+        ],
+        "c": [
+          "warehouse ceiling lights dimming",
+          "dimming overhead work lamps",
+          "factory floor light cones dimming",
+          "mill bay lamps power down"
         ]
       }
     },

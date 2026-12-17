@@ -426,6 +426,38 @@ export default defineEffect({
         wake: { colors: ['#62d482', '#26874a', '#d2ffde'], size: 1.25 },
       },
     },
+    rainbowGlow: {
+      about: 'A luminous iridescent droplet falling inside a soft rainbow prism glow, shedding bright multicolored sparkles and finishing in a vivid burst.',
+      colors: ['#ff55d8', '#3ee4ff', '#ffe44d', '#ffffff'],
+      speed: 0.88,
+      density: 1.75,
+      intensity: 1.05,
+      glow: 1.45,
+      params: { beadSize: 0.46, fallSpeed: 0.85, tintCool: 0.52, lensStrength: 1.35, shrink: 0.2, sparkles: 22, rippleSize: 1.3 },
+      parts: {
+        thimbleRim: { off: true },
+        wake: { colors: ['#ffe44d', '#ff55d8', '#3ee4ff'], size: 1.15 },
+        lens: { colors: ['#ffe866', '#4cebff', '#ff5cc8'], size: 1.25 },
+        sparkles: { colors: ['#ff4d88', '#48ffa8', '#8c6bff', '#fff6a8'], size: 1.35 },
+        ripple: { colors: ['#52ffaa', '#ff66d9', '#fff4a8'] },
+      },
+    },
+    sunlitIcicle: {
+      about: 'A crystal-clear melting ice drop catching warm golden light as it stretches and drips with bright sunlit glints and a luminous halo.',
+      colors: ['#d8f6ff', '#4aaee8', '#ffe48f', '#fffdf2'],
+      speed: 0.82,
+      density: 1.4,
+      glow: 1.55,
+      params: { beadSize: 0.46, fallSpeed: 0.76, tintCool: 0.78, lensStrength: 1.38, shrink: 0.2, sparkles: 19, rippleSize: 1.05 },
+      parts: {
+        thimbleRim: { off: true },
+        bead: { stretch: [0.76, 1.3] },
+        wake: { colors: ['#c8f2ff', '#6ac8f5', '#fff3c4'], size: 1.3 },
+        lens: { colors: ['#ffe691', '#9be6ff', '#fff9db'], size: 1.26 },
+        sparkles: { colors: ['#ffe382', '#94e6ff', '#ffbe55', '#ffffff'], size: 1.22 },
+        ripple: { colors: ['#ffe89e', '#7ad4ff', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     eyeDrop(fx, false);

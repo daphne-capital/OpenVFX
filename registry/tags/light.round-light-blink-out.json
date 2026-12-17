@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.round-light-blink-out",
   "src": {
-    "effects/light/round-light-blink-out.ts": "d89b2fcc290b755d5f810f452fe356f83da23cab41ee5f348dfa6fe69565fe7b"
+    "effects/light/round-light-blink-out.ts": "1883cd6f09a4a08696f479b79872b31d59c05dda879817dfd5c93becd92cab22"
   },
   "kind": "glow",
   "kind2": null,
@@ -132,6 +132,20 @@
           "glow fading into tiny dots",
           "diffuse light dissolving into motes",
           "rarefied blue glow speckling out"
+        ]
+      },
+      "goldCrumbs": {
+        "e": [
+          "gold crumbs blinking out",
+          "scattered gold crumbs blinking out",
+          "golden crumbs fading out",
+          "gold specks blinking out"
+        ],
+        "c": [
+          "honey crumbs fading away",
+          "golden morsels vanishing",
+          "scattered gold dots going out",
+          "gold dust trail blinking out"
         ]
       }
     },

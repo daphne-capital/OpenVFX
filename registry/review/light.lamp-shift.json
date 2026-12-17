@@ -1,15 +1,15 @@
 {
   "id": "light.lamp-shift",
-  "author": "astra-build-1057",
+  "author": "build-d-171",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/lamp-shift.ts": "007ad9ad70b5b165f79141c126cfcdd41316ff01237f622bbad8ad47cc094bac",
+    "effects/light/lamp-shift.ts": "cd68127e4798f46d35cefde544f100915df4d7be9a29c83421b84f9392be9776",
     "shapes/lamp-shift.ts": "d46d497b82f29a972ed9902fc504e6314ef656da1db165039dfa3ae645650ce9"
   },
   "sheet": "76179c0b15780215b4fd84c6c8f585c1dd6ac894322838574c70ab762c1c06da",
-  "at": "2026-12-17T04:59:40.360Z",
+  "at": "2026-12-17T06:26:31.948Z",
   "history": []
 }

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.prism-ripples",
+  "search": {
+    "variants": {
+      "smallCircles": {
+        "e": [
+          "small circular water ripples",
+          "tiny raindrop rings"
+        ],
+        "c": [
+          "little pond ripples"
+        ]
+      }
+    }
+  }
+}

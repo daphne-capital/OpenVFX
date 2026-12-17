@@ -282,7 +282,7 @@ export default defineEffect({
   // At area 8.0, height 7.4 and cloudSize 1.6 together, clipped puffs stay comfortably inside 5.2 units.
   extentMax: 5.2,
   elemental: true,
-  kind: 'motes',
+  kind: 'vapour',
   objects: [],
   params: {
     density: { default: 1, min: 0.35, max: 2.2, about: 'How thickly the cloudy particles, wisps and motes fill the area.' },
@@ -316,6 +316,32 @@ export default defineEffect({
       glow: 1.35,
       params: { density: 1.1, sink: 0.48, sway: 1.9, cloudSize: 1.3, grains: 0, rise: 0.15 },
       parts: { grains: { off: true } },
+    },
+    woodDust: {
+      about: 'Fine warm sawdust and wood dust specks drifting and settling gently downward through workshop air.',
+      colors: ['#b8763e', '#6e411d', '#d9a466', '#f2d4a7'],
+      glow: 0.25,
+      params: { density: 2.0, area: 5.4, height: 4.8, sink: 0.72, sway: 0.85, cloudSize: 0.56, grains: 2.5, rise: -0.1 },
+      parts: {
+        veil: { off: true },
+        clouds: { size: 0.66 },
+        wisps: { size: 0.72 },
+        motes: { size: 0.88 },
+        grains: { size: 0.96 },
+      },
+    },
+    sandStreaks: {
+      about: 'Vertical curtains of golden sand streaks and fine grit falling straight down from a dusty desert cloud base.',
+      colors: ['#d4a162', '#734d27', '#f5d48e', '#fff4d6'],
+      glow: 0.38,
+      params: { density: 1.9, area: 7.4, height: 5.0, sink: 1.9, sway: 0, cloudSize: 1.25, grains: 2.5, rise: -0.6 },
+      parts: {
+        veil: { offset: [0, 1.48], stretch: [0.68, 0.36], speed: 0.28, size: 1.75, colors: ['#b8834a', '#5c3c1e', '#dfc08b'] },
+        clouds: { offset: [0, 1.38], stretch: [0.66, 0.38], speed: 0.32, size: 1.65, colors: ['#c79156', '#6b4623', '#ebd09b'] },
+        wisps: { offset: [0, -0.32], stretch: [0.44, 1.22], speed: 1.5, size: 0.92 },
+        motes: { offset: [0, -0.38], stretch: [0.4, 1.26], speed: 1.55, size: 1.05, colors: ['#f7d999', '#d69c4c', '#fff6db'] },
+        grains: { offset: [0, -0.38], stretch: [0.34, 1.32], speed: 1.65, size: 1.25, colors: ['#f7d999', '#d69c4c', '#fff6db'] },
+      },
     },
   },
   build(fx) { make(fx, false); },

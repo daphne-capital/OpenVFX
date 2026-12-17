@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.sea-reflections",
+  "search": {
+    "variants": {
+      "rainCurtain": {
+        "e": [
+          "sweeping rain curtain over sea",
+          "passing ocean squall"
+        ],
+        "c": [
+          "rain sweeping over water"
+        ]
+      }
+    }
+  }
+}

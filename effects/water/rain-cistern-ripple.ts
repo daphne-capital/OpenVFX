@@ -422,6 +422,35 @@ export default defineEffect({
         runnels: { offset: [0, 0.45], stretch: [0.72, 1.35], rotation: -0.18, speed: 0.45 },
       },
     },
+    archTrickle: {
+      about: 'Damp water seeping from a keystone and trickling down twin curved stone-arch runnels into a dark wet stone puddle.',
+      colors: ['#639bb5', '#2a3640', '#d6ebf5'],
+      glow: 0.6,
+      params: { dropSize: 0.58, fallSpeed: 1.5, jarScale: 1.35, beadCount: 2, ringSpread: 1.3, dropHeight: 0.65, spray: 0 },
+      parts: {
+        clayJar: { off: true },
+        lipSplash: { off: true },
+        spray: { off: true },
+        raindrop: { offset: [0.26, 0.45], size: 0.55, alpha: 0.7 },
+        runnels: { offset: [0, 0.48], stretch: [1.22, 1.22], speed: 0.44, glow: 0.55 },
+        tileRing: { offset: [0, -0.18], size: 0.92, stretch: [1.2, 0.72], alpha: 0.58, glow: 0.22 },
+      },
+    },
+    metalSprayDrip: {
+      about: 'A cold burst of water spray splashing a vertical metal surface and running down in four crisp steel-sheen drips.',
+      colors: ['#8cb8d0', '#3d5263', '#f2fbff'],
+      intensity: 1.65,
+      glow: 0.9,
+      params: { dropSize: 0.78, fallSpeed: 1.65, jarScale: 1.25, beadCount: 4, dropHeight: 0.65, spray: 30 },
+      parts: {
+        clayJar: { off: true },
+        tileRing: { off: true },
+        raindrop: { offset: [0.24, 0.4], size: 0.65, alpha: 0.72 },
+        lipSplash: { offset: [0.24, 0.4], size: 1.2, stretch: [1.15, 1.45], glow: 0.9 },
+        spray: { offset: [0.24, 0.4], size: 1.3, stretch: [1.5, 1.25], speed: 0.58, glow: 0.85 },
+        runnels: { offset: [0, 0.38], stretch: [0.76, 1.4], speed: 0.42, glow: 0.88 },
+      },
+    },
   },
   build(fx) {
     buildCistern(fx, false);

@@ -361,6 +361,21 @@ export default defineEffect({
         dust: { size: 0.85, colors: '#f4f7fa' },
       },
     },
+    soilFurrow: {
+      about: 'An elongated cracking soil furrow scar splitting open across dark brown earth with popping dirt clods and dry dust.',
+      colors: ['#a66b3e', '#3a2212', '#d9a466'],
+      speed: 1.05,
+      glow: 0.08,
+      params: { radius: 1.4, crackCount: 4, crackWidth: 1.75, branching: 0.75, spreadSpeed: 1.25, flakes: 14, dust: 16, glints: 0 },
+      parts: {
+        glints: { off: true },
+        crust: { stretch: [1.58, 0.42] },
+        cracks: { stretch: [1.62, 0.38], colors: ['#241208', '#d9a466', '#4a2812'] },
+        seams: { stretch: [1.62, 0.38], colors: ['#c28b50', '#4d2d16'] },
+        flakes: { size: 0.72, colors: ['#855530', '#bf8c5a', '#402512'] },
+        dust: { size: 0.9, colors: ['#a88058', '#6e4c30'] },
+      },
+    },
   },
   build(fx) {
     buildBreakup(fx, false);

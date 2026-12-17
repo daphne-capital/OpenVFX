@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pulsing-light-circle",
   "src": {
-    "effects/light/pulsing-light-circle.ts": "22eabbd8a4caefed84f3dc9896563587525c8a840740e171d29d3a85178ffbae"
+    "effects/light/pulsing-light-circle.ts": "c55ea5ee1eeb9186687fffe9db786e2c6e1793f1b5934b12d7dbd016033485d8"
   },
   "kind": "lamprow",
   "kind2": "rings",
@@ -79,6 +79,30 @@
         "c": [
           "large cool pulsing bulbs",
           "broad blue star circle"
+        ]
+      },
+      "orangeLabel": {
+        "e": [
+          "pulsing orange circle label",
+          "pulsing orange circular marker",
+          "warm orange ring label",
+          "pulsing orange badge ring"
+        ],
+        "c": [
+          "fragile package warm ring",
+          "orange target pulse ring"
+        ]
+      },
+      "globeLights": {
+        "e": [
+          "globe lights pulsing sequentially",
+          "sequential pulsing globe bulbs",
+          "chasing warm globe lights",
+          "pulsing ring of globe lamps"
+        ],
+        "c": [
+          "fairground lamp cluster pulse",
+          "sequential bulb ring lights"
         ]
       }
     },

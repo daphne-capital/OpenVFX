@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/smoke/kiai-sound-wave-ring.ts": "a9fced927f3ca16f458c7e6bc647e7e440727f684aafae052f4078fdf6bb64ab",
+    "effects/smoke/kiai-sound-wave-ring.ts": "f7f9af9a38a10e600fc6f529c09aa23e3922ec0d6d9cce744f1059b749f682ac",
     "shapes/smoke-kiai-sound-wave-ring.ts": "77e6446b64e0338728e051967d9496fdfb792dffe34e30e8831a498e2502f92f"
   },
   "core": "6c72e12c",
@@ -40,7 +40,9 @@
       "stormKiai",
       "stillAir",
       "warmAirWaves",
-      "amberEveningMist"
+      "amberEveningMist",
+      "faintSoundRing",
+      "soundDistortionRing"
     ],
     "variantReach": {
       "winterDawn": 3.194,
@@ -49,7 +51,9 @@
       "stormKiai": 3.333,
       "stillAir": 2.707,
       "warmAirWaves": 3.056,
-      "amberEveningMist": 4.266
+      "amberEveningMist": 4.266,
+      "faintSoundRing": 2.75,
+      "soundDistortionRing": 3.093
     },
     "closest": {
       "id": "ambient.wing-tuft-streamers",

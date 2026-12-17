@@ -233,6 +233,8 @@ export default defineEffect({
   id: 'water.rain-coaxing-whistles',
   title: 'Rain Coaxing Whistles',
   category: 'water',
+  kind: 'drops',
+  objects: ['whistleJar'],
   source: 'rain-coaxing-whistles/kiln-jar-throat-tuning',
   use: 'A glazed clay whistle jar turns on a wheel as its open throat is trimmed, sending rising pale note ribbons, rings and glaze dust skyward to coax a gentle drizzle; play for water charms or chimes.',
   find: {
@@ -309,6 +311,27 @@ export default defineEffect({
       colors: ['#ff8fab', '#4a1d47', '#ffe066'],
       speed: 1.22,
       params: { notePitch: 1.8, dustCount: 36, drizzleCount: 32, glazeShine: 1.5 },
+    },
+    risingAirRings: {
+      about: 'Pale rising air rings expanding upward and breaking apart into fine drifting mist motes with no jar, ribbons or rain.',
+      colors: ['#96dcf8', '#356c8f', '#eefaff'],
+      speed: 0.9,
+      glow: 0.85,
+      params: {
+        noteHeight: 1.45,
+        notePitch: 1.75,
+        glazeShine: 1.35,
+        jarScale: 1.25,
+        dustCount: 14,
+        drizzleCount: 0,
+        mistPuffs: 0,
+      },
+      parts: {
+        whistleJar: { off: true },
+        noteRibbon: { off: true },
+        noteHalo: { size: 1.2 },
+        glazeDust: { size: 0.55 },
+      },
     },
   },
   build(fx) {

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/fabric-wave-floor.ts": "5e1b5e7fcc58f96b9dd810c10830c24ee7a05542dd3fa81cc528c6118f87aebd",
+    "effects/shadow/fabric-wave-floor.ts": "5b9cdbe32b9c2aef622cc2da58000d1087f2e949b26b2fdf5620bc4c3f6c16c4",
     "shapes/shadow-fabric-wave-floor.ts": "49b81e5a8f73a8ab5aecc5c2ca993a732962af6b10770e43520d98c83dbb5596"
   },
   "core": "6c72e12c",
@@ -39,14 +39,18 @@
       "crimsonSilk",
       "phantomShroud",
       "goldenTapestry",
-      "inkTide"
+      "inkTide",
+      "darkFurSheen",
+      "wobblingMetalSheet"
     ],
     "variantReach": {
       "velvetNight": 1.922,
       "crimsonSilk": 1.922,
       "phantomShroud": 2.234,
       "goldenTapestry": 2.39,
-      "inkTide": 1.922
+      "inkTide": 1.922,
+      "darkFurSheen": 1.5,
+      "wobblingMetalSheet": 2.618
     },
     "closest": {
       "id": "light.wheelchair-spoke-glint",

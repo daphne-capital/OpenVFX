@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "smoke.bird-rise",
+  "search": {
+    "variants": {
+      "faintGreyLight": {
+        "e": [
+          "faint grey light rising",
+          "pale grey rising glow",
+          "dim silver light rising",
+          "faint rising mist light"
+        ],
+        "c": [
+          "ghostly silver glow column",
+          "soft pale ash light"
+        ]
+      }
+    }
+  }
+}

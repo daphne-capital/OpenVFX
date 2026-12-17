@@ -1,0 +1,15 @@
+{
+  "id": "ambient.watchful-lanterns",
+  "author": "astra-build-1096",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/watchful-lanterns.ts": "e14a85595951d7def43a49521fba92c90540fa585e6de8288788a17890cd1361",
+    "shapes/watchful-lanterns.ts": "46ede775635ea34ee0e36171dc472d965904cec9e00df8081449cf26fbb68ba9"
+  },
+  "sheet": "18340a14474d0537784df6de24cf7b909c5d0cd0d553e04d3600add4e4a12f2d",
+  "at": "2026-12-17T06:21:58.266Z",
+  "history": []
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.drifting-spotlights",
+  "search": {
+    "variants": {
+      "blueShadow": {
+        "e": [
+          "drifting spotlight in blue shadow",
+          "moving blue stage spotlight"
+        ],
+        "c": [
+          "solo performance in blue haze"
+        ]
+      }
+    }
+  }
+}

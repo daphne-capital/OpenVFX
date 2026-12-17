@@ -1,15 +1,15 @@
 {
   "id": "trail.crossing-flicker",
-  "author": "build-d-78",
+  "author": "build-d-194",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/trail/crossing-flicker.ts": "12b9739b78d3d5311f9387b14612dd532a1002412da5d1ad6f79a5319813efc5",
+    "effects/trail/crossing-flicker.ts": "95c9816566f4965d9506b26fcf747325eb86e6f16a1e3b4ec80444689ca1ecae",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "025c4d8f3a9e8dae7fe7d6756fcc98c213281d49ee6de65167e78212482fe85c",
-  "at": "2026-12-17T05:16:51.281Z",
+  "at": "2026-12-17T06:40:53.470Z",
   "history": []
 }

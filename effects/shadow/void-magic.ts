@@ -95,6 +95,8 @@ export default defineEffect({
   id: 'shadow.void-magic',
   title: 'Shadow hand',
   category: 'shadow',
+  kind: 'shadow',
+  objects: ['hand'],
   use: 'A creeping shadow hand thrown across a wall or floor by something unseen: place it at the wrist, set "light" to 1 to curl it back in, or stop it to have it withdraw.',
   find: {
     en: ['shadow hand', 'hand on the wall', 'dark hand', 'creeping hand', 'grasping shadow', 'shadow fingers', 'necromancy hand', 'curse reaching', 'void claw'],
@@ -141,6 +143,17 @@ export default defineEffect({
     flat: {
       about: 'A plain still silhouette with no threads, no light on the wall and no crawling.',
       params: { flutter: 0, crawl: 0, wisps: 0, wash: 0 }, parts: { wisps: { off: true }, wash: { off: true } },
+    },
+    counting: {
+      about: 'An upright counting hand shadow with restless fingers cast across a warm lantern-lit canvas glow, with no wisps.',
+      colors: ['#d98c32', '#1c1006', '#ebb254'],
+      params: { reach: 0.78, grip: 1.45, spread: 1.45, palm: 1.15, flutter: 1.5, crawl: 0, wisps: 0, wash: 1.6 },
+      speed: 1.3,
+      parts: {
+        wisps: { off: true },
+        hand: { rotation: 1.52, size: 0.92, offset: [0.55, -0.55], colors: ['#9c6830', '#180d05', '#6e471e'] },
+        wash: { size: 0.95, offset: [-0.25, 0.15], saturation: 1.2, brightness: 1.2 },
+      },
     },
   },
   source: 'void-magic/shadow-hand-on-the-wall',

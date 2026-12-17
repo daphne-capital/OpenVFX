@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.monsoon",
   "src": {
-    "effects/weather/monsoon.ts": "828c7940b05319a10c5be373ed7f68717839baa1daf988b3d43487bd103f7b29"
+    "effects/weather/monsoon.ts": "e0106b4c56dddbf6a58060d0dd5a1a1aac53a8e657b8b9802c7b435c94638a47"
   },
   "kind": "creep",
   "kind2": "drops",
@@ -132,6 +132,19 @@
           "miniature soil patch rain",
           "compact planter wet spots",
           "small dirt square drops"
+        ]
+      },
+      "wetTarmac": {
+        "e": [
+          "raindrop rings on wet tarmac",
+          "rain ripples on wet asphalt",
+          "raindrop ripples on dark pavement",
+          "rain impacts on wet runway"
+        ],
+        "c": [
+          "raindrops hitting wet road",
+          "puddle rings in rain",
+          "wet tarmac rain splashes"
         ]
       }
     },

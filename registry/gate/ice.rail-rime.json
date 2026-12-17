@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/rail-rime.ts": "6f9d258a996ec71511632dcadde7c094be42d8209893c34467528e8e941b8949",
+    "effects/ice/rail-rime.ts": "9ca292338f24e075675488d4dab496c123939ef809ccf7fb3c80d1e8f694b597",
     "shapes/rail-rime.ts": "0f93acd9008710e8d78888374b86f261c72af43eee34626523e66aff23bf3a63"
   },
   "core": "6c72e12c",
@@ -31,12 +31,14 @@
     "variants": [
       "hardFreeze",
       "morning",
-      "bareIce"
+      "bareIce",
+      "glowingCrystals"
     ],
     "variantReach": {
       "hardFreeze": 1.55,
       "morning": 1.18,
-      "bareIce": 1.55
+      "bareIce": 1.55,
+      "glowingCrystals": 1.55
     },
     "closest": {
       "id": "shadow.solar-panels",

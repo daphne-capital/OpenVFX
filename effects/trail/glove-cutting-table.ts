@@ -268,6 +268,8 @@ export default defineEffect({
   id: 'trail.glove-cutting-table',
   title: 'Glove cutting table',
   category: 'trail',
+  kind: 'trace',
+  objects: ['pattern'],
   source: 'glove-cutting-table/chalk-thumb-gusset-outline',
   use: 'A cutter draws a curved thumb-gusset outline in chalk across a paper glove pattern on leather, lifting fine dust that settles on the hide before the chalk lifts cleanly away; place centred on the pattern or workbench.',
   find: {
@@ -355,6 +357,22 @@ export default defineEffect({
       about: 'A compact glove-thumb pattern marked with a swift flick and small tailor\'s chalk wedge.',
       params: { patternSize: 1.2, drawSpeed: 1.7, chalkSize: 0.3, curveArch: 0.65 },
       pitch: 1.2,
+    },
+    pencilSmudge: {
+      about: 'Dark graphite pencil dust smeared in a soft grey smudge across warm cream paper.',
+      colors: ['#efe8d8', '#d8d0c0', '#464952'],
+      glow: 0,
+      density: 2,
+      volume: 0.55,
+      pitch: 0.85,
+      params: { lineWidth: 0.24, dustCount: 56, drawSpeed: 0.85, curveArch: 0.45, patternSize: 1.75, tableTilt: -0.05 },
+      parts: {
+        pattern: { colors: ['#f1ebdd', '#dcd4c4', '#d5cdbd'] },
+        chalkLine: { colors: ['#a5a198', '#8d8a82', '#beb9af'] },
+        chalkDust: { colors: ['#444750', '#2d2f36', '#676a74'], size: 1.8 },
+        chalkTip: { off: true },
+        liftGlint: { off: true },
+      },
     },
   },
   build(fx) {

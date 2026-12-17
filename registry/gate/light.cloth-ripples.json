@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cloth-ripples.ts": "a325a7ef48d25128b807b6b1556bfd1dce47a084ed0ed3750f006c22cdb457ed",
+    "effects/light/cloth-ripples.ts": "83175502794fa86dbe0ef5d852581259fd45f10cffed6e96a8207286f99432d9",
     "shapes/cloth-ripples.ts": "640793481654de66d9c0a877af540a5efbd5b231035fddf8a7d8984955224e73"
   },
   "core": "6c72e12c",
@@ -30,12 +30,16 @@
     "variants": [
       "paleInner",
       "brocade",
-      "gauze"
+      "gauze",
+      "poolSoundwave",
+      "redCloth"
     ],
     "variantReach": {
       "paleInner": 1.997,
       "brocade": 1.997,
-      "gauze": 1.997
+      "gauze": 1.997,
+      "poolSoundwave": 2.681,
+      "redCloth": 2.355
     },
     "closest": {
       "id": "ui.skill-tree-node-unlock",

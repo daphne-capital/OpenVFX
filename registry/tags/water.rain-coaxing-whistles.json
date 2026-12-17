@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-coaxing-whistles",
   "src": {
-    "effects/water/rain-coaxing-whistles.ts": "4681120422cfb81eab933bcf616120029107f84eac83cbe148a84df2ec42f361"
+    "effects/water/rain-coaxing-whistles.ts": "483668483a870421c82a7fe5b0d86bf4d9885b0c06f888ebd7622fc17641b971"
   },
   "kind": "drops",
   "kind2": null,
@@ -129,6 +129,20 @@
           "lively carnival whistle rain",
           "cheerful fast chime ripples",
           "energetic festive water flute"
+        ]
+      },
+      "risingAirRings": {
+        "e": [
+          "rising air rings breaking apart",
+          "rising bubble rings column",
+          "floating air rings dissolving",
+          "expanding translucent air rings"
+        ],
+        "c": [
+          "underwater bubble rings rising",
+          "pale vortex rings ascending",
+          "stacked mist rings fading",
+          "breaking air ring puffs"
         ]
       }
     },

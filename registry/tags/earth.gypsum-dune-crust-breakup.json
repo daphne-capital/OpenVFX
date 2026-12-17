@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.gypsum-dune-crust-breakup",
   "src": {
-    "effects/earth/gypsum-dune-crust-breakup.ts": "e10717674d584325d5ef743b6a68b45b52b736a092cd939f03985b73f49aa0ca"
+    "effects/earth/gypsum-dune-crust-breakup.ts": "73755178fff4fda5ecd9f8b87a82adbd275ecf9248349942f368629ed2e29ac3"
   },
   "kind": "branch",
   "kind2": null,
@@ -151,6 +151,19 @@
         "c": [
           "flaking stone salt crust",
           "crumbling masonry salt scale"
+        ]
+      },
+      "soilFurrow": {
+        "e": [
+          "cracking soil furrow scar",
+          "cracked dirt furrow gouge",
+          "plowed earth crack scar",
+          "splitting brown soil trench"
+        ],
+        "c": [
+          "dry topsoil fracture groove",
+          "cracked mud furrow line",
+          "tilled dirt crust split"
         ]
       }
     },

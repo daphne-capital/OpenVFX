@@ -384,6 +384,34 @@ export default defineEffect({
         pulseRing: { brightness: 1.25, size: 0.96 },
       },
     },
+    dimmingWarmGlow: {
+      about: 'A simple, lamp-free warm amber glow that dims deeply into darkness with no rings, sparks or drifting dust.',
+      colors: ['#ff9824', '#4d1a05', '#ffbe55', '#ffdf99'],
+      speed: 0.65,
+      glow: 1.0,
+      params: { breathPeriod: 2, depthRange: 0.88, warmTint: 1.9, bulbSize: 0.85, haloReach: 1.9, shimmerBands: 1, dustCount: 0, glints: 0 },
+      parts: {
+        lamp: { off: true },
+        rays: { off: true },
+        pulseRing: { off: true },
+        halo: { brightness: 1.02, saturation: 1.25 },
+      },
+    },
+    emberSheddingLamp: {
+      about: 'A deeply dimming amber filament lamp shedding a shower of glowing orange-red embers into the dark around it.',
+      colors: ['#ff6a1a', '#4a1408', '#ffad42', '#ffe6a3'],
+      speed: 0.72,
+      glow: 1.05,
+      params: { breathPeriod: 2, depthRange: 0.88, warmTint: 1.85, bulbSize: 1.05, haloReach: 1.65, shimmerBands: 1, dustCount: 30, glints: 8 },
+      parts: {
+        rays: { off: true },
+        pulseRing: { off: true },
+        halo: { colors: ['#e65c14', '#421004', '#ff9c38', '#ffd27a'], brightness: 1.0, saturation: 1.25 },
+        lamp: { colors: ['#ff7824', '#4d180a', '#ffba52', '#ffebb0'] },
+        dust: { colors: ['#ff5a10', '#d92604', '#ff9922', '#ffbe55'], brightness: 1.15, saturation: 1.5, size: 1.45 },
+        glints: { colors: ['#ff6a14', '#cc2204', '#ff9e2c', '#ffcc5c'], brightness: 1.05, saturation: 1.45, size: 0.9 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

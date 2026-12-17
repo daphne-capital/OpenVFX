@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.powder-handprints",
+  "search": {
+    "variants": {
+      "whiteRing": {
+        "e": [
+          "fading white powder ring",
+          "chalk circle dissolves"
+        ],
+        "c": [
+          "temporary powder boundary"
+        ]
+      }
+    }
+  }
+}

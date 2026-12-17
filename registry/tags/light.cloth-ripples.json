@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cloth-ripples",
   "src": {
-    "effects/light/cloth-ripples.ts": "a325a7ef48d25128b807b6b1556bfd1dce47a084ed0ed3750f006c22cdb457ed"
+    "effects/light/cloth-ripples.ts": "83175502794fa86dbe0ef5d852581259fd45f10cffed6e96a8207286f99432d9"
   },
   "kind": "rings",
   "kind2": null,
@@ -81,6 +81,30 @@
         "c": [
           "fine green woven spell",
           "thin green fabric waves"
+        ]
+      },
+      "poolSoundwave": {
+        "e": [
+          "expanding soundwave ring over pool",
+          "pool water soundwave ring",
+          "lifeguard whistle ring over pool",
+          "aqua expanding sonic ring"
+        ],
+        "c": [
+          "water surface sound ripple",
+          "cyan sonar ring pulse"
+        ]
+      },
+      "redCloth": {
+        "e": [
+          "red cloth stirring on cobblestones",
+          "dropped red scarf stirring",
+          "red fabric fluttering on ground",
+          "crimson cloth rippling in breeze"
+        ],
+        "c": [
+          "red banner fabric wave",
+          "folded scarlet cloth ripple"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.wet-metal-glare",
   "src": {
-    "effects/light/wet-metal-glare.ts": "95af78c563aff80e5ef159f0138a280e9c951fe1d724c6b72452879086a52438"
+    "effects/light/wet-metal-glare.ts": "df4fd8598e626bcc6d606e7429599c6f6704bc86d6e8b04aa318634f72990811"
   },
   "kind": "sweep",
   "kind2": null,
@@ -127,6 +127,32 @@
           "overhead light on laminated card",
           "card specular glint sweep",
           "bingo card fluorescent sheen"
+        ]
+      },
+      "metalBandPulse": {
+        "e": [
+          "thin metal band pulsing bright",
+          "bright pulsing metal band",
+          "thin steel band bright pulse",
+          "gleaming metal strip flash"
+        ],
+        "c": [
+          "bright shine on metal ring",
+          "pulsing metallic wire highlight",
+          "silver band central glare"
+        ]
+      },
+      "coolJarSweep": {
+        "e": [
+          "cool light sweeping across jars",
+          "cool sheen across clay jars",
+          "soft blue light over jars",
+          "slow cool sweep across vessels"
+        ],
+        "c": [
+          "moonlight gliding across pottery row",
+          "cool highlight sweep on ceramics",
+          "gentle teal light across pots"
         ]
       }
     },

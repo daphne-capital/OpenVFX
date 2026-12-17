@@ -72,6 +72,43 @@ export default defineEffect({
       parts: { stripe: { blend: 'multiply' }, ledges: { off: true }, haze: { off: true }, glow: { off: true } },
       glow: 0, speed: 0.65, volume: 0.35,
     },
+    scanRibbon: {
+      about: 'A razor-thin luminous light ribbon sweeping smoothly down a flat neutral wall, with no ledges or dust.',
+      colors: ['#aef6ff', '#6c737d', '#5c636d', '#ffffff'],
+      params: { bandWidth: 0.12, sweepSpeed: 1, haze: 0, ledges: 3, tilt: 0, flare: 0, roughness: 0, wallWidth: 1.35, height: 3.5 },
+      parts: {
+        wall: { colors: ['#6c737d', '#636a74', '#747b86'] },
+        stripe: { blend: 'add', colors: ['#8ef2ff', '#ffffff'] },
+        ledges: { off: true },
+        haze: { off: true },
+      },
+      glow: 1.1, speed: 1.15,
+    },
+    darkEarthBand: {
+      about: 'A broad dark-loam earth band shifting steadily across dry furrowed brown soil, with no flare or glow.',
+      colors: ['#3b2414', '#9e7b56', '#7d5d3b', '#1c0f08'],
+      params: { bandWidth: 0.52, sweepSpeed: 1, haze: 0, ledges: 7, tilt: 0.04, flare: 0, roughness: 0.45, wallWidth: 1.6, height: 2.7 },
+      parts: {
+        wall: { colors: ['#a6845e', '#876745', '#b89872'] },
+        stripe: { blend: 'multiply', colors: ['#3d2718', '#1f1209'] },
+        ledges: { off: true },
+        haze: { off: true },
+        glow: { off: true },
+      },
+      glow: 0, speed: 0.75, volume: 0.4,
+    },
+    racingStripes: {
+      about: 'Bright parallel light stripes racing rapidly along a dark smooth lined wall as passing light flares each row.',
+      colors: ['#ffe899', '#1e2433', '#141824', '#ffffff'],
+      params: { bandWidth: 0.18, sweepSpeed: 1, haze: 0, ledges: 8, tilt: 0.05, flare: 1.5, roughness: 0, wallWidth: 1.55, height: 3.2 },
+      parts: {
+        wall: { colors: ['#1e2433', '#141824', '#293145'] },
+        stripe: { blend: 'add', colors: ['#ffd873', '#fff7d6'] },
+        ledges: { blend: 'add', colors: ['#9ef2ff', '#ffffff'] },
+        haze: { off: true },
+      },
+      glow: 1.3, speed: 2.3,
+    },
   },
   build(fx) {
     const N = Math.round(fx.p.ledges);

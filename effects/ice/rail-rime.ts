@@ -41,6 +41,18 @@ export default defineEffect({
       parts: { timber: { off: true } },
       params: { spacing: 0.38, clusters: 7, needles: 0.28 },
     },
+    glowingCrystals: {
+      about: 'Luminous cyan and violet crystals bloom and glow along dark wooden fence rails.',
+      colors: ['#4ff8ff', '#a855f7', '#f0abfc'],
+      glow: 3.5,
+      intensity: 1.25,
+      params: { span: 1.55, travel: 0.44, clusters: 12, needles: 0.32, thickness: 0.1 },
+      parts: {
+        timber: { colors: ['#754b2c', '#3d2211', '#9e6940'], brightness: 0.78 },
+        frost: { colors: ['#38f2ff', '#9333ea', '#e879f9'], brightness: 1.15 },
+        crystals: { colors: ['#5cf8ff', '#c026d3', '#f0abfc'], brightness: 1.35 },
+      },
+    },
   },
   build(fx) {
     const { span, spacing, thickness, travel, clusters, needles } = fx.p;

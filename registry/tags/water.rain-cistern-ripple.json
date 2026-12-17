@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-cistern-ripple",
   "src": {
-    "effects/water/rain-cistern-ripple.ts": "966365e7e9a724b592f710c84853a8d295b7a4a8a7e0593b9800f5561e3c6136"
+    "effects/water/rain-cistern-ripple.ts": "364077877695fa382c593db52b2aa667934181efec83992d877f56f560cfd0c3"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -179,6 +179,32 @@
           "diagonal water trails down arm",
           "glistening raindrop runnels on cuff",
           "water droplets running down cloak"
+        ]
+      },
+      "archTrickle": {
+        "e": [
+          "water trickling down stone arch",
+          "water seeping down stone vault",
+          "twin water runnels down arch"
+        ],
+        "c": [
+          "damp stone arch water trickle",
+          "gothic vault rib water seep",
+          "curved stone archway drip trail",
+          "wet stone arch puddle trickle"
+        ]
+      },
+      "metalSprayDrip": {
+        "e": [
+          "water spray dripping down metal",
+          "sea spray running down steel",
+          "water splash dripping steel plate"
+        ],
+        "c": [
+          "hull spray metal drip trails",
+          "wet water runs down iron",
+          "cold spray splashing metal wall",
+          "metallic water spray vertical drips"
         ]
       }
     },

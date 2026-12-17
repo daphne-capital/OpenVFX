@@ -134,6 +134,27 @@ export default defineEffect({
         bevel: { stretch: [1, 0.04] }, edge: { stretch: [1, 0.04] },
       },
     },
+    refractionLine: {
+      about: 'A bright refractive light line with crisp specular glints shimmers cleanly across a surface.',
+      colors: ['#7cf6ff', '#2274cc', '#e2fcff', '#ffffff'], glow: 2, speed: 0.75, shake: 0, sound: false,
+      params: { bend: 0.4, length: 1.98, travel: 0.28, width: 0.068, glint: 0.28 },
+      parts: {
+        splits: { off: true }, facets: { off: true },
+        glints: { size: 0.95 },
+      },
+    },
+    iceRefraction: {
+      about: 'Multiple bright icy refraction lines and specular glints shift across a clear frozen surface.',
+      element: 'ice', colors: ['#7cf2ff', '#1e76cc', '#d4faff', '#ffffff'], glow: 2, speed: 0.72, shake: 0, sound: false,
+      params: { length: 1.65, width: 0.053, bend: 0.44, forks: 9, reach: 1.18, travel: 0.36, glint: 0.25 },
+      parts: {
+        bevel: { offset: [0, 0.38], rotation: -0.06, stretch: [1.08, 0.45] },
+        edge: { offset: [0, -0.34], rotation: 0.08, delay: 0.11, speed: 1.1, stretch: [1.08, 0.45], size: 2.1, colors: ['#88f4ff', '#2684dc', '#d8fcff', '#d4faff'] },
+        splits: { delay: 0.04, rotation: 1.52, stretch: [0.72, 1.38], size: 0.65, colors: ['#58e4ff', '#1c6cc4', '#b4f4ff', '#e4ffff'] },
+        facets: { off: true },
+        glints: { delay: 0.07, size: 0.85 },
+      },
+    },
   },
   build(fx) { fracture(fx, false); },
   reduced(fx) { fracture(fx, true); },

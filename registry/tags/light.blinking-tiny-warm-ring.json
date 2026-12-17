@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.blinking-tiny-warm-ring",
   "src": {
-    "effects/light/blinking-tiny-warm-ring.ts": "87844fa391ab3b48ffb650e27d0612f77125860e8db089d08d711183df0e867a"
+    "effects/light/blinking-tiny-warm-ring.ts": "6398bb57df493e521940cf6e316b9b28aff7f3afe94038baad2105d46ae43800"
   },
   "kind": "rings",
   "kind2": "glow",
@@ -159,6 +159,19 @@
           "bonfire glow ring embers",
           "warm circle with rising embers",
           "fiery sparks inside glowing circle"
+        ]
+      },
+      "brassHoleGlint": {
+        "e": [
+          "tiny brass hole catching light",
+          "brass hole glint",
+          "tiny brass peephole glint",
+          "brass eyelet catching light"
+        ],
+        "c": [
+          "tiny brass ring glint",
+          "small brass grommet shine",
+          "brass aperture light catch"
         ]
       }
     },

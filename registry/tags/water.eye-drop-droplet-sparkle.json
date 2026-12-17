@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.eye-drop-droplet-sparkle",
   "src": {
-    "effects/water/eye-drop-droplet-sparkle.ts": "0f3b7e6d6450218280a600a7c7139f6e4fab5d211c0bc26400ef888291ced759"
+    "effects/water/eye-drop-droplet-sparkle.ts": "165926f9a09a72cad247dc330799f2fef078176282ffbd34c1458ac18b314ce4"
   },
   "kind": "drops",
   "kind2": "glints",
@@ -167,6 +167,30 @@
           "raindrop falling from leaf",
           "green leaf dew bead",
           "morning dew leaf drop"
+        ]
+      },
+      "rainbowGlow": {
+        "e": [
+          "rainbow droplets falling in glow",
+          "glowing rainbow water droplets",
+          "prismatic rainbow droplet fall"
+        ],
+        "c": [
+          "iridescent falling droplet glow",
+          "multicolor sparkling water drop",
+          "rainbow prism rain sparkle"
+        ]
+      },
+      "sunlitIcicle": {
+        "e": [
+          "melting icicles dripping in light",
+          "sunlit melting icicle drip",
+          "warm lit icicle water drop"
+        ],
+        "c": [
+          "golden light thawing ice drop",
+          "dawn lamp icicle melt drip",
+          "glowing melting ice droplet"
         ]
       }
     },

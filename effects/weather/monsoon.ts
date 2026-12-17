@@ -103,6 +103,8 @@ export default defineEffect({
   id: 'weather.monsoon',
   title: 'Monsoon first rain',
   category: 'weather',
+  kind: 'creep',
+  objects: ['ground'],
   use: 'The first drops of a monsoon strike dry cracked ground: play it centred on the field, where the soil should darken patch by patch until all of it is wet.',
   source: 'monsoon/dust-blooms-dark',
   find: {
@@ -149,6 +151,18 @@ export default defineEffect({
     mini: {
       about: 'A small pocket of ground, for a flower bed or a pot, with its own few drops.',
       scale: 0.5, params: { drops: 6, plate: 0.6 },
+    },
+    wetTarmac: {
+      about: 'Expanding raindrop rings rippling across dark, crack-free wet tarmac with subtle cool sky sheen and fine spray.',
+      colors: { primary: '#2d343e', secondary: '#141b24', accent: '#78a5cc', core: '#e6f4ff' },
+      params: { drops: 24, spread: 1.35, area: 7, pace: 2.2, grow: 0.55, darkness: 0.72, rim: 0.35, cracks: 0, plate: 0.5, splash: 4, dust: 0 },
+      parts: {
+        ground: { colors: ['#2d343f', '#252c36', '#36404d'] },
+        wet: { colors: ['#121922', '#648cb0'] },
+        impact: { colors: ['#edf7ff', '#7aa9d4'], size: 0.65, speed: 0.5 },
+        splash: { colors: ['#eef7ff', '#a7cce8', '#688fb5'], size: 0.55 },
+      },
+      glow: 0.9,
     },
   },
   build(fx) {

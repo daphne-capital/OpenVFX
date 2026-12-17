@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.canyons",
   "src": {
-    "effects/earth/canyons.ts": "c28a66f3d3fc5af880460bceca0e6c9946a71102605371b7aa563fa08779c164"
+    "effects/earth/canyons.ts": "0040267f4097f722f58a451f4791c9f318e1a36d9ffa323a3366ec8142be42ad"
   },
   "kind": "sweep",
   "kind2": null,
@@ -140,6 +140,42 @@
           "kelp blade shadow graze",
           "tidal rock dark shade",
           "underwater frond shadow rock"
+        ]
+      },
+      "scanRibbon": {
+        "e": [
+          "thin light ribbon sweeping wall",
+          "light ribbon scanning wall",
+          "thin scan line on wall"
+        ],
+        "c": [
+          "wall scanner light strip",
+          "plasterboard scan ribbon",
+          "luminous line sweeping flat wall"
+        ]
+      },
+      "darkEarthBand": {
+        "e": [
+          "dark earth band shifting",
+          "shifting dark soil strip",
+          "dark loam band across earth"
+        ],
+        "c": [
+          "tilled dark earth sweep",
+          "furrowed brown soil band",
+          "dark shadow across dry soil"
+        ]
+      },
+      "racingStripes": {
+        "e": [
+          "bright stripes racing along wall",
+          "light stripes rushing down wall",
+          "passing light stripes on wall"
+        ],
+        "c": [
+          "bright streaks along dark wall",
+          "night wall passing light lines",
+          "flashing light bands on tiles"
         ]
       }
     },

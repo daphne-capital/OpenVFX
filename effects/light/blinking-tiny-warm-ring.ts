@@ -441,6 +441,29 @@ export default defineEffect({
       density: 2.6,
       glow: 1.3,
     },
+    brassHoleGlint: {
+      about: 'A tiny polished brass hole rim catching crisp golden glints of light.',
+      colors: ['#cfa03c', '#45290b', '#ffe699', '#fffbe6'],
+      scale: 0.72,
+      params: {
+        radius: 0.21,
+        thickness: 0.36,
+        blinkRate: 1,
+        duty: 0.28,
+        restGlow: 0.5,
+        echoReach: 1.2,
+        glints: 2,
+        embers: 0,
+      },
+      parts: {
+        halo: { off: true },
+        echo: { off: true },
+        embers: { off: true },
+        glints: { rotation: 0.48 },
+      },
+      glow: 0.2,
+      volume: 0.25,
+    },
   },
   build(fx) {
     make(fx, false);
