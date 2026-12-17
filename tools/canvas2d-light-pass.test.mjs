@@ -1,16 +1,16 @@
-// Real bridge pixels in headless Chromium. Run separately from the browser-free host tests:
-//   node --test render/canvas2d/light-pass.test.mjs
+// Real bridge pixels in one headless Chromium session.
+//   node --test tools/canvas2d-light-pass.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { build } from 'esbuild';
-import { openPage } from '../../tools/lib/browser.mjs';
+import { openPage } from './lib/browser.mjs';
 
 const entry = `
-  export { createVfx } from '../../core/player.ts';
-  export { createCanvas2dBridge } from '../../hosts/canvas2d.ts';
-  export { neon } from '../../themes/neon.ts';
-  export { default as strike } from '../../effects/lightning/strike.ts';
-  export { disc, screenTint } from '../../shapes/basic.ts';
+  export { createVfx } from '../core/player.ts';
+  export { createCanvas2dBridge } from '../hosts/canvas2d.ts';
+  export { neon } from '../themes/neon.ts';
+  export { default as strike } from '../effects/lightning/strike.ts';
+  export { disc, screenTint } from '../shapes/basic.ts';
 `;
 
 test('the Canvas bridge lights real surfaces on WebGL2, after context loss and without WebGL2', async () => {
