@@ -203,7 +203,24 @@
           "start": { "type": "number", "minimum": 0, "description": "Sheet time the frame appears, in seconds." },
           "duration": { "type": "number", "exclusiveMinimum": 0, "description": "Seconds the frame stays on screen." },
           "grid": { "type": "boolean", "description": "The frame sits on the theme's own frame steps (false only for a resampled loop and what follows it)." },
-          "held": { "type": "integer", "minimum": 2, "description": "This many identical frames were merged into this one." }
+          "held": { "type": "integer", "minimum": 2, "description": "This many identical frames were merged into this one." },
+          "lights": {
+            "type": "array",
+            "description": "With --lights: point lights active at this frame's sample, or [] for none. Positions relative to the pivot and radius in cell pixels, +x right, +y down. RGB channels are 0..1; intensity is the core's brightness, not alpha.",
+            "items": {
+              "type": "object",
+              "required": ["x", "y", "z", "r", "g", "b", "radius", "intensity"],
+              "additionalProperties": false,
+              "properties": {
+                "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" },
+                "r": { "type": "number", "minimum": 0, "maximum": 1 },
+                "g": { "type": "number", "minimum": 0, "maximum": 1 },
+                "b": { "type": "number", "minimum": 0, "maximum": 1 },
+                "radius": { "type": "number", "minimum": 0 },
+                "intensity": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
         }
       }
     },

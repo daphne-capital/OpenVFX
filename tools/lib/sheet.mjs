@@ -213,7 +213,8 @@ export function dedupeFrames(frames, pixels) {
   let merged = 0;
   for (let i = 0; i < frames.length; i += 1) {
     const prev = keptFrames[keptFrames.length - 1];
-    if (prev && prev.section === frames[i].section && sameBytes(keptPixels[keptPixels.length - 1], pixels[i])) {
+    if (prev && prev.section === frames[i].section && sameBytes(keptPixels[keptPixels.length - 1], pixels[i])
+      && (prev.lights === frames[i].lights || JSON.stringify(prev.lights) === JSON.stringify(frames[i].lights))) {
       prev.duration += frames[i].duration;
       prev.held = (prev.held ?? 1) + 1;
       merged += 1;
