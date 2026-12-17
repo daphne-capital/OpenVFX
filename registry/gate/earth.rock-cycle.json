@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/rock-cycle.ts": "2d8b6ff4e9d3702e66130d421ffd61694e9a10c2732347f142ac58e813b61282",
+    "effects/earth/rock-cycle.ts": "bbf0e4611423b49974b52a9ee664f65012116f9fdf82be734d9f20bcb8f532c9",
     "shapes/earth-silt.ts": "ff8ebc3ef10a12cdda0162e728252c2e66fa967b6575d76aee95ac2f86edf951"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "dustVeil",
       "saltGlint",
       "metalDust",
+      "pinkBrine",
       "gildedSlate"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "dustVeil": 3.578,
       "saltGlint": 3.224,
       "metalDust": 3.7,
+      "pinkBrine": 3.696,
       "gildedSlate": 3.098
     },
     "closest": {

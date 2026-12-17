@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.falling-rope-beads",
+  "search": {
+    "variants": {
+      "waterChain": {
+        "e": [
+          "hanging water bead chain",
+          "water droplets along rope"
+        ],
+        "c": [
+          "dew drops on string"
+        ]
+      }
+    }
+  }
+}

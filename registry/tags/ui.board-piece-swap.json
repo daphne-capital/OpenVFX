@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.board-piece-swap",
+  "search": {
+    "variants": {
+      "rollOff": {
+        "e": [
+          "board piece tipping rolling off",
+          "counter rolls off square"
+        ],
+        "c": [
+          "toppling game token"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.root-heaved-slab",
+  "search": {
+    "variants": {
+      "tumblingSlab": {
+        "e": [
+          "tumbling concrete slab",
+          "flipping paving slab"
+        ],
+        "c": [
+          "spinning concrete block"
+        ]
+      }
+    }
+  }
+}

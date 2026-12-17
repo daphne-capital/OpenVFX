@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/heal/rain.ts": "9fa7e8f30fec1e9f3cf9134d1b41c080e7a8da0f34c43536f51d614d597686d6",
+    "effects/heal/rain.ts": "0e458bdd1cbccc99b76fd7dbccd34b9ef3b36974600a96abcdc66c3ad8dd934a",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/heal-rain.ts": "42c55ce3bc634cdd8ebf67e8abe2a19713cf7d46eedec5960e5d89fe2759d237"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 47,
@@ -41,6 +41,7 @@
       "mist",
       "manaShower",
       "natureDew",
+      "sunlitDrops",
       "crimsonDrain"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "mist": 3.468,
       "manaShower": 3.468,
       "natureDew": 3.614,
+      "sunlitDrops": 2.666,
       "crimsonDrain": 3.468
     },
     "closest": {

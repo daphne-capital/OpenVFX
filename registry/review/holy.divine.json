@@ -1,16 +1,16 @@
 {
   "id": "holy.divine",
-  "author": "sonnet-22",
+  "author": "astra-build-2223",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/divine.ts": "fc05f77ed56f5b0517e89d198a103a3920288fbb89bf24d985487576467895f4",
+    "effects/holy/divine.ts": "b638d225cedcf5858d131701cbdb283136816be2a7e59a13f32d7b5ba7f8bfbe",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "f86e3e4140d77a8393e86f647f68d7addfdaf8763e0432b001ee9f49d1fb3f91",
-  "at": "2026-12-15T14:23:11.591Z",
+  "at": "2026-12-17T21:15:58.042Z",
   "history": []
 }

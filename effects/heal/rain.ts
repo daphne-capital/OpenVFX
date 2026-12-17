@@ -438,6 +438,17 @@ export default defineEffect({
       colors: ['#66f28a', '#249956', '#d8ff7a', '#f2ffe8'],
       params: { height: 2.3, rate: 52, sparkles: 1.8, ringSize: 1.4, cloud: 1.4 },
     },
+    sunlitDrops: {
+      about: 'Short blue raindrops scatter bright golden glints and white ripples as they land.',
+      colors: ['#85dfff', '#4279cf', '#ffdc73', '#ffffff'],
+      glow: 1.8,
+      params: { area: 5.6, height: 3.7, rate: 66, dropLength: 0.56, sparkles: 1.15, ringSize: 0.75, blooms: 4 },
+      parts: {
+        cloud: { off: true }, pool: { off: true },
+        drops: { size: 1.4 }, sparkles: { size: 0.68 },
+        rings: { size: 0.72, colors: ['#c5edff', '#4894e3', '#ffffff', '#ffffff'] },
+      },
+    },
     crimsonDrain: {
       about: 'A crimson blood-magic shower falling from a deep ruby cloud with heavy, vivid floor blooms.',
       colors: ['#ff4066', '#8c1230', '#ff99aa', '#ffe6eb'],

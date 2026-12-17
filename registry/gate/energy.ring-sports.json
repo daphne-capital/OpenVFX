@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/energy/ring-sports.ts": "439f4ad65cf3ca9ab715e028d2aea347233adb5d5d5b1d8c13f192b1800df8bb",
+    "effects/energy/ring-sports.ts": "c86f501ffd9ef8fed5dc35a2dcba8bd876a8353a1a957e65b1f296ebb3a56169",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/energy-ring.ts": "2ccd4883b1c04abb33bca9f641b69073920ac1b215e228194f4d54e86d310afb"
   },
@@ -37,6 +37,7 @@
     ],
     "variants": [
       "taut",
+      "cablePulse",
       "cableSnap",
       "slack",
       "arena",
@@ -44,6 +45,7 @@
     ],
     "variantReach": {
       "taut": 3.465,
+      "cablePulse": 2.843,
       "cableSnap": 3.391,
       "slack": 3.391,
       "arena": 4.302,

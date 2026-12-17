@@ -1,15 +1,15 @@
 {
   "id": "holy.thai-khmer",
-  "author": "sonnet-161",
+  "author": "astra-build-2227",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/holy/thai-khmer.ts": "2252646ed7c8c16fed2dff3c2624c45320adbefd1aa73976464a1406c5e4cdf2",
+    "effects/holy/thai-khmer.ts": "e688b317389b1c38fc1609f597d502306822b50145eab4b3ddb9c47e0d99288b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "fe2771f6990f1d3e5dbdc5107d6c300450dc06ffe3ee6dd3b00bbab5ea0d5334",
-  "at": "2026-12-15T22:18:15.290Z",
+  "at": "2026-12-17T21:16:43.339Z",
   "history": []
 }

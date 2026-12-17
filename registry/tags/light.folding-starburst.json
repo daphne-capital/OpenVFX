@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.folding-starburst",
+  "search": {
+    "variants": {
+      "metalRim": {
+        "e": [
+          "metal rim folding inward slowly",
+          "collapsing steel ring"
+        ],
+        "c": [
+          "metal edge closing inward"
+        ]
+      }
+    }
+  }
+}

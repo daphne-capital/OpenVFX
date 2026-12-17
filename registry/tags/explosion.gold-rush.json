@@ -2,7 +2,7 @@
   "v": 1,
   "id": "explosion.gold-rush",
   "src": {
-    "effects/explosion/gold-rush.ts": "4814f39033d7e106633991adbe98248b47690edebcd9078fdcfec42d6c977284"
+    "effects/explosion/gold-rush.ts": "e9dfdfdb9910d529291b7dec6dcaca5545893f56fb1e28c1f268969d7172c3c1"
   },
   "kind": "liquid",
   "kind2": "glints",
@@ -135,6 +135,17 @@
         "c": [
           "wet grey cobblestones in rain",
           "drops spatter dark stone"
+        ]
+      },
+      "gravelGust": {
+        "e": [
+          "windblown wet gravel gust",
+          "windswept wet pebbles",
+          "gravel blowing sideways"
+        ],
+        "c": [
+          "windblown stones and spray",
+          "wet gravel bank"
         ]
       }
     },

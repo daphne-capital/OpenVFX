@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.fabric-static",
+  "search": {
+    "variants": {
+      "shimmer": {
+        "e": [
+          "shimmering static fabric crackle",
+          "silk electric shimmer"
+        ],
+        "c": [
+          "charged silk threads"
+        ]
+      },
+      "jumpingSand": {
+        "e": [
+          "jumping sand static sparks",
+          "electric sand grains"
+        ],
+        "c": [
+          "charged sand hopping"
+        ]
+      }
+    }
+  }
+}

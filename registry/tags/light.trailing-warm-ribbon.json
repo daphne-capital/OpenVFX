@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.trailing-warm-ribbon",
+  "search": {
+    "variants": {
+      "drone": {
+        "e": [
+          "ribbon of drone light trails",
+          "drone light show trail",
+          "drone formation light streaks"
+        ],
+        "c": [
+          "thin cool-white strands"
+        ]
+      },
+      "lantern": {
+        "e": [
+          "warm lantern ribbon trail",
+          "amber light streamer",
+          "festival lantern streamer"
+        ],
+        "c": [
+          "fat amber ribbon with embers"
+        ]
+      }
+    }
+  }
+}

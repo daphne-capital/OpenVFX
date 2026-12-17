@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.rock-cycle",
   "src": {
-    "effects/earth/rock-cycle.ts": "2d8b6ff4e9d3702e66130d421ffd61694e9a10c2732347f142ac58e813b61282"
+    "effects/earth/rock-cycle.ts": "bbf0e4611423b49974b52a9ee664f65012116f9fdf82be734d9f20bcb8f532c9"
   },
   "kind": "grains",
   "kind2": "rings",
@@ -181,6 +181,17 @@
         "c": [
           "glints falling onto a ledge",
           "gold flecks over bedrock"
+        ]
+      },
+      "pinkBrine": {
+        "e": [
+          "layered pink salt water bands",
+          "pink brine layers",
+          "pink salt deposits"
+        ],
+        "c": [
+          "shallow salt lake",
+          "settling salt crystals"
         ]
       }
     },

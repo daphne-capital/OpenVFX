@@ -41,6 +41,16 @@ export default defineEffect({
     scraps: { default: 1, min: 0, max: 3, about: 'How many threads and scraps of cloth the gust tears loose; 0 for none.' },
   },
   variants: {
+    looseFibers: {
+      about: 'Loose linen fibers flutter downwind and slowly settle.',
+      colors: ['#dfb989', '#b17c59', '#edcfab', '#fff2d7'], speed: 0.8,
+      params: { flagCount: 8, flagSpacing: 0.6, gustSpeed: 6, fray: 1, scraps: 3 },
+      parts: {
+        string: { off: true }, flags: { off: true },
+        gust: { size: 2.5, rotation: -0.38, offset: [-0.35, 0.3] },
+        scraps: { size: 3.5, stretch: [0.9, 4.4], rotation: -0.38, offset: [0.5, 2.1] },
+      },
+    },
     passGust: {
       about: 'Blue-white gusts sweep streaks of loose snow across a mountain pass.',
       colors: ['#78c6ed', '#428cb9', '#a6dff6', '#eefaff'], intensity: 2, density: 2,

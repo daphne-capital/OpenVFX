@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.twin-steam",
+  "search": {
+    "variants": {
+      "twisting": {
+        "e": [
+          "two steam plumes twisting together",
+          "intertwined twin steam jets"
+        ],
+        "c": [
+          "braided wisps of vapour"
+        ]
+      }
+    }
+  }
+}

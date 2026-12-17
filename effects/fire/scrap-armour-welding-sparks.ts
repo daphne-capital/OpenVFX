@@ -430,6 +430,18 @@ export default defineEffect({
       params: { tackCount: 2, bloomSize: 0.75, glowFade: 0.45, sparkCount: 14, sparkSpeed: 3.6, smokeCount: 0 },
       parts: { arcFlashes: { off: true } },
     },
+    greenBranchSeam: {
+      about: 'A green flash runs along a curved branch seam and sends short forks of light out from the join.',
+      colors: ['#34ed54', '#07883b', '#97ff48', '#caffaa'],
+      speed: 1.5,
+      params: { tackCount: 4, bloomSize: 0.95, glowFade: 0.54, rimRadius: 1.3, smokeCount: 0, arcSpikes: 3 },
+      parts: {
+        shockRing: { off: true },
+        sparks: { off: true },
+        arcBloom: { size: 0.5, delay: 0.08 },
+        arcFlashes: { size: 1.4, delay: 0.08 },
+      },
+    },
     plasmaCut: {
       about: 'A scorching magenta-gold plasma tack: wide curved seam glow, heavy falling slag and loud electric pop.',
       colors: ['#ff3b9a', '#8c1458', '#ffe04a', '#ffffff'],

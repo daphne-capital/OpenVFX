@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "arcane.prismatic-scroll",
+  "search": {
+    "variants": {
+      "circlingLights": {
+        "e": [
+          "circling color shifting lights",
+          "orbiting multicolor lights"
+        ],
+        "c": [
+          "rotating ring of lights"
+        ]
+      }
+    }
+  }
+}

@@ -146,6 +146,12 @@ export default defineEffect({
       about: 'Tight steel cable: a thin rope that barely sags and shivers fast and short.',
       params: { tension: 2, sag: 0.25, ropeWidth: 0.09, shiver: 0.3, crests: 3 },
     },
+    cablePulse: {
+      about: 'A faint vibration runs in both directions along a thin steel cable and quickly fades.',
+      colors: ['#78929e', '#354754', '#536877', '#c1d7df'], glow: 0.18,
+      params: { tension: 1.8, sag: 0.12, waveSpeed: 1.28, ropeWidth: 0.1, shiver: 0.31, crests: 3, tape: 0 },
+      parts: { apron: { off: true }, posts: { off: true }, lowRope: { off: true }, press: { size: 0.24 } },
+    },
     cableSnap: {
       about: 'A single steel ring cable snaps back from a deep pull and sends ripples racing in both directions.',
       colors: ['#a3d9f8', '#18283c', '#b66235', '#fff3ce'],

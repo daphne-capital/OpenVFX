@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.thai-khmer",
   "src": {
-    "effects/holy/thai-khmer.ts": "2252646ed7c8c16fed2dff3c2624c45320adbefd1aa73976464a1406c5e4cdf2"
+    "effects/holy/thai-khmer.ts": "e688b317389b1c38fc1609f597d502306822b50145eab4b3ddb9c47e0d99288b"
   },
   "kind": "sweep",
   "kind2": null,
@@ -135,6 +135,17 @@
           "compact toy spire",
           "few small light drops",
           "delicate mini gleam"
+        ]
+      },
+      "cableSurge": {
+        "e": [
+          "light surge running down cable",
+          "electric pulse along wire",
+          "power cable lights up"
+        ],
+        "c": [
+          "blue signal",
+          "traveling light streak"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.ribbon-banner-unroll",
+  "search": {
+    "variants": {
+      "clothBanner": {
+        "e": [
+          "cloth banner unrolling",
+          "fabric scroll unfurling"
+        ],
+        "c": [
+          "guild announcement banner"
+        ]
+      }
+    }
+  }
+}

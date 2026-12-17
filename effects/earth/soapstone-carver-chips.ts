@@ -374,6 +374,22 @@ export default defineEffect({
         talcCloud: { size: 2.35 },
       },
     },
+    tinyWoodChips: {
+      about: 'Tiny wood chips fly out in a short spray and settle downward as they fade.',
+      colors: ['#985023', '#66371c', '#cf843e', '#ffda92'],
+      speed: 0.72,
+      glow: 0,
+      scale: 2.15,
+      density: 2.2,
+      params: { wallScale: 1.4, cutDepth: 0.82, windPull: 1.85, powderPuffs: 0, chipCount: 48 },
+      parts: {
+        quarryWall: { off: true },
+        ferns: { off: true },
+        dustSheet: { off: true },
+        light: { off: true },
+        chips: { size: 0.66 },
+      },
+    },
     benchOffcut: {
       about: 'A compact quiet studio soapstone trim: smaller stone block, gentle narrow drift and zero flying chips.',
       speed: 1.15,

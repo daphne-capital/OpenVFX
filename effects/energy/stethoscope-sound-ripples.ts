@@ -433,6 +433,17 @@ export default defineEffect({
       params: { ringCount: 4, ringSpacing: 0.22, ringReach: 1.7, ringWidth: 0.115, echoGlow: 1.2 },
       parts: { mat: { off: true }, echoWave: { off: true }, tubing: { off: true }, bell: { off: true }, glints: { off: true } },
     },
+    woodPanel: {
+      about: 'Three soft honey-coloured ripples spread across a wood-toned panel and fade near its edges.',
+      colors: ['#efc78b', '#a26332', '#d9a468', '#ffebbf'],
+      speed: 0.72,
+      glow: 0.25,
+      params: { ringCount: 3, ringSpacing: 0.29, ringReach: 1.28, ringWidth: 0.135, matSize: 1.98, echoGlow: 0.94 },
+      parts: {
+        mat: { colors: ['#88502a', '#b0743b', '#874d27'] },
+        echoWave: { off: true }, tubing: { off: true }, bell: { off: true }, glints: { off: true },
+      },
+    },
     pocketBell: {
       about: 'A compact paediatric stethoscope bell sending out a single quick, delicate sound ring.',
       scale: 0.78,

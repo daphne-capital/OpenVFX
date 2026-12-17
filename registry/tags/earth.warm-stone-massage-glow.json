@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.warm-stone-massage-glow",
   "src": {
-    "effects/earth/warm-stone-massage-glow.ts": "aae99492c62fb96fce938c845bcf8b066b0d12d4de85d48afcc6786393d567e6"
+    "effects/earth/warm-stone-massage-glow.ts": "22b6d89016b4d3607a932aab9325517b329434d4c76f320b98fe65cd306b313f"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -150,6 +150,17 @@
           "pale stones with golden light",
           "sunset glow on chalk",
           "low sun on white rock"
+        ]
+      },
+      "warmRoomGlow": {
+        "e": [
+          "slowly pulsing warm room glow",
+          "breathing amber room light",
+          "soft pulsing ambient light"
+        ],
+        "c": [
+          "cozy interior lighting",
+          "warm golden light wash"
         ]
       }
     },

@@ -109,12 +109,18 @@
       "beast": {
         "e": [
           "glowing emerald pawprint",
-          "predator three toed track"
+          "predator three toed track",
+          "fading glowing paw prints",
+          "glowing pawprints",
+          "luminous animal tracks",
+          "three-toed paw print"
         ],
         "c": [
           "monster beast footprint",
           "green animal trail",
-          "dense low beast motes"
+          "dense low beast motes",
+          "ghostly animal trail",
+          "magical tracking footprints"
         ]
       },
       "faerie": {

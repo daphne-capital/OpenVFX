@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.himalayan",
   "src": {
-    "effects/holy/himalayan.ts": "0724ad50a9b1393d620a7a20920d84ae3d2ca099a94fbb6f3acbb85524283a62"
+    "effects/holy/himalayan.ts": "5dcc38628618a913bea30f5c28057aacee60a68f0b1a2208b59716dc60473a6a"
   },
   "kind": "strips",
   "kind2": null,
@@ -146,6 +146,17 @@
         ],
         "c": [
           "snow swept across a ridge"
+        ]
+      },
+      "looseFibers": {
+        "e": [
+          "fluttering loose cloth fibers",
+          "windblown linen threads",
+          "loose fabric fibres"
+        ],
+        "c": [
+          "fraying cloth",
+          "threads drifting in wind"
         ]
       }
     },

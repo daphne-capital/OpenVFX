@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.wings",
   "src": {
-    "effects/holy/wings.ts": "ab038a4beffc4c89050aa4aaf318f3db3e47b543ead50a3fa9fca686b3aa9ff4"
+    "effects/holy/wings.ts": "bd098b0447b08faa06532cbf4e7164e1c1bced5b8b1355ec1a39173c8d9ff5f1"
   },
   "kind": "figure",
   "kind2": null,
@@ -135,6 +135,17 @@
           "calm poised stance",
           "steady open wingspan",
           "serene statue aura"
+        ]
+      },
+      "tropicalMolt": {
+        "e": [
+          "colorful feathers sprouting and shedding",
+          "teal and pink wings",
+          "molting tropical bird wings"
+        ],
+        "c": [
+          "bright feathers drifting down",
+          "colorful plumage"
         ]
       }
     },

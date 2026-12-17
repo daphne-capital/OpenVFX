@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/earth/soapstone-carver-chips.ts": "48fc4317697ab0e4592946b444844c83ed28081aa29a8a64cb80705e3759cf79",
+    "effects/earth/soapstone-carver-chips.ts": "8a340e528948fbf97569bc5395d6f44f9e49593fb89f13ac1e9a74f80e50368b",
     "shapes/earth-soapstone-carver-chips.ts": "4085c731b92989e58e4a4bc1dafd74958154e9380f460cbae1a197012dff705d"
   },
   "core": "6c72e12c8",
@@ -42,6 +42,7 @@
       "bluePowderPuff",
       "greyRockPuff",
       "settlingPowder",
+      "tinyWoodChips",
       "benchOffcut"
     ],
     "variantReach": {
@@ -51,6 +52,7 @@
       "bluePowderPuff": 2.621,
       "greyRockPuff": 2.355,
       "settlingPowder": 2.117,
+      "tinyWoodChips": 1.934,
       "benchOffcut": 1.457
     },
     "closest": {

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.dimming-mushrooms",
+  "search": {
+    "variants": {
+      "towers": {
+        "e": [
+          "glowing mushroom towers dimming",
+          "tall fungi losing light"
+        ],
+        "c": [
+          "cavern mushroom lights fading"
+        ]
+      }
+    }
+  }
+}

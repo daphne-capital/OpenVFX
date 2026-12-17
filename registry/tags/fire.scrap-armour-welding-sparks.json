@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.scrap-armour-welding-sparks",
   "src": {
-    "effects/fire/scrap-armour-welding-sparks.ts": "e9b610b9f53d0cf51f098de30a7fb9d58aa5197a232b7dbb2a12d4635f1e7cc7"
+    "effects/fire/scrap-armour-welding-sparks.ts": "125a67aa5d12cde5c997d13e77781d14c87da87fe27ae7bf894ff6f4f3e35b33"
   },
   "kind": "spray",
   "kind2": "glow",
@@ -139,6 +139,17 @@
         "c": [
           "metal debris burst",
           "scrap metal sparks"
+        ]
+      },
+      "greenBranchSeam": {
+        "e": [
+          "branch seam green flash",
+          "green flash along branch seam",
+          "green seam flare"
+        ],
+        "c": [
+          "glowing branch joint",
+          "forked green light"
         ]
       }
     },

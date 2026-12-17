@@ -1,0 +1,14 @@
+{
+  "id": "destruction.unravelling-bridge",
+  "author": "astra-build-2190",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/unravelling-bridge.ts": "80996c0b0a44e6e4f38473b4283cae22f11efd355ea63aac44ee99a4794fbf61"
+  },
+  "sheet": "dae4d0547c27def151524a36bf1bf427f5398f7a8defd7738a79116866ad4766",
+  "at": "2026-12-17T21:15:20.276Z",
+  "history": []
+}

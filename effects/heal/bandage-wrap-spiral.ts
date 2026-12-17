@@ -299,6 +299,7 @@ export default defineEffect({
   id: 'heal.bandage-wrap-spiral',
   title: 'Bandage Wrap Spiral',
   category: 'heal',
+  objects: ['tableMat', 'woodenSpool', 'bandageStrip'],
   source: 'bandage-wrap-spiral/linen-spool-spiral-unroll',
   use: 'A cotton strip slides off a wooden spool and unrolls in a loose spiral across a worktable, settling into a calm coil with a healing glow. Play it where a bandage, mend or gentle heal takes effect.',
   find: {
@@ -389,6 +390,14 @@ export default defineEffect({
       about: 'A generous multi-turn golden healing spiral unrolling from a large spool with a radiant finish.',
       colors: ['#ffd15c', '#995c1e', '#7dffb2', '#fffbe6'],
       params: { coilTurns: 3.1, spiralPitch: 1.4, spoolSize: 1.35, stripWidth: 1.3, sealGlow: 1.65, fibreCount: 30 },
+    },
+    spiralTrace: {
+      about: 'A bright cyan line winds inward into a spiral, holds briefly and fades away.',
+      colors: ['#26d5ff', '#1267bf', '#abfaff', '#f4ffff'],
+      parts: { tableMat: { off: true }, woodenSpool: { off: true } },
+      params: { spiralPitch: 1.55, coilTurns: 2.15, unrollSpeed: 0.7, stripWidth: 0.6, fibreCount: 0, sealGlow: 0 },
+      glow: 1.8,
+      volume: 0,
     },
   },
   build(fx) {

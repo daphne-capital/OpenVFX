@@ -1,0 +1,14 @@
+{
+  "id": "ambient.unwinding-rope-strands",
+  "author": "astra-build-2199",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/unwinding-rope-strands.ts": "37f522647e5d7cee9f9e50ecfb24ddbd7dcbc8d755869f881c3013f587530e77"
+  },
+  "sheet": "57bd1be009fa4075b62392ef9bff7b16e0cd7eada39d82461dde2bebe7fbf4e0",
+  "at": "2026-12-17T21:13:58.844Z",
+  "history": []
+}

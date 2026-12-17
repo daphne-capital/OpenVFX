@@ -1,0 +1,15 @@
+{
+  "id": "smoke.twin-steam",
+  "author": "astra-build-2166",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/smoke/twin-steam.ts": "680d04d1747ab9684739d9669a15321be0be90a512924924f88f62d8fb4791be",
+    "shapes/twin-steam.ts": "8e94a7a3336ed94c349d60427640c2c56b2e6f4f1e56bb003040a0fd06fd5a31"
+  },
+  "sheet": "c64355aa3d36f0bfcf3c0724c2928eeab42e0b4329cff43825359bb77bebffe6",
+  "at": "2026-12-17T21:08:25.760Z",
+  "history": []
+}

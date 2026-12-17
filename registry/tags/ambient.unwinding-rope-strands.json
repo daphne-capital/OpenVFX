@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.unwinding-rope-strands",
+  "search": {
+    "variants": {
+      "sandRope": {
+        "e": [
+          "unwinding sand rope",
+          "sand cord unravels"
+        ],
+        "c": [
+          "rope shedding sand grains"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.sunken-bronze-bell",
+  "search": {
+    "variants": {
+      "gritShower": {
+        "e": [
+          "swinging bronze bell shedding grit",
+          "bell shaking loose sand"
+        ],
+        "c": [
+          "dusty tower bell"
+        ]
+      }
+    }
+  }
+}

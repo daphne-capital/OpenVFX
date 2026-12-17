@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "trail.grass-glint",
+  "search": {
+    "variants": {
+      "glowingLoop": {
+        "e": [
+          "glowing grass trail loop",
+          "looping luminous meadow path"
+        ],
+        "c": [
+          "follow the glowing grass"
+        ]
+      },
+      "springBack": {
+        "e": [
+          "flattened grass trail recovery",
+          "trampled grass springs back"
+        ],
+        "c": [
+          "grass regrows after footsteps"
+        ]
+      },
+      "frost": {
+        "e": [
+          "frost glints on grass",
+          "icy grass sparkle trail"
+        ],
+        "c": [
+          "frozen meadow"
+        ]
+      }
+    }
+  }
+}

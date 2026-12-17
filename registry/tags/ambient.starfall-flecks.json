@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "ambient.starfall-flecks",
+  "search": {
+    "variants": {
+      "skyWaves": {
+        "e": [
+          "twinkling night sky waves",
+          "shimmering night sky ripples",
+          "starry sky wave shimmer"
+        ],
+        "c": [
+          "aurora-like glowing sky bands"
+        ]
+      }
+    }
+  }
+}

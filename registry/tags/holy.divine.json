@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "fc05f77ed56f5b0517e89d198a103a3920288fbb89bf24d985487576467895f4"
+    "effects/holy/divine.ts": "b638d225cedcf5858d131701cbdb283136816be2a7e59a13f32d7b5ba7f8bfbe"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -123,6 +123,16 @@
           "intense rapid halo pulse",
           "rushing dust zealous aura",
           "energetic quick glowing ring"
+        ]
+      },
+      "skyPulse": {
+        "e": [
+          "sky circle expanding and contracting",
+          "pulsing sky blue ring",
+          "breathing circle of starlight"
+        ],
+        "c": [
+          "stars around a widening ring"
         ]
       }
     },

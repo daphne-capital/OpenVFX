@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "destruction.unravelling-bridge",
+  "search": {
+    "variants": {
+      "lightBridge": {
+        "e": [
+          "sagging snapping light bridge",
+          "breaking luminous walkway"
+        ],
+        "c": [
+          "energy bridge collapse"
+        ]
+      }
+    }
+  }
+}

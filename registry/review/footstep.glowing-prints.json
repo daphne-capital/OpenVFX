@@ -1,6 +1,6 @@
 {
   "id": "footstep.glowing-prints",
-  "author": "build3-132",
+  "author": "astra-build-2176",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -11,6 +11,6 @@
     "shapes/footprint.ts": "7360f4d843965b0f55487f8541225e93c94a279c95b9b655089987c194c67ef8"
   },
   "sheet": "e7abe3d72c5d75a846006c8469ab252fe8d62367effe50d1f43f87e7b960168b",
-  "at": "2026-12-17T01:50:31.142Z",
+  "at": "2026-12-17T21:02:58.877Z",
   "history": []
 }

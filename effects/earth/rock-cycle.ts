@@ -175,6 +175,14 @@ export default defineEffect({
       params: { valleyWidth: 2, waterDepth: 5, grainSize: 0.77, driftSpeed: 2.2, density: 2.5, sway: 0, ripples: 0, cloud: 0.8 },
       parts: { bed: { off: true }, waterline: { off: true }, cloud: { size: 0.25 } },
     },
+    pinkBrine: {
+      about: 'Pale salt grains drift through shallow pink water above rippling bands of rose and blush.',
+      colors: ['#ff91b4', '#cf427a', '#ffd8d3', '#fff9ed'],
+      speed: 0.7,
+      glow: 0.45,
+      params: { waterDepth: 1.5, bedHeight: 1.6, valleyWidth: 3.4, bands: 5, grainSize: 1.1, density: 1.5, driftSpeed: 0.65, sway: 1.2, ripples: 3, cloud: 0 },
+      parts: { waterline: { size: 2, colors: ['#e34f88', '#ffafc8'] } },
+    },
     gildedSlate: {
       about: 'Fine gold dust glitters as it settles onto a ledge of layered slate.',
       colors: ['#d68c1e', '#bd7526', '#ffcd45', '#fff6c4'],

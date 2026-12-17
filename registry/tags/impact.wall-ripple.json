@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.wall-ripple",
+  "search": {
+    "variants": {
+      "dough": {
+        "e": [
+          "smoothing dough surface",
+          "kneaded dough settling flat"
+        ],
+        "c": [
+          "bread dough folds"
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/fire/spark-scatter-flight.ts": "25a4f946a17ec57e2176b99b7dba537e7248a1c238903edfa3ba4bbd5bab32d6",
+    "effects/fire/spark-scatter-flight.ts": "f86a35bf627c4de47df4016bdd7b4ece314cda9e3342f6286981f63df433982c",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "crimsonComet",
       "compactBurst",
       "starlightDrift",
+      "unwindingGust",
       "planktonScatter"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "crimsonComet": 2.66,
       "compactBurst": 2.128,
       "starlightDrift": 2.313,
+      "unwindingGust": 1.891,
       "planktonScatter": 1.54
     },
     "closest": {

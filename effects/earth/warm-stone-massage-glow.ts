@@ -445,6 +445,21 @@ export default defineEffect({
         sunMotes: { colors: ['#ffbf59', '#ff6321'] },
       },
     },
+    warmRoomGlow: {
+      about: 'A broad wash of warm amber light slowly brightens and dims across the room.',
+      colors: ['#ffac62', '#f59852', '#ffa558', '#ffb667'],
+      speed: 0.4,
+      scale: 1.8,
+      glow: 1.35,
+      params: { glowDepth: 1.65, sunAngle: 1.57 },
+      parts: {
+        cobbles: { off: true },
+        warmthRings: { off: true },
+        heatWisps: { off: true },
+        sunMotes: { off: true },
+        sheenSparks: { off: true },
+      },
+    },
     duskCooling: {
       about: 'Two quiet twilight stones holding a gentle rose-plum afterglow with sparse motes and no surface sparkles.',
       colors: ['#e88ca8', '#3d3354', '#f2b880', '#fff0f5'],

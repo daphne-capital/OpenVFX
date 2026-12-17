@@ -2,7 +2,7 @@
   "v": 1,
   "id": "energy.stethoscope-sound-ripples",
   "src": {
-    "effects/energy/stethoscope-sound-ripples.ts": "0679111ea27ad60039baaac05648b0c8e430b057e261ab5c4ecec2a8dab43546"
+    "effects/energy/stethoscope-sound-ripples.ts": "baec14e9564739c26124c597a6de39e30a6894090c7914e8d53c92d971d63ebc"
   },
   "kind": "rings",
   "kind2": null,
@@ -129,6 +129,16 @@
         "c": [
           "noise through a wall",
           "knock on a wall"
+        ]
+      },
+      "woodPanel": {
+        "e": [
+          "soft ripples across wooden panel",
+          "gentle rings on wood"
+        ],
+        "c": [
+          "warm panel vibration",
+          "fading honey coloured waves"
         ]
       }
     },
