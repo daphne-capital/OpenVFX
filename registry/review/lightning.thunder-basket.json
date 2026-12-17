@@ -1,0 +1,15 @@
+{
+  "id": "lightning.thunder-basket",
+  "author": "astra-build-57",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/lightning/thunder-basket.ts": "bbc225abba1d39aeca6cd998453050d82b60fcc178c17de79017cfe0e1308ddd",
+    "shapes/thunder-basket.ts": "41c958a28e8f4c38ac2b3afee33d92789ac825323af5fa7ecd4d952423324041"
+  },
+  "sheet": "b281643bd132d899c1d18451284bb4ed4470856366030e9914c4efb98688e84b",
+  "at": "2026-12-17T00:56:25.412Z",
+  "history": []
+}

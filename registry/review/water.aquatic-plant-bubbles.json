@@ -1,0 +1,15 @@
+{
+  "id": "water.aquatic-plant-bubbles",
+  "author": "build3-47",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/aquatic-plant-bubbles.ts": "45cb2e2f1adb9eabedef44e1443ae4ca9e731e5b6b6b225a1ff52e5bb555ae28",
+    "shapes/aquatic-plant-bubbles.ts": "a39af027765f9e0d65ee8a88148d391af8ea4515e2c94cf0fba3771082c7e36d"
+  },
+  "sheet": "c4b3961f330e1b9da0fad09bb8f2b92a001834c5a4fac53fb9f954671793290b",
+  "at": "2026-12-17T00:50:33.308Z",
+  "history": []
+}

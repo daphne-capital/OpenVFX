@@ -1,0 +1,79 @@
+import { defineEffect, keys } from '../../core/index.ts';
+import type { Fx, ShapeSpec } from '../../core/index.ts';
+import { wetMetalGlare } from '../../shapes/wet-metal-glare.ts';
+
+type Params = 'span' | 'angle' | 'band' | 'rows' | 'bead' | 'rays' | 'crossing';
+
+function shine(fx: Fx<Params>, calm: boolean) {
+  const { span, angle, band, rows, bead, rays, crossing } = fx.p;
+  const radius = span * Math.sqrt(fx.intensity);
+  const open = keys([0, 0], [0.09, 0.88], [0.17, 1], [0.67, 1], [0.82, 0.62], [0.95, 0]);
+  const path = keys([0, -1], [crossing, 0], [0.93, 1.05]);
+  const x = (u: number) => calm ? 0.12 * path(u) : path(u);
+  const shared: ShapeSpec = {
+    dur: fx.duration, color: 'primary', glow: 0, rot: angle,
+    size: u => radius * open(u),
+  };
+  const surface = { band, rows, bead, x, grain: fx.rand.range(1, 18) };
+  fx.shape(wetMetalGlare, {
+    ...shared, name: 'metal', color: 'secondary', color2: 'primary', color3: 'accent',
+    p: { ...surface, pass: 0 },
+  });
+  fx.shape(wetMetalGlare, {
+    ...shared, name: 'sheen', color2: 'accent', color3: 'core',
+    p: { ...surface, pass: 1 }, glow: 0.35,
+  });
+  fx.shape(wetMetalGlare, {
+    ...shared, name: 'droplets', color: 'secondary', color2: 'accent', color3: 'core',
+    p: { ...surface, pass: 2 },
+  });
+  const peak = keys([0, 0], [crossing - 0.19, 0.1], [crossing, 1], [crossing + 0.14, 0.38], [0.89, 0]);
+  fx.shape(wetMetalGlare, {
+    ...shared, name: 'flare', color2: 'accent', color3: 'core',
+    p: { pass: 3, x, rays: u => rays * peak(u) * (calm ? 0.55 : 1) }, glow: 0.8,
+  });
+  fx.sound('sparkle', { at: crossing * fx.duration, volume: 0.32 });
+}
+
+export default defineEffect({
+  id: 'light.wet-metal-glare',
+  title: 'Wet metal glare',
+  category: 'light',
+  use: 'Centre this passing reflection on rain-beaded metal when a dropped item catches the light.',
+  find: {
+    en: ['bright glare on wet metal', 'brushed steel reflection', 'water beads on chrome', 'specular highlight sweep'],
+    zh: ['湿金属反光', '拉丝钢板高光', '镀铬表面水珠', '金属眩光扫过'],
+  },
+  events: ['item.drop'],
+  timing: 'once',
+  duration: 0.88,
+  extent: 2.24,
+  extentMax: 3.7,
+  kind: 'sweep',
+  objects: ['metal'],
+  params: {
+    span: { default: 1.95, min: 1.3, max: 2.65, about: 'Half the width of the reflection in units.' },
+    angle: { default: 0.16, min: -0.52, max: 0.52, about: 'Tilt of the polished edge in radians.' },
+    band: { default: 0.22, min: 0.1, max: 0.4, about: 'Width of the travelling strip of light.' },
+    rows: { default: 3.2, min: 2, max: 5, about: 'Number of rows of scattered water beads.' },
+    bead: { default: 0.36, min: 0.26, max: 0.45, about: 'Water bead radius as a share of spacing.' },
+    rays: { default: 0.69, min: 0.45, max: 0.9, about: 'Reach of the flare at the brightest reflection.' },
+    crossing: { default: 0.42, min: 0.29, max: 0.57, about: 'Fraction of the play when the light crosses centre.' },
+  },
+  variants: {
+    copper: {
+      about: 'A broad warm sunset reflection on hammered copper.',
+      colors: ['#f49b4c', '#84382a', '#ffd98a'], params: { band: 0.38, rows: 2.4, angle: -0.24 },
+    },
+    mist: {
+      about: 'Fine condensation and a soft diffuse sheen on cool steel.',
+      colors: ['#9cceda', '#2e506d', '#d3f9ff'], params: { rows: 5, bead: 0.28, rays: 0.45 }, speed: 0.72,
+    },
+    glancing: {
+      about: 'A quick narrow flash skims large drops at a steep angle.',
+      params: { angle: 0.5, band: 0.1, crossing: 0.32, rays: 0.87, bead: 0.43 }, speed: 1.3,
+    },
+  },
+  build: fx => shine(fx, false),
+  reduced: fx => shine(fx, true),
+});

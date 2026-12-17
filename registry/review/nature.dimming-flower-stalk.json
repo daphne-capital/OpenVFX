@@ -1,0 +1,17 @@
+{
+  "id": "nature.dimming-flower-stalk",
+  "author": "build3-48",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/dimming-flower-stalk.ts": "91dbb85f0e846b72f8a9d6ec6e7651f6fc1697bdbb1ef37b51a7d0e134d33b7b",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/dimming-flower.ts": "0e6c62dca4aad5a9ee016bf6dbc385e30718b421892625a11c9796d1ae67b53d",
+    "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
+  },
+  "sheet": "942f76fbac53bf20299461801c4e1121322a4b76ead6e6e58b694037af1d9e1f",
+  "at": "2026-12-17T00:49:17.760Z",
+  "history": []
+}
