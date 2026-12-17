@@ -155,7 +155,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       if (canvas.width < w) canvas.width = w;
       if (canvas.height < h) canvas.height = h;
       const frame = vfx.needsBackdrop
-        ? vfx.frame(undefined, false, { probe: inView(backdrop.read(ctx.canvas), viewProj, false, w / ctx.canvas.width, h / ctx.canvas.height) })
+        ? vfx.frame(undefined, false, { probe: inView(backdrop.sample(vfx, ctx.canvas), viewProj, false, w / ctx.canvas.width, h / ctx.canvas.height) })
         : vfx.frame();
       // The game's own canvas is the scene. It is the size of the target, so screen positions line up one to one.
       const picture = hasWarp(frame) && ctx.canvas.width === w && ctx.canvas.height === h ? scene.upload(ctx.canvas) : null;
@@ -209,7 +209,7 @@ function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
       const camera = () => fixed ? new DOMMatrix().scale(w / width, h / height) : ctx.getTransform();
       const measured = vfx.needsBackdrop ? camera() : null;
       const frame = measured
-        ? vfx.frame(undefined, false, { probe: through(backdrop.read(ctx.canvas), measured, ctx.canvas.width, ctx.canvas.height) })
+        ? vfx.frame(undefined, false, { probe: through(backdrop.sample(vfx, ctx.canvas), measured, ctx.canvas.width, ctx.canvas.height) })
         : vfx.frame();
       if (!frame.items.length) return;
       if (canvas.width !== w) canvas.width = w;

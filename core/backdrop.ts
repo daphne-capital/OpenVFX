@@ -19,13 +19,18 @@ export function backdropOf(game: Game, style?: Styling['backdrop'] | null, measu
   return game.profile?.backdrop === 'light' ? 'light' : 'dark';
 }
 
+function quarter(time: number): number {
+  return Math.floor(time * 4 + 1e-9);
+}
+
 /** Sample one-shots only at their first draw. Long-lived plays can move, or the camera can move around them. */
 export class AutoBackdrop {
   choice?: Backdrop;
   private last?: number;
 
   due(now: number, cyclic: boolean): boolean {
-    return this.last === undefined || (cyclic && (now < this.last || now - this.last >= 0.25));
+    // Use the player's clock, not the start of each play. Allow for accumulated fractional frame steps.
+    return this.last === undefined || (cyclic && (now < this.last || quarter(now) > quarter(this.last)));
   }
 
   sample(now: number, brightness: number | null): void {

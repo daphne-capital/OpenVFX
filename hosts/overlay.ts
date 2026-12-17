@@ -421,7 +421,7 @@ export function mountGameOverlay(target: HTMLElement, options: OverlayOptions): 
       const measure = vfx.needsBackdrop && (target instanceof HTMLCanvasElement || target instanceof HTMLImageElement || target instanceof HTMLVideoElement);
       if (measure && camera) cameraMatrix(camera, box.screenWidth, box.screenHeight, matrix);
       const frame = measure
-        ? vfx.frame(undefined, false, { probe: through(backdrop.read(target), matrix, box.screenWidth, box.screenHeight) })
+        ? vfx.frame(undefined, false, { probe: through(backdrop.sample(vfx, target), matrix, box.screenWidth, box.screenHeight) })
         : vfx.frame();
       // An idle overlay clears once and then leaves its canvas alone, so it costs nothing while no effect plays.
       // Before that it draws for as long as a shader built at mount still waits for its first, empty draw.

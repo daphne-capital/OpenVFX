@@ -33,6 +33,7 @@ import { compose, sequence } from '../core/compose.ts';
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { Snapshot } from './lib/backdrop-probe.ts';
 import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
@@ -357,6 +358,7 @@ export interface OpenGames2DHost extends OpenGamesBridge {
 export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions): OpenGames2DHost {
   const renderer = createGl2Renderer(stage.gl);
   const backdrop = textureProbe(stage.gl);
+  const snapshot = new Snapshot();
   const lastViewProj = new Float32Array(16);
   // Stereo pan from where the effect is on screen, using the matrix of the last frame drawn.
   const pan = (x: number, y: number): number =>
@@ -381,13 +383,17 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
       const vfx = bridge.vfx;
       // An idle host adds no command at all, so the engine's frame is exactly what it would be without OpenVFX.
       if (vfx.active === 0) return;
-      // The stage supplies the scene and the camera only inside the queued command. Build the frame once, there
-      // when a measurement is due, otherwise here as usual so idle frames and ordinary plays need no scene copy.
-      const ready = vfx.needsBackdrop ? null : vfx.frame();
+      // Only a fresh snapshot needs the queued command's scene and camera. On a cache hit, build now so
+      // we can tell the stage whether it needs a full-size copy for a warp, just as for a fixed backdrop.
+      const measure = vfx.needsBackdrop;
+      const ready = !measure ? vfx.frame() : snapshot.due(vfx) ? null
+        : vfx.frame(undefined, false, { probe: snapshot.current });
       if (ready && ready.items.length === 0) return;
       stage.drawCustom((d) => {
         lastViewProj.set(d.viewProj);
-        const frame = ready ?? vfx.frame(undefined, false, { probe: backdrop.read(d.scene, d.width, d.height, d.viewProj) });
+        const frame = ready ?? vfx.frame(undefined, false, {
+          probe: snapshot.sample(vfx, () => backdrop.read(d.scene, d.width, d.height, d.viewProj)),
+        });
         renderer.draw(frame, { viewProj: d.viewProj, width: d.width, height: d.height, pixelRatio: d.dpr, scene: d.scene });
       }, !ready || hasWarp(ready) ? { scene: true } : undefined);
     },

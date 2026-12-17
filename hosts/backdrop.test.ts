@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { neon } from '../themes/neon.ts';
 import { ortho2d } from '../render/gl2/renderer.ts';
-import { inView, pixelsProbe, SceneProbe, through } from './lib/backdrop-probe.ts';
+import { inView, pixelsProbe, SceneProbe, Snapshot, through } from './lib/backdrop-probe.ts';
 
 function split(vertical = false) {
   const data = new Uint8ClampedArray(16 * 8 * 4);
@@ -41,4 +42,24 @@ test('transparent or missing scenes have no reading; premultiplied and ordinary 
   const pixel = (p: number[], premultiplied = false) => pixelsProbe(p, 1, 1, premultiplied)(0.5, 0.5, 1, 1);
   assert.equal(pixel([128, 128, 128, 128], true), pixel([255, 255, 255, 128]));
   assert.ok((pixel([0, 255, 0, 255]) ?? 0) > (pixel([0, 0, 255, 255]) ?? 1));
+});
+
+test('a host shares each snapshot for the configured interval, including unreadable pictures', () => {
+  for (const [backdropIntervalMs, gap] of [[undefined, 200], [NaN, 200], [10, 100], [150, 150], [500, 250]] as const) {
+    const cache = new Snapshot();
+    const clock = { time: 1, options: { theme: neon, effects: [], backdropIntervalMs } };
+    let reads = 0;
+    const read = () => { reads++; return reads === 1 ? split() : () => null; };
+    assert.equal(cache.sample(clock, read)(0.75, 0.5, 0.1, 0.1), 1);
+    clock.time += (gap - 1) / 1000;
+    assert.equal(cache.sample(clock, read)(0.25, 0.5, 0.1, 0.1), 0);
+    assert.equal(reads, 1);
+    clock.time += 0.001;
+    assert.equal(cache.sample(clock, read)(0.25, 0.5, 0.1, 0.1), null);
+    cache.sample(clock, read);
+    assert.equal(reads, 2);
+    clock.time = 0;
+    cache.sample(clock, read);
+    assert.equal(reads, 3);
+  }
 });

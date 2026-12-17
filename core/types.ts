@@ -888,6 +888,8 @@ export interface VfxOptions {
   profile?: Profile;
   /** 'light' draws glow as colour. 'auto' measures the scene under each play on supported hosts. Default 'dark'. */
   backdrop?: Profile['backdrop'];
+  /** Minimum game-time gap between automatic scene snapshots, in milliseconds. Default 200, held to 100..250. */
+  backdropIntervalMs?: number;
   /** 0..1 scales particle counts. Change it while the game runs with vfx.setOptions(). */
   density?: number;
   /**

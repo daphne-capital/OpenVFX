@@ -132,3 +132,18 @@ test('a throwing probe records an unavailable sample instead of retrying on ever
     assert.deepEqual(paint(vfx, () => 1), [fixed(timing === 'loop' ? 'light' : 'dark')]);
   }
 });
+
+test('staggered loops recheck together on the player clock, including fractional updates and seeks', () => {
+  const vfx = player({ backdrop: 'auto' }, 'loop');
+  const calls: number[] = [];
+  const probe = (x: number) => { calls.push(x); return 1; };
+  for (let i = 0; i < 15; i++) {
+    if (i === 0 || i === 10) vfx.play('aura.probe', { x: i });
+    vfx.update(1 / 60);
+    paint(vfx, probe);
+  }
+  assert.deepEqual(calls, [0, 10, 0, 10]);
+  assert.equal(vfx.needsBackdrop, false);
+  vfx.setTime(0.2);
+  assert.equal(vfx.needsBackdrop, true);
+});

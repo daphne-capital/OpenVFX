@@ -1,5 +1,6 @@
-// A host takes one small snapshot before drawing effects, shared by every play due on this frame.
+// A host takes one small snapshot before drawing effects, shared across plays and frames.
 import type { BackdropProbe } from '../../core/backdrop.ts';
+import type { Vfx } from '../../core/player.ts';
 
 export const WIDTH = 64;
 export const HEIGHT = 40;
@@ -51,8 +52,37 @@ export function inView(probe: BackdropProbe, view: Float32Array, bottomUp = fals
   }, 2 / sx, 2 / sy);
 }
 
-/** Reuse the readback canvas, not its contents: a later draw can have an entirely different picture. */
+type Clock = Pick<Vfx, 'time' | 'options'>;
+
+/** Cache the picture, not a play's location or colour. A seek backwards invalidates the snapshot. */
+export class Snapshot {
+  private at?: number;
+  private probe = unavailable;
+
+  get current(): BackdropProbe { return this.probe; }
+
+  due({ time, options }: Clock): boolean {
+    const ms = options.backdropIntervalMs ?? 200;
+    const interval = Number.isFinite(ms) ? Math.max(100, Math.min(250, ms)) : 200;
+    return this.at === undefined || time < this.at || (time - this.at) * 1000 + 1e-6 >= interval;
+  }
+
+  sample(clock: Clock, read: () => BackdropProbe): BackdropProbe {
+    if (this.due(clock)) {
+      this.at = clock.time;
+      this.probe = read();
+    }
+    return this.probe;
+  }
+}
+
 export class SceneProbe {
+  private snapshot = new Snapshot();
+
+  sample(clock: Clock, source: TexImageSource | (() => TexImageSource | null)): BackdropProbe {
+    return this.snapshot.sample(clock, () => this.read(typeof source === 'function' ? source() : source));
+  }
+
   private ctx?: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
 
   read(source: TexImageSource | null): BackdropProbe {
