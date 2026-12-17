@@ -25,12 +25,28 @@ async function measure(ids, options) {
       try { sources.set(id, inputs(ROOT, id)); }
       catch (error) { failed++; console.error(`${id}: ${error.message}`); }
     }
-    if (!sources.size) continue;
-    const batch = [...sources.keys()];
-    const script = await bundle('tools/stage/fit.ts', { only: batch.map(effectFile) });
-    const { page, close, problems, warnings } = await openPage({ script, software: options.software });
+    if (sources.size) await runBatch([...sources.keys()], sources);
+  }
+
+  async function runBatch(batch, sources) {
+    let browser;
     try {
-      if (problems.length) throw new Error(problems.join('; '));
+      const script = await bundle('tools/stage/fit.ts', { only: batch.map(effectFile) });
+      browser = await openPage({ script, software: options.software });
+      const ready = await browser.page.evaluate(() => typeof window.__fit === 'function');
+      if (browser.problems.length || !ready) throw new Error(browser.problems.join('; ') || 'fit stage failed to load');
+    } catch (error) {
+      await browser?.close();
+      if (batch.length > 1) {
+        for (const id of batch) await runBatch([id], sources);
+      } else {
+        failed++;
+        console.error(`${batch[0]}: ${error.message}`);
+      }
+      return;
+    }
+    const { page, close, problems, warnings } = browser;
+    try {
       for (const id of batch) {
         try {
           const { src, off } = sources.get(id);

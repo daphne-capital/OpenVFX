@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { ROOT, effectFile, fileHash } from './lib/evidence.mjs';
@@ -17,9 +19,7 @@ function readings() {
 }
 
 function fixture(t) {
-  const scratch = join(ROOT, '.work', 'context-fit');
-  mkdirSync(scratch, { recursive: true });
-  const root = mkdtempSync(join(scratch, 'fixture-'));
+  const root = mkdtempSync(join(tmpdir(), 'openvfx-fit-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const save = (path, x) => {
     const file = join(root, path);
@@ -146,4 +146,29 @@ test('explicit-only fit jobs need the exact grid, accept only grades and cannot 
   save(write.path, r);
   save(file, 'changed');
   assert.deepEqual(fit.collect(job, answer, ctx), []);
+});
+
+// Run the real bundler and browser without putting broken sources in the checkout.
+test('a build error or a browser load error isolates only that id and still prints the summary', (t) => {
+  const { root, save, ctx } = fixture(t);
+  for (const dir of ['node_modules', 'core', 'elements', 'themes', 'events', 'hosts', 'render', 'shapes']) {
+    symlinkSync(join(ROOT, dir), join(root, dir), 'junction');
+  }
+  for (const path of ['package.json', 'tools/lib', 'tools/stage', 'tools/fit.mjs', 'tools/render.mjs', effectFile('impact.hit-spark')]) {
+    cpSync(join(ROOT, path), join(root, path), { recursive: true });
+  }
+  save(effectFile('impact.syntax'), 'export default { broken: ;');
+  save(effectFile('impact.load'), 'if (typeof window !== "undefined") throw new Error("fixture load failure"); export default {};');
+  for (const [id, why] of [['impact.syntax', /Build failed/], ['impact.load', /fixture load failure/]]) {
+    const result = spawnSync(process.execPath, ['tools/fit.mjs', 'measure', id, 'impact.hit-spark', '--software'], {
+      cwd: root, encoding: 'utf8',
+    });
+    assert.equal(result.status, 1, result.stderr);
+    assert.ok(result.stderr.includes(id + ':'), result.stderr);
+    assert.match(result.stderr, why);
+    assert.match(result.stdout, /1 measured, 0 critic records kept, 1 failed in/);
+    assert.equal(problem(ctx.readJson(fitFile('impact.hit-spark')), 'impact.hit-spark', root), '');
+    assert.equal(ctx.readJson(fitFile(id)), null);
+    rmSync(join(root, fitFile('impact.hit-spark')));
+  }
 });
