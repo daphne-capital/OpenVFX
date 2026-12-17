@@ -6,6 +6,7 @@ import { programKey } from './glsl.ts';
 import type { ProgramBlend, ProgramUse } from './glsl.ts';
 import { Builder } from './layers.ts';
 import type { LayerUse } from './layers.ts';
+import { profileOptions } from './profile.ts';
 import { resolveIntensity, resolveLook, resolveParams, resolveStyle } from './resolve.ts';
 import { partLook, slotsOf, styledLook, styledTheme } from './style.ts';
 import type { PartMods, Style } from './style.ts';
@@ -118,7 +119,7 @@ export interface WarmOptions {
 
 /** The part of a game's options that decides which programs its effects can need. */
 export type ProgramSource = Pick<VfxOptions, 'theme' | 'effects'>
-  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'sceneImage'>>;
+  & Partial<Pick<VfxOptions, 'element' | 'styles' | 'events' | 'combos' | 'backdrop' | 'sceneImage' | 'profile' | 'gravity'>>;
 
 /** A Builder that also keeps the program each layer it is given is drawn with. Nothing it builds is ever drawn. */
 class Probe extends Builder {
@@ -252,7 +253,7 @@ function programsUnder(game: ProgramSource, def: EffectDef, seen: readonly (Styl
   for (const styles of seen) trials.push({ styles });
   const found: ProgramUse[] = [];
   for (const trial of trials) {
-    const st = resolveStyle(def, trial.styles, () => {});
+    const st = resolveStyle(def, trial.styles, () => {}, game);
     const reduced = trial.reduced === true || st.reduced;
     const b = new Probe({
       def, look: lookUnder(game, def, st, looks), params: resolveParams(def, trial.params ? ends(def, trial.params) : st.params),
@@ -285,6 +286,7 @@ function programsUnder(game: ProgramSource, def: EffectDef, seen: readonly (Styl
  * missing is built the first time it is drawn, as it always was.
  */
 export function* programsOf(game: ProgramSource, o: WarmOptions = {}): Generator<ProgramUse, void, undefined> {
+  game = profileOptions(game);
   const seen = seenStyles(game);
   const looks = new Map<string, Look>();
   const extra = (['multiply', 'screen'] as const).filter((blend) => o.blends?.includes(blend));

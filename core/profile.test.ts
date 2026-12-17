@@ -7,6 +7,7 @@ import hit from '../effects/impact/hit-spark.ts';
 import column from '../effects/smoke/column.ts';
 import { fire } from '../elements/index.ts';
 import { neon } from '../themes/neon.ts';
+import { programsOf } from './describe.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS } from './glsl.ts';
 import { createVfx } from './player.ts';
@@ -69,6 +70,13 @@ test('an explicit style, a binding, a play and a live restyle can replace profil
   const run = draw(tagged, { profile: top });
   run.handle.style({ gravity: 1 });
   assert.deepEqual(run.vfx.frame(), draw(tagged).frame);
+});
+
+test('warm-up follows profile part switches and the styles that override them', () => {
+  const game = { theme: neon, effects: [tagged], profile: real };
+  const programs = (options: VfxOptions) => [...programsOf(options)].map(p => p.shape?.name ?? p.kind);
+  assert.deepEqual(programs(game), ['marks']);
+  assert.deepEqual(programs({ ...game, styles: { '*': { parts: { ring: { off: false } } } } }), ['ring', 'marks']);
 });
 
 test('size and quality multiply the global budget without changing the unit; small views omit detail only', () => {
