@@ -2,6 +2,49 @@
   "v": 1,
   "id": "light.swinging-weight-glint",
   "search": {
+    "en": {
+      "e": [
+        "pendulum bob catching light",
+        "swinging ball with star flash",
+        "glinting weight on cord",
+        "pendulum with glowing arc trail",
+        "swaying weight flashing periodically",
+        "shining bob swinging against wall"
+      ],
+      "c": [
+        "clock pendulum sparkle",
+        "plumb line swinging",
+        "glowing pendulum trail",
+        "metal ball on string",
+        "weight swinging side to side",
+        "flashing pendulum reflection",
+        "oscillating suspended ball",
+        "hanging bob with afterimage",
+        "pendulum crossing center",
+        "rocking clock weight",
+        "shiny hanging counterweight"
+      ],
+      "l": [
+        "hypnosis animation",
+        "clockwork mechanism",
+        "pendulum trap",
+        "timing puzzle",
+        "rhythmic motion",
+        "physics demonstration"
+      ]
+    },
+    "zh": {
+      "e": [
+        "摆锤摆动反光",
+        "绳上重球闪光",
+        "带光迹的钟摆"
+      ],
+      "c": [
+        "悬挂重物摇摆",
+        "铅锤晃动",
+        "钟摆闪光"
+      ]
+    },
     "variants": {
       "twin": {
         "e": [
@@ -12,7 +55,40 @@
         "c": [
           "two weights swinging catching light"
         ]
+      },
+      "trio": {
+        "e": [
+          "three pendulums with rippling glints"
+        ],
+        "c": [
+          "row of three weights",
+          "slow pendulum wave",
+          "sequential bob reflections"
+        ]
+      },
+      "heavy": {
+        "e": [
+          "large brass pendulum swinging slowly"
+        ],
+        "c": [
+          "long cord heavy bob",
+          "wide brass weight swing",
+          "oversized clock pendulum"
+        ]
+      },
+      "tick": {
+        "e": [
+          "small fast flashing pendulum"
+        ],
+        "c": [
+          "rapid ticking weight",
+          "frequent little glints",
+          "quick bob oscillation"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:27.978Z",
+    "src": "cb1e52c60a689836c0935aaa66624c74548670db931f85630dc2eb0cfba49ce1"
   }
 }

@@ -2,6 +2,55 @@
   "v": 1,
   "id": "shadow.stretching-arc",
   "search": {
+    "en": {
+      "e": [
+        "rotating rock shadow",
+        "stone shadow growing longer",
+        "sundial shadow sweep",
+        "pivoting shadow of a stone",
+        "rock shadow time lapse",
+        "shadow swings and stretches",
+        "moving shadow around monolith"
+      ],
+      "c": [
+        "sun clock animation",
+        "shadows getting longer",
+        "ground shadow rotation",
+        "short to long shadow",
+        "shadow tracking the sun",
+        "standing stone shadow",
+        "afternoon shadow movement",
+        "sun angle change",
+        "sweeping pool of shade",
+        "shadow across sunlit ground",
+        "shifting daylight on rock"
+      ],
+      "l": [
+        "passage of time",
+        "day cycle transition",
+        "hours passing",
+        "waiting until evening",
+        "ancient sundial puzzle",
+        "time skip cutscene",
+        "sunset lighting"
+      ]
+    },
+    "zh": {
+      "e": [
+        "石头影子转动拉长",
+        "日晷投影移动",
+        "石影随日光旋转"
+      ],
+      "c": [
+        "影子由短变长",
+        "地面光影变化",
+        "午后日影"
+      ],
+      "l": [
+        "时间流逝",
+        "昼夜交替"
+      ]
+    },
     "variants": {
       "slowRock": {
         "e": [
@@ -11,7 +60,32 @@
         "c": [
           "time lapse over rocks"
         ]
+      },
+      "winterSpire": {
+        "e": [
+          "rock spire shadow on ice",
+          "thin blue stone shadow"
+        ],
+        "c": [
+          "icy ground shadow",
+          "needle shaped rock",
+          "winter sundial"
+        ]
+      },
+      "fastDusk": {
+        "e": [
+          "rapid dusk shadow sweep",
+          "shadow swinging wide at sunset"
+        ],
+        "c": [
+          "sudden nightfall",
+          "accelerated evening transition",
+          "fast moving floor shadow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:28.032Z",
+    "src": "cd1718d74f16560ea15d3531ae0d6011d590cdd9a3067d726eda412f7c093f96"
   }
 }

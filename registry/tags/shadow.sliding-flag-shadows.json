@@ -2,6 +2,55 @@
   "v": 1,
   "id": "shadow.sliding-flag-shadows",
   "search": {
+    "en": {
+      "e": [
+        "flag shadow on deck",
+        "fluttering pennant shadow",
+        "flag silhouette crossing floorboards",
+        "rippling banner shadow",
+        "flag shadow moving right",
+        "pennant shadow on wood",
+        "flag and pole shadow"
+      ],
+      "c": [
+        "flagpole silhouette",
+        "flapping flag outline",
+        "shadow sweeping across planks",
+        "banner blowing in wind",
+        "notched flag silhouette",
+        "windblown cloth shadow",
+        "deck shadows",
+        "sunlit wooden boards",
+        "moving mast shadow",
+        "waving standard silhouette",
+        "flag in a breeze"
+      ],
+      "l": [
+        "ship deck",
+        "windy pier",
+        "harbor scenery",
+        "seaside boardwalk",
+        "sailing adventure",
+        "capture point flag",
+        "dockside sunlight"
+      ]
+    },
+    "zh": {
+      "e": [
+        "甲板上的旗影",
+        "旗帜投影随风摆动",
+        "木板上掠过的旗影"
+      ],
+      "c": [
+        "旗杆剪影",
+        "飘动的旗帜",
+        "木地板光影"
+      ],
+      "l": [
+        "海港码头",
+        "帆船甲板"
+      ]
+    },
     "variants": {
       "lampOnWood": {
         "e": [
@@ -11,7 +60,32 @@
         "c": [
           "shadow across wooden floorboards"
         ]
+      },
+      "swallowtail": {
+        "e": [
+          "forked pennant shadow",
+          "whipping swallowtail flag shadow"
+        ],
+        "c": [
+          "split tail banner",
+          "rapid flag flutter",
+          "weathered gray decking"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "evening flag shadow on cedar",
+          "slow sunset banner shadow"
+        ],
+        "c": [
+          "soft elongated deck shadow",
+          "wide red planks",
+          "late day shade"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:28.032Z",
+    "src": "60fc89707bbea6b72926d84f464ae86390a2289cc023b2ee37586ee4651c996e"
   }
 }

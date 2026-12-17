@@ -2,6 +2,49 @@
   "v": 1,
   "id": "light.swinging-red-lights",
   "search": {
+    "en": {
+      "e": [
+        "swinging red emergency lamps",
+        "flickering red ceiling lights",
+        "three swaying warning lamps",
+        "red pendants blinking on cables",
+        "faulty lamps swinging overhead",
+        "swinging red beams on floor"
+      ],
+      "c": [
+        "dangling alarm lights",
+        "flickering corridor lamps",
+        "red spotlights sweeping floor",
+        "hanging lights cutting out",
+        "swaying cones of light",
+        "unstable red lighting",
+        "moving pools of red light",
+        "warning bulbs on wires",
+        "overhead lamps rocking",
+        "lights blinking out of sync",
+        "emergency lights in hallway"
+      ],
+      "l": [
+        "power failure",
+        "horror corridor",
+        "red alert",
+        "damaged spaceship interior",
+        "lockdown lighting",
+        "industrial danger zone"
+      ]
+    },
+    "zh": {
+      "e": [
+        "红色警示灯摇晃闪烁",
+        "晃动的红色吊灯",
+        "走廊应急灯忽明忽暗"
+      ],
+      "c": [
+        "红光扫过地面",
+        "警报灯闪烁",
+        "电力故障"
+      ]
+    },
     "variants": {
       "sensorBeam": {
         "e": [
@@ -11,7 +54,30 @@
         "c": [
           "sweeping detector light"
         ]
+      },
+      "station": {
+        "e": [
+          "four cool swaying inspection lamps"
+        ],
+        "c": [
+          "short cable work lights",
+          "gentle overhead lamp sway",
+          "cool station lighting"
+        ]
+      },
+      "blackout": {
+        "e": [
+          "two low swinging amber lamps"
+        ],
+        "c": [
+          "wide flickering amber pools",
+          "failing passage lights",
+          "dim yellow blackout lighting"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:49:27.978Z",
+    "src": "df209a99d925f6271e787b03911c5ae650d3141759f9af960241396f92a8dc3c"
   }
 }
