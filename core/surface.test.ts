@@ -17,7 +17,7 @@ const effects = [hit, metal, chips, dust, splash, ice, grass];
 const expected: Record<Surface, [EffectDef, number, number, string?]> = {
   metal: [metal, 0.72, 1], stone: [chips, 0.65, 0.7, 'concrete'], dirt: [chips, 0.7, 0.85, 'dirt'],
   sand: [dust, 1.45, 1.15, 'sand'], water: [splash, 1.15, 1], wood: [chips, 0.78, 0.85, 'wood'],
-  flesh: [splash, 0.7, 0.75], ice: [ice, 0.75, 0.95], grass: [grass, 0.85, 1], snow: [dust, 1.45, 1.15, 'snow'],
+  flesh: [splash, 1.32, 1], ice: [ice, 0.75, 0.95], grass: [grass, 0.85, 1], snow: [dust, 1.45, 1.15, 'snow'],
 };
 const surfaces = Object.keys(expected) as Surface[];
 const player = (options: Partial<VfxOptions> = {}) => createVfx({ theme: neon, effects, lights: true, ...options });
@@ -86,6 +86,25 @@ for (const route of ['companion style', 'global style', 'play colors', 'handle.s
     }
   });
 }
+
+test('powder spreads along the ground at the contact and the flesh spray has visible drops', () => {
+  for (const surface of ['sand', 'snow', 'flesh'] as const) {
+    const fx = player({ yDown: true, unit: 48 });
+    fx.play(blank, { surface, surfaceNormal: [0, -1], seed: 21 });
+    fx.setTime(0.18);
+    const { items, marks, markCount } = fx.frame();
+    if (surface === 'flesh') {
+      assert.ok(markCount >= 10);
+      assert.ok(Math.hypot(marks[4]!, marks[5]!) > 6, 'a distinct droplet, not a pinprick');
+    } else {
+      const cloud = items.find((item) => item.kind === 'shape');
+      assert.ok(cloud);
+      const width = Math.hypot(cloud.u[0], cloud.v[0]);
+      const height = Math.hypot(cloud.u[1], cloud.v[1]);
+      assert.ok(width > 2 * height && Math.abs(cloud.pos[1]) < height / 2, surface);
+    }
+  }
+});
 
 test('every spray actually travels out along the normal, including upward- and backward-authored particles', () => {
   for (const surface of surfaces) {

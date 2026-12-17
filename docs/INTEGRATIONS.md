@@ -218,8 +218,8 @@ The companion adds no extra sound or camera shake.
 | --- | --- | --- |
 | `metal` | `impact.bullet-ricochet` | Hot sparks without the tracer |
 | `stone`, `dirt`, `wood` | `impact.surface-hit` | Grey dust and chips, earthy clods, or tan splinters and sawdust |
-| `sand`, `snow` | `footstep.dust` | Golden grains or a soft white puff |
-| `water`, `flesh` | `footstep.splash` | Blue droplets and ripples, or a few muted red drops without rings |
+| `sand`, `snow` | `footstep.dust` | A low fan of golden sand or soft white powder |
+| `water`, `flesh` | `footstep.splash` | Blue droplets and ripples, or a fan of red droplets without rings |
 | `ice` | `ice.hockey-stop-ice-spray` | Blue shards without skate tracks |
 | `grass` | `nature.leaf-dust-puff` | Green clippings without the whole leaf |
 

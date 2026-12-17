@@ -13,7 +13,12 @@ interface Reaction {
 const off = { off: true };
 const up = { rotation: -Math.PI / 2 };
 const chips = { scorch: off, flash: off, light: off };
-const heel = { rotation: 0.56 - Math.PI };
+// Flatten the heel puff along the contact plane, leaving the grains room to fan out sideways.
+const powder: Styling['parts'] = {
+  scuff: off,
+  puff: { rotation: -2.6, offset: [-0.17, 0], size: 1.5 },
+  specks: { rotation: -2.88, size: 1.2 }, wisps: { rotation: -2.48, size: 1.25 },
+};
 
 export const SURFACES: Readonly<Record<Surface, Reaction>> = {
   metal: {
@@ -28,7 +33,10 @@ export const SURFACES: Readonly<Record<Surface, Reaction>> = {
   dirt: { effect: 'impact.surface-hit', style: { variant: 'dirt', scale: 0.7, intensity: 0.85, parts: chips } },
   sand: {
     effect: 'footstep.dust',
-    style: { variant: 'sand', scale: 1.45, intensity: 1.15, parts: { scuff: off, puff: { rotation: -2.82 }, specks: heel, wisps: heel } },
+    style: {
+      variant: 'sand', scale: 1.45, intensity: 1.15, stretch: [0.72, 2.05],
+      params: { kickBack: 0.74, lift: 0.55, specks: 10, billow: 1.1 }, parts: powder,
+    },
   },
   water: {
     effect: 'footstep.splash',
@@ -41,8 +49,8 @@ export const SURFACES: Readonly<Record<Surface, Reaction>> = {
   flesh: {
     effect: 'footstep.splash',
     style: {
-      scale: 0.7, intensity: 0.75, colors: ['#cf5260', '#812e40', '#f49c8b'], glow: 0,
-      params: { droplets: 7, height: 0.75 },
+      scale: 1.32, intensity: 1, colors: ['#e64354', '#aa233c', '#ff897a'], glow: 0,
+      params: { droplets: 14, dropSize: 1.65, height: 1.3, spread: 1.9 },
       parts: { droplets: up, crown: off, ripple: off, innerRipple: off, spray: off, light: off },
     },
   },
@@ -65,7 +73,10 @@ export const SURFACES: Readonly<Record<Surface, Reaction>> = {
   },
   snow: {
     effect: 'footstep.dust',
-    style: { variant: 'snow', scale: 1.45, intensity: 1.15, parts: { scuff: off, puff: { rotation: -2.42 }, wisps: heel } },
+    style: {
+      variant: 'snow', scale: 1.45, intensity: 1.15, stretch: [0.78, 2.1],
+      params: { kickBack: 0.68, lift: 0.55, wisps: 10, billow: 1.55 }, parts: powder,
+    },
   },
 };
 
