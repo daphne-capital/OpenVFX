@@ -318,6 +318,23 @@ describe('shader warm-up (docs/WARM-UP.md)', () => {
   };
   const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera() });
 
+  test('three: emissive gain configures the warmed materials without adding programs', async () => {
+    for (const emissiveGain of [undefined, 1, 0, 6]) {
+      const { webgl } = fakeWebgl();
+      const host = mountThree(THREE, { ...game, ...stage(), webgl, emissiveGain });
+      const report = await host.warmed;
+      assert.equal(report.asked, asked);
+      assert.equal(report.built, asked);
+      const active = emissiveGain !== undefined && emissiveGain !== 1;
+      for (const mesh of meshes(host)) {
+        const m = mesh.material as THREE.ShaderMaterial;
+        assert.equal('VFX_EMISSIVE' in m.defines, active);
+        assert.equal(m.uniforms.uEmissiveGain?.value, active ? emissiveGain : undefined);
+      }
+      host.dispose();
+    }
+  });
+
   test('the probe needs the three programs it was written to need', () => {
     assert.equal(asked, 3);
   });

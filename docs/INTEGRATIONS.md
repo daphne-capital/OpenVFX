@@ -690,6 +690,11 @@ fx.vfx.play('impact.hit-spark', { x: 0, y: 1, z: 0 });
 fx.update(dt);
 ```
 
+For bloom, draw into a linear half-float or float target and pass `emissiveGain: 4` (default 1). A layer that is
+half light then emits `0.5 + 0.5 × 4` times its usual linear colour. Opacity, multiply and screen blends, and point
+lights stay the same. Apply your bloom before the final tone map. Pass `webgl: renderer, warmTarget: target` to
+warm the programs for that target rather than the canvas.
+
 Not supported: three's `WebGPURenderer` (the shaders are WebGL2 GLSL), and warps, which always draw their fallback.
 Worked examples: [examples/three-app/](../examples/three-app/) (`main.ts` in 3D, `flat.ts` a 2D game).
 

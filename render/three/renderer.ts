@@ -216,7 +216,7 @@ export function createThreeRenderer(THREE: ThreeLib, options: ThreeRendererOptio
   /** The shaders write their own depth. Off with depthBias 0, which leaves three's own depth untouched. */
   const deep = depthBias > 0;
   const soft = options.softParticles && options.softParticles.distance > 0 ? options.softParticles : null;
-  const gain = Math.max(0, options.emissiveGain ?? 1);
+  const gain = Number.isFinite(options.emissiveGain) ? Math.max(0, options.emissiveGain ?? 1) : 1;
   const sceneColor = options.sceneColor;
   // Borrow the game's textures. three owns their GL handles and restores them with the game's render targets.
   const sceneDepth = { value: soft?.depth ?? null };
