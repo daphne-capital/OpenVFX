@@ -23,5 +23,97 @@
   "at": "2026-12-17T00:59:20.089Z",
   "passes": 1,
   "note": "gust ribbon, grit and powder remain",
-  "flags": []
+  "flags": [],
+  "search": {
+    "en": {
+      "e": [
+        "brick dust breeze",
+        "brick ledge dust",
+        "wind lifting brick grit",
+        "brick wall dust puff",
+        "masonry grit blowing right",
+        "loose brick crumbs wind",
+        "dust rising from bricks",
+        "blowing brick particles"
+      ],
+      "c": [
+        "stone ledge dust",
+        "platform dust breeze",
+        "crumbling wall grit",
+        "windswept stone dust",
+        "rooftop dust gust",
+        "grit drifting off ledge",
+        "masonry debris breeze",
+        "ledge dust motes",
+        "dusty brick platform",
+        "wall dust scatter",
+        "wind streak over bricks"
+      ],
+      "l": [
+        "dash past ledge",
+        "platformer ambient dust",
+        "urban rooftop scene",
+        "ruins wind detail",
+        "dry alleyway breeze",
+        "parkour ledge landing",
+        "abandoned building atmosphere",
+        "side scroller wind",
+        "ambient ground grit"
+      ]
+    },
+    "zh": {
+      "e": [
+        "砖墙吹起灰尘",
+        "微风吹散砖屑",
+        "砖台起尘"
+      ],
+      "c": [
+        "墙沿扬尘",
+        "风吹碎屑",
+        "石台浮尘"
+      ],
+      "l": [
+        "废墟微风",
+        "平台场景细节"
+      ]
+    },
+    "variants": {
+      "whisper": {
+        "e": [
+          "gentle window sill dust",
+          "slow fine dust trickle"
+        ],
+        "c": [
+          "soft sheltered breeze",
+          "delicate ledge grit",
+          "light indoor draft"
+        ]
+      },
+      "terracotta": {
+        "e": [
+          "red brick dust gust",
+          "strong terracotta wind"
+        ],
+        "c": [
+          "sunbaked wall dust",
+          "clay brick grit storm",
+          "harsh desert brick breeze"
+        ]
+      },
+      "rubble": {
+        "e": [
+          "broken ledge crumbs",
+          "tumbling brick rubble"
+        ],
+        "c": [
+          "falling stone chunks",
+          "cracked masonry debris",
+          "coarse gravel off ledge"
+        ]
+      }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T01:13:28.569Z",
+    "src": "ea9551251e4fe928a0ef639bc0783acbc7a0e1266a9361dde8bf6c8542d4a26a"
+  }
 }
