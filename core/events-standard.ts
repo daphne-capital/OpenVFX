@@ -5,7 +5,7 @@ import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import type { Run, Timed } from './layers.ts';
 import type { createVfx } from './player.ts';
 import type { Style } from './style.ts';
-import type { EffectDef, StandardEvent } from './types.ts';
+import type { EffectDef, StandardEvent, Theme } from './types.ts';
 
 // Audited authored names. In particular, 'end' in a bouncing projectile ends its travel, not the play.
 const names = {
@@ -27,7 +27,7 @@ interface Play extends Run {
 interface Cue { name: string; at: number; stop: boolean }
 interface Schedule { timed: Timed[]; cues: Cue[]; peak: number }
 const schedules = new WeakMap<Play, Schedule>();
-const referencePeaks = new WeakMap<EffectDef, number>();
+const referencePeaks = new WeakMap<EffectDef, WeakMap<Theme, number>>();
 
 const contacts = new Set(['hit.light', 'hit.heavy', 'hit.crit', 'hit.blocked', 'bullet.impact', 'shield.hit', 'land', 'land.heavy']);
 
@@ -128,17 +128,23 @@ function peakOf(play: Play, makePlayer: typeof createVfx): number {
   const fallback = def.duration * 0.3;
   // A customized build can change the timing itself, e.g. a projectile's flight parameter.
   const cacheable = !st.params && st.intensity === 1 && !play.reduced;
-  const cached = cacheable ? referencePeaks.get(def) : undefined;
+  let themes = referencePeaks.get(def);
+  const cached = cacheable ? themes?.get(play.look.theme) : undefined;
   if (cached !== undefined) return cached;
   try {
     const result = referencePeak(play, makePlayer) ?? fallback;
-    if (cacheable) referencePeaks.set(def, result);
+    if (cacheable) {
+      if (!themes) referencePeaks.set(def, themes = new WeakMap());
+      themes.set(play.look.theme, result);
+    }
     return result;
   } catch {
     // An optional probe must not break a play, even for a faulty custom curve.
     return fallback;
   }
 }
+
+const byTime = (a: StandardEvent, b: StandardEvent) => a.time - b.time || a.id - b.id;
 
 /** Collect in the player's normal (previous age, current age] window; send only after the player has stepped. */
 export class StandardBatch {
@@ -147,20 +153,21 @@ export class StandardBatch {
 
   constructor(makePlayer: typeof createVfx) { this.makePlayer = makePlayer; }
 
+  private add(play: Play, from: number, end: number, name: string, age: number, includeFrom = false): void {
+    if ((age > from || (includeFrom && age === from)) && age <= play.rawAge && age >= 0 && age <= end) {
+      this.events.push({ name, age, time: play.start + age / play.st.speed, effect: play.def.id, id: play.id });
+    }
+  }
+
   collect(play: Play, previousTime: number, fresh: boolean): void {
-    const { def, id, start, prevAge, rawAge: to, cyclic, stopAge, timed } = play;
+    const { def, start, prevAge, rawAge: to, cyclic, stopAge, timed } = play;
     if (to < 0 || !Number.isFinite(to)) return;
     const release = Number.isFinite(def.release) ? Math.min(MAX_FADE, def.release!) : 0.3;
     const end = cyclic ? stopAge + release : def.duration;
     // A positive play offset starts on the first visible frame, not at a negative game time. No backlog of peaks.
     const offset = prevAge < 0 && previousTime > start + 1e-9 ? (previousTime - start) * play.st.speed : 0;
     const from = offset > 0 ? offset : prevAge;
-    const add = (name: string, age: number, includeFrom = false): void => {
-      if ((age > from || (includeFrom && age === from)) && age <= to && age >= 0 && age <= end) {
-        this.events.push({ name, age, time: start + age / play.st.speed, effect: def.id, id });
-      }
-    };
-    add('start', offset, offset > 0);
+    this.add(play, from, end, 'start', offset, offset > 0);
     let plan = schedules.get(play);
     if (!plan || plan.timed !== timed) {
       const cues = cuesOf(play);
@@ -169,34 +176,37 @@ export class StandardBatch {
       plan = { timed, cues, peak };
       schedules.set(play, plan);
     }
-    for (const c of plan.cues) {
-      if (c.name !== 'peak') add(c.name, c.at + (c.stop ? stopAge : 0), fresh && c.stop);
+    for (let i = 0; i < plan.cues.length; i++) {
+      const c = plan.cues[i]!;
+      if (c.name !== 'peak') this.add(play, from, end, c.name, c.at + (c.stop ? stopAge : 0), fresh && c.stop);
     }
     const { peak } = plan;
-    if (!cyclic) add('peak', peak);
+    if (!cyclic) this.add(play, from, end, 'peak', peak);
     else if (def.duration > 0) {
       // Don't replay periods skipped by setTime. A stop cuts the repeating section off before release.
-      if (stopAge <= peak) add('peak', stopAge, fresh && stopAge < peak);
+      if (stopAge <= peak) this.add(play, from, end, 'peak', stopAge, fresh && stopAge < peak);
       // Bound the backlog even for a pathological update or sub-microsecond custom period.
       const last = Math.floor((Math.min(to, stopAge) - peak) / def.duration);
       const first = Math.max(0, Math.floor((from - peak) / def.duration), last - 4095);
       for (let k = first; k <= Number.MAX_SAFE_INTEGER; k++) {
         const age = peak + k * def.duration;
         if (!(age <= to && age < stopAge)) break;
-        add('peak', age);
+        this.add(play, from, end, 'peak', age);
       }
     }
-    add('end', end);
+    this.add(play, from, end, 'end', end);
   }
 
-  send(callback: (e: StandardEvent) => void, warn: (message: string) => void): void {
-    this.events.sort((a, b) => a.time - b.time || a.id - b.id);
-    for (const e of this.events) {
+  send(callback: (e: StandardEvent) => void, host: { warn(message: string): void }): void {
+    if (this.events.length > 1) this.events.sort(byTime);
+    for (let i = 0; i < this.events.length; i++) {
+      const e = this.events[i]!;
       try {
         callback(e);
       } catch (error) {
-        warn(`OpenVFX: the onStandard callback of "${e.effect}" threw: ${error instanceof Error ? error.message : String(error)}`);
+        host.warn(`OpenVFX: the onStandard callback of "${e.effect}" threw: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
+    this.events.length = 0;
   }
 }

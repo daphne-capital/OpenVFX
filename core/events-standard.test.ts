@@ -239,3 +239,35 @@ for (const [kind, draw] of Object.entries(drawings)) {
     assert.deepEqual(times('peak'), [0.75]);
   });
 }
+
+test('peak cache distinguishes theme objects, even with the same theme id', () => {
+  const alternate = { ...neon, chunk: neon.chunk * 2 };
+  let samples = 0;
+  const def: EffectDef = { ...bolt, build(fx) {
+    const centre = fx.look.theme.chunk === neon.chunk ? 0.25 : 0.75;
+    fx.shape(glow, { size: 1, color: 'core', alpha: u => { samples++; return 1 - Math.abs(u - centre); } });
+  } };
+  const { vfx, times } = listen();
+  for (const theme of [neon, alternate]) { vfx.play(def, { theme }); vfx.update(1); }
+  const measured = samples;
+  for (const theme of [alternate, neon]) { vfx.play(def, { theme }); vfx.update(1); }
+  assert.deepEqual(times('peak'), [0.25, 1.75, 2.75, 3.25]);
+  assert.equal(samples, measured);
+});
+
+test('a nested update cannot reuse the cue buffer still being delivered', () => {
+  const seen: StandardEvent[] = [];
+  const vfx = createVfx({ theme: neon, effects: [], onStandard(e) {
+    seen.push(e);
+    if (seen.length === 1) { vfx.play(bolt); vfx.update(1); }
+  } });
+  vfx.play(bolt);
+  vfx.update(1);
+  for (let i = 0; i < 50; i++) vfx.update(0.01);
+  vfx.play(bolt);
+  vfx.update(1);
+  assert.deepEqual(seen.map(e => e.id), [1, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3]);
+  for (const id of [1, 2, 3]) {
+    assert.deepEqual(seen.filter(e => e.id === id).map(e => e.name), ['start', 'impact', 'peak', 'end']);
+  }
+});

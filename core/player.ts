@@ -492,6 +492,7 @@ class System {
   readonly groups = new Groups();
   readonly limiter: FlashLimiter;
   private readonly ticked: boolean[] = [];
+  private standard: StandardBatch | null = null;
   private readonly order: Inst[] = [];
 
   constructor(options: VfxOptions) {
@@ -720,7 +721,9 @@ class System {
       ticked[i] = inst ? this.tick(inst, this.time) : false;
     }
     this.limiter.clock(this.time, this.insts);
-    const standard = this.options.onStandard ? new StandardBatch(createVfx) : null;
+    // Lend the buffer to this update until delivery finishes. A callback may start a nested update.
+    const standard = this.options.onStandard ? this.standard ?? new StandardBatch(createVfx) : null;
+    if (standard) this.standard = null;
     let ended: { id: string; done: () => void }[] | null = null;
     for (let i = this.insts.length - 1; i >= 0; i -= 1) {
       const inst = this.insts[i];
@@ -739,7 +742,10 @@ class System {
       }
     }
     // After the loop: a callback may play or kill other effects.
-    if (standard && this.options.onStandard) standard.send(this.options.onStandard, message => this.warn(message));
+    if (standard && this.options.onStandard) {
+      standard.send(this.options.onStandard, this);
+      this.standard = standard;
+    }
     if (ended) {
       for (const e of ended) {
         try {

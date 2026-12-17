@@ -82,7 +82,7 @@ age without replaying earlier peaks. A combo sends events for each member.
   times alpha for particles, ribbon triangles and local shapes. A light pulse near a strong drawing can refine
   the timing. For overlay-only effects it uses screen opacity or text coverage; without a useful measurement it
   uses 30% of the duration. The probe does not render pixels, run game callbacks or advance the live simulation.
-  Default estimates are cached. The estimate is fixed for the play: changing the speed
+  Default estimates are cached per effect and theme. The estimate is fixed for the play: changing the speed
   changes when it arrives, but later inputs do not move the peak. Loops, sustained and reactive plays repeat the
   peak each period until stopped. A stop before the first peak puts it at the start of release instead. For an
   exceptionally large update the player keeps at most the last 4,096 periods.
