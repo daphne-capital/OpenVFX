@@ -381,6 +381,19 @@ export default defineEffect({
         snowGlints: { colors: ['#c8ffee', '#1de88a', '#26b8d9'], size: 1.35 },
       },
     },
+    fogLanterns: {
+      about: 'Twin amber lanterns flicker through veils of blue-grey mist.',
+      colors: ['#ffac49', '#344456', '#ffdf93'],
+      speed: 1.55,
+      glow: 1.1,
+      params: { sources: 2, campSpan: 1.45, postHeight: 0.94, poolRadius: 0.65, flicker: 1, snowDrift: 0.25, snowRate: 32, glintRate: 0 },
+      parts: {
+        lampCord: { off: true },
+        snowPools: { off: true },
+        lampGlows: { size: 1.18 },
+        snowfall: { colors: ['#141e28', '#101923', '#202b37'], size: 18, stretch: [1.35, 0.8] },
+      },
+    },
     icingLights: {
       about: 'Four warm lights flicker over a scalloped ribbon of vanilla icing.',
       colors: ['#ff8b21', '#da734a', '#ffda65'],

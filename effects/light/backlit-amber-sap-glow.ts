@@ -303,6 +303,17 @@ export default defineEffect({
       scale: 0.72,
       params: { rayCount: 11, rayLength: 1.35, bubbles: 0.95, dripRate: 1, moteRate: 20 },
     },
+    crystalDrip: {
+      about: 'A polished violet crystal glows from within and drips cyan light.',
+      colors: ['#8055ff', '#21094c', '#a8ffff', '#f5fdff'],
+      scale: 1.25,
+      params: { sapSize: 0.84, glowSpread: 0.7, rayCount: 6, rayLength: 0.8, bubbles: 0.1, breathDepth: 0.22, dripRate: 5, moteRate: 3 },
+      parts: {
+        bark: { off: true },
+        sap: { size: 0.9 },
+        drips: { colors: ['#9affff', '#68dfff', '#b2a2ff'], size: 1.12 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

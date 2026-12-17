@@ -86,6 +86,13 @@ export default defineEffect({
       params: { radius: 1.3, depth: 0.96, breath: 0.19, falloff: 2.1, focus: 0.52 },
       parts: { reflection: { off: true }, bounce: { off: true } },
     },
+    tableZone: {
+      about: 'A soft turquoise oval marks a play zone on the tabletop.',
+      colors: ['#27d8cf', '#188fd5', '#50ecc0', '#48e7d5'],
+      intensity: 0.74,
+      params: { radius: 2.3, depth: 0.46, breath: 0.025, falloff: 1.2, focus: 0.62 },
+      parts: { reflection: { off: true }, bounce: { off: true } },
+    },
   },
   build(fx) { spill(fx, false); },
   reduced(fx) { spill(fx, true); },

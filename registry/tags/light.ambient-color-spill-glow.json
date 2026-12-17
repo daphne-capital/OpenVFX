@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.ambient-color-spill-glow",
   "src": {
-    "effects/light/ambient-color-spill-glow.ts": "5f7ed8ebb7bfaf14b1f3c0dc50815c779440879773bad6963bb93b8f05bdf353"
+    "effects/light/ambient-color-spill-glow.ts": "1ddc7f7f5d148abd54e89c2baf3efb7c41696c896f5420bb21f461a68367c417"
   },
   "kind": "glow",
   "kind2": null,
@@ -121,6 +121,17 @@
           "calm breathing core light",
           "gentle bioluminescent chest glow",
           "slow pulsing badge light"
+        ]
+      },
+      "tableZone": {
+        "e": [
+          "soft colored table zone glow",
+          "turquoise tabletop play zone",
+          "soft oval zone highlight"
+        ],
+        "c": [
+          "tabletop area glow",
+          "colored play area light"
         ]
       }
     },

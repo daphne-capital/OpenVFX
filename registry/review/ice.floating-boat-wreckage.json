@@ -1,0 +1,15 @@
+{
+  "id": "ice.floating-boat-wreckage",
+  "author": "astra-build-2496",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ice/floating-boat-wreckage.ts": "8f70ec47fa613dcedce802621fb8cc1ecfc2b17d62d1d6af060b0d3a92b668c5",
+    "shapes/floating-boat-wreckage.ts": "93f7af32b90cb7defd3c509243bea6c3c068eddbc13bd4ef66fa4c8af09bcf7b"
+  },
+  "sheet": "ba08f24aad9a7abbd3c62eb02f83a911d0b68bc0c376a37eecbc9c38ec19431f",
+  "at": "2026-12-17T23:15:42.421Z",
+  "history": []
+}

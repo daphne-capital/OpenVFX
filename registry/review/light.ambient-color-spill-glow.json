@@ -1,15 +1,15 @@
 {
   "id": "light.ambient-color-spill-glow",
-  "author": "build3-133",
+  "author": "astra-build-2526",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/ambient-color-spill-glow.ts": "5f7ed8ebb7bfaf14b1f3c0dc50815c779440879773bad6963bb93b8f05bdf353",
+    "effects/light/ambient-color-spill-glow.ts": "1ddc7f7f5d148abd54e89c2baf3efb7c41696c896f5420bb21f461a68367c417",
     "shapes/ambient-spill.ts": "ef30ac5f25232c97d0f0c0fce4fe0c81b680ada8cd8fcf08c1b4a3c4aa41fb2e"
   },
   "sheet": "305282494e66955c2674b2b559b8c6013ac21f9e8fd2dff821c85cae23ec625f",
-  "at": "2026-12-17T01:51:01.841Z",
+  "at": "2026-12-17T23:11:51.240Z",
   "history": []
 }
