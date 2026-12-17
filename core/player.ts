@@ -258,6 +258,7 @@ class Inst implements Run, Handle {
       auto.sample(this.sys.time, probe(this.ox, this.oy, half * (stretch?.[0] ?? 1), half * (stretch?.[1] ?? 1)));
       if ((auto.choice ?? this.sys.look.backdrop) !== this.look.backdrop) this.replace(this.assemble(this.st), true);
     } catch (error) {
+      auto.sample(this.sys.time, null);
       this.sys.warn(`OpenVFX: could not adapt "${this.def.id}" to its backdrop: ${error instanceof Error ? error.message : String(error)}`);
     }
   }

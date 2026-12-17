@@ -110,3 +110,25 @@ for (const timing of ['sustained', 'loop'] as const) {
     assert.equal(vfx.time, 1.75);
   });
 }
+
+test('a throwing probe records an unavailable sample instead of retrying on every draw', () => {
+  for (const timing of ['once', 'loop'] as const) {
+    const warnings: string[] = [];
+    const vfx = player({ backdrop: 'auto', on: { warn: (message) => warnings.push(message) } }, timing);
+    const handle = vfx.play('aura.probe');
+    let calls = 0;
+    const fail = () => { calls++; throw new Error('unreadable'); };
+    vfx.update(0.5);
+    assert.deepEqual(paint(vfx, fail), [fixed('dark')]);
+    assert.equal(vfx.needsBackdrop, false);
+    vfx.update(0.125);
+    paint(vfx, fail);
+    assert.equal(calls, 1);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0]!, /unreadable/);
+    assert.equal(handle.alive, true);
+    vfx.update(0.125);
+    assert.equal(vfx.needsBackdrop, timing === 'loop');
+    assert.deepEqual(paint(vfx, () => 1), [fixed(timing === 'loop' ? 'light' : 'dark')]);
+  }
+});
