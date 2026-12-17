@@ -23,6 +23,59 @@
   "note": "halo, orb, collapse ring, glint and specks",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "glowing orb fading out",
+        "sputtering light orb",
+        "round glow pinching out",
+        "blinking beacon dying",
+        "flickering orb extinguish",
+        "circular light going dark",
+        "star glint orb vanishing"
+      ],
+      "c": [
+        "bulb burning out",
+        "lantern dying out",
+        "power down light",
+        "wisp fading away",
+        "spirit orb disappearing",
+        "signal light turning off",
+        "fading halo flare",
+        "dying star spark",
+        "torchlight sputtering",
+        "energy core shutting off",
+        "short circuit flicker",
+        "blinking out flare"
+      ],
+      "l": [
+        "power outage cue",
+        "horror light failure",
+        "checkpoint deactivated",
+        "magic buff expired",
+        "low battery flash",
+        "stealth blackout cue",
+        "puzzle node turned off",
+        "ui indicator off"
+      ]
+    },
+    "zh": {
+      "e": [
+        "圆光闪烁熄灭",
+        "光球闪灭",
+        "明亮圆灯熄灭",
+        "光点闪烁消失"
+      ],
+      "c": [
+        "灯泡烧坏熄灭",
+        "信标熄灭",
+        "幽灵光球消散",
+        "星芒收束熄灭"
+      ],
+      "l": [
+        "断电提示",
+        "灯光故障特效"
+      ]
+    },
     "variants": {
       "breakingSpecks": {
         "e": [
@@ -33,7 +86,43 @@
         "c": [
           "round light specks scattering"
         ]
+      },
+      "warmBulb": {
+        "e": [
+          "incandescent bulb dying",
+          "warm amber lamp sputter"
+        ],
+        "c": [
+          "filament light dimming",
+          "slow golden halo fade",
+          "old lightbulb burnout"
+        ]
+      },
+      "coldStrobe": {
+        "e": [
+          "cyan strobe snapping out",
+          "cold signal light off"
+        ],
+        "c": [
+          "icy blue beacon blink",
+          "sharp star glint flash",
+          "fast cyan indicator off"
+        ]
+      },
+      "emberDie": {
+        "e": [
+          "dying ember orb",
+          "crimson spark fading out"
+        ],
+        "c": [
+          "red hot cinder fade",
+          "tiny fire orb extinguish",
+          "smoldering orange spark"
+        ]
       }
-    }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T04:16:14.423Z",
+    "src": "d56449912bdf868c0986c49a192e2c58ec59584f480416f1a31dd7c4165ac65e"
   }
 }

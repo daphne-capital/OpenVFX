@@ -28,6 +28,59 @@
     "moving-matter:leaf"
   ],
   "search": {
+    "en": {
+      "e": [
+        "disturbed leaf dust burst",
+        "crisp leaf puffing dust",
+        "fallen leaf dust ring",
+        "leaf releasing dust cloud",
+        "brittle leaf crumbs puff",
+        "curled leaf ground puff",
+        "leaf poof of dust"
+      ],
+      "c": [
+        "stepped on dry leaf",
+        "crunching dead leaf",
+        "withered foliage burst",
+        "leaf impact dust",
+        "forest floor puff",
+        "pollen and dust burst",
+        "shriveling leaf crumble",
+        "dead leaf flakes",
+        "leaf landing puff",
+        "botanical spore puff",
+        "rustling leaf dust",
+        "dry foliage scatter"
+      ],
+      "l": [
+        "autumn forest footstep",
+        "nature spell impact",
+        "woodland ground reaction",
+        "cozy garden pickup",
+        "plant decay animation",
+        "druid magic detail",
+        "stealth rustle cue",
+        "park trail ambient"
+      ]
+    },
+    "zh": {
+      "e": [
+        "干叶扬尘",
+        "枯叶尘土烟团",
+        "落叶碎屑扑尘",
+        "枯叶舒展变绿"
+      ],
+      "c": [
+        "踩碎枯叶尘埃",
+        "秋叶崩碎扬灰",
+        "树叶落地起尘",
+        "植物复苏特效"
+      ],
+      "l": [
+        "森林地面互动",
+        "自然魔法细节"
+      ]
+    },
     "variants": {
       "uncurlGreen": {
         "e": [
@@ -39,7 +92,43 @@
           "leaf turning green",
           "reviving dry leaf"
         ]
+      },
+      "autumnCrunch": {
+        "e": [
+          "crunchy rust autumn leaf",
+          "ochre leaf dust crumble"
+        ],
+        "c": [
+          "thick fall foliage puff",
+          "tumbling dry leaf flakes",
+          "crushed brown leaf cloud"
+        ]
+      },
+      "ashWither": {
+        "e": [
+          "scorched leaf ash burst",
+          "withering grey ash leaf"
+        ],
+        "c": [
+          "burnt leaf soot cloud",
+          "buoyant violet ash puff",
+          "charred foliage disintegrate"
+        ]
+      },
+      "dewRevive": {
+        "e": [
+          "emerald dew leaf revive",
+          "parched leaf opening teal"
+        ],
+        "c": [
+          "glistening morning dew leaf",
+          "hydrated leaf healing",
+          "sparkling cool green leaf"
+        ]
       }
-    }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T04:16:14.423Z",
+    "src": "01196c02f362fa4f6f4242bf9a7f88a4d852af6a2f8d520df0c4a20cdea4359e"
   }
 }

@@ -24,7 +24,71 @@
   "note": "feathers, wake, down and glints",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "feathers drifting down",
+        "gentle feather fall",
+        "falling bird plumes",
+        "feather shower",
+        "downward feather sway",
+        "ambient falling feathers",
+        "fluttering feathers"
+      ],
+      "c": [
+        "slowly descending plumes",
+        "rocking quills",
+        "feathers in breeze",
+        "soft down motes",
+        "wing feathers shedding",
+        "angelic feather fall",
+        "molting feathers",
+        "pillow fight feathers",
+        "feathered air drift",
+        "windblown plumes",
+        "floating down specks"
+      ],
+      "l": [
+        "dreamy sky ambiance",
+        "peaceful forest backdrop",
+        "bird nest scene",
+        "magical sanctuary mood",
+        "soft atmospheric particles",
+        "ethereal menu background",
+        "serene cutscene overlay",
+        "fantasy aviary ambience",
+        "calm ending credits"
+      ]
+    },
+    "zh": {
+      "e": [
+        "飘落羽毛",
+        "羽毛缓缓落下",
+        "摇曳落羽",
+        "鸟羽飘落"
+      ],
+      "c": [
+        "空中飘羽",
+        "羽毛雨",
+        "轻盈羽翼碎屑",
+        "微风吹羽"
+      ],
+      "l": [
+        "梦幻背景粒子",
+        "宁静氛围特效"
+      ]
+    },
     "variants": {
+      "brown": {
+        "e": [
+          "brown feathers swaying falling",
+          "brown falling feathers",
+          "woodland brown feathers"
+        ],
+        "c": [
+          "owl feathers drifting",
+          "autumn bird feathers"
+        ]
+      },
       "iridescent": {
         "e": [
           "iridescent falling feathers",
@@ -36,17 +100,42 @@
           "colorful swaying feathers"
         ]
       },
-      "brown": {
+      "owl": {
         "e": [
-          "brown feathers swaying falling",
-          "brown falling feathers",
-          "woodland brown feathers"
+          "soft owl feathers",
+          "pale cream plumes"
         ],
         "c": [
-          "owl feathers drifting",
-          "autumn bird feathers"
+          "silent nocturnal feathers",
+          "fluffy tawny down",
+          "slow broad bird plumes"
+        ]
+      },
+      "raven": {
+        "e": [
+          "dark raven feathers",
+          "windswept crow quills"
+        ],
+        "c": [
+          "black notched plumage",
+          "gusting dark feathers",
+          "gothic bird feathers"
+        ]
+      },
+      "ember": {
+        "e": [
+          "burning firebird feathers",
+          "glowing ember plumes"
+        ],
+        "c": [
+          "fiery crimson feathers",
+          "sparking phoenix feathers",
+          "molten golden quills"
         ]
       }
-    }
+    },
+    "by": "look:gemini-3-pro",
+    "at": "2026-12-17T04:16:14.423Z",
+    "src": "0305b4bc4e5d68021dbf0d40314dbaccd6df9b93e662dcc5de5712526d879880"
   }
 }
