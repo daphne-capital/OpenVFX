@@ -41,7 +41,7 @@ import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../rend
 import type { WarmReport } from '../render/gl2/renderer.ts';
 import { createLightMap } from '../render/canvas2d/light-map.ts';
 import type { LightAmounts } from '../render/canvas2d/light-map.ts';
-import { createCanvasLightPass, localLayers } from '../render/canvas2d/light-pass.ts';
+import { createCanvasLightPass } from '../render/canvas2d/light-pass.ts';
 import { createGlLightPass } from '../render/gl2/light-pass.ts';
 
 export interface Canvas2dBridgeOptions {
@@ -142,11 +142,13 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       let h: number;
       let ratio: number;
       let viewProj: Float32Array;
+      let camera: DOMMatrix | undefined;
       if (width === undefined || height === undefined) {
         // The game's own coordinates: device pixel = transform * (x, y), over the whole drawing buffer.
         w = Math.max(1, ctx.canvas.width);
         h = Math.max(1, ctx.canvas.height);
         const t = ctx.getTransform();
+        camera = t;
         // Art pixels follow the screen, not the camera: the pixel theme's blocks keep their size when the game zooms.
         const shown = (ctx.canvas as { clientWidth?: number }).clientWidth ?? 0;
         ratio = pixelRatio ?? (shown > 0 ? w / shown : 1);
@@ -165,11 +167,20 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       const frame = vfx.frame();
       // The game's own canvas is the scene. It is the size of the target, so screen positions line up one to one.
       const same = ctx.canvas.width === w && ctx.canvas.height === h;
-      const view = width === undefined || height === undefined ? undefined : { a: w / width, b: 0, c: 0, d: h / height, e: 0, f: 0 };
-      const map = field?.(frame.lights, vfx.options, view ?? ctx.getTransform(), w, h, same);
+      const map = field?.(frame.lights, vfx.options, camera ?? {
+        a: viewProj[0]! * w / 2, b: 0, c: 0, d: -viewProj[5]! * h / 2, e: 0, f: 0,
+      }, w, h, same);
       if (map && pass === undefined) pass = createGlLightPass(gl);
       const warp = hasWarp(frame);
-      const picture = (warp || (pass && map?.relight)) && same ? scene.upload(ctx.canvas) : null;
+      let picture = null;
+      if ((warp || (pass && map?.relight)) && same) {
+        try {
+          picture = scene.upload(ctx.canvas);
+        } catch (error) {
+          // A game with a cross-origin picture can still have bloom, but there is no scene to light or warp.
+          if (!map || !(error instanceof DOMException && error.name === 'SecurityError')) throw error;
+        }
+      }
       gl.viewport(0, 0, w, h);
       gl.enable(gl.SCISSOR_TEST);
       gl.scissor(0, 0, w, h);
@@ -233,18 +244,8 @@ function fallbackBridge(canvas: HTMLCanvasElement, field: ReturnType<typeof crea
       }
       const drawn = renderer.draw(frame, view);
       calls += drawn;
+      if (drawn && map?.bloom && pass) calls += pass.bloom(ctx, map, canvas, frame, view);
       if (drawn) copy(ctx, canvas, w, h);
-      if (drawn && map?.bloom && pass) {
-        const local = localLayers(frame);
-        if (!local.items.length) return;
-        if (local !== frame) {
-          canvas.width = map.width;
-          canvas.height = map.height;
-          calls += renderer.draw(local, new DOMMatrix().scale(map.width / w, map.height / h).multiply(view));
-        }
-        pass.bloom(ctx, map, canvas, w, h, canvas.width, canvas.height);
-        calls++;
-      }
     },
     get calls() { return calls; },
     dispose() {

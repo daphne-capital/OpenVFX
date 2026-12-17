@@ -74,6 +74,12 @@ test('overlapping lights keep the channel maxima, not a sum; colour dodge has a 
   const bytes = new Uint8ClampedArray(many.data.length);
   dodge(many, bytes);
   for (let i = 0; i < bytes.length; i++) if (i % 4 !== 3) assert.ok(1 / (1 - bytes[i]! / 255) <= 1.8);
+  const redGain = (green: number) => {
+    const data = Uint8ClampedArray.of(90, green, 0, Math.max(90, green));
+    dodge({ ...many, width: 1, height: 1, data }, bytes);
+    return 1 + bytes[3]! / 255 * bytes[0]! / (255 - bytes[0]!);
+  };
+  assert.ok(Math.abs(redGain(0) - redGain(210)) < 0.005, 'a stronger green light must not dim the red');
 });
 
 test('the bright pass ignores dark smoke, low coverage and unlit pixels, and squares colour before blur', () => {

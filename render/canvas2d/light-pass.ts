@@ -2,6 +2,7 @@
 // blurred mask of bright local effects over it. Never read a full-sized image back into JavaScript.
 import type { Frame } from '../../core/frame.ts';
 import type { LightMap } from './light-map.ts';
+import { createCanvas2dRenderer } from './renderer.ts';
 
 type Game = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
@@ -14,15 +15,16 @@ export function localLayers(frame: Frame): Frame {
   return local;
 }
 
-/** Source for colour dodge: 1 / (1 - 112/255) < 1.8, even before the light's opacity is applied. */
+/** With opacity a, dodge adds surface * a * c / (1 - c). Solve for c per channel so another colour
+ * raising a cannot dim this one. Even at full strength c <= 112/255, giving a gain below 1.8. */
 export function dodge(map: LightMap, out: Uint8ClampedArray): void {
   const light = map.data;
+  const channel = (n: number, a: number) => n ? 255 * (112 * n) / (143 * a + 112 * n) : 0;
   for (let i = 0; i < light.length; i += 4) {
     const a = light[i + 3]!;
-    const k = a ? 112 / a : 0;
-    out[i] = light[i]! * k;
-    out[i + 1] = light[i + 1]! * k;
-    out[i + 2] = light[i + 2]! * k;
+    out[i] = channel(light[i]!, a);
+    out[i + 1] = channel(light[i + 1]!, a);
+    out[i + 2] = channel(light[i + 2]!, a);
     out[i + 3] = a;
   }
 }
@@ -55,6 +57,8 @@ function surface() {
 
 export function createCanvasLightPass() {
   let small: CanvasRenderingContext2D | undefined;
+  let tint: CanvasRenderingContext2D | undefined;
+  let localRenderer: ReturnType<typeof createCanvas2dRenderer> | undefined;
   let halo: CanvasRenderingContext2D | undefined;
   let mask: ImageData | undefined;
   const fit = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
@@ -77,7 +81,7 @@ export function createCanvasLightPass() {
   return {
     relight(ctx: Game, map: LightMap) {
       const { width, height } = map;
-      const source = fit(small ??= surface(), width, height);
+      const source = fit(tint ??= surface(), width, height);
       if (!mask || mask.width !== width || mask.height !== height) mask = source.createImageData(width, height);
       dodge(map, mask.data);
       source.putImageData(mask, 0, 0);
@@ -87,23 +91,47 @@ export function createCanvasLightPass() {
       source.globalCompositeOperation = 'source-over';
       blend(ctx, source.canvas, ctx.canvas.width, ctx.canvas.height, 'color-dodge', map.relight);
     },
-    bloom(ctx: Game, map: LightMap, effects: HTMLCanvasElement, w: number, h: number, sw = w, sh = h) {
+    bloom(ctx: Game, map: LightMap, effects: HTMLCanvasElement, frame: Frame, view: DOMMatrix): number {
       const { width, height } = map;
+      const { width: w, height: h } = effects;
       const source = fit(small ??= surface(), width, height);
-      source.globalCompositeOperation = 'copy';
-      source.drawImage(effects, 0, effects.height - sh, sw, sh, 0, 0, width, height);
-      const image = source.getImageData(0, 0, width, height);
+      let calls = 0;
+      // This renderer already skips warps. Only a non-warp screen layer needs a separate local draw.
+      if (frame.items.some((item) => item.kind === 'shape' && item.screen && !item.def.warp)) {
+        const local = localLayers(frame);
+        if (!local.items.length) return 0;
+        localRenderer ??= createCanvas2dRenderer(source.canvas);
+        calls = localRenderer.draw(local, new DOMMatrix().scale(width / w, height / h).multiply(view));
+      } else {
+        source.resetTransform();
+        source.globalCompositeOperation = 'copy';
+        source.drawImage(effects, 0, 0, width, height);
+      }
+      let image: ImageData;
+      try {
+        image = source.getImageData(0, 0, width, height);
+      } catch (error) {
+        // A cross-origin sprite need not stop the rest of the game. Reset the origin-clean flag for later draws.
+        if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error;
+        source.canvas.width = width;
+        return calls;
+      }
       bright(map, image.data);
       source.putImageData(image, 0, 0);
-      const blur = fit(halo ??= surface(), width, height);
+      // On browsers without filter use an extra smooth downsample and bilinear upsample for a soft tent blur.
+      const scale = typeof source.filter === 'string' ? 1 : 4;
+      const blur = fit(halo ??= surface(), Math.ceil(width / scale), Math.ceil(height / scale));
       blur.globalCompositeOperation = 'copy';
-      blur.filter = `blur(${Math.max(1.5, Math.min(width, height) / 42)}px)`;
-      blur.drawImage(source.canvas, 0, 0);
+      if (scale === 1) blur.filter = `blur(${Math.max(1.5, Math.min(width, height) / 42)}px)`;
+      else blur.imageSmoothingQuality = 'high';
+      blur.drawImage(source.canvas, 0, 0, blur.canvas.width, blur.canvas.height);
       blend(ctx, blur.canvas, w, h, 'screen', map.bloom);
+      return calls + 1;
     },
     dispose() {
-      for (const ctx of [small, halo]) if (ctx) ctx.canvas.width = ctx.canvas.height = 0;
-      small = halo = mask = undefined;
+      localRenderer?.dispose();
+      for (const ctx of [tint, small, halo]) if (ctx) ctx.canvas.width = ctx.canvas.height = 0;
+      localRenderer = tint = small = halo = mask = undefined;
     },
   };
 }
