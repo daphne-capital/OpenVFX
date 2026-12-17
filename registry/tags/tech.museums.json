@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.museums",
   "src": {
-    "effects/tech/museums.ts": "92c410ae80d96c4dba7b7475c4a9ce58c8e5d0a1c372afdfb3f9b26f5c8c2cfe"
+    "effects/tech/museums.ts": "e04fcbc82935b0635020e5c939f6cccb7d44fbdd7eeba1635b8678f1e729c3d3"
   },
   "kind": "glints",
   "kind2": "sweep",
@@ -131,6 +131,19 @@
           "plain rim glint frame",
           "minimal storefront pane",
           "clean front facing border"
+        ]
+      },
+      "bambooFrame": {
+        "e": [
+          "faint shimmer along bamboo frame",
+          "subtle bamboo frame shimmer",
+          "gliding glint on cane border"
+        ],
+        "c": [
+          "bamboo kite frame resonance",
+          "warm reed outline glow",
+          "slender wood frame glint",
+          "soft sunlit bamboo edge"
         ]
       }
     },

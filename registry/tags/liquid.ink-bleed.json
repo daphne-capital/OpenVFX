@@ -2,7 +2,7 @@
   "v": 1,
   "id": "liquid.ink-bleed",
   "src": {
-    "effects/liquid/ink-bleed.ts": "cf6c520c64ad2a3c38f85ef98787fded3f7a3a12236220904782afeadae45648"
+    "effects/liquid/ink-bleed.ts": "b692159354d6977f72256fb833067368fd5e9fea69f5b2c705c67d14fc1e0dd3"
   },
   "kind": "creep",
   "kind2": "branch",
@@ -158,6 +158,19 @@
           "ink bloom breaking apart",
           "sinking black ink particles",
           "dark ink settling flecks"
+        ]
+      },
+      "whiteGlueDrying": {
+        "e": [
+          "white glue drying on paper",
+          "white glue dab on paper",
+          "craft glue drying matte"
+        ],
+        "c": [
+          "pva glue drying on paper",
+          "wet glue dab spreading",
+          "school glue drying clear",
+          "paste drying on craft paper"
         ]
       }
     },

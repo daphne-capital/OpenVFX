@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ambient.mist-fissure",
+  "search": {
+    "variants": {
+      "lightWave": {
+        "e": [
+          "blue light wave in crack",
+          "blue pulse along fissure"
+        ],
+        "c": [
+          "glowing fault line"
+        ]
+      },
+      "blueMist": {
+        "e": [
+          "blue mist spiral from crack",
+          "blue vapor from fissure"
+        ],
+        "c": [
+          "spiralling frost fog"
+        ]
+      }
+    }
+  }
+}

@@ -306,6 +306,8 @@ export default defineEffect({
   id: 'tech.memory-leak-drip',
   title: 'Memory leak drip',
   category: 'tech',
+  kind: 'drops',
+  objects: ['cistern'],
   source: 'memory-leak-drip/rust-cistern-pinhole-bead',
   use: 'A leaking riveted cistern sheds glowing memory droplets from hairline pinholes into a flashing puddle below; place where a draining resource, system leak or corroding tank runs until cleared.',
   find: {
@@ -406,6 +408,20 @@ export default defineEffect({
       about: 'A large industrial reservoir weeping thickly from four luminous pinholes into a broad splashing pool.',
       params: { tankScale: 1.35, pinholeCount: 4, puddleSize: 1.65, beadGlow: 1.5, weepWidth: 0.14, splashRate: 22 },
       pitch: 0.8,
+    },
+    waterDrip: {
+      about: 'Pale blue water drops fall one by one into a small rippling puddle.',
+      colors: { primary: '#459ad8', secondary: '#1f648a', accent: '#90dfff', core: '#d5f4ff' },
+      glow: 0,
+      intensity: 0.5,
+      params: { pinholeCount: 1, dropRate: 1, beadGlow: 0.5, puddleSize: 0.68, splashRate: 5 },
+      parts: {
+        cistern: { off: true },
+        weeps: { off: true },
+        light: { off: true },
+        beads: { off: true },
+        drops: { size: 2 },
+      },
     },
   },
   build(fx) {

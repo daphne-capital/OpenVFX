@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dancer-wood-reflection",
   "src": {
-    "effects/light/dancer-wood-reflection.ts": "6f67d5f630c1edfaadc0461397b26145333096f3266830075d90cc77f0600fea"
+    "effects/light/dancer-wood-reflection.ts": "c39f35f2e8ae6f0a6e596b9a60348163bd97250abcd561854c778618db1f04b8"
   },
   "kind": "reflect",
   "kind2": null,
@@ -130,6 +130,32 @@
           "transparent floor dancer sheen",
           "custom floor reflection layer",
           "foot contact light pool"
+        ]
+      },
+      "wipedWoodGrain": {
+        "e": [
+          "wood grain brightening when wiped",
+          "wiped wood grain sheen",
+          "brightening hardwood grain sweep"
+        ],
+        "c": [
+          "oiled wood polish sheen",
+          "cleaning varnished wood gleam",
+          "glossy plank grain highlight",
+          "waxed timber light sweep"
+        ]
+      },
+      "longExposureSilhouette": {
+        "e": [
+          "blurred moving silhouette long exposure",
+          "long exposure ghost figure",
+          "slow shutter moving silhouette"
+        ],
+        "c": [
+          "pinhole camera ghost silhouette",
+          "motion blurred phantom figure",
+          "dreamy slow exposure apparition",
+          "soft ghostly moving shadow"
         ]
       }
     },

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.drifting-threads",
+  "search": {
+    "variants": {
+      "lightTrail": {
+        "e": [
+          "white underwater light trail",
+          "white light trail in water"
+        ],
+        "c": [
+          "glowing underwater wake"
+        ]
+      }
+    }
+  }
+}

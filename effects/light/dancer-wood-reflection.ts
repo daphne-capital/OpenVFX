@@ -336,6 +336,33 @@ export default defineEffect({
       params: { blur: 0.65, sheen: 0.85 },
       parts: { woodFloor: { off: true } },
     },
+    wipedWoodGrain: {
+      about: 'Oiled hardwood planks whose warm wood grain brightens in a smooth sweeping sheen as if wiped clean, with the dancer reflection hidden.',
+      colors: ['#eba852', '#42220d', '#ffe8b8', '#fffaf0'],
+      params: { blur: 0.22, sheen: 1, sway: 1, spinCycles: 1, plankCount: 4, floorWidth: 2.65, reflectionLength: 1.55, moteRate: 0 },
+      glow: 1.15,
+      parts: {
+        woodFloor: { off: false },
+        grainSheen: { off: false, brightness: 1.2 },
+        dancerReflection: { off: true },
+        contactGlow: { off: true },
+        stageMotes: { off: true },
+      },
+    },
+    longExposureSilhouette: {
+      about: 'Softly blurred moving human silhouette drifting in slow motion like a ghostly long-exposure photograph, with the wood floor and sheen hidden.',
+      colors: ['#ced7e2', '#38424f', '#eff4fa', '#ffffff'],
+      speed: 0.6,
+      glow: 1.2,
+      params: { blur: 1, sway: 0.95, spinCycles: 1, plankCount: 4, reflectionLength: 1.85, moteRate: 0 },
+      parts: {
+        woodFloor: { off: true },
+        grainSheen: { off: true },
+        contactGlow: { off: true },
+        stageMotes: { off: true },
+        dancerReflection: { off: false, rotation: Math.PI, brightness: 1.1 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

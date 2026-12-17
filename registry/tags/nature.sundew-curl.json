@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.sundew-curl",
+  "search": {
+    "variants": {
+      "greenFade": {
+        "e": [
+          "green leaf curling and fading",
+          "single leaf curls away"
+        ],
+        "c": [
+          "wilting foliage"
+        ]
+      }
+    }
+  }
+}

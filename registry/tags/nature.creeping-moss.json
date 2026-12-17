@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.creeping-moss",
+  "search": {
+    "variants": {
+      "fadingAway": {
+        "e": [
+          "creeping moss fading away",
+          "moss fading away"
+        ],
+        "c": [
+          "receding creeping moss",
+          "withering moss patch"
+        ]
+      },
+      "greyLichen": {
+        "e": [
+          "creeping grey moss growth",
+          "grey moss growth"
+        ],
+        "c": [
+          "creeping stone lichen",
+          "ash grey moss spread"
+        ]
+      }
+    }
+  }
+}

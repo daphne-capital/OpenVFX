@@ -1,0 +1,15 @@
+{
+  "id": "destruction.ceiling-plaster-crack",
+  "author": "build-d-76",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/destruction/ceiling-plaster-crack.ts": "f2f999fd43b6fc19b8f561acb5b9a1b565dee50f8b43125cf9b7dde3c662e636",
+    "shapes/ceiling-plaster.ts": "6700622b7a0f66299b0251b4abec334701fe0e5f55ce9f9888f36a3be6351518"
+  },
+  "sheet": "c7ac7d740a53ed25de511bd43209f591368625818801dbaae9eb1b3290f1cdf9",
+  "at": "2026-12-17T05:14:24.418Z",
+  "history": []
+}

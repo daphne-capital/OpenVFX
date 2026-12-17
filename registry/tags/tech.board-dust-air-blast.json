@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.board-dust-air-blast",
   "src": {
-    "effects/tech/board-dust-air-blast.ts": "d1880f21f3f48aea524c73bb99002e884c1a5702fc8ba7e61e0f438ac45e1316"
+    "effects/tech/board-dust-air-blast.ts": "66e2f5ac9f5afd757968567be9fe3ac97eba6ea3d28eb19166db47cbfd43c893"
   },
   "kind": "spray",
   "kind2": "vapour",
@@ -130,6 +130,20 @@
           "ionized anti static blow",
           "electric purple air cone",
           "sparking circuit purge"
+        ]
+      },
+      "stoneDustStream": {
+        "e": [
+          "dust streams blowing through stone",
+          "breeze through stone wall gaps",
+          "dusty draft through stone crack",
+          "stone dust wind stream",
+          "drifting stone grit breeze"
+        ],
+        "c": [
+          "ruin wall draft dust",
+          "cave crevice dust puff",
+          "ancient masonry wind silt"
         ]
       }
     },

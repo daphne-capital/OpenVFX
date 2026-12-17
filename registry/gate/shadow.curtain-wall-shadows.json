@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/curtain-wall-shadows.ts": "16001612297fdc6776f364e926d75f68a7d199b643ec5681e88efe15e68e8d24",
+    "effects/shadow/curtain-wall-shadows.ts": "a0204046103823a0531af3828343633497d6dd29457b709073db435bec89b99a",
     "shapes/shadow-curtain-wall.ts": "2cadaf51ab0fb92e0fa06058558d9e2116979526c627c61fb2d83a4f1dade5f5"
   },
   "core": "6c72e12c",
@@ -40,7 +40,8 @@
       "nightmare",
       "hospital",
       "sepia",
-      "heavyDrape"
+      "heavyDrape",
+      "longSway"
     ],
     "variantReach": {
       "moonlit": 1.798,
@@ -48,7 +49,8 @@
       "nightmare": 1.781,
       "hospital": 1.989,
       "sepia": 2.091,
-      "heavyDrape": 2.1
+      "heavyDrape": 2.1,
+      "longSway": 2.2
     },
     "closest": {
       "id": "liquid.lava-pool",

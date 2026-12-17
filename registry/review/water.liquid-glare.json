@@ -1,0 +1,15 @@
+{
+  "id": "water.liquid-glare",
+  "author": "astra-build-1059",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/liquid-glare.ts": "69979c90c078f6092d4b43784bc01995e2f95e58b940adbfb0edcc7c7b225f74",
+    "shapes/liquid-glare.ts": "6355adbb404534d0190f845393b5fa6f778ab7de8ca971b549cfff030fd5d221"
+  },
+  "sheet": "17263f422223f0003107a76c1f64d888485c49d678eafef88eb2740737a40215",
+  "at": "2026-12-17T05:04:23.429Z",
+  "history": []
+}

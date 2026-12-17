@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/light/cobble-bob-shadow.ts": "87a574a5f807f842f6624943567fe9c11869b0633d6edd9957fcec4f26a32086",
+    "effects/light/cobble-bob-shadow.ts": "c77c4dda2a3782406e0e6d4c4695eb70d84fe211a1f2ebf8dc45b9a7262b9bf5",
     "shapes/light-cobble-bob-shadow.ts": "ca6d80b5a61dc9512841a1de9c991047b45fb4da6524e0d8dc5e2d6b45a65f2b"
   },
   "core": "6c72e12c",
@@ -44,7 +44,9 @@
       "warmLanternBloom",
       "deckShadowSweep",
       "swingingDeckLamp",
-      "sledSnowLights"
+      "sledSnowLights",
+      "dimGreyStreetlight",
+      "caveShadowShift"
     ],
     "variantReach": {
       "amberWatch": 1.96,
@@ -56,7 +58,9 @@
       "warmLanternBloom": 2.744,
       "deckShadowSweep": 3.369,
       "swingingDeckLamp": 2.446,
-      "sledSnowLights": 3.175
+      "sledSnowLights": 3.175,
+      "dimGreyStreetlight": 2.33,
+      "caveShadowShift": 3.145
     },
     "closest": {
       "id": "ice.numb-fingers-frost-hex",

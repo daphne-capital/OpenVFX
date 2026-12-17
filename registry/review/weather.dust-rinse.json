@@ -1,0 +1,15 @@
+{
+  "id": "weather.dust-rinse",
+  "author": "astra-build-1069",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/weather/dust-rinse.ts": "5d43e5aacdf00a695136495f8b4ce20f035c00f7139efdf17f9736fce0e0de43",
+    "shapes/dust-rinse.ts": "6bf2243f003d0134f2cedcf454eb4b1f1c584198511f2d7c70d3726da303a038"
+  },
+  "sheet": "3c6212949992c3bf8ad6ecda0fc6050aa3b4af1e398a0470f6942553740f9d43",
+  "at": "2026-12-17T05:13:04.802Z",
+  "history": []
+}

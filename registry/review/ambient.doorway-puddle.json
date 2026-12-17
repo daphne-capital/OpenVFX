@@ -1,0 +1,15 @@
+{
+  "id": "ambient.doorway-puddle",
+  "author": "astra-build-1061",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ambient/doorway-puddle.ts": "5922d07fd2378324ca63ec35819c1fde1c611b2ea8fbea6157fc797e5af66978",
+    "shapes/doorway-puddle.ts": "a0c3ccee14af751256131c5ecf7d4596b4e8c0e9cfefa8266357eed944a51ebe"
+  },
+  "sheet": "c3e991fd5ecc03cd2a83d8d693a172578fcf36f2a4cdc8fc3dcc46fbffff8a74",
+  "at": "2026-12-17T05:04:42.765Z",
+  "history": []
+}

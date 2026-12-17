@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ui.checker-tile-flip",
   "src": {
-    "effects/ui/checker-tile-flip.ts": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8"
+    "effects/ui/checker-tile-flip.ts": "288872561fce507fc2800fdf1466658f12db148d5f5d79e6318bdf5e14076b9a"
   },
   "kind": "wave",
   "kind2": null,
@@ -132,6 +132,20 @@
           "clean square flip only",
           "unframed tile turn",
           "simple flat checkerboard"
+        ]
+      },
+      "streaks": {
+        "e": [
+          "rotating colored tiles leaving streaks",
+          "streaking colored tile flip wave",
+          "colored tiles with motion streaks"
+        ],
+        "c": [
+          "spinning puzzle tiles with trails",
+          "three by three streaked tiles",
+          "glowing streak tile flip",
+          "bright rotating square tile trails",
+          "neon tile wave color streaks"
         ]
       }
     },

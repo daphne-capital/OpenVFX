@@ -76,6 +76,12 @@ export default defineEffect({
       about: 'A sparse windswept crown flickers rapidly over a blustery hillside.',
       params: { angle: 0.23, flutter: 1, foliage: 0.74, sway: 0.17, trunk: 0.8 }, speed: 1.45,
     },
+    driftingFoliage: {
+      about: 'Dappled leaf shadows drift gently sideways across a sign or wall without a trunk.',
+      params: { length: 1.72, spread: 1.88, breath: 0.02, sway: 0.42, angle: -0.26, foliage: 1.13, flutter: 0.82 },
+      speed: 0.7,
+      parts: { branches: { off: true }, crown: { off: true } },
+    },
   },
   build: fx => project(fx, false),
   reduced: fx => project(fx, true),

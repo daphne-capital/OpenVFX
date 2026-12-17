@@ -129,6 +129,8 @@ export default defineEffect({
   id: 'tech.museums',
   title: 'Case edge sparkle',
   category: 'tech',
+  kind: 'glints',
+  objects: ['case'],
   use: 'A glass display case, a trophy cabinet or a shop window catches the light. Play it over the case with the object inside, and stop it when the viewer moves on.',
   find: {
     en: ['museum', 'display case', 'glass case', 'vitrine', 'exhibit', 'showcase', 'glint', 'sparkle', 'glass edge', 'trophy cabinet', 'jewellery case', 'artifact'],
@@ -178,6 +180,15 @@ export default defineEffect({
     frontal: {
       about: 'A straight-on pane with a thin bevel and no glare: a plain shop window that only glints round its rim.',
       params: { paneAngle: 0, thickness: 0.5, sheen: 0, twinkles: 0, glints: 4 }, parts: { sheen: { off: true } },
+    },
+    bambooFrame: {
+      about: 'A faint sunlit shimmer gliding slowly along a slender bamboo-toned frame without glass glare.',
+      colors: ['#bfa858', '#6f8b42', '#e2dc9a', '#f5f1d4'],
+      glow: 0.22,
+      intensity: 0.58,
+      speed: 0.6,
+      params: { width: 1.5, ratio: 0.72, paneAngle: 14, thickness: 0.52, glints: 3, glintSize: 0.5, tail: 0.3, laps: 1, sheen: 0, twinkles: 0 },
+      parts: { sheen: { off: true }, skylight: { off: true }, glints: { brightness: 0.72 } },
     },
   },
   build(fx) {

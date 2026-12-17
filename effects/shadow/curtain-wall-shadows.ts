@@ -502,6 +502,14 @@ export default defineEffect({
       params: { width: 3.8, height: 4.2, folds: 4, swell: 1.55, breathRate: 1, slant: -0.08, sheer: 0.2, dust: 0 },
       parts: { windowSpill: { off: true }, foldRims: { off: true }, wallDust: { off: true } },
     },
+    longSway: {
+      about: 'A tall, slender pleated curtain ripples and sways in a slow rolling wave.',
+      colors: ['#a4b4eb', '#3b4680', '#e4e9ff'],
+      speed: 0.52,
+      glow: 0.7,
+      params: { width: 2.8, height: 4.4, folds: 7, swell: 1.45, breathRate: 1, slant: 0.08, sheer: 0.32, dust: 0 },
+      parts: { windowSpill: { off: true }, hemShadow: { off: true }, wallDust: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

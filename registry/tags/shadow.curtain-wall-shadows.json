@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.curtain-wall-shadows",
   "src": {
-    "effects/shadow/curtain-wall-shadows.ts": "16001612297fdc6776f364e926d75f68a7d199b643ec5681e88efe15e68e8d24"
+    "effects/shadow/curtain-wall-shadows.ts": "a0204046103823a0531af3828343633497d6dd29457b709073db435bec89b99a"
   },
   "kind": "shadow",
   "kind2": "motes",
@@ -107,6 +107,18 @@
         ],
         "c": [
           "wind through theater curtains"
+        ]
+      },
+      "longSway": {
+        "e": [
+          "slow wave swaying long curtain",
+          "long pleated curtain swaying slowly",
+          "tall curtain rippling in breeze"
+        ],
+        "c": [
+          "slow waving drape folds",
+          "long sheer hanging curtain",
+          "gentle breeze swaying drapes"
         ]
       }
     },

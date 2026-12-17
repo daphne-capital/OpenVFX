@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'tech.corrosion',
   title: 'Pitting corrosion',
   category: 'tech',
+  kind: 'creep',
+  objects: [],
   use: 'Acid, rust or a corroding hazard is eating a metal surface. Play it on the plate, wall or floor where the acid lands and stop it when it is neutralised.',
   find: {
     en: ['corrosion', 'acid', 'pitting', 'acid burn', 'corroding metal', 'rust', 'etching', 'craters', 'acid pool', 'eaten away'],
@@ -55,6 +57,17 @@ export default defineEffect({
     spot: {
       about: 'A small, dense spot of acid: broad pits round a puddle, hot rims and no fume.',
       params: { radius: 1, pitSize: 1.5, pitDensity: 1, pool: 0.6, fumes: 0, sizzle: 6, rimGlow: 1.5 },
+    },
+    ageSpots: {
+      about: 'Small brown age spots spread slowly outwards in uneven clusters.',
+      colors: ['#a56337', '#92552f', '#ae7046', '#99562c'], glow: 0,
+      params: { radius: 1.7, pitSize: 0.84, pitDensity: 0.45, spreadRate: 0.9, rimGlow: 0.2, fumes: 0, sizzle: 0 },
+      parts: { puddle: { off: true }, splash: { off: true } },
+    },
+    rockAcid: {
+      about: 'Glowing yellow-green acid eats wide pits into a slate-grey rock surface.',
+      colors: ['#8be819', '#34323c', '#caff28', '#deff8f'], glow: 1.15,
+      params: { radius: 1.8, pitSize: 1.45, pitDensity: 0.6, spreadRate: 1.1, rimGlow: 1.4, pool: 0.85, fumes: 14, sizzle: 7 },
     },
   },
   build(fx) {

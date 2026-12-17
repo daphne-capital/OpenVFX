@@ -24,6 +24,8 @@ export default defineEffect({
   id: 'tech.cable-cars',
   title: 'Cable car span',
   category: 'tech',
+  kind: 'cord',
+  objects: ['pylons', 'cabins'],
   use: 'A cable car carries cabins between two pylons: each loaded cabin pulls the steel cable into a curve and it springs taut again as the cabin docks. Place it between two towers.',
   find: {
     en: ['cable car', 'gondola', 'aerial tramway', 'ropeway', 'cable sag', 'funicular', 'pylon', 'ski lift', 'steel cable', 'transit line'],
@@ -72,6 +74,17 @@ export default defineEffect({
       about: 'A tiny toy cable car with a short span, a small cabin and no flecks or ringing, for menus and kids\' games.',
       params: { spanLength: 5, towerHeight: 3, cabinSize: 1.3, cabinLoad: 0.6, twang: 0, flecks: 0 },
       colors: ['#ff7ab8', '#3a1a6a', '#ffe14a', '#fff5ff'], volume: 0.5,
+    },
+    wireSway: {
+      about: 'A bare suspended wire without pylons or cabins that sags, pulls taut and sways across the span.',
+      params: { spanLength: 10, towerHeight: 2.6, cabinLoad: 1.2, cableTension: 1.8, cabins: 1, cabinSize: 0.6, twang: 2, flecks: 0 },
+      parts: {
+        pylons: { off: true },
+        cabins: { off: true },
+        twang: { off: true },
+        cable: { size: 2.8 },
+      },
+      colors: ['#e0b870', '#48607a', '#ffd27d', '#fff0c8'], glow: 1.8,
     },
   },
   build(fx) {

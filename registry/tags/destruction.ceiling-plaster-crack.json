@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "destruction.ceiling-plaster-crack",
+  "search": {
+    "variants": {
+      "grayPlaster": {
+        "e": [
+          "plaster cracking with gray dust",
+          "cracking plaster gray dust",
+          "gray plaster dust falling"
+        ],
+        "c": [
+          "chalky gray dust cracking",
+          "grey plaster crumble dust"
+        ]
+      }
+    }
+  }
+}

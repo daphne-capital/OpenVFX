@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "trail.crossing-flicker",
+  "search": {
+    "variants": {
+      "orbSpray": {
+        "e": [
+          "three balls spraying crossing trails",
+          "three glowing balls crossing trails"
+        ],
+        "c": [
+          "orbiting orbs spraying spark trails",
+          "triple glowing spheres with trails"
+        ]
+      }
+    }
+  }
+}

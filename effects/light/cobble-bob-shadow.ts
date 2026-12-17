@@ -457,6 +457,35 @@ export default defineEffect({
         streetMotes: { colors: ['#edf8ff', '#a8d8fa', '#ffffff'] },
       },
     },
+    dimGreyStreetlight: {
+      about: 'A dim, overcast grey street light swaying slowly over muted slate cobblestones with long charcoal shadows and sparse mist.',
+      colors: ['#9aa1ab', '#1c2026', '#cbd1d9'],
+      speed: 0.72,
+      glow: 0.35,
+      params: { sway: 1.12, bobHeight: 1.04, poolRadius: 2.08, cobbleSize: 0.54, shadowBars: 3, shadowReach: 1.4, flicker: 0.24, motes: 9 },
+      parts: {
+        cobbles: { colors: ['#525862', '#1f232b', '#6f7682'], brightness: 0.78, saturation: 0.12 },
+        lightPool: { colors: ['#a6acb6', '#383d47', '#d2d7e0'], brightness: 0.94, saturation: 0.1 },
+        castShadow: { colors: ['#161a20', '#0a0c10', '#282d36'], brightness: 0.82 },
+        lightRays: { colors: ['#b2b8c2', '#525863', '#d4d9e1'], brightness: 0.76, saturation: 0.1 },
+        streetMotes: { colors: ['#bcc2cc', '#686e78', '#e0e4eb'], saturation: 0.08 },
+      },
+    },
+    caveShadowShift: {
+      about: 'A moving torchlight sweeps a warm ochre pool and long shifting dark cavern shadows across an open cave floor.',
+      colors: ['#f0b262', '#16111c', '#ffe9bd'],
+      speed: 0.66,
+      glow: 0.92,
+      stretch: [1.18, 0.82],
+      params: { sway: 1.32, bobHeight: 0.36, poolRadius: 2.38, shadowBars: 3, shadowReach: 1.65, flicker: 0.52, motes: 12 },
+      parts: {
+        cobbles: { off: true },
+        lightRays: { off: true },
+        lightPool: { colors: ['#f2b668', '#6b472d', '#ffebc2'], brightness: 1.22, saturation: 1.05 },
+        castShadow: { colors: ['#18121c', '#060409', '#2b2230'], brightness: 0.7 },
+        streetMotes: { colors: ['#edd4aa', '#8c7456', '#fff3d9'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cobble-bob-shadow",
   "src": {
-    "effects/light/cobble-bob-shadow.ts": "87a574a5f807f842f6624943567fe9c11869b0633d6edd9957fcec4f26a32086"
+    "effects/light/cobble-bob-shadow.ts": "c77c4dda2a3782406e0e6d4c4695eb70d84fe211a1f2ebf8dc45b9a7262b9bf5"
   },
   "kind": "shadow",
   "kind2": "lightcast",
@@ -194,6 +194,32 @@
         ],
         "c": [
           "warm swinging lamp glow"
+        ]
+      },
+      "dimGreyStreetlight": {
+        "e": [
+          "swaying dim grey street lights",
+          "dim grey streetlamp sway",
+          "overcast grey swaying street light"
+        ],
+        "c": [
+          "muted grey streetlight cobble shadows",
+          "gloomy grey alley lamp sway",
+          "pale grey street lamp glow",
+          "dim grey lamp casting shadows"
+        ]
+      },
+      "caveShadowShift": {
+        "e": [
+          "moving light shifting cave shadows",
+          "shifting cave shadows torch light",
+          "cave lantern shifting shadows"
+        ],
+        "c": [
+          "moving torch cavern shadow sweep",
+          "underground cave shifting wall shadows",
+          "lantern light cave floor shadows",
+          "flickering cavern shadows moving light"
         ]
       }
     },

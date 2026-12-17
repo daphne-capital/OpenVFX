@@ -28,6 +28,8 @@ export default defineEffect({
   id: 'tech.granular',
   title: 'Sand through a glass neck',
   category: 'tech',
+  kind: 'grains',
+  objects: ['glass'],
   use: 'A timer or a countdown that should look like sand: a glass bulb with pale grains falling through its narrow neck. Play it where the timer sits and stop it when time is up.',
   find: {
     en: ['sand timer', 'hourglass', 'sand', 'grains', 'granular', 'falling sand', 'countdown', 'time running out', 'glass bulb', 'sand glass'],
@@ -73,6 +75,18 @@ export default defineEffect({
     trickle: {
       about: 'A last thin trickle: almost empty glass, a hair-thin thread of grains and no sparkle.',
       params: { neckWidth: 0.5, grainSize: 0.6, flowRate: 0.5, fill: 0.4, glints: 0, splash: 0.4 },
+    },
+    sandShower: {
+      about: 'Fine honey-coloured sand falls in a narrow shower of loose grains.',
+      colors: ['#ce753a', '#ae5822', '#ef9b40', '#ffcc6a'], intensity: 1.8,
+      params: { neckWidth: 2.2, grainSize: 1.8, flowRate: 1.35, height: 1.38, fill: 0.45, glints: 0, splash: 1.65 },
+      parts: { glass: { off: true }, sand: { off: true }, light: { off: true } },
+    },
+    lastGravel: {
+      about: 'A stream of rust-coloured gravel dwindles to a few last stones and stops.',
+      colors: ['#a4422c', '#b23a26', '#d29a75', '#ff9a70'], intensity: 2, glow: 1.35,
+      params: { neckWidth: 2.2, grainSize: 2.2, flowRate: 1.1, height: 1.4, fill: 0.4, glints: 0, splash: 1.65 },
+      parts: { glass: { off: true }, sand: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

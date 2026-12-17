@@ -2,7 +2,7 @@
   "v": 1,
   "id": "shadow.tree-silhouette",
   "src": {
-    "effects/shadow/tree-silhouette.ts": "1176f3ef42cff6ea8cf466518df86f03be9ee016a9f3a1ff750e532494a475de"
+    "effects/shadow/tree-silhouette.ts": "96a6eb8818170e6714233b687074517ee05bae0a69e7e267c843091014fc319b"
   },
   "kind": "shadow",
   "kind2": null,
@@ -103,6 +103,19 @@
         ],
         "c": [
           "gusty forest clearing"
+        ]
+      },
+      "driftingFoliage": {
+        "e": [
+          "drifting foliage shadow on sign",
+          "drifting foliage shadow",
+          "dappled leaf shadow",
+          "swaying leaf shadow overlay"
+        ],
+        "c": [
+          "sunlit leaf shadow on wall",
+          "foliage shadow on panel",
+          "passing canopy leaf shadows"
         ]
       }
     },

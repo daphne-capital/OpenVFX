@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.bouncing-cushions",
+  "search": {
+    "variants": {
+      "springBack": {
+        "e": [
+          "squashed cushion bouncing back",
+          "compressed pillow springs back"
+        ],
+        "c": [
+          "sofa cushion rebound"
+        ]
+      }
+    }
+  }
+}

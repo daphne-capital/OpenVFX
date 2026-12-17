@@ -1,15 +1,15 @@
 {
   "id": "tech.granular",
-  "author": "sonnet-148",
+  "author": "astra-build-1063",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/tech/granular.ts": "65cf80b8591febb22c2753e5b38b97eccfdff202ed5cbd042f335d288cbace71",
+    "effects/tech/granular.ts": "d120804da49a39ae6b0e1d38cba834b1b861ea6c284a042f745223e3e9db163f",
     "shapes/tech-granular.ts": "3fd2b05e10c7ce972b7c3fb7899200b099e6bbb0b52d9d2adae87ae9677042f8"
   },
   "sheet": "c4d863507fd0446f05be0a95d27e51bc12e91cadce9e2f03ecc5f93cd6a86a6a",
-  "at": "2026-12-15T17:39:44.971Z",
+  "at": "2026-12-17T05:09:57.510Z",
   "history": []
 }

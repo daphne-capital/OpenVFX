@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.granular",
   "src": {
-    "effects/tech/granular.ts": "65cf80b8591febb22c2753e5b38b97eccfdff202ed5cbd042f335d288cbace71"
+    "effects/tech/granular.ts": "d120804da49a39ae6b0e1d38cba834b1b861ea6c284a042f745223e3e9db163f"
   },
   "kind": "grains",
   "kind2": null,
@@ -128,6 +128,24 @@
         "c": [
           "last moments trickle",
           "nearly out of time"
+        ]
+      },
+      "sandShower": {
+        "e": [
+          "falling sand grain shower",
+          "sand pouring down"
+        ],
+        "c": [
+          "loose golden grains"
+        ]
+      },
+      "lastGravel": {
+        "e": [
+          "thinning gravel stream running out",
+          "last trickle of gravel"
+        ],
+        "c": [
+          "falling red pebbles"
         ]
       }
     },

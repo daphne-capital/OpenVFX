@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.doorway-puddle",
+  "search": {
+    "variants": {
+      "cloudReflection": {
+        "e": [
+          "rippling cloud reflection in puddle",
+          "clouds mirrored in rippling water"
+        ],
+        "c": [
+          "sky in a rain puddle"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.cable-cars",
   "src": {
-    "effects/tech/cable-cars.ts": "edb4d2ae39ca4f05795f88f10b01b3c3d49e723a34a60cd7748ef9bb5ba42662"
+    "effects/tech/cable-cars.ts": "4a0333cd597a1a3433bbbceb470aa9e359c1fe61b51b3a243dfb91e19b48bf7b"
   },
   "kind": "cord",
   "kind2": null,
@@ -20,13 +20,11 @@
       "ambient"
     ]
   },
-  "by": "text:gemini-3-flash",
+  "by": "migrate:build-d-75",
   "at": "2026-12-16T21:36:42.899Z",
   "passes": 2,
   "note": "sagging cable, twang ring and falling flecks remain",
-  "flags": [
-    "moving-matter:cabins"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -136,6 +134,20 @@
         "c": [
           "tiny menu ropeway",
           "simple kid game lift"
+        ]
+      },
+      "wireSway": {
+        "e": [
+          "wires tighten and sway",
+          "bare sagging wire",
+          "taut swaying cable",
+          "suspended wire tension"
+        ],
+        "c": [
+          "tightening metal lead",
+          "vibrating overhead wire",
+          "slack line snaps taut",
+          "swaying steel strand"
         ]
       }
     },

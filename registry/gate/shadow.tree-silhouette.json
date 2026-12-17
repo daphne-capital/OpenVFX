@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/shadow/tree-silhouette.ts": "1176f3ef42cff6ea8cf466518df86f03be9ee016a9f3a1ff750e532494a475de",
+    "effects/shadow/tree-silhouette.ts": "96a6eb8818170e6714233b687074517ee05bae0a69e7e267c843091014fc319b",
     "shapes/tree-cast.ts": "ec6d0d77227af61b6cdef2e50cec1783377eaf8bb85046fe6dee05584a6dcc63"
   },
   "core": "6c72e12c",
@@ -30,12 +30,14 @@
     "variants": [
       "noon",
       "sunset",
-      "windswept"
+      "windswept",
+      "driftingFoliage"
     ],
     "variantReach": {
       "noon": 2.091,
       "sunset": 3.654,
-      "windswept": 3.189
+      "windswept": 3.189,
+      "driftingFoliage": 3.037
     },
     "closest": {
       "id": "debuff.cracked-mirror-echo-hex",

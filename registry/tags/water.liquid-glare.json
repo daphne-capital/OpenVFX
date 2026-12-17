@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.liquid-glare",
+  "search": {
+    "variants": {
+      "milkTilt": {
+        "e": [
+          "tilting white liquid gradient",
+          "rocking milk surface"
+        ],
+        "c": [
+          "white liquid sheen"
+        ]
+      }
+    }
+  }
+}

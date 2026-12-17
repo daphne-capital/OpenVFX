@@ -2,7 +2,7 @@
   "v": 1,
   "id": "tech.railways",
   "src": {
-    "effects/tech/railways.ts": "d4a31f86171885d7866340ff335cf028cea53e28fa4f98c879bf5ef06509ee28"
+    "effects/tech/railways.ts": "d7c86c5157af518f6fdc6db536fe6433b0aa76de7dfb98f040e04b200470738d"
   },
   "kind": "vapour",
   "kind2": null,
@@ -122,6 +122,31 @@
           "miniature model train smoke",
           "playful bright puffs",
           "small clean cotton puffs"
+        ]
+      },
+      "lowSteam": {
+        "e": [
+          "low grey steam rising grain",
+          "low grey steam rising",
+          "malthouse floor steam veil",
+          "grey floor mist rising"
+        ],
+        "c": [
+          "slow rising grey vapour",
+          "low ground steam haze",
+          "warm grain floor mist"
+        ]
+      },
+      "breathCloud": {
+        "e": [
+          "rising pale breath clouds",
+          "cold air breath puff",
+          "pale frosty breath cloud",
+          "visible winter breath vapour"
+        ],
+        "c": [
+          "exhaled mist rising",
+          "chilly morning breath puffs"
         ]
       }
     },

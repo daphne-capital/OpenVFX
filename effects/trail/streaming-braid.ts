@@ -114,6 +114,17 @@ export default defineEffect({
       colors: ['#19bb85', '#126e78', '#bcff82'],
       params: { length: 3.4, radius: 0.32, width: 0.12, knot: 0.16, sway: 0.05, turns: 2 },
     },
+    taillight: {
+      about: 'A narrow red and amber light streak fading behind a glowing taillight for a bicycle or vehicle.',
+      colors: ['#ff2e1f', '#ff8c2b', '#fff0b8'],
+      glow: 1.5,
+      params: { length: 5.4, radius: 0.32, width: 0.22, turns: 1.05, sway: 0.04, speed: 1, knot: 0.2, sparks: 0 },
+      parts: {
+        sunThread: { stretch: [1, 0.2] },
+        shadeThread: { stretch: [1, 0.16] },
+        gleamThread: { stretch: [1, 0.13] },
+      },
+    },
   },
   build(fx) { weave(fx, false); },
   reduced(fx) { weave(fx, true); },

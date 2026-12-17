@@ -1,15 +1,15 @@
 {
   "id": "shadow.tree-silhouette",
-  "author": "astra-build-148",
+  "author": "build-d-72",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/shadow/tree-silhouette.ts": "1176f3ef42cff6ea8cf466518df86f03be9ee016a9f3a1ff750e532494a475de",
+    "effects/shadow/tree-silhouette.ts": "96a6eb8818170e6714233b687074517ee05bae0a69e7e267c843091014fc319b",
     "shapes/tree-cast.ts": "ec6d0d77227af61b6cdef2e50cec1783377eaf8bb85046fe6dee05584a6dcc63"
   },
   "sheet": "821264b3570035c5694d769c0552f3518c361976187798a8b8e5be0c5f33b80c",
-  "at": "2026-12-17T03:15:02.772Z",
+  "at": "2026-12-17T05:05:06.153Z",
   "history": []
 }

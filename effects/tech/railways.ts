@@ -11,6 +11,8 @@ export default defineEffect({
   id: 'tech.railways',
   title: 'Boiler breath',
   category: 'tech',
+  kind: 'vapour',
+  objects: [],
   source: 'railways/breath-of-the-boiler',
   use: 'A steam locomotive, boiler or steam vent stands idling. Play it at the foot of the chimney and stop it when the engine is shut down; the plume rises along +y and bends with the game\'s wind.',
   find: {
@@ -53,6 +55,20 @@ export default defineEffect({
     toy: {
       about: 'A toy train: tiny, bright puffs in pastel colours, with no wisps.',
       scale: 0.7, colors: ['#ff2d8a', '#1f8fff', '#ffa600'], params: { plumeDensity: 6, exhaustRate: 4, billow: 1.6 }, parts: { wisps: { off: true } },
+    },
+    lowSteam: {
+      about: 'A low, broad veil of grey steam rising slowly from a warm floor or bed of grain.',
+      colors: { primary: '#84888e', secondary: '#a4a8ae', accent: '#c0c4ca', core: '#686c72' },
+      stretch: [1.9, 0.65], speed: 0.6, intensity: 0.75, glow: 0.1,
+      params: { stackHeight: 1.9, plumeWidth: 1.6, plumeDensity: 5, exhaustRate: 3, billow: 2.9, wisps: 14, valve: 0, lean: 0.12 },
+      parts: { chuff: { off: true }, valve: { off: true }, light: { off: true }, wisps: { size: 1.15, offset: [0, -0.15] } },
+    },
+    breathCloud: {
+      about: 'Soft, pale clouds of breath puffing into cold air and rising gently as they fade.',
+      colors: { primary: '#92acc2', secondary: '#b2c7d9', accent: '#d2e2ee', core: '#7490aa' },
+      scale: 0.95, speed: 0.75, intensity: 0.9, glow: 0.15,
+      params: { exhaustRate: 2, stackHeight: 3, plumeDensity: 9, plumeWidth: 1.35, billow: 2.7, wisps: 10, valve: 0, lean: 0.35 },
+      parts: { chuff: { off: true }, valve: { off: true }, light: { off: true } },
     },
   },
   build(fx) {

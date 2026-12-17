@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "weather.dust-rinse",
+  "search": {
+    "variants": {
+      "sunlight": {
+        "e": [
+          "warm light wash with dust",
+          "dust drifting in golden light"
+        ],
+        "c": [
+          "sunlit floating particles"
+        ]
+      }
+    }
+  }
+}

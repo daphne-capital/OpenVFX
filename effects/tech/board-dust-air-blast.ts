@@ -369,6 +369,8 @@ export default defineEffect({
   id: 'tech.board-dust-air-blast',
   title: 'Board Dust Air Blast',
   category: 'tech',
+  kind: 'spray',
+  objects: [],
   use: 'A pressurised air duster blasts across a circuit board, lifting spiralling dust motes and flashing a clean copper glint across the cleared path; place at the straw nozzle tip pointing along +x.',
   find: {
     en: [
@@ -473,6 +475,32 @@ export default defineEffect({
       jitter: 0.6,
       params: { coneWidth: 0.9, hissStrength: 1.4, swirl: 2.0, glintStrength: 1.9, rings: 4 },
       sounds: { whoosh: 'zap' },
+    },
+    stoneDustStream: {
+      about: 'Weathered grey-tan dust streams and loose stone grit drifting through a narrow gap with no nozzle flash or circuit glint.',
+      colors: ['#bfb39e', '#6f6960', '#968772', '#e0d6c5'],
+      glow: 0.14,
+      speed: 0.62,
+      shake: 0,
+      gravity: 0.55,
+      params: {
+        coneWidth: 1.05,
+        hissStrength: 0.48,
+        puffLength: 1.0,
+        reach: 3.5,
+        dustCount: 44,
+        swirl: 1.65,
+        glintStrength: 0,
+        rings: 0,
+      },
+      parts: {
+        nozzle: { off: true },
+        shock: { off: true },
+        glint: { off: true },
+        cone: { opacity: 0.62 },
+        streams: { opacity: 0.85 },
+        dust: { size: 1.15 },
+      },
     },
   },
   build(fx) {

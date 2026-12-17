@@ -17,6 +17,8 @@ export default defineEffect({
   id: 'ambient.alpine-traditions',
   title: 'Mulled wine steam',
   category: 'ambient',
+  kind: 'vapour',
+  objects: ['cup'],
   use: 'A stall or tavern scene: play it at the surface of a mug of hot spiced wine so steam climbs in slow ribbons into a warm haze under the string lights. Stop it when the mug is emptied.',
   find: {
     en: ['mulled wine', 'steam', 'hot drink', 'christmas market', 'glühwein', 'winter market', 'cocoa steam', 'tavern', 'string lights', 'warm mug'],
@@ -59,6 +61,19 @@ export default defineEffect({
     tiny: {
       about: 'A small cup far off: one short ribbon, a few lights and a pinch of spice.',
       scale: 0.6, params: { ribbons: 1, bulbs: 2, spice: 3, height: 1.4 },
+    },
+    coldVapor: {
+      about: 'Chilled mug: slow pale-blue cold vapor and frost mist curling off a frosted cup with no lights or spice.',
+      colors: ['#a8e6ff', '#3a6e91', '#6ccfff', '#eefaff'],
+      speed: 0.65,
+      glow: 0.65,
+      density: 1.4,
+      params: { spice: 0, riseSpeed: 1, cupGlow: 0.2, height: 2.0, ribbons: 4, curl: 1.05, ribbonWidth: 1.15, haze: 2, cupSize: 1.2 },
+      parts: {
+        lights: { off: true },
+        cupGlow: { off: true },
+        haze: { offset: [0, -1.2], size: 1.6, colors: ['#c8f2ff', '#7ad4ff'] },
+      },
     },
   },
   build(fx) {

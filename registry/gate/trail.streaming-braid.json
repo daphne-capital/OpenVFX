@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/streaming-braid.ts": "a2249a7b7016be0849310870254b8a67a946edcfd4f830a9c21ffe035f7ec4f3",
+    "effects/trail/streaming-braid.ts": "c2d73ecb801bebc25ac05cc03ce7f8549a3e7344664eddd254f040cdcaa007f7",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/trail-streaming-braid.ts": "9b884219987c8a97ed95d5cc2ed9723c6168160c644d6577adbbafd2d62f9ce9"
   },
@@ -35,12 +35,14 @@
     "variants": [
       "comet",
       "silk",
-      "cord"
+      "cord",
+      "taillight"
     ],
     "variantReach": {
       "comet": 3.52,
       "silk": 2.923,
-      "cord": 2.682
+      "cord": 2.682,
+      "taillight": 3.416
     },
     "closest": {
       "id": "wind.recycling",

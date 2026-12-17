@@ -241,6 +241,32 @@ export default defineEffect({
       about: 'Only the alternating square tiles turning over: no inset trim, no glints, no sparks and no light.',
       parts: { inlays: { off: true }, glints: { off: true }, sparks: { off: true }, light: { off: true } },
     },
+    streaks: {
+      about: 'Bright multi-colored tiles rotating in a brisk three-by-three wave that leaves long glowing color streaks across the grid.',
+      colors: ['#ff3b5c', '#00c2ff', '#ffd426', '#ffffff'],
+      speed: 1.35,
+      density: 2,
+      glow: 1.3,
+      params: {
+        grid: 3,
+        boardSize: 1.58,
+        gap: 0.1,
+        trim: 0.22,
+        waveAngle: 0,
+        stagger: 0.72,
+        flipSnap: 0.54,
+        sparks: 32,
+        glints: 16,
+      },
+      parts: {
+        sparks: {
+          size: 1.85,
+          stretch: [0.72, 1.48],
+          brightness: 1.15,
+          colors: ['#00e5ff', '#ff3b5c', '#ffd426', '#ffffff'],
+        },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

@@ -405,6 +405,27 @@ export default defineEffect({
       params: { bleedRadius: 1.55, bloomWarmth: 1.85, weaveAmount: 0.15, rayCount: 6, rayLength: 0.4, breathDepth: 0.5, motes: 0, glints: 14 },
       parts: { rays: { opacity: 0.22, size: 0.68 }, bleedRing: { off: true }, motes: { off: true }, glints: { size: 0.82 } },
     },
+    brassLensGreen: {
+      about: 'A vivid green optical halo glowing inside a warm burnished brass lens rim.',
+      colors: ['#1ee850', '#c8922c', '#f2c352'],
+      speed: 0.72,
+      glow: 1.15,
+      params: { bleedRadius: 1.5, bloomWarmth: 1.55, weaveAmount: 0.15, breathDepth: 0.4, motes: 0, glints: 0 },
+      parts: {
+        rays: { off: true },
+        motes: { off: true },
+        glints: { off: true },
+        bleedRing: { size: 1.02, colors: ['#b87c1e', '#6e450c', '#f5c84e'] },
+      },
+    },
+    ceilingHalo: {
+      about: 'A steady soft warm-white ceiling light halo diffusing smoothly through a frosted shade.',
+      colors: ['#fff2cc', '#e8c882', '#fffbe8'],
+      speed: 0.45,
+      glow: 1.1,
+      params: { bleedRadius: 1.95, bloomWarmth: 1.25, weaveAmount: 0.15, breathDepth: 0.2, motes: 0, glints: 0 },
+      parts: { rays: { off: true }, bleedRing: { off: true }, motes: { off: true }, glints: { off: true } },
+    },
   },
   build(fx) {
     make(fx, false);

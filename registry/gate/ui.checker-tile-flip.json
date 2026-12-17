@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ui/checker-tile-flip.ts": "a38721aea1838f6d6cb2a58b22c2583ee37016e9caf679c6b5b9c0094f6c8fa8",
+    "effects/ui/checker-tile-flip.ts": "288872561fce507fc2800fdf1466658f12db148d5f5d79e6318bdf5e14076b9a",
     "shapes/ui-checker-tile-flip.ts": "6c2857b9f39e3bddce25746156f11c36e2640e87ccc97055380c90bf7567e4df"
   },
-  "core": "a2781fb3",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 15,
@@ -37,14 +37,16 @@
       "chess",
       "mosaic",
       "mini",
-      "bare"
+      "bare",
+      "streaks"
     ],
     "variantReach": {
       "arcade": 2.273,
       "chess": 2.273,
       "mosaic": 2.273,
       "mini": 1.182,
-      "bare": 2.273
+      "bare": 2.273,
+      "streaks": 2.891
     },
     "closest": {
       "id": "ambient.audio-reactive",

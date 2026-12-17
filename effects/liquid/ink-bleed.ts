@@ -411,6 +411,20 @@ export default defineEffect({
         inkLight: { off: true },
       },
     },
+    whiteGlueDrying: {
+      about: 'Thick glossy white PVA glue dabbed onto warm craft paper, spreading smoothly and drying down into a cloudy matte film.',
+      colors: ['#d4c6b0', '#c7b59a', '#b69c79', '#ffffff'],
+      params: { bleedRadius: 0.66, bleedSpeed: 1.65, feather: 0.15, veins: 0, soakHalo: 0.26, wetPool: 1.6, paperSize: 1.78, spatter: 0 },
+      parts: {
+        paper: { colors: ['#caa97c', '#b89a70', '#dfc6a0'] },
+        soakRim: { size: 0.92, colors: ['#b5966c', '#a3855c', '#c3a57c'] },
+        inkBlot: { brightness: 1.08 },
+        wetCore: { size: 1.54, speed: 0.70, brightness: 1.95, colors: ['#ffffff', '#f2f4f8', '#e2e7f0', '#ffffff'] },
+        veins: { off: true },
+        spatter: { off: true },
+        inkLight: { off: true },
+      },
+    },
   },
   build(fx) {
     buildInkBleed(fx, false);

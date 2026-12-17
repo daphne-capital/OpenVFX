@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.alpine-traditions",
   "src": {
-    "effects/ambient/alpine-traditions.ts": "4f110d734ad0793e7c1d0f99c351bfd4855628e54a37be044bc0e39a25a22239"
+    "effects/ambient/alpine-traditions.ts": "d63869704b1ce17f28a6363cce387bfbe4799351f572a22d851e283d3404c67a"
   },
   "kind": "vapour",
   "kind2": null,
@@ -118,6 +118,20 @@
           "single short wisp",
           "delicate teacup vapor",
           "miniature drink steam"
+        ]
+      },
+      "coldVapor": {
+        "e": [
+          "cold vapor curling off mug",
+          "frosty mug cold vapor",
+          "chilled cup icy mist"
+        ],
+        "c": [
+          "frosted glass fog",
+          "cold drink mist wisps",
+          "ice cold mug fog",
+          "chilled beverage vapor",
+          "frosty cup mist curling"
         ]
       }
     },

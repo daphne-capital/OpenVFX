@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.soft-focus-diffusion-glow",
   "src": {
-    "effects/light/soft-focus-diffusion-glow.ts": "16f0043022e55a3fdd6f05fb17c90dcfd00c911a79848b33f542d5faa694a8a9"
+    "effects/light/soft-focus-diffusion-glow.ts": "9ff07d4f6e311303b3963f45b2341f7a260fa26faf5a9813a283f8af97c6aa57"
   },
   "kind": "glow",
   "kind2": null,
@@ -172,6 +172,34 @@
           "peach amber crystal radiance",
           "cozy warm gem light",
           "gentle crystal halo pulse"
+        ]
+      },
+      "brassLensGreen": {
+        "e": [
+          "green halo inside brass lens",
+          "green ring in brass lens",
+          "telescope lens green halo",
+          "emerald brass lens ring"
+        ],
+        "c": [
+          "brass rimmed green glow",
+          "green optical lens halo",
+          "spyglass green glow ring",
+          "emerald halo bronze rim"
+        ]
+      },
+      "ceilingHalo": {
+        "e": [
+          "soft ceiling light halo",
+          "frosted ceiling lamp glow",
+          "warm overhead light halo",
+          "frosted shade light ring"
+        ],
+        "c": [
+          "ceiling fixture soft glow",
+          "diffused dome lamp halo",
+          "warm white sconce halo",
+          "soft indoor lamp halo"
         ]
       }
     },

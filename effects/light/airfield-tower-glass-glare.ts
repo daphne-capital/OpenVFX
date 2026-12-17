@@ -234,6 +234,8 @@ export default defineEffect({
   id: 'light.airfield-tower-glass-glare',
   title: 'Airfield Tower Glass Glare',
   category: 'light',
+  kind: 'sweep',
+  objects: ['towerCab'],
   use: 'Play for a late-sun airfield cue, tower panorama or sunset horizon reveal: a bright sun streak strikes slanted control-tower panes, widens into a soft bloom and slides off the frame.',
   find: {
     en: ['airfield tower', 'control tower', 'glass glare', 'sun flare', 'slanted panes', 'sunset bloom', 'cab glass', 'ridge'],
@@ -298,6 +300,16 @@ export default defineEffect({
     },
   },
   variants: {
+    clearingSky: {
+      about: 'A broad sky-blue reflection slides off the right edge of the glass, leaving the dark panes clear.',
+      colors: ['#26577e', '#476586', '#81d2ff', '#f2faff'],
+      params: {
+        cabWidth: 2.22, paneCount: 3, flareStrength: 0.75, bloomSpread: 1.72,
+        sweepSpeed: 1.34, moteCount: 0, glintCount: 0,
+      },
+      parts: { ridgeGlow: { off: true }, flareCrest: { off: true }, sunStreak: { colors: ['#cbf3ff', '#53adff'] } },
+      speed: 0.85,
+    },
     goldenRidge: {
       about: 'A deep amber-and-crimson late sunset flare widening across a concrete tower cab over a glowing ridge.',
       colors: ['#ffe09c', '#5e4954', '#ff7b3b', '#fffaf0'],
