@@ -13,6 +13,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { ROOT, writeEffectIndex } from './lib/effects.mjs';
+import { checkFit } from './lib/fit.mjs';
 import { PLAIN_DIR, writePlain } from './lib/plain.mjs';
 import { PREBUILT_DIR, writePrebuilt } from './lib/prebuilt.mjs';
 import { buildRegistry } from './lib/registry.mjs';
@@ -86,7 +87,7 @@ export function windowsLineEndings(sources, root = ROOT) {
 
 export async function verify() {
   const built = await buildRegistry();
-  return { ...built, stale: staleFiles(built.outputs) };
+  return { ...built, stale: staleFiles(built.outputs), fitProblems: checkFit().bad };
 }
 
 /**
@@ -143,6 +144,17 @@ export async function publish(out, { js = false } = {}) {
   return { ...built, out: target, count };
 }
 
+export function reportVerification({ stale, warnings, fitProblems }) {
+  for (const line of fitProblems) console.warn(`warning: registry/fit/${line}`);
+  for (const w of warnings) console.warn(`warning: ${w}`);
+  if (stale.length > 0) {
+    console.error(`The registry is stale. Run node tools/registry.mjs. Stale files:\n${stale.map((s) => `  ${s}`).join('\n')}`);
+    return 1;
+  }
+  console.log('The registry is up to date.');
+  return 0;
+}
+
 async function main(argv) {
   const outAt = argv.indexOf('--out');
   const js = argv.includes('--js');
@@ -150,16 +162,7 @@ async function main(argv) {
     console.error('--js goes with --out <dir>: it adds the plain JavaScript to a published registry. In a checkout, run node tools/plain.mjs and node tools/prebuilt.mjs.');
     return 2;
   }
-  if (argv.includes('--verify')) {
-    const { stale, warnings } = await verify();
-    for (const w of warnings) console.warn(`warning: ${w}`);
-    if (stale.length > 0) {
-      console.error(`The registry is stale. Run node tools/registry.mjs. Stale files:\n${stale.map((s) => `  ${s}`).join('\n')}`);
-      return 1;
-    }
-    console.log('The registry is up to date.');
-    return 0;
-  }
+  if (argv.includes('--verify')) return reportVerification(await verify());
   if (outAt >= 0) {
     const out = argv[outAt + 1];
     if (!out || out.startsWith('--')) {

@@ -92,8 +92,8 @@ function picture(w: number, h: number): HTMLCanvasElement {
   return c;
 }
 
-const BG = { dark: '#11131b', mid: '#6d7580', light: '#e9ecef', clear: '' } as const;
-const BG_RGB = { dark: [17, 19, 27], mid: [109, 117, 128], light: [233, 236, 239], clear: [0, 0, 0] } as const;
+export const BG = { dark: '#11131b', mid: '#6d7580', light: '#e9ecef', clear: '' } as const;
+export const BG_RGB = { dark: [17, 19, 27], mid: [109, 117, 128], light: [233, 236, 239], clear: [0, 0, 0] } as const;
 const byId = new Map<string, EffectDef>(EFFECTS.map((e) => [e.id, e]));
 const cyclicOf = (def: EffectDef): boolean => def.timing === 'loop' || def.timing === 'sustained' || def.timing === 'reactive';
 
@@ -149,7 +149,7 @@ const SCREEN = { width: 256, height: 144, units: 24 };
  * `exact`: this caller lays the canvas over the background itself (sheets, measurements), so a play with a multiply
  * or screen blend may get its background drawn into the buffer, where the blend is exact (Variant.overlay).
  */
-function session(v: Variant, cell: number, screen = false, room = 1.08, exact = false): Session {
+export function session(v: Variant, cell: number, screen = false, room = 1.08, exact = false): Session {
   const def = byId.get(v.effect);
   if (!def) throw new Error(`Unknown effect "${v.effect}"`);
   const theme = THEMES.find((t) => t.id === (v.theme ?? 'neon')) ?? THEMES[0];
@@ -490,7 +490,7 @@ export interface Spill {
 }
 
 /** How far a pixel is from the background, 0 to 255: the largest of its three channels' differences. */
-function differs(px: Uint8ClampedArray, o: number, bg: readonly number[]): number {
+export function differs(px: Uint8ClampedArray, o: number, bg: readonly number[]): number {
   return Math.max(Math.abs((px[o] ?? 0) - (bg[0] ?? 0)), Math.abs((px[o + 1] ?? 0) - (bg[1] ?? 0)), Math.abs((px[o + 2] ?? 0) - (bg[2] ?? 0)));
 }
 
