@@ -84,6 +84,13 @@ export default defineEffect({
       scale: 1.22, glow: 1.15,
       parts: { blade: { off: true }, chisel: { off: true }, groove: { colors: ['#663115'], size: 2.1 } },
     },
+    chalkRune: {
+      about: 'Three pale glowing chalk rune lines traced across bare space with soft drifting dust.',
+      colors: ['#bfe4ff', '#489eff', '#edf3fa', '#ffffff'],
+      params: { strokes: 3, wave: 1, bladeWidth: 1.5, reach: 0.98, depth: 1.35, cooling: 1.6, sparks: 20, scatter: 0.48 },
+      scale: 1.28, glow: 2.0, intensity: 1.15,
+      parts: { blade: { off: true }, chisel: { off: true }, groove: { colors: ['#edf2f7'], size: 0.95 }, sparks: { size: 0.72 } },
+    },
   },
   build(fx) {
     const K = Math.round(fx.p.strokes);

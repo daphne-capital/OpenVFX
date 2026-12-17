@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/arcane/enchanted-items.ts": "9047184919eef558895df516a25f97ec66b92886ef3d574c14e748d60fdf6261",
+    "effects/arcane/enchanted-items.ts": "e82ea45806b2940df29f557adc13482f64ccd5637d92e6e9d8a10bfb275cbdca",
     "shapes/arcane-enchanted-items.ts": "31da39888cfb0b5d41a7e29b73cbc870c12c60eb440a42c507f31625e8f60162",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -41,7 +41,8 @@
       "frost",
       "gouge",
       "firelight",
-      "woodRune"
+      "woodRune",
+      "chalkRune"
     ],
     "variantReach": {
       "forge": 3.656,
@@ -49,7 +50,8 @@
       "frost": 3.656,
       "gouge": 3.677,
       "firelight": 3.057,
-      "woodRune": 2.894
+      "woodRune": 2.894,
+      "chalkRune": 3.13
     },
     "closest": {
       "id": "ambient.idol-pop",
