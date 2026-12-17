@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "ambient.ember-mirage",
+  "src": {
+    "effects/ambient/ember-mirage.ts": "f38963a873ec64e261b6f1af865cf17cdd62763527ad42c5fe9edb86ca0b5355"
+  },
+  "kind": "motes",
+  "kind2": "shimmer",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "fire",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T05:56:16.319Z",
+  "passes": 1,
+  "note": "no objects; heat haze, wisps and embers remain",
+  "flags": [],
   "search": {
     "variants": {
       "darkWedge": {

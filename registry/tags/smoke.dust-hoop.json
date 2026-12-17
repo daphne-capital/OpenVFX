@@ -1,6 +1,31 @@
 {
   "v": 1,
   "id": "smoke.dust-hoop",
+  "src": {
+    "effects/smoke/dust-hoop.ts": "e87a9a171a8bcca357da69a1d76e6ba4d27ec619d176b9ea8ac6651f02329bee"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [
+    "hoop"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "dash"
+    ],
+    "c": [
+      "wind"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T05:56:16.099Z",
+  "passes": 1,
+  "note": "dust puffs, wisps and grains remain",
+  "flags": [
+    "moving-matter:hoop"
+  ],
   "search": {
     "variants": {
       "row": {

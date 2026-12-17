@@ -1,6 +1,29 @@
 {
   "v": 1,
   "id": "nature.leaf-dew-lenses",
+  "src": {
+    "effects/nature/leaf-dew-lenses.ts": "74093bd01bf63e22d5f932c53da6f750cd085190d47ee20733037e7fcf0c35e7"
+  },
+  "kind": "shimmer",
+  "kind2": "glints",
+  "objects": [
+    "leaf"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "water"
+    ],
+    "c": [
+      "light"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T05:56:16.173Z",
+  "passes": 1,
+  "note": "dew lenses and star glints remain",
+  "flags": [],
   "search": {
     "variants": {
       "morningGlints": {

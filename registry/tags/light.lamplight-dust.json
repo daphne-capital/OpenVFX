@@ -1,6 +1,27 @@
 {
   "v": 1,
   "id": "light.lamplight-dust",
+  "src": {
+    "effects/light/lamplight-dust.ts": "1b1455d8bcf1bba4b66e1c36da69f70efc174e7ea788cf784a075d221fee7745"
+  },
+  "kind": "lightcast",
+  "kind2": "motes",
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "smoke"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T05:56:15.863Z",
+  "passes": 1,
+  "note": "no objects; light cone, dust and motes remain",
+  "flags": [],
   "search": {
     "variants": {
       "fallingDust": {

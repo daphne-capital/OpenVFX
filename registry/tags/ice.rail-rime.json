@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.rail-rime",
+  "src": {
+    "effects/ice/rail-rime.ts": "6f9d258a996ec71511632dcadde7c094be42d8209893c34467528e8e941b8949"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "timber"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ice"
+    ],
+    "c": [
+      "nature"
+    ]
+  },
+  "by": "text:text-gemini-2.5-flash-lite",
+  "at": "2026-12-17T05:56:16.379Z",
+  "passes": 1,
+  "note": "split: timber is rail prop; frost and crystals remain",
+  "flags": []
+}
