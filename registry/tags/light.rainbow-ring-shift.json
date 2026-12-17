@@ -2,6 +2,48 @@
   "v": 1,
   "id": "light.rainbow-ring-shift",
   "search": {
+    "en": {
+      "e": [
+        "rotating rainbow outline",
+        "looping rainbow halo",
+        "colors chasing around circle",
+        "animated spectrum border",
+        "rainbow selection ring",
+        "spinning multicolor gradient ring",
+        "flowing rgb circle"
+      ],
+      "c": [
+        "neon rainbow hoop",
+        "iridescent reward outline",
+        "glowing circular gradient",
+        "color changing halo",
+        "multicolor selector",
+        "rainbow rim light",
+        "hollow spectrum disc",
+        "looping circular highlight",
+        "chromatic aura ring",
+        "rainbow loading circle"
+      ],
+      "l": [
+        "rare item highlight",
+        "reward reveal",
+        "selection marker",
+        "arcade menu",
+        "legendary loot",
+        "avatar border"
+      ]
+    },
+    "zh": {
+      "e": [
+        "旋转彩虹光环",
+        "环形渐变流光",
+        "七彩选中圈"
+      ],
+      "c": [
+        "彩色光圈循环",
+        "奖励高亮边框"
+      ]
+    },
     "variants": {
       "rainbow": {
         "e": [
@@ -13,7 +55,30 @@
           "multicolored arch",
           "sky rainbow"
         ]
+      },
+      "opal": {
+        "e": [
+          "slow pearlescent rainbow band",
+          "wide opalescent treasure halo"
+        ],
+        "c": [
+          "soft pearl shimmer",
+          "rare prize border"
+        ]
+      },
+      "comet": {
+        "e": [
+          "open rainbow charging arc",
+          "thin arc with detached filament"
+        ],
+        "c": [
+          "comet charge indicator",
+          "partial spectrum ring"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:18:11.863Z",
+    "src": "9750cf4910854450c61d353613ce4e0602e6baa78ce81d7cecbae21806c9ffce"
   }
 }
