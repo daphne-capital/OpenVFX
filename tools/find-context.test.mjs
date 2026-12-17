@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { createKeywords } from '../hosts/lib/keywords.ts';
+import { effectFile, fileHash } from './lib/evidence.mjs';
 import { buildKeywords, KEYWORD_DIR } from './lib/keywords.mjs';
 import { searchFit } from './lib/search-fit.mjs';
 import { main } from './vfx.mjs';
@@ -25,11 +26,15 @@ function fixture(t) {
     return result;
   };
   const tags = { themes: { neon: 'y', toon: 'c', pixel: 'n', unknown: 'x' } };
-  write('fit/glow.a.json', { view: { top: 'n', side: 'y', iso: 'x' }, metadata: 'not public' });
+  const file = effectFile(rows[0].id);
+  mkdirSync(dirname(join(root, file)), { recursive: true });
+  writeFileSync(join(root, file), 'glow');
+  const src = { [file]: fileHash(root, file) };
+  write('fit/glow.a.json', { src, view: { top: 'n', side: 'y', iso: 'x' }, metadata: 'not public' });
   write('tags/glow.a.json', tags);
   const fit = searchFit(root, 'glow.a', tags);
   write('index.json', { name: 'openvfx', format: 1, themes: ['neon', 'pixel', 'toon'], effects: [{ ...rows[0], fit }, rows[1]] });
-  return { root, write, read, cli };
+  return { root, write, read, cli, src };
 }
 
 test('the registry fallback and the split CLI play the profiled result; JSON and flags agree', async (t) => {
@@ -95,7 +100,7 @@ test('a standalone registry carries grades even without the source records', asy
 });
 
 test('a grade alone changes revision; the optional file is repaired, pinned and pruned with it', async (t) => {
-  const { root, read, write, cli } = fixture(t);
+  const { root, read, write, cli, src } = fixture(t);
   const first = await buildKeywords({ root });
   const path = `fit/${first.revision}.json`;
   const disk = join(root, 'registry', KEYWORD_DIR, path);
@@ -104,7 +109,7 @@ test('a grade alone changes revision; the optional file is repaired, pinned and 
   rmSync(disk);
   assert.equal((await cli('--view', 'top')).matches[0].effect, 'glow.a');
   assert.equal((await buildKeywords({ root })).written, 1);
-  write('fit/glow.a.json', { fit: { view: { top: 'y' } } });
+  write('fit/glow.a.json', { src, fit: { view: { top: 'y' } } });
   const second = await buildKeywords({ root });
   assert.notEqual(first.revision, second.revision);
   assert.equal((await cli('--view', 'top')).matches[0].effect, 'glow.a');
@@ -112,4 +117,34 @@ test('a grade alone changes revision; the optional file is repaired, pinned and 
   await buildKeywords({ root, keep: 1 });
   assert.equal(existsSync(disk), false);
   assert.equal(read(`fit/${second.revision}.json`)['glow.a'].view.top, 'y');
+});
+
+test('bad fit JSON warns once, drops cached context grades and keeps independent theme grades', async (t) => {
+  const { root, read, cli } = fixture(t);
+  writeFileSync(join(root, 'registry/fit/glow.a.json'), '{');
+  const { revision, warnings } = await buildKeywords({ root });
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /^registry\/fit\/glow\.a\.json: /);
+  assert.deepEqual(read(`fit/${revision}.json`)['glow.a'], { themes: { neon: 'y', toon: 'c', pixel: 'n' } });
+  assert.equal((await cli('--view', 'top')).matches[0].effect, 'glow.a');
+});
+
+test('a change in either measured source invalidates the cached grades with one warning per record', async (t) => {
+  const { root, write, read, src } = fixture(t);
+  const role = 'registry/roles/glow.a.json';
+  write('roles/glow.a.json', { parts: [] });
+  const sources = { ...src, [role]: fileHash(root, role) };
+  write('fit/glow.a.json', { v: 1, id: 'glow.a', src: sources, fit: { view: { top: 'n' } } });
+  const first = await buildKeywords({ root });
+  assert.deepEqual(first.warnings, []);
+  assert.equal(read(`fit/${first.revision}.json`)['glow.a'].view.top, 'n');
+  for (const path of [role, effectFile('glow.a')]) {
+    const original = readFileSync(join(root, path));
+    writeFileSync(join(root, path), 'changed');
+    const { revision, warnings } = await buildKeywords({ root });
+    assert.deepEqual(warnings, [`registry/fit/glow.a.json: stale: ${path}`]);
+    writeFileSync(join(root, path), original);
+    assert.notEqual(revision, first.revision);
+    assert.deepEqual(read(`fit/${revision}.json`)['glow.a'], { themes: { neon: 'y', toon: 'c', pixel: 'n' } });
+  }
 });

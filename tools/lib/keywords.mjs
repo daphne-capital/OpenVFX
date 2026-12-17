@@ -89,6 +89,7 @@ function inputFiles(root, registry) {
   }
   all('registry/tags');
   all('registry/fit');
+  all('registry/roles');
   all('catalog/domains');
   all('catalog/presets');
   all('keywords/links');
@@ -277,7 +278,7 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     try {
       if (existsSync(path)) { tags = readJson(path); s = searchOf(tags, blockedSet); }
     } catch (error) { warnings.push(`registry/tags/${row.id}.json: ${error.message}`); }
-    row.fit = searchFit(root, row.id, hasTags ? tags : row.fit, hasFit ? undefined : row.fit);
+    row.fit = searchFit(root, row.id, hasTags ? tags : row.fit, hasFit ? undefined : row.fit, { warnings });
     if (!s) continue;
     const names = new Set((row.variants ?? []).map((v) => v.name));
     const n = new Map();
@@ -313,7 +314,16 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
 /** A hash of every input file and of the resolver itself: unchanged, the index needs no rebuild. */
 export function inputsHash(root = ROOT, findSource = '', registry = join(root, 'registry')) {
   const hash = createHash('sha256').update(findSource);
-  for (const [name, path] of inputFiles(root, registry)) hash.update(name).update('\0').update(readFileSync(path)).update('\0');
+  for (const [name, path] of inputFiles(root, registry)) {
+    let bytes;
+    try { bytes = readFileSync(path); }
+    catch (error) {
+      // Optional fit sources are diagnosed by searchFit, not by the cache fingerprint.
+      if (!name.startsWith('registry/fit/') && !name.startsWith('registry/roles/')) throw error;
+      bytes = `unreadable:${error.code}`;
+    }
+    hash.update(name).update('\0').update(bytes).update('\0');
+  }
   return hash.digest('hex').slice(0, 16);
 }
 

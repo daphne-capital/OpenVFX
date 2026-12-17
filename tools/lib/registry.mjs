@@ -402,6 +402,7 @@ export async function collect() {
   const { sets, owner } = runtimeSets();
   const kinds = readKinds();
   const kindIds = new Set(kinds.keys());
+  const fitWarnings = [];
   const effects = [];
   for (const file of effectFiles()) {
     const def = (await load(file)).default;
@@ -433,7 +434,7 @@ export async function collect() {
       bindings,
       verified: verifiedOf(def.id),
       ...keywordFields(def, parts.map((p) => p.name), tags, kindIds),
-      fit: searchFit(ROOT, def.id, tags),
+      fit: searchFit(ROOT, def.id, tags, undefined, { warnings: fitWarnings }),
       quality: 0,
       snippet: '',
       requires: w.requires, packages: w.packages,
@@ -446,7 +447,7 @@ export async function collect() {
   }
   const elementNames = new Map(Object.entries(elementsMod).filter(([, v]) => ELEMENTS.includes(v)).map(([k, v]) => [v, k]));
   const aliases = aliasTable(effects.map((e) => e.def));
-  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases };
+  return { CATEGORIES, THEMES, ELEMENTS, EVENTS, BINDINGS, sets, effects, elementNames, kinds, aliases, fitWarnings };
 }
 
 // ---------------------------------------------------------------- the generated files
@@ -498,7 +499,7 @@ export function kindsCoverage(data) {
 export function warningsOf(data) {
   const ids = new Set(data.effects.map((e) => e.record.id));
   const names = new Set(data.EVENTS.map((e) => e.name));
-  const out = [];
+  const out = [...(data.fitWarnings ?? [])];
   for (const [event, b] of Object.entries(data.BINDINGS)) {
     if (!names.has(event)) out.push(`events/bindings.ts binds "${event}", which is not in events/vocabulary.ts`);
     if (!ids.has(b.effect)) out.push(`events/bindings.ts binds "${event}" to "${b.effect}", which is not an effect`);
