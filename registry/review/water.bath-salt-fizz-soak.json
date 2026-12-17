@@ -1,15 +1,15 @@
 {
   "id": "water.bath-salt-fizz-soak",
-  "author": "neon",
+  "author": "build-d-140",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/water/bath-salt-fizz-soak.ts": "53ec50963c04327258994b59419af7f509fe5f89ac5f0c7001c9eaf63f0fa477",
+    "effects/water/bath-salt-fizz-soak.ts": "2729e640b4c60c20f617fd0e8e15f01d2a5ccbdef81647e726957bb7ab97fb3b",
     "shapes/water-bath-salt-fizz-soak.ts": "abd746b5631ef636a495abd6fa957b2b7dd524604dc32d1fb5e9e28f67daf6fe"
   },
   "sheet": "06af597d7aed4bac2d437ad75c0e872b42f262d69437095bdfda475f97c0b4ec",
-  "at": "2026-12-15T18:47:53.876Z",
+  "at": "2026-12-17T05:57:51.932Z",
   "history": []
 }

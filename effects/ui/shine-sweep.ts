@@ -165,6 +165,8 @@ export default defineEffect({
   id: 'ui.shine-sweep',
   title: 'Shine sweep',
   category: 'ui',
+  kind: 'sweep',
+  objects: ['frame'],
   use: 'A diagonal sheen sweeps across a button, card or title so it looks premium or ready. Place it centred on the surface and stop it when the highlight ends.',
   find: {
     en: ['shine sweep', 'button shine', 'card glint', 'foil sheen', 'ui shimmer', 'ready highlight', 'premium gloss', 'title shine'],
@@ -208,6 +210,12 @@ export default defineEffect({
     badge: {
       about: 'A compact square emblem gleam: brisk emerald shine crossing a square icon.',
       colors: ['#34e678', '#0c7844', '#d8ff66'], params: { width: 1.2, height: 1.2, period: 1.4, sweepTime: 0.3, bandWidth: 0.3 },
+    },
+    foilRub: {
+      about: 'A frameless bright metallic light band sweeping smoothly across a strip like burnished foil being rubbed.',
+      colors: ['#d4e4fa', '#6e829e', '#fff4d6'], glow: 1.2,
+      parts: { frame: { off: true } },
+      params: { width: 3.0, height: 0.7, period: 1.2, sweepTime: 0.72, angle: 0.35, bandWidth: 0.45, echo: 0.35, sparkles: 0 },
     },
   },
   build(fx) {

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/ice-wall-breach.ts": "0372fa9c62223923766d97c0f33e9c5184366c49d69c0c4879f1817bc7f93d47",
+    "effects/water/ice-wall-breach.ts": "c87fd926e856ef9e0d6aaae135e895aa3ba71c07f31f56b95a764adf5b4f0c11",
     "shapes/ice-wall-breach.ts": "7d7219473943e08e9c43a40c26fbec5a07d4e30ab13508d0fb29d4a73e30dfdc"
   },
   "core": "6c72e12c",
@@ -38,12 +38,14 @@
     "variants": [
       "darkWater",
       "springThaw",
-      "flashFlood"
+      "flashFlood",
+      "meltingSnow"
     ],
     "variantReach": {
       "darkWater": 2.153,
       "springThaw": 1.896,
-      "flashFlood": 2.776
+      "flashFlood": 2.776,
+      "meltingSnow": 1.598
     },
     "closest": {
       "id": "ambient.open-world",

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.puddle-ripples",
+  "search": {
+    "variants": {
+      "creek": {
+        "e": [
+          "bright expanding creek ripples",
+          "bright rings drifting downstream"
+        ],
+        "c": [
+          "shimmering stream ripples"
+        ]
+      }
+    }
+  }
+}

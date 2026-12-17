@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ui.map-warning-ring",
+  "search": {
+    "variants": {
+      "pulsing": {
+        "e": [
+          "pulsing red warning circle",
+          "pulsing danger ring"
+        ],
+        "c": [
+          "red map alert"
+        ]
+      }
+    }
+  }
+}

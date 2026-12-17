@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dawn-first-tracks-piste",
   "src": {
-    "effects/weather/dawn-first-tracks-piste.ts": "0fdac3d12d5fb0efce9a38f4541008156a17e336efc1e5834eb139f9bc4118ee"
+    "effects/weather/dawn-first-tracks-piste.ts": "e26f4fd516203aae77bff6bee0551a7731e79b9876221c1fc8f71ec6056acb97"
   },
   "kind": "sky",
   "kind2": "wash",
@@ -128,6 +128,24 @@
           "bold twin carved lines",
           "three low snowy peaks",
           "wide open piste run"
+        ]
+      },
+      "sunFlicker": {
+        "e": [
+          "flickering sunlight on snowy slope",
+          "sunlight glinting on snow"
+        ],
+        "c": [
+          "sparkling snowfield"
+        ]
+      },
+      "twilightShadow": {
+        "e": [
+          "snow ridge twilight shadow",
+          "mountain shadows at dusk"
+        ],
+        "c": [
+          "violet evening snow"
         ]
       }
     },

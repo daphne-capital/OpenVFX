@@ -130,6 +130,32 @@ export default defineEffect({
       params: { arches: 8, length: 5.8, height: 0.9, channelWidth: 0.42, pier: 0.5, sunAngle: 64, drift: 3, shadow: 1, glints: 0, dust: 0 },
       parts: { arches: { off: true }, sun: { off: true }, water: { offset: [0, -0.45], brightness: 1.2 } },
     },
+    waterSurge: {
+      about: 'Fast surging water with bright wave crests and spray crossing dark slanted shadow bands.',
+      colors: ['#66d4ff', '#103458', '#34bcf0', '#f4feff'],
+      speed: 2.4,
+      intensity: 1.35,
+      params: { arches: 5, length: 5.8, height: 0.9, channelWidth: 1.1, pier: 0.14, sunAngle: 42, drift: 0, shadow: 0.68, glints: 14, dust: 8 },
+      parts: {
+        arches: { off: true },
+        sun: { off: true },
+        water: { offset: [0, -0.85], stretch: [1, 1.9] },
+        glints: { offset: [0, -0.45], scale: 1.7, stretch: [1.4, 0.9] },
+        dust: { alpha: 0.7 },
+      },
+    },
+    greenWaterShadows: {
+      about: 'Moving green shadow bands sweeping steadily across bright clear water.',
+      colors: ['#22c45a', '#128a38', '#4ecad8', '#dcfff6'],
+      speed: 1.25,
+      params: { arches: 4, length: 5.6, height: 0.9, channelWidth: 1.1, pier: 0.2, sunAngle: 38, drift: 2, shadow: 0.72, glints: 8, dust: 0 },
+      parts: {
+        arches: { off: true },
+        sun: { off: true },
+        water: { offset: [0, -0.9], stretch: [1, 2] },
+        glints: { offset: [0, -0.45], scale: 1.4, alpha: 0.8 },
+      },
+    },
   },
   source: 'ancient-rome/arcade-shadows',
   build(fx) {

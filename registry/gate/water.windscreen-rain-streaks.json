@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/windscreen-rain-streaks.ts": "5e65af7789f7882b5be9ee778e004cc836174279e47ba8c7df500c463db546c3",
+    "effects/water/windscreen-rain-streaks.ts": "9afd7a377e56aabd8eaeb45f49df590e032b1c2b366421ea870078a1e63d231c",
     "shapes/water-windscreen-rain-streaks.ts": "12e9e9df36fc3500da4a3c5d9c641b600456244b2b0baf73e52f8ab698b34e33"
   },
   "core": "6c72e12c",
@@ -40,7 +40,8 @@
       "dryRun",
       "warmWindow",
       "crosswind",
-      "stoneRunoff"
+      "stoneRunoff",
+      "dimpleBeads"
     ],
     "variantReach": {
       "nightApproach": 1.998,
@@ -49,7 +50,8 @@
       "dryRun": 1.998,
       "warmWindow": 1.878,
       "crosswind": 1.998,
-      "stoneRunoff": 2.697
+      "stoneRunoff": 2.697,
+      "dimpleBeads": 3.059
     },
     "closest": {
       "id": "ambient.wing-tuft-streamers",

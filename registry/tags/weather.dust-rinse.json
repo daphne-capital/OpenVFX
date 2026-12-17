@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-rinse",
   "src": {
-    "effects/weather/dust-rinse.ts": "5d43e5aacdf00a695136495f8b4ce20f035c00f7139efdf17f9736fce0e0de43"
+    "effects/weather/dust-rinse.ts": "74bb5292070b40e642f78915ba91ee5ad6e7b70f621769a56a251a2d62566522"
   },
   "kind": "drops",
   "kind2": "creep",
@@ -103,6 +103,20 @@
         ],
         "c": [
           "sunlit floating particles"
+        ]
+      },
+      "chalkWash": {
+        "e": [
+          "rain washing down chalk marks",
+          "rain rinsing chalk away",
+          "rain washing sidewalk chalk",
+          "wet streaks through chalk"
+        ],
+        "c": [
+          "chalkboard washed by rain",
+          "raindrops running through chalk",
+          "pastel chalk rinse",
+          "chalk tally rain runoff"
         ]
       }
     },

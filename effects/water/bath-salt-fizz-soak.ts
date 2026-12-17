@@ -313,6 +313,8 @@ export default defineEffect({
   id: 'water.bath-salt-fizz-soak',
   title: 'Bath Salt Fizz Soak',
   category: 'water',
+  kind: 'grains',
+  objects: [],
   source: 'bath-salt-fizz-soak/rock-salt-grain-drift',
   use: 'A pinch of coarse rock salt is poured into warm bath water, tumbling down through sunlit caustics while shedding soft cloudy dissolving trails and rising fizz.',
   find: {
@@ -393,6 +395,20 @@ export default defineEffect({
       volume: 0.55,
       params: { grainCount: 8, sinkSpeed: 0.7, driftSway: 0.5, grainSize: 0.75, fizzRate: 0 },
       parts: { surfaceRipple: { off: true } },
+    },
+    glowingFlakes: {
+      about: 'Luminous golden flakes drifting and sinking slowly through deep blue water with a warm glow.',
+      colors: ['#2294c8', '#0d3c68', '#ffd24d', '#fff8d4'],
+      glow: 1.75,
+      speed: 0.9,
+      params: { grainCount: 22, sinkSpeed: 0.98, driftSway: 1.4, grainSize: 1.45, pourWidth: 1.85, fizzRate: 0 },
+      parts: {
+        waterLight: { colors: ['#2294c8', '#0e3f6e', '#5ee0ff', '#d0f8ff'] },
+        surfaceRipple: { colors: ['#6ae4ff', '#1b6494', '#c8f9ff', '#ffffff'] },
+        saltGrains: { colors: ['#ffd048', '#d47412', '#ff9a2e', '#fff7c8'], size: 1.15 },
+        saltTrails: { off: true },
+        cloudWisps: { off: true },
+      },
     },
   },
   build(fx) {

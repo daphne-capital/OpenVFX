@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.windscreen-rain-streaks",
   "src": {
-    "effects/water/windscreen-rain-streaks.ts": "5e65af7789f7882b5be9ee778e004cc836174279e47ba8c7df500c463db546c3"
+    "effects/water/windscreen-rain-streaks.ts": "9afd7a377e56aabd8eaeb45f49df590e032b1c2b366421ea870078a1e63d231c"
   },
   "kind": "drops",
   "kind2": null,
@@ -144,6 +144,19 @@
         ],
         "c": [
           "runoff on pale stone"
+        ]
+      },
+      "dimpleBeads": {
+        "e": [
+          "gleaming water dimple beads",
+          "gleaming water beads",
+          "water dimple droplets"
+        ],
+        "c": [
+          "shimmering meniscus water beads",
+          "glowing pond surface beads",
+          "sparkling round water droplets",
+          "floating luminous water beads"
         ]
       }
     },

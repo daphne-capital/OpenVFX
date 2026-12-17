@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.salt-leaching-flush-channels",
   "src": {
-    "effects/water/salt-leaching-flush-channels.ts": "fecefd994a638f02d278a2893a97b7d5239eec0d3dd4654a24387de100240464"
+    "effects/water/salt-leaching-flush-channels.ts": "aa4aa4720818f641bd0abfcbcc89f495349fc38ed8d4ae85c9a16b53af03e820"
   },
   "kind": "creep",
   "kind2": null,
@@ -116,6 +116,18 @@
           "earthy sediment soaking crust",
           "murky brown runoff seep",
           "dull clay silt wash"
+        ]
+      },
+      "moonlitCartTrail": {
+        "e": [
+          "moonlit cart trail across salt",
+          "twin wheel tracks on salt",
+          "moonlit salt flat cart ruts"
+        ],
+        "c": [
+          "caravan tracks across salt pan",
+          "night wagon tracks cracked salt",
+          "pale silvery wheel ruts dust"
         ]
       }
     },

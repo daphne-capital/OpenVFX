@@ -408,6 +408,54 @@ export default defineEffect({
         glints: { size: 1.15, colors: ['#fff066', '#ff52c8', '#52f0ff'] },
       },
     },
+    rainbowStreaks: {
+      about: 'Prismatic glass drip streaks streaming downward with vivid rainbow dispersion, elongated iridescent droplets and bright spectrum glints.',
+      colors: [
+        { at: 0, color: '#ff3b6b' },
+        { at: 0.25, color: '#ffd93d' },
+        { at: 0.5, color: '#2ef295' },
+        { at: 0.75, color: '#38d4ff' },
+        { at: 1, color: '#a84dff' },
+      ],
+      speed: 1.18,
+      glow: 1.3,
+      params: {
+        beadSize: 0.52,
+        mistDensity: 0,
+        highlightGlint: 1.55,
+        smearSlide: 2.2,
+        mistRadius: 1.65,
+        dropletSag: 1.6,
+        glintCount: 12,
+        sideDrips: 26,
+      },
+      parts: {
+        condensation: { off: true },
+        bead: { stretch: [0.66, 1.38], colors: ['#ff4d88', '#38d4ff', '#ffe95c'] },
+        smearTrack: {
+          size: 1.35,
+          colors: [
+            { at: 0, color: '#ff3b6b' },
+            { at: 0.25, color: '#ffcf33' },
+            { at: 0.5, color: '#2ef295' },
+            { at: 0.75, color: '#38d4ff' },
+            { at: 1, color: '#b04dff' },
+          ],
+        },
+        drips: {
+          size: 1.45,
+          stretch: [0.55, 1.65],
+          colors: [
+            { at: 0, color: '#ff3b6b' },
+            { at: 0.25, color: '#ffd93d' },
+            { at: 0.5, color: '#2ef295' },
+            { at: 0.75, color: '#38d4ff' },
+            { at: 1, color: '#b04dff' },
+          ],
+        },
+        glints: { size: 0.9, colors: ['#fff480', '#ff4fd8', '#52f0ff'] },
+      },
+    },
   },
   build(fx) {
     buildLensBead(fx, false);

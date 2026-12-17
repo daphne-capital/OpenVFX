@@ -408,6 +408,21 @@ export default defineEffect({
         settlingDust: { size: 1.35, offset: [0, -0.32] },
       },
     },
+    brightSkyPatches: {
+      about: 'Bright sunlit sky patches glow softly in thin blue air before fading cleanly out.',
+      colors: ['#fff6d6', '#56b4ff', '#bae6fd'],
+      speed: 0.9,
+      glow: 1.35,
+      intensity: 0.95,
+      params: { skySpan: 2.0, hazeDensity: 0.48, goldShift: 1.95, drainRate: 1.6, glints: 0 },
+      parts: {
+        skyBand: { off: true },
+        sunDisc: { off: true },
+        sunShafts: { off: true },
+        settlingDust: { off: true },
+        dustVeil: { offset: [0, 0.36], stretch: [1.15, 1.4] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

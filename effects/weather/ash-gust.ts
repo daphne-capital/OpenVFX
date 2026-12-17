@@ -136,7 +136,7 @@ export default defineEffect({
   extentMax: 3.05,
   center: [0.08, 1],
   kind: 'vapour',
-  objects: ['items'],
+  objects: [],
   elemental: true,
   params: {
     reach: { default: 1.52, min: 1.05, max: 2.05, about: 'Ground distance swept before the gust turns upward.' },
@@ -160,6 +160,18 @@ export default defineEffect({
     eddy: {
       about: 'A narrow slow eddy lifts a few oversized scraps high above the ground.',
       speed: 0.78, params: { reach: 1.12, curl: 1.2, scraps: 4, scrapSize: 0.16, lift: 6.15, ash: 0.6 },
+    },
+    leafCurl: {
+      about: 'A small curl of green leaves spiralling upward on a light breeze.',
+      colors: ['#16c949', '#0f6b2e', '#4ade80', '#a7f3d0'],
+      glow: 0.15, scale: 0.92, gravity: 0.28,
+      params: { reach: 1.08, curl: 0.86, lift: 4.6, ash: 1.45, thickness: 0.88 },
+      parts: {
+        soot: { off: true },
+        items: { off: true },
+        gust: { opacity: 0.85 },
+        cinders: { sprite: 'diamond', size: 1.25, offset: [0.22, 0.08] },
+      },
     },
   },
   build(fx) { gust(fx, false); },

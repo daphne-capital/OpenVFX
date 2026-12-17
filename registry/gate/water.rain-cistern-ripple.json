@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/water/rain-cistern-ripple.ts": "fa1650a37821d79e2c72611a0a1d1bddfc1f933b51c19f27cbb45dc272effae7",
+    "effects/water/rain-cistern-ripple.ts": "966365e7e9a724b592f710c84853a8d295b7a4a8a7e0593b9800f5561e3c6136",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f",
     "shapes/water-rain-cistern-ripple.ts": "db67b8fb292ad089321d0b6958020b6695b41d1cdd88394ef0a3f3770e8054cb"
@@ -44,7 +44,9 @@
       "duskClay",
       "amberGlaze",
       "dropSheen",
-      "rockDrip"
+      "rockDrip",
+      "skyRipple",
+      "sleeveStreaks"
     ],
     "variantReach": {
       "terracotta": 1.967,
@@ -53,7 +55,9 @@
       "duskClay": 1.716,
       "amberGlaze": 2.05,
       "dropSheen": 1.587,
-      "rockDrip": 2.248
+      "rockDrip": 2.248,
+      "skyRipple": 2.088,
+      "sleeveStreaks": 1.925
     },
     "closest": {
       "id": "fire.flame",

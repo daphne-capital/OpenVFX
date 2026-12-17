@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.everyday",
   "src": {
-    "effects/ambient/everyday.ts": "4e04d495569d7ea259b9ef155a28887b028b7061825c8e24d5232b4698234c06"
+    "effects/ambient/everyday.ts": "1f3756fd850266f934a8d04f11993920bfee481c51dffb2027ae828696697ca0"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -131,6 +131,16 @@
           "clean shadow bar beam",
           "simple floor light triangle",
           "stripped back light spill"
+        ]
+      },
+      "fastShadowBars": {
+        "e": [
+          "fast shadow bars across floor",
+          "quick sliding floor shadows",
+          "striped shadows sweep across tiles"
+        ],
+        "c": [
+          "moving bands of light"
         ]
       }
     },

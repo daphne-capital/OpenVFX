@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/dust-rinse.ts": "5d43e5aacdf00a695136495f8b4ce20f035c00f7139efdf17f9736fce0e0de43",
+    "effects/weather/dust-rinse.ts": "74bb5292070b40e642f78915ba91ee5ad6e7b70f621769a56a251a2d62566522",
     "shapes/dust-rinse.ts": "6bf2243f003d0134f2cedcf454eb4b1f1c584198511f2d7c70d3726da303a038"
   },
   "core": "6c72e12c",
@@ -31,12 +31,14 @@
     "variants": [
       "downpour",
       "desert",
-      "sunlight"
+      "sunlight",
+      "chalkWash"
     ],
     "variantReach": {
       "downpour": 3.2,
       "desert": 3.2,
-      "sunlight": 3.2
+      "sunlight": 3.2,
+      "chalkWash": 3.1
     },
     "closest": {
       "id": "light.overhead-projector-transparency",

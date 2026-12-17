@@ -365,6 +365,28 @@ export default defineEffect({
       glow: 0,
       speed: 0.5,
     },
+    dimpleBeads: {
+      about: 'Gleaming round water dimple beads with crisp specular glints and no glass frame.',
+      colors: ['#24b8f5', '#0e4c85', '#9ef4ff', '#ffffff'],
+      params: {
+        canopyScale: 1.45,
+        beadCount: 10,
+        slideSpeed: 0.45,
+        trailWidth: 0.5,
+        beadSize: 1.65,
+        jerkiness: 0.2,
+        glintRate: 24,
+        dropRate: 0,
+      },
+      parts: {
+        canopyFrame: { off: true },
+        mergeStreaks: { off: true },
+        rainDrops: { off: true },
+      },
+      stretch: [1.32, 0.82],
+      glow: 1.1,
+      speed: 0.6,
+    },
   },
   build(fx) {
     make(fx, false);

@@ -181,6 +181,8 @@ export default defineEffect({
   id: 'weather.dawn-first-tracks-piste',
   title: 'Dawn First Tracks on the Piste',
   category: 'weather',
+  kind: 'sky',
+  objects: ['ridge'],
   use: 'Set an alpine sunrise or winter stage reveal: rose alpenglow touches snowy peaks and slides down into blue-hour bowls as twin first ski tracks carve across the fresh powder.',
   find: {
     en: ['alpenglow', 'dawn piste', 'first tracks', 'snowy ridge', 'ski carve', 'alpine sunrise', 'winter dawn'],
@@ -243,6 +245,23 @@ export default defineEffect({
     },
   },
   variants: {
+    sunFlicker: {
+      about: 'Golden sunlight flickers across an untracked snowy slope beneath a row of peaks.',
+      colors: ['#c3e9ff', '#4272af', '#ffce59'],
+      params: { peakCount: 5, ridgeHeight: 1.1, warmthShift: 0.34, blushSpread: 0.46, spindrift: 0, sparkles: 34 },
+      parts: {
+        tracks: { off: true },
+        snowGlints: { colors: ['#fffde5', '#ffdc76', '#ffbb34'], size: 1.55, offset: [0, -0.05] },
+      },
+    },
+    twilightShadow: {
+      about: 'A violet twilight shadow slides down a snow ridge into a still blue valley.',
+      colors: ['#c9e4ff', '#6780af', '#29184e'],
+      speed: 0.72,
+      glow: 0.35,
+      params: { peakCount: 4, ridgeHeight: 1.35, warmthShift: 0.92, blushSpread: 0.24, spindrift: 0, sparkles: 0 },
+      parts: { tracks: { off: true }, sunCrest: { off: true }, light: { off: true } },
+    },
     alpenglowRose: {
       about: 'Classic alpine sunrise: warm rose-pink summits descending over deep cobalt blue-hour shadows with apricot ridge highlights.',
       colors: ['#ff7a9e', '#26448a', '#ffd27a'],

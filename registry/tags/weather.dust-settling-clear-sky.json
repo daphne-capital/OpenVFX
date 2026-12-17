@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.dust-settling-clear-sky",
   "src": {
-    "effects/weather/dust-settling-clear-sky.ts": "d6c4d1274358693d0e9526784abfb1c8d9d547c21dde62b8f6e7f0a22af80b2a"
+    "effects/weather/dust-settling-clear-sky.ts": "f3630855f0b324de043a75cfffa070f2ac4eb19d7f950d946f64cfefd603be20"
   },
   "kind": "fog",
   "kind2": "lightcast",
@@ -162,6 +162,19 @@
           "blue specks settling low",
           "indigo dye layer clearing",
           "sinking blue tint haze"
+        ]
+      },
+      "brightSkyPatches": {
+        "e": [
+          "bright sky patches fading out",
+          "fading bright sky patches",
+          "glowing sky patches fading"
+        ],
+        "c": [
+          "sunlit sky patches fade",
+          "luminous sky mist fading",
+          "pale gold blue sky patches",
+          "bright cloud patches vanishing"
         ]
       }
     },

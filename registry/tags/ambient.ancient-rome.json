@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.ancient-rome",
   "src": {
-    "effects/ambient/ancient-rome.ts": "a0de66ac9eaaf0e500920e0c16d5b4e7f8b2c41cf77f5ced9c155a7e7ffeb71b"
+    "effects/ambient/ancient-rome.ts": "a2fee896b1ff9ec9a21478d8cab443bb9ea7038004a4dc0706fb624bc1726b68"
   },
   "kind": "shadow",
   "kind2": null,
@@ -157,6 +157,30 @@
           "glint chase pattern band",
           "scrolling bright bars",
           "animated dashed light strip"
+        ]
+      },
+      "waterSurge": {
+        "e": [
+          "water surge crossing shadow bands",
+          "rushing water shadow bands",
+          "water surge shadows"
+        ],
+        "c": [
+          "sluice water shadow bands",
+          "fast water shadow stripes",
+          "surging stream shadow bars"
+        ]
+      },
+      "greenWaterShadows": {
+        "e": [
+          "moving green shadows in water",
+          "green shadows in water",
+          "green water shadow bands"
+        ],
+        "c": [
+          "kelp shade sweeping water",
+          "drifting green shadows water",
+          "emerald shadows moving water"
         ]
       }
     },

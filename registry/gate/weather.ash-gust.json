@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/ash-gust.ts": "96cef394b7d0464afa2e47c8ef8178edec50da7534626c88ef3ef3f9f1aa65ca"
+    "effects/weather/ash-gust.ts": "8979d7c14242beebb2bd92f9d326938fd46f8cf2d3ae0aea78742fcf7dbac7d9"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -33,12 +33,14 @@
     "variants": [
       "kiln",
       "street",
-      "eddy"
+      "eddy",
+      "leafCurl"
     ],
     "variantReach": {
       "kiln": 2.195,
       "street": 2.03,
-      "eddy": 2.01
+      "eddy": 2.01,
+      "leafCurl": 1.606
     },
     "closest": {
       "id": "wind.gust",

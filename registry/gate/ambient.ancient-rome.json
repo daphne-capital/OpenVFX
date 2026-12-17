@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/ancient-rome.ts": "a0de66ac9eaaf0e500920e0c16d5b4e7f8b2c41cf77f5ced9c155a7e7ffeb71b",
+    "effects/ambient/ancient-rome.ts": "a2fee896b1ff9ec9a21478d8cab443bb9ea7038004a4dc0706fb624bc1726b68",
     "shapes/ambient-arcade.ts": "93b44a409debecd278ca7bd465dcc87df48269eb0d1451eec68960a53a808cd1",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -40,7 +40,9 @@
       "mini",
       "deckShadow",
       "moonlightStone",
-      "chaseDashes"
+      "chaseDashes",
+      "waterSurge",
+      "greenWaterShadows"
     ],
     "variantReach": {
       "noon": 2.931,
@@ -49,7 +51,9 @@
       "mini": 1.951,
       "deckShadow": 3.1,
       "moonlightStone": 3.1,
-      "chaseDashes": 3.2
+      "chaseDashes": 3.2,
+      "waterSurge": 3.735,
+      "greenWaterShadows": 3.5
     },
     "closest": {
       "id": "ambient.lakes",

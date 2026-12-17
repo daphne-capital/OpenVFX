@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.vibration-rings",
+  "search": {
+    "variants": {
+      "oily": {
+        "e": [
+          "expanding oily water rings",
+          "iridescent oil slick ripples"
+        ],
+        "c": [
+          "rainbow puddle ripples"
+        ]
+      }
+    }
+  }
+}

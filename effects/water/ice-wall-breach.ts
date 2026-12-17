@@ -5,7 +5,7 @@ export default defineEffect({
   id: 'water.ice-wall-breach',
   title: 'Ice wall breach',
   category: 'water',
-  kind: 'spray',
+  kind: 'liquid',
   objects: ['wall'],
   use: 'Place at the fracture point as an ice wall splits open and a torrent of water bursts through.',
   find: {
@@ -43,6 +43,22 @@ export default defineEffect({
       about: 'A sudden pressure surge tears open a large dam and sends spray flying wide.',
       params: { delay: .14, radius: 2.12, cracks: 10, drops: 72, reach: 2.58 },
       speed: 1.24,
+    },
+    meltingSnow: {
+      about: 'A white snow wall softens and slumps open as thin streams of meltwater trickle down.',
+      colors: ['#4da8dc', '#246696', '#9cd7f5', '#f5fafe'],
+      glow: .12,
+      speed: .62,
+      intensity: .72,
+      params: { radius: 1.56, delay: .36, cracks: 5, width: .2, reach: 1.4, drops: 30, shards: 6 },
+      parts: {
+        wall: { colors: ['#e2eef7', '#9bb9d4', '#ffffff'] },
+        cracks: { colors: ['#7baed4', '#4d82ab', '#d8ecf8'], size: .65 },
+        water: { stretch: [.74, 1.12] },
+        foam: { colors: ['#e3f3fc'], size: .55, stretch: [.74, 1.12] },
+        shards: { off: true },
+        spray: { colors: ['#d8f0ff', '#4da8dc', '#ffffff'], size: .95 },
+      },
     },
   },
   build(fx) {

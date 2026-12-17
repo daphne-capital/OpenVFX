@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/trail/dissolving-fog.ts": "c155d98d5a078e3c16a21248705ece7d23737b6c104f0df798c813de2afa37af",
+    "effects/trail/dissolving-fog.ts": "effe1fd6212f2a20bba2f11edceea732e5226fddef763414c6024e174c457e2d",
     "shapes/dissolving-fog.ts": "3edf6bcb34d50012b4504b2d4d4bdfeb7cf3f1c737c524d83c06fa4ed65dfafb"
   },
   "core": "6c72e12c",
@@ -31,12 +31,18 @@
     "variants": [
       "dotGrid",
       "seaBreeze",
-      "bog"
+      "bog",
+      "airflow",
+      "intakeVapor",
+      "footwork"
     ],
     "variantReach": {
       "dotGrid": 2.175,
       "seaBreeze": 2.921,
-      "bog": 1.724
+      "bog": 1.724,
+      "airflow": 3.485,
+      "intakeVapor": 1.703,
+      "footwork": 2.29
     },
     "closest": {
       "id": "ambient.warmth",

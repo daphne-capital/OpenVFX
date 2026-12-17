@@ -2,7 +2,7 @@
   "v": 1,
   "id": "trail.dissolving-fog",
   "src": {
-    "effects/trail/dissolving-fog.ts": "c155d98d5a078e3c16a21248705ece7d23737b6c104f0df798c813de2afa37af"
+    "effects/trail/dissolving-fog.ts": "effe1fd6212f2a20bba2f11edceea732e5226fddef763414c6024e174c457e2d"
   },
   "kind": "fog",
   "kind2": "trail",
@@ -81,6 +81,42 @@
         "c": [
           "lingering marsh haze",
           "green swamp vapor"
+        ]
+      },
+      "airflow": {
+        "e": [
+          "ball airflow trails fading out",
+          "thin air streaks fading away",
+          "parallel wind slipstream trails"
+        ],
+        "c": [
+          "spinning ball air wake",
+          "thin aerodynamic vapor streaks",
+          "fast thinning air trails"
+        ]
+      },
+      "intakeVapor": {
+        "e": [
+          "faint vapor curling into cylinder",
+          "delicate curling intake mist",
+          "pale wispy vapor curling inward"
+        ],
+        "c": [
+          "faint engine intake wisp",
+          "soft curling mist stream",
+          "ghostly vapor drawn inward"
+        ]
+      },
+      "footwork": {
+        "e": [
+          "curling footwork trail",
+          "curling court dust trail",
+          "shuffle step dust ribbon"
+        ],
+        "c": [
+          "quick dash dust curl",
+          "agile footstep mist trail",
+          "court sidestep dust wake"
         ]
       }
     },

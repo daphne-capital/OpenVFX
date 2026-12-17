@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "earth.sand-dust-circles",
+  "search": {
+    "variants": {
+      "starLight": {
+        "e": [
+          "expanding light circle from star",
+          "radiating star halo"
+        ],
+        "c": [
+          "star reward pulse"
+        ]
+      }
+    }
+  }
+}

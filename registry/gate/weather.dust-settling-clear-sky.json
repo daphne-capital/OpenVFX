@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/weather/dust-settling-clear-sky.ts": "d6c4d1274358693d0e9526784abfb1c8d9d547c21dde62b8f6e7f0a22af80b2a",
+    "effects/weather/dust-settling-clear-sky.ts": "f3630855f0b324de043a75cfffa070f2ac4eb19d7f950d946f64cfefd603be20",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/weather-dust-settling-clear-sky.ts": "5452d8a8ec5aea9e362dcf1922f57bfe8c275b0fe5d8cbc4766d3a0aec039326"
   },
@@ -43,7 +43,8 @@
       "mesaWindow",
       "faintDustPatches",
       "yellowGritCough",
-      "blueDyeSink"
+      "blueDyeSink",
+      "brightSkyPatches"
     ],
     "variantReach": {
       "ostraneDawn": 1.683,
@@ -53,7 +54,8 @@
       "mesaWindow": 1.144,
       "faintDustPatches": 1.392,
       "yellowGritCough": 1.262,
-      "blueDyeSink": 1.711
+      "blueDyeSink": 1.711,
+      "brightSkyPatches": 2.208
     },
     "closest": {
       "id": "ambient.rental-car-key-handoff",

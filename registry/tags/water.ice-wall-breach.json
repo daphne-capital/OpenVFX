@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.ice-wall-breach",
   "src": {
-    "effects/water/ice-wall-breach.ts": "0372fa9c62223923766d97c0f33e9c5184366c49d69c0c4879f1817bc7f93d47"
+    "effects/water/ice-wall-breach.ts": "c87fd926e856ef9e0d6aaae135e895aa3ba71c07f31f56b95a764adf5b4f0c11"
   },
   "kind": "liquid",
   "kind2": "debris",
@@ -84,6 +84,20 @@
         "c": [
           "large dam spray",
           "violent water surge"
+        ]
+      },
+      "meltingSnow": {
+        "e": [
+          "melting snow wall trickling water",
+          "snow wall melting with water",
+          "thawing snow fort wall trickle",
+          "snow block wall meltwater trickle"
+        ],
+        "c": [
+          "melting snow barrier drip",
+          "slumping snow wall thaw",
+          "snowy wall dripping water",
+          "winter snow melt rivulets"
         ]
       }
     },

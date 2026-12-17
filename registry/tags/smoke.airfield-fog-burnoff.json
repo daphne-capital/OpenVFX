@@ -2,7 +2,7 @@
   "v": 1,
   "id": "smoke.airfield-fog-burnoff",
   "src": {
-    "effects/smoke/airfield-fog-burnoff.ts": "6cecb314a6b85a148a9f1391cfa2f14a7ee70e08c4d7b80d878429ecc13eb3b7"
+    "effects/smoke/airfield-fog-burnoff.ts": "0b24c4d54437eb05abe47b337ca5b22da99f71daef48ffb3ccfe288d5f7d8ce2"
   },
   "kind": "fog",
   "kind2": "peel",
@@ -130,6 +130,19 @@
           "dark concrete mist peel",
           "pure rolling ground fog",
           "dim quiet apron clear"
+        ]
+      },
+      "riverMist": {
+        "e": [
+          "mist clearing off river",
+          "river mist lifting",
+          "morning river fog clearing"
+        ],
+        "c": [
+          "fog lifting off water",
+          "mist rolling off river",
+          "waterfront morning mist",
+          "river haze dissipating"
         ]
       }
     },

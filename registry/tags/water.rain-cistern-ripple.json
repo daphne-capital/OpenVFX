@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.rain-cistern-ripple",
   "src": {
-    "effects/water/rain-cistern-ripple.ts": "fa1650a37821d79e2c72611a0a1d1bddfc1f933b51c19f27cbb45dc272effae7"
+    "effects/water/rain-cistern-ripple.ts": "966365e7e9a724b592f710c84853a8d295b7a4a8a7e0593b9800f5561e3c6136"
   },
   "kind": "drops",
   "kind2": "rings",
@@ -153,6 +153,32 @@
           "wet stone puddle ring",
           "raindrop hitting wet rock",
           "water running down boulder"
+        ]
+      },
+      "skyRipple": {
+        "e": [
+          "single drop making sky ripples",
+          "water drop creating sky ripples",
+          "falling raindrop concentric sky rings"
+        ],
+        "c": [
+          "sky blue water ripple rings",
+          "luminous raindrop open air ripples",
+          "single droplet expanding sky waves",
+          "azure water drop concentric rings"
+        ]
+      },
+      "sleeveStreaks": {
+        "e": [
+          "water drops streaking down sleeve",
+          "raindrops sliding down fabric sleeve",
+          "wet drip tracks down cloth"
+        ],
+        "c": [
+          "beading rain streaks on garment",
+          "diagonal water trails down arm",
+          "glistening raindrop runnels on cuff",
+          "water droplets running down cloak"
         ]
       }
     },

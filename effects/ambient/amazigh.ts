@@ -126,6 +126,18 @@ export default defineEffect({
         sun: { size: 1.05, offset: [0, -0.62] },
       },
     },
+    stoneStairs: {
+      about: 'Warm dawn sunlight creeping slowly down stepped grey stone stairs with crisp horizontal riser shadows.',
+      colors: ['#dfd1b2', '#454e5c', '#ffda6b', '#fff7db'],
+      glow: 0.6,
+      params: { courses: 10, sunAngle: -14, grain: 1.15, formwork: 2, width: 1.18, slide: 3.7, motes: 9, glints: 6 },
+      parts: {
+        tower: { stretch: [1.38, 0.82], offset: [0, 0.18] },
+        sun: { off: true },
+        motes: { size: 1.15, offset: [0, 0.18] },
+        glints: { offset: [0, 0.18] },
+      },
+    },
   },
   build(fx) {
     const flat = fx.look.solid > 0;

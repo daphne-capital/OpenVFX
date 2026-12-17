@@ -1,15 +1,15 @@
 {
   "id": "smoke.airfield-fog-burnoff",
-  "author": "neon",
+  "author": "build-d-137",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/smoke/airfield-fog-burnoff.ts": "6cecb314a6b85a148a9f1391cfa2f14a7ee70e08c4d7b80d878429ecc13eb3b7",
+    "effects/smoke/airfield-fog-burnoff.ts": "0b24c4d54437eb05abe47b337ca5b22da99f71daef48ffb3ccfe288d5f7d8ce2",
     "shapes/smoke-airfield-fog-burnoff.ts": "67a48b89ade361014e14c88a3928e52945804a11d6a5688a74b25cffc6488df4"
   },
   "sheet": "46857c54ec6c3b641c890cc781514917a582906d5ebc39c864464fb05b525fb0",
-  "at": "2026-12-15T20:00:12.817Z",
+  "at": "2026-12-17T05:56:15.535Z",
   "history": []
 }

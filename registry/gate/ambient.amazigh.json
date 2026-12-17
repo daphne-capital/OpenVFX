@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/amazigh.ts": "c4ec7fbca53f7f73d7d24f11cad33651c68b19910615bdc388dfd31b71a7e62e",
+    "effects/ambient/amazigh.ts": "4786a8ce576899cbc092b844e362eb99178f7d9d6f2050f7e5823fe81524844e",
     "shapes/ambient-tabia.ts": "7c265c5a3917639368d8e3a31882332a10278683f0a385011df29fe9519e9d64",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
@@ -40,7 +40,8 @@
       "sunlitRock",
       "dampSheen",
       "caveGlowEchoes",
-      "dawnStrata"
+      "dawnStrata",
+      "stoneStairs"
     ],
     "variantReach": {
       "desert": 1.95,
@@ -52,7 +53,8 @@
       "sunlitRock": 2.88,
       "dampSheen": 2.76,
       "caveGlowEchoes": 2.928,
-      "dawnStrata": 3.019
+      "dawnStrata": 3.019,
+      "stoneStairs": 2.443
     },
     "closest": {
       "id": "ambient.dia-de-muertos",

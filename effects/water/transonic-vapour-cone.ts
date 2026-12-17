@@ -186,6 +186,8 @@ export default defineEffect({
   id: 'water.transonic-vapour-cone',
   title: 'Transonic Vapour Cone',
   category: 'water',
+  kind: 'reflect',
+  objects: ['saltRim', 'courseLine'],
   use: 'Thin rainwater lies across a dry salt lakebed in a flat sky-reflecting mirror that breaks into shallow sunlit ripples, lifting and blurring the reflected timing course line until the sheet evaporates.',
   find: {
     en: [
@@ -284,6 +286,58 @@ export default defineEffect({
       about: 'A quiet lakebed mirror and reflected course line without outer salt crust ridges or rising evaporation motes.',
       params: { vapourMotes: 0, rippleBlur: 0.4, rippleCount: 3 },
       parts: { vapourMotes: { off: true }, saltRim: { off: true } },
+    },
+    icebergBlue: {
+      about: 'A flat glacier-blue water reflection with slow icy cyan ripples and no salt rim, course line, or rising vapour.',
+      colors: ['#0080ff', '#07356e', '#5ce1ff', '#dff7ff'],
+      scale: 0.9,
+      stretch: [1.08, 0.8],
+      params: {
+        sheenStrength: 1.25,
+        rippleCount: 4,
+        sheetRadius: 1.75,
+        rippleBlur: 0.45,
+        waveSpeed: 1,
+        crustDetail: 0.3,
+        vapourMotes: 0,
+      },
+      parts: {
+        courseLine: { off: true },
+        saltRim: { off: true },
+        vapourMotes: { off: true },
+      },
+    },
+    redSkyCircle: {
+      about: 'A glowing crimson sky ring reflected across dark calm water with scarlet ripples and no course line or vapour.',
+      colors: ['#ff3030', '#3a060b', '#ff5238', '#ff9e8a'],
+      stretch: [0.84, 1.12],
+      params: {
+        sheenStrength: 1.05,
+        rippleCount: 4,
+        sheetRadius: 1.7,
+        rippleBlur: 0.5,
+        waveSpeed: 1,
+        crustDetail: 1.7,
+        vapourMotes: 0,
+      },
+      parts: {
+        courseLine: { off: true },
+        vapourMotes: { off: true },
+        saltRim: {
+          colors: ['#ff3030', '#ff8066', '#ff2020'],
+          blend: 'add',
+          glow: 1,
+        },
+        saltSheet: {
+          colors: ['#320308', '#120103', '#7a0a14'],
+          alpha: 0.65,
+        },
+        shallowRipples: {
+          colors: ['#ff5544', '#ff2424', '#cc0e16'],
+          blend: 'add',
+          alpha: 0.9,
+        },
+      },
     },
   },
   source: 'transonic-vapour-cone/transonic-salt-lakebed-mirror',

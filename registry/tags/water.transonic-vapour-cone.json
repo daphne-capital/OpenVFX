@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.transonic-vapour-cone",
   "src": {
-    "effects/water/transonic-vapour-cone.ts": "11af3c11005e63a95db92676785eb02df2e3d200ec23c93e4dbf933c41141417"
+    "effects/water/transonic-vapour-cone.ts": "bf519fbebf151bb4496ccf132e72640cf8f347d1055d538983ad6552ea33d7bb"
   },
   "kind": "reflect",
   "kind2": "vapour",
@@ -130,6 +130,32 @@
           "minimal smooth puddle",
           "calm clear surface sheen",
           "no motes mirror pool"
+        ]
+      },
+      "icebergBlue": {
+        "e": [
+          "flat iceberg blue water reflection",
+          "iceberg blue water reflection",
+          "flat glacier blue water reflection",
+          "blue ice water reflection"
+        ],
+        "c": [
+          "calm icy blue puddle reflection",
+          "glacial blue water shimmer",
+          "arctic flat water reflection"
+        ]
+      },
+      "redSkyCircle": {
+        "e": [
+          "red sky circle water reflection",
+          "red sky ring water reflection",
+          "crimson sky circle reflection",
+          "red halo water reflection"
+        ],
+        "c": [
+          "red storm ring on water",
+          "crimson marsh water reflection",
+          "glowing red pool reflection"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.hail",
   "src": {
-    "effects/weather/hail.ts": "7b1dd6497ae60c0b96e3bc815b983173540388eccfe7d221e0e75d66dfef20b7"
+    "effects/weather/hail.ts": "012919c628d550249ac80793e6d6238b6428c56435c0c0841266ec7767349cbb"
   },
   "kind": "drops",
   "kind2": "spray",
@@ -127,6 +127,19 @@
           "sparkling blue crystal fall",
           "rebounding gem shard storm",
           "mystic prism barrage"
+        ]
+      },
+      "duskSparkles": {
+        "e": [
+          "falling ice sparkles dusk",
+          "twilight frost sparkle shower",
+          "dusk ice star snowfall"
+        ],
+        "c": [
+          "sunset frost crumb scatter",
+          "glittering evening ice crystals",
+          "violet amber winter sparkles",
+          "shimmering twilight sleet glints"
         ]
       }
     },

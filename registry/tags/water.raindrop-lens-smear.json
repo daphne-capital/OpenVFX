@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.raindrop-lens-smear",
   "src": {
-    "effects/water/raindrop-lens-smear.ts": "2339d1b7ac788772ceff6fd7ca62d420be864888e3513d6e4e7713d9477f9dd6"
+    "effects/water/raindrop-lens-smear.ts": "e2a98a97e48795578d6e9591db74e57d3d4024b7b257326eccc9bbc130bec9b1"
   },
   "kind": "drops",
   "kind2": null,
@@ -140,6 +140,20 @@
           "colorful spectrum water beads sliding",
           "rainbow sparkling morning dew drips",
           "prism refracted sliding water droplets"
+        ]
+      },
+      "rainbowStreaks": {
+        "e": [
+          "glass drip rainbow streaks",
+          "rainbow raindrop streaks on glass",
+          "prismatic glass drip streaks",
+          "windscreen dew rainbow smear"
+        ],
+        "c": [
+          "iridescent window rain streaks",
+          "rainbow dispersion glass drips",
+          "colorful prismatic rain streaks",
+          "spectrum water streaks wet glass"
         ]
       }
     },

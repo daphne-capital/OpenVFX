@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/everyday.ts": "4e04d495569d7ea259b9ef155a28887b028b7061825c8e24d5232b4698234c06",
+    "effects/ambient/everyday.ts": "1f3756fd850266f934a8d04f11993920bfee481c51dffb2027ae828696697ca0",
     "shapes/ambient-fridge.ts": "d1a09f739d8133fe0bb93b4a477952df4d7152833f2d31aa34ffe152155f47fc",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 17,
@@ -38,14 +38,16 @@
       "pantry",
       "wideOpen",
       "haunted",
-      "bare"
+      "bare",
+      "fastShadowBars"
     ],
     "variantReach": {
       "freezer": 3.536,
       "pantry": 2.15,
       "wideOpen": 5.5,
       "haunted": 3.536,
-      "bare": 3.536
+      "bare": 3.536,
+      "fastShadowBars": 5.5
     },
     "closest": {
       "id": "weather.dust-settling-clear-sky",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.bath-salt-fizz-soak",
   "src": {
-    "effects/water/bath-salt-fizz-soak.ts": "53ec50963c04327258994b59419af7f509fe5f89ac5f0c7001c9eaf63f0fa477"
+    "effects/water/bath-salt-fizz-soak.ts": "2729e640b4c60c20f617fd0e8e15f01d2a5ccbdef81647e726957bb7ab97fb3b"
   },
   "kind": "grains",
   "kind2": "vapour",
@@ -115,6 +115,20 @@
           "calm sinking powder",
           "still water salt pinch",
           "silent dissolving grains"
+        ]
+      },
+      "glowingFlakes": {
+        "e": [
+          "glowing flakes sinking in water",
+          "luminous flakes drifting underwater",
+          "glowing golden water flakes"
+        ],
+        "c": [
+          "shimmering flakes sinking underwater",
+          "radiant particles sinking in water",
+          "bright embers drifting in water",
+          "bioluminescent flakes underwater",
+          "falling glowing specks in water"
         ]
       }
     },

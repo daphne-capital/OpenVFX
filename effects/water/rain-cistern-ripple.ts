@@ -387,6 +387,41 @@ export default defineEffect({
       params: { dropSize: 1.35, fallSpeed: 1.25, jarScale: 1.1, beadCount: 4, ringSpread: 1.45, dropHeight: 1.45, spray: 28 },
       parts: { clayJar: { off: true } },
     },
+    skyRipple: {
+      about: 'A single luminous water drop falling into open air and blooming into bright concentric sky-blue ripples with no jar or runnels.',
+      colors: ['#1e90ff', '#1565c0', '#d6f4ff'],
+      glow: 1.15,
+      params: { dropSize: 1.5, fallSpeed: 1.5, jarScale: 0.85, ringSpread: 1.6, dropHeight: 1.25, spray: 0 },
+      parts: {
+        clayJar: { off: true },
+        runnels: { off: true },
+        spray: { off: true },
+        raindrop: { size: 1.05, glow: 1.1 },
+        lipSplash: { size: 1.55, speed: 0.52, glow: 1.15, colors: ['#38b6ff', '#ffffff'] },
+        tileRing: {
+          offset: [-0.164, 1.62],
+          size: 1.15,
+          stretch: [1.05, 1.35],
+          alpha: 0.88,
+          glow: 1.15,
+          colors: ['#9ce6ff', '#1565c0', '#e3f7ff'],
+        },
+      },
+    },
+    sleeveStreaks: {
+      about: 'A raindrop landing at the shoulder and splitting into five slender water drops with thin wet trails streaking diagonally down a curved sleeve contour.',
+      colors: ['#1d8fe1', '#0f4c81', '#bfeaff'],
+      glow: 0.9,
+      params: { dropSize: 1.25, fallSpeed: 1.85, jarScale: 1.25, beadCount: 5, dropHeight: 0.7, spray: 0 },
+      parts: {
+        clayJar: { off: true },
+        tileRing: { off: true },
+        spray: { off: true },
+        raindrop: { offset: [0, 0.45], size: 0.8 },
+        lipSplash: { offset: [0, 0.45], size: 0.65, alpha: 0.7 },
+        runnels: { offset: [0, 0.45], stretch: [0.72, 1.35], rotation: -0.18, speed: 0.45 },
+      },
+    },
   },
   build(fx) {
     buildCistern(fx, false);

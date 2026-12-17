@@ -550,6 +550,8 @@ export default defineEffect({
   id: 'weather.hail',
   title: 'Hail',
   category: 'weather',
+  kind: 'drops',
+  objects: [],
   use: 'Hailstones pelt the ground and bounce off the floor line with skipping ice chips and low shattered-ice mist; play centred on the stormy area and stop it when the hail passes.',
   find: {
     en: ['hail', 'hailstorm', 'hailstones', 'ice storm', 'pelting ice', 'sleet', 'frozen rain', 'weather', 'bouncing ice'],
@@ -601,6 +603,16 @@ export default defineEffect({
       shapes: { mote: 'diamond', shard: 'diamond' },
       params: { stoneSize: 1.2, bounce: 0.75, chips: 5 },
       pitch: 1.25,
+    },
+    duskSparkles: {
+      about: 'Glittering icy blue and warm sunset-amber sparkles drifting down at dusk with soft twilight haze.',
+      colors: ['#6ed4ff', '#8e5ce0', '#ff9b5e'],
+      shapes: { disc: 'star', mote: 'star', shard: 'star' },
+      params: { density: 1.85, stoneSize: 1.28, bounce: 0.38, fallSpeed: 0.6, chips: 3, mist: 0.6 },
+      speed: 0.55,
+      glow: 1.4,
+      pitch: 1.45,
+      volume: 0.65,
     },
   },
   build(fx) {

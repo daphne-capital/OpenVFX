@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.test-strip-colour-match",
   "src": {
-    "effects/water/test-strip-colour-match.ts": "8c23b398ebc1a328119b6edd7e969a67a55c7c406feb32af387a3e81d924a1ef"
+    "effects/water/test-strip-colour-match.ts": "4e83a26ed975b96aea47750fbaab127c68221d6f2e812d09f1a8a473b438ddb7"
   },
   "kind": "rings",
   "kind2": null,
@@ -130,6 +130,32 @@
           "no splash water test",
           "smooth quiet color ring",
           "serene pool reading"
+        ]
+      },
+      "floatingColorRings": {
+        "e": [
+          "floating color rings water",
+          "floating colour rings water",
+          "colorful rings on water"
+        ],
+        "c": [
+          "dye bath marbling rings",
+          "concentric color ripples water",
+          "rainbow dye rings pool",
+          "bright floating water rings"
+        ]
+      },
+      "spreadingColorDisc": {
+        "e": [
+          "thin colour disc spreading water",
+          "thin color disc spreading water",
+          "iridescent oil slick spreading water"
+        ],
+        "c": [
+          "oil sheen spreading on water",
+          "rainbow film disc water",
+          "spreading colour sheen pool",
+          "thin dye disc water spread"
         ]
       }
     },

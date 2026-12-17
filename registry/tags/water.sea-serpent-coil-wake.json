@@ -2,7 +2,7 @@
   "v": 1,
   "id": "water.sea-serpent-coil-wake",
   "src": {
-    "effects/water/sea-serpent-coil-wake.ts": "8859a6c0b2d628db818377becb11dfe145e26d8995701cb5a4578dfe0076a108"
+    "effects/water/sea-serpent-coil-wake.ts": "85acc566a8fbf088adcfdd655d8e560276315a8ee48cbc72eff043fa1d8d4a8d"
   },
   "kind": "deform",
   "kind2": "spray",
@@ -118,6 +118,32 @@
           "furious tempest wake",
           "rapid rolling spines",
           "stormy windblown spray"
+        ]
+      },
+      "spraySurge": {
+        "e": [
+          "water spray surging back up",
+          "upward water spray surge",
+          "aerated water jet spray"
+        ],
+        "c": [
+          "surging splash droplets",
+          "foaming water eruption",
+          "bubbling surface spray plume",
+          "upward splash recovery"
+        ]
+      },
+      "darkWake": {
+        "e": [
+          "dark wake smoothing on water",
+          "dark water wake smoothing",
+          "calm dark surface wake"
+        ],
+        "c": [
+          "foam free water wake",
+          "dusk water ripple settling",
+          "flat dark swell fading",
+          "quiet dark water trail"
         ]
       }
     },

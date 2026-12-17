@@ -1,0 +1,14 @@
+{
+  "id": "water.stream-specks",
+  "author": "astra-build-1099",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/stream-specks.ts": "55480fd0ce0b8f408b73c9a95ffab5768643f4a01ed4acb8cd068646b0f0ceaa"
+  },
+  "sheet": "e376df6f04141f563d28b9ac70b5194bb655bddc1397a097641b62cc94521731",
+  "at": "2026-12-17T06:02:27.321Z",
+  "history": []
+}

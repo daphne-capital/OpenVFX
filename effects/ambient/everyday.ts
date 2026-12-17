@@ -18,6 +18,8 @@ export default defineEffect({
   id: 'ambient.everyday',
   title: 'Everyday Life',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['shelves', 'chair'],
   use: 'A fridge door open in a dark kitchen at night: a wedge of light across the floor tiles with the shelves\' shadow bars in it, a chair leg lit beside it. Place it at the fridge gap on the floor; stop() it to swing the door shut.',
   find: {
     en: ['open fridge', 'fridge light', 'midnight snack', 'kitchen at night', 'light across the floor', 'shelf shadows', 'door ajar', 'late night kitchen', 'refrigerator'],
@@ -67,6 +69,13 @@ export default defineEffect({
     },
     bare: {
       about: 'Only the wedge of light and its shadow bars: no chair, no gloss streaks, no dust.',
+      parts: { chair: { off: true }, sheen: { off: true }, dust: { off: true } },
+    },
+    fastShadowBars: {
+      about: 'Parallel shadow bars sweep quickly across the floor as a fan of light opens.',
+      colors: ['#ffe8ad', '#181834', '#fff7db'],
+      intensity: 1.4,
+      params: { openTime: 0.2, doorAngle: 0.76, reach: 4.4, shelfSpacing: 0.81, barWeight: 0.39, tileSize: 0.69, flicker: 0, spill: 0.42 },
       parts: { chair: { off: true }, sheen: { off: true }, dust: { off: true } },
     },
   },

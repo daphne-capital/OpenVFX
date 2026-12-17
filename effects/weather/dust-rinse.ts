@@ -74,6 +74,13 @@ export default defineEffect({
       parts: { drops: { off: true }, dust: { blend: 'normal' } }, volume: 0,
       gravity: 0, speed: 0.7,
     },
+    chalkWash: {
+      about: 'Raindrops streak straight down and rinse powdery pastel chalk marks away.',
+      colors: ['#9ad8f8', '#f6f3ea', '#f5c2cd'],
+      params: { count: 7, bead: 1.0, run: 1.3, bend: 0.3, grit: 1.6, motes: 20, area: 3.1 },
+      parts: { dust: { blend: 'normal', brightness: 1.2 } },
+      glow: 0.2,
+    },
   },
   build(fx) { rinse(fx, false); },
   reduced(fx) { rinse(fx, true); },

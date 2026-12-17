@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "ice.frost-crack-mist",
+  "search": {
+    "variants": {
+      "rockFlakes": {
+        "e": [
+          "cracking frost flakes on rock",
+          "frost peeling off stone"
+        ],
+        "c": [
+          "rock ice flake cracks"
+        ]
+      },
+      "brightDye": {
+        "e": [
+          "cracking frost revealing bright dye",
+          "frost crack bright dye"
+        ],
+        "c": [
+          "glowing dye beneath frost"
+        ]
+      }
+    }
+  }
+}
