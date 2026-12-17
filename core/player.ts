@@ -609,8 +609,8 @@ class System {
         const companion = this.named(reaction.effect);
         if (companion) {
           const own = companion === def ? undefined : this.styleOf(def);
-          return playOnSurface(o, [own, extra], reaction.style, this.options.yDown === true,
-            (options) => this.single(def, options, extra), (options) => this.single(companion, options));
+          return playOnSurface(o, own, extra, this.options.yDown === true,
+            (options) => this.single(def, options, extra), (options) => this.single(companion, options, undefined, reaction.style));
         }
         this.warn(`OpenVFX: surface "${o.surface}" needs "${reaction.effect}". Played without it.`);
       }
@@ -618,7 +618,7 @@ class System {
     return this.single(def, o, extra);
   }
 
-  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions): Handle {
+  private single(def: EffectDef, o: PlayOptions, extra?: PlayOptions, defaults?: Styling): Handle {
     this.counter += 1;
     try {
       // What the game changed about this play: its own options over the style it shares with a group, over the event
@@ -628,7 +628,9 @@ class System {
       const own = this.styleOf(def);
       const shared = sharedChain(o.shared);
       const warn = (message: string): void => this.warn(message);
-      const st = resolveStyle(def, [star, own, extra, ...shared, o], warn);
+      const pieces: Pieces = [star, own, extra, ...shared, o];
+      if (defaults) pieces.unshift(defaults);
+      const st = resolveStyle(def, pieces, warn);
       // The game's style for every effect ('*') and a style shared by a group are meant for effects that differ, so
       // their parameter names are not checked.
       checkParams(def, [own, extra, o], warn, extra);
@@ -643,7 +645,8 @@ class System {
         target: target ? [target[0], target[1], finite(target[2], 0)] : undefined,
         offset: finite(o.offset, 0), hold: held(o.hold) ?? held(extra?.hold),
       };
-      const inst = new Inst(this, this.counter, def, options, seed, [star, own, extra, ...shared, options], st);
+      pieces[pieces.length - 1] = options;
+      const inst = new Inst(this, this.counter, def, options, seed, pieces, st);
       this.insts.push(inst);
       if (inst.flashClocks.length > 0) this.limiter.catchUp(inst);
       return inst;

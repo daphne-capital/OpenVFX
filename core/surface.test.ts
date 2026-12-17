@@ -49,7 +49,7 @@ for (const surface of surfaces) {
     const main: PlayOptions = { ...place, direction: [-1, 0, 0], target: [1, 2], colors: '#ff00aa', variant: 'heavy' };
     const h = actual.play(hit.id, { ...main, surface, surfaceNormal: [0, 1] });
     const a = manual.play(hit, main);
-    const b = manual.play(expected[surface][0], { ...place, direction: [0, 1, 0], shared: SURFACES[surface].style });
+    const b = manual.play(expected[surface][0], { ...place, colors: main.colors, direction: [0, 1, 0], shared: SURFACES[surface].style });
     assert.equal(h.id, a.id);
     assert.equal(actual.active, 2);
     for (const time of [0.03, 0.19, 0.32]) {
@@ -66,6 +66,24 @@ for (const surface of surfaces) {
     assert.equal(h.alive, false);
     actual.update(0.01);
     assert.equal(actual.active, 0);
+  });
+}
+
+for (const route of ['companion style', 'global style', 'play colors', 'handle.style'] as const) {
+  test(`${route} recolours the material reaction`, () => {
+    const colors = ['#00ff00', '#00aa00', '#ccffcc'];
+    const styles = route === 'companion style' ? { [metal.id]: { colors } } : route === 'global style' ? { '*': { colors } } : {};
+    const fx = player({ styles });
+    const h = fx.play(blank, { seed: 4, surface: 'metal', colors: route === 'play colors' ? colors : undefined });
+    if (route === 'handle.style') h.style({ colors });
+    h.style({ scale: 1.5 });
+    fx.setTime(0.15);
+    const { marks, markCount } = fx.frame();
+    assert.ok(markCount > 0);
+    for (let i = 0; i < markCount; i += 1) {
+      const rgb = marks.subarray(i * 20 + 12, i * 20 + 15);
+      assert.ok(rgb[1]! > rgb[0]! && rgb[1]! > rgb[2]!, `expected green sparks, got ${rgb}`);
+    }
   });
 }
 

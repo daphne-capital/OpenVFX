@@ -85,9 +85,9 @@ function vector(v: PlayOptions['surfaceNormal']): Vec3 | undefined {
   if (Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(z) && (v[0] || v[1] || z)) return [v[0], v[1], z];
 }
 
-// Inherit the contact's size, clock and visibility, not its variant, parameter names, colours or target.
+// Share the contact's size, clock, visibility and requested colours, not its variant, parameters or target.
 const inherited = [
-  'scale', 'intensity', 'delay', 'speed', 'density', 'opacity', 'reduced', 'clip', 'order', 'theme', 'backdrop', 'gravity', 'wind',
+  'scale', 'intensity', 'delay', 'speed', 'density', 'opacity', 'reduced', 'clip', 'order', 'theme', 'backdrop', 'gravity', 'wind', 'colors',
 ] as const;
 function carry(s: Styling): Styling {
   const out: Record<string, unknown> = {};
@@ -105,7 +105,7 @@ class Contact extends Group {
 
 /** Start the main play first. Its ordinary options and binding stay intact; the companion never requests a surface. */
 export function playOnSurface(
-  o: PlayOptions, under: (Styling | undefined)[], style: Styling, yDown: boolean,
+  o: PlayOptions, own: Styling | undefined, extra: Styling | undefined, yDown: boolean,
   main: (options: PlayOptions) => Handle, companion: (options: PlayOptions) => Handle,
 ): Handle {
   let left = 2;
@@ -120,9 +120,10 @@ export function playOnSurface(
   };
   const first = main({ ...o, onEnd: end, follow: read && sample });
   if (!first.alive) return first;
-  // Keep the material multipliers below the play's own options so style({ scale }) preserves their ratio.
-  let shared: PlayOptions = { ...style, volume: 0, shake: 0, zoom: 0, hitstop: 0 };
-  for (const s of [...under, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
+  // A style addressed to the main effect alone should not replace the companion's palette.
+  let shared: PlayOptions = { volume: 0, shake: 0, zoom: 0, hitstop: 0 };
+  if (own) shared = { ...carry(own), colors: undefined, shared };
+  for (const s of [extra, ...sharedChain(o.shared)]) if (s) shared = { ...carry(s), shared };
   const direction = vector(o.surfaceNormal) ?? vector(o.direction);
   const second = companion({
     ...carry(o), shared, x: o.x, y: o.y, z: o.z, seed: o.seed, offset: o.offset, element: null,

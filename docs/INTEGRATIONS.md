@@ -222,6 +222,10 @@ still plays the main effect. The companion adds no extra sound or camera shake.
 | `ice` | `ice.hockey-stop-ice-spray` | Blue shards without skate tracks |
 | `grass` | `nature.leaf-dust-puff` | Green clippings without the whole leaf |
 
+Material colours are defaults. Set `styles['*'].colors` for all effects or, for example,
+`styles['impact.bullet-ricochet'].colors` just for the sparks. The play's `colors` and `handle.style({ colors })`
+recolour both the impact and its reaction.
+
 One handle moves, scales, stops and kills both plays. As with a group, `stop()` releases loops and lets one-shots
 finish. Use `kill()` to remove everything immediately. `onEnd` runs once after both finish naturally.
 
