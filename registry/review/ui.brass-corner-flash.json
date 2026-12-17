@@ -1,0 +1,15 @@
+{
+  "id": "ui.brass-corner-flash",
+  "author": "build3-23",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/ui/brass-corner-flash.ts": "cc06bdab2448892d98cb9f0e99f0ec060d929a303126d6ed86d7d95fb65a5ddd",
+    "shapes/brass-corners.ts": "e4f959e48b73539aae29b3e011646dc5bbfe7f75db802e1b58d91ce9e63ac2e0"
+  },
+  "sheet": "266156f0f64c148c91cc5f505b4ecde573b619db5a5ec0927b1791cfc596d9a7",
+  "at": "2026-12-17T00:18:11.875Z",
+  "history": []
+}
