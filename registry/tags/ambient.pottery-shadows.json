@@ -2,6 +2,47 @@
   "v": 1,
   "id": "ambient.pottery-shadows",
   "search": {
+    "en": {
+      "e": [
+        "three jars casting shadows",
+        "vase shadows sliding sideways",
+        "swinging clay jar shadows",
+        "pottery shelf light sweep",
+        "ceramic silhouettes on wall",
+        "shifting shadows behind vases"
+      ],
+      "c": [
+        "row of striped vases",
+        "three pots on shelf",
+        "wall mounted pottery display",
+        "earthenware still life",
+        "clay vase trio",
+        "light passing over jars",
+        "sliding wall shadows",
+        "shelf of ceramic vessels",
+        "tall vase between pots",
+        "pottery in changing light"
+      ],
+      "l": [
+        "potter shop interior",
+        "market stall decor",
+        "cozy workshop",
+        "kitchen shelf",
+        "antique display",
+        "moving indoor light"
+      ]
+    },
+    "zh": {
+      "e": [
+        "陶罐投影摆动",
+        "架上花瓶影子移动"
+      ],
+      "c": [
+        "三只陶罐",
+        "墙上瓶影",
+        "陶器陈列架"
+      ]
+    },
     "variants": {
       "shelfFade": {
         "e": [
@@ -11,7 +52,30 @@
         "c": [
           "soft shade on wooden ledge"
         ]
+      },
+      "terracotta": {
+        "e": [
+          "terracotta pots casting long shadows"
+        ],
+        "c": [
+          "rust red jar shadows",
+          "evening pottery display",
+          "slow warm shelf light"
+        ]
+      },
+      "porcelain": {
+        "e": [
+          "blue white porcelain spotlight"
+        ],
+        "c": [
+          "slender china vases",
+          "sharp vase shadows",
+          "narrow beam on ceramics"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.434Z",
+    "src": "971d1c83b829dff8a36ee4f68ef195347ecb07e04a79b637f153cc7c12c2db94"
   }
 }

@@ -2,6 +2,46 @@
   "v": 1,
   "id": "ambient.reed-waves",
   "search": {
+    "en": {
+      "e": [
+        "light waves above cattails",
+        "reeds emitting wavy lines",
+        "wind ribbons over rushes",
+        "luminous reeds shedding pollen",
+        "rising ripples over marsh grass",
+        "cattails with floating light bands"
+      ],
+      "c": [
+        "swaying pond reeds",
+        "glowing bulrushes",
+        "wind through cattails",
+        "wetland grass shimmer",
+        "pollen lifting from grass",
+        "waving reed bed",
+        "three undulating light ribbons",
+        "breeze over pond grass",
+        "lakeside plants swaying",
+        "rippling air currents"
+      ],
+      "l": [
+        "marshland ambience",
+        "quiet pond edge",
+        "enchanted wetland",
+        "riverbank breeze",
+        "peaceful nature magic",
+        "swamp vegetation"
+      ]
+    },
+    "zh": {
+      "e": [
+        "芦苇上方升起光波",
+        "香蒲飘出光带"
+      ],
+      "c": [
+        "微风吹动芦苇",
+        "池边花粉飘起"
+      ]
+    },
     "variants": {
       "milestone": {
         "e": [
@@ -11,7 +51,30 @@
         "c": [
           "achievement light surge"
         ]
+      },
+      "moonpool": {
+        "e": [
+          "silver waves over blue reeds"
+        ],
+        "c": [
+          "twin moonlight ripples",
+          "slow pond shimmer",
+          "low moonlit rushes"
+        ]
+      },
+      "wildRushes": {
+        "e": [
+          "tall rushes releasing pollen"
+        ],
+        "c": [
+          "green reeds in gust",
+          "dense pollen swirl",
+          "windswept marsh plants"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:02:50.372Z",
+    "src": "de8b42c3bfdc8d01723561a31223369938da3a3cf52a594dac85f1a4e4b53ee2"
   }
 }
