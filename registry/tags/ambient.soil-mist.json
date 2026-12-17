@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "ambient.soil-mist",
+  "src": {
+    "effects/ambient/soil-mist.ts": "9bcf3660e60d423373c40e88eed8fff9b160090eb3503c17eb501efd9bb26365"
+  },
+  "kind": "fog",
+  "kind2": null,
+  "objects": [
+    "soilBed"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "weather"
+    ],
+    "c": [
+      "smoke",
+      "nature"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.315Z",
+  "passes": 1,
+  "note": "rolling mist banks, wisps, and dew motes remain",
+  "flags": []
+}

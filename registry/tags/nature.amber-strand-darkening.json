@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "nature.amber-strand-darkening",
+  "src": {
+    "effects/nature/amber-strand-darkening.ts": "49fb9db2aa34d8f267fca8b577273164f854de238fb86bb6cd22ab16257ecad5"
+  },
+  "kind": "creep",
+  "kind2": null,
+  "objects": [
+    "soil"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "earth"
+    ],
+    "c": [
+      "debuff",
+      "status"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.432Z",
+  "passes": 1,
+  "note": "split: soil is the bed; strand, creep, glints, spores remain",
+  "flags": []
+}

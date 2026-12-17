@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "nature.bird-dust-trails",
+  "src": {
+    "effects/nature/bird-dust-trails.ts": "c97fc39a3249103c753ed5b078ba5cd2cd2f1771107802328cd053aca5797123"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "birds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "nature",
+      "trail"
+    ],
+    "c": [
+      "dash",
+      "wind"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.571Z",
+  "passes": 1,
+  "note": "dust trails, puffs, motes, and light remain",
+  "flags": [
+    "moving-matter:birds"
+  ]
+}

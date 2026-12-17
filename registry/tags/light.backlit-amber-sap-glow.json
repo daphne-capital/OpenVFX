@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.backlit-amber-sap-glow",
+  "src": {
+    "effects/light/backlit-amber-sap-glow.ts": "67fe9efda0f5633d9eca5c71d1867ffbb59b424e599001da9c7574fc01b70f60"
+  },
+  "kind": "glow",
+  "kind2": null,
+  "objects": [
+    "bark",
+    "sap"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "nature"
+    ],
+    "c": [
+      "ambient"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.458Z",
+  "passes": 1,
+  "note": "backlight, sun rays, drips, and motes remain",
+  "flags": []
+}

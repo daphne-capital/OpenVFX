@@ -12,18 +12,18 @@
   "bare": "y",
   "cats": {
     "y": [
-      "trail",
       "nature",
-      "wind"
+      "trail"
     ],
     "c": [
+      "wind",
       "ambient"
     ]
   },
-  "by": "text:gemini-3.1-flash-lite",
-  "at": "2026-12-17T00:07:18.386Z",
-  "passes": 1,
-  "note": "sky trails, wake streams, wisps, feathers and glints remain",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.488Z",
+  "passes": 2,
+  "note": "sky trails, wake streams, wisps, feathers, and glints remain",
   "flags": [
     "moving-matter:birds"
   ]

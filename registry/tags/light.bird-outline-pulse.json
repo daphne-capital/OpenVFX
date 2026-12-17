@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "light.bird-outline-pulse",
+  "src": {
+    "effects/light/bird-outline-pulse.ts": "dbbc6b3eef7a9d55862fe4cd5d5cd95d6ccb4f61529abd3908d22c170a909f97"
+  },
+  "kind": "rim",
+  "kind2": null,
+  "objects": [
+    "birdSilhouette"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.536Z",
+  "passes": 1,
+  "note": "bird outline, pulse waves, wing sweeps, motes, and sparks remain",
+  "flags": []
+}

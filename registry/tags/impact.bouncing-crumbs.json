@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "impact.bouncing-crumbs",
+  "src": {
+    "effects/impact/bouncing-crumbs.ts": "dd6bbc0ac2ee08e6c031ad88fa6c94b471efdd2c3bb0c8e4d4ecd41632ab4410"
+  },
+  "kind": "debris",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "impact",
+      "destruction"
+    ],
+    "c": [
+      "earth"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.255Z",
+  "passes": 1,
+  "note": "no objects; bouncing crumbs, flakes, and chunks",
+  "flags": []
+}

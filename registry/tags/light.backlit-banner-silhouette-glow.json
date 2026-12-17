@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "light.backlit-banner-silhouette-glow",
+  "src": {
+    "effects/light/backlit-banner-silhouette-glow.ts": "565014f51bc6c112ae79458ebae1c4538b4df9f3195266c4f261f7d17b265a39"
+  },
+  "kind": "rim",
+  "kind2": "lightcast",
+  "objects": [
+    "banner",
+    "crossbar"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "light",
+      "aura"
+    ],
+    "c": [
+      "signature"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.648Z",
+  "passes": 1,
+  "note": "backlight, rays, rim glow, and motes remain",
+  "flags": []
+}

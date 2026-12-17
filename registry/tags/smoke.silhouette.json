@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "smoke.silhouette",
+  "src": {
+    "effects/smoke/silhouette.ts": "4623af82330254bd04ee3c7ef6b212e635064b44fc2e83a4c1ccb0c701ca2289"
+  },
+  "kind": "vapour",
+  "kind2": null,
+  "objects": [],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "smoke",
+      "shadow"
+    ],
+    "c": [
+      "spawn",
+      "summon"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.283Z",
+  "passes": 1,
+  "note": "no objects; smoke, wisps, backlight, and silhouette",
+  "flags": []
+}

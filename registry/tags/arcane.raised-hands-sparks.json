@@ -5,7 +5,7 @@
     "effects/arcane/raised-hands-sparks.ts": "977371729523143dd6fa4f68aeceb5a8a185ba61bd0f765af3f2a842bf8d97b7"
   },
   "kind": "spray",
-  "kind2": "trail",
+  "kind2": null,
   "objects": [
     "hands"
   ],
@@ -13,17 +13,17 @@
   "cats": {
     "y": [
       "arcane",
-      "celebration",
-      "holy"
+      "celebration"
     ],
     "c": [
-      "fire"
+      "energy",
+      "holy"
     ]
   },
-  "by": "text:gemini-3.1-flash-lite",
-  "at": "2026-12-17T00:07:18.188Z",
-  "passes": 1,
-  "note": "spark bloom, ribbons, sparks and glints remain",
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.615Z",
+  "passes": 2,
+  "note": "spark bloom, ribbons, arcing sparks, and glints remain",
   "flags": [
     "moving-matter:hands"
   ]

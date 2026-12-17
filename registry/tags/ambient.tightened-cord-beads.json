@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.tightened-cord-beads",
+  "src": {
+    "effects/ambient/tightened-cord-beads.ts": "ebb9a9913767ca96b8b9f436b31d86e0a589af14fcfabcb40c82734dd26bef23"
+  },
+  "kind": "cord",
+  "kind2": null,
+  "objects": [
+    "anchors",
+    "beads"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "ambient",
+      "arcane"
+    ],
+    "c": [
+      "energy"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.397Z",
+  "passes": 1,
+  "note": "tightening cord, tension pulse, pop rings, and sparks remain",
+  "flags": [
+    "moving-matter:anchors"
+  ]
+}

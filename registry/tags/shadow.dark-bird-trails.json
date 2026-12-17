@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "shadow.dark-bird-trails",
+  "src": {
+    "effects/shadow/dark-bird-trails.ts": "51c1c822b516ae431d5b5633a9809ffd83cb876bbbf88723cafbf9514e78fab6"
+  },
+  "kind": "trail",
+  "kind2": null,
+  "objects": [
+    "birds"
+  ],
+  "bare": "y",
+  "cats": {
+    "y": [
+      "shadow",
+      "trail"
+    ],
+    "c": [
+      "dash",
+      "summon"
+    ]
+  },
+  "by": "text:gemini-3-flash",
+  "at": "2026-12-17T00:18:30.197Z",
+  "passes": 1,
+  "note": "dark air trails, vortex lines, wisps, and feathers remain",
+  "flags": [
+    "moving-matter:birds"
+  ]
+}
