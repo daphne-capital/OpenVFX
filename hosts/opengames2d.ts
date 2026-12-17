@@ -33,6 +33,7 @@ import { compose, sequence } from '../core/compose.ts';
 import { warmList } from '../core/describe.ts';
 import type { WarmOptions } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { textureProbe } from './lib/backdrop-texture.ts';
 import { warmAdded } from './lib/warm.ts';
 import type { Vfx } from '../core/player.ts';
 import type { EffectDef, FeelEvent, Handle, PlayOptions, SoundEvent, SoundName, Step, Styling, VfxOptions } from '../core/types.ts';
@@ -355,6 +356,7 @@ export interface OpenGames2DHost extends OpenGamesBridge {
  */
 export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions): OpenGames2DHost {
   const renderer = createGl2Renderer(stage.gl);
+  const backdrop = textureProbe(stage.gl);
   const lastViewProj = new Float32Array(16);
   // Stereo pan from where the effect is on screen, using the matrix of the last frame drawn.
   const pan = (x: number, y: number): number =>
@@ -379,17 +381,19 @@ export function mountOpenGames2D(stage: Stage2DLike, options: OpenGamesOptions):
       const vfx = bridge.vfx;
       // An idle host adds no command at all, so the engine's frame is exactly what it would be without OpenVFX.
       if (vfx.active === 0) return;
-      const frame = vfx.frame();
-      if (frame.items.length === 0) return;
-      // A warp bends the game's picture: ask the stage for a copy of it as drawn so far, which holds no effects.
-      const warp = hasWarp(frame);
+      // The stage supplies the scene and the camera only inside the queued command. Build the frame once, there
+      // when a measurement is due, otherwise here as usual so idle frames and ordinary plays need no scene copy.
+      const ready = vfx.needsBackdrop ? null : vfx.frame();
+      if (ready && ready.items.length === 0) return;
       stage.drawCustom((d) => {
         lastViewProj.set(d.viewProj);
+        const frame = ready ?? vfx.frame(undefined, false, backdrop.read(d.scene, d.width, d.height, d.viewProj));
         renderer.draw(frame, { viewProj: d.viewProj, width: d.width, height: d.height, pixelRatio: d.dpr, scene: d.scene });
-      }, warp ? { scene: true } : undefined);
+      }, !ready || hasWarp(ready) ? { scene: true } : undefined);
     },
     dispose() {
       bridge.dispose();
+      backdrop.dispose();
       renderer.dispose();
     },
   };

@@ -1,0 +1,91 @@
+// A host takes one small snapshot before drawing effects, shared by every play due on this frame.
+import type { BackdropProbe } from '../../core/backdrop.ts';
+
+export const WIDTH = 64;
+export const HEIGHT = 40;
+export const unavailable: BackdropProbe = () => null;
+
+/** Display-referred luma, not the energy of the light in the scene. */
+export function luma(r: number, g: number, b: number): number {
+  return (2126 * r + 7152 * g + 722 * b) / 10000;
+}
+
+/** Coordinates are fractions of the picture. Ignore pixels that tell us nothing about what is underneath. */
+export function pixelsProbe(data: ArrayLike<number>, width: number, height: number, premultiplied = false): BackdropProbe {
+  return (x, y, rx, ry) => {
+    const left = Math.max(0, Math.floor((x - rx) * width));
+    const right = Math.min(width, Math.ceil((x + rx) * width));
+    const top = Math.max(0, Math.floor((y - ry) * height));
+    const bottom = Math.min(height, Math.ceil((y + ry) * height));
+    let total = 0;
+    let weight = 0;
+    for (let row = top; row < bottom; row += 1) {
+      for (let col = left; col < right; col += 1) {
+        const i = (row * width + col) * 4;
+        const a = data[i + 3] ?? 0;
+        if (!a) continue;
+        total += luma(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0) * (premultiplied ? 255 : a);
+        weight += a;
+      }
+    }
+    return weight > 0 ? Math.min(1, total / (255 * weight)) : null;
+  };
+}
+
+type Matrix = { a: number; b: number; c: number; d: number; e: number; f: number };
+
+/** Transform both the centre and the bounds (including a rotated or mirrored camera). */
+export function through(probe: BackdropProbe, m: Matrix, width = 1, height = 1): BackdropProbe {
+  return (x, y, rx, ry) => probe(
+    (m.a * x + m.c * y + m.e) / width, (m.b * x + m.d * y + m.f) / height,
+    (Math.abs(m.a) * rx + Math.abs(m.c) * ry) / width, (Math.abs(m.b) * rx + Math.abs(m.d) * ry) / height,
+  );
+}
+
+/** Map host coordinates into the scene picture. GL targets are bottom-up, canvas and image rows are top-down. */
+export function inView(probe: BackdropProbe, view: Float32Array, bottomUp = false, sx = 1, sy = 1): BackdropProbe {
+  const k = bottomUp ? 1 : -1;
+  return through(probe, {
+    a: view[0] ?? 0, b: k * (view[1] ?? 0), c: view[4] ?? 0, d: k * (view[5] ?? 0),
+    e: 1 + (view[12] ?? 0), f: 1 + k * (view[13] ?? 0),
+  }, 2 / sx, 2 / sy);
+}
+
+/** Reuse the readback canvas, not its contents: a later draw can have an entirely different picture. */
+export class SceneProbe {
+  private ctx?: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
+
+  read(source: TexImageSource | null): BackdropProbe {
+    if (!source) return unavailable;
+    try {
+      // ImageData is already on the CPU and cannot be passed to drawImage. Sample it without a full-size copy.
+      if (typeof ImageData !== 'undefined' && source instanceof ImageData) {
+        const small = new Uint8ClampedArray(WIDTH * HEIGHT * 4);
+        for (let y = 0; y < HEIGHT; y += 1) {
+          const row = Math.floor((y + 0.5) * source.height / HEIGHT);
+          for (let x = 0; x < WIDTH; x += 1) {
+            const col = Math.floor((x + 0.5) * source.width / WIDTH);
+            const i = (row * source.width + col) * 4;
+            small.set(source.data.subarray(i, i + 4), (y * WIDTH + x) * 4);
+          }
+        }
+        return pixelsProbe(small, WIDTH, HEIGHT);
+      }
+      if (!this.ctx) {
+        const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(WIDTH, HEIGHT) : document.createElement('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+        this.ctx = canvas.getContext('2d', { willReadFrequently: true });
+      }
+      const ctx = this.ctx;
+      if (!ctx) return unavailable;
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+      ctx.drawImage(source as CanvasImageSource, 0, 0, WIDTH, HEIGHT);
+      return pixelsProbe(ctx.getImageData(0, 0, WIDTH, HEIGHT).data, WIDTH, HEIGHT);
+    } catch {
+      // For example a cross-origin picture. Do not keep a tainted canvas for the next, readable frame.
+      this.ctx = null;
+      return unavailable;
+    }
+  }
+}

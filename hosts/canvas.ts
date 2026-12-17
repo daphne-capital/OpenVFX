@@ -34,6 +34,7 @@ import type { Color, VfxOptions } from '../core/types.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
 import { frameClock } from './lib/clock.ts';
+import { SceneProbe, inView, luma } from './lib/backdrop-probe.ts';
 import { warmAdded } from './lib/warm.ts';
 
 export interface CanvasHost {
@@ -66,8 +67,8 @@ export type CanvasHostOptions = Omit<VfxOptions, 'yDown' | 'sceneImage'> & {
   warm?: boolean | WarmOptions;
   /**
    * The picture behind the effects, for effects that bend it: return the game's canvas (or an image or video frame)
-   * covering the same area as this canvas, or null when there is none this frame. Asked only on frames that hold a
-   * warp. A WebGL game canvas reads as blank unless it was created with preserveDrawingBuffer, or this host is
+   * covering the same area as this canvas, or null when there is none this frame. Asked only for a warp or a due
+   * automatic backdrop measurement without a background. A WebGL game canvas reads as blank unless it was created with preserveDrawingBuffer, or this host is
    * rendered in the same task as the game's frame. Without this option warps draw their fallbacks.
    */
   scene?: () => TexImageSource | null;
@@ -98,6 +99,7 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
   if (!gl) throw new Error('OpenVFX needs WebGL2, which this browser or device does not provide.');
   const renderer = createGl2Renderer(gl);
   const scene = createSceneTexture(gl);
+  const backdrop = new SceneProbe();
   // Effects added later (vfx.add) are warmed as they are added.
   const vfx = warmAdded(createVfx({ unit: 48, ...options, yDown: true, sceneImage: options.scene !== undefined }),
     (added) => renderer.warm(warmList({ ...options, effects: added, sceneImage: options.scene !== undefined }, options.warm)));
@@ -151,12 +153,16 @@ export function mountCanvas(canvas: HTMLCanvasElement | OffscreenCanvas, options
         gl.clearColor(fillColor?.[0] ?? 0, fillColor?.[1] ?? 0, fillColor?.[2] ?? 0, fillColor ? 1 : 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
       }
-      const frame = vfx.frame();
+      const viewProj = ortho2d(cssW, cssH);
+      // Never ask a scene provider twice for a measurement and a warp on the same frame, even if it returns null.
+      let sampled: TexImageSource | null | undefined;
+      const frame = vfx.needsBackdrop ? vfx.frame(undefined, false, fillColor ? () => luma(...fillColor)
+        : inView(backdrop.read(picture ?? (sampled = options.scene === back ? null : options.scene?.() ?? null)), viewProj)) : vfx.frame();
       const warp = options.scene !== undefined && hasWarp(frame);
       // The background's picture is the scene's too when both come from one function: it is not uploaded twice.
-      const source = warp && !(filled && options.scene === back) ? options.scene?.() ?? null : null;
+      const source = warp && !(filled && options.scene === back) ? (sampled === undefined ? options.scene?.() ?? null : sampled) : null;
       renderer.draw(frame, {
-        viewProj: ortho2d(cssW, cssH), width: canvas.width, height: canvas.height, pixelRatio: ratio,
+        viewProj, width: canvas.width, height: canvas.height, pixelRatio: ratio,
         scene: warp && filled && options.scene === back ? filled : source ? scene.upload(source) : null,
       });
     },

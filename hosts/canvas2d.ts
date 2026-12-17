@@ -38,6 +38,7 @@ import type { Vfx } from '../core/player.ts';
 import type { EffectDef } from '../core/types.ts';
 import { createCanvas2dRenderer } from '../render/canvas2d/renderer.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp, ortho2d } from '../render/gl2/renderer.ts';
+import { SceneProbe, inView, through } from './lib/backdrop-probe.ts';
 import type { WarmReport } from '../render/gl2/renderer.ts';
 
 export interface Canvas2dBridgeOptions {
@@ -54,7 +55,7 @@ export interface Canvas2dBridge {
    * Draw the player's current frame into a 2D context, in the coordinates the context is drawing in now (its current
    * transform), over the whole canvas. Nothing about the context is left changed.
    * On WebGL2 frames that hold a warp, what the canvas shows at this moment is the picture that gets bent, so call this
-   * after the world is drawn and before the HUD. Those frames copy the canvas once; other frames do not.
+   * after the world is drawn and before the HUD. Only warps need a full-size copy. Automatic backdrops share a small snapshot on either path.
    *
    * `pixelRatio` is the canvas's drawing-buffer pixels per CSS pixel, which sizes the pixel theme's blocks. Without
    * it the bridge reads it from the canvas (its width over its CSS width; 1 for a canvas that is not on the page).
@@ -89,6 +90,7 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
   const renderer = createGl2Renderer(gl);
   let disposed = false;
   const scene = createSceneTexture(gl);
+  const backdrop = new SceneProbe();
   // A WebGL canvas cannot switch context types. After loss, keep drawing the same player's frames on a fresh canvas.
   let fallback: Canvas2dBridge | undefined;
   const backup = () => {
@@ -152,7 +154,9 @@ export function createCanvas2dBridge(options: Canvas2dBridgeOptions = {}): Canva
       }
       if (canvas.width < w) canvas.width = w;
       if (canvas.height < h) canvas.height = h;
-      const frame = vfx.frame();
+      const frame = vfx.needsBackdrop
+        ? vfx.frame(undefined, false, inView(backdrop.read(ctx.canvas), viewProj, false, w / ctx.canvas.width, h / ctx.canvas.height))
+        : vfx.frame();
       // The game's own canvas is the scene. It is the size of the target, so screen positions line up one to one.
       const picture = hasWarp(frame) && ctx.canvas.width === w && ctx.canvas.height === h ? scene.upload(ctx.canvas) : null;
       gl.viewport(0, 0, w, h);
@@ -190,6 +194,7 @@ function copy(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
 
 function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
   const renderer = createCanvas2dRenderer(canvas);
+  const backdrop = new SceneProbe();
   let disposed = false;
   const ready = Promise.resolve<WarmReport>({ asked: 0, built: 0, failed: [], parallel: false, ms: 0 });
   let calls = 0;
@@ -197,15 +202,19 @@ function fallbackBridge(canvas: HTMLCanvasElement): Canvas2dBridge {
     warm: () => ready,
     draw(ctx, vfx, width, height, pixelRatio = 1) {
       if (disposed) return;
-      const frame = vfx.frame();
       calls = 0;
-      if (!frame.items.length) return;
       const fixed = width !== undefined && height !== undefined;
       const w = Math.max(1, fixed ? Math.round(width * pixelRatio) : ctx.canvas.width);
       const h = Math.max(1, fixed ? Math.round(height * pixelRatio) : ctx.canvas.height);
+      const camera = () => fixed ? new DOMMatrix().scale(w / width, h / height) : ctx.getTransform();
+      const measured = vfx.needsBackdrop ? camera() : null;
+      const frame = measured
+        ? vfx.frame(undefined, false, through(backdrop.read(ctx.canvas), measured, ctx.canvas.width, ctx.canvas.height))
+        : vfx.frame();
+      if (!frame.items.length) return;
       if (canvas.width !== w) canvas.width = w;
       if (canvas.height !== h) canvas.height = h;
-      const view = fixed ? new DOMMatrix().scale(w / width, h / height) : ctx.getTransform();
+      const view = measured ?? camera();
       calls = renderer.draw(frame, view);
       if (calls) copy(ctx, canvas, w, h);
     },

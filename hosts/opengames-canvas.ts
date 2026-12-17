@@ -20,6 +20,7 @@
 // on the board while the camera moves. `fx.sequence`, `fx.compose` and `fx.preload` are the shared bridge's.
 import { warmList } from '../core/describe.ts';
 import { createVfx } from '../core/player.ts';
+import { SceneProbe, inView } from './lib/backdrop-probe.ts';
 import { warmAdded } from './lib/warm.ts';
 import { createGl2Renderer, createSceneTexture, hasWarp } from '../render/gl2/renderer.ts';
 import type { Gl2Renderer, WarmReport } from '../render/gl2/renderer.ts';
@@ -55,6 +56,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
   const renderer = createGl2Renderer(gl);
   let disposed = false;
   const scene = createSceneTexture(gl);
+  const backdrop = new SceneProbe();
   const viewProj = new Float32Array(16);
   const pan = (x: number, y: number): number => Math.max(-1, Math.min(1, (2 * stage.worldToScreen(x, y).x) / Math.max(1, stage.width) - 1)) * 0.7;
   const bridge = createOpenGamesBridge(options, (o) => warmAdded(createVfx({ ...o, yDown: true, sceneImage: true }),
@@ -93,10 +95,11 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
       // goes to the hidden canvas, and the stage's own context is left alone.
       const priming = renderer.unprimed > 0;
       if (vfx.active === 0 && !priming) return;
-      const frame = vfx.frame();
-      if (frame.items.length === 0 && !priming) return;
       const cssW = Math.max(1, stage.width);
       const cssH = Math.max(1, stage.height);
+      const view = vfx.needsBackdrop ? camera(cssW, cssH) : null;
+      const frame = view ? vfx.frame(undefined, false, inView(backdrop.read(stage.canvas), view)) : vfx.frame();
+      if (frame.items.length === 0 && !priming) return;
       const w = Math.max(1, stage.canvas.width);
       const h = Math.max(1, stage.canvas.height);
       if (glCanvas.width !== w) glCanvas.width = w;
@@ -106,7 +109,7 @@ export function mountOpenGamesCanvas(stage: StageCanvas2DLike, options: OpenGame
       gl.clear(gl.COLOR_BUFFER_BIT);
       // A warp bends the game's picture: the stage's canvas as drawn so far, which holds no effects yet.
       const picture = hasWarp(frame) ? scene.upload(stage.canvas) : null;
-      renderer.draw(frame, { viewProj: camera(cssW, cssH), width: w, height: h, pixelRatio: w / cssW, scene: picture });
+      renderer.draw(frame, { viewProj: view ?? camera(cssW, cssH), width: w, height: h, pixelRatio: w / cssW, scene: picture });
       if (renderer.calls === 0) return;
       // A plain copy whatever the game left set on its context: transform, alpha, blend mode, filter and shadow.
       const ctx = stage.ctx;
