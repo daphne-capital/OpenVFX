@@ -32,8 +32,9 @@ function fixture(t) {
   const src = { [file]: fileHash(root, file) };
   write('fit/glow.a.json', { src, view: { top: 'n', side: 'y', iso: 'x' }, metadata: 'not public' });
   write('tags/glow.a.json', tags);
-  const fit = searchFit(root, 'glow.a', tags);
-  write('index.json', { name: 'openvfx', format: 1, themes: ['neon', 'pixel', 'toon'], effects: [{ ...rows[0], fit }, rows[1]] });
+  const themes = ['neon', 'pixel', 'toon'];
+  const fit = searchFit(root, 'glow.a', tags, undefined, { themes });
+  write('index.json', { name: 'openvfx', format: 1, themes, effects: [{ ...rows[0], fit }, rows[1]] });
   return { root, write, read, cli, src };
 }
 
@@ -89,6 +90,16 @@ test('the browser forwards the profile, fetches grades only on demand and reuses
   const fx = { play: (effect) => effect.id };
   assert.equal(await api.play(fx, 'glow', { theme: { id: 'pixel' } }, { profile: {} }), 'glow.b');
   assert.equal(fetched.filter((p) => p.startsWith('fit/')).length, 1);
+});
+
+test('a new registered theme is graded, but unknown themes and invalid grades are not indexed', async (t) => {
+  const { root, write, read, cli } = fixture(t);
+  write('index.json', { name: 'openvfx', format: 1, themes: ['ink', 'toon'], effects: rows });
+  write('tags/glow.a.json', { themes: { ink: 'n', toon: 'x', neon: 'n' } });
+  const { revision } = await buildKeywords({ root });
+  assert.deepEqual(read(`fit/${revision}.json`)['glow.a'].themes, { ink: 'n' });
+  assert.equal((await cli('--profile', '{}', '--theme', 'ink')).matches[0].effect, 'glow.b');
+  assert.equal((await cli()).matches[0].effect, 'glow.a');
 });
 
 test('a standalone registry carries grades even without the source records', async (t) => {

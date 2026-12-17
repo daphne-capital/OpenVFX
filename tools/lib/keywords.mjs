@@ -139,6 +139,7 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   forgetHashes();
   const warnings = [];
   const index = readJson(join(registry, 'index.json'));
+  const themes = Array.isArray(index.themes) ? index.themes : [];
   const rows = index.effects.map((entry) => {
     const path = join(registry, 'effects', `${entry.id}.json`);
     return keywordRow(existsSync(path) ? { ...readJson(path), ...entry } : entry);
@@ -278,7 +279,7 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
     try {
       if (existsSync(path)) { tags = readJson(path); s = searchOf(tags, blockedSet); }
     } catch (error) { warnings.push(`registry/tags/${row.id}.json: ${error.message}`); }
-    row.fit = searchFit(root, row.id, hasTags ? tags : row.fit, hasFit ? undefined : row.fit, { warnings });
+    row.fit = searchFit(root, row.id, hasTags ? tags : row.fit, hasFit ? undefined : row.fit, { warnings, themes });
     if (!s) continue;
     const names = new Set((row.variants ?? []).map((v) => v.name));
     const n = new Map();
@@ -304,7 +305,7 @@ export async function readInputs(root = ROOT, registry = join(root, 'registry'))
   const aliases = isObject(index.aliases) ? Object.fromEntries(Object.entries(index.aliases).filter(([, v]) => typeof v === 'string')) : {};
   if (skipped.length > 0) warnings.push(`${skipped.length} link(s) left out as malformed, for example: ${skipped.slice(0, 5).join('; ')}`);
   return {
-    rows, themes: Array.isArray(index.themes) ? index.themes : [], registry: String(index.revision ?? ''),
+    rows, themes, registry: String(index.revision ?? ''),
     input: { links, kinds, aliases, block, priors, i18n },
     counts: { languages: Object.keys(i18n).length, terms: Object.values(i18n).reduce((n, t) => n + Object.keys(t).length, 0), judged, compiled, replaced, stale, rejected, tagged, tagLinks, tagOwn, links: links.length, kinds: kinds.length, blocked: block.length },
     warnings,

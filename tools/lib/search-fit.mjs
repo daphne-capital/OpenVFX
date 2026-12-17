@@ -5,7 +5,7 @@ import { effectFile, fileHash, isEffectId } from './evidence.mjs';
 // Only measured dimensions and grades belong in the public search data, not the rest of a measurement or tag record.
 const dimensions = {
   view: ['side', 'top', 'iso', '3d'], look: ['game', 'real'], backdrop: ['dark', 'light'],
-  size: ['tiny', 'huge'], speed: ['slow', 'fast'], themes: ['neon', 'toon', 'pixel'],
+  size: ['tiny', 'huge'], speed: ['slow', 'fast'],
 };
 
 // A standalone registry may only have the compact grades. Never fall back to those over a bad source record.
@@ -33,10 +33,10 @@ function contextOf(root, id, fallback, warnings) {
 }
 
 /** Both generators read the same measurements, even when the keyword build runs before a registry refresh. */
-export function searchFit(root, id, tags, fallback, { warnings } = {}) {
+export function searchFit(root, id, tags, fallback, { warnings, themes = [] } = {}) {
   const context = contextOf(root, id, fallback, warnings);
   const fit = {};
-  for (const [axis, names] of Object.entries(dimensions)) {
+  for (const [axis, names] of Object.entries({ ...dimensions, themes })) {
     const source = axis === 'themes' ? tags?.themes : context?.[axis];
     if (!source) continue; // Not applicable (e.g. screen-only size): never fill in a default grade.
     const keys = names.filter((name) => ['y', 'c', 'n'].includes(source[name]));
