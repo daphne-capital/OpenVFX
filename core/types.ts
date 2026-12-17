@@ -858,8 +858,7 @@ export interface Binding extends Styling {
 export interface VfxOptions {
   /** Game-wide defaults for the camera, look, detail, backdrop and ambient light. Explicit settings win. */
   profile?: import('./context.ts').Profile;
-  /** Default particle gravity multiplier, as Styling.gravity. Default 0 for a top view, 1 otherwise. */
-  gravity?: number;
+
   theme: Theme;
   element?: Element | null;
   effects: readonly EffectDef[];
@@ -888,6 +887,8 @@ export interface VfxOptions {
   yDown?: boolean;
   /** 2D only: vertical squash of ground-space layers. 1 is top-down, 0.45 suits a side or three-quarter view. */
   groundSquash?: number;
+  /** Default particle gravity multiplier, as Styling.gravity. Default 0 for a top view, 1 otherwise. */
+  gravity?: number;
   /** What the effects are drawn over. 'light' draws glow as colour instead of light, so it still reads. Default 'dark'. */
   backdrop?: 'dark' | 'light';
   /** 0..1 scales particle counts. Change it while the game runs with vfx.setOptions(). */

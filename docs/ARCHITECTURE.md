@@ -143,6 +143,10 @@ All fields of `Profile` (`core/context.ts`) are optional. `core/profile.ts` maps
   `fx.options.profile?.ambient` and renderers from `fx.frame().ambient`. It does not recolour the palette.
 
 Explicit player options (`gravity`, `groundSquash`, `density`, `backdrop`) replace the corresponding defaults.
+`VfxOptions.gravity` is an optional game-wide particle gravity multiplier. It lets a top-down game keep its
+camera and still give debris weight, for example `{ profile: { view: 'top' }, gravity: 0.5 }`. Omit it for
+zero gravity in top view or the usual multiplier of 1 without a profile or in other views. Unlike a multiplier
+in `styles['*']`, this default drops out when a style or play supplies its own gravity.
 `styles['*']`, named styles, event bindings and individual plays can override the profile's gravity, saturation
 and part switches. For example, `gravity: 1` restores normal fall and `off: false` restores a hidden part.
 A style's `density` still scales the player's budget, as usual.
