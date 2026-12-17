@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.sail-ripples",
+  "search": {
+    "variants": {
+      "darkWindPatches": {
+        "e": [
+          "dark wind patches on water",
+          "wind shadows on lake"
+        ],
+        "c": [
+          "wind ripples on water"
+        ]
+      }
+    }
+  }
+}

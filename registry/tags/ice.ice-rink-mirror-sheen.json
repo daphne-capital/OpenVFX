@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-rink-mirror-sheen",
   "src": {
-    "effects/ice/ice-rink-mirror-sheen.ts": "4ccda7dcefebf00069edb3b5eeb8144104b3a9a3183748081daf2fb08bc98816"
+    "effects/ice/ice-rink-mirror-sheen.ts": "de85875b9a286402cae570d2077b7ca161942ce783ca817bbe9581dd82646615"
   },
   "kind": "creep",
   "kind2": "reflect",
@@ -139,6 +139,17 @@
         "c": [
           "slick floor shine",
           "water gloss"
+        ]
+      },
+      "yellowGlaze": {
+        "e": [
+          "glossy yellow glaze spreading oval",
+          "yellow glaze spreading outward",
+          "shiny yellow oval"
+        ],
+        "c": [
+          "golden syrup puddle",
+          "wet golden sheen"
         ]
       }
     },

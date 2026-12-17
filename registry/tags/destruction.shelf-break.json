@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "destruction.shelf-break",
+  "search": {
+    "variants": {
+      "oak": {
+        "e": [
+          "oak shelf breaking dust cloud",
+          "heavy oak plank snaps"
+        ],
+        "c": [
+          "thick brown sawdust cloud"
+        ]
+      },
+      "kindling": {
+        "e": [
+          "dry pine shelf splintering",
+          "thin plank bursting into splinters"
+        ],
+        "c": [
+          "dry wood chips"
+        ]
+      },
+      "plaster": {
+        "e": [
+          "plaster dust and chips",
+          "wall debris puff"
+        ],
+        "c": [
+          "pale rubble burst"
+        ]
+      }
+    }
+  }
+}

@@ -221,6 +221,17 @@ export default defineEffect({
     biteSparks: { default: 16, min: 0, max: 32, about: 'Sharp frost-bite sparks flicking off the metal studs per second; 0 for none.' },
   },
   variants: {
+    brakeScrape: {
+      about: 'A brake shoe scrapes twin lines into pale ice and kicks dark steel sparks back through the frost.',
+      colors: ['#8dd9f3', '#377ba6', '#edfcff'],
+      glow: 0.18,
+      params: { studCount: 2, scratchLength: 1.75, frostRefillRate: 0.58, trackLength: 3.2, tyreWidth: 0.78, driftCurve: 0, sprayRate: 20, biteSparks: 26 },
+      parts: {
+        sparks: { colors: ['#526781', '#263147', '#1a273b'], size: 1.1, brightness: 0.9 },
+        bite: { size: 0.65 },
+        light: { off: true },
+      },
+    },
     wetPaving: {
       about: 'A tyre skids across wet paving, leaving a dark curved tread mark with silvery streaks of reflected light.',
       colors: ['#586b76', '#172631', '#97b8c6'],

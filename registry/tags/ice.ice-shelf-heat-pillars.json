@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "d43bbb9ef60747331f8e89233e69b795290f2927fd9c2b141e148b84b3a6a8d0"
+    "effects/ice/ice-shelf-heat-pillars.ts": "9d73dff2d01756c907ea0357f6ee34bfcc5dacf67f75cec6a816c748f0250004"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -186,6 +186,17 @@
           "dark blue thermal vision",
           "cooling surface downward plumes",
           "cold underwater thermal sink"
+        ]
+      },
+      "underIceWaves": {
+        "e": [
+          "blue waves beneath thick ice",
+          "blue waves under ice",
+          "waves beneath an ice shelf"
+        ],
+        "c": [
+          "subglacial water currents",
+          "ripples under frozen lake"
         ]
       }
     },

@@ -1,0 +1,14 @@
+{
+  "id": "footstep.sunlit-dust",
+  "author": "astra-build-2375",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/footstep/sunlit-dust.ts": "0090afa031a49c6b8a47db6a979e3c70a2183c67feda3dfa7614729595f0dd6d"
+  },
+  "sheet": "8b4122b609245d88191b26e1d60db62747f5221fd07409d7f199722642523986",
+  "at": "2026-12-17T21:57:16.546Z",
+  "history": []
+}

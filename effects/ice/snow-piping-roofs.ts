@@ -209,6 +209,7 @@ export default defineEffect({
   id: 'ice.snow-piping-roofs',
   title: 'Snow Piping on Roofs',
   category: 'ice',
+  objects: ['roofSill', 'nozzle'],
   use: 'Decorate a winter sill, festive roof eave, or crafting beat: a conical brass nozzle squeezes out a coiled thread of white snow that mounds into a neat fluted bead of frost.',
   find: {
     en: ['snow piping', 'cone nozzle', 'icing snow', 'frost rosette', 'roof sill', 'winter craft', 'piped frost'],
@@ -293,6 +294,25 @@ export default defineEffect({
       speed: 0.82,
       params: { nozzleTipWidth: 0.6, coilTurns: 5, beadHeight: 1.35, snowDust: 0, frostGlints: 0 },
       parts: { snowDust: { off: true }, frostGlints: { off: true } },
+    },
+    powderedSugar: {
+      about: 'White sugar sifts down over the sloping sides of a gingerbread roof.',
+      colors: ['#ffffff', '#884022', '#fffdf6'],
+      speed: 0.8,
+      glow: 0.08,
+      density: 3,
+      intensity: 1.45,
+      params: {
+        coilTurns: 5, beadHeight: 0.75, nozzleTipWidth: 1.35, squeezePressure: 0.65, snowDust: 24, frostGlints: 12,
+      },
+      parts: {
+        roofSill: { colors: ['#a95729', '#703216', '#fff8e9'] },
+        nozzle: { off: true },
+        snowThread: { off: true },
+        light: { off: true },
+        snowDust: { size: 0.62 },
+        frostGlints: { size: 0.52 },
+      },
     },
     heavyDrift: {
       about: 'Wide snowbound eave: heavy squeeze laying a broad two-tier snow mound with generous tumbling frost puffs.',

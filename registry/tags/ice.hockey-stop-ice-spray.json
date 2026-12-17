@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.hockey-stop-ice-spray",
   "src": {
-    "effects/ice/hockey-stop-ice-spray.ts": "202feb6d1f149459db4cdef067cecf0af580c397235e313c320fd484b7750399"
+    "effects/ice/hockey-stop-ice-spray.ts": "014f08478c0b0d76343e2b0f2258f046b1a01d38f79071a6675ff2b2341b8cbd"
   },
   "kind": "spray",
   "kind2": "trail",
@@ -130,6 +130,17 @@
         "c": [
           "ski grooves in powder",
           "twin tracks behind skis"
+        ]
+      },
+      "highIceFan": {
+        "e": [
+          "high ice cloud spreading fan",
+          "fan of powdered ice",
+          "high ice spray"
+        ],
+        "c": [
+          "frost plume",
+          "snow cloud burst"
         ]
       }
     },

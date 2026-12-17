@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.snow-piping-roofs",
   "src": {
-    "effects/ice/snow-piping-roofs.ts": "da7eae0cdb8987612982fc84b16e38131c9a80a8859e2fcd5518f4c9bd136ce0"
+    "effects/ice/snow-piping-roofs.ts": "0e6c3f073be2529b2df8d09b8a09f94c5439a8b7ddd77edba30147d844ff9d24"
   },
   "kind": "other",
   "kind2": null,
@@ -136,6 +136,17 @@
           "broad piped snowdrift",
           "thick roof snow pile",
           "tumbling frost puffs"
+        ]
+      },
+      "powderedSugar": {
+        "e": [
+          "white sugar dusting roof",
+          "powdered sugar on gingerbread roof",
+          "sift sugar over eaves"
+        ],
+        "c": [
+          "gingerbread house decoration",
+          "icing sugar sprinkle"
         ]
       }
     },

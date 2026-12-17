@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.winding-lights",
+  "search": {
+    "variants": {
+      "orangeWind": {
+        "e": [
+          "orange wind signal lines",
+          "orange gust streamlines",
+          "orange wind direction indicator"
+        ],
+        "c": [
+          "wavy airflow lines"
+        ]
+      }
+    }
+  }
+}

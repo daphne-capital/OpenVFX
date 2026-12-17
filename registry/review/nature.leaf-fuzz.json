@@ -1,0 +1,15 @@
+{
+  "id": "nature.leaf-fuzz",
+  "author": "astra-build-2328",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/leaf-fuzz.ts": "a8266410dd7a7d405747391365de240070acae997242801fbc6e19b3a785c26a",
+    "shapes/leaf-fuzz.ts": "7a530d3c0ce917c7a9950c871ef510391dc3b6698dd0f8f8a3776519c2203d0b"
+  },
+  "sheet": "30b12dd66d9a54b7265fc81bc19aeea2a11d04dac5fd1ca987dae65860b98b29",
+  "at": "2026-12-17T21:51:20.136Z",
+  "history": []
+}

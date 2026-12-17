@@ -92,7 +92,7 @@ export default defineEffect({
   },
   events: ['level.start'],
   timing: 'once', duration, center: [0, 1], extent: 1.94, extentMax: 2.52,
-  kind: 'figure', objects: ['body', 'arms', 'face', 'nose', 'cap', 'scarf'],
+  kind: 'figure', objects: ['arms', 'body', 'face', 'cap', 'nose', 'scarf'],
   params: {
     sway: { default: 0.25, min: 0.12, max: 0.34, about: 'How far the head swings to either side.' },
     girth: { default: 1, min: 0.81, max: 1.26, about: 'Width of the lower snowball and spacing of the arms.' },
@@ -103,6 +103,16 @@ export default defineEffect({
     spread: { default: 1.24, min: 0.6, max: 1.83, about: 'Angle of the fan of snow in radians.' },
   },
   variants: {
+    featherDust: {
+      about: 'Three quick shakes scatter pale powder from the edges of a feathered sprite.',
+      colors: ['#e7e8e9', '#b3b6bc', '#dedee2', '#fafafa'], speed: 1.55, glow: 0, density: 1.85,
+      params: { count: 38, size: 0.051, speed: 3.95, spread: 1.8, girth: 1, sway: 0.21 },
+      parts: {
+        arms: { off: true }, body: { off: true }, face: { off: true }, cap: { off: true },
+        nose: { off: true }, scarf: { off: true },
+        powder: { offset: [0, -0.52] }, clumps: { offset: [0, 0.17], size: 0.97 },
+      },
+    },
     flurry: { about: 'A wide scatter of fine flakes for a blustery day.', params: { speed: 4.5, count: 39, size: 0.055, sway: 0.33 }, speed: 1.25 },
     sleepy: { about: 'A plump snowman slowly shrugs off a few heavy lumps.', params: { girth: 1.23, count: 10, size: 0.096, sway: 0.13, speed: 2.3 }, speed: 0.74 },
     winterBerry: { about: 'A small figure with berry knitwear for a holiday greeting.', scale: 0.78, colors: ['#a6dcff', '#435494', '#e3425b', '#f1ffff'], params: { scarf: 0.84, girth: 0.87 } },

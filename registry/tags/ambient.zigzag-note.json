@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.zigzag-note",
+  "search": {
+    "variants": {
+      "slowZigzag": {
+        "e": [
+          "paper falling in slow zigzag",
+          "slowly drifting blank sheet"
+        ],
+        "c": [
+          "loose page floating down"
+        ]
+      }
+    }
+  }
+}

@@ -503,6 +503,23 @@ export default defineEffect({
       },
       speed: 0.75,
     },
+    underIceWaves: {
+      about: 'Two blue waves roll beneath a thick slab of pale glacial ice.',
+      colors: ['#1462ed', '#84c9ef', '#42cfff'],
+      params: { thickness: 1.35, span: 2.35, glowDepth: 0.35, ribbonWidth: 0.28, pillarHeight: 0.9, flakes: 0 },
+      parts: {
+        pillars: { off: true },
+        shelf: { colors: ['#3a91ce', '#97d8f5', '#e3fcff'], glow: 0.4 },
+        ribbons: {
+          colors: ['#125cf2', '#1879f2', '#2ac6ff'],
+          size: 1.65,
+          stretch: [1.07, 1.65],
+          offset: [0, -0.16],
+          glow: 0.65,
+        },
+      },
+      speed: 0.8,
+    },
     coldThermal: {
       about: 'Darkening cold water thermal plumes sinking beneath a chilled indigo lake surface with cool downward currents.',
       colors: ['#1e4fc2', '#070e2e', '#4aa8ff'],

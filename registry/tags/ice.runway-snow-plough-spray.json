@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.runway-snow-plough-spray",
   "src": {
-    "effects/ice/runway-snow-plough-spray.ts": "f4402977518d8f8bbbdf4a38050bf9af5d2c596a2329d7aa02446c480ad4b739"
+    "effects/ice/runway-snow-plough-spray.ts": "a4ce47d6324659c6f31ba9f0134692f55bcf4425e81b01651f582d1b96aa5123"
   },
   "kind": "spray",
   "kind2": "deform",
@@ -143,6 +143,17 @@
         "c": [
           "snow piling up",
           "snowy ridge"
+        ]
+      },
+      "blowingSnowCurls": {
+        "e": [
+          "blowing snow curls",
+          "windblown snow curls",
+          "curling spindrift"
+        ],
+        "c": [
+          "powder blowing off snowdrift",
+          "snow gust over drift"
         ]
       }
     },

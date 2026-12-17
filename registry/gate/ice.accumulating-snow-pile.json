@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/accumulating-snow-pile.ts": "7a05575cbf59cbd01c2681fbaaa71d9aae97dd05048764778bb5f4701e06b849",
+    "effects/ice/accumulating-snow-pile.ts": "9fdde870c6028a7d1424c3fe23d5f7040d0403e9c2be9e486627ce611ebb5f8d",
     "shapes/settled-snow.ts": "bb2e495c19dafedb96df61f5ef54663fad25f0032974759f9af7eb84633bab2c"
   },
   "core": "6c72e12c8",
@@ -37,6 +37,7 @@
       "slush",
       "ashOnSnow",
       "dirtPile",
+      "greySediment",
       "frostCrystals",
       "sparklingMelt"
     ],
@@ -47,6 +48,7 @@
       "slush": 2.791,
       "ashOnSnow": 2.419,
       "dirtPile": 2.153,
+      "greySediment": 2.267,
       "frostCrystals": 2.375,
       "sparklingMelt": 1.991
     },

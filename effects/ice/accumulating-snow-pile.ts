@@ -112,6 +112,17 @@ export default defineEffect({
         powder: { colors: ['#a8825c', '#63462b', '#d4b38e'] },
       },
     },
+    greySediment: {
+      about: 'Fine grey sediment settles in layers as a mound rises from the ground.',
+      colors: ['#888782', '#555551', '#aaa9a4'],
+      glow: 0,
+      params: { radius: 1.95, depth: 1.72, pace: 0.86, crust: 0.21, rounding: 0.34, flakes: 160, flakeSize: 0.068 },
+      parts: {
+        flakes: { off: true },
+        powder: { stretch: [0.68, 1], colors: ['#777672', '#53534f', '#999893'] },
+        drifts: { colors: ['#72716e', '#484845', '#92918d'] },
+      },
+    },
     frostCrystals: {
       about: 'Blue-white frost crystals sparkle across a deep bank of snow.',
       colors: ['#6ba8d8', '#416caa', '#daefff'],

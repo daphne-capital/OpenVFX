@@ -242,6 +242,15 @@ export default defineEffect({
       },
       params: { craterRadius: 0.7, craterDepth: 0.45, ringCount: 2, ridgeSpread: 1.78, biteSpeed: 2, puffCount: 7, crystals: 0, glints: 0 },
     },
+    bouncePuff: {
+      about: 'A quick puff of snow kicks up at the bounce point and sheds a few falling ice grains.',
+      colors: ['#d4edff', '#769cc3', '#f5fbff'], speed: 1.35, glow: 0.22,
+      parts: {
+        pole: { off: true }, crater: { off: true }, ridges: { off: true }, light: { off: true },
+        puff: { size: 2.1 }, crystals: { size: 1.65 },
+      },
+      params: { biteSpeed: 2, craterRadius: 0.68, ridgeSpread: 2.12, puffCount: 28, crystals: 18, glints: 0 },
+    },
   },
   build(fx) {
     make(fx, false);

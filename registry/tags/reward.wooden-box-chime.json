@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "reward.wooden-box-chime",
+  "search": {
+    "variants": {
+      "leaningPair": {
+        "e": [
+          "leaning wooden boxes casting shadow",
+          "tilted wooden crates"
+        ],
+        "c": [
+          "pair of shadowed crates"
+        ]
+      }
+    }
+  }
+}

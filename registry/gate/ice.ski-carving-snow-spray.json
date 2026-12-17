@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/ski-carving-snow-spray.ts": "a87bfd1fdca63cd95a8d4de5e27983f58d2a619dc990a5b3aa029da9aab427de",
+    "effects/ice/ski-carving-snow-spray.ts": "4e2fea77a68d4d88dc91ece304c6e72b0cb42ea4bcdd1976d1d9fdbda6dc88d9",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-ski-carving-snow-spray.ts": "68c2c1f227c4fbed62ebfa9f4dac895b3ec4cb8c1d82531aecdd6022b5634bd8"
   },
@@ -37,6 +37,7 @@
       "sprayFan"
     ],
     "variants": [
+      "ledgeSpill",
       "slopeSnowfall",
       "cliffSpindrift",
       "goldRim",
@@ -46,6 +47,7 @@
       "glacialMist"
     ],
     "variantReach": {
+      "ledgeSpill": 3.512,
       "slopeSnowfall": 2.296,
       "cliffSpindrift": 3.851,
       "goldRim": 3.488,

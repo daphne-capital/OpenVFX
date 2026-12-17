@@ -289,6 +289,17 @@ export default defineEffect({
     },
   },
   variants: {
+    yellowGlaze: {
+      about: 'A glossy yellow glaze spreads into an oval as a pale highlight slides across its surface.',
+      colors: ['#ffe000', '#c27600', '#fff49b'],
+      intensity: 1.35,
+      glow: 0.3,
+      params: {
+        filmSpread: 0.45, rinkRadius: 2.35, waterWarmth: 0.32, edgeSharpness: 1.35,
+        lampBars: 2, spreadSpeed: 0.85, sheenStrength: 1.4, steamCount: 0,
+      },
+      parts: { rinkBase: { off: true }, light: { off: true } },
+    },
     fadingWetSheen: {
       about: 'A silver glint sweeps across a wet patch and fades with the curved highlights at its edges.',
       colors: ['#498399', '#314955', '#a2d7e3'],

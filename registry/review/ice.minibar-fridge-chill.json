@@ -1,6 +1,6 @@
 {
   "id": "ice.minibar-fridge-chill",
-  "author": "astra-build-2325",
+  "author": "astra-build-2390",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -10,6 +10,6 @@
     "shapes/ice-minibar-fridge-chill.ts": "51ee358925ec905cef1e976564584351b54881c0ec941e02040ae032c396de28"
   },
   "sheet": "e54e6dcafccc2e3c74090a7f7ff0441d279424c23e61a02a61c1360437511cff",
-  "at": "2026-12-17T21:41:12.014Z",
+  "at": "2026-12-17T21:57:39.452Z",
   "history": []
 }

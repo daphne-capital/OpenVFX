@@ -1,0 +1,15 @@
+{
+  "id": "impact.crate-ripple",
+  "author": "astra-build-2369",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/crate-ripple.ts": "3561a520a79ff506ce15c6ba8158ee35acc0fce32d7d006b09f42ac3e0cf4ecb",
+    "shapes/crate-ripple.ts": "662de0985ba11341a7af9fea4b4b8f8493d4c4266d38922127b234e4e1eeae46"
+  },
+  "sheet": "d183ecbf864165b0c62f0be2cad5a0a9def43cf90d92ca54b74920017032bcfe",
+  "at": "2026-12-17T22:00:19.796Z",
+  "history": []
+}

@@ -358,6 +358,22 @@ export default defineEffect({
         snowCloud: { size: 0.4, offset: [0.45, 0] },
       },
     },
+    highIceFan: {
+      about: 'A cloud of powdered ice rises high and spreads into a broad fan edged with tiny ice chips.',
+      colors: ['#cff4ff', '#569bd4', '#f3fdff'],
+      speed: 0.72,
+      density: 1.85,
+      glow: 0.32,
+      shake: 0,
+      params: { stopForce: 1.48, sprayWidth: 1.95, sprayCount: 50, plumeSize: 1.75, hangDrag: 3.7, frostGlitter: 4 },
+      parts: {
+        tracks: { off: true },
+        skidWave: { off: true },
+        sheet: { size: 0.7 },
+        snowCloud: { size: 1.42, colors: ['#abdff8', '#488abd'] },
+        shards: { size: 0.65 },
+      },
+    },
     slushSpray: {
       about: 'Heavy wet-ice slush kicked up late in a period: thick low-flying chunks that drop fast under low air drag with no skate tracks.',
       colors: ['#cbd5e1', '#475569', '#38bdf8'],

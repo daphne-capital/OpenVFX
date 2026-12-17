@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.leaf-fuzz",
+  "search": {
+    "variants": {
+      "whiteLace": {
+        "e": [
+          "white lace spreading on leaf",
+          "leaf covered in lace"
+        ],
+        "c": [
+          "white mesh creeping over foliage"
+        ]
+      }
+    }
+  }
+}

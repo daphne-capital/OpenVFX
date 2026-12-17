@@ -1,0 +1,15 @@
+{
+  "id": "light.metal-band",
+  "author": "astra-build-2398",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/metal-band.ts": "8e06ae46bb604254c637f0842411af00f82e6fdc77a43f5a8f3cc08142c7fe27",
+    "shapes/metal-band.ts": "b45957efc24b810a0dfff55a5b2a7e55fb4f2956c26c820d88986387135f8ec8"
+  },
+  "sheet": "98982dc9be05568fd44032f45affc6b789be9def75b45ce910406fc98e2d51c3",
+  "at": "2026-12-17T22:04:27.797Z",
+  "history": []
+}

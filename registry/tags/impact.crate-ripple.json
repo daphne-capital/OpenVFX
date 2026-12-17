@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.crate-ripple",
+  "search": {
+    "variants": {
+      "pile": {
+        "e": [
+          "shaking wooden box pile",
+          "stack of rattling crates"
+        ],
+        "c": [
+          "cargo pile tremor"
+        ]
+      }
+    }
+  }
+}

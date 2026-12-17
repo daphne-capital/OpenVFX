@@ -4,12 +4,12 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/spinning-splinters.ts": "f658f2cbfa4ad88a0a3d1f019866007b83142c053b468e42112c44562652c52b",
+    "effects/ice/spinning-splinters.ts": "ae95887af97f73d6c47b582ed96e455b045ebd605ffa3f5d43f1124b71717e0f",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-splinter.ts": "6ce0089553f34fb5159d29adaee221668774636fa5fef9c11cd75495ee45fd2c",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "6c72e12c",
+  "core": "6c72e12c8",
   "warned": [],
   "numbers": {
     "particles": 35,
@@ -45,6 +45,7 @@
       "amethyst",
       "mini",
       "rainbowParry",
+      "undertowBlades",
       "frostFlash"
     ],
     "variantReach": {
@@ -54,6 +55,7 @@
       "amethyst": 2.564,
       "mini": 1.394,
       "rainbowParry": 2.288,
+      "undertowBlades": 2.256,
       "frostFlash": 2.414
     },
     "closest": {

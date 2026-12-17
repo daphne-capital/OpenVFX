@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "water.pollen-rings",
+  "search": {
+    "variants": {
+      "flowerFall": {
+        "e": [
+          "yellow dust falling from flower",
+          "flower shedding golden pollen"
+        ],
+        "c": [
+          "falling pollen",
+          "golden dust shower"
+        ]
+      }
+    }
+  }
+}

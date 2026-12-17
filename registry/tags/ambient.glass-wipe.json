@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.glass-wipe",
+  "search": {
+    "variants": {
+      "dustyWindow": {
+        "e": [
+          "wiping dust off glass window",
+          "clean dusty window"
+        ],
+        "c": [
+          "wipe powder off glass"
+        ]
+      }
+    }
+  }
+}

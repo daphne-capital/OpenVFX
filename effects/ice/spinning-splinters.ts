@@ -443,6 +443,18 @@ export default defineEffect({
         frost: { colors: ['#a855f7', '#38bdf8', '#fde047', '#ffffff'], size: 1.45, glow: 1.5 },
       },
     },
+    undertowBlades: {
+      about: 'Six silver blades spin around the eye of a turquoise underwater vortex.',
+      colors: ['#00bba9', '#034473', '#56f5da', '#ddffff'],
+      params: { count: 6, radius: 1.22, splinterSize: 0.63, spin: 2, tumble: 0, tilt: 0.8, arcWidth: 0.28, chips: 0 },
+      parts: {
+        splinters: { colors: ['#bce4f5', '#295171', '#e1faff', '#ffffff'], glow: 0.6 },
+        arcs: { speed: 1.5, size: 2.4, brightness: 1.25 },
+        ring: { size: 0.62, brightness: 1.5 },
+        frost: { size: 1.35 },
+        flash: { off: true },
+      },
+    },
     frostFlash: {
       about: 'A bright icy-white starburst flash throwing dense tumbling frost shards and sparkling flares outward.',
       colors: ['#e0f7ff', '#0ea5e9', '#ffffff', '#ffffff'],

@@ -350,6 +350,8 @@ export default defineEffect({
   id: 'ice.telemark-turn-ribbons',
   title: 'Telemark Turn Ribbons',
   category: 'ice',
+  kind: 'trail',
+  objects: ['carveSki'],
   use: 'A free-heel ski dips deeply into an alpine slope and carves a single wide ribbon-like snow track that holds briefly, then softens and fades under drifting snow.',
   find: {
     en: ['telemark turn', 'ski track', 'snow ribbon', 'alpine carve', 'ski arc', 'powder spray', 'knee dip', 'snow drift', 'winter trail'],
@@ -395,6 +397,14 @@ export default defineEffect({
       colors: ['#a8d4ff', '#3a2c6b', '#d9a6ff', '#ffffff'],
       params: { powderSpray: 0, ribbonWidth: 0.26, dipDepth: 1.12, snowDrift: 46 },
       parts: { powderSpray: { off: true } },
+    },
+    iceDash: {
+      about: 'A glowing cyan ice track sweeps out in a quick shallow arc and fades in a scatter of frost crystals.',
+      colors: ['#24d8ff', '#124ab9', '#77f1ff', '#f6ffff'],
+      speed: 1.5,
+      glow: 1.65,
+      params: { arcRadius: 2.04, dipDepth: 0.42, carveSpeed: 1.6, trackFade: 0.54, ribbonWidth: 0.32, powderSpray: 0, snowDrift: 32 },
+      parts: { carveSki: { off: true }, dipBank: { off: true } },
     },
   },
   source: 'telemark-turn-ribbons/telemark-knee-dip-arc',

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ski-pole-plant-puff",
   "src": {
-    "effects/ice/ski-pole-plant-puff.ts": "b3cd21e46f2497334a5fa3eb2193bb6fc7392a2e707c215267f435fb887bea6c"
+    "effects/ice/ski-pole-plant-puff.ts": "608f802c68164c641fa1c14f0d77134410d2df323fd2ad51c1fdf3bc09fa6f3e"
   },
   "kind": "deform",
   "kind2": "vapour",
@@ -128,6 +128,17 @@
         "c": [
           "white circles fading outward",
           "powder snow ripple"
+        ]
+      },
+      "bouncePuff": {
+        "e": [
+          "snow puff from impact bounce",
+          "snow puff on bounce",
+          "snow impact puff"
+        ],
+        "c": [
+          "powder kicks up on landing",
+          "snowball rebound spray"
         ]
       }
     },

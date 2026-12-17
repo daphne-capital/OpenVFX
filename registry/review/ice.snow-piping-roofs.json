@@ -1,15 +1,15 @@
 {
   "id": "ice.snow-piping-roofs",
-  "author": "neon",
+  "author": "astra-build-2355",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/snow-piping-roofs.ts": "da7eae0cdb8987612982fc84b16e38131c9a80a8859e2fcd5518f4c9bd136ce0",
+    "effects/ice/snow-piping-roofs.ts": "0e6c3f073be2529b2df8d09b8a09f94c5439a8b7ddd77edba30147d844ff9d24",
     "shapes/ice-snow-piping-roofs.ts": "2ec426e671981fc9f1fa0be5b6cdb2008563e931be88ea601a0ca856f04e2fc0"
   },
   "sheet": "e5ab2624a312196918032e12af9efd486ebe3e6af112e983fe6dfb0dc8c55e35",
-  "at": "2026-12-15T12:56:14.826Z",
+  "at": "2026-12-17T21:49:37.356Z",
   "history": []
 }

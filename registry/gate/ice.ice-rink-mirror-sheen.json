@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/ice-rink-mirror-sheen.ts": "4ccda7dcefebf00069edb3b5eeb8144104b3a9a3183748081daf2fb08bc98816",
+    "effects/ice/ice-rink-mirror-sheen.ts": "de85875b9a286402cae570d2077b7ca161942ce783ca817bbe9581dd82646615",
     "shapes/ice-ice-rink-mirror-sheen.ts": "2ca3cacea256618586130fcb03188132831e7f13c9f38da5f33a9910a9a8acd9"
   },
   "core": "6c72e12c8",
@@ -35,6 +35,7 @@
       "wetRimArcs"
     ],
     "variants": [
+      "yellowGlaze",
       "fadingWetSheen",
       "arenaFlood",
       "midnightPond",
@@ -43,6 +44,7 @@
       "emeraldGlaze"
     ],
     "variantReach": {
+      "yellowGlaze": 3.176,
       "fadingWetSheen": 2.23,
       "arenaFlood": 2.23,
       "midnightPond": 2.23,

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "wind.footprint-dust",
+  "search": {
+    "variants": {
+      "powder": {
+        "e": [
+          "wind blowing powder from footprints",
+          "snow drifting from tracks"
+        ],
+        "c": [
+          "wind erasing snowy footprints"
+        ]
+      }
+    }
+  }
+}

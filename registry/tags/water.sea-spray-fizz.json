@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.sea-spray-fizz",
+  "search": {
+    "variants": {
+      "blueGlow": {
+        "e": [
+          "glowing blue sea spray",
+          "luminous ocean foam"
+        ],
+        "c": [
+          "bioluminescent surf"
+        ]
+      }
+    }
+  }
+}

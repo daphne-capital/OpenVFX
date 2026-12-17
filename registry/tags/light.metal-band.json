@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.metal-band",
+  "search": {
+    "variants": {
+      "whiteGleam": {
+        "e": [
+          "metal blade gleaming white streak",
+          "white glint along steel"
+        ],
+        "c": [
+          "sword shine"
+        ]
+      }
+    }
+  }
+}

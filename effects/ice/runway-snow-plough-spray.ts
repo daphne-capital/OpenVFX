@@ -314,6 +314,16 @@ export default defineEffect({
       colors: ['#e0f4ff', '#3a3f4d', '#ff5938'],
       params: { passSpeed: 1.7, bladeTilt: -0.18, laneLength: 2.4, sprayRate: 30 },
     },
+    blowingSnowCurls: {
+      about: 'Wind lifts loose powder from a low snowdrift in two curling streams.',
+      colors: ['#def3ff', '#86afce', '#a9d8f7'],
+      scale: 1.35,
+      params: { curlTightness: 1.6, windrowHeight: 0.88, passSpeed: 1.65, bladeScale: 0.75, bladeTilt: -0.2, sprayRate: 36, chipRate: 0 },
+      parts: {
+        ploughBlade: { off: true }, runwayStrip: { off: true }, snowWindrow: { stretch: [1.12, 0.32] },
+        curlArcs: { size: 0.55 }, sprayPlume: { size: 1.12 },
+      },
+    },
     pulsingRidge: {
       about: 'A bank of snow builds up on a ridge and swells in gentle pulses along the crest.',
       colors: ['#e3f3ff', '#85a9ca', '#c7e5fa'],

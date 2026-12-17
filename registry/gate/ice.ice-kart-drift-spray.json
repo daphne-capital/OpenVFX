@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/ice-kart-drift-spray.ts": "cd935c815a0b604361cb15038cfa47c9c0d849ee5312863b8f4caba183d2d547",
+    "effects/ice/ice-kart-drift-spray.ts": "d38127fc32226b0107b4953cdfcccb1e4775898acefb0549f01e316341f061c4",
     "shapes/ice-ice-kart-drift-spray.ts": "f5619abc129734de619a3825c1759ef5122d429ecee1f31a8fdbf3587dd413b3"
   },
   "core": "6c72e12c8",
@@ -36,6 +36,7 @@
       "track"
     ],
     "variants": [
+      "brakeScrape",
       "wetPaving",
       "glacier",
       "hairpin",
@@ -44,6 +45,7 @@
       "cleanTrack"
     ],
     "variantReach": {
+      "brakeScrape": 2.042,
       "wetPaving": 2.466,
       "glacier": 1.916,
       "hairpin": 2.148,

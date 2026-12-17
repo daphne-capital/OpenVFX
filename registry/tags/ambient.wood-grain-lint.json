@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.wood-grain-lint",
+  "search": {
+    "variants": {
+      "tinySparks": {
+        "e": [
+          "tiny bright sparks along wood",
+          "wood scrape sparks"
+        ],
+        "c": [
+          "sparks along timber grain"
+        ]
+      }
+    }
+  }
+}

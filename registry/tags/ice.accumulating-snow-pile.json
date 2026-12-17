@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "7a05575cbf59cbd01c2681fbaaa71d9aae97dd05048764778bb5f4701e06b849"
+    "effects/ice/accumulating-snow-pile.ts": "9fdde870c6028a7d1424c3fe23d5f7040d0403e9c2be9e486627ce611ebb5f8d"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -166,6 +166,17 @@
         "c": [
           "soot dusting a snowbank",
           "falling ash on snow"
+        ]
+      },
+      "greySediment": {
+        "e": [
+          "grey sediment mound rising",
+          "gray silt pile growing",
+          "sediment building up in layers"
+        ],
+        "c": [
+          "fine grey grains settling",
+          "heap of grey sand"
         ]
       }
     },

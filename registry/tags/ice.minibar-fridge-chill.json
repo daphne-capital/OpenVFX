@@ -127,11 +127,16 @@
         "e": [
           "lights out lingering cold mist",
           "lingering cold floor fog",
-          "slow blue frost mist"
+          "slow blue frost mist",
+          "cold floor fog creeping",
+          "ground hugging cold mist",
+          "creeping floor fog"
         ],
         "c": [
           "blackout",
-          "dark room"
+          "dark room",
+          "low fog spreading across floor",
+          "chilled vapor drifting along ground"
         ]
       }
     },

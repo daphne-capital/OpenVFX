@@ -327,6 +327,22 @@ export default defineEffect({
         capLight: { off: true },
       },
     },
+    ridgeMist: {
+      about: 'Dark slate mist drifts slowly along a jagged ridge and thins into the air beyond it.',
+      colors: ['#30394b', '#171c2a', '#46546b', '#78869d'],
+      params: { liftRate: 0.55, windPull: 0.85, mistDensity: 26 },
+      speed: 0.5,
+      glow: 0,
+      parts: {
+        iceCap: { stretch: [1.08, 0.13], offset: [-0.58, -0.33], speed: 1.18 },
+        ridgeCrest: { offset: [3.45, 0.23], stretch: [2.3, 1] },
+        dustStreams: { off: true },
+        dustGrains: { off: true },
+        frostMist: { size: 2.5, stretch: [1.38, 1], offset: [-0.35, -0.06] },
+        sheenGlints: { off: true },
+        capLight: { off: true },
+      },
+    },
     quietDrift: {
       about: 'A sparse, slow-motion whisper of wind-borne grains drifting across a pair of small dark spots.',
       scale: 0.78,

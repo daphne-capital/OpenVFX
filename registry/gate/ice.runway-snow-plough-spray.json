@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/runway-snow-plough-spray.ts": "f4402977518d8f8bbbdf4a38050bf9af5d2c596a2329d7aa02446c480ad4b739",
+    "effects/ice/runway-snow-plough-spray.ts": "a4ce47d6324659c6f31ba9f0134692f55bcf4425e81b01651f582d1b96aa5123",
     "shapes/ice-runway-snow-plough-spray.ts": "d67809fe44ff3b0b465a2b7a5694da3ee093eec1c3a4d5be75f4969c5ce8456c"
   },
   "core": "6c72e12c8",
@@ -40,6 +40,7 @@
       "deiceSlush",
       "sunriseRidge",
       "rapidSweep",
+      "blowingSnowCurls",
       "pulsingRidge"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "deiceSlush": 2.15,
       "sunriseRidge": 2.15,
       "rapidSweep": 2.55,
+      "blowingSnowCurls": 2.446,
       "pulsingRidge": 2.572
     },
     "closest": {

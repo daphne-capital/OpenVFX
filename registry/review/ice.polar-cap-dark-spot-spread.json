@@ -1,15 +1,15 @@
 {
   "id": "ice.polar-cap-dark-spot-spread",
-  "author": "astra-build-2330",
+  "author": "astra-build-2392",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "8a09037ad76d7fc812ed6b42324a505b7f231a5fcd6b68febdc4e565e3715551",
+    "effects/ice/polar-cap-dark-spot-spread.ts": "e4716798cf540548be032beb12195498baeef48e13af5fdcb18a08cefbd71bcf",
     "shapes/ice-polar-cap-dark-spot-spread.ts": "1c4d5565e2d935557bd26ae099dd2c90825f554573abb85237159a37b1aa8288"
   },
   "sheet": "f3ef1fab33f799e347ce8bf7196051ec5db810cfdde052d44217c4039d5f01e4",
-  "at": "2026-12-17T21:43:46.525Z",
+  "at": "2026-12-17T22:00:05.314Z",
   "history": []
 }

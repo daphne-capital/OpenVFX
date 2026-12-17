@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "wind.snow-route-pennants",
+  "search": {
+    "variants": {
+      "snowGlitter": {
+        "e": [
+          "windblown glitter over snow",
+          "sparkling spindrift",
+          "wind swept ice crystals"
+        ],
+        "c": [
+          "snow flurries",
+          "winter sparkle"
+        ]
+      }
+    }
+  }
+}

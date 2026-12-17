@@ -182,6 +182,8 @@ export default defineEffect({
   id: 'impact.bottle-cap-slam-stack',
   title: 'Bottle cap slam stack',
   category: 'impact',
+  kind: 'orbit',
+  objects: ['slammer'],
   use: 'A thick notched cardboard slammer disc winds back across playground dirt in tightening circles, carving pale grit scuff arcs as its spin accelerates before snapping off.',
   find: {
     en: ['slammer', 'bottle cap', 'cardboard disc', 'pog slammer', 'thumb wind', 'dirt scuff', 'spin wind-up', 'schoolyard disc', 'milk cap'],
@@ -230,6 +232,18 @@ export default defineEffect({
       about: 'An oversized thick slammer winding through four broad circles before snapping off with extra impact shake.',
       params: { discSize: 1.3, windTurns: 4.2, spinSpeed: 4.5, dragRadius: 1.15, grit: 34 },
       shake: 1.8,
+    },
+    circularDirtScuff: {
+      about: 'A circular scrape winds through loose dirt, leaving pale scuff marks and a scattering of grit.',
+      colors: ['#ac8059', '#754d35', '#b08a69', '#e4c49f'],
+      glow: 0,
+      shake: 0,
+      speed: 0.78,
+      params: { windTurns: 1.14, dragRadius: 1.1, scuffStrength: 1.7, grit: 28, dust: 22 },
+      parts: {
+        slammer: { off: true }, spinTrail: { off: true }, snapRing: { off: true },
+        rimSparks: { off: true }, light: { off: true },
+      },
     },
   },
   build(fx) {

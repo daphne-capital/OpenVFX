@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "554f576b05664ccd6a7fef2de6c7ffeaeda776056ff1cd5bd7491dfa5ab31ac2"
+    "effects/holy/divine.ts": "d33548cdd834ecf1dbb5cfee32f9e03bf3cc0d88ac798ad4ec8d9bcf093ddf5d"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -156,6 +156,17 @@
         "c": [
           "spring blessing",
           "soft floral glow"
+        ]
+      },
+      "dockBeacon": {
+        "e": [
+          "rhythmic light ring on dock",
+          "pulsing dock marker",
+          "sea green docking beacon"
+        ],
+        "c": [
+          "pier landing spot",
+          "harbor mooring guide"
         ]
       }
     },

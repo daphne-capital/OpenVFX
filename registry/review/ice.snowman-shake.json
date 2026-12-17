@@ -1,15 +1,15 @@
 {
   "id": "ice.snowman-shake",
-  "author": "astra-build-13",
+  "author": "astra-build-2371",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/snowman-shake.ts": "9b25374c1f611af54b0635baf7285095e4c0366aaa32749a5b845d57ffe18dca",
+    "effects/ice/snowman-shake.ts": "89646668323b877d0e03ebbf845c4e64e182b76ca8cecd793317bd66b0c9a676",
     "shapes/ice-snowman-shake.ts": "7a73a2d2ea2d20e1120f57c2662dcd22bd509cf465e8ecfb446941f58ed5640d"
   },
   "sheet": "dc514b267234901947c00f43892db335846aa1236361fb764c058ae287a0af69",
-  "at": "2026-12-16T23:28:28.422Z",
+  "at": "2026-12-17T21:54:11.860Z",
   "history": []
 }

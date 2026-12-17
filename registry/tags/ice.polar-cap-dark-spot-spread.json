@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.polar-cap-dark-spot-spread",
   "src": {
-    "effects/ice/polar-cap-dark-spot-spread.ts": "8a09037ad76d7fc812ed6b42324a505b7f231a5fcd6b68febdc4e565e3715551"
+    "effects/ice/polar-cap-dark-spot-spread.ts": "e4716798cf540548be032beb12195498baeef48e13af5fdcb18a08cefbd71bcf"
   },
   "kind": "creep",
   "kind2": "vapour",
@@ -123,6 +123,17 @@
         "c": [
           "coffee spill",
           "pigment rings"
+        ]
+      },
+      "ridgeMist": {
+        "e": [
+          "drifting dark ridge mist",
+          "mist rolling over hills",
+          "dark mountain fog"
+        ],
+        "c": [
+          "windblown hilltop haze",
+          "fog along a ridgeline"
         ]
       }
     },

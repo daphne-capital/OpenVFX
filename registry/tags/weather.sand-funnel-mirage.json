@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "weather.sand-funnel-mirage",
+  "search": {
+    "variants": {
+      "spinningCollapse": {
+        "e": [
+          "spinning sand funnel collapse",
+          "dust devil collapsing"
+        ],
+        "c": [
+          "sand tornado falling apart",
+          "sand whirlwind dies down"
+        ]
+      }
+    }
+  }
+}
