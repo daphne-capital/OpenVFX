@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "arcane.carved-knotwork",
+  "search": {
+    "variants": {
+      "windPits": {
+        "e": [
+          "wind carved pits glowing brightly",
+          "glowing wind carved pits",
+          "bright glowing stone pits"
+        ],
+        "c": [
+          "glowing rock hollows",
+          "luminous eroded pits"
+        ]
+      }
+    }
+  }
+}

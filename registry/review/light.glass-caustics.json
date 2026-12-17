@@ -1,0 +1,15 @@
+{
+  "id": "light.glass-caustics",
+  "author": "build3-58",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/light/glass-caustics.ts": "9ff63d37645502f0c42d8fa5517924f2395d13e6495006f910e405dfcafbb140",
+    "shapes/light-glass-caustics.ts": "653d287f0907d2159a79e7a966fe2e766b94415d7ee2637b0f01bbc6316c090d"
+  },
+  "sheet": "7832987739d264dcd7089b475991f408febb7cb2368ed23c5a1f6b8534b167bc",
+  "at": "2026-12-17T01:01:44.084Z",
+  "history": []
+}

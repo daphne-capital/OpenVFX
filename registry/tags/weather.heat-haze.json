@@ -2,7 +2,7 @@
   "v": 1,
   "id": "weather.heat-haze",
   "src": {
-    "effects/weather/heat-haze.ts": "4f16c2256e06473996552a3fd7a2f3880d73454e4f28d5ae04d241c3494ebda3"
+    "effects/weather/heat-haze.ts": "e4f2d43339b5a3aa2241ad0dfa848a80bd4a6f1a9e10df53dca046bb79900922"
   },
   "kind": "shimmer",
   "kind2": null,
@@ -127,6 +127,54 @@
           "slow sinuous ethereal waves",
           "mystic portal air distortion",
           "supernatural purple haze"
+        ]
+      },
+      "cave": {
+        "e": [
+          "faint air shimmer in cave",
+          "cool cave air shimmer",
+          "cavern thermal air haze"
+        ],
+        "c": [
+          "underground tunnel air distortion",
+          "dim slate cave air waves",
+          "slow faint cavern shimmer"
+        ]
+      },
+      "brakeHeat": {
+        "e": [
+          "hot air shimmer brake",
+          "hot brake caliper heat haze",
+          "brake rotor heat shimmer"
+        ],
+        "c": [
+          "overheated wheel brake air warp",
+          "racing brake thermal distortion",
+          "compact intense machine heat waves"
+        ]
+      },
+      "harmonic": {
+        "e": [
+          "shimmering air between instruments",
+          "musical resonance air shimmer",
+          "warm acoustic shimmer field"
+        ],
+        "c": [
+          "duet string air shimmer",
+          "golden sound wave air haze",
+          "floating warm harmonic air ripples"
+        ]
+      },
+      "faintRipple": {
+        "e": [
+          "faint heat ripple from latch",
+          "faint rising metal heat ripple",
+          "subtle latch thermal shimmer"
+        ],
+        "c": [
+          "warm buckle heat wave",
+          "light mechanical fixture air ripple",
+          "gentle steel warmth shimmer"
         ]
       }
     },

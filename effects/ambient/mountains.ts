@@ -103,6 +103,8 @@ export default defineEffect({
   id: 'ambient.mountains',
   title: 'Prayer flag tear',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['cord'],
   use: 'A gust tears a flag off its cord on a high summit and shreds it into snow. Play it at the foot of the post, with the wind blowing along +x.',
   find: {
     en: ['prayer flag', 'flag torn', 'summit wind', 'gust', 'wind tears flag', 'mountain top', 'high altitude', 'flag shred', 'snow spray', 'pennant'],
@@ -144,6 +146,27 @@ export default defineEffect({
     bare: {
       about: 'Only the flag and its spray: no cord, no post and no wind streaks.',
       parts: { cord: { off: true }, gust: { off: true } },
+    },
+    sailTear: {
+      about: 'A broad canvas sail ripped from its mast and rigging by a fierce squall, shredding into flying scraps.',
+      colors: ['#efe2c4', '#b89668', '#fff5dc'],
+      params: { flagHeight: 0.9, flagLength: 2.2, gustSpeed: 1.45, flutter: 1.45, waves: 2.2, streaks: 28, snowCount: 105, sag: 0.04 },
+      parts: {
+        cord: { colors: ['#7d5530', '#b58d5e'] },
+        gust: { colors: ['#f5e6cc', '#d6bd96'], size: 1.15 },
+        snow: { colors: ['#efe2c4', '#c29c68', '#fff4d9'], size: 1.35 },
+      },
+      glow: 0.85, speed: 1.1, shake: 1.3,
+    },
+    trailMarker: {
+      about: 'A bright red cloth marker whipping on its post and line in heavy driving snow before tearing away.',
+      colors: ['#e62e2d', '#8c1622', '#ff6b4a'],
+      params: { flagHeight: 0.45, flagLength: 1.55, gustSpeed: 1.2, flutter: 1.45, waves: 2.8, streaks: 30, snowCount: 120, sag: 0.04 },
+      parts: {
+        cord: { colors: ['#607285', '#9db0c4'] },
+        gust: { colors: ['#ffffff', '#cce8ff'], size: 1.25 },
+        snow: { colors: ['#ffffff', '#dcf2ff', '#a8d8ff'], size: 1.35 },
+      },
     },
   },
   source: 'mountains/prayer-flag-tear',

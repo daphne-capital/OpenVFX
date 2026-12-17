@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "9bcf3660e60d423373c40e88eed8fff9b160090eb3503c17eb501efd9bb26365"
+    "effects/ambient/soil-mist.ts": "6e538e0ba95d25b89c4ae26e8ff9df58b70208133f616c46e1ed4328f38b49e0"
   },
   "kind": "fog",
   "kind2": null,
@@ -141,6 +141,17 @@
         ],
         "l": [
           "dark fantasy night haze"
+        ]
+      },
+      "moonlitSoil": {
+        "e": [
+          "silver moonlight over soil",
+          "moonlit furrows",
+          "silvery mist over earth"
+        ],
+        "c": [
+          "night garden",
+          "moonlit field"
         ]
       }
     },

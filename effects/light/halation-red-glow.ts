@@ -151,6 +151,8 @@ export default defineEffect({
   id: 'light.halation-red-glow',
   title: 'Halation Red Glow',
   category: 'light',
+  kind: 'glow',
+  objects: ['bulb'],
   source: 'halation-red-glow/coral-fringe-bare-bulb',
   use: 'A glowing bare lamp with a coral photographic halation ring bleeding into dark surroundings, flickering subtly with damp mist motes until switched off.',
   find: {
@@ -230,6 +232,23 @@ export default defineEffect({
       about: 'Just the bare glowing bulb and tight photographic fringe with no airborne mist or rising glints.',
       params: { fringeWidth: 0.75, bulbSize: 1.05, streaks: 0.9 },
       parts: { mist: { off: true }, glints: { off: true } },
+    },
+    amberDial: {
+      about: 'A compact flickering amber circular glow with no bare bulb or motes, suited to backlit radio dials and gauges.',
+      colors: ['#ffe082', '#c96800', '#ffbf00'],
+      scale: 0.88,
+      speed: 1.4,
+      glow: 1.15,
+      params: { bulbFlicker: 2.0, fringeWidth: 1.2, coralSaturation: 1.45, haloRadius: 1.2, streaks: 0 },
+      parts: { bulb: { off: true }, mist: { off: true }, glints: { off: true } },
+    },
+    warmGoldHalo: {
+      about: 'A soft, wide warm-gold halo glow with gentle shimmering motes and no bare bulb, for backlighting glass jars or pantry props.',
+      colors: ['#fff0a8', '#d98c10', '#ffd700'],
+      speed: 0.75,
+      glow: 1.1,
+      params: { bulbFlicker: 0.2, fringeWidth: 1.45, coralSaturation: 1.1, haloRadius: 1.75, streaks: 0.5, mist: 10, glints: 7 },
+      parts: { bulb: { off: true } },
     },
   },
   build(fx) {

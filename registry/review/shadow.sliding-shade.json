@@ -1,0 +1,15 @@
+{
+  "id": "shadow.sliding-shade",
+  "author": "astra-build-58",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/shadow/sliding-shade.ts": "c9351ffdbcbf5b3de6e860249f9d899517dd09c589114c57eb343df1f66c3da3",
+    "shapes/sliding-shade.ts": "2e62ae7ec743ee96852cc07f4d59ab608cee648f96ba098b015b976971bc77bb"
+  },
+  "sheet": "3d519f9ebd73d6b7031f0e1e552021d45ee6e5604012c5837662d45d31c890ed",
+  "at": "2026-12-17T01:08:44.534Z",
+  "history": []
+}

@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.glass-caustics",
+  "search": {
+    "variants": {
+      "lightArcs": {
+        "e": [
+          "bright light arcs on glass",
+          "sweeping light arcs on glass",
+          "glass specular light arcs"
+        ],
+        "c": [
+          "curved glass light reflection",
+          "bright arc gleam on glass"
+        ]
+      }
+    }
+  }
+}

@@ -276,6 +276,8 @@ export default defineEffect({
   id: 'light.pwm-dimming-shimmer',
   title: 'PWM Dimming Shimmer',
   category: 'light',
+  kind: 'glow',
+  objects: ['lamp'],
   use: 'A small glass filament lamp in a display cabinet breathes gently under pulse-width dimming control, keeping a warm glow between slow swells until switched off.',
   find: {
     en: ['pwm dimming shimmer', 'dimmer lamp', 'breathing bulb', 'filament lamp', 'cabinet light', 'warm glow', 'soft dimmer', 'display lamp'],
@@ -325,6 +327,14 @@ export default defineEffect({
       about: 'A bright museum-case showcase lamp with a large glass globe, broad golden wash and lively rising warmth glints.',
       colors: ['#ffd966', '#8a6b28', '#ffffff', '#fffff2'],
       params: { bulbSize: 1.5, haloReach: 2.15, depthRange: 0.45, warmTint: 1.5, glints: 20, dustCount: 16 },
+    },
+    warmNestGlow: {
+      about: 'A soft lamp-free golden-amber glow that cradles a cosy nest, dimming deeply to a quiet hush with gently settling warm motes.',
+      colors: ['#ff9f2e', '#6e2d0a', '#ffb83d', '#ffebc2'],
+      speed: 0.72,
+      stretch: [1.18, 0.88],
+      params: { breathPeriod: 2, depthRange: 0.84, warmTint: 1.85, bulbSize: 0.95, haloReach: 1.75, shimmerBands: 1, dustCount: 9, glints: 0 },
+      parts: { lamp: { off: true }, rays: { off: true } },
     },
   },
   build(fx) {

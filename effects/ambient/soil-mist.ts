@@ -303,6 +303,14 @@ export default defineEffect({
     },
   },
   variants: {
+    moonlitSoil: {
+      about: 'Silver moonlight catches low wisps of mist above dark indigo furrows.',
+      colors: ['#cdd9f6', '#20203b', '#eff4ff', '#fafbff'],
+      speed: 0.5,
+      glow: 1.2,
+      parts: { backMist: { offset: [0, -0.55], size: 0.85 } },
+      params: { height: 2.2, density: 0.72, parting: 0.65, billow: 0.65, soilDepth: 1.22, wisps: 3 },
+    },
     slateLoam: {
       about: 'Cool blue-grey mist drifting steadily over dark loamy bare soil with clean parting gaps.',
       colors: ['#8fa6bc', '#4f4239', '#c7d8e8', '#eef5fc'],

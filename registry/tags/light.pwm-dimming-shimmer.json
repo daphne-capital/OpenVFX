@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.pwm-dimming-shimmer",
   "src": {
-    "effects/light/pwm-dimming-shimmer.ts": "fde6786201d8d605647a359a4b7faf08fcf38f2843fea981e7bf21affab6af16"
+    "effects/light/pwm-dimming-shimmer.ts": "a4cede18e7bfb9865483177f0fde750d1ed6ccb0811bc1aa1e57f8eb42717e50"
   },
   "kind": "glow",
   "kind2": null,
@@ -119,6 +119,19 @@
           "broad warm wash halo",
           "lively rising warmth glints",
           "radiant exhibition bulb"
+        ]
+      },
+      "warmNestGlow": {
+        "e": [
+          "dimming warm nest glow",
+          "cosy warm dimming glow",
+          "soft amber nest halo"
+        ],
+        "c": [
+          "slow golden breathing glow",
+          "hushed warm amber aura",
+          "gentle settling warm motes",
+          "lamp free warm glow"
         ]
       }
     },

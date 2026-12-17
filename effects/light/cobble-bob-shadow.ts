@@ -379,6 +379,28 @@ export default defineEffect({
       params: { poolRadius: 2.0, shadowBars: 5, shadowReach: 1.25 },
       parts: { cobbles: { off: true }, streetMotes: { off: true } },
     },
+    dropLampCage: {
+      about: 'Warm tungsten drop-lamp pool throwing crisp, swaying radial wire-cage shadows with subtle workshop dust.',
+      colors: ['#ffcf5c', '#141926', '#fff2b8'],
+      speed: 0.82,
+      glow: 1.15,
+      params: { sway: 1.05, bobHeight: 0.58, poolRadius: 2.15, shadowBars: 6, shadowReach: 1.55, flicker: 0.08, motes: 8 },
+      parts: { cobbles: { off: true } },
+    },
+    snowLantern: {
+      about: 'Swinging iron lantern casting cool blue shadows across bright snow with warm glow and drifting winter motes.',
+      colors: ['#eef8ff', '#284a80', '#cde8ff'],
+      speed: 0.78,
+      glow: 1.15,
+      params: { sway: 0.88, bobHeight: 0.78, poolRadius: 2.25, shadowBars: 4, shadowReach: 1.35, flicker: 0.22, motes: 22 },
+      parts: {
+        cobbles: { off: true },
+        lightPool: { brightness: 1.2 },
+        castShadow: { colors: ['#7ba4d4', '#214075', '#4c73a8'] },
+        lightRays: { colors: ['#ffd57a', '#6b94c7', '#fff2cc'] },
+        streetMotes: { colors: ['#f0f9ff', '#9ec5e8', '#ffffff'] },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

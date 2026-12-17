@@ -1,0 +1,81 @@
+import { clamp01, defineEffect, ease } from '../../core/index.ts';
+import type { Fx } from '../../core/index.ts';
+import { slidingShade } from '../../shapes/sliding-shade.ts';
+
+type Param = 'span' | 'depth' | 'curve' | 'boards' | 'count' | 'slant' | 'coverage' | 'softness' | 'pace' | 'drop';
+
+function shade(fx: Fx<Param>, calm: boolean): void {
+  const { span, depth, curve, boards, count, slant, coverage, softness, pace, drop } = fx.p;
+  const scale = span * Math.sqrt(fx.intensity);
+  const angle = slant + Math.sin(fx.rand.angle()) * 0.07;
+  const travel = (u: number) => ease.inOut(clamp01((u - 0.04) / pace));
+  // The silhouette closes with the layer in stepped styles, without cutting across the planks.
+  const reveal = (u: number) => ease.out(clamp01(u / 0.12)) * ease.out(clamp01((0.96 - u) / 0.24));
+  const size = (u: number) => scale * (fx.look.solid > 0 ? reveal(u) : 1);
+  const bands = Math.round(count);
+  for (const [pass, name] of ['planking', 'penumbra', 'shadow'].entries()) {
+    const tint = fx.recoloured(name);
+    fx.shape(slidingShade, {
+      name, dur: fx.duration, size: [size, u => size(u) * depth], glow: 0,
+      color: 'primary', color2: 'secondary', color3: 'accent',
+      alpha: fx.look.solid > 0 ? 1 : u => reveal(u) * (pass === 0 ? 1 : 1 - drop * travel(u)),
+      p: {
+        pass, curve, boards: Math.round(boards), bands, angle, coverage, softness,
+        tone: pass === 0 || tint ? 1 : 0.27,
+        reveal: fx.look.solid > 0 ? 1 : reveal,
+        offset: u => calm ? 0.32 + 0.2 * travel(u) : travel(u),
+        descent: drop, drop: u => drop * (calm ? 0.55 : travel(u)),
+      },
+    });
+  }
+  fx.sound('whoosh', { at: fx.duration * pace * 0.35, pitch: 0.52, volume: 0.14 });
+}
+
+export default defineEffect({
+  id: 'shadow.sliding-shade',
+  title: 'Sliding hull shadow',
+  category: 'shadow',
+  kind: 'shadow',
+  objects: ['planking'],
+  use: 'Center on a boat as it leaves a pier and the last strip of shade slides off its bow.',
+  find: {
+    en: ['dark shadow sliding off hull', 'cast shadow crossing ship', 'shade passing over boat', 'sunlight on planks'],
+    zh: ['船身阴影滑过', '船体移出阴影', '移动投影', '木板上的阳光'],
+  },
+  events: ['checkpoint'],
+  timing: 'once',
+  duration: 2.4,
+  extent: 2.4,
+  extentMax: 3.2,
+  params: {
+    span: { default: 2.4, min: 1.4, max: 3.2, about: 'Half length of the shaded area in units.' },
+    depth: { default: 0.61, min: 0.34, max: 0.95, about: 'Height as a fraction of the length.' },
+    curve: { default: 0.9, min: 0, max: 1, about: 'Bow curvature, with 0 for a flat seat.' },
+    boards: { default: 5, min: 3, max: 8, about: 'Number of horizontal planks.' },
+    count: { default: 1, min: 1, max: 6, about: 'Number of separate shadows crossing together.' },
+    slant: { default: 0.34, min: -0.48, max: 0.52, about: 'Sideways lean of each cast shadow.' },
+    coverage: { default: 0.72, min: 0.3, max: 0.9, about: 'Share of each interval covered by shade.' },
+    softness: { default: 0.12, min: 0.04, max: 0.25, about: 'Width of the lighter shadow edge.' },
+    pace: { default: 0.76, min: 0.52, max: 0.92, about: 'Fraction of the play spent sliding into daylight.' },
+    drop: { default: 0.12, min: 0, max: 1, about: 'Downward drift and contraction as the caster approaches the surface, with 0 for level travel.' },
+  },
+  variants: {
+    noonBench: {
+      about: 'Two short shadows move across a sunlit wooden bench seat.',
+      params: { curve: 0, boards: 3, count: 2, depth: 0.38, softness: 0.05, slant: -0.14, drop: 0 },
+      parts: { planking: { colors: ['#db9045', '#935027', '#ffdd94'] } }, speed: 0.65,
+    },
+    planks: {
+      about: 'Parallel plank shadows slide along the ground under a raised walkway.',
+      params: { curve: 0, count: 5, coverage: 0.55, slant: -0.4, depth: 0.8, drop: 0 },
+      parts: { planking: { off: true } },
+    },
+    descendingBox: {
+      about: 'A single rectangular shadow slips down and shrinks away as a box descends.',
+      params: { curve: 0, drop: 1, slant: 0, coverage: 0.5, depth: 0.48, pace: 0.89 },
+      parts: { planking: { off: true } }, speed: 1.4,
+    },
+  },
+  build(fx) { shade(fx, false); },
+  reduced(fx) { shade(fx, true); },
+});

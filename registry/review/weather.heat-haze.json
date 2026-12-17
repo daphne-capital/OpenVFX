@@ -1,15 +1,15 @@
 {
   "id": "weather.heat-haze",
-  "author": "neon",
+  "author": "build3-65",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/weather/heat-haze.ts": "4f16c2256e06473996552a3fd7a2f3880d73454e4f28d5ae04d241c3494ebda3",
+    "effects/weather/heat-haze.ts": "e4f2d43339b5a3aa2241ad0dfa848a80bd4a6f1a9e10df53dca046bb79900922",
     "shapes/heat-haze.ts": "a28cd13c671e7b5199bae93ce7864b490831eacacae45e51c00ef245d045611b"
   },
   "sheet": "e30d59ecd62550f112ba7b14718800486e4458258151e8e1d5aaf160bd9e3a4e",
-  "at": "2026-12-14T21:41:29.072Z",
+  "at": "2026-12-17T01:10:02.050Z",
   "history": []
 }

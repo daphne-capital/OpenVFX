@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.k-drama",
   "src": {
-    "effects/ambient/k-drama.ts": "ee205523d3884393649b9e2cbc79dbf0fbea9bc1cde66ea72b0d586af662a364"
+    "effects/ambient/k-drama.ts": "b9c64dc69f889a92ec1d23486674624ebf209afd0d64c89d6ec870c30247f625"
   },
   "kind": "motes",
   "kind2": "vapour",
@@ -20,13 +20,11 @@
       "light"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:build3-67",
   "at": "2026-12-16T21:36:09.419Z",
   "passes": 2,
   "note": "breath cloud, snow flakes, lit flakes and light remain",
-  "flags": [
-    "basic-shape:lamp"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -134,6 +132,36 @@
           "no lamp snow",
           "pitch dark winter air",
           "shadowy snow drift"
+        ]
+      },
+      "snowfall": {
+        "e": [
+          "snow",
+          "soft white snowfall",
+          "drifting snowflakes"
+        ],
+        "c": [
+          "winter weather"
+        ]
+      },
+      "emberAsh": {
+        "e": [
+          "dark flakes in orange light",
+          "falling ash",
+          "backlit dark flecks"
+        ],
+        "c": [
+          "orange firelight"
+        ]
+      },
+      "blueMist": {
+        "e": [
+          "pulsing blue lit mist cloud",
+          "glowing blue mist",
+          "blue fog pulse"
+        ],
+        "c": [
+          "cold vapor"
         ]
       }
     },

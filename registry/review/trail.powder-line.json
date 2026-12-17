@@ -1,0 +1,15 @@
+{
+  "id": "trail.powder-line",
+  "author": "build3-61",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/trail/powder-line.ts": "345d17d8bfdccfc8d33ea37fd48ad3ae83d479d4a6ed1db5be28e932e70483e1",
+    "shapes/powder-line.ts": "7aa16a4f1e149400e030cc887e40b32d2df3207dbab1e87bb25d125adecbf482"
+  },
+  "sheet": "4e1225a84bdfa2566754a47cc88dab5dcdc76b3494786b397d5910a3c8a768cf",
+  "at": "2026-12-17T01:09:28.452Z",
+  "history": []
+}

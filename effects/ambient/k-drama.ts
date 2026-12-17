@@ -86,6 +86,8 @@ export default defineEffect({
   id: 'ambient.k-drama',
   title: 'Words in soft flakes',
   category: 'ambient',
+  kind: 'motes',
+  objects: ['lamp'],
   use: 'A character says the thing they held back on a cold night: their breath hangs as a pale cloud while snow drifts down through a streetlight. Place it at the speaker\'s mouth, facing +x, with the streetlight ahead and above.',
   find: {
     en: ['snow', 'confession', 'breath cloud', 'cold breath', 'first snow', 'streetlight snow', 'romance scene', 'winter night', 'melodrama', 'snowfall'],
@@ -128,6 +130,33 @@ export default defineEffect({
     dark: {
       about: 'A night with the streetlight out: no lamp and no gold flakes, only the breath and the snow.',
       params: { lit: 0 }, parts: { lamp: { off: true }, light: { off: true } },
+    },
+    snowfall: {
+      about: 'Soft white flakes drift down in a light breeze for a snowy day.',
+      params: { flakes: 76, sway: 1.3, fall: 1.2, lit: 0 }, particleSize: 1.5, glow: 0.25, volume: 0,
+      parts: {
+        flakes: { off: false, colors: ['#ffffff', '#d7ebff', '#f3faff'] },
+        breath: { off: true }, lamp: { off: true }, light: { off: true },
+      },
+    },
+    emberAsh: {
+      about: 'Dark flecks of ash drift through a pool of orange light.',
+      colors: ['#ff690f', '#ff4800', '#ff9a33'], params: { flakes: 58, lit: 20, lamp: 1.8, cone: 1.9, fall: 1, sway: 1.5 },
+      particleSize: 2.3, volume: 0,
+      parts: {
+        breath: { off: true },
+        lamp: { off: false, colors: '#ff5b00', saturation: 2, size: 1.55 },
+        flakes: { off: false, colors: ['#281c24', '#4f3433', '#25191d'], blend: 'normal' },
+        lit: { colors: ['#221315', '#38211a', '#160e13'], blend: 'normal' },
+      },
+    },
+    blueMist: {
+      about: 'A single pulse of luminous blue mist swells and fades in the air.',
+      params: { cloud: 1.8, hang: 1.3, puffs: 17, lit: 0 }, particleSize: 2.35, volume: 0,
+      parts: {
+        breath: { off: false, colors: ['#1862f9', '#0c39bd', '#50bcff', '#6edaff'], glow: 0.7 },
+        flakes: { off: true }, lamp: { off: true }, light: { off: true },
+      },
     },
   },
   source: 'k-drama/words-in-soft-flakes',

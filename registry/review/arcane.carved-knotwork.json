@@ -1,0 +1,15 @@
+{
+  "id": "arcane.carved-knotwork",
+  "author": "build3-57",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/arcane/carved-knotwork.ts": "2b819346af7c1bf76118e01b1da9f81300e9e0964e68e9e6302149188c1a4b1a",
+    "shapes/carved-knotwork.ts": "2ef04d40461221655ba6d57210cee617d69604d9f32585a7cb43857aab73f923"
+  },
+  "sheet": "830f18649e35348f3b46a899103a7f1fdb734708ef3e898106fcfc4c24e1c60c",
+  "at": "2026-12-17T01:01:52.606Z",
+  "history": []
+}

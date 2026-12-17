@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "earth.sand-ripples",
+  "search": {
+    "variants": {
+      "impact": {
+        "e": [
+          "sand ripples from impact",
+          "impact ripples in sand"
+        ],
+        "c": [
+          "sand impact shockwave",
+          "impact crater ripples"
+        ]
+      }
+    }
+  }
+}

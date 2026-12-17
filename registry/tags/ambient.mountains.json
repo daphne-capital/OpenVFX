@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mountains",
   "src": {
-    "effects/ambient/mountains.ts": "9fc4408252d2005a69fae9dba81fc1f13c5d0f229577d7da5cb01c9a30768f0f"
+    "effects/ambient/mountains.ts": "94aa62736205892b019c1abfdfce2633b3e6222c045a820c0dda1e0d78a91f29"
   },
   "kind": "strips",
   "kind2": "spray",
@@ -127,6 +127,30 @@
         "c": [
           "isolated banner dissolving",
           "no pole flying fabric"
+        ]
+      },
+      "sailTear": {
+        "e": [
+          "fabric sail tearing in wind",
+          "canvas sail ripped by squall",
+          "shredding ship sail cloth gust"
+        ],
+        "c": [
+          "tattered linen sail blowing away",
+          "mast rigging sail tear scraps",
+          "gale ripping broad fabric sail"
+        ]
+      },
+      "trailMarker": {
+        "e": [
+          "windblown cloth markers in snow",
+          "red cloth marker blizzard snow",
+          "snowy trail pennant whipping wind"
+        ],
+        "c": [
+          "arctic route flag blowing snow",
+          "expedition red banner snow gust",
+          "polar trail cloth tearing snow"
         ]
       }
     },

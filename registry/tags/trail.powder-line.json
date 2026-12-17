@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "id": "trail.powder-line",
+  "search": {
+    "variants": {
+      "sparklingWhite": {
+        "e": [
+          "sparkling white powder trail",
+          "white sparkle powder trail",
+          "glittering white powder line"
+        ],
+        "c": [
+          "shimmering white dust trail",
+          "sparkling frost dust line"
+        ]
+      },
+      "coloredTrail": {
+        "e": [
+          "colored powder trail",
+          "vivid pigment powder trail",
+          "bright colored dust line"
+        ],
+        "c": [
+          "dyed powder trail",
+          "rainbow chalk powder line"
+        ]
+      },
+      "charcoal": {
+        "e": [
+          "dark charcoal powder line",
+          "coarse black powder trail",
+          "heavy soot powder line"
+        ],
+        "c": [
+          "gunpowder trail",
+          "matte dark dust line"
+        ]
+      },
+      "fineLine": {
+        "e": [
+          "fine powder line",
+          "thin chalk powder line",
+          "narrow dust line"
+        ],
+        "c": [
+          "straight powder trace",
+          "fine grit trail"
+        ]
+      }
+    }
+  }
+}

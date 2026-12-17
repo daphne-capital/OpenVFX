@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/soil-mist.ts": "9bcf3660e60d423373c40e88eed8fff9b160090eb3503c17eb501efd9bb26365",
+    "effects/ambient/soil-mist.ts": "6e538e0ba95d25b89c4ae26e8ff9df58b70208133f616c46e1ed4328f38b49e0",
     "shapes/ambient-soil-mist.ts": "2d30af9cd91cb788be14addae848d88b534c1c2a79989ba2509bc2126a7c6ea6"
   },
   "core": "6c72e12c",
@@ -32,6 +32,7 @@
       "soilBed"
     ],
     "variants": [
+      "moonlitSoil",
       "slateLoam",
       "peatBog",
       "dawnClay",
@@ -39,6 +40,7 @@
       "nightMoor"
     ],
     "variantReach": {
+      "moonlitSoil": 3.589,
       "slateLoam": 3.626,
       "peatBog": 3.626,
       "dawnClay": 4.998,

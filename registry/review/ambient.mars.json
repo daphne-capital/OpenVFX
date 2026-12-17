@@ -1,15 +1,15 @@
 {
   "id": "ambient.mars",
-  "author": "sonnet-180",
+  "author": "build3-66",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/mars.ts": "18be9fbfe035577b443e831860fb0b9a9078fae9e02aa2e165eb58ba38a1fc95",
+    "effects/ambient/mars.ts": "061ac2f9137efaec321d6da95125505c1d47b28c331124dfbbec2518643df221",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "bdbee0f5ec621919c87f0641d5fca4dde4b754c7bb2046315fc66d825edb9225",
-  "at": "2026-12-15T19:50:23.912Z",
+  "at": "2026-12-17T01:08:42.280Z",
   "history": []
 }

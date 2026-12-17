@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.mars",
   "src": {
-    "effects/ambient/mars.ts": "18be9fbfe035577b443e831860fb0b9a9078fae9e02aa2e165eb58ba38a1fc95"
+    "effects/ambient/mars.ts": "061ac2f9137efaec321d6da95125505c1d47b28c331124dfbbec2518643df221"
   },
   "kind": "vortex",
   "kind2": null,
@@ -138,6 +138,42 @@
         ],
         "l": [
           "monumental storm pillar"
+        ]
+      },
+      "sawdust": {
+        "e": [
+          "spinning wood dust column",
+          "sawdust whirl column",
+          "swirling wood shavings spout"
+        ],
+        "c": [
+          "spinning sawdust funnel",
+          "workshop dust vortex",
+          "flying wood chips swirl"
+        ]
+      },
+      "seedWhirl": {
+        "e": [
+          "spinning dust pillar scattering seeds",
+          "seed scattering dust whirl",
+          "sandy whirl seed column"
+        ],
+        "c": [
+          "spinning dust devil with seeds",
+          "windblown seed dispersal vortex",
+          "flying seeds desert spiral"
+        ]
+      },
+      "pollenFizz": {
+        "e": [
+          "fizzing yellow dust swirling",
+          "swirling yellow pollen cloud",
+          "golden dust fizz vortex"
+        ],
+        "c": [
+          "sparkling yellow dust swirl",
+          "bright pollen spiral cloud",
+          "glowing yellow dust specks"
         ]
       }
     },

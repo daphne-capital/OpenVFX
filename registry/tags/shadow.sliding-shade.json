@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "shadow.sliding-shade",
+  "search": {
+    "variants": {
+      "noonBench": {
+        "e": [
+          "noon shadows sliding across bench",
+          "bench shadow sweep"
+        ],
+        "c": [
+          "midday sunlight"
+        ]
+      },
+      "planks": {
+        "e": [
+          "sliding plank shadows on ground",
+          "moving board shadows"
+        ],
+        "c": [
+          "under a boardwalk"
+        ]
+      },
+      "descendingBox": {
+        "e": [
+          "descending box sliding shadow fading",
+          "falling crate shadow"
+        ],
+        "c": [
+          "cargo landing"
+        ]
+      }
+    }
+  }
+}

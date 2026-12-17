@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.halation-red-glow",
   "src": {
-    "effects/light/halation-red-glow.ts": "113eeef344613a1476668430c948dcb7e8efe9985ba1216cc303fa715925d3e0"
+    "effects/light/halation-red-glow.ts": "22bd7153685ecbb82d591852f82692dbc285249142651e7d5e477be6d78de1da"
   },
   "kind": "glow",
   "kind2": null,
@@ -132,6 +132,30 @@
           "mist free glowing lightbulb",
           "minimal lamp halo",
           "crisp naked bulb glow"
+        ]
+      },
+      "amberDial": {
+        "e": [
+          "flickering amber dial glow",
+          "flickering amber radio dial",
+          "amber backlit gauge glow"
+        ],
+        "c": [
+          "flickering amber light",
+          "pulsing amber indicator halo",
+          "warm amber console glow"
+        ]
+      },
+      "warmGoldHalo": {
+        "e": [
+          "warm gold glow around jars",
+          "warm gold jar halo",
+          "soft golden pantry glow"
+        ],
+        "c": [
+          "warm gold halo",
+          "golden glow around glass",
+          "warm golden prop aura"
         ]
       }
     },

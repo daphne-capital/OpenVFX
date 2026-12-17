@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "earth.cloth-off-stone",
+  "search": {
+    "variants": {
+      "paleDust": {
+        "e": [
+          "falling pale dust from stone",
+          "pale dust sifting off stone",
+          "pale dust from weathered stone"
+        ],
+        "c": [
+          "stone dust falling",
+          "chalky dust off rock",
+          "dust drifting from statue"
+        ]
+      }
+    }
+  }
+}
