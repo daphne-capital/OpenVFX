@@ -185,6 +185,8 @@ export default defineEffect({
   id: 'ambient.chinese-opera',
   title: 'Opera face brushstroke',
   category: 'ambient',
+  kind: 'trace',
+  objects: [],
   use: 'A painted line is brushed across a face or banner, dries to a glossy band that catches the stage light, then wipes away: a character intro or a portrait being painted in. Play it where the lines should cross.',
   find: {
     en: ['brush stroke', 'opera face paint', 'peking opera', 'chinese opera', 'face painting', 'red line', 'ink stroke', 'calligraphy', 'war paint', 'brush line', 'paint stripe'],
@@ -211,6 +213,12 @@ export default defineEffect({
     jade: {
       about: 'A jade green brush for a loyal spirit: a longer, calmer pass of cool lines.',
       colors: ['#2ec27e', '#157a50', '#b9ffd9'], params: { drawTime: 0.6, length: 3, bend: 0.2 },
+    },
+    wetJade: {
+      about: 'A soft mint reflection travels along a curved band of wet jade.',
+      colors: ['#389d7b', '#16755e', '#bdffdf'], speed: 0.74, intensity: 0.78, glow: 0.68,
+      params: { lines: 1, length: 1.65, thickness: 0.55, tilt: 0.14, bend: 0.7, drawTime: 0.42, flecks: 0 },
+      parts: { brush: { off: true }, wet: { colors: ['#e1fff1'], speed: 0.74, blend: 'add', brightness: 0.78 }, glint: { off: true } },
     },
     gold: {
       about: 'A gilded stroke: fine gold lines laid one after another with a bright glint.',

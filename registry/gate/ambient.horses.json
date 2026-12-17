@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/horses.ts": "7d5f6b1f863094b6559e18e974056882c626eff0d7d918b7282c21ee5c99610f",
+    "effects/ambient/horses.ts": "8c12e64baf31d20884ebf5f093d5177fb93b590c8f6859bbb371b7c14aae8232",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 112,
@@ -37,14 +37,16 @@
       "desert",
       "snow",
       "charge",
-      "trot"
+      "trot",
+      "dustRibbon"
     ],
     "variantReach": {
       "mud": 3.7,
       "desert": 8.796,
       "snow": 6.354,
       "charge": 9.3,
-      "trot": 4.075
+      "trot": 4.075,
+      "dustRibbon": 3.996
     },
     "closest": {
       "id": "cosmic.spaceflight",

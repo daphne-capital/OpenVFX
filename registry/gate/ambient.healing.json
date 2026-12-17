@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/healing.ts": "b93ded3a668ff90fc4e60b9ed622651e30c699986a27fe25bc6734e2f23e9cfb",
+    "effects/ambient/healing.ts": "cf4112880e70f6a261a5cf1680ecbac1b000ed5c675b06d279b2891fac1020c3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 22,
@@ -36,14 +36,16 @@
       "toxic",
       "frost",
       "grand",
-      "quiet"
+      "quiet",
+      "fireRing"
     ],
     "variantReach": {
       "holy": 5.661,
       "toxic": 4.775,
       "frost": 4.787,
       "grand": 7.9,
-      "quiet": 4.775
+      "quiet": 4.775,
+      "fireRing": 4.15
     },
     "closest": {
       "id": "shield.shields",

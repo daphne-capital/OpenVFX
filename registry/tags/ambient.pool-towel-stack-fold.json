@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pool-towel-stack-fold",
   "src": {
-    "effects/ambient/pool-towel-stack-fold.ts": "cce76e1ed681a6d27070b3756f21243b6c1ddc8038b72432882969dfc182d46b"
+    "effects/ambient/pool-towel-stack-fold.ts": "c973ecfacaa81c06dbbc8f430f70fe17d74b56251f25cccb27c6043612d1f393"
   },
   "kind": "peel",
   "kind2": null,
@@ -119,6 +119,30 @@
           "neat lintless small cloth",
           "gentle lilac corner tuck",
           "mini bathroom linen"
+        ]
+      },
+      "stripedClothFold": {
+        "e": [
+          "rippling striped cloth folds",
+          "striped cloth double fold",
+          "crimson navy striped fabric"
+        ],
+        "c": [
+          "rippling fabric sheen sweep",
+          "striped cloth corner creases",
+          "folding striped canvas sheet"
+        ]
+      },
+      "wetClothFold": {
+        "e": [
+          "wet cloth folding with creases",
+          "damp cloth corner fold",
+          "wet rag crease fold"
+        ],
+        "c": [
+          "soaked fabric folding slowly",
+          "glossy wet cloth sheen",
+          "damp slate cloth water glints"
         ]
       }
     },

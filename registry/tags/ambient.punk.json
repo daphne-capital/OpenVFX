@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.punk",
   "src": {
-    "effects/ambient/punk.ts": "b1f3dff552ee2fdd5a15b9485ce4e3d993ab385953a945152f7e0b7a960351f6"
+    "effects/ambient/punk.ts": "fc14f30fecef45562bea7447e2bef9c7c4166c418d7e6d7d6a054f87f5c4e0c6"
   },
   "kind": "glyph",
   "kind2": "debris",
@@ -129,6 +129,20 @@
         "c": [
           "gentle floating cutouts",
           "unhurried collage assembly"
+        ]
+      },
+      "greenBadge": {
+        "e": [
+          "ink lettering reveal green badge",
+          "green badge ink text reveal",
+          "dark ink letters green plaque"
+        ],
+        "c": [
+          "green emblem word stamp",
+          "badge title ink lettering",
+          "pledge badge text reveal",
+          "green card stamped letters",
+          "emerald tag ink headline"
         ]
       }
     },

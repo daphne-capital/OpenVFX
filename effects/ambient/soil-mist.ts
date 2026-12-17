@@ -336,6 +336,17 @@ export default defineEffect({
       colors: ['#7a78a8', '#383040', '#b8b6db', '#ecebff'],
       params: { driftSpeed: -2, height: 4.3, density: 1.5, parting: 0.38, soilDepth: 1.25 },
     },
+    darkShore: {
+      about: 'Dense silver-blue sea mist surging briskly in rolling swells over a dark rocky shore.',
+      colors: ['#88acc4', '#141b24', '#d8e8f4', '#f4faff'],
+      speed: 1.35,
+      glow: 1.15,
+      parts: {
+        soilBed: { colors: ['#243242', '#10151d', '#475e75', '#647f99'] },
+        lowMist: { offset: [0, 0.04], size: 1.04 },
+      },
+      params: { area: 9.2, height: 3.9, density: 1.65, driftSpeed: 3, parting: 0.36, billow: 1.55, soilDepth: 0.96, wisps: 21 },
+    },
   },
   build(fx) {
     make(fx, false);

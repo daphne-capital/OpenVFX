@@ -306,6 +306,8 @@ export default defineEffect({
   id: 'ambient.pool-towel-stack-fold',
   title: 'Pool Towel Stack Fold',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['towel'],
   use: 'A thick striped cabana terry towel tucks its corner cleanly under with a soft crease, fading fold shadow, sweeping sun sheen and gentle cotton lint as it settles flat.',
   find: {
     en: ['pool towel', 'towel fold', 'cabana towel', 'terry cloth', 'corner tuck', 'folded stack', 'linen fold', 'poolside'],
@@ -353,6 +355,27 @@ export default defineEffect({
       volume: 0.65,
       params: { towelSize: 0.9, stackLayers: 2, foldDepth: 0.7, lint: 0, glints: 8 },
       parts: { lint: { off: true } },
+    },
+    stripedClothFold: {
+      about: 'Bold crimson-and-navy striped cloth making crisp double corner folds with sweeping sheen and air ripples.',
+      colors: ['#e06055', '#243a6b', '#cfe6ff'],
+      speed: 1.2,
+      glow: 0.45,
+      params: { towelSize: 1.48, stackLayers: 1, cornerCount: 2, foldDepth: 0.92, clothSheen: 1.05, pullSpeed: 1.4, lint: 0, glints: 0 },
+      parts: {
+        lint: { off: true },
+        glints: { off: true },
+        pullSwish: { size: 1.2, colors: ['#e8f4ff', '#6aa6e8', '#ffffff'] },
+        settleRing: { colors: ['#9ec8f5', '#3c6299', '#e8f4ff'] },
+      },
+    },
+    wetClothFold: {
+      about: 'A heavy waterlogged slate-blue cloth folding slowly with distinct diagonal creases, glossy wet sheen, and cool water glints.',
+      colors: ['#2d647d', '#1c4459', '#99ecff'],
+      speed: 0.78,
+      glow: 0.45,
+      params: { towelSize: 1.32, stackLayers: 1, cornerCount: 2, foldDepth: 1, clothSheen: 1.1, pullSpeed: 0.68, lint: 0, glints: 12 },
+      parts: { lint: { off: true }, settleRing: { colors: ['#5cb8e6', '#2a6c94', '#a8f0ff'] } },
     },
   },
   build(fx) {

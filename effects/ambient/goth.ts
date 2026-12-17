@@ -86,6 +86,8 @@ export default defineEffect({
   id: 'ambient.goth',
   title: 'Club haze',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['outlines'],
   use: 'A dark club or dance floor: low fog rolls across it while narrow white beams sweep through and pick dancers out as dim outlines. Play it over the whole room and stop it when the night ends.',
   find: {
     en: ['fog', 'haze', 'fog machine', 'dance floor', 'club', 'goth club', 'beams', 'searchlights', 'smoky room', 'nightclub', 'stage lights'],
@@ -125,6 +127,26 @@ export default defineEffect({
     mist: {
       about: 'A thick, slow, tall bank of mist with one thin beam and no dancers, for a graveyard or a quiet scene.',
       colors: ['#bcd4ff', '#5d7fb8', '#ffffff'], params: { density: 1.8, drift: 0.3, beams: 1, beamWidth: 0.6, height: 1.5 }, parts: { outlines: { off: true } },
+    },
+    searchlightMist: {
+      about: 'Three wide searchlight beams sweeping slowly across a cool bank of rolling valley mist, with no dancers.',
+      colors: ['#ffdf85', '#426b85', '#92bdd6', '#ffffff'],
+      glow: 1.2,
+      params: { density: 1.65, drift: 0.4, beams: 3, beamAngle: 32, beamWidth: 2, sweeps: 1, height: 1.3, specks: 10 },
+      parts: { outlines: { off: true }, beams: { brightness: 1.3 } },
+    },
+    settlingHaze: {
+      about: 'A low, slow floor bank of pale haze filled with shimmering settling particles, without beams or dancers.',
+      colors: ['#f5e6d3', '#6e738c', '#c8d0e0', '#fffaf0'],
+      speed: 0.75,
+      params: { density: 1.7, drift: 0.2, height: 0.65, specks: 20 },
+      parts: {
+        outlines: { off: true },
+        beams: { off: true },
+        haze: { stretch: [1.05, 0.8] },
+        wisps: { stretch: [1.05, 0.8] },
+        specks: { size: 2.5, offset: [0, -1.0], speed: 0.6, colors: ['#fff4d6', '#ffffff'] },
+      },
     },
   },
   build(fx) {

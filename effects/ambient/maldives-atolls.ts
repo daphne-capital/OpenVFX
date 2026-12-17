@@ -61,6 +61,8 @@ export default defineEffect({
   id: 'ambient.maldives-atolls',
   title: 'Atoll ring of breakers',
   category: 'ambient',
+  kind: 'reflect',
+  objects: ['reef'],
   use: 'A ring reef seen from above, with swells breaking white along its outer edge and pushing crests across the shallows into a turquoise lagoon; place it at the middle of the island and stop it when the scene ends.',
   find: {
     en: ['atoll', 'coral reef', 'lagoon', 'breaking waves', 'reef from above', 'surf', 'ocean swells', 'tropical island', 'maldives'],
@@ -109,6 +111,31 @@ export default defineEffect({
       about: 'A small round atoll with a hard-edged ring, only the reef and breakers, no lagoon shimmer, spray or glints.',
       params: { radius: 1.3, irregular: 0, caustics: 0 },
       parts: { spray: { off: true }, glints: { off: true } },
+    },
+    goldSandWave: {
+      about: 'Gold-crested waves and gilded foam breaking across a warm sandy shoal with golden spray.',
+      colors: ['#f0b418', '#754d16', '#ffd700'],
+      glow: 1.25,
+      params: { radius: 2.2, rimWidth: 2, coral: 0, caustics: 0, swellHeight: 1.8, foam: 2, breakSpeed: 3, crests: 3, irregular: 0.7, spray: 20, glints: 4 },
+      parts: {
+        reef: { colors: ['#c28e46', '#7d5220', '#d9b372'], brightness: 0.68, saturation: 1.15 },
+        lagoon: { off: true },
+        swells: { colors: ['#ffc81a', '#b87408', '#fff08a'], brightness: 1.2 },
+        breakers: { colors: ['#ffd700', '#d98f06', '#fff8b8'], brightness: 1.25 },
+      },
+    },
+    thunderRipples: {
+      about: 'Rapid, trembling concentric water ripples shimmering across a dark storm surface with no reef or spray.',
+      colors: ['#6bb5e8', '#1d3c5c', '#dff2ff'],
+      speed: 2.5,
+      glow: 1.2,
+      params: { radius: 2.2, rimWidth: 0.5, swellHeight: 0.55, breakSpeed: 4, crests: 5, irregular: 0.04, foam: 0.55, coral: 0, caustics: 0, spray: 0, glints: 0 },
+      parts: {
+        reef: { off: true },
+        lagoon: { off: true },
+        spray: { off: true },
+        glints: { off: true },
+      },
     },
   },
   build(fx) {

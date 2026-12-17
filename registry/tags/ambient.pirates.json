@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.pirates",
   "src": {
-    "effects/ambient/pirates.ts": "2cf9219780b20f79c3971b99fcf207971e036165467f550c584a6bf37753a288"
+    "effects/ambient/pirates.ts": "b1f043a480123e696ee1216ba5fcdb7677158ca3dcaa28d42fcb4568a8852d1b"
   },
   "kind": "creep",
   "kind2": null,
@@ -139,6 +139,20 @@
           "fading golden parchment light",
           "simple warm paper glow",
           "lamplit blank amber parchment"
+        ]
+      },
+      "pencilMarks": {
+        "e": [
+          "pencil marks fading on paper",
+          "fading graphite marks on paper",
+          "graphite pencil strokes fading",
+          "pencil crosses fading on sheet"
+        ],
+        "c": [
+          "vanishing pencil lines paper",
+          "erasing graphite sketch marks",
+          "fading ledger pencil notes",
+          "disappearing pencil writing paper"
         ]
       }
     },

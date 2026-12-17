@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'ambient.healing',
   title: 'Healing pulse',
   category: 'ambient',
+  kind: 'rings',
+  objects: ['palm'],
   use: 'A healer sends restoring light across the floor: play it at the healer, as a loop, while a room or a group is being tended, and stop it when the healing ends.',
   find: {
     en: ['healing pulse', 'heal wave', 'healing ring', 'restoration', 'group heal', 'warm pulse', 'amber ring', 'healing hall', 'regeneration wave'],
@@ -65,6 +67,17 @@ export default defineEffect({
     quiet: {
       about: 'A bare pulse for a background heal: just the thin ring, no lights and no wash.',
       params: { rimWidth: 0.6, lit: 0 }, parts: { wash: { off: true }, palm: { off: true } },
+    },
+    fireRing: {
+      about: 'A warm pulsing ring of fires: thick orange-red flame rings pulsing over a warm glowing floor with dense rising embers.',
+      colors: ['#ff5e14', '#d91f00', '#ffb326'],
+      params: { reach: 3, pulses: 3, sweep: 0.95, rimWidth: 2.2, wash: 1.5, lit: 40, rise: 0.78, litSize: 2 },
+      parts: { palm: { off: true }, wash: { colors: '#ff5510' } },
+      sounds: { heal: 'whoosh' },
+      density: 1.5,
+      intensity: 1.2,
+      glow: 1.25,
+      speed: 0.95,
     },
   },
   build(fx) {

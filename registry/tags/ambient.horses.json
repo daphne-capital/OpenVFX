@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.horses",
   "src": {
-    "effects/ambient/horses.ts": "7d5f6b1f863094b6559e18e974056882c626eff0d7d918b7282c21ee5c99610f"
+    "effects/ambient/horses.ts": "8c12e64baf31d20884ebf5f093d5177fb93b590c8f6859bbb371b7c14aae8232"
   },
   "kind": "spray",
   "kind2": null,
@@ -128,6 +128,19 @@
           "small quiet hoof clods",
           "mild horse step dust",
           "casual ride dirt puffs"
+        ]
+      },
+      "dustRibbon": {
+        "e": [
+          "hoof dust trail ribbon",
+          "low hoof dust ribbon",
+          "trotting hoof dust trail"
+        ],
+        "c": [
+          "donkey ride lane dust",
+          "dry dirt trail dust",
+          "soft trailing hoof puffs",
+          "low path dust band"
         ]
       }
     },

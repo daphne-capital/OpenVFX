@@ -399,6 +399,27 @@ export default defineEffect({
       params: { beamStrength: 0, count: 1.55, dropletSize: 1.28, buoyancy: 0.25 },
       parts: { lightField: { off: true } },
     },
+    brownPowder: {
+      about: 'Fine warm brown powder motes hanging and drifting gently inside a slanted golden sunbeam.',
+      colors: ['#ffe399', '#c98838', '#fff5d1'],
+      glow: 0.85,
+      density: 1.45,
+      params: {
+        count: 2.2,
+        dropletSize: 0.74,
+        drift: 0.5,
+        buoyancy: -0.2,
+        beamAngle: 30,
+        beamWidth: 0.62,
+        beamStrength: 1.05,
+      },
+      parts: {
+        beads: { off: true },
+        droplets: { colors: ['#7d4620', '#542c11', '#ab6a38'], size: 0.82 },
+        fineDroplets: { colors: ['#a16232', '#703d1a', '#c98a52'], size: 1.1 },
+        glints: { colors: ['#e0a663', '#b37032', '#ffe0a8'], size: 0.62 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

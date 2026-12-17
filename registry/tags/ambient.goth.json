@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.goth",
   "src": {
-    "effects/ambient/goth.ts": "5bda44d893432de6f76737a5b6cd9d59cd12fe59496e040d3898014c10a1d558"
+    "effects/ambient/goth.ts": "f70b49bd23ed6d01a14e5f17cd816f2144334306ca1bd663096d13d6792836dd"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -118,6 +118,32 @@
           "empty misty room",
           "single beam fog",
           "eerie quiet haze"
+        ]
+      },
+      "searchlightMist": {
+        "e": [
+          "sweeping valley searchlight mist",
+          "sweeping searchlight fog",
+          "valley searchlight beams"
+        ],
+        "c": [
+          "ridgeline searchlight beam",
+          "signal mast light mist",
+          "night searchlight haze",
+          "sweeping spotlight mist"
+        ]
+      },
+      "settlingHaze": {
+        "e": [
+          "settling particle haze floor",
+          "low floor particle fog",
+          "drifting haze motes floor"
+        ],
+        "c": [
+          "runway floor mist",
+          "shimmering dust floor haze",
+          "calm ground fog particles",
+          "soft low mist specks"
         ]
       }
     },

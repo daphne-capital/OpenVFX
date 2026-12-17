@@ -1,15 +1,15 @@
 {
   "id": "ambient.paradox",
-  "author": "build3-82",
+  "author": "build3-224",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/paradox.ts": "e5ba575eaca8d0c33918001c5bef511cd60cc0f309684352238f4d2ce53b6d5b",
+    "effects/ambient/paradox.ts": "394b6259f5fa15a428525a15321ca0a1e270edb6d82086aa4ea660c1de40450d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "11c53f9b4963593842cb3e29d65cb5959f230ebb8ca277d22a755655d2d739aa",
-  "at": "2026-12-17T01:20:30.823Z",
+  "at": "2026-12-17T02:43:52.707Z",
   "history": []
 }

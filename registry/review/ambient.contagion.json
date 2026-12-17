@@ -1,16 +1,16 @@
 {
   "id": "ambient.contagion",
-  "author": "sonnet-22",
+  "author": "build3-200",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/contagion.ts": "8391ced82c223838b21728c017a1a822a7b8a0c8ad334796b831ff3dff387398",
+    "effects/ambient/contagion.ts": "7d06f4ff885feb095e246499a048a9c34d8ac7d871d568165d44df1d8e0de901",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/solid.ts": "a6ab8914e8e4bc2eb94779672aa3211af27ffd05493ae7426f0e95bc2076d25f"
   },
   "sheet": "7f4e18ac39ea4f7f493c35e002d78dd506006f1f1ea6a542d12e934a378b4b24",
-  "at": "2026-12-15T14:51:45.383Z",
+  "at": "2026-12-17T02:29:21.980Z",
   "history": []
 }

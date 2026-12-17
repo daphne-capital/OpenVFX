@@ -99,6 +99,8 @@ export default defineEffect({
   id: 'ambient.memory',
   title: 'Fading memory',
   category: 'ambient',
+  kind: 'wash',
+  objects: [],
   use: 'The game drifts into a memory or the past: play it on the point that triggers it and the picture ages outward from there into a warm, faded old print, then comes back.',
   find: {
     en: ['memory', 'flashback', 'nostalgia', 'sepia', 'old photograph', 'faded', 'remembering', 'past', 'old print'],
@@ -139,6 +141,12 @@ export default defineEffect({
     snap: {
       about: 'A sudden flashback: the picture ages across the screen almost at once and holds a moment.',
       params: { slipTime: 0.8, hold: 1.2, ragged: 0.2 }, speed: 1.2,
+    },
+    goldenVignette: {
+      about: 'A warm golden vignette that gilds the corners of the screen and softly fades away.',
+      colors: ['#f7cb52', '#f2b824', '#ffe082', '#fff5d6'],
+      params: { spread: 1, slipTime: 0.8, hold: 1.2, tint: 0.2, lift: 0, grain: 0, vignette: 1.2, ragged: 0 },
+      parts: { wash: { off: true }, origin: { off: true } },
     },
   },
   build(fx) {

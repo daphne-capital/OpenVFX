@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.maldives-atolls",
   "src": {
-    "effects/ambient/maldives-atolls.ts": "b138cee75fd445204fae5012187b636be8f6f85df43701b8cd4c00f4d3a24dbc"
+    "effects/ambient/maldives-atolls.ts": "3f5f7cad26df48e605e866b79dad8a4ccb034942d61f8c87c3a5de53c0a0fa13"
   },
   "kind": "reflect",
   "kind2": null,
@@ -140,6 +140,30 @@
         ],
         "l": [
           "tiny chart icon island"
+        ]
+      },
+      "goldSandWave": {
+        "e": [
+          "gold crested wave breaking sand",
+          "golden surf breaking on sand",
+          "gold wave crashing sandy shore"
+        ],
+        "c": [
+          "gilded ocean breakers sandy beach",
+          "shimmering gold foam sandbar tide",
+          "amber beach wave surge"
+        ]
+      },
+      "thunderRipples": {
+        "e": [
+          "trembling water ripples from thunder",
+          "shuddering pond ripples thunder shock",
+          "concentric storm water vibration rings"
+        ],
+        "c": [
+          "vibrating dark pond surface ripples",
+          "thunder boom water ring tremor",
+          "pulsing silver puddle ripple rings"
         ]
       }
     },

@@ -1,15 +1,15 @@
 {
   "id": "ambient.poetry-visualized",
-  "author": "sonnet-210",
+  "author": "astra-build-119",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/poetry-visualized.ts": "7ae320e418ce5e4813d2952a00dd93bdbf68c4e0936135c9b9d42a2aed26b8ae",
+    "effects/ambient/poetry-visualized.ts": "0d853651d5075233ee68783cef09f0dd427501a8fe6ee9f57621edaa872f39a3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "4a4628740089274d310a26e315b654af380e0b7916e8bc32a6530d2db5a0db1d",
-  "at": "2026-12-15T22:16:43.842Z",
+  "at": "2026-12-17T02:45:21.243Z",
   "history": []
 }

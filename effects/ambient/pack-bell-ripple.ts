@@ -323,6 +323,35 @@ export default defineEffect({
         rippleWaves: { colors: ['#dff8ff', '#72d6ff', '#ffffff'], stretch: [1.02, 0.28], offset: [0, 0.27] },
       },
     },
+    stillingChimes: {
+      about: 'Five pale silver-blue hanging chimes drifting at a near-still hush with faint fading acoustic rings and no sparks or dust.',
+      colors: ['#d4e6f7', '#4a5f78', '#f0f8ff', '#ffffff'],
+      speed: 0.32,
+      glow: 0.72,
+      params: { bellCount: 5, shiverRate: 1, shiverSwing: 0.35, strapGlow: 0.35, strapSpan: 1.12, rippleReach: 0.58, fleckRate: 0, dustRate: 0 },
+      parts: {
+        rippleWaves: { off: true },
+        lightFlecks: { off: true },
+        caravanDust: { off: true },
+        girthStrap: { colors: ['#526478', '#232d38', '#8aa3bd'], brightness: 0.58 },
+        chimeArcs: { colors: ['#b0d4f2', '#5b7fa1', '#2c4257'], brightness: 0.9 },
+      },
+    },
+    strainedHarness: {
+      about: 'A taut glowing harness strap humming tightly in hot amber-orange under heavy strain with twin bright edge seams, crackling tension sparks and no bells.',
+      colors: ['#ff8820', '#5e2412', '#ffe994', '#fff9de'],
+      speed: 1.4,
+      glow: 1.5,
+      params: { bellCount: 5, shiverRate: 4, shiverSwing: 0.65, strapGlow: 1.9, strapSpan: 1.08, fleckRate: 16, dustRate: 0 },
+      parts: {
+        packBells: { off: true },
+        chimeArcs: { off: true },
+        caravanDust: { off: true },
+        girthStrap: { colors: ['#ff8a1f', '#6b2914', '#ffe58a'], brightness: 1.35, stretch: [1.0, 0.56] },
+        rippleWaves: { colors: ['#fff3b8', '#ff7b1c', '#ff3b00'], stretch: [1.0, 0.26], offset: [0, 0.25] },
+        lightFlecks: { colors: ['#fff5bd', '#ff9426', '#ff4800'], stretch: [0.95, 0.65], offset: [0, 0.14] },
+      },
+    },
   },
   build(fx) {
     chime(fx, false);

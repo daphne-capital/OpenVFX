@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.reversible-jacket-turn",
   "src": {
-    "effects/ambient/reversible-jacket-turn.ts": "2f3f8e880b40990705e910737e3720af98b91008c0c8df06fcabed4b5a79859c"
+    "effects/ambient/reversible-jacket-turn.ts": "87def9be23cacb887c4983122d9ec4d8152b75c7223d08512db6f0642fcd7459"
   },
   "kind": "peel",
   "kind2": null,
@@ -117,6 +117,19 @@
         "c": [
           "oversized mantle gold reveal",
           "theatrical cape spin"
+        ]
+      },
+      "knitColorShift": {
+        "e": [
+          "knitted fabric changing colors",
+          "wool cloth color shift",
+          "knit garment color swap"
+        ],
+        "c": [
+          "woven fabric color wave",
+          "yarn cloth color change",
+          "teal to rose knit",
+          "cozy wool dye sweep"
         ]
       }
     },

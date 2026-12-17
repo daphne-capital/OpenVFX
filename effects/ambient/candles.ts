@@ -188,6 +188,8 @@ export default defineEffect({
   id: 'ambient.candles',
   title: 'Candles, Lanterns and Small Flames',
   category: 'ambient',
+  kind: 'flame',
+  objects: ['wax'],
   use: 'A candle flame stands in a room and a door draft bends it sharply toward the gap, then it stands upright again with a small wobble; the game can drive the draft live.',
   find: {
     en: ['candle', 'candle flame', 'door draft', 'flame bends', 'lantern flame', 'small flame', 'flickering candle', 'draught', 'wind candle'],
@@ -235,6 +237,22 @@ export default defineEffect({
     torch: {
       about: 'A tall, wild flame for a wall torch or a bonfire stub, with a big halo and no wax to speak of.',
       params: { height: 1.6, width: 1.5, candle: 0.4, halo: 1.8, flicker: 1.6, flecks: 14 },
+    },
+    redWax: {
+      about: 'A pillar of red wax warming gently under a rich, wide amber glow.',
+      colors: ['#ffaa10', '#b81a14', '#e01e1e'],
+      glow: 1.5,
+      intensity: 1.2,
+      speed: 0.7,
+      params: { candle: 1.45, height: 0.65, width: 1.15, lean: 20, flicker: 0.4, flickerRate: 3, recovery: 0.2, halo: 2, smoke: 0, flecks: 0, air: 0 },
+      parts: { wax: { stretch: [1.35, 1] }, halo: { offset: [0, -0.35] } },
+    },
+    windFire: {
+      about: 'A tall, waxless fire leaning hard in a sustained wind, streaming embers and smoke.',
+      colors: ['#ff881a', '#e03004', '#ffd066'],
+      glow: 1.15,
+      params: { height: 1.65, width: 1.05, lean: 74, draftSpeed: 1.4, gust: 1.3, recovery: 1.4, flicker: 1.5, flickerRate: 6, halo: 1.5, smoke: 1, flecks: 15, air: 12 },
+      parts: { wax: { off: true } },
     },
   },
   source: 'candles/door-draft-lean',

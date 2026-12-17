@@ -1,15 +1,15 @@
 {
   "id": "ambient.maldives-atolls",
-  "author": "sonnet-218",
+  "author": "build3-221",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/maldives-atolls.ts": "b138cee75fd445204fae5012187b636be8f6f85df43701b8cd4c00f4d3a24dbc",
+    "effects/ambient/maldives-atolls.ts": "3f5f7cad26df48e605e866b79dad8a4ccb034942d61f8c87c3a5de53c0a0fa13",
     "shapes/ambient-atoll.ts": "ab173385eba97ce527d645563ac6241be64a2b17f2ba716ae06d5ae9896c73c7"
   },
   "sheet": "c5a1416a39c52f1b2c31570c33858128f16ca83d84ac394bdbca39723c4a0a32",
-  "at": "2026-12-15T22:15:57.303Z",
+  "at": "2026-12-17T02:41:56.509Z",
   "history": []
 }

@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/candles.ts": "a54eeea0d36f591e40e4cdbcd4b45298f39074a3fc61c4ed69b129768cccd389",
+    "effects/ambient/candles.ts": "06377f430ef41389d57e0eb90d201b8c0ab53d0275583ede8d76beaaedf800fc",
     "shapes/ambient-candles.ts": "0a5b9cce4774b8e606f603a619a245461221433680f2a41506d7959008b37f59",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 11,
@@ -39,14 +39,18 @@
       "steady",
       "teaLight",
       "ghost",
-      "torch"
+      "torch",
+      "redWax",
+      "windFire"
     ],
     "variantReach": {
       "gale": 2.595,
       "steady": 2.14,
       "teaLight": 2.216,
       "ghost": 2.55,
-      "torch": 3.364
+      "torch": 3.364,
+      "redWax": 2.542,
+      "windFire": 3.466
     },
     "closest": {
       "id": "debuff.cracked-mirror-echo-hex",

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.black-droplets",
   "src": {
-    "effects/ambient/black-droplets.ts": "75cd834acc8891f5849c5faa2974f8f8655d09c957ee2f6afe5af7b0b915e534"
+    "effects/ambient/black-droplets.ts": "1132752a3c332ad54f3c07f01aee127eeebc9f443bed5d76649c4c2025f78395"
   },
   "kind": "motes",
   "kind2": "lightcast",
@@ -130,6 +130,19 @@
           "beamless dark drops",
           "free drifting black beads",
           "isolated floating ink drops"
+        ]
+      },
+      "brownPowder": {
+        "e": [
+          "fine brown powder in sunbeam",
+          "brown dust in sunbeam",
+          "sunlit brown powder motes"
+        ],
+        "c": [
+          "cocoa dust in sunlight",
+          "cinnamon powder drifting beam",
+          "floating earth dust sunbeam",
+          "warm brown motes light shaft"
         ]
       }
     },

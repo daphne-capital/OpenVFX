@@ -1,15 +1,15 @@
 {
   "id": "ambient.bengal",
-  "author": "sonnet-239",
+  "author": "astra-build-114",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/bengal.ts": "b13fb010d2a31d58aa4229981460b8015274e5a781b041bc31d690e9a6dd2a0d",
+    "effects/ambient/bengal.ts": "e3d133a8b28a0a8cb376182c528b7bcfa9924c44a5582da431832f85ead1696c",
     "shapes/ambient-creek.ts": "16fe70344e81aef26643f1c8819d5c0bd4001d112cc619c1b414f9c93baf42f3"
   },
   "sheet": "5ed13e3f3fc5111ea3e6570172b6564cce14be567adfcb49f95359a3d687ce8e",
-  "at": "2026-12-15T21:33:13.203Z",
+  "at": "2026-12-17T02:23:00.528Z",
   "history": []
 }

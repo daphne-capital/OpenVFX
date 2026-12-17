@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.bengal",
   "src": {
-    "effects/ambient/bengal.ts": "b13fb010d2a31d58aa4229981460b8015274e5a781b041bc31d690e9a6dd2a0d"
+    "effects/ambient/bengal.ts": "e3d133a8b28a0a8cb376182c528b7bcfa9924c44a5582da431832f85ead1696c"
   },
   "kind": "reflect",
   "kind2": "liquid",
@@ -132,6 +132,26 @@
           "minimal swamp water",
           "clean calm marsh loop",
           "serene quiet stream"
+        ]
+      },
+      "greenBank": {
+        "e": [
+          "wet green bank drips",
+          "mossy creek bank",
+          "dripping mangrove roots"
+        ],
+        "c": [
+          "swamp water drops"
+        ]
+      },
+      "wetSandbar": {
+        "e": [
+          "receding water wet sandbar",
+          "ebb tide sandbank",
+          "glistening wet sand"
+        ],
+        "c": [
+          "tidal sand flats"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.paradox",
   "src": {
-    "effects/ambient/paradox.ts": "e5ba575eaca8d0c33918001c5bef511cd60cc0f309684352238f4d2ce53b6d5b"
+    "effects/ambient/paradox.ts": "394b6259f5fa15a428525a15321ca0a1e270edb6d82086aa4ea660c1de40450d"
   },
   "kind": "pathpulse",
   "kind2": "cord",
@@ -159,6 +159,20 @@
           "gold to silver thread",
           "cooling luminous gold cord",
           "muted grey gold light"
+        ]
+      },
+      "streamingThreads": {
+        "e": [
+          "loose threads streaming in light",
+          "glowing loose threads streaming",
+          "sunlit loose threads swaying"
+        ],
+        "c": [
+          "frayed glowing thread tassel",
+          "luminous filaments streaming upward",
+          "shimmering loose fibre strands",
+          "golden sky glowing strands",
+          "bright light on loose threads"
         ]
       }
     },

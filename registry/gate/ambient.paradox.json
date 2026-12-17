@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/paradox.ts": "e5ba575eaca8d0c33918001c5bef511cd60cc0f309684352238f4d2ce53b6d5b",
+    "effects/ambient/paradox.ts": "394b6259f5fa15a428525a15321ca0a1e270edb6d82086aa4ea660c1de40450d",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "core": "6c72e12c",
@@ -42,7 +42,8 @@
       "tangle",
       "quiet",
       "tapestry",
-      "coolingGold"
+      "coolingGold",
+      "streamingThreads"
     ],
     "variantReach": {
       "silk": 3.096,
@@ -51,7 +52,8 @@
       "tangle": 4.608,
       "quiet": 2.737,
       "tapestry": 2.946,
-      "coolingGold": 2.971
+      "coolingGold": 2.971,
+      "streamingThreads": 3.332
     },
     "closest": {
       "id": "ambient.aboriginal-art",

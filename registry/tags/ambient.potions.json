@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.potions",
   "src": {
-    "effects/ambient/potions.ts": "9d5f1e66dfa2da4d8d8dce2886860023e6822a7f38df81cbf10b3378eba74f7d"
+    "effects/ambient/potions.ts": "fc63aa420d15924d32b864c6cbea28e22bb6ff874eba2271d78ef47869088ea7"
   },
   "kind": "bubbles",
   "kind2": "vapour",
@@ -116,6 +116,32 @@
           "minimal steamless soup",
           "mild warm broth bubbles",
           "peaceful low heat cook"
+        ]
+      },
+      "inkBubbles": {
+        "e": [
+          "glowing bubbles rising from ink",
+          "luminous ink bubbles",
+          "glowing abyssal ink bubbles"
+        ],
+        "c": [
+          "bubbling dark ink bowl",
+          "cyan violet ink bubbles",
+          "magic inkwell rising bubbles",
+          "dark indigo liquid glow"
+        ]
+      },
+      "copperBoil": {
+        "e": [
+          "glowing copper boiling bubbles",
+          "molten copper boiling liquid",
+          "hot copper cauldron boil"
+        ],
+        "c": [
+          "copper vapour boiling bubbles",
+          "glowing bronze boiling pot",
+          "orange metallic liquid boil",
+          "boiling copper fluid steam"
         ]
       }
     },

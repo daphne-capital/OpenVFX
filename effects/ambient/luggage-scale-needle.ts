@@ -308,6 +308,8 @@ export default defineEffect({
   id: 'ambient.luggage-scale-needle',
   title: 'Luggage Scale Needle',
   category: 'ambient',
+  kind: 'hud',
+  objects: ['scaleDial'],
   source: 'luggage-scale-needle/hook-scale-brass-needle-overshoot',
   use: 'A brass indicator needle on a round hanging check-in scale dial swings past its target weight mark, springs back once, and settles cleanly onto the reading.',
   find: {
@@ -401,6 +403,13 @@ export default defineEffect({
       colors: ['#6b9cff', '#1f295c', '#7ef9ff'],
       speed: 0.78,
       params: { targetWeight: 0.58, overshootAngle: 0.65, dialGlow: 1.75, ticks: 18, glints: 0, counterDust: 20 },
+    },
+    redTremble: {
+      about: 'A dial needle trembling in the red zone under an intense crimson glow, quivering tightly around a high reading with no sparks or dust.',
+      colors: ['#ff2626', '#4a0810', '#ff3b2a'],
+      speed: 1.15,
+      glow: 1.45,
+      params: { dialRadius: 1.45, targetWeight: 0.84, overshootAngle: 0.42, needleDamping: 0.4, dialGlow: 1.8, ticks: 16, glints: 0, counterDust: 0 },
     },
   },
   build(fx) {

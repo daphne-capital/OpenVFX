@@ -137,6 +137,8 @@ export default defineEffect({
   id: 'ambient.potions',
   title: 'Simmering cauldron',
   category: 'ambient',
+  kind: 'bubbles',
+  objects: [],
   use: 'A pot, cauldron or flask simmers. Play it with the origin at the liquid\'s surface, in the middle of the pot, and stop it when the brew goes cold.',
   find: {
     en: ['cauldron', 'potion', 'bubbling', 'simmer', 'brew', 'boiling pot', 'witch brew', 'bubbles', 'broth', 'alchemy'],
@@ -178,6 +180,29 @@ export default defineEffect({
     simmer: {
       about: 'A lazy simmer: a few slow bubbles in a calm pot, with no steam or sparkle.',
       params: { rate: 0.8, wobble: 0.5, steam: 0, glints: 0, glow: 0.6 },
+    },
+    inkBubbles: {
+      about: 'Glowing cyan-violet bubbles rising from dark indigo ink with luminous surface glints.',
+      colors: ['#18d8f0', '#161233', '#8f3dff', '#b8f4ff'],
+      glow: 1.7,
+      params: { rate: 2.8, tension: 1.35, depth: 1.7, glow: 1.8, size: 1.15, wobble: 0.85, steam: 1.5, glints: 7 },
+      parts: {
+        broth: { colors: ['#181238', '#332470'], blend: 'normal', glow: 0.25 },
+        surface: { colors: ['#1b183d', '#5e70d4'], glow: 0.5 },
+        bubbles: { glow: 1.6, saturation: 1.2 },
+        steam: { colors: ['#2b225e'], blend: 'normal', glow: 0.25 },
+      },
+    },
+    copperBoil: {
+      about: 'Glowing molten copper boiling with brisk luminous bubbles, warm vapour and bright embers.',
+      colors: ['#ff6e20', '#cc3f0a', '#ffa44a', '#ffe2bd'],
+      glow: 1.8,
+      speed: 1.15,
+      params: { rate: 4, tension: 0.65, depth: 1.1, glow: 2, size: 0.92, wobble: 1.5, steam: 4.5, glints: 7 },
+      parts: {
+        bubbles: { glow: 1.8, saturation: 1.2 },
+        steam: { colors: ['#ff7d30'], glow: 1.2 },
+      },
     },
   },
   build(fx) {

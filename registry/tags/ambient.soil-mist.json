@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.soil-mist",
   "src": {
-    "effects/ambient/soil-mist.ts": "6e538e0ba95d25b89c4ae26e8ff9df58b70208133f616c46e1ed4328f38b49e0"
+    "effects/ambient/soil-mist.ts": "713a0ede45a88cb3e9e55075feef438fff6df59b53462111015d826877e9531d"
   },
   "kind": "fog",
   "kind2": null,
@@ -152,6 +152,20 @@
         "c": [
           "night garden",
           "moonlit field"
+        ]
+      },
+      "darkShore": {
+        "e": [
+          "mist surging over dark shore",
+          "dark shore sea mist",
+          "surging coastal mist",
+          "fog rolling over dark shore"
+        ],
+        "c": [
+          "sea fog over rocky coast",
+          "stormy beach ground mist",
+          "island shore fog swell",
+          "dark beach mist billows"
         ]
       }
     },

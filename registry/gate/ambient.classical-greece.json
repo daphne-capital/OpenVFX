@@ -4,12 +4,14 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/classical-greece.ts": "3769b328cc1e39ada35a847cbb116cd27d4bfa08cb8fc93e4d91ef0540ac330e",
+    "effects/ambient/classical-greece.ts": "55278a581381477fa0ce8d7d61b7f1e22c6cbb6ab3e7497e29c91382d7d16c26",
     "shapes/ambient-painted-hem.ts": "005eca65a1639086d3f453ce96df0fc49d7290589294c8881d4751b4bff72e58",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "disc-hole-zero"
+  ],
   "numbers": {
     "particles": 7,
     "particlesAtMax": 19,
@@ -38,13 +40,17 @@
       "polychrome",
       "candle",
       "dig",
-      "skim"
+      "skim",
+      "plasterPulse",
+      "woodSpotlight"
     ],
     "variantReach": {
       "polychrome": 3.81,
       "candle": 3.531,
       "dig": 4.05,
-      "skim": 3.89
+      "skim": 3.89,
+      "plasterPulse": 1.458,
+      "woodSpotlight": 3.83
     },
     "closest": {
       "id": "ambient.folk-horror",

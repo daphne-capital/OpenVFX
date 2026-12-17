@@ -83,6 +83,22 @@ export default defineEffect({
       parts: { lens: { off: true }, needle: { off: true }, tips: { colors: ['#a6adb8', '#7d8490'], glow: 0.35 } },
       glow: 0.9,
     },
+    streamingThreads: {
+      about: 'Fine loose threads streaming together in a long wave of sunlit gold and sky light, shedding glowing fibres from their swaying ends.',
+      colors: ['#f5b82e', '#e08a1e', '#3db8f5', '#fff0a8'],
+      params: { fiber: 0.16, knot: 0.4, reach: 2.3, spread: 0.3, wave: 1, pulseSpeed: 0.9, pulseLength: 0.5, fibres: 24, tipSize: 0.5 },
+      parts: {
+        lens: { off: true },
+        needle: { off: true },
+        knot: { off: true },
+        tips: { off: true },
+        pulse: { colors: ['#ffd84d', '#5cc8ff'], glow: 1.15 },
+        fibres: { size: 1.05, glow: 1.1 },
+      },
+      intensity: 1.35,
+      glow: 1.0,
+      wind: 12,
+    },
   },
   source: 'paradox/third-end-of-the-thread',
   build(fx) {

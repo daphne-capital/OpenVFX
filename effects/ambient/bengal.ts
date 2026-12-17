@@ -13,6 +13,8 @@ export default defineEffect({
   id: 'ambient.bengal',
   title: 'Mangrove creek at low tide',
   category: 'ambient',
+  kind: 'reflect',
+  objects: ['mud', 'roots'],
   use: 'A mangrove creek where the tide runs out: the water drains down its muddy bed, pale roots rise from it one after another and their reflections thin to silver lines. Place it at the middle of the creek bank.',
   find: {
     en: ['mangrove', 'tidal creek', 'low tide', 'tide going out', 'muddy creek', 'swamp roots', 'estuary', 'delta', 'ebb tide'],
@@ -57,6 +59,18 @@ export default defineEffect({
     still: {
       about: 'Just the creek and its roots: no drips and no glints.',
       parts: { drips: { off: true }, glints: { off: true } },
+    },
+    greenBank: {
+      about: 'Bright drops fall from mossy green roots over a glistening creek bank.',
+      colors: ['#67d6d0', '#69ac40', '#638f38', '#edffdb'],
+      params: { roots: 6, rootHeight: 0.65, lean: 1.35, drain: 0.84, sheen: 1.65, drips: 20, glints: 3, reflect: 0.55 },
+      parts: { drips: { size: 2.6, stretch: [0.8, 1.5] }, roots: { brightness: 0.65 }, mud: { brightness: 1.15 } },
+    },
+    wetSandbar: {
+      about: 'Turquoise water recedes to reveal a broad strip of glistening golden sand.',
+      colors: ['#24bac5', '#fac170', '#ffe4a6', '#fff6d9'],
+      params: { drain: 0.85, width: 0.8, sheen: 1.8, drips: 0, glints: 14 },
+      parts: { roots: { off: true }, reflections: { off: true }, glints: { size: 1.6 } },
     },
   },
   source: 'bengal/tidal-creek-drain',

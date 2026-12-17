@@ -159,6 +159,7 @@ export default defineEffect({
   id: 'ambient.interactive-fiction',
   title: 'Interactive fiction prompt',
   category: 'ambient',
+  objects: [],
   use: 'A text adventure or terminal screen waits for a command: a blinking block cursor at the end of a typed line. Place it where the command line sits.',
   find: {
     en: ['text adventure', 'interactive fiction', 'command line', 'terminal cursor', 'blinking cursor', 'caret', 'prompt', 'console', 'typing', 'hacker terminal'],
@@ -201,6 +202,15 @@ export default defineEffect({
     mini: {
       about: 'A small quiet line for a corner of the screen, with no sparks.',
       params: { lineSize: 0.75, sparks: 0, glow: 1.2, cursorWidth: 1.3 }, volume: 0.5,
+    },
+    cursorTint: {
+      about: 'A bright cyan cursor leaves a brief violet glow behind each step.',
+      colors: ['#6064ff', '#743dff', '#00b6d4', '#afffff'],
+      params: { typed: 4, typing: 3.5, sparks: 0, cursorWidth: 1.05, glow: 1.4, blink: 1.2, slowing: 0 },
+      parts: {
+        text: { off: true }, prompt: { off: true },
+        glow: { delay: 0.24, stretch: [0.91, 0.7], colors: ['#5f39ff', '#9653ff', '#8a4dff', '#ac94ff'] },
+      },
     },
   },
   build(fx) {

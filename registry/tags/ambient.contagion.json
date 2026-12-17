@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.contagion",
   "src": {
-    "effects/ambient/contagion.ts": "8391ced82c223838b21728c017a1a822a7b8a0c8ad334796b831ff3dff387398"
+    "effects/ambient/contagion.ts": "7d06f4ff885feb095e246499a048a9c34d8ac7d871d568165d44df1d8e0de901"
   },
   "kind": "vapour",
   "kind2": null,
@@ -130,6 +130,30 @@
           "gentle plain vapor puff",
           "no particles background haze",
           "smooth quiet cloud burst"
+        ]
+      },
+      "driftingFog": {
+        "e": [
+          "short bursts of drifting fog",
+          "drifting low overcast fog puff",
+          "short drifting fog burst"
+        ],
+        "c": [
+          "cool grey ground fog patch",
+          "seaside lane mist puff",
+          "billowing overcast vapor cloud"
+        ]
+      },
+      "wispyMist": {
+        "e": [
+          "wispy mist drifting off post",
+          "thin wispy mist drifting away",
+          "delicate pale mist wisps"
+        ],
+        "c": [
+          "moonlit fog collar on post",
+          "stretched silver mist ribbons",
+          "gentle drifting lake mist"
         ]
       }
     },

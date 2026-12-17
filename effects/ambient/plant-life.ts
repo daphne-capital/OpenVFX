@@ -16,6 +16,8 @@ export default defineEffect({
   id: 'ambient.plant-life',
   title: 'Light in a leaf',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['cells', 'columns'],
   use: 'A slice through a leaf with sunlight running down its tall cells and lighting the layer below: for a plant, a greenhouse or a lesson in photosynthesis. Play it at the middle of the leaf and stop it when the plant is done.',
   find: {
     en: ['leaf', 'photosynthesis', 'palisade cells', 'plant cells', 'sunlight in a leaf', 'leaf cross section', 'chloroplast', 'plant life', 'light through a leaf'],
@@ -42,6 +44,13 @@ export default defineEffect({
     spores: { default: 1, min: 0, max: 3, about: 'How many specks of light drift up through the cells; 0 for none.' },
   },
   variants: {
+    duskSpots: {
+      about: 'Mint green spots brighten in a slow wave across a leaf at dusk.',
+      colors: ['#352960', '#61ffc5', '#ba92ff', '#edffb5'],
+      parts: { columns: { off: true }, spores: { size: 2 } },
+      intensity: 1.35,
+      params: { rays: 0, spores: 1.35, cellSize: 0.34, columnHeight: 0.6, glow: 0.6, lightSpeed: 5, flash: 1.45 },
+    },
     twilight: {
       about: 'A dim leaf at dusk: faint violet light, a slow low pulse and a long slant of rays.',
       colors: ['#9a7bff', '#5c3fd0', '#d8c8ff', '#ffffff'], params: { glow: 0.1, flash: 0.6, lightSpeed: 5, lightAngle: 30, spores: 1.8 },

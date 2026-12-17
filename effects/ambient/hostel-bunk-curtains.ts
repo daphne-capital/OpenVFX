@@ -271,6 +271,8 @@ export default defineEffect({
   id: 'ambient.hostel-bunk-curtains',
   title: 'Hostel Bunk Curtains',
   category: 'ambient',
+  kind: 'strips',
+  objects: ['curtains', 'bunkRail'],
   source: 'hostel-bunk-curtains/bunk-curtain-stripe-sweep',
   use: 'A row of striped cotton hostel bunk curtains slides shut one panel after another along a brass-ring rail, settling with a gentle sway over a warm sliver of reading lamplight.',
   find: {
@@ -321,6 +323,14 @@ export default defineEffect({
       speed: 1.25,
       params: { panels: 2, rowWidth: 1.85, slideSpeed: 1.55, stripeWidth: 0.14, lintCount: 0 },
       parts: { lintFibres: { off: true } },
+    },
+    satinSlide: {
+      about: 'Two panels of violet satin slide shut with a silvery sheen along the folds.',
+      colors: ['#8653de', '#422084', '#cfcbff', '#ffffff'],
+      speed: 0.8,
+      glow: 0.65,
+      params: { panels: 2, rowWidth: 2.85, stripeWidth: 0.42, slideSpeed: 0.7, fabricSheen: 1.25, dustMotes: 0, lintCount: 0 },
+      parts: { hemLamp: { off: true }, bunkRail: { off: true }, railGlints: { off: true }, draftRibbons: { off: true }, light: { off: true } },
     },
     sunlitHostel: {
       about: 'A wide morning bunk row: four bright rose-and-coral striped curtains sweeping across with lively dust motes.',

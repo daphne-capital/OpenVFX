@@ -1,15 +1,15 @@
 {
   "id": "ambient.pirates",
-  "author": "build3-115",
+  "author": "build3-226",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ambient/pirates.ts": "2cf9219780b20f79c3971b99fcf207971e036165467f550c584a6bf37753a288",
+    "effects/ambient/pirates.ts": "b1f043a480123e696ee1216ba5fcdb7677158ca3dcaa28d42fcb4568a8852d1b",
     "shapes/ambient-parchment.ts": "2b9c50398fb8cd5982906bc7dd178a460744db11b84574cb8a3fd3e223b1ab86"
   },
   "sheet": "d8c5f3d89705df08710fdcb15a3f1695592ff185dc142af7f19d0ada15d0f60f",
-  "at": "2026-12-17T01:38:55.666Z",
+  "at": "2026-12-17T02:42:57.601Z",
   "history": []
 }

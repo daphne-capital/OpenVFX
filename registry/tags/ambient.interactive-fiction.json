@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.interactive-fiction",
   "src": {
-    "effects/ambient/interactive-fiction.ts": "a93f155af6c7126f6a2902f6c7e60aaea39a12a4556b5ad998a1821b9fa3f68c"
+    "effects/ambient/interactive-fiction.ts": "b1f5028b933d4afe2fab84fcf8ef85a2452221f13f6372d7b31f8539a7e53d76"
   },
   "kind": "other",
   "kind2": null,
@@ -129,6 +129,16 @@
         "c": [
           "minimal background cursor",
           "quiet corner text prompt"
+        ]
+      },
+      "cursorTint": {
+        "e": [
+          "glowing cursor leaving tint",
+          "blinking cyan cursor",
+          "cursor with violet afterglow"
+        ],
+        "c": [
+          "terminal caret"
         ]
       }
     },

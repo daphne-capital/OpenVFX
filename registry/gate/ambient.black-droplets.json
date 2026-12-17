@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/black-droplets.ts": "75cd834acc8891f5849c5faa2974f8f8655d09c957ee2f6afe5af7b0b915e534",
+    "effects/ambient/black-droplets.ts": "1132752a3c332ad54f3c07f01aee127eeebc9f443bed5d76649c4c2025f78395",
     "shapes/black-droplets.ts": "ea9a3dac150556cbc618f36f13b53f996a8069562847d446f6c74ebc09e34393"
   },
   "core": "6c72e12c",
@@ -37,14 +37,16 @@
       "crimsonInk",
       "moonlit",
       "voidFall",
-      "bareSwarm"
+      "bareSwarm",
+      "brownPowder"
     ],
     "variantReach": {
       "goldenSunbeam": 2.808,
       "crimsonInk": 2.808,
       "moonlit": 2.808,
       "voidFall": 2.808,
-      "bareSwarm": 2.662
+      "bareSwarm": 2.662,
+      "brownPowder": 2.808
     },
     "closest": {
       "id": "light.candle-metal-reflection",

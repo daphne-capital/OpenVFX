@@ -97,6 +97,8 @@ export default defineEffect({
   id: 'ambient.performance',
   title: 'Confetti',
   category: 'ambient',
+  kind: 'spray',
+  objects: [],
   use: 'A handful of confetti thrown over a crowd at a celebration; one strip catches the warm air and flashes edge to face before it settles. Play it above the heads of the crowd.',
   find: {
     en: ['confetti', 'paper strips', 'celebration', 'party', 'cheer', 'parade', 'tumbling paper', 'streamers', 'festival'],
@@ -137,6 +139,18 @@ export default defineEffect({
     ember: {
       about: 'Burnt-orange paper ash thrown up and swept down hard, a spent firework.',
       colors: ['#ff6a00', '#d9381e', '#a8240c', '#ffc66b'], params: { fall: 3.6, paper: 1.1, tumble: 3.4, curl: 1, amount: 40 }, parts: { updraft: { off: true } },
+    },
+    windblownScraps: {
+      about: 'Matte paper scraps swept sideways by a brisk wind, tumbling and fluttering as they drift.',
+      colors: ['#f0e2c8', '#c9a97c', '#d8d2c7', '#b08f65'], glow: 0, wind: 3.8,
+      params: { amount: 24, tumble: 3.8, curl: 0.95, fall: 1.05, paper: 1.15, strips: 3, spread: 2.4, updraft: 0.8 },
+      parts: { updraft: { off: true }, glints: { off: true }, light: { off: true }, strip: { offset: [-1.0, 0.5] } },
+    },
+    glowingStrips: {
+      about: 'Luminous golden-ivory and ember-edged paper strips rising and fluttering with a bright glow.',
+      colors: ['#fff099', '#ff5733', '#ffd23f', '#ffffff'], glow: 1.8,
+      params: { amount: 12, tumble: 3.5, curl: 0.95, updraft: 2.2, strips: 5, fall: 1.1, paper: 1.4, spread: 2.0 },
+      parts: { strip: { size: 1.25, brightness: 1.25 }, confetti: { size: 1.1, brightness: 1.3 }, glints: { size: 1.3 } },
     },
   },
   build(fx) {

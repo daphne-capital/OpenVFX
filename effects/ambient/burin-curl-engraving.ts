@@ -317,6 +317,8 @@ export default defineEffect({
   id: 'ambient.burin-curl-engraving',
   title: 'Burin Curl Engraving',
   category: 'ambient',
+  kind: 'glints',
+  objects: ['handle', 'shank'],
   use: 'Play at an engraving bench or craft inspect moment as a hardwood burin handle rolls in hand and lamp light settles onto its steel cutting edge.',
   find: {
     en: ['burin curl engraving', 'lozenge graver', 'hardwood handle turn', 'steel cutting edge', 'engraver bench', 'craft tool glint'],
@@ -338,6 +340,19 @@ export default defineEffect({
     benchDust: { default: 12, min: 0, max: 28, about: 'How many fine metal and bench dust specks drift down from the turning burin; 0 for none.' },
   },
   variants: {
+    chromeSpin: {
+      about: 'A polished steel handle spins and catches a white glint on its collar.',
+      colors: ['#364666', '#d5e6f5', '#b3ebff', '#ffffff'],
+      scale: 1.45,
+      params: { handleTurn: 2, turnSpeed: 1.38, burinLength: 1.8, bevelAngle: 0, shineStrength: 1.6, edgeStar: 0.42, benchDust: 0 },
+      parts: {
+        shank: { off: true },
+        shankShine: { offset: [-0.5, 0.065], stretch: [0.77, 0.35], speed: 1.3 },
+        handle: { offset: [0.56, 0] },
+        rollArc: { offset: [0.56, 0] },
+        edgeGlint: { offset: [-0.81, 0.18] },
+      },
+    },
     brassWorkshop: {
       about: 'Warm walnut hardwood grip, burnished brass ferrule and bright golden-white lamp gleam on the steel cutting point.',
       colors: ['#d4dce8', '#8c522b', '#f5c767', '#ffffff'],

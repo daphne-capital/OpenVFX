@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.poetry-visualized",
   "src": {
-    "effects/ambient/poetry-visualized.ts": "7ae320e418ce5e4813d2952a00dd93bdbf68c4e0936135c9b9d42a2aed26b8ae"
+    "effects/ambient/poetry-visualized.ts": "0d853651d5075233ee68783cef09f0dd427501a8fe6ee9f57621edaa872f39a3"
   },
   "kind": "other",
   "kind2": null,
@@ -117,6 +117,16 @@
           "sunset amber tide verse",
           "fiery twilight words",
           "glowing ember stanza"
+        ]
+      },
+      "fadingScroll": {
+        "e": [
+          "scrolling text fading to dark",
+          "horizontal text fade"
+        ],
+        "c": [
+          "silver words sliding in",
+          "poetry fading into darkness"
         ]
       }
     },

@@ -4,11 +4,13 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/poetry-visualized.ts": "7ae320e418ce5e4813d2952a00dd93bdbf68c4e0936135c9b9d42a2aed26b8ae",
+    "effects/ambient/poetry-visualized.ts": "0d853651d5075233ee68783cef09f0dd427501a8fe6ee9f57621edaa872f39a3",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
-  "warned": [],
+  "core": "6c72e12c",
+  "warned": [
+    "no-kind"
+  ],
   "numbers": {
     "particles": 10,
     "particlesAtMax": 30,
@@ -33,12 +35,14 @@
       "verse"
     ],
     "variants": [
+      "fadingScroll",
       "midnight",
       "gale",
       "hush",
       "ember"
     ],
     "variantReach": {
+      "fadingScroll": 4.578,
       "midnight": 5.031,
       "gale": 5.215,
       "hush": 4.9,

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.hostel-bunk-curtains",
   "src": {
-    "effects/ambient/hostel-bunk-curtains.ts": "165f07800144cbc4b93877b920a72fe03a1fa0605da797bc42232f14d6ce1149"
+    "effects/ambient/hostel-bunk-curtains.ts": "c68d812798213856f7f9341cc9f2f5609fff9e40074ad4f737284c9199a1d2c8"
   },
   "kind": "strips",
   "kind2": null,
@@ -118,6 +118,16 @@
           "four wide pink panels",
           "lively morning dust motes",
           "warm sunny bunk row"
+        ]
+      },
+      "satinSlide": {
+        "e": [
+          "glossy cloth slide sheen",
+          "silky drapes sliding shut",
+          "violet satin curtains"
+        ],
+        "c": [
+          "shimmering fabric folds"
         ]
       }
     },

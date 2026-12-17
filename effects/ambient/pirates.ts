@@ -147,6 +147,18 @@ export default defineEffect({
       params: { warmth: 1.2, mottle: 0.25, wisps: 0 },
       parts: { routes: { off: true }, marks: { off: true } },
     },
+    pencilMarks: {
+      about: 'Fine graphite pencil strokes and crosses on clean off-white paper that fade away while the sheet remains.',
+      colors: ['#6a6e78', '#6c707a', '#c8c3b6', '#f4f0e6'],
+      params: { routes: 3, reveal: 0.5, heat: 1.6, meander: 0.3, cross: 0.7, warmth: 0, wisps: 0, mottle: 0.12 },
+      parts: {
+        sheet: { colors: { primary: '#ebe6d8', secondary: '#c7c0b0', accent: '#dcd5c4', core: '#f4f0e6' } },
+        lamp: { off: true },
+        routes: { colors: { secondary: '#6c707a' }, glow: 0, alpha: 0.58, speed: 1.35 },
+        marks: { colors: { primary: '#a6aab2', core: '#d4d7dc' }, glow: 0, alpha: 0.62, speed: 1.35 },
+        wisps: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx);

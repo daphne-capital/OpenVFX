@@ -9,6 +9,8 @@ export default defineEffect({
   id: 'ambient.contagion',
   title: 'Puffball burst',
   category: 'ambient',
+  kind: 'vapour',
+  objects: [],
   use: 'A ripe puffball, spore pod or fungal growth splits open and puffs a drifting cloud of spores. Play it on the pod when the player steps on it or hits it; the cloud is carried off by the game\'s wind.',
   find: {
     en: ['puffball', 'spore cloud', 'spores', 'mushroom burst', 'fungus', 'pollen puff', 'spore pod', 'contagion', 'infection cloud', 'dust puff'],
@@ -52,6 +54,20 @@ export default defineEffect({
     puffOnly: {
       about: 'Only the soft cloud: no specks, stars or skin pieces, for a calm background puff.',
       params: { glints: 0, specks: 0, husk: 0 }, parts: { specks: { off: true }, glints: { off: true }, husk: { off: true } },
+    },
+    driftingFog: {
+      about: 'Short bursts of cool overcast fog that billow low and drift sideways across the ground.',
+      colors: ['#bac8d2', '#8294a3', '#dce6ec'],
+      params: { force: 0.55, density: 22, cloudSize: 1.4, lift: 0.12, spread: 2.2, specks: 0, glints: 0, husk: 0 },
+      parts: { pop: { off: true }, husk: { off: true }, specks: { off: true }, glints: { off: true }, light: { off: true }, cloud: { stretch: [1.3, 0.72], brightness: 0.85 } },
+      glow: 0.08, speed: 1.1, wind: 2.8, shake: 0, volume: 0.15,
+    },
+    wispyMist: {
+      about: 'Sparse, stretched ribbons of pale mist drifting gently off a post or lantern.',
+      colors: ['#bcd6ea', '#7494b2', '#e4f2fc'],
+      params: { force: 0.45, density: 12, cloudSize: 0.9, lift: 0.55, spread: 1.0, specks: 0, glints: 0, husk: 0 },
+      parts: { pop: { off: true }, husk: { off: true }, specks: { off: true }, glints: { off: true }, light: { off: true }, cloud: { stretch: [2.0, 0.42], brightness: 0.85 } },
+      glow: 0.2, speed: 0.75, wind: 2.8, shake: 0, volume: 0.1,
     },
   },
   build(fx) {

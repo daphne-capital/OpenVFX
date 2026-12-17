@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.folk-horror",
   "src": {
-    "effects/ambient/folk-horror.ts": "bbe9f18dc214104c1a8a7af5a9db3e0ee74b4195cc59e2fa58c7cb9fc7ea5114"
+    "effects/ambient/folk-horror.ts": "fdaf5a27a83504b5c72d60a8002db26753e033c0b0fc8aaa7d22766cade54328"
   },
   "kind": "strips",
   "kind2": null,
@@ -144,6 +144,20 @@
           "twilight bamboo poles wind",
           "evening dusk posts breeze",
           "sunset wind through pilings"
+        ]
+      },
+      "sunlitGrainDust": {
+        "e": [
+          "sunlit grain dust thinning",
+          "golden grain dust cloud",
+          "sunlit chaff drifting air",
+          "thinning harvest dust motes"
+        ],
+        "c": [
+          "threshing yard chaff cloud",
+          "warm wheat dust floating",
+          "sunbeam grain pollen haze",
+          "fading golden dust specks"
         ]
       }
     },

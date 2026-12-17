@@ -4,11 +4,11 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/potions.ts": "9d5f1e66dfa2da4d8d8dce2886860023e6822a7f38df81cbf10b3378eba74f7d",
+    "effects/ambient/potions.ts": "fc63aa420d15924d32b864c6cbea28e22bb6ff874eba2271d78ef47869088ea7",
     "shapes/ambient-potions.ts": "26197e62ec56a7c1ce537772068ed98b644034f53f105eeaf1f5082ea18a3f0b",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 8,
@@ -37,13 +37,17 @@
       "boil",
       "witchBrew",
       "elixir",
-      "simmer"
+      "simmer",
+      "inkBubbles",
+      "copperBoil"
     ],
     "variantReach": {
       "boil": 1.678,
       "witchBrew": 2.388,
       "elixir": 1.55,
-      "simmer": 1.6
+      "simmer": 1.6,
+      "inkBubbles": 2.013,
+      "copperBoil": 1.681
     },
     "closest": {
       "id": "nature.nature-magic",

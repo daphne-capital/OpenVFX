@@ -238,6 +238,8 @@ export default defineEffect({
   id: 'ambient.reversible-jacket-turn',
   title: 'Reversible Jacket Turn',
   category: 'ambient',
+  kind: 'peel',
+  objects: ['cloth'],
   source: 'reversible-jacket-turn/hemp-hood-half-turn',
   use: 'A draped hood-and-shoulder garment turns inside out in one sweeping motion, rolling its outer cloth away along a curved fold crease to reveal a fresh dyed lining; play on a character during a quick disguise or stance flip.',
   find: {
@@ -309,6 +311,14 @@ export default defineEffect({
       about: 'A dramatic stage-cloak flourish: oversized mantle, wide whipping hems, bright golden-ochre lining and lively glints.',
       colors: ['#f0a830', '#3d4f73', '#fff08a'],
       params: { cloakSize: 1.65, spinArc: 1.6, pivotRadius: 1.75, glints: 18 },
+    },
+    knitColorShift: {
+      about: 'A soft knitted garment shifting color from sage-teal yarn to warm berry-rose with gentle wool lint and no ground ring or whipping ribbons.',
+      colors: ['#d95f76', '#4fa39a', '#f2dfc4'],
+      glow: 0.35,
+      speed: 0.85,
+      params: { liningRevealSpeed: 0.6, foldDepth: 0.5, cloakSize: 1.45, lint: 22, glints: 0 },
+      parts: { seamRing: { off: true }, hemArcs: { off: true } },
     },
   },
   build(fx) {

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/renaissance.ts": "e673145cdc208cd1a7531e669507d364b3b04577a965b95fc456c8e694303a6c",
+    "effects/ambient/renaissance.ts": "a53f11dcbe0fd0c04e6a3ada57c56ab8cc268bec1d36cd2f40c8d70184e99da0",
     "shapes/ambient-plaster.ts": "270657e631ebd4d23044966059b54a6b3eb0ebf754c85744f1ca687d1c92a6cc"
   },
   "core": "6c72e12c",
@@ -37,7 +37,8 @@
       "plain",
       "dryingSoil",
       "adhesiveSeam",
-      "roadPaint"
+      "roadPaint",
+      "dryingSand"
     ],
     "variantReach": {
       "terracotta": 1.6,
@@ -46,7 +47,8 @@
       "plain": 1.6,
       "dryingSoil": 2.07,
       "adhesiveSeam": 1.6,
-      "roadPaint": 1.6
+      "roadPaint": 1.6,
+      "dryingSand": 2.08
     },
     "closest": {
       "id": "ambient.mazes",

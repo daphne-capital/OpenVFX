@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/folk-horror.ts": "bbe9f18dc214104c1a8a7af5a9db3e0ee74b4195cc59e2fa58c7cb9fc7ea5114"
+    "effects/ambient/folk-horror.ts": "fdaf5a27a83504b5c72d60a8002db26753e033c0b0fc8aaa7d22766cade54328"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -35,7 +35,8 @@
       "bloodMoon",
       "moonlit",
       "sparse",
-      "eveningPoles"
+      "eveningPoles",
+      "sunlitGrainDust"
     ],
     "variantReach": {
       "storm": 2.898,
@@ -43,7 +44,8 @@
       "bloodMoon": 2.647,
       "moonlit": 2.707,
       "sparse": 2.257,
-      "eveningPoles": 2.943
+      "eveningPoles": 2.943,
+      "sunlitGrainDust": 2.73
     },
     "closest": {
       "id": "trail.streaming-braid",

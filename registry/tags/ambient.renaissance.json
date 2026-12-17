@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.renaissance",
   "src": {
-    "effects/ambient/renaissance.ts": "e673145cdc208cd1a7531e669507d364b3b04577a965b95fc456c8e694303a6c"
+    "effects/ambient/renaissance.ts": "a53f11dcbe0fd0c04e6a3ada57c56ab8cc268bec1d36cd2f40c8d70184e99da0"
   },
   "kind": "creep",
   "kind2": null,
@@ -148,6 +148,18 @@
         ],
         "c": [
           "traffic line repair"
+        ]
+      },
+      "dryingSand": {
+        "e": [
+          "wet dark sand drying pale",
+          "wet sand drying pale",
+          "dark sand lightening as drying",
+          "damp beach sand drying out"
+        ],
+        "c": [
+          "wet sand patch evaporating",
+          "reclamation sand fill drying"
         ]
       }
     },

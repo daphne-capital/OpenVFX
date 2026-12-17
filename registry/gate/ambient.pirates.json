@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/pirates.ts": "2cf9219780b20f79c3971b99fcf207971e036165467f550c584a6bf37753a288",
+    "effects/ambient/pirates.ts": "b1f043a480123e696ee1216ba5fcdb7677158ca3dcaa28d42fcb4568a8852d1b",
     "shapes/ambient-parchment.ts": "2b9c50398fb8cd5982906bc7dd178a460744db11b84574cb8a3fd3e223b1ab86"
   },
   "core": "6c72e12c",
@@ -37,14 +37,16 @@
       "lantern",
       "crowded",
       "blueprint",
-      "amberWarmth"
+      "amberWarmth",
+      "pencilMarks"
     ],
     "variantReach": {
       "faded": 1.87,
       "lantern": 1.87,
       "crowded": 1.87,
       "blueprint": 1.87,
-      "amberWarmth": 1.87
+      "amberWarmth": 1.87,
+      "pencilMarks": 1.87
     },
     "closest": {
       "id": "ambient.mazes",

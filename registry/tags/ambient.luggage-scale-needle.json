@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.luggage-scale-needle",
   "src": {
-    "effects/ambient/luggage-scale-needle.ts": "e4d5c148c29ecb51263f9bac0ea5012dd8d3dd1e602d761db2f493d57e84c82d"
+    "effects/ambient/luggage-scale-needle.ts": "ea4f686f62b70c10b5c513ba79a6a3aa833a5a6a4e4280d0d64ba2b58e2dc0b9"
   },
   "kind": "hud",
   "kind2": null,
@@ -129,6 +129,19 @@
         ],
         "l": [
           "midnight terminal check in"
+        ]
+      },
+      "redTremble": {
+        "e": [
+          "dial needle trembling red glow",
+          "trembling red gauge needle",
+          "red glowing dial needle"
+        ],
+        "c": [
+          "quivering crimson meter pointer",
+          "red zone needle vibration",
+          "glowing crimson pressure dial",
+          "crimson backlit dial tremble"
         ]
       }
     },

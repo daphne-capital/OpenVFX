@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.classical-greece",
   "src": {
-    "effects/ambient/classical-greece.ts": "3769b328cc1e39ada35a847cbb116cd27d4bfa08cb8fc93e4d91ef0540ac330e"
+    "effects/ambient/classical-greece.ts": "55278a581381477fa0ce8d7d61b7f1e22c6cbb6ab3e7497e29c91382d7d16c26"
   },
   "kind": "lightcast",
   "kind2": null,
@@ -118,6 +118,32 @@
           "long horizontal light ray",
           "persistent wave relief",
           "grazing wall illumination"
+        ]
+      },
+      "plasterPulse": {
+        "e": [
+          "pulsing plaster ornament light",
+          "glowing plaster frieze pulse",
+          "warm pulsing stucco relief"
+        ],
+        "c": [
+          "parlour ceiling rose glow",
+          "breathing cream moulding light",
+          "soft ivory relief shimmer",
+          "pulsing carved cornice glow"
+        ]
+      },
+      "woodSpotlight": {
+        "e": [
+          "spotlight sliding over painted wood",
+          "moving beam on painted woodwork",
+          "sliding spotlight painted trim"
+        ],
+        "c": [
+          "beam sweeping lacquered wood",
+          "warm torchlight on folk paint",
+          "gliding spotlight carved wood",
+          "painted wood panel spotlight"
         ]
       }
     },

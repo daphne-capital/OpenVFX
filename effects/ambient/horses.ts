@@ -19,6 +19,8 @@ export default defineEffect({
   id: 'ambient.horses',
   title: 'Clod kick from hooves',
   category: 'ambient',
+  kind: 'spray',
+  objects: [],
   use: 'A horse gallops over soft ground (sand, mud, turf): play it at the hooves, facing right, and it kicks clods back from each stride. Flip it with mirror for a horse running left.',
   find: {
     en: ['clod kick', 'horse hooves', 'galloping', 'hoof dirt', 'mud spray', 'kicked up dirt', 'horse riding', 'sand kick', 'turf', 'stampede', 'dust trail'],
@@ -62,6 +64,12 @@ export default defineEffect({
     trot: {
       about: 'A slow trot: three short strides with a few small clods and little dust.',
       params: { strides: 3, reach: 1, clods: 5, weight: 0.8, kick: 0.8, grit: 10, dust: 2 }, volume: 0.7,
+    },
+    dustRibbon: {
+      about: 'A continuous low ribbon of fine hoof dust trailing along a dry lane, with no heavy clods.',
+      colors: ['#9e7b54', '#c7a478', '#e2c99e'], speed: 0.7, density: 1.5, stretch: [1.15, 0.6], glow: 0.1, volume: 0.55,
+      params: { strides: 5, reach: 0.8, clods: 2, weight: 1.5, fan: 0.35, kick: 0.6, grit: 18, dust: 8 },
+      parts: { clods: { off: true }, glints: { off: true }, light: { off: true }, dust: { size: 1.65 }, grit: { size: 0.75 }, scuff: { size: 0.75 } },
     },
   },
   build(fx) {

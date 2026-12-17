@@ -218,6 +218,7 @@ export default defineEffect({
   id: 'ambient.poetry-visualized',
   title: 'Tide lines',
   category: 'ambient',
+  objects: [],
   use: 'Lines of a short verse wash across a dark page like a slow tide, each pulling back and leaving its last word glowing; give the verse as the play text, lines split by "/", up to three.',
   find: {
     en: ['poetry', 'spoken word', 'verse', 'tide lines', 'poem text', 'lyrics reveal', 'text wash', 'kinetic typography'],
@@ -243,6 +244,12 @@ export default defineEffect({
     afterglow: { default: 1, min: 0.4, max: 1.8, about: 'How brightly the last word glows once the tide has left it.' },
   },
   variants: {
+    fadingScroll: {
+      about: 'Silver lines scroll in from the left and fade into the dark, leaving their last words to dim together.',
+      colors: ['#e6edf7', '#b4c5dd', '#8293b0'], glow: 0, speed: 0.85,
+      params: { lineSpeed: 0.65, driftAngle: 0, reach: 2.65, lineSize: 1.08, lineGap: 1.6, foam: 0 },
+      parts: { tide: { off: true }, afterglow: { off: true } },
+    },
     midnight: {
       about: 'A deep blue night tide with a pale moon-white last word.',
       colors: ['#4aa0ff', '#1a2c78', '#d8ecff'], params: { afterglow: 1.4, foam: 6 },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.candles",
   "src": {
-    "effects/ambient/candles.ts": "a54eeea0d36f591e40e4cdbcd4b45298f39074a3fc61c4ed69b129768cccd389"
+    "effects/ambient/candles.ts": "06377f430ef41389d57e0eb90d201b8c0ab53d0275583ede8d76beaaedf800fc"
   },
   "kind": "flame",
   "kind2": null,
@@ -130,6 +130,30 @@
           "waxless flaring torchlight",
           "bright dungeon torch fire",
           "big flickering sconce"
+        ]
+      },
+      "redWax": {
+        "e": [
+          "red wax warming amber glow",
+          "crimson wax candle amber light",
+          "red pillar candle warm glow"
+        ],
+        "c": [
+          "warm sealing wax glow",
+          "soft amber candle halo",
+          "glowing red wax light"
+        ]
+      },
+      "windFire": {
+        "e": [
+          "tall fire leaning in wind",
+          "windblown tall flame embers",
+          "tall waxless fire gust"
+        ],
+        "c": [
+          "bonfire flame tongue wind",
+          "leaning fire sparks smoke",
+          "wind swept roaring flame"
         ]
       }
     },

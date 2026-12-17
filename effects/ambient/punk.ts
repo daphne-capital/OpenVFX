@@ -23,6 +23,8 @@ export default defineEffect({
   id: 'ambient.punk',
   title: 'Cut-and-paste lettering',
   category: 'ambient',
+  kind: 'glyph',
+  objects: ['sheet'],
   use: 'A ransom-note headline assembles itself: letters cut from mismatched paper flutter down one by one and are glued in a row. Play it where a title or a word should appear; pass the word as the text.',
   find: {
     en: ['punk', 'zine', 'ransom note', 'cut-out letters', 'collage', 'paste up', 'glue', 'scrap paper', 'cut and paste', 'headline'],
@@ -68,6 +70,17 @@ export default defineEffect({
     slow: {
       about: 'A careful, patient assembly: scraps drift down slowly and are pasted one at a time.',
       speed: 0.6, params: { pace: 0.2, flutter: 1.4 },
+    },
+    greenBadge: {
+      about: 'A green badge where dark ink letters stamp into place one by one without cutout scraps or confetti.',
+      colors: ['#22dd55', '#157a35', '#86f7a4', '#22dd55'],
+      params: { drop: 0.5, flutter: 0, tilt: 0, pace: 0.14, tear: 0, curl: 0, glue: 0, confetti: 0 },
+      parts: {
+        sheet: { stretch: [1.08, 1.2] },
+        letters: { offset: [0, 0.05] },
+        scraps: { off: true },
+        confetti: { off: true },
+      },
     },
   },
   build(fx) {

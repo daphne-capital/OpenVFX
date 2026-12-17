@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/pack-bell-ripple.ts": "eb240a495af0ca0421f0a042acdff5666b5854b40d616bece2a49a8cf80fb1eb",
+    "effects/ambient/pack-bell-ripple.ts": "94714808b109367b049f56232c64b4ad65bae4ebc0e3bd15b88bd2de70288f78",
     "shapes/ambient-pack-bell-ripple.ts": "da855961322dc421835724ae61565a17e4c459cdd5979221b7878a99a69048ec"
   },
   "core": "6c72e12c",
@@ -40,14 +40,18 @@
       "silkNight",
       "heavyTrot",
       "quietHalt",
-      "windyStrap"
+      "windyStrap",
+      "stillingChimes",
+      "strainedHarness"
     ],
     "variantReach": {
       "brassCaravan": 2.29,
       "silkNight": 2.519,
       "heavyTrot": 2.862,
       "quietHalt": 1.923,
-      "windyStrap": 2.487
+      "windyStrap": 2.487,
+      "stillingChimes": 2.374,
+      "strainedHarness": 2.29
     },
     "closest": {
       "id": "ambient.bridge-deck-shaking-mist",

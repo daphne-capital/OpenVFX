@@ -130,6 +130,16 @@ export default defineEffect({
       params: { patchWidth: 0.45, patchHeight: 0.66, rough: 1.1, grain: 1.8, tone: 0, glints: 0, sheen: 0, dryingSpeed: 0.95 },
       parts: { seam: { off: true } },
     },
+    dryingSand: {
+      about: 'Dark waterlogged sand dries from its ragged edges inward to a pale, gritty dry bed.',
+      colors: ['#f2e4c4', '#362c22', '#dcc99e', '#fff9e8'], stretch: [1.3, 0.72], glow: 0.1, volume: 0.2,
+      params: { dryingSpeed: 0.9, patchWidth: 0.7, patchHeight: 0.56, rough: 1.2, grain: 2, tone: 0, sheen: 0, glints: 12 },
+      parts: {
+        seam: { off: true },
+        sheen: { off: true },
+        glints: { size: 0.6, opacity: 0.65, glow: 0.45 },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

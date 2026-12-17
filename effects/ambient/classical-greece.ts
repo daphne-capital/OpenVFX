@@ -21,6 +21,8 @@ export default defineEffect({
   id: 'ambient.classical-greece',
   title: 'Raking light traces',
   category: 'ambient',
+  kind: 'lightcast',
+  objects: ['lamp'],
   use: 'A low lamp skims a pale statue, wall or relief and lifts faint painted ornament out of the stone, then lets it fade as the light moves on; play it on the statue and stop it when the scene ends.',
   find: {
     en: ['raking light', 'painted statue', 'polychrome', 'greek key', 'meander', 'lamp sweep', 'hidden paint', 'ancient pigment', 'museum reveal', 'torch reveal', 'ornament reveal'],
@@ -60,6 +62,22 @@ export default defineEffect({
     skim: {
       about: 'A very low raking light: a long flat beam from the side that shows the key and the waves only, in a tall band that stays lit a long while.',
       params: { rake: 8, height: 1.9, linger: 1.5, density: 9 }, parts: { rosettes: { off: true } },
+    },
+    plasterPulse: {
+      about: 'Warm light pulsing gently across pale plaster ornament, glowing bright then fading smoothly.',
+      colors: ['#f5ead6', '#dfd0b8', '#ffdf9e', '#fff6dc'],
+      speed: 1.25,
+      glow: 2.0,
+      params: { span: 1.35, height: 1.9, density: 4, reveal: 1.8, linger: 2.5, sweep: 0.5, flecks: 0 },
+      parts: { lamp: { off: true }, beam: { off: true } },
+    },
+    woodSpotlight: {
+      about: 'A warm spotlight beam and pool sliding across lacquered red, green and ochre painted wooden ornament.',
+      colors: ['#e04832', '#389474', '#f0b243', '#fff4d4'],
+      speed: 0.85,
+      glow: 1.25,
+      params: { span: 2.2, height: 1.5, rake: 48, density: 6, reveal: 1.15, linger: 0.65, sweep: 0.85, flecks: 8 },
+      parts: { lamp: { off: true }, beam: { colors: '#ffedc2', brightness: 1.35 } },
     },
   },
   source: 'classical-greece/traces-under-raking-light',
