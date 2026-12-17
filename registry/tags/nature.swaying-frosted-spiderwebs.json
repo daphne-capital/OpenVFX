@@ -2,6 +2,48 @@
   "v": 1,
   "id": "nature.swaying-frosted-spiderwebs",
   "search": {
+    "en": {
+      "e": [
+        "frost covered web swaying",
+        "frozen cobweb trembling",
+        "spiderweb sparkling with ice",
+        "wind rocking frosty spider silk",
+        "orb web with ice beads",
+        "glistening winter cobweb",
+        "dew dotted web swaying"
+      ],
+      "c": [
+        "spider web in breeze",
+        "icy silk strands",
+        "beaded cobweb",
+        "dew drops on web",
+        "shimmering radial web",
+        "scalloped spider threads",
+        "gossamer moving in wind",
+        "web catching morning light",
+        "frost crystals on silk",
+        "quivering spiderweb loop"
+      ],
+      "l": [
+        "winter garden",
+        "abandoned window",
+        "cold attic",
+        "haunted woodland",
+        "morning frost",
+        "delicate ice lace"
+      ]
+    },
+    "zh": {
+      "e": [
+        "结霜蛛网随风摇动",
+        "冰晶挂满蜘蛛网",
+        "带露珠的蛛网摇曳"
+      ],
+      "c": [
+        "晨露蛛丝",
+        "冰冻蛛网"
+      ]
+    },
     "variants": {
       "glowingDew": {
         "e": [
@@ -11,7 +53,30 @@
         "c": [
           "shimmering beaded spider silk"
         ]
+      },
+      "deepFreeze": {
+        "e": [
+          "stiff web encrusted with ice",
+          "slow swaying blue ice web"
+        ],
+        "c": [
+          "thick frost lace",
+          "heavy frozen strands"
+        ]
+      },
+      "tornSilk": {
+        "e": [
+          "loose amber cobweb fluttering",
+          "sparse web with sagging loops"
+        ],
+        "c": [
+          "draughty attic web",
+          "fast trembling silk"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:17:08.483Z",
+    "src": "07839d25b4714e7b0cdc14d08ef9bf46cac1729f0e38b818ada0d756290d451d"
   }
 }

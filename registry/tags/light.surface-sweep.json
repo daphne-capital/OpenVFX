@@ -2,6 +2,46 @@
   "v": 1,
   "id": "light.surface-sweep",
   "search": {
+    "en": {
+      "e": [
+        "soft shadow sliding across floor",
+        "curved light boundary moving",
+        "single diffuse light sweep",
+        "blurred diagonal highlight passing",
+        "light and shade wipe",
+        "soft gradient crossing a panel"
+      ],
+      "c": [
+        "passing patch of light",
+        "angled shadow sweep",
+        "floor lighting transition",
+        "sliding edge of shade",
+        "broad surface sheen",
+        "curved highlight band",
+        "gentle light wash",
+        "shifting shadow line",
+        "diffuse reflection moving right",
+        "panel shine pass"
+      ],
+      "l": [
+        "ambient light change",
+        "passing cloud shade",
+        "window glow",
+        "interface highlight",
+        "soft lighting transition",
+        "polished floor reflection"
+      ]
+    },
+    "zh": {
+      "e": [
+        "柔和光影扫过地面",
+        "弧形明暗交界移动"
+      ],
+      "c": [
+        "面板扫光",
+        "渐变阴影滑过"
+      ]
+    },
     "variants": {
       "tickingShadow": {
         "e": [
@@ -12,7 +52,30 @@
           "moving shade",
           "clocklike shadow movement"
         ]
+      },
+      "skylight": {
+        "e": [
+          "wide skylight wash across floor"
+        ],
+        "c": [
+          "pale daylight drifting",
+          "broad sky reflection",
+          "open floor sunlight"
+        ]
+      },
+      "copperGlint": {
+        "e": [
+          "narrow copper glint sliding across"
+        ],
+        "c": [
+          "polished metal streak",
+          "short warm reflection",
+          "copper strip shine"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:17:08.467Z",
+    "src": "dd97e9c1133759b4b41cd6737afd7aa957b639c2de4698e8547eafc5abe233f8"
   }
 }

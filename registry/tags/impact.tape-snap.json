@@ -2,6 +2,46 @@
   "v": 1,
   "id": "impact.tape-snap",
   "search": {
+    "en": {
+      "e": [
+        "finish tape snapping apart",
+        "striped ribbon ripping in half",
+        "race tape whipping back",
+        "barrier ribbon snapping with sparks",
+        "torn tape ends recoiling",
+        "finish ribbon splits at center"
+      ],
+      "c": [
+        "breaking through caution tape",
+        "taut ribbon tearing",
+        "tape break flash",
+        "striped band pulling apart",
+        "ribbon ends curling back",
+        "finish line breakthrough",
+        "racing ribbon snapback",
+        "ribbon tearing with streaks",
+        "safety tape rupture",
+        "spark at breaking point"
+      ],
+      "l": [
+        "race victory",
+        "crossing the finish line",
+        "barrier cleared",
+        "sprint finish",
+        "track event win",
+        "checkpoint breakthrough"
+      ]
+    },
+    "zh": {
+      "e": [
+        "终点彩带绷断",
+        "警戒带断裂回弹"
+      ],
+      "c": [
+        "冲线瞬间",
+        "丝带断裂闪光"
+      ]
+    },
     "variants": {
       "frameHalves": {
         "e": [
@@ -11,7 +51,30 @@
         "c": [
           "ribbon tearing between brackets"
         ]
+      },
+      "photoFinish": {
+        "e": [
+          "wide finish ribbon shedding fibers"
+        ],
+        "c": [
+          "race tape fraying",
+          "broad victory ribbon tear",
+          "finish line fiber burst"
+        ]
+      },
+      "laserWire": {
+        "e": [
+          "glowing wire snapping with trails"
+        ],
+        "c": [
+          "laser seal breaking",
+          "slow luminous recoil",
+          "twin bright wire wakes"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T21:17:08.467Z",
+    "src": "5765ce4095076a2ae2821cd08c8557fd90620284e39a8337fa27b84dab452667"
   }
 }
