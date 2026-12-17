@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.molten-glass-bead-limbs",
   "src": {
-    "effects/fire/molten-glass-bead-limbs.ts": "84681fd39abeb8c5b17181a4e8d15fba582d2479d190a0d04a4be2c2285a282e"
+    "effects/fire/molten-glass-bead-limbs.ts": "993444560dd3ebcd22d568d73e1c4ff0a9adc0ff50ae4416b89b70c27ff364d2"
   },
   "kind": "motes",
   "kind2": "rings",
@@ -117,6 +117,24 @@
           "rapid tight attraction rings",
           "dense green orb streams",
           "unstable compact core"
+        ]
+      },
+      "roseGlass": {
+        "e": [
+          "faint pink glass glow",
+          "soft rose glass figure"
+        ],
+        "c": [
+          "dim pink glass heart"
+        ]
+      },
+      "risingGlassPulse": {
+        "e": [
+          "pulsing glass brightness rising",
+          "blue glass glowing white"
+        ],
+        "c": [
+          "pulsing glass heart"
         ]
       }
     },

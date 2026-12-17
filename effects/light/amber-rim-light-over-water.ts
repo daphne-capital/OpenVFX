@@ -369,6 +369,22 @@ export default defineEffect({
       speed: 1.15,
       pitch: 1.05,
     },
+    planetHorizonRim: {
+      about: 'Bright cyan-white atmospheric horizon rim glowing slowly along a wide curved planetary limb against dark space.',
+      speed: 0.6,
+      glow: 1.5,
+      intensity: 1.1,
+      colors: ['#4fd8ff', '#071124', '#f2fdff'],
+      params: { span: 3.65, rimThickness: 1.65, crestArch: 0.82, shimmer: 0.55, raySpread: 0.25, glintRate: 0, mistRate: 0 },
+      parts: {
+        rimHalo: { off: true },
+        waterReflection: { off: true },
+        rippleBands: { off: true },
+        waterGlints: { off: true },
+        mistMotes: { off: true },
+      },
+      pitch: 0.78,
+    },
   },
   build(fx) {
     make(fx, false);

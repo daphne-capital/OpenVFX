@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ambient.open-world",
   "src": {
-    "effects/ambient/open-world.ts": "b9587023458b3927c84dbe350de840e6a0be628e64674d7e51a94921319e602f"
+    "effects/ambient/open-world.ts": "5f093069c31924f27d64f41d5ce6ef1a729a25385ad78fcb8f45d2860a82feaf"
   },
   "kind": "fog",
   "kind2": null,
@@ -127,6 +127,21 @@
           "mystic purple shroud",
           "sparkling spell mist",
           "enchanted rim peel"
+        ]
+      },
+      "mountainWisps": {
+        "e": [
+          "clearing mountain cloud wisps",
+          "mountain cloud wisps clearing",
+          "alpine mist wisps parting",
+          "windblown summit clouds clearing"
+        ],
+        "c": [
+          "thin high altitude cloud parting",
+          "mountain fog drifting away",
+          "chinook arch cloud wisps",
+          "pale mountain haze lifting",
+          "windswept cloud veil clearing"
         ]
       }
     },

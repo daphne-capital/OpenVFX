@@ -99,6 +99,8 @@ export default defineEffect({
   id: 'ice.frost',
   title: 'Freezing over',
   category: 'ice',
+  kind: 'creep',
+  objects: ['needle'],
   use: 'Water freezes where a needle touches it: a white star blooms, then a cloudy front rolls out and sets the surface solid. Play it on the pool or puddle to be frozen.',
   find: {
     en: ['freezing water', 'frost bloom', 'ice spreading', 'freeze', 'ice crystal', 'frozen pond', 'frost', 'ice over', 'cold snap'],
@@ -143,6 +145,12 @@ export default defineEffect({
     puddle: {
       about: 'A small puddle: a little pool that freezes in a moment with a few tiny glints.',
       params: { poolSize: 0.7, shards: 3, mist: 4, glints: 4 },
+    },
+    dawnPuddle: {
+      about: 'A calm dawn puddle shifting from blue-hour water to rosy pink light with soft shimmer and mist.',
+      colors: ['#ff6fa5', '#247eff', '#ff94bd', '#ffe6f0'],
+      params: { poolSize: 1, spreadSpeed: 0.8, clarity: 0.75, roughness: 0.35, armLength: 0, seeds: 5, mist: 6, glints: 8, shards: 0 },
+      parts: { needle: { off: true }, star: { off: true }, shards: { off: true } },
     },
   },
   build(fx) {

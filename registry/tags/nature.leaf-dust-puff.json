@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "nature.leaf-dust-puff",
+  "search": {
+    "variants": {
+      "uncurlGreen": {
+        "e": [
+          "brown leaf uncurling green",
+          "dry leaf uncurling green",
+          "leaf uncurling into green"
+        ],
+        "c": [
+          "leaf turning green",
+          "reviving dry leaf"
+        ]
+      }
+    }
+  }
+}

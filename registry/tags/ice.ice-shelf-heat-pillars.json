@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-shelf-heat-pillars",
   "src": {
-    "effects/ice/ice-shelf-heat-pillars.ts": "3ddee452baea1ce542286950e3ca98e7d8df007cb0215e5090eef3a86e0189aa"
+    "effects/ice/ice-shelf-heat-pillars.ts": "efe370e12882b998a9fb620e3ea4462c754b9021058327e3305617407e261f2c"
   },
   "kind": "vapour",
   "kind2": "glow",
@@ -128,6 +128,19 @@
           "still wide dawn ceiling",
           "peaceful uniform warm shine",
           "minimal gentle underglow"
+        ]
+      },
+      "meltGlow": {
+        "e": [
+          "melting ice blurring into glow",
+          "ice dissolving into bright glow",
+          "glowing melting ice shelf"
+        ],
+        "c": [
+          "luminous thawing ice light",
+          "crystalline ice soft glow mist",
+          "radiant melting frost flecks",
+          "frozen slab melting into light"
         ]
       }
     },

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sweeping-kick-dust-fan",
   "src": {
-    "effects/earth/sweeping-kick-dust-fan.ts": "b153589660256089324a964c2345addc90e894622e9fae0ec2795e6c1f6596e4"
+    "effects/earth/sweeping-kick-dust-fan.ts": "ef2eb6835f4ae19d5c9c9d557043acc24b36f6b2209e741fcdc1578d2c7d7639"
   },
   "kind": "vapour",
   "kind2": "spray",
@@ -125,6 +125,20 @@
           "short snappy dirt puff",
           "narrow foot flick",
           "fast settling dust"
+        ]
+      },
+      "goldenGlitterWave": {
+        "e": [
+          "golden sand glitter wave",
+          "sparkling gold dune wave",
+          "shimmering golden sand sweep"
+        ],
+        "c": [
+          "glittering desert sand crest",
+          "gold sparkle dust wave",
+          "sunlit gold grain spray",
+          "luminous sand shimmer wave",
+          "beach dune sparkle sweep"
         ]
       }
     },

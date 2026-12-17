@@ -82,6 +82,8 @@ export default defineEffect({
   id: 'energy.energy',
   title: 'Blade shadow sweep',
   category: 'energy',
+  kind: 'shadow',
+  objects: ['grass', 'hedge', 'tower', 'rotor'],
   use: 'A wind farm on a green ridge: play it at the tower\'s foot for turning blades whose long shadows sweep the grass; stop it when the wind drops.',
   find: {
     en: ['wind turbine', 'blade shadow', 'wind farm', 'turbine shadow', 'shadow flicker', 'clean energy', 'wind power', 'sunset shadows'],
@@ -117,6 +119,12 @@ export default defineEffect({
     mini: {
       about: 'A small turbine on a small patch of grass, with no hedgerow.',
       scale: 0.7, params: { bladeLength: 0.8, field: 1.8, blades: 3 }, parts: { hedge: { off: true } },
+    },
+    shrinkingShadow: {
+      about: 'A long shadow stretches across a patch of grass and shrinks back toward its centre.',
+      colors: ['#9bbe55', '#639371', '#cee581', '#fff6c0'], glow: 0,
+      params: { blades: 2, sweep: 0, bladeLength: 0.65, field: 3.2, dusk: 1.7, needle: 1.75, penumbra: 0.9, pollen: 0 },
+      parts: { tower: { off: true }, rotor: { off: true }, hedge: { off: true }, sun: { off: true } },
     },
     frost: {
       about: 'A cold, pale field under a slow rotor: icy blue, two blades, no pollen.',

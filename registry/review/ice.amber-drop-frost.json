@@ -1,15 +1,15 @@
 {
   "id": "ice.amber-drop-frost",
-  "author": "astra-build-16",
+  "author": "build3-275",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/amber-drop-frost.ts": "68e786ddd8f55a6d532de59edad6dd038a8d0d4b0874d827f281cefa612ba36b",
+    "effects/ice/amber-drop-frost.ts": "07ef6b555ae07159100ff9dbebdf0f45acd2875744228e6769954a2698a0683f",
     "shapes/amber-drop-frost.ts": "9d587373a88188930b35422c416b81c355a6a071a2080634a5c4afee9435ef18"
   },
   "sheet": "32f72470437743d913f7a07397b500b714199658f29dd41313f440d152554ea0",
-  "at": "2026-12-16T23:51:11.034Z",
+  "at": "2026-12-17T03:18:37.362Z",
   "history": []
 }

@@ -1,15 +1,15 @@
 {
   "id": "fire.dimming-lamp-flame-hex",
-  "author": "neon",
+  "author": "astra-build-140",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/fire/dimming-lamp-flame-hex.ts": "56958da81dfccdffb3450a726a80f4526ab3c657760e1d111b78ca754f5b36cc",
+    "effects/fire/dimming-lamp-flame-hex.ts": "309effa1030979583be68660b89895c30427b50f58be52d07777083355489b45",
     "shapes/fire-dimming-lamp-flame-hex.ts": "1ac73c1504b61c13c0d4a1fa8513ca6b82839628cd7e3a5c54e6b6220b313e43"
   },
   "sheet": "fb9bd0ada0584d1fdb06b6a07d7313691f9d151a71bbc26871faf39870fc9cb4",
-  "at": "2026-12-15T13:26:50.772Z",
+  "at": "2026-12-17T03:16:28.182Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ski-carving-snow-spray",
   "src": {
-    "effects/ice/ski-carving-snow-spray.ts": "b8663b3d1d387b581a333dc79b04263640abae602bdb332854a1428dfd03b219"
+    "effects/ice/ski-carving-snow-spray.ts": "254ad50356603a95dee521f1ae8912e912acb871a8f43c5b8f32822f33bba31f"
   },
   "kind": "spray",
   "kind2": null,
@@ -115,6 +115,26 @@
         "c": [
           "soft alpine vapor spray",
           "cool mint powder sweep"
+        ]
+      },
+      "cliffSpindrift": {
+        "e": [
+          "snow blowing off cliff edge",
+          "windblown snow",
+          "spindrift"
+        ],
+        "c": [
+          "gust over a snowy ridge"
+        ]
+      },
+      "goldRim": {
+        "e": [
+          "gold edge on flying snow",
+          "gold rimmed snow spray",
+          "sunlit snowflakes"
+        ],
+        "c": [
+          "backlit powder spray"
         ]
       }
     },

@@ -163,6 +163,8 @@ export default defineEffect({
   id: 'light.altered-states',
   title: 'Carousel ceiling',
   category: 'light',
+  kind: 'orbit',
+  objects: ['blades', 'walls', 'lamp'],
   use: 'A dizzy room: a ceiling fan spins round one still lamp while the walls turn and sway, then slows to a stop as the walls slide on and settle. Play it centred on the dizzy character or scene while the state lasts, and stop it when it ends.',
   find: {
     en: ['dizzy', 'spinning room', 'ceiling fan', 'vertigo', 'confused', 'drunk', 'carousel', 'room spin', 'woozy', 'faint'],
@@ -221,6 +223,12 @@ export default defineEffect({
     bare: {
       about: 'Only the fan and the lamp: the walls and the dust are switched off.',
       params: { smear: 1.4 }, parts: { walls: { off: true }, motes: { off: true } },
+    },
+    ceilingBands: {
+      about: 'Two tilted bands of light wobble across the ceiling around a small central bulb.',
+      colors: ['#79e5ff', '#4362df', '#6effe7'], speed: 0.72,
+      params: { walls: 8, marks: 0, roomSize: 1.8, tilt: 0.5, drift: 0.29, roomSpin: 1, motes: 0, lamp: 0.16 },
+      parts: { blades: { off: true } },
     },
   },
   build(fx) {

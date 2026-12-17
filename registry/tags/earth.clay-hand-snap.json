@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "earth.clay-hand-snap",
+  "search": {
+    "variants": {
+      "fallingDustRing": {
+        "e": [
+          "falling ring of clay dust",
+          "clay dust ring falling",
+          "descending terracotta dust ring"
+        ],
+        "c": [
+          "clay dust circle falling",
+          "dropping ring of dry dust"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.dawn-yarn-unspooling",
   "src": {
-    "effects/light/dawn-yarn-unspooling.ts": "fea1f022ac918b93eeae072c42d4e99bdfec414fa49fcb159dc455f6776feb78"
+    "effects/light/dawn-yarn-unspooling.ts": "1ea6b15ec32a4141eca243c4604fb2226048d3eef752dfefa2890efe9d097e89"
   },
   "kind": "trail",
   "kind2": "glow",
@@ -119,6 +119,20 @@
           "pale cyan twin strands",
           "quiet misty skein roll",
           "cool morning dew thread"
+        ]
+      },
+      "looseWoolStrand": {
+        "e": [
+          "loose wool strand wriggling",
+          "single wriggling wool thread",
+          "wavy loose yarn strand",
+          "wriggling merino wool tail"
+        ],
+        "c": [
+          "unraveling single yarn fiber",
+          "crawling wool string trail",
+          "snaking cream yarn thread",
+          "cozy loose knitting thread"
         ]
       }
     },

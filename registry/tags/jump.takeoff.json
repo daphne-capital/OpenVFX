@@ -2,7 +2,7 @@
   "v": 1,
   "id": "jump.takeoff",
   "src": {
-    "effects/jump/takeoff.ts": "a61f8806c0b5454e035f390ed84d1cd1e2c14baa7a1ae98c28ce854ec1b47608"
+    "effects/jump/takeoff.ts": "5130a3c973d5226321b8f9516d96dc4865eb9d588d24a95bb1ec756ab09a72c6"
   },
   "kind": "vapour",
   "kind2": "rings",
@@ -126,6 +126,20 @@
           "high jump gold shockwave",
           "massive boost takeoff",
           "heroic power launch"
+        ]
+      },
+      "brassFrost": {
+        "e": [
+          "tiny frost cloud off brass",
+          "small frost puff off brass",
+          "brass bell frost puff"
+        ],
+        "c": [
+          "tiny icy mist burst",
+          "cold frost cloud glint",
+          "small cold vapour puff",
+          "gold rim frost mist",
+          "mini frost cloud burst"
         ]
       }
     },

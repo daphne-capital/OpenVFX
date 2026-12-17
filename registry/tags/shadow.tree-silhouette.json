@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "shadow.tree-silhouette",
+  "search": {
+    "variants": {
+      "noon": {
+        "e": [
+          "shrinking noon tree shadow",
+          "short midday tree shade"
+        ],
+        "c": [
+          "sun directly overhead"
+        ]
+      },
+      "sunset": {
+        "e": [
+          "tilting long tree shadow",
+          "slanting sunset tree shade"
+        ],
+        "c": [
+          "low evening sun"
+        ]
+      },
+      "windswept": {
+        "e": [
+          "windswept tree shadow",
+          "fluttering leaf shadows"
+        ],
+        "c": [
+          "gusty forest clearing"
+        ]
+      }
+    }
+  }
+}

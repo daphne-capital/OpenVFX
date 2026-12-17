@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.wasteland-dust-storm-wall",
   "src": {
-    "effects/earth/wasteland-dust-storm-wall.ts": "8a3dcc330e46b5b93b8215266230881d4c92483512129c3a145bd556e82860d6"
+    "effects/earth/wasteland-dust-storm-wall.ts": "4efefb9cdec5d7c5ec482ce2dd1a0214a17697547c212f98648f993075c0f9b6"
   },
   "kind": "fog",
   "kind2": null,
@@ -118,6 +118,20 @@
           "apocalyptic red billows",
           "rust red wasteland storm",
           "massive scarlet dust front"
+        ]
+      },
+      "snowstormWall": {
+        "e": [
+          "advancing dense snowstorm wall",
+          "rolling blizzard whiteout wall",
+          "towering snowstorm front"
+        ],
+        "c": [
+          "dense winter snow wall",
+          "billowing arctic blizzard",
+          "surging whiteout snow bank",
+          "icy snow squall wall",
+          "wind driven blizzard front"
         ]
       }
     },

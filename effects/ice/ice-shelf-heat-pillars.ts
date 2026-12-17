@@ -322,6 +322,8 @@ export default defineEffect({
   id: 'ice.ice-shelf-heat-pillars',
   title: 'Ice shelf heat pillars',
   category: 'ice',
+  kind: 'vapour',
+  objects: ['shelf'],
   source: 'ice-shelf-heat-pillars/vaskar-shelf-underside-glow',
   use: 'Warm thermal plumes rise in glassy pillars beneath a floating ice shelf and make its underside glow; place at the shelf underside ceiling and stop when the warmth subsides.',
   find: {
@@ -430,6 +432,29 @@ export default defineEffect({
       parts: { ribbons: { off: true } },
       speed: 0.65,
       volume: 0.5,
+    },
+    meltGlow: {
+      about: 'Melting faceted ice whose underside blurs and dissolves into a luminous icy glow with drifting melt flecks.',
+      colors: ['#8cf2ff', '#2e7bb8', '#eefcff'],
+      glow: 1.85,
+      params: {
+        glowDepth: 1.0,
+        plumeDrift: 1,
+        span: 2.1,
+        thickness: 1.15,
+        pillarCount: 6,
+        pillarHeight: 0.9,
+        bubbles: 30,
+        flakes: 20,
+      },
+      parts: {
+        pillars: { off: true },
+        ribbons: { off: true },
+        shelf: { glow: 1.8, brightness: 1.18 },
+        bubbles: { sprite: 'glow', size: 4.2, opacity: 0.38, offset: [0, 0.55], blend: 'add', glow: 1.6 },
+        flakes: { size: 1.1, glow: 1.4 },
+      },
+      speed: 0.8,
     },
   },
   build(fx) {

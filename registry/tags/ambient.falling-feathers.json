@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ambient.falling-feathers",
+  "search": {
+    "variants": {
+      "iridescent": {
+        "e": [
+          "iridescent falling feathers",
+          "shimmering rainbow feathers",
+          "peacock feathers falling"
+        ],
+        "c": [
+          "glowing plumage drift",
+          "colorful swaying feathers"
+        ]
+      },
+      "brown": {
+        "e": [
+          "brown feathers swaying falling",
+          "brown falling feathers",
+          "woodland brown feathers"
+        ],
+        "c": [
+          "owl feathers drifting",
+          "autumn bird feathers"
+        ]
+      }
+    }
+  }
+}

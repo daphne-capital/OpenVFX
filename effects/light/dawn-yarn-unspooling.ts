@@ -334,6 +334,8 @@ export default defineEffect({
   title: 'Dawn Yarn Unspooling',
   source: 'dawn-yarn-unspooling/dawn-skein-strand-unwind',
   category: 'light',
+  kind: 'trail',
+  objects: [],
   use: 'A wound ball of pale dawn light rolls down a misty hillside slope, unspooling luminous braided yarn strands that illuminate the ridge and scatter buoyant morning dew.',
   find: {
     en: ['dawn yarn', 'light thread', 'unspooling light', 'glowing skein', 'sunrise ribbon', 'golden thread', 'wool light', 'morning trail'],
@@ -418,6 +420,14 @@ export default defineEffect({
       colors: ['#76e6db', '#2c5c75', '#e4fff9'],
       params: { strandCount: 2, strandWidth: 0.070, dewCount: 24, fluffSparks: 0 },
       parts: { crestRing: { off: true } },
+    },
+    looseWoolStrand: {
+      about: 'A single thick warm-cream wool strand wriggling across on a wide wavy path with no skein, hill glow, or stray sparks.',
+      colors: ['#c98848', '#784a28', '#fae1be'],
+      scale: 1.25,
+      glow: 0.22,
+      params: { strandCount: 1, unwindSpeed: 0.88, strandWidth: 0.18, slopeDrop: 0.45, drapeWave: 0.38, dewCount: 0, fluffSparks: 0 },
+      parts: { hillGlow: { off: true }, crestRing: { off: true }, skeinBall: { off: true } },
     },
   },
   build(fx) {

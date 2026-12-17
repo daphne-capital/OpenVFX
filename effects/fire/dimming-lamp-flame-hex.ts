@@ -222,6 +222,8 @@ export default defineEffect({
   id: 'fire.dimming-lamp-flame-hex',
   title: 'Dimming Lamp Flame Hex',
   category: 'fire',
+  kind: 'creep',
+  objects: ['brassLamp'],
   use: 'A curved brass oil lamp holds a warm flame reflection on its belly while concentric rings of dark tarnish creep steadily inward and the chimney flame pinches under a slow hex.',
   find: {
     en: ['dimming lamp', 'brass lamp hex', 'lamp tarnish', 'cursed flame', 'oil lamp', 'wick smoke', 'flame hex'],
@@ -248,6 +250,18 @@ export default defineEffect({
     tarnishFlakes: { default: 10, min: 0, max: 24, about: 'Rate of oxidized tarnish specks and cooling ember flecks flaking off the lamp belly; 0 for none.' },
   },
   variants: {
+    dawnLantern: {
+      about: 'A low peach flame dims behind pale blue glass as the lantern fades into morning light.',
+      colors: ['#90c9eb', '#354c72', '#ffbf9c'],
+      speed: 0.68,
+      glow: 0.43,
+      volume: 0.25,
+      params: { lampSize: 1.52, brassTarnish: 0.25, tintDrift: 0.48, flameHeight: 0.83, sootMotes: 0, tarnishFlakes: 0 },
+      parts: {
+        wickSmoke: { off: true },
+        lampFlame: { colors: ['#ffac59', '#fff3cb', '#ffc786'] },
+      },
+    },
     verdigrisCurse: {
       about: 'Antique bronze lamp overtaken by deep cold verdigris tarnish rings and a pinched cool-white flame bead.',
       colors: ['#90e0ef', '#2b5856', '#ffd166'],

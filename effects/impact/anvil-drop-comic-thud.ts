@@ -469,6 +469,8 @@ export default defineEffect({
   id: 'impact.anvil-drop-comic-thud',
   title: 'Anvil Drop Comic Thud',
   category: 'impact',
+  kind: 'rings',
+  objects: ['rope', 'anvil'],
   source: 'anvil-drop-comic-thud/anvil-rope-creak-hoist',
   use: 'A cartoon cast-iron anvil hoists up on a creaking rope, pauses for a comic beat, then drops straight down with a squashing thud, shockwave and star burst. Place at the landing point on the ground.',
   find: {

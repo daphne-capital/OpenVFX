@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.frost",
   "src": {
-    "effects/ice/frost.ts": "a9ec4bfe52376a4f9bcc98dea9d439c324af4d680ca9c95fa7a9f93f2d9fb489"
+    "effects/ice/frost.ts": "967447b9e2177eb7cf332511978c65340ce76e2b89798a3090019f97984e4d81"
   },
   "kind": "creep",
   "kind2": null,
@@ -129,6 +129,20 @@
           "compact fast freeze spot",
           "mini frozen water ring",
           "brief puddle frost"
+        ]
+      },
+      "dawnPuddle": {
+        "e": [
+          "dawn puddle blue to pink",
+          "blue to pink sunrise puddle",
+          "blue hour dawn puddle"
+        ],
+        "c": [
+          "puddle turning pink at dawn",
+          "morning reflection water puddle",
+          "rosy pink glowing puddle",
+          "twilight to dawn water pool",
+          "sunrise color shift puddle"
         ]
       }
     },

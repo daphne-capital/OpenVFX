@@ -269,6 +269,8 @@ export default defineEffect({
   id: 'earth.sweeping-kick-dust-fan',
   title: 'Sweep-Kick Sand Yard Dust Fans',
   category: 'earth',
+  kind: 'vapour',
+  objects: [],
   use: 'A low shin sweep slices across a packed sand yard, lifting a rolling pale wave of dust and kicked grit that swells outward and settles back into the ground.',
   find: {
     en: ['sweep kick', 'dust wave', 'sand fan', 'low kick dust', 'sand yard', 'grit spray', 'ground wave', 'martial arts dust'],
@@ -360,6 +362,28 @@ export default defineEffect({
       about: 'A quick ankle-flick drill: a compact, narrow sand skim that pops up and settles briskly.',
       speed: 1.45,
       params: { sweepLength: 1.9, waveHeight: 0.62, fanSpread: 0.65, billowCount: 10, gritCount: 14, settleTime: 0.58 },
+    },
+    goldenGlitterWave: {
+      about: 'A luminous golden sand glitter wave with a sleek curling crest, sparkling grain spray and lingering sunlit motes.',
+      colors: ['#ffd700', '#c47f14', '#fff9c4'],
+      glow: 1.6,
+      shake: 0.25,
+      params: {
+        waveHeight: 1.22,
+        sweepLength: 3.9,
+        dustThickness: 0.62,
+        fanSpread: 1.35,
+        gritCount: 58,
+        billowCount: 46,
+        waveCurl: 0.85,
+        settleTime: 0.92,
+      },
+      parts: {
+        scourTrack: { off: true },
+        dustPlumes: { size: 0.62 },
+        gritSpray: { colors: ['#fff7b0', '#ffd700', '#e09510'], size: 1.25 },
+        sandGlints: { colors: ['#fffce0', '#ffd700', '#ffb300'], size: 1.45 },
+      },
     },
   },
   build(fx) {

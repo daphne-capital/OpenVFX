@@ -1,0 +1,16 @@
+{
+  "id": "earth.clay-hand-snap",
+  "author": "build3-281",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/earth/clay-hand-snap.ts": "16b46cce9b3aa5428b225a39db1acb69b3d6b2dc0ac4cb4851583c2fcd504dc7",
+    "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
+    "shapes/earth-clay-hand-snap.ts": "c75485c3472b31c15f96f4d6a4d3022d9efbfc31d519bda0abaf031569f93f43"
+  },
+  "sheet": "87ec273304374144ce30d0ee6e92e192d32b1d2e19102434d2c5e3f38d8e5686",
+  "at": "2026-12-17T03:29:43.146Z",
+  "history": []
+}

@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'light.cache-warm-cascade',
   title: 'Cache warm cascade',
   category: 'light',
+  kind: 'lamprow',
+  objects: ['tieredWall'],
   use: 'Play on a tiered shrine wall, ledger bank or warm-up sequence when tallow lights flare on the nearest shelf first and climb back row by row to an amber horizon line.',
   find: {
     en: [
@@ -339,6 +341,20 @@ export default defineEffect({
       colors: ['#d4b26a', '#484d5e', '#f5e7b8'],
       params: { shelfRows: 3, wallWidth: 2.3, rowGap: 0.65, motes: 0, sparks: 0 },
       parts: { warmMotes: { off: true }, waxSparks: { off: true } },
+    },
+    amberPanel: {
+      about: 'A stepped panel lights up row by row in warm amber and fades away.',
+      colors: ['#ff9f21', '#71320d', '#ffcf64', '#fff0b8'],
+      speed: 0.8,
+      params: { shelfRows: 6, tilesPerRow: 6, rowGap: 0.86, tileWarmth: 1.24, motes: 0, sparks: 0 },
+      parts: { tallowFlames: { off: true }, cascadeWave: { off: true }, horizonGlints: { off: true } },
+    },
+    peachHorizon: {
+      about: 'Rows of small lamps fade beneath a band of peach light on the horizon.',
+      colors: ['#ff9161', '#67343d', '#ffaf85', '#ffe4cf'],
+      speed: 0.72,
+      params: { shelfRows: 3, tilesPerRow: 7, rowGap: 0.52, wallWidth: 4.2, frontGlowSpeed: 1.24, motes: 0, sparks: 0 },
+      parts: { cascadeWave: { off: true } },
     },
   },
   source: 'cache-warm-cascade/tallow-stack-first-row',

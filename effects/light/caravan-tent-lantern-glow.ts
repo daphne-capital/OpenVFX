@@ -236,6 +236,8 @@ export default defineEffect({
   id: 'light.caravan-tent-lantern-glow',
   title: 'Caravan Tent Lantern Glow',
   category: 'light',
+  kind: 'glow',
+  objects: ['guyRopes', 'tent', 'lantern'],
   use: 'A single lantern is lit inside a sealed caravan canvas tent, spreading a warm backlit glow outward across the cloth so its fine dark woven threads show through. Stop it when the lamp goes out.',
   find: {
     en: ['caravan tent', 'lantern glow', 'canvas tent', 'backlit cloth', 'desert camp', 'tent lamp', 'woven canvas', 'warm glow'],
@@ -313,6 +315,22 @@ export default defineEffect({
       scale: 0.65,
       speed: 1.25,
       params: { tentSize: 1.2, ropeSpan: 0.7, embers: 6, sandDrift: 4 },
+    },
+    fadingLantern: {
+      about: 'Standalone hanging warm amber lantern glowing softly and fading out cleanly without the tent, ropes, ground spill or sparks.',
+      colors: ['#ffaa38', '#8c3a10', '#ffe494'],
+      glow: 1.5,
+      intensity: 0.9,
+      speed: 0.65,
+      params: { glowSpread: 1.2, tentSize: 2.15, breathDepth: 0.55, embers: 0, sandDrift: 0 },
+      parts: {
+        tent: { off: true },
+        guyRopes: { off: true },
+        groundGlow: { off: true },
+        embers: { off: true },
+        sandDrift: { off: true },
+        lantern: { size: 1.9, offset: [0, -0.25] },
+      },
     },
   },
   build(fx) {

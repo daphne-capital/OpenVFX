@@ -208,6 +208,8 @@ export default defineEffect({
   id: 'light.anti-collision-strobe-pulse',
   title: 'Anti Collision Strobe Pulse',
   category: 'light',
+  kind: 'glow',
+  objects: [],
   use: 'A soft aviation strobe flash illuminates a low night cumulus cloud base from within, then settles back to dark between pulses.',
   find: {
     en: ['anti collision strobe', 'cloud flash', 'cumulus underside', 'aviation beacon', 'night cloud glow', 'strobe pulse', 'navigation light'],
@@ -295,6 +297,19 @@ export default defineEffect({
       params: { cloudWidth: 2.3, cloudThickness: 0.7, flashSoftness: 1.55, mistRate: 0 },
       parts: { cloudMist: { off: true } },
       volume: 0.6,
+    },
+    doubleFogLight: {
+      about: 'A yellow fog light flashes twice through a low bank of pearl-grey mist.',
+      colors: ['#ffda62', '#687586', '#ffb13a', '#fffbd6'],
+      params: { flashCount: 2, flashSoftness: 1.38, cloudWidth: 4.2, cloudThickness: 0.6, bloomRadius: 1.55, flareReach: 1.55, mistRate: 9 },
+      parts: { cumulusDeck: { offset: [0, -0.32], stretch: [1, 0.62] } },
+    },
+    greenStormGlow: {
+      about: 'A broad green glow swells beneath a dark storm cloud and fades to a soft emerald rim.',
+      colors: ['#39ee82', '#24374b', '#15b668', '#aeff89'],
+      params: { flashCount: 1, flashSoftness: 1.8, cloudThickness: 1.55, cloudWidth: 3.8, baseGlow: 0.8, bloomRadius: 2, mistRate: 18 },
+      parts: { strobeCore: { off: true }, undersideBloom: { offset: [0, -0.47], stretch: [1.12, 0.74] } },
+      speed: 0.65,
     },
   },
   build(fx) {

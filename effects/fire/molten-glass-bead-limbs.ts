@@ -294,6 +294,8 @@ export default defineEffect({
   id: 'fire.molten-glass-bead-limbs',
   title: 'Molten Glass Bead Limbs',
   category: 'fire',
+  kind: 'motes',
+  objects: ['glassFigure'],
   use: 'A soft molten glow pulses in the chest of a glass bead figure, drawing loose glass beads inward from the air to stick and melt into its warm centre.',
   find: {
     en: ['molten glass', 'glass beads', 'bead figure', 'molten core', 'furnace heart', 'kiln glow', 'bead limbs'],
@@ -359,6 +361,20 @@ export default defineEffect({
     },
   },
   variants: {
+    roseGlass: {
+      about: 'A faint pink glow breathes slowly inside a small rose glass figure.',
+      colors: ['#c85e8a', '#632448', '#efa2c6', '#e39eb9'],
+      glow: 0.4,
+      intensity: 0.58,
+      params: { corePulseRate: 1, pulseDepth: 0.3, heatHalo: 0.4, figureSize: 1.15, beadIntake: 0, embers: 0 },
+      parts: { intakeRings: { off: true }, beadCloud: { off: true } },
+    },
+    risingGlassPulse: {
+      about: 'Blue glass pulses up to a white glow as bright flecks rise from its heart.',
+      colors: ['#78ccff', '#344392', '#c4faff', '#fffdf2'],
+      params: { corePulseRate: 1, pulseDepth: 1.75, heatHalo: 1.4, beadIntake: 0, embers: 16 },
+      parts: { intakeRings: { off: true }, beadCloud: { off: true }, heatCinders: { size: 0.82 } },
+    },
     furnaceHeart: {
       about: 'Blazing glassblower glory-hole core in hot amber-orange and crimson with rapid pulses and dense bead intake.',
       colors: ['#ff6e1a', '#7a1908', '#ffd24a', '#fff6d8'],

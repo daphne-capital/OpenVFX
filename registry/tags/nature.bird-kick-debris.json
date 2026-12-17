@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "nature.bird-kick-debris",
+  "search": {
+    "variants": {
+      "dirtCloud": {
+        "e": [
+          "bird kicking up dirt cloud",
+          "bird kicking dirt cloud"
+        ],
+        "c": [
+          "bird kicking up dust",
+          "bird scratching dirt cloud"
+        ]
+      }
+    }
+  }
+}

@@ -30,6 +30,18 @@ export default defineEffect({
     needle: { about: 'A narrow icicle freezes in a snap.', params: { breadth: 0.65, freezeTime: 0.32, spacing: 0.16 }, speed: 1.3 },
     syrup: { about: 'A broad bead of syrup frosts slowly with chunky veins.', params: { breadth: 1.34, freezeTime: 0.85, vein: 0.041, spacing: 0.38 }, speed: 0.78 },
     sleet: { about: 'A tiny bead sheds a dense spray of blue and violet sleet.', colors: ['#82eaff', '#6941ce', '#f8eaff'], params: { radius: 0.92, count: 28, scatter: 1.4 } },
+    tar: {
+      about: 'A glossy black drop cools from the base into a dull matte coat.',
+      colors: ['#181b22', '#2c2e33', '#33353b'],
+      glow: 0,
+      speed: 0.85,
+      params: { breadth: 1.18, freezeTime: 0.78, spacing: 0.4, vein: 0.012 },
+      parts: {
+        drop: { colors: { primary: '#181b22', secondary: '#444d5e', core: '#f4f8ff' } },
+        frost: { colors: { primary: '#3c3e44', secondary: '#2c2e33', accent: '#33353b' } },
+        chips: { off: true },
+      },
+    },
   },
   build(fx) {
     const { radius, breadth, freezeTime, spacing, vein, count, scatter } = fx.p;

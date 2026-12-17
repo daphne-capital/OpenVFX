@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.sand-construct-shedding-grains",
   "src": {
-    "effects/earth/sand-construct-shedding-grains.ts": "01facd9d3e8a011b8e7cae6bd3683003671f40b8c8c37fe5130f91cefa4bc9d4"
+    "effects/earth/sand-construct-shedding-grains.ts": "82a7c20543aaddd71cb4925ae9c60caa83b1c6b68147275daff95f8a3e20b71c"
   },
   "kind": "grains",
   "kind2": null,
@@ -134,6 +134,30 @@
           "pure granular sand pour",
           "clear crisp grain cascade",
           "puffless fine sand flow"
+        ]
+      },
+      "looseSoilRoll": {
+        "e": [
+          "loose soil grains rolling down",
+          "rolling dirt clods slope",
+          "tumbling loose topsoil grains"
+        ],
+        "c": [
+          "burrow mound falling soil",
+          "sliding brown earth crumbs",
+          "cascading loose dirt particles"
+        ]
+      },
+      "tinySandShake": {
+        "e": [
+          "tiny shake loose sand",
+          "small sand tremor sprinkle",
+          "fine dry sand shake off"
+        ],
+        "c": [
+          "subtle loose sand dust",
+          "light falling sand grit",
+          "dislodged fine sand grains"
         ]
       }
     },

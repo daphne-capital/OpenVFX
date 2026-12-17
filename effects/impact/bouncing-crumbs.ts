@@ -95,7 +95,7 @@ export default defineEffect({
   extent: 2.25,
   extentMax: 3.5,
   center: [0, 0.6],
-  kind: 'spray',
+  kind: 'debris',
   objects: [],
   params: {
     count: { default: 22, min: 10, max: 36, about: 'Number of tumbling chunks and flakes.' },
@@ -118,6 +118,11 @@ export default defineEffect({
     wafer: {
       about: 'Light wafer flakes leap high in a narrow spray and rebound sharply.',
       colors: ['#ffba59', '#bf5822', '#ffe59f'], params: { speed: 10, spread: 3.1, bounce: 0.67, count: 33, size: 0.125 },
+    },
+    greyCrumbs: {
+      about: 'Fine grey crumbs and charcoal shavings drop cleanly off a blade and settle with a low hop.',
+      colors: ['#9ea0a3', '#57595c', '#d7d9dc'], gravity: 1.15,
+      params: { count: 24, size: 0.125, spread: 3.6, speed: 7.8, bounce: 0.32, spin: 9, grains: 44 },
     },
   },
   build: fx => spray(fx, false),

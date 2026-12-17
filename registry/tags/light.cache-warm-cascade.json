@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.cache-warm-cascade",
   "src": {
-    "effects/light/cache-warm-cascade.ts": "8e297c52ea960e2f9f730ffebeff9bf3cade4c04031f99013bce268cb96887f4"
+    "effects/light/cache-warm-cascade.ts": "72cbdf42b21178f541933986e4caef881b83f684a93e5255b2161135efae33a3"
   },
   "kind": "lamprow",
   "kind2": null,
@@ -118,6 +118,26 @@
         "c": [
           "clean minimal tile stack",
           "soft calm shelf cascade"
+        ]
+      },
+      "amberPanel": {
+        "e": [
+          "stepped panel fading warm amber",
+          "amber panel lights",
+          "glowing amber steps"
+        ],
+        "c": [
+          "rows fading in sequence"
+        ]
+      },
+      "peachHorizon": {
+        "e": [
+          "peach horizon light fading lamps",
+          "peach horizon glow",
+          "fading peach lamps"
+        ],
+        "c": [
+          "rows of sunset lights"
         ]
       }
     },

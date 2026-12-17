@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.bouncing-crumbs",
   "src": {
-    "effects/impact/bouncing-crumbs.ts": "dd6bbc0ac2ee08e6c031ad88fa6c94b471efdd2c3bb0c8e4d4ecd41632ab4410"
+    "effects/impact/bouncing-crumbs.ts": "cda4aa4d66426f96219637b5dc1f521bc1e06677e7fb1afeefa4a7cb4f786748"
   },
   "kind": "debris",
   "kind2": null,
@@ -111,6 +111,20 @@
         ],
         "l": [
           "delicate biscuit shatter"
+        ]
+      },
+      "greyCrumbs": {
+        "e": [
+          "grey crumbs falling from blade",
+          "grey crumbs falling",
+          "falling grey crumbs",
+          "charcoal shavings falling"
+        ],
+        "c": [
+          "eraser crumbs falling",
+          "blade edge grey shavings",
+          "fine grey dust crumbs",
+          "slate crumbs scatter"
         ]
       }
     },

@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/impact/bouncing-crumbs.ts": "dd6bbc0ac2ee08e6c031ad88fa6c94b471efdd2c3bb0c8e4d4ecd41632ab4410"
+    "effects/impact/bouncing-crumbs.ts": "cda4aa4d66426f96219637b5dc1f521bc1e06677e7fb1afeefa4a7cb4f786748"
   },
   "core": "6c72e12c",
   "warned": [],
@@ -30,12 +30,14 @@
     "variants": [
       "toast",
       "cocoa",
-      "wafer"
+      "wafer",
+      "greyCrumbs"
     ],
     "variantReach": {
       "toast": 1.966,
       "cocoa": 1.524,
-      "wafer": 1.447
+      "wafer": 1.447,
+      "greyCrumbs": 1.137
     },
     "closest": {
       "id": "footstep.splash",

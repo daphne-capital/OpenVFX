@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-to-steam-pressure-pit",
   "src": {
-    "effects/ice/ice-to-steam-pressure-pit.ts": "0eb06865e23009696799e4c015e60159ffd6a4a2865727d20f67a8fd54b81874"
+    "effects/ice/ice-to-steam-pressure-pit.ts": "c7805626a90c7391d9fffff88c346b8f7e35bdb56ecc1a6209bf5896299d8a77"
   },
   "kind": "branch",
   "kind2": "vapour",
@@ -112,6 +112,26 @@
         "c": [
           "calm steamless thaw shimmer",
           "small quiet frost crater"
+        ]
+      },
+      "greenThaw": {
+        "e": [
+          "frost grain warming to green",
+          "ice grains turning green"
+        ],
+        "c": [
+          "spring thaw particles",
+          "green frost flecks"
+        ]
+      },
+      "pressureSpray": {
+        "e": [
+          "ice crack pressure ring spray",
+          "fractured ice spray ring"
+        ],
+        "c": [
+          "icy pressure release",
+          "ice shards and water spray"
         ]
       }
     },

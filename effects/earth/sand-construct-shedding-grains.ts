@@ -331,6 +331,8 @@ export default defineEffect({
   id: 'earth.sand-construct-shedding-grains',
   title: 'Sand Construct Shedding Grains',
   category: 'earth',
+  kind: 'grains',
+  objects: ['constructShoulder', 'duneBase'],
   use: 'A sculpted sand-construct shoulder sheds continuous streams of dry grains that cascade down along the flank and bounce once on a wind-rippled dune before settling; scales live with the motion input.',
   find: {
     en: ['sand construct', 'shedding grains', 'sand golem', 'shoulder trickle', 'dune bounce', 'sand cascade', 'crumbling sand', 'desert construct'],
@@ -403,6 +405,39 @@ export default defineEffect({
     dryGrains: {
       about: 'Crisp hourglass trickle: sculpted shoulder, bold sand streams and bouncing grains with no airborne dust puffs.',
       params: { dustAmount: 0, grainCount: 34, bounceHeight: 1.5, streamWidth: 1.3 },
+    },
+    looseSoilRoll: {
+      about: 'Rich dark topsoil grains and small dirt clods rolling down a diagonal slope with light earth dust.',
+      colors: ['#8b5a2b', '#4d3118', '#b88958', '#d2ab7e'],
+      glow: 0,
+      scale: 1.15,
+      speed: 0.85,
+      params: { grainCount: 48, slideAngle: 0.85, shoulderWidth: 1.55, grainSize: 1.4, bounceHeight: 0.35, dustAmount: 10 },
+      parts: {
+        constructShoulder: { off: true },
+        duneBase: { off: true },
+        slideStreams: { off: true },
+        shoulderGlow: { off: true },
+        shedGrains: { offset: [-0.52, 0.14] },
+        dustVeil: { offset: [-0.52, 0.14] },
+      },
+    },
+    tinySandShake: {
+      about: 'Small tremor shaking loose a fine localized sprinkle of dry golden-tan sand grains and soft airborne dust.',
+      colors: ['#c9964a', '#7c5828', '#e8c47a', '#f2dcb0'],
+      glow: 0,
+      scale: 0.92,
+      speed: 1.45,
+      intensity: 1,
+      params: { grainCount: 38, slideAngle: 0.34, shoulderWidth: 1.2, grainSize: 0.92, bounceHeight: 0.65, dustAmount: 24 },
+      parts: {
+        constructShoulder: { off: true },
+        duneBase: { off: true },
+        slideStreams: { off: true },
+        shoulderGlow: { off: true },
+        shedGrains: { offset: [-0.3, 0.14] },
+        dustVeil: { offset: [-0.3, 0.14], stretch: [1.45, 0.95] },
+      },
     },
   },
   build(fx) {

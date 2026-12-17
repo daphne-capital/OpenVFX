@@ -183,6 +183,8 @@ export default defineEffect({
   id: 'ice.ski-carving-snow-spray',
   title: 'Ski Carving Snow Spray',
   category: 'ice',
+  kind: 'spray',
+  objects: [],
   source: 'ski-carving-snow-spray/hardpack-edge-fan-spray',
   use: 'A carved ski turn bites into firm groomed snow, throwing a wide fan of bright ice crystals off the inside edge that falls back in a soft snow curtain; place at the ski edge.',
   find: {
@@ -233,6 +235,29 @@ export default defineEffect({
     },
   },
   variants: {
+    cliffSpindrift: {
+      about: 'A gust lifts loose powder from a cliff lip and trails it sideways in a thin veil.',
+      colors: ['#ecf8ff', '#79a8cd', '#bce9ff', '#ffffff'],
+      speed: 0.78,
+      glow: 0.25,
+      params: { fanWidth: 0.55, carveAngle: 0.55, arcHeight: 1.3, dropSpeed: 2.2, sprayDensity: 1.65, iceChips: 0, edgeGlint: 0 },
+      parts: {
+        edgeGroove: { off: true },
+        sprayFan: { off: true },
+        light: { off: true },
+        crystalSpray: { rotation: -1.64, stretch: [0.45, 1.32], size: 0.75 },
+        curtainPowder: { rotation: -1.58, stretch: [0.45, 1.32], size: 1.4 },
+      },
+    },
+    goldRim: {
+      about: 'Golden light catches the outer flakes of a fan of blue-white flying snow.',
+      colors: ['#dff4ff', '#699ec6', '#ffb326', '#fffdfa'],
+      params: { fanWidth: 1.16, arcHeight: 1.06, iceChips: 0, edgeGlint: 0, sprayDensity: 1.3 },
+      parts: {
+        edgeGroove: { off: true },
+        crystalSpray: { colors: ['#ffcb47', '#db8122', '#ffad13', '#fff1a5'], size: 0.75 },
+      },
+    },
     alpineHardpack: {
       about: 'Crisp glacier-blue hardpack carve: wide sharp fan, bright low-sun steel glint and flying ice shards.',
       colors: ['#e8f7ff', '#4b9be0', '#8fe8ff', '#ffffff'],

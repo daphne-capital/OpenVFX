@@ -267,6 +267,8 @@ export default defineEffect({
   id: 'earth.wasteland-dust-storm-wall',
   title: 'Wasteland Dust Storm Wall',
   category: 'earth',
+  kind: 'fog',
+  objects: ['sunDisc'],
   source: 'wasteland-dust-storm-wall/ochre-wall-cracked-mesa',
   use: 'A towering rolling wall of wasteland dust and grit rises over a dry mesa, curling forward in a heavy lip while dimming the sun behind it.',
   find: {
@@ -324,6 +326,28 @@ export default defineEffect({
       speed: 0.78,
       shake: 1.7,
       params: { wallHeight: 2.1, leadingEdgeCurl: 1, rollSpeed: 0.7, billows: 36, sunDim: 1.25, staticFlashes: 14 },
+    },
+    snowstormWall: {
+      about: 'An advancing dense blizzard wall: towering icy white and glacier-blue snow billows surging forward with wind-driven snow streaks.',
+      colors: ['#e2f2ff', '#6a98c4', '#9ce0ff', '#ffffff'],
+      glow: 0.82,
+      density: 1.35,
+      params: {
+        wallHeight: 2.08,
+        wallWidth: 2.95,
+        leadingEdgeCurl: 0.9,
+        gritDensity: 56,
+        rollSpeed: 0.85,
+        billows: 40,
+        sunDim: 0.65,
+        staticFlashes: 0,
+      },
+      parts: {
+        sunDisc: { off: true },
+        staticSparks: { off: true },
+        gritSpray: { size: 0.8 },
+        dustBillows: { size: 1.2 },
+      },
     },
   },
   build(fx) {

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "arcane.enchanted-items",
   "src": {
-    "effects/arcane/enchanted-items.ts": "b8996fd40cef20070e9d492d164d8c245c609a4915191a2b50461f89944b0691"
+    "effects/arcane/enchanted-items.ts": "9047184919eef558895df516a25f97ec66b92886ef3d574c14e748d60fdf6261"
   },
   "kind": "trace",
   "kind2": null,
@@ -135,6 +135,17 @@
           "warm ember line",
           "sinuous firelight streak",
           "fiery glowing curve"
+        ]
+      },
+      "woodRune": {
+        "e": [
+          "wooden rune line glow",
+          "glowing wood grain",
+          "golden rune carving"
+        ],
+        "c": [
+          "enchanted wood",
+          "carved wooden sigil"
         ]
       }
     },

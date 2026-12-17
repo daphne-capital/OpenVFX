@@ -317,6 +317,8 @@ export default defineEffect({
   id: 'ice.ice-to-steam-pressure-pit',
   title: 'Ice to Steam Pressure Pit',
   category: 'ice',
+  kind: 'branch',
+  objects: ['rimeShelf', 'pressureVent'],
   use: 'A frost-rimmed pressure pit cracks sequentially along its icy lip, shedding glassy rime chips into dark meltwater while venting pressurized steam.',
   find: {
     en: [
@@ -411,6 +413,37 @@ export default defineEffect({
     sealedBasin: {
       about: 'A compact four-crack rime pit with tight radius, moderate thaw shimmer and no sliding ice chips or steam motes.',
       params: { pitRadius: 0.92, crackCount: 4, plumeHeight: 0.8, chips: 0, steam: 0 },
+    },
+    greenThaw: {
+      about: 'Fine frost grains warm from ice blue to spring green above a quiet rim of melting ice.',
+      colors: [
+        { at: 0, color: '#9cdcff' },
+        { at: 0.25, color: '#ecffff' },
+        { at: 0.55, color: '#13e861' },
+        { at: 1, color: '#87f225' },
+      ],
+      parts: {
+        pressureVent: { off: true },
+        rimGlints: { off: true },
+        fissureArcs: { off: true },
+        rimeShelf: { size: 0.72, colors: ['#99cded', '#15526e', '#e1fbff'] },
+        steamPuffs: { size: 1.25 },
+        rimeChips: { size: 1.55 },
+      },
+      speed: 0.8,
+      density: 1.8,
+      scale: 1.22,
+      params: { crackSpeed: 1, pressure: 0.4, rimGlint: 0.4, chips: 32, steam: 42, pitRadius: 1.2 },
+    },
+    pressureSpray: {
+      about: 'A fractured ice rim sprays shards and cold droplets before a pressure ring spreads out on release.',
+      colors: ['#46beff', '#12337d', '#b5faff'],
+      parts: {
+        rimeChips: { size: 1.65 },
+        steamPuffs: { size: 1.25, colors: ['#23bcff', '#84ecff', '#edffff'] },
+      },
+      density: 1.6,
+      params: { crackCount: 12, pitRadius: 1.8, pressure: 1.7, plumeHeight: 0.65, crackSpeed: 3, chips: 34, steam: 40 },
     },
   },
   source: 'ice-to-steam-pressure-pit/kelmarr-rime-shelf-cracks',

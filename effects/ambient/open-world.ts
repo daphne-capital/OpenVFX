@@ -15,6 +15,8 @@ export default defineEffect({
   id: 'ambient.open-world',
   title: 'Fog peel',
   category: 'ambient',
+  kind: 'fog',
+  objects: [],
   use: 'Reveal a landscape from a high vantage: a thick cloud over the area pulls back in rings from the spot where the player stands. Place it on the player or on the landmark they have reached.',
   find: {
     en: ['fog peel', 'fog reveal', 'cloud clearing', 'fog of war', 'map reveal', 'mist lifts', 'summit reveal', 'uncover area'],
@@ -43,6 +45,7 @@ export default defineEffect({
     toxic: { about: 'A sickly green haze that rolls back in soft, feathered, restless rings.', colors: ['#8bd44a', '#3d7a1c', '#d9ff7a', '#f4ffd0'], params: { billow: 1, crisp: 0.15, wisps: 30, density: 0.9 } },
     mini: { about: 'A small, quick puff of cloud over one spot, for a room or a doorway.', scale: 0.5, speed: 1.5, params: { rings: 3, hold: 0 } },
     arcane: { about: 'A violet magic veil: bold glowing rims on every ring and a flurry of lights.', colors: ['#7b4bd8', '#2a1560', '#ff7ad9', '#ffffff'], params: { rimWidth: 0.045, glints: 28, density: 0.7 } },
+    mountainWisps: { about: 'Thin, wind-blown alpine cloud wisps that drift apart and clear into open sky.', colors: ['#e8f2fc', '#93b0cc', '#f2f8ff', '#ffffff'], speed: 0.9, stretch: [1.3, 0.68], wind: 4, params: { density: 0.56, rings: 3, billow: 1, crisp: 0, hold: 0.08, stagger: 0.65, wisps: 24 }, parts: { rings: { off: true }, glints: { off: true }, wisps: { size: 1.45, stretch: [1.6, 0.65], colors: ['#c8dcf0', '#83a0bf', '#dae9f7'] } } },
   },
   source: 'open-world/fog-peel-on-the-spire',
   build(fx) {

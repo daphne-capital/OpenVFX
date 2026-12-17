@@ -77,6 +77,13 @@ export default defineEffect({
       scale: 1.2, speed: 0.8, intensity: 1.2, glow: 1.5,
       parts: { blade: { off: true }, chisel: { off: true }, groove: { off: true } },
     },
+    woodRune: {
+      about: 'Three honey-gold strokes trace a rune over wood and cool to curling chestnut grooves.',
+      colors: ['#ffbb47', '#b96726', '#e89845', '#fff2b2'],
+      params: { strokes: 3, wave: 1, bladeWidth: 1.5, reach: 1.14, depth: 1.05, cooling: 1.6, sparks: 12, scatter: 0.45 },
+      scale: 1.22, glow: 1.15,
+      parts: { blade: { off: true }, chisel: { off: true }, groove: { colors: ['#663115'], size: 2.1 } },
+    },
   },
   build(fx) {
     const K = Math.round(fx.p.strokes);

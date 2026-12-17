@@ -159,6 +159,22 @@ export default defineEffect({
       pitch: 0.82,
       params: { size: 1.45, dust: 20, squirt: 1.35, ringSize: 1.4, specks: 12, hop: 1.5, lift: 11 },
     },
+    brassFrost: {
+      about: 'A tiny pale frost cloud puffing gently off warm burnished brass with faint icy motes and a soft brass glint.',
+      colors: ['#f0c04a', '#7ccdf5', '#eefbff'],
+      scale: 0.88,
+      speed: 0.68,
+      glow: 0.95,
+      volume: 0.45,
+      pitch: 1.45,
+      params: { size: 0.64, dust: 14, squirt: 0.5, ringSize: 0.62, specks: 10, hop: 0.95, lift: 0 },
+      parts: {
+        ring: { size: 0.85, brightness: 1.35, colors: ['#f2c24c', '#b87c18', '#ffeca3'] },
+        puffs: { size: 1.6, brightness: 0.92, colors: ['#9be0ff', '#62bce8', '#e6f9ff'] },
+        specks: { size: 1.1, colors: ['#e8faff', '#7ccdf5', '#ffffff'] },
+        push: { off: true },
+      },
+    },
   },
   build(fx) {
     make(fx, false);

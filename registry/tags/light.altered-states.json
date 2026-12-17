@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.altered-states",
   "src": {
-    "effects/light/altered-states.ts": "e5cef30bec7df816646841180e6ee55e52d7213f382e58d766ddcc95af14759b"
+    "effects/light/altered-states.ts": "fe37553656351b5ada4be3d257e9805066e7ac6e4b035dd7067d65c8b9c63ba6"
   },
   "kind": "orbit",
   "kind2": "jolt",
@@ -135,6 +135,17 @@
           "clean rotating fan blades",
           "simple overhead spinner",
           "plain light bulb fan"
+        ]
+      },
+      "ceilingBands": {
+        "e": [
+          "wobbly light bands on ceiling",
+          "swaying ceiling light rings",
+          "wobbling bands of light"
+        ],
+        "c": [
+          "tilted glowing rings",
+          "dizzy ceiling lights"
         ]
       }
     },

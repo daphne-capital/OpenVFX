@@ -2,7 +2,7 @@
   "v": 1,
   "id": "fire.dimming-lamp-flame-hex",
   "src": {
-    "effects/fire/dimming-lamp-flame-hex.ts": "56958da81dfccdffb3450a726a80f4526ab3c657760e1d111b78ca754f5b36cc"
+    "effects/fire/dimming-lamp-flame-hex.ts": "309effa1030979583be68660b89895c30427b50f58be52d07777083355489b45"
   },
   "kind": "creep",
   "kind2": "flame",
@@ -129,6 +129,16 @@
           "heavy smoke storm lamp",
           "lighthouse keeper lantern",
           "bold cursed watch lamp"
+        ]
+      },
+      "dawnLantern": {
+        "e": [
+          "lantern fading into morning light",
+          "dawn lantern fading"
+        ],
+        "c": [
+          "oil lamp at sunrise",
+          "faint peach wick"
         ]
       }
     },

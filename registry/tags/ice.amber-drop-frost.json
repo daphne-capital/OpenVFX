@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.amber-drop-frost",
   "src": {
-    "effects/ice/amber-drop-frost.ts": "68e786ddd8f55a6d532de59edad6dd038a8d0d4b0874d827f281cefa612ba36b"
+    "effects/ice/amber-drop-frost.ts": "07ef6b555ae07159100ff9dbebdf0f45acd2875744228e6769954a2698a0683f"
   },
   "kind": "creep",
   "kind2": null,
@@ -108,6 +108,20 @@
           "icy droplet crystal shower",
           "dense blue sleet scatter",
           "frost spray mini drop"
+        ]
+      },
+      "tar": {
+        "e": [
+          "glossy black drop turning matte",
+          "black droplet hardening matte",
+          "cooling tar drop dulling"
+        ],
+        "c": [
+          "glossy tar lump hardening",
+          "shiny black drop cooling",
+          "pitch droplet turning dull",
+          "wet black bead setting matte",
+          "oil drop dulling matte"
         ]
       }
     },

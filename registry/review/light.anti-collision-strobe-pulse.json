@@ -1,15 +1,15 @@
 {
   "id": "light.anti-collision-strobe-pulse",
-  "author": "neon",
+  "author": "astra-build-136",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/light/anti-collision-strobe-pulse.ts": "0d570773bd44e56e93b844e4084284c0156cd99aa617a9876273bac197b3db20",
+    "effects/light/anti-collision-strobe-pulse.ts": "990c8ab8bd54de8ade483b7bfa11ff1a7bb5ca211c7f6b80e0fee5988424274e",
     "shapes/light-anti-collision-strobe-pulse.ts": "82fb57a7cf6fe54a989517a7b7c5d2b51e3db6c1807bcef3366315decd250b82"
   },
   "sheet": "5c221e54e51fcc5e343c03df14639b221f7a4156762bae2b3acb773db3a097ba",
-  "at": "2026-12-15T19:47:44.586Z",
+  "at": "2026-12-17T03:28:38.739Z",
   "history": []
 }

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "light.amber-rim-light-over-water",
   "src": {
-    "effects/light/amber-rim-light-over-water.ts": "6d87a10c36f3726a86bdbfac039ab4c6e23e4473f95ae4e461b7b4597de3591c"
+    "effects/light/amber-rim-light-over-water.ts": "7f1bf9ed2947e12568c97db0f217138702ce9c356574c3b9afe7ecbba715f975"
   },
   "kind": "reflect",
   "kind2": "rim",
@@ -142,6 +142,18 @@
           "emerald paddy water ripples",
           "morning light wave shallow water",
           "misty sunrise rice terrace"
+        ]
+      },
+      "planetHorizonRim": {
+        "e": [
+          "bright planet horizon rim",
+          "earth limb horizon glow",
+          "orbital planet atmosphere rim"
+        ],
+        "c": [
+          "glowing curved planet horizon",
+          "cyan space horizon arc",
+          "bright atmospheric limb edge"
         ]
       }
     },

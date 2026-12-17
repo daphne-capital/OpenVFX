@@ -418,6 +418,29 @@ export default defineEffect({
       colors: ['#5ce1ff', '#2458a8', '#b8f3ff', '#f2fdff'],
       params: { blinkRate: 2, thickness: 0.18, echoReach: 1.9, glints: 4, embers: 12 },
     },
+    emberCircle: {
+      about: 'Pulsing fiery embers rising and glowing inside a warm light circle.',
+      colors: ['#ffe699', '#c94312', '#ff6a14', '#fff7db'],
+      params: {
+        radius: 0.21,
+        thickness: 0.13,
+        blinkRate: 3,
+        duty: 0.4,
+        restGlow: 0.24,
+        echoReach: 1.2,
+        glints: 0,
+        embers: 24,
+      },
+      parts: {
+        echo: { off: true },
+        glints: { off: true },
+        ring: { size: 2.55, colors: ['#ffebb3', '#e8962e', '#fff4cc', '#ffffff'] },
+        halo: { size: 1.85, colors: ['#ff4e0a', '#b82500', '#ff9d26', '#ffe680'] },
+        embers: { size: 1.65, offset: [0, 0.1], colors: ['#ff5e0e', '#ff2a00', '#ffbe33', '#fff2b3'] },
+      },
+      density: 2.6,
+      glow: 1.3,
+    },
   },
   build(fx) {
     make(fx, false);

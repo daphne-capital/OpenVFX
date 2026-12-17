@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "light.round-light-blink-out",
+  "search": {
+    "variants": {
+      "breakingSpecks": {
+        "e": [
+          "round light specks breaking apart",
+          "glowing dots splitting apart",
+          "light orb dispersing into specks"
+        ],
+        "c": [
+          "round light specks scattering"
+        ]
+      }
+    }
+  }
+}

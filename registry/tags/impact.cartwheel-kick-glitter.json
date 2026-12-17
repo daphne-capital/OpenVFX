@@ -2,7 +2,7 @@
   "v": 1,
   "id": "impact.cartwheel-kick-glitter",
   "src": {
-    "effects/impact/cartwheel-kick-glitter.ts": "2c559ac582f3f7b4e69da1c5f4417d77f60f2451dd1a1bd3b94a33ef55d51f7c"
+    "effects/impact/cartwheel-kick-glitter.ts": "d1e58a84ceedf3440b6615037968dd5f309dd0dfb024e6aaed11a5daf6f372be"
   },
   "kind": "spray",
   "kind2": null,
@@ -113,6 +113,30 @@
           "explosive high spin arcs",
           "oversized star vault glints",
           "wide neon acrobatic kick"
+        ]
+      },
+      "bristleGoldFlick": {
+        "e": [
+          "gold sparks flicking off bristles",
+          "brush bristle gold spark flick",
+          "golden motes flicking off brush"
+        ],
+        "c": [
+          "warm gold sparkle flick spray",
+          "gilded brush dust spark burst",
+          "shimmering gold sparks drifting down"
+        ]
+      },
+      "rooftopJumpSparks": {
+        "e": [
+          "falling sparks from rooftop jump",
+          "rooftop leap falling spark spray",
+          "jump takeoff sparks raining down"
+        ],
+        "c": [
+          "orange amber falling jump sparks",
+          "ledge leap fiery spark cascade",
+          "neon rooftop jump spark trace"
         ]
       }
     },

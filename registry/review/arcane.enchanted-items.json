@@ -1,16 +1,16 @@
 {
   "id": "arcane.enchanted-items",
-  "author": "build3-246",
+  "author": "astra-build-153",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/arcane/enchanted-items.ts": "b8996fd40cef20070e9d492d164d8c245c609a4915191a2b50461f89944b0691",
+    "effects/arcane/enchanted-items.ts": "9047184919eef558895df516a25f97ec66b92886ef3d574c14e748d60fdf6261",
     "shapes/arcane-enchanted-items.ts": "31da39888cfb0b5d41a7e29b73cbc870c12c60eb440a42c507f31625e8f60162",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f"
   },
   "sheet": "f809bcda968681ad78285f93d0f3d6922e0475b13694c9b594d65a466c4666bd",
-  "at": "2026-12-17T02:58:08.356Z",
+  "at": "2026-12-17T03:21:48.539Z",
   "history": []
 }

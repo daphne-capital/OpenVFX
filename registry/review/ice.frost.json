@@ -1,16 +1,16 @@
 {
   "id": "ice.frost",
-  "author": "sonnet-71",
+  "author": "build3-277",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/frost.ts": "a9ec4bfe52376a4f9bcc98dea9d439c324af4d680ca9c95fa7a9f93f2d9fb489",
+    "effects/ice/frost.ts": "967447b9e2177eb7cf332511978c65340ce76e2b89798a3090019f97984e4d81",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-frost.ts": "0b792043abbf9f753ea50e9018155ae2e452fdccf7d5334a7a2c2ff8c9200be3"
   },
   "sheet": "50be028ca2cb5493d181cea0be80c11ea3a04d01a91457d9b76766fe7588d130",
-  "at": "2026-12-15T22:18:15.957Z",
+  "at": "2026-12-17T03:20:34.502Z",
   "history": []
 }

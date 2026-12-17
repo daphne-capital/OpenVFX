@@ -1,0 +1,15 @@
+{
+  "id": "nature.bird-kick-debris",
+  "author": "build3-268",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/nature/bird-kick-debris.ts": "b140061b24910094bd8d8891b2e567f89d394e754b0cb166e6030c07e6f81d85",
+    "shapes/nature-bird-kick-debris.ts": "f6d240ca93da75a858de75245a79912ca551ad90fd6e2016dea36df4cb0cdd43"
+  },
+  "sheet": "2f1f65d04f645a8db4e69f38f8204eef14d62981bbae54c6e24d78d1b7179d20",
+  "at": "2026-12-17T03:19:39.398Z",
+  "history": []
+}

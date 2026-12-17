@@ -4,10 +4,10 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ambient/open-world.ts": "b9587023458b3927c84dbe350de840e6a0be628e64674d7e51a94921319e602f",
+    "effects/ambient/open-world.ts": "5f093069c31924f27d64f41d5ce6ef1a729a25385ad78fcb8f45d2860a82feaf",
     "shapes/ambient-fogpeel.ts": "10264616fefeb7f5ccf887924f1886d93bcdbe8b4e5d3a242bd4386030872c99"
   },
-  "core": "dd695054",
+  "core": "6c72e12c",
   "warned": [],
   "numbers": {
     "particles": 19,
@@ -35,14 +35,16 @@
       "sunrise",
       "toxic",
       "mini",
-      "arcane"
+      "arcane",
+      "mountainWisps"
     ],
     "variantReach": {
       "stormfront": 4.545,
       "sunrise": 4.545,
       "toxic": 4.545,
       "mini": 2.273,
-      "arcane": 4.545
+      "arcane": 4.545,
+      "mountainWisps": 9.712
     },
     "closest": {
       "id": "vehicle.rotor-downwash",
