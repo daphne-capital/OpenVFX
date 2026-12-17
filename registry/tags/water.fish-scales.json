@@ -28,6 +28,46 @@
   ],
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "light sweeping across fish scales",
+        "overlapping scales catching light",
+        "sparkling fish skin",
+        "fish flank shimmer",
+        "rippling shine on scales",
+        "animated fish scale pattern"
+      ],
+      "c": [
+        "glossy overlapping scales",
+        "pearlescent fish scales",
+        "fish skin highlight",
+        "scalloped scale texture",
+        "scales with tiny bubbles",
+        "shiny scale patch",
+        "glinting rows of scales",
+        "color shifting fish skin",
+        "shimmering mermaid scales",
+        "reflective scale pattern"
+      ],
+      "l": [
+        "aquarium closeup",
+        "underwater sparkle",
+        "tropical fish detail",
+        "aquatic creature skin",
+        "ocean fantasy",
+        "pearly highlights"
+      ]
+    },
+    "zh": {
+      "e": [
+        "鱼鳞流光",
+        "鱼身鳞片闪烁"
+      ],
+      "c": [
+        "重叠鳞片",
+        "珠光鱼皮"
+      ]
+    },
     "variants": {
       "silverFlutter": {
         "e": [
@@ -37,7 +77,28 @@
         "c": [
           "underwater silver flakes"
         ]
+      },
+      "goldfish": {
+        "e": [
+          "tightly packed golden fish scales"
+        ],
+        "c": [
+          "warm copper scale glints",
+          "goldfish skin reflection"
+        ]
+      },
+      "deepSea": {
+        "e": [
+          "glowing indigo scales with bubbles"
+        ],
+        "c": [
+          "broad abyssal scales",
+          "slow deep blue shimmer"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:37:04.296Z",
+    "src": "718c7850113643f75a6e50386ef28e2b52698d15803e9cf82090a723e5c6af45"
   }
 }

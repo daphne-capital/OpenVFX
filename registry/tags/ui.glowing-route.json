@@ -2,6 +2,46 @@
   "v": 1,
   "id": "ui.glowing-route",
   "search": {
+    "en": {
+      "e": [
+        "animated route between map pins",
+        "line connecting three waypoints",
+        "glowing itinerary trace",
+        "light traveling between location markers",
+        "curved path linking pins",
+        "draw route across map"
+      ],
+      "c": [
+        "pin to pin travel",
+        "waypoints lighting in sequence",
+        "map path reveal",
+        "highlighted journey line",
+        "destination marker trail",
+        "travel progress animation",
+        "connect map stops",
+        "route planner overlay",
+        "level nodes connected",
+        "quest map path"
+      ],
+      "l": [
+        "overworld navigation",
+        "road trip",
+        "level select screen",
+        "mission itinerary",
+        "fast travel",
+        "checkpoint unlock"
+      ]
+    },
+    "zh": {
+      "e": [
+        "地图图钉连线",
+        "发光路线绘制"
+      ],
+      "c": [
+        "途经点导航",
+        "关卡路径解锁"
+      ]
+    },
     "variants": {
       "jars": {
         "e": [
@@ -11,7 +51,28 @@
         "c": [
           "energy transfer between bottles"
         ]
+      },
+      "express": {
+        "e": [
+          "direct gold line between pins"
+        ],
+        "c": [
+          "two large map markers",
+          "quick destination link"
+        ]
+      },
+      "switchback": {
+        "e": [
+          "mint route through four pins"
+        ],
+        "c": [
+          "winding mountain path",
+          "tiny switchback waypoints"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:37:04.325Z",
+    "src": "d8962f74e40b0569134c05e1118087623dc7efe61f44776bf3ae2c8cdf66801f"
   }
 }

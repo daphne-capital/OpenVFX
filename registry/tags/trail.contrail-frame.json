@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "id": "trail.contrail-frame",
+  "search": {
+    "en": {
+      "e": [
+        "jets framing a title",
+        "planes drawing an oval",
+        "airplane smoke frame",
+        "two jets circling text",
+        "curved contrail border",
+        "aircraft tracing twin arcs"
+      ],
+      "c": [
+        "opposing jet flypast",
+        "aerobatic smoke ring",
+        "airshow title reveal",
+        "wingtip vapor trails",
+        "planes banking in formation",
+        "double smoke ribbons",
+        "oval skywriting",
+        "airplane logo reveal",
+        "jets sweeping around center",
+        "curving flight paths"
+      ],
+      "l": [
+        "aviation intro",
+        "mission announcement",
+        "aerial display",
+        "victory flyover",
+        "flight game menu",
+        "title screen flourish"
+      ]
+    },
+    "zh": {
+      "e": [
+        "双机拉烟画框",
+        "飞机尾迹围绕标题"
+      ],
+      "c": [
+        "飞行表演",
+        "弧形航迹云"
+      ]
+    },
+    "variants": {
+      "skyBanner": {
+        "e": [
+          "wide blue white contrail banner"
+        ],
+        "c": [
+          "shallow smoke arches",
+          "long title flypast"
+        ]
+      },
+      "victoryLap": {
+        "e": [
+          "gold planes circling in celebration"
+        ],
+        "c": [
+          "round jet formation",
+          "tight victory orbit"
+        ]
+      },
+      "highAltitude": {
+        "e": [
+          "four thin distant contrails"
+        ],
+        "c": [
+          "slow high flyover",
+          "widely spaced vapor lines"
+        ]
+      }
+    },
+    "by": "look:gpt-6.3-astra",
+    "at": "2026-12-17T23:37:04.325Z",
+    "src": "e55aebd13c452f6c0ac60b3371b5a317dd6d13233e6a16032373c291809165f4"
+  }
+}
