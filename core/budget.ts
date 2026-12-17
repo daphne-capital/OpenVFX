@@ -4,7 +4,7 @@ import { maxOf } from './curve.ts';
 import type { Frame } from './frame.ts';
 import { MARK_FLOATS, RIBBON_FLOATS } from './glsl.ts';
 import { hash } from './rng.ts';
-import type { SpritesSpec, VfxOptions } from './types.ts';
+import type { EffectDef, Handle, SpritesSpec, VfxOptions } from './types.ts';
 
 /** One emitter's normal and current capacity. A custom simulation has no declared count. */
 export class ParticleSlots {
@@ -56,7 +56,8 @@ interface Play {
   readonly age: number;
   readonly stopAge: number;
   readonly cyclic: boolean;
-  readonly def: { category: string };
+  readonly def: EffectDef;
+  kill(): void;
   readonly layers: readonly { particles?: ParticleSlots }[];
 }
 
@@ -81,6 +82,31 @@ export class Budget {
     this.particles = Math.floor(limit(options.particles));
     this.brightness = limit(options.brightness);
     this.target = limit(options.frameMs) || Infinity;
+  }
+
+  private building = 0;
+
+  /** Reserve before a build can re-enter play. Only a successful short one-shot can replace an existing play. */
+  admit(plays: readonly Play[], def: EffectDef | undefined, build: () => Handle): Handle | undefined {
+    const free = this.effects - this.building;
+    let victim: Play | undefined;
+    if (plays.length >= free && this.active(plays) >= free) {
+      if (this.building || !def || def.timing !== 'once' || def.category === 'ambient' || def.duration > 1) return;
+      for (const play of plays) {
+        if (!play.alive) continue;
+        if (play.cyclic || play.def.category === 'ambient') { victim = play; break; }
+        if (play.def.timing === 'once' && play.def.duration > 1) victim ??= play;
+      }
+      if (!victim) return;
+    }
+    this.building++;
+    try {
+      const handle = build();
+      if (handle.alive && victim && this.active(plays) > this.effects) victim.kill();
+      return handle;
+    } finally {
+      this.building--;
+    }
   }
 
   active(plays: readonly Play[]): number {

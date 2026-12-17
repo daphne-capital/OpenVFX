@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import flame from '../effects/fire/flame.ts';
+import pillar from '../effects/fire/pillar.ts';
+import spark from '../effects/impact/hit-spark.ts';
 import blizzard from '../effects/weather/blizzard.ts';
 import { glow, screenTint } from '../shapes/basic.ts';
 import { neon } from '../themes/index.ts';
@@ -78,6 +81,41 @@ test('one-shots keep priority over loops and ambient plays regardless of draw or
   const tiny = player({ particles: 1 });
   tiny.play(hit, { x: 1 }); tiny.play(hit, { x: 2 }); tiny.play(loop);
   assert.deepEqual(counts(tiny.frame()), [0, 0, 1]);
+});
+
+test('short hits displace the oldest fires at capacity, never another hit', (t) => {
+  for (const fire of [pillar, flame]) {
+    const v = createVfx({ theme: neon, effects: [fire, spark], budget: { effects: 3 } });
+    const fires = Array.from({ length: 3 }, (_, x) => v.play(fire, { x }));
+    v.update(0.5);
+    assert.ok(fires.every((h) => h.alive));
+    const hits = Array.from({ length: 5 }, (_, i) => {
+      const h = i === 0 ? v.cue('hit.light') : v.play(spark.id);
+      assert.equal(v.active, 3);
+      if (i === 0) assert.deepEqual(fires.map((f) => f.alive), [false, true, true]);
+      return h;
+    });
+    t.diagnostic(`${fire.id}: ${hits.filter((h) => h.alive).length}/5 hits admitted`);
+    assert.deepEqual(hits.map((h) => h.alive), [true, true, true, false, false]);
+    v.update(0.05);
+    assert.ok(v.frame().markCount > 0);
+    v.update(0.5);
+    assert.equal(v.active, 0);
+    assert.ok(v.play(fire).alive);
+  }
+});
+
+test('a failed short hit cannot evict a loop or borrow its reserved slot twice', () => {
+  const v = createVfx({ theme: neon, effects: [loop, spark], budget: { effects: 1 }, on: { warn() {} } });
+  const h = v.play(loop);
+  let nested: Handle | undefined;
+  const broken = { ...spark, build() { nested = v.play(spark); throw new Error('broken build'); } };
+  assert.ok(!v.play(broken).alive);
+  assert.equal(nested?.alive, false);
+  assert.ok(h.alive);
+  assert.ok(v.play(spark).alive);
+  assert.ok(!h.alive);
+  assert.equal(v.active, 1);
 });
 
 test('delays, releases, combo children, cues and chained onEnd callbacks share the same live cap', () => {

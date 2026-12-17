@@ -915,7 +915,6 @@ import { Budget } from './budget.ts';
 /** Keep the ordinary player's hot path unchanged. Calls from cue, groups and callbacks also dispatch to play here. */
 class BudgetedSystem extends System {
   readonly budget: Budget;
-  private building = 0;
 
   constructor(options: VfxOptions, budget: Budget) {
     super(options);
@@ -926,14 +925,8 @@ class BudgetedSystem extends System {
   override play(effect: string | EffectDef, o?: PlayOptions, extra?: Styling & { hold?: number }): Handle {
     // Combo children come through play individually. Reserve before a build can call back into the player.
     if (this.budget.effects === Infinity || (typeof effect === 'string' && this.comboOf(effect))) return super.play(effect, o, extra);
-    const free = this.budget.effects - this.building;
-    if (this.insts.length >= free && this.budget.active(this.insts) >= free) return NO_HANDLE;
-    this.building++;
-    try {
-      return super.play(effect, o, extra);
-    } finally {
-      this.building--;
-    }
+    const def = typeof effect === 'string' ? this.named(effect) : effect;
+    return this.budget.admit(this.insts, def, () => super.play(effect, o, extra)) ?? NO_HANDLE;
   }
 
   override update(dt: number): void {

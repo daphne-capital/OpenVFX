@@ -130,8 +130,11 @@ if (!hit.alive) { /* No free effect slot, or the effect could not play. */ }
   simulation has no declared count, so it gets a share of the slots and its pen stops submitting marks at that
   limit. Its private state, `io.density` and fixed steps are left intact; this is not a cap on custom code or memory.
 - **`effects`** caps live plays, including delayed plays and releases. Each combo child needs its own slot.
-  Thinning particles never ends a play. If no slot is free, `play` and `cue` return the usual inactive handle
-  (`id: 0`, `alive: false`), not `null`. `kill()` frees a slot immediately. `stop()` lets the release finish.
+  At capacity a non-ambient `once` effect of at most one second (declared duration) can take the oldest looping,
+  sustained, reactive or ambient play's slot, then the oldest longer `once` play's slot. This ends the displaced
+  play immediately like `kill()`, without a release or `onEnd`, but only if the new effect builds successfully.
+  Other requests at capacity, including more hits when all slots hold short hits, return the usual inactive handle
+  (`id: 0`, `alive: false`) from `play` or `cue`. `stop()` normally lets the release finish. Thinning never ends a play.
 - **`frameMs`** sets a target for the interval passed to `update(dt)` in seconds, not the cost of a GPU draw.
   Use elapsed frame time, not fixed physics steps, to adapt to slow devices. `core/budget.ts` averages those
   intervals with a weight of 1/8 for each new sample, capped at twice the target. Six consecutive averages above
