@@ -19,6 +19,8 @@ import type { LayerRecord, SheetClock } from './bake-plan.ts';
 import { UPDATE_STEP, artOf, comboPlay, partClocks, playOptions, stageCombo, withPictures } from './bake-style.ts';
 import type { SheetCombo, SheetStyle } from './bake-style.ts';
 
+const round = (n: number): number => Number(n.toFixed(6));
+
 export interface BakeJob {
   effect: string;
   theme: string;
@@ -241,7 +243,10 @@ export function draw(id: number, t: number): HTMLCanvasElement | OffscreenCanvas
   const frame = host.vfx.frame(undefined, job.seamless);
   if (job.lights) {
     // The canvas view already scales positions and radii to pixels, with +y down. The core reuses its Frame.
-    s.lights = frame.lights.map((l) => ({ ...l, x: l.x - job.originX, y: l.y - job.originY }));
+    s.lights = frame.lights.map((l) => ({
+      x: round(l.x - job.originX), y: round(l.y - job.originY), z: round(l.z),
+      r: round(l.r), g: round(l.g), b: round(l.b), radius: round(l.radius), intensity: round(l.intensity),
+    }));
   }
   host.renderer.draw(frame, { viewProj: ortho2d(job.size, job.size), width: job.size, height: job.size, pixelRatio: 1 });
   // A combo's player goes back to its grid, where the next update() starts from.

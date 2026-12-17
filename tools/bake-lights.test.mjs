@@ -2,7 +2,8 @@
 // output from the same three ids and flags below (without --lights). No images are checked in.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { createVfx } from '../core/index.ts';
@@ -51,7 +52,9 @@ async function checkCurve(sheet) {
       const expected = vfx.frame(undefined, plan.cyclic).lights;
       assert.equal(frame.lights.length, expected.length, frame.name);
       frame.lights.forEach((light, i) => {
+        assert.deepEqual(Object.keys(light).sort(), ['b', 'g', 'intensity', 'r', 'radius', 'x', 'y', 'z']);
         for (const [key, value] of Object.entries(expected[i])) {
+          assert.equal(light[key], Number(light[key].toFixed(6)), key);
           assert.ok(Number.isFinite(light[key]) && Math.abs(light[key] - value) < 1e-6, `${frame.name} light ${i}: ${key}`);
         }
         // These three effects peak at most at 3; the general format does not cap brightness.
@@ -74,9 +77,7 @@ async function checkCurve(sheet) {
 test('CLI bakes with and without --lights: schema, core samples and unchanged default files', {
   skip: browser.ok ? false : browser.reason,
 }, async (t) => {
-  const scratch = join(ROOT, '.work', 'bake-export');
-  mkdirSync(scratch, { recursive: true });
-  const dir = mkdtempSync(join(scratch, 'contract-'));
+  const dir = mkdtempSync(join(tmpdir(), 'openvfx-bake-contract-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const plain = join(dir, 'plain');
   const lit = join(dir, 'lit');
