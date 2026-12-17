@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.surface-snap",
+  "search": {
+    "variants": {
+      "moltenGlass": {
+        "e": [
+          "molten glass stretching thin snap",
+          "hot glass filament breaks"
+        ],
+        "c": [
+          "glowing glass thread snaps"
+        ]
+      }
+    }
+  }
+}

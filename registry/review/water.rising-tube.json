@@ -1,0 +1,15 @@
+{
+  "id": "water.rising-tube",
+  "author": "astra-build-2279",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/rising-tube.ts": "669980250b393c4c39b1ee17314bcdc62163e5c7be8c9feda0cc70061189dd7f",
+    "shapes/rising-tube.ts": "e81eceef9557197e3dfdb022f006a0bd50cd6f845d2d8eae7b9def2f6ee0ca19"
+  },
+  "sheet": "48b741a9b7ecf4f7befd84ebaae9ed6fcb0cc91e2b74dae5b41a1e6d4d8cdd7f",
+  "at": "2026-12-17T21:37:21.344Z",
+  "history": []
+}

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.roof-rime",
   "src": {
-    "effects/ice/roof-rime.ts": "5266388c95c2f80ebf9defe41b0485529325e4ff8a1ee2581bdeed02f24c7bdb"
+    "effects/ice/roof-rime.ts": "4e3dc4ddaad4d32f007d474ab7a5e326c405b9237a3a288dad7c8664b4a6915a"
   },
   "kind": "creep",
   "kind2": null,
@@ -109,6 +109,17 @@
           "nighttime frost spread",
           "mystic lunar rime",
           "fast violet roof freeze"
+        ]
+      },
+      "steelFerns": {
+        "e": [
+          "fern ice spreading on metal",
+          "frost ferns on steel",
+          "ice on metal shingles"
+        ],
+        "c": [
+          "branching frost on metal roof",
+          "feathery ice crystals"
         ]
       }
     },

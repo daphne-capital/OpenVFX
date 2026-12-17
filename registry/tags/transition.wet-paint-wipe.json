@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "transition.wet-paint-wipe",
+  "search": {
+    "variants": {
+      "rainbowCircle": {
+        "e": [
+          "rainbow circle screen wipe",
+          "concentric rainbow iris transition"
+        ],
+        "c": [
+          "colorful circular scene reveal"
+        ]
+      }
+    }
+  }
+}

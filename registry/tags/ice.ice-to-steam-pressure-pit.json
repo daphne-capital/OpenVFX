@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.ice-to-steam-pressure-pit",
   "src": {
-    "effects/ice/ice-to-steam-pressure-pit.ts": "c7805626a90c7391d9fffff88c346b8f7e35bdb56ecc1a6209bf5896299d8a77"
+    "effects/ice/ice-to-steam-pressure-pit.ts": "def133a4000957cb4757b158785d7923755616c590f4586010c53eef53615407"
   },
   "kind": "branch",
   "kind2": "vapour",
@@ -132,6 +132,17 @@
         "c": [
           "icy pressure release",
           "ice shards and water spray"
+        ]
+      },
+      "whiteToOrangePlumes": {
+        "e": [
+          "white plumes fading to orange",
+          "white to orange steam",
+          "orange tipped white plumes"
+        ],
+        "c": [
+          "rising warm vapor",
+          "billowing orange mist"
         ]
       }
     },

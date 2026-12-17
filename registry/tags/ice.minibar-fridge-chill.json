@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.minibar-fridge-chill",
   "src": {
-    "effects/ice/minibar-fridge-chill.ts": "cc7dd1c67117ee9b4cd4a2f6ec6098d4e103db1bd68441c3d46eda20b62cc943"
+    "effects/ice/minibar-fridge-chill.ts": "c2a3a99e293b89045d49c345e4067af2623c4b01c4ed835afc18a410a647c8b9"
   },
   "kind": "lightcast",
   "kind2": "fog",
@@ -121,6 +121,17 @@
         "c": [
           "mist free mini fridge spill",
           "tiny dorm cooler glow"
+        ]
+      },
+      "lightsOutMist": {
+        "e": [
+          "lights out lingering cold mist",
+          "lingering cold floor fog",
+          "slow blue frost mist"
+        ],
+        "c": [
+          "blackout",
+          "dark room"
         ]
       }
     },

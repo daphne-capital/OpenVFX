@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/figure-skate-edge-tracings.ts": "b47eef09c7bb864a3aa77f89c8d09a4be36c475b9a6e3b871fa2282cafe8f915",
+    "effects/ice/figure-skate-edge-tracings.ts": "ee4ef08b7bfc0fae6e2348f8900b936ba27c1e92d9f5c54341b94b414bacc994",
     "shapes/ice-figure-skate-edge-tracings.ts": "92f43a41a3954200517b9d7d34dc8194112361ea43cd1f7dec1aa4da6ed21405"
   },
   "core": "6c72e12c8",
@@ -39,6 +39,7 @@
       "arenaIce",
       "deepCarve",
       "goldenRink",
+      "riverSunset",
       "quietGlide",
       "chipScatter",
       "crimsonEdge"
@@ -47,6 +48,7 @@
       "arenaIce": 2.336,
       "deepCarve": 2.352,
       "goldenRink": 2.063,
+      "riverSunset": 2.443,
       "quietGlide": 2.031,
       "chipScatter": 2.194,
       "crimsonEdge": 2.411

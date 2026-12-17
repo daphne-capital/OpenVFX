@@ -253,6 +253,8 @@ export default defineEffect({
   id: 'ice.skijoring-rope-run',
   title: 'Skijoring Rope Run',
   category: 'ice',
+  kind: 'vapour',
+  objects: ['startGate'],
   source: 'skijoring-rope-run/skijoring-start-breath-cloud',
   use: 'Pale winter breath clouds hang in still cold air beside a snowy skijoring start gate until the starter drops the flag, snapping the tow rope taut and scattering frost clouds back into the cold; play at a race start or icy dash.',
   find: {
@@ -329,6 +331,14 @@ export default defineEffect({
       colors: ['#3bb273', '#194a3b', '#ffe047'],
       speed: 1.25,
       params: { ropeLength: 2.55, cloudDrift: 2.25, snowSpray: 38, breathCount: 2 },
+    },
+    ropeSnapback: {
+      about: 'A tan rope snaps taut and settles straight as a puff of dust trails behind it.',
+      colors: ['#b9793e', '#876044', '#ffce89'],
+      scale: 1.25,
+      glow: 0.52,
+      params: { ropeLength: 2.6, gateScale: 1.1, cloudDrift: 0.8, coldTint: 1.8, breathCount: 1, vaporDensity: 1.2, frostSparks: 0, snowSpray: 0 },
+      parts: { startGate: { off: true }, breathCloud: { off: true } },
     },
   },
   build(fx) {

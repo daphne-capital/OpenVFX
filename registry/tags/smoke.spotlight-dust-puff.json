@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "smoke.spotlight-dust-puff",
+  "search": {
+    "variants": {
+      "handprint": {
+        "e": [
+          "white handprint dust puff",
+          "chalk palm print"
+        ],
+        "c": [
+          "powdery hand slap"
+        ]
+      }
+    }
+  }
+}

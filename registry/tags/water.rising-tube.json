@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "water.rising-tube",
+  "search": {
+    "variants": {
+      "lightOrbs": {
+        "e": [
+          "rising light orbs in tubes",
+          "glowing spheres rising in cylinders"
+        ],
+        "c": [
+          "energy tubes charging"
+        ]
+      },
+      "hollowColumn": {
+        "e": [
+          "hollow water column rising up",
+          "rising hollow water cylinder"
+        ],
+        "c": [
+          "ring of water rising"
+        ]
+      }
+    }
+  }
+}

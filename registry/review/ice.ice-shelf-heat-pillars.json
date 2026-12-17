@@ -1,6 +1,6 @@
 {
   "id": "ice.ice-shelf-heat-pillars",
-  "author": "build-d-23",
+  "author": "astra-build-2310",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
@@ -11,6 +11,6 @@
     "shapes/ice-ice-shelf-heat-pillars.ts": "c5ec3ca1613c0408a3a919a0e01e1f505a6d8b746f0ae6aee85ed476557f7f6e"
   },
   "sheet": "9d6eb2ccce263c2445a34077e040894531892aefc3e4ceb65c5f0abdb7b98704",
-  "at": "2026-12-17T04:31:47.488Z",
+  "at": "2026-12-17T21:37:49.859Z",
   "history": []
 }

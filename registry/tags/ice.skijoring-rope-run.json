@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.skijoring-rope-run",
   "src": {
-    "effects/ice/skijoring-rope-run.ts": "4e55787f6c59d9f144e3b8752172f43be18d59640f22a49d392de6281fcac76e"
+    "effects/ice/skijoring-rope-run.ts": "2a5bd235bbc8abb8d519401fb350f93f636df8e7f76e508052e388ecf92e16d7"
   },
   "kind": "vapour",
   "kind2": "cord",
@@ -128,6 +128,17 @@
         "c": [
           "explosive winter takeoff",
           "fast ski tow start"
+        ]
+      },
+      "ropeSnapback": {
+        "e": [
+          "taut rope snapping back steady",
+          "rope pulled tight",
+          "cord snapping straight"
+        ],
+        "c": [
+          "slack line under tension",
+          "rope recoil"
         ]
       }
     },

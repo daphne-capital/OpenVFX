@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.accumulating-snow-pile",
   "src": {
-    "effects/ice/accumulating-snow-pile.ts": "8a5b367523ba4927a3e1778f25781d948f1a0b08c84dd68843eb4f1fc43234ea"
+    "effects/ice/accumulating-snow-pile.ts": "7a05575cbf59cbd01c2681fbaaa71d9aae97dd05048764778bb5f4701e06b849"
   },
   "kind": "grains",
   "kind2": "motes",
@@ -155,6 +155,17 @@
         "c": [
           "sparkling snow",
           "frost shimmer"
+        ]
+      },
+      "ashOnSnow": {
+        "e": [
+          "grey ash piling into snow",
+          "ash settling on snow",
+          "gray ash covering snowdrifts"
+        ],
+        "c": [
+          "soot dusting a snowbank",
+          "falling ash on snow"
         ]
       }
     },

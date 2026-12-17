@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "liquid.wet-stone-sheen",
+  "search": {
+    "variants": {
+      "drying": {
+        "e": [
+          "drying wet stone sheen",
+          "wet rock drying out",
+          "receding damp patch"
+        ],
+        "c": [
+          "evaporating rain on paving",
+          "fading wet surface reflection"
+        ]
+      }
+    }
+  }
+}

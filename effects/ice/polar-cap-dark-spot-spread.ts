@@ -220,6 +220,8 @@ export default defineEffect({
   id: 'ice.polar-cap-dark-spot-spread',
   title: 'Polar cap dark spot spread',
   category: 'ice',
+  kind: 'creep',
+  objects: ['iceCap', 'ridgeCrest'],
   use: 'Dark mineral dust lifts off a bare polar ridge in wind-borne streams and seeds expanding dark patches with bright meltwater rims across an icy cap. Place it where the ridge meets the ice field.',
   find: {
     en: [
@@ -310,6 +312,20 @@ export default defineEffect({
       colors: ['#6cf2ff', '#2a56c6', '#c8a6ff', '#e8fdff'],
       params: { spotCount: 6, sheenRim: 1.45, grainCount: 48 },
       parts: { frostMist: { off: true } },
+    },
+    dryingStain: {
+      about: 'A warm brown stain spreads and fades with dark pigment collecting in uneven rims.',
+      colors: ['#e2c4a5', '#d8ab82', '#47200f', '#fff1dd'],
+      params: { spotCount: 6, spotSpread: 1.3, sheenRim: 1.35, mistDensity: 0 },
+      speed: 0.6,
+      glow: 0,
+      parts: {
+        ridgeCrest: { off: true },
+        dustStreams: { off: true },
+        dustGrains: { off: true },
+        sheenGlints: { off: true },
+        capLight: { off: true },
+      },
     },
     quietDrift: {
       about: 'A sparse, slow-motion whisper of wind-borne grains drifting across a pair of small dark spots.',

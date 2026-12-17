@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "nature.wet-algae-dimming",
+  "search": {
+    "variants": {
+      "rootRing": {
+        "e": [
+          "algae ring on wet roots",
+          "glowing algae around roots"
+        ],
+        "c": [
+          "pond growth on tree roots"
+        ]
+      }
+    }
+  }
+}

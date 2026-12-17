@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.glacier-shade-tarps",
   "src": {
-    "effects/ice/glacier-shade-tarps.ts": "91f662c76cb49d6d898f98753a58d964ce372e9f31d8b8d10319f387e137a7c9"
+    "effects/ice/glacier-shade-tarps.ts": "65a85c9ef25cba0499f0241cf257e4f0e0504a819a9ba6c5e50814784b8b1001"
   },
   "kind": "rings",
   "kind2": "spray",
@@ -129,6 +129,17 @@
         "c": [
           "wood splinters",
           "carpentry impact"
+        ]
+      },
+      "grassPeg": {
+        "e": [
+          "mallet hammering peg into grass",
+          "drive tent peg into turf",
+          "hammering a wooden stake"
+        ],
+        "c": [
+          "grass clippings flying",
+          "campsite peg strike"
         ]
       }
     },

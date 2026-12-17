@@ -260,6 +260,8 @@ export default defineEffect({
   id: 'ice.runway-snow-plough-spray',
   title: 'Runway Snow Plough Spray',
   category: 'ice',
+  kind: 'spray',
+  objects: ['runwayStrip', 'ploughBlade'],
   source: 'runway-snow-plough-spray/plough-blade-windrow-curl',
   use: 'A tilted steel plough blade scrapes a runway lane and rolls a heavy lip of snow into a tight curling ridge with thrown powder spray; stop when the clearing pass ends.',
   find: {
@@ -311,6 +313,17 @@ export default defineEffect({
       about: 'High-speed runway pass with forward-pitched steel blade and dense sweeping snow spray.',
       colors: ['#e0f4ff', '#3a3f4d', '#ff5938'],
       params: { passSpeed: 1.7, bladeTilt: -0.18, laneLength: 2.4, sprayRate: 30 },
+    },
+    pulsingRidge: {
+      about: 'A bank of snow builds up on a ridge and swells in gentle pulses along the crest.',
+      colors: ['#e3f3ff', '#85a9ca', '#c7e5fa'],
+      speed: 0.8,
+      scale: 1.05,
+      params: { windrowHeight: 1.5, curlTightness: 0.45, passSpeed: 0.6, bladeScale: 0.72, sprayRate: 0, chipRate: 0 },
+      parts: {
+        ploughBlade: { off: true }, runwayStrip: { off: true }, curlArcs: { off: true },
+        snowWindrow: { stretch: [1.35, 0.78] },
+      },
     },
   },
   build(fx) {

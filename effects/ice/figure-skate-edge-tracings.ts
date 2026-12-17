@@ -284,6 +284,21 @@ export default defineEffect({
       speed: 1.25,
       params: { fadeSpeed: 1.6, edgeGlow: 1.4, curveDepth: 0.65, iceSpray: 14 },
     },
+    riverSunset: {
+      about: 'A golden sunset glint sweeps across a stretch of blue river ice.',
+      colors: ['#ff8750', '#246897', '#69aece'],
+      speed: 0.6,
+      volume: 0,
+      params: { curveSpan: 1.8, curveDepth: 0.35, edgeGlow: 1, fadeSpeed: 0.5, glintSize: 0.9, iceSpray: 20 },
+      parts: {
+        rinkIce: { size: 1.15 },
+        skateBlade: { off: true },
+        grooveShadow: { off: true },
+        hairline: { off: true },
+        iceSpray: { colors: ['#ffda82', '#ff8543'], size: 0.95 },
+        rinkGlint: { colors: ['#ffd36c', '#ff7736', '#ff593d'] },
+      },
+    },
     quietGlide: {
       about: 'Mint-silver whisper-quiet inside glide with a fine subtle hairline, zero ice spray and no star glint.',
       colors: ['#66f0d2', '#1a5c5c', '#e6fff9'],

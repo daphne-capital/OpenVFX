@@ -2,7 +2,7 @@
   "v": 1,
   "id": "earth.warm-stone-massage-glow",
   "src": {
-    "effects/earth/warm-stone-massage-glow.ts": "2d62a089a989a873a2f95c0cb0d585e79334b7b780088cfdc591165e65a4fe30"
+    "effects/earth/warm-stone-massage-glow.ts": "00c18d6a940a12cf205c44b1a03d6aba27f607969c2315dd86e983d1fa3b37fb"
   },
   "kind": "creep",
   "kind2": "glow",
@@ -172,6 +172,17 @@
         "c": [
           "sauna stones",
           "heat rising from rocks"
+        ]
+      },
+      "slabPulse": {
+        "e": [
+          "stone slab faint pulsing glow",
+          "gently pulsing basalt slab",
+          "flat stone blue glow"
+        ],
+        "c": [
+          "softly glowing rock",
+          "breathing stone light"
         ]
       }
     },

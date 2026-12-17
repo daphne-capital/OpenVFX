@@ -438,6 +438,20 @@ export default defineEffect({
       colors: ['#ffbe4d', '#5c4138', '#ff8c42', '#fff7e0'],
       params: { cobbleCount: 1, stoneScale: 1.32, sunAngle: 2.55, warmthReach: 1.45, glowDepth: 1.6 },
     },
+    slabPulse: {
+      about: 'A faint blue glow slowly brightens and dims across a single flat slab of dark basalt.',
+      colors: ['#598298', '#38404a', '#50697a', '#83aabd'],
+      speed: 0.72,
+      glow: 0.25,
+      params: { cobbleCount: 1, stoneScale: 1.35, sunAngle: 2.4, glowDepth: 0.83, sheenStrength: 0.7 },
+      parts: {
+        sunPool: { size: 0.82, colors: ['#516e82', '#28303c', '#466378'] },
+        warmthRings: { off: true },
+        heatWisps: { off: true },
+        sunMotes: { off: true },
+        sheenSparks: { off: true },
+      },
+    },
     jadeSpring: {
       about: 'Four cool sunlit river-jade cobbles warming beside a clear spring, sparkling brightly without thermal wisps.',
       colors: ['#5ee0a8', '#244d47', '#8cf2ff', '#f0fffa'],

@@ -1,0 +1,15 @@
+{
+  "id": "impact.wheel-flash",
+  "author": "astra-build-2321",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/impact/wheel-flash.ts": "2a842db236592c23ee17d71897658f8a87ffc73136b457fa136e7d48dbfac295",
+    "shapes/wheel-flash.ts": "066cdc1d6ec2fb0f96dfff2c26f5245b2d65740421e5d55ad8c8343ef702f4dd"
+  },
+  "sheet": "45370035a6e6a2302012de1b680262332ac90956103704beac12b12fc6410728",
+  "at": "2026-12-17T21:45:55.798Z",
+  "history": []
+}

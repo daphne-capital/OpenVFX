@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "ambient.wicker-drip",
+  "search": {
+    "variants": {
+      "slowDark": {
+        "e": [
+          "slow dark bead dripping down",
+          "single dark droplet"
+        ],
+        "c": [
+          "dripping ink"
+        ]
+      }
+    }
+  }
+}

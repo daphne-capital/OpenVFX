@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "liquid.wet-fabric-drying",
+  "search": {
+    "variants": {
+      "wetRunes": {
+        "e": [
+          "wet runes darkening as dry",
+          "runes darken while drying"
+        ],
+        "c": [
+          "water reactive rune print"
+        ]
+      }
+    }
+  }
+}

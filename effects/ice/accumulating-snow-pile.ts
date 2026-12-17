@@ -90,6 +90,18 @@ export default defineEffect({
         powder: { colors: ['#e8f2fa', '#a8bfd1', '#ffffff'] },
       },
     },
+    ashOnSnow: {
+      about: 'Fine grey ash falls onto a growing snowbank and coats its crest in charcoal dust.',
+      colors: ['#d3d6da', '#979fa8', '#68696c'],
+      glow: 0,
+      speed: 0.82,
+      params: { radius: 2.08, depth: 1.32, pace: 0.58, crust: 0.26, rounding: 0.62, flakes: 205, flakeSize: 0.12 },
+      parts: {
+        flakes: { off: true },
+        powder: { size: 1.14, colors: ['#858381', '#525153', '#bab9b7'] },
+        drifts: { colors: ['#e3e6ea', '#a7b0ba', '#f5f6f8'] },
+      },
+    },
     dirtPile: {
       about: 'Falling earth grains and dust build a lumpy brown dirt pile with flanking ridges.',
       colors: ['#7d5b3d', '#3e2b1b', '#b2906d'],

@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.runway-snow-plough-spray",
   "src": {
-    "effects/ice/runway-snow-plough-spray.ts": "02d5ba9dca925630933133c83c175ee30c2aa0e14d87fd13cf38b2fb37740b58"
+    "effects/ice/runway-snow-plough-spray.ts": "f4402977518d8f8bbbdf4a38050bf9af5d2c596a2329d7aa02446c480ad4b739"
   },
   "kind": "spray",
   "kind2": "deform",
@@ -20,13 +20,11 @@
       "weather"
     ]
   },
-  "by": "text:gemini-2.5-flash",
+  "by": "migrate:astra-build-2333",
   "at": "2026-12-16T21:36:16.361Z",
   "passes": 2,
   "note": "snow windrow, curl arcs, spray plume and ice chips remain",
-  "flags": [
-    "moving-matter:ploughBlade"
-  ],
+  "flags": [],
   "search": {
     "en": {
       "e": [
@@ -134,6 +132,17 @@
         "c": [
           "express airport clearing",
           "dense fast powder spray"
+        ]
+      },
+      "pulsingRidge": {
+        "e": [
+          "pulsing snow buildup on ridge",
+          "swelling snowbank",
+          "snowdrift crest pulse"
+        ],
+        "c": [
+          "snow piling up",
+          "snowy ridge"
         ]
       }
     },

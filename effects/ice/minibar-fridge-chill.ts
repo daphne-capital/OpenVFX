@@ -197,6 +197,8 @@ export default defineEffect({
   id: 'ice.minibar-fridge-chill',
   title: 'Minibar Fridge Chill',
   category: 'ice',
+  kind: 'lightcast',
+  objects: ['doorSeal'],
   source: 'minibar-fridge-chill/minibar-door-seal-sliver',
   use: 'A thin wedge of white light and low cold mist slip past a minibar rubber door seal across the dark carpet, widen, and narrow shut as the door swings closed. Play it facing along the door spill when a chilled cabinet, hatch or freezer opens.',
   find: {
@@ -292,6 +294,14 @@ export default defineEffect({
       colors: ['#ffd078', '#522f1c', '#fff0c2'],
       params: { sealGlow: 1.25, sliverWidth: 0.85, frostMist: 0.45 },
       parts: { iceSparkles: { off: true } },
+    },
+    lightsOutMist: {
+      about: 'A low bank of blue-grey cold mist lingers in the dark after the lights go out.',
+      colors: ['#a3c9dc', '#58799a', '#c4e7fa'],
+      speed: 0.32,
+      glow: 0.1,
+      params: { doorHeight: 0.7, sliverWidth: 1.15, wedgeLength: 3.3, hingeSkew: -0.08, fadeSpeed: 0.65, frostMist: 1.8, chillDrops: 0 },
+      parts: { lightWedge: { off: true }, doorSeal: { off: true }, sealEdge: { off: true }, fridgeLight: { off: true } },
     },
     miniCooler: {
       about: 'A compact under-desk mini cooler cracking open with a short narrow light wedge and no cold vapour particles.',

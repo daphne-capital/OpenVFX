@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "impact.wheel-flash",
+  "search": {
+    "variants": {
+      "sunlitWood": {
+        "e": [
+          "wooden wheel flashing in sunlight",
+          "wagon wheel sun glint"
+        ],
+        "c": [
+          "sunlit cart wheel"
+        ]
+      }
+    }
+  }
+}

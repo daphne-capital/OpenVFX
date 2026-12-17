@@ -2,7 +2,7 @@
   "v": 1,
   "id": "holy.divine",
   "src": {
-    "effects/holy/divine.ts": "d6507017205b65abe948f49d6978a6c53483b2fc3c8a811d117589bb2303b0f3"
+    "effects/holy/divine.ts": "554f576b05664ccd6a7fef2de6c7ffeaeda776056ff1cd5bd7491dfa5ab31ac2"
   },
   "kind": "glow",
   "kind2": "rim",
@@ -144,6 +144,18 @@
         "c": [
           "synchronized double halo",
           "paired rings of light"
+        ]
+      },
+      "blossomMist": {
+        "e": [
+          "foggy blossom halo pulsing",
+          "misty pink halo",
+          "pulsing blossom pink aura",
+          "hazy rose light ring"
+        ],
+        "c": [
+          "spring blessing",
+          "soft floral glow"
         ]
       }
     },

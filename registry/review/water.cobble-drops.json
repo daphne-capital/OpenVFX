@@ -1,0 +1,15 @@
+{
+  "id": "water.cobble-drops",
+  "author": "astra-build-2253",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/cobble-drops.ts": "a31d31413275dbeadc31a69922bd58498387861dd16ff6b23812222141a8ca9d",
+    "shapes/cobble-drops.ts": "e88148c0340838dd33600016b66c2110d076aeae45b13b8c503b1443bd826922"
+  },
+  "sheet": "8bdeb4baeda90a7e169777b2cf00ed307127b1708e912d0eb3ebaa960a672f2d",
+  "at": "2026-12-17T21:31:07.713Z",
+  "history": []
+}

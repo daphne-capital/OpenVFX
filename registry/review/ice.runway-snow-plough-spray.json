@@ -1,15 +1,15 @@
 {
   "id": "ice.runway-snow-plough-spray",
-  "author": "neon",
+  "author": "astra-build-2333",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/runway-snow-plough-spray.ts": "02d5ba9dca925630933133c83c175ee30c2aa0e14d87fd13cf38b2fb37740b58",
+    "effects/ice/runway-snow-plough-spray.ts": "f4402977518d8f8bbbdf4a38050bf9af5d2c596a2329d7aa02446c480ad4b739",
     "shapes/ice-runway-snow-plough-spray.ts": "d67809fe44ff3b0b465a2b7a5694da3ee093eec1c3a4d5be75f4969c5ce8456c"
   },
   "sheet": "2f469279690e703136b1f40ea3594094b20fb424a336fb439dd3342a6e1695e2",
-  "at": "2026-12-15T19:56:55.563Z",
+  "at": "2026-12-17T21:45:13.837Z",
   "history": []
 }

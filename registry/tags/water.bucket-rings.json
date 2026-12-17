@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.bucket-rings",
+  "search": {
+    "variants": {
+      "greyFilm": {
+        "e": [
+          "grey film ring in bucket",
+          "gray surface film in pail"
+        ],
+        "c": [
+          "scum on bucket water"
+        ]
+      }
+    }
+  }
+}

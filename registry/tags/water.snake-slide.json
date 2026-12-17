@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.snake-slide",
+  "search": {
+    "variants": {
+      "ironFilings": {
+        "e": [
+          "sliding snake of iron filings",
+          "slithering metal shavings"
+        ],
+        "c": [
+          "magnetic particles forming a serpent"
+        ]
+      }
+    }
+  }
+}

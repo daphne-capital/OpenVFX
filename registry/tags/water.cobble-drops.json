@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.cobble-drops",
+  "search": {
+    "variants": {
+      "shivering": {
+        "e": [
+          "shivering water drops on stone",
+          "trembling raindrops on cobbles"
+        ],
+        "c": [
+          "wobbling water beads"
+        ]
+      }
+    }
+  }
+}

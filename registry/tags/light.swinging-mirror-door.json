@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.swinging-mirror-door",
+  "search": {
+    "variants": {
+      "rattlingCabinet": {
+        "e": [
+          "cabinet doors swinging rattling shut",
+          "cupboard doors clattering closed"
+        ],
+        "c": [
+          "rattling cupboard"
+        ]
+      }
+    }
+  }
+}

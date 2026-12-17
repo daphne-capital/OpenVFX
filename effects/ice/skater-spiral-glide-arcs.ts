@@ -247,6 +247,8 @@ export default defineEffect({
   id: 'ice.skater-spiral-glide-arcs',
   title: 'Skater Spiral Glide Arcs',
   category: 'ice',
+  kind: 'trail',
+  objects: ['rinkSheen', 'skater'],
   use: 'A figure skater pushes off the ice with one stroke, lifting the free leg straight back into a low tilted spiral line that carves a gleaming arc across the rink.',
   find: {
     en: ['figure skater', 'spiral glide', 'ice skating', 'blade arc', 'arabesque', 'ice trail', 'rink glide', 'skate push'],
@@ -293,6 +295,17 @@ export default defineEffect({
       colors: ['#20c997', '#1971c2', '#ffe066', '#e6fcf5'],
       params: { glideLength: 1.6, skaterSize: 1.25, frostWake: 0 },
       parts: { pushBurst: { off: true } },
+    },
+    deckWash: {
+      about: 'Twin arcs of turquoise and coral wash across a wet deck and trail off its edge.',
+      colors: ['#10dfcd', '#2466ed', '#ff4878', '#ffca60'],
+      glow: 0.78,
+      params: { glideLength: 3.25, skaterSize: 0.72, arcCurve: 0.66, ribbonWidth: 1.75, iceSpray: 0, frostWake: 15 },
+      parts: {
+        skater: { off: true }, pushBurst: { off: true }, bladeArc: { size: 1.6 },
+        frostWake: { colors: ['#17cbc5', '#3287de'], size: 1.35 },
+        rinkSheen: { colors: ['#ca8955', '#714554'], size: 0.89 },
+      },
     },
   },
   source: 'skater-spiral-glide-arcs/spiral-glide-first-push',

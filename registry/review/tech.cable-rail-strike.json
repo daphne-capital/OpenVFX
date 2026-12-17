@@ -1,0 +1,14 @@
+{
+  "id": "tech.cable-rail-strike",
+  "author": "astra-build-2322",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/tech/cable-rail-strike.ts": "3143468e9ecece813542b2bdac8d8845c2d802aa9ad883b1a7e5ee4b4167cc66"
+  },
+  "sheet": "214090cad45a5f0360148f488f26cf4a9588a9f525f354ac9945f71829fb5382",
+  "at": "2026-12-17T21:45:21.159Z",
+  "history": []
+}

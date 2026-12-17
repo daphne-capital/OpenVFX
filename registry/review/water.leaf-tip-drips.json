@@ -1,0 +1,15 @@
+{
+  "id": "water.leaf-tip-drips",
+  "author": "astra-build-2262",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/leaf-tip-drips.ts": "803e756efdb184acd3aabb63bab1f1a34d3015a531d43b442e9410a7ee0a9897",
+    "shapes/water-leaf-tip-drips.ts": "58c992771b42dd3ca86586d292bbd5c874ed11e99e090c3f8bb9096d1bb72a00"
+  },
+  "sheet": "f1fdf71bed0c01fedaf1c11dd131fd48ec14f86f2ae8eecb1b7b8efdbfd24c4d",
+  "at": "2026-12-17T21:35:07.915Z",
+  "history": []
+}

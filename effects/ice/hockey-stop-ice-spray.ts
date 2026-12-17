@@ -254,6 +254,8 @@ export default defineEffect({
   id: 'ice.hockey-stop-ice-spray',
   title: 'Hockey Stop Ice Spray',
   category: 'ice',
+  kind: 'spray',
+  objects: [],
   use: 'A skater turns both blades sideways into a hard hockey stop, carving twin ice tracks and kicking up a wide fan of shaved ice spray and frost glitter that hangs briefly and falls back to the surface. Place it at the skates, facing along +x.',
   find: {
     en: [
@@ -339,6 +341,22 @@ export default defineEffect({
       speed: 1.35,
       params: { sprayWidth: 0.55, sprayCount: 14, plumeSize: 1.0, stopForce: 0.85, frostGlitter: 0 },
       parts: { skidWave: { off: true } },
+    },
+    snowTracks: {
+      about: 'Two parallel grooves fade behind a pair of skis as loose snow settles at their tips.',
+      colors: ['#c5e5f7', '#6389ac', '#f4fbff'],
+      speed: 0.6,
+      glow: 0.35,
+      shake: 0,
+      params: { bladeLength: 2.1, stopForce: 0.55, sprayCount: 12, hangDrag: 4.8, frostGlitter: 0 },
+      parts: {
+        tracks: { speed: 0.67, size: 1.5, offset: [0.62, 0] },
+        skidWave: { off: true },
+        sheet: { off: true },
+        shards: { off: true },
+        light: { off: true },
+        snowCloud: { size: 0.4, offset: [0.45, 0] },
+      },
     },
     slushSpray: {
       about: 'Heavy wet-ice slush kicked up late in a period: thick low-flying chunks that drop fast under low air drag with no skate tracks.',

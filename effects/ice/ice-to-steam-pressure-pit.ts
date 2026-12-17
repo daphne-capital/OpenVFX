@@ -435,6 +435,24 @@ export default defineEffect({
       scale: 1.22,
       params: { crackSpeed: 1, pressure: 0.4, rimGlint: 0.4, chips: 32, steam: 42, pitRadius: 1.2 },
     },
+    whiteToOrangePlumes: {
+      about: 'White plumes of steam fade to orange as they rise and disperse.',
+      colors: [
+        { at: 0, color: '#ffffff' },
+        { at: 0.46, color: '#fffdf9' },
+        { at: 0.7, color: '#ff932f' },
+        { at: 1, color: '#ff5b06' },
+      ],
+      parts: {
+        rimeShelf: { off: true },
+        rimGlints: { off: true },
+        fissureArcs: { off: true },
+        steamPuffs: { size: 0.8 },
+      },
+      speed: 0.8,
+      scale: 1.38,
+      params: { pitRadius: 1.24, pressure: 1.35, plumeHeight: 1.88, crackSpeed: 1, chips: 0, steam: 12 },
+    },
     pressureSpray: {
       about: 'A fractured ice rim sprays shards and cold droplets before a pressure ring spreads out on release.',
       colors: ['#46beff', '#12337d', '#b5faff'],

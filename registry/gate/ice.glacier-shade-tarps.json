@@ -4,7 +4,7 @@
   "pass": true,
   "looked": true,
   "source": {
-    "effects/ice/glacier-shade-tarps.ts": "91f662c76cb49d6d898f98753a58d964ce372e9f31d8b8d10319f387e137a7c9",
+    "effects/ice/glacier-shade-tarps.ts": "65a85c9ef25cba0499f0241cf257e4f0e0504a819a9ba6c5e50814784b8b1001",
     "shapes/basic.ts": "72af4c2bb5f3f9024a5cb369f02871c49fa1af77176242057f0f81300d86f16f",
     "shapes/ice-glacier-shade-tarps.ts": "b8a077250c27abea8e314b2f84c1e31b6772d45a4d0dff507d24997d8f0613b3"
   },
@@ -41,6 +41,7 @@
       "heavySledge",
       "alpineGold",
       "hammerSawdust",
+      "grassPeg",
       "quietTap"
     ],
     "variantReach": {
@@ -48,6 +49,7 @@
       "heavySledge": 2.631,
       "alpineGold": 2.416,
       "hammerSawdust": 1.36,
+      "grassPeg": 2.845,
       "quietTap": 1.325
     },
     "closest": {

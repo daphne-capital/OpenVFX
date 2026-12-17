@@ -1,0 +1,15 @@
+{
+  "id": "liquid.metal-runoff",
+  "author": "astra-build-2270",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/liquid/metal-runoff.ts": "bc67d2384f5e5d65c66371b0483ab374a6a3a36262cf259cc044c9838941980c",
+    "shapes/metal-runoff.ts": "9ab05360a1b9bf31de15c0386bcc39d49d78e0ecfdaec8a486148c6ff028b735"
+  },
+  "sheet": "531e04bb709bad68ea0c16ce28a99ac4083e3dbec20007ddfd122302223a21f0",
+  "at": "2026-12-17T21:34:57.555Z",
+  "history": []
+}

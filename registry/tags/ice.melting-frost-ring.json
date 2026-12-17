@@ -2,7 +2,7 @@
   "v": 1,
   "id": "ice.melting-frost-ring",
   "src": {
-    "effects/ice/melting-frost-ring.ts": "6eb875d6400a1ee9e528dd133a3d7d7b4fc95749dccaee482105267981f5d144"
+    "effects/ice/melting-frost-ring.ts": "e92c844e914c18fd2af9a978c74b42d4edfe7edea506c4009a56e84440d95371"
   },
   "kind": "creep",
   "kind2": null,
@@ -96,6 +96,16 @@
           "instant defrost spray",
           "fine meltwater mist",
           "rapid crust melt"
+        ]
+      },
+      "shrinkingIceCircles": {
+        "e": [
+          "shrinking circles on frozen ice",
+          "shrinking blue ice circles",
+          "frost ring into shrinking beads"
+        ],
+        "c": [
+          "frozen ground thaw"
         ]
       }
     },

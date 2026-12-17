@@ -80,7 +80,7 @@ export default defineEffect({
   events: ['spell.cast'],
   timing: 'once', duration, elemental: true,
   extent: 3, extentMax: 4,
-  kind: 'branch', objects: ['roof'],
+  kind: 'creep', objects: ['roof'],
   params: {
     radius: { default: 3, min: 2, max: 4, about: 'Half-width of the roof and its frost in units.' },
     courses: { default: 5, min: 3, max: 7, about: 'Number of overlapping rows of slate.' },
@@ -92,6 +92,12 @@ export default defineEffect({
     icicleLength: { default: 0.25, min: 0.12, max: 0.4, about: 'How far the ice points hang below the gutter.' },
   },
   variants: {
+    steelFerns: {
+      about: 'Fine ice ferns spread across rows of cold steel shingles.',
+      colors: ['#e2faff', '#798796', '#c5e9fa'], glow: 0, speed: 0.85,
+      params: { radius: 3.5, courses: 3, branches: 5, tiers: 6, width: 0.085, spread: 0.55, freezeTime: 1.28 },
+      parts: { icicles: { off: true } },
+    },
     deepFreeze: {
       about: 'Broad, crowded fans and long icicles mark a hard freeze.',
       params: { tiers: 6, width: 0.17, icicleLength: 0.4, spread: 0.64 },

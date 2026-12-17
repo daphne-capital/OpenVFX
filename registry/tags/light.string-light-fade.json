@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "light.string-light-fade",
+  "search": {
+    "variants": {
+      "nest": {
+        "e": [
+          "warm light fading over nest",
+          "nest glow fading away"
+        ],
+        "c": [
+          "golden bird nest"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "water.leaf-tip-drips",
+  "search": {
+    "variants": {
+      "umbrella": {
+        "e": [
+          "water drops falling from umbrella",
+          "rain dripping off umbrella"
+        ],
+        "c": [
+          "wet umbrella after rain"
+        ]
+      }
+    }
+  }
+}

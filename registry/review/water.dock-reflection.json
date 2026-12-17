@@ -1,0 +1,15 @@
+{
+  "id": "water.dock-reflection",
+  "author": "astra-build-2281",
+  "verdict": "requested",
+  "reviewer": null,
+  "scores": null,
+  "notes": "",
+  "source": {
+    "effects/water/dock-reflection.ts": "04a2492a1919b1dffa8abe934836748fa5e6a2c3d2c341f78628e2116fd38575",
+    "shapes/dock-reflection.ts": "3fc842db03ec39365134bf43f5ff95dc180889971dfb782c6089eb056b236384"
+  },
+  "sheet": "b07eb015f14ac506c17941b5cb307b0e761c7259ef1da14c927c4d135f8dd5cc",
+  "at": "2026-12-17T21:36:12.619Z",
+  "history": []
+}

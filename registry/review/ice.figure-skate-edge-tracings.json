@@ -1,15 +1,15 @@
 {
   "id": "ice.figure-skate-edge-tracings",
-  "author": "astra-build-2242",
+  "author": "astra-build-2301",
   "verdict": "requested",
   "reviewer": null,
   "scores": null,
   "notes": "",
   "source": {
-    "effects/ice/figure-skate-edge-tracings.ts": "b47eef09c7bb864a3aa77f89c8d09a4be36c475b9a6e3b871fa2282cafe8f915",
+    "effects/ice/figure-skate-edge-tracings.ts": "ee4ef08b7bfc0fae6e2348f8900b936ba27c1e92d9f5c54341b94b414bacc994",
     "shapes/ice-figure-skate-edge-tracings.ts": "92f43a41a3954200517b9d7d34dc8194112361ea43cd1f7dec1aa4da6ed21405"
   },
   "sheet": "ac1c6cf242716f8acb932537334bb49d1972387a4ec0ae4d90af59af6c302433",
-  "at": "2026-12-17T21:21:51.511Z",
+  "at": "2026-12-17T21:35:23.541Z",
   "history": []
 }

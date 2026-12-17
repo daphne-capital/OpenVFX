@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "id": "light.northern-lights",
+  "search": {
+    "variants": {
+      "northernLights": {
+        "e": [
+          "northern lights",
+          "emerald and violet aurora",
+          "aurora borealis"
+        ],
+        "c": [
+          "polar sky glow",
+          "winter sky light curtains"
+        ]
+      }
+    }
+  }
+}

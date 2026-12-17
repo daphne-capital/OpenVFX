@@ -343,6 +343,21 @@ export default defineEffect({
         iceChips: { offset: [0.06, -0.62], colors: ['#ad7139', '#704023', '#d6a052'], size: 0.52 },
       },
     },
+    grassPeg: {
+      about: 'A mallet strike drives a short wooden peg into turf, scattering grass clippings and loose soil around its base.',
+      colors: ['#65a53a', '#744120', '#ffce80'],
+      glow: 0,
+      speed: 0.72,
+      scale: 1.7,
+      params: { crewCount: 1, poleHeight: 0.8, malletForce: 1.5, tarpFlutter: 0.25, swingWidth: 0.24, ringReach: 1.22, dustPuff: 18, chipCount: 26 },
+      parts: {
+        malletArc: { colors: ['#e29a4f', '#a36736', '#ffdf91'], offset: [0, -0.07] },
+        snowRing: { colors: ['#559333', '#396524', '#a9d649'] },
+        strikeFlash: { offset: [0, -0.15], colors: ['#ffe899', '#cd7841', '#ffcb65'], size: 0.76 },
+        frostPuff: { offset: [0, -1.16], colors: ['#88532b', '#56351b', '#bb8544'], size: 1.2 },
+        iceChips: { offset: [0, -1.2], colors: ['#7abd36', '#387427', '#b4db47'], size: 0.85 },
+      },
+    },
     quietTap: {
       about: 'Gentle survey stake tap: compact single pole settled lightly into soft snow with no loose frost puffs or flying chips.',
       colors: ['#a6d8f0', '#536c82', '#eef9ff'],

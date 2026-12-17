@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "tech.cable-rail-strike",
+  "search": {
+    "variants": {
+      "glowingRail": {
+        "e": [
+          "falling sparks from glowing rail",
+          "hot rail shedding embers"
+        ],
+        "c": [
+          "spark shower"
+        ]
+      }
+    }
+  }
+}

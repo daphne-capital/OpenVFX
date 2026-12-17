@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "liquid.metal-runoff",
+  "search": {
+    "variants": {
+      "blackMetal": {
+        "e": [
+          "growing dark metal film",
+          "gunmetal coating spreading",
+          "dark metallic layer growing"
+        ],
+        "c": [
+          "black steel plating"
+        ]
+      }
+    }
+  }
+}
