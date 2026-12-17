@@ -25,6 +25,35 @@
   "note": "split: stone is the boulder; cracks, rubble, sparks and grit remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "rock cracks glow then shatter",
+        "light spreading through stone cracks",
+        "boulder breaks into glowing fragments",
+        "stone seams light up",
+        "cracked rock disintegrates",
+        "shattering luminous stone",
+        "glowing rock breaking apart"
+      ],
+      "c": [
+        "magic boulder destruction",
+        "fracturing enchanted rock",
+        "rock burst debris",
+        "stone shatter animation",
+        "glowing mineral breaks",
+        "cracked ore explosion",
+        "energy inside stone",
+        "breaking rock fragments"
+      ],
+      "l": [
+        "mining impact",
+        "destroyable obstacle",
+        "magic rock effect",
+        "volcanic debris",
+        "crystal destruction",
+        "charged object breaking"
+      ]
+    },
     "variants": {
       "gauge": {
         "e": [
@@ -34,7 +63,28 @@
         "c": [
           "glowing stone progress bar"
         ]
+      },
+      "magma": {
+        "e": [
+          "molten boulder cinder shower"
+        ],
+        "c": [
+          "wide lava seams rupture",
+          "volcanic rubble burst"
+        ]
+      },
+      "frost": {
+        "e": [
+          "frozen stone splinter burst"
+        ],
+        "c": [
+          "small icy rock shatter",
+          "quick frost fracture"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "32cf6b3f0b47d31201bdb3e5acf13c98e3a137756212e828d9b891aba20345fc"
   }
 }

@@ -23,6 +23,35 @@
   "note": "frost film, sheen and ice glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "glint sweeps across ice",
+        "blue faceted ice glimmer",
+        "sparkle travels across frozen patch",
+        "icy ground reflection sweep",
+        "shimmering patch of ice",
+        "frozen surface sparkle sweep",
+        "brief glimmer on ice"
+      ],
+      "c": [
+        "frost spell ground mark",
+        "blue crystalline ground",
+        "glittering frozen floor",
+        "ice magic surface",
+        "shiny ice patch",
+        "faceted frost circle",
+        "cold ground sparkle",
+        "icy sheen animation"
+      ],
+      "l": [
+        "winter magic",
+        "frozen path",
+        "glacier surface",
+        "cold spell aftermath",
+        "enchanted ice",
+        "reflective crystal texture"
+      ]
+    },
     "variants": {
       "shadow": {
         "e": [
@@ -32,7 +61,28 @@
         "c": [
           "expanding pool of darkness"
         ]
+      },
+      "hoarfrost": {
+        "e": [
+          "silver frost path sparkle"
+        ],
+        "c": [
+          "narrow icy dusting",
+          "quick white frost glints"
+        ]
+      },
+      "amethyst": {
+        "e": [
+          "violet ice reflection stars"
+        ],
+        "c": [
+          "purple enchanted ice sheen",
+          "broad amethyst sparkle"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "98217ab77bacfb2f8bdd13ea5404d20c352ce7addbe6a9bed839899d3c492eca"
   }
 }

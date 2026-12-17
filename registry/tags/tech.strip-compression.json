@@ -26,6 +26,35 @@
   "note": "split: strip and ribs are the prop; pressure wave remains",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "pinch travels along ribbed strip",
+        "band squeezes toward right",
+        "moving compression on a strip",
+        "ribbed ribbon pressure wave",
+        "strip narrows as pinch travels",
+        "traveling squeeze through band",
+        "linear strip compression animation"
+      ],
+      "c": [
+        "moving pinch on belt",
+        "wave through flexible ribbon",
+        "strip deformation pulse",
+        "traveling constriction",
+        "ribbed band animation",
+        "mechanical squeeze wave",
+        "pressure moving along material",
+        "elastic band pinch"
+      ],
+      "l": [
+        "mechanical process",
+        "material deformation",
+        "industrial animation",
+        "wave propagation diagram",
+        "conveyor belt effect",
+        "technology interface"
+      ]
+    },
     "variants": {
       "metalPress": {
         "e": [
@@ -35,7 +64,28 @@
         "c": [
           "metal rolling mill"
         ]
+      },
+      "rubber": {
+        "e": [
+          "red rubber belt rebounds"
+        ],
+        "c": [
+          "broad elastic squeeze",
+          "thick rubber strip springs back"
+        ]
+      },
+      "quickPulse": {
+        "e": [
+          "fast pinch through gold ribbon"
+        ],
+        "c": [
+          "narrow golden strip pulse",
+          "quick tight ribbon squeeze"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "cb6ff2445de0305551028c28b8af2aeb6b7c1173e974d64b755e39de8432dccf"
   }
 }

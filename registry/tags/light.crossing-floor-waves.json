@@ -25,6 +25,35 @@
   "note": "wake, trough, filament, crest and glints remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "interwoven waves across ground",
+        "crossing luminous floor ribbons",
+        "braided ground light animation",
+        "two glowing waves intertwine",
+        "interlacing light along path",
+        "looping crossed energy waves",
+        "glowing waves weaving together"
+      ],
+      "c": [
+        "light braid on floor",
+        "double helix light trail",
+        "twisting energy ribbons",
+        "wavy illuminated path",
+        "crossed magic strands",
+        "repeating sine wave glow",
+        "flowing stage lights",
+        "entwined neon lines"
+      ],
+      "l": [
+        "enchanted walkway",
+        "dance floor effect",
+        "energy pathway",
+        "magical road",
+        "animated decorative border",
+        "boost lane"
+      ]
+    },
     "variants": {
       "meadow": {
         "e": [
@@ -34,7 +63,28 @@
         "c": [
           "enchanted meadow"
         ]
+      },
+      "tide": {
+        "e": [
+          "blue swells on flooded floor"
+        ],
+        "c": [
+          "slow underwater floor waves",
+          "wide blue hall ripples"
+        ]
+      },
+      "rush": {
+        "e": [
+          "red amber boost braid"
+        ],
+        "c": [
+          "fast fiery lane waves",
+          "tight racing light strands"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "1fe13869eda5d0e8abe27d133fde732f662f7d86d264c20a25faaa041aca74fa"
   }
 }

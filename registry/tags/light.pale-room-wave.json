@@ -25,6 +25,35 @@
   "note": "crest, echo ripples and dust motes remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "light ring spreads through room",
+        "floor wave rises up walls",
+        "pale pulse across chamber",
+        "expanding room illumination wave",
+        "glowing ring scans dark room",
+        "spell wave fills chamber",
+        "light sweep across room floor"
+      ],
+      "c": [
+        "room scanning wave",
+        "expanding floor ring",
+        "chamber illumination spell",
+        "glowing ring up walls",
+        "dark room light pulse",
+        "magical room reveal",
+        "circular floor scan",
+        "radiating indoor light"
+      ],
+      "l": [
+        "dungeon reveal",
+        "shrine activation",
+        "area scan",
+        "detect magic",
+        "dark chamber effect",
+        "room spell"
+      ]
+    },
     "variants": {
       "spreading": {
         "e": [
@@ -34,7 +63,28 @@
         "c": [
           "floor light pulse"
         ]
+      },
+      "candlelight": {
+        "e": [
+          "golden wave through dusty shrine"
+        ],
+        "c": [
+          "slow candlelit chamber pulse",
+          "warm shrine illumination"
+        ]
+      },
+      "sonar": {
+        "e": [
+          "green chamber floor scan"
+        ],
+        "c": [
+          "narrow green sonar sweep",
+          "small room scanning pulse"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "5a8882fad52e07b288ceba59cff59eda3d5fd2c739111672a7c35ca9555dd7d1"
   }
 }

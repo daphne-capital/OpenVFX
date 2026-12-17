@@ -26,6 +26,35 @@
   "note": "split: rack and cells are the solar panel; shadow remains",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "shadow passes over solar array",
+        "solar panels dim under shade",
+        "moving shade across solar cells",
+        "solar collector shadow sweep",
+        "panel array darkens then brightens",
+        "passing shadow on solar panels",
+        "solar power interrupted by shade"
+      ],
+      "c": [
+        "shaded photovoltaic array",
+        "cloud shadow on collector",
+        "solar panel light changes",
+        "eclipse over solar array",
+        "solar farm shading animation",
+        "solar energy loss illustration",
+        "dimmed solar cells",
+        "power generation shade"
+      ],
+      "l": [
+        "renewable energy display",
+        "weather affects power",
+        "solar power interface",
+        "energy management game",
+        "cloudy power supply",
+        "electricity shortage"
+      ]
+    },
     "variants": {
       "circularSweep": {
         "e": [
@@ -35,7 +64,28 @@
         "c": [
           "solar power interrupted"
         ]
+      },
+      "stormFront": {
+        "e": [
+          "storm cloud shades solar array"
+        ],
+        "c": [
+          "broad dark cloud on panels",
+          "solar array storm darkness"
+        ]
+      },
+      "passingCloud": {
+        "e": [
+          "small cloud grazes solar collector"
+        ],
+        "c": [
+          "partial cloud shade on panel",
+          "compact collector edge shadow"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "18a24ebd95f2b8636be8bfed8c90a0bd88579a8c0443cc5b9de9aa17bbe184d3"
   }
 }

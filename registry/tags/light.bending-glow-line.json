@@ -23,6 +23,35 @@
   "note": "halo, edge and thread ribbons remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "single curling luminous stroke",
+        "glowing curved line drawn",
+        "s shaped light trace",
+        "pale wavy line animation",
+        "curling spell gesture trail",
+        "thin glowing squiggle",
+        "light stroke bends and fades"
+      ],
+      "c": [
+        "magic gesture line",
+        "curved light streak",
+        "glowing pen stroke",
+        "luminous wave stroke",
+        "air drawing trail",
+        "brief energy squiggle",
+        "ribbon of light",
+        "traced spell motion"
+      ],
+      "l": [
+        "wand gesture",
+        "magic flourish",
+        "neon line animation",
+        "drawing in air",
+        "stylized motion accent",
+        "spell casting detail"
+      ]
+    },
     "variants": {
       "tinyBrown": {
         "e": [
@@ -32,7 +61,28 @@
         "c": [
           "wavy brown thread"
         ]
+      },
+      "moonbow": {
+        "e": [
+          "slow silver ward arc"
+        ],
+        "c": [
+          "hanging silver curve",
+          "moonlit protective stroke"
+        ]
+      },
+      "emberWisp": {
+        "e": [
+          "quick amber spell ripple"
+        ],
+        "c": [
+          "hot orange wisp trail",
+          "brief fiery curved stroke"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "abc9f9fb5c2b161707dc152845706f2259a93f71fd60906a8ac448a9b6dbb3d2"
   }
 }

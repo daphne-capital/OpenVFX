@@ -23,6 +23,35 @@
   "note": "veil, clouds, wisps, motes and grains remain",
   "flags": [],
   "search": {
+    "en": {
+      "e": [
+        "cloudy motes drifting down",
+        "soft particles settling downward",
+        "suspended sediment sinking",
+        "slowly descending cloudy flecks",
+        "hazy particles sinking",
+        "drifting sediment plumes",
+        "sinking misty specks"
+      ],
+      "c": [
+        "floating dust cloud",
+        "cloudy underwater particles",
+        "slow falling haze",
+        "soft drifting motes",
+        "ambient particulate cloud",
+        "suspended silt",
+        "underwater debris drifting",
+        "faint smoky flecks"
+      ],
+      "l": [
+        "murky water atmosphere",
+        "dusty room ambience",
+        "submerged scene",
+        "hazy cavern air",
+        "polluted atmosphere",
+        "dreamy particle field"
+      ]
+    },
     "variants": {
       "sinkingSand": {
         "e": [
@@ -34,7 +63,37 @@
           "drifting desert sand dust",
           "suspended golden sand"
         ]
+      },
+      "abyssalSnow": {
+        "e": [
+          "pale deep sea snow"
+        ],
+        "c": [
+          "cyan organic flecks sinking",
+          "ocean floor falling detritus"
+        ]
+      },
+      "toxicFallout": {
+        "e": [
+          "acid green fallout cloud"
+        ],
+        "c": [
+          "sulfurous ash sinking",
+          "dense poisonous smog"
+        ]
+      },
+      "dreamMist": {
+        "e": [
+          "lavender rose drifting mist"
+        ],
+        "c": [
+          "slow pastel cloud puffs",
+          "grain free dreamy haze"
+        ]
       }
-    }
+    },
+    "by": "look:gpt-6",
+    "at": "2026-12-17T05:02:42.067Z",
+    "src": "8af36cc3b57f6e67741a8828ecedc69aa77b032366092c8d6c48da58b39cab58"
   }
 }
